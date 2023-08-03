@@ -287,11 +287,11 @@ export default {
                 arr.push(obj)
             })
             this.pList = res.data
-            this.setGpsListData(arr)
+            // this.setGpsListData(arr)
         },
-        async setGpsListData(data) {
-            await setGpsList(JSON.stringify(data))
-        },
+        // async setGpsListData(data) {
+        //     await setGpsList(JSON.stringify(data))
+        // },
         handleSP(v) {
             console.log(v);
             this.videoMap = v;
