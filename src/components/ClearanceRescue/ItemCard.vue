@@ -1,0 +1,69 @@
+<template>
+    <div class="item-card">
+        <div class="title">
+            <span class="line" :style="{ backgroundColor: list.lineColor }"></span>
+            <span class="title-text">{{ list.title }}</span>
+            <span class="line" :style="{ backgroundColor: list.lineColor }"></span>
+        </div>
+
+        <span class="num" :style="{ color: list.color }">{{ list.num }}</span>
+
+        <div class="hb-num">环比上月： <span>{{ list.hbNum }}</span></div>
+    </div>
+</template>
+
+<script>
+export default {
+    props: ['list'],
+    data() {
+        return {
+            property: 'value',
+        };
+    },
+
+}
+</script>
+
+
+<style lang="scss" scoped>
+.item-card {
+    background-color: #fff;
+    width: 16%;
+    height: 128px;
+    padding: 15px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    .num {
+        font-size: 30px;
+
+    }
+
+    .hb-num {
+        color: #888888;
+        span {
+            color: tomato;
+        }
+    }
+
+    .title {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        color: #666666;
+
+        .line {
+            flex-grow: 1;
+            height: 2px;
+        }
+
+        .title-text {
+            margin: 0 8px;
+        }
+    }
+}
+</style>

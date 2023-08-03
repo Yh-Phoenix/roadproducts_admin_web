@@ -1,0 +1,117 @@
+import request from '@/utils/request'
+// 获取车辆信息
+export function reqRoadProductsList(data) {
+  return request({
+    url: `/roadProducts/tVehicleInfo/list`,
+    method: 'post',
+    data: data
+  })
+}
+// 获取公司列表
+export function getSystemDeptList(data) {
+  return request({
+    url: `/system/dept/list?parentId=${data.parentId?data.parentId:''}&status=${data.status}`,
+    // url: `/system/dept/listDept?parentId=${data.parentId}&status=${data.status}`,
+    method: 'get',
+    data: data
+  })
+}
+// 获取公司列表
+export function getSystemDeptLists(data) {
+  return request({
+    // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
+    url: `/system/dept/listDept?parentId=${data.parentId}&status=${data.status}&ancestors=${data.ancestors}&type=${data.type}`,
+    method: 'get',
+    data: data
+  })
+}
+// 获取公司列表
+export function getDeptList(data) {
+  return request({
+    // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
+    url: `/system/dept/listDept?parentId=${data.parentId}&status=${data.status}`, 
+    method: 'get',
+    data: data
+  })
+}
+// 获取人员列表(根据角色roleKey或者公司deptId)
+export function getUserList(data) {
+  return request({
+    url: `/system/user/list?pageNum=1&pageSize=100&roleKey=${data.roleKey ? data.roleKey : ''}&deptId=${data.deptId ? data.deptId : ''}&isFilter=${data.isFilter ? data.isFilter : ''}`,
+    method: 'get'
+  })
+}
+// 获取字典表数据(根据字典)
+export function getDictList(data) {
+  return request({
+    url: `/system/dict/data/list?pageNum=1&pageSize=40&dictType=${data.dictType ? data.dictType : ''}`,
+    method: 'get'
+  })
+}
+// 文件下载
+export function downloadFile(id) {
+  return request({
+    url: `/roadProducts/attach/download/count/${id}`,
+    method: 'get',
+    responseType: 'blob'
+  })
+}
+// 文件预览
+export function viewFile(id, type) {
+  console.log(type)
+  return request({
+    url: `/onlyOffice/edit/${id}?mode=${type ? type : 'edit'}`,
+    method: 'get',
+  })
+}
+// 年度报表
+export function reqCompanyReport(data) {
+  return request({
+    url: `/roadProducts/businessReport/companyReport`,
+    method: 'post',
+    data: data
+  })
+}
+// 总年度报表
+export function reqAnnualTotal(data) {
+  return request({
+    url: `/roadProducts/businessReport/annualTotal`,
+    method: 'post',
+    data: data
+  })
+}
+// 查询车辆信息表列表
+export function gettVehicleInfo(data) {
+  return request({
+    url: `/roadProducts/tVehicleInfo/list`,
+    method: 'post',
+    data: data
+  })
+}
+// 查询事故路段列表
+export function getMainRoadInfoList(data) {
+  return request({
+    url: '/roadProducts/mainRoadInfo/list',
+    method: 'post',
+    data: data
+  })
+}
+// 文件预览上传
+export function uploadFile(data) {
+  return request({
+    url: `/roadProducts/attach/upload`,
+    method: 'post',
+    data,
+    headers:{
+      'Content-Type':'multipart/form-data'
+    }
+  })
+}
+// 系统消息
+export function reqMessageNoticeList(data) {
+  return request({
+    url: `/roadProducts/messageNotice/list`,
+    method: 'post',
+    data,
+  })
+}

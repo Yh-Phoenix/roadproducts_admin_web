@@ -1,0 +1,280 @@
+<!-- 8/1换完新地图 -->
+<template>
+  <div class="app_container" v-loading="loading">
+    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="startPosition.lng ? 12:8" :scroll-wheel-zoom="true"
+               :double-click-zoom="false" :center="startPosition.lng ? startPosition:baiduMap.center">
+      <bm-polyline :path="polylinePath" stroke-color="red" :stroke-opacity="1"
+                   :stroke-weight="4"></bm-polyline>
+      <bm-marker :top="true" :position="startPosition" :icon="{
+       url: mapStart,
+       size: { width: 36, height: 44 },
+     }" :offset="{ width: 2, height: -18 }"></bm-marker>
+      <!-- 图标点·结束 -->
+      <bm-marker :top="true" :position="endPosition" v-if="endPosition.lng && endPosition.lat" :icon="{
+        url: mapEnd,
+        size: { width: 36, height: 44 },
+      }" :offset="{ width: 2, height: -18 }"></bm-marker>
+    </baidu-map>
+
+    <!--    <el-row type="flex" class="mapBox" justify="center" :gutter="20">-->
+    <!--      <div id="rightBox" class="rightBox"></div>-->
+    <!--    </el-row>-->
+
+    <!--  -->
+    <div class="tree_wrap" v-show="isShow">
+      <div class="t_title1">进行中工单列表</div>
+      <!-- <div class="t_title2">路网巡查任务</div> -->
+      <el-tree
+        :data="data"
+        :props="defaultProps"
+        default-expand-all
+        node-key="id"
+        ref="tree"
+        class="xxx_tree"
+        highlight-current
+        @node-click="nodeClick"
+      >
+      </el-tree>
+      <!-- <div class="t_title2">清障救援任务</div> -->
+    </div>
+  </div>
+</template>
+
+<script>
+var _BMap,
+  _map,
+  _time;
+import {
+  reqInWorkOrder,
+  gettReportRoadInfo,
+  reqFindVehicleInfo,
+  reqListLatestInfos,
+  reqTRoadProductsGpsLs,
+} from "@/api/roadSecurity/index.js";
+import {getInfo} from "@/api/clearanceRescue/index.js";
+import {getFindLatestGps, searchStory} from "@/api/home.js";
+
+export default {
+  watch: {},
+  components: {},
+  data() {
+    return {
+      mapStart: require('@/assets/images/laneRouteStart.png'),
+      mapEnd: require('@/assets/images/laneRouteEnd.png'),
+      startPosition: {lng: null, lat: null},
+      endPosition: {lng: null, lat: null},
+      loading: false,
+      // endPosition: {lng: 116.423493, lat: 39.907445},
+      polylinePath: [
+        // {lng: 116.404, lat: 39.915},
+        // {lng: 116.405, lat: 39.920},
+        // {lng: 116.423493, lat: 39.907445},
+        // {lng: 116.923493, lat: 39.407445},
+        // {lng: 116.423493, lat: 39.907445},
+      ],
+      isShow: false,
+      isShowLoading: false,
+      // 车辆信息
+      carData: {},
+      lwData: {}, // 信息框数据
+      baiduMap: {
+        isMapStatus: false,
+        show: true,
+        dragging: true,
+        zoom: 10,
+        center: {lng: 112.534529, lat: 37.890675}, // 地图展示中心点坐标
+        indexCode: "",
+        path: [],
+      },
+      // bmMarkerMap: {
+      //   img: require("@/assets/images/laneRouteEnd.png"),
+      //   // 开始·结束图标点位置坐标
+      //   startPosition: {},
+      //   endPosition: {},
+      // },
+      bmLabelMap: {
+        // 信息框·数据集
+        isBmLabel: false,
+        position: {lng: 112.549248, lat: 37.857014},
+        nodeData: "",
+      },
+      defaultProps: {
+        children: "children",
+        label: "label",
+      },
+      data: [],
+      index_i: 0,
+
+
+      // 新地图数据
+      gpsNum: '',
+      list: [],
+
+    };
+  },
+  created() {
+  },
+  mounted() {
+    this.getInWorkOrder();
+    if (this.$route.query.status) {
+      this.isShow = true
+    }
+    if (this.$route.query.id && this.$route.query.type == 1) {
+      this.getRwData(this.$route.query.id)
+    }
+    if (this.$route.query.id && this.$route.query.type == 2) {
+      this.getQzData(this.$route.query.id)
+    }
+  },
+  methods: {
+    // 获取路网巡查详情
+    async getRwData(data) {
+      await gettReportRoadInfo(data).then(
+        res => {
+          this.carData = res.data
+          this.startPosition = {lng: Number(res.data.childList[0]?.lng), lat: Number(res.data.childList[0]?.lat)}
+          if (res.data.childList[0]?.endLng) {
+            this.endPosition = {lng: Number(res.data.childList[0]?.endLng), lat: Number(res.data.childList[0]?.endLat)}
+          }
+        }
+      )
+      this.getPoition({relationId: data, pageSize: 5000})
+    },
+    //   获取清障详情
+    async getQzData(data) {
+      await getInfo(data).then(
+        res => {
+          res.data.nodeList?.map((item) => {
+            if (item.rStatus == 1) {
+              this.startPosition.lng = item.lng
+              this.startPosition.lat = item.lat
+            }
+            if (item.rStatus == 5 && item.lng && item.lat) {
+              this.endPosition.lng = item.lng
+              this.endPosition.lat = item.lat
+            }
+          })
+          this.getPoition({relationId: data, pageSize: 5000})
+        }
+      )
+    },
+    //   获取轨迹坐标点
+    async getPoition(data) {
+      this.loading = true
+      this.polylinePath = []
+      let arr = []
+      arr.push(this.startPosition)
+      await searchStory(data).then(
+        res => {
+          res.rows.map((item) => {
+            if (item.latitude && item.longitude)
+              arr.push({lng: Number(item.longitude), lat: Number(item.latitude)})
+          })
+          if(arr.length == 1){
+            this.$message.warning("当前工单没有历史轨迹！")
+            this.endPosition ={lng: null, lat: null}
+          }else{
+            this.polylinePath = arr
+            if (this.endPosition.lng) this.polylinePath.push(this.endPosition)
+          }
+          this.loading = false
+        },
+      )
+    },
+    async getInWorkOrder() {
+      let {data} = await reqInWorkOrder();
+      // console.log(data);
+      this.data = data;
+      const id = this.$route.query.id;
+      const type = this.$route.query.type;
+      if (id) {
+        this.nodeClick({id, type}, {}, {});
+        this.setCheckedKeys([id]);
+      }
+    },
+    // 设置选中节点
+    setCheckedKeys(ls = []) {
+      this.$refs.tree.setCheckedKeys(ls);
+    },
+    nodeClick(e, n, v) {
+      this.setCheckedKeys([]);
+      // this.baiduMap.path = [];
+      // console.log({
+      //   e: e,
+      //   n: n,
+      //   v: v,
+      // });
+      console.log(e)
+      let id = e?.id;
+      if (e.type == 1) {
+        this.getRwData(id)
+      }
+      if (e.type == 2) {
+        this.getQzData(id)
+      }
+    },
+  },
+  beforeDestroy() {
+  },
+};
+</script>
+
+<style scoped lang="scss">
+.app_container {
+  width: 100%;
+  position: relative;
+
+  .mapBox {
+    width: 100%;
+    min-height: 847px;
+
+
+    .rightBox {
+      width: 100%;
+      min-height: 847px;
+
+    }
+  }
+
+
+  .tree_wrap {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 20px;
+    background-color: #fff;
+    // min-height: 800px;
+    max-height: calc(100vh - 144px);
+    overflow-y: auto;
+
+    .t_title1 {
+      color: #ff6000;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .t_title2 {
+      color: rgb(64, 158, 255);
+      font-weight: bold;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+  }
+}
+
+.bm-view {
+  width: 100%;
+  box-sizing: border-box;
+  height: calc(100vh - 84px);
+}
+</style>
+<style>
+.xxx_tree.el-tree--highlight-current .el-tree-node > .el-tree-node__children > .is-checked > .el-tree-node__content > .el-tree-node__label {
+  color: #ff6000 !important;
+}
+
+.xxx_tree.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  color: #ff6000 !important;
+}
+</style>

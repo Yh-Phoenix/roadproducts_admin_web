@@ -1,0 +1,110 @@
+// 路网巡查管理
+import request from '@/utils/request'
+// 路网巡查分析
+export function getGsCountList(data) {
+  return request({
+    url: '/roadProducts/roadCount/countList',
+    method: 'post',
+    data: data
+  })
+}
+// 巡查任务列表
+export function getList(data) {
+  return request({
+    url: '/roadProducts/tReportRoadInfo/list',
+    method: 'post',
+    data: data
+  })
+}
+// 路网查询列表
+export function getcxList(data) {
+  return request({
+    url: '/roadProducts/tReportRoadInfo/cxList',
+    method: 'post',
+    data: data
+  })
+}
+// 路网处理列表
+export function getclList(data) {
+  return request({
+    url: '/roadProducts/tReportRoadInfo/clList',
+    method: 'post',
+    data: data
+  })
+}
+// 巡查详情
+export function gettReportRoadInfo(data) {
+  return request({
+    url: `/roadProducts/tReportRoadInfo/info/${data}`,
+    method: 'get',
+  })
+}
+// 巡查任务上报
+export function addReportInfo(data) {
+  return request({
+    url: '/roadProducts/tReportRoadInfo/add',
+    method: 'post',
+    data: data
+  })
+}
+// 巡查查询处理审批
+export function reqjt(data) {
+  return request({
+    url: '/roadProducts/tReportRoadInfo/edit',
+    method: 'post',
+    data: data
+  })
+}
+// 巡查任务上报编辑
+export function editReportInfo(data) {
+  return request({
+    url: '/roadProducts/tReportRoadInfo/edit',
+    method: 'post',
+    data: data
+  })
+}
+// 进行中的巡查任务
+export function reqInWorkOrder() {
+  return request({
+    url: '/index/count/inWorkOrder',
+    method: 'get',
+  })
+}
+// 车辆信息code
+export function reqFindVehicleInfo(data) {
+  return request({
+    url: `/roadProducts/gps/findVehicleInfo/${data}`,
+    method: 'get',
+  })
+}
+// 车辆信息data
+export function reqListLatestInfos(data) {
+  return request({
+    url: `/roadProducts/gps/listLatestInfos`,
+    method: 'post',
+    data:data
+  })
+}
+// 监控点信息
+export function reqFindCameraPage(data) {
+  return request({
+    url: `/roadProducts/gps/findCameraPage`,
+    method: 'post',
+    data:data
+  })
+}
+// 删除工单
+export function reqTReportRoadInfoRemove(data) {
+  return request({
+    url: `/roadProducts/tReportRoadInfo/remove/${data}`,
+    method: 'DELETE',
+  })
+}
+// 删除工单
+export function reqTRoadProductsGpsLs(data) {
+  return request({
+    url: `/roadProducts/gps/list`,
+    method: 'post',
+    data
+  })
+}

@@ -1,0 +1,381 @@
+<!-- 巡查行车命令 -->
+<template>
+  <div class="app-container">
+    <el-button v-print="print" type="primary">打印</el-button>
+    <el-button @click="goback">返回</el-button>
+    <div id="printWrap">
+      <h2>巡查行车命令</h2>
+      <div class="title">
+        <div>签发人:{{ info.signer }}</div>
+        <div>{{ info.qfrqTime }}</div>
+        <div>No:{{ info.businessId }}</div>
+      </div>
+      <div class="th1">
+        <span class="left">巡查车号</span>
+        <span>{{ info.patrolNub }}</span>
+        <span class="left">巡查人员</span>
+        <span style="flex:8.6">{{ info.patrolUserName }}</span>
+      </div>
+      <div class="th1">
+        <span class="left">巡查路段</span>
+        <span>{{ info.patrolRoadName }}</span>
+        <span class="left">出车时间</span>
+        <span>{{ info.startTime }}</span>
+        <span class="left">出车里程指数</span>
+        <span>{{ info.startMileage }}</span>
+      </div>
+      <div class="th1 th2">
+        <span>
+          <div>车</div>
+          <div>况</div>
+        </span>
+        <span style="display: flex; flex-direction: column">
+          <p contenteditable>{{ info.carCondition }}</p>
+        </span>
+        <span>备注</span>
+        <span> {{ info.remark }} </span>
+      </div>
+      <div class="line">
+        <div class="xuxian"></div>
+        <div class="text">装</div>
+        <div class="dxian"></div>
+        <div class="text">订</div>
+        <div class="dxian"></div>
+        <div class="text">线</div>
+        <div class="xuxian"></div>
+      </div>
+      <h2 style="margin-top: 40px">巡查行车命令</h2>
+      <div class="title">
+        <div>签发人:{{ info.signer }}</div>
+        <div>{{ info.qfrqTime }}</div>
+        <div>No:{{ info.businessId }}</div>
+      </div>
+      <div class="th1">
+        <span class="left">巡查车号</span>
+        <span>{{ info.patrolNub }}</span>
+        <span class="left">巡查人员</span>
+        <span style="flex:8.6">{{ info.patrolUserName }}</span>
+      </div>
+      <div class="th1">
+        <span class="left">巡查路段</span>
+        <span>{{ info.patrolRoadName }}</span>
+        <span class="left">出车时间</span>
+        <span>{{ info.startTime }}</span>
+        <span class="left">出车里程指数</span>
+        <span>{{ info.startMileage }}</span>
+      </div>
+      <div class="th1">
+        <span class="left">巡查趟次名称</span>
+        <span>{{ info.patrolTimesName }}</span>
+        <span class="left">收车时间</span>
+        <span>{{ info.endTime }}</span>
+        <span class="left">收车里程指数</span>
+        <span>{{ info.endMileage }}</span>
+      </div>
+      <div class="th1 th3">
+        <span>巡查注意事项</span>
+        <span>
+          {{ info.inspectionPrecautions }}
+        </span>
+      </div>
+      <div class="th1 th4">
+        <div class="text">
+          <div>巡</div>
+          <div>查</div>
+          <div>记</div>
+          <div>事</div>
+        </div>
+        <div class="text2">
+          <div class="js_xz">
+            <div>天气：{{ info.weather }}</div>
+            <div>路况：{{ info.roadConditions }}</div>
+            <div>桥隧：{{ info.bridgesTunnels }}</div>
+          </div>
+          <div class="js_xz">
+            <div>控制区：{{ info.controlArea }}</div>
+            <div>路产设施：{{ info.roadFacilities }}</div>
+            <div>涉路施工：{{ info.roadConstruction }}</div>
+          </div>
+          <div style="display: flex;justify-content: flex-start;padding: 12px;">{{ info.patrolDesc }}</div>
+        </div>
+      </div>
+      <div class="th1 th5">
+        <span>车辆运行和设备器材使用情况</span>
+        <span>{{ info.healthDesc }}</span>
+      </div>
+      <div class="th1 th6">
+        <span class="name">加油</span>
+        <span class="text">{{ info.refuelDesc }}</span>
+        <span class="name">巡查人员签名</span>
+        <span class="text"></span>
+      </div>
+      <div class="th1 th7">
+        <span class="name">备注</span>
+        <span> {{ info.remark }} </span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import { gettReportRoadInfo } from "@/api/roadSecurity/index.js";
+export default {
+  data() {
+    return {
+      print: {
+        id: "printWrap",
+        popTitle: "", // 打印配置页上方标题
+        extraHead: "", //最上方的头部文字，附加在head标签上的额外标签,使用逗号分隔
+        preview: "", // 是否启动预览模式，默认是false（开启预览模式，可以先预览后打印）
+        previewTitle: "", // 打印预览的标题（开启预览模式后出现）,
+        previewPrintBtnLabel: "", // 打印预览的标题的下方按钮文本，点击可进入打印（开启预览模式后出现）
+        zIndex: "", // 预览的窗口的z-index，默认是 20002（此值要高一些，这涉及到预览模式是否显示在最上面）
+        previewBeforeOpenCallback() { }, //预览窗口打开之前的callback（开启预览模式调用）
+        previewOpenCallback() { }, // 预览窗口打开之后的callback（开启预览模式调用）
+        beforeOpenCallback() { }, // 开启打印前的回调事件
+        openCallback() { }, // 调用打印之后的回调事件
+        closeCallback() { }, //关闭打印的回调事件（无法确定点击的是确认还是取消）
+        url: "",
+        standard: "",
+        extraCss: "",
+      },
+      info: {}
+    };
+  },
+  mounted() {
+    this.getData();
+  },
+  methods: {
+    goback() {
+      this.$router.go(-1)
+    },
+    async getData() {
+      const id = this.$route.query.id;
+      if (!id) return;
+      const res = await gettReportRoadInfo(id);
+      console.log(res.data.childList[0])
+      // res.data.carCondition = res.data?.childList[0]?.carCondition
+      // res.data.remark2 = res.data?.childList[0]?.remark
+      // res.data.startTime = res.data?.childList[0]?.startTime
+      // res.data.endTime = res.data?.childList[0]?.endTime
+      // res.data.isHealth = res.data?.childList[0]?.isHealth
+      // res.data.startMileage = res.data?.childList[0]?.startMileage
+      // res.data.endMileage = res.data?.childList[0]?.endMileage
+      // res.data.patrolDesc = res.data?.childList[0]?.patrolDesc
+      // res.data.refuelDesc = res.data?.childList[0]?.refuelDesc
+      this.info = { ...res.data, ...res.data?.childList[0] };
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+#printWrap {
+  // margin-top: -200px;
+  // transform: scale(0.8);
+
+  h2 {
+    font-weight: bold;
+  }
+
+  box-sizing: border-box;
+  width: 595px;
+  // height: 842px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  // margin-top: -180px;
+
+  .title {
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .th1 {
+    border: 1px solid #000;
+    border-bottom: none;
+    display: flex;
+
+    span {
+      flex: 3;
+      border-right: 1px solid #000;
+      padding: 4px 0;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      // line-height: 40px;
+
+      &:last-child {
+        border: none;
+      }
+    }
+
+    .left {
+      flex: 2.5;
+    }
+  }
+
+  .th2 {
+    min-height: 80px;
+    border-bottom: 1px solid #000;
+
+    span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 80px;
+
+      &:nth-child(1) {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      &:nth-child(2) {
+        flex: 4;
+      }
+
+      &:nth-child(3) {
+        flex: 1;
+      }
+
+      &:nth-child(4) {
+        flex: 3;
+      }
+    }
+  }
+
+  .th3 {
+    span {
+      &:nth-child(1) {
+        flex: 1;
+      }
+
+      &:nth-child(2) {
+        flex: 4;
+      }
+    }
+  }
+
+  .th4 {
+    display: flex;
+    min-height: 400px;
+
+    .text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid #000;
+
+      div {
+        margin: 6px 0;
+      }
+    }
+
+    .text2 {
+      flex: 10;
+      .js_xz{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+      }
+    }
+  }
+
+  .th5 {
+    span {
+      &:nth-child(1) {
+        flex: 1;
+      }
+
+      &:nth-child(2) {
+        flex: 1.5;
+      }
+    }
+  }
+
+  .th6 {
+    .name {
+      flex: 2;
+    }
+
+    .text {
+      flex: 3;
+    }
+  }
+
+  .th7 {
+    min-height: 80px;
+    border-bottom: 1px solid #000;
+
+    span {
+      height: 80px;
+    }
+
+    .name {
+      flex: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .text {
+      flex: 8;
+    }
+  }
+
+  .line {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    font-size: 12px;
+    font-weight: bold;
+
+    .xuxian {
+      width: 140px;
+      border-bottom: 2px dotted #000;
+      margin-bottom: 4px;
+    }
+
+    .dxian {
+      width: 60px;
+      border-bottom: 2px dotted #000;
+      margin-bottom: 4px;
+    }
+
+    .text {
+      padding: 0 2px;
+    }
+  }
+}
+
+@media print {
+  #printWrap {
+    width: 210mm;
+    /* A4 纸张宽度 */
+    height: 297mm;
+    /* A4 纸张高度 */
+    margin: 0 auto;
+    transform: scale(1);
+
+    .no-print {
+      display: none;
+    }
+
+    @page {
+      size: auto A4 landscape;
+      /* auto is the initial value */
+      margin: 3mm;
+      /* this affects the margin in the printer settings */
+    }
+  }
+}
+</style>

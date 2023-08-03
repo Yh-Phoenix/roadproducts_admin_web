@@ -1,0 +1,460 @@
+<template>
+  <div class="app-container">
+    <el-dialog
+      title="涵洞通道"
+      :visible.sync="isShow"
+      :isShow="show"
+      @close="[$emit('update:show', false)]"
+      append-to-body
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+    >
+      <el-form
+        :model="ruleForm"
+        :rules="rules"
+        ref="ruleForm"
+        label-width="120px"
+        class="demo-ruleForm"
+        :disabled="!isBtn"
+      >
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="路线名称：" prop="roadId">
+              <el-select
+                v-model="ruleForm.roadId"
+                clearable
+                placeholder="请选择"
+                @change="setInitPage"
+              >
+                <el-option
+                  v-for="(item,index) in roadList"
+                  :key="index"
+                  :label="item.roadDesc"
+                  :value="item.id"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="路线编码：">
+              <el-input v-model="ruleForm.roadCode" disabled></el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="技术等级：">
+              <el-select
+                v-model="ruleForm.technicalLevel"
+                clearable
+                placeholder="请选择"
+                disabled
+              >
+                <el-option
+                  v-for="item in stateList"
+                  :key="item.dictValue"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                ></el-option>
+              </el-select> </el-form-item
+          ></el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="单位名称：">
+              <el-select
+                v-model="ruleForm.companyId"
+                clearable
+                placeholder="请选择"
+                @change="setZDID"
+                disabled
+              >
+                <el-option
+                  v-for="item in depList"
+                  :key="item.deptId"
+                  :label="item.deptName"
+                  :value="item.deptId"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="路产保护中队：">
+              <el-select
+                v-model="ruleForm.orgId"
+                clearable
+                placeholder="请选择"
+                disabled
+              >
+                <el-option
+                  v-for="item in DWList"
+                  :key="item.deptId"
+                  :label="item.deptName"
+                  :value="item.deptId"
+                ></el-option>
+              </el-select> </el-form-item
+          ></el-col>
+        </el-row>
+        <el-collapse v-model="activeNames">
+          <el-collapse-item title="监控中心信息" name="1">
+            <el-row>
+              <el-col :span="9">
+                <el-form-item label="监控中心名称：" prop="monitorCenter">
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.monitorCenter"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="9">
+                <el-form-item
+                  label="监控系统管理体制："
+                  prop="monitorSystemDesc"
+                >
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.monitorSystemDesc"
+                  />
+                </el-form-item>
+              </el-col>
+            </el-row>
+
+            <el-row>
+              <el-col :span="9">
+                <el-form-item label="监控级别：" prop="monitorLevel">
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.monitorLevel"
+                  />
+                </el-form-item>
+              </el-col>
+              <el-col :span="9">
+                <el-form-item label="监控设备：" prop="monitorEquipment">
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.monitorEquipment"
+                  />
+                </el-form-item>
+              </el-col>
+            </el-row>
+            <el-row>
+              <el-col :span="9">
+                <el-form-item label="负责人：" prop="userName">
+                  <el-input placeholder="请输入" v-model="ruleForm.userName" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="9">
+                <el-form-item label="建设时间：" prop="buildTime">
+                  <el-date-picker
+                    v-model="ruleForm.buildTime"
+                    type="datetime"
+                    value-format="yyyy-MM-dd HH:mm"
+                    placeholder="选择日期时间"
+                  >
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-collapse-item>
+          <el-collapse-item title="其他" name="2">
+            <el-row>
+              <el-form-item label="照片：" prop="otherPic">
+                <upload
+                  v-model="ruleForm.otherPic"
+                  :filesList="filesList"
+                  :objParams="{ atmLimit: 1 }"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
+              </el-form-item>
+            </el-row>
+            <el-row>
+              <el-form-item label="备注：" prop="remark">
+                <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+              </el-form-item>
+            </el-row>
+          </el-collapse-item>
+        </el-collapse>
+
+        <el-form-item v-if="isBtn" style="margin-top: 40px">
+          <el-button type="primary" @click="submitForm('ruleForm')"
+            >立即创建</el-button
+          >
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import { getDeptList, getDictList } from "@/api/common.js";
+import {
+  reqRoadOtherInfoAdd,
+  reqRoadTypeList,
+  reqRoadOtherInfoInfo,
+} from "@/api/propertyInfo";
+import upload from "@/components/upload/upload";
+export default {
+  components: { upload },
+  props: {
+    show: {
+      type: Boolean,
+      default: false,
+    },
+    search: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+  },
+  watch: {
+    show() {
+      this.isShow = this.show;
+    },
+    search: {
+      handler(newName, oldName) {
+        console.log(newName);
+        this.ruleForm.relationId = newName.relationId;
+      },
+      immediate: true,
+    },
+  },
+  data() {
+    return {
+      isBtn: true,
+      isShowLoading: false,
+      isShow: this.show,
+      reqUrl: "add",
+      stateList: [],
+      depList: [],
+      DWList: [],
+      roadList: [],
+      activeNames: ["1", "2"],
+      ruleForm: {
+        relationId: "",
+        orgId: "",
+        orgDesc: "",
+        companyId: "",
+        companyDesc: "",
+        roadId: "",
+        roadCode: "",
+        roadDesc: "",
+        technicalLevel: "",
+        rampDir: "",
+        rampName: "",
+        // ------------------
+        otherPic: "",
+        buildTime: "",
+        monitorCenter: "",
+        monitorSystemDesc: "",
+        userName: "",
+        monitorLevel: "",
+        monitorEquipment: "",
+        remark: "",
+      },
+      // -------------
+      filesList: [],
+      imgsList: [],
+      rules: {
+        roadId: [{ required: true, message: "请选择", trigger: "change" }],
+        otherPic: [{ required: true, message: "请选择", trigger: "change" }],
+        buildTime: [{ required: true, message: "请选择", trigger: "change" }],
+        companyId: [{ required: true, message: "请选择", trigger: "change" }],
+        orgId: [{ required: true, message: "请选择", trigger: "change" }],
+        technicalLevel: [
+          { required: true, message: "请选择", trigger: "change" },
+        ],
+        roadCode: [{ required: true, message: "请选择", trigger: "change" }],
+        roadDesc: [{ required: true, message: "请选择", trigger: "change" }],
+        monitorCenter: [{ required: true, message: "请选择", trigger: "blur" }],
+        monitorSystemDesc: [{ required: true, message: "请选择", trigger: "blur" }],
+        monitorLevel: [{ required: true, message: "请选择", trigger: "blur" }],
+        monitorEquipment: [{ required: true, message: "请选择", trigger: "blur" }],
+        userName: [{ required: true, message: "请选择", trigger: "blur" }],
+      },
+    };
+  },
+  created() {
+    this.INITDATA();
+    this.getData();
+    this.getstateList();
+  },
+  methods: {
+    setRelationId(v) {
+      this.ruleForm.relationId = v;
+    },
+    _returnRes(row) {
+      const obj = {
+        name: row.fileName,
+        attachId: row.id,
+        fileUrl: row.fileUrl,
+      };
+      this.imgsList.push(obj);
+    },
+    _returnResDel(items) {
+      this.imgsList = [];
+    },
+
+    async getstateList() {},
+    setInitPage(e) {
+      for (let i = 0; i < this.roadList.length; i++) {
+        if (this.roadList[i].id == e) {
+          this.ruleForm.roadCode = this.roadList[i].roadCode;
+          this.ruleForm.companyId = this.roadList[i].companyId;
+          this.ruleForm.companyDesc = this.roadList[i].companyDesc;
+          this.ruleForm.technicalLevel = this.roadList[i].technicalLevel;
+          this.setZDID(this.ruleForm.companyId);
+          this.ruleForm.orgId = this.roadList[i].orgId;
+          this.ruleForm.orgDesc = this.roadList[i].orgDesc;
+          break;
+        }
+      }
+    },
+    async getData() {
+      const user = this.$store.getters.userInfo;
+      // console.log(user)
+      let companyId = '',orgId = '';
+      if(!user.admin){
+        if(user.gly){
+          companyId = user.companyId;
+        }else{
+          orgId = user.orgId;
+        }
+      }
+      const formInline = {
+        // relationId: "105",
+        companyId: companyId,
+        orgId: orgId,
+        // roadDesc: "",
+        // technicalLevel: "",
+      };
+      const param = {
+        ...formInline,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      const res = await reqRoadTypeList(param);
+      this.roadList = res.rows;
+      console.log(res.rows);
+    },
+    submitForm(formName) {
+      let mod = this.reqUrl == "add" ? "post" : "put";
+
+      if (this.imgsList.length != 0)
+        this.ruleForm.otherPic = this.imgsList[0].fileUrl;
+
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          for (let i = 0; i < this.roadList.length; i++) {
+            if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
+              this.ruleForm.roadDesc = this.roadList[i].roadDesc;
+              break;
+            }
+          }
+          if(this.isShowLoading) return;
+          this.isShowLoading = true;
+
+          reqRoadOtherInfoAdd(this.ruleForm, this.reqUrl, mod)
+            .then((res) => {
+              console.log({
+                res: res,
+              });
+              if (res.code == 200) {
+                this.$message({
+                  message: "成功!",
+                  type: "success",
+                });
+                this.$emit("notice");
+                this.isShowLoading = false;
+                this.resetForm("ruleForm");
+                this.isShow = false;
+              }
+            })
+            .catch((err) => {
+              console.log(err);
+              this.isShowLoading = false;
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    resetForm(formName) {
+      this.ruleForm.orgId = undefined;
+      this.ruleForm.companyId = undefined;
+      this.ruleForm.technicalLevel = undefined;
+      this.$refs[formName].resetFields();
+    },
+    setIsShowBtn(status) {
+      this.isBtn = status;
+    },
+    setUrl(v) {
+      this.reqUrl = v;
+    },
+    async getInfo(id) {
+      this.isShow = true;
+      const res = await reqRoadOtherInfoInfo(id);
+      this.setZDID(res.data.companyId);
+      this.ruleForm = res.data;
+      console.log(res);
+      const ig = res.data,
+        ls = [],
+        ls2 = [];
+      let obj = {
+          response: {
+            data: {},
+          },
+        },
+        obj2 = {
+          response: {
+            data: {},
+          },
+        },
+        row = {},
+        row2 = {};
+      obj.name = ig.otherPic;
+      obj.fileName = ig.otherPic;
+      obj.id = ig.otherPic;
+      obj.fileUrl = ig.otherPic;
+      obj.url = process.env.VUE_APP_BASE_API + ig.otherPic;
+
+      obj.response.data.name = ig.otherPic;
+      obj.response.data.fileName = ig.otherPic;
+      obj.response.data.id = ig.otherPic;
+      obj.response.data.fileUrl = ig.otherPic;
+      obj.response.data.url = process.env.VUE_APP_BASE_API + ig.otherPic;
+
+      row.name = ig.otherPic;
+      row.attachId = ig.otherPic;
+      row.fileUrl = ig.otherPic;
+      ls.push(obj);
+      this.imgsList.push(row);
+      this.filesList = ls;
+    },
+    async setZDID(e) {
+      this.DWList = [];
+      this.ruleForm.orgId = undefined;
+      this.ruleForm.orgDesc = undefined;
+      const res1 = await getDeptList({ parentId: e, status: 0 });
+      this.DWList = res1.data;
+    },
+    async INITDATA() {
+      const res2 = await getDictList({ dictType: "road_main_line_level" });
+      this.stateList = res2.rows;
+      const res1 = await getDeptList({ parentId: 100, status: 0 });
+      // console.log(res1.data)
+      this.depList = res1.data;
+    },
+  },
+};
+</script>
+
+<style scoped lang="scss">
+.demo-ruleForm {
+  max-height: 700px;
+  overflow-y: auto;
+}
+</style>

@@ -1,0 +1,354 @@
+<template>
+  <div class="app-container">
+    <el-dialog
+      title="主线路段"
+      :visible.sync="isShow"
+      :isShow="show"
+      @close="[$emit('update:show', false)]"
+      append-to-body
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+    >
+      <el-form
+        :model="ruleForm"
+        :rules="rules"
+        ref="ruleForm"
+        label-width="120px"
+        class="demo-ruleForm"
+        :disabled='!isBtn'
+      >
+        <el-form-item label="路段名称：" prop="roadDesc">
+          <el-input v-model="ruleForm.roadDesc"></el-input>
+        </el-form-item>
+        <el-row> </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="路线编码：" prop="roadCode">
+              <el-input v-model="ruleForm.roadCode"></el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="技术等级：" prop="technicalLevel">
+              <el-select
+                v-model="ruleForm.technicalLevel"
+                clearable
+                placeholder="请选择"
+              >
+                <el-option
+                  v-for="item in stateList"
+                  :key="item.dictValue"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                ></el-option>
+              </el-select> </el-form-item
+          ></el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="单位名称：" prop="companyId">
+              <el-select
+                v-model="ruleForm.companyId"
+                clearable
+                placeholder="请选择"
+                @change="setZDID"
+              >
+                <el-option
+                  v-for="item in depList"
+                  :key="item.deptId"
+                  :label="item.deptName"
+                  :value="item.deptId"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="中队：" prop="orgId">
+              <el-select
+                v-model="ruleForm.orgId"
+                clearable
+                placeholder="请选择"
+              >
+                <el-option
+                  v-for="item in DWList"
+                  :key="item.deptId"
+                  :label="item.deptName"
+                  :value="item.deptId"
+                ></el-option>
+              </el-select> </el-form-item
+          ></el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="起点桩号：" prop="startLineKmLevel">
+              <el-row>
+                <el-col :span="12">
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.startLineKmLevel"
+                  >
+                    <template slot="prepend">k</template>
+                  </el-input>
+                </el-col>
+                <el-col :span="12">
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.startLineMLevel"
+                  >
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </el-col>
+              </el-row>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="终点桩号：" prop="endLineKmLevel">
+              <el-row>
+                <el-col :span="12">
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.endLineKmLevel"
+                  >
+                    <template slot="prepend">k</template>
+                  </el-input>
+                </el-col>
+                <el-col :span="12">
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.endLineMLevel"
+                  >
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </el-col>
+              </el-row>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="路段方向：" prop="startDirection">
+              <el-row>
+                <el-col :span="11">
+                  <el-input v-model="ruleForm.startDirection"></el-input>
+                </el-col>
+                <el-col :span="2" style="text-align: center"> ~ </el-col>
+                <el-col :span="11">
+                  <el-input v-model="ruleForm.endDirection"></el-input>
+                </el-col>
+              </el-row>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="起点名称：" prop="startLocationDesc">
+              <el-input v-model="ruleForm.startLocationDesc"></el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="终点名称：" prop="endLocationDesc">
+              <el-input v-model="ruleForm.endLocationDesc"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="主线里程：" prop="mainRoadDistance">
+              <el-input
+                placeholder="请输入内容"
+                v-model="ruleForm.mainRoadDistance"
+              >
+                <template slot="append">km</template>
+              </el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item label="备注：" prop="remark">
+          <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+        </el-form-item>
+
+        <el-form-item v-if="isBtn">
+          <el-button type="primary" @click="submitForm('ruleForm')"
+            >立即创建</el-button
+          >
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import { getDeptList, getDictList } from "@/api/common.js";
+import { reqMainRoadInfoAdd,reqMainRoadInfoInfo } from "@/api/propertyInfo";
+export default {
+  props: {
+    show: {
+      type: Boolean,
+      default: false,
+    },
+    search: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+  },
+  watch: {
+    show() {
+      this.isShow = this.show;
+    },
+    search: {
+      handler(newName, oldName) {
+        console.log(newName);
+        this.ruleForm.relationId = newName.relationId;
+      },
+      immediate: true,
+    },
+  },
+  components: {},
+  data() {
+    return {
+      isBtn: true,
+      isShowLoading: false,
+      isShow: this.show,
+      reqUrl:"add",
+      stateList: [],
+      depList: [],
+      DWList: [],
+      ruleForm: {
+        relationId: "",
+        companyId: "",
+        companyDesc: "",
+        orgId: "",
+        orgDesc: "",
+        roadCode: "",
+        roadDesc: "",
+        technicalLevel: "",
+        startLineKmLevel: "",
+        endLineMLevel: "",
+        endLineKmLevel: "",
+        startLineMLevel: "",
+        startLineKmLevel: "",
+        endDirection: "",
+        startDirection: "",
+        startLocationDesc: "",
+        mainRoadDistance: "",
+        remark: "",
+      },
+      rules: {
+        companyId: [{ required: true, message: "请选择", trigger: "change" }],
+        orgId: [{ required: true, message: "请选择", trigger: "change" }],
+        technicalLevel: [
+          { required: true, message: "请选择", trigger: "change" },
+        ],
+        startLocationDesc: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+        endDirection: [{ required: true, message: "请填写", trigger: "blur" }],
+        startDirection: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+        endLineKmLevel: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+        startLineKmLevel: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+        roadCode: [{ required: true, message: "请填写", trigger: "blur" }],
+        roadDesc: [{ required: true, message: "请填写", trigger: "blur" }],
+        endLocationDesc: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+        startDirection: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+        mainRoadDistance: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+      },
+    };
+  },
+  created() {
+    this.INITDATA();
+  },
+  methods: {
+    submitForm(formName) {
+      let mod = this.reqUrl=='add'?'post':'put';
+      const param = { ...this.ruleForm };
+      param.companyDesc = this.depList.filter(
+        (e) => e.deptId == param.companyId
+      )[0]?.deptName;
+      param.orgDesc = this.DWList.filter(
+        (e) => e.deptId == param.orgId
+      )[0]?.deptName;
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          if (this.isShowLoading) return;
+          this.isShowLoading = true;
+          reqMainRoadInfoAdd(param,this.reqUrl,mod)
+            .then((res) => {
+              //   console.log({
+              //     res: res,
+              //   });
+              if (res.code == 200) {
+                this.$message({
+                  message: "成功!",
+                  type: "success",
+                });
+                this.$emit("notice");
+                this.isShowLoading = false;
+                this.resetForm('ruleForm');
+                this.isShow = false;
+              }
+            })
+            .catch((err) => {
+              console.log(err);
+              this.isShowLoading = false;
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    resetForm(formName) {
+      this.ruleForm.startLineMLevel = undefined;
+      this.ruleForm.endLineMLevel = undefined;
+      this.ruleForm.endDirection = undefined;
+      this.$refs[formName].resetFields();
+    },
+    setIsShowBtn(status){
+      this.isBtn = status;
+    },
+    setUrl(v){
+      this.reqUrl = v;
+    },
+    async getInfo(id){
+      this.isShow = true;
+      const res = await reqMainRoadInfoInfo(id);
+      this.setZDID(res.data.companyId);
+      // res.data.orgId = res.data.orgId+'';
+      this.ruleForm = res.data;
+      // console.log(res)
+    },
+    async setZDID(e) {
+      this.DWList = [];
+      this.ruleForm.orgId = undefined;
+      this.ruleForm.orgDesc = undefined;
+      const res1 = await getDeptList({ parentId: e, status: 0 });
+      this.DWList = res1.data;
+    },
+    async INITDATA() {
+      const res2 = await getDictList({ dictType: "road_main_line_level" });
+      this.stateList = res2.rows;
+      const res1 = await getDeptList({ parentId: 100, status: 0 });
+      // console.log(res1.data)
+      this.depList = res1.data;
+    },
+  },
+};
+</script>
+
+<style scoped lang="scss">
+</style>

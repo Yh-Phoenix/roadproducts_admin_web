@@ -1,0 +1,148 @@
+<!-- 赔补偿列表 -->
+<template>
+  <div class="app-container">
+    <div class="params">
+      <el-form :inline="true" ref="ruleForm" :model="formInline">
+        <el-form-item label="单位名称" prop="companyDesc">
+          <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="handleQuery">查询</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+    <!-- 表格数据 -->
+    <div>
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+        <template #option="{ row }">
+          <el-button type="primary" @click="handleDetail(row, null)">查看</el-button>
+          <el-button v-if="row.businessStatus == '待审核' || row.businessStatus =='待审批'" @click="handleDetail(row, true)"
+            type="success">审批</el-button>
+        </template>
+      </vxe-grid>
+    </div>
+  </div>
+</template>
+
+<script>
+import { reqClaimHandleList } from "@/api/roadProducts/tReportAccidentInfo.js";
+export default {
+  data() {
+    return {
+      formInline: {
+        companyDesc: "",
+      },
+      // 表格配置
+      table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: "left",
+          pageSizes: [10, 20, 50],
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
+        },
+        datas: [],
+      },
+      columns: [
+        {
+          title: "业务编号",
+          field: "businessId",
+          align: "center",
+        },
+        {
+          title: "业务状态",
+          field: "businessStatus",
+          align: "center",
+        },
+        {
+          title: "单位名称",
+          field: "companyDesc",
+          align: "center",
+        },
+        {
+          title: "部门名称",
+          field: "orgDesc",
+          align: "center",
+        },
+        {
+          title: "事件路段",
+          field: "accidentRoad",
+          align: "center",
+        },
+        {
+          title: "事件时间",
+          field: "accidentTime",
+          align: "center",
+        },
+        {
+          title: "上报人",
+          field: "uploader",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+      ],
+    };
+  },
+  mounted() {
+    this.getData();
+  },
+  methods: {
+    handleQuery(){
+      this.table.page.currentPage = 1
+      this.getData()
+    },
+    handleDetail(data, approve) {
+      this.$router.push({
+        path: "compensationDetails",
+        query: {
+          id: data.businessId,
+          approve,
+          isApproveInfo: true
+        },
+      });
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    },
+    handlePageChange({ currentPage, pageSize }) {
+      this.table.page.currentPage = currentPage;
+      this.table.page.pageSize = pageSize;
+      this.getData();
+    },
+    async getData() {
+      this.table.loading = true;
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+      };
+      const res = await reqClaimHandleList(param);
+      this.table.datas = res.rows;
+      this.table.page.total = res.total;
+      this.table.loading = false;
+    },
+  },
+};
+</script>
+
+<style></style>

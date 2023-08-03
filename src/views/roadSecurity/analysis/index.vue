@@ -1,0 +1,285 @@
+<!-- 路网巡查分析 -->
+<template>
+  <div class="app-container">
+
+    <div class="params">
+
+      <el-form :inline="true" :model="formInline">
+        <el-row>
+          <el-col :span="5">
+            <el-form-item :label="roles == 'admin' ? '所属公司' : '所属中队'">
+              <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+            <el-form-item label="">
+              <el-radio v-model="radio" label="1">按年</el-radio>
+              <el-radio v-model="radio" label="2">按月</el-radio>
+            </el-form-item>
+
+            <el-form-item label="年" v-show="radio == 1">
+              <el-date-picker v-model="formInline.year" value-format="yyyy" type="year" placeholder="选择年">
+              </el-date-picker>
+            </el-form-item>
+
+            <el-form-item label="月" v-show="radio == 2">
+              <el-date-picker v-model="formInline.month" value-format="MM" type="month" placeholder="选择月">
+              </el-date-picker>
+            </el-form-item>
+
+          <el-form-item>
+            <el-button type="primary" @click="getData">查询</el-button>
+          </el-form-item>
+
+        </el-row>
+      </el-form>
+    </div>
+
+    <div class="icon_list">
+      <div class="icon_item" v-for="(item, idx) in iconlist" :key="idx">
+        <div class="ball" :style="{ backgroundColor: item.color }"></div>
+        <div class="text">{{ roles == 'admin' ? item.title : item.title2 }}</div>
+        <div class="number" :style="{ color: item.color }">{{ item.number }}</div>
+        <div class="img-div" :style="{ 'backgroundImage': `url(${item.bg})` }"></div>
+      </div>
+    </div>
+
+    <!-- 表格数据 -->
+    <div class="my-vxe-grid">
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+      </vxe-grid>
+    </div>
+  </div>
+</template>
+
+<script>
+import moment from 'moment';
+import { getDeptList } from '@/api/common.js'
+import { getGsCountList } from '@/api/roadSecurity/index.js'
+export default {
+  data() {
+    return {
+      roles: '', //admin公司角色 
+      formInline: {
+        companyId: '', //公司id
+        orgId: '', //中队id
+        year: moment(new Date()).format("YYYY"),
+        month: moment(new Date()).format('MM')
+      },
+      // 单选框绑定数据
+      radio: '1',
+      iconlist: [
+        {
+          bg: require('../../../assets/icons/analysis1.png'),
+          title: '本月总巡查任务数',
+          title2: '本月总巡查任务数',
+          number: 0,
+          color: '#8B7ACB'
+        },
+        {
+          bg: require('../../../assets/icons/analysis2.png'),
+          title: '本月已完成任务数',
+          title2: '本月已完成任务数',
+          number: 0,
+          color: '#FF473E'
+        },
+        {
+          bg: require('../../../assets/icons/analysis3.png'),
+          title: '本月已完成巡查里程数',
+          title2: '本月已完成巡查里程数',
+          number: 0,
+          color: '#1EC6B9'
+        },
+        {
+          bg: require('../../../assets/icons/analysis4.png'),
+          title: '本月未完成巡检任务路段数',
+          title2: '本月未完成巡检任务路段数',
+          number: 0,
+          color: '#6399F3'
+        },
+        {
+          bg: require('../../../assets/icons/analysis5.png'),
+          title: '本月未完成巡检任务公司数',
+          title2: '本月未完成巡检任务中队数',
+          number: 0,
+          color: '#B47D92'
+        },
+      ],
+      // 表格配置
+      table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: 'left',
+          pageSizes: [10, 20, 50],
+          layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
+            'Total'],
+          perfect: true
+        },
+        datas: []
+      },
+      columns: [
+        {
+          title: "巡查公司",
+          field: "companyDesc",
+          align: "center"
+        },
+        {
+          title: "巡查中队",
+          field: "orgDesc",
+          align: "center"
+        },
+        {
+          title: "路段名称",
+          field: "patrolRoadName",
+          align: "center"
+        },
+        {
+          title: "巡查任务数",
+          field: "xxRwNum",
+          align: "center"
+        },
+        {
+          title: "已完成",
+          field: "ywcNum",
+          align: "center"
+        },
+        {
+          title: "巡查完成里程",
+          field: "xcWcLcNum",
+          align: "center"
+        }
+      ],
+      depList: [],
+      analysisData: {}
+    }
+  },
+  created() {
+    this.roles = this.$store.getters.roles[0]
+  },
+  mounted() {
+    this.getDptData()
+    this.getData()
+  },
+  methods: {
+    changeTJSJ(value) {
+      if (value != 3) {
+        this.formInline.date = []
+      }
+    },
+    async getDptData() {
+      const res = await getDeptList({ parentId: 100, status: 0 })
+      this.depList = res.data
+    },
+    async getData() {
+      this.table.loading = true
+      const param = { ...this.formInline }
+      // 当按月查询时修改字段值
+      // param.year = this.radio == '1' ? param.year : param.month
+
+      if (this.roles != 'admin') {
+        param.orgId = param.companyId
+        delete param.companyId
+      }
+      const res = await getGsCountList(param)
+      this.table.datas = res.tableDataInfo?.rows
+      this.table.page.total = res.tableDataInfo?.total
+      this.$set(this.iconlist[0], 'number', res.zxcRwNum)
+      this.$set(this.iconlist[1], 'number', res.ywcRwNum)
+      this.$set(this.iconlist[2], 'number', res.ywcXcLcNum)
+      this.$set(this.iconlist[3], 'number', res.wwcXjLdNum)
+      this.$set(this.iconlist[4], 'number', res.wwcXjRwGsNum)
+      this.table.loading = false
+    },
+    handlePageChange({ currentPage, pageSize }) {
+      this.table.page.currentPage = currentPage
+      this.table.page.pageSize = pageSize
+      this.getData()
+    },
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.app-container {
+  background-color: #eef2f6;
+
+  .my-vxe-grid {
+    padding: 15px;
+    background-color: #fff;
+  }
+}
+
+.icon_list {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-family: Microsoft YaHei;
+  color: #666666;
+  margin-top: 25px;
+
+  .icon_item {
+    width: 323px;
+    height: 128px;
+    border-radius: 3px;
+    // background-image: url('../../../assets/icons/icbg_01.png');
+    background-color: #fff;
+
+    padding: 16px;
+    box-sizing: border-box;
+    margin-right: 20px;
+    position: relative;
+    overflow: hidden;
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+    .img-div {
+      width: 98px;
+      height: 128px;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+
+    .ball {
+      width: 18px;
+      height: 18px;
+      position: absolute;
+      left: 0;
+      top: 13%;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    .text {
+      font-size: 16px;
+    }
+
+    .number {
+      margin-top: 16px;
+      font-size: 34px;
+    }
+
+
+  }
+}
+
+.params {
+  background-color: #fff;
+  padding: 15px;
+
+  .el-radio {
+    margin-right: 10px;
+  }
+}
+</style>

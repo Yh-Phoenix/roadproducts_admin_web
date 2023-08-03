@@ -1,0 +1,433 @@
+<template>
+  <div class="app-container">
+    <el-dialog
+      title="车辆信息"
+      :visible.sync="isShow"
+      :isShow="show"
+      @close="[$emit('update:show', false)]"
+      append-to-body
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+    >
+      <el-form
+        :model="ruleForm"
+        :rules="rules"
+        ref="ruleForm"
+        label-width="120px"
+        class="demo-ruleForm"
+      >
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="车辆分类：" prop="vehicleClass">
+              <el-select
+                v-model="ruleForm.vehicleClass"
+                clearable
+                placeholder="请选择"
+              >
+                <el-option
+                  v-for="item in CLFLList"
+                  :key="item.dictValue"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="9">
+            <el-form-item label="车牌号码：" prop="vehicleNo">
+              <el-input v-model="ruleForm.vehicleNo" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="所属部门：" prop="orgId">
+              <el-select
+                v-model="ruleForm.orgId"
+                clearable
+                placeholder="请选择"
+              >
+                <el-option
+                  v-for="item in DWList"
+                  :key="item.deptId"
+                  :label="item.deptName"
+                  :value="item.deptId"
+                ></el-option>
+              </el-select> </el-form-item
+          ></el-col>
+          <el-col :span="9">
+            <el-form-item label="购置/调拨日期：" prop="purchaseDate">
+              <el-date-picker
+                class="width100"
+                v-model="ruleForm.purchaseDate"
+                type="datetime"
+                value-format="yyyy-MM-dd HH:mm"
+                placeholder="请选择"
+              /> </el-form-item
+          ></el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="使用状态：" prop="useType">
+              <el-select
+                v-model="ruleForm.useType"
+                clearable
+                placeholder="请选择"
+              >
+                <el-option
+                  v-for="item in SYZTList"
+                  :key="item.dictValue"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                ></el-option> </el-select></el-form-item
+          ></el-col>
+          <el-col :span="9">
+            <el-form-item label="保险配置：" prop="insuranceInfo">
+              <el-input
+                v-model="ruleForm.insuranceInfo"
+                placeholder="请输入" /></el-form-item
+          ></el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="到险日期：" prop="endLineDate">
+              <el-date-picker
+                v-model="ruleForm.endLineDate"
+                type="datetime"
+                placeholder="请选择"
+                value-format="yyyy-MM-dd HH:mm" /></el-form-item
+          ></el-col>
+          <el-col :span="9">
+            <el-form-item label="车辆类型：" prop="vehicleType">
+              <el-select
+                v-model="ruleForm.vehicleType"
+                clearable
+                placeholder="请选择"
+              >
+                <el-option
+                  v-for="item in cllxList"
+                  :key="item.dictValue"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                ></el-option> </el-select></el-form-item
+          ></el-col>
+        </el-row>
+        <el-row v-if="ruleForm.vehicleClass == 2">
+          <el-col :span="9">
+            <el-form-item label="车辆品牌：" prop="vehicleBrand">
+              <el-input v-model="ruleForm.vehicleBrand" /></el-form-item
+          ></el-col>
+          <el-col :span="9">
+            <el-form-item label="核定载人：" prop="approvedManned">
+              <el-input v-model="ruleForm.approvedManned" /></el-form-item
+          ></el-col>
+        </el-row>
+        <el-row v-if="ruleForm.vehicleClass == 2">
+          <el-col :span="9">
+            <el-form-item label="大架号码：" prop="frameNumber">
+              <el-input v-model="ruleForm.frameNumber" /></el-form-item
+          ></el-col>
+          <el-col :span="9">
+            <el-form-item label="总质量：" prop="totalMass">
+              <el-input v-model="ruleForm.totalMass">
+                <template slot="append">KG</template>
+              </el-input>
+            </el-form-item></el-col
+          >
+        </el-row>
+        <el-row v-if="ruleForm.vehicleClass == 2">
+          <el-col :span="9">
+            <el-form-item label="发动机号码：" prop="engineNo">
+              <el-input v-model="ruleForm.engineNo" /></el-form-item
+          ></el-col>
+          <el-col :span="9">
+            <el-form-item label="车身长：" prop="vehicleLength">
+              <el-input v-model="ruleForm.vehicleLength">
+                <template slot="append">mm</template>
+              </el-input>
+            </el-form-item></el-col
+          >
+        </el-row>
+        <el-row v-if="ruleForm.vehicleClass == 2">
+          <el-col :span="9">
+            <el-form-item label="车身宽：" prop="vehicleWidth">
+              <el-input v-model="ruleForm.vehicleWidth" /></el-form-item
+          ></el-col>
+          <el-col :span="9">
+            <el-form-item label="车身高：" prop="vehicleHeight">
+              <el-input v-model="ruleForm.vehicleHeight">
+                <template slot="append">mm</template>
+              </el-input>
+            </el-form-item></el-col
+          >
+        </el-row>
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="车辆编号：" prop="vehicleNumber">
+              <el-input v-model="ruleForm.vehicleNumber" /> </el-form-item
+          ></el-col>
+          <el-col :span="9">
+            <el-form-item label="现有里程：" prop="publishedMileage">
+              <el-input v-model="ruleForm.publishedMileage">
+                <template slot="append">KM</template>
+              </el-input>
+            </el-form-item></el-col
+          >
+        </el-row>
+        <el-row>
+          <el-form-item label="照片：" prop="vehiclePic"> 
+            <upload
+              v-model="ruleForm.vehiclePic"
+              :filesList="filesList"
+              :objParams="{ atmLimit: 1 }"
+              @returnRes="_returnRes"
+              @returnResDel="_returnResDel"
+            />
+          </el-form-item>
+        </el-row>
+        <el-row>
+          <el-col :span="20">
+            <el-form-item label="备注：" prop="remark">
+              <el-input
+                v-model="ruleForm.remark"
+                type="textarea"
+                placeholder="请输入"
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item style="margin-top: 40px">
+          <el-button type="primary" @click="submitForm('ruleForm')"
+            >确定</el-button
+          >
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import {
+  reqTVehicleInfoInfo,
+  reqTVehicleInfoAdd,
+} from '@/api/organizationManagement'
+import { getDeptList, getDictList ,getSystemDeptList,getSystemDeptLists} from "@/api/common.js";
+import upload from "@/components/upload/upload";
+export default {
+  components: { upload },
+  props: {
+    show: {
+      type: Boolean,
+      default: false,
+    },
+    search: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+  },
+  watch: {
+    show() {
+      this.isShow = this.show;
+    },
+    search: {
+      handler(newName, oldName) {
+        console.log(newName)
+        this.crow = newName;
+        this.ruleForm.companyId = newName.deptId;
+        this.initData(newName);
+      },
+      immediate: true,
+    },
+  },
+  data() {
+    return {
+      isShowLoading: false,
+      isShow: this.show,
+      reqUrl: "add",
+      DWList: [],
+      CLFLList: [],
+      SYZTList: [],
+      cllxList: [],
+      depList: [],
+      crow:{},
+      ruleForm: {
+        companyId: "",
+        orgId: "",
+        orgDesc: "",
+        companyDesc: "",
+        engineNo: "",
+        useType: "",
+        vehicleNo: "",
+        vehicleClass: "",
+        insuranceInfo: "",
+        purchaseDate: "",
+        frameNumber: "",
+        endLineDate: "",
+        vehicleBrand: "",
+        vehicleType: "",
+        approvedManned: "",
+        technicalLevel: "",
+        vehicleWidth: "",
+        totalMass: "",
+        vehicleHeight: "",
+        vehicleLength: "",
+        publishedMileage: "",
+        vehicleNumber: "",
+        remark: "",
+      },
+      // -------------
+
+      filesList: [],
+      imgsList: [],
+
+      rules: {
+        vehicleClass: [
+          { required: true, message: "请选择", trigger: "change" },
+        ],
+        orgId: [{ required: true, message: "请选择", trigger: "change" }],
+        endLineDate: [{ required: true, message: "请选择", trigger: "change" }],
+        useType: [{ required: true, message: "请选择", trigger: "change" }],
+        purchaseDate: [
+          { required: true, message: "请选择", trigger: "change" },
+        ],
+        insuranceInfo: [{ required: true, message: "请输入", trigger: "blur" }],
+        vehicleNo: [{ required: true, message: "请输入", trigger: "blur" }],
+      },
+    };
+  },
+  created() {
+    // this.getData();
+    
+  },
+  methods: {
+    async initData(crow) {
+      const res = await getDictList({ dictType: "vehicle_class" });
+      this.CLFLList = res.rows;
+      const res2 = await getDictList({ dictType: "vehicle_use_type" });
+      this.SYZTList = res2.rows;
+      const res3 = await getDictList({ dictType: "vehicle_type" });
+      this.cllxList = res3.rows;
+      const res1 = await getSystemDeptLists({
+        parentId: "",
+        ancestors: crow.deptId,
+        status: 0,
+        type: "101",
+      });
+      this.DWList = res1.data;
+      const res5 = await getDeptList({ parentId: 100, status: 0 });
+      this.depList = res5.data;
+    },
+    _returnRes(row) {
+      const obj = {
+        name: row.fileName,
+        attachId: row.id,
+        fileUrl: row.fileUrl,
+      };
+      this.imgsList.push(obj);
+    },
+    _returnResDel(items) {
+      this.imgsList = [];
+    },
+    submitForm(formName) {
+      let mod = this.reqUrl == "add" ? "post" : "put";
+      if (this.imgsList.length != 0)
+        this.ruleForm.vehiclePic = this.imgsList[0].fileUrl;
+
+        for(let i=0;i<this.depList.length;i++){
+          if(this.depList[i].deptId == this.ruleForm.companyId){
+            this.ruleForm.companyDesc = this.depList[i].deptName;
+            break;
+          }
+        }
+        for(let i=0;i<this.DWList.length;i++){
+          if(this.DWList[i].deptId == this.ruleForm.orgId){
+            this.ruleForm.orgDesc = this.DWList[i].deptName;
+            break;
+          }
+        }
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          if (this.isShowLoading) return;
+          this.isShowLoading = true;
+
+          reqTVehicleInfoAdd(this.ruleForm, this.reqUrl, mod)
+            .then((res) => {
+              console.log({
+                res: res,
+              });
+              if (res.code == 200) {
+                this.$message({
+                  message: "成功!",
+                  type: "success",
+                });
+                this.$emit("notice");
+                this.isShowLoading = false;
+                this.resetForm("ruleForm");
+                this.isShow = false;
+              }
+            })
+            .catch((err) => {
+              console.log(err);
+              this.isShowLoading = false;
+            });
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    resetForm(formName) {
+      this.ruleForm.orgId = undefined;
+      this.filesList = [];
+      this.imgsList = [];
+      this.$refs[formName].resetFields();
+    },
+    setUrl(v) {
+      this.reqUrl = v;
+    },
+    async getInfo(id) {
+      this.isShow = true;
+      const res = await reqTVehicleInfoInfo(id);
+      this.ruleForm = res.data;
+      console.log(res);
+      this.ruleForm.useType = this.ruleForm.useType+'';
+      this.ruleForm.vehicleClass = this.ruleForm.vehicleClass+'';
+      const ig = res.data,
+        ls = [],
+        ls2 = [];
+      let obj = {
+          response: {
+            data: {},
+          },
+        },
+        obj2 = {
+          response: {
+            data: {},
+          },
+        },
+        row = {},
+        row2 = {};
+      obj.name = ig.vehiclePic 
+      obj.url = process.env.VUE_APP_BASE_API +ig.vehiclePic
+
+      obj.response.data.name = ig.vehiclePic
+      obj.response.data.url = process.env.VUE_APP_BASE_API +ig.vehiclePic
+
+      row.fileUrl = ig.vehiclePic;
+      ls.push(obj);
+      this.imgsList.push(row);
+      this.filesList = ls;
+    },
+  },
+};
+</script>
+
+<style scoped lang="scss">
+.demo-ruleForm {
+  max-height: 700px;
+  overflow-y: auto;
+}
+</style>

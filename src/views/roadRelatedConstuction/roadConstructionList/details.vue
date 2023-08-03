@@ -1,0 +1,518 @@
+<!-- 涉路施工查询详情 -->
+<template>
+  <div class="app-container">
+    <div class="com_details">
+      <div class="title">项目信息</div>
+        <div class="container">
+          <el-row :gutter="20">
+            <el-col :span="4">
+              <div class="span-container">
+                <div class="left">项目名称:</div>
+                <div class="right" :title="detailInfo.projectName">{{ detailInfo.projectName }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+                <div class="left">项目编号:</div>
+                <div class="right" :title="detailInfo.businessId">{{ detailInfo.businessId }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+              <div class="left">公司名称:</div>
+              <div class="right" :title="detailInfo.companyName">{{ detailInfo.companyName }}</div>
+            </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+              <div class="left">办理时间:</div>
+              <div class="right" :title="detailInfo.createdAt">{{ detailInfo.createdAt }}</div>
+            </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+              <div class="left">施工日期:</div>
+              <div class="right" :title="detailInfo.constructStartTime+'~'+detailInfo.constructEndTime">{{ detailInfo.constructStartTime }} ~ {{ detailInfo.constructEndTime }}</div>
+            </div>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="4">
+              <div class="span-container">
+                <div class="left">施工地点:</div>
+                <div class="right" :title="detailInfo.place">{{ detailInfo.place }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+              <div class="left">项目类型:</div>
+              <div class="right" :title="detailInfo.type">{{ detailInfo.type }}</div>
+            </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+              <div class="left">建设单位:</div>
+              <div class="right" :title="detailInfo.buildOrgName">{{ detailInfo.buildOrgName }}</div>
+            </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+              <div class="left">施工单位:</div>
+              <div class="right" :title="detailInfo.constructOrgName">{{ detailInfo.constructOrgName }}</div>
+            </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+                <div class="left">项目状态:</div>
+                <div class="right" :title="detailInfo.status">{{ detailInfo.status }}</div>
+              </div>
+            </el-col>
+          </el-row>
+
+          <el-row :gutter="20">
+            <el-col :span="4">
+              <div class="span-container">
+                <div class="left-title">通行费损失补偿:</div>
+                <div class="right" :title="detailInfo.lossCompAmount">{{ detailInfo.lossCompAmount }}元</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+              <div class="left-title1">涉路施工协调服务费:</div>
+              <div class="right" :title="detailInfo.servicesAmount">{{ detailInfo.servicesAmount }}元</div>
+            </div>
+            </el-col>
+
+            <el-col :span="4">
+              <div class="span-container">
+              <div class="left-title">路产赔补偿费:</div>
+              <div class="right" :title="detailInfo.compAmount">{{ detailInfo.compAmount }}元</div>
+            </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+              <div class="left-title1">公路资源占(利)用补偿费:</div>
+              <div class="right" :title="detailInfo.occupyCompAmount">{{ detailInfo.occupyCompAmount }}元</div>
+            </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="span-container">
+                <div class="left-title">赔补偿总金额:</div>
+                <div class="right" :title="detailInfo.totalAmount">{{ detailInfo.totalAmount }}元</div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+
+
+    </div>
+
+    <div class="progress">
+    <div class="title">流程进度</div>
+    <div class="progress-item">
+      <el-steps space="14%" :active="active">
+        <el-step v-for="(item, index) in detailInfo.processInfoList" :key="index" :title="item.processType"
+          :status="item.status ? 'finish' : ''">
+          <template slot="description">
+            <div>{{ item.userName }}</div>
+            <div>{{ item.processTime }}</div>
+            <div v-if="item.systemMsg">系统提示：{{ item.systemMsg }}</div>
+          </template>
+        </el-step>
+      </el-steps>
+    </div>
+    </div>
+
+    <div class="materials">
+    <div class="title">材料相关</div>
+    <div class="imgList">
+      <!-- <el-row>
+        <el-form :inline="true" :model="ruleForm" class="demo-form-inline">
+          <el-form-item label="材料类型：">
+            <el-select v-model="ruleForm.region" placeholder="材料类型">
+              <el-option label="材料一" value="0"></el-option>
+              <el-option label="材料二" value="1"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="getTable()">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </el-row> -->
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
+        :data="attachDocList">
+        <template #option="{ row }">
+          <el-button type="primary" @click="handlePreview(row)">预览 </el-button>
+          <el-button type="success" @click="handleDown(row)">下载 </el-button>
+        </template>
+      </vxe-grid>
+    </div>
+    </div>
+
+
+<!--    <img :src="img" alt="">-->
+    <div>
+      <div class="result" v-if="edit||info">
+        <div class="title">工单审批</div>
+        <div class="edit-container">
+          <div v-if="edit">
+            审批结果
+            <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
+                       @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title }}</el-button>
+          </div>
+          <div v-if="info">
+            审批结果：<span>{{ detailInfo.status }}</span>
+          </div>
+          <div v-if="edit" style="margin-top: 20px; display: flex">
+            <div style="flex-shrink: 0; margin-right: 20px">审批意见</div>
+            <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.remark">
+            </el-input>
+          </div>
+          <div v-if="info" style="margin-top: 20px; display: flex">
+            <div style="flex-shrink: 0; margin-right: 20px">审批意见：</div>
+            <span>{{ detailInfo.remark }}</span>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="btn">
+        <el-button type="primary" v-if="edit" @click="handleSave">提交</el-button>
+        <el-button @click="goBack">返回</el-button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import { getRoadInfo, updateStatus } from '@/api/roadRelatedConstuction/index.js'
+import { downloadFile, viewFile } from '@/api/common.js'
+export default {
+  data() {
+    return {
+      attachDocList: [],
+      img: '',
+      edit: false,
+      info: false,
+      detailInfo: {},
+      statusList: [
+        {
+          title: "通过",
+          type: 4,
+        },
+        {
+          title: "不通过",
+          type: 1,
+        },
+        {
+          title: "终止",
+          type: 5,
+        },
+        {
+          title: "忽略",
+          type: 7,
+        },
+      ],
+      param: {
+        status: 4,
+        remark: "",
+      },
+      table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: "left",
+          pageSizes: [10, 20, 50],
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
+        },
+        datas: [],
+      },
+      active:0,
+      columns: [
+        {
+          title: "材料编号",
+          field: "id",
+          align: "center",
+        },
+        {
+          title: "材料类型",
+          field: "fileType",
+          align: "center",
+        },
+        {
+          title: "材料名称",
+          field: "fileName",
+          align: "center",
+        },
+        {
+          title: "上传时间",
+          field: "createdAt",
+          align: "center",
+        },
+        {
+          title: "下载次数",
+          field: "downloadCount",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+      ],
+      ruleForm: {
+        region: ""
+      }
+    };
+  },
+  mounted() {
+    this.edit = this.$route.query.type == 'edit' ? true : false
+    this.info = this.$route.query.type == 'info' ? true : false
+    this.getData()
+  },
+  methods: {
+    async getData() {
+      this.attachDocList = []
+      const id = this.$route.query.id;
+      const res = await getRoadInfo(id);
+      this.detailInfo = res.data;
+      // 获取步骤条active
+      this.detailInfo.processInfoList.map((item)=>{
+        if(item.status ==1 )
+          this.active++
+      })
+      let doc = res.data.doc;
+      if (this.detailInfo?.attachList?.length > 0) {
+        this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
+      }
+      if (this.detailInfo?.licenseList?.length > 0) {
+        this.attachDocList = this.attachDocList.concat(this.detailInfo.licenseList)
+      }
+      for (let key in doc) {
+        if (doc[key].length >= 1) this.setFiles(doc[key]);
+      }
+    },
+    setFiles(ig) {
+      for (let i = 0; i < ig.length; i++) {
+        this.attachDocList.push(ig[i]);
+      }
+    },
+    handleType(type) {
+      this.param.status = type;
+    },
+    goBack() {
+      this.$router.go(-1);
+    },
+    handleSave() {
+      let title = "";
+      switch (this.param.status) {
+        case 4:
+          title = "通过";
+          break;
+        case 1:
+          title = "不通过";
+          break;
+        case 5:
+          title = "终止";
+          break;
+        case 7:
+          title = "忽略";
+          break;
+      }
+      this.$confirm(`确认${title}审批吗?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.param.businessId = this.$route.query.id;
+          updateStatus(this.param)
+            .then((res) => {
+              let { code, msg } = res;
+              if (code == 200) {
+                this.$message({
+                  message: msg,
+                  type: "success",
+                });
+                this.goBack();
+              }
+            })
+            .catch((err) => {
+            });
+        })
+    },
+    handlePageChange({ currentPage, pageSize }) {
+      this.table.page.currentPage = currentPage;
+      this.table.page.pageSize = pageSize;
+    },
+    async handlePreview(data) {
+      const res = await viewFile(data.id)
+      // 必须要存进localstorage，否则会报错，显示不完全
+      window.localStorage.removeItem('viewHTML')
+      window.localStorage.setItem('viewHTML', res)
+      // 读取本地保存的html数据，使用新窗口打开
+      var newWin = window.open('', '_blank')
+      newWin.document.write(localStorage.getItem('viewHTML'))
+      // 关闭输出流
+      newWin.document.close()
+    },
+    async handleDown(data) {
+      this.downloadGet(`/roadProducts/attach/download/count/${data.id}`, data.fileName)
+      this.$set(data, 'downloadCount', Number(data.downloadCount) + 1)
+      // const res = await downloadFile(data.id)
+      // const self = this
+      // let aTag = document.createElement('a')
+      // aTag.href = URL.createObjectURL(res)
+      // aTag.click()
+      // let blob = res;
+      // let reader = new FileReader();
+      // reader.readAsDataURL(blob);  // 转换为base64
+      // reader.onload = function () {
+      //   self.img = reader.result
+      //   // let aTag = document.createElement('a')
+      //   // aTag.href = URL.createObjectURL(reader.result)
+      //   // aTag.click()
+      //   // _this.url = reader.result
+      // }
+
+    }
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  min-width: 108px;
+  max-width: 150px;
+  height: 32px;
+  background: #E1F1FF;
+  border-radius: 4px;
+  border-bottom-right-radius: 30px;
+  text-align: center;
+  line-height: 32px;
+  padding-right: 20px;
+  position: relative;
+  &::before {
+    display: block;
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: #349DFF;
+    border-radius: 1px;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+.com_details{
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  .container{
+    margin-left: 47px;
+  }
+  .span-container{
+    display: flex;
+    margin-bottom: 30px;
+    .left {
+      width: 80px;
+      color: #333;
+      flex-shrink: 0;
+    }
+    .left-title{
+      width: 120px;
+    }
+    .left-title1{
+      width: 155px;
+    }
+  }
+}
+.progress{
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  margin-top: 20px;
+  .progress-item{
+    margin-left: 55px;
+    padding:15px;
+  }
+}
+.materials{
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  margin-top: 18px;
+  .imgList{
+    padding: 15px;
+  }
+}
+.right{
+  overflow:hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.result{
+  margin-top: 19px;
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  .edit-container{
+    padding:15px;
+  }
+}
+
+//.tb_list {
+//  margin-top: 20px;
+//  color: #666;
+//  font-size: 14px;
+//  display: flex;
+//
+//  .tb_item {
+//    display: flex;
+//    width: 460px;
+//
+//    .left {
+//      width: 100px;
+//      color: #333;
+//    }
+//  }
+//}
+
+.status {
+  margin-right: 40px;
+  font-size: 20px;
+
+  .top {
+    color: #666;
+    font-size: 14px;
+  }
+}
+.right{
+  overflow:hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.btn {
+  margin-top: 40px;
+  text-align: center;
+}
+</style>

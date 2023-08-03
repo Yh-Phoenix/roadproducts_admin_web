@@ -1,0 +1,191 @@
+<!-- 赔补偿列表 -->
+<template>
+  <div class="app-container">
+    <div class="params">
+      <el-form :inline="true" ref="ruleForm" :model="formInline">
+        <el-form-item label="单位名称" prop="companyDesc">
+          <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="handleQuery">查询</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
+      </el-form>
+      <div style="margin-bottom: 20px">
+        <el-button @click="toPages({}, null)" type="primary">新增业务</el-button>
+      </div>
+    </div>
+    <!-- 表格数据 -->
+    <div>
+      <vxe-grid highlight-hover-row stripe  auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+        <template #option="{ row }">
+          <!-- <el-button type="text" @click="handleDetail(row)">详情</el-button>
+          <el-button v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'"
+            @click="toPages(row, true)" type="text">修改</el-button>
+          <el-button v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'"
+            @click="toFileUpPages(row)" type="text">文书信息填报</el-button> -->
+
+          <div class="btn-group">
+            <el-button style="width: 51px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
+            <el-button style="width: 61px; padding: 7px;" v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toPages(row, true)" type="success"><i
+                class="el-icon-edit"></i> 修改</el-button>
+
+            <el-button style="width: 61px; padding: 7px;" v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toFileUpPages(row)" type="warning"><i
+                class="el-icon-folder-opened"></i>文书</el-button>
+          </div>
+
+        </template>
+      </vxe-grid>
+    </div>
+  </div>
+</template>
+
+<script>
+import { getReportClaimList } from "@/api/compensation/anaysis.js";
+export default {
+  data() {
+    return {
+      formInline: {
+        companyDesc: "",
+      },
+      // 表格配置
+      table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: "left",
+          pageSizes: [10, 20, 50],
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
+        },
+        datas: [],
+      },
+      columns: [
+        {
+          title: "业务编号",
+          field: "businessId",
+          align: "center",
+        },
+        {
+          title: "业务状态",
+          field: "businessStatus",
+          align: "center",
+        },
+        {
+          title: "单位名称",
+          field: "companyDesc",
+          align: "center",
+        },
+        {
+          title: "部门名称",
+          field: "orgDesc",
+          align: "center",
+        },
+        {
+          title: "事件路段",
+          field: "accidentRoad",
+          align: "center",
+        },
+        {
+          title: "事件时间",
+          field: "accidentTime",
+          align: "center",
+        },
+        {
+          title: "上报人",
+          field: "uploader",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+      ],
+    };
+  },
+  mounted() {
+    this.getData();
+  },
+  methods: {
+    handleQuery() {
+      this.table.page.currentPage = 1
+      this.getData()
+    },
+    toPages(data = {}, type) {
+      this.$router.push({
+        path: "/compensationManagement/tReportClaimInfo",
+        query: {
+          id: data.businessId,
+          type,
+        },
+      });
+    },
+    toFileUpPages(data) {
+      this.$router.push({
+        path: "compensationFileUpload",
+        query: {
+          id: data.businessId,
+        },
+      });
+    },
+    handleDetail(data) {
+      this.$router.push({
+        path: "compensationDetails",
+        query: {
+          id: data.businessId,
+        },
+      });
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    },
+    handlePageChange({ currentPage, pageSize }) {
+      this.table.page.currentPage = currentPage;
+      this.table.page.pageSize = pageSize;
+      this.getData();
+    },
+    async getData() {
+      this.table.loading = true;
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+      };
+      const res = await getReportClaimList(param);
+      this.table.datas = res.rows;
+      this.table.page.total = res.total;
+      this.table.loading = false;
+    },
+  },
+};
+</script>
+
+
+<style lang="scss" scoped>
+
+.app-container {
+
+  .btn-group {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+}
+
+</style>

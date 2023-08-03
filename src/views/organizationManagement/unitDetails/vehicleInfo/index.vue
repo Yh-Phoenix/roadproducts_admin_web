@@ -1,0 +1,420 @@
+<template>
+  <div class="r_pages">
+    <el-form
+      ref="ruleForm"
+      label-width="120px"
+      :inline="true"
+      :model="formInline"
+    >
+      <el-form-item label="所属部门：" prop="orgId">
+<!--        <el-select v-model="formInline.orgId" clearable placeholder="请选择">-->
+<!--          <el-option-->
+<!--            v-for="item in DWList"-->
+<!--            :key="item.deptId"-->
+<!--            :label="item.deptName"-->
+<!--            :value="item.deptId"-->
+<!--          ></el-option>-->
+<!--        </el-select>-->
+        <el-cascader
+          :options="DWList"
+          @change="handleChange"
+          ></el-cascader>
+      </el-form-item>
+      <el-form-item label="车辆分类：" prop="vehicleClass">
+        <el-select
+          v-model="formInline.vehicleClass"
+          clearable
+          placeholder="请选择"
+        >
+          <el-option
+            v-for="item in CLFLList"
+            :key="item.dictValue"
+            :label="item.dictLabel"
+            :value="item.dictValue"
+          ></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="使用状态：" prop="useType">
+        <el-select v-model="formInline.useType" clearable placeholder="请选择">
+          <el-option
+            v-for="item in SYZTList"
+            :key="item.dictValue"
+            :label="item.dictLabel"
+            :value="item.dictValue"
+          ></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="车牌号码：" prop="vehicleNo">
+        <el-input
+          v-model="formInline.vehicleNo"
+          placeholder="请输入"
+          style="width: 100%"
+        />
+      </el-form-item>
+      <el-form-item label="车牌编号：" prop="vehicleNumber">
+        <el-input
+          v-model="formInline.vehicleNumber"
+          placeholder="请输入"
+          style="width: 100%"
+        />
+      </el-form-item>
+      <el-form-item label="购置/调拨时间：" prop="purchaseDate">
+        <el-date-picker
+          v-model="formInline.purchaseDate"
+          type="datetime"
+          placeholder="请选择"
+          value-format="yyyy-MM-dd HH:mm"
+        />
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="submitForm">搜索</el-button>
+        <el-button @click="resetForm('ruleForm')">重置</el-button>
+      </el-form-item>
+    </el-form>
+    <br />
+    <el-button @click="setAdd" type="primary">新增</el-button>
+    <div style="margin-top: 40px">
+      <vxe-grid
+        highlight-hover-row
+        stripe
+        resizable
+        auto-resize
+        max-height="600"
+        @page-change="handlePageChange"
+        :pager-config="table.page"
+        :loading="table.loading"
+        :columns="columns"
+        :data="table.datas"
+      >
+        <template #optionImg="{ row }">
+          <img v-if="row.vehiclePic" @click="setFD(row)" :src="setImgUrl(row)" class="img_w" alt="">
+        </template>
+        <template #option="{ row }">
+          <el-button type="text" @click="handleEdit(row)">修改</el-button>
+          <el-button type="text" @click="handleDel(row)">删除</el-button>
+        </template>
+      </vxe-grid>
+    </div>
+    <!--  -->
+    <details-dialog
+      ref="details"
+      :search="crow"
+      @notice="_notice"
+      :show.sync="isShowAdd"
+    ></details-dialog>
+    <!--  -->
+    <el-dialog
+      title="车辆信息"
+      :visible.sync="isShowLane"
+      append-to-body
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      width="500px"
+    >
+      <el-form
+        :model="laneForm"
+        :rules="rulesLane"
+        ref="laneForm"
+        label-width="120px"
+      >
+        <el-row>
+          <el-form-item label="车牌号码：" prop="vehicleNo">
+            <el-input v-model="laneForm.vehicleNo" disabled />
+          </el-form-item>
+        </el-row>
+        <el-row>
+          <el-form-item label="使用状态：" prop="useType">
+            <el-select
+              v-model="laneForm.useType"
+              clearable
+              placeholder="请选择"
+              style="width:100%"
+            >
+              <el-option
+                v-for="item in DWList"
+                :key="item.deptId"
+                :label="item.deptName"
+                :value="item.deptId"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+        </el-row>
+
+        <el-form-item style="margin-top: 40px">
+          <el-button type="primary" @click="submitLaneForm('laneForm')"
+            >确定</el-button
+          >
+          <el-button @click="resetLaneForm('laneForm')">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </el-dialog>
+    <!--  -->
+    <el-dialog
+      :visible.sync="imgDialogVisible"
+      size="full"
+      :modal="false"
+      title="查看大图片"
+    >
+      <img width="100%" :src="imgUrl" alt="" />
+    </el-dialog>
+  </div>
+</template>
+<script >
+import { getDeptList, getDictList } from "@/api/common.js";
+import {
+  reqTVehicleInfoDel,
+  reqTVehicleInfoList,
+} from '@/api/organizationManagement'
+import {TreeDept} from "../../../../api/system/dept";
+const detailsDialog = () => import("./details");
+export default {
+  components: { detailsDialog },
+  props: {
+    currentData: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+  },
+  watch: {
+    currentData: {
+      handler(newName, oldName) {
+        this.crow = newName;
+        this.formInline.companyId = newName.deptId;
+        this.initData();
+        this.getData();
+      },
+      immediate: true,
+    },
+  },
+  data() {
+    return {
+      isShowAdd: false,
+      imgDialogVisible: false,
+      isShowLane: false,
+      imgUrl:"",
+      laneForm: {
+        vehicleNo: "",
+        useType: "",
+      },
+      formInline: {
+        companyId: "",
+        orgId: "",
+        vehicleClass: "",
+        useType: "",
+        vehicleNo: "",
+        vehicleNumber: "",
+        purchaseDate: "",
+      },
+      crow: {},
+      DWList: [],
+      CLFLList: [],
+      SYZTList: [],
+      table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: "left",
+          pageSizes: [10, 20, 50],
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
+        },
+        datas: [],
+      },
+      columns: [
+        {
+          title: "所属公司",
+          field: "companyDesc",
+          align: "center",
+        },
+        {
+          title: "部门名称",
+          field: "orgDesc",
+          align: "center",
+        },
+        {
+          title: "车牌号码",
+          field: "vehicleNo",
+          align: "center",
+        },
+        {
+          title: "车辆分类",
+          field: "vehicleClassName",
+          align: "center",
+        },
+        {
+          title: "车辆类型",
+          field: "vehicleTypeName",
+          align: "center",
+        },
+        {
+          title: "购置/调拨  日期",
+          field: "purchaseDate",
+          align: "purchaseTime",
+        },
+        {
+          title: "使用状态",
+          field: "useTypeName",
+          align: "center",
+        },
+        {
+          title: "车辆照片",
+          field: "vehiclePic",
+          slots: { default: "optionImg" },
+          align: "center",
+        },
+        {
+          title: "备注",
+          field: "remark",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+      ],
+      rulesLane: {
+        useType: [{ required: true, message: "请选择", trigger: "change" }],
+      },
+    };
+  },
+
+  created() {
+
+  },
+  methods: {
+    setImgUrl(row){
+      return row.vehiclePic?process.env.VUE_APP_BASE_API+row.vehiclePic:'';
+    },
+    handleDel(row) {
+      this.$confirm(`确定删除该条数据吗?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          reqTVehicleInfoDel(row.id)
+            .then((res) => {
+              // console.log({
+              //   res: res,
+              // });
+              if (res.code == 200) {
+                this.$message({
+                  message: "成功!",
+                  type: "success",
+                });
+                this.getData();
+              }
+            })
+            .catch((err) => {
+              console.log(err);
+            });
+        })
+        .catch(() => {});
+    },
+    handleEdit(row) {
+      this.$refs.details.getInfo(row.id);
+      this.$refs.details.setUrl("edit");
+    },
+    submitLaneForm(formName) {
+      this.$refs[formName].validate((valid) => {
+        if (valid) {
+          alert("submit!");
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+    resetLaneForm(formName) {
+      this.$refs[formName].resetFields();
+    },
+    _notice() {
+      this.getData();
+    },
+    setAdd() {
+      this.$refs.details.setUrl("add");
+      this.isShowAdd = true;
+      setTimeout(() => {
+        this.$refs.details.resetForm("ruleForm");
+      }, 500);
+    },
+    handleEdit(row) {
+      this.$refs.details.getInfo(row.id);
+      this.$refs.details.setUrl("edit");
+    },
+    submitForm() {this.getData();},
+    async initData() {
+      this.formInline.orgId = null;
+      // const res1 = await getDeptList({ parentId: this.crow.deptId, status: 0 });
+      const res1 = await TreeDept(this.crow.deptId)
+      res1.data = res1.data.map((item)=>{
+        item.value = item.id
+        if(item.children.length ==0){
+            item.children =null
+        }else{
+          item.children.map((item1)=>{
+            item1.value = item1.id
+          })
+        }
+        return item
+      })
+      this.DWList = res1.data;
+      const res = await getDictList({ dictType: 'vehicle_class' })
+      this.CLFLList = res.rows;
+      const res2 = await getDictList({ dictType: 'vehicle_use_type' })
+      this.SYZTList = res2.rows;
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    },
+    handlePageChange({ currentPage, pageSize }) {
+      this.table.page.currentPage = currentPage;
+      this.table.page.pageSize = pageSize;
+      this.getData();
+    },
+    // 级联选择器
+    handleChange(id){
+      this.formInline.orgId = id[id.length-1]
+    },
+    setFD(row){
+      this.imgUrl = process.env.VUE_APP_BASE_API+row.vehiclePic;
+      this.imgDialogVisible = true;
+    },
+    async getData() {
+      this.table.loading = true;
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+      };
+      const res = await reqTVehicleInfoList(param);
+      this.table.datas = res.rows;
+      this.table.page.total = res.total;
+      this.table.loading = false;
+    },
+  },
+};
+</script>
+<style scoped lang="scss">
+.r_pages {
+  padding: 20px;
+  .img_w{
+    width: 50px;
+    height: 50px;
+  }
+}
+</style>

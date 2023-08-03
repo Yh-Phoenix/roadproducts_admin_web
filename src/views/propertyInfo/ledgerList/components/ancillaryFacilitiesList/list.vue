@@ -1,0 +1,613 @@
+  <!-- 附属设施列表 -->
+<template>
+  <div class="r_page">
+    <!-- 表格数据 -->
+    <div>
+      <div>
+        <el-form
+          :inline="true"
+          label-width="100px"
+          ref="ruleForm"
+          :model="formInline"
+          class="demo-form-inline"
+        >
+          <!-- <div>
+            {{ formInline.roadTypeCode }}
+          </div> -->
+          <!-- <el-row>
+            <el-form-item label="类型：" prop="companyId">
+              <el-radio-group @input="setInput" v-model="roadTypeName">
+                <el-radio-button
+                  v-for="item in typeList"
+                  :key="item.value"
+                  :label="item.label"
+                ></el-radio-button>
+              </el-radio-group>
+            </el-form-item>
+          </el-row> -->
+
+          <el-form-item label="单位名称：" prop="companyId">
+            <el-select
+              v-model="formInline.companyId"
+              clearable
+              placeholder="请选择"
+              @change="setZDID"
+            >
+              <el-option
+                v-for="item in depList"
+                :key="item.deptId"
+                :label="item.deptName"
+                :value="item.deptId"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="路产保护中队：" prop="orgId">
+            <el-select
+              @focus="setOrgIsNull"
+              @change="setGetList"
+              v-model="formInline.orgId"
+              clearable
+              placeholder="请选择"
+            >
+              <el-option
+                v-for="item in DWList"
+                :key="item.deptId"
+                :label="item.deptName"
+                :value="item.deptId"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="路线名称：" prop="roadId">
+            <el-select
+              @focus="setRoadIsNull"
+              v-model="formInline.roadId"
+              clearable
+              placeholder="请选择"
+            >
+              <el-option
+                v-for="item in XLList"
+                :key="item.roadCode"
+                :label="item.roadDesc"
+                :value="item.roadCode"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="设施类型：" prop="installationTypeId">
+            <el-select
+              v-model="formInline.installationTypeId"
+              placeholder="请选择"
+            >
+              <el-option
+                :label="item.dictLabel"
+                :value="item.dictValue"
+                v-for="item in ssTypeList"
+                :key="item.dictValue"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item
+            label="设施位置："
+            prop="installationLocation"
+            v-if="roadTypeName != '标志'"
+          >
+            <el-select
+              v-model="formInline.installationLocation"
+              placeholder="请选择"
+            >
+              <el-option
+                :label="item.dictLabel"
+                :value="item.dictValue"
+                v-for="item in sswzList"
+                :key="item.dictValue"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+
+          <el-form-item>
+            <el-button type="primary" @click="onSubmit">查询</el-button>
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+      <!-- <el-divider></el-divider> -->
+      附属设施 &nbsp;&nbsp;<el-radio-group
+        @input="setInput"
+        v-model="roadTypeName"
+      >
+        <el-radio-button
+          v-for="item in typeList"
+          :key="item.value"
+          :label="item.label"
+        ></el-radio-button>
+      </el-radio-group>
+      <!-- <el-divider></el-divider> -->
+      <el-row style="margin: 20px 0">
+        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
+          >新增</el-button
+        >
+      </el-row>
+      <!-- <el-divider></el-divider> -->
+      <vxe-grid
+        highlight-hover-row
+        stripe
+        resizable
+        auto-resize
+        max-height="600"
+        @page-change="handlePageChange"
+        :pager-config="table.page"
+        :loading="table.loading"
+        :columns="colTitle[roadTypeName]"
+        :data="table.datas"
+      >
+        <template #option="{ row }">
+          <el-button type="text" @click="handleDetail(row)">详情</el-button>
+          <el-button type="text" @click="handleEdit(row)">编辑</el-button>
+          <el-button type="text" @click="handleDel(row)">删除</el-button>
+        </template>
+      </vxe-grid>
+    </div>
+    <!--  -->
+    <details-dialog
+      ref="details"
+      :search="formInline"
+      @notice="_notice"
+      :show.sync="isShowAdd"
+    ></details-dialog>
+  </div>
+</template>
+
+<script>
+import {
+  reqRoadAccessoryInfoList,
+  reqRoadAccessoryInfoDel,
+  reqUnMainLinkInfoList,
+} from "@/api/propertyInfo";
+import { getDeptList, getDictList } from "@/api/common.js";
+const detailsDialog = () => import("./details");
+export default {
+  components: { detailsDialog },
+  data() {
+    return {
+      isShowAdd: false,
+      formInline: {
+        relationId: "118",
+        upAndDownDirectionId: "",
+        spanLengthTypeId: "",
+        installationTypeId: "",
+        companyId: "",
+        orgId: "",
+        locationTypeId: "",
+        tunnelLengthTypeId: "",
+        rampDir: "",
+        roadDesc: "",
+        technicalLevel: "",
+        roadTypeCode: "防护设备",
+        roadTypeName: "118",
+      },
+      roadTypeName: "防护设备",
+      roadTypeCode: "118",
+      table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: "left",
+          pageSizes: [10, 20, 50],
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
+        },
+        datas: [],
+      },
+      colTitle: {
+        防护设备: [
+          {
+            title: "单位名称",
+            field: "companyDesc",
+            align: "center",
+          },
+          {
+            title: "路产保护中队",
+            field: "orgDesc",
+            align: "center",
+          },
+          {
+            title: "路线名称",
+            field: "roadDesc",
+            align: "center",
+          },
+          {
+            title: "路线编码",
+            field: "roadCode",
+            align: "center",
+          },
+          {
+            title: "方向",
+            field: "directionName",
+            align: "center",
+          },
+          {
+            title: "设施类型",
+            field: "installationTypeName",
+            align: "center",
+          },
+          {
+            title: "项目名称",
+            field: "entryName",
+            align: "center",
+          },
+          {
+            title: "设施位置",
+            field: "installationLocationName",
+            align: "center",
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+          },
+        ],
+        排水设施: [
+          {
+            title: "单位名称",
+            field: "companyDesc",
+            align: "center",
+          },
+          {
+            title: "路产保护中队",
+            field: "orgDesc",
+            align: "center",
+          },
+          {
+            title: "路线名称",
+            field: "roadDesc",
+            align: "center",
+          },
+          {
+            title: "路线编码",
+            field: "roadCode",
+            align: "center",
+          },
+          {
+            title: "方向",
+            field: "directionName",
+            align: "center",
+          },
+          {
+            title: "设施类型",
+            field: "installationTypeName",
+            align: "center",
+          },
+          {
+            title: "项目名称",
+            field: "entryName",
+            align: "center",
+          },
+          {
+            title: "设施位置",
+            field: "installationLocationName",
+            align: "center",
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+          },
+        ],
+        交通安全设施: [
+          {
+            title: "单位名称",
+            field: "companyDesc",
+            align: "center",
+          },
+          {
+            title: "路产保护中队",
+            field: "orgDesc",
+            align: "center",
+          },
+          {
+            title: "路线名称",
+            field: "roadDesc",
+            align: "center",
+          },
+          {
+            title: "路线编码",
+            field: "roadCode",
+            align: "center",
+          },
+          {
+            title: "方向",
+            field: "directionName",
+            align: "center",
+          },
+          {
+            title: "设施类型",
+            field: "installationTypeName",
+            align: "center",
+          },
+          {
+            title: "项目名称",
+            field: "entryName",
+            align: "center",
+          },
+          {
+            title: "设施位置",
+            field: "installationLocationName",
+            align: "center",
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+          },
+        ],
+        监控设施: [
+          {
+            title: "单位名称",
+            field: "companyDesc",
+            align: "center",
+          },
+          {
+            title: "路产保护中队",
+            field: "orgDesc",
+            align: "center",
+          },
+          {
+            title: "路线名称",
+            field: "roadDesc",
+            align: "center",
+          },
+          {
+            title: "路线编码",
+            field: "roadCode",
+            align: "center",
+          },
+          {
+            title: "方向",
+            field: "directionName",
+            align: "center",
+          },
+          {
+            title: "设施类型",
+            field: "installationTypeName",
+            align: "center",
+          },
+          {
+            title: "项目名称",
+            field: "entryName",
+            align: "center",
+          },
+          {
+            title: "设施位置",
+            field: "installationLocationName",
+            align: "center",
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+          },
+        ],
+        标志: [
+          {
+            title: "单位名称",
+            field: "companyDesc",
+            align: "center",
+          },
+          {
+            title: "路产保护中队",
+            field: "orgDesc",
+            align: "center",
+          },
+          {
+            title: "路线名称",
+            field: "roadDesc",
+            align: "center",
+          },
+          {
+            title: "路线编码",
+            field: "roadCode",
+            align: "center",
+          },
+          {
+            title: "标志类型",
+            field: "labelTypeIdName",
+            align: "center",
+          },
+          {
+            title: "标志名称",
+            field: "labelDesc",
+            align: "center",
+          },
+          {
+            title: "标志编码",
+            field: "labelCode",
+            align: "center",
+          },
+          {
+            title: "桩号",
+            field: "lineKmLevel",
+            align: "center",
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+          },
+        ],
+      },
+      typeList: [
+        {
+          label: "防护设备",
+          value: "118",
+        },
+        {
+          label: "排水设施",
+          value: "119",
+        },
+        {
+          label: "交通安全设施",
+          value: "120",
+        },
+        {
+          label: "监控设施",
+          value: "121",
+        },
+        {
+          label: "标志",
+          value: "122",
+        },
+      ],
+      XLList: [],
+      DWList: [],
+      ssTypeList: [],
+      sswzList: [],
+      depList: [],
+    };
+  },
+
+  created() {
+    this.getData();
+    this.initData();
+  },
+  methods: {
+    async initData() {
+      const res = await getDictList({ dictType: "accessory_ss_type" });
+      this.ssTypeList = res.rows;
+      const res1 = await getDictList({ dictType: "accessory_ss_location" });
+      this.sswzList = res1.rows;
+      const res2 = await getDeptList({ parentId: 100, status: 0 });
+      // console.log(res1.data)
+      this.depList = res2.data;
+    },
+    async setZDID(e) {
+      this.formInline.orgId = null;
+      const res1 = await getDeptList({ parentId: e, status: 0 });
+      this.DWList = res1.data;
+    },
+    setOrgIsNull(e) {
+      if (this.DWList.length == 0) {
+        this.$message({
+          message: "请选择单位!",
+          type: "warning",
+        });
+        return;
+      }
+    },
+    onSubmit() {
+      this.getData();
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    },
+    async setGetList(e) {
+      const param = {
+        ...this.formInline,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      const res = await reqUnMainLinkInfoList(param);
+      console.log(res.rows);
+      this.XLList = res.rows;
+    },
+    setRoadIsNull(e) {
+      if (this.DWList.length == 0) {
+        this.$message({
+          message: "请选择中队!",
+          type: "warning",
+        });
+        return;
+      }
+    },
+    setInput(e) {
+      for (let i = 0; i < this.typeList.length; i++) {
+        if (this.typeList[i].label == e) {
+          this.formInline.relationId = this.typeList[i].value;
+          break;
+        }
+      }
+      this.getData();
+    },
+    _notice() {
+      this.getData();
+    },
+    handleDel(row) {
+      this.$confirm(`确定删除路段名称为 ${row.roadDesc}的数据吗?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          reqRoadAccessoryInfoDel(row.id)
+            .then((res) => {
+              // console.log({
+              //   res: res,
+              // });
+              if (res.code == 200) {
+                this.$message({
+                  message: "成功!",
+                  type: "success",
+                });
+                this.getData();
+              }
+            })
+            .catch((err) => {
+              console.log(err);
+            });
+        })
+        .catch(() => {});
+    },
+    setAdd() {
+      this.$refs.details.setUrl("add");
+      this.$refs.details.setIsShowBtn(true);
+      this.isShowAdd = true;
+      setTimeout(() => {
+        this.$refs.details.resetForm("ruleForm");
+        this.$refs.details.setRelationId(this.formInline.relationId);
+      }, 500);
+    },
+    handleEdit(row) {
+      this.$refs.details.getInfo(row.id);
+      this.$refs.details.setUrl("edit");
+      this.$refs.details.setIsShowBtn(true);
+    },
+    handleDetail(row) {
+      this.$refs.details.getInfo(row.id);
+      this.$refs.details.setIsShowBtn(false);
+    },
+    handlePageChange({ currentPage, pageSize }) {
+      this.table.page.currentPage = currentPage;
+      this.table.page.pageSize = pageSize;
+      this.getData();
+    },
+
+    async getData() {
+      this.table.loading = true;
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+      };
+      const res = await reqRoadAccessoryInfoList(param);
+      this.table.datas = res.rows;
+      this.table.page.total = res.total;
+      this.table.loading = false;
+    },
+  },
+};
+</script>
+
+<style rel="stylesheet/scss" lang="scss">
+.r_page {
+  padding: 20px;
+}
+</style>

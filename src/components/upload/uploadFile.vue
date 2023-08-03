@@ -1,0 +1,205 @@
+<template>
+  <div class="uploadStyle">
+    <el-upload
+      class="upload-demo"
+      :action="actionUrl"
+      :headers="headersToken"
+      name="file"
+      multiple
+      enctype="multipart/form-data"
+      :disabled="isEdit"
+      :file-list="fileList"
+      :limit="atmLimit"
+      :data="atmData"
+      :accept="atmAccepts"
+      :before-upload="beforeUpload"
+      :on-preview="imagePreview"
+      :on-remove="removeImage"
+      :on-success="isSuccess"
+      :on-exceed="handleExceed"
+    >
+      <el-button size="small" type="primary">点击上传</el-button>
+    </el-upload>
+    <!--  -->
+    <el-dialog
+      width="30%"
+      title="设置"
+      center
+      :modal="false"
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      :visible.sync="isShowBtn"
+      append-to-body
+    >
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="isShowBtn = false">取 消</el-button>
+        <el-button @click="download" type="primary">下载</el-button>
+      </span>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import { getToken } from "@/utils/auth";
+export default {
+  name: "upload",
+  data() {
+    return {
+      isEdit: false,
+      isShowBtn: false,
+      actionUrl: process.env.VUE_APP_BASE_API + "/roadProducts/attach/upload/",
+      headersToken: {
+        Authorization: getToken(),
+      },
+      atmData: {
+        // 附件上传额外参数
+        // jobTypeCode: "",
+        // objectId: "",
+      },
+      atmParams: this.objParams,
+      atmLimit: 2,
+      atmAccepts: "",
+      objKey: "",
+      fileList: [],
+      imgList: [], // 组装后的图片顺序
+      selectId:''
+    };
+  },
+  props: {
+    objParams: {
+      type: Object,
+    },
+    filesList: {
+      type: Array,
+    },
+    keyId: {
+      type: String,
+    },
+  },
+  // 监听父组件是否传参进来
+  watch: {
+    objParams: function (newVal, oldVal) {
+      this.atmParams = newVal;
+    },
+    filesList: function (newVal, oldVal) {
+      this.fileList = newVal;
+    },
+    keyId: {
+      handler(newName, oldName) {
+        this.objKey = newName;
+      },
+      immediate: true,
+    },
+  },
+  // 组件加载时调用该钩子,只执行一次
+  mounted() {
+    this.renderFileList();
+  },
+  methods: {
+    download() {
+      let v = this.fileList.filter(e=>e.id==this.selectId)[0];
+      this.downloadGet(`/roadProducts/attach/download/${v.response.data.id}`, v.response.data.fileName)
+
+      // let eleLink = document.createElement("a");
+      // eleLink.download = v.response.data.fileName;
+      // eleLink.style.display = "none";
+      // eleLink.href = process.env.VUE_APP_BASE_API + v.response.data.fileUrl;
+      // document.body.appendChild(eleLink);
+      // eleLink.click();
+      // document.body.removeChild(eleLink);
+      this.isShowBtn = false;
+    },
+    handleExceed(files, fileList) {
+      this.$message.warning(
+        `当前限制上传 ${this.atmLimit} 个文件，请删除后在上传！`
+      );
+    },
+    // 上传文件前对类型和大小进行过滤
+    beforeUpload(file) {
+      // 获取上传文件的类型
+      //   let fileType = file.name.replace(/.+\./, "");
+      //   let fileSize = file.size / 1024 / 1024 < this.atmParams.atmSize;
+      //   // es6方法判断当前文件类型是否为禁止上传的文件类型
+      //   if (!this.atmAccepts.includes(fileType)) {
+      //     Vue.prototype.$message({
+      //       type: "warning",
+      //       message: "请上传后缀为 " + this.atmAccepts + " 类型的文件",
+      //     });
+      //     return false;
+      //   }
+      //   if (!fileSize) {
+      //     Vue.prototype.$message({
+      //       type: "warning",
+      //       message: "上传文件不可超过 " + this.atmParams.atmSize + " 兆",
+      //     });
+      //     return false;
+      //   }
+    },
+    // 删除图片后的操作
+    removeImage(file, fileList) {
+      console.log(file)
+      if (this.objKey)
+        this.$emit("returnResDel", file, this.objKey);
+      else this.$emit("returnResDel", file);
+    },
+    // 上传成功后操作
+    isSuccess(result) {
+
+      //   this.atmId = result.data;
+      //   this.uploadStatus = result.status;
+      if (this.objKey) this.$emit("returnRes", result.data, this.objKey);
+      else this.$emit("returnRes", result.data);
+    },
+    // 图片预览
+    imagePreview(file, fileList) {
+      console.log(file)
+      this.downloadGet(`/roadProducts/attach/download/${file.id}`, file.fileName)
+      // this.selectId = file.id
+      // this.isShowBtn = true;
+    },
+    renderFileList() {
+      //   this.fileList.push({
+      //     name: res.data.data[i].fileName + "." + res.data.data[i].fileType,
+      //     url: this.dialogImageUrl + res.data.data[i].attachmentId,
+      //     fileUrl:
+      //       "/nwsc/images/" +
+      //       res.data.data[i].fileDir +
+      //       res.data.data[i].attachmentId +
+      //       "." +
+      //       res.data.data[i].fileType,
+      //   });
+      //   this.imgList.push(res.data.data[i].attachmentId);
+    },
+  },
+};
+</script>
+
+<style scoped>
+.uploadStyle {
+  display: inline-block;
+  float: left;
+}
+
+.upload .companyLogo-img {
+  display: inline-block !important;
+  /*line-height: 148px;*/
+  float: left;
+}
+</style>
+<style>
+.uploadHide .el-upload--picture-card {
+  display: none;
+}
+
+.companyLogo-img .el-upload-list--picture-card .el-upload-list__item-actions {
+  color: #ffffff !important;
+}
+
+.companyLogo-img .el-icon-zoom-in {
+  color: #ffffff !important;
+}
+
+.companyLogo-img .el-icon-delete {
+  color: #ffffff !important;
+}
+</style>

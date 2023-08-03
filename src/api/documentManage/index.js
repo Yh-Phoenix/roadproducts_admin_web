@@ -1,0 +1,26 @@
+// 文档管理
+import request from '@/utils/request'
+// 法律法规列表
+export function getStandardizationList(data) {
+  return request({
+    url: '/roadProducts/attchManager/list',
+    method: 'post',
+    data: data
+  })
+}
+// 删除
+export function removeStandardization(data) {
+  return request({
+    url: `/roadProducts/attchManager/remove/${data}`,
+    method: 'DELETE',
+    data: data
+  })
+}
+// 新增文档管理
+export function addStandardization(data) {
+  return request({
+    url: '/roadProducts/attchManager/add',
+    method: 'post',
+    data: data
+  })
+}

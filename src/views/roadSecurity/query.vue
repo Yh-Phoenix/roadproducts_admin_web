@@ -1,0 +1,388 @@
+<!-- 路网巡查查询 -->
+<template>
+  <div class="app-container">
+    <div class="params">
+      <el-form :inline="true" ref="ruleForm" :model="formInline">
+        <el-form-item label="单位名称" prop="companyId">
+          <el-select
+            v-model="formInline.companyId"
+            clearable
+            placeholder="请选择"
+          >
+            <el-option
+              v-for="item in depList"
+              :key="item.deptId"
+              :label="item.deptName"
+              :value="item.deptId"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <!-- <el-form-item label="部门名称" prop="orgId">
+          <el-select v-model="formInline.orgId" clearable placeholder="请选择">
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          </el-select>
+        </el-form-item> -->
+        <el-form-item label="巡查路段" prop="patrolRoadId">
+          <el-select
+            v-model="formInline.patrolRoadId"
+            clearable
+            placeholder="请选择"
+          >
+            <el-option
+              v-for="item in lxList"
+              :key="item.id"
+              :label="item.roadDesc"
+              :value="item.id"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="巡查时间" prop="xcdate">
+          <el-date-picker
+            v-model="formInline.xcdate"
+            type="daterange"
+            range-separator="至"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+          >
+          </el-date-picker>
+          <!-- <el-date-picker v-model="formInline.patrolDate"  value-format="yyyy-MM-dd" type="date"  placeholder="选择日期时间">
+        </el-date-picker> -->
+        </el-form-item>
+        <!-- <el-form-item label="业务编号" prop="businessId">
+          <el-input v-model="formInline.businessId" clearable placeholder="请输入"></el-input>
+        </el-form-item>
+        <el-form-item label="业务状态" prop="status">
+          <el-select v-model="formInline.status" clearable placeholder="请选择">
+            <el-option v-for="item in statusList" :key="item.type" :label="item.name" :value="item.type"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="记录人" prop="reporter">
+          <el-input v-model="formInline.reporter" clearable placeholder="请输入"></el-input>
+        </el-form-item>
+        <el-form-item label="记录时间" prop="date">
+          <el-date-picker v-model="formInline.date" type="daterange" range-separator="至" start-placeholder="开始日期"
+            end-placeholder="结束日期">
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item label="上报人" prop="uploader">
+          <el-input v-model="formInline.uploader" clearable placeholder="请输入"></el-input>
+        </el-form-item> -->
+        <el-form-item>
+          <el-button type="primary" @click="getData">查询</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+    <!-- 表格数据 -->
+    <div>
+      <vxe-grid
+        highlight-hover-row
+        stripe
+        resizable
+        auto-resize
+        max-height="600"
+        @page-change="handlePageChange"
+        :pager-config="table.page"
+        :loading="table.loading"
+        :columns="columns"
+        :data="table.datas"
+      >
+        <template #patrolNubId="{ row }">
+          {{
+            cllist.filter((e) => e.id == row.patrolNubId)[0] &&
+            cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
+          }}
+        </template>
+        <template #option="{ row }">
+          <!-- <el-popover placement="right" trigger="manual" v-model="visible">
+            <el-row > 
+              <div style="font-weight: bold;">请选择回放日期</div>
+            </el-row>
+            <br />
+            <el-row>
+              <el-date-picker
+                v-model="videoDate"
+                type="datetimerange"
+                range-separator="至"
+                start-placeholder="请选择回放开始日期"
+                end-placeholder="请选择回放结束日期"
+                value-format="timestamp"
+              >
+              </el-date-picker>
+            </el-row>
+            <br />
+            <el-row style="text-align: center;">
+               <el-button @click="toLaneVideoMap(row)" type="primary">确定</el-button>
+            </el-row>
+            <el-button slot="reference" @click="visible = !visible" type="text">查看回放</el-button>
+          </el-popover>
+
+          <el-button type="text" @click="toLaneRouteMap(row)"
+            >查看轨迹</el-button
+          > -->
+          <el-button type="text" @click="handleDetail(row)">查看</el-button>
+          <el-button type="text" @click="handlePrint(row)">打印</el-button>
+        </template>
+        <template #rwksTime="{ row }">
+          {{ row.rwksTime + "~" + row.rwjsTime }}
+          <!-- {{ row.patrolDate }} -->
+        </template>
+      </vxe-grid>
+    </div>
+    <!--  -->
+    <template v-if="isVideoPreview">
+      <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
+    </template>
+  </div>
+</template>
+
+<script>
+import moment from "moment";
+import { getcxList } from "@/api/roadSecurity/index.js";
+import {
+  getDeptList,
+  gettVehicleInfo,
+  getMainRoadInfoList,
+} from "@/api/common.js";
+const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
+export default {
+  components: { VideoPreview },
+  data() {
+    return {
+      visible:false,
+      isVideoPreview:false,
+      videoDate:[],
+      cllist: [],
+      videoMap:{},
+      formInline: {
+        companyId: "",
+        orgId: "",
+        status: "",
+        date: [],
+        xcdate: [],
+        patrolRoadId: "",
+        patrolDate: "",
+        reporter: "",
+        startTime: "",
+        endTime: "",
+        beginReportTime: "",
+        endReportTime: "",
+        businessId: "",
+        uploader: "",
+      },
+      businessTypeList: [],
+      depList: [],
+      lxList: [],
+      statusList: [
+        {
+          type: 0,
+          name: "已指派",
+        },
+        {
+          type: 1,
+          name: "已开始",
+        },
+        {
+          type: 2,
+          name: "巡查中",
+        },
+        {
+          type: 3,
+          name: "已结束",
+        },
+        {
+          type: 4,
+          name: "完结",
+        },
+        {
+          type: 5,
+          name: "终止",
+        },
+        {
+          type: 9,
+          name: "忽略",
+        },
+      ],
+      // 表格配置
+      table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: "left",
+          pageSizes: [10, 20, 50],
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
+        },
+        datas: [],
+      },
+      columns: [
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+        {
+          title: "业务状态",
+          field: "statusName",
+          align: "center",
+        },
+        {
+          title: "业务编号",
+          field: "businessId",
+          align: "center",
+        },
+        // {
+        //   title: "业务类别",
+        //   field: "businessType",
+        //   align: "center"
+        // },
+        // {
+        //   title: "上报人",
+        //   field: "uploader",
+        //   align: "center"
+        // },
+        {
+          title: "单位名称",
+          field: "companyDesc",
+          align: "center",
+        },
+        {
+          title: "部门名称",
+          field: "orgDesc",
+          align: "center",
+        },
+        {
+          title: "巡查车号",
+          field: "patrolNub",
+          align: "center",
+        },
+        {
+          title: "巡查路段",
+          field: "patrolRoadName",
+          align: "center",
+        },
+        {
+          title: "巡查时间",
+          field: "rwksTime",
+          slots: { default: "rwksTime" },
+          align: "center",
+        },
+      ],
+    };
+  },
+  mounted() {
+    this.getDptData();
+    this.getData();
+    this.gettVehicleInfoList();
+    this.getMainRoadInfoData();
+  },
+  methods: {
+    toLaneVideoMap(row) {
+      console.log(this.videoDate)
+      if(this.videoDate.length != 2){
+          this.$notify({
+          title: '警告',
+          message: '请选择回放日期！',
+          type: 'warning'
+        });
+        return;
+      };
+      this.videoMap = {
+        vehcli: row.patrolNub,
+        startTimeStamp: this.videoDate[0]/1000,
+        endTimeStamp: this.videoDate[1]/1000,
+        playTimeStamp: this.videoDate[0]/1000,
+      };
+      this.visible = false;
+      this.isVideoPreview = true;
+    },
+    toLaneRouteMap(row) {
+      console.log(row);
+      this.$router.push({
+        path: "/roadSecurity/laneRouteMap",
+        query: {
+          type: 1,
+          id: row.id,
+        },
+      });
+    },
+    async getMainRoadInfoData() {
+      const user = this.$store.getters.userInfo;
+      const res = await getMainRoadInfoList({ orgId: user.dept.deptId });
+
+      this.lxList = res.rows;
+    },
+    async gettVehicleInfoList() {
+      const user = this.$store.getters.userInfo;
+      const res = await gettVehicleInfo({ orgId: user.deptId });
+      this.cllist = res.rows;
+    },
+    async getDptData() {
+      const res = await getDeptList({ parentId: 100, status: 0 });
+      this.depList = res.data;
+    },
+    handlePrint(data, type) {
+      this.$router.push({
+        path: "roadSecurityPrint",
+        query: {
+          id: data.id,
+          type,
+        },
+      });
+    },
+    handleDetail(data, type) {
+      this.$router.push({
+        path: "roadSecurityDetails",
+        query: {
+          id: data.id,
+          type,
+        },
+      });
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    },
+    handlePageChange({ currentPage, pageSize }) {
+      this.table.page.currentPage = currentPage;
+      this.table.page.pageSize = pageSize;
+      this.getData();
+    },
+    async getData() {
+      this.table.loading = true;
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+      };
+      if (param.xcdate?.length > 0) {
+        param.startTime = moment(param.xcdate[0]).format("YYYY-MM-DD");
+        param.endTime = moment(param.xcdate[1]).format("YYYY-MM-DD");
+      }
+      if (param.date?.length > 0) {
+        param.beginReportTime = moment(param.date[0]).format("YYYY-MM-DD");
+        param.beginReportTime = moment(param.date[1]).format("YYYY-MM-DD");
+      }
+      const res = await getcxList(param);
+      this.table.datas = res.rows;
+      // this.table.datas = [1];
+      this.table.page.total = res.total;
+      this.table.loading = false;
+    },
+  },
+};
+</script>
+
+<style></style>

@@ -1,0 +1,51 @@
+// 赔补偿管理
+import request from '@/utils/request'
+// 赔补偿分析-概要统计情况
+export function getClaimTotalInfo(data) {
+  return request({
+    url: '/roadProducts/tReportClaimInfo/getClaimTotalInfo',
+    method: 'post',
+    data: data
+  })
+}
+// 赔补偿列表
+export function getReportClaimList(data) {
+  return request({
+    url: '/roadProducts/tReportClaimInfo/reportClaimList',
+    method: 'post',
+    data: data
+  })
+}
+// 赔补偿查询列表
+// export function getReportClaimQueryList(data) {  
+// 赔补偿查询
+export function getclaimQueryList(data) {
+  return request({ 
+    url: '/roadProducts/tReportClaimInfo/claimQueryList',
+    method: 'post',
+    data: data
+  })
+}
+// 赔补偿详细
+export function getDetails(id) {
+  return request({
+    url: `/roadProducts/tReportClaimInfo/detail/${id}`,
+    method: 'get'
+  })
+}
+// 导出报表
+export function exporttReportClaimInfo(data) {
+  return request({
+    url: '/roadProducts/tReportClaimInfo/export',
+    method: 'post',
+    // responseType: 'blob',
+    data: data
+  })
+}
+// 在线获取编辑文档
+export function editOnlyOffice(id) {
+  return request({
+    url: `/onlyOffice/edit/${id}`,
+    method: 'get'
+  })
+}
