@@ -2,7 +2,7 @@
 <template>
   <div class="app_container" v-loading="loading">
     <baidu-map class="map" style="width: 100%; height: 860px" :zoom="startPosition.lng ? 12:8" :scroll-wheel-zoom="true"
-               :double-click-zoom="false" :center="startPosition.lng ? startPosition:baiduMap.center">
+               :double-click-zoom="false" :center="startPosition.lng ? startPosition:baiduMap.center" mapType="BMAP_HYBRID_MAP">
       <bm-polyline :path="polylinePath" stroke-color="red" :stroke-opacity="1"
                    :stroke-weight="4"></bm-polyline>
       <bm-marker :top="true" :position="startPosition" :icon="{
