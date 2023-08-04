@@ -145,7 +145,27 @@
         </div>
         <div class="acident">
           <p>各月路赔发生情况</p>
-          <div ref="tChart" style="height: 235px; width: 100%"></div>
+
+          <!-- <div ref="tChart" style="height: 235px; width: 100%"></div> -->
+
+          <!-- 数据多时转换成表格 -->
+          <div class="b_table">
+            <div class="t_item header">
+              <div class="item">排名</div>
+              <div class="item">月份</div>
+              <div class="item">次数</div>
+            </div>
+            <div class="t_item" v-for="(item, index) in claimTimeList" :key="index">
+              <div class="item">
+                <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index +
+                  1
+                }}</div>
+              </div>
+              <div class="item">{{ item.time }}月</div>
+              <div class="item">{{ item.claimCnt }}</div>
+            </div>
+          </div>
+
         </div>
         <!--        <el-tabs v-model="activeName">-->
         <!--          <el-tab-pane label="各月路赔发生情况" name="1"></el-tab-pane>-->
@@ -266,7 +286,25 @@
         </div>
         <div class="income">
           <p>各月路赔收入情况</p>
-          <div id="t1Chart" style="height: 235px; width: 100%"></div>
+          <!-- <div id="t1Chart" style="height: 235px; width: 100%"></div> -->
+          <!-- 数据多时转换成表格 -->
+          <div class="b_table">
+            <div class="t_item header">
+              <div class="item">排名</div>
+              <div class="item">月份</div>
+              <div class="item">收入</div>
+            </div>
+            <div class="t_item" v-for="(item, index) in claimTimeList" :key="index">
+              <div class="item">
+                <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index +
+                  1
+                }}</div>
+              </div>
+              <div class="item">{{ item.time }}月</div>
+              <div class="item">{{ item.claimAmount }}</div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
@@ -320,8 +358,8 @@ export default {
         month: moment(new Date()).format('MM')
       },
 
-       // 单选框绑定数据
-       radio: '1',
+      // 单选框绑定数据
+      radio: '1',
 
     };
   },
@@ -335,7 +373,7 @@ export default {
               value: e.claimCnt,
             };
           });
-          tChartOption.show(arr);
+          // tChartOption.show(arr);
         }
         if (value == 2) {
           const arr = this.claimTimeList.map((e) => {
@@ -344,7 +382,7 @@ export default {
               value: e.claimAmount,
             };
           });
-          tChartOption.show(arr);
+          // tChartOption.show(arr);
         }
       },
     },
@@ -394,7 +432,7 @@ export default {
         }
       ]
     })
-    this.t1Chart = echarts.init(document.getElementById('t1Chart'));
+    // this.t1Chart = echarts.init(document.getElementById('t1Chart'));
   },
   methods: {
     async getDptData() {
@@ -406,6 +444,7 @@ export default {
       // 当按月查询时修改字段值
       param.year = this.radio == '1' ? param.year : param.month
       const res = await getClaimTotalInfo(param);
+      console.log(res.data);
       this.statClaimSummary = res.data.statClaimSummary;
       this.claimOrgList = res.data.claimOrgList;
       this.claimTimeList = res.data.claimTimeList;
@@ -446,84 +485,85 @@ export default {
         if (!e.claimAmount) e.claimAmount == 0
         obj1.arr2.push(e.claimAmount)
       });
-      tChartOption.init(this.$refs["tChart"]);
-      tChartOption.show(arr5);
-      this.t1Chart.setOption(
-        {
-          grid: {
-            left: '3%',
-            right: '4%',
-            bottom: '3%',
-            top: '6%',
-            containLabel: true
-          },
-          xAxis: {
-            name: '',
-            type: 'category',
-            boundaryGap: true,
-            axisLine: {
-              lineStyle: {
-                type: 'solid',
-                color: '#999999', //左边线的颜色
-              }
-            },
-            axisLabel: {
-              textStyle: {
-                color: '#999999', //坐标值得具体的颜色
-              }
-            },
-            axisTick: { // 去除坐标轴上的刻度线
-              show: false
-            },
-            data: obj1.arr1
-          },
-          yAxis: {
-            type: 'value',
-            splitLine: {
-              lineStyle: {
-                color: "#999999"
-              }
-            },
-            axisTick: { // 去除坐标轴上的刻度线
-              show: false
-            },
-            axisLine: {
-              lineStyle: {
-                type: 'solid',
-                color: '#999999', //左边线的颜色
-              }
-            },
-            axisLabel: {
-              textStyle: {
-                color: '#999999', //坐标值得具体的颜色
-              }
-            },
+      // tChartOption.init(this.$refs["tChart"]);
+      // tChartOption.show(arr5);
+      // this.t1Chart.setOption(
+      //   {
+      //     grid: {
+      //       left: '3%',
+      //       right: '4%',
+      //       bottom: '3%',
+      //       top: '6%',
+      //       containLabel: true
+      //     },
+      //     xAxis: {
+      //       name: '',
+      //       type: 'category',
+      //       boundaryGap: true,
+      //       axisLine: {
+      //         lineStyle: {
+      //           type: 'solid',
+      //           color: '#999999', //左边线的颜色
+      //         }
+      //       },
+      //       axisLabel: {
+      //         textStyle: {
+      //           color: '#999999', //坐标值得具体的颜色
+      //         }
+      //       },
+      //       axisTick: { // 去除坐标轴上的刻度线
+      //         show: false
+      //       },
+      //       data: obj1.arr1
+      //     },
+      //     yAxis: {
+      //       type: 'value',
+      //       splitLine: {
+      //         lineStyle: {
+      //           color: "#999999"
+      //         }
+      //       },
+      //       axisTick: { // 去除坐标轴上的刻度线
+      //         show: false
+      //       },
+      //       axisLine: {
+      //         lineStyle: {
+      //           type: 'solid',
+      //           color: '#999999', //左边线的颜色
+      //         }
+      //       },
+      //       axisLabel: {
+      //         textStyle: {
+      //           color: '#999999', //坐标值得具体的颜色
+      //         }
+      //       },
 
-          },
-          series: [
-            {
-              type: 'bar',
-              data: obj1.arr2,
-              barWidth: 15,
-              itemStyle: {
-                normal: {
-                  //这里是颜色
-                  color: '#008AFF',
-                  barBorderRadius: [40, 40, 40, 40],
-                  label: {
-                    show: true,
-                    position: 'top',
-                    color: '#2F2F2F',
-                    formatter: function (params) {
-                      return params.value
-                    },
-                  }
-                }
-              }
-            }
-          ]
-        }
-      )
+      //     },
+      //     series: [
+      //       {
+      //         type: 'bar',
+      //         data: obj1.arr2,
+      //         barWidth: 15,
+      //         itemStyle: {
+      //           normal: {
+      //             //这里是颜色
+      //             color: '#008AFF',
+      //             barBorderRadius: [40, 40, 40, 40],
+      //             label: {
+      //               show: true,
+      //               position: 'top',
+      //               color: '#2F2F2F',
+      //               formatter: function (params) {
+      //                 return params.value
+      //               },
+      //             }
+      //           }
+      //         }
+      //       }
+      //     ]
+      //   }
+      // )
+    
       if (this.gly) {
         pChartOption.init(this.$refs["pChart"]);
         pChartOption2.init(this.$refs["sChart"]);
@@ -754,6 +794,87 @@ export default {
     }
   }
 
+  .income,
+  .acident {
+      .b_table {
+        height: 80%;
+        background: #FFFFFF;
+        // border: 1px solid #E0E0E0;
+        padding: 0 12px 12px;
+        margin-top: 12px;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        position: relative;
+
+        &::-webkit-scrollbar {
+          display: none
+        }
+
+
+        .t_item {
+          width: 100%;
+          height: 40px;
+          display: flex;
+          justify-content: space-between;
+          .item {
+            flex: 1;
+            font-size: 14px;
+            color: #999999;
+            border-bottom: 1px solid #EAEAEA;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+
+          .one {
+            width: 22px;
+            height: 22px;
+            background: #FF0202;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+          }
+          .two {
+            width: 22px;
+            height: 22px;
+            background: #FF7302;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+
+          .three {
+            width: 22px;
+            height: 22px;
+            background: #FFAF02;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+        }
+
+        .header {
+          background: #F1F6FF;
+          position: sticky;
+          left: 0;
+          top: 0;
+          z-index: 1;
+
+          .item {
+            border: none;
+          }
+        }
+      }
+    }
+
   .acident {
     width: 547px;
     height: 288px;
@@ -765,6 +886,9 @@ export default {
       padding: 17px 0 0 16px;
       margin: 0
     }
+
+  
+
   }
 
   .pc {

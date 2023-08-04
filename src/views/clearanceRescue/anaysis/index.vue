@@ -56,19 +56,60 @@
 
         <div ref="pbcChart-gd" style="width: 70%; height: 235px; margin: 0 auto;"></div>
 
+
+
+
       </ChartCard>
 
       <ChartCard :title="'各公司清障救援工单数（次）统计'">
-        <div ref="tChart-gd" style="height: 314px; width: 100%"></div>
+
+        <div class="b_table">
+          <div class="t_item header">
+            <div class="item">排名</div>
+            <div class="item">公司</div>
+            <div class="item">次数</div>
+          </div>
+
+          <div class="t_item" v-for="(item, index) in companyGsGdRatioList" :key="index">
+            <div class="item">
+              <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index + 1
+              }}</div>
+            </div>
+            <div class="item">{{ item.company
+            }}</div>
+            <div class="item">{{ item.totalCount }}</div>
+          </div>
+        </div>
+
+        <!-- <div ref="tChart-gd" style="height: 314px; width: 100%"></div> -->
         <!-- <div ref="pbcChart" style="width: 70%; height: 235px; margin: 0 auto;"></div> -->
 
       </ChartCard>
 
 
       <ChartCard :title="'各公司清障救援作业里程（km）统计'">
-        <div ref="tChart" style="height: 314px; width: 100%"></div>
+        <!-- <div ref="tChart" style="height: 314px; width: 100%"></div> -->
         <!-- <div ref="pbcChart" style="width: 70%; height: 235px; margin: 0 auto;"></div> -->
+        
 
+        <div class="b_table">
+          <div class="t_item header">
+            <div class="item">排名</div>
+            <div class="item">公司</div>
+            <div class="item">里程</div>
+          </div>
+
+          <div class="t_item" v-for="(item, index) in companyMileagelist" :key="index">
+            <div class="item">
+              <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index + 1
+              }}</div>
+            </div>
+            <div class="item">{{ item.company
+
+            }}</div>
+            <div class="item">{{ item.totalMileage }}</div>
+          </div>
+        </div>
       </ChartCard>
 
 
@@ -81,8 +122,25 @@
 
       <ChartCard :title="'各公司清障救援收入（万元）统计'">
 
-        <div ref="tChart-sr" style="width: 70%; height: 235px; margin: 0 auto;"></div>
+        <!-- <div ref="tChart-sr" style="width: 70%; height: 235px; margin: 0 auto;"></div> -->
 
+        <div class="b_table">
+          <div class="t_item header">
+            <div class="item">排名</div>
+            <div class="item">公司</div>
+            <div class="item">金额</div>
+          </div>
+
+          <div class="t_item" v-for="(item, index) in companyGsSrRatioList" :key="index">
+            <div class="item">
+              <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index + 1
+              }}</div>
+            </div>
+            <div class="item">{{ item.company
+            }}</div>
+            <div class="item">{{ item.totalAmount }}</div>
+          </div>
+        </div>
       </ChartCard>
 
       <!-- <ChartCard :title="'被清车辆类型统计'">
@@ -155,7 +213,9 @@ export default {
       depList: [],
       companyGsGdRatioList: [],
       sortList: [],
-      companyMileagelist: [] //月排行
+      companyMileagelist: [] ,//月排行,
+      // 各公司清障救援收入（万元）统计
+      companyGsSrRatioList:[]
     };
   },
 
@@ -262,7 +322,7 @@ export default {
     async getData() {
       let obj = {};
       obj.companyId = this.formInline.companyId;
-      obj.year = this.radio=='1'?this.formInline.date:this.formInline.month;
+      obj.year = this.radio == '1' ? this.formInline.date : this.formInline.month;
       obj.yearMonth = this.formInline.time;
       obj.orgType = this.activeName == 1 ? 2 : this.activeName == 2 ? 1 : null;
       const res = await reqGetCount(obj)
@@ -273,6 +333,8 @@ export default {
       this.totalAmount = res.data.totalAmount;
       this.totalMileage = res.data.totalMileage
       this.hbMileage = res.data.hbMileage
+      // 各公司清障救援收入（万元）统计
+      this.companyGsSrRatioList =  res.data.companyGsSrRatioList
       // 公司工单比例
       this.companyGsGdRatioList = res.data.companyGsGdRatioList || [];
       // 里程统计
@@ -281,6 +343,7 @@ export default {
 
       // 公司收入
       let ls1 = res.data.companyGsSrRatioList || [], ls1s = [];
+      console.log(ls1);
       // 清障类型占比
       let ls2 = res.data.qzLxRatioList || [], ls2s = [];
       // 
@@ -335,8 +398,8 @@ export default {
       czllChartOption.show(ls1s, '', res.data.totalCompanyAmount);
 
       // 各公司清障救援收入（万元）统计
-      tChartOption.init(this.$refs["tChart-sr"]);
-      tChartOption.show(ls1s);
+      // tChartOption.init(this.$refs["tChart-sr"]);
+      // tChartOption.show(ls1s);
 
 
       //  清障救援类型占比
@@ -349,16 +412,16 @@ export default {
       // tChartOption.show(ls4s);
 
       // 里程统计
-      tChartOption.init(this.$refs["tChart"]);
-      tChartOption.show(ls5s);
+      // tChartOption.init(this.$refs["tChart"]);
+      // tChartOption.show(ls5s);
 
       // 各公司清障救援工单占比统计
       pChartOption.init(this.$refs["pbcChart-gd"]);
       pChartOption.show(ls6s);
 
       // 各公司清障救援工单数
-      tChartOption.init(this.$refs["tChart-gd"]);
-      tChartOption.show(ls7s);
+      // tChartOption.init(this.$refs["tChart-gd"]);
+      // tChartOption.show(ls7s);
     },
   },
 };
@@ -384,10 +447,93 @@ export default {
     flex-wrap: nowrap;
     justify-content: space-between;
     margin-top: 20px;
+    flex-wrap: wrap;
+
+    .b_table {
+      height: 314px;
+      background: #FFFFFF;
+      // border: 1px solid #E0E0E0;
+      padding: 0 12px 12px;
+      margin-top: 12px;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+
+      &::-webkit-scrollbar {
+        display: none
+      }
+
+
+      .t_item {
+        width: 100%;
+        height: 40px;
+        display: flex;
+        justify-content: space-between;
+
+
+        .item {
+          flex: 1;
+          font-size: 14px;
+          color: #999999;
+          border-bottom: 1px solid #EAEAEA;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .one {
+          width: 22px;
+          height: 22px;
+          background: #FF0202;
+          border-radius: 50%;
+          color: #fff;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+        }
+
+        .two {
+          width: 22px;
+          height: 22px;
+          background: #FF7302;
+          color: #fff;
+          border-radius: 50%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .three {
+          width: 22px;
+          height: 22px;
+          background: #FFAF02;
+          border-radius: 50%;
+          color: #fff;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+
+      .header {
+        background: #F1F6FF;
+        position: sticky;
+        left: 0;
+        top: 0;
+        z-index: 1;
+
+
+        .item {
+          border: none;
+        }
+      }
+    }
+
   }
 
   .chart-card-list {
-    flex-wrap: wrap;
     // .card {
     //   width: 32%;
     //   background-color: #fff;

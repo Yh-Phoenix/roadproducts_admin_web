@@ -101,11 +101,47 @@
 
       <ChartCard :title="'各月涉路施工数量情况'">
 
+        <!-- <div v-if="statTimeList.length > 1" ref="tChartNum" style="height: 314px;width: 100%;"></div> -->
+
+        <!-- 数据多时转换成表格 -->
+        <div class="b_table">
+          <div class="t_item header">
+            <div class="item">排名</div>
+            <div class="item">月份</div>
+            <div class="item">次数</div>
+          </div>
+          <div class="t_item" v-for="(item, index) in info.statTimeList" :key="index">
+            <div class="item">
+              <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index + 1
+              }}</div>
+            </div>
+            <div class="item">{{ item.time }}月</div>
+            <div class="item">{{ item.totalCount }}</div>
+          </div>
+        </div>
+
       </ChartCard>
 
       <ChartCard :title="'各月涉路施工赔补偿收入情况'">
 
-        <div ref="tChart" style="height: 314px;width: 100%;"></div>
+        <!-- <div ref="tChart" style="height: 314px;width: 100%;"></div> -->
+
+        <!-- 数据多时转换成表格 -->
+        <div class="b_table">
+          <div class="t_item header">
+            <div class="item">排名</div>
+            <div class="item">月份</div>
+            <div class="item">次数</div>
+          </div>
+          <div class="t_item" v-for="(item, index) in info.statTimeList" :key="index">
+            <div class="item">
+              <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index + 1
+              }}</div>
+            </div>
+            <div class="item">{{ item.time }}月</div>
+            <div class="item">{{ item.totalCount }}</div>
+          </div>
+        </div>
 
       </ChartCard>
 
@@ -141,13 +177,13 @@
             <div class="item">月份</div>
             <div class="item">次数</div>
           </div>
-          <div class="t_item" v-for="(item, index) in info.totalCountRankList" :key="index">
+          <div class="t_item" v-for="(item, index) in info.statOrgList" :key="index">
             <div class="item">
               <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index + 1
               }}</div>
             </div>
-            <div class="item">{{ item.name }}月</div>
-            <div class="item">{{ item.data }}</div>
+            <div class="item">{{ item.orgName }}月</div>
+            <div class="item">{{ item.totalCount }}</div>
           </div>
         </div>
 
@@ -274,11 +310,11 @@ export default {
       this.depList = res.data;
     },
     async getData() {
-       // 当按月查询时修改字段值
+      // 当按月查询时修改字段值
       //  const param = this.formInline
       //  param.year = this.radio == '1' ? param.year : ''
       //  param.month = this.radio == '2' ? param.month : ''
-      const res = await getRoadConstruct({...this.formInline})
+      const res = await getRoadConstruct({ ...this.formInline })
       this.info = res.data
       console.log(this.info);
       let arr = res.data.orgTypeList.map(e => {
@@ -307,6 +343,7 @@ export default {
       total = arr3.reduce((t, c) => { return t + c.value }, 0)
       czllChartOption.init(this.$refs["pbcChart"]);
       czllChartOption.show(arr3, '', total);
+
       this.activeName = '1'
       this.statTimeList = res.data.statTimeList
       const arr4 = this.statTimeList.map(e => {
@@ -316,8 +353,21 @@ export default {
         }
       })
 
-      tChartOption.init(this.$refs["tChart"]);
-      tChartOption.show(arr4)
+      // 各月涉路施工赔补偿收入情况
+      // tChartOption.init(this.$refs["tChart"]);
+      // tChartOption.show(arr4, {
+      //   color: '#a67ae4'
+      // })
+
+      // 各月涉路施工数量情况
+      // 数据多于1时转成表格形式(这里没做判断 需要判断的是里面的数据有值 而不是null)
+      // if (arr4.length < 1) {
+      //   tChartOption.init(this.$refs["tChartNum"]);
+      //   tChartOption.show(arr4, {
+      //     color: '#008aff'
+      //   })
+      // }
+
       // tChartOption.show(arr4)
     },
   }
@@ -349,20 +399,30 @@ export default {
       min-height: 363px;
     }
 
+
+
     .b_table {
       height: 314px;
       background: #FFFFFF;
       // border: 1px solid #E0E0E0;
-      padding: 12px;
+      padding: 0 12px 12px;
+      margin-top: 12px;
       box-sizing: border-box;
       overflow-x: hidden;
       overflow-y: auto;
+      position: relative;
+
+      &::-webkit-scrollbar {
+        display: none
+      }
+
 
       .t_item {
         width: 100%;
         height: 40px;
         display: flex;
         justify-content: space-between;
+
 
         .item {
           flex: 1;
@@ -409,8 +469,15 @@ export default {
         }
       }
 
+
+
       .header {
         background: #F1F6FF;
+        position: sticky;
+        left: 0;
+        top: 0;
+        z-index: 1;
+
 
         .item {
           border: none;

@@ -85,6 +85,10 @@ export default {
     curOption = this.lineOption
     curOption.xAxis.data = x;
     curOption.series[0].data = y;
+
+    // 设置具体数值长条的颜色
+    if (params?.color) curOption.series[0].itemStyle.normal.color = params.color ? params.color : '#FA9466';
+
     echarts.init(this.$el).clear()
     echarts.init(this.$el).setOption(curOption);
   },
