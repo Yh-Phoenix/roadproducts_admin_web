@@ -3,7 +3,7 @@
   <div class="app-container">
 
 
-    <div class="bg-div" >
+    <div class="bg-div">
 
 
       <el-form :model="ruleForm" ref="queryForm" :rules="rules" :inline="true" label-width="140px"
@@ -20,10 +20,9 @@
         <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input>
       </el-form-item> -->
         <el-row>
-          <el-col :span="8">
+          <el-col :span="6">
             <el-form-item label="报警电话" prop="policePhone">
-              <el-input v-model="ruleForm.policePhone" :maxlength="11" placeholder="请输入报警电话" clearable
-                style="width:217px" />
+              <el-input v-model="ruleForm.policePhone" :maxlength="11" placeholder="请输入报警电话" clearable />
             </el-form-item>
           </el-col>
           <!-- <el-form-item label="所属公司" prop="companyId">
@@ -32,7 +31,7 @@
         </el-select>
       </el-form-item> -->
           <!-- <el-form-item label="信息来源" prop="sourceId"> -->
-          <el-col :span="8">
+          <el-col :span="6">
             <el-form-item label="信息来源">
               <el-select v-model="ruleForm.sourceId" clearable placeholder="请选择信息来源">
                 <el-option v-for="item in xxlyList" :key="item.dictValue" :label="item.dictLabel"
@@ -43,7 +42,7 @@
           </el-col>
 
           <!-- <br /> -->
-          <el-col :span="8">
+          <el-col :span="6">
             <el-form-item label="来电时间" prop="incomingCallDate">
               <el-date-picker v-model="ruleForm.incomingCallDate" type="datetime" format="yyyy-MM-dd HH:mm"
                 placeholder="选择日期时间">
@@ -52,132 +51,6 @@
           </el-col>
 
         </el-row>
-        </el-form>
-        
-        <el-form :model="ruleForm" ref="queryForm" :rules="rules" :inline="true" label-width="140px"
-        style="background-color: #fff; margin-bottom: 15px;">
-        <div class="header">被救援车辆信息</div>
-        <el-row>
-
-          <el-col :span="8">
-          <el-form-item label="清障路段" prop="sectionId">
-            <el-select v-model="ruleForm.sectionId" @change="changesgld" placeholder="请选择">
-              <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="路线方向" prop="direction">
-            <el-select v-model="ruleForm.direction" placeholder="请选择">
-              <el-option v-for="(item, index) in ldfx" :key="index" :label="item.value" :value="item.key"></el-option>
-            </el-select>
-            <!-- <el-input v-model="ruleForm.direction" placeholder="请输入路线方向" clearable /> -->
-          </el-form-item>
-        </el-col>
-
-        <el-col :span="8">
-          <el-form-item label="位置">
-            <div style="display: flex">
-              <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 120px">
-                <template slot="prepend">{{ ruleForm.rampCode }}K</template>
-              </el-input>
-              <el-input placeholder="米" v-model="ruleForm.locationM" style="width: 100px">
-                <template slot="prepend">+</template>
-              </el-input>
-            </div>
-          </el-form-item>
-        </el-col>
-
-
-        </el-row>
-        <!--      <el-form-item label="清障服务费">-->
-        <!--        <el-input-number-->
-        <!--          v-model="ruleForm.qzfwf"-->
-        <!--          :precision="2"-->
-        <!--          placeholder="请输入清障服务费"-->
-        <!--          clearable-->
-        <!--        />元-->
-        <!--      </el-form-item>-->
-        <el-row>
-
-        <div v-for="(item, index) in ruleForm.rescueVehicleList" :key="index">
-          <el-col :span="8">
-          <el-form-item label="客户姓名">
-            <el-input @focus="setRescueVehicleListI($event, index)" v-model="item.rescuedName" placeholder="请输入客户姓名"
-              clearable />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="车牌号码">
-            <el-input @focus="setRescueVehicleListI($event, index)" v-model="item.rescuedWreckerNumber"
-              placeholder="请输入车号码" clearable />
-          </el-form-item>
-        </el-col>
-
-        <el-col :span="8">
-          <el-form-item label="车辆类型">
-            <el-select @focus="setRescueVehicleListI($event, index)" v-model="item.vehicleType" clearable
-              placeholder="请选择车辆类型">
-              <el-option v-for="item in item.cxList" :key="item.dictValue" :label="item.dictLabel"
-                :value="item.dictValue"></el-option>
-            </el-select>
-          </el-form-item>
-        </el-col>
-
-        <el-col :span="8">
-          <el-form-item label="清障类型">
-            <el-select v-model="item.qzLx" @focus="setRescueVehicleListI($event, index)" clearable placeholder="请选择清障类型">
-              <el-option v-for="item in item.sglxList" :key="item.dictValue" :label="item.dictLabel"
-                :value="item.dictValue"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-button type="primary" @click.prevent="addVehicle()">+增加</el-button>
-          <el-button v-if="index != 0" type="danger" @click.prevent="removeVehicle(item)">删除</el-button>
-        </el-col>
-
-        </div>
-        <!--      <el-form-item label="品牌">-->
-        <!--        <el-input v-model="ruleForm.brand" placeholder="请输入品牌" clearable />-->
-        <!--      </el-form-item>-->
-       
-
-        <!-- <br />
-          < <el-form-item label="信息来源" prop="sourceId"> -->
-        <el-col :span="8">
-          <el-form-item label="信息来源">
-            <el-select v-model="ruleForm.sourceId" clearable placeholder="请选择信息来源">
-              <el-option v-for="item in xxlyList" :key="item.dictValue" :label="item.dictLabel"
-                :value="item.dictValue"></el-option>
-            </el-select>
-            <!-- <el-input v-model="ruleForm.sourceId" placeholder="请输入" clearable /> -->
-          </el-form-item>
-        </el-col>
-
-        <el-col :span="8">
-            <el-form-item label="来电时间" prop="incomingCallDate">
-              <el-date-picker v-model="ruleForm.incomingCallDate" type="datetime" format="yyyy-MM-dd HH:mm"
-                placeholder="选择日期时间">
-              </el-date-picker>
-            </el-form-item>
-          </el-col>
-
-      </el-row>
-
-        <el-row>
-          <!-- <br /> -->
-      
-
-
-
-
-        <el-col :span="12">
-        <el-form-item label="事件描述">
-          <el-input v-model="ruleForm.note" type="textarea" :rows="4" placeholder="请输入" style="width: 400px" clearable />
-        </el-form-item>
-      </el-col>
-    </el-row>
-
-
       </el-form>
 
 
@@ -186,7 +59,7 @@
         <div class="header">被救援车辆信息</div>
 
         <el-row>
-          <el-col :span="8">
+          <el-col :span="6">
             <el-form-item label="清障路段" prop="sectionId">
               <el-select v-model="ruleForm.sectionId" @change="changesgld" placeholder="请选择">
                 <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
@@ -194,7 +67,7 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
+          <el-col :span="6">
             <el-form-item label="路线方向" prop="direction">
               <el-select v-model="ruleForm.direction" placeholder="请选择">
                 <el-option v-for="(item, index) in ldfx" :key="index" :label="item.value" :value="item.key"></el-option>
@@ -203,14 +76,14 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
-            <el-form-item label="位置">
+          <el-col :span="6">
+            <el-form-item label="桩号位置">
 
               <div style="display: flex">
-                <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 120px">
+                <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
                   <template slot="prepend">{{ ruleForm.rampCode }}K</template>
                 </el-input>
-                <el-input placeholder="米" v-model="ruleForm.locationM" style="width: 100px">
+                <el-input placeholder="米" v-model="ruleForm.locationM" style="width: 96px">
                   <template slot="prepend">+</template>
                 </el-input>
               </div>
@@ -228,15 +101,21 @@
         <!--          clearable-->
         <!--        />元-->
         <!--      </el-form-item>-->
-        <br />
         <el-row>
-          <el-col :span="8">
-            <el-form-item label="车牌号">
+
+          <el-col :span="6">
+            <el-form-item label="客户姓名">
+              <el-input v-model="ruleForm.rescuedName" placeholder="请输入客户姓名" clearable />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6">
+            <el-form-item label="车牌号码">
               <el-input v-model="ruleForm.clearingVehicle" placeholder="请输入车牌号" clearable />
             </el-form-item>
           </el-col>
-          <el-col :span="8">
-            <el-form-item label="车型">
+          <el-col :span="6">
+            <el-form-item label="车辆类型">
               <!-- <el-input
           v-model="ruleForm.vehicleModelid"
           placeholder="请输入"
@@ -249,8 +128,8 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="8">
-            <el-form-item label="清障救援类型">
+          <el-col :span="6">
+            <el-form-item label="清障类型">
               <el-select v-model="ruleForm.sglxId" clearable placeholder="请选择事故类型">
                 <el-option v-for="item in sglxList" :key="item.dictValue" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
@@ -258,18 +137,28 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="客户姓名">
-          <el-input v-model="ruleForm.rescuedName" placeholder="请输入客户姓名" clearable />
-        </el-form-item>
+
         <!--      <el-form-item label="品牌">-->
         <!--        <el-input v-model="ruleForm.brand" placeholder="请输入品牌" clearable />-->
         <!--      </el-form-item>-->
-        <br />
-        <el-form-item label="事件描述">
-          <el-input v-model="ruleForm.note" type="textarea" :rows="4" placeholder="请输入" style="width: 400px" clearable />
-        </el-form-item>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="事件描述">
+              <el-input v-model="ruleForm.note" type="textarea" :rows="4" placeholder="请输入" style="width: 625px"
+                clearable />
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="12">
+            <el-form-item label="注意事项">
+              <el-input v-model="ruleForm.record" type="textarea" :rows="4" placeholder="请输入注意事项" style="width: 625px"
+                clearable />
+            </el-form-item>
+          </el-col>
+
+
+        </el-row>
         <!-- <br />
->>>>>>> bb86f04 (修改UI)
       <div class="header">派发信息</div>
       <el-form-item label="清障车牌号" prop="wreckerNumberId">
         <el-select v-model="ruleForm.wreckerNumberId" placeholder="请选择">
@@ -310,39 +199,52 @@
           ></el-option>
         </el-select>
       </el-form-item> -->
-        <br />
-
       </el-form>
 
 
       <el-form :model="ruleForm" ref="queryForm" :rules="rules" :inline="true" label-width="140px"
         style="background-color: #fff; margin: 15px 0;">
 
-        <div v-if="!$route.query.id">
+        <div style=" min-height: 180px;" v-if="!$route.query.id">
 
           <div class="header">派发信息</div>
 
 
 
           <div v-for="(item, index) in ruleForm.rescueList" :key="index" class="r__wrap">
+
             <el-row>
-              <el-col :span="8">
+              <el-col :span="6">
                 <el-form-item class="" el-form-item label="单位名称" prop="company">
+                  <el-row>
+                    <el-col :span="12">
+                      <el-input class="w_w change-input-w change-input-w2 " v-model="item.company" :disabled="index == 0"
+                        v-if="index == 0">
+                      </el-input>
 
-                  <el-input class="w_w change-input-w" v-model="item.company" :disabled="index == 0" v-if="index == 0">
-                  </el-input>
+                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)" @change="setItemCompany"
+                        v-else v-model="item.companyId" clearable placeholder="请选择">
 
+                        <el-option v-for="item in item.depList" :key="item.deptId" :label="item.deptName"
+                          :value="item.deptId"></el-option>
+                      </el-select>
+                    </el-col>
+                    <el-col :span="12">
+                      <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
+                        v-if="index == 0"></el-input>
+                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)" @change="setItemOrg"
+                        v-else v-model="item.orgId" clearable placeholder="请选择">
+                        <el-option v-for="item in item.orgList" :key="item.deptId" :label="item.deptName"
+                          :value="item.deptId"></el-option>
+                      </el-select>
+                    </el-col>
 
-                  <el-select style="width: 217px" @focus="setRescueListI($event, index)" @change="setItemCompany" v-else
-                    v-model="item.companyId" clearable placeholder="请选择">
+                  </el-row>
 
-                    <el-option v-for="item in item.depList" :key="item.deptId" :label="item.deptName"
-                      :value="item.deptId"></el-option>
-                  </el-select>
                 </el-form-item>
               </el-col>
 
-              <el-col :span="8">
+              <!-- <el-col :span="6">
                 <el-form-item class="change-input-w" label="部门名称" prop="orgDesc">
                   <el-input class="w_w" v-model="item.orgDesc" :disabled="index == 0" v-if="index == 0"></el-input>
                   <el-select @focus="setRescueListI($event, index)" @change="setItemOrg" v-else v-model="item.orgId"
@@ -351,9 +253,9 @@
                       :value="item.deptId"></el-option>
                   </el-select>
                 </el-form-item>
-              </el-col>
-              
-              <el-col :span="8">
+              </el-col> -->
+
+              <el-col :span="6">
                 <el-form-item label="清障车牌号" :prop="'rescueList.' + index + '.wreckerNumberId'" :rules="{
                   required: true,
                   message: '清障车牌号不能为空',
@@ -367,73 +269,104 @@
                 </el-form-item>
               </el-col>
 
+              <el-col :span="6">
+                <el-form-item label="清障司机" :prop="'rescueList.' + index + '.driverId'" :rules="{
+                  required: true,
+                  message: '清障司机不能为空',
+                  trigger: 'change',
+                }">
+                  <el-select @focus="setRescueListI($event, index)" @change="setItemDriver" v-model="item.driverId"
+                    clearable placeholder="请选择清障司机">
+                    <el-option v-for="item in item.qzsjList" :key="item.userId" :label="item.nickName"
+                      :value="item.userId"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+
+              <el-col :span="6">
+
+                <el-form-item label-width="80px" label="清障人员" :prop="'rescueList.' + index + '._personnelIds'" :rules="{
+                  required: true,
+                  message: '清障人员不能为空',
+                  trigger: 'change',
+                }">
+                  <el-row>
+                    <el-col :span="20">
+                      <el-select @focus="setRescueListI($event, index)" @change="setItemPersonnel"
+                        v-model="item._personnelIds" multiple clearable placeholder="请选择清障人员">
+                        <el-option v-for="item in item.qzryList" :key="item.userId" :label="item.nickName"
+                          :value="item.userId"></el-option>
+                      </el-select>
+                    </el-col>
+                    <el-col :span="4">
+                      <el-button v-show="ruleForm.rescueList.length > 1 && index == 0" type="primary"
+                        @click.prevent="addDomain(index)">添加</el-button>
+
+                      <el-button v-if="index != 0" type="danger" @click.prevent="removeDomain(item)">删除</el-button>
+                    </el-col>
+                  </el-row>
+                  <!-- <el-button v-if="ruleForm.coordinate == 1" type="primary" @click.prevent="addDomain(index)">添加</el-button>
+                <el-button v-if="ruleForm.coordinate == 1 && index != 0" type="danger"
+                  @click.prevent="removeDomain(item)">删除</el-button> -->
+                </el-form-item>
+              </el-col>
+
+              <el-col :span="6" v-if="index == 0">
+                <el-form-item label=" ">
+
+                  <!-- <el-select @change="setCoordinate" v-model="ruleForm.coordinate" placeholder="请选择">
+                    <el-option v-for="item in coordinateLs" :key="item.value" :label="item.label" :value="item.value">
+                    </el-option>
+                  </el-select> -->
+
+                  <div class="cooperate-div" :class="{ 'active': isCooperate }" @click="setCoordinate()">
+                    是否需要其他单位出车配合
+
+                    <div class="icon" v-show="isCooperate">
+
+                      <svg t="1691142899572" class="icon" viewBox="0 0 1024 1024" version="1.1"
+                        xmlns="http://www.w3.org/2000/svg" p-id="2368" width="11" height="11">
+                        <path
+                          d="M843.693959 293.609061 425.255869 712.056362 186.145026 472.947566 66.579883 592.504522 425.255869 951.165158 963.260126 413.174204Z"
+                          p-id="2369" fill="#fff"></path>
+                      </svg>
+
+
+                    </div>
+                  </div>
+
+                </el-form-item>
+              </el-col>
+
             </el-row>
 
 
-            <el-col :span="8">
-              <el-form-item label="清障司机" :prop="'rescueList.' + index + '.driverId'" :rules="{
-                required: true,
-                message: '清障司机不能为空',
-                trigger: 'change',
-              }">
-                <el-select @focus="setRescueListI($event, index)" @change="setItemDriver" v-model="item.driverId"
-                  clearable placeholder="请选择清障司机">
-                  <el-option v-for="item in item.qzsjList" :key="item.userId" :label="item.nickName"
-                    :value="item.userId"></el-option>
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="8">
 
-              <el-form-item label="清障人员" :prop="'rescueList.' + index + '._personnelIds'" :rules="{
-                required: true,
-                message: '清障人员不能为空',
-                trigger: 'change',
-              }">
-                <el-select @focus="setRescueListI($event, index)" @change="setItemPersonnel" v-model="item._personnelIds"
-                  multiple clearable placeholder="请选择清障人员">
-                  <el-option v-for="item in item.qzryList" :key="item.userId" :label="item.nickName"
-                    :value="item.userId"></el-option>
-                </el-select>
-                <el-button v-if="ruleForm.coordinate == 1" type="primary" @click.prevent="addDomain(index)">添加</el-button>
-                <el-button v-if="ruleForm.coordinate == 1 && index != 0" type="danger"
-                  @click.prevent="removeDomain(item)">删除</el-button>
-              </el-form-item>
-            </el-col>
+
 
           </div>
 
-          <el-col :span="8">
-            <el-form-item label="是否需要单位配合">
-              <el-select @change="setCoordinate" v-model="ruleForm.coordinate" placeholder="请选择">
-                <el-option v-for="item in coordinateLs" :key="item.value" :label="item.label" :value="item.value">
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
+
 
         </div>
 
-        <br />
-        <el-form-item label="注意事项">
-          <el-input v-model="ruleForm.record" placeholder="请输入注意事项" clearable />
-        </el-form-item>
+
+
         <!-- <el-form-item label="被救援人" prop="rescuedName">
         <el-input v-model="ruleForm.rescuedName" placeholder="请输入清障车牌号" clearable />
       </el-form-item>-->
-        <br />
-        <el-form-item style="margin-left: 40px; margin-top: 20px">
-          <el-button @click="resetForm('queryForm')">取消</el-button>
-          <el-button type="primary" @click="submitForm('queryForm')">{{
-            $route.query.id ? "提交审核" : "提交并发单"
-          }}</el-button>
-        </el-form-item>
+
 
 
 
       </el-form>
 
-
+      <div class="btns" style=" display: flex;justify-content: center;">
+        <el-button @click="resetForm('queryForm')">取消</el-button>
+        <el-button type="primary" @click="submitForm('queryForm')">{{
+          $route.query.id ? "提交审核" : "提交并发单"
+        }}</el-button>
+      </div>
     </div>
 
   </div>
@@ -586,6 +519,8 @@ export default {
           label: "否",
         },
       ],
+      // 是否需要支援
+      isCooperate: false
     };
   },
   created() {
@@ -601,9 +536,9 @@ export default {
     console.log(this.ruleForm);
   },
   methods: {
-    setCoordinate(e) {
-      console.log(e);
-      if (e == 1) this.initData();
+    setCoordinate() {
+      this.isCooperate = !this.isCooperate
+      if (this.isCooperate) this.initData();
       else this.ruleForm.rescueList = [this.ruleForm.rescueList[0]];
     },
     initData() {
@@ -895,8 +830,101 @@ export default {
 
 }
 
+.cooperate-div {
+  width: 206px;
+  border: 1px solid #eee;
+  border-radius: 5px;
+  background-color: #fff;
+  padding: 0px 10px;
+  box-sizing: border-box;
+  font-size: 12px;
+
+  position: relative;
+  cursor: pointer;
+
+  .icon {
+    width: 0;
+    height: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    border: 10px solid #eee;
+    z-index: 0;
+    border-left: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+
+    svg {
+      position: absolute;
+      right: -10px;
+      top: -10px;
+      z-index: 1;
+      border: none;
+      width: 11px;
+      height: 11px;
+    }
+
+
+  }
+
+
+  &.active {
+    background-color: #fff0fe;
+    color: #ff8735;
+
+
+    .icon {
+      border: 10px solid #ff6e04;
+      border-left: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+
+      svg {
+        position: absolute;
+        right: -10px;
+        top: -10px;
+        z-index: 1;
+        border: none;
+        width: 11px;
+        height: 11px;
+      }
+
+    }
+
+  }
+
+
+}
+
 .change-input-w ::v-deep input {
-  width: 217px;
+  width: 206px;
+}
+
+.el-input.el-input--medium.el-input--suffix::v-deep input {
+  width: 206px;
+}
+
+.el-select.el-select--medium::v-deep input {
+  width: 206px;
+}
+
+.el-date-editor.el-input.el-input--medium.el-input--prefix.el-input--suffix.el-date-editor--datetime {
+  width: 206px;
+}
+
+.change-input-w2 {
+  width: 103px;
+  margin-right: 15px;
+
+  &:last-child {
+    margin-right: 3px;
+  }
+}
+
+.change-input-w2 ::v-deep input {
+  width: 100px;
+}
+
+.change-input-w2.el-select.el-select--medium::v-deep input {
+  width: 100%;
 }
 
 .r__wrap+.r__wrap {
