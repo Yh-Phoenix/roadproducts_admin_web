@@ -290,7 +290,7 @@ export default {
             // this.setGpsListData(arr)
         },
         // async setGpsListData(data) {
-        //     await setGpsList(JSON.stringify(data))
+        //     await setGpsList(JSON.stringify(data)) 
         // },
         handleSP(v) {
             console.log(v);
