@@ -964,7 +964,7 @@
                 </el-row>
                 <el-row>
                   <el-col :span="12">
-                    <el-form-item label="事件调查经过及结论" prop="kyjcbl.weather">
+                    <el-form-item label="事件调查经过及结论" prop="kyjcbl.weather" class="change-label-calss">
                       <el-input class="w_w" type="textarea" v-model="item1.record" :rows="8" placeholder="请输入"></el-input>
                     </el-form-item>
                   </el-col>

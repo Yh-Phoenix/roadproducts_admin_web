@@ -2,185 +2,352 @@
 <template>
   <div class="app-container">
     <div class="com_details">
+      <el-form ref="form" :model="detailInfo" label-width="80px">
       <div class="title_wrap">
-        <div class="title">清障服务基本信息</div>
+        <div class="title">基本信息</div>
         <div>
-          <el-popover placement="right" trigger="manual"  v-model="visible">
-<!--            <el-row >-->
-<!--              <div style="font-weight: bold;">请选择回放日期</div>-->
-<!--            </el-row>-->
-<!--            <br />-->
-<!--            <el-row>-->
-<!--              <el-date-picker-->
-<!--                v-model="videoDate"-->
-<!--                type="datetimerange"-->
-<!--                range-separator="至"-->
-<!--                start-placeholder="请选择回放开始日期"-->
-<!--                end-placeholder="请选择回放结束日期"-->
-<!--                value-format="timestamp"-->
-<!--              >-->
-<!--              </el-date-picker>-->
-<!--            </el-row>-->
-<!--            <br />-->
-<!--            <el-row style="text-align: center;">-->
-<!--               <el-button @click="toLaneVideoMap(detailInfo)" type="primary">确定</el-button>-->
-<!--            </el-row>-->
-<!--            <el-button slot="reference"  @click="visible = !visible">查看回放</el-button>-->
-            <el-button slot="reference"  @click="toLaneVideoMap(detailInfo)">查看回放</el-button>
-          </el-popover>
-          <el-button @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
+          <div class="btn-right">
+            <el-button slot="reference" type="primary" class="btn1" icon="el-icon-video-camera-solid" @click="toLaneVideoMap(detailInfo)">视频回放</el-button>
+            <el-button type="warning" icon="el-icon-map-location"  class="btn1" @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
+          </div>
+          <div style="padding:16px 0 16px 44px">
+            <el-row>
+              <el-col :span="4">
+                <div class="tb_list" style="margin-top: 0">
+                  <div class="tb_item">
+                    <div class="left">工单编号:</div>
+                    <div class="right" :title="detailInfo.workNumber">{{ detailInfo.workNumber }}</div>
+                  </div>
+                </div>
+              </el-col>
+              <el-col :span="4">
+                <div class="tb_list" style="margin-top: 0">
+                  <div class="tb_item">
+                    <div class="left">报警电话:</div>
+                    <div class="right" :title="detailInfo.policePhone">{{ detailInfo.policePhone }}</div>
+                  </div>
+                </div>
+              </el-col>
+              <el-col :span="4">
+                <div class="tb_list" style="margin-top: 0">
+                  <div class="tb_item">
+                    <div class="left">信息来源:</div>
+                    <div class="right" :title="detailInfo.sourceId">{{ setRenTxt(detailInfo.sourceId,xxlyList)}}</div>
+                  </div>
+                </div>
+              </el-col>
+              <el-col :span="4">
+                <div class="tb_list" style="margin-top: 0">
+                  <div class="tb_item">
+                    <div class="left">来电时间:</div>
+                    <div class="right" :title="detailInfo.incomingCallDate">{{ detailInfo.incomingCallDate }}</div>
+                  </div>
+                </div>
+              </el-col>
+            </el-row>
+          </div>
         </div>
       </div>
-      <el-divider></el-divider>
-      <div style="display: flex;justify-content: space-between;">
-        <div>
-          <div class="tb_list" style="margin-top:0">
-            <div class="tb_item">
-              <div class="left">签发人:</div>
-              <div class="right">{{ detailInfo.singLssue }}</div>
-            </div>
-            <div class="tb_item">
-              <div class="left">签发日期:</div>
-              <div class="right">{{ detailInfo.singDate }}</div>
-            </div>
-          </div>
-          <div class="tb_list">
+
+      <div class="carMessage">
+          <div class="title">被救援车辆信息</div>
+        <div style="padding:16px 0 16px 44px">
+          <el-row>
+            <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障路段:</div>
               <div class="right">{{ detailInfo.section }}</div>
             </div>
+            </el-col>
+            <el-col :span="4">
             <div class="tb_item">
               <div class="left">路线方向:</div>
               <div class="right">{{ detailInfo.direction }}</div>
             </div>
+            </el-col>
+            <el-col :span="4">
             <div class="tb_item">
-              <div class="left">信息来源:</div>
-              <div class="right">{{ setRenTxt(detailInfo.sourceId,xxlyList)}}</div>
+              <div class="left">桩号位置:</div>
+              <div class="right">K{{ detailInfo.locationKm }}+{{detailInfo.locationM}}</div>
             </div>
-          </div>
-          <div class="tb_list" v-for="item in detailInfo.rescueVehicleList" :key="item.id">
+            </el-col>
+          </el-row>
+          <div class="kehu" v-for="item in detailInfo.rescueVehicleList" :key="item.id">
+            <el-row>
+              <el-col :span="4">
             <div class="tb_item">
               <div class="left">客户姓名:</div>
               <div class="right">{{ item.rescuedName }}</div>
             </div>
+              </el-col>
+              <el-col :span="4">
             <div class="tb_item">
               <div class="left">车牌号码:</div>
               <div class="right">{{ item.rescuedWreckerNumber }}</div>
             </div>
+              </el-col>
+              <el-col :span="4">
             <div class="tb_item">
               <div class="left">车辆类型:</div>
               <div class="right">{{item.vehicleTypeName}}</div>
             </div>
+              </el-col>
+              <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障类型:</div>
               <div class="right">{{item.qzLxName}}</div>
             </div>
-<!--            <div class="tb_item">-->
-<!--              <div class="left">品牌:</div>-->
-<!--              <div class="right">{{ detailInfo.brand }}</div>-->
-<!--            </div>-->
+              </el-col>
+            </el-row>
           </div>
-          <div class="tb_list">
-            <div class="tb_item">
-              <div class="left">清障服务费:</div>
-              <div class="right">{{ detailInfo.qzfwf }}元</div>
-            </div>
-            <!-- <div class="tb_item">
-              <div class="left">事故类型:</div>
-              <div class="right">{{ sglxList.filter(e => e.dictValue == detailInfo.sglxId)[0] && sglxList.filter(e =>
-                e.dictValue == detailInfo.sglxId)[0].dictLabel }}</div>
-            </div> -->
-            <div class="tb_item">
-              <div class="left">事件描述:</div>
-              <div class="right">{{ detailInfo.note }}</div>
-            </div>
+          <el-row>
+            <el-col :span="4">
+          <div class="tb_item">
+            <div class="left">事件描述:</div>
+            <div class="right">{{ detailInfo.note }}</div>
           </div>
-          <div class="tb_list">
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="12">
+              <div class="tb_item">
+                <div class="left">注意事项:</div>
+                <div class="right">{{ detailInfo.record }}</div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+      </div>
+
+        <div class="paifa">
+          <div class="title">派发信息</div>
+          <div style="padding:16px 0 16px 44px">
+            <el-row>
+              <el-col :span="4">
+                <div class="tb_item">
+                  <div class="left">单位名称:</div>
+                  <div class="right">{{detailInfo.orgName}}</div>
+                </div>
+              </el-col>
+              <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障车号:</div>
               <div class="right">{{ detailInfo.wreckerNumber }}</div>
             </div>
+              </el-col>
+              <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障司机:</div>
               <div class="right">{{ detailInfo.driver }}</div>
             </div>
+              </el-col>
+              <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障人员:</div>
               <div class="right">{{ detailInfo.personnel }}</div>
             </div>
+              </el-col>
+            </el-row>
+
+
+            <el-row>
+              <el-col :span="4">
+                <div class="tb_item">
+                  <div class="left">签发人:</div>
+                  <div class="right">{{ detailInfo.singLssue }}</div>
+                </div>
+              </el-col>
+              <el-col :span="4">
+                <div class="tb_item">
+                  <div class="left">派发时间:</div>
+                  <div class="right">{{ }}</div>
+                </div>
+              </el-col>
+            </el-row>
           </div>
-          <div class="tb_list">
+        </div>
+
+
+        <div class="progress">
+        <div class="title">流程进度</div>
+        <div style="padding:16px 0 16px 44px">
+          <el-steps space="14%" :active="active">
+            <el-step v-for="(item, index) in stepList" :key="index" :title="item.title" :status="item.status">
+              <template slot="description">
+                <div>{{ item.time }}</div>
+              </template>
+            </el-step>
+          </el-steps>
+        </div>
+        </div>
+
+      <div class="record">
+      <div class="title">清障记录</div>
+<!--      <div v-if="detailInfo.nodeList && detailInfo.nodeList.length > 0">-->
+<!--        <div v-for="(item, index) in detailInfo.nodeList" :key="index">({{ index + 1 }}) {{ item.onsiteRecord }}</div>-->
+<!--      </div>-->
+<!--      <el-divider></el-divider>-->
+
+<!--      <div class="title">清障照片记录</div>-->
+<!--      <div class="imgList">-->
+<!--        <div class="img_item" v-for="(item, index) in imgList" :key="index">-->
+<!--          <viewer :images="imgList">-->
+<!--            <img style="width: 80px; height: 60px; object-fit: cover" :src="imgUrl + item.fileUrl" alt="" />-->
+<!--          </viewer>-->
+<!--          <span>图片{{ index + 1 }}</span>-->
+<!--        </div>-->
+<!--      </div>-->
+    <div class="record-item">
+      <div class="item-left">
+        <div class="radio"><p>1</p>到达</div>
+        <el-row>
+          <el-col :span="4">
+            <div class="tb_item">
+              <div class="left">当前位置:</div>
+              <div class="right">{{ }}</div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="tb_item">
+              <div class="left">桩号位置:</div>
+              <div class="right">{{ }}</div>
+            </div>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="4">
             <div class="tb_item">
               <div class="left">出车时间:</div>
-              <div class="right">{{ detailInfo.yksTime }}</div>
+              <div class="right">{{ }}</div>
             </div>
+          </el-col>
+          <el-col :span="4">
             <div class="tb_item">
               <div class="left">出车里程:</div>
-              <div class="right">{{ detailInfo.departureMileage }}</div>
+              <div class="right">{{ }}</div>
             </div>
+          </el-col>
+        </el-row>
+      </div>
+
+      <div class="item-left">
+        <div class="radio"><p>2</p>作业</div>
+        <el-row>
+          <el-col :span="4">
             <div class="tb_item">
-              <div class="left">清障注意事项:</div>
-              <div class="right">{{ detailInfo.node }}</div>
+              <div class="left">作业时间:</div>
+              <div class="right">{{ }}</div>
             </div>
-          </div>
-          <div class="tb_list">
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="4">
             <div class="tb_item">
-              <div class="left">收车时间:</div>
-              <div class="right">{{ detailInfo.yddTime }}</div>
+              <div class="left">现场描述:</div>
+              <div class="right">{{ }}</div>
             </div>
-            <div class="tb_item">
-              <div class="left">收车里程:</div>
-              <div class="right">{{ detailInfo.collectionMileage }}</div>
-            </div>
-            <div class="tb_item">
-              <div class="left">加油（升）:</div>
-              <div class="right">{{ detailInfo.refuel }}</div>
-            </div>
-          </div>
-          <div class="tb_list">
-            <!-- <div class="tb_item">
-              <div class="left">客户名称:</div>
-              <div class="right">{{ detailInfo.rescuedName }}</div>
-            </div> -->
-            <div class="tb_item">
-              <div class="left">清障注意事项:</div>
-              <div class="right">{{ detailInfo.record }}</div>
-            </div>
-          </div>
+          </el-col>
+        </el-row>
+      </div>
+    </div>
+        <div class="record-item">
+        <div class="item-left">
+          <div class="radio"><p>3</p>结束</div>
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">结束时间:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">结束桩号:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">拖车里程:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">超出里程:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">结束位置:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">救援服务费:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">现场描述:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+
+        <div class="item-left">
+          <div class="radio"><p>4</p>收车</div>
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">收车时间:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">收车里程:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">收车位置:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">加油情况:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">现场描述:</div>
+                <div class="right">{{ }}</div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
         </div>
       </div>
-      <el-divider></el-divider>
-      <div class="title">清障记录</div>
-      <el-divider></el-divider>
-      <div v-if="detailInfo.nodeList && detailInfo.nodeList.length > 0">
-        <div v-for="(item, index) in detailInfo.nodeList" :key="index">({{ index + 1 }}) {{ item.onsiteRecord }}</div>
-      </div>
-      <el-divider></el-divider>
-      <div class="title">流程进度</div>
-      <div>
-        <div style="margin:20px 0;display: flex;border-left: 5px solid #409EFF;">
-          <div style="margin-right: 50px;margin-left: 10px;">救援车：{{ detailInfo.wreckerNumber }}</div>
-          <div>救援人员：{{ detailInfo.personnel }}</div>
-        </div>
-        <el-steps space="14%" :active="active">
-          <el-step v-for="(item, index) in stepList" :key="index" :title="item.title" :status="item.status">
-            <template slot="description">
-              <div>{{ item.time }}</div>
-            </template>
-          </el-step>
-        </el-steps>
-      </div>
-      <el-divider></el-divider>
-      <div class="title">清障照片记录</div>
-      <div class="imgList">
-        <div class="img_item" v-for="(item, index) in imgList" :key="index">
-          <viewer :images="imgList">
-            <img style="width: 80px; height: 60px; object-fit: cover" :src="imgUrl + item.fileUrl" alt="" />
-          </viewer>
-          <span>图片{{ index + 1 }}</span>
-        </div>
-      </div>
-      <el-divider></el-divider>
+
+
       <div class="title">清帐记录存档</div>
       <div style="margin-top:20px">
         <el-table :data="detailInfo.attachDocList" style="width: 100%">
@@ -235,6 +402,7 @@
           <el-button @click="goBack">返回</el-button>
         </div>
       </div>
+      </el-form>
     </div>
     <!--  -->
     <template v-if="isVideoPreview">
@@ -511,31 +679,110 @@ export default {
   box-sizing: border-box;
 
   .title_wrap{
-    display: flex;
-    align-items: center;
-    justify-content:space-between;
+    position: relative;
+    background: #FFFFFF;
+    box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    .btn-right{
+      position: absolute;
+      right:19px;
+      top:17px;
+    }
   }
-  .title {
-    font-size: 17px;
-    font-weight: bold;
+  .carMessage{
+    margin-top: 21px;
+    background: #FFFFFF;
+    box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+    border-radius: 4px;
   }
-
-  .tb_list {
+  .paifa{
+    background: #FFFFFF;
+    box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+    border-radius: 4px;
     margin-top: 20px;
-    color: #666;
-    font-size: 14px;
-    display: flex;
-
-    .tb_item {
+  }
+  .progress{
+    margin-top: 20px;
+    background: #FFFFFF;
+    box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+    border-radius: 4px;
+  }
+  .record{
+    margin-top: 20px;
+    background: #FFFFFF;
+    box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    .record-item{
       display: flex;
-      width: 460px;
-
-      .left {
-        width: 100px;
-        color: #333;
+      .item-left{
+        padding-left: 44px;
+        width: 35%;
+        padding-bottom:16px;
+      }
+      .radio{
+        text-align: center;
+        line-height: 22px;
+        width: 50px;
+        display: flex;
+        p{
+          margin: 0;
+          width: 22px;
+          height: 22px;
+          background: #BCD8FE;
+          border-radius: 50%;
+        }
       }
     }
 
+  }
+  .title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      min-width: 108px;
+      max-width: 150px;
+      height: 32px;
+      background: #E1F1FF;
+      border-radius: 4px;
+      border-bottom-right-radius: 30px;
+      text-align: center;
+      line-height: 32px;
+      padding-right: 20px;
+      position: relative;
+      &::before {
+        display: block;
+        content: '';
+        width: 3px;
+        height: 14px;
+        background: #349DFF;
+        border-radius: 1px;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+  .btn1{
+    height: 34px;
+    color:#ffffff;
+  }
+
+  .tb_item {
+    display: flex;
+    height: 40px;
+    line-height: 40px;
+    .left {
+      margin-right: 10px;
+      color: #333;
+    }
+    .right {
+      color: #000000;
+      //width:200px;
+      overflow:hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
   }
 
   .status {
