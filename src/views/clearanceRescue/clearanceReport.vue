@@ -299,7 +299,7 @@
                       </el-select>
                     </el-col>
                     <el-col :span="4">
-                      <el-button v-show="ruleForm.rescueList.length > 1 && index == 0" type="primary"
+                      <el-button v-if="(ruleForm.rescueList.length > 1 || isCooperate) && index == 0" type="primary"
                         @click.prevent="addDomain(index)">添加</el-button>
 
                       <el-button v-if="index != 0" type="danger" @click.prevent="removeDomain(item)">删除</el-button>
@@ -319,10 +319,11 @@
                     </el-option>
                   </el-select> -->
 
-                  <div class="cooperate-div" :class="{ 'active': isCooperate }" @click="setCoordinate()">
+                  <div class="cooperate-div" :class="{ 'active': isCooperate }"
+                    @click="setCoordinate()">
                     是否需要其他单位出车配合
 
-                    <div class="icon" v-show="isCooperate">
+                    <div class="icon" v-show="isCooperate ">
 
                       <svg t="1691142899572" class="icon" viewBox="0 0 1024 1024" version="1.1"
                         xmlns="http://www.w3.org/2000/svg" p-id="2368" width="11" height="11">
@@ -519,7 +520,7 @@ export default {
           label: "否",
         },
       ],
-      // 是否需要支援
+      // 是否需要其他单位出车配合
       isCooperate: false
     };
   },
@@ -537,6 +538,7 @@ export default {
   },
   methods: {
     setCoordinate() {
+      // 点击出车配合按钮修改他状态
       this.isCooperate = !this.isCooperate
       if (this.isCooperate) this.initData();
       else this.ruleForm.rescueList = [this.ruleForm.rescueList[0]];
@@ -666,6 +668,10 @@ export default {
       if (index !== -1) {
         this.ruleForm.rescueList.splice(index, 1);
       }
+
+      // 当是否需要其他单位出车的数据为默认值时 也就是不需要派车 隐藏添加按钮和修改出车配合按钮样式 
+      this.isCooperate = this.ruleForm.rescueList.length == 1 ? !this.isCooperate : this.isCooperate
+
     },
     removeVehicle(item) {
       var index = this.ruleForm.rescueVehicleList.indexOf(item);
