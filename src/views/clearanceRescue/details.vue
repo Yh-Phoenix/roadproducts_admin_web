@@ -2,7 +2,6 @@
 <template>
   <div class="app-container">
     <div class="com_details">
-      <el-form ref="form" :model="detailInfo" label-width="80px">
       <div class="title_wrap">
         <div class="title">基本信息</div>
         <div>
@@ -199,15 +198,15 @@
 <!--      </div>-->
     <div class="record-item">
       <div class="item-left">
-        <div class="radio"><p>1</p>到达</div>
+        <div class="radio"><p>1</p><span>到达</span></div>
         <el-row>
-          <el-col :span="4">
+          <el-col :span="10">
             <div class="tb_item">
               <div class="left">当前位置:</div>
-              <div class="right">{{ }}</div>
+              <div class="right">{{arriveObj.locationName}}</div>
             </div>
           </el-col>
-          <el-col :span="4">
+          <el-col :span="10">
             <div class="tb_item">
               <div class="left">桩号位置:</div>
               <div class="right">{{ }}</div>
@@ -215,25 +214,34 @@
           </el-col>
         </el-row>
         <el-row>
-          <el-col :span="4">
+          <el-col :span="10">
             <div class="tb_item">
               <div class="left">出车时间:</div>
-              <div class="right">{{ }}</div>
+              <div class="right">{{ detailInfo.departureDate}}</div>
             </div>
           </el-col>
-          <el-col :span="4">
+          <el-col :span="8">
             <div class="tb_item">
               <div class="left">出车里程:</div>
-              <div class="right">{{ }}</div>
+              <div class="right">{{ detailInfo.departureMileage}}</div>
             </div>
           </el-col>
+        </el-row>
+        <el-row>
+          <div style="display: flex;" v-for="(item,index) in arriveObj.fileList">
+            <el-image 
+            style="width: 100px; height: 100px"
+            :src="imgUrl+item.fileUrl" 
+            :preview-src-list="[imgUrl+item.fileUrl]">
+          </el-image>
+          </div>
         </el-row>
       </div>
 
       <div class="item-left">
-        <div class="radio"><p>2</p>作业</div>
+        <div class="radio"><p>2</p><span>作业</span></div>
         <el-row>
-          <el-col :span="4">
+          <el-col :span="10">
             <div class="tb_item">
               <div class="left">作业时间:</div>
               <div class="right">{{ }}</div>
@@ -241,40 +249,49 @@
           </el-col>
         </el-row>
         <el-row>
-          <el-col :span="4">
+          <el-col :span="10">
             <div class="tb_item">
               <div class="left">现场描述:</div>
-              <div class="right">{{ }}</div>
+              <div class="right">{{ workObj.onsiteRecord}}</div>
             </div>
           </el-col>
+        </el-row>
+        <el-row>
+          <div style="display: flex;" v-for="(item,index) in workObj.fileList">
+            <el-image 
+            style="width: 100px; height: 100px"
+            :src="imgUrl+item.fileUrl" 
+            :preview-src-list="[imgUrl+item.fileUrl]">
+          </el-image>
+          </div>
         </el-row>
       </div>
     </div>
         <div class="record-item">
         <div class="item-left">
-          <div class="radio"><p>3</p>结束</div>
+          <div class="radio"><p>3</p><span>结束</span></div>
           <el-row>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">结束时间:</div>
-                <div class="right">{{ }}</div>
+                <div class="right">{{}}</div>
               </div>
             </el-col>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">结束桩号:</div>
-                <div class="right">{{ }}</div>
+                <div class="right">K{{detailInfo.endLocationKm }}+{{detailInfo.endLocationM}}</div>
               </div>
             </el-col>
           </el-row>
           <el-row>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">拖车里程:</div>
                 <div class="right">{{ }}</div>
               </div>
             </el-col>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">超出里程:</div>
                 <div class="right">{{ }}</div>
@@ -282,13 +299,13 @@
             </el-col>
           </el-row>
           <el-row>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">结束位置:</div>
-                <div class="right">{{ }}</div>
+                <div class="right">{{overObj.locationName}}</div>
               </div>
             </el-col>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">救援服务费:</div>
                 <div class="right">{{ }}</div>
@@ -296,59 +313,76 @@
             </el-col>
           </el-row>
           <el-row>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">现场描述:</div>
-                <div class="right">{{ }}</div>
+                <div class="right">{{overObj.onsiteRecord }}</div>
               </div>
             </el-col>
           </el-row>
+          <el-row>
+          <div style="display: flex;" v-for="(item,index) in overObj.fileList">
+            <el-image 
+            style="width: 100px; height: 100px"
+            :src="imgUrl+item.fileUrl" 
+            :preview-src-list="[imgUrl+item.fileUrl]">
+          </el-image>
+          </div>
+        </el-row>
         </div>
 
-        <div class="item-left">
-          <div class="radio"><p>4</p>收车</div>
+        <div class="item-left" >
+          <div class="radio"><p>4</p><span>收车</span></div>
           <el-row>
-            <el-col :span="4">
+            <el-col :span="8">
               <div class="tb_item">
                 <div class="left">收车时间:</div>
-                <div class="right">{{ }}</div>
+                <div class="right">{{ detailInfo.collectdate}}</div>
               </div>
             </el-col>
-            <el-col :span="4">
+            <el-col :span="8">
               <div class="tb_item">
                 <div class="left">收车里程:</div>
-                <div class="right">{{ }}</div>
+                <div class="right">{{ detailInfo.collectionMileage}}</div>
               </div>
             </el-col>
           </el-row>
           <el-row>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">收车位置:</div>
-                <div class="right">{{ }}</div>
+                <div class="right">{{homeObj.locationName }}</div>
               </div>
             </el-col>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">加油情况:</div>
-                <div class="right">{{ }}</div>
+                <div class="right">{{detailInfo.isRefuel ==1 ? detailInfo.refuel:'否'}}</div>
               </div>
             </el-col>
           </el-row>
           <el-row>
-            <el-col :span="4">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">现场描述:</div>
-                <div class="right">{{ }}</div>
+                <div class="right">{{homeObj.onsiteRecord }}</div>
               </div>
             </el-col>
           </el-row>
+          <el-row>
+          <div style="display: flex;" v-for="(item,index) in homeObj.fileList">
+            <el-image 
+            style="width: 100px; height: 100px"
+            :src="imgUrl+item.fileUrl" 
+            :preview-src-list="[imgUrl+item.fileUrl]">
+          </el-image>
+          </div>
+        </el-row>
         </div>
         </div>
       </div>
 
-
-      <div class="title">清帐记录存档</div>
+      <!-- <div class="title">清帐记录存档</div>
       <div style="margin-top:20px">
         <el-table :data="detailInfo.attachDocList" style="width: 100%">
           <el-table-column prop="id" align="center" label="被救援车牌号">
@@ -362,9 +396,13 @@
           </el-table-column>
         </el-table>
       </div>
-      <el-divider></el-divider>
-      <div>
-        <div v-if="edit">
+      <el-divider></el-divider> -->
+
+
+      <div class="shenpi" v-if="edit || info">
+        <div class="title">工单审批</div>
+        <div class="shenpi-item">
+          <div v-if="edit">
           审批结果：
           <template>
             <el-button style="margin-left:20px" size="small" v-for="(item, index) in statusList" :key="index"
@@ -384,10 +422,11 @@
           审批意见：
           {{ detailInfo.spyj }}
         </div>
+        </div>
       </div>
       <!-- 回访 -->
       <div>
-        <div class="title">服务质量评价</div>
+        <!-- <div class="title">服务质量评价</div>
         <div v-if="hf == 1"><el-rate style="margin:20px 0 30px 0" v-model="zlfw.rate"></el-rate></div>
         <div v-if="hf == 2"><el-rate style="margin:20px 0 30px 0" disabled v-model="detailInfo.rate"></el-rate></div>
         <div v-if="hf == 1"><el-input type="textarea" :rows="4" placeholder="客户意见"
@@ -395,14 +434,13 @@
         </div>
         <div v-if="hf == 2">
           意见：{{ detailInfo.customerCommt }}
-        </div>
+        </div> -->
         <div class="btn">
           <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
-          <el-button @click="handleHF" type="primary" v-if="hf == 1">提交</el-button>
+          <!-- <el-button @click="handleHF" type="primary" v-if="hf == 1">提交</el-button> -->
           <el-button @click="goBack">返回</el-button>
         </div>
       </div>
-      </el-form>
     </div>
     <!--  -->
     <template v-if="isVideoPreview">
@@ -443,7 +481,7 @@ export default {
       isVideoPreview:false,
       videoDate:[],
       videoMap:{},
-
+      
       stepList: [
         {
           title: '开始',
@@ -494,6 +532,14 @@ export default {
         //   type: 9,
         // },
       ],
+      // 到达对象
+      arriveObj:{},
+      // 作业对象
+      workObj:{},
+      // 结束对象
+      overObj:{},
+      // 收车对象
+      homeObj:{}
     }
   },
   mounted() {
@@ -599,6 +645,17 @@ export default {
       const id = this.$route.query.id
       const res = await getInfo(id)
       this.detailInfo = res.data;
+      res.data.nodeList?.map((item)=>{
+        if(item.rStatus ==2){
+          this.arriveObj = item
+        }else if(item.rStatus == 3){
+          this.workObj = item
+        }else if(item.rStatus ==4){
+          this.overObj = item
+        }else if(item.rStatus ==5){
+          this.homeObj = item
+        }
+      })
       this.param.status = res.data.status;
       this.param.spyj = res.data.spyj;
       if (this.detailInfo?.nodeList?.length > 0) {
@@ -642,7 +699,7 @@ export default {
         this.stepList[4 + sss].status = 'finish'
         this.active =5
       }
-      if (this.detailInfo.collectionDate) {
+      if (this.detailInfo.collectdate) {
         this.stepList[5 + sss].time = this.detailInfo.collectionDate
         this.stepList[5 + sss].status = 'finish'
         this.active =6
@@ -722,7 +779,6 @@ export default {
       .radio{
         text-align: center;
         line-height: 22px;
-        width: 50px;
         display: flex;
         p{
           margin: 0;
@@ -731,9 +787,25 @@ export default {
           background: #BCD8FE;
           border-radius: 50%;
         }
+        span{
+          margin-left: 6px;
+          color:#0084FF;
+        }
       }
     }
 
+  }
+  .shenpi{
+    margin-top: 21px;
+    background: #FFFFFF;
+    box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    .shenpi-item{
+      padding:0 0 16px 44px;
+    }
+    ::v-deep .el-textarea__inner{
+      width: 584px;
+    }
   }
   .title {
       font-size: 14px;
