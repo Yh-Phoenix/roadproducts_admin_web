@@ -123,22 +123,22 @@ export default {
             field: "roadCode",
             align: "center",
           },
-          {
-            title: "涵洞编码",
-            field: "culvertCode",
-            align: "center",
-          },
-          {
-            title: "中心桩号",
-            field: "midLineKmLevel",
-            slots: { default: "optionMidLineKmLevel" },
-            align: "center",
-          },
-          {
-            title: "匝道编号",
-            field: "rampDir",
-            align: "center",
-          },
+          // {
+          //   title: "涵洞编码",
+          //   field: "culvertCode",
+          //   align: "center",
+          // },
+          // {
+          //   title: "中心桩号",
+          //   field: "midLineKmLevel",
+          //   slots: { default: "optionMidLineKmLevel" },
+          //   align: "center",
+          // },
+          // {
+          //   title: "匝道编号",
+          //   field: "rampDir",
+          //   align: "center",
+          // },
           {
           title: "操作",
           slots: { default: "option" },

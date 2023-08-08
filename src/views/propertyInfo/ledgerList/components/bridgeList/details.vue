@@ -19,9 +19,9 @@
       >
         <el-row>
           <el-col :span="9">
-            <el-form-item label="路线名称：" prop="roadId">
+            <el-form-item label="路线名称：" prop="roadDesc">
               <el-select
-                v-model="ruleForm.roadId"
+                v-model="ruleForm.roadDesc"
                 clearable
                 placeholder="请选择"
                 @change="setInitPage"
@@ -36,9 +36,9 @@
             </el-form-item>
           </el-col>
           <el-col :span="9">
-            <el-form-item label="方向：" prop="bridgeDirection">
+            <el-form-item label="方向：" prop="directionDesc">
               <el-select
-                v-model="ruleForm.bridgeDirection"
+                v-model="ruleForm.directionDesc"
                 clearable
                 placeholder="请选择"
               >
@@ -79,7 +79,7 @@
           <el-col :span="9">
             <el-form-item label="单位名称：">
               <el-select
-                v-model="ruleForm.companyId"
+                v-model="ruleForm.companyDesc"
                 clearable
                 placeholder="请选择"
                 @change="setZDID"
@@ -97,7 +97,7 @@
           <el-col :span="12">
             <el-form-item label="路产保护中队：">
               <el-select
-                v-model="ruleForm.orgId"
+                v-model="ruleForm.orgDesc"
                 clearable
                 placeholder="请选择"
                 disabled
@@ -278,8 +278,8 @@
             </el-row>
             <el-row>
               <el-col :span="9">
-                <el-form-item label="设计荷载：" prop="designLoadId">
-                  <el-select v-model="ruleForm.designLoadId" placeholder="请选择">
+                <el-form-item label="设计荷载：" prop="designLoadDesc">
+                  <el-select v-model="ruleForm.designLoadDesc" placeholder="请选择">
                     <el-option
                       :label="item.dictLabel"
                       :value="item.dictValue"
@@ -445,9 +445,9 @@
             </el-row>
             <el-row>
               <el-col :span="9">
-                <el-form-item label="拍摄时间：" prop="pickFirstTime">
+                <el-form-item label="拍摄时间：" prop="picTime">
                   <el-date-picker
-                    v-model="ruleForm.pickFirstTime"
+                    v-model="ruleForm.picTime"
                     type="datetime"
                     value-format="yyyy-MM-dd HH:mm"
                     placeholder="选择日期时间"
@@ -469,9 +469,9 @@
             </el-row>
             <el-row>
               <el-col :span="9">
-                <el-form-item label="拍摄时间：" prop="pickSecondTime">
+                <el-form-item label="拍摄时间：" prop="picTime">
                   <el-date-picker
-                    v-model="ruleForm.pickSecondTime"
+                    v-model="ruleForm.picTime"
                     type="datetime"
                     value-format="yyyy-MM-dd HH:mm"
                     placeholder="选择日期时间"

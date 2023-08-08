@@ -27,7 +27,7 @@
         :data="table.datas"
       >
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)">详情</el-button>
+          <el-button type="text" @click="handleDetail(row)">详情1</el-button>
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
           <el-button type="text" @click="handleDel(row)">删除</el-button>
         </template>

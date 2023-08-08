@@ -19,9 +19,9 @@
       >
         <el-row>
           <el-col :span="9">
-            <el-form-item label="路线名称：" prop="roadId">
+            <el-form-item label="路线名称：" prop="roadDesc">
               <el-select
-                v-model="ruleForm.roadId"
+                v-model="ruleForm.roadDesc"
                 clearable
                 placeholder="请选择"
                 @change="setInitPage"
@@ -79,7 +79,7 @@
           <el-col :span="9">
             <el-form-item label="单位名称：">
               <el-select
-                v-model="ruleForm.companyId"
+                v-model="ruleForm.companyDesc"
                 clearable
                 placeholder="请选择"
                 @change="setZDID"
@@ -97,7 +97,7 @@
           <el-col :span="12">
             <el-form-item label="路产保护中队：">
               <el-select
-                v-model="ruleForm.orgId"
+                v-model="ruleForm.orgDesc"
                 clearable
                 placeholder="请选择"
                 disabled
@@ -136,8 +136,8 @@
               <el-col :span="9">
                 <el-form-item
                   label="设施类型："
-                  v-if="Number(ruleForm.relationId) <= 121"
-                  prop="installationCategory"
+                  v-if="Number(ruleForm.installationTypeId) <= 121"
+                  prop="installationTypeId"
                 >
                   <el-select
                     v-model="ruleForm.installationTypeId"
@@ -156,9 +156,9 @@
                 <el-form-item
                   v-if="Number(ruleForm.relationId) <= 121"
                   label="项目名称："
-                  prop="entryName"
+                  prop="facilityName"
                 >
-                  <el-input placeholder="请输入" v-model="ruleForm.entryName" />
+                  <el-input placeholder="请输入" v-model="ruleForm.facilityName" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -241,11 +241,11 @@
             </el-row>
             <el-row v-if="Number(ruleForm.relationId) <= 121">
               <el-col :span="9">
-                <el-form-item label="数量：" prop="numCnt">
+                <el-form-item label="数量：" prop="quantity">
                   <el-input
                     oninput="value=value.replace(/[^0-9.]/g,'')"
                     placeholder="请输入"
-                    v-model="ruleForm.numCnt"
+                    v-model="ruleForm.quantity"
                   />
                 </el-form-item>
               </el-col>
@@ -392,10 +392,10 @@
               </el-form-item>
             </el-row>
             <el-row>
-              <el-form-item label="拍摄时间：" prop="installationPickTime">
+              <el-form-item label="拍摄时间：" prop="farPickTime">
                 <el-date-picker
                     v-if="Number(ruleForm.relationId) <= 121"
-                    v-model="ruleForm.installationPickTime"
+                    v-model="ruleForm.farPickTime"
                     type="datetime"
                     placeholder="请选择日期"
                     value-format="yyyy-MM-dd hh:mm"

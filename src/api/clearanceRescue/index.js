@@ -87,3 +87,12 @@ export function editHF(data) {
     data: data
   })
 }
+
+// 回退
+export function fallback(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/ht`,
+    method: 'post',
+    data: data
+  })
+}

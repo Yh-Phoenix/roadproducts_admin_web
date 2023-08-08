@@ -148,7 +148,7 @@
 
               <el-col :span="3">
                 <el-button v-if="i == 0 && i < 3" type="primary" @click="addVehicle">添加</el-button>
-                <el-button v-else type="danger" @click.prevent="removeVehicle(t)">删除{{ i }}</el-button>
+                <el-button v-else type="danger" @click.prevent="removeVehicle(t)">删除</el-button>
 
               </el-col>
 

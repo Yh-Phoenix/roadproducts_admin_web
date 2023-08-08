@@ -23,6 +23,7 @@
     <div>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+
         <template #option="{ row }">
           <!-- <el-popover placement="right" trigger="click">
             <el-row > 
@@ -47,8 +48,21 @@
             <el-button slot="reference" type="text">查看回放</el-button>
           </el-popover> -->
           <!-- <el-button type="text" @click="toLaneRouteMap(row)">查看轨迹</el-button> -->
-          <el-button type="text" @click="handleDetail(row)">详情</el-button>
-          <el-button type="text" @click="handlePrint(row)">打印</el-button>
+          <el-row>
+            <el-col :span="6">
+              <el-button type="text" @click="handleDetail(row)">详情</el-button>
+            </el-col>
+            <el-col :span="6">
+              <el-button type="text" @click="handlePrint(row)">打印</el-button>
+            </el-col>
+            <el-col :span="6">
+              <el-button type="text" @click="handleDelete(row)">删除</el-button>
+            </el-col>
+            <el-col :span="6">
+              <el-button type="text" @click="handleFallback(row)">回退</el-button>
+            </el-col>
+
+          </el-row>
         </template>
       </vxe-grid>
     </div>
@@ -60,16 +74,16 @@
 </template>
 
 <script>
-import { getClearanceRescueQuery } from '@/api/clearanceRescue/index.js'
+import { getClearanceRescueQuery, delClearanceRescueList, fallback } from '@/api/clearanceRescue/index.js'
 import { getDeptList, getDictList } from '@/api/common.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
   data() {
     return {
-      isVideoPreview:false,
-      videoDate:[],
-      videoMap:{},
+      isVideoPreview: false,
+      videoDate: [],
+      videoMap: {},
       formInline: {
         companyId: '',
         wreckerNumber: ''
@@ -153,8 +167,8 @@ export default {
   methods: {
     toLaneVideoMap(row) {
       console.log(this.videoDate)
-      if(this.videoDate.length != 2){
-          this.$notify({
+      if (this.videoDate.length != 2) {
+        this.$notify({
           title: '警告',
           message: '请选择回放日期！',
           type: 'warning'
@@ -163,9 +177,9 @@ export default {
       };
       this.videoMap = {
         vehcli: row.wreckerNumber,
-        startTimeStamp: this.videoDate[0]/1000,
-        endTimeStamp: this.videoDate[1]/1000,
-        playTimeStamp: this.videoDate[0]/1000,
+        startTimeStamp: this.videoDate[0] / 1000,
+        endTimeStamp: this.videoDate[1] / 1000,
+        playTimeStamp: this.videoDate[0] / 1000,
       };
       this.isVideoPreview = true;
     },
@@ -204,6 +218,18 @@ export default {
         }
       })
     },
+    // 删除方法
+    handleDelete(data) {
+      delClearanceRescueList(data.id).then((res) => {
+        this.getData()
+      })
+    },
+    // 回退方法
+    handleFallback(data) {
+      fallback(data.id).then((res) => {
+        this.getData()
+      })
+    },
     toEdit(data) {
       this.$router.push({
         path: '/clearanceRescue/clearanceReport',
@@ -225,6 +251,7 @@ export default {
       const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
       const res = await getClearanceRescueQuery(param)
       this.table.datas = res.rows
+      console.log(this.table.datas);
       this.table.page.total = res.total
       this.table.loading = false
     }

@@ -156,26 +156,37 @@ export default {
             field: "roadCode",
             align: "center",
           },
-          {
-            title: "方向",
-            field: "directionName",
-            align: "center",
-          },
-          {
-            title: "设施类型",
-            field: "installationTypeName",
-            align: "center",
-          },
-          {
+          // {
+          //   title: "方向",
+          //   field: "directionName",
+          //   align: "center",
+          // },
+          // {
+          //   title: "设施类型",
+          //   field: "installationTypeName",
+          //   align: "center",
+          // },
+          // {
+          //   title: "项目名称",
+          //   field: "entryName",
+          //   align: "center",
+          // },
+          // {
+          //   title: "设施位置",
+          //   field: "installationLocationName",
+          //   align: "center",
+          // },
+           {
             title: "项目名称",
-            field: "entryName",
+            field: "facilityName",
             align: "center",
           },
           {
             title: "设施位置",
-            field: "installationLocationName",
+            field: "facilityLocation",
             align: "center",
           },
+         
           {
             title: "操作",
             slots: { default: "option" },

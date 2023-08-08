@@ -4,17 +4,8 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="单位名称" prop="companyId">
-          <el-select
-            v-model="formInline.companyId"
-            clearable
-            placeholder="请选择"
-          >
-            <el-option
-              v-for="item in depList"
-              :key="item.deptId"
-              :label="item.deptName"
-              :value="item.deptId"
-            ></el-option>
+          <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
         <!-- <el-form-item label="部门名称" prop="orgId">
@@ -23,27 +14,13 @@
           </el-select>
         </el-form-item> -->
         <el-form-item label="巡查路段" prop="patrolRoadId">
-          <el-select
-            v-model="formInline.patrolRoadId"
-            clearable
-            placeholder="请选择"
-          >
-            <el-option
-              v-for="item in lxList"
-              :key="item.id"
-              :label="item.roadDesc"
-              :value="item.id"
-            ></el-option>
+          <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择">
+            <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="巡查时间" prop="xcdate">
-          <el-date-picker
-            v-model="formInline.xcdate"
-            type="daterange"
-            range-separator="至"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-          >
+          <el-date-picker v-model="formInline.xcdate" type="daterange" range-separator="至" start-placeholder="开始日期"
+            end-placeholder="结束日期">
           </el-date-picker>
           <!-- <el-date-picker v-model="formInline.patrolDate"  value-format="yyyy-MM-dd" type="date"  placeholder="选择日期时间">
         </el-date-picker> -->
@@ -77,18 +54,8 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="columns"
-        :data="table.datas"
-      >
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #patrolNubId="{ row }">
           {{
             cllist.filter((e) => e.id == row.patrolNubId)[0] &&
@@ -122,8 +89,22 @@
           <el-button type="text" @click="toLaneRouteMap(row)"
             >查看轨迹</el-button
           > -->
-          <el-button type="text" @click="handleDetail(row)">查看</el-button>
-          <el-button type="text" @click="handlePrint(row)">打印</el-button>
+          <el-row>
+            <el-col :span="6">
+              <el-button type="text" @click="handleDetail(row)">查看</el-button>
+            </el-col>
+            <el-col :span="6">
+              <el-button type="text" @click="handlePrint(row)">打印</el-button>
+            </el-col>
+            <el-col :span="6">
+              <el-button type="text" @click="handleDelete(row)">删除</el-button>
+            </el-col>
+            <el-col :span="6">
+              <el-button type="text" @click="handleFallback(row)">回退</el-button>
+            </el-col>
+
+          </el-row>
+
         </template>
         <template #rwksTime="{ row }">
           {{ row.rwksTime + "~" + row.rwjsTime }}
@@ -140,7 +121,7 @@
 
 <script>
 import moment from "moment";
-import { getcxList } from "@/api/roadSecurity/index.js";
+import { getcxList, reqTReportRoadInfoRemove, fallback } from "@/api/roadSecurity/index.js";
 import {
   getDeptList,
   gettVehicleInfo,
@@ -151,11 +132,11 @@ export default {
   components: { VideoPreview },
   data() {
     return {
-      visible:false,
-      isVideoPreview:false,
-      videoDate:[],
+      visible: false,
+      isVideoPreview: false,
+      videoDate: [],
       cllist: [],
-      videoMap:{},
+      videoMap: {},
       formInline: {
         companyId: "",
         orgId: "",
@@ -292,8 +273,8 @@ export default {
   methods: {
     toLaneVideoMap(row) {
       console.log(this.videoDate)
-      if(this.videoDate.length != 2){
-          this.$notify({
+      if (this.videoDate.length != 2) {
+        this.$notify({
           title: '警告',
           message: '请选择回放日期！',
           type: 'warning'
@@ -302,9 +283,9 @@ export default {
       };
       this.videoMap = {
         vehcli: row.patrolNub,
-        startTimeStamp: this.videoDate[0]/1000,
-        endTimeStamp: this.videoDate[1]/1000,
-        playTimeStamp: this.videoDate[0]/1000,
+        startTimeStamp: this.videoDate[0] / 1000,
+        endTimeStamp: this.videoDate[1] / 1000,
+        playTimeStamp: this.videoDate[0] / 1000,
       };
       this.visible = false;
       this.isVideoPreview = true;
@@ -351,6 +332,18 @@ export default {
           type,
         },
       });
+    },
+    // 删除方法
+    handleDelete(data) {
+      reqTReportRoadInfoRemove(data.id).then((res) => {
+        this.getData()
+      })
+    },
+    // 回退方法
+    handleFallback(data) {
+      fallback(data.id).then((res) => {
+        this.getData()
+      })
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();

@@ -156,19 +156,24 @@ export default {
           },
           {
             title: "方向",
-            field: "bridgeDirectionName",
+            field: "directionDesc",
             align: "center",
           },
-          {
-            title: "桥梁名称",
-            field: "bridgeDesc",
-            align: "center",
-          },
-          {
-            title: "桥梁代码",
-            field: "bridgeCode",
-            align: "center",
-          },
+          // {
+          //   title: "方向",
+          //   field: "bridgeDirectionName",
+          //   align: "center",
+          // },
+          // {
+          //   title: "桥梁名称",
+          //   field: "bridgeDesc",
+          //   align: "center",
+          // },
+          // {
+          //   title: "桥梁代码",
+          //   field: "bridgeCode",
+          //   align: "center",
+          // },
           {
           title: "操作",
           slots: { default: "option" },

@@ -108,3 +108,12 @@ export function reqTRoadProductsGpsLs(data) {
     data
   })
 }
+
+// 回退
+export function fallback(data) {
+  return request({
+    url: `/roadProducts/tReportRoadInfo/ht`,
+    method: 'post',
+    data: data
+  })
+}
