@@ -54,7 +54,7 @@
 
       <ChartCard :title="'各公司清障救援工单占比统计'">
 
-        <div ref="pbcChart-gd" style="width: 70%; height: 235px; margin: 0 auto;"></div>
+        <div ref="pbcChart-gd" style="width: 86%; height: 235px; margin: 0 auto;"></div>
 
 
 

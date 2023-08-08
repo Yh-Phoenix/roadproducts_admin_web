@@ -55,19 +55,19 @@
             <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障路段:</div>
-              <div class="right">{{ detailInfo.section }}</div>
+              <div class="right" :title="detailInfo.section">{{ detailInfo.section }}</div>
             </div>
             </el-col>
             <el-col :span="4">
             <div class="tb_item">
               <div class="left">路线方向:</div>
-              <div class="right">{{ detailInfo.direction }}</div>
+              <div class="right" :title="detailInfo.direction">{{ detailInfo.direction }}</div>
             </div>
             </el-col>
             <el-col :span="4">
             <div class="tb_item">
               <div class="left">桩号位置:</div>
-              <div class="right">K{{ detailInfo.locationKm }}+{{detailInfo.locationM}}</div>
+              <div class="right" :title="'K'+detailInfo.locationKm+'+'+detailInfo.locationM">K{{ detailInfo.locationKm }}+{{detailInfo.locationM}}</div>
             </div>
             </el-col>
           </el-row>
@@ -76,25 +76,25 @@
               <el-col :span="4">
             <div class="tb_item">
               <div class="left">客户姓名:</div>
-              <div class="right">{{ item.rescuedName }}</div>
+              <div class="right" :title="item.rescuedName">{{ item.rescuedName }}</div>
             </div>
               </el-col>
               <el-col :span="4">
             <div class="tb_item">
               <div class="left">车牌号码:</div>
-              <div class="right">{{ item.rescuedWreckerNumber }}</div>
+              <div class="right" :title="item.rescuedWreckerNumber">{{ item.rescuedWreckerNumber }}</div>
             </div>
               </el-col>
               <el-col :span="4">
             <div class="tb_item">
               <div class="left">车辆类型:</div>
-              <div class="right">{{item.vehicleTypeName}}</div>
+              <div class="right" :title="item.vehicleTypeName">{{item.vehicleTypeName}}</div>
             </div>
               </el-col>
               <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障类型:</div>
-              <div class="right">{{item.qzLxName}}</div>
+              <div class="right" :title="item.qzLxName">{{item.qzLxName}}</div>
             </div>
               </el-col>
             </el-row>
@@ -103,7 +103,7 @@
             <el-col :span="4">
           <div class="tb_item">
             <div class="left">事件描述:</div>
-            <div class="right">{{ detailInfo.note }}</div>
+            <div class="right" :title="detailInfo.note">{{ detailInfo.note }}</div>
           </div>
             </el-col>
           </el-row>
@@ -111,7 +111,7 @@
             <el-col :span="12">
               <div class="tb_item">
                 <div class="left">注意事项:</div>
-                <div class="right">{{ detailInfo.record }}</div>
+                <div class="right" :title="detailInfo.record">{{ detailInfo.record }}</div>
               </div>
             </el-col>
           </el-row>
@@ -125,25 +125,25 @@
               <el-col :span="4">
                 <div class="tb_item">
                   <div class="left">单位名称:</div>
-                  <div class="right">{{detailInfo.orgName}}</div>
+                  <div class="right" :title="detailInfo.orgDesc">{{detailInfo.orgDesc}}</div>
                 </div>
               </el-col>
               <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障车号:</div>
-              <div class="right">{{ detailInfo.wreckerNumber }}</div>
+              <div class="right" :title="detailInfo.wreckerNumber">{{ detailInfo.wreckerNumber }}</div>
             </div>
               </el-col>
               <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障司机:</div>
-              <div class="right">{{ detailInfo.driver }}</div>
+              <div class="right" :title="detailInfo.driver">{{ detailInfo.driver }}</div>
             </div>
               </el-col>
               <el-col :span="4">
             <div class="tb_item">
               <div class="left">清障人员:</div>
-              <div class="right">{{ detailInfo.personnel }}</div>
+              <div class="right" :title="detailInfo.personnel">{{ detailInfo.personnel }}</div>
             </div>
               </el-col>
             </el-row>
@@ -153,13 +153,13 @@
               <el-col :span="4">
                 <div class="tb_item">
                   <div class="left">签发人:</div>
-                  <div class="right">{{ detailInfo.singLssue }}</div>
+                  <div class="right" :title="detailInfo.approver">{{ detailInfo.approver }}</div>
                 </div>
               </el-col>
               <el-col :span="4">
                 <div class="tb_item">
                   <div class="left">派发时间:</div>
-                  <div class="right">{{ }}</div>
+                  <div class="right" :title="detailInfo.ypdTime">{{ detailInfo.ypdTime}}</div>
                 </div>
               </el-col>
             </el-row>
@@ -203,13 +203,13 @@
           <el-col :span="10">
             <div class="tb_item">
               <div class="left">当前位置:</div>
-              <div class="right">{{arriveObj.locationName}}</div>
+              <div class="right" :title="arriveObj.locationName">{{arriveObj.locationName}}</div>
             </div>
           </el-col>
           <el-col :span="10">
             <div class="tb_item">
               <div class="left">桩号位置:</div>
-              <div class="right">{{ }}</div>
+              <div class="right" :title="'K'+detailInfo.locationKm+'+'+detailInfo.locationM">K{{ detailInfo.locationKm}}+{{ detailInfo.locationM}}</div>
             </div>
           </el-col>
         </el-row>
@@ -217,13 +217,13 @@
           <el-col :span="10">
             <div class="tb_item">
               <div class="left">出车时间:</div>
-              <div class="right">{{ detailInfo.departureDate}}</div>
+              <div class="right" :title="detailInfo.departureDate">{{ detailInfo.departureDate}}</div>
             </div>
           </el-col>
           <el-col :span="8">
             <div class="tb_item">
               <div class="left">出车里程:</div>
-              <div class="right">{{ detailInfo.departureMileage}}</div>
+              <div class="right" :title="detailInfo.departureMileage">{{ detailInfo.departureMileage}}</div>
             </div>
           </el-col>
         </el-row>
@@ -244,7 +244,7 @@
           <el-col :span="10">
             <div class="tb_item">
               <div class="left">作业时间:</div>
-              <div class="right">{{ }}</div>
+              <div class="right" :title="detailInfo.zyzTime">{{detailInfo.zyzTime }}</div>
             </div>
           </el-col>
         </el-row>
@@ -252,7 +252,7 @@
           <el-col :span="10">
             <div class="tb_item">
               <div class="left">现场描述:</div>
-              <div class="right">{{ workObj.onsiteRecord}}</div>
+              <div class="right" :title="workObj.onsiteRecord">{{ workObj.onsiteRecord}}</div>
             </div>
           </el-col>
         </el-row>
@@ -274,13 +274,13 @@
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">结束时间:</div>
-                <div class="right">{{}}</div>
+                <div class="right" :title="detailInfo.yjsTime">{{detailInfo.yjsTime}}</div>
               </div>
             </el-col>
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">结束桩号:</div>
-                <div class="right">K{{detailInfo.endLocationKm }}+{{detailInfo.endLocationM}}</div>
+                <div class="right" :title="'K'+detailInfo.endLocationKm+'+'+detailInfo.endLocationM">K{{detailInfo.endLocationKm }}+{{detailInfo.endLocationM}}</div>
               </div>
             </el-col>
           </el-row>
@@ -288,13 +288,13 @@
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">拖车里程:</div>
-                <div class="right">{{ }}</div>
+                <div class="right" v-if="detailInfo.rescueCost" :title="detailInfo.rescueCost.trailerMileage">{{detailInfo.rescueCost.trailerMileage }}</div>
               </div>
             </el-col>
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">超出里程:</div>
-                <div class="right">{{ }}</div>
+                <div class="right" v-if="detailInfo.rescueCost" :title="detailInfo.rescueCost.exceedingKm">{{detailInfo.rescueCost.exceedingKm }}</div>
               </div>
             </el-col>
           </el-row>
@@ -302,13 +302,13 @@
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">结束位置:</div>
-                <div class="right">{{overObj.locationName}}</div>
+                <div class="right" :title="overObj.locationName">{{overObj.locationName}}</div>
               </div>
             </el-col>
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">救援服务费:</div>
-                <div class="right">{{ }}</div>
+                <div class="right" :title="detailInfo.qzfwf">{{detailInfo.qzfwf }}</div>
               </div>
             </el-col>
           </el-row>
@@ -316,7 +316,7 @@
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">现场描述:</div>
-                <div class="right">{{overObj.onsiteRecord }}</div>
+                <div class="right" :title="overObj.onsiteRecord">{{overObj.onsiteRecord }}</div>
               </div>
             </el-col>
           </el-row>
@@ -334,16 +334,16 @@
         <div class="item-left" >
           <div class="radio"><p>4</p><span>收车</span></div>
           <el-row>
-            <el-col :span="8">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">收车时间:</div>
-                <div class="right">{{ detailInfo.collectdate}}</div>
+                <div class="right" :title="detailInfo.collectionDate">{{ detailInfo.collectionDate}}</div>
               </div>
             </el-col>
-            <el-col :span="8">
+            <el-col :span="10">
               <div class="tb_item">
                 <div class="left">收车里程:</div>
-                <div class="right">{{ detailInfo.collectionMileage}}</div>
+                <div class="right" :title="detailInfo.collectionMileage">{{ detailInfo.collectionMileage}}</div>
               </div>
             </el-col>
           </el-row>
@@ -351,13 +351,13 @@
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">收车位置:</div>
-                <div class="right">{{homeObj.locationName }}</div>
+                <div class="right" :title="homeObj.locationName">{{homeObj.locationName }}</div>
               </div>
             </el-col>
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">加油情况:</div>
-                <div class="right">{{detailInfo.isRefuel ==1 ? detailInfo.refuel:'否'}}</div>
+                <div class="right" >{{detailInfo.isRefuel ==1 ? detailInfo.refuel:'否'}}</div>
               </div>
             </el-col>
           </el-row>
@@ -365,7 +365,7 @@
             <el-col :span="10">
               <div class="tb_item">
                 <div class="left">现场描述:</div>
-                <div class="right">{{homeObj.onsiteRecord }}</div>
+                <div class="right" :title="homeObj.onsiteRecord">{{homeObj.onsiteRecord }}</div>
               </div>
             </el-col>
           </el-row>
@@ -699,7 +699,7 @@ export default {
         this.stepList[4 + sss].status = 'finish'
         this.active =5
       }
-      if (this.detailInfo.collectdate) {
+      if (this.detailInfo.collectionDate) {
         this.stepList[5 + sss].time = this.detailInfo.collectionDate
         this.stepList[5 + sss].status = 'finish'
         this.active =6
