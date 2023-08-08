@@ -3,7 +3,7 @@
   <div class="app_container" v-loading="loading">
     <baidu-map class="map" style="width: 100%; height: 860px" :zoom="startPosition.lng ? 12:8" :scroll-wheel-zoom="true"
                :double-click-zoom="false" :center="startPosition.lng ? startPosition:baiduMap.center" mapType="BMAP_HYBRID_MAP">
-      <bm-polyline :path="polylinePath" stroke-color="red" :stroke-opacity="1"
+      <bm-polyline :path="polylinePath" stroke-color="red" :stroke-opacity="1" 
                    :stroke-weight="4"></bm-polyline>
       <bm-marker :top="true" :position="startPosition" :icon="{
        url: mapStart,
@@ -21,7 +21,7 @@
     <!--    </el-row>-->
 
     <!--  -->
-    <div class="tree_wrap" v-show="isShow">
+    <div class="tree_wrap" v-if="isShow">
       <div class="t_title1">进行中工单列表</div>
       <!-- <div class="t_title2">路网巡查任务</div> -->
       <el-tree
@@ -52,7 +52,8 @@ import {
   reqTRoadProductsGpsLs,
 } from "@/api/roadSecurity/index.js";
 import {getInfo} from "@/api/clearanceRescue/index.js";
-import {getFindLatestGps, searchStory} from "@/api/home.js";
+import {getFindLatestGps, searchStory,searchNow} from "@/api/home.js";
+import moment from "moment";
 
 export default {
   watch: {},
@@ -61,6 +62,7 @@ export default {
     return {
       mapStart: require('@/assets/images/laneRouteStart.png'),
       mapEnd: require('@/assets/images/laneRouteEnd.png'),
+      icons:[],
       startPosition: {lng: null, lat: null},
       endPosition: {lng: null, lat: null},
       loading: false,
@@ -74,6 +76,7 @@ export default {
       ],
       isShow: false,
       isShowLoading: false,
+  
       // 车辆信息
       carData: {},
       lwData: {}, // 信息框数据
@@ -138,7 +141,12 @@ export default {
           }
         }
       )
-      this.getPoition({relationId: data, pageSize: 5000})
+      if(!this.isShow){
+        this.getPoition({relationId: data, pageSize: 5000})
+      }else{
+        this.getNowPoition({beginTime:this.carData.createTime,endTime:moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),vehiclePlate:this.carData.patrolNub,pageSize: 5000})
+      }
+
     },
     //   获取清障详情
     async getQzData(data) {
@@ -146,19 +154,23 @@ export default {
         res => {
           res.data.nodeList?.map((item) => {
             if (item.rStatus == 1) {
-              this.startPosition.lng = item.lng
-              this.startPosition.lat = item.lat
+              this.startPosition.lng = Number(item.lng)
+              this.startPosition.lat = Number(item.lat)
             }
             if (item.rStatus == 5 && item.lng && item.lat) {
-              this.endPosition.lng = item.lng
-              this.endPosition.lat = item.lat
+              this.endPosition.lng = Number(item.lng)
+              this.endPosition.lat = Number(item.lat)
             }
           })
-          this.getPoition({relationId: data, pageSize: 5000})
+          if(!this.isShow){
+        this.getPoition({relationId: data, pageSize: 5000})
+      }else{
+        this.getNowPoition({beginTime:this.carData.createTime,endTime:moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),vehiclePlate:this.carData.patrolNub,pageSize: 5000})
+      }
         }
       )
     },
-    //   获取轨迹坐标点
+    //   获取历史轨迹坐标点
     async getPoition(data) {
       this.loading = true
       this.polylinePath = []
@@ -181,6 +193,23 @@ export default {
         },
       )
     },
+    // 获取实时轨迹坐标点
+    async getNowPoition(data){
+      this.loading = true
+      this.polylinePath = []
+      let arr = []
+      arr.push(this.startPosition)
+          await searchNow(data).then(
+            res=>{
+              res.data.map((item) => {
+            if (item.latitude && item.longitude)
+              arr.push({lng: Number(item.longitude), lat: Number(item.latitude)})
+          })
+          this.polylinePath = arr
+          this.loading = false
+            }
+          )
+    },
     async getInWorkOrder() {
       let {data} = await reqInWorkOrder();
       // console.log(data);
@@ -188,7 +217,7 @@ export default {
       const id = this.$route.query.id;
       const type = this.$route.query.type;
       if (id) {
-        this.nodeClick({id, type}, {}, {});
+        // this.nodeClick({id, type}, {}, {});
         this.setCheckedKeys([id]);
       }
     },
@@ -197,6 +226,7 @@ export default {
       this.$refs.tree.setCheckedKeys(ls);
     },
     nodeClick(e, n, v) {
+  
       this.setCheckedKeys([]);
       // this.baiduMap.path = [];
       // console.log({
@@ -204,7 +234,6 @@ export default {
       //   n: n,
       //   v: v,
       // });
-      console.log(e)
       let id = e?.id;
       if (e.type == 1) {
         this.getRwData(id)

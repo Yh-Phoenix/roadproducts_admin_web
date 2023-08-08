@@ -46,7 +46,7 @@
 
     <div class="item-card-list">
 
-      <ItemCard :list="t" v-for="(t, i) in itemCardData" :key="i + Date.now()"> </ItemCard>
+      <ItemCard :list="t" v-for="(t, i) in itemCardData" :key="i + Date.now()" :hbNum="t.hbNum?true:false"> </ItemCard>
 
     </div>
 
@@ -203,6 +203,12 @@ export default {
       totalAmount: 0,
       // 清障救援总金额环比上个月
       hbTotalAmount: 0,
+      // 10分钟出发率
+      departureRate:0,
+      // 30-40分钟到达率
+      arrivalRate:0,
+      // 2小时完成作业率
+      completionRate:0,
       formInline: {
         companyId: "",
         date: moment(new Date()).format('YYYY'),
@@ -247,24 +253,24 @@ export default {
         },
         {
           title: '10分钟出发率',
-          num: '83%',
-          hbNum: '-1.1%',
+          num: this.departureRate,
+          // hbNum: '-1.1%',
           lineColor: '#DCBDEE',
           color: '#57C81F'
 
         },
         {
           title: '30~40分钟到达率',
-          num: '98%',
-          hbNum: '+2.6%',
+          num: this.arrivalRate,
+          // hbNum: '+2.6%',
           lineColor: '#D4CDF8',
           color: '#8167F1'
 
         },
         {
           title: '2小时完成作业率',
-          num: '99%',
-          hbNum: '+1.5%',
+          num:this.completionRate,
+          // hbNum: '+1.5%',
           lineColor: '#C7EBF2',
           color: '#21C7E5'
 
@@ -326,7 +332,9 @@ export default {
       obj.yearMonth = this.formInline.time;
       obj.orgType = this.activeName == 1 ? 2 : this.activeName == 2 ? 1 : null;
       const res = await reqGetCount(obj)
-      console.log(res.data);
+      this.departureRate=res.data.departureRate
+      this.arrivalRate=res.data.arrivalRate
+      this.completionRate=res.data.completionRate
       this.rescueNum = res.data.rescueNum;
       this.hbRescueNum = res.data.hbRescueNum;
       this.hbTotalAmount = res.data.hbTotalAmount;

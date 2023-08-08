@@ -8,13 +8,20 @@
 
         <span class="num" :style="{ color: list.color }">{{ list.num }}</span>
 
-        <div class="hb-num">环比上月： <span>{{ list.hbNum }}</span></div>
+        <div class="hb-num" v-if="hbNum">环比上月： <span>{{ list.hbNum }}</span></div>
     </div>
 </template>
 
 <script>
 export default {
-    props: ['list'],
+    props: {
+        list:{
+            typeof:Object,
+        },
+        hbNum:{
+            default:true
+        }
+    },
     data() {
         return {
             property: 'value',
@@ -33,12 +40,12 @@ export default {
     padding: 15px 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
 
     .num {
         font-size: 30px;
-
+        height: 50%;
     }
 
     .hb-num {
@@ -55,6 +62,8 @@ export default {
         justify-content: space-between;
         flex-wrap: nowrap;
         color: #666666;
+        height: 10%;
+        margin-bottom: 16px;
 
         .line {
             flex-grow: 1;

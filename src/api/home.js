@@ -95,4 +95,11 @@ export function searchStory(data){
   })
 }
 
-//
+// 车辆实时定位
+export function searchNow(data){
+  return request({
+    url:'/roadProducts/gps/findHistoryGpsByVehiclePlate',
+    method:'post',
+    data
+  })
+}
