@@ -25,6 +25,7 @@
                 </el-radio-group>
               </el-form-item>
             </el-row>
+
             <el-form-item
               label="公路等级："
               prop="technicalLevel"
@@ -257,7 +258,7 @@
 </template>
 
 <script>
-import { reqUnMainLinkInfoList, reqMainLineRampList } from "@/api/propertyInfo";
+import { reqUnMainLinkInfoList, reqMainLineRampList,reqRoadTypeTreeList } from "@/api/propertyInfo";
 import { getDeptList, getDictList } from "@/api/common.js";
 import mainList from "./components/mainList/list.vue";
 import noMain from "./components/noMainList/list.vue";
@@ -295,6 +296,7 @@ export default {
         roadTypeCode: "主线路段",
         roadTypeName: "105",
       },
+      // 路产类型数据
       typeList: [
         {
           label: "主线路段",
@@ -338,8 +340,18 @@ export default {
 
   created() {
     this.INITDATA();
+    this.getRoadType()
+
   },
   methods: {
+
+    // 获取路产类型
+    async getRoadType(){
+      let {data} = await reqRoadTypeTreeList({})
+      this.typeList = data[0].children
+      // console.log(this.typeList);
+    },
+
     async setGetList(e) {
       this.formInline.roadId = "";
       const param = {
@@ -348,7 +360,9 @@ export default {
         pageSize: 99,
       };
       const res = await reqUnMainLinkInfoList(param);
-      console.log(res.rows)
+      // console.log(res.rows)
+
+      
       this.XLList = res.rows;
       
     },

@@ -101,17 +101,21 @@
         <!--          clearable-->
         <!--        />元-->
         <!--      </el-form-item>-->
-        <el-row>
+        <el-row v-for="(t, i) in ruleForm.rescueVehicleList" :key="t.id">
 
           <el-col :span="6">
             <el-form-item label="客户姓名">
-              <el-input v-model="ruleForm.rescuedName" placeholder="请输入客户姓名" clearable />
+              <!-- <el-input v-model="ruleForm.rescuedName" placeholder="请输入客户姓名" clearable /> -->
+              <el-input v-model="t.rescuedName" placeholder="请输入客户姓名" clearable />
+
             </el-form-item>
           </el-col>
 
           <el-col :span="6">
             <el-form-item label="车牌号码">
-              <el-input v-model="ruleForm.clearingVehicle" placeholder="请输入车牌号" clearable />
+              <!-- <el-input v-model="ruleForm.clearingVehicle" placeholder="请输入车牌号" clearable /> -->
+              <el-input v-model="t.rescuedWreckerNumber" placeholder="请输入车牌号" clearable />
+
             </el-form-item>
           </el-col>
           <el-col :span="6">
@@ -121,6 +125,7 @@
           placeholder="请输入"
           clearable
         /> -->
+              <!-- 没改 -->
               <el-select v-model="ruleForm.vehicleModelid" clearable placeholder="请选择车型">
                 <el-option v-for="item in cxList" :key="item.dictValue" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
@@ -128,13 +133,27 @@
             </el-form-item>
           </el-col>
 
+          <!-- 没改 -->
           <el-col :span="6">
-            <el-form-item label="清障类型">
-              <el-select v-model="ruleForm.sglxId" clearable placeholder="请选择事故类型">
-                <el-option v-for="item in sglxList" :key="item.dictValue" :label="item.dictLabel"
-                  :value="item.dictValue"></el-option>
-              </el-select>
-            </el-form-item>
+            <el-row>
+
+              <el-col :span="18">
+                <el-form-item label-width="80px" label="清障类型">
+                  <el-select v-model="ruleForm.sglxId" clearable placeholder="请选择事故类型">
+                    <el-option v-for="item in sglxList" :key="item.dictValue" :label="item.dictLabel"
+                      :value="item.dictValue"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+
+              <el-col :span="3">
+                <el-button v-if="i == 0 && i < 3" type="primary" @click="addVehicle">添加</el-button>
+                <el-button v-else type="danger" @click.prevent="removeVehicle(t)">删除{{ i }}</el-button>
+
+              </el-col>
+
+            </el-row>
+
           </el-col>
         </el-row>
 
@@ -319,11 +338,10 @@
                     </el-option>
                   </el-select> -->
 
-                  <div class="cooperate-div" :class="{ 'active': isCooperate }"
-                    @click="setCoordinate()">
+                  <div class="cooperate-div" :class="{ 'active': isCooperate }" @click="setCoordinate()">
                     是否需要其他单位出车配合
 
-                    <div class="icon" v-show="isCooperate ">
+                    <div class="icon" v-show="isCooperate">
 
                       <svg t="1691142899572" class="icon" viewBox="0 0 1024 1024" version="1.1"
                         xmlns="http://www.w3.org/2000/svg" p-id="2368" width="11" height="11">
@@ -622,6 +640,8 @@ export default {
         cxList: [],
         sglxList: [],
       });
+
+      // console.log(this.ruleForm.rescueVehicleList);
 
       const res11 = await getDictList({ dictType: "qzjy_bjyc_type" });
       this.ruleForm.rescueVehicleList[this.rescueVehicleList_i].cxList = res11.rows;
