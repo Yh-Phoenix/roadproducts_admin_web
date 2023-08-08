@@ -58,6 +58,9 @@ export default {
         return {};
       },
     },
+    list:{
+      type:Array
+    }
   },
   watch: {
     search: {
@@ -143,11 +146,13 @@ export default {
         },
         ],
       },
+      typeList:[]
     };
   },
 
   created() {
     // this.getData();
+    this.typeList = this.list
   },
   methods: {
     setInput(e) {

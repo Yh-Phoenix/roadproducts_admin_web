@@ -4,13 +4,7 @@
     <!-- 表格数据 -->
     <div>
       <div>
-        <el-form
-          :inline="true"
-          label-width="100px"
-          ref="ruleForm"
-          :model="formInline"
-          class="demo-form-inline"
-        >
+        <el-form :inline="true" label-width="100px" ref="ruleForm" :model="formInline" class="demo-form-inline">
           <!-- <div>
             {{ formInline.roadTypeCode }}
           </div> -->
@@ -27,79 +21,33 @@
           </el-row> -->
 
           <el-form-item label="单位名称：" prop="companyId">
-            <el-select
-              v-model="formInline.companyId"
-              clearable
-              placeholder="请选择"
-              @change="setZDID"
-            >
-              <el-option
-                v-for="item in depList"
-                :key="item.deptId"
-                :label="item.deptName"
-                :value="item.deptId"
-              ></el-option>
+            <el-select v-model="formInline.companyId" clearable placeholder="请选择" @change="setZDID">
+              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="路产保护中队：" prop="orgId">
-            <el-select
-              @focus="setOrgIsNull"
-              @change="setGetList"
-              v-model="formInline.orgId"
-              clearable
-              placeholder="请选择"
-            >
-              <el-option
-                v-for="item in DWList"
-                :key="item.deptId"
-                :label="item.deptName"
-                :value="item.deptId"
-              ></el-option>
+            <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable placeholder="请选择">
+              <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="路线名称：" prop="roadId">
-            <el-select
-              @focus="setRoadIsNull"
-              v-model="formInline.roadId"
-              clearable
-              placeholder="请选择"
-            >
-              <el-option
-                v-for="item in XLList"
-                :key="item.roadCode"
-                :label="item.roadDesc"
-                :value="item.roadCode"
-              ></el-option>
+            <el-select @focus="setRoadIsNull" v-model="formInline.roadId" clearable placeholder="请选择">
+              <el-option v-for="item in XLList" :key="item.roadCode" :label="item.roadDesc"
+                :value="item.roadCode"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="设施类型：" prop="installationTypeId">
-            <el-select
-              v-model="formInline.installationTypeId"
-              placeholder="请选择"
-            >
-              <el-option
-                :label="item.dictLabel"
-                :value="item.dictValue"
-                v-for="item in ssTypeList"
-                :key="item.dictValue"
-              ></el-option>
+            <el-select v-model="formInline.installationTypeId" placeholder="请选择">
+              <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in ssTypeList"
+                :key="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item
-            label="设施位置："
-            prop="installationLocation"
-            v-if="roadTypeName != '标志'"
-          >
-            <el-select
-              v-model="formInline.installationLocation"
-              placeholder="请选择"
-            >
-              <el-option
-                :label="item.dictLabel"
-                :value="item.dictValue"
-                v-for="item in sswzList"
-                :key="item.dictValue"
-              ></el-option>
+          <el-form-item label="设施位置：" prop="installationLocation" v-if="roadTypeName != '标志'">
+            <el-select v-model="formInline.installationLocation" placeholder="请选择">
+              <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in sswzList"
+                :key="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
 
@@ -110,35 +58,16 @@
         </el-form>
       </div>
       <!-- <el-divider></el-divider> -->
-      附属设施 &nbsp;&nbsp;<el-radio-group
-        @input="setInput"
-        v-model="roadTypeName"
-      >
-        <el-radio-button
-          v-for="item in typeList"
-          :key="item.value"
-          :label="item.label"
-        ></el-radio-button>
+      附属设施 &nbsp;&nbsp;<el-radio-group @input="setInput" v-model="roadTypeName">
+        <el-radio-button v-for="item in typeList" :key="item.value" :label="item.label"></el-radio-button>
       </el-radio-group>
       <!-- <el-divider></el-divider> -->
       <el-row style="margin: 20px 0">
-        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
-          >新增</el-button
-        >
+        <el-button @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
       </el-row>
       <!-- <el-divider></el-divider> -->
-      <vxe-grid
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="colTitle[roadTypeName]"
-        :data="table.datas"
-      >
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
@@ -147,12 +76,7 @@
       </vxe-grid>
     </div>
     <!--  -->
-    <details-dialog
-      ref="details"
-      :search="formInline"
-      @notice="_notice"
-      :show.sync="isShowAdd"
-    ></details-dialog>
+    <details-dialog ref="details" :search="formInline" @notice="_notice" :show.sync="isShowAdd"></details-dialog>
   </div>
 </template>
 
@@ -161,11 +85,13 @@ import {
   reqRoadAccessoryInfoList,
   reqRoadAccessoryInfoDel,
   reqUnMainLinkInfoList,
+  reqRoadTypeTreeList
 } from "@/api/propertyInfo";
 import { getDeptList, getDictList } from "@/api/common.js";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
+  props:['list'],
   data() {
     return {
       isShowAdd: false,
@@ -478,7 +404,11 @@ export default {
   created() {
     this.getData();
     this.initData();
+    // console.log(this.list);
+   this.typeList =  this.list 
+
   },
+
   methods: {
     async initData() {
       const res = await getDictList({ dictType: "accessory_ss_type" });
@@ -564,7 +494,7 @@ export default {
               console.log(err);
             });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     setAdd() {
       this.$refs.details.setUrl("add");
@@ -602,6 +532,13 @@ export default {
       this.table.page.total = res.total;
       this.table.loading = false;
     },
+
+    async getTypeList() {
+      let { data } = await reqRoadTypeTreeList({})
+      console.log(data);
+
+    }
+
   },
 };
 </script>

@@ -50,6 +50,9 @@ export default {
         return {};
       },
     },
+    list:{
+      
+    }
   },
   watch: {
     search: {
@@ -133,11 +136,13 @@ export default {
           align: "center",
         },
       ],
+      typeList:[]
     };
   },
 
   created() {
     // this.getData();
+    this.typeList = this.list
   },
   methods: {
     _notice() {

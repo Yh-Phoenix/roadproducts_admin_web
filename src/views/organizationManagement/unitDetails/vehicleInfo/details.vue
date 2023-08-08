@@ -55,13 +55,22 @@
                 ></el-option>
               </el-select> </el-form-item
           ></el-col>
-          <el-col :span="9">
+          <!-- <el-col :span="9">
             <el-form-item label="购置/调拨日期：" prop="purchaseDate">
               <el-date-picker
                 class="width100"
                 v-model="ruleForm.purchaseDate"
                 type="datetime"
                 value-format="yyyy-MM-dd HH:mm"
+                placeholder="请选择"
+              /> </el-form-item
+          ></el-col> -->
+          <el-col :span="9">
+            <el-form-item label="购置/调拨日期：" prop="purchaseDate">
+              <el-date-picker
+                class="width100"
+                v-model="ruleForm.purchaseDate"
+                value-format="yyyy-MM-dd"
                 placeholder="请选择"
               /> </el-form-item
           ></el-col>
@@ -89,14 +98,25 @@
           ></el-col>
         </el-row>
         <el-row>
-          <el-col :span="9">
+
+          <!-- <el-col :span="9">
             <el-form-item label="到险日期：" prop="endLineDate">
               <el-date-picker
                 v-model="ruleForm.endLineDate"
                 type="datetime"
                 placeholder="请选择"
                 value-format="yyyy-MM-dd HH:mm" /></el-form-item
+          ></el-col> -->
+
+          <el-col :span="9">
+            <el-form-item label="到险日期：" prop="endLineDate">
+              <el-date-picker
+                v-model="ruleForm.endLineDate"
+                placeholder="请选择"
+                value-format="yyyy-MM-dd" /></el-form-item
           ></el-col>
+
+
           <el-col :span="9">
             <el-form-item label="车辆类型：" prop="vehicleType">
               <el-select

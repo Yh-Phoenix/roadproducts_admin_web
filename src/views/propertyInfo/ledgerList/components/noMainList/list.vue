@@ -72,6 +72,7 @@ export default {
         return {};
       },
     },
+    list:{}
   },
   watch: {
     search: {
@@ -216,6 +217,7 @@ export default {
 
   created() {
     // this.getData();
+    this.typeList = this.list
   },
   methods: {
     renText(ss,jj){

@@ -4,212 +4,78 @@
     <div>
       <el-collapse v-model="activeNames">
         <el-collapse-item title="条件搜索" name="1">
-          <el-form
-            :inline="true"
-            label-width="120px"
-            ref="ruleForm"
-            :model="formInline"
-            class="demo-form-inline"
-          >
+          <el-form :inline="true" label-width="120px" ref="ruleForm" :model="formInline" class="demo-form-inline">
             <el-row>
               <el-form-item label="路产类型：">
-                <el-radio-group
-                  @input="setInput"
-                  v-model="formInline.roadTypeCode"
-                >
-                  <el-radio-button
-                    v-for="item in typeList"
-                    :key="item.value"
-                    :label="item.label"
-                  ></el-radio-button>
+                <el-radio-group @input="setInput" v-model="formInline.roadTypeCode">
+                  <el-radio-button v-for="item in typeList" :key="item.value" :label="item.label"></el-radio-button>
                 </el-radio-group>
               </el-form-item>
             </el-row>
 
-            <el-form-item
-              label="公路等级："
-              prop="technicalLevel"
-              v-if="formInline.roadTypeCode == '主线路段'"
-            >
-              <el-select
-                v-model="formInline.technicalLevel"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in stateList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
+            <el-form-item label="公路等级：" prop="technicalLevel" v-if="formInline.roadTypeCode == '主线路段'">
+              <el-select v-model="formInline.technicalLevel" clearable placeholder="请选择">
+                <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item
-              label="路段名称："
-              prop="roadDesc"
-              v-if="formInline.roadTypeCode == '主线路段'"
-            >
-              <el-input
-                v-model="formInline.roadDesc"
-                placeholder="请输入"
-              ></el-input>
+            <el-form-item label="路段名称：" prop="roadDesc" v-if="formInline.roadTypeCode == '主线路段'">
+              <el-input v-model="formInline.roadDesc" placeholder="请输入"></el-input>
             </el-form-item>
-            <el-form-item
-              label="单位名称："
-              prop="companyId"
-              v-if="formInline.roadTypeCode != '附属设施'"
-            >
-              <el-select
-                v-model="formInline.companyId"
-                clearable
-                placeholder="请选择"
-                @change="setZDID"
-              >
-                <el-option
-                  v-for="item in depList"
-                  :key="item.deptId"
-                  :label="item.deptName"
-                  :value="item.deptId"
-                ></el-option>
+            <el-form-item label="单位名称：" prop="companyId" v-if="formInline.roadTypeCode != '附属设施'">
+              <el-select v-model="formInline.companyId" clearable placeholder="请选择" @change="setZDID">
+                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item
-              label="路产保护中队："
-              prop="orgId"
-              v-if="formInline.roadTypeCode != '附属设施'"
-            >
-              <el-select
-                @focus="setOrgIsNull"
-                @change="setGetList"
-                v-model="formInline.orgId"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in DWList"
-                  :key="item.deptId"
-                  :label="item.deptName"
-                  :value="item.deptId"
-                ></el-option>
+            <el-form-item label="路产保护中队：" prop="orgId" v-if="formInline.roadTypeCode != '附属设施'">
+              <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable
+                placeholder="请选择">
+                <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item
-              label="路线名称："
-              prop="roadId"
-              v-if="
-                formInline.roadTypeCode == '非主线路段' ||
-                formInline.roadTypeCode == '隧道' ||
-                formInline.roadTypeCode == '桥梁' ||
-                formInline.roadTypeCode == '涵洞通道' ||
-                formInline.roadTypeCode == '其他'
-              "
-            >
-              <el-select
-                @focus="setRoadIsNull"
-                v-model="formInline.roadId"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in XLList"
-                  :key="item.id"
-                  :label="item.roadDesc"
-                  :value="item.id"
-                ></el-option>
+            <el-form-item label="路线名称：" prop="roadId" v-if="formInline.roadTypeCode == '非主线路段' ||
+              formInline.roadTypeCode == '隧道' ||
+              formInline.roadTypeCode == '桥梁' ||
+              formInline.roadTypeCode == '涵洞通道' ||
+              formInline.roadTypeCode == '其他'
+              ">
+              <el-select @focus="setRoadIsNull" v-model="formInline.roadId" clearable placeholder="请选择">
+                <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item
-              label="长度分类："
-              prop="tunnelLengthTypeId"
-              v-if="formInline.roadTypeCode == '隧道'"
-            >
-              <el-select
-                v-model="formInline.tunnelLengthTypeId"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in lenTypeList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
+            <el-form-item label="长度分类：" prop="tunnelLengthTypeId" v-if="formInline.roadTypeCode == '隧道'">
+              <el-select v-model="formInline.tunnelLengthTypeId" clearable placeholder="请选择">
+                <el-option v-for="item in lenTypeList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item
-              label="方向："
-              prop="upAndDownDirectionId"
-              v-if="formInline.roadTypeCode == '桥梁'"
-            >
-              <el-select
-                v-model="formInline.upAndDownDirectionId"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in upAndDownList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
+            <el-form-item label="方向：" prop="upAndDownDirectionId" v-if="formInline.roadTypeCode == '桥梁'">
+              <el-select v-model="formInline.upAndDownDirectionId" clearable placeholder="请选择">
+                <el-option v-for="item in upAndDownList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item
-              label="跨境类型："
-              prop="spanLengthTypeId"
-              v-if="formInline.roadTypeCode == '桥梁'"
-            >
-              <el-select
-                v-model="formInline.spanLengthTypeId"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in KJLXList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
+            <el-form-item label="跨境类型：" prop="spanLengthTypeId" v-if="formInline.roadTypeCode == '桥梁'">
+              <el-select v-model="formInline.spanLengthTypeId" clearable placeholder="请选择">
+                <el-option v-for="item in KJLXList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item
-              label="匝道方向："
-              prop="rampDir"
-              v-if="formInline.roadTypeCode == '非主线路段'"
-            >
-              <el-select
-                @focus="setRoadTypeIsNull"
-                v-model="formInline.rampDir"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in dirList"
-                  :key="item.roadCode"
-                  :label="item.roadDesc"
-                  :value="item.roadCode"
-                ></el-option>
+            <el-form-item label="匝道方向：" prop="rampDir" v-if="formInline.roadTypeCode == '非主线路段'">
+              <el-select @focus="setRoadTypeIsNull" v-model="formInline.rampDir" clearable placeholder="请选择">
+                <el-option v-for="item in dirList" :key="item.roadCode" :label="item.roadDesc"
+                  :value="item.roadCode"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item
-              label="位置类型："
-              prop="locationTypeId"
-              v-if="formInline.roadTypeCode == '涵洞通道'"
-            >
-              <el-select
-                v-model="formInline.locationTypeId"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in WZLXList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
+            <el-form-item label="位置类型：" prop="locationTypeId" v-if="formInline.roadTypeCode == '涵洞通道'">
+              <el-select v-model="formInline.locationTypeId" clearable placeholder="请选择">
+                <el-option v-for="item in WZLXList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
-            
+
             <el-form-item v-if="formInline.roadTypeCode != '附属设施'">
               <el-button type="primary" @click="onSubmit">查询</el-button>
               <el-button @click="resetForm('ruleForm')">重置</el-button>
@@ -218,47 +84,28 @@
         </el-collapse-item>
       </el-collapse>
       <!-- 表格数据 -->
-      <main-list
-        ref="main"
-        :search="formInline"
-        v-if="formInline.roadTypeCode == '主线路段'"
-      />
-      <no-main
-        ref="noMain"
-        :search="formInline"
-        v-if="formInline.roadTypeCode == '非主线路段'"
-      />
-      <tunnel-list
-        ref="tunnel"
-        :search="formInline"
-        v-if="formInline.roadTypeCode == '隧道'"
-      />
-      <bridge-list
-        ref="bridge"
-        :search="formInline"
-        v-if="formInline.roadTypeCode == '桥梁'"
-      />
-      <culvert-passage-list
-        ref="culvertPassage"
-        :search="formInline"
-        v-if="formInline.roadTypeCode == '涵洞通道'"
-      />
-      <ancillary-facilities-list
-        ref="ancillaryFacilitiesList"
-        :search="formInline"
-        v-if="formInline.roadTypeCode == '附属设施'"
-      />
-      <other-list
-        ref="other"
-        :search="formInline"
-        v-if="formInline.roadTypeCode == '其他'"
-      />
+      <div v-if="typeList.length > 0">
+        <main-list :list="typeList[0].children || ''" ref="main" :search="formInline"
+          v-if="formInline.roadTypeCode == '主线路段'" />
+        <no-main :list="typeList[1].children || ''" ref="noMain" :search="formInline"
+          v-if="formInline.roadTypeCode == '非主线路段'" />
+        <tunnel-list :list="typeList[2].children || ''" ref="tunnel" :search="formInline"
+          v-if="formInline.roadTypeCode == '隧道'" />
+        <bridge-list :list="typeList[3].children || ''" ref="bridge" :search="formInline"
+          v-if="formInline.roadTypeCode == '桥梁'" />
+        <culvert-passage-list :list="typeList[4].children || ''" ref="culvertPassage" :search="formInline"
+          v-if="formInline.roadTypeCode == '涵洞通道'" />
+        <ancillary-facilities-list :list="typeList[5].children || ''" ref="ancillaryFacilitiesList"
+          :search="formInline" v-if="formInline.roadTypeCode == '附属设施'" />
+        <other-list :list="typeList[6].children || ''" ref="other" :search="formInline"
+          v-if="formInline.roadTypeCode == '其他'" />
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-import { reqUnMainLinkInfoList, reqMainLineRampList,reqRoadTypeTreeList } from "@/api/propertyInfo";
+import { reqUnMainLinkInfoList, reqMainLineRampList, reqRoadTypeTreeList } from "@/api/propertyInfo";
 import { getDeptList, getDictList } from "@/api/common.js";
 import mainList from "./components/mainList/list.vue";
 import noMain from "./components/noMainList/list.vue";
@@ -297,36 +144,37 @@ export default {
         roadTypeName: "105",
       },
       // 路产类型数据
-      typeList: [
-        {
-          label: "主线路段",
-          value: "105",
-        },
-        {
-          label: "非主线路段",
-          value: "101",
-        },
-        {
-          label: "隧道",
-          value: "102",
-        },
-        {
-          label: "桥梁",
-          value: "106",
-        },
-        {
-          label: "涵洞通道",
-          value: "107",
-        },
-        {
-          label: "附属设施",
-          value: "108",
-        },
-        {
-          label: "其他",
-          value: "109",
-        },
-      ],
+      typeList: [],
+      // typeList: [
+      //   {
+      //     label: "主线路段",
+      //     value: "105",
+      //   },
+      //   {
+      //     label: "非主线路段",
+      //     value: "101",
+      //   },
+      //   {
+      //     label: "隧道",
+      //     value: "102",
+      //   },
+      //   {
+      //     label: "桥梁",
+      //     value: "106",
+      //   },
+      //   {
+      //     label: "涵洞通道",
+      //     value: "107",
+      //   },
+      //   {
+      //     label: "附属设施",
+      //     value: "108",
+      //   },
+      //   {
+      //     label: "其他",
+      //     value: "109",
+      //   },
+      // ],
       stateList: [],
       depList: [],
       DWList: [],
@@ -346,8 +194,9 @@ export default {
   methods: {
 
     // 获取路产类型
-    async getRoadType(){
-      let {data} = await reqRoadTypeTreeList({})
+    async getRoadType() {
+      let { data } = await reqRoadTypeTreeList({})
+      console.log(data);
       this.typeList = data[0].children
       // console.log(this.typeList);
     },
@@ -362,9 +211,9 @@ export default {
       const res = await reqUnMainLinkInfoList(param);
       // console.log(res.rows)
 
-      
+
       this.XLList = res.rows;
-      
+
     },
     setOrgIsNull(e) {
       if (!this.formInline.companyId) {
@@ -464,8 +313,6 @@ export default {
 };
 </script>
 
-<style rel="stylesheet/scss" lang="scss">
-.ledgerList {
+<style rel="stylesheet/scss" lang="scss">.ledgerList {
   padding: 20px;
-}
-</style>
+}</style>

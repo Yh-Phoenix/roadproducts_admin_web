@@ -66,6 +66,9 @@ export default {
         return {};
       },
     },
+    list:{
+      type:Array
+    }
   },
   watch: {
     search: {
@@ -106,28 +109,29 @@ export default {
         },
         datas: [],
       },
-      typeList: [
-        {
-          label: "主线桥",
-          value: "113",
-        },
-        {
-          label: "匝道桥",
-          value: "114",
-        },
-        {
-          label: "渡槽",
-          value: "115",
-        },
-        {
-          label: "连接线桥",
-          value: "116",
-        },
-        {
-          label: "天桥（跨线桥）",
-          value: "117",
-        },
-      ],
+      typeList:[],
+      // typeList: [
+      //   {
+      //     label: "主线桥",
+      //     value: "113",
+      //   },
+      //   {
+      //     label: "匝道桥",
+      //     value: "114",
+      //   },
+      //   {
+      //     label: "渡槽",
+      //     value: "115",
+      //   },
+      //   {
+      //     label: "连接线桥",
+      //     value: "116",
+      //   },
+      //   {
+      //     label: "天桥（跨线桥）",
+      //     value: "117",
+      //   },
+      // ],
       colTitle: {
         主线桥: [
           {
@@ -361,6 +365,7 @@ export default {
 
   created() {
     // this.getData();
+    this.typeList = this.list
   },
   methods: {
     setInput(e) {
