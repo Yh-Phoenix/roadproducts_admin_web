@@ -59,7 +59,6 @@ export default {
       },
     },
     list:{
-      type:Array
     }
   },
   watch: {

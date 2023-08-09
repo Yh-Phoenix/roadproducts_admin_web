@@ -196,7 +196,7 @@ export default {
     // 获取路产类型
     async getRoadType() {
       let { data } = await reqRoadTypeTreeList({})
-      console.log(data);
+      // console.log(data);
       this.typeList = data[0].children
       // console.log(this.typeList);
     },

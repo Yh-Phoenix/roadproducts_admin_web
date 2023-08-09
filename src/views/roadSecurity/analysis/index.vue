@@ -15,7 +15,11 @@
             </el-form-item>
           </el-col>
 
-            <el-form-item label="">
+          <el-col :span="19">
+            <ParamsCard @parentQueryFn="getData"></ParamsCard>
+          </el-col>
+
+          <!-- <el-form-item label="">
               <el-radio v-model="radio" label="1">按年</el-radio>
               <el-radio v-model="radio" label="2">按月</el-radio>
             </el-form-item>
@@ -32,7 +36,7 @@
 
           <el-form-item>
             <el-button type="primary" @click="getData">查询</el-button>
-          </el-form-item>
+          </el-form-item> -->
 
         </el-row>
       </el-form>
@@ -59,16 +63,19 @@
 <script>
 import moment from 'moment';
 import { getDeptList } from '@/api/common.js'
-import { getGsCountList } from '@/api/roadSecurity/index.js'
+import { getGsCountList,getIconlist } from '@/api/roadSecurity/index.js'
+import ParamsCard from '@/components/ParamsCard';
+
 export default {
+  components: { ParamsCard },
   data() {
     return {
       roles: '', //admin公司角色 
       formInline: {
         companyId: '', //公司id
         orgId: '', //中队id
-        year: moment(new Date()).format("YYYY"),
-        month: moment(new Date()).format('MM')
+        // year: moment(new Date()).format("YYYY"),
+        // month: moment(new Date()).format('MM')
       },
       // 单选框绑定数据
       radio: '1',
@@ -177,24 +184,36 @@ export default {
       const res = await getDeptList({ parentId: 100, status: 0 })
       this.depList = res.data
     },
-    async getData() {
+    // 传的值是筛选数据 只做筛选
+    async getData(propsObj) {
       this.table.loading = true
       const param = { ...this.formInline }
-      // 当按月查询时修改字段值
-      // param.year = this.radio == '1' ? param.year : param.month
+
+      if (propsObj && propsObj.timeType == 'CUSTOM') {
+        param.timeType = propsObj.timeType
+        param.startTime = propsObj.startTime
+        param.endTime = propsObj.endTime
+      } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+        param.timeType = propsObj.timeType || 'MONTH'
+      }
 
       if (this.roles != 'admin') {
         param.orgId = param.companyId
         delete param.companyId
       }
       const res = await getGsCountList(param)
-      this.table.datas = res.tableDataInfo?.rows
-      this.table.page.total = res.tableDataInfo?.total
-      this.$set(this.iconlist[0], 'number', res.zxcRwNum)
-      this.$set(this.iconlist[1], 'number', res.ywcRwNum)
-      this.$set(this.iconlist[2], 'number', res.ywcXcLcNum)
-      this.$set(this.iconlist[3], 'number', res.wwcXjLdNum)
-      this.$set(this.iconlist[4], 'number', res.wwcXjRwGsNum)
+      let {data} = await getIconlist(param)
+      // console.log(data);
+      // console.log(res);
+      // this.table.datas = res.tableDataInfo?.rows
+      this.table.datas = res.rows
+      this.table.page.total = res.total
+      this.$set(this.iconlist[0], 'number', data.zxcRwNum)
+      this.$set(this.iconlist[1], 'number', data.ywcRwNum)
+      this.$set(this.iconlist[2], 'number', data.ywcXcLcNum)
+      this.$set(this.iconlist[3], 'number', data.wwcXjLdNum)
+      this.$set(this.iconlist[4], 'number', data.wwcXjRwGsNum)
+      // console.log(this.iconlist);
       this.table.loading = false
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -277,6 +296,9 @@ export default {
 .params {
   background-color: #fff;
   padding: 15px;
+  height: 65px;
+  box-sizing: border-box;
+
 
   .el-radio {
     margin-right: 10px;

@@ -4,13 +4,21 @@
     <div class="params">
       <el-form :inline="true" :model="formInline">
 
-        <el-form-item label="所属公司" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
-        </el-form-item>
+        <el-row>
+          <el-col :span="5">
+            <el-form-item label="所属公司" prop="companyId">
+              <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
+                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
 
-        <el-form-item label="统计时间">
+          <el-col :span="19">
+            <ParamsCard @parentQueryFn="getData"></ParamsCard>
+          </el-col>
+        </el-row>
+        <!-- <el-form-item label="统计时间">
           <el-radio v-model="radio" label="1">按年</el-radio>
           <el-radio v-model="radio" label="2">按月</el-radio>
           <el-date-picker v-show="radio == 1" value-format="yyyy" v-model="formInline.year" type="year" placeholder="选择年">
@@ -21,7 +29,7 @@
 
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
-        </el-form-item>
+        </el-form-item> -->
       </el-form>
     </div>
     <div class="t_list">
@@ -256,6 +264,8 @@ import czllChartOption from "../../echartsComponents/pieChartTwo";
 import { getDeptList } from "@/api/common.js";
 import { getRoadConstruct } from '@/api/roadRelatedConstuction/index.js'
 import ChartCard from '@/components/ChartCard'
+import ParamsCard from '@/components/ParamsCard';
+
 export default {
   data() {
     return {
@@ -263,8 +273,8 @@ export default {
       activeName: 1,
       formInline: {
         companyId: "",
-        year: moment(new Date()).format('YYYY'),
-        month: moment(new Date()).format('MM')
+        // year: moment(new Date()).format('YYYY'),
+        // month: moment(new Date()).format('MM')
 
       },
       // 单选框绑定数据
@@ -273,7 +283,7 @@ export default {
       info: {}
     }
   },
-  components: { ChartCard },
+  components: { ChartCard, ParamsCard },
   watch: {
     activeName: {
       handler(value) {
@@ -309,14 +319,21 @@ export default {
       const res = await getDeptList({ parentId: 100, status: 0 });
       this.depList = res.data;
     },
-    async getData() {
-      // 当按月查询时修改字段值
-      //  const param = this.formInline
-      //  param.year = this.radio == '1' ? param.year : ''
-      //  param.month = this.radio == '2' ? param.month : ''
-      const res = await getRoadConstruct({ ...this.formInline })
+    // 传的值是筛选数据 只做筛选
+    async getData(propsObj) {
+      const param = { ...this.formInline }
+
+      if (propsObj && propsObj.timeType == 'CUSTOM') {
+        param.timeType = propsObj.timeType
+        param.startTime = propsObj.startTime
+        param.endTime = propsObj.endTime
+      } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+        param.timeType = propsObj.timeType || 'MONTH'
+      }
+
+      const res = await getRoadConstruct(param)
       this.info = res.data
-      console.log(this.info);
+      // console.log(this.info);
       let arr = res.data.orgTypeList.map(e => {
         return {
           name: e.orgType,

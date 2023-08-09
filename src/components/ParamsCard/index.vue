@@ -3,14 +3,21 @@
 
 
         <el-form :inline="true" :model="formInline">
-            <el-form-item>
-                <!-- <div class="my-radio" style="display: flex;flex-direction: column; justify-content: ;"> -->
-                <el-radio v-model="radio" label="1" style="margin-bottom: 5px;">按年</el-radio>
-                <el-radio v-model="radio" label="2">按月</el-radio>
-                <!-- </div> -->
+            <el-form-item label="统计时间">
+                <el-radio-group v-model="radio">
+                    <el-radio :label="'MONTH'">本月</el-radio>
+                    <el-radio :label="'YEAR'">本年</el-radio>
+                    <el-radio :label="'CUSTOM'">自定义</el-radio>
+                </el-radio-group>
             </el-form-item>
 
-            <el-form-item label="年" v-if="radio == 1">
+            <el-form-item>
+                <el-date-picker :disabled="radio == 'CUSTOM' ? false : true" v-model="formInline.date"
+                    type="daterange" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
+                </el-date-picker>
+            </el-form-item>
+
+            <!-- <el-form-item label="年" v-if="radio == 1">
                 <el-date-picker v-model="formInline.year" value-format="yyyy" type="year" placeholder="选择年">
                 </el-date-picker>
             </el-form-item>
@@ -18,7 +25,7 @@
             <el-form-item label="月" v-else>
                 <el-date-picker v-model="formInline.month" value-format="MM" type="month" placeholder="选择月">
                 </el-date-picker>
-            </el-form-item>
+            </el-form-item> -->
 
             <el-form-item>
                 <el-button type="primary" @click="queryFn">查询</el-button>
@@ -35,16 +42,31 @@ export default {
             formInline: {
                 year: moment(new Date()).format("YYYY"),
                 month: moment(new Date()).format("MM"),
+                date:''
             },
 
-            radio: '1'
+            radio: 'MONTH'
         };
     },
 
     methods: {
         queryFn() {
-            this.radio == '1' ? this.$emit('parentQueryFn', radio == '1'?this.formInline.year:this.formInline.month) : this.$emit('parentQueryFn', this.formInline.month)
+            // console.log(this.formInline.date);
+            // console.log(moment(this.formInline.date[0]).format('YYYY-MM-DD'));
+            if (this.radio=='CUSTOM') {
+                this.$emit('parentQueryFn',{
+                    timeType:'CUSTOM',
+                    startTime:moment(this.formInline.date[0]).format('YYYY-MM-DD'),
+                    endTime:moment(this.formInline.date[1]).format('YYYY-MM-DD')
+                })
+            }else {
+                this.$emit('parentQueryFn',{timeType:this.radio})
+            }
+            // this.radio == 1 ? this.$emit('parentQueryFn', radio == 1 ? this.formInline.year : this.formInline.month) : this.$emit('parentQueryFn', this.formInline.month)
         },
+        // changeTJSJ(){
+        //     console.log(this.radio);
+        // }
     },
 
 }

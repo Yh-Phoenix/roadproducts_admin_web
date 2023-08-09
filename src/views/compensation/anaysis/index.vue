@@ -4,13 +4,21 @@
     <div class="params">
       <el-form :inline="true" :model="formInline">
 
+         <el-col :span="5">
         <el-form-item label="所属公司" v-if="gly">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
+        </el-col>
+         <!-- 筛选组件 -->
+         <el-col :span="19">
+            <el-form-item label="">
+              <ParamsCard @parentQueryFn="getData"></ParamsCard>
+            </el-form-item>
+          </el-col>
 
-        <el-form-item label="">
+        <!-- <el-form-item label="">
           <el-radio v-model="radio" label="1">按年</el-radio>
           <el-radio v-model="radio" label="2">按月</el-radio>
         </el-form-item>
@@ -27,7 +35,7 @@
 
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
-        </el-form-item>
+        </el-form-item> -->
       </el-form>
     </div>
     <div class="t_list">
@@ -340,7 +348,12 @@ import pChartOption3 from "../../echartsComponents/pieChartSix";
 import { getClaimTotalInfo } from "@/api//compensation/anaysis.js";
 import { getDeptList } from "@/api/common.js";
 import * as echarts from 'echarts';
+import ParamsCard from '@/components/ParamsCard';
+
 export default {
+  components: {
+    ParamsCard
+  },
   data() {
     return {
       t1Chart: null,
@@ -354,8 +367,8 @@ export default {
       depList: [],
       formInline: {
         companyId: "",
-        year: moment(new Date()).format("YYYY"),
-        month: moment(new Date()).format('MM')
+        // year: moment(new Date()).format("YYYY"),
+        // month: moment(new Date()).format('MM')
       },
 
       // 单选框绑定数据
@@ -439,10 +452,19 @@ export default {
       const res = await getDeptList({ parentId: 100, status: 0 });
       this.depList = res.data;
     },
-    async getData() {
+    async getData(propsObj) {
       const param = { ...this.formInline };
-      // 当按月查询时修改字段值
-      param.year = this.radio == '1' ? param.year : param.month
+      console.log(propsObj);
+      if (propsObj && propsObj.timeType == 'CUSTOM') {
+        param.timeType = propsObj.timeType
+        param.startTime = propsObj.startTime
+        param.endTime = propsObj.endTime
+      } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+        param.timeType = propsObj.timeType || 'MONTH'
+      }
+
+      // 当按月查询时修改字段值(废弃)
+      // param.year = this.radio == '1' ? param.year : param.month
       const res = await getClaimTotalInfo(param);
       console.log(res.data);
       this.statClaimSummary = res.data.statClaimSummary;
@@ -480,7 +502,7 @@ export default {
         arr2: []
       }
       const arr6 = this.claimTimeList.map((e) => {
-        console.log(e)
+        // console.log(e)
         obj1.arr1.push(e.time + '月')
         if (!e.claimAmount) e.claimAmount == 0
         obj1.arr2.push(e.claimAmount)
@@ -579,6 +601,10 @@ export default {
 
 <style lang="scss" scoped>
 .params {
+  background-color: #fff;
+  height: 65px;
+  padding: 15px;
+  box-sizing: border-box;
   .el-radio {
     margin-right: 10px;
   }

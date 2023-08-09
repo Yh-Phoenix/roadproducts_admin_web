@@ -14,8 +14,14 @@
               </el-select>
             </el-form-item>
           </el-col>
+          <!-- 筛选组件 -->
+          <el-col :span="19">
+            <el-form-item label="">
+              <ParamsCard @parentQueryFn="getData"></ParamsCard>
+            </el-form-item>
+          </el-col>
 
-          <el-col :span="4">
+          <!-- <el-col :span="4">
             <el-form-item label="统计时间">
               <el-radio v-model="radio" label="1" style="margin-bottom: 5px;">按年</el-radio>
               <el-radio v-model="radio" label="2">按月</el-radio>
@@ -38,7 +44,7 @@
 
           <el-form-item>
             <el-button type="primary" @click="onSubmit">查询</el-button>
-          </el-form-item>
+          </el-form-item> -->
 
         </el-row>
       </el-form>
@@ -46,7 +52,8 @@
 
     <div class="item-card-list">
 
-      <ItemCard :list="t" v-for="(t, i) in itemCardData" :key="i + Date.now()" :hbNum="t.hbNum?true:false"> </ItemCard>
+      <ItemCard :list="t" v-for="(t, i) in itemCardData" :key="i + Date.now()" :hbNum="t.hbNum ? true : false">
+      </ItemCard>
 
     </div>
 
@@ -90,7 +97,7 @@
       <ChartCard :title="'各公司清障救援作业里程（km）统计'">
         <!-- <div ref="tChart" style="height: 314px; width: 100%"></div> -->
         <!-- <div ref="pbcChart" style="width: 70%; height: 235px; margin: 0 auto;"></div> -->
-        
+
 
         <div class="b_table">
           <div class="t_item header">
@@ -186,6 +193,7 @@ import { getDeptList } from "@/api/common.js";
 import { reqGetCount } from '@/api/clearanceRescue/index.js'
 import ItemCard from '@/components/ClearanceRescue/ItemCard.vue'
 import ChartCard from '@/components/ChartCard'
+import ParamsCard from '@/components/ParamsCard';
 
 export default {
   data() {
@@ -204,11 +212,11 @@ export default {
       // 清障救援总金额环比上个月
       hbTotalAmount: 0,
       // 10分钟出发率
-      departureRate:0,
+      departureRate: 0,
       // 30-40分钟到达率
-      arrivalRate:0,
+      arrivalRate: 0,
       // 2小时完成作业率
-      completionRate:0,
+      completionRate: 0,
       formInline: {
         companyId: "",
         date: moment(new Date()).format('YYYY'),
@@ -219,9 +227,9 @@ export default {
       depList: [],
       companyGsGdRatioList: [],
       sortList: [],
-      companyMileagelist: [] ,//月排行,
+      companyMileagelist: [],//月排行,
       // 各公司清障救援收入（万元）统计
-      companyGsSrRatioList:[]
+      companyGsSrRatioList: []
     };
   },
 
@@ -269,7 +277,7 @@ export default {
         },
         {
           title: '2小时完成作业率',
-          num:this.completionRate,
+          num: this.completionRate,
           // hbNum: '+1.5%',
           lineColor: '#C7EBF2',
           color: '#21C7E5'
@@ -283,7 +291,8 @@ export default {
 
   components: {
     ItemCard,
-    ChartCard
+    ChartCard,
+    ParamsCard
   },
   mounted() {
     this.getDptData();
@@ -325,16 +334,31 @@ export default {
     //     this.formInline.time = '';
     //   }
     // },
-    async getData() {
+    // 传的值是筛选类型 只做筛选
+    async getData(propsObj) {
       let obj = {};
       obj.companyId = this.formInline.companyId;
       obj.year = this.radio == '1' ? this.formInline.date : this.formInline.month;
       obj.yearMonth = this.formInline.time;
       obj.orgType = this.activeName == 1 ? 2 : this.activeName == 2 ? 1 : null;
+      // 时间类型
+      obj.timeType = 'MONTH'
+      
+      // 自定义就都传
+      if (propsObj && propsObj.timeType == 'CUSTOM') {
+        obj.timeType = propsObj.timeType
+        obj.startTime = propsObj.startTime
+        obj.endTime = propsObj.endTime
+      } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+        obj.timeType = propsObj.timeType
+      }
       const res = await reqGetCount(obj)
-      this.departureRate=res.data.departureRate
-      this.arrivalRate=res.data.arrivalRate
-      this.completionRate=res.data.completionRate
+      console.log(res.data);
+
+
+      this.departureRate = res.data.departureRate
+      this.arrivalRate = res.data.arrivalRate
+      this.completionRate = res.data.completionRate
       this.rescueNum = res.data.rescueNum;
       this.hbRescueNum = res.data.hbRescueNum;
       this.hbTotalAmount = res.data.hbTotalAmount;
@@ -342,7 +366,7 @@ export default {
       this.totalMileage = res.data.totalMileage
       this.hbMileage = res.data.hbMileage
       // 各公司清障救援收入（万元）统计
-      this.companyGsSrRatioList =  res.data.companyGsSrRatioList
+      this.companyGsSrRatioList = res.data.companyGsSrRatioList
       // 公司工单比例
       this.companyGsGdRatioList = res.data.companyGsGdRatioList || [];
       // 里程统计

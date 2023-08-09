@@ -247,7 +247,9 @@ export default {
             slsgData: {},
             latArr: [],
             qzjyEcharts: null,
-            pbcEcharts: null
+            pbcEcharts: null,
+            // 筛选类型
+            // timeType: ''
         };
     },
     mounted() {
@@ -345,10 +347,19 @@ export default {
                 this.show = true
             }, 0)
         },
-        async getData() {
-            const res = await getClaim({
-                yearMonth: moment(new Date()).format("YYYY-MM"),
-            });
+        // 传的值是筛选数据 只做筛选
+        async getData(propsObj) {
+            // 自定义就都传
+            let obj = {}
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                obj.timeType = propsObj.timeType
+                obj.startTime = propsObj.startTime
+                obj.endTime = propsObj.endTime
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                obj.timeType = propsObj.timeType || 'MONTH'
+            }
+
+            const res = await getClaim(obj);
             this.pbcData = res.data;
             console.log(this.pbcData);
             let arr = res.data.statOrgList.map((e) => {
@@ -464,7 +475,9 @@ export default {
         },
         //     初始化配补偿情况echarts图
         async initPbc() {
-            const res = await getClaimTotalInfo({ year: moment(new Date()).format('YYYY') })
+            // const res = await getClaimTotalInfo({ year: moment(new Date()).format('YYYY') })
+
+            const res = await getClaimTotalInfo({ timeType: 'MONTH' })
             let res1 = []
             res.data.claimOrgList.map((item) => {
                 res1.push({
@@ -544,12 +557,13 @@ export default {
     height: 90%;
     overflow: auto;
     background-color: #eff3f6;
-   
+
     .params {
         background-color: #fff;
         padding: 15px 15px 0;
         margin-bottom: 15px;
     }
+
     .content {
         display: flex;
         justify-content: space-between;

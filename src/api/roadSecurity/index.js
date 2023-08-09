@@ -117,3 +117,13 @@ export function fallback(data) {
     data: data
   })
 }
+
+// 查询集团路网巡查业务上报表列表
+// 获取路网分析五个卡片的值
+export function getIconlist(data) {
+  return request({
+    url: `/roadProducts/roadCount/stat`,
+    method: 'post',
+    data: data
+  })
+}
