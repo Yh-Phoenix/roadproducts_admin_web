@@ -8,7 +8,7 @@
             <el-row>
               <el-form-item label="路产类型：">
                 <el-radio-group @input="setInput" v-model="formInline.roadTypeCode">
-                  <el-radio-button v-for="item in typeList" :key="item.value" :label="item.label"></el-radio-button>
+                  <el-radio-button v-for="item in typeList" :key="item.label" :label="item.label"></el-radio-button>
                 </el-radio-group>
               </el-form-item>
             </el-row>
@@ -95,8 +95,8 @@
           v-if="formInline.roadTypeCode == '桥梁'" />
         <culvert-passage-list :list="typeList[4].children || ''" ref="culvertPassage" :search="formInline"
           v-if="formInline.roadTypeCode == '涵洞通道'" />
-        <ancillary-facilities-list :list="typeList[5].children || ''" ref="ancillaryFacilitiesList"
-          :search="formInline" v-if="formInline.roadTypeCode == '附属设施'" />
+        <ancillary-facilities-list :list="typeList[5].children || ''" ref="ancillaryFacilitiesList" :search="formInline"
+          v-if="formInline.roadTypeCode == '附属设施'" />
         <other-list :list="typeList[6].children || ''" ref="other" :search="formInline"
           v-if="formInline.roadTypeCode == '其他'" />
       </div>
@@ -245,7 +245,8 @@ export default {
     setInput(e) {
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
-          this.formInline.relationId = this.typeList[i].value;
+          this.formInline.relationId = this.typeList[i].id;
+          // this.formInline.relationId = this.typeList[i].value;
           break;
         }
       }
@@ -313,6 +314,8 @@ export default {
 };
 </script>
 
-<style rel="stylesheet/scss" lang="scss">.ledgerList {
+<style rel="stylesheet/scss" lang="scss">
+.ledgerList {
   padding: 20px;
-}</style>
+}
+</style>

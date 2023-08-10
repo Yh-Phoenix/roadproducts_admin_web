@@ -41,6 +41,9 @@ module.exports = {
         // target: `https://roadproduct.gdheyi.com.cn/prod-api`,
         // target: `https://sxlc.gdheyi.com.cn/prod-api`,
         
+        // target: `http://192.168.43.18:111`,
+
+        
         changeOrigin: true,
         pathRewrite: {
           ['^' + process.env.VUE_APP_BASE_API]: ''

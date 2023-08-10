@@ -59,7 +59,7 @@
       </div>
       <!-- <el-divider></el-divider> -->
       附属设施 &nbsp;&nbsp;<el-radio-group @input="setInput" v-model="roadTypeName">
-        <el-radio-button v-for="item in typeList" :key="item.value" :label="item.label"></el-radio-button>
+        <el-radio-button v-for="item in typeList" :key="item.id" :label="item.label"></el-radio-button>
       </el-radio-group>
       <!-- <el-divider></el-divider> -->
       <el-row style="margin: 20px 0">
@@ -91,7 +91,7 @@ import { getDeptList, getDictList } from "@/api/common.js";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
-  props:['list'],
+  props: ['list'],
   data() {
     return {
       isShowAdd: false,
@@ -107,11 +107,11 @@ export default {
         rampDir: "",
         roadDesc: "",
         technicalLevel: "",
-        roadTypeCode: "防护设备",
-        roadTypeName: "118",
+        roadTypeCode: "118",
+        roadTypeName: "防护设备",
       },
-      roadTypeName: "防护设备",
-      roadTypeCode: "118",
+      roadTypeName: "118",
+      roadTypeCode: "防护设备",
       table: {
         loading: false,
         page: {
@@ -140,6 +140,7 @@ export default {
             title: "单位名称",
             field: "companyDesc",
             align: "center",
+
           },
           {
             title: "路产保护中队",
@@ -176,7 +177,7 @@ export default {
           //   field: "installationLocationName",
           //   align: "center",
           // },
-           {
+          {
             title: "项目名称",
             field: "facilityName",
             align: "center",
@@ -186,7 +187,7 @@ export default {
             field: "facilityLocation",
             align: "center",
           },
-         
+
           {
             title: "操作",
             slots: { default: "option" },
@@ -383,26 +384,26 @@ export default {
         ],
       },
       typeList: [
-        {
-          label: "防护设备",
-          value: "118",
-        },
-        {
-          label: "排水设施",
-          value: "119",
-        },
-        {
-          label: "交通安全设施",
-          value: "120",
-        },
-        {
-          label: "监控设施",
-          value: "121",
-        },
-        {
-          label: "标志",
-          value: "122",
-        },
+        // {
+        //   label: "防护设备",
+        //   value: "118",
+        // },
+        // {
+        //   label: "排水设施",
+        //   value: "119",
+        // },
+        // {
+        //   label: "交通安全设施",
+        //   value: "120",
+        // },
+        // {
+        //   label: "监控设施",
+        //   value: "121",
+        // },
+        // {
+        //   label: "标志",
+        //   value: "122",
+        // },
       ],
       XLList: [],
       DWList: [],
@@ -416,7 +417,61 @@ export default {
     this.getData();
     this.initData();
     // console.log(this.list);
-   this.typeList =  this.list 
+    this.typeList = this.list
+    this.roadTypeName = this.list[0].label
+    this.roadTypeCode = this.list[0].id
+    this.list.map(item => {
+      this.colTitle[item.label] = [
+        {
+          title: "单位名称",
+          field: "companyDesc",
+          align: "center",
+        },
+        {
+          title: "路产保护中队",
+          field: "orgDesc",
+          align: "center",
+        },
+        {
+          title: "路线名称",
+          field: "roadDesc",
+          align: "center",
+        },
+        {
+          title: "路线编码",
+          field: "roadCode",
+          align: "center",
+        },
+        {
+          title: "方向",
+          field: "directionName",
+          align: "center",
+        },
+        {
+          title: "设施类型",
+          field: "installationTypeName",
+          align: "center",
+        },
+        {
+          title: "项目名称",
+          field: "entryName",
+          align: "center",
+        },
+        {
+          title: "设施位置",
+          field: "installationLocationName",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+      ]
+
+    })
+
+    // console.log(this.colTitle);
 
   },
 
@@ -472,7 +527,8 @@ export default {
     setInput(e) {
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
-          this.formInline.relationId = this.typeList[i].value;
+          // this.formInline.relationId = this.typeList[i].value;
+          this.formInline.relationId = this.typeList[i].id;
           break;
         }
       }
@@ -538,10 +594,14 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      // console.log(param);
       const res = await reqRoadAccessoryInfoList(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       this.table.loading = false;
+      // console.log(this.roadTypeName);
+
+      // this.colTitle = 
     },
 
     async getTypeList() {

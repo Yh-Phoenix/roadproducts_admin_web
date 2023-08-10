@@ -1,4 +1,4 @@
-  <!-- 主要线路列表 -->
+  <!-- 非主要线路列表 -->
 <template>
   <div>
     <!-- 表格数据 -->
@@ -7,32 +7,17 @@
         {{ formInline.roadTypeCode }}
 
         <el-radio-group @input="setInput" v-model="roadTypeName">
-          <el-radio-button
-            v-for="item in typeList"
-            :key="item.value"
-            :label="item.label"
-          ></el-radio-button>
+          <el-radio-button v-for="item in typeList" :key="item.value" :label="item.label"></el-radio-button>
         </el-radio-group>
       </div>
       <el-divider></el-divider>
-      <el-button @click="setAdd" icon="el-icon-plus" type="primary"
-        >新增</el-button
-      >
+      <el-button @click="setAdd" icon="el-icon-plus" type="primary">新增1</el-button>
       <el-divider></el-divider>
-      <vxe-grid
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="roadTypeName == '互通'?columns:columns2"
-        :data="table.datas"
-      >
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="roadTypeName == '互通' ? columns : columns2"
+        :data="table.datas">
         <template #optionStartLineKmLevel="{ row }">
-            {{renText(row.startLineKmLevel,row.endLineMLevel)}}
+          {{ renText(row.startLineKmLevel, row.endLineMLevel) }}
         </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
@@ -42,29 +27,18 @@
       </vxe-grid>
     </div>
     <!--  -->
-    <details-dialog
-      ref="details"
-      v-if="roadTypeName == '互通'"
-      :search="search"
-      @notice="_notice"
-      :show.sync="isShowAdd"
-    ></details-dialog>
-    <details-no-dialog
-      v-else
-      ref="details"
-      :search="search"
-      @notice="_notice"
-      :show.sync="isShowAdd"
-    ></details-no-dialog>
+    <details-dialog ref="details" v-if="roadTypeName == '互通'" :search="search" @notice="_notice"
+      :show.sync="isShowAdd"></details-dialog>
+    <details-no-dialog v-else ref="details" :search="search" @notice="_notice" :show.sync="isShowAdd"></details-no-dialog>
   </div>
 </template>
 
 <script>
-import { reqUnMainLinkInfoList,reqUnMainRoadInfoDel } from "@/api/propertyInfo";
+import { reqUnMainLinkInfoList, reqUnMainRoadInfoDel } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 const detailsNoDialog = () => import("./detailsNo");
 export default {
-  components: { detailsDialog,detailsNoDialog },
+  components: { detailsDialog, detailsNoDialog },
   props: {
     search: {
       type: Object,
@@ -72,7 +46,7 @@ export default {
         return {};
       },
     },
-    list:{}
+    list: {}
   },
   watch: {
     search: {
@@ -88,8 +62,8 @@ export default {
     return {
       isShowAdd: false,
       formInline: {},
-      roadTypeName:"互通",
-      roadTypeCode:"111",
+      roadTypeName: "互通",
+      roadTypeCode: "111",
       table: {
         loading: false,
         page: {
@@ -218,18 +192,20 @@ export default {
   created() {
     // this.getData();
     this.typeList = this.list
+    this.roadTypeName = this.list[0]?.label
+    this.roadTypeCode = this.list[0]?.id
   },
   methods: {
-    renText(ss,jj){
-      let s = '',j = '';
-      if(ss) s = `k${ss}`
-      if(jj) j = `+${jj}`
+    renText(ss, jj) {
+      let s = '', j = '';
+      if (ss) s = `k${ss}`
+      if (jj) j = `+${jj}`
       return s + j;
     },
-    setInput(e){
-      for(let i=0; i<this.typeList.length;i++){
-        if(this.typeList[i].label == e){
-          this.formInline.relationId = this.typeList[i].value;
+    setInput(e) {
+      for (let i = 0; i < this.typeList.length; i++) {
+        if (this.typeList[i].label == e) {
+          this.formInline.relationId = this.typeList[i].id;
           break;
         }
       }
@@ -262,7 +238,7 @@ export default {
               console.log(err);
             });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     setAdd() {
       this.$refs.details.setUrl("add");
@@ -294,6 +270,7 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      console.log(param);
       const res = await reqUnMainLinkInfoList(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
@@ -303,5 +280,4 @@ export default {
 };
 </script>
 
-<style rel="stylesheet/scss" lang="scss">
-</style>
+<style rel="stylesheet/scss" lang="scss"></style>

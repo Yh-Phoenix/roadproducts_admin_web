@@ -1,12 +1,7 @@
 <template>
   <div class="r_pages">
-    <el-form
-      ref="ruleForm"
-      label-width="120px"
-      :inline="true"
-      :model="formInline"
-    >
-      <el-form-item label="部门名称：" prop="deptId">
+    <el-form ref="ruleForm" label-width="120px" :inline="true" :model="formInline">
+      <!-- <el-form-item label="部门名称：" prop="deptId">
         <el-select v-model="form.deptId" clearable placeholder="请选择">
           <el-option
             v-for="item in DWList"
@@ -15,20 +10,17 @@
             :value="item.deptId"
           ></el-option>
         </el-select>
+      </el-form-item> -->
+
+      <el-form-item label="所属部门：" prop="deptId">
+        <el-cascader :options="DWList" @change="handleChange"></el-cascader>
       </el-form-item>
+
       <el-form-item label="手机号码：" prop="phonenumber">
-        <el-input
-          v-model="formInline.phonenumber"
-          placeholder="请输入"
-          style="width: 100%"
-        />
+        <el-input v-model="formInline.phonenumber" placeholder="请输入" style="width: 100%" />
       </el-form-item>
       <el-form-item label="用户账号：" prop="userName">
-        <el-input
-          v-model="formInline.userName"
-          placeholder="请输入"
-          style="width: 100%"
-        />
+        <el-input v-model="formInline.userName" placeholder="请输入" style="width: 100%" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
@@ -38,26 +30,16 @@
     <br />
     <el-button @click="setAdd" type="primary">新增</el-button>
     <div style="margin-top:40px">
-      <vxe-grid
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="columns"
-        :data="table.datas"
-      >
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #status="{ row }">
-          {{row.status==0?'是':row.status==2?'否':'-'}}
+          {{ row.status == 0 ? '是' : row.status == 2 ? '否' : '-' }}
         </template>
         <template #sex="{ row }">
-          {{row.sex==0?'男':row.sex==1?'女':'-'}}
+          {{ row.sex == 0 ? '男' : row.sex == 1 ? '女' : '-' }}
         </template>
         <template #jobStatus="{ row }">
-          {{row.jobStatus==1?'在职':row.jobStatus==2?'离职':'-'}}
+          {{ row.jobStatus == 1 ? '在职' : row.jobStatus == 2 ? '离职' : '-' }}
         </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleEdit(row)">修改</el-button>
@@ -65,18 +47,9 @@
         </template>
       </vxe-grid>
     </div>
-     <!--  -->
-    <details-dialog
-      ref="details"
-      :search="crow"
-      @notice="_notice"
-      :show.sync="isShowAdd"
-    ></details-dialog>
-    <user-dialog
-      :search="crow"
-      @notice="_notice"
-      :show.sync="isShowUser"
-    ></user-dialog>
+    <!--  -->
+    <details-dialog ref="details" :search="crow" @notice="_notice" :show.sync="isShowAdd"></details-dialog>
+    <user-dialog :search="crow" @notice="_notice" :show.sync="isShowUser"></user-dialog>
     <!--  -->
 
   </div>
@@ -85,6 +58,8 @@
 import { getDeptList, getDictList } from "@/api/common.js";
 import { reqUserDel } from "@/api/organizationManagement.js";
 import { listUser } from "@/api/system/user.js";
+import {TreeDept} from "@/api/system/dept";
+
 // import {
 //   orgGetAllRoadInfo,
 //   orgGetAllRoadSourceInfos,
@@ -93,7 +68,7 @@ import { listUser } from "@/api/system/user.js";
 const detailsDialog = () => import("./details");
 const userDialog = () => import("./user");
 export default {
-  components: {detailsDialog,userDialog},
+  components: { detailsDialog, userDialog },
   props: {
     currentData: {
       type: Object,
@@ -115,8 +90,8 @@ export default {
   },
   data() {
     return {
-      isShowAdd:false,
-      isShowUser:false,
+      isShowAdd: false,
+      isShowUser: false,
       formInline: {
         deptId: "",
         phonenumber: "",
@@ -177,7 +152,7 @@ export default {
           slots: { default: "jobStatus" },
           align: "center",
         },
-     
+
         {
           title: "手机号码",
           field: "phonenumber",
@@ -189,12 +164,12 @@ export default {
           slots: { default: "status" },
           align: "center",
         },
-           {
+        {
           title: "籍贯",
           field: "nativePlace",
           align: "center",
         },
-           {
+        {
           title: "政治面貌",
           field: "politicalStatus",
           align: "center",
@@ -230,11 +205,15 @@ export default {
   },
 
   created() {
-    
+
   },
   methods: {
-     _notice() {
+    _notice() {
       this.getData();
+    },
+    // 级联选择器
+    handleChange(id) {
+      this.formInline.deptId = id[id.length - 1]
     },
     handleDel(row) {
       this.$confirm(`确定删除该用户吗?`, "提示", {
@@ -260,7 +239,7 @@ export default {
               console.log(err);
             });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     setAdd() {
       this.$refs.details.getUser();
@@ -270,19 +249,23 @@ export default {
         this.$refs.details.resetForm("ruleForm");
       }, 500);
     },
-    
+
     handleEdit(row) {
       this.$refs.details.getInfo(row.userId);
       this.$refs.details.setUrl("edit");
     },
     submitForm() {
-      if(!this.form.deptId) this.formInline.deptId = this.crow.deptId;
+      if (!this.form.deptId) this.formInline.deptId = this.crow.deptId;
       else this.formInline.deptId = this.form.deptId;
       this.getData();
     },
     async initData() {
-      const res1 = await getDeptList({ parentId: this.crow.deptId, status: 0 });
+      // const res1 = await getDeptList({ parentId: this.crow.deptId, status: 0 });
+      const res1 = await TreeDept(this.crow.deptId)
+
       this.DWList = res1.data;
+      console.log(this.DWList);
+      // this.DWList.label = 
     },
     resetForm(formName) {
       this.form.deptId = null;

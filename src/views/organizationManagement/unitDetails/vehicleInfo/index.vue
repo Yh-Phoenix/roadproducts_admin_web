@@ -20,6 +20,7 @@
           @change="handleChange"
           ></el-cascader>
       </el-form-item>
+
       <el-form-item label="车辆分类：" prop="vehicleClass">
         <el-select
           v-model="formInline.vehicleClass"
@@ -388,6 +389,7 @@ export default {
     },
     // 级联选择器
     handleChange(id){
+      console.log(id);
       this.formInline.orgId = id[id.length-1]
     },
     setFD(row){

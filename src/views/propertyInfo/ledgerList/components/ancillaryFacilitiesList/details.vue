@@ -480,7 +480,7 @@ export default {
     },
     search: {
       handler(newName, oldName) {
-        console.log(newName);
+        // console.log(newName);
         this.ruleForm.relationId = newName.relationId;
       },
       immediate: true,
@@ -676,7 +676,7 @@ export default {
       };
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
-      console.log(res.rows);
+      // console.log(res.rows);
     },
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";

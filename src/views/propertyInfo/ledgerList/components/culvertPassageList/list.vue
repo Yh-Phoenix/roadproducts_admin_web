@@ -7,24 +7,12 @@
         {{ formInline.roadTypeCode }}
       </div>
       <el-divider></el-divider>
-      <el-button @click="setAdd" icon="el-icon-plus" type="primary"
-        >新增</el-button
-      >
+      <el-button @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
       <el-divider></el-divider>
-      <vxe-grid
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="colTitle[roadTypeName]"
-        :data="table.datas"
-      >
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
         <template #optionMidLineKmLevel="{ row }">
-          {{renText(row.midLineKmLevel,row.midLineMLevel)}}
+          {{ renText(row.midLineKmLevel, row.midLineMLevel) }}
         </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
@@ -34,12 +22,7 @@
       </vxe-grid>
     </div>
     <!--  -->
-    <details-dialog
-      ref="details"
-      :search="search"
-      @notice="_notice"
-      :show.sync="isShowAdd"
-    ></details-dialog>
+    <details-dialog ref="details" :search="search" @notice="_notice" :show.sync="isShowAdd"></details-dialog>
   </div>
 </template>
 
@@ -58,7 +41,7 @@ export default {
         return {};
       },
     },
-    list:{
+    list: {
     }
   },
   watch: {
@@ -139,19 +122,78 @@ export default {
           //   align: "center",
           // },
           {
-          title: "操作",
-          slots: { default: "option" },
-          align: "center",
-        },
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+          },
         ],
       },
-      typeList:[]
+      typeList: []
     };
   },
 
   created() {
     // this.getData();
-    this.typeList = this.list
+
+    this.$nextTick(() => {
+      this.typeList = this.list
+      if (this.list.length > 0) {
+        this.roadTypeName = this.list[0]?.label
+        this.roadTypeCode = this.list[0]?.id
+        this.list.map(item => {
+          this.colTitle[item.label] = [
+            {
+              title: "单位名称",
+              field: "companyDesc",
+              align: "center",
+            },
+            {
+              title: "路产保护中队",
+              field: "orgDesc",
+              align: "center",
+            },
+            {
+              title: "路线名称",
+              field: "roadDesc",
+              align: "center",
+            },
+            {
+              title: "路线编码",
+              field: "roadCode",
+              align: "center",
+            },
+            {
+              title: "方向",
+              field: "directionName",
+              align: "center",
+            },
+            {
+              title: "设施类型",
+              field: "installationTypeName",
+              align: "center",
+            },
+            {
+              title: "项目名称",
+              field: "entryName",
+              align: "center",
+            },
+            {
+              title: "设施位置",
+              field: "installationLocationName",
+              align: "center",
+            },
+            {
+              title: "操作",
+              slots: { default: "option" },
+              align: "center",
+            },
+          ]
+
+        })
+      }
+
+    });
+
   },
   methods: {
     setInput(e) {
@@ -166,10 +208,10 @@ export default {
     _notice() {
       this.getData();
     },
-    renText(ss,jj){
-      let s = '',j = '';
-      if(ss) s = `k${ss}`
-      if(jj) j = `+${jj}`
+    renText(ss, jj) {
+      let s = '', j = '';
+      if (ss) s = `k${ss}`
+      if (jj) j = `+${jj}`
       return s + j;
     },
     handleDel(row) {
@@ -196,7 +238,7 @@ export default {
               console.log(err);
             });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     setAdd() {
       this.$refs.details.setUrl("add");
@@ -238,5 +280,4 @@ export default {
 };
 </script>
 
-<style rel="stylesheet/scss" lang="scss">
-</style>
+<style rel="stylesheet/scss" lang="scss"></style>

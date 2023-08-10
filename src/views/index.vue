@@ -394,10 +394,21 @@ export default {
             sglxChartOption.init(this.$refs["slsgChart"]);
             sglxChartOption.show(arr, 2, total);
         },
-        async getCountData() {
-            const res = await getCount({
-                yearMonth: moment(new Date()).format("YYYY-MM"),
-            });
+        // 传的值是筛选数据 只做筛选
+        async getCountData(propsObj) {
+
+            // 自定义就都传
+            let obj = {}
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                obj.timeType = propsObj.timeType
+                obj.startTime = propsObj.startTime
+                obj.endTime = propsObj.endTime
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                obj.timeType = propsObj.timeType || 'MONTH'
+            }
+
+
+            const res = await getCount(obj);
             this.qzinfo = res.data;
             // pieChartOption.init(this.$refs["rws"]);
             // pieChartOption.show({
