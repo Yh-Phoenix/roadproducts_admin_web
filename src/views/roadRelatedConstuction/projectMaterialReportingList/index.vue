@@ -22,9 +22,10 @@
     <!-- 表格数据 -->
     <div>
       <el-row style="margin-bottom: 20px;"><el-button @click="toAdd()" type="primary">新增</el-button></el-row>
-      <vxe-grid :header-cell-style="headClass" :cell-style="setStatusColor" class="mytable-scrollbar" highlight-hover-row stripe auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
-       
+      <vxe-grid :header-cell-style="headClass" :cell-style="setStatusColor" class="mytable-scrollbar" highlight-hover-row
+        stripe auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
+        :loading="table.loading" :columns="columns" :data="table.datas">
+
         <template #option="{ row }">
           <div class="btn-group">
             <el-button size="mini" @click="handleDetail(row)" type="primary">详情</el-button>
@@ -52,6 +53,8 @@ export default {
       formInline: {
         companyId: "",
         businessType: "",
+        statusList: [0, 1, 6]
+
       },
       businessTypeList: [],
       depList: [],
@@ -203,11 +206,11 @@ export default {
       this.table.page.total = res.total;
       this.table.loading = false;
     },
-    setStatusColor( {columnIndex}) {
-      if (columnIndex==8) {
-        return {color:'#0084FF'}
+    setStatusColor({ columnIndex }) {
+      if (columnIndex == 8) {
+        return { color: '#0084FF' }
       }
-     
+
     },
     headClass() {
       return 'color:#6884B4'
@@ -224,9 +227,11 @@ export default {
   // }
 
 
-  .vxe-table--header-wrapper,.vxe-header--row,.vxe-table--header{
+  .vxe-table--header-wrapper,
+  .vxe-header--row,
+  .vxe-table--header {
     background-color: #2C3846;
-}
+  }
 
   .btn-group {
     display: flex;
@@ -234,5 +239,4 @@ export default {
     flex-wrap: nowrap;
   }
 
-}
-</style>
+}</style>

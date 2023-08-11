@@ -1,48 +1,24 @@
 <template>
   <div class="app-container">
-    <el-dialog
-      title="人员信息"
-      :visible.sync="isShow"
-      :isShow="show"
-      @close="[$emit('update:show', false)]"
-      append-to-body
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-    >
-      <div
-        class="radio-group-box"
-        style="text-align: center; margin-bottom: 40px"
-      >
+    <el-dialog title="人员信息" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
+      :close-on-click-modal="false" :close-on-press-escape="false">
+      <div class="radio-group-box" style="text-align: center; margin-bottom: 40px">
         <el-radio-group v-model="radioGroup">
           <el-radio-button label="form1">人员信息</el-radio-button>
           <!-- <el-radio-button label="form2">职称或职业资格</el-radio-button> -->
         </el-radio-group>
       </div>
-      <el-form
-        :model="ruleForm"
-        :rules="rules"
-        ref="ruleForm"
-        label-width="120px"
-        class="demo-ruleForm"
-        v-if="radioGroup == 'form1'"
-      >
+      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
+        v-if="radioGroup == 'form1'">
         <el-row>
           <el-col :span="9">
             <el-form-item label="用户昵称：" prop="nickName">
-              <el-input
-                v-model="ruleForm.nickName"
-                maxlength="30"
-                placeholder="请输入"
-              ></el-input>
+              <el-input v-model="ruleForm.nickName" maxlength="30" placeholder="请输入"></el-input>
             </el-form-item>
           </el-col>
-           <el-col :span="9">
+          <el-col :span="9">
             <el-form-item label="是否为用户：" prop="status">
-              <el-select
-                v-model="ruleForm.status"
-                placeholder="请选择"
-                class="width100"
-              >
+              <el-select v-model="ruleForm.status" placeholder="请选择" class="width100">
                 <el-option label="是" value="0" />
                 <el-option label="否" value="2" />
               </el-select>
@@ -52,43 +28,27 @@
         <el-row v-if="reqUrl == 'add'">
           <el-col :span="9">
             <el-form-item label="用户账号：" prop="userName">
-              <el-input
-                v-model="ruleForm.userName"
-                maxlength="30"
-                placeholder="请输入"
-              ></el-input>
+              <el-input v-model="ruleForm.userName" maxlength="30" placeholder="请输入"></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="9">
             <el-form-item label="用户密码：" prop="password">
-              <el-input
-                v-model="ruleForm.password"
-                type="password"
-                maxlength="20"
-                show-password
-                placeholder="请输入"
-              ></el-input>
+              <el-input v-model="ruleForm.password" type="password" maxlength="20" show-password
+                placeholder="请输入"></el-input>
             </el-form-item>
           </el-col>
-         
+
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="身份证号：" prop="idCard">
-              <el-input
-                v-model="ruleForm.idCard"
-                placeholder="请输入"
-              ></el-input>
+              <el-input v-model="ruleForm.idCard" placeholder="请输入"></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="9">
             <el-form-item label="年龄：" prop="birthday">
-              <!-- <el-input v-model="ruleForm.age" placeholder="请输入"></el-input> --> 
-              <el-date-picker
-                v-model="ruleForm.birthday"
-                type="date"
-                placeholder="请选择"
-                value-format="yyyy-MM-dd" />
+              <!-- <el-input v-model="ruleForm.age" placeholder="请输入"></el-input> -->
+              <el-date-picker v-model="ruleForm.birthday" type="date" placeholder="请选择" value-format="yyyy-MM-dd" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -96,165 +56,97 @@
           <el-col :span="9">
             <el-form-item label="性别：" prop="sex">
               <el-select v-model="ruleForm.sex" clearable placeholder="请选择">
-                <el-option
-                  v-for="item in genderList"
-                  :key="item.deptId"
-                  :label="item.deptName"
-                  :value="item.deptId"
-                ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
+                <el-option v-for="item in genderList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select> </el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="联系电话：" prop="phonenumber">
-              <el-input
-                v-model="ruleForm.phonenumber"
-                placeholder="请输入" /></el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.phonenumber" placeholder="请输入" /></el-form-item></el-col>
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="所属部门：" prop="orgId">
-              <el-select
-                v-model="ruleForm.orgId"
-                clearable
-                placeholder="请选择"
-                @input="change($event)"
-              >
-                <el-option
-                  v-for="item in DWList"
-                  :key="item.deptId"
-                  :label="item.deptName"
-                  :value="item.deptId"
-                ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
+              <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" @input="change($event)">
+                <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select> -->
+              <el-cascader :options="DWList" @change="handleChange"></el-cascader>
+
+            </el-form-item>
+
+
+          </el-col>
           <el-col :span="9">
             <el-form-item label="岗位：" prop="postIds">
-              <el-select
-                v-model="ruleForm.postIds"
-                multiple
-                placeholder="请选择岗位"
-              >
-                <el-option
-                  v-for="item in postOptions"
-                  :key="item.postId"
-                  :label="item.postName"
-                  :value="item.postId"
-                ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
+              <el-select v-model="ruleForm.postIds" multiple placeholder="请选择岗位">
+                <el-option v-for="item in postOptions" :key="item.postId" :label="item.postName"
+                  :value="item.postId"></el-option>
+              </el-select> </el-form-item></el-col>
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="角色" prop="roleIds">
-              <el-select
-                v-model="ruleForm.roleIds"
-                multiple
-                placeholder="请选择角色"
-              >
-                <el-option
-                  v-for="item in roleOptions"
-                  :key="item.roleId"
-                  :label="item.roleName"
-                  :value="item.roleId"
-                ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
+              <el-select v-model="ruleForm.roleIds" multiple placeholder="请选择角色">
+                <el-option v-for="item in roleOptions" :key="item.roleId" :label="item.roleName"
+                  :value="item.roleId"></el-option>
+              </el-select> </el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="任职状态" prop="jobStatus">
               <el-select v-model="ruleForm.jobStatus" placeholder="请选择">
-                <el-option
-                  v-for="item in optionsJobStatus"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
-                >
+                <el-option v-for="item in optionsJobStatus" :key="item.value" :label="item.label" :value="item.value">
                 </el-option>
-              </el-select> </el-form-item
-          ></el-col>
+              </el-select> </el-form-item></el-col>
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="籍贯：" prop="nativePlace">
-              <el-input
-                v-model="ruleForm.nativePlace"
-                placeholder="请输入" /></el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.nativePlace" placeholder="请输入" /></el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="政治面貌：" prop="politicalStatus">
-              <el-input
-                v-model="ruleForm.politicalStatus"
-                placeholder="请输入" /></el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.politicalStatus" placeholder="请输入" /></el-form-item></el-col>
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="参加工作时间：" prop="startWorkTime">
-              <el-date-picker
-                v-model="ruleForm.startWorkTime"
-                type="datetime"
-                placeholder="请选择"
-                value-format="yyyy-MM-dd HH:mm" /></el-form-item
-          ></el-col>
+              <el-date-picker v-model="ruleForm.startWorkTime" type="datetime" placeholder="请选择"
+                value-format="yyyy-MM-dd HH:mm" /></el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="进入本企时间：" prop="joinUsTime">
-              <el-date-picker
-                v-model="ruleForm.joinUsTime"
-                type="datetime"
-                placeholder="请选择"
-                value-format="yyyy-MM-dd HH:mm" /></el-form-item
-          ></el-col>
+              <el-date-picker v-model="ruleForm.joinUsTime" type="datetime" placeholder="请选择"
+                value-format="yyyy-MM-dd HH:mm" /></el-form-item></el-col>
         </el-row>
         <el-row>
           <el-form-item label="照片：" prop="">
-            <upload
-              :filesList="filesList"
-              :objParams="{ atmLimit: 1 }"
-              @returnRes="_returnRes"
-              @returnResDel="_returnResDel"
-            />
+            <upload :filesList="filesList" :objParams="{ atmLimit: 1 }" @returnRes="_returnRes"
+              @returnResDel="_returnResDel" />
           </el-form-item>
         </el-row>
-               <el-row>
-                 <el-col :span="20">
-                   <el-form-item label="电子邮箱："  prop="email">
-                     <el-input v-model="ruleForm.email" placeholder="请输入" />
-                   </el-form-item>
-                 </el-col>
-               </el-row>
-               <el-row>
-                 <el-col :span="20">
-                   <el-form-item label="备注：" prop="remark">
-                     <el-input
-                       v-model="ruleForm.remark"
-                       type="textarea"
-                       placeholder="请输入"
-                     />
-                   </el-form-item>
-                 </el-col>
-               </el-row>
+        <el-row>
+          <el-col :span="20">
+            <el-form-item label="电子邮箱：" prop="email">
+              <el-input v-model="ruleForm.email" placeholder="请输入" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="20">
+            <el-form-item label="备注：" prop="remark">
+              <el-input v-model="ruleForm.remark" type="textarea" placeholder="请输入" />
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-form-item style="margin-top: 40px">
-          <el-button type="primary" @click="submitForm('ruleForm')"
-            >确定</el-button
-          >
+          <el-button type="primary" @click="submitForm('ruleForm')">确定</el-button>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
       </el-form>
       <!--  -->
       <div v-if="radioGroup == 'form2'">
-        <el-table
-          :data="staffTitleInfosList"
-          border
-          row-key="id"
-          :header-cell-style="{ background: '#eef6fa', color: '#000' }"
-        >
+        <el-table :data="staffTitleInfosList" border row-key="id"
+          :header-cell-style="{ background: '#eef6fa', color: '#000' }">
           <el-table-column label="操作">
             <template slot-scope="scope">
-              <el-button
-                link
-                type="danger"
-                @click="delStaffTitleInfos(scope.$index)"
-              >
+              <el-button link type="danger" @click="delStaffTitleInfos(scope.$index)">
                 删除
               </el-button>
             </template>
@@ -270,24 +162,14 @@
           <el-table-column prop="issueDate" label="颁发日期" />
           <el-table-column prop="provePic" label="证明材料">
             <template slot-scope="scope">
-              <el-image
-                class="titleLevelImg"
-                :src="scope.row.provePic"
-                :preview-src-list="[scope.row.provePic]"
-                fit="cover"
-              />
+              <el-image class="titleLevelImg" :src="scope.row.provePic" :preview-src-list="[scope.row.provePic]"
+                fit="cover" />
             </template>
           </el-table-column>
         </el-table>
         <br />
         <el-row>
-          <el-button
-            type="primary"
-            plain
-            @click="addTable()"
-            style="width: 100%"
-            >添加</el-button
-          >
+          <el-button type="primary" plain @click="addTable()" style="width: 100%">添加</el-button>
         </el-row>
       </div>
     </el-dialog>
@@ -295,7 +177,8 @@
 </template>
 
 <script>
-import { getDeptList,getSystemDeptList, getDictList,getSystemDeptLists } from "@/api/common.js";
+import { TreeDept } from "@/api/system/dept";
+import { getDeptList, getSystemDeptList, getDictList, getSystemDeptLists } from "@/api/common.js";
 import { listUserAdd, listUserInfo } from "@/api/organizationManagement.js";
 import upload from "@/components/upload/upload";
 const checkIdcard = (s) => {
@@ -352,7 +235,7 @@ export default {
     },
     search: {
       handler(newName, oldName) {
-        console.log(newName);
+        // console.log(newName);
         this.ruleForm.companyId = newName.deptId;
         this.ruleForm.companyDesc = newName.deptName;
         this.initData(newName);
@@ -466,6 +349,12 @@ export default {
     // this.getData();
   },
   methods: {
+
+    // 级联选择器
+    handleChange(id) {
+      this.ruleForm.deptId = id[id.length - 1]
+    },
+
     // 根据身份证获取年龄
     getAge(identityCard) {
       var len = (identityCard + "").length;
@@ -513,8 +402,8 @@ export default {
     getTitleLeve(e) {
       return "";
     },
-    delStaffTitleInfos(e) {},
-    addTable() {},
+    delStaffTitleInfos(e) { },
+    addTable() { },
     _returnRes(row) {
       const obj = {
         name: row.fileName,
@@ -527,16 +416,20 @@ export default {
       this.imgsList = [];
     },
     async initData(crow) {
-      console.log(crow)
-      const res1 = await getSystemDeptLists({
-        parentId: "",
-        ancestors: crow.deptId,
-        status: 0,
-        type: "101",
-      });
-      console.log(res1)
+      // console.log(crow)
+      // const res1 = await getSystemDeptLists({
+      //   parentId: "",
+      //   ancestors: crow.deptId,
+      //   status: 0,
+      //   type: "101",
+      // });
+
+      const res1 = await TreeDept(crow.deptId)
+
+     
       // const res1 = await getDeptList({ parentId: crow.deptId, status: 0 });
       this.DWList = res1.data;
+      // console.log(this.DWList);
     },
     submitForm(formName) {
       // for (let i = 0; i < this.DWList.length; i++) {
@@ -625,10 +518,10 @@ export default {
         ls = [],
         ls2 = [];
       let obj = {
-          response: {
-            data: {},
-          },
+        response: {
+          data: {},
         },
+      },
         obj2 = {
           response: {
             data: {},

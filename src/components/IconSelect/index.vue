@@ -16,6 +16,9 @@
             <span>{{ item }}</span> -->
           </div>
         </div>
+
+        <!-- <i @click="selectedIcon('icon-null')" :class="'icon-null'" class="icon iconfont"
+          style="height: 20px;width: 20px; display: inline-block;">空</i> -->
       </div>
     </div>
   </div>
@@ -122,4 +125,5 @@ export default {
       }
     }
   }
-}</style>
+}
+</style>

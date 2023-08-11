@@ -226,7 +226,7 @@ export default {
     },
     // 回退方法
     handleFallback(data) {
-      fallback(data.id).then((res) => {
+      fallback({id:data.id}).then((res) => {
         this.getData()
       })
     },

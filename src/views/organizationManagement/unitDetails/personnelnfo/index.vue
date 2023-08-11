@@ -16,11 +16,15 @@
         <el-cascader :options="DWList" @change="handleChange"></el-cascader>
       </el-form-item>
 
-      <el-form-item label="手机号码：" prop="phonenumber">
-        <el-input v-model="formInline.phonenumber" placeholder="请输入" style="width: 100%" />
+      <el-form-item label="岗位" prop="postIds">
+        <!-- @change="changeCompany"  -->
+        <el-select v-model="formInline.postIds" clearable placeholder="请选择">
+          <el-option v-for="item in table.datas.postIds" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+        </el-select>
       </el-form-item>
-      <el-form-item label="用户账号：" prop="userName">
-        <el-input v-model="formInline.userName" placeholder="请输入" style="width: 100%" />
+
+      <el-form-item label="姓名" prop="nickName">
+        <el-input v-model="formInline.nickName" placeholder="请输入" style="width: 100%" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
@@ -30,8 +34,14 @@
     <br />
     <el-button @click="setAdd" type="primary">新增</el-button>
     <div style="margin-top:40px">
+
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+
+        <template #index="{ row }">
+          {{ row.index }}
+        </template>
+
         <template #status="{ row }">
           {{ row.status == 0 ? '是' : row.status == 2 ? '否' : '-' }}
         </template>
@@ -49,6 +59,7 @@
     </div>
     <!--  -->
     <details-dialog ref="details" :search="crow" @notice="_notice" :show.sync="isShowAdd"></details-dialog>
+
     <user-dialog :search="crow" @notice="_notice" :show.sync="isShowUser"></user-dialog>
     <!--  -->
 
@@ -58,7 +69,7 @@
 import { getDeptList, getDictList } from "@/api/common.js";
 import { reqUserDel } from "@/api/organizationManagement.js";
 import { listUser } from "@/api/system/user.js";
-import {TreeDept} from "@/api/system/dept";
+import { TreeDept } from "@/api/system/dept";
 
 // import {
 //   orgGetAllRoadInfo,
@@ -94,9 +105,10 @@ export default {
       isShowUser: false,
       formInline: {
         deptId: "",
-        phonenumber: "",
-        userName: "",
+        // phonenumber: "",
+        nickName: "",
         postDesc: "",
+        postIds: ''
       },
       form: {
         deptId: "",
@@ -126,6 +138,12 @@ export default {
         datas: [],
       },
       columns: [
+        {
+          title: "序列号",
+          field: "index",
+          slots: { default: "index" },
+          align: "center",
+        },
         {
           title: "用户编号",
           field: "userId",
@@ -164,16 +182,16 @@ export default {
           slots: { default: "status" },
           align: "center",
         },
-        {
-          title: "籍贯",
-          field: "nativePlace",
-          align: "center",
-        },
-        {
-          title: "政治面貌",
-          field: "politicalStatus",
-          align: "center",
-        },
+        // {
+        //   title: "籍贯",
+        //   field: "nativePlace",
+        //   align: "center",
+        // },
+        // {
+        //   title: "政治面貌",
+        //   field: "politicalStatus",
+        //   align: "center",
+        // },
         // {
         //   title: "年龄",
         //   field: "age",
@@ -190,11 +208,11 @@ export default {
           field: "remark",
           align: "center",
         },
-        {
-          title: "创建时间",
-          field: "createTime",
-          align: "center",
-        },
+        // {
+        //   title: "创建时间",
+        //   field: "createTime",
+        //   align: "center",
+        // },
         {
           title: "操作",
           slots: { default: "option" },
@@ -285,6 +303,10 @@ export default {
       };
       const res = await listUser(param);
       this.table.datas = res.rows;
+      this.table.datas.map((item, i) => {
+        item.index = i + 1
+      })
+      console.log(this.table.datas);
       this.table.page.total = res.total;
       this.table.loading = false;
     },

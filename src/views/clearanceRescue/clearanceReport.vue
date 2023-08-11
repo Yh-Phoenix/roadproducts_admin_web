@@ -420,26 +420,26 @@ export default {
         companyDesc: "",
         singLssue: "",
         singLssueId: "",
-        sourceId: null,
-        incomingCallDate: null,
-        section: null,
+        sourceId: null, // 信息来源
+        incomingCallDate: null, //来电时间
+        section: null, //清障路段
         sectionId: null,
-        direction: null,
+        direction: null, //路线方向
         qzfwf: null,
         companyId: null,
-        company: null,
-        policePhone: null,
+        company: null, // 单位名称
+        policePhone: null, //报警电话
         rescuedWreckerNumber: null,
-        vehicleModelid: null,
-        sglxId: null,
-        note: null,
+        vehicleModelid: null, //车辆类型
+        sglxId: null, //清障类型
+        note: null, //事件描述
         wreckerNumberId: null,
-        wreckerNumber: null,
+        wreckerNumber: null, //车牌号码
         driverId: null,
         personnelIds: null,
         personnel: null,
-        rescuedName: null,
-        record: "",
+        rescuedName: null, //客户姓名
+        record: "", //注意事项
         brand: "",
         //
         coordinate: "2",
@@ -449,7 +449,7 @@ export default {
             orgDesc: "",
             companyId: "",
             company: "",
-            wreckerNumberId: "",
+            wreckerNumberId: "", 
             wreckerNumber: "",
             driverId: "",
             driver: "",
@@ -463,6 +463,8 @@ export default {
             qzryList: [],
           },
         ],
+
+        // 添加多个被救援车辆信息
         rescueVehicleList: [
           {
             rescuedName: "",
@@ -788,6 +790,7 @@ export default {
     },
     submitForm(formName) {
       this.$refs[formName].validate(async (valid) => {
+
         if (valid) {
           const param = { ...this.ruleForm };
 

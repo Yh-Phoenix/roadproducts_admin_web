@@ -83,7 +83,7 @@ export default {
   },
   methods: {
     setGoPage(e){
-      console.log(e)
+      // console.log(e)
       // if(e == 'personnelnfo') {
       //   this.$router.push({
       //   path: '/system/user',

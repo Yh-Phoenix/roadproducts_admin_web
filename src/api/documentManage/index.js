@@ -24,3 +24,11 @@ export function addStandardization(data) {
     data: data
   })
 }
+
+// 下载文档
+export function downLoadDocument(data) {
+  return request({
+    url: `roadProducts/pbcDocData/downloadDoc/${data.id}/219`,
+    method: 'get',
+  })
+}

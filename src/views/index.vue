@@ -3,7 +3,7 @@
 
         <div class="params">
 
-            <ParamsCard @parentQueryFn="getData"></ParamsCard>
+            <ParamsCard @parentQueryFn="filterQueryFn"></ParamsCard>
         </div>
 
         <div class="content">
@@ -267,9 +267,29 @@ export default {
         clearInterval(this.timer)
     },
     methods: {
+
+
+        // 条件筛选查询
+        filterQueryFn(propsObj) {
+            this.getData(propsObj);
+            this.getRoadConstructData(propsObj);
+            this.getCountData(propsObj);
+            // this.getinWorkOrderData(propsObj)
+        },
+
         // parentQueryFn(i){console.log(i);},
-        async getinWorkOrderData() {
-            const res = await getInWorkVehicleList()
+        async getinWorkOrderData(propsObj) {
+            // 自定义就都传
+            let obj = {}
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                obj.timeType = propsObj.timeType
+                obj.startTime = propsObj.startTime
+                obj.endTime = propsObj.endTime
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                obj.timeType = propsObj.timeType || 'MONTH'
+            }
+
+            const res = await getInWorkVehicleList(obj)
             let arr = []
             res.data.forEach(e => {
                 if (e.inWorkVehicleList?.length > 0) {
@@ -295,7 +315,7 @@ export default {
         //     await setGpsList(JSON.stringify(data)) 
         // },
         handleSP(v) {
-            console.log(v);
+            // console.log(v);
             this.videoMap = v;
             this.isVideoPreview = true
         },
@@ -375,10 +395,18 @@ export default {
             // czllChartOption.init(this.$refs["pbcChart"]);
             // czllChartOption.show(arr, "", total);
         },
-        async getRoadConstructData() {
-            const res = await getRoadConstruct({
-                yearMonth: moment(new Date()).format("YYYY-MM"),
-            });
+        async getRoadConstructData(propsObj) {
+
+            let obj = {}
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                obj.timeType = propsObj.timeType
+                obj.startTime = propsObj.startTime
+                obj.endTime = propsObj.endTime
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                obj.timeType = propsObj.timeType || 'MONTH'
+            }
+
+            const res = await getRoadConstruct(obj);
             this.slsgData = res.data;
             let arr = res.data.statTypeList.map((e) => {
                 return {

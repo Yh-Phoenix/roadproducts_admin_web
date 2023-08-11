@@ -5,24 +5,26 @@
       <div class="title_wrap">
         <div class="title">基本信息</div>
         <div>
-<!--          <el-popover placement="right" trigger="manual" v-model="visible">-->
-<!--            <el-row>-->
-<!--              <div style="font-weight: bold;">请选择回放日期</div>-->
-<!--            </el-row>-->
-<!--            <br />-->
-<!--            <el-row>-->
-<!--              <el-date-picker v-model="videoDate" type="datetimerange" range-separator="至"-->
-<!--                :start-placeholder="detailInfo.rwksTime" :end-placeholder="detailInfo.rwjsTime" value-format="timestamp">-->
-<!--              </el-date-picker>-->
-<!--            </el-row>-->
-<!--            <br />-->
-<!--            <el-row style="text-align: center;">-->
-<!--              <el-button  @click="toLaneVideoMap(detailInfo)" type="primary">确定</el-button>-->
-<!--            </el-row>-->
-<!--            <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference" @click="visible = !visible">查看回放</el-button>-->
-            <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference" @click="toLaneVideoMap(detailInfo)">查看回放</el-button>
-<!--          </el-popover>-->
-          <el-button style="margin-right: 10px;" type="warning" size="mini" v-if="detailInfo.status ==3" @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
+          <!--          <el-popover placement="right" trigger="manual" v-model="visible">-->
+          <!--            <el-row>-->
+          <!--              <div style="font-weight: bold;">请选择回放日期</div>-->
+          <!--            </el-row>-->
+          <!--            <br />-->
+          <!--            <el-row>-->
+          <!--              <el-date-picker v-model="videoDate" type="datetimerange" range-separator="至"-->
+          <!--                :start-placeholder="detailInfo.rwksTime" :end-placeholder="detailInfo.rwjsTime" value-format="timestamp">-->
+          <!--              </el-date-picker>-->
+          <!--            </el-row>-->
+          <!--            <br />-->
+          <!--            <el-row style="text-align: center;">-->
+          <!--              <el-button  @click="toLaneVideoMap(detailInfo)" type="primary">确定</el-button>-->
+          <!--            </el-row>-->
+          <!--            <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference" @click="visible = !visible">查看回放</el-button>-->
+          <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference"
+            @click="toLaneVideoMap(detailInfo)">查看回放</el-button>
+          <!--          </el-popover>-->
+          <el-button style="margin-right: 10px;" type="warning" size="mini" v-if="detailInfo.status == 3"
+            @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
         </div>
       </div>
 
@@ -40,7 +42,7 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">单位名称:</div>
-              <div class="right"  :title="detailInfo.companyDesc">{{ detailInfo.companyDesc }}</div>
+              <div class="right" :title="detailInfo.companyDesc">{{ detailInfo.companyDesc }}</div>
             </div>
           </el-col>
 
@@ -223,48 +225,7 @@
 
         </el-row> -->
 
-        <el-row>
-          <el-col :span="4">
-            <div class="tb_item">
-              <div class="left">天气:</div>
-              <div class="right" :title="item.weather">{{ item.weather }}</div>
-            </div>
-          </el-col>
-          <el-col :span="4">
-            <div class="tb_item">
-              <div class="left">路况:</div>
-              <div class="right" :title="item.roadConditions">{{ item.roadConditions }}</div>
-            </div>
-          </el-col>
-          <el-col :span="4">
-            <div class="tb_item">
-              <div class="left">桥隧:</div>
-              <div class="right" :title="item.bridgesTunnels">{{ item.bridgesTunnels }}</div>
-            </div>
-          </el-col>
 
-          <el-col :span="4">
-            <div class="tb_item">
-              <div class="left">控制区:</div>
-              <div class="right" :title="item.controlArea">{{ item.controlArea }}</div>
-            </div>
-          </el-col>
-
-          <el-col :span="4">
-            <div class="tb_item">
-              <div class="left">路产设施:</div>
-              <div class="right" :title="item.roadFacilities">{{ item.roadFacilities }}</div>
-            </div>
-          </el-col>
-
-          <el-col :span="4">
-            <div class="tb_item">
-              <div class="left">涉路施工:</div>
-              <div class="right" :title="item.roadConstruction">{{ item.roadConstruction }}</div>
-            </div>
-          </el-col>
-
-        </el-row>
 
       </div>
     </div>
@@ -296,6 +257,51 @@
       <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
         <div>({{ idx + 1 }}) {{ item.patrolDesc }}</div>
       </div>
+
+
+      <el-row v-for="item in detailInfo.childList" :key="item.id">
+        <el-col :span="4">
+          <div class="tb_item">
+            <div class="left">天气:</div>
+            <div class="right" :title="item.weather">{{ item.weather }}</div>
+          </div>
+        </el-col>
+        <el-col :span="4">
+          <div class="tb_item">
+            <div class="left">路况:</div>
+            <div class="right" :title="item.roadConditions">{{ item.roadConditions }}</div>
+          </div>
+        </el-col>
+        <el-col :span="4">
+          <div class="tb_item">
+            <div class="left">桥隧:</div>
+            <div class="right" :title="item.bridgesTunnels">{{ item.bridgesTunnels }}</div>
+          </div>
+        </el-col>
+
+        <el-col :span="4">
+          <div class="tb_item">
+            <div class="left">控制区:</div>
+            <div class="right" :title="item.controlArea">{{ item.controlArea }}</div>
+          </div>
+        </el-col>
+
+        <el-col :span="4">
+          <div class="tb_item">
+            <div class="left">路产设施:</div>
+            <div class="right" :title="item.roadFacilities">{{ item.roadFacilities }}</div>
+          </div>
+        </el-col>
+
+        <el-col :span="4">
+          <div class="tb_item">
+            <div class="left">涉路施工:</div>
+            <div class="right" :title="item.roadConstruction">{{ item.roadConstruction }}</div>
+          </div>
+        </el-col>
+
+      </el-row>
+
     </div>
 
     <div class="card" v-if="imgList.length != 0">
@@ -311,25 +317,25 @@
       </div>
     </div>
 
-      <div>
-        <div v-if="edit">
-          审批结果
-          <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
-            @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title }}</el-button>
-        </div>
-        <div v-if="edit" style="margin-top: 20px; display: flex">
-          <div style="flex-shrink: 0; margin-right: 20px">审批意见</div>
-          <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
-          </el-input>
-        </div>
-        <div v-if="info">审批结果：{{ detailInfo.statusName }}</div>
-        <div v-if="info" style="margin-top: 20px">
-          审批意见：{{ detailInfo.spyj }}
-        </div>
-        <div class="btn">
-          <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
-          <el-button @click="goBack">返回</el-button>
-        </div>
+    <div>
+      <div v-if="edit">
+        审批结果
+        <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
+          @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title }}</el-button>
+      </div>
+      <div v-if="edit" style="margin-top: 20px; display: flex">
+        <div style="flex-shrink: 0; margin-right: 20px">审批意见</div>
+        <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
+        </el-input>
+      </div>
+      <div v-if="info">审批结果：{{ detailInfo.statusName }}</div>
+      <div v-if="info" style="margin-top: 20px">
+        审批意见：{{ detailInfo.spyj }}
+      </div>
+      <div class="btn">
+        <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
+        <el-button @click="goBack">返回</el-button>
+      </div>
     </div>
     <!--  -->
     <template v-if="isVideoPreview">
@@ -346,7 +352,7 @@ export default {
   components: { VideoPreview },
   data() {
     return {
-      active:null,
+      active: null,
       visible: false,
       isVideoPreview: false,
       videoDate: [],
@@ -507,22 +513,22 @@ export default {
       if (this.detailInfo.yzpTime) {
         this.stepList[0 + sss].time = this.detailInfo.yzpTime;
         this.stepList[0 + sss].status = "finish";
-        this.active =1
+        this.active = 1
       }
       if (this.detailInfo.yksTime) {
         this.stepList[1 + sss].time = this.detailInfo.yksTime;
         this.stepList[1 + sss].status = "finish";
-        this.active =2
+        this.active = 2
       }
       if (this.detailInfo.xczTime) {
         this.stepList[2 + sss].time = this.detailInfo.xczTime;
         this.stepList[2 + sss].status = "finish";
-        this.active =3
+        this.active = 3
       }
       if (this.detailInfo.jsTime) {
         this.stepList[3 + sss].time = this.detailInfo.jsTime;
         this.stepList[3 + sss].status = "finish";
-        this.active =4
+        this.active = 4
       }
       // this.detailInfo.patrolNub = res2.rows.filter(e => e.id == this.detailInfo.patrolNubId)[0]?.vehicleNo
       // let ls = res.data.roadList,
@@ -627,7 +633,7 @@ export default {
   .right {
     color: #000000;
     //width:200px;
-    overflow:hidden;
+    overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
     flex: 1;

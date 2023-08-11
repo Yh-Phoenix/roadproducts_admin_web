@@ -89,7 +89,7 @@ export default {
     },
     search: {
       handler(newName, oldName) {
-        console.log(newName);
+        // console.log(newName);
       },
       immediate: true,
     },

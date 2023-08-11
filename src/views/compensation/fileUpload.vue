@@ -1,94 +1,87 @@
 <!-- 赔补偿文件上传 -->
 <template>
-  <div class="app-container"
-       v-loading="loading"
-       element-loading-text="加载中"
-       element-loading-spinner="el-icon-loading"
-       element-loading-background="#ffffff"
-  >
+  <div class="app-container" v-loading="loading" element-loading-text="加载中" element-loading-spinner="el-icon-loading"
+    element-loading-background="#ffffff">
     <div class="com_details">
       <el-form :model="ruleForm" :rules="rules" :label-width="labelWidth" ref="ruleForm" class="demo-ruleForm">
         <div class="header">
-          <div><p>!</p> 注意：全部文书材料必须上传，否则审批可能不通过。</div>
+          <div>
+            <p>!</p> 注意：全部文书材料必须上传，否则审批可能不通过。
+          </div>
         </div>
         <div class="base">
-        <div class="title">
-          基础数据
-<!--          <el-popover placement="right" width="400" trigger="click">-->
-<!--            <div>-->
-<!--              <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" style="width: 100%"-->
-<!--                        @selection-change="handleSelectionChange"-->
-<!--              >-->
-<!--                <el-table-column type="selection" width="55"></el-table-column>-->
-<!--                <el-table-column prop="name" label="名称" align="center">-->
-<!--                </el-table-column>-->
-<!--              </el-table>-->
-<!--              <el-row style="text-align: center; margin-top: 20px">-->
-<!--                <el-button type="primary">下载</el-button>-->
-<!--              </el-row>-->
-<!--            </div>-->
-<!--            <el-button style="margin-left: 500px" type="primary" icon="el-icon-plus" slot="reference">模板批量下载-->
-<!--            </el-button>-->
-<!--          </el-popover>-->
+          <div class="title">
+            基础数据
+            <!--          <el-popover placement="right" width="400" trigger="click">-->
+            <!--            <div>-->
+            <!--              <el-table ref="multipleTable" :data="tableData" tooltip-effect="dark" style="width: 100%"-->
+            <!--                        @selection-change="handleSelectionChange"-->
+            <!--              >-->
+            <!--                <el-table-column type="selection" width="55"></el-table-column>-->
+            <!--                <el-table-column prop="name" label="名称" align="center">-->
+            <!--                </el-table-column>-->
+            <!--              </el-table>-->
+            <!--              <el-row style="text-align: center; margin-top: 20px">-->
+            <!--                <el-button type="primary">下载</el-button>-->
+            <!--              </el-row>-->
+            <!--            </div>-->
+            <!--            <el-button style="margin-left: 500px" type="primary" icon="el-icon-plus" slot="reference">模板批量下载-->
+            <!--            </el-button>-->
+            <!--          </el-popover>-->
+          </div>
+          <!--        <el-divider></el-divider>-->
+          <el-form-item label="处理人" prop="handler" style="padding-left: 20px">
+            <!-- <el-input class="w_w" v-model="ruleForm.handler" disabled></el-input> -->
+            <el-select class="w_w" v-model="ruleForm.handler" disabled placeholder="请选择">
+              <el-option v-for="(item, index) in handlerList" :key="index" :label="item.nickName"
+                :value="item.userId"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-button style="position: absolute;top:140px; left:800px;" type="primary"
+            @click="allDocDownLoad">整体导出</el-button>
         </div>
-<!--        <el-divider></el-divider>-->
-        <el-form-item label="处理人" prop="handler" style="padding-left: 20px">
-          <!-- <el-input class="w_w" v-model="ruleForm.handler" disabled></el-input> -->
-          <el-select class="w_w" v-model="ruleForm.handler" disabled placeholder="请选择">
-            <el-option v-for="(item, index) in handlerList" :key="index" :label="item.nickName"
-                       :value="item.userId"
-            ></el-option>
-          </el-select>
-        </el-form-item>
-        <el-button style="position: absolute;top:140px; left:800px;" type="primary" @click="allDocDownLoad">整体导出</el-button>
-    </div>
 
 
 
         <!--对话框-->
-        <el-dialog
-          :title="title"
-          :visible.sync="dialogVisible"
-          width="70%"
-        >
+        <el-dialog :title="title" :visible.sync="dialogVisible" width="70%">
           <div style=" width:90%;margin:0 auto">
             <!--      公路赔偿事件审批表      -->
             <div v-show="editNum == 0">
               <el-row>
                 <el-col :span="6">
                   <el-form-item label="事件编号" prop="sjspb.caseSource">
-                    <el-input style="width: 180px" class="w_w" v-model="ruleForm.sjspb.caseNumber" placeholder="请输入"></el-input>
+                    <el-input style="width: 180px" class="w_w" v-model="ruleForm.sjspb.caseNumber"
+                      placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="事件来源" prop="sjspb.caseSource">
-                    <el-input class="w_w" style="width: 180px" v-model="ruleForm.sjspb.caseSource" placeholder="请输入"></el-input>
+                    <el-input class="w_w" style="width: 180px" v-model="ruleForm.sjspb.caseSource"
+                      placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="案由" prop="companyDesc">
-                    <el-input class="w_w" style="width: 180px" v-model="ruleForm.sjspb.caseDesc" placeholder="请输入"></el-input>
+                    <el-input class="w_w" style="width: 180px" v-model="ruleForm.sjspb.caseDesc"
+                      placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="受案时间" prop="sjspb.saTime">
-                    <el-date-picker
-                      style="width: 180px"
-                      v-model="ruleForm.sjspb.saDate"
-                      type="date"
-                      value-format="yyyy年MM月dd"
-                      placeholder="选择日期"
-                    >
+                    <el-date-picker style="width: 180px" v-model="ruleForm.sjspb.saDate" type="date"
+                      value-format="yyyy年MM月dd" placeholder="选择日期">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
               </el-row>
               <el-row style="margin: 0 20px 20px 0; text-align: right">
-                <el-button type="primary"  @click="addOne(6)" icon="el-icon-plus" size="mini">增加</el-button>
+                <el-button type="primary" @click="addOne(6)" icon="el-icon-plus" size="mini">增加</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.sjspb.inners" :key="'sjspbinners'+index" class="border-line">
+              <div v-for="(item, index) in ruleForm.sjspb.inners" :key="'sjspbinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button  v-if="index != 0" @click.prevent="removeDomain(6,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除</el-button>
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(6, index)" icon="el-icon-delete" type="danger"
+                    size="mini" class="deleteBtn">删除</el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
@@ -100,8 +93,7 @@
                     <el-form-item label="当事人性别" prop="orgDesc">
                       <el-select class="w_w" v-model="item.dsr.gender" placeholder="请选择" style="width: 180px">
                         <el-option v-for="(item, index) in genderList" :key="index" :label="item.label"
-                                   :value="item.label"
-                        ></el-option>
+                          :value="item.label"></el-option>
                       </el-select>
                     </el-form-item>
                   </el-col>
@@ -128,7 +120,9 @@
                     </el-form-item>
                   </el-col>
                 </el-row>
-                <div class="second-title"><p></p>法人或其他组织</div>
+                <div class="second-title">
+                  <p></p>法人或其他组织
+                </div>
                 <el-row>
                   <el-col :span="8">
                     <el-form-item label="名称">
@@ -183,13 +177,8 @@
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="发案时间" prop="kybg.faTime">
-                    <el-date-picker
-                      v-model="ruleForm.kybg.faTime"
-                      type="datetime"
-                      value-format="yyyy年MM月dd日HH时mm分"
-                      placeholder="选择日期时间"
-                      align="right"
-                    >
+                    <el-date-picker v-model="ruleForm.kybg.faTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                      placeholder="选择日期时间" align="right">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
@@ -207,25 +196,15 @@
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="报案时间" prop="kybg.baTime">
-                    <el-date-picker
-                      v-model="ruleForm.kybg.baTime"
-                      type="datetime"
-                      value-format="yyyy年MM月dd日HH时mm分"
-                      placeholder="选择日期时间"
-                      align="right"
-                    >
+                    <el-date-picker v-model="ruleForm.kybg.baTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                      placeholder="选择日期时间" align="right">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="达到现场时间" prop="kybg.ddTime">
-                    <el-date-picker
-                      v-model="ruleForm.kybg.ddTime"
-                      type="datetime"
-                      placeholder="选择日期时间"
-                      align="right"
-                      value-format="yyyy年MM月dd日HH时mm分"
-                    >
+                    <el-date-picker v-model="ruleForm.kybg.ddTime" type="datetime" placeholder="选择日期时间" align="right"
+                      value-format="yyyy年MM月dd日HH时mm分">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
@@ -233,13 +212,16 @@
               <div>
 
                 <div>
-                  <div class="second-title"><p></p>当事人</div>
+                  <div class="second-title">
+                    <p></p>当事人
+                  </div>
                   <el-row style="margin: 0 20px 20px 0; text-align: right">
                     <el-button type="primary" @click="addOne(9)" icon="el-icon-plus" size="mini">新增</el-button>
                   </el-row>
-                  <div v-for="(item,index) in ruleForm.kybg.dsrList" :key="'kybgdsrList'+index" class="border-line">
+                  <div v-for="(item, index) in ruleForm.kybg.dsrList" :key="'kybgdsrList' + index" class="border-line">
                     <el-row style="margin: 0 20px 20px 0; text-align: right">
-                      <el-button v-if="index != 0" @click.prevent="removeDomain(9,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
+                      <el-button v-if="index != 0" @click.prevent="removeDomain(9, index)" icon="el-icon-delete"
+                        type="danger" size="mini" class="deleteBtn">删除
                       </el-button>
                     </el-row>
                     <el-row>
@@ -252,8 +234,7 @@
                         <el-form-item label="当事人性别" prop="orgDesc">
                           <el-select class="w_w" v-model="item.gender" placeholder="请选择">
                             <el-option v-for="(item, index) in genderList" :key="index" :label="item.label"
-                                       :value="item.label"
-                            ></el-option>
+                              :value="item.label"></el-option>
                           </el-select>
                         </el-form-item>
                       </el-col>
@@ -288,11 +269,13 @@
                       </el-col>
                     </el-row>
                     <el-row style="margin: 0 20px 20px 0; text-align: right">
-                      <el-button type="primary" @click="addOne(19,index)" icon="el-icon-plus" size="mini">新增损坏路产</el-button>
+                      <el-button type="primary" @click="addOne(19, index)" icon="el-icon-plus"
+                        size="mini">新增损坏路产</el-button>
                     </el-row>
-                    <div v-for="(item1,index1) in item.lossesInfoList" :key="'lossesInfoList'+index1">
+                    <div v-for="(item1, index1) in item.lossesInfoList" :key="'lossesInfoList' + index1">
                       <el-row style="margin: 0 20px 20px 0; text-align: right">
-                        <el-button v-if="index1 != 0" @click.prevent="removeDomain(19,index1,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">
+                        <el-button v-if="index1 != 0" @click.prevent="removeDomain(19, index1, index)"
+                          icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">
                           删除损坏路产
                         </el-button>
                       </el-row>
@@ -300,27 +283,22 @@
                         <el-col :span="8">
                           <el-form-item label="路产名称">
                             <el-select v-model="item1.name" placeholder="请选择路产名称"
-                                       @change="(value)=>{roadProChange(value,index,index1)}"
-                            >
-                              <el-option v-for="(item2,index2) in ruleForm.lossesInfoList" :label="item2.name"
-                                         :value="item2"
-                                         :key="index2"
-                              ></el-option>
+                              @change="(value) => { roadProChange(value, index, index1) }">
+                              <el-option v-for="(item2, index2) in ruleForm.lossesInfoList" :label="item2.name"
+                                :value="item2" :key="index2"></el-option>
                             </el-select>
                           </el-form-item>
                         </el-col>
                         <el-col :span="8">
                           <el-form-item label="单价">
                             <el-input class="w_w" v-model="item1.unitPrice" placeholder="请输入"
-                                      @input="priceChange(index,index1)"
-                            ></el-input>
+                              @input="priceChange(index, index1)"></el-input>
                           </el-form-item>
                         </el-col>
                         <el-col :span="8">
                           <el-form-item label="数量">
                             <el-input class="w_w" v-model="item1.count" placeholder="请输入"
-                                      @input="priceChange(index,index1)"
-                            ></el-input>
+                              @input="priceChange(index, index1)"></el-input>
                           </el-form-item>
                         </el-col>
                       </el-row>
@@ -333,151 +311,153 @@
                       </el-row>
                     </div>
                   </div>
+                  <div>
+                    <div class="second-title">
+                      <p></p>保护现场人员
+                    </div>
+                    <el-row style="margin: 0 20px 20px 0; text-align: right">
+                      <el-button type="primary" @click="addOne(1)" icon="el-icon-plus" size="mini">新增保护人员</el-button>
+                    </el-row>
+                    <div v-for="(item, index) in ruleForm.kybg.bhPersonList" :key="'bhPersonList' + index"
+                      class="border-line">
+                      <el-row style="margin: 0 20px 20px 0; text-align: right">
+                        <el-button v-if="index != 0" @click.prevent="removeDomain(1, index)" icon="el-icon-delete"
+                          type="danger" size="mini" class="deleteBtn">删除
+                        </el-button>
+                      </el-row>
+                      <el-row>
+                        <el-col :span="8">
+                          <el-form-item label="姓名" prop="companyDesc">
+                            <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
+                          </el-form-item>
+                        </el-col>
+                        <el-col :span="8">
+                          <el-form-item label="地址" prop="businessId">
+                            <el-input class="w_w" v-model="item.address" placeholder="请输入"></el-input>
+                          </el-form-item>
+                        </el-col>
+                        <el-col :span="8">
+                          <el-form-item label="职业" prop="businessId">
+                            <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
+                          </el-form-item>
+                        </el-col>
+                      </el-row>
+                    </div>
+                  </div>
+                  <!--                <el-row style="margin: 0 20px 20px 0; text-align: right">-->
+                  <!--                  <el-button type="primary" @click="createRecord">生成勘验记录</el-button>-->
+                  <!--                </el-row>-->
+                </div>
                 <div>
-                  <div class="second-title"><p></p>保护现场人员</div>
-                <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button type="primary" @click="addOne(1)" icon="el-icon-plus" size="mini">新增保护人员</el-button>
-                </el-row>
-                <div v-for="(item,index) in ruleForm.kybg.bhPersonList" :key="'bhPersonList'+index" class="border-line">
+                  <div class="second-title">
+                    <p></p>现场勘验组成人员
+                  </div>
                   <el-row style="margin: 0 20px 20px 0; text-align: right">
-                    <el-button v-if="index != 0" @click.prevent="removeDomain(1,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
-                    </el-button>
+                    <el-button type="primary" @click="addOne(2)" icon="el-icon-plus" size="mini">新增勘验人员</el-button>
                   </el-row>
+                  <div v-for="(item, index) in ruleForm.kybg.kyPersonList" :key="'kyPersonList' + index"
+                    class="border-line">
+                    <el-row style="margin: 0 20px 20px 0; text-align: right">
+                      <el-button v-if="index != 0" @click.prevent="removeDomain(2, index)" icon="el-icon-delete"
+                        type="danger" size="mini" class="deleteBtn">删除
+                      </el-button>
+                    </el-row>
+                    <el-row>
+                      <el-col :span="8">
+                        <el-form-item label="姓名" prop="companyDesc">
+                          <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
+                        </el-form-item>
+                      </el-col>
+                      <el-col :span="8">
+                        <el-form-item label="职业" prop="businessId">
+                          <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
+                        </el-form-item>
+                      </el-col>
+                      <el-col :span="8">
+                        <el-form-item label="分工">
+                          <el-input class="w_w" v-model="item.divideWork" placeholder="请输入"></el-input>
+                        </el-form-item>
+                      </el-col>
+                    </el-row>
+                  </div>
+
                   <el-row>
                     <el-col :span="8">
-                      <el-form-item label="姓名" prop="companyDesc">
-                        <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
+                      <el-form-item label="变动记录" prop="kybg.changeRecord">
+                        <el-input class="w_w" v-model="ruleForm.kybg.changeRecord" placeholder="请输入"></el-input>
                       </el-form-item>
                     </el-col>
                     <el-col :span="8">
-                      <el-form-item label="地址" prop="businessId">
-                        <el-input class="w_w" v-model="item.address" placeholder="请输入"></el-input>
+                      <el-form-item label="现场勘验开始时间" prop="kybg.kyStartTime" class="change-label-calss">
+                        <el-date-picker v-model="ruleForm.kybg.kyStartTime" type="datetime" placeholder="选择日期时间"
+                          value-format="yyyy年MM月dd日HH时mm分" align="right">
+                        </el-date-picker>
                       </el-form-item>
                     </el-col>
                     <el-col :span="8">
-                      <el-form-item label="职业" prop="businessId">
-                        <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
+                      <el-form-item label="现场勘验结束时间" prop="kybg.kyEndTime" class="change-label-calss">
+                        <el-date-picker v-model="ruleForm.kybg.kyEndTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                          placeholder="选择日期时间" align="right">
+                        </el-date-picker>
+                      </el-form-item>
+                    </el-col>
+                  </el-row>
+                  <el-row>
+                    <el-col :span="12">
+                      <el-form-item label="勘验记录" prop="kybg.baPerson">
+                        <el-input class="w_w" type="textarea" v-model="ruleForm.kybg.record" :rows="8"
+                          placeholder="请输入"></el-input>
+                        <el-button style="margin-left: 12px" type="primary" icon="el-icon-plus" size="mini"
+                          @click="createRecord">生成勘验记录</el-button>
                       </el-form-item>
                     </el-col>
                   </el-row>
                 </div>
-              </div>
-<!--                <el-row style="margin: 0 20px 20px 0; text-align: right">-->
-<!--                  <el-button type="primary" @click="createRecord">生成勘验记录</el-button>-->
-<!--                </el-row>-->
-              </div>
-              <div>
-                <div class="second-title"><p></p>现场勘验组成人员</div>
-              <el-row style="margin: 0 20px 20px 0; text-align: right">
-                <el-button type="primary" @click="addOne(2)" icon="el-icon-plus" size="mini">新增勘验人员</el-button>
-              </el-row>
-              <div v-for="(item,index) in ruleForm.kybg.kyPersonList" :key="'kyPersonList'+index" class="border-line">
-                <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(2,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
-                  </el-button>
-                </el-row>
-                <el-row>
-                  <el-col :span="8">
-                    <el-form-item label="姓名" prop="companyDesc">
-                      <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
-                    </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                    <el-form-item label="职业" prop="businessId">
-                      <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
-                    </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                    <el-form-item label="分工">
-                      <el-input class="w_w" v-model="item.divideWork" placeholder="请输入"></el-input>
-                    </el-form-item>
-                  </el-col>
-                </el-row>
-              </div>
-
-                <el-row>
-                  <el-col :span="8">
-                    <el-form-item label="变动记录" prop="kybg.changeRecord">
-                      <el-input class="w_w" v-model="ruleForm.kybg.changeRecord" placeholder="请输入"></el-input>
-                    </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                    <el-form-item label="现场勘验开始时间" prop="kybg.kyStartTime" class="change-label-calss">
-                      <el-date-picker
-                        v-model="ruleForm.kybg.kyStartTime"
-                        type="datetime"
-                        placeholder="选择日期时间"
-                        value-format="yyyy年MM月dd日HH时mm分"
-                        align="right"
-                      >
-                      </el-date-picker>
-                    </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                    <el-form-item label="现场勘验结束时间" prop="kybg.kyEndTime" class="change-label-calss">
-                      <el-date-picker
-                        v-model="ruleForm.kybg.kyEndTime"
-                        type="datetime"
-                        value-format="yyyy年MM月dd日HH时mm分"
-                        placeholder="选择日期时间"
-                        align="right"
-                      >
-                      </el-date-picker>
-                    </el-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="12">
-                    <el-form-item label="勘验记录" prop="kybg.baPerson">
-                      <el-input class="w_w" type="textarea" v-model="ruleForm.kybg.record" :rows="8" placeholder="请输入"
-                      ></el-input>
-                      <el-button style="margin-left: 12px" type="primary" icon="el-icon-plus" size="mini" @click="createRecord">生成勘验记录</el-button>
-                    </el-form-item>
-                  </el-col>
-                </el-row>
-              </div>
-              <div>
-                <div class="second-title"><p></p>见证人</div>
-              <el-row style="margin: 0 20px 20px 0; text-align: right">
-                <el-button type="primary" @click="addOne(3)" icon="el-icon-plus" size="mini">新增见证人</el-button>
-              </el-row>
-              <div v-for="(item,index) in ruleForm.kybg.jzPersonList" :key="'jzPersonList'+index" class="border-line">
-                <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(3,index)" class="deleteBtn" icon="el-icon-delete" type="danger" size="mini">删除
-                  </el-button>
-                </el-row>
-                <el-row>
-                  <el-col :span="8">
-                    <el-form-item label="姓名" prop="companyDesc">
-                      <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
-                    </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                    <el-form-item label="性别" prop="orgDesc">
-                      <el-select class="w_w" v-model="item.gender" placeholder="请选择">
-                        <el-option v-for="(item, index) in genderList" :key="index" :label="item.label"
-                                   :value="item.label"
-                        ></el-option>
-                      </el-select>
-                    </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                    <el-form-item label="年龄" prop="reporter">
-                      <el-input class="w_w" v-model="item.age" placeholder="请输入"></el-input>
-                    </el-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="8">
-                    <el-form-item label="所在单位及职业">
-                      <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
-                    </el-form-item>
-                  </el-col>
-                </el-row>
-              </div>
-              <div>
-              </div>
-                <!--                <el-divider></el-divider>-->
+                <div>
+                  <div class="second-title">
+                    <p></p>见证人
+                  </div>
+                  <el-row style="margin: 0 20px 20px 0; text-align: right">
+                    <el-button type="primary" @click="addOne(3)" icon="el-icon-plus" size="mini">新增见证人</el-button>
+                  </el-row>
+                  <div v-for="(item, index) in ruleForm.kybg.jzPersonList" :key="'jzPersonList' + index"
+                    class="border-line">
+                    <el-row style="margin: 0 20px 20px 0; text-align: right">
+                      <el-button v-if="index != 0" @click.prevent="removeDomain(3, index)" class="deleteBtn"
+                        icon="el-icon-delete" type="danger" size="mini">删除
+                      </el-button>
+                    </el-row>
+                    <el-row>
+                      <el-col :span="8">
+                        <el-form-item label="姓名" prop="companyDesc">
+                          <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
+                        </el-form-item>
+                      </el-col>
+                      <el-col :span="8">
+                        <el-form-item label="性别" prop="orgDesc">
+                          <el-select class="w_w" v-model="item.gender" placeholder="请选择">
+                            <el-option v-for="(item, index) in genderList" :key="index" :label="item.label"
+                              :value="item.label"></el-option>
+                          </el-select>
+                        </el-form-item>
+                      </el-col>
+                      <el-col :span="8">
+                        <el-form-item label="年龄" prop="reporter">
+                          <el-input class="w_w" v-model="item.age" placeholder="请输入"></el-input>
+                        </el-form-item>
+                      </el-col>
+                    </el-row>
+                    <el-row>
+                      <el-col :span="8">
+                        <el-form-item label="所在单位及职业">
+                          <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
+                        </el-form-item>
+                      </el-col>
+                    </el-row>
+                  </div>
+                  <div>
+                  </div>
+                  <!--                <el-divider></el-divider>-->
                   <!--                                    <el-divider></el-divider>-->
                 </div>
               </div>
@@ -488,11 +468,8 @@
                 <div class="pmtShow" v-if="!ruleForm.kcpmt.kcpmt.id" @click="turnOnline"><i class="el-icon-plus"></i>
                 </div>
                 <div class="pmt" v-if="ruleForm.kcpmt.kcpmt.id">
-                  <el-image
-                    style="width: 148px; height: 148px"
-                    :src="path+ruleForm.kcpmt.kcpmt.path"
-                    :preview-src-list="[path+ruleForm.kcpmt.kcpmt.path]"
-                  >
+                  <el-image style="width: 148px; height: 148px" :src="path + ruleForm.kcpmt.kcpmt.path"
+                    :preview-src-list="[path + ruleForm.kcpmt.kcpmt.path]">
                   </el-image>
                   <div class="deleteImg">
                     <el-button type="danger" icon="el-icon-close" @click="deletePmt" size="mini" circle></el-button>
@@ -503,47 +480,43 @@
               </div>
               <el-row>
                 <el-col :span="6">
-              <el-form-item label="勘查日期" prop="kybg.count">
-                <el-date-picker
-                  v-model="ruleForm.kcpmt.date"
-                  type="datetime"
-                  value-format="yyyy年MM月dd日HH时mm分"
-                  placeholder="选择日期"
-                >
-                </el-date-picker>
-              </el-form-item>
+                  <el-form-item label="勘查日期" prop="kybg.count">
+                    <el-date-picker v-model="ruleForm.kcpmt.date" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                      placeholder="选择日期">
+                    </el-date-picker>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="地点" prop="kybg.count">
-                <el-input class="w_w" v-model="ruleForm.kcpmt.location" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="地点" prop="kybg.count">
+                    <el-input class="w_w" v-model="ruleForm.kcpmt.location" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="车辆" prop="kybg.count">
-                <el-input class="w_w" v-model="ruleForm.kcpmt.car" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="车辆" prop="kybg.count">
+                    <el-input class="w_w" v-model="ruleForm.kcpmt.car" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="出事人" prop="kybg.count">
-                <el-input class="w_w" v-model="ruleForm.kcpmt.dsr" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="出事人" prop="kybg.count">
+                    <el-input class="w_w" v-model="ruleForm.kcpmt.dsr" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
               <el-row>
                 <el-col :span="6">
-              <el-form-item label="勘查单位" prop="kybg.count">
-                <el-input class="w_w" v-model="ruleForm.kcpmt.unit" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="勘查单位" prop="kybg.count">
+                    <el-input class="w_w" v-model="ruleForm.kcpmt.unit" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="勘查人员" prop="kybg.count">
-                <el-input class="w_w" v-model="ruleForm.kcpmt.kcr" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="勘查人员" prop="kybg.count">
+                    <el-input class="w_w" v-model="ruleForm.kcpmt.kcr" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="被勘查人员" prop="kybg.count">
-                <el-input class="w_w" v-model="ruleForm.kcpmt.bkcr" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="被勘查人员" prop="kybg.count">
+                    <el-input class="w_w" v-model="ruleForm.kcpmt.bkcr" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
             </div>
@@ -551,98 +524,93 @@
             <div v-show="editNum == 3">
               <el-row>
                 <el-col :span="6">
-              <el-form-item label="事件编号" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.kyjcbl.caseNumber" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="事件编号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.kyjcbl.caseNumber" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="案由" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.kyjcbl.caseDesc" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="案由" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.kyjcbl.caseDesc" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="现场勘验开始时间" prop="kyjcbl.weather" class="change-label-calss">
-                <el-date-picker
-                  v-model="ruleForm.kyjcbl.kyStartTime"
-                  type="datetime"
-                  value-format="yyyy年MM月dd日HH时mm分"
-                  placeholder="选择日期"
-                >
-                </el-date-picker>
-              </el-form-item>
+                  <el-form-item label="现场勘验开始时间" prop="kyjcbl.weather" class="change-label-calss">
+                    <el-date-picker v-model="ruleForm.kyjcbl.kyStartTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                      placeholder="选择日期">
+                    </el-date-picker>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="现场勘验结束时间" prop="kyjcbl.weather" class="change-label-calss">
-                <el-date-picker
-                  v-model="ruleForm.kyjcbl.kyEndTime"
-                  type="datetime"
-                  value-format="yyyy年MM月dd日HH时mm分"
-                  placeholder="选择日期"
-                >
-                </el-date-picker>
-              </el-form-item>
+                  <el-form-item label="现场勘验结束时间" prop="kyjcbl.weather" class="change-label-calss">
+                    <el-date-picker v-model="ruleForm.kyjcbl.kyEndTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                      placeholder="选择日期">
+                    </el-date-picker>
+                  </el-form-item>
                 </el-col>
               </el-row>
               <el-row>
                 <el-col :span="6">
-              <el-form-item label="天气" prop="kyjcbl.weather">
-                <el-select v-model="ruleForm.kyjcbl.weather" placeholder="请选择">
-                  <el-option
-                    v-for="item in weatherList"
-                    :key="item.dictLabel"
-                    :label="item.dictLabel"
-                    :value="item.dictLabel">
-                  </el-option>
-                </el-select>
-<!--                <el-input class="w_w" v-model="ruleForm.kyjcbl.weather" placeholder="请输入"></el-input>-->
-              </el-form-item>
+                  <el-form-item label="天气" prop="kyjcbl.weather">
+                    <el-select v-model="ruleForm.kyjcbl.weather" placeholder="请选择">
+                      <el-option v-for="item in weatherList" :key="item.dictLabel" :label="item.dictLabel"
+                        :value="item.dictLabel">
+                      </el-option>
+                    </el-select>
+                    <!--                <el-input class="w_w" v-model="ruleForm.kyjcbl.weather" placeholder="请输入"></el-input>-->
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="勘验场所" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.kyjcbl.address" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="勘验场所" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.kyjcbl.address" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
-              <div class="second-title"><p></p>勘察人</div>
-                <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button type="primary" @click="addOne(4)" icon="el-icon-plus" size="mini">新增勘察人</el-button>
-                </el-row>
-                <div v-for="(item,index) in ruleForm.kyjcbl.kcrList" :key="'kyjcblkcrList'+index" class="border-line">
-                  <el-row style="margin: 0 20px 20px 0; text-align: right">
-                    <el-button v-if="index != 0" @click.prevent="removeDomain(4,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
-                    </el-button>
-                  </el-row>
-                  <el-row>
-                    <el-col :span="8">
-                  <el-form-item label="姓名">
-                    <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
-                  </el-form-item>
-                    </el-col>
-                    <el-col :span="8">
-                  <el-form-item label="单位及职务">
-                    <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
-                  </el-form-item>
-                    </el-col>
-                  </el-row>
-                </div>
-              <div class="second-title"><p></p>当事人</div>
+              <div class="second-title">
+                <p></p>勘察人
+              </div>
               <el-row style="margin: 0 20px 20px 0; text-align: right">
-                <el-button type="primary" @click="addOne(7)" icon="el-icon-plus" size="mini">新增当事人</el-button>
+                <el-button type="primary" @click="addOne(4)" icon="el-icon-plus" size="mini">新增勘察人</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.kyjcbl.dsrList" :key="'kyjcbldsrList'+index" class="border-line">
+              <div v-for="(item, index) in ruleForm.kyjcbl.kcrList" :key="'kyjcblkcrList' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(7,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除</el-button>
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(4, index)" icon="el-icon-delete" type="danger"
+                    size="mini" class="deleteBtn">删除
+                  </el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="当事人姓名" prop="kyjcbl.byqrName">
-                  <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="姓名">
+                      <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="单位及职务" prop="kyjcbl.byqrName">
-                  <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="单位及职务">
+                      <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                </el-row>
+              </div>
+              <div class="second-title">
+                <p></p>当事人
+              </div>
+              <el-row style="margin: 0 20px 20px 0; text-align: right">
+                <el-button type="primary" @click="addOne(7)" icon="el-icon-plus" size="mini">新增当事人</el-button>
+              </el-row>
+              <div v-for="(item, index) in ruleForm.kyjcbl.dsrList" :key="'kyjcbldsrList' + index" class="border-line">
+                <el-row style="margin: 0 20px 20px 0; text-align: right">
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(7, index)" icon="el-icon-delete" type="danger"
+                    size="mini" class="deleteBtn">删除</el-button>
+                </el-row>
+                <el-row>
+                  <el-col :span="8">
+                    <el-form-item label="当事人姓名" prop="kyjcbl.byqrName">
+                      <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="单位及职务" prop="kyjcbl.byqrName">
+                      <el-input class="w_w" v-model="item.occupation" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
               </div>
@@ -658,18 +626,19 @@
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="记录人姓名" prop="kyjcbl.jlrName">
-                <el-input class="w_w" v-model="ruleForm.kyjcbl.jlr.name" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="记录人姓名" prop="kyjcbl.jlrName">
+                    <el-input class="w_w" v-model="ruleForm.kyjcbl.jlr.name" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="单位及职务" prop="kyjcbl.jlrOccupation">
-                <el-input class="w_w" v-model="ruleForm.kyjcbl.jlr.occupation" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="单位及职务" prop="kyjcbl.jlrOccupation">
+                    <el-input class="w_w" v-model="ruleForm.kyjcbl.jlr.occupation" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
               <el-form-item label="勘验情况及结果" prop="kyjcbl.jlrOccupation">
-                <el-input class="w_w" type="textarea"    :rows="8" v-model="ruleForm.kyjcbl.record" placeholder="请输入"></el-input>
+                <el-input class="w_w" type="textarea" :rows="8" v-model="ruleForm.kyjcbl.record"
+                  placeholder="请输入"></el-input>
               </el-form-item>
             </div>
             <!--          行驶证、驾驶证及身份证复印件-->
@@ -677,63 +646,57 @@
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(14)" icon="el-icon-plus" size="mini">新增</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.zfyj.inners" :key="'zfyjinners'+index" class="border-line">
+              <div v-for="(item, index) in ruleForm.zfyj.inners" :key="'zfyjinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(14,index)" class="deleteBtn" icon="el-icon-delete" type="danger" size="mini">删除
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(14, index)" class="deleteBtn"
+                    icon="el-icon-delete" type="danger" size="mini">删除
                   </el-button>
                 </el-row>
                 <el-form-item label="当事人姓名" prop="kyjcbl.jlrOccupation">
-                  <el-input class="w_w"  v-model="item.dsr.name"  placeholder="请输入"></el-input>
+                  <el-input class="w_w" v-model="item.dsr.name" placeholder="请输入"></el-input>
                 </el-form-item>
                 <div style="margin: 10px 0 0 73px"><span>行驶证：</span>
                   <upload style="float:none" @returnRes="UploadImg" @returnResDel="removeImg" :filesList="item.xszList"
-                          :different="1" :Index="index" :isChange=true
-                  ></upload>
+                    :different="1" :Index="index" :isChange=true></upload>
                 </div>
                 <div style="margin: 10px 0 0 73px"><span>驾驶证：</span>
                   <upload style="float:none" @returnRes="UploadImg" @returnResDel="removeImg" :filesList="item.jszList"
-                          :different="2" :Index="index" :isChange=true
-                  ></upload>
+                    :different="2" :Index="index" :isChange=true></upload>
                 </div>
                 <div style="margin: 10px 0 0 73px"><span>身份证：</span>
                   <upload style="float:none" @returnRes="UploadImg" @returnResDel="removeImg" :filesList="item.sfzList"
-                          :different="3" :Index="index" :isChange=true
-                  ></upload>
+                    :different="3" :Index="index" :isChange=true></upload>
                 </div>
               </div>
             </div>
             <!--          照片-->
-            <div v-show="editNum ==5">
+            <div v-show="editNum == 5">
               <el-row>
                 <el-col :span="8">
-              <el-form-item label="时间" prop="sjspb.saTime">
-                <el-date-picker
-                  v-model="ruleForm.zp.date"
-                  type="date"
-                  value-format="yyyy年MM月dd"
-                  placeholder="选择日期"
-                >
-                </el-date-picker>
-              </el-form-item>
+                  <el-form-item label="时间" prop="sjspb.saTime">
+                    <el-date-picker v-model="ruleForm.zp.date" type="date" value-format="yyyy年MM月dd" placeholder="选择日期">
+                    </el-date-picker>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="8">
-              <el-form-item label="桩号" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.zp.zh" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="桩号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.zp.zh" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="8">
-              <el-form-item label="摄影人" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.zp.syr" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="摄影人" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.zp.syr" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
 
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(15)" icon="el-icon-plus" size="mini">新增</el-button>
               </el-row>
-              <div v-for="(item,index) in [...ruleForm.zp.inners]" :key="'zpinners'+index" class="border-line">
+              <div v-for="(item, index) in [...ruleForm.zp.inners]" :key="'zpinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(15,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(15, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除
                   </el-button>
                 </el-row>
                 <el-form-item label="车号" prop="hz.sdAddress">
@@ -741,8 +704,7 @@
                 </el-form-item>
                 <div class="online" style="margin-left: 90px"><span>照片</span>
                   <upload style="float:none" :filesList="item.images" @returnRes="UploadImg" @returnResDel="removeImg"
-                          :atmLimit="1" :different="5" :subscript="index" :Index="index" :isChange=true
-                  ></upload>
+                    :atmLimit="1" :different="5" :subscript="index" :Index="index" :isChange=true></upload>
                 </div>
               </div>
             </div>
@@ -751,7 +713,7 @@
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(20)">新增</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.sqjg.inners" :key="'sqjginners'+index">
+              <div v-for="(item, index) in ruleForm.sqjg.inners" :key="'sqjginners' + index">
                 <el-form-item label="事情记录" prop="kyjcbl.weather">
                   <el-input class="w_w" type="textarea" v-model="item.record" :rows="8" placeholder="请输入"></el-input>
                 </el-form-item>
@@ -759,16 +721,11 @@
                   <el-input class="w_w" v-model="item.ext1" placeholder="请输入"></el-input>
                 </el-form-item>
                 <el-form-item label="日期" prop="kyjcbl.weather">
-                  <el-date-picker
-                    v-model="item.ext2"
-                    type="date"
-                    value-format="yyyy年MM月dd日"
-                    placeholder="选择日期"
-                  >
+                  <el-date-picker v-model="item.ext2" type="date" value-format="yyyy年MM月dd日" placeholder="选择日期">
                   </el-date-picker>
                 </el-form-item>
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(20,index)" class="deleteBtn">删除
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(20, index)" class="deleteBtn">删除
                   </el-button>
                 </el-row>
                 <el-divider></el-divider>
@@ -783,16 +740,11 @@
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="时间" prop="kybg.ddTime">
-                <el-date-picker
-                  v-model="ruleForm.xwbl.date"
-                  type="datetime"
-                  value-format="yyyy年MM月dd日HH时mm分"
-                  placeholder="选择日期时间"
-                  align="right"
-                >
-                </el-date-picker>
-              </el-form-item>
+                  <el-form-item label="时间" prop="kybg.ddTime">
+                    <el-date-picker v-model="ruleForm.xwbl.date" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                      placeholder="选择日期时间" align="right">
+                    </el-date-picker>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="询问人" prop="kyjcbl.weather">
@@ -806,80 +758,81 @@
                 </el-col>
               </el-row>
               <el-row>
-              <el-col :span="6">
-              <el-form-item label="地点" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.xwbl.dd" placeholder="请输入"></el-input>
-              </el-form-item>
-              </el-col>
+                <el-col :span="6">
+                  <el-form-item label="地点" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.xwbl.dd" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
               </el-row>
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(11)" icon="el-icon-plus" size="mini">新增</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.xwbl.inners" :key="'xwblinners'+index" class="border-line">
+              <div v-for="(item, index) in ruleForm.xwbl.inners" :key="'xwblinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(11,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(11, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除
                   </el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="与事件关系" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.relation" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="与事件关系" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.relation" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="邮编" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.yb" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="邮编" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.yb" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="姓名" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.person.name" placeholder="请输入"></el-input>
-                </el-form-item>
-                  </el-col>
-                </el-row>
-                <el-row>
-                  <el-col :span="8">
-                <el-form-item label="性别" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.person.gender" placeholder="请输入"></el-input>
-                </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                <el-form-item label="年龄" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.person.age" placeholder="请输入"></el-input>
-                </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                <el-form-item label="地址" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.person.address" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="姓名" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.person.name" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="电话" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.person.phone" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="性别" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.person.gender" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="职业" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.person.occupation" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="年龄" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.person.age" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="地址" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.person.address" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                </el-row>
+                <el-row>
+                  <el-col :span="8">
+                    <el-form-item label="电话" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.person.phone" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="职业" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.person.occupation" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
               </div>
             </div>
             <!--        公路赔偿事件调查报告  -->
-            <div v-show="editNum ==8">
+            <div v-show="editNum == 8">
               <el-row>
                 <el-col :span="6">
-              <el-form-item label="事件编号" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.dcbg.caseNumber" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="事件编号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.dcbg.caseNumber" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="案由" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.dcbg.caseDesc" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="案由" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.dcbg.caseDesc" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
               <el-row style="margin: 0 20px 20px 0; text-align: right">
@@ -887,21 +840,22 @@
               </el-row>
               <!--DIV的作用是隔离两个v-for-->
               <div>
-                <div v-for="(item,index) in ruleForm.dcbg.dcrList" :key="'dcbgdcrList'+index" class="border-line">
+                <div v-for="(item, index) in ruleForm.dcbg.dcrList" :key="'dcbgdcrList' + index" class="border-line">
                   <el-row style="margin: 0 20px 20px 0; text-align: right">
-                    <el-button v-if="index != 0" @click.prevent="removeDomain(13,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
+                    <el-button v-if="index != 0" @click.prevent="removeDomain(13, index)" icon="el-icon-delete"
+                      type="danger" size="mini" class="deleteBtn">删除
                     </el-button>
                   </el-row>
                   <el-row>
                     <el-col :span="8">
-                  <el-form-item label="调查人员姓名" prop="kyjcbl.weather">
-                    <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
-                  </el-form-item>
+                      <el-form-item label="调查人员姓名" prop="kyjcbl.weather">
+                        <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
+                      </el-form-item>
                     </el-col>
                     <el-col :span="8">
-                  <el-form-item label="调查人员证件号" prop="kyjcbl.weather">
-                    <el-input class="w_w" v-model="item.idNumber" placeholder="请输入"></el-input>
-                  </el-form-item>
+                      <el-form-item label="调查人员证件号" prop="kyjcbl.weather">
+                        <el-input class="w_w" v-model="item.idNumber" placeholder="请输入"></el-input>
+                      </el-form-item>
                     </el-col>
                   </el-row>
                 </div>
@@ -909,43 +863,44 @@
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(12)" icon="el-icon-plus" size="mini">新增</el-button>
               </el-row>
-              <div v-for="(item1,index1) in ruleForm.dcbg.inners" :key="'dcbginners'+index1" class="border-line">
+              <div v-for="(item1, index1) in ruleForm.dcbg.inners" :key="'dcbginners' + index1" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index1 != 0" @click.prevent="removeDomain(12,index1)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
+                  <el-button v-if="index1 != 0" @click.prevent="removeDomain(12, index1)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除
                   </el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="当事人姓名" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item1.dsr.name" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="当事人姓名" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item1.dsr.name" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="当事人地址" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item1.dsr.address" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="当事人地址" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item1.dsr.address" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="当事人单位名称" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item1.dsr.occupation" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="当事人单位名称" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item1.dsr.occupation" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="法定代表人" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item1.dbr" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="法定代表人" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item1.dbr" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="车辆所在地" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item1.dsr.carAddress" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="车辆所在地" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item1.dsr.carAddress" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="车型" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item1.dsr.carModel" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="车型" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item1.dsr.carModel" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
@@ -955,11 +910,11 @@
                     </el-form-item>
                   </el-col>
                 </el-row>
-                  <el-row>
+                <el-row>
                   <el-col :span="8">
-<!--                <el-form-item label="备注" prop="kyjcbl.weather">-->
-<!--                  <el-input class="w_w" v-model="item1.remark" placeholder="请输入"></el-input>-->
-<!--                </el-form-item>-->
+                    <!--                <el-form-item label="备注" prop="kyjcbl.weather">-->
+                    <!--                  <el-input class="w_w" v-model="item1.remark" placeholder="请输入"></el-input>-->
+                    <!--                </el-form-item>-->
                   </el-col>
                 </el-row>
                 <el-row>
@@ -973,62 +928,63 @@
 
             </div>
             <!--        公路赔偿通知书  -->
-            <div v-show="editNum ==9">
+            <div v-show="editNum == 9">
               <el-row>
                 <el-col :span="12">
-              <el-form-item label="事件编号" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.tzs.caseNumber" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="事件编号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.tzs.caseNumber" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(8)" icon="el-icon-plus" size="mini">新增</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.tzs.inners" :key="'tzsinners'+index" class="border-line">
+              <div v-for="(item, index) in ruleForm.tzs.inners" :key="'tzsinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(8,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除</el-button>
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(8, index)" icon="el-icon-delete" type="danger"
+                    size="mini" class="deleteBtn">删除</el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="当事人姓名" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.dsr.name" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="当事人姓名" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.name" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="当事人地址" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.dsr.address" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="当事人地址" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.address" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="法定代表人" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.dsr.dlr.name" placeholder="请输入"></el-input>
-                </el-form-item>
-                  </el-col>
-                </el-row>
-
-                <el-row>
-                  <el-col :span="8">
-                <el-form-item label="当事人车牌号" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.dsr.carPlate" placeholder="请输入"></el-input>
-                </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                <el-form-item label="当事人车型" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.dsr.carModel" placeholder="请输入"></el-input>
-                </el-form-item>
-                  </el-col>
-                  <el-col :span="8">
-                <el-form-item label="当事人车辆所在地" prop="kyjcbl.weather" class="change-label-calss">
-                  <el-input class="w_w" v-model="item.dsr.carAddress" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="法定代表人" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.dlr.name" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
 
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="当事人单位名称" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.dsr.occupation" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="当事人车牌号" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.carPlate" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="当事人车型" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.carModel" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="当事人车辆所在地" prop="kyjcbl.weather" class="change-label-calss">
+                      <el-input class="w_w" v-model="item.dsr.carAddress" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                </el-row>
+
+                <el-row>
+                  <el-col :span="8">
+                    <el-form-item label="当事人单位名称" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.occupation" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
@@ -1041,34 +997,29 @@
               </div>
               <el-row>
                 <el-col :span="8">
-              <el-form-item label="时间" prop="kyjcbl.weather">
-                <el-date-picker
-                  v-model="ruleForm.tzs.date"
-                  value-format="yyyy年MM月dd日HH时mm分"
-                  type="datetime"
-                  placeholder="选择日期时间"
-                  align="right"
-                >
-                </el-date-picker>
-              </el-form-item>
+                  <el-form-item label="时间" prop="kyjcbl.weather">
+                    <el-date-picker v-model="ruleForm.tzs.date" value-format="yyyy年MM月dd日HH时mm分" type="datetime"
+                      placeholder="选择日期时间" align="right">
+                    </el-date-picker>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="8">
-              <el-form-item label="地点" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.tzs.address" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="地点" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.tzs.address" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
-<!--              <el-form-item label="赔补偿决定" prop="kyjcbl.weather">-->
-<!--                <el-input class="w_w" type="textarea" v-model="ruleForm.tzs.ext1" placeholder="请输入"></el-input>-->
-<!--              </el-form-item>-->
+              <!--              <el-form-item label="赔补偿决定" prop="kyjcbl.weather">-->
+              <!--                <el-input class="w_w" type="textarea" v-model="ruleForm.tzs.ext1" placeholder="请输入"></el-input>-->
+              <!--              </el-form-item>-->
             </div>
             <!--          公路赔偿事件管理文书送达回证-->
-            <div v-show="editNum ==10">
+            <div v-show="editNum == 10">
               <el-row>
                 <el-col :span="6">
-              <el-form-item label="事件编号" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.hz.caseNumber" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="事件编号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.hz.caseNumber" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="送达地点" prop="kyjcbl.weather">
@@ -1086,167 +1037,167 @@
                   </el-form-item>
                 </el-col>
               </el-row>
-<!--              <el-row>-->
-<!--                <el-col :span="12">-->
-<!--                  <el-form-item label="送达地点" prop="kyjcbl.weather">-->
-<!--                    <el-input class="w_w" v-model="item.sdAddress" placeholder="请输入"></el-input>-->
-<!--                  </el-form-item>-->
-<!--                </el-col>-->
-<!--                <el-col :span="12">-->
-                  <!--                <el-form-item label="备注" prop="kyjcbl.weather">-->
-                  <!--                  <el-input class="w_w" v-model="item.remake" placeholder="请输入"></el-input>-->
-                  <!--                </el-form-item>-->
-<!--                </el-col>-->
-<!--              </el-row>-->
+              <!--              <el-row>-->
+              <!--                <el-col :span="12">-->
+              <!--                  <el-form-item label="送达地点" prop="kyjcbl.weather">-->
+              <!--                    <el-input class="w_w" v-model="item.sdAddress" placeholder="请输入"></el-input>-->
+              <!--                  </el-form-item>-->
+              <!--                </el-col>-->
+              <!--                <el-col :span="12">-->
+              <!--                <el-form-item label="备注" prop="kyjcbl.weather">-->
+              <!--                  <el-input class="w_w" v-model="item.remake" placeholder="请输入"></el-input>-->
+              <!--                </el-form-item>-->
+              <!--                </el-col>-->
+              <!--              </el-row>-->
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(10)" icon="el-icon-plus" size="mini">新增</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.hz.inners" :key="'hzinners'+index" class="border-line">
+              <div v-for="(item, index) in ruleForm.hz.inners" :key="'hzinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(10,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(10, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除
                   </el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="送达文书名称" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.wsmc" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="送达文书名称" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.wsmc" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="送达人" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.sdr" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="送达人" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.sdr" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="送达日期" prop="kyjcbl.weather">
-                  <el-date-picker
-                    v-model="item.sdrq"
-                    type="date"
-                    value-format="yyyy年MM月dd日"
-                    placeholder="选择日期"
-                  >
-                  </el-date-picker>
-                </el-form-item>
+                    <el-form-item label="送达日期" prop="kyjcbl.weather">
+                      <el-date-picker v-model="item.sdrq" type="date" value-format="yyyy年MM月dd日" placeholder="选择日期">
+                      </el-date-picker>
+                    </el-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="受送达人" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.ssdr" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="受送达人" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.ssdr" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
               </div>
             </div>
             <!--          公路赔偿事件结案报告-->
-            <div v-show="editNum ==11">
+            <div v-show="editNum == 11">
               <el-row>
                 <el-col :span="8">
-              <el-form-item label="事件编号" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.jabg.caseNumber" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="事件编号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.jabg.caseNumber" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="8">
-              <el-form-item label="案由" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.jabg.caseDesc" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="案由" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.jabg.caseDesc" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
 
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(17)" icon="el-icon-plus" size="mini">新增</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.jabg.cbrList" :key="'jabgcbrList'+index" class="border-line">
+              <div v-for="(item, index) in ruleForm.jabg.cbrList" :key="'jabgcbrList' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(17,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(17, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除
                   </el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="姓名" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="姓名" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="证件号" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.idNumber" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="证件号" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.idNumber" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
               </div>
               <el-row>
                 <el-col :span="12">
-              <el-form-item label="赔（补）偿决定" prop="kyjcbl.weather">
-                <el-input class="w_w" type="textarea"   :rows="8" v-model="ruleForm.jabg.pcjd" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="赔（补）偿决定" prop="kyjcbl.weather">
+                    <el-input class="w_w" type="textarea" :rows="8" v-model="ruleForm.jabg.pcjd"
+                      placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="12">
-              <el-form-item label="执行情况" prop="kyjcbl.weather">
-                <el-input class="w_w" type="textarea"   :rows="8" v-model="ruleForm.jabg.zxqk" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="执行情况" prop="kyjcbl.weather">
+                    <el-input class="w_w" type="textarea" :rows="8" v-model="ruleForm.jabg.zxqk"
+                      placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
             </div>
             <!--          高速公路路产赔偿协议-->
-            <div v-show="editNum ==12">
+            <div v-show="editNum == 12">
               <el-row>
                 <el-col :span="6">
-              <el-form-item label="事件编号" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.pcxy.caseNumber" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="事件编号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.pcxy.caseNumber" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="公司名称" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.pcxy.companyDesc" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="公司名称" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.pcxy.companyDesc" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="大队" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.pcxy.dd" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="大队" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.pcxy.dd" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="中队" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.pcxy.zd" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="中队" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.pcxy.zd" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
               <el-row>
                 <el-col :span="6">
-              <el-form-item label="赔偿协议编号" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.pcxy.tzsNumber" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="赔偿协议编号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.pcxy.tzsNumber" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="办理单位名称" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.pcxy.handlingUnit" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="办理单位名称" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.pcxy.handlingUnit" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
                 <el-col :span="6">
-              <el-form-item label="路段及桩号" prop="kyjcbl.weather">
-                <el-input class="w_w" v-model="ruleForm.pcxy.roadDirection" placeholder="请输入"></el-input>
-              </el-form-item>
+                  <el-form-item label="路段及桩号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.pcxy.roadDirection" placeholder="请输入"></el-input>
+                  </el-form-item>
                 </el-col>
               </el-row>
 
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(18)" icon="el-icon-plus" size="mini">新增</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.pcxy.inners" :key="'pcxyinners'+index"  class="border-line">
+              <div v-for="(item, index) in ruleForm.pcxy.inners" :key="'pcxyinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(18,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(18, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除
                   </el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="车型车牌" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.car" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="车型车牌" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.car" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
-                <el-form-item label="清单明细" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.lossRecord" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="清单明细" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.lossRecord" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                   <el-col :span="8">
                     <el-form-item label="合计" prop="kyjcbl.weather">
@@ -1256,9 +1207,9 @@
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                <el-form-item label="中文金额" prop="kyjcbl.weather">
-                  <el-input class="w_w" v-model="item.chineseAmount" placeholder="请输入"></el-input>
-                </el-form-item>
+                    <el-form-item label="中文金额" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.chineseAmount" placeholder="请输入"></el-input>
+                    </el-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
@@ -1271,13 +1222,14 @@
               </div>
             </div>
             <!--           公路赔（补）偿票据复印件-->
-            <div v-show="editNum ==13">
+            <div v-show="editNum == 13">
               <el-row style="margin: 0 20px 20px 0; text-align: right">
                 <el-button type="primary" @click="addOne(16)" icon="el-icon-plus" size="mini">新增</el-button>
               </el-row>
-              <div v-for="(item,index) in ruleForm.pjfyj.inners" :key="'pjfyjinners'+index" class="border-line">
+              <div v-for="(item, index) in ruleForm.pjfyj.inners" :key="'pjfyjinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(16,index)" icon="el-icon-delete" type="danger" size="mini" class="deleteBtn">删除
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(16, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除
                   </el-button>
                 </el-row>
                 <el-form-item label="车牌" prop="kyjcbl.weather">
@@ -1285,16 +1237,15 @@
                 </el-form-item>
                 <div class="online" style="margin-left: 75px"><span>复印件</span>
                   <upload style="float:none" @returnRes="UploadImg" @returnResDel="removeImg" :filesList="item.images"
-                          :different="6" :Index="index" :isChange=true
-                  ></upload>
+                    :different="6" :Index="index" :isChange=true></upload>
                 </div>
               </div>
             </div>
           </div>
           <span slot="footer" class="dialog-footer">
-    <el-button @click="dialogVisible = false">取 消</el-button>
-    <el-button type="primary" @click="comfirmDocument">确 定</el-button>
-  </span>
+            <el-button @click="dialogVisible = false">取 消</el-button>
+            <el-button type="primary" @click="comfirmDocument">确 定</el-button>
+          </span>
         </el-dialog>
 
         <div v-if="isShow" class="uploadDoc">
@@ -1303,123 +1254,105 @@
           <el-row>
             <div class="line-container">
               <div class="bg-div">
-                <div><p>1</p>公路赔偿事件现场勘察报告</div>
-<!--              <el-form-item label="公路赔偿事件现场勘察报告">-->
+                <div>
+                  <p>1</p>公路赔偿事件现场勘察报告
+                </div>
+                <!--              <el-form-item label="公路赔偿事件现场勘察报告">-->
                 <!--              <upload-file :keyId="fileKey[1]" :filesList="fileKey.doc[fileKey[1]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[1]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[1]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[1])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[1], ruleForm.doc[fileKey[1]])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           v-if="ruleForm.doc[fileKey[0]].length < 2"
-                           @click="openDialog(1)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small"  type="warning"
-                           @click="downloadDoc('kybg','公路赔偿事件现场勘察报告')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[1])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[1], ruleForm.doc[fileKey[1]])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success"
+                    v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(1)" icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('kybg', '公路赔偿事件现场勘察报告')" icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
               </div>
-<!--              </el-form-item>-->
-            <div class="bg-div">
+              <!--              </el-form-item>-->
+              <div class="bg-div">
 
-              <div><p>2</p>现场勘察平面图</div>
-              <div style="margin-right:100px">
-                <!--              <upload-file :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
-                <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[2]].length > 0"
+                <div>
+                  <p>2</p>现场勘察平面图
+                </div>
+                <div style="margin-right:100px">
+                  <!--              <upload-file :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"-->
+                  <!--                           @returnResDel="_returnResDel">-->
+                  <!--              </upload-file>-->
+                  <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[2]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[2]])">在线编辑</el-button> -->
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[2])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[2], ruleForm.doc[fileKey[2]])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           @click="openDialog(2)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small"  type="warning"
-                           @click="downloadDoc('kcpmt','现场勘察平面图')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[2])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[2], ruleForm.doc[fileKey[2]])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(2)"
+                    icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('kcpmt', '现场勘察平面图')" icon="el-icon-download">下载文书
+                  </el-button>
+                </div>
               </div>
-            </div>
             </div>
 
 
             <div class="line-container">
               <div class="bg-div">
-                <div><p>3</p>公路赔偿事件审批表</div>
+                <div>
+                  <p>3</p>公路赔偿事件审批表
+                </div>
                 <!--              <upload-file :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[0]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[0]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[0])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary" v-if="ruleForm.doc[fileKey[0]].length < 2"-->
-                <!--                @click="handleEdit(fileKey[0])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           v-if="ruleForm.doc[fileKey[0]].length < 2"
-                           @click="openDialog(0)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('sjspb','公路赔偿事件审批表')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[0])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary" v-if="ruleForm.doc[fileKey[0]].length < 2"-->
+                  <!--                @click="handleEdit(fileKey[0])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success"
+                    v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(0)" icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('sjspb', '公路赔偿事件审批表')" icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
               </div>
               <div class="bg-div">
-                <div><p>4</p>公路赔偿事件勘察验查笔录</div>
-<!--              <el-form-item label="公路赔偿事件勘察验查笔录">-->
+                <div>
+                  <p>4</p>公路赔偿事件勘察验查笔录
+                </div>
+                <!--              <el-form-item label="公路赔偿事件勘察验查笔录">-->
                 <!--              <upload-file :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[3]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[3]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[3])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[3])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           @click="openDialog(3)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('kyjcbl','公路赔偿事件勘察验查笔录')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[3])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[3])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(3)"
+                    icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('kyjcbl', '公路赔偿事件勘察验查笔录')" icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
-           </div>
+              </div>
             </div>
             <!--          <el-col :span="12">-->
             <!--            <el-form-item label="事情经过">-->
@@ -1440,292 +1373,252 @@
             <!--          </el-col>-->
             <div class="line-container">
               <div class="bg-div">
-                <div><p>5</p>公路赔偿事件询问笔录</div>
-<!--              <el-form-item label="公路赔偿事件询问笔录">-->
+                <div>
+                  <p>5</p>公路赔偿事件询问笔录
+                </div>
+                <!--              <el-form-item label="公路赔偿事件询问笔录">-->
                 <!--              <upload-file :keyId="fileKey[5]" :filesList="fileKey.doc[fileKey[5]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[5]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[5]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[5])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[5])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           @click="openDialog(7)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('xwbl','公路赔偿事件询问笔录')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[5])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[5])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(7)"
+                    icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('xwbl', '公路赔偿事件询问笔录')" icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
               </div>
 
               <div class="bg-div">
-                <div><p>6</p>公路赔偿事件调查报告</div>
-<!--              <el-form-item label="公路赔偿事件调查报告">-->
+                <div>
+                  <p>6</p>公路赔偿事件调查报告
+                </div>
+                <!--              <el-form-item label="公路赔偿事件调查报告">-->
                 <!--              <upload-file :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[6]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[6]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[6])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[6])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           @click="openDialog(8)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('dcbg','公路赔偿事件调查报告')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[6])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[6])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(8)"
+                    icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('dcbg', '公路赔偿事件调查报告')" icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
               </div>
             </div>
             <div class="line-container">
               <div class="bg-div">
-                <div><p>7</p>公路赔偿通知书</div>
-<!--              <el-form-item label="公路赔偿通知书">-->
+                <div>
+                  <p>7</p>公路赔偿通知书
+                </div>
+                <!--              <el-form-item label="公路赔偿通知书">-->
                 <!--              <upload-file :keyId="fileKey[7]" :filesList="fileKey.doc[fileKey[7]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[7]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[7]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[7])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[7])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           @click="openDialog(9)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('tzs','公路赔偿通知书')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('tzs_cg','公路赔偿通知书（存根）')"
-                           icon="el-icon-download"
-                >下载通知书存根
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[7])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[7])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(9)"
+                    icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('tzs', '公路赔偿通知书')"
+                    icon="el-icon-download">下载文书
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('tzs_cg', '公路赔偿通知书（存根）')" icon="el-icon-download">下载通知书存根
+                  </el-button>
                 </div>
               </div>
 
               <div class="bg-div">
-                <div><p>8</p>行驶证、驾驶证及身份证复印件</div>
-<!--              <el-form-item label="驾驶证行车证复印件">-->
+                <div>
+                  <p>8</p>行驶证、驾驶证及身份证复印件
+                </div>
+                <!--              <el-form-item label="驾驶证行车证复印件">-->
                 <!--              <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[8]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[8]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[12]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[8])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[8])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           v-if="ruleForm.doc[fileKey[0]].length < 2"
-                           @click="openDialog(4)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('zfyj','驾驶证行车证复印件')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[8])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[8])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success"
+                    v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(4)" icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('zfyj', '驾驶证行车证复印件')" icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
               </div>
             </div>
 
             <div class="line-container">
               <div class="bg-div">
-                <div><p>9</p>照片</div>
-<!--              <el-form-item label="照片">-->
+                <div>
+                  <p>9</p>照片
+                </div>
+                <!--              <el-form-item label="照片">-->
                 <!--              <upload-file :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[9]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[9]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[9])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--             <el-button style="margin-left: 10px" size="small" type="primary"&ndash;&gt;-->
-                <!--              @click="handleEdit(fileKey[9])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           v-if="ruleForm.doc[fileKey[0]].length < 2"
-                           @click="openDialog(5)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('zp','照片')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[9])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--             <el-button style="margin-left: 10px" size="small" type="primary"&ndash;&gt;-->
+                  <!--              @click="handleEdit(fileKey[9])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success"
+                    v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(5)" icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('zp', '照片')"
+                    icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
               </div>
-<!--              </el-form-item>-->
+              <!--              </el-form-item>-->
 
               <div class="bg-div">
-                <div><p>10</p>票据复印件</div>
-<!--              <el-form-item label="票据复印件">-->
+                <div>
+                  <p>10</p>票据复印件
+                </div>
+                <!--              <el-form-item label="票据复印件">-->
                 <!--              <upload-file :keyId="fileKey[10]" :filesList="fileKey.doc[fileKey[10]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[10]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[10]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[10])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                         @click="handleEdit(fileKey[10])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           @click="openDialog(13)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('pjfyj','票据复印件')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[10])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                         @click="handleEdit(fileKey[10])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(13)"
+                    icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('pjfyj', '票据复印件')"
+                    icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
               </div>
             </div>
             <div class="line-container">
               <div class="bg-div">
-                <div><p>11</p>公路赔偿事件管理文书送达回证</div>
-<!--              <el-form-item label="公路赔偿事件管理文书送达回证">-->
+                <div>
+                  <p>11</p>公路赔偿事件管理文书送达回证
+                </div>
+                <!--              <el-form-item label="公路赔偿事件管理文书送达回证">-->
                 <!--              <upload-file :keyId="fileKey[11]" :filesList="fileKey.doc[fileKey[11]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[11]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[11]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[11])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[11])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           v-if="ruleForm.doc[fileKey[0]].length < 2"
-                           @click="openDialog(10)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('hz','公路赔偿事件管理文书送达回证')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[11])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[11])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success"
+                    v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(10)" icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('hz', '公路赔偿事件管理文书送达回证')" icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
-          </div>
+              </div>
               <div class="bg-div">
-                <div><p>12</p>公路赔偿事件结案报告</div>
-<!--              <el-form-item label="公路赔偿事件结案报告">-->
+                <div>
+                  <p>12</p>公路赔偿事件结案报告
+                </div>
+                <!--              <el-form-item label="公路赔偿事件结案报告">-->
                 <!--              <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[12]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[12]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[12])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[12])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           v-if="ruleForm.doc[fileKey[0]].length < 2"
-                           @click="openDialog(11)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('jabg','公路赔偿事件结案报告')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[12])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[12])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success"
+                    v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(11)" icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('jabg', '公路赔偿事件结案报告')" icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
               </div>
-              </div>
+            </div>
 
             <div class="line-container">
               <div class="bg-div">
-                <div><p>13</p>高速公路路产赔偿协议</div>
-<!--              <el-form-item label="高速公路路产赔偿协议">-->
+                <div>
+                  <p>13</p>高速公路路产赔偿协议
+                </div>
+                <!--              <el-form-item label="高速公路路产赔偿协议">-->
                 <!--              <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"-->
                 <!--                           @returnResDel="_returnResDel">-->
                 <!--              </upload-file>-->
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[12]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[12]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="primary"
-                           @click="handleDownload(fileKey[12])"
-                           icon="el-icon-download"
-                >模板下载
-                </el-button>
-                <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                <!--                @click="handleEdit(fileKey[12])">在线编辑</el-button>-->
-                <el-button style="margin-left: 10px" size="small" type="success"
-                           v-if="ruleForm.doc[fileKey[0]].length < 2"
-                           @click="openDialog(12)"
-                           icon="el-icon-edit"
-                >在线编辑
-                </el-button>
-                <el-button style="margin-left: 10px" size="small" type="warning"
-                           @click="downloadDoc('pcxy','高速公路路产赔偿协议')"
-                           icon="el-icon-download"
-                >下载文书
-                </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[12])"
+                    icon="el-icon-download">模板下载
+                  </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[12])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success"
+                    v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(12)" icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('pcxy', '高速公路路产赔偿协议')" icon="el-icon-download">下载文书
+                  </el-button>
                 </div>
 
               </div>
-            <el-col :span="12">
-              <div class="bg-div">
-                <div><p>14</p>导出清单</div>
-<!--              <el-form-item label="导出清单">-->
-                <div style="margin-right:100px">
-                <el-button style="margin-left: 10px" size="small" type="warning" @click="handleDC" icon="el-icon-download">导出清单</el-button>
+              <el-col :span="12">
+                <div class="bg-div">
+                  <div>
+                    <p>14</p>导出清单
+                  </div>
+                  <!--              <el-form-item label="导出清单">-->
+                  <div style="margin-right:100px">
+                    <el-button style="margin-left: 10px" size="small" type="warning" @click="handleDC"
+                      icon="el-icon-download">导出清单</el-button>
+                  </div>
+                  <!--              </el-form-item>-->
                 </div>
-<!--              </el-form-item>-->
-              </div>
-            </el-col>
+              </el-col>
             </div>
           </el-row>
         </div>
@@ -1734,67 +1627,74 @@
         </div>
 
         <el-row>
-<!--          <el-col :span="24">-->
+          <!--          <el-col :span="24">-->
           <div class="list">
             <div class="title">路产损失清单</div>
-            <div class="list-item" v-for="(item,index) in ruleForm.lossesInfoList">
-              <div><p>{{ index+1 }}</p>名字 <span>{{item.name}}</span></div>
-              <p>数量<span>{{item.count}}</span></p>
-              <P>单价<span>{{item.unitPrice}}</span></P>
-              <p>总价格<span>{{item.subtotal}}</span></p>
+            <div class="list-item" v-for="(item, index) in ruleForm.lossesInfoList">
+              <div>
+                <p>{{ index + 1 }}</p>名字 <span>{{ item.name }}</span>
+              </div>
+              <p>数量<span>{{ item.count }}</span></p>
+              <P>单价<span>{{ item.unitPrice }}</span></P>
+              <p>总价格<span>{{ item.subtotal }}</span></p>
             </div>
-<!--            <el-form-item label="路产损失清单" style="width:100%">-->
-<!--              <el-table :data="ruleForm.lossesInfoList" style="width: 1200px">-->
-<!--                <el-table-column prop="name" align="center" label="名字">-->
-<!--                </el-table-column>-->
-<!--                <el-table-column prop="count" align="center" label="数量">-->
-<!--                  <template slot-scope="scope">-->
-<!--                    {{ scope.row.count }}{{ scope.row.unit }}-->
-<!--                  </template>-->
-<!--                </el-table-column>-->
-<!--                <el-table-column prop="unitPrice" align="center" label="单价">-->
-<!--                </el-table-column>-->
-<!--                <el-table-column prop="subtotal" align="center" label="总价格">-->
-<!--                </el-table-column>-->
-<!--              </el-table>-->
-<!--            </el-form-item>-->
-          </div>
-<!--          </el-col>-->
-        <div class="record" style="margin-top:40px;">
-          <p class="title">赔补偿记录</p>
-          <div class="record-item">
-          <el-form-item label="赔补偿类型" prop="claimType">
-            <el-select class="w_w" v-model="ruleForm.claimType" placeholder="请选择" :disabled="!isShow" style="width: 164px">
-              <el-option v-for="(item, index) in claimTypeList" :key="index" :label="item.label"
-                         :value="item.value"
-              ></el-option>
-            </el-select>
-          </el-form-item>
 
-          <el-form-item label="处理日期" prop="date">
-            <el-date-picker class="w_w" v-model="ruleForm.date" type="date" placeholder="选择日期时间"
-                            value-format="yyyy-MM-dd" :disabled="!isShow" style="width: 164px"
-            >
-            </el-date-picker>
-          </el-form-item>
-          <br/>
-          <el-form-item label="应收金额" prop="claimAmount">
-            <el-input class="w_w" v-model="ruleForm.claimAmount" disabled style="width: 164px"></el-input>
-          </el-form-item>
-          <el-form-item label="实收金额" prop="receivedAmount">
-            <el-input class="w_w" v-model="ruleForm.receivedAmount" @input="changgeMoney" style="width: 164px" :disabled="!isShow"></el-input>
-          </el-form-item>
-          <el-form-item label="未收金额" prop="unreceivedAmount">
-            <el-input class="w_w" v-model="ruleForm.unreceivedAmount" style="width: 164px" disabled></el-input>
-          </el-form-item>
+            <el-form-item label-width="80px" label="总计" prop="claimAmount">
+              <el-input class="w_w" v-model="ruleForm.claimAmount"  style="width: 164px"
+                disabled></el-input>
+            </el-form-item>
+            <!--            <el-form-item label="路产损失清单" style="width:100%">-->
+            <!--              <el-table :data="ruleForm.lossesInfoList" style="width: 1200px">-->
+            <!--                <el-table-column prop="name" align="center" label="名字">-->
+            <!--                </el-table-column>-->
+            <!--                <el-table-column prop="count" align="center" label="数量">-->
+            <!--                  <template slot-scope="scope">-->
+            <!--                    {{ scope.row.count }}{{ scope.row.unit }}-->
+            <!--                  </template>-->
+            <!--                </el-table-column>-->
+            <!--                <el-table-column prop="unitPrice" align="center" label="单价">-->
+            <!--                </el-table-column>-->
+            <!--                <el-table-column prop="subtotal" align="center" label="总价格">-->
+            <!--                </el-table-column>-->
+            <!--              </el-table>-->
+            <!--            </el-form-item>-->
           </div>
-        </div>
+          <!--          </el-col>-->
+          <div class="record" style="margin-top:40px;">
+            <p class="title">赔补偿记录</p>
+            <div class="record-item">
+              <el-form-item label="赔补偿类型" prop="claimType">
+                <el-select class="w_w" v-model="ruleForm.claimType" placeholder="请选择" :disabled="!isShow"
+                  style="width: 164px">
+                  <el-option v-for="(item, index) in claimTypeList" :key="index" :label="item.label"
+                    :value="item.value"></el-option>
+                </el-select>
+              </el-form-item>
+
+              <el-form-item label="处理日期" prop="date">
+                <el-date-picker class="w_w" v-model="ruleForm.date" type="date" placeholder="选择日期时间"
+                  value-format="yyyy-MM-dd" :disabled="!isShow" style="width: 164px">
+                </el-date-picker>
+              </el-form-item>
+              <br />
+              <el-form-item label="应收金额" prop="claimAmount">
+                <el-input class="w_w" v-model="ruleForm.claimAmount" disabled style="width: 164px"></el-input>
+              </el-form-item>
+              <el-form-item label="实收金额" prop="receivedAmount">
+                <el-input class="w_w" v-model="ruleForm.receivedAmount" @input="changgeMoney" style="width: 164px"
+                  :disabled="!isShow"></el-input>
+              </el-form-item>
+              <el-form-item label="未收金额" prop="unreceivedAmount">
+                <el-input class="w_w" v-model="ruleForm.unreceivedAmount" style="width: 164px" disabled></el-input>
+              </el-form-item>
+            </div>
+          </div>
         </el-row>
-<!--        <el-divider></el-divider>-->
+        <!--        <el-divider></el-divider>-->
         <div class="btn">
           <el-button @click="goBack('ruleForm')">返回</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 0)" v-if="isShow" >保存</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 3)" v-if="isShow" >提交审核</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm', 0)" v-if="isShow">保存</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm', 3)" v-if="isShow">提交审核</el-button>
         </div>
       </el-form>
     </div>
@@ -1808,9 +1708,9 @@ import {
   getlistTemplates,
   getonlyOfficeCopy
 } from '@/api/roadProducts/tReportAccidentInfo'
-import {getDicts} from '@/api/system/dict/data'
+import { getDicts } from '@/api/system/dict/data'
 import axios from 'axios'
-import { saveDoc,downLoadDoc,CreateRe,findDepart } from '@/api/roadProducts/tReportClaimInfo.js'
+import { saveDoc, downLoadDoc, CreateRe, findDepart } from '@/api/roadProducts/tReportClaimInfo.js'
 import { editOnlyOffice } from '@/api/compensation/anaysis.js'
 import { getUserList } from '@/api/common.js'
 import { getToken } from '@/utils/auth'
@@ -1819,23 +1719,23 @@ import uploadFile from '@/components/upload/uploadFile'
 import moment from 'moment'
 import { saveDocument, createDocument, getDocument } from '@/api/compensation/filingDocuments'
 import { getDeptList } from '@/api/common.js'
-import { downloadGet,download } from '../../utils/request'
+import { downloadGet, download } from '../../utils/request'
 import permission from '../../store/modules/permission'
-import { detailDoc,AllDocDown } from '../../api/roadProducts/tReportClaimInfo'
+import { detailDoc, AllDocDown } from '../../api/roadProducts/tReportClaimInfo'
 import ShowDoc from './showDoc.vue'
 
 export default {
-  components: { upload, uploadFile,ShowDoc },
-  data()  {
+  components: { upload, uploadFile, ShowDoc },
+  data() {
     return {
-      loading:true,
+      loading: true,
       // 天气列表
-      weatherList:[],
+      weatherList: [],
       // 路由地址来源
       routerFrom: '',
       // 提交数据的key值
       dataKey: '',
-      isShow:true,
+      isShow: true,
       // 对话框
       dialogVisible: false,
       title: '',
@@ -1878,7 +1778,7 @@ export default {
       // 具体编辑
       editNum: 14,
       // 当事人信息
-      dsrList:[],
+      dsrList: [],
       //复选框性别信息
       genderList: [
         {
@@ -1978,8 +1878,8 @@ export default {
             }
           ],
           dsrList: [{
-            carPlate:'',
-            carModel:'',
+            carPlate: '',
+            carModel: '',
             name: '',
             gender: '',
             age: '',
@@ -2033,8 +1933,8 @@ export default {
             name: '',
             occupation: ''
           },
-          byrqName:'',
-          byqrOccupation:'',
+          byrqName: '',
+          byqrOccupation: '',
           record: ''
         },
         // 事情经过
@@ -2049,11 +1949,11 @@ export default {
         },
         //   公路赔偿事件询问笔录
         xwbl: {
-          caseNumber:'',
+          caseNumber: '',
           date: '',
           dd: '',
-          xwr:'',
-          jlr:'',
+          xwr: '',
+          jlr: '',
           inners: [{
             relation: '',
             yb: '',
@@ -2080,7 +1980,7 @@ export default {
               address: '',
               occupation: '',
               carModel: '',
-              carPlate:'',
+              carPlate: '',
               carAddress: ''
             }
           }],
@@ -2103,8 +2003,8 @@ export default {
             dsr: {
               name: '',
               address: '',
-              dlr:{
-                name:''
+              dlr: {
+                name: ''
               },
               carModel: '',
               carPlate: '',
@@ -2127,8 +2027,8 @@ export default {
         zfyj: {
           inners: [
             {
-              dsr:{
-                name:''
+              dsr: {
+                name: ''
               },
               xszList: [],
               jszList: [],
@@ -2392,10 +2292,10 @@ export default {
       let ls = []
       for (let i = 0; i < ig.length; i++) {
         let obj = {
-            response: {
-              data: {}
-            }
-          },
+          response: {
+            data: {}
+          }
+        },
           row = {}
         obj.name = ig[i].fileName
         obj.fileName = ig[i].fileName
@@ -2419,7 +2319,7 @@ export default {
     async getEditData() {
       const res = await detailTReportClaimInfo(this.$route.query.id)
       const doc = res.data.doc
-      if(res.data.status =='待审核') this.isShow = false
+      if (res.data.status == '待审核') this.isShow = false
       // this.ruleForm = {...this.ruleForm,...res.data}
       this.ruleForm.handler = Number(res.data.handler)
       this.ruleForm.claimType = res.data.claimType
@@ -2470,7 +2370,7 @@ export default {
       this.$router.go(-1)
     },
     // 在线编辑函数
-   async openDialog(index) {
+    async openDialog(index) {
       switch (index) {
         case 0:
           this.title = '公路赔偿事件审批表'
@@ -2500,7 +2400,7 @@ export default {
                 record: ''
               }]
             }
-            this.ruleForm.sjspb.inners = this.ruleForm.sjspb.inners.map((item)=>{
+            this.ruleForm.sjspb.inners = this.ruleForm.sjspb.inners.map((item) => {
               if (!item.dsr || item.dsr == {}) {
                 item.dsr = {
                   name: '',
@@ -2526,7 +2426,7 @@ export default {
         case 1:
           this.title = '公路赔偿事件现场勘察报告'
           this.dataKey = 'kybg'
-         await detailDoc(this.$route.query.id, this.dataKey).then(res => {
+          await detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { kybg } = res.data
             if (kybg) this.ruleForm.kybg = kybg
             if (!this.ruleForm.kybg.bhPersonList) {
@@ -2558,8 +2458,8 @@ export default {
             }
             if (!this.ruleForm.kybg.dsrList) {
               this.ruleForm.kybg.dsrList = [{
-                carPlate:'',
-                carModel:'',
+                carPlate: '',
+                carModel: '',
                 name: '',
                 gender: '',
                 age: '',
@@ -2575,15 +2475,15 @@ export default {
             }
             this.dsrList = res.data.dsrList
           })
-          this.ruleForm.kybg.bhPersonList= this.ruleForm.kybg.bhPersonList.map((item)=>{
-            item.address = this.$store.state.user.userInfo.companyName+this.$store.state.user.userInfo.dept.deptName
+          this.ruleForm.kybg.bhPersonList = this.ruleForm.kybg.bhPersonList.map((item) => {
+            item.address = this.$store.state.user.userInfo.companyName + this.$store.state.user.userInfo.dept.deptName
             return item
           })
           break;
         case 2:
           this.title = '现场勘察平面图'
           this.dataKey = 'kcpmt'
-         await detailDoc(this.$route.query.id, this.dataKey).then(res => {
+          await detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { kcpmt } = res.data
             if (kcpmt) this.ruleForm.kcpmt = kcpmt
             if (!this.ruleForm.kcpmt.kcpmt) {
@@ -2595,7 +2495,7 @@ export default {
             this.dsrList = res.data.dsrList
           })
           let lpId = JSON.parse(localStorage.getItem('pmtUrl'))?.lpId
-          if(this.$route.query.id == lpId){
+          if (this.$route.query.id == lpId) {
             this.ruleForm.kcpmt.kcpmt.id = JSON.parse(localStorage.getItem('pmtUrl')).id
             this.ruleForm.kcpmt.kcpmt.path = JSON.parse(localStorage.getItem('pmtUrl')).url
           }
@@ -2630,7 +2530,7 @@ export default {
             }
             this.dsrList = res.data.dsrList
           })
-          getDicts('report_road_weather_type').then(res=>{
+          getDicts('report_road_weather_type').then(res => {
             this.weatherList = res.data
           })
           break;
@@ -2643,8 +2543,8 @@ export default {
             if (!this.ruleForm.zfyj.inners || this.ruleForm.zfyj.inners.length == 0) {
               this.ruleForm.zfyj.inners = [
                 {
-                  dsr:{
-                    name:''
+                  dsr: {
+                    name: ''
                   },
                   xszList: [],
                   jszList: [],
@@ -2652,16 +2552,16 @@ export default {
                 }
               ]
             }
-            this.ruleForm.zfyj.inners = this.ruleForm.zfyj.inners.map((item)=>{
-              if(!item.xszList) item.xszList = []
-              if(!item.jszList) item.jszList = []
-              if(!item.sfzList) item.sfzList = []
+            this.ruleForm.zfyj.inners = this.ruleForm.zfyj.inners.map((item) => {
+              if (!item.xszList) item.xszList = []
+              if (!item.jszList) item.jszList = []
+              if (!item.sfzList) item.sfzList = []
               return item
             })
             this.ruleForm.zfyj.inners = this.ruleForm.zfyj.inners.map((item) => {
-              if(!item.dsr)
+              if (!item.dsr)
                 item.dsr = {
-                  name:''
+                  name: ''
                 }
               item.jszList.forEach((item) => {
                 item.url = this.path + item.path
@@ -2681,36 +2581,36 @@ export default {
           this.title = '照片'
           this.dataKey = 'zp'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
-              const { zp } = res.data
-              if (zp) {
-                this.ruleForm.zp = zp
-              }
-              if (!this.ruleForm.zp.inners || this.ruleForm.zp.inners.length == 0) {
-                this.ruleForm.zp.inners = [
-                  {
-                    ch: '',
-                    images: []
-                  }
-                ]
-              }
-              this.ruleForm.zp.inners = this.ruleForm.zp.inners.map((item)=>{
-                if (!item.images)
-                  item.images = []
-                 item.images.forEach((item1)=>{
-                   if(item1.id) {
-                     item1.url = this.path + item1.path
-                   }
-                 })
-                return item
+            const { zp } = res.data
+            if (zp) {
+              this.ruleForm.zp = zp
+            }
+            if (!this.ruleForm.zp.inners || this.ruleForm.zp.inners.length == 0) {
+              this.ruleForm.zp.inners = [
+                {
+                  ch: '',
+                  images: []
+                }
+              ]
+            }
+            this.ruleForm.zp.inners = this.ruleForm.zp.inners.map((item) => {
+              if (!item.images)
+                item.images = []
+              item.images.forEach((item1) => {
+                if (item1.id) {
+                  item1.url = this.path + item1.path
+                }
               })
-              // if(this.ruleForm.zp.inners[0].images[0]?.id)
-              // {
-              //   this.ruleForm.zp.inners.map((item) => {
-              //     item.images.forEach((item) => {
-              //       item.url = this.path + item.path
-              //     })
-              //   })
-              // }
+              return item
+            })
+            // if(this.ruleForm.zp.inners[0].images[0]?.id)
+            // {
+            //   this.ruleForm.zp.inners.map((item) => {
+            //     item.images.forEach((item) => {
+            //       item.url = this.path + item.path
+            //     })
+            //   })
+            // }
             this.dsrList = res.data.dsrList
           })
           break
@@ -2752,9 +2652,9 @@ export default {
                 }
               }]
             }
-            this.ruleForm.xwbl.inners = this.ruleForm.xwbl.inners.map((item)=>{
-              if (!item.person || item.person == {}){
-                item.person ={
+            this.ruleForm.xwbl.inners = this.ruleForm.xwbl.inners.map((item) => {
+              if (!item.person || item.person == {}) {
+                item.person = {
                   name: '',
                   gender: '',
                   age: '',
@@ -2784,7 +2684,7 @@ export default {
                   address: '',
                   occupation: '',
                   carModel: '',
-                  carPlate:'',
+                  carPlate: '',
                   carAddress: ''
                 }
               }]
@@ -2802,7 +2702,7 @@ export default {
                 address: '',
                 occupation: '',
                 carModel: '',
-                carPlate:'',
+                carPlate: '',
                 carAddress: ''
               }
             }
@@ -2821,8 +2721,8 @@ export default {
                 dsr: {
                   name: '',
                   address: '',
-                  dlr:{
-                    name:''
+                  dlr: {
+                    name: ''
                   },
                   carModel: '',
                   carPlate: '',
@@ -2832,13 +2732,13 @@ export default {
               }
               ]
             }
-            this.ruleForm.tzs.inners = this.ruleForm.tzs.inners.map((item)=>{
+            this.ruleForm.tzs.inners = this.ruleForm.tzs.inners.map((item) => {
               if (!item.dsr || item.dsr == {}) {
                 item.dsr = {
                   name: '',
                   address: '',
-                  dlr:{
-                    name:''
+                  dlr: {
+                    name: ''
                   },
                   carModel: '',
                   carPlate: '',
@@ -2846,9 +2746,9 @@ export default {
                   carAddress: ''
                 }
               }
-              if(!item.dsr.dlr||item.dsr.dlr =={}){
+              if (!item.dsr.dlr || item.dsr.dlr == {}) {
                 item.dsr.dlr = {
-                  name:''
+                  name: ''
                 }
               }
               return item
@@ -2925,10 +2825,10 @@ export default {
                 }
               ]
             }
-            this.ruleForm.pjfyj.inners = this.ruleForm.pjfyj.inners.map((item)=>{
-              if(!item.images) item.images = []
-              item.images.forEach((item1)=>{
-                if(item1.id) item1.url = this.path + item1.path
+            this.ruleForm.pjfyj.inners = this.ruleForm.pjfyj.inners.map((item) => {
+              if (!item.images) item.images = []
+              item.images.forEach((item1) => {
+                if (item1.id) item1.url = this.path + item1.path
               })
               return item
             })
@@ -2995,9 +2895,9 @@ export default {
       }
     },
     // 生成勘验记录
-    createRecord(){
-      CreateRe(this.$route.query.id,this.dataKey, {dsrList:this.ruleForm.kybg.dsrList}).then(
-        res=>{
+    createRecord() {
+      CreateRe(this.$route.query.id, this.dataKey, { dsrList: this.ruleForm.kybg.dsrList }).then(
+        res => {
           this.ruleForm.kybg.record = res.data
         }
       )
@@ -3115,8 +3015,8 @@ export default {
             dsr: {
               name: '',
               address: '',
-              dlr:{
-                name:''
+              dlr: {
+                name: ''
               },
               carModel: '',
               carPlate: '',
@@ -3127,8 +3027,8 @@ export default {
           break
         case 9:
           this.ruleForm.kybg.dsrList.push({
-            carPlate:'',
-            carModel:'',
+            carPlate: '',
+            carModel: '',
             name: '',
             gender: '',
             age: '',
@@ -3176,7 +3076,7 @@ export default {
               address: '',
               occupation: '',
               carModel: '',
-              carPlate:'',
+              carPlate: '',
               carAddress: ''
             }
           })
@@ -3189,8 +3089,8 @@ export default {
           break
         case 14:
           this.ruleForm.zfyj.inners.push({
-            dsr:{
-              name:''
+            dsr: {
+              name: ''
             },
             xszList: [],
             jszList: [],
@@ -3394,24 +3294,24 @@ export default {
     },
     // 文书下载
     downloadDoc(item, name) {
-        // if(this.editNum ==14) {
-        //   this.$message.error('请先编辑文书！')
-        // }else{
-          axios({
-            method:'get',
-            headers:{Authorization:'Bearer '+getToken()},
-            url:process.env.VUE_APP_BASE_API+`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
-          }).then(
-            res=>{
-              let arr = res.headers['content-disposition'].split('.')[1]
-              downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name +'.'+ arr)
-            }
-          )
-        // }
+      // if(this.editNum ==14) {
+      //   this.$message.error('请先编辑文书！')
+      // }else{
+      axios({
+        method: 'get',
+        headers: { Authorization: 'Bearer ' + getToken() },
+        url: process.env.VUE_APP_BASE_API + `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
+      }).then(
+        res => {
+          let arr = res.headers['content-disposition'].split('.')[1]
+          downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name + '.' + arr)
+        }
+      )
+      // }
     },
-  //   全部文书下载
-    allDocDownLoad(){
-      download(`/roadProducts/pbcDocData/downloadAll/${this.$route.query.id}`, {},'赔补偿.zip')
+    //   全部文书下载
+    allDocDownLoad() {
+      download(`/roadProducts/pbcDocData/downloadAll/${this.$route.query.id}`, {}, '赔补偿.zip')
     }
   },
   watch: {
@@ -3432,29 +3332,31 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.header{
+.header {
   width: 1680px;
   height: 49px;
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   display: flex;
-  align-items:center;
+  align-items: center;
   justify-content: flex-start;
   margin-bottom: 20px;
-  div{
+
+  div {
     display: flex;
-    margin-left:16px;
+    margin-left: 16px;
     font-size: 14px;
     font-family: Microsoft YaHei;
     font-weight: 400;
     color: #666666;
-    p{
+
+    p {
       margin: 0;
       width: 22px;
       height: 22px;
       background: #FFAE00;
-      color:#FEFEFF;
+      color: #FEFEFF;
       border-radius: 50%;
       line-height: 22px;
       text-align: center;
@@ -3466,21 +3368,23 @@ export default {
   }
 }
 
-.base{
+.base {
   width: 1679px;
   height: 117px;
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 }
-.uploadDoc{
+
+.uploadDoc {
   margin-top: 20px;
   width: 1679px;
   height: 581px;
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 }
+
 .title {
   font-size: 14px;
   font-weight: bold;
@@ -3495,6 +3399,7 @@ export default {
   line-height: 32px;
   padding-right: 20px;
   position: relative;
+
   &::before {
     display: block;
     content: '';
@@ -3509,7 +3414,7 @@ export default {
   }
 }
 
-.bg-div{
+.bg-div {
   margin-left: 18px;
   margin-bottom: 12px;
   width: 803px;
@@ -3518,12 +3423,14 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  div{
+
+  div {
     display: flex;
     text-align: center;
     justify-content: center;
     align-items: center;
-    p{
+
+    p {
       margin: 0;
       width: 22px;
       height: 22px;
@@ -3533,28 +3440,32 @@ export default {
       font-family: Arial;
       font-weight: 400;
       color: #0084FF;
-      line-height:22px;
-      margin:0 11px 0 20px;
+      line-height: 22px;
+      margin: 0 11px 0 20px;
     }
   }
 }
-.list{
+
+.list {
   width: 1679px;
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   padding-bottom: 10px;
   margin-top: 20px;
-  .list-item{
+
+  .list-item {
     display: flex;
-    margin:10px 0 10px 16px;
-    div{
+    margin: 10px 0 10px 16px;
+
+    div {
       display: flex;
       text-align: center;
       justify-content: center;
       align-items: center;
       color: #6884B4;
-      p{
+
+      p {
         margin: 0;
         width: 22px;
         height: 22px;
@@ -3564,48 +3475,56 @@ export default {
         font-family: Arial;
         font-weight: 400;
         color: #0084FF;
-        line-height:22px;
-        margin:0 11px 0 20px;
+        line-height: 22px;
+        margin: 0 11px 0 20px;
       }
-      span{
-        color:#1F2C33;
+
+      span {
+        color: #1F2C33;
         margin-left: 15px;
       }
     }
-    p{
+
+    p {
       font-size: 14px;
       font-family: Microsoft YaHei;
       font-weight: 400;
       color: #6884B4;
       line-height: 18px;
       margin-left: 50px;
-      span{
-        color:#1F2C33;
+
+      span {
+        color: #1F2C33;
         margin-left: 15px;
       }
     }
   }
 }
-.record{
+
+.record {
   width: 1679px;
   //height: 129px;
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
-  div{
+
+  div {
     display: flex;
     margin-left: 10px;
   }
 }
-.line-container{
+
+.line-container {
   display: flex;
 }
-.border-line{
+
+.border-line {
   border: 1px solid #FCE5E5;
   margin-bottom: 20px;
-  padding:15px;
+  padding: 15px;
 }
-.second-title{
+
+.second-title {
   height: 14px;
   font-size: 14px;
   font-family: Microsoft YaHei;
@@ -3614,15 +3533,17 @@ export default {
   display: flex;
   margin: 20px 0;
   align-items: center;
+
   //justify-content: center;
-  p{
+  p {
     margin-right: 8px;
     width: 17px;
     height: 17px;
-    border:1px solid #0084FF;
+    border: 1px solid #0084FF;
     border-radius: 50%;
   }
 }
+
 .title-second {
   font-size: 14px;
   font-weight: bold;
@@ -3634,7 +3555,7 @@ export default {
 }
 
 ::v-deep .el-input {
-  width:180px;
+  width: 180px;
 }
 
 ::v-deep .el-input .el-input__inner {
@@ -3645,16 +3566,19 @@ export default {
   width: 300px;
 }
 
- .el-textarea .el-textarea__inner {
+.el-textarea .el-textarea__inner {
   width: 100%;
 }
-.change-label-calss ::v-deep .el-form-item__label{
+
+.change-label-calss ::v-deep .el-form-item__label {
   line-height: 20px;
 }
+
 ::v-deep .el-form-item__label {
   width: 150px;
 }
-::v-deep .el-form-item__content{
+
+::v-deep .el-form-item__content {
   margin-left: 0px !important;
 }
 
@@ -3725,6 +3649,7 @@ export default {
     //border: 1px solid #c0ccda;
     border-radius: 2px;
     margin-bottom: 10px;
+
     //object-fit: cover;
     .deleteImg {
       position: absolute;
@@ -3737,5 +3662,4 @@ export default {
     border-color: #409EFF;
   }
 }
-
 </style>

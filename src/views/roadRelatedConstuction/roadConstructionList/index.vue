@@ -11,6 +11,7 @@
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
+
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -22,8 +23,9 @@
     <!-- 表格数据 -->
     <div>
       <!-- <el-row style="margin-bottom: 20px"><el-button @click="toAdd()" type="primary">新增</el-button></el-row> -->
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+      <vxe-grid :cell-style="cellStyle" highlight-hover-row stripe resizable auto-resize max-height="600"
+        @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading" :columns="columns"
+        :data="table.datas">
         <template #option="{ row }">
           <el-button @click="handleDetail(row)" type="primary">查看 </el-button>
         </template>
@@ -41,8 +43,10 @@ export default {
       formInline: {
         companyId: "",
         businessType: "",
+        statusList: [4]
       },
       businessTypeList: [],
+
       depList: [],
       // 表格配置
       table: {
@@ -126,6 +130,12 @@ export default {
     this.getData();
   },
   methods: {
+
+    cellStyle(data) {
+      // console.log(data);
+      // console.log(col);
+    },
+
     async getDptData() {
       const res = await getDeptList({ parentId: 100, status: 0 });
       this.depList = res.data;

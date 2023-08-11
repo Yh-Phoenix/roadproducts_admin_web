@@ -7,7 +7,7 @@
                 <el-row>
                     <el-col :span="4">
                         <el-form-item label-width="100px" label="公司名称" prop="companyId">
-                            <el-select v-model="company" clearable placeholder="选择公司">
+                            <el-select @change="selectCompany" v-model="company" clearable placeholder="选择公司">
                                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
                             </el-select>
@@ -73,7 +73,7 @@
 </template>
 
 <script>
-import { getDeptList } from "@/api/common.js";
+import { getDeptList, getDepartmentList } from "@/api/common.js";
 import ChartCard from '@/components/ChartCard'
 import { getStatisticalData } from '@/api/organizationalStructure'
 import * as echarts from 'echarts';
@@ -100,7 +100,7 @@ export default {
             // 公司选择
             company: '',
             // 部门选择
-            department:'',
+            department: '',
 
             // 人员年龄统计数据
             personnelAgeVO: '',
@@ -137,7 +137,7 @@ export default {
             clxslcEcharts: '',
 
             // 公司数据
-            depList:[],
+            depList: [],
         };
     },
 
@@ -155,6 +155,16 @@ export default {
     },
 
     methods: {
+
+        //公司选择方法 
+        selectCompany() {
+            // console.log(v);
+            getDepartmentList({parentId:100}).then(({ data }) => {
+                console.log(data);
+            })
+        },
+
+        // 获取统计数据
         async getData() {
             let data = await getStatisticalData({})
             console.log(data);
@@ -266,77 +276,6 @@ export default {
 
         // dom:绑定元素id dataArr:传入的数据 也就是echart需要的[{value:'',name:''}] type:echarts图类型
         // 注意id 和echarts对象名字一样就不需要传echarts对象 如果不一致请传echarts对象 this.$data[dom]就是 如果不一致请传echarts对象
-
-        initFn() {
-
-
-
-            // 人员年龄统计echart图初始化
-            this.initEchartFn('rynltjEcharts', [
-                { value: this.personnelAgeVO.sixteenToTwentyNum, name: this.personnelAgeVO.sixteenToTwentyRange },
-                { value: this.personnelAgeVO.twentyOneToThirtyNum, name: this.personnelAgeVO.twentyOneToThirtyRange },
-                { value: this.personnelAgeVO.thirtyOneToFortyNum, name: this.personnelAgeVO.thirtyOneToFortyRange },
-                { value: this.personnelAgeVO.fortyOneToFiftyNum, name: this.personnelAgeVO.fortyOneToFiftyRange },
-                { value: this.personnelAgeVO.fiftyOneAndAboveNum, name: this.personnelAgeVO.fiftyOneAndAboveRange },
-            ])
-
-            // 人员性别统计echart图初始化
-            this.initEchartFn('ryxbtjEcharts', [
-                { value: this.sexRatioVO.maleCount, name: this.sexRatioVO.maleStr + ' ' + this.sexRatioVO.femalePercentage + '%' },
-                { value: this.sexRatioVO.femaleCount, name: this.sexRatioVO.femaleStr + ' ' + this.sexRatioVO.malePercentage + '%' },
-                { value: this.sexRatioVO.unknownCount, name: this.sexRatioVO.unknownStr + ' ' + this.sexRatioVO.unknownPercentage + '%' },
-            ])
-
-            // 车辆工作分类统计echart图初始化
-            let clgzflArr = this.vehicleRatioVOList.map(item => {
-                return { value: item.vehicleCount, name: item.vehicleClass + ' ' + item.vehiclePercentage + '%' }
-            })
-            this.initEchartFn('clgzflEcharts', clgzflArr)
-
-            // 车辆使用状态统计echart图初始化
-            let clsyztArr = this.vehicleStatusVOList.map(item => {
-                return { value: item.count, name: item.status + ' ' + item.percentage + '%' }
-            })
-            this.initEchartFn('clsyztEcharts', clsyztArr)
-
-            // 车辆总里程统计echart图初始化
-            let clzlcArr = this.vehicleMileageRangeVOList.map(item => {
-                return { value: item.vehicleCount, name: item.mileageRange + ' ' + item.percentage + '%' }
-            })
-            this.initEchartFn('clzlcEcharts', clzlcArr)
-
-
-            // 过去7日车辆行驶里程情况echart图初始化(折线图)
-            let clxslcArr = [
-                [], []
-            ]
-            let clxslcXArr = this.vehicleSevenDayVOList.map(item => {
-                clxslcArr[0].push(item.vehicleQzCount)
-                clxslcArr[1].push(item.vehicleLwCount)
-                return item.dateStr
-            })
-            this.initEchartFn('clxslcEcharts', clxslcArr, 'line', clxslcXArr)
-
-            // 人员岗位统计echart图初始化(柱状图)
-            let rygwXArr = []
-            let rygwArr = this.postRatioVOList.map(item => {
-                rygwXArr.push(item.postName)
-                return item.postCount * 1
-            })
-            this.initEchartFn('rygwtjEcharts', rygwArr, 'bar', rygwXArr)
-
-
-
-            // 车辆年限统计echart图初始化(柱状图)
-            let clnxXArr = []
-            let clnxArr = this.vehicleDateRangeVOList.map(item => {
-                clnxXArr.push(item.dateRange)
-                return item.vehicleCount * 1
-            })
-            this.initEchartFn('clnxtjEcharts', clnxArr, 'bar', clnxXArr)
-
-        },
-
         initEchartFn(dom, dataArr, type, xDataArr) {
             //饼状图(中间空)方法 
             this.$data[dom] = echarts.init(document.getElementById(dom));
@@ -471,8 +410,76 @@ export default {
 
         },
 
+        initFn() {
+            // 人员年龄统计echart图初始化
+            this.initEchartFn('rynltjEcharts', [
+                { value: this.personnelAgeVO.sixteenToTwentyNum, name: this.personnelAgeVO.sixteenToTwentyRange },
+                { value: this.personnelAgeVO.twentyOneToThirtyNum, name: this.personnelAgeVO.twentyOneToThirtyRange },
+                { value: this.personnelAgeVO.thirtyOneToFortyNum, name: this.personnelAgeVO.thirtyOneToFortyRange },
+                { value: this.personnelAgeVO.fortyOneToFiftyNum, name: this.personnelAgeVO.fortyOneToFiftyRange },
+                { value: this.personnelAgeVO.fiftyOneAndAboveNum, name: this.personnelAgeVO.fiftyOneAndAboveRange },
+            ])
+
+            // 人员性别统计echart图初始化
+            this.initEchartFn('ryxbtjEcharts', [
+                { value: this.sexRatioVO.maleCount, name: this.sexRatioVO.maleStr + ' ' + this.sexRatioVO.femalePercentage + '%' },
+                { value: this.sexRatioVO.femaleCount, name: this.sexRatioVO.femaleStr + ' ' + this.sexRatioVO.malePercentage + '%' },
+                { value: this.sexRatioVO.unknownCount, name: this.sexRatioVO.unknownStr + ' ' + this.sexRatioVO.unknownPercentage + '%' },
+            ])
+
+            // 车辆工作分类统计echart图初始化
+            let clgzflArr = this.vehicleRatioVOList.map(item => {
+                return { value: item.vehicleCount, name: item.vehicleClass + ' ' + item.vehiclePercentage + '%' }
+            })
+            this.initEchartFn('clgzflEcharts', clgzflArr)
+
+            // 车辆使用状态统计echart图初始化
+            let clsyztArr = this.vehicleStatusVOList.map(item => {
+                return { value: item.count, name: item.status + ' ' + item.percentage + '%' }
+            })
+            this.initEchartFn('clsyztEcharts', clsyztArr)
+
+            // 车辆总里程统计echart图初始化
+            let clzlcArr = this.vehicleMileageRangeVOList.map(item => {
+                return { value: item.vehicleCount, name: item.mileageRange + ' ' + item.percentage + '%' }
+            })
+            this.initEchartFn('clzlcEcharts', clzlcArr)
+
+
+            // 过去7日车辆行驶里程情况echart图初始化(折线图)
+            let clxslcArr = [
+                [], []
+            ]
+            let clxslcXArr = this.vehicleSevenDayVOList.map(item => {
+                clxslcArr[0].push(item.vehicleQzCount)
+                clxslcArr[1].push(item.vehicleLwCount)
+                return item.dateStr
+            })
+            this.initEchartFn('clxslcEcharts', clxslcArr, 'line', clxslcXArr)
+
+            // 人员岗位统计echart图初始化(柱状图)
+            let rygwXArr = []
+            let rygwArr = this.postRatioVOList.map(item => {
+                rygwXArr.push(item.postName)
+                return item.postCount * 1
+            })
+            this.initEchartFn('rygwtjEcharts', rygwArr, 'bar', rygwXArr)
+
+
+
+            // 车辆年限统计echart图初始化(柱状图)
+            let clnxXArr = []
+            let clnxArr = this.vehicleDateRangeVOList.map(item => {
+                clnxXArr.push(item.dateRange)
+                return item.vehicleCount * 1
+            })
+            this.initEchartFn('clnxtjEcharts', clnxArr, 'bar', clnxXArr)
+
+        },
+
         async getDptData() {
-            const { data } = await getDeptList({ parentId: 100, status: 0 });
+            // console.log(deptId);
+            const { data } = await getDeptList( { parentId: 100, status: 0 });
             this.depList = data;
             console.log(data);
         },

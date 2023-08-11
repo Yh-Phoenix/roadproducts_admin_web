@@ -3,130 +3,139 @@
   <div class="app-container">
     <div class="com_details">
       <div class="title">项目信息</div>
-        <div class="container">
-          <el-row :gutter="20">
-            <el-col :span="4">
-              <div class="span-container">
-                <div class="left">项目名称:</div>
-                <div class="right" :title="detailInfo.projectName">{{ detailInfo.projectName }}</div>
-              </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
-                <div class="left">项目编号:</div>
-                <div class="right" :title="detailInfo.businessId">{{ detailInfo.businessId }}</div>
-              </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
+      <div class="container">
+        <el-row :gutter="20">
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left">项目名称:</div>
+              <div class="right" :title="detailInfo.projectName">{{ detailInfo.projectName }}</div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left">项目编号:</div>
+              <div class="right" :title="detailInfo.businessId">{{ detailInfo.businessId }}</div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
               <div class="left">公司名称:</div>
               <div class="right" :title="detailInfo.companyName">{{ detailInfo.companyName }}</div>
             </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
               <div class="left">办理时间:</div>
               <div class="right" :title="detailInfo.createdAt">{{ detailInfo.createdAt }}</div>
             </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
               <div class="left">施工日期:</div>
-              <div class="right" :title="detailInfo.constructStartTime+'~'+detailInfo.constructEndTime">{{ detailInfo.constructStartTime }} ~ {{ detailInfo.constructEndTime }}</div>
+              <div class="right" :title="detailInfo.constructStartTime + '~' + detailInfo.constructEndTime">{{
+                detailInfo.constructStartTime }} ~ {{ detailInfo.constructEndTime }}</div>
             </div>
-            </el-col>
-          </el-row>
-          <el-row :gutter="20">
-            <el-col :span="4">
-              <div class="span-container">
-                <div class="left">施工地点:</div>
-                <div class="right" :title="detailInfo.place">{{ detailInfo.place }}</div>
-              </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left">施工地点:</div>
+              <div class="right" :title="detailInfo.place">{{ detailInfo.place }}</div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
               <div class="left">项目类型:</div>
               <div class="right" :title="detailInfo.type">{{ detailInfo.type }}</div>
             </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
               <div class="left">建设单位:</div>
               <div class="right" :title="detailInfo.buildOrgName">{{ detailInfo.buildOrgName }}</div>
             </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
               <div class="left">施工单位:</div>
               <div class="right" :title="detailInfo.constructOrgName">{{ detailInfo.constructOrgName }}</div>
             </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
-                <div class="left">项目状态:</div>
-                <div class="right" :title="detailInfo.status">{{ detailInfo.status }}</div>
-              </div>
-            </el-col>
-          </el-row>
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left">项目状态:</div>
+              <div class="right" :title="detailInfo.status">{{ detailInfo.status }}</div>
+            </div>
+          </el-col>
+        </el-row>
 
-          <el-row :gutter="20">
-            <el-col :span="4">
-              <div class="span-container">
-                <div class="left-title">通行费损失补偿:</div>
-                <div class="right" :title="detailInfo.lossCompAmount">{{ detailInfo.lossCompAmount }}元</div>
-              </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
+
+      </div>
+
+
+    </div>
+
+    <div class="compensation-expenses">
+      <div class="title">赔补偿费用</div>
+      <div class="content">
+        <el-row :gutter="20">
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">通行费损失补偿:</div>
+              <div class="right" :title="detailInfo.lossCompAmount">{{ detailInfo.lossCompAmount }}元</div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
               <div class="left-title1">涉路施工协调服务费:</div>
               <div class="right" :title="detailInfo.servicesAmount">{{ detailInfo.servicesAmount }}元</div>
             </div>
-            </el-col>
+          </el-col>
 
-            <el-col :span="4">
-              <div class="span-container">
+          <el-col :span="4">
+            <div class="span-container">
               <div class="left-title">路产赔补偿费:</div>
               <div class="right" :title="detailInfo.compAmount">{{ detailInfo.compAmount }}元</div>
             </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
               <div class="left-title1">公路资源占(利)用补偿费:</div>
               <div class="right" :title="detailInfo.occupyCompAmount">{{ detailInfo.occupyCompAmount }}元</div>
             </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="span-container">
-                <div class="left-title">赔补偿总金额:</div>
-                <div class="right" :title="detailInfo.totalAmount">{{ detailInfo.totalAmount }}元</div>
-              </div>
-            </el-col>
-          </el-row>
-        </div>
-
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">赔补偿总金额:</div>
+              <div class="right" :title="detailInfo.totalAmount">{{ detailInfo.totalAmount }}元</div>
+            </div>
+          </el-col>
+        </el-row>
+      </div>
 
     </div>
 
     <div class="progress">
-    <div class="title">流程进度</div>
-    <div class="progress-item">
-      <el-steps space="14%" :active="active">
-        <el-step v-for="(item, index) in detailInfo.processInfoList" :key="index" :title="item.processType"
-          :status="item.status ? 'finish' : ''">
-          <template slot="description">
-            <div>{{ item.userName }}</div>
-            <div>{{ item.processTime }}</div>
-            <div v-if="item.systemMsg">系统提示：{{ item.systemMsg }}</div>
-          </template>
-        </el-step>
-      </el-steps>
-    </div>
+      <div class="title">流程进度</div>
+      <div class="progress-item">
+        <el-steps space="14%" :active="active">
+          <el-step v-for="(item, index) in detailInfo.processInfoList" :key="index" :title="item.processType"
+            :status="item.status ? 'finish' : ''">
+            <template slot="description">
+              <div>{{ item.userName }}</div>
+              <div>{{ item.processTime }}</div>
+              <div v-if="item.systemMsg">系统提示：{{ item.systemMsg }}</div>
+            </template>
+          </el-step>
+        </el-steps>
+      </div>
     </div>
 
     <div class="materials">
-    <div class="title">材料相关</div>
-    <div class="imgList">
-      <!-- <el-row>
+      <div class="title">材料相关</div>
+      <div class="imgList">
+        <!-- <el-row>
         <el-form :inline="true" :model="ruleForm" class="demo-form-inline">
           <el-form-item label="材料类型：">
             <el-select v-model="ruleForm.region" placeholder="材料类型">
@@ -139,26 +148,27 @@
           </el-form-item>
         </el-form>
       </el-row> -->
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
-        :data="attachDocList">
-        <template #option="{ row }">
-          <el-button type="primary" @click="handlePreview(row)">预览 </el-button>
-          <el-button type="success" @click="handleDown(row)">下载 </el-button>
-        </template>
-      </vxe-grid>
-    </div>
+        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
+          :data="attachDocList">
+          <template #option="{ row }">
+            <el-button type="primary" @click="handlePreview(row)">预览 </el-button>
+            <el-button type="success" @click="handleDown(row)">下载 </el-button>
+          </template>
+        </vxe-grid>
+      </div>
     </div>
 
 
-<!--    <img :src="img" alt="">-->
+    <!--    <img :src="img" alt="">-->
     <div>
-      <div class="result" v-if="edit||info">
+      <div class="result" v-if="edit || info">
         <div class="title">工单审批</div>
         <div class="edit-container">
           <div v-if="edit">
             审批结果
             <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
-                       @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title }}</el-button>
+              @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title
+              }}</el-button>
           </div>
           <div v-if="info">
             审批结果：<span>{{ detailInfo.status }}</span>
@@ -239,7 +249,7 @@ export default {
         },
         datas: [],
       },
-      active:0,
+      active: 0,
       columns: [
         {
           title: "材料编号",
@@ -289,8 +299,8 @@ export default {
       const res = await getRoadInfo(id);
       this.detailInfo = res.data;
       // 获取步骤条active
-      this.detailInfo.processInfoList.map((item)=>{
-        if(item.status ==1 )
+      this.detailInfo.processInfoList.map((item) => {
+        if (item.status == 1)
           this.active++
       })
       let doc = res.data.doc;
@@ -407,6 +417,7 @@ export default {
   line-height: 32px;
   padding-right: 20px;
   position: relative;
+
   &::before {
     display: block;
     content: '';
@@ -420,61 +431,82 @@ export default {
     transform: translateY(-50%);
   }
 }
-.com_details{
+
+
+.compensation-expenses {
+  margin-top: 20px;
+}
+
+.com_details,
+.compensation-expenses
+ {
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
-  .container{
+
+  .container,
+  .content {
     margin-left: 47px;
   }
-  .span-container{
+
+  .span-container {
     display: flex;
     margin-bottom: 30px;
+
     .left {
       width: 80px;
       color: #333;
       flex-shrink: 0;
     }
-    .left-title{
+
+    .left-title {
       width: 120px;
     }
-    .left-title1{
+
+    .left-title1 {
       width: 155px;
     }
   }
 }
-.progress{
+
+.progress {
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   margin-top: 20px;
-  .progress-item{
+
+  .progress-item {
     margin-left: 55px;
-    padding:15px;
-  }
-}
-.materials{
-  background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
-  border-radius: 4px;
-  margin-top: 18px;
-  .imgList{
     padding: 15px;
   }
 }
-.right{
-  overflow:hidden;
+
+.materials {
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  margin-top: 18px;
+
+  .imgList {
+    padding: 15px;
+  }
+}
+
+.right {
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   flex: 1;
 }
-.result{
+
+.result {
   margin-top: 19px;
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
-  .edit-container{
-    padding:15px;
+
+  .edit-container {
+    padding: 15px;
   }
 }
 
@@ -504,8 +536,9 @@ export default {
     font-size: 14px;
   }
 }
-.right{
-  overflow:hidden;
+
+.right {
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   flex: 1;
@@ -514,5 +547,4 @@ export default {
 .btn {
   margin-top: 40px;
   text-align: center;
-}
-</style>
+}</style>

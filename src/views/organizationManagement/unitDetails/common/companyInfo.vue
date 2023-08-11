@@ -265,9 +265,9 @@ export default {
         },
       };
       console.log(this.crow);
-      this.formInline.orgName = obj[this.crow.deptId].orgName;
-      this.formInline.childOrgName = obj[this.crow.deptId].childOrgName;
-      this.formInline.midCnt = obj[this.crow.deptId].midCnt;
+      this.formInline.orgName = obj[this.crow.deptId]?.orgName;
+      this.formInline.childOrgName = obj[this.crow.deptId]?.childOrgName;
+      this.formInline.midCnt = obj[this.crow.deptId]?.midCnt;
       // const res1 = await getDeptList({ companyId: this.crow.deptId });
       // this.depList = res2.data;
     },

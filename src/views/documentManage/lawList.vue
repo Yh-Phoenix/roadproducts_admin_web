@@ -24,6 +24,8 @@
         </template> -->
         <template #option="{ row }">
           <el-button type="primary" @click="handleDel(row.id)">删除</el-button>
+          <el-button type="primary" @click="handleDownLoad(row.id)">下载</el-button>
+
         </template>
       </vxe-grid>
     </div>
@@ -58,7 +60,7 @@
 </template>
 
 <script>
-import { getStandardizationList, removeStandardization, addStandardization } from '@/api/documentManage/index.js'
+import { getStandardizationList, removeStandardization, addStandardization, downLoadDocument } from '@/api/documentManage/index.js'
 import { getDictList } from '@/api/common.js'
 import uploadFile from "@/components/upload/uploadFile";
 export default {
@@ -147,10 +149,10 @@ export default {
         if (valid) {
           console.log(this.form)
           const param = {
-            relationId:this.form.files[0].id,
-            fileName:this.form.files[0].fileName,
-            fileUrl:this.form.files[0].fileUrl,
-            attchType:this.form.attchType,
+            relationId: this.form.files[0].id,
+            fileName: this.form.files[0].fileName,
+            fileUrl: this.form.files[0].fileUrl,
+            attchType: this.form.attchType,
             modelName: 'bzwd',
           }
           await addStandardization(param)
@@ -217,6 +219,27 @@ export default {
         // });
       });
     },
+
+    handleDownLoad(id) {
+      this.$confirm('是否下载文件?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(async () => {
+        await downLoadDocument({id})
+        this.$message({
+          type: 'success',
+          message: '下载成功!'
+        });
+        this.getData()
+      }).catch(() => {
+        // this.$message({
+        //   type: 'info',
+        //   message: '已取消删除'
+        // });
+      });
+    },
+
     async getTypeList() {
       const res = await getDictList({ dictType: 'standardization_attch_type' })
       this.typeList = res.rows
