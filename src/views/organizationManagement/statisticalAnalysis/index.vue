@@ -3,11 +3,11 @@
     <div class="statistical-analysis">
 
         <div class="params">
-            <el-form>
+            <el-form ref="ruleForm" :model="formInline">
                 <el-row>
                     <el-col :span="4">
                         <el-form-item label-width="100px" label="公司名称" prop="companyId">
-                            <el-select @change="selectCompany" v-model="company" clearable placeholder="选择公司">
+                            <el-select @change="selectCompany" v-model="formInline.companyId" clearable placeholder="选择公司">
                                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
                             </el-select>
@@ -15,17 +15,24 @@
                     </el-col>
 
                     <el-col :span="4">
-                        <el-form-item label-width="100px" label="部门名称" prop="companyId">
+                        <!-- <el-form-item label-width="100px" label="部门名称" prop="companyId">
                             <el-select :disabled="!company" v-model="department" clearable placeholder="选择部门">
                                 <el-option v-for="item in options" :key="item.value" :label="item.label"
                                     :value="item.value"></el-option>
                             </el-select>
+                        </el-form-item> -->
+
+                        <el-form-item label-width="100px" label="所属部门：" prop="orgId">
+                            <el-cascader :key="cascaderKey" :disabled="!departmentalList" :options="departmentalList"
+                                @change="handleChange" :props="{ value: 'id' }"></el-cascader>
                         </el-form-item>
+
+
                     </el-col>
 
                     <el-col :span="6" style="margin-left: 20px;">
-                        <el-button type="primary" icon="el-icon-search">搜索</el-button>
-                        <el-button icon="el-icon-refresh">重置</el-button>
+                        <el-button type="primary" icon="el-icon-search" @click="getData(formInline)">搜索</el-button>
+                        <el-button icon="el-icon-refresh" @click="resetFrom">重置</el-button>
                     </el-col>
 
                 </el-row>
@@ -81,27 +88,6 @@ import * as echarts from 'echarts';
 export default {
     data() {
         return {
-            options: [{
-                value: '选项1',
-                label: '黄金糕'
-            }, {
-                value: '选项2',
-                label: '双皮奶'
-            }, {
-                value: '选项3',
-                label: '蚵仔煎'
-            }, {
-                value: '选项4',
-                label: '龙须面'
-            }, {
-                value: '选项5',
-                label: '北京烤鸭'
-            }],
-            // 公司选择
-            company: '',
-            // 部门选择
-            department: '',
-
             // 人员年龄统计数据
             personnelAgeVO: '',
             // 人员年龄统计echarts对象
@@ -136,8 +122,20 @@ export default {
             vehicleSevenDayVOList: '',
             clxslcEcharts: '',
 
+            // 部门选择
+            department: '',
             // 公司数据
             depList: [],
+            // 部门数据
+            departmentalList: null,
+
+            // 联级选择器的key
+            cascaderKey: 0,
+            // 提交的数据
+            formInline: {
+                orgId: "",
+                companyId: ''
+            },
         };
     },
 
@@ -154,19 +152,41 @@ export default {
         // this.$nextTick(() => this.initFn())
     },
 
+
+
     methods: {
 
+        // 重置
+        resetFrom() {
+            this.formInline = {
+                orgId: "",
+                companyId: ''
+            }
+
+            this.departmentalList = []
+            this.cascaderKey = 0
+        },
+
+        // 部门级联选择器
+        handleChange(id) {
+            this.formInline.orgId = id[id.length - 1]
+            console.log(this.formInline);
+        },
+
         //公司选择方法 
-        selectCompany() {
-            // console.log(v);
-            getDepartmentList({parentId:100}).then(({ data }) => {
+        selectCompany(v) {
+            // 为了保证部门级联选择器 数据切换为空时报错 加一个key去识别
+            this.cascaderKey++
+            getDepartmentList(v).then(({ data }) => {
                 console.log(data);
+                this.departmentalList = data
+                console.log(this.departmentalList);
             })
         },
 
         // 获取统计数据
-        async getData() {
-            let data = await getStatisticalData({})
+        async getData(obj = {}) {
+            let data = await getStatisticalData(obj)
             console.log(data);
             this.personnelAgeVO = data.data.personnelAgeVO
             this.sexRatioVO = data.data.sexRatioVO
@@ -479,7 +499,7 @@ export default {
 
         async getDptData() {
             // console.log(deptId);
-            const { data } = await getDeptList( { parentId: 100, status: 0 });
+            const { data } = await getDeptList({ parentId: 100, status: 0 });
             this.depList = data;
             console.log(data);
         },

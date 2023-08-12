@@ -9,10 +9,10 @@ export function reqRoadProductsList(data) {
 } 
 
 // 获取部门信息
-export function  getDepartmentList(data) {
-  
+export function  getDepartmentList(ancestors) {
+  // 传公司id
   return request({
-    url: `/system/dept/list?parentId=${data.parentId}`,
+    url: `/system/user/deptTree?ancestors=${ancestors}`,
     method: 'get',
   })
 } 

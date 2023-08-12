@@ -38,9 +38,9 @@
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
 
-        <template #index="{ row }">
+        <!-- <template #index="{ row }">
           {{ row.index }}
-        </template>
+        </template> -->
 
         <template #status="{ row }">
           {{ row.status == 0 ? '是' : row.status == 2 ? '否' : '-' }}
@@ -138,12 +138,12 @@ export default {
         datas: [],
       },
       columns: [
-        {
-          title: "序列号",
-          field: "index",
-          slots: { default: "index" },
-          align: "center",
-        },
+        // {
+        //   title: "序列号",
+        //   field: "index",
+        //   slots: { default: "index" },
+        //   align: "center",
+        // },
         {
           title: "用户编号",
           field: "userId",

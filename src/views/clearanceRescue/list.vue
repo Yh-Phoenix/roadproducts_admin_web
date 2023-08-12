@@ -8,8 +8,8 @@
         </el-form-item>
         <el-form-item label="所属公司" prop="companyId">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
-          <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-        </el-select>
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
@@ -21,7 +21,7 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe  auto-resize max-height="600" @page-change="handlePageChange"
+      <vxe-grid highlight-hover-row stripe auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #option="{ row }">
           <!-- <el-button type="text" @click="handleDetail(row)">详情</el-button>
@@ -29,11 +29,12 @@
           <el-button @click="toDel(row)" v-if="row.status == 0" type="text">取消</el-button> -->
 
           <div class="btn-group">
+            <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">取消</el-button>
             <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
-            <el-button style="width: 61px; padding: 7px;" @click="toEdit(row)" type="success"><i
-              class="el-icon-edit"></i> 修改</el-button>
-            <el-button style="width: 61px; padding: 7px;" @click="toDel(row)" type="warning"><i
-                class="el-icon-delete"></i> 删除</el-button>
+            <el-button icon="el-icon-edit" style="width: 61px; padding: 7px;" @click="toEdit(row)" type="success">
+              修改</el-button>
+            <el-button icon="el-icon-delete" style="width: 61px; padding: 7px;" @click="toDel(row)" type="warning">
+              删除</el-button>
           </div>
 
         </template>
@@ -43,8 +44,8 @@
 </template>
 
 <script>
-import {getClearanceRescueList,delClearanceRescueList} from '@/api/clearanceRescue/index.js'
-import { getDeptList,getDictList } from '@/api/common.js'
+import { getClearanceRescueList, delClearanceRescueList } from '@/api/clearanceRescue/index.js'
+import { getDeptList, getDictList } from '@/api/common.js'
 export default {
   data() {
     return {
@@ -53,7 +54,7 @@ export default {
         wreckerNumber: ''
       },
       depList: [],
-      stateList:[],
+      stateList: [],
       // 表格配置
       table: {
         loading: false,
@@ -133,8 +134,8 @@ export default {
       const res = await getDeptList({ parentId: 100, status: 0 })
       this.depList = res.data
     },
-    async getstateList(){
-      const res = await getDictList({dictType:'qzjy_status'})
+    async getstateList() {
+      const res = await getDictList({ dictType: 'qzjy_status' })
       this.stateList = res.rows
     },
     handleDetail(data) {
@@ -154,7 +155,7 @@ export default {
         .then(() => {
           this.setDel(row);
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     async setDel(row) {
       let res = await delClearanceRescueList(row.id);
@@ -196,7 +197,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 .app-container {
 
   .btn-group {
@@ -206,5 +206,4 @@ export default {
   }
 
 }
-
 </style>

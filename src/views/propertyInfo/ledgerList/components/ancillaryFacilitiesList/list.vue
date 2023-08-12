@@ -26,7 +26,7 @@
                 :value="item.deptId"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="路产保护中队：" prop="orgId">
+          <el-form-item label="部门名称" prop="orgId">
             <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable placeholder="请选择">
               <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                 :value="item.deptId"></el-option>
@@ -38,7 +38,7 @@
                 :value="item.roadCode"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="设施类型：" prop="installationTypeId">
+          <!-- <el-form-item label="设施类型：" prop="installationTypeId">
             <el-select v-model="formInline.installationTypeId" placeholder="请选择">
               <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in ssTypeList"
                 :key="item.dictValue"></el-option>
@@ -49,7 +49,7 @@
               <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in sswzList"
                 :key="item.dictValue"></el-option>
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
 
           <el-form-item>
             <el-button type="primary" @click="onSubmit">查询</el-button>
@@ -418,58 +418,63 @@ export default {
     this.initData();
     // console.log(this.list);
     this.typeList = this.list
-    this.roadTypeName = this.list[0].label
-    this.roadTypeCode = this.list[0].id
-    this.list.map(item => {
-      this.colTitle[item.label] = [
-        {
-          title: "单位名称",
-          field: "companyDesc",
-          align: "center",
-        },
-        {
-          title: "路产保护中队",
-          field: "orgDesc",
-          align: "center",
-        },
-        {
-          title: "路线名称",
-          field: "roadDesc",
-          align: "center",
-        },
-        {
-          title: "路线编码",
-          field: "roadCode",
-          align: "center",
-        },
-        {
-          title: "方向",
-          field: "directionName",
-          align: "center",
-        },
-        {
-          title: "设施类型",
-          field: "installationTypeName",
-          align: "center",
-        },
-        {
-          title: "项目名称",
-          field: "entryName",
-          align: "center",
-        },
-        {
-          title: "设施位置",
-          field: "installationLocationName",
-          align: "center",
-        },
-        {
-          title: "操作",
-          slots: { default: "option" },
-          align: "center",
-        },
-      ]
+    if (this.list) {
+      this.roadTypeName = this.list[0].label
+      this.roadTypeCode = this.list[0].id
 
-    })
+
+      this.list.map(item => {
+        this.colTitle[item.label] = [
+          {
+            title: "单位名称",
+            field: "companyDesc",
+            align: "center",
+          },
+          {
+            title: "路产保护中队",
+            field: "orgDesc",
+            align: "center",
+          },
+          {
+            title: "路线名称",
+            field: "roadDesc",
+            align: "center",
+          },
+          {
+            title: "路线编码",
+            field: "roadCode",
+            align: "center",
+          },
+          {
+            title: "方向",
+            field: "directionName",
+            align: "center",
+          },
+          {
+            title: "设施类型",
+            field: "installationTypeName",
+            align: "center",
+          },
+          {
+            title: "项目名称",
+            field: "entryName",
+            align: "center",
+          },
+          {
+            title: "设施位置",
+            field: "installationLocationName",
+            align: "center",
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+          },
+        ]
+
+      })
+
+    }
 
     // console.log(this.colTitle);
 
@@ -529,6 +534,10 @@ export default {
         if (this.typeList[i].label == e) {
           // this.formInline.relationId = this.typeList[i].value;
           this.formInline.relationId = this.typeList[i].id;
+          this.formInline.roadTypeName = this.typeList[i].label
+          this.formInline.roadTypeCode = this.typeList[i].id
+          console.log(this.formInline);
+
           break;
         }
       }

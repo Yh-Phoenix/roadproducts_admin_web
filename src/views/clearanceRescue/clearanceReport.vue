@@ -449,7 +449,7 @@ export default {
             orgDesc: "",
             companyId: "",
             company: "",
-            wreckerNumberId: "", 
+            wreckerNumberId: "",
             wreckerNumber: "",
             driverId: "",
             driver: "",
@@ -548,11 +548,16 @@ export default {
     const user = this.$store.getters.userInfo;
     this.ruleForm.singLssueId = user.userId;
     this.ruleForm.singLssue = user.userName;
+
+    if (this.$route.query.id) {
+      this.getInfo();
+      return
+    }
+
     this.gettVehicleInfoList();
     this.getDptData();
     this.getCdList();
     this.getMainRoadInfoData();
-    if (this.$route.query.id) this.getInfo();
 
     console.log(this.ruleForm);
   },
@@ -734,8 +739,8 @@ export default {
     },
     async getInfo() {
       const res = await getInfo(this.$route.query.id);
-      let arr = res.data.personnelIds.split(",");
-      res.data.personnelIds = arr.map((e) => Number(e));
+      // let arr = res.data.personnelIds.split(",");
+      // res.data.personnelIds = arr.map((e) => Number(e));
       res.data.driverId = Number(res.data.driverId);
       res.data.companyId = Number(res.data.companyId);
       // res.data.sourceId = Number(res.data.sourceId);
@@ -806,6 +811,9 @@ export default {
           if (this.$route.query.id) {
             url = "edit";
           }
+          // param.personnelIds = String(param.personnelIds[0])
+          console.log(param);
+
           const res = await addClearanceRescue(param, url);
           if (res.code == 200) {
             this.$message.success("清障服务上报成功!");

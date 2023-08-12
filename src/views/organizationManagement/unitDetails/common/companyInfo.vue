@@ -8,7 +8,6 @@
               <el-form-item label="单位名称：">
                 <el-input
                   v-model="formInline.orgName"
-                  disabled
                   placeholder="请输入"
                 ></el-input> </el-form-item
             ></el-col>
@@ -16,7 +15,6 @@
               <el-form-item label="分管领导：">
                 <el-input
                   v-model="formInline.userName"
-                  disabled
                   placeholder="请输入"
                 ></el-input> </el-form-item
             ></el-col>
@@ -24,7 +22,7 @@
               ><el-form-item label="联系方式：">
                 <el-input
                   v-model="formInline.mobile"
-                  disabled
+                  
                   placeholder="请输入"
                 ></el-input> </el-form-item
             ></el-col>
@@ -34,7 +32,7 @@
               <el-form-item label="路产保护大队：">
                 <el-input
                   v-model="formInline.childOrgName"
-                  disabled
+                  
                   placeholder="请输入"
                 ></el-input> </el-form-item
             ></el-col>
@@ -42,7 +40,7 @@
               <el-form-item label="大队长：">
                 <el-input
                   v-model="formInline.childUserName"
-                  disabled
+                  
                   placeholder="请输入"
                 ></el-input> </el-form-item
             ></el-col>
@@ -50,7 +48,7 @@
               <el-form-item label="联系方式：">
                 <el-input
                   v-model="formInline.childMobile"
-                  disabled
+                  
                   placeholder="请输入"
                 ></el-input> </el-form-item
             ></el-col>
@@ -60,7 +58,7 @@
               <el-form-item label="办公驻地：">
                 <el-input
                   v-model="formInline.location"
-                  disabled
+                  
                   placeholder="请输入"
                 ></el-input>
               </el-form-item>
@@ -69,7 +67,7 @@
               <el-form-item label="所辖中队数：">
                 <el-input
                   v-model="formInline.midCnt"
-                  disabled
+                  
                   placeholder="请输入"
                 ></el-input> </el-form-item
             ></el-col>
@@ -78,7 +76,7 @@
             <el-form-item label="备注：">
               <el-input
                 type="textarea"
-                disabled
+                
                 :autosize="{ minRows: 4, maxRows: 4 }"
                 v-model="formInline.remark"
               ></el-input>

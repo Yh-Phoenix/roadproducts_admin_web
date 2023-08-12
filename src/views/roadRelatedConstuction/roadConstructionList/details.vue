@@ -107,7 +107,7 @@
           </el-col>
           <el-col :span="4">
             <div class="span-container">
-              <div class="left-title">赔补偿总金额:</div>
+              <div class="left-title">总计:</div>
               <div class="right" :title="detailInfo.totalAmount">{{ detailInfo.totalAmount }}元</div>
             </div>
           </el-col>
