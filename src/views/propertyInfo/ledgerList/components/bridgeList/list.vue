@@ -190,11 +190,11 @@ export default {
             field: "bridgeDesc",
             align: "center",
           },
-          {
-            title: "桥梁代码",
-            field: "bridgeCode",
-            align: "center",
-          },
+          // {
+          //   title: "桥梁代码",
+          //   field: "bridgeCode",
+          //   align: "center",
+          // },
           {
             title: "操作",
             slots: { default: "option" },
@@ -232,11 +232,11 @@ export default {
             field: "bridgeDesc",
             align: "center",
           },
-          {
-            title: "桥梁代码",
-            field: "bridgeCode",
-            align: "center",
-          },
+          // {
+          //   title: "桥梁代码",
+          //   field: "bridgeCode",
+          //   align: "center",
+          // },
           {
             title: "操作",
             slots: { default: "option" },
@@ -274,11 +274,11 @@ export default {
             field: "bridgeDesc",
             align: "center",
           },
-          {
-            title: "桥梁代码",
-            field: "bridgeCode",
-            align: "center",
-          },
+          // {
+          //   title: "桥梁代码",
+          //   field: "bridgeCode",
+          //   align: "center",
+          // },
           {
             title: "操作",
             slots: { default: "option" },
@@ -316,11 +316,11 @@ export default {
             field: "bridgeDesc",
             align: "center",
           },
-          {
-            title: "桥梁代码",
-            field: "bridgeCode",
-            align: "center",
-          },
+          // {
+          //   title: "桥梁代码",
+          //   field: "bridgeCode",
+          //   align: "center",
+          // },
           {
             title: "桥梁中心桩号",
             field: "midLineKmLevel",
@@ -388,11 +388,11 @@ export default {
           field: "bridgeDesc",
           align: "center",
         },
-        {
-          title: "桥梁代码",
-          field: "bridgeCode",
-          align: "center",
-        },
+        // {
+        //   title: "桥梁代码",
+        //   field: "bridgeCode",
+        //   align: "center",
+        // },
         {
           title: "操作",
           slots: { default: "option" },

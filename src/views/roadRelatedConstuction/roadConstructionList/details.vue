@@ -47,7 +47,7 @@
           <el-col :span="4">
             <div class="span-container">
               <div class="left">项目类型:</div>
-              <div class="right" :title="detailInfo.type">{{ detailInfo.type }}</div>
+              <div class="right" :title="type">{{ type }}</div>
             </div>
           </el-col>
           <el-col :span="4">
@@ -196,7 +196,7 @@
 
 <script>
 import { getRoadInfo, updateStatus } from '@/api/roadRelatedConstuction/index.js'
-import { downloadFile, viewFile } from '@/api/common.js'
+import { downloadFile, viewFile, getDictList } from '@/api/common.js'
 export default {
   data() {
     return {
@@ -284,7 +284,10 @@ export default {
       ],
       ruleForm: {
         region: ""
-      }
+      },
+
+      // 项目类型
+      type:''
     };
   },
   mounted() {
@@ -298,6 +301,17 @@ export default {
       const id = this.$route.query.id;
       const res = await getRoadInfo(id);
       this.detailInfo = res.data;
+      // console.log(this.detailInfo);
+
+      let data = await getDictList({ dictType: 'road_construct_type' })
+    
+      data.rows.map(item=>{
+        if (item.dictSort== this.detailInfo.type) {
+          this.type = item.dictLabel
+        }
+      })
+      // console.log(data);
+
       // 获取步骤条active
       this.detailInfo.processInfoList.map((item) => {
         if (item.status == 1)
@@ -438,8 +452,7 @@ export default {
 }
 
 .com_details,
-.compensation-expenses
- {
+.compensation-expenses {
   background: #FFFFFF;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
@@ -547,4 +560,5 @@ export default {
 .btn {
   margin-top: 40px;
   text-align: center;
-}</style>
+}
+</style>

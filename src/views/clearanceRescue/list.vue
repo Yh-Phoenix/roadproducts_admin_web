@@ -29,7 +29,8 @@
           <el-button @click="toDel(row)" v-if="row.status == 0" type="text">取消</el-button> -->
 
           <div class="btn-group">
-            <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">取消</el-button>
+            <el-button v-if="userInfo.roles[0].roleKey == 'zdz' || userInfo.roles[0].roleKey == 'admin'" style="width: 61px; padding: 7px;"
+              type="primary" @click="toDel(row)">取消</el-button>
             <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
             <el-button icon="el-icon-edit" style="width: 61px; padding: 7px;" @click="toEdit(row)" type="success">
               修改</el-button>
@@ -46,6 +47,8 @@
 <script>
 import { getClearanceRescueList, delClearanceRescueList } from '@/api/clearanceRescue/index.js'
 import { getDeptList, getDictList } from '@/api/common.js'
+import { getInfo } from '@/api/login.js'
+import { mapState } from 'vuex'
 export default {
   data() {
     return {
@@ -124,10 +127,20 @@ export default {
       ],
     }
   },
+
+  computed: {
+
+    ...mapState({
+      userInfo: state => state.user.userInfo
+    })
+
+  },
+
   mounted() {
     this.getDptData()
     this.getData()
     this.getstateList()
+
   },
   methods: {
     async getDptData() {

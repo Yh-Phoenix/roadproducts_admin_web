@@ -110,11 +110,11 @@ export default {
           field: "roadCode",
           align: "center",
         },
-        {
-          title: "技术等级",
-          field: "technicalLevelName",
-          align: "center",
-        },
+        // {
+        //   title: "技术等级",
+        //   field: "technicalLevelName",
+        //   align: "center",
+        // },
         {
           title: "路段方向",
           field: "startDirection",

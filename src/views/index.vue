@@ -91,7 +91,7 @@
                 <div class="btn_x" @click="toLaneRouteMap()">
                     查看进行中工单
                 </div>
-                <baidu-map class="map" style="width: 100%; height: 100%" :zoom="8" min-zoom=7.5 :scroll-wheel-zoom="true"
+                <baidu-map class="map" style="width: 100%; height: 100%" :zoom="8" :min-zoom='7.5' :scroll-wheel-zoom="true"
                     :double-click-zoom="false" center="太原" mapType="BMAP_HYBRID_MAP">
                     <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#0036FF" fillColor="#D9E5FB"
                         :fillOpacity="0.5"></bm-boundary>

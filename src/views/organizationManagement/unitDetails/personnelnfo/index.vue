@@ -303,9 +303,9 @@ export default {
       };
       const res = await listUser(param);
       this.table.datas = res.rows;
-      this.table.datas.map((item, i) => {
-        item.index = i + 1
-      })
+      // this.table.datas.map((item, i) => {
+      //   item.index = i + 1
+      // })
       console.log(this.table.datas);
       this.table.page.total = res.total;
       this.table.loading = false;

@@ -551,6 +551,8 @@ export default {
 
     if (this.$route.query.id) {
       this.getInfo();
+
+      
       return
     }
 

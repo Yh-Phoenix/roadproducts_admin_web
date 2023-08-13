@@ -5,20 +5,7 @@
     <div>
       <div>
         <el-form :inline="true" label-width="100px" ref="ruleForm" :model="formInline" class="demo-form-inline">
-          <!-- <div>
-            {{ formInline.roadTypeCode }}
-          </div> -->
-          <!-- <el-row>
-            <el-form-item label="类型：" prop="companyId">
-              <el-radio-group @input="setInput" v-model="roadTypeName">
-                <el-radio-button
-                  v-for="item in typeList"
-                  :key="item.value"
-                  :label="item.label"
-                ></el-radio-button>
-              </el-radio-group>
-            </el-form-item>
-          </el-row> -->
+  
 
           <el-form-item label="单位名称：" prop="companyId">
             <el-select v-model="formInline.companyId" clearable placeholder="请选择" @change="setZDID">
@@ -38,18 +25,7 @@
                 :value="item.roadCode"></el-option>
             </el-select>
           </el-form-item>
-          <!-- <el-form-item label="设施类型：" prop="installationTypeId">
-            <el-select v-model="formInline.installationTypeId" placeholder="请选择">
-              <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in ssTypeList"
-                :key="item.dictValue"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="设施位置：" prop="installationLocation" v-if="roadTypeName != '标志'">
-            <el-select v-model="formInline.installationLocation" placeholder="请选择">
-              <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in sswzList"
-                :key="item.dictValue"></el-option>
-            </el-select>
-          </el-form-item> -->
+       
 
           <el-form-item>
             <el-button type="primary" @click="onSubmit">查询</el-button>
@@ -57,7 +33,9 @@
           </el-form-item>
         </el-form>
       </div>
-      <!-- <el-divider></el-divider> -->
+    
+
+
       附属设施 &nbsp;&nbsp;<el-radio-group @input="setInput" v-model="roadTypeName">
         <el-radio-button v-for="item in typeList" :key="item.id" :label="item.label"></el-radio-button>
       </el-radio-group>
@@ -107,11 +85,11 @@ export default {
         rampDir: "",
         roadDesc: "",
         technicalLevel: "",
-        roadTypeCode: "118",
-        roadTypeName: "防护设备",
+        roadTypeCode: "",
+        roadTypeName: "",
       },
-      roadTypeName: "118",
-      roadTypeCode: "防护设备",
+      roadTypeName: "",
+      roadTypeCode: "",
       table: {
         loading: false,
         page: {
@@ -623,8 +601,15 @@ export default {
 };
 </script>
 
-<style rel="stylesheet/scss" lang="scss">
+
+<style lang="scss" scoped>
+
+.app-container {
+ background-color: #fff;
+}
+
 .r_page {
   padding: 20px;
 }
+
 </style>
