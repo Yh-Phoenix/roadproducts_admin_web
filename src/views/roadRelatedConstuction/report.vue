@@ -22,11 +22,7 @@
         <el-form-item label="建设单位" prop="buildOrgName">
           <el-input v-model="ruleForm.buildOrgName" placeholder="请输入"></el-input>
         </el-form-item>
-        <el-form-item label="施工日期" prop="date">
-          <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
-            end-placeholder="结束日期">
-          </el-date-picker>
-        </el-form-item>
+       
         <el-form-item label="施工地点" prop="place">
           <el-input v-model="ruleForm.place" placeholder="请输入"></el-input>
         </el-form-item>
@@ -44,11 +40,18 @@
               :value="item.dictValue"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="验收日期" prop="acceptanceTime">
+        <!-- <el-form-item label="验收日期" prop="acceptanceTime">
           <el-date-picker v-model="ruleForm.acceptanceTime" type="date" format="yyyy-MM-dd" value-format="yyyy-MM-dd"
             placeholder="选择日期时间">
           </el-date-picker>
+        </el-form-item> -->
+
+        <el-form-item label="施工日期" prop="date">
+          <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
+            end-placeholder="结束日期">
+          </el-date-picker>
         </el-form-item>
+
         <el-divider></el-divider>
 
       </el-form>

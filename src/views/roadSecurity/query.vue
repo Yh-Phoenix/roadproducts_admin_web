@@ -96,12 +96,12 @@
             <el-col :span="6">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <el-col :span="6">
+            <!-- <el-col :span="6">
               <el-button type="text" @click="handleDelete(row)">删除</el-button>
             </el-col>
             <el-col :span="6">
               <el-button type="text" @click="handleFallback(row)">回退</el-button>
-            </el-col>
+            </el-col> -->
 
           </el-row>
 

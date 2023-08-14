@@ -2,27 +2,18 @@
 <template>
   <div>
     <!-- 表格数据 -->
-    <div style="margin-top: 40px">
-      <div>{{ formInline.roadTypeCode }}</div>
+    <div >
+      <div style="margin: 0 60px 15px">{{ formInline.roadTypeCode }}：</div>
+
+      <slot></slot>
+
+      <el-button style="margin-top: 45px;" @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
       <el-divider></el-divider>
-      <el-button @click="setAdd" icon="el-icon-plus" type="primary"
-        >新增</el-button
-      >
-      <el-divider></el-divider>
-      <vxe-grid
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="columns"
-        :data="table.datas"
-      >
+
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #optionMidLineKmLevel="{ row }">
-          {{renText(row.midLineKmLevel,row.midLineMLevel)}}
+          {{ renText(row.midLineKmLevel, row.midLineMLevel) }}
         </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情1</el-button>
@@ -32,17 +23,12 @@
       </vxe-grid>
     </div>
     <!--  -->
-    <details-dialog
-      ref="details"
-      :search="search"
-      @notice="_notice"
-      :show.sync="isShowAdd"
-    ></details-dialog>
+    <details-dialog ref="details" :search="search" @notice="_notice" :show.sync="isShowAdd"></details-dialog>
   </div>
 </template>
 
 <script>
-import { reqRoadTunnelList ,reqRoadTunnelDel} from "@/api/propertyInfo";
+import { reqRoadTunnelList, reqRoadTunnelDel } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
@@ -53,12 +39,14 @@ export default {
         return {};
       },
     },
-    list:{}
+    list: {}
   },
   watch: {
     search: {
       handler(newName, oldName) {
         this.formInline = newName;
+        this.formInline.relationId = this.formInline.roadTypeName;
+
       },
       immediate: true,
     },
@@ -138,7 +126,7 @@ export default {
         },
       ],
 
-      typeList:[]
+      typeList: []
     };
   },
 
@@ -167,10 +155,10 @@ export default {
       this.$refs.details.getInfo(row.id);
       this.$refs.details.setIsShowBtn(false);
     },
-    renText(ss,jj){
-      let s = '',j = '';
-      if(ss) s = `k${ss}`
-      if(jj) j = `+${jj}`
+    renText(ss, jj) {
+      let s = '', j = '';
+      if (ss) s = `k${ss}`
+      if (jj) j = `+${jj}`
       return s + j;
     },
     handleDel(row) {
@@ -197,7 +185,7 @@ export default {
               console.log(err);
             });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage;
@@ -221,5 +209,4 @@ export default {
 };
 </script>
 
-<style rel="stylesheet/scss" lang="scss">
-</style>
+<style rel="stylesheet/scss" lang="scss"></style>

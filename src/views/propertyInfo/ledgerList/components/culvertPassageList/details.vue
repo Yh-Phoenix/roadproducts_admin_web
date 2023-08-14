@@ -19,9 +19,9 @@
       >
         <el-row>
           <el-col :span="9">
-            <el-form-item label="路线名称：" prop="roadId">
+            <el-form-item label="路线名称：" prop="roadDesc">
               <el-select
-                v-model="ruleForm.roadId"
+                v-model="ruleForm.roadDesc"
                 clearable
                 placeholder="请选择"
                 @change="setInitPage"
@@ -79,7 +79,7 @@
           <el-col :span="9">
             <el-form-item label="单位名称：">
               <el-select
-                v-model="ruleForm.companyId"
+                v-model="ruleForm.companyDesc"
                 clearable
                 placeholder="请选择"
                 @change="setZDID"
@@ -97,7 +97,7 @@
           <el-col :span="12">
             <el-form-item label="路产保护中队：">
               <el-select
-                v-model="ruleForm.orgId"
+                v-model="ruleForm.orgDesc"
                 clearable
                 placeholder="请选择"
                 disabled
@@ -183,9 +183,9 @@
             </el-row>
             <el-row>
               <el-col :span="9">
-                <el-form-item label="所属互通：" prop="rampId">
+                <el-form-item label="所属互通：" prop="interFlowId">
                   <el-select
-                    v-model="ruleForm.rampId"
+                    v-model="ruleForm.interFlowId"
                     placeholder="请选择"
                     @change="changeInterFlowDesc"
                   >

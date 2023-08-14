@@ -3,9 +3,40 @@
   <div class="r_page">
     <!-- 表格数据 -->
     <div>
-      <div>
+
+      <el-row class="second-list">
+        <el-col :span="1.5" style="margin: 15px 10px;">
+          附属设施：
+        </el-col>
+
+        <el-col :span="20">
+          <el-radio-group fill="#fdab35" @input="setInput" v-model="roadTypeName">
+            <el-radio-button v-for="item in typeList" :key="item.id" :label="item.label"></el-radio-button>
+          </el-radio-group>
+        </el-col>
+
+      </el-row>
+
+
+      <el-row class="third-list" v-show="typeList[levelIndex].children">
+        <el-col :span="1.5" style="margin: 0px 10px;">
+          {{ roadTypeName }}：
+        </el-col>
+
+        <el-col :span="20">
+          <el-radio-group text-color="#f98f62"  @input="setThirdLabel" v-model="levelLabel">
+            <el-radio-button v-for="item in typeList[levelIndex].children" :key="item.id"
+              :label="item.label"></el-radio-button>
+          </el-radio-group>
+        </el-col>
+
+      </el-row>
+
+
+
+      <el-row>
         <el-form :inline="true" label-width="100px" ref="ruleForm" :model="formInline" class="demo-form-inline">
-  
+
 
           <el-form-item label="单位名称：" prop="companyId">
             <el-select v-model="formInline.companyId" clearable placeholder="请选择" @change="setZDID">
@@ -25,22 +56,22 @@
                 :value="item.roadCode"></el-option>
             </el-select>
           </el-form-item>
-       
+
 
           <el-form-item>
             <el-button type="primary" @click="onSubmit">查询</el-button>
             <el-button @click="resetForm('ruleForm')">重置</el-button>
           </el-form-item>
         </el-form>
-      </div>
-    
+      </el-row>
 
+      <slot></slot>
 
-      附属设施 &nbsp;&nbsp;<el-radio-group @input="setInput" v-model="roadTypeName">
-        <el-radio-button v-for="item in typeList" :key="item.id" :label="item.label"></el-radio-button>
-      </el-radio-group>
       <!-- <el-divider></el-divider> -->
-      <el-row style="margin: 20px 0">
+
+
+
+      <el-row style="margin: 40px 0 20px;">
         <el-button @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
       </el-row>
       <!-- <el-divider></el-divider> -->
@@ -74,7 +105,7 @@ export default {
     return {
       isShowAdd: false,
       formInline: {
-        relationId: "118",
+        relationId: "",
         upAndDownDirectionId: "",
         spanLengthTypeId: "",
         installationTypeId: "",
@@ -388,18 +419,21 @@ export default {
       ssTypeList: [],
       sswzList: [],
       depList: [],
+
+      // 三级列表显示的索引值
+      levelIndex: 0,
+      levelLabel: ''
     };
   },
 
   created() {
-    this.getData();
     this.initData();
-    // console.log(this.list);
     this.typeList = this.list
     if (this.list) {
       this.roadTypeName = this.list[0].label
       this.roadTypeCode = this.list[0].id
-
+      this.levelLabel = this.list[0].children[0].label
+      this.formInline.relationId = this.list[0].children[0].id
 
       this.list.map(item => {
         this.colTitle[item.label] = [
@@ -453,6 +487,7 @@ export default {
       })
 
     }
+    this.getData();
 
     // console.log(this.colTitle);
 
@@ -507,18 +542,40 @@ export default {
         return;
       }
     },
+
+    // 三级列表选择
+    setThirdLabel(e) {
+
+      this.typeList[this.levelIndex].children.map(item => {
+        if (e == item.label) {
+          console.log(item);
+          this.formInline.relationId = item.id;
+          return
+        }
+      })
+      this.getData();
+
+      // console.log(this.levelLabel);
+    },
+
     setInput(e) {
+
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
           // this.formInline.relationId = this.typeList[i].value;
           this.formInline.relationId = this.typeList[i].id;
           this.formInline.roadTypeName = this.typeList[i].label
           this.formInline.roadTypeCode = this.typeList[i].id
-          console.log(this.formInline);
+          this.levelIndex = i
 
           break;
         }
       }
+
+      console.log(this.typeList[this.levelIndex].children);
+
+
+
       this.getData();
     },
     _notice() {
@@ -603,13 +660,33 @@ export default {
 
 
 <style lang="scss" scoped>
-
 .app-container {
- background-color: #fff;
+  background-color: #fff;
 }
+
+.second-list ::v-deep.el-radio-button .el-radio-button__inner {
+  border-left: 1px solid #DCDFE6;
+  margin-bottom: 10px;
+}
+
+.third-list {
+  margin: 15px 0 25px;
+
+  & ::v-deep.el-radio-button .el-radio-button__inner {
+    border: none;
+    height: 16px;
+    border-right: 1px solid #DCDFE6;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+    background-color: #fff;
+  }
+}
+
 
 .r_page {
   padding: 20px;
 }
-
 </style>

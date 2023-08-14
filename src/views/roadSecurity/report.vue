@@ -678,7 +678,8 @@ export default {
             this.$message.success(
               this.edit ? "巡查任务编辑成功!" : "巡查任务创建成功!"
             );
-            this.$router.push("/roadSecurity/roadSecurityList");
+            this.$router.go(-1)
+            // this.$router.push("/roadSecurity/roadSecurityList");
             this.resetForm("queryForm");
           }
         } else {

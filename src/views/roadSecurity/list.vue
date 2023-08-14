@@ -39,6 +39,7 @@
 
         <template #option="{ row }">
           <div class="btn-group">
+            <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDelete(row)">删除</el-button>
             <el-button style="width: 61px; padding: 7px;" v-if="row.is_del" type="warning"
               @click="handleDel(row)">取消</el-button>
             <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
@@ -166,6 +167,14 @@ export default {
         })
         .catch(() => { });
     },
+
+
+    handleDelete(data) {
+      reqTReportRoadInfoRemove(data.id).then((res) => {
+        this.getData()
+      })
+    },
+
     async setDel(row) {
       let res = await reqTReportRoadInfoRemove(row.id);
       console.log(res);
@@ -234,11 +243,11 @@ export default {
       this.table.loading = false;
     },
 
-    setStatusColor( {row,columnIndex}) {
-      if (row.statusName == '已指派'&&columnIndex==7) {
-        return {color:'#0084FF'}
-      }else if(row.statusName == '巡查中' &&columnIndex==7 ){return {color:'#FF7E00'}}
-      else if(columnIndex==7){return {color:'#B35DB8'}}
+    setStatusColor({ row, columnIndex }) {
+      if (row.statusName == '已指派' && columnIndex == 7) {
+        return { color: '#0084FF' }
+      } else if (row.statusName == '巡查中' && columnIndex == 7) { return { color: '#FF7E00' } }
+      else if (columnIndex == 7) { return { color: '#B35DB8' } }
     }
   },
 };

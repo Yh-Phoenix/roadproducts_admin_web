@@ -2,16 +2,18 @@
 <template>
   <div>
     <!-- 表格数据 -->
-    <div style="margin-top: 40px">
-      <div>
-        {{ formInline.roadTypeCode }}
+    <div>
+      <div style="margin: 0 20px 15px">
+        {{ formInline.roadTypeCode }}：
 
-        <el-radio-group @input="setInput" v-model="roadTypeName">
+        <el-radio-group fill="#fdab35" @input="setInput" v-model="roadTypeName">
           <el-radio-button v-for="item in typeList" :key="item.value" :label="item.label"></el-radio-button>
         </el-radio-group>
       </div>
-      <el-divider></el-divider>
-      <el-button @click="setAdd" icon="el-icon-plus" type="primary">新增1</el-button>
+
+      <slot></slot>
+
+      <el-button style="margin-top: 35px;" @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
       <el-divider></el-divider>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="roadTypeName == '互通' ? columns : columns2"
@@ -51,9 +53,12 @@ export default {
   watch: {
     search: {
       handler(newName, oldName) {
-        console.log(newName)
         this.formInline = newName;
         this.formInline.relationId = this.roadTypeCode;
+
+
+        // console.log(this.formInline)
+
       },
       immediate: true,
     },
@@ -62,8 +67,8 @@ export default {
     return {
       isShowAdd: false,
       formInline: {},
-      roadTypeName: "互通",
-      roadTypeCode: "111",
+      roadTypeName: "",
+      roadTypeCode: "",
       table: {
         loading: false,
         page: {
@@ -177,23 +182,27 @@ export default {
         },
       ],
       typeList: [
-        {
-          label: "互通",
-          value: "111",
-        },
-        {
-          label: "连接线",
-          value: "112",
-        },
+        // {
+        //   label: "互通",
+        //   value: "111",
+        // },
+        // {
+        //   label: "连接线",
+        //   value: "112",
+        // },
       ],
     };
   },
 
   created() {
-    // this.getData();
     this.typeList = this.list
     this.roadTypeName = this.list[0]?.label
     this.roadTypeCode = this.list[0]?.id
+
+    this.formInline.relationId = this.list[0]?.id
+    // console.log(this.list);
+    // this.getData();
+
   },
   methods: {
     renText(ss, jj) {
@@ -206,6 +215,9 @@ export default {
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
           this.formInline.relationId = this.typeList[i].id;
+
+
+
           break;
         }
       }
@@ -270,7 +282,9 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
-      console.log(param);
+      param.roadTypeName = ''
+      param.roadTypeCode = ''
+      // console.log(param);
       const res = await reqUnMainLinkInfoList(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;

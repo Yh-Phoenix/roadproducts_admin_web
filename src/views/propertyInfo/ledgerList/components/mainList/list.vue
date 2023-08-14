@@ -2,10 +2,12 @@
 <template>
   <div>
     <!-- 表格数据 -->
-    <div style="margin-top: 40px">
-      <div>{{ formInline.roadTypeCode }}</div>
-      <el-divider></el-divider>
-      <el-button @click="setAdd" icon="el-icon-plus" type="primary"
+    <div style="margin-top: 0px">
+      <div style="margin: 0 30px 15px">{{ formInline.roadTypeCode }}：</div>
+
+      <slot></slot>
+
+      <el-button style="margin-top: 50px;" @click="setAdd" icon="el-icon-plus" type="primary"
         >新增</el-button
       >
       <el-divider></el-divider>
@@ -141,8 +143,10 @@ export default {
   },
 
   created() {
-    // this.getData();
     this.typeList = this.list
+    console.log(this.list);
+    this.getData();
+
   },
   methods: {
     _notice() {

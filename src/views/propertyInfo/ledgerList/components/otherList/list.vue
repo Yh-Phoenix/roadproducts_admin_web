@@ -2,13 +2,15 @@
 <template>
   <div>
     <!-- 表格数据 -->
-    <div style="margin-top: 40px">
-      <div>
-        {{ formInline.roadTypeCode }}
-        <el-button type="primary">{{ roadTypeName }}</el-button>
+    <div >
+      <div style="margin:0 60px 15px">
+        {{ formInline.roadTypeCode }}：
+        <el-button style="margin-left: 8px;" type="primary">{{ roadTypeName }}</el-button>
       </div>
-      <el-divider></el-divider>
-      <el-button @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
+
+      <slot></slot>
+
+      <el-button  style="margin-top: 40px;"  @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
       <el-divider></el-divider>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
@@ -135,7 +137,6 @@ export default {
 
   created() {
     // this.getData();
-    // console.log(this.list);
     this.typeList = this.list
     if (this.list.length > 0) {
       this.roadTypeName = this.list[0]?.label
@@ -262,6 +263,10 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      param.roadTypeName = ""
+      param.roadTypeCode = ""
+      
+
       const res = await reqRoadOtherInfoList(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;

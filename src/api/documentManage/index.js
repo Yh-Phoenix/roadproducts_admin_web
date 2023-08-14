@@ -28,7 +28,8 @@ export function addStandardization(data) {
 // 下载文档
 export function downLoadDocument(data) {
   return request({
-    url: `roadProducts/pbcDocData/downloadDoc/${data.id}/219`,
+    url: `/roadProducts/attach/download/${data.id}`,
+    // url: `roadProducts/pbcDocData/downloadDoc/${data.id}/219`,
     method: 'get',
   })
 }

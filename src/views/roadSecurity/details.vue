@@ -253,7 +253,7 @@
 
 
     <div class="card">
-      <div class="title">巡查记事记录</div>
+      <div class="title">巡查记事</div>
       <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
         <div>({{ idx + 1 }}) {{ item.patrolDesc }}</div>
       </div>

@@ -4,61 +4,150 @@
     <div class="com_details">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="160px" class="demo-ruleForm">
         <div class="header">
-          <div><p>!</p> 注意：全部材料必须上传，费用全部必填，否则审批可能不通过。</div>
+          <div>
+            <p>!</p> 注意：全部材料必须上传，费用全部必填，否则审批可能不通过。
+          </div>
         </div>
         <div class="base">
-        <div class="title">材料上传</div>
+          <div class="title">材料上传</div>
           <el-row>
             <div class="line-container">
+
               <div class="bg-div">
-                <div><p>1</p>涉路施工初步审核表</div>
-<!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
-          <upload :keyId="fileKey[5]" :filesList="fileKey.doc[fileKey[5]]" @returnRes="_returnRes"
-            @returnResDel="_returnResDel" />
-<!--        </el-form-item>-->
+                <div>
+                  <p>1</p>征求意见函
+                </div>
+                <!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
+                <upload :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
               </div>
+
               <div class="bg-div bg">
-                <div><p>2</p>施工方案</div>
-<!--        <el-form-item label="施工方案" prop="name">-->
-          <upload :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
-            @returnResDel="_returnResDel" />
-<!--        </el-form-item>-->
+                <div>
+                  <p>2</p>立项依据
+                </div>
+                <!--        <el-form-item label="施工方案" prop="name">-->
+                <upload :keyId="fileKey[1]" :filesList="fileKey.doc[fileKey[1]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
               </div>
             </div>
 
             <div class="line-container">
               <div class="bg-div">
-                <div><p>3</p>应急预案</div>
-<!--        <el-form-item label="应急预案" prop="name">-->
-          <upload :keyId="fileKey[1]" :filesList="fileKey.doc[fileKey[1]]" @returnRes="_returnRes"
-            @returnResDel="_returnResDel" />
-<!--        </el-form-item>-->
+                <div>
+                  <p>3</p>申请人身份证明
+                </div>
+                <!--        <el-form-item label="应急预案" prop="name">-->
+                <upload :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
               </div>
               <div class="bg-div bg">
-                <div><p>4</p>安评报告</div>
-<!--        <el-form-item label="安评报告" prop="name">-->
-          <upload :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"
-            @returnResDel="_returnResDel" />
-<!--        </el-form-item>-->
+                <div>
+                  <p>4</p>建设单位出具的安全承诺书
+                </div>
+                <!--        <el-form-item label="安评报告" prop="name">-->
+                <upload :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
               </div>
             </div>
             <div class="line-container">
               <div class="bg-div">
-                <div><p>5</p>赔补偿协议</div>
-<!--        <el-form-item label="赔补偿协议" prop="name">-->
-          <upload :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"
-            @returnResDel="_returnResDel" />
+                <div>
+                  <p>5</p>初步审核表
+                </div>
+                <!--        <el-form-item label="赔补偿协议" prop="name">-->
+                <upload :keyId="fileKey[4]" :filesList="fileKey.doc[fileKey[4]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
               </div>
-<!--        </el-form-item>-->
+              <!--        </el-form-item>-->
               <div class="bg-div bg">
-                <div><p>6</p>专家咨询意见</div>
-<!--        <el-form-item label="专家咨询意见" prop="name">-->
-          <upload :keyId="fileKey[4]" :filesList="fileKey.doc[fileKey[4]]" @returnRes="_returnRes"
-            @returnResDel="_returnResDel" />
-<!--        </el-form-item>-->
+                <div>
+                  <p>6</p>涉路施工路产赔（补）偿协议
+                </div>
+                <!--        <el-form-item label="专家咨询意见" prop="name">-->
+                <upload :keyId="fileKey[5]" :filesList="fileKey.doc[fileKey[5]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
               </div>
             </div>
+
+
+
           </el-row>
+
+          <el-row>
+            <div class="line-container">
+
+              <div class="bg-div">
+                <div>
+                  <p>7</p>评审意见
+                </div>
+                <!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
+                <upload :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
+              </div>
+
+              <div class="bg-div bg">
+                <div>
+                  <p>8</p>施工图设计
+                </div>
+                <!--        <el-form-item label="施工方案" prop="name">-->
+                <upload :keyId="fileKey[7]" :filesList="fileKey.doc[fileKey[7]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
+              </div>
+            </div>
+
+            <div class="line-container">
+              <div class="bg-div">
+                <div>
+                  <p>9</p>施工方案
+                </div>
+                <!--        <el-form-item label="应急预案" prop="name">-->
+                <upload :keyId="fileKey[8]" :filesList="fileKey.doc[fileKey[8]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
+              </div>
+              <div class="bg-div bg">
+                <div>
+                  <p>10</p>应急预案
+                </div>
+                <!--        <el-form-item label="安评报告" prop="name">-->
+                <upload :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
+              </div>
+            </div>
+            <div class="line-container">
+              <div class="bg-div">
+                <div>
+                  <p>11</p>安全技术评价报告
+                </div>
+                <!--        <el-form-item label="赔补偿协议" prop="name">-->
+                <upload :keyId="fileKey[10]" :filesList="fileKey.doc[fileKey[10]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+              </div>
+              <!--        </el-form-item>-->
+              <div class="bg-div bg">
+                <div>
+                  <p>12</p>其他材料
+                </div>
+                <!--        <el-form-item label="专家咨询意见" prop="name">-->
+                <upload :keyId="fileKey[11]" :filesList="fileKey.doc[fileKey[11]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+                <!--        </el-form-item>-->
+              </div>
+            </div>
+
+
+
+          </el-row>
+
         </div>
 
 
@@ -68,30 +157,30 @@
           <div class="title">费用明细(万元)</div>
           <div class="money-container">
             <div class="line">
-        <el-form-item label="涉路施工协调服务费" prop="servicesAmount">
-          <el-input v-model="ruleForm.servicesAmount"></el-input>
-        </el-form-item>
-        <el-form-item label="路产补偿费" prop="compAmount">
-          <el-input v-model="ruleForm.compAmount"></el-input>
-        </el-form-item>
+              <el-form-item label="涉路施工协调服务费" prop="servicesAmount">
+                <el-input v-model="ruleForm.servicesAmount"></el-input>
+              </el-form-item>
+              <el-form-item label="路产补偿费" prop="compAmount">
+                <el-input v-model="ruleForm.compAmount"></el-input>
+              </el-form-item>
             </div>
             <div class="line">
-        <el-form-item label="公路资源占用补偿费" prop="occupyCompAmount">
-          <el-input v-model="ruleForm.occupyCompAmount"></el-input>
-        </el-form-item>
-        <el-form-item label="通行费损失补偿" prop="lossCompAmount">
-          <el-input v-model="ruleForm.lossCompAmount"></el-input>
-        </el-form-item>
+              <el-form-item label="公路资源占用补偿费" prop="occupyCompAmount">
+                <el-input v-model="ruleForm.occupyCompAmount"></el-input>
+              </el-form-item>
+              <el-form-item label="通行费损失补偿" prop="lossCompAmount">
+                <el-input v-model="ruleForm.lossCompAmount"></el-input>
+              </el-form-item>
             </div>
           </div>
         </div>
 
         <div class="doc">
-        <div class="title">其他附属文件上传</div>
+          <div class="title">其他附属文件上传</div>
           <div class="doc-container">
-        <el-form-item label="附属文件上传" prop="name">
-          <upload :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel"/>
-        </el-form-item>
+            <el-form-item label="附属文件上传" prop="name">
+              <upload :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel" />
+            </el-form-item>
           </div>
         </div>
         <div class="btn">
@@ -112,19 +201,31 @@ export default {
   data() {
     return {
       fileKey: {
-        0: "sgfa",
-        1: "yjya",
-        2: "apbg",
-        3: "pbcxy",
-        4: "zxyj",
-        5: 'shb',
+        0: "yjh",
+        1: "yj",
+        2: "sfz",
+        3: "cls",
+        4: "shb",
+        5: 'pbcxy',
+        6: "zxyj",
+        7: "sgtsj",
+        8: "sgfa",
+        9: "yjya",
+        10: "apbg",
+        11: 'qt',
         doc: {
+          yjh: [],
+          yj: [],
+          sfz: [],
+          cls: [],
+          shb: [],
+          pbcxy: [],
+          zxyj: [],
+          sgtsj: [],
           sgfa: [],
           yjya: [],
           apbg: [],
-          pbcxy: [],
-          zxyj: [],
-          shb: []
+          qt: [],
         }
       },
       ruleForm: {
@@ -135,12 +236,18 @@ export default {
         businessId: this.$route.query.id,
         status: "",
         doc: {
+          yjh: [],
+          yj: [],
+          sfz: [],
+          cls: [],
+          shb: [],
+          pbcxy: [],
+          zxyj: [],
+          sgtsj: [],
           sgfa: [],
           yjya: [],
           apbg: [],
-          pbcxy: [],
-          zxyj: [],
-          shb: []
+          qt: [],
         },
         attachList: []
       },
@@ -206,6 +313,8 @@ export default {
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
           this.ruleForm.status = type
+
+          // console.log(this.ruleForm);
           const res = await materialSubmit(this.ruleForm)
           if (res.code == 200) {
             this.$message.success('提交成功！')
@@ -229,6 +338,8 @@ export default {
         this.ruleForm.attachList = [obj]
         return
       }
+      // console.log(key);
+      // console.log(obj);
       const list = this.ruleForm.doc[key].concat([obj])
       this.$nextTick(() => {
         this.$set(this.ruleForm.doc, key, list)
@@ -262,28 +373,30 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.header{
+.header {
   height: 49px;
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   display: flex;
-  align-items:center;
+  align-items: center;
   justify-content: flex-start;
   margin-bottom: 20px;
-  div{
+
+  div {
     display: flex;
-    margin-left:16px;
+    margin-left: 16px;
     font-size: 14px;
     font-family: Microsoft YaHei;
     font-weight: 400;
     color: #666666;
-    p{
+
+    p {
       margin: 0;
       width: 22px;
       height: 22px;
       background: #FFAE00;
-      color:#FEFEFF;
+      color: #FEFEFF;
       border-radius: 50%;
       line-height: 22px;
       text-align: center;
@@ -294,12 +407,14 @@ export default {
     }
   }
 }
-.base{
+
+.base {
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 }
-.bg-div{
+
+.bg-div {
   margin-left: 18px;
   margin-bottom: 12px;
   //width: 803px;
@@ -309,13 +424,15 @@ export default {
   flex: 1;
   justify-content: flex-start;
   align-items: center;
-  div{
+
+  div {
     display: flex;
     text-align: center;
     //justify-content: center;
     align-items: center;
     width: 300px;
-    p{
+
+    p {
       margin: 0;
       width: 22px;
       height: 22px;
@@ -325,43 +442,52 @@ export default {
       font-family: Arial;
       font-weight: 400;
       color: #0084FF;
-      line-height:22px;
-      margin:0 11px 0 20px;
+      line-height: 22px;
+      margin: 0 11px 0 20px;
     }
   }
 }
-.bg{
+
+.bg {
   margin-right: 16px;
 }
-.line-container{
+
+.line-container {
   display: flex;
 }
-.money{
+
+.money {
   margin-top: 21px;
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
-  .money-container{
+
+  .money-container {
     padding-left: 47px;
-    .line{
+
+    .line {
       display: flex;
-      justify-content:flex-start;
+      justify-content: flex-start;
       align-items: center;
     }
-    .line2{
+
+    .line2 {
       margin-left: 100px;
     }
   }
 }
-.doc{
+
+.doc {
   background: #FFFFFF;
-  box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   margin-top: 22px;
-  .doc-container{
+
+  .doc-container {
     padding: 15px;
   }
 }
+
 .title {
   font-size: 14px;
   font-weight: bold;
@@ -376,6 +502,7 @@ export default {
   line-height: 32px;
   padding-right: 20px;
   position: relative;
+
   &::before {
     display: block;
     content: '';
@@ -389,6 +516,7 @@ export default {
     transform: translateY(-50%);
   }
 }
+
 .btn {
   margin-top: 40px;
   text-align: center;

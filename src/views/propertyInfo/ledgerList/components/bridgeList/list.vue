@@ -2,16 +2,32 @@
 <template>
   <div>
     <!-- 表格数据 -->
-    <div style="margin-top: 40px">
-      <div>
-        {{ formInline.roadTypeCode }}
+    <div>
+      <div class=".second-list" style="margin: 0 60px 30px">
+        {{ formInline.roadTypeCode }}：
 
-        <el-radio-group @input="setInput" v-model="roadTypeName">
+        <el-radio-group style="margin-left: 8px;" @input="setInput" v-model="roadTypeName">
           <el-radio-button v-for="item in typeList" :key="item.value" :label="item.label"></el-radio-button>
         </el-radio-group>
       </div>
-      <el-divider></el-divider>
-      <el-button @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
+
+      <el-row class="third-list" v-show="typeList[levelIndex].children">
+        <el-col :span="1.5" style="margin: 0px 10px;">
+          {{ roadTypeName }}：
+        </el-col>
+
+        <el-col :span="20">
+          <el-radio-group text-color="#f98f62" @input="setThirdLabel" v-model="levelLabel">
+            <el-radio-button v-for="item in typeList[levelIndex].children" :key="item.id"
+              :label="item.label"></el-radio-button>
+          </el-radio-group>
+        </el-col>
+
+      </el-row>
+
+      <slot></slot>
+
+      <el-button style="margin-top: 40px;" @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
       <el-divider></el-divider>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
@@ -64,8 +80,8 @@ export default {
     return {
       isShowAdd: false,
       formInline: {},
-      roadTypeName: "主线桥",
-      roadTypeCode: "113",
+      roadTypeName: "",
+      roadTypeCode: "",
       table: {
         loading: false,
         page: {
@@ -344,17 +360,23 @@ export default {
           },
         ],
       },
+
+      // 三级列表显示的索引值
+      levelIndex: 0,
+      levelLabel: ''
+
     };
   },
 
   created() {
     // this.getData();
     if (this.list.length < 1) {
-          return
+      return
     }
     this.typeList = this.list
     this.roadTypeName = this.list[0]?.label
     this.roadTypeCode = this.list[0]?.id
+    console.log(this.list);
     // 把表格标题改成传进来的
     this.list.map(item => {
       this.colTitle[item.label] = [
@@ -403,10 +425,28 @@ export default {
     })
   },
   methods: {
+
+    // 三级列表选择
+    setThirdLabel(e) {
+
+      this.typeList[this.levelIndex].children.map(item => {
+        if (e == item.label) {
+          console.log(item);
+          this.formInline.relationId = item.id;
+          return
+        }
+      })
+      this.getData();
+
+      // console.log(this.levelLabel);
+    },
+
+    // 二级列表选择
     setInput(e) {
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
           this.formInline.relationId = this.typeList[i].value;
+          this.levelIndex = i
           break;
         }
       }
@@ -478,6 +518,10 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+
+      param.roadTypeName = ""
+      param.roadTypeCode = ""
+
       const res = await reqRoadBridgeInfoList(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
@@ -487,4 +531,25 @@ export default {
 };
 </script>
 
-<style rel="stylesheet/scss" lang="scss"></style>
+<style lang="scss" scoped>
+.second-list ::v-deep.el-radio-button .el-radio-button__inner {
+  border-left: 1px solid #DCDFE6;
+  margin-bottom: 10px;
+}
+
+.third-list {
+  margin: 15px 0 25px;
+
+  & ::v-deep.el-radio-button .el-radio-button__inner {
+    border: none;
+    height: 16px;
+    border-right: 1px solid #DCDFE6;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+    background-color: #fff;
+  }
+}
+</style>

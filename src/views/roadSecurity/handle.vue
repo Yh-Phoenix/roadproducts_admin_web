@@ -38,8 +38,22 @@
           {{ row.rwksTime + '~' + row.rwjsTime }}
         </template>
         <template #option="{ row }">
-          <el-button type="primary" @click="handleDetail(row, 'info')">详情</el-button>
-          <el-button type="success" v-if="row.status == 3" @click="handleDetail(row, 'edit')">审批</el-button>
+          <el-row>
+            <el-col :span="6">
+              <el-button type="text" @click="handleDelete(row)">删除</el-button>
+            </el-col>
+
+            <el-col :span="6">
+              <el-button type="text" @click="handleFallback(row)">退回</el-button>
+            </el-col>
+            <el-col :span="6">
+              <el-button type="text" @click="handleDetail(row, 'info')">详情</el-button>
+            </el-col>
+            <el-col :span="6">
+              <el-button type="text" v-if="row.status == 3" @click="handleDetail(row, 'edit')">审批</el-button>
+            </el-col>
+
+          </el-row>
         </template>
       </vxe-grid>
     </div>
@@ -47,7 +61,7 @@
 </template>
 
 <script>
-import { getclList } from '@/api/roadSecurity/index.js'
+import { reqTReportRoadInfoRemove, getclList, fallback } from '@/api/roadSecurity/index.js'
 import { getDeptList, gettVehicleInfo } from '@/api/common.js'
 export default {
   data() {
@@ -164,6 +178,21 @@ export default {
     this.getData()
   },
   methods: {
+
+    // 删除方法
+    handleDelete(data) {
+      reqTReportRoadInfoRemove(data.id).then((res) => {
+        this.getData()
+      })
+    },
+
+    // 回退方法
+    handleFallback(data) {
+      fallback(data.id).then((res) => {
+        this.getData()
+      })
+    },
+
     renPatrolRoad(row) {
       let arr = row.roadList.map(e => e.roadDesc)
       return arr.join(",");

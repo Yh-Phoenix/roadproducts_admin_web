@@ -168,9 +168,9 @@ export default {
         },
 
         // 部门级联选择器
-        handleChange(id) {
-            this.formInline.orgId = id[id.length - 1]
-            console.log(this.formInline);
+        handleChange(ids) {
+            // console.log(ids);
+            this.formInline.orgId = ids[ids.length - 1]
         },
 
         //公司选择方法 
@@ -178,16 +178,16 @@ export default {
             // 为了保证部门级联选择器 数据切换为空时报错 加一个key去识别
             this.cascaderKey++
             getDepartmentList(v).then(({ data }) => {
-                console.log(data);
+                // console.log(data);
                 this.departmentalList = data
-                console.log(this.departmentalList);
+                // console.log(this.departmentalList);
             })
         },
 
         // 获取统计数据
         async getData(obj = {}) {
             let data = await getStatisticalData(obj)
-            console.log(data);
+            // console.log(data);
             this.personnelAgeVO = data.data.personnelAgeVO
             this.sexRatioVO = data.data.sexRatioVO
             this.vehicleRatioVOList = data.data.vehicleRatioVOList
@@ -198,109 +198,24 @@ export default {
             this.vehicleMileageRangeVOList = data.data.vehicleMileageRangeVOList
         },
 
-        // 人员年龄统计echart图
-        // async initRynltj() {
-        //     this.rynltjEcharts = echarts.init(document.getElementById('rynltjEcharts'));
-        //     const picData = [
-        //         { value: this.personnelAgeVO.sixteenToTwentyNum, name: this.personnelAgeVO.sixteenToTwentyRange },
-        //         { value: this.personnelAgeVO.twentyOneToThirtyNum, name: this.personnelAgeVO.twentyOneToThirtyRange },
-        //         { value: this.personnelAgeVO.thirtyOneToFortyNum, name: this.personnelAgeVO.thirtyOneToFortyRange },
-        //         { value: this.personnelAgeVO.fortyOneToFiftyNum, name: this.personnelAgeVO.fortyOneToFiftyRange },
-        //         { value: this.personnelAgeVO.fiftyOneAndAboveNum, name: this.personnelAgeVO.fiftyOneAndAboveRange },
-        //     ]
-        //     // 配置项
-        //     this.rynltjEcharts.setOption({
-        //         tooltip: {
-        //             trigger: 'item'
-        //         },
-        //         legend: {
-        //             right: '100px',
-        //             top: '70px',
-        //             // left: 'center'
-        //             orient: 'vertical',
-        //             icon: 'circle',
-        //         },
-        //         color: ['#00A2FF', '#32C5E9', '#FFDB5C', '#FF9F7F', '#00A2FF'],
-        //         series: [
-        //             {
-        //                 type: 'pie',
-        //                 radius: ['40%', '55%'],
-        //                 avoidLabelOverlap: false,
-        //                 left: '-55%',
-        //                 label: {
-        //                     show: false,
-        //                     position: 'center'
-        //                 },
-        //                 emphasis: {
-        //                     label: {
-        //                         show: true,
-        //                         fontSize: 16,
-        //                         fontWeight: 'bold'
-        //                     }
-        //                 },
-        //                 labelLine: {
-        //                     show: false
-        //                 },
-        //                 data: picData
-        //             }
-        //         ]
-        //     })
-        // },
 
-        // 人员性别统计echart图
-        // async initRyxbtj() {
-        //     this.ryxbtjEcharts = echarts.init(document.getElementById('ryxbtjEcharts'));
-        //     const picData = [
-        //         { value: this.sexRatioVO.maleCount, name: this.sexRatioVO.maleStr + ' ' + this.sexRatioVO.femalePercentage + '%' },
-        //         { value: this.sexRatioVO.femaleCount, name: this.sexRatioVO.femaleStr + ' ' + this.sexRatioVO.malePercentage + '%' },
-        //         { value: this.sexRatioVO.unknownCount, name: this.sexRatioVO.unknownStr + ' ' + this.sexRatioVO.unknownPercentage + '%' },
-        //     ]
-        //     // 配置项
-        //     this.ryxbtjEcharts.setOption({
-        //         tooltip: {
-        //             trigger: 'item'
-        //         },
-        //         legend: {
-        //             right: '100px',
-        //             top: '70px',
-        //             // left: 'center'
-        //             orient: 'vertical',
-        //             icon: 'circle',
-        //         },
-        //         color: ['#00A2FF', '#32C5E9', '#FFDB5C', '#FF9F7F', '#00A2FF'],
-        //         series: [
-        //             {
-        //                 type: 'pie',
-        //                 radius: ['40%', '55%'],
-        //                 avoidLabelOverlap: false,
-        //                 left: '-55%',
-        //                 label: {
-        //                     show: false,
-        //                     position: 'center'
-        //                 },
-        //                 emphasis: {
-        //                     label: {
-        //                         show: true,
-        //                         fontSize: 16,
-        //                         fontWeight: 'bold'
-        //                     }
-        //                 },
-        //                 labelLine: {
-        //                     show: false
-        //                 },
-        //                 data: picData
-        //             }
-        //         ]
-        //     })
-        // },
 
-        // dom:绑定元素id dataArr:传入的数据 也就是echart需要的[{value:'',name:''}] type:echarts图类型
+        // dom:绑定元素id dataArr:传入的数据 也就是echart需要的[{value:'',name:''}] type:echarts图类型(默认是饼图)
         // 注意id 和echarts对象名字一样就不需要传echarts对象 如果不一致请传echarts对象 this.$data[dom]就是 如果不一致请传echarts对象
-        initEchartFn(dom, dataArr, type, xDataArr) {
+        initEchartFn(dom, dataArr, type, xDataArr, isZoom) { //isZoom是否开启滚动条
             //饼状图(中间空)方法 
             this.$data[dom] = echarts.init(document.getElementById(dom));
             // 配置项
             if (type == 'bar') {
+
+                let dataZoom = isZoom ? [{
+                    show: true,
+                    type: "slider",
+                    start: 0,
+                    end: 30,
+                    height: 3
+                }] : ''
+
                 this.$nextTick(() => {
                     // 绘制图表
                     this.$data[dom].setOption({
@@ -309,8 +224,35 @@ export default {
                         },
                         // color: ['#00A2FF', '#32C5E9', '#FFDB5C', '#FF9F7F', '#00A2FF'],
                         xAxis: {
-                            data: xDataArr
+                            data: xDataArr,
+                            axisLabel: {
+                                interval: 0,
+                            }
                         },
+
+                        dataZoom: dataZoom,
+
+
+                        //滚动条样式
+                        // dataZoom: [{
+                        //     type: "slider",
+                        //     show: true,
+                        //     xAxisIndex: 0,
+                        //     bottom: 10,
+                        //     start: document.body.clientWidth < 1920 ? 40 : 50,
+                        //     end: 0,
+                        //     handleSize: '0px',
+                        //     handleStyle: {
+                        //         color: "#3AAAF0",
+                        //         borderColor: "#007acc",
+                        //     },
+                        //     fillerColor: 'rgba(27, 102, 177, 1)',
+                        //     backgroundColor: "rgba(4, 28, 52, 1)",
+                        //     showDetail: true,
+                        //     borderColor: '#002944',
+                        // }],
+
+
                         yAxis: {
 
                         },
@@ -318,8 +260,18 @@ export default {
                             {
                                 type: 'bar',
                                 data: dataArr,
-                            }
-                        ]
+                                barWidth: '25%',
+                            },
+
+                        ],
+                        // itemStyle: {
+                        //     barBorderRadius: 5,
+                        //     borderWidth: 0.5,
+                        //     borderType: 'solid',
+                        //     borderColor: '#73c0de',
+                        //     shadowColor: '#5470c6',
+                        //     shadowBlur: 3
+                        // }
                     });
                     return false
                 });
@@ -430,6 +382,7 @@ export default {
 
         },
 
+        // 初始化方法
         initFn() {
             // 人员年龄统计echart图初始化
             this.initEchartFn('rynltjEcharts', [
@@ -483,7 +436,7 @@ export default {
                 rygwXArr.push(item.postName)
                 return item.postCount * 1
             })
-            this.initEchartFn('rygwtjEcharts', rygwArr, 'bar', rygwXArr)
+            this.initEchartFn('rygwtjEcharts', rygwArr, 'bar', rygwXArr, true)
 
 
 

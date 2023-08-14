@@ -1,16 +1,13 @@
 <template>
   <div class="r_pages">
-    <el-form
-      ref="ruleForm"
-      label-width="120px"
-      :inline="true"
-      :model="formInline"
-    >
+    <el-form ref="ruleForm" label-width="120px" :inline="true" :model="formInline">
       <el-form-item label="展示层级：">
         <el-checkbox label="保障中队" disabled checked />
         <el-checkbox v-model="formInline.checked2" label="路段" />
       </el-form-item>
-      <el-form-item label="部门名称：" prop="orgId">
+
+
+      <!-- <el-form-item label="部门名称：" prop="orgId">
         <el-select
           v-model="formInline.orgId"
           @change="setGetList"
@@ -24,139 +21,65 @@
             :value="item.deptId"
           ></el-option>
         </el-select>
+      </el-form-item> -->
+
+      <el-form-item label="部门名称" prop="orgId">
+        <el-cascader :options="DWList" @change="setGetList" :props="{ value: 'id' }" ></el-cascader>
       </el-form-item>
+
+
+
       <el-form-item v-if="formInline.orgId" label="路线名称：" prop="roadId">
         <el-select @change="setGetLX" v-model="formInline.roadId" clearable placeholder="请选择">
-          <el-option
-            v-for="item in XLList"
-            :key="item.roadCode"
-            :label="item.roadDesc"
-            :value="item.roadCode"
-          ></el-option>
+          <el-option v-for="item in XLList" :key="item.roadCode" :label="item.roadDesc"
+            :value="item.roadCode"></el-option>
         </el-select>
       </el-form-item>
     </el-form>
     <div>
       <div class="table-box">
-        <el-table
-          :data="midInfoData"
-          border
-          row-key="id"
-          :header-cell-style="{ background: '#eef6fa', color: '#000' }"
-          :span-method="objectSpanMethod"
-        >
+        <el-table :data="midInfoData" border row-key="id" :header-cell-style="{ background: '#eef6fa', color: '#000' }"
+          :span-method="objectSpanMethod">
           <el-table-column label="基本信息" align="center">
             <el-table-column prop="orgName" label="路产保护中队" />
-            <el-table-column
-              prop="roadDesc"
-              label="路段名称"
-              v-if="formInline.checked2"
-            />
+            <el-table-column prop="roadDesc" label="路段名称" v-if="formInline.checked2" />
           </el-table-column>
           <el-table-column label="情况概览" align="center">
             <el-table-column prop="allRoadDistance" label="路段总长(km)" />
             <el-table-column prop="mainRoadDistance" label="主线路段里程(km)" />
-            <el-table-column
-              prop="rampLineDistance"
-              label="匝道、连接线里程(km)"
-            />
+            <el-table-column prop="rampLineDistance" label="匝道、连接线里程(km)" />
             <el-table-column prop="bridgeDistance" label="桥梁里程(km)" />
             <el-table-column prop="tunnelDistance" label="隧道里程(km)" />
             <el-table-column prop="bridgeTunnelRadio" label="桥隧占比" />
           </el-table-column>
         </el-table>
       </div>
-      <el-table
-        :data="midInfoData2"
-        border
-        row-key="id"
-        :header-cell-style="{ background: '#eef6fa', color: '#000' }"
-        :span-method="objectSpanMethod"
-      >
+      <el-table :data="midInfoData2" border row-key="id" :header-cell-style="{ background: '#eef6fa', color: '#000' }"
+        :span-method="objectSpanMethod">
         <el-table-column label="基本信息" align="center">
-          <el-table-column
-            prop="orgName"
-            label="路产保护中队"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="roadDesc"
-            label="路段名称"
-            v-if="formInline.checked2"
-          />
+          <el-table-column prop="orgName" label="路产保护中队" show-overflow-tooltip />
+          <el-table-column prop="roadDesc" label="路段名称" v-if="formInline.checked2" />
         </el-table-column>
         <el-table-column label="路段情况" align="center">
-          <el-table-column
-            prop="managerRoadCount"
-            label="主线路段数"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="htCount"
-            label="互通数"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="rampCount"
-            label="匝道数"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="lineCount"
-            label="连接线数"
-            show-overflow-tooltip
-          />
+          <el-table-column prop="managerRoadCount" label="主线路段数" show-overflow-tooltip />
+          <el-table-column prop="htCount" label="互通数" show-overflow-tooltip />
+          <el-table-column prop="rampCount" label="匝道数" show-overflow-tooltip />
+          <el-table-column prop="lineCount" label="连接线数" show-overflow-tooltip />
         </el-table-column>
         <el-table-column label="桥梁情况" align="center">
-          <el-table-column
-            prop="mainBridgeCount"
-            label="主线桥(座)"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="rampBridgeCount"
-            label="匝道桥(座)"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="rampBridgeDcCount"
-            label="匝道桥(渡槽)"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="dayBridgeCount"
-            label="天桥(座)"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="sumBridge"
-            label="桥梁合计(座)"
-            show-overflow-tooltip
-          />
+          <el-table-column prop="mainBridgeCount" label="主线桥(座)" show-overflow-tooltip />
+          <el-table-column prop="rampBridgeCount" label="匝道桥(座)" show-overflow-tooltip />
+          <el-table-column prop="rampBridgeDcCount" label="匝道桥(渡槽)" show-overflow-tooltip />
+          <el-table-column prop="dayBridgeCount" label="天桥(座)" show-overflow-tooltip />
+          <el-table-column prop="sumBridge" label="桥梁合计(座)" show-overflow-tooltip />
         </el-table-column>
         <el-table-column label="涵洞情况" align="center">
-          <el-table-column
-            prop="mainLineCulvertCount"
-            label="主线涵洞(座)"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="rampCulvertCount"
-            label="匝道涵洞(座)"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="sumCulvert"
-            label="涵洞合计(座)"
-            show-overflow-tooltip
-          />
+          <el-table-column prop="mainLineCulvertCount" label="主线涵洞(座)" show-overflow-tooltip />
+          <el-table-column prop="rampCulvertCount" label="匝道涵洞(座)" show-overflow-tooltip />
+          <el-table-column prop="sumCulvert" label="涵洞合计(座)" show-overflow-tooltip />
         </el-table-column>
         <el-table-column label="隧道情况" align="center">
-          <el-table-column
-            prop="tunnelCount"
-            label="隧道(座)"
-            show-overflow-tooltip
-          />
+          <el-table-column prop="tunnelCount" label="隧道(座)" show-overflow-tooltip />
         </el-table-column>
       </el-table>
     </div>
@@ -166,6 +89,8 @@
 import { getDeptList, getDictList } from "@/api/common.js";
 import { reqRoadSituationCount } from "@/api/organizationManagement";
 import { reqUnMainLinkInfoList } from "@/api/propertyInfo";
+import { TreeDept } from "@/api/system/dept";
+
 export default {
   components: {},
   props: {
@@ -198,30 +123,32 @@ export default {
     };
   },
 
-  created() {},
+  created() { },
   methods: {
+
+
     async initData() {
       this.formInline.orgId = null;
-      const res1 = await getDeptList({ parentId: this.crow.deptId, status: 0 });
+      const res1 = await TreeDept(this.crow.deptId);
       this.DWList = res1.data;
     },
-    setCompanyVOList(tObjz){
+    setCompanyVOList(tObjz) {
 
       const tObj = tObjz.companyVOList;
 
-        tObjz.totalStr = "总计";
-        tObjz.allRoadDistance = tObjz.totalManagerRoadDistance;
-        tObjz.mainRoadDistance = tObjz.totalMainRoadDistance;
-        tObjz.rampLineDistance = tObjz.totalRampLineDistance;
-        tObjz.bridgeDistance = tObjz.totalBridgeDistance;
-        tObjz.tunnelDistance = tObjz.totalTunnelDistance;
-        tObjz.bridgeTunnelRadio = tObjz.totalBridgeTunnelRadio;
+      tObjz.totalStr = "总计";
+      tObjz.allRoadDistance = tObjz.totalManagerRoadDistance;
+      tObjz.mainRoadDistance = tObjz.totalMainRoadDistance;
+      tObjz.rampLineDistance = tObjz.totalRampLineDistance;
+      tObjz.bridgeDistance = tObjz.totalBridgeDistance;
+      tObjz.tunnelDistance = tObjz.totalTunnelDistance;
+      tObjz.bridgeTunnelRadio = tObjz.totalBridgeTunnelRadio;
 
       for (let i = 0; i < tObj.length; i++) {
         for (let v = 0; v < tObj[i].roadSituationList.length; v++) {
           tObj[i].roadSituationList[v].orgName = tObj[i].orgDesc;
           tObj[i].roadSituationList[v].allRoadDistance = tObj[i].raRoadSituationSumVO
-.sumManagerRoadDistance;
+            .sumManagerRoadDistance;
         }
 
         let obj = {};
@@ -229,19 +156,19 @@ export default {
         obj.roadSourceInfos = tObj[i].roadSituationList;
         obj.totalStr = "总计";
         obj.allRoadDistance = tObj[i].raRoadSituationSumVO
-.sumManagerRoadDistance;
+          .sumManagerRoadDistance;
         obj.mainRoadDistance = tObj[i].raRoadSituationSumVO
-.sumMainRoadDistance;
+          .sumMainRoadDistance;
         obj.rampLineDistance = tObj[i].raRoadSituationSumVO
-.sumRampLineDistance;
+          .sumRampLineDistance;
         obj.bridgeDistance = tObj[i].raRoadSituationSumVO
-.sumBridgeDistance;
+          .sumBridgeDistance;
         obj.tunnelDistance = tObj[i].raRoadSituationSumVO
-.sumTunnelDistance;
+          .sumTunnelDistance;
         obj.bridgeTunnelRadio = tObj[i].raRoadSituationSumVO
-.sumBridgeTunnelRadio;
+          .sumBridgeTunnelRadio;
         obj.midSourceInfo = obj;
-        
+
         tObj[i].midSourceInfo = obj;
       }
 
@@ -281,25 +208,25 @@ export default {
       this.midInfoData = arr;
 
     },
-    setCompanyVOList2(tObjz){
+    setCompanyVOList2(tObjz) {
 
       const tObj = tObjz.companyVOList;
 
-        tObjz.totalStr = "总计";
-        tObjz.allRoadDistance = tObjz.totalManagerRoadDistance;
-        tObjz.managerRoadCount = tObjz.totalManagerRoad;
-        tObjz.htCount = tObjz.totalHt;
-        tObjz.rampCount = tObjz.totalRamp;
-        tObjz.lineCount = tObjz.totalLine;
-        tObjz.mainBridgeCount = tObjz.totalMainBridge;
-        tObjz.rampBridgeCount = tObjz.totalRampBridge;
-        tObjz.rampBridgeDcCount = tObjz.totalRampBridgeDc;
-        tObjz.dayBridgeCount = tObjz.totalDayBridge;
-        tObjz.sumBridge = tObjz.totalBridge;
-        tObjz.mainLineCulvertCount = tObjz.totalMainLineCulvert;
-        tObjz.rampCulvertCount = tObjz.totalRampCulvert;
-        tObjz.sumCulvert = tObjz.totalCulvert;
-        tObjz.tunnelCount = tObjz.totalTunnel;
+      tObjz.totalStr = "总计";
+      tObjz.allRoadDistance = tObjz.totalManagerRoadDistance;
+      tObjz.managerRoadCount = tObjz.totalManagerRoad;
+      tObjz.htCount = tObjz.totalHt;
+      tObjz.rampCount = tObjz.totalRamp;
+      tObjz.lineCount = tObjz.totalLine;
+      tObjz.mainBridgeCount = tObjz.totalMainBridge;
+      tObjz.rampBridgeCount = tObjz.totalRampBridge;
+      tObjz.rampBridgeDcCount = tObjz.totalRampBridgeDc;
+      tObjz.dayBridgeCount = tObjz.totalDayBridge;
+      tObjz.sumBridge = tObjz.totalBridge;
+      tObjz.mainLineCulvertCount = tObjz.totalMainLineCulvert;
+      tObjz.rampCulvertCount = tObjz.totalRampCulvert;
+      tObjz.sumCulvert = tObjz.totalCulvert;
+      tObjz.tunnelCount = tObjz.totalTunnel;
 
       for (let i = 0; i < tObj.length; i++) {
         for (let v = 0; v < tObj[i].roadCountList.length; v++) {
@@ -308,36 +235,36 @@ export default {
 
         let obj = {};
 
-        obj.roadSourceInfos = tObj[i].roadCountList;     
+        obj.roadSourceInfos = tObj[i].roadCountList;
         obj.totalStr = "总计";
         obj.managerRoadCount = tObj[i].roadCountSumVO
-.sumManagerRoad;
+          .sumManagerRoad;
         obj.htCount = tObj[i].roadCountSumVO
-.sumHt;
-        obj.rampCount = tObj[i].roadCountSumVO  
-.sumRamp;
+          .sumHt;
+        obj.rampCount = tObj[i].roadCountSumVO
+          .sumRamp;
         obj.lineCount = tObj[i].roadCountSumVO
-.sumLine;
+          .sumLine;
         obj.mainBridgeCount = tObj[i].roadCountSumVO
-.sumMainBridge;
+          .sumMainBridge;
         obj.rampBridgeCount = tObj[i].roadCountSumVO
-.sumRampBridge;
+          .sumRampBridge;
         obj.rampBridgeDcCount = tObj[i].roadCountSumVO
-.sumRampBridgeDc;
+          .sumRampBridgeDc;
         obj.dayBridgeCount = tObj[i].roadCountSumVO
-.sumDayBridge;
+          .sumDayBridge;
         obj.sumBridge = tObj[i].roadCountSumVO
-.sumBridge;
+          .sumBridge;
         obj.mainLineCulvertCount = tObj[i].roadCountSumVO
-.sumMainLineCulvert;
+          .sumMainLineCulvert;
         obj.rampCulvertCount = tObj[i].roadCountSumVO
-.sumRampCulvert;
+          .sumRampCulvert;
         obj.sumCulvert = tObj[i].roadCountSumVO
-.sumCulvert;
+          .sumCulvert;
         obj.tunnelCount = tObj[i].roadCountSumVO
-.sumTunnel;
+          .sumTunnel;
         obj.midSourceInfo = obj;
-        
+
         tObj[i].midSourceInfo = obj;
       }
 
@@ -384,12 +311,21 @@ export default {
       this.setCompanyVOList(tObjz);
       this.setCompanyVOList2(tObjz);
     },
-    async setGetList(e) {
+
+    // 级联选择器
+    // handleChange(id) {
+    //   this.formInline.deptId = id[id.length - 1]
+    // },
+
+    async setGetList(id) {
+      this.formInline.orgId = id[id.length - 1]
+
       const param = {
         ...this.formInline,
         pageNum: 1,
         pageSize: 99,
       };
+      console.log(param);
       const res = await reqUnMainLinkInfoList(param);
       this.XLList = res.rows;
       this.getData();
