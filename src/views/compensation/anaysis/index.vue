@@ -4,19 +4,20 @@
     <div class="params">
       <el-form :inline="true" :model="formInline">
 
-         <el-col :span="5">
-        <el-form-item label="所属公司" v-if="gly">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
-        </el-form-item>
+        <el-col :span="5">
+          <el-form-item label="所属公司" v-if="gly">
+            <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
+              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option>
+            </el-select>
+          </el-form-item>
         </el-col>
-         <!-- 筛选组件 -->
-         <el-col :span="19">
-            <el-form-item label="">
-              <ParamsCard @parentQueryFn="getData"></ParamsCard>
-            </el-form-item>
-          </el-col>
+        <!-- 筛选组件 -->
+        <el-col :span="19">
+          <el-form-item label="">
+            <ParamsCard @parentQueryFn="getData"></ParamsCard>
+          </el-form-item>
+        </el-col>
 
         <!-- <el-form-item label="">
           <el-radio v-model="radio" label="1">按年</el-radio>
@@ -44,7 +45,7 @@
           <img src="@/assets/icons/001.png" alt="" />
         </div>
         <div class="t_right">
-          <div class="title">路赔事件次数</div>
+          <div class="title">路赔事件次数{{ this.queryType }}</div>
           <div class="num">
             <span>{{
               statClaimSummary.claimCnt ? statClaimSummary.claimCnt : 0
@@ -84,7 +85,7 @@
           <img src="@/assets/icons/002.png" alt="" />
         </div>
         <div class="t_right">
-          <div class="title">路赔补偿总金额</div>
+          <div class="title">路赔补偿总金额{{ this.queryType }}</div>
           <div class="num">
             <span>{{
               statClaimSummary.claimAmount ? statClaimSummary.claimAmount : 0
@@ -119,7 +120,7 @@
           <img src="@/assets/icons/003.png" alt="" />
         </div>
         <div class="t_right">
-          <div class="title">各公司赔补偿数量占比</div>
+          <div class="title">各公司赔补偿数量占比{{ this.queryType }}</div>
           <div class="i_list">
             <div class="i_item" v-for="(item, idx) in claimOrgList" :key="idx">
               {{ item.orgDesc }}：<span>{{ item.claimCntRatio }}%</span>
@@ -132,7 +133,7 @@
           <img src="@/assets/icons/006.png" alt="" />
         </div>
         <div class="t_right">
-          <div class="title">各公司赔补偿金额占比</div>
+          <div class="title">各公司赔补偿金额占比{{ this.queryType }}</div>
           <div class="i_list">
             <div class="i_item" v-for="(item, idx) in claimOrgList" :key="idx">
               {{ item.orgDesc }}：<span>{{ item.claimAmountRatio }}%</span>
@@ -144,15 +145,15 @@
     <div class="b_list">
       <div class="b_left" style="display:flex;">
         <div class="time">
-          <p>事件处理时间</p>
+          <p>事件处理时间{{ this.queryType }}</p>
           <div id="timeChart" style="height: 240px; width: 80%"></div>
         </div>
         <div class="position">
-          <p>赔补偿的事故类型占比</p>
+          <p>赔补偿的事故类型占比{{ this.queryType }}</p>
           <div ref="cChart" style="width: 90%; height: 235px"></div>
         </div>
         <div class="acident">
-          <p>各月路赔发生情况</p>
+          <p>各月路赔发生情况{{ this.queryType }}</p>
 
           <!-- <div ref="tChart" style="height: 235px; width: 100%"></div> -->
 
@@ -186,7 +187,7 @@
       <div class="bottom" style="display: flex">
         <div class="b_right">
           <div class="pc">
-            <p>赔补偿数量月排名</p>
+            <p>赔补偿数量月排名{{ this.queryType }}</p>
             <div class="b_table">
               <div class="t_item header">
                 <div class="item">排名</div>
@@ -240,7 +241,7 @@
         </div>
         <div class="b_right">
           <div class="pm">
-            <p>公司赔补偿数量排名</p>
+            <p>公司赔补偿数量排名{{ this.queryType }}</p>
             <div class="b_table">
               <div class="t_item header">
                 <div class="item">排名</div>
@@ -293,7 +294,7 @@
           <!--        </div>-->
         </div>
         <div class="income">
-          <p>各月路赔收入情况</p>
+          <p>各月路赔收入情况{{ this.queryType }}</p>
           <!-- <div id="t1Chart" style="height: 235px; width: 100%"></div> -->
           <!-- 数据多时转换成表格 -->
           <div class="b_table">
@@ -318,13 +319,13 @@
     </div>
     <div class="charts_list">
       <div class="c_item" v-if="gly">
-        <div class="title">2023年集团公司路赔事件数量占比</div>
+        <div class="title">2023年集团公司路赔事件数量占比{{ this.queryType }}</div>
         <div class="chart">
           <div ref="pChart" style="width: 100%; height: 235px"></div>
         </div>
       </div>
       <div class="c_item" v-if="gly">
-        <div class="title">2023年集团公司路赔收入占比（万元）</div>
+        <div class="title">2023年集团公司路赔收入占比（万元）{{ this.queryType }}</div>
         <div class="chart">
           <div ref="sChart" style="width: 100%; height: 235px"></div>
         </div>
@@ -367,6 +368,7 @@ export default {
       depList: [],
       formInline: {
         companyId: "",
+        timeType:'MONTH'
         // year: moment(new Date()).format("YYYY"),
         // month: moment(new Date()).format('MM')
       },
@@ -375,6 +377,15 @@ export default {
       radio: '1',
 
     };
+  },
+  computed: {
+    // 当前是按本月查询 还是本年查询
+    queryType() {
+      let str = this.formInline.timeType == 'MONTH' ? '(本月)' : '(本年)'
+      if (this.formInline.timeType == 'CUSTOM') str = ''
+      return str
+    }
+
   },
   watch: {
     activeName: {
@@ -462,6 +473,9 @@ export default {
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
         param.timeType = propsObj.timeType || 'MONTH'
       }
+
+      this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
+
 
       // 当按月查询时修改字段值(废弃)
       // param.year = this.radio == '1' ? param.year : param.month
@@ -585,7 +599,7 @@ export default {
       //     ]
       //   }
       // )
-    
+
       if (this.gly) {
         pChartOption.init(this.$refs["pChart"]);
         pChartOption2.init(this.$refs["sChart"]);
@@ -605,6 +619,7 @@ export default {
   height: 65px;
   padding: 15px;
   box-sizing: border-box;
+
   .el-radio {
     margin-right: 10px;
   }
@@ -822,84 +837,86 @@ export default {
 
   .income,
   .acident {
-      .b_table {
-        height: 80%;
-        background: #FFFFFF;
-        // border: 1px solid #E0E0E0;
-        padding: 0 12px 12px;
-        margin-top: 12px;
-        box-sizing: border-box;
-        overflow-x: hidden;
-        overflow-y: auto;
-        position: relative;
+    .b_table {
+      height: 80%;
+      background: #FFFFFF;
+      // border: 1px solid #E0E0E0;
+      padding: 0 12px 12px;
+      margin-top: 12px;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
 
-        &::-webkit-scrollbar {
-          display: none
-        }
+      &::-webkit-scrollbar {
+        display: none
+      }
 
 
-        .t_item {
-          width: 100%;
-          height: 40px;
+      .t_item {
+        width: 100%;
+        height: 40px;
+        display: flex;
+        justify-content: space-between;
+
+        .item {
+          flex: 1;
+          font-size: 14px;
+          color: #999999;
+          border-bottom: 1px solid #EAEAEA;
           display: flex;
-          justify-content: space-between;
-          .item {
-            flex: 1;
-            font-size: 14px;
-            color: #999999;
-            border-bottom: 1px solid #EAEAEA;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-          }
-
-          .one {
-            width: 22px;
-            height: 22px;
-            background: #FF0202;
-            border-radius: 50%;
-            color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-          }
-          .two {
-            width: 22px;
-            height: 22px;
-            background: #FF7302;
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-          }
-
-          .three {
-            width: 22px;
-            height: 22px;
-            background: #FFAF02;
-            border-radius: 50%;
-            color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-          }
+          justify-content: center;
+          align-items: center;
         }
 
-        .header {
-          background: #F1F6FF;
-          position: sticky;
-          left: 0;
-          top: 0;
-          z-index: 1;
+        .one {
+          width: 22px;
+          height: 22px;
+          background: #FF0202;
+          border-radius: 50%;
+          color: #fff;
+          display: flex;
+          justify-content: center;
+          align-items: center;
 
-          .item {
-            border: none;
-          }
+        }
+
+        .two {
+          width: 22px;
+          height: 22px;
+          background: #FF7302;
+          color: #fff;
+          border-radius: 50%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .three {
+          width: 22px;
+          height: 22px;
+          background: #FFAF02;
+          border-radius: 50%;
+          color: #fff;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+
+      .header {
+        background: #F1F6FF;
+        position: sticky;
+        left: 0;
+        top: 0;
+        z-index: 1;
+
+        .item {
+          border: none;
         }
       }
     }
+  }
 
   .acident {
     width: 547px;
@@ -913,7 +930,7 @@ export default {
       margin: 0
     }
 
-  
+
 
   }
 

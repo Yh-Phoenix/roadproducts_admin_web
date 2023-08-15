@@ -59,7 +59,7 @@
 
     <div class="chart-card-list">
 
-      <ChartCard :title="'各公司清障救援工单占比统计'">
+      <ChartCard :title="'各公司清障救援工单占比统计'+queryType">
 
         <div ref="pbcChart-gd" style="width: 86%; height: 235px; margin: 0 auto;"></div>
 
@@ -68,7 +68,7 @@
 
       </ChartCard>
 
-      <ChartCard :title="'各公司清障救援工单数（次）统计'">
+      <ChartCard :title="'各公司清障救援工单数（次）统计'+queryType">
 
         <div class="b_table">
           <div class="t_item header">
@@ -94,7 +94,7 @@
       </ChartCard>
 
 
-      <ChartCard :title="'各公司清障救援作业里程（km）统计'">
+      <ChartCard :title="'各公司清障救援作业里程（km）统计'+queryType">
         <!-- <div ref="tChart" style="height: 314px; width: 100%"></div> -->
         <!-- <div ref="pbcChart" style="width: 70%; height: 235px; margin: 0 auto;"></div> -->
 
@@ -121,13 +121,13 @@
 
 
 
-      <ChartCard :title="'各公司清障救援收入占比统计'">
+      <ChartCard :title="'各公司清障救援收入占比统计'+queryType">
         <div ref="pbcChart" style="width: 70%; height: 235px; margin: 0 auto;"></div>
 
       </ChartCard>
 
 
-      <ChartCard :title="'各公司清障救援收入（万元）统计'">
+      <ChartCard :title="'各公司清障救援收入（万元）统计'+queryType">
 
         <!-- <div ref="tChart-sr" style="width: 70%; height: 235px; margin: 0 auto;"></div> -->
 
@@ -167,7 +167,7 @@
 
       </ChartCard> -->
 
-      <ChartCard :title="'清障救援类型占比'">
+      <ChartCard :title="'清障救援类型占比'+queryType">
 
         <div ref="sChart" style="width: 70%; height: 235px; margin: 0 auto;"></div>
 
@@ -220,7 +220,8 @@ export default {
       formInline: {
         companyId: "",
         date: moment(new Date()).format('YYYY'),
-        month: moment(new Date()).format('MM')
+        month: moment(new Date()).format('MM'),
+        timeType: 'MONTH'
       },
       // 单选框绑定数据
       radio: '1',
@@ -287,6 +288,13 @@ export default {
       return data;
     },
 
+    // 当前是按本月查询 还是本年查询
+    queryType() {
+      let str =   this.formInline.timeType == 'MONTH'?'(本月)':'(本年)'
+      if (this.formInline.timeType=='CUSTOM') str = '' 
+      return str
+    }
+
   },
 
   components: {
@@ -338,12 +346,12 @@ export default {
     async getData(propsObj) {
       let obj = {};
       obj.companyId = this.formInline.companyId;
-      obj.year = this.radio == '1' ? this.formInline.date : this.formInline.month;
-      obj.yearMonth = this.formInline.time;
+      // obj.year = this.radio == '1' ? this.formInline.date : this.formInline.month;
+      // obj.yearMonth = this.formInline.time;
       obj.orgType = this.activeName == 1 ? 2 : this.activeName == 2 ? 1 : null;
-      // 时间类型
+      // 时间类型(默认查月)
       obj.timeType = 'MONTH'
-      
+
       // 自定义就都传
       if (propsObj && propsObj.timeType == 'CUSTOM') {
         obj.timeType = propsObj.timeType
@@ -352,6 +360,10 @@ export default {
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
         obj.timeType = propsObj.timeType
       }
+
+      this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
+
+
       const res = await reqGetCount(obj)
       console.log(res.data);
 

@@ -41,7 +41,7 @@
 
           </el-row>
 
-          <el-row>
+          <!-- <el-row>
             <el-col :span="12">
               <el-form-item label="技术等级：" prop="technicalLevel">
                 <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择">
@@ -49,7 +49,7 @@
                     :value="item.dictValue"></el-option>
                 </el-select> </el-form-item>
             </el-col>
-          </el-row>
+          </el-row> -->
         </div>
 
         <div class="card">
@@ -345,6 +345,7 @@ export default {
     text-align: center;
     border-bottom-right-radius: 999px;
     position: relative;
+    margin-bottom: 15px;
 
     &::before {
       display: block;

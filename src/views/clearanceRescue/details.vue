@@ -69,7 +69,8 @@
             <el-col :span="4">
               <div class="tb_item">
                 <div class="left">桩号位置:</div>
-                <div class="right" :title="'K' + detailInfo.locationKm + '+' + detailInfo.locationM">K{{ detailInfo.locationKm
+                <div class="right" :title="'K' + detailInfo.locationKm + '+' + detailInfo.locationM">K{{
+                  detailInfo.locationKm
                 }}+{{ detailInfo.locationM }}</div>
               </div>
             </el-col>
@@ -441,8 +442,7 @@
             <el-rate v-model="zlfw.rate"></el-rate>
           </div>
 
-          <div class="star-rating" v-if="hf == 2"><el-rate  disabled
-              v-model="detailInfo.rate"></el-rate></div>
+          <div class="star-rating" v-if="hf == 2"><el-rate disabled v-model="detailInfo.rate"></el-rate></div>
 
           <div class="customer-view" v-if="hf == 1"><el-input type="textarea" :rows="4" placeholder="客户意见"
               v-model="zlfw.customerCommt"></el-input>
@@ -613,10 +613,12 @@ export default {
             id: this.$route.query.id,
             status: this.param.status,
             spyj: this.param.spyj,
-            singLssue: user.userName,
+            // singLssue: user.userName,
             singLssueId: user.userId,
             approver: user.userName
           };
+
+          console.log(obj);
           addClearanceRescue(obj, "edit")
             .then((res) => {
               let { code, msg } = res;
@@ -948,4 +950,5 @@ export default {
   ::v-deep .el-rate__icon {
     font-size: 35px;
   }
-}</style>
+}
+</style>

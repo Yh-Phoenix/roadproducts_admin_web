@@ -24,7 +24,9 @@
         </template> -->
         <template #option="{ row }">
           <el-button type="primary" @click="handleDel(row.id)">删除</el-button>
-          <el-button type="primary" @click="handleDownLoad(row.id)">下载</el-button>
+          <el-button type="primary" @click="handleDownLoad(row.id)">
+              下载
+          </el-button>
 
         </template>
       </vxe-grid>
@@ -226,7 +228,7 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(async () => {
-        await downLoadDocument({id})
+        await downLoadDocument({ id })
         this.$message({
           type: 'success',
           message: '下载成功!'

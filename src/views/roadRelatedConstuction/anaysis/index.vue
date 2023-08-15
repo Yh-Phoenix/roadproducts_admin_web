@@ -37,7 +37,7 @@
       <div class="t_item">
 
         <div class="t_right">
-          <div class="title">涉路施工次数</div>
+          <div class="title">涉路施工次数{{ queryType }}</div>
           <div class="num">
             <span>{{ info.statSummary && info.statSummary.totalCount }}</span>次
           </div>
@@ -66,7 +66,7 @@
       <div class="t_item t_item2">
 
         <div class="t_right">
-          <div class="title">涉路施工赔偿总金额</div>
+          <div class="title">涉路施工赔偿总金额{{ queryType }}</div>
           <div class="num">
             <span>{{ info.statSummary && info.statSummary.totalAmount }}</span>元
           </div>
@@ -90,7 +90,7 @@
       <div class="t_item t_item3" style="padding-right: 10px;">
 
         <div class="t_right">
-          <div class="title">涉路施工赔偿数量占比</div>
+          <div class="title">涉路施工赔偿数量占比{{ queryType }}</div>
           <div class="i_list">
             <div class="i_item" v-for="(item, index) in info.statOrgList" :key="index">
               {{ item.orgName && item.orgName.slice(0, 4) }}：<span>{{ item.totalCountRatio }}%</span>
@@ -107,7 +107,7 @@
 
     <div class="card-list">
 
-      <ChartCard :title="'各月涉路施工数量情况'">
+      <ChartCard :title="'各月涉路施工数量情况'+ queryType">
 
         <!-- <div v-if="statTimeList.length > 1" ref="tChartNum" style="height: 314px;width: 100%;"></div> -->
 
@@ -130,7 +130,7 @@
 
       </ChartCard>
 
-      <ChartCard :title="'各月涉路施工赔补偿收入情况'">
+      <ChartCard :title="'各月涉路施工赔补偿收入情况'+ queryType">
 
         <!-- <div ref="tChart" style="height: 314px;width: 100%;"></div> -->
 
@@ -153,11 +153,11 @@
 
       </ChartCard>
 
-      <ChartCard :title="'涉路施工赔补偿数量占比'">
+      <ChartCard :title="'涉路施工赔补偿数量占比'+ queryType">
         <div ref="pbcChart" style="width:100%;height:235px"></div>
       </ChartCard>
 
-      <ChartCard :title="'涉路施工赔补偿月排名'">
+      <ChartCard :title="'涉路施工赔补偿月排名'+ queryType">
 
         <div class="b_table">
           <div class="t_item header">
@@ -177,7 +177,7 @@
 
       </ChartCard>
 
-      <ChartCard :title="'公司涉路施工赔补偿月排名'">
+      <ChartCard :title="'公司涉路施工赔补偿月排名'+ queryType">
 
         <div class="b_table">
           <div class="t_item header">
@@ -273,6 +273,8 @@ export default {
       activeName: 1,
       formInline: {
         companyId: "",
+        timeType: 'MONTH'
+
         // year: moment(new Date()).format('YYYY'),
         // month: moment(new Date()).format('MM')
 
@@ -314,6 +316,18 @@ export default {
     this.getDptData();
     this.getData();
   },
+
+  computed: {
+    // 当前是按本月查询 还是本年查询
+    queryType() {
+      let str = this.formInline.timeType == 'MONTH' ? '(本月)' : '(本年)'
+      if (this.formInline.timeType == 'CUSTOM') str = ''
+      return str
+    }
+
+  },
+
+
   methods: {
     async getDptData() {
       const res = await getDeptList({ parentId: 100, status: 0 });
@@ -330,6 +344,7 @@ export default {
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
         param.timeType = propsObj.timeType || 'MONTH'
       }
+      this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
 
       const res = await getRoadConstruct(param)
       this.info = res.data

@@ -2,18 +2,26 @@
 <template>
   <div class="app-container">
     <div class="com_details">
-      <el-form :model="ruleForm" label-width="120px">
+      <el-form :model="ruleForm" label-width="150px">
         <div class="title">许可书上传</div>
-        <el-divider></el-divider>
-        <el-form-item label="行政许可决定书" prop="name">
-          <upload :objParams="{describe:'可上传文件，图片'}" :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel" />
+
+        <el-form-item label="施工日期" prop="date">
+          <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
+            end-placeholder="结束日期">
+          </el-date-picker>
         </el-form-item>
-        <el-divider></el-divider>
-        <div class="btn">
-          <el-button @click="goBack()">返回</el-button>
-          <el-button type="primary" @click="submitForm()">提交</el-button>
-        </div>
+
+        <el-form-item label="行政许可决定书" prop="name">
+          <upload :objParams="{ describe: '可上传文件，图片' }" :filesList="filesList" @returnRes="_returnRes"
+            @returnResDel="_returnResDel" />
+        </el-form-item>
+
       </el-form>
+    </div>
+
+    <div class="btn">
+      <el-button @click="goBack()">返回</el-button>
+      <el-button type="primary" @click="submitForm()">提交</el-button>
     </div>
   </div>
 </template>
@@ -30,7 +38,8 @@ export default {
       ruleForm: {
         businessId: '',
         status: 4,
-        license: ''
+        license: '',
+        date: ''
       },
     };
   },
@@ -87,6 +96,8 @@ export default {
       }
     },
     async submitForm() {
+
+
       if (this.imgsList.length <= 0) {
         this.$message.warning('行政许可决定书不能为空！')
       }
@@ -106,9 +117,36 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.title {
-  font-size: 17px;
-  font-weight: bold;
+
+
+.com_details {
+  background-color: #fff;
+
+  .title {
+    width: 105px;
+    height: 32px;
+    line-height: 32px;
+    background: #FDEAE3;
+    border-radius: 4px;
+    text-align: center;
+    margin-bottom: 15px;
+    border-bottom-right-radius: 999px;
+    position: relative;
+
+    &::before {
+      display: block;
+      content: '';
+      width: 3px;
+      height: 40%;
+      background-color: #FF7800;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+  }
+
 }
 
 .btn {

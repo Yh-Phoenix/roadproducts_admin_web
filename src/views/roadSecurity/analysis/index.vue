@@ -16,6 +16,7 @@
           </el-col>
 
           <el-col :span="19">
+            
             <ParamsCard @parentQueryFn="getData"></ParamsCard>
           </el-col>
 
@@ -63,7 +64,7 @@
 <script>
 import moment from 'moment';
 import { getDeptList } from '@/api/common.js'
-import { getGsCountList,getIconlist } from '@/api/roadSecurity/index.js'
+import { getGsCountList, getIconlist } from '@/api/roadSecurity/index.js'
 import ParamsCard from '@/components/ParamsCard';
 
 export default {
@@ -72,6 +73,7 @@ export default {
     return {
       roles: '', //admin公司角色 
       formInline: {
+        timeType: 'MONTH',
         companyId: '', //公司id
         orgId: '', //中队id
         // year: moment(new Date()).format("YYYY"),
@@ -174,6 +176,18 @@ export default {
     this.getDptData()
     this.getData()
   },
+  computed: {
+
+    // 当前是按本月查询 还是本年查询
+    // queryType() {
+    //   let str = this.formInline.timeType == 'MONTH' ? '(本月)' : '(本年)'
+    //   if (this.formInline.timeType == 'CUSTOM') str = ''
+    //   console.log(str);
+    //   return str
+    // }
+
+  },
+
   methods: {
     changeTJSJ(value) {
       if (value != 3) {
@@ -188,21 +202,21 @@ export default {
     async getData(propsObj) {
       this.table.loading = true
       const param = { ...this.formInline }
-
       if (propsObj && propsObj.timeType == 'CUSTOM') {
         param.timeType = propsObj.timeType
         param.startTime = propsObj.startTime
         param.endTime = propsObj.endTime
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
-        param.timeType = propsObj.timeType || 'MONTH'
+        param.timeType = propsObj.timeType
       }
+      this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
 
       if (this.roles != 'admin') {
         param.orgId = param.companyId
         delete param.companyId
       }
       const res = await getGsCountList(param)
-      let {data} = await getIconlist(param)
+      let { data } = await getIconlist(param)
       // console.log(data);
       // console.log(res);
       // this.table.datas = res.tableDataInfo?.rows

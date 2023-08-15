@@ -1,497 +1,347 @@
 <template>
   <div class="app-container">
-    <el-dialog
-      title="桥梁"
-      :visible.sync="isShow"
-      :isShow="show"
-      @close="[$emit('update:show', false)]"
-      append-to-body
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-    >
-      <el-form
-        :model="ruleForm"
-        :rules="rules"
-        ref="ruleForm"
-        label-width="120px"
-        class="demo-ruleForm"
-        :disabled="!isBtn"
-      >
-        <el-row>
-          <el-col :span="9">
-            <el-form-item label="路线名称：" prop="roadDesc">
-              <el-select
-                v-model="ruleForm.roadDesc"
-                clearable
-                placeholder="请选择"
-                @change="setInitPage"
-              >
-                <el-option
-                  v-for="(item,index) in roadList"
-                  :key="index"
-                  :label="item.roadDesc"
-                  :value="item.id"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="9">
-            <el-form-item label="方向：" prop="directionDesc">
-              <el-select
-                v-model="ruleForm.directionDesc"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in upAndDownList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="9">
-            <el-form-item label="路线编码：">
-              <el-input v-model="ruleForm.roadCode" disabled></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="技术等级：">
-              <el-select
-                v-model="ruleForm.technicalLevel"
-                clearable
-                placeholder="请选择"
-                disabled
-              >
-                <el-option
-                  v-for="item in stateList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="9">
-            <el-form-item label="单位名称：">
-              <el-select
-                v-model="ruleForm.companyDesc"
-                clearable
-                placeholder="请选择"
-                @change="setZDID"
-                disabled
-              >
-                <el-option
-                  v-for="item in depList"
-                  :key="item.deptId"
-                  :label="item.deptName"
-                  :value="item.deptId"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="路产保护中队：">
-              <el-select
-                v-model="ruleForm.orgDesc"
-                clearable
-                placeholder="请选择"
-                disabled
-              >
-                <el-option
-                  v-for="item in DWList"
-                  :key="item.deptId"
-                  :label="item.deptName"
-                  :value="item.deptId"
-                ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
-        </el-row>
-        <el-collapse v-model="activeNames">
-          <el-collapse-item title="桥梁信息" name="1">
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="桥梁分类：" prop="bridgeClass">
-                  <el-select
-                    v-model="ruleForm.bridgeClass"
-                    clearable
-                    placeholder="请选择"
-                    disabled
-                  >
-                    <el-option
-                      v-for="item in bridgeClassList"
-                      :key="item.deptId"
-                      :label="item.deptName"
-                      :value="item.deptId"
-                    ></el-option>
-                  </el-select>
-                </el-form-item>
-              </el-col>
-              <el-col :span="9"> </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="桥梁名称：" prop="bridgeDesc">
-                  <el-input v-model="ruleForm.bridgeDesc"></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="9">
-                <el-form-item label="桥梁代码：" prop="bridgeCode">
-                  <el-input v-model="ruleForm.bridgeCode"></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="跨径长度分类：" prop="spanLengthTypeId">
-                  <el-select
-                    v-model="ruleForm.spanLengthTypeId"
-                    clearable
-                    placeholder="请选择"
-                  >
-                    <el-option
-                      v-for="item in KJLXList"
-                      :key="item.dictValue"
-                      :label="item.dictLabel"
-                      :value="item.dictValue"
-                    ></el-option>
-                  </el-select>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="起点桩号：" prop="startLineKmLevel">
-                  <el-row>
-                    <el-col :span="12">
-                      <el-input
-                        placeholder="请输入"
-                        v-model="ruleForm.startLineKmLevel"
-                      >
-                        <template slot="prepend">k</template>
-                      </el-input>
-                    </el-col>
-                    <el-col :span="12">
-                      <el-input
-                        placeholder="请输入"
-                        v-model="ruleForm.startLineMLevel"
-                      >
-                        <template slot="prepend">+</template>
-                      </el-input>
-                    </el-col>
-                  </el-row>
-                </el-form-item>
-              </el-col>
+    <el-dialog title="桥梁" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
+      :close-on-click-modal="false" :close-on-press-escape="false">
+      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
+        :disabled="!isBtn">
 
-              <el-col :span="9">
-                <el-form-item label="终点桩号：" prop="endLineKmLevel">
-                  <el-row>
-                    <el-col :span="12">
-                      <el-input
-                        placeholder="请输入"
-                        v-model="ruleForm.endLineKmLevel"
-                      >
-                        <template slot="prepend">k</template>
-                      </el-input>
-                    </el-col>
-                    <el-col :span="12">
-                      <el-input
-                        placeholder="请输入"
-                        v-model="ruleForm.endLineMLevel"
-                      >
-                        <template slot="prepend">+</template>
-                      </el-input>
-                    </el-col>
-                  </el-row>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="中心桩号：" prop="midLineKmLevel">
-                  <el-row>
-                    <el-col :span="12">
-                      <el-input
-                        placeholder="请输入"
-                        v-model="ruleForm.midLineKmLevel"
-                      >
-                        <template slot="prepend">k</template>
-                      </el-input>
-                    </el-col>
-                    <el-col :span="12">
-                      <el-input
-                        placeholder="请输入"
-                        v-model="ruleForm.midLineMLevel"
-                      >
-                        <template slot="prepend">+</template>
-                      </el-input>
-                    </el-col>
-                  </el-row>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="功能：" prop="functionType">
-                  <el-input placeholder="请输入" v-model="ruleForm.functionType" />
-                </el-form-item>
-              </el-col>
-              <el-col :span="9">
-                <el-form-item label="桥梁全长：" prop="bridgeLength">
-                  <el-input
-                  oninput="value=value.replace(/[^0-9.]/g,'')"
-                        placeholder="请输入"
-                        v-model="ruleForm.bridgeLength"
-                      >
-                        <template slot="append">m</template>
-                      </el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="桥梁全宽：" prop="bridgeWidth">
-                  <el-input
-                  oninput="value=value.replace(/[^0-9.]/g,'')"
-                    placeholder="请输入内容"
-                    v-model="ruleForm.bridgeWidth"
-                  >
-                    <template slot="append">m</template>
-                  </el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="9">
-                <el-form-item label="桥下净高：" prop="bridgeDownHeight">
-                  <el-input
-                  oninput="value=value.replace(/[^0-9.]/g,'')"
-                    placeholder="请输入内容"
-                    v-model="ruleForm.bridgeDownHeight"
-                  >
-                    <template slot="append">m</template>
-                  </el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="设计荷载：" prop="designLoadDesc">
-                  <el-select v-model="ruleForm.designLoadDesc" placeholder="请选择">
-                    <el-option
-                      :label="item.dictLabel"
-                      :value="item.dictValue"
-                      v-for="item in designLoadList"
-                      :key="item.dictValue"
-                    ></el-option>
-                  </el-select>
-                </el-form-item>
-              </el-col>
-              <el-col :span="9">
-                <el-form-item label="跨越地物类型：" prop="crossingFeatureTypeId">
-                  <el-select
-                    v-model="ruleForm.crossingFeatureTypeId"
-                    placeholder="请选择"
-                  >
-                    <el-option
-                      :label="item.dictLabel"
-                      :value="item.dictValue"
-                      v-for="item in crossingFeatureTypeList"
-                      :key="item.dictValue"
-                    ></el-option>
-                  </el-select>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="跨越地物名称：" prop="crossingFeatureDesc">
-                  <el-input
-                    placeholder="请输入"
-                    v-model="ruleForm.crossingFeatureDesc"
-                  />
-                </el-form-item>
-              </el-col>
-              <el-col :span="9">
-                <el-form-item
-                  label="是否互通立交："
-                  prop="isInterChangeId"
-                  v-if="Number(ruleForm.relationId) <= 116"
-                >
-                  <el-select v-model="ruleForm.isInterChangeId" placeholder="请选择">
-                    <el-option
-                      :label="item.dictLabel"
-                      :value="item.dictValue"
-                      v-for="item in SeparateList"
-                      :key="item.dictValue"
-                    ></el-option>
-                  </el-select>
-                </el-form-item>
-                <el-form-item label="两侧引道长度：" prop="approachesLength" v-else>
-                  <el-input
-                  oninput="value=value.replace(/[^0-9.]/g,'')"
-                    placeholder="请输入内容"
-                    v-model="ruleForm.approachesLength"
-                  >
-                    <template slot="append">m</template>
-                  </el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-          </el-collapse-item>
-          <el-collapse-item v-if="false" title="建设情况" name="2">
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="建设单位：" prop="buildOrgDesc">
-                  <el-input
-                    placeholder="请输入内容"
-                    v-model="ruleForm.buildOrgDesc"
-                  >
-                  </el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="9">
-                <el-form-item label="设计单位：" prop="designOrgDesc">
-                  <el-input
-                    placeholder="请输入内容"
-                    v-model="ruleForm.designOrgDesc"
-                  >
-                  </el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="施工单位：" prop="builderOrgDesc">
-                  <el-input
-                    placeholder="请输入内容"
-                    v-model="ruleForm.builderOrgDesc"
-                  >
-                  </el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="9">
-                <el-form-item label="监理单位：" prop="supervisionOrgDesc">
-                  <el-input
-                    placeholder="请输入内容"
-                    v-model="ruleForm.supervisionOrgDesc"
-                  >
-                  </el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="修建年度：" prop="buildStartDate">
-                  <el-date-picker
-                    v-model="ruleForm.buildStartDate"
-                    type="datetime"
-                    value-format="yyyy-MM-dd HH:mm"
-                    placeholder="选择日期时间"
-                  >
-                  </el-date-picker>
-                </el-form-item>
-              </el-col>
-              <el-col :span="9">
-                <el-form-item label="竣工日期：" prop="buildEndDate">
-                  <el-date-picker
-                    v-model="ruleForm.buildEndDate"
-                    type="datetime"
-                    value-format="yyyy-MM-dd HH:mm"
-                    placeholder="选择日期时间"
-                  >
-                  </el-date-picker>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="建成通车日期：" prop="openingCrossDate">
-                  <el-date-picker
-                    v-model="ruleForm.openingCrossDate"
-                    type="datetime"
-                    value-format="yyyy-MM-dd HH:mm"
-                    placeholder="选择日期时间"
-                  >
-                  </el-date-picker>
-                </el-form-item>
-              </el-col>
-              <el-col :span="9">
-                <el-form-item label="总造价：" prop="totalCost">
-                  <el-input
-                  oninput="value=value.replace(/[^0-9.]/g,'')"
-                    placeholder="请输入内容"
-                    v-model="ruleForm.totalCost"
-                  >
-                    <template slot="append">亿元</template>
-                  </el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-          </el-collapse-item>
-          <el-collapse-item title="其他" name="3">
-            <el-row>
-              <el-form-item label="桥上全貌：" prop="picFirst">
-                <upload
-                  v-model="ruleForm.picFirst"
-                  :filesList="filesList"
-                  :objParams="{ atmLimit: 1 }"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+        <div class="card">
+
+          <div class="title">
+            基础信息
+          </div>
+          <el-row>
+            <el-col :span="9">
+              <el-form-item label="路线名称：" prop="roadDesc">
+                <el-select v-model="ruleForm.roadDesc" clearable placeholder="请选择" @change="setInitPage">
+                  <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
+                    :value="item.id"></el-option>
+                </el-select>
               </el-form-item>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="拍摄时间：" prop="picTime">
-                  <el-date-picker
-                    v-model="ruleForm.picTime"
-                    type="datetime"
-                    value-format="yyyy-MM-dd HH:mm"
-                    placeholder="选择日期时间"
-                  >
-                  </el-date-picker>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-form-item label="桥下全貌：" prop="picSecond">
-                <upload
-                  v-model="ruleForm.picSecond"
-                  :filesList="filesList1"
-                  :objParams="{ atmLimit: 1 }"
-                  @returnRes="_returnRes1"
-                  @returnResDel="_returnResDel1"
-                />
+            </el-col>
+            <el-col :span="9">
+              <el-form-item label="方向：" prop="directionDesc">
+                <el-select v-model="ruleForm.directionDesc" clearable placeholder="请选择">
+                  <el-option v-for="item in upAndDownList" :key="item.dictValue" :label="item.dictLabel"
+                    :value="item.dictValue"></el-option>
+                </el-select>
               </el-form-item>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
-                <el-form-item label="拍摄时间：" prop="picTime">
-                  <el-date-picker
-                    v-model="ruleForm.picTime"
-                    type="datetime"
-                    value-format="yyyy-MM-dd HH:mm"
-                    placeholder="选择日期时间"
-                  >
-                  </el-date-picker>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-form-item label="备注：" prop="remark">
-                <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="9">
+              <el-form-item label="路线编码：">
+                <el-input v-model="ruleForm.roadCode" disabled></el-input>
               </el-form-item>
-            </el-row>
-          </el-collapse-item>
+            </el-col>
+            <!-- <el-col :span="12">
+              <el-form-item label="技术等级：">
+                <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择" disabled>
+                  <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
+                    :value="item.dictValue"></el-option>
+                </el-select> </el-form-item></el-col> -->
+          </el-row>
+          <el-row>
+            <el-col :span="9">
+              <el-form-item label="单位名称：">
+                <el-select v-model="ruleForm.companyDesc" clearable placeholder="请选择" @change="setZDID" disabled>
+                  <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                    :value="item.deptId"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="路产保护中队：">
+                <el-select v-model="ruleForm.orgDesc" clearable placeholder="请选择" disabled>
+                  <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
+                    :value="item.deptId"></el-option>
+                </el-select> </el-form-item></el-col>
+          </el-row>
+        </div>
+
+
+        <el-collapse v-model="activeNames">
+
+          <div class="card">
+
+            <div class="title">
+              桥梁信息
+            </div>
+            <!-- <el-collapse-item title="" name="1"> -->
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="桥梁分类：" prop="bridgeClass">
+                    <el-select v-model="ruleForm.bridgeClass" clearable placeholder="请选择" disabled>
+                      <el-option v-for="item in bridgeClassList" :key="item.deptId" :label="item.deptName"
+                        :value="item.deptId"></el-option>
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9"> </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="桥梁名称：" prop="bridgeDesc">
+                    <el-input v-model="ruleForm.bridgeDesc"></el-input>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9">
+                  <el-form-item label="桥梁代码：" prop="bridgeCode">
+                    <el-input v-model="ruleForm.bridgeCode"></el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="跨径长度分类：" prop="spanLengthTypeId">
+                    <el-select v-model="ruleForm.spanLengthTypeId" clearable placeholder="请选择">
+                      <el-option v-for="item in KJLXList" :key="item.dictValue" :label="item.dictLabel"
+                        :value="item.dictValue"></el-option>
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="起点桩号：" prop="startLineKmLevel">
+                    <el-row>
+                      <el-col :span="12">
+                        <el-input placeholder="请输入" v-model="ruleForm.startLineKmLevel">
+                          <template slot="prepend">k</template>
+                        </el-input>
+                      </el-col>
+                      <el-col :span="12">
+                        <el-input placeholder="请输入" v-model="ruleForm.startLineMLevel">
+                          <template slot="prepend">+</template>
+                        </el-input>
+                      </el-col>
+                    </el-row>
+                  </el-form-item>
+                </el-col>
+
+                <el-col :span="9">
+                  <el-form-item label="终点桩号：" prop="endLineKmLevel">
+                    <el-row>
+                      <el-col :span="12">
+                        <el-input placeholder="请输入" v-model="ruleForm.endLineKmLevel">
+                          <template slot="prepend">k</template>
+                        </el-input>
+                      </el-col>
+                      <el-col :span="12">
+                        <el-input placeholder="请输入" v-model="ruleForm.endLineMLevel">
+                          <template slot="prepend">+</template>
+                        </el-input>
+                      </el-col>
+                    </el-row>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="中心桩号：" prop="midLineKmLevel">
+                    <el-row>
+                      <el-col :span="12">
+                        <el-input placeholder="请输入" v-model="ruleForm.midLineKmLevel">
+                          <template slot="prepend">k</template>
+                        </el-input>
+                      </el-col>
+                      <el-col :span="12">
+                        <el-input placeholder="请输入" v-model="ruleForm.midLineMLevel">
+                          <template slot="prepend">+</template>
+                        </el-input>
+                      </el-col>
+                    </el-row>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="功能：" prop="functionType">
+                    <el-input placeholder="请输入" v-model="ruleForm.functionType" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9">
+                  <el-form-item label="桥梁全长：" prop="bridgeLength">
+                    <el-input oninput="value=value.replace(/[^0-9.]/g,'')" placeholder="请输入"
+                      v-model="ruleForm.bridgeLength">
+                      <template slot="append">m</template>
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="桥梁全宽：" prop="bridgeWidth">
+                    <el-input oninput="value=value.replace(/[^0-9.]/g,'')" placeholder="请输入内容"
+                      v-model="ruleForm.bridgeWidth">
+                      <template slot="append">m</template>
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9">
+                  <el-form-item label="桥下净高：" prop="bridgeDownHeight">
+                    <el-input oninput="value=value.replace(/[^0-9.]/g,'')" placeholder="请输入内容"
+                      v-model="ruleForm.bridgeDownHeight">
+                      <template slot="append">m</template>
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="设计荷载：" prop="designLoadDesc">
+                    <el-select v-model="ruleForm.designLoadDesc" placeholder="请选择">
+                      <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in designLoadList"
+                        :key="item.dictValue"></el-option>
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9">
+                  <el-form-item label="跨越地物类型：" prop="crossingFeatureTypeId">
+                    <el-select v-model="ruleForm.crossingFeatureTypeId" placeholder="请选择">
+                      <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in crossingFeatureTypeList"
+                        :key="item.dictValue"></el-option>
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="跨越地物名称：" prop="crossingFeatureDesc">
+                    <el-input placeholder="请输入" v-model="ruleForm.crossingFeatureDesc" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9">
+                  <el-form-item label="是否互通立交：" prop="isInterChangeId" v-if="Number(ruleForm.relationId) <= 116">
+                    <el-select v-model="ruleForm.isInterChangeId" placeholder="请选择">
+                      <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in SeparateList"
+                        :key="item.dictValue"></el-option>
+                    </el-select>
+                  </el-form-item>
+                  <el-form-item label="两侧引道长度：" prop="approachesLength" v-else>
+                    <el-input oninput="value=value.replace(/[^0-9.]/g,'')" placeholder="请输入内容"
+                      v-model="ruleForm.approachesLength">
+                      <template slot="append">m</template>
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            <!-- </el-collapse-item> -->
+
+            <el-collapse-item v-if="false" title="建设情况" name="2">
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="建设单位：" prop="buildOrgDesc">
+                    <el-input placeholder="请输入内容" v-model="ruleForm.buildOrgDesc">
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9">
+                  <el-form-item label="设计单位：" prop="designOrgDesc">
+                    <el-input placeholder="请输入内容" v-model="ruleForm.designOrgDesc">
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="施工单位：" prop="builderOrgDesc">
+                    <el-input placeholder="请输入内容" v-model="ruleForm.builderOrgDesc">
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9">
+                  <el-form-item label="监理单位：" prop="supervisionOrgDesc">
+                    <el-input placeholder="请输入内容" v-model="ruleForm.supervisionOrgDesc">
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="修建年度：" prop="buildStartDate">
+                    <el-date-picker v-model="ruleForm.buildStartDate" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                      placeholder="选择日期时间">
+                    </el-date-picker>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9">
+                  <el-form-item label="竣工日期：" prop="buildEndDate">
+                    <el-date-picker v-model="ruleForm.buildEndDate" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                      placeholder="选择日期时间">
+                    </el-date-picker>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="建成通车日期：" prop="openingCrossDate">
+                    <el-date-picker v-model="ruleForm.openingCrossDate" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                      placeholder="选择日期时间">
+                    </el-date-picker>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="9">
+                  <el-form-item label="总造价：" prop="totalCost">
+                    <el-input oninput="value=value.replace(/[^0-9.]/g,'')" placeholder="请输入内容"
+                      v-model="ruleForm.totalCost">
+                      <template slot="append">亿元</template>
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </el-collapse-item>
+          </div>
+
+          <div class="card">
+
+            <div class="title">
+              其他
+            </div>
+            <!-- <el-collapse-item title="" name="3"> -->
+              <el-row>
+                <el-form-item label="桥上全貌：" prop="picFirst">
+                  <upload v-model="ruleForm.picFirst" :filesList="filesList" :objParams="{ atmLimit: 1 }"
+                    @returnRes="_returnRes" @returnResDel="_returnResDel" />
+                </el-form-item>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="拍摄时间：" prop="picTime">
+                    <el-date-picker v-model="ruleForm.picTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                      placeholder="选择日期时间">
+                    </el-date-picker>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-form-item label="桥下全貌：" prop="picSecond">
+                  <upload v-model="ruleForm.picSecond" :filesList="filesList1" :objParams="{ atmLimit: 1 }"
+                    @returnRes="_returnRes1" @returnResDel="_returnResDel1" />
+                </el-form-item>
+              </el-row>
+              <el-row>
+                <el-col :span="9">
+                  <el-form-item label="拍摄时间：" prop="picTime">
+                    <el-date-picker v-model="ruleForm.picTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                      placeholder="选择日期时间">
+                    </el-date-picker>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-form-item label="备注：" prop="remark">
+                  <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+                </el-form-item>
+              </el-row>
+            <!-- </el-collapse-item> -->
+
+          </div>
+
         </el-collapse>
 
         <el-form-item v-if="isBtn" style="margin-top: 40px">
-          <el-button type="primary" @click="submitForm('ruleForm')"
-            >立即创建</el-button
-          >
+          <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
       </el-form>
@@ -681,10 +531,10 @@ export default {
     this.getstateList();
   },
   methods: {
-    setRelationId(v){
+    setRelationId(v) {
       this.ruleForm.relationId = v;
       console.log(Number(v))
-      if(Number(v) <= 116) this.ruleForm.bridgeClass = '1';
+      if (Number(v) <= 116) this.ruleForm.bridgeClass = '1';
       else this.ruleForm.bridgeClass = '0';
     },
     _returnRes(row) {
@@ -750,11 +600,11 @@ export default {
     async getData() {
       const user = this.$store.getters.userInfo;
       // console.log(user)
-      let companyId = '',orgId = '';
-      if(!user.admin){
-        if(user.gly){
+      let companyId = '', orgId = '';
+      if (!user.admin) {
+        if (user.gly) {
           companyId = user.companyId;
-        }else{
+        } else {
           orgId = user.orgId;
         }
       }
@@ -777,17 +627,17 @@ export default {
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";
 
-      if(this.imgsList.length != 0) this.ruleForm.picSecond = this.imgsList[0].fileUrl;
-      if(this.imgsList1.length != 0) this.ruleForm.picFirst = this.imgsList1[0].fileUrl;
+      if (this.imgsList.length != 0) this.ruleForm.picSecond = this.imgsList[0].fileUrl;
+      if (this.imgsList1.length != 0) this.ruleForm.picFirst = this.imgsList1[0].fileUrl;
 
       this.$refs[formName].validate((valid) => {
         if (valid) {
-           for (let i = 0; i < this.roadList.length; i++) {
-              if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
-                this.ruleForm.roadDesc = this.roadList[i].roadDesc;
-                break;
-              }
-            }  
+          for (let i = 0; i < this.roadList.length; i++) {
+            if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
+              this.ruleForm.roadDesc = this.roadList[i].roadDesc;
+              break;
+            }
+          }
           if (this.isShowLoading) return;
           this.isShowLoading = true;
           reqRoadBridgeInfoAdd(this.ruleForm, this.reqUrl, mod)
@@ -838,18 +688,18 @@ export default {
       this.ruleForm = res.data;
       console.log(res);
       const ig = res.data,
-        ls = [],ls2 = [];
+        ls = [], ls2 = [];
       let obj = {
-          response: {
-            data: {},
-          },
+        response: {
+          data: {},
         },
+      },
         obj2 = {
           response: {
             data: {},
           },
         },
-        row = {},row2 = {};
+        row = {}, row2 = {};
       obj.name = ig.picSecond;
       obj.fileName = ig.picSecond;
       obj.id = ig.picSecond;
@@ -868,7 +718,7 @@ export default {
       ls.push(obj);
       this.imgsList.push(row);
       this.filesList = ls;
-// ----------------------
+      // ----------------------
       obj2.name = ig.picFirst;
       obj2.fileName = ig.picFirst;
       obj2.id = ig.picFirst;
@@ -910,5 +760,44 @@ export default {
 .demo-ruleForm {
   max-height: 700px;
   overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
+.card {
+
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px 2px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  border: 1px solid #e8e8e8;
+  margin-bottom: 20px;
+
+  .title {
+    width: 108px;
+    height: 32px;
+    line-height: 32px;
+    background: #FDEAE3;
+    border-radius: 4px;
+    text-align: center;
+    border-bottom-right-radius: 999px;
+    position: relative;
+
+    &::before {
+      display: block;
+      content: '';
+      width: 3px;
+      height: 14px;
+      background: #FF7800;
+      border-radius: 1px;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
 }
 </style>

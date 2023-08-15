@@ -395,8 +395,8 @@ export default {
 
             // 人员性别统计echart图初始化
             this.initEchartFn('ryxbtjEcharts', [
-                { value: this.sexRatioVO.maleCount, name: this.sexRatioVO.maleStr + ' ' + this.sexRatioVO.femalePercentage + '%' },
-                { value: this.sexRatioVO.femaleCount, name: this.sexRatioVO.femaleStr + ' ' + this.sexRatioVO.malePercentage + '%' },
+                { value: this.sexRatioVO.maleCount, name: this.sexRatioVO.maleStr + ' ' + this.sexRatioVO.malePercentage  + '%' },
+                { value: this.sexRatioVO.femaleCount, name: this.sexRatioVO.femaleStr + ' ' + this.sexRatioVO.femalePercentage + '%' },
                 { value: this.sexRatioVO.unknownCount, name: this.sexRatioVO.unknownStr + ' ' + this.sexRatioVO.unknownPercentage + '%' },
             ])
 

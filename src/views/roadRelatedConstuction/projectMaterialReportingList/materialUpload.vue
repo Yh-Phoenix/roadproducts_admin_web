@@ -46,7 +46,7 @@
               </div>
               <div class="bg-div bg">
                 <div>
-                  <p>4</p>建设单位出具的安全承诺书
+                  <p>4</p>安全承诺书
                 </div>
                 <!--        <el-form-item label="安评报告" prop="name">-->
                 <upload :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"
@@ -84,7 +84,7 @@
 
               <div class="bg-div">
                 <div>
-                  <p>7</p>评审意见
+                  <p>7</p>专家意见
                 </div>
                 <!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
                 <upload :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
@@ -113,32 +113,49 @@
                   @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
+
               <div class="bg-div bg">
                 <div>
-                  <p>10</p>应急预案
+                  <p>10</p>设计方案
+                </div>
+                <upload :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+              </div>
+
+
+            </div>
+
+            <div class="line-container">
+
+              <div class="bg-div ">
+                <div>
+                  <p>11</p>应急预案
                 </div>
                 <!--        <el-form-item label="安评报告" prop="name">-->
-                <upload :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"
+                <upload :keyId="fileKey[10]" :filesList="fileKey.doc[fileKey[10]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
-            </div>
-            <div class="line-container">
-              <div class="bg-div">
+
+              <div class="bg-div bg">
                 <div>
-                  <p>11</p>安全技术评价报告
+                  <p>12</p>安全技术评价报告
                 </div>
                 <!--        <el-form-item label="赔补偿协议" prop="name">-->
-                <upload :keyId="fileKey[10]" :filesList="fileKey.doc[fileKey[10]]" @returnRes="_returnRes"
+                <upload :keyId="fileKey[11]" :filesList="fileKey.doc[fileKey[11]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel" />
               </div>
               <!--        </el-form-item>-->
+
+            </div>
+
+            <div class="line-container" style="width: 50.5%;">
               <div class="bg-div bg">
                 <div>
-                  <p>12</p>其他材料
+                  <p>13</p>其他材料，最后许可证书
                 </div>
                 <!--        <el-form-item label="专家咨询意见" prop="name">-->
-                <upload :keyId="fileKey[11]" :filesList="fileKey.doc[fileKey[11]]" @returnRes="_returnRes"
+                <upload :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
@@ -181,6 +198,9 @@
             <el-form-item label="附属文件上传" prop="name">
               <upload :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel" />
             </el-form-item>
+
+         
+
           </div>
         </div>
         <div class="btn">
@@ -210,9 +230,10 @@ export default {
         6: "zxyj",
         7: "sgtsj",
         8: "sgfa",
-        9: "yjya",
-        10: "apbg",
-        11: 'qt',
+        9: "sjfa",
+        10: "yjya",
+        11: "apbg",
+        12: 'qt',
         doc: {
           yjh: [],
           yj: [],
@@ -223,6 +244,7 @@ export default {
           zxyj: [],
           sgtsj: [],
           sgfa: [],
+          sjfa: [],
           yjya: [],
           apbg: [],
           qt: [],
@@ -245,6 +267,7 @@ export default {
           zxyj: [],
           sgtsj: [],
           sgfa: [],
+          sjfa: [],
           yjya: [],
           apbg: [],
           qt: [],
@@ -310,6 +333,8 @@ export default {
       this.fileKey.doc[key] = ls;
     },
     submitForm(formName, type) {
+
+      // console.log(this.ruleForm.doc);
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
           this.ruleForm.status = type
@@ -340,6 +365,7 @@ export default {
       }
       // console.log(key);
       // console.log(obj);
+      // console.log(this.ruleForm.doc[key]);
       const list = this.ruleForm.doc[key].concat([obj])
       this.$nextTick(() => {
         this.$set(this.ruleForm.doc, key, list)

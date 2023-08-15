@@ -40,12 +40,12 @@
                   <el-input v-model="ruleForm.roadCode" disabled></el-input>
                 </el-form-item>
               </el-col>
-              <el-col :span="12">
+              <!-- <el-col :span="12">
                 <el-form-item label="技术等级：">
                   <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择" disabled>
                     <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
                       :value="item.dictValue"></el-option>
-                  </el-select> </el-form-item></el-col>
+                  </el-select> </el-form-item></el-col> -->
             </el-row>
 
             <el-row>

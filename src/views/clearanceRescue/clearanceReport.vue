@@ -20,6 +20,24 @@
         <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input>
       </el-form-item> -->
         <el-row>
+          <!-- 
+          <el-col :span="6">
+            <el-form-item label="签发人" prop="singLssue">
+              <el-input v-model="ruleForm.singLssue" :maxlength="11" placeholder="请输入签发人" clearable />
+            </el-form-item>
+          </el-col> -->
+
+          <el-col :span="6">
+            <el-form-item label="签发人">
+              <el-select v-model="ruleForm.singLssue" clearable placeholder="请选择签发人">
+                <el-option v-for="item in qfrList" :key="item.userId" :label="item.nickName"
+                  :value="item.nickName"></el-option>
+              </el-select>
+              <!-- <el-input v-model="ruleForm.sourceId" placeholder="请输入" clearable /> -->
+            </el-form-item>
+          </el-col>
+
+
           <el-col :span="6">
             <el-form-item label="报警电话" prop="policePhone">
               <el-input v-model="ruleForm.policePhone" :maxlength="11" placeholder="请输入报警电话" clearable />
@@ -416,9 +434,11 @@ export default {
       sglxList: [],
       qzsjList: [],
       qzryList: [],
+      // 签发人列表
+      qfrList: [],
       ruleForm: {
         companyDesc: "",
-        singLssue: "",
+        singLssue: "", //签发人
         singLssueId: "",
         sourceId: null, // 信息来源
         incomingCallDate: null, //来电时间
@@ -547,12 +567,12 @@ export default {
   created() {
     const user = this.$store.getters.userInfo;
     this.ruleForm.singLssueId = user.userId;
-    this.ruleForm.singLssue = user.userName;
+    // this.ruleForm.singLssue = user.userName;
 
     if (this.$route.query.id) {
       this.getInfo();
 
-      
+
       return
     }
 
@@ -770,6 +790,14 @@ export default {
     },
     async getCdList() {
       const user = this.$store.getters.userInfo;
+
+      // 签发人列表请求
+      const { rows } = await getUserList({
+        orgId: user.dept.deptId,
+      });
+
+      this.qfrList = rows
+
       // { dictType: 'qzjy_xxly' }
       const res1 = await getDictList({ dictType: "qzjy_xxly" });
       this.xxlyList = res1.rows;
@@ -794,8 +822,13 @@ export default {
       });
       this.qzryList = res4.rows;
       this.ruleForm.rescueList[0].qzryList = res4.rows;
+
+
+
     },
     submitForm(formName) {
+
+
       this.$refs[formName].validate(async (valid) => {
 
         if (valid) {

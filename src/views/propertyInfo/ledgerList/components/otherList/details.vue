@@ -1,120 +1,79 @@
 <template>
   <div class="app-container">
-    <el-dialog
-      title="涵洞通道"
-      :visible.sync="isShow"
-      :isShow="show"
-      @close="[$emit('update:show', false)]"
-      append-to-body
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-    >
-      <el-form
-        :model="ruleForm"
-        :rules="rules"
-        ref="ruleForm"
-        label-width="120px"
-        class="demo-ruleForm"
-        :disabled="!isBtn"
-      >
-        <el-row>
-          <el-col :span="9">
-            <el-form-item label="路线名称：" prop="roadId">
-              <el-select
-                v-model="ruleForm.roadId"
-                clearable
-                placeholder="请选择"
-                @change="setInitPage"
-              >
-                <el-option
-                  v-for="(item,index) in roadList"
-                  :key="index"
-                  :label="item.roadDesc"
-                  :value="item.id"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="9">
-            <el-form-item label="路线编码：">
-              <el-input v-model="ruleForm.roadCode" disabled></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="技术等级：">
-              <el-select
-                v-model="ruleForm.technicalLevel"
-                clearable
-                placeholder="请选择"
-                disabled
-              >
-                <el-option
-                  v-for="item in stateList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="9">
-            <el-form-item label="单位名称：">
-              <el-select
-                v-model="ruleForm.companyId"
-                clearable
-                placeholder="请选择"
-                @change="setZDID"
-                disabled
-              >
-                <el-option
-                  v-for="item in depList"
-                  :key="item.deptId"
-                  :label="item.deptName"
-                  :value="item.deptId"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="路产保护中队：">
-              <el-select
-                v-model="ruleForm.orgId"
-                clearable
-                placeholder="请选择"
-                disabled
-              >
-                <el-option
-                  v-for="item in DWList"
-                  :key="item.deptId"
-                  :label="item.deptName"
-                  :value="item.deptId"
-                ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
-        </el-row>
+    <el-dialog title="涵洞通道" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
+      :close-on-click-modal="false" :close-on-press-escape="false">
+      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
+        :disabled="!isBtn">
+        <div class="card">
+
+          <div class="title">
+            基础信息
+          </div>
+          <!-- <el-row>
+            <el-col :span="9">
+              <el-form-item label="路线名称：" prop="roadId">
+                <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                  <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
+                    :value="item.id"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+          </el-row> -->
+          <el-row>
+            <el-col :span="9">
+              <el-form-item label="路线名称：" prop="roadId">
+                <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                  <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
+                    :value="item.id"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="9">
+              <el-form-item label="路线编码：">
+                <el-input v-model="ruleForm.roadCode" disabled></el-input>
+              </el-form-item>
+            </el-col>
+            <!-- <el-col :span="12">
+              <el-form-item label="技术等级：">
+                <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择" disabled>
+                  <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
+                    :value="item.dictValue"></el-option>
+                </el-select> </el-form-item></el-col> -->
+          </el-row>
+          <el-row>
+            <el-col :span="9">
+              <el-form-item label="单位名称：">
+                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID" disabled>
+                  <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                    :value="item.deptId"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="路产保护中队：">
+                <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
+                  <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
+                    :value="item.deptId"></el-option>
+                </el-select> </el-form-item></el-col>
+          </el-row>
+        </div>
+
         <el-collapse v-model="activeNames">
-          <el-collapse-item title="监控中心信息" name="1">
+          <div class="card">
+
+            <div class="title">
+              监控中心信息
+            </div>
+            <!-- <el-collapse-item title="监控中心信息" name="1"> -->
             <el-row>
               <el-col :span="9">
                 <el-form-item label="监控中心名称：" prop="monitorCenter">
-                  <el-input
-                    placeholder="请输入"
-                    v-model="ruleForm.monitorCenter"
-                  />
+                  <el-input placeholder="请输入" v-model="ruleForm.monitorCenter" />
                 </el-form-item>
               </el-col>
               <el-col :span="9">
-                <el-form-item
-                  label="监控系统管理体制："
-                  prop="monitorSystemDesc"
-                >
-                  <el-input
-                    placeholder="请输入"
-                    v-model="ruleForm.monitorSystemDesc"
-                  />
+                <el-form-item label-width="150px" label="监控系统管理体制：" prop="monitorSystemDesc">
+                  <el-input placeholder="请输入" v-model="ruleForm.monitorSystemDesc" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -122,18 +81,12 @@
             <el-row>
               <el-col :span="9">
                 <el-form-item label="监控级别：" prop="monitorLevel">
-                  <el-input
-                    placeholder="请输入"
-                    v-model="ruleForm.monitorLevel"
-                  />
+                  <el-input placeholder="请输入" v-model="ruleForm.monitorLevel" />
                 </el-form-item>
               </el-col>
               <el-col :span="9">
                 <el-form-item label="监控设备：" prop="monitorEquipment">
-                  <el-input
-                    placeholder="请输入"
-                    v-model="ruleForm.monitorEquipment"
-                  />
+                  <el-input placeholder="请输入" v-model="ruleForm.monitorEquipment" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -145,41 +98,39 @@
               </el-col>
               <el-col :span="9">
                 <el-form-item label="建设时间：" prop="buildTime">
-                  <el-date-picker
-                    v-model="ruleForm.buildTime"
-                    type="datetime"
-                    value-format="yyyy-MM-dd HH:mm"
-                    placeholder="选择日期时间"
-                  >
+                  <el-date-picker v-model="ruleForm.buildTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                    placeholder="选择日期时间">
                   </el-date-picker>
                 </el-form-item>
               </el-col>
             </el-row>
-          </el-collapse-item>
-          <el-collapse-item title="其他" name="2">
-            <el-row>
-              <el-form-item label="照片：" prop="otherPic">
-                <upload
-                  v-model="ruleForm.otherPic"
-                  :filesList="filesList"
-                  :objParams="{ atmLimit: 1 }"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
-              </el-form-item>
-            </el-row>
-            <el-row>
-              <el-form-item label="备注：" prop="remark">
-                <el-input type="textarea" v-model="ruleForm.remark"></el-input>
-              </el-form-item>
-            </el-row>
-          </el-collapse-item>
+            <!-- </el-collapse-item> -->
+          </div>
+
+          <div class="card">
+
+            <div class="title">
+              其他
+            </div>
+            <!-- <el-collapse-item title="其他" name="2"> -->
+              <el-row>
+                <el-form-item label="照片：" prop="otherPic">
+                  <upload v-model="ruleForm.otherPic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
+                    @returnRes="_returnRes" @returnResDel="_returnResDel" />
+                </el-form-item>
+              </el-row>
+              <el-row>
+                <el-form-item label="备注：" prop="remark">
+                  <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+                </el-form-item>
+              </el-row>
+            <!-- </el-collapse-item> -->
+          </div>
+          
         </el-collapse>
 
         <el-form-item v-if="isBtn" style="margin-top: 40px">
-          <el-button type="primary" @click="submitForm('ruleForm')"
-            >立即创建</el-button
-          >
+          <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
       </el-form>
@@ -297,7 +248,7 @@ export default {
       this.imgsList = [];
     },
 
-    async getstateList() {},
+    async getstateList() { },
     setInitPage(e) {
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.roadList[i].id == e) {
@@ -315,11 +266,11 @@ export default {
     async getData() {
       const user = this.$store.getters.userInfo;
       // console.log(user)
-      let companyId = '',orgId = '';
-      if(!user.admin){
-        if(user.gly){
+      let companyId = '', orgId = '';
+      if (!user.admin) {
+        if (user.gly) {
           companyId = user.companyId;
-        }else{
+        } else {
           orgId = user.orgId;
         }
       }
@@ -353,7 +304,7 @@ export default {
               break;
             }
           }
-          if(this.isShowLoading) return;
+          if (this.isShowLoading) return;
           this.isShowLoading = true;
 
           reqRoadOtherInfoAdd(this.ruleForm, this.reqUrl, mod)
@@ -404,10 +355,10 @@ export default {
         ls = [],
         ls2 = [];
       let obj = {
-          response: {
-            data: {},
-          },
+        response: {
+          data: {},
         },
+      },
         obj2 = {
           response: {
             data: {},
@@ -456,5 +407,44 @@ export default {
 .demo-ruleForm {
   max-height: 700px;
   overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.card {
+
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px 2px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  border: 1px solid #e8e8e8;
+  margin-bottom: 20px;
+
+  .title {
+    width: 108px;
+    height: 32px;
+    line-height: 32px;
+    background: #FDEAE3;
+    border-radius: 4px;
+    text-align: center;
+    border-bottom-right-radius: 999px;
+    position: relative;
+    margin-bottom: 15px;
+
+    &::before {
+      display: block;
+      content: '';
+      width: 3px;
+      height: 14px;
+      background: #FF7800;
+      border-radius: 1px;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
 }
 </style>
