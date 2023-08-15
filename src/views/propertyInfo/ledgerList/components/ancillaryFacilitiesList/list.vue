@@ -464,17 +464,17 @@ export default {
           },
           {
             title: "设施类型",
-            field: "installationTypeName",
+            field: "relationDesc",
             align: "center",
           },
           {
             title: "项目名称",
-            field: "entryName",
+            field: "facilityName",
             align: "center",
           },
           {
             title: "设施位置",
-            field: "installationLocationName",
+            field: "location",
             align: "center",
           },
           {
@@ -662,6 +662,8 @@ export default {
 <style lang="scss" scoped>
 .app-container {
   background-color: #fff;
+  min-height: 0;
+
 }
 
 .second-list ::v-deep.el-radio-button .el-radio-button__inner {

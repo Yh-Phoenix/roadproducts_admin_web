@@ -61,8 +61,7 @@
                 <div id="clsyztEcharts" style="height: 240px; width: 100%"></div>
             </ChartCard>
             <ChartCard :title="'过去7日车辆行驶里程情况(km)'">
-                <div id="clxslcEcharts" style="height: 240px; width: 100%"></div>
-
+                <div id="clxslcEcharts" style="padding-right: 10px; height: 240px; width: 100%"></div>
             </ChartCard>
             <ChartCard :title="'车辆总里程统计'">
                 <div id="clzlcEcharts" style="height: 240px; width: 100%"></div>
@@ -205,6 +204,7 @@ export default {
         initEchartFn(dom, dataArr, type, xDataArr, isZoom) { //isZoom是否开启滚动条
             //饼状图(中间空)方法 
             this.$data[dom] = echarts.init(document.getElementById(dom));
+
             // 配置项
             if (type == 'bar') {
 
@@ -276,6 +276,8 @@ export default {
                     return false
                 });
             } else if (type == 'line') {
+
+
                 this.$data[dom].setOption({
                     title: {
                         // text: 'Stacked Line'
@@ -288,19 +290,27 @@ export default {
                     },
                     grid: {
                         left: '3%',
-                        right: '4%',
+                        right: '6%',
                         bottom: '3%',
                         containLabel: true
                     },
-                    toolbox: {
-                        feature: {
-                            saveAsImage: {}
-                        }
-                    },
+                    // 下载配置
+                    // toolbox: {
+                    //     feature: {
+                    //         saveAsImage: {}
+                    //     }
+                    // },
                     xAxis: {
                         type: 'category',
                         boundaryGap: false,
-                        data: xDataArr
+                        data: xDataArr,
+                        axisLabel: {
+                            interval: 0,
+                            show:true,
+                            // textStyle: {
+                            //     fontSize: 9,
+                            // }
+                        }
                     },
                     yAxis: {
                         type: 'value'
@@ -395,7 +405,7 @@ export default {
 
             // 人员性别统计echart图初始化
             this.initEchartFn('ryxbtjEcharts', [
-                { value: this.sexRatioVO.maleCount, name: this.sexRatioVO.maleStr + ' ' + this.sexRatioVO.malePercentage  + '%' },
+                { value: this.sexRatioVO.maleCount, name: this.sexRatioVO.maleStr + ' ' + this.sexRatioVO.malePercentage + '%' },
                 { value: this.sexRatioVO.femaleCount, name: this.sexRatioVO.femaleStr + ' ' + this.sexRatioVO.femalePercentage + '%' },
                 { value: this.sexRatioVO.unknownCount, name: this.sexRatioVO.unknownStr + ' ' + this.sexRatioVO.unknownPercentage + '%' },
             ])

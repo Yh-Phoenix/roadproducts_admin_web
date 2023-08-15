@@ -3,7 +3,7 @@
   <div>
     <!-- 表格数据 -->
     <div >
-      <div style="margin:0 30px 15px">
+      <div v-if="list" style="margin:0 30px 15px">
         {{ formInline.roadTypeCode }}：
       </div>
 
@@ -283,4 +283,11 @@ export default {
 };
 </script>
 
-<style rel="stylesheet/scss" lang="scss"></style>
+<style lang="scss" scoped>
+
+::v-deep.app-container {
+  background-color: #fff;
+  min-height: 0;
+}
+
+</style>

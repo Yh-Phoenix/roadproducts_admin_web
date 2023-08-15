@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-dialog title="附属设施" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
+    <el-dialog title="附属设施新增" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
       :close-on-click-modal="false" :close-on-press-escape="false">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
         :disabled="!isBtn">
@@ -311,7 +311,7 @@
               </el-row>
             </el-collapse-item>
 
-            </div>
+          </div>
 
         </el-collapse>
 
@@ -721,6 +721,8 @@ export default {
     text-align: center;
     border-bottom-right-radius: 999px;
     position: relative;
+    margin-bottom: 15px;
+
 
     &::before {
       display: block;

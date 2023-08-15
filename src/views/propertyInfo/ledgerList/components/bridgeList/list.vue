@@ -532,6 +532,12 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+
+::v-deep.app-container {
+  background-color: #fff;
+  min-height: 0;
+}
+
 .second-list ::v-deep.el-radio-button .el-radio-button__inner {
   border-left: 1px solid #DCDFE6;
   margin-bottom: 10px;

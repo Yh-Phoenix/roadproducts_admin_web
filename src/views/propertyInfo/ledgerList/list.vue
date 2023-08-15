@@ -358,6 +358,11 @@ export default {
 
 
 <style lang="scss" scoped>
+
+::v-deep.app-container {
+  background-color: #fff;
+}
+
 ::v-deep.el-radio-button .el-radio-button__inner {
   background-color: #e1f1ff;
 }

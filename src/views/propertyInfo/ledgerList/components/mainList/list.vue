@@ -217,5 +217,11 @@ export default {
 };
 </script>
 
-<style rel="stylesheet/scss" lang="scss">
+<style lang="scss" scoped>
+
+::v-deep.app-container {
+  background-color: #fff;
+  min-height: 0;
+}
+
 </style>
