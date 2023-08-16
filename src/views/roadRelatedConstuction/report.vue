@@ -22,7 +22,7 @@
         <el-form-item label="建设单位" prop="buildOrgName">
           <el-input v-model="ruleForm.buildOrgName" placeholder="请输入"></el-input>
         </el-form-item>
-       
+
         <el-form-item label="施工地点" prop="place">
           <el-input v-model="ruleForm.place" placeholder="请输入"></el-input>
         </el-form-item>
@@ -102,6 +102,10 @@ export default {
           val: 0,
         },
         {
+          name:'待改正',
+          val:1
+        },
+        {
           name: "未完结",
           val: 2,
         },
@@ -140,6 +144,7 @@ export default {
       this.lsStatus.forEach((item) => {
         if (item.name == this.ruleForm.status) this.ruleForm.status = item.val
       });
+
     }
     this.getDptData();
     this.getCdList();
@@ -163,8 +168,10 @@ export default {
           this.ruleForm.companyName = this.depList.filter(
             (e) => e.deptId == this.ruleForm.companyId
           )[0].deptName;
-          this.ruleForm.constructStartTime = this.ruleForm.date[0];
-          this.ruleForm.constructEndTime = this.ruleForm.date[1];
+          // this.ruleForm.constructStartTime = this.ruleForm.date[0];
+          // this.ruleForm.constructEndTime = this.ruleForm.date[1];
+
+          // console.log(this.ruleForm);
           const res = await saveRoadConstruct({ ...this.ruleForm });
           if (res.data) {
             this.$message.success("数据填报成功");
@@ -236,7 +243,7 @@ export default {
   .btn-group {
     margin-top: 40px;
     text-align: center;
-    }
+  }
 
 }
 </style>

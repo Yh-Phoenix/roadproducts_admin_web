@@ -182,7 +182,7 @@
         <div class="b_table">
           <div class="t_item header">
             <div class="item">排名</div>
-            <div class="item">月份</div>
+            <div class="item">公司</div>
             <div class="item">次数</div>
           </div>
           <div class="t_item" v-for="(item, index) in info.statOrgList" :key="index">
@@ -190,7 +190,7 @@
               <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index + 1
               }}</div>
             </div>
-            <div class="item">{{ item.orgName }}月</div>
+            <div class="item">{{ item.orgName }}</div>
             <div class="item">{{ item.totalCount }}</div>
           </div>
         </div>

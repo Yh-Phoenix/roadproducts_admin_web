@@ -576,7 +576,7 @@ export default {
       this.tunnelWindList = res7.rows;
       const res8 = await getDictList({ dictType: "tunnel_up_type" });
       this.roadUpTypeIdList = res8.rows;
-      const re9 = await getDictList({ dictType: "bridge_lenght_type" });
+      const re9 = await getDictList({ dictType: "bridge_length_type" });
       this.KJLXList = re9.rows;
       const re10 = await getDictList({ dictType: "bridge_design_load" });
       this.designLoadList = re10.rows;

@@ -153,7 +153,7 @@
           <div ref="cChart" style="width: 90%; height: 235px"></div>
         </div>
         <div class="acident">
-          <p>各月路赔发生情况{{ this.queryType }}</p>
+          <p>各月路赔发生情况</p>
 
           <!-- <div ref="tChart" style="height: 235px; width: 100%"></div> -->
 
@@ -294,7 +294,7 @@
           <!--        </div>-->
         </div>
         <div class="income">
-          <p>各月路赔收入情况{{ this.queryType }}</p>
+          <p>各月路赔收入情况</p>
           <!-- <div id="t1Chart" style="height: 235px; width: 100%"></div> -->
           <!-- 数据多时转换成表格 -->
           <div class="b_table">
@@ -365,16 +365,24 @@ export default {
       claimTimeList: [],
       claimQuantityRankList: [],
       activeName: "",
+      // 事件处理时间
+      processTimeList: [],
       depList: [],
       formInline: {
         companyId: "",
-        timeType:'MONTH'
+        timeType: 'MONTH'
         // year: moment(new Date()).format("YYYY"),
         // month: moment(new Date()).format('MM')
       },
 
       // 单选框绑定数据
       radio: '1',
+
+      // 各月路赔发生情况做升序处理的数据
+      // claimQuantityRankOrder: [],
+      // 各月路赔收入情况做升序处理的数据
+      // claimQuantityRankSrOrder: [],
+
 
     };
   },
@@ -384,7 +392,9 @@ export default {
       let str = this.formInline.timeType == 'MONTH' ? '(本月)' : '(本年)'
       if (this.formInline.timeType == 'CUSTOM') str = ''
       return str
-    }
+    },
+
+
 
   },
   watch: {
@@ -416,49 +426,16 @@ export default {
     this.gly = user.gly
     this.getDptData();
     this.getData();
-    let timeChart = echarts.init(document.getElementById('timeChart'));
-    timeChart.setOption({
-      tooltip: {
-        trigger: 'item'
-      },
-      legend: {
-        right: 'right',
-        top: '70px',
-        // left: 'center'
-        orient: 'vertical',
-        icon: 'circle',
-      },
-      series: [
-        {
-          type: 'pie',
-          radius: ['40%', '55%'],
-          avoidLabelOverlap: false,
-          label: {
-            show: false,
-            position: 'center'
-          },
-          emphasis: {
-            label: {
-              show: true,
-              fontSize: 40,
-              fontWeight: 'bold'
-            }
-          },
-          labelLine: {
-            show: false
-          },
-          data: [
-            { value: 42, name: '24小时内' },
-            { value: 28, name: '24-48小时' },
-            { value: 25, name: '48-72小时' },
-            { value: 15, name: '72小时以上' },
-          ]
-        }
-      ]
-    })
+
     // this.t1Chart = echarts.init(document.getElementById('t1Chart'));
   },
   methods: {
+
+    // 升序方法
+    // ascendingorderFn(arr, att) {
+    //   return arr.sort((a, b) => a[att] > b[att] ? -1 : a[att] > b[att] ? 1 : 0)
+    // },
+
     async getDptData() {
       const res = await getDeptList({ parentId: 100, status: 0 });
       this.depList = res.data;
@@ -487,6 +464,56 @@ export default {
       this.orgCountRankList = res.data.orgCountRankList
       this.claimQuantityRankList = res.data.claimQuantityRankList;
       this.activeName = "1";
+      this.processTimeList = res.data.processTimeList
+
+      let timeChart = echarts.init(document.getElementById('timeChart'));
+      let echartData = [
+        { value: this.processTimeList.within24Hours, name: '24小时内' },
+        { value: this.processTimeList.within24To48Hours, name: '24-48小时' },
+        { value: this.processTimeList.within48To72Hours, name: '48-72小时' },
+        { value: this.processTimeList.above72Hours, name: '72小时以上' },
+      ]
+      // console.log(echartData);
+      timeChart.setOption({
+        tooltip: {
+          trigger: 'item'
+        },
+        legend: {
+          right: 'right',
+          top: '70px',
+          // left: 'center'
+          orient: 'vertical',
+          icon: 'circle',
+        },
+        series: [
+          {
+            type: 'pie',
+            radius: ['40%', '55%'],
+            avoidLabelOverlap: false,
+            label: {
+              show: false,
+              position: 'center'
+            },
+            emphasis: {
+              label: {
+                show: true,
+                fontSize: 40,
+                fontWeight: 'bold'
+              }
+            },
+            labelLine: {
+              show: false
+            },
+            data: echartData
+          }
+        ]
+      })
+
+      // 做升序处理
+      // this.claimQuantityRankSrOrder = this.ascendingorderFn(this.claimTimeList,'claimAmount')
+      // this.claimQuantityRankOrder = this.ascendingorderFn(this.claimTimeList,'claimCnt')
+      // console.log(this.ascendingorderFn(this.claimTimeList,'claimAmount'));
+
       const arr = res.data.orgTypeList?.map((e) => {
         return {
           name: e.orgType,

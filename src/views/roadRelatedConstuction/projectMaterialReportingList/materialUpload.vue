@@ -149,17 +149,15 @@
 
             </div>
 
-            <div class="line-container" style="width: 50.5%;">
+            <!-- <div class="line-container" style="width: 50.5%;">
               <div class="bg-div bg">
                 <div>
                   <p>13</p>其他材料，最后许可证书
                 </div>
-                <!--        <el-form-item label="专家咨询意见" prop="name">-->
                 <upload :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel" />
-                <!--        </el-form-item>-->
               </div>
-            </div>
+            </div> -->
 
 
 
@@ -194,6 +192,7 @@
 
         <div class="doc">
           <div class="title">其他附属文件上传</div>
+
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
               <upload :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel" />
@@ -206,7 +205,7 @@
         <div class="btn">
           <el-button @click="goBack('ruleForm')">返回</el-button>
           <el-button type="primary" @click="submitForm('ruleForm', 0)">保存</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 3)">审核</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm', 3)">提交审核</el-button>
         </div>
       </el-form>
     </div>
@@ -233,7 +232,7 @@ export default {
         9: "sjfa",
         10: "yjya",
         11: "apbg",
-        12: 'qt',
+        // 12: 'qt',
         doc: {
           yjh: [],
           yj: [],
@@ -247,7 +246,7 @@ export default {
           sjfa: [],
           yjya: [],
           apbg: [],
-          qt: [],
+          // qt: [],
         }
       },
       ruleForm: {
@@ -270,7 +269,7 @@ export default {
           sjfa: [],
           yjya: [],
           apbg: [],
-          qt: [],
+          // qt: [],
         },
         attachList: []
       },

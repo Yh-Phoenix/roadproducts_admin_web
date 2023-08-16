@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container1">
+  <div class="app-container">
     <el-dialog title="隧道" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
       :close-on-click-modal="false" :close-on-press-escape="false">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"

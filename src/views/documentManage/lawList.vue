@@ -24,7 +24,7 @@
         </template> -->
         <template #option="{ row }">
           <el-button type="primary" @click="handleDel(row.id)">删除</el-button>
-          <el-button type="primary" @click="handleDownLoad(row.id)">
+          <el-button type="primary" @click="handleDownLoad(row)">
               下载
           </el-button>
 
@@ -222,13 +222,15 @@ export default {
       });
     },
 
-    handleDownLoad(id) {
+    handleDownLoad(data) {
+      
       this.$confirm('是否下载文件?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(async () => {
-        await downLoadDocument({ id })
+        // await downLoadDocument({ id })
+        await this.downloadGet(`/roadProducts/attach/download/count/${data.id}`, data.fileName)
         this.$message({
           type: 'success',
           message: '下载成功!'

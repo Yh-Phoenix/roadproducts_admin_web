@@ -56,7 +56,7 @@
 
                 <div class="card">
                     <HomeCard :iconBgColor="['#94BCE5', '#D6EAFE', '#CCA4A4', '#FFE0E0']"
-                        :itemTitle="['完成趟次', '已完成里程数', '环比上月同期', '%']" :title="'路网巡查情况统计'" :imgIndex="3"
+                        :itemTitle="['完成次数', '已完成里程数', '环比上月同期', '%']" :title="'路网巡查情况统计'" :imgIndex="3"
                         :leftNum="qzinfo.hbRescueNum" :rightTopNum="qzinfo.ywcXcLcNum" :rightBottomNum="qzinfo.hbXcLcNum">
                     </HomeCard>
 

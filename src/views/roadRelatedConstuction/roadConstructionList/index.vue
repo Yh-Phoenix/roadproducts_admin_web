@@ -107,11 +107,11 @@ export default {
           field: "constructStartTime",
           align: "center",
         },
-        {
-          title: "验收日期",
-          field: "acceptanceTime",
-          align: "center",
-        },
+        // {
+        //   title: "验收日期",
+        //   field: "acceptanceTime",
+        //   align: "center",
+        // },
         {
           title: "状态",
           field: "status",

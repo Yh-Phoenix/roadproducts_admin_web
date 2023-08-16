@@ -150,13 +150,33 @@
       </el-row> -->
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
           :data="attachDocList">
+
+
           <template #option="{ row }">
-            <el-button type="primary" @click="handlePreview(row)">预览 </el-button>
+            <!-- <el-button type="primary" @click="handlePreview(row)">预览 </el-button> -->
             <el-button type="success" @click="handleDown(row)">下载 </el-button>
           </template>
         </vxe-grid>
       </div>
     </div>
+
+
+    <div class="materials" v-if="active >= 4">
+      <div class="title">许可相关</div>
+      <div class="imgList">
+        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
+          :data="licenseList">
+
+
+
+          <template #option="{ row }">
+            <!-- <el-button type="primary" @click="handlePreview(row)">预览 </el-button> -->
+            <el-button type="success" @click="handleDown(row)">下载 </el-button>
+          </template>
+        </vxe-grid>
+      </div>
+    </div>
+
 
 
     <!--    <img :src="img" alt="">-->
@@ -169,6 +189,7 @@
             <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
               @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title
               }}</el-button>
+
           </div>
           <div v-if="info">
             审批结果：<span>{{ detailInfo.status }}</span>
@@ -200,7 +221,10 @@ import { downloadFile, viewFile, getDictList } from '@/api/common.js'
 export default {
   data() {
     return {
+
       attachDocList: [],
+      // 许可列表
+      licenseList: [],
       img: '',
       edit: false,
       info: false,
@@ -214,14 +238,14 @@ export default {
           title: "不通过",
           type: 1,
         },
-        {
-          title: "终止",
-          type: 5,
-        },
-        {
-          title: "忽略",
-          type: 7,
-        },
+        // {
+        //   title: "终止",
+        //   type: 5,
+        // },
+        // {
+        //   title: "忽略",
+        //   type: 7,
+        // },
       ],
       param: {
         status: 4,
@@ -253,7 +277,8 @@ export default {
       columns: [
         {
           title: "材料编号",
-          field: "id",
+          // field: "id",
+          field: "index",
           align: "center",
         },
         {
@@ -287,7 +312,7 @@ export default {
       },
 
       // 项目类型
-      type:''
+      type: ''
     };
   },
   mounted() {
@@ -304,9 +329,9 @@ export default {
       // console.log(this.detailInfo);
 
       let data = await getDictList({ dictType: 'road_construct_type' })
-    
-      data.rows.map(item=>{
-        if (item.dictSort== this.detailInfo.type) {
+
+      data.rows.map(item => {
+        if (item.dictSort == this.detailInfo.type) {
           this.type = item.dictLabel
         }
       })
@@ -317,6 +342,8 @@ export default {
         if (item.status == 1)
           this.active++
       })
+
+      // console.log(this.active);
       let doc = res.data.doc;
       if (this.detailInfo?.attachList?.length > 0) {
         this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
@@ -327,6 +354,23 @@ export default {
       for (let key in doc) {
         if (doc[key].length >= 1) this.setFiles(doc[key]);
       }
+
+      // 许可列表
+      this.licenseList = res.data.licenseList
+
+      // 材料编号改为索引值
+      this.attachDocList.map((item, i) => {
+        item.index = i + 1
+      })
+      //  许可材料编号改为索引值
+      if (this.active >= 4) {
+        this.licenseList.map((item, i) => {
+          item.index = i + 1
+        })
+      }
+
+      // console.log(this.attachDocList);
+
     },
     setFiles(ig) {
       for (let i = 0; i < ig.length; i++) {
@@ -362,6 +406,7 @@ export default {
       })
         .then(() => {
           this.param.businessId = this.$route.query.id;
+          // console.log(this.param);
           updateStatus(this.param)
             .then((res) => {
               let { code, msg } = res;

@@ -26,6 +26,10 @@
         stripe auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
         :loading="table.loading" :columns="columns" :data="table.datas">
 
+        <template #date="{ row }">
+          {{ row.constructStartTime }}-{{ row.constructEndTime }}
+        </template>
+
         <template #option="{ row }">
           <div class="btn-group">
             <el-button size="mini" @click="handleDetail(row)" type="primary">详情</el-button>
@@ -114,14 +118,15 @@ export default {
         },
         {
           title: "施工日期",
-          field: "constructStartTime",
+          // field: "constructStartTime",
+          slots: { default: "date" },
           align: "center",
         },
-        {
-          title: "验收日期",
-          field: "acceptanceTime",
-          align: "center",
-        },
+        // {
+        //   title: "验收日期",
+        //   field: "acceptanceTime",
+        //   align: "center",
+        // },
         {
           title: "状态",
           field: "status",

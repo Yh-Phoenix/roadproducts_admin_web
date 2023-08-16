@@ -263,7 +263,7 @@
         <el-col :span="4">
           <div class="tb_item">
             <div class="left">天气:</div>
-            <div class="right" :title="item.weather">{{ item.weather }}</div>
+            <div class="right" :title="item.weatherName">{{ item.weatherName }}</div>
           </div>
         </el-col>
         <el-col :span="4">

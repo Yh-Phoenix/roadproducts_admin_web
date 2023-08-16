@@ -5,16 +5,27 @@
       <el-form :model="ruleForm" label-width="150px">
         <div class="title">许可书上传</div>
 
-        <el-form-item label="施工日期" prop="date">
-          <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
-            end-placeholder="结束日期">
-          </el-date-picker>
-        </el-form-item>
-
-        <el-form-item label="行政许可决定书" prop="name">
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="施工日期" prop="date">
+              <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
+                end-placeholder="结束日期">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <!-- <el-form-item label="行政许可决定书" prop="name">
           <upload :objParams="{ describe: '可上传文件，图片' }" :filesList="filesList" @returnRes="_returnRes"
             @returnResDel="_returnResDel" />
-        </el-form-item>
+        </el-form-item> -->
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="行政许可决定书" prop="name">
+              <upload :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel" />
+            </el-form-item>
+          </el-col>
+
+        </el-row>
 
       </el-form>
     </div>
@@ -27,8 +38,9 @@
 </template>
 
 <script>
+import moment from "moment";
 import { materialSubmit, getRoadInfo } from '@/api/roadRelatedConstuction/index.js'
-const upload = () => import("@/components/upload/upload");
+const upload = () => import("@/components/upload/uploadFile");
 export default {
   components: { upload },
   data() {
@@ -39,7 +51,9 @@ export default {
         businessId: '',
         status: 4,
         license: '',
-        date: ''
+        constructStartTime: '',
+        constructEndTime: '',
+        date: []
       },
     };
   },
@@ -100,9 +114,19 @@ export default {
 
       if (this.imgsList.length <= 0) {
         this.$message.warning('行政许可决定书不能为空！')
+        return
       }
+
+      if (this.ruleForm.date.length <= 0) {
+        this.$message.warning('施工日期不能为空！')
+        return
+      }
+
       this.ruleForm.businessId = this.$route.query.id
       this.ruleForm.license = this.imgsList.map(e => e.attachId).join(',')
+      this.ruleForm.constructStartTime =  moment( this.ruleForm.date[0]).format("YYYY-MM-DD")
+      this.ruleForm.constructEndTime =  moment( this.ruleForm.date[1]).format("YYYY-MM-DD")
+      // console.log( this.ruleForm);
       const res = await materialSubmit(this.ruleForm)
       if (res.code == 200) {
         this.$message.success('提交成功！')
@@ -117,8 +141,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
-
 .com_details {
   background-color: #fff;
 
