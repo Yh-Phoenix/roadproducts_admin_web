@@ -82,6 +82,7 @@ export default {
     // this.getData();
   },
   methods: {
+
     setGoPage(e){
       // console.log(e)
       // if(e == 'personnelnfo') {

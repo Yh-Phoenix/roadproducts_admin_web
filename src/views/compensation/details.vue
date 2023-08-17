@@ -400,7 +400,8 @@
           >提交</el-button
         >
         <el-button @click="goBack">返回</el-button>
-        <el-button @click="lookUpBook" type="primary" v-if="status=='待审核'">查看文书填报</el-button>
+        <!-- <el-button @click="lookUpBook" type="primary" v-if="status=='待审核'">查看文书填报</el-button> -->
+        <el-button @click="lookUpBook" type="primary">查看文书填报</el-button>
       </div>
     </div>
   </div>

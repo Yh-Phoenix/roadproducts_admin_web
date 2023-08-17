@@ -6,80 +6,37 @@
           <el-row>
             <el-col :span="8">
               <el-form-item label="单位名称：">
-                <el-input
-                  v-model="formInline.orgName"
-                  placeholder="请输入"
-                ></el-input> </el-form-item
-            ></el-col>
+                <el-input disabled v-model="formInline.companyName" placeholder="请输入"></el-input> </el-form-item></el-col>
             <el-col :span="8">
               <el-form-item label="分管领导：">
-                <el-input
-                  v-model="formInline.userName"
-                  placeholder="请输入"
-                ></el-input> </el-form-item
-            ></el-col>
-            <el-col :span="8"
-              ><el-form-item label="联系方式：">
-                <el-input
-                  v-model="formInline.mobile"
-                  
-                  placeholder="请输入"
-                ></el-input> </el-form-item
-            ></el-col>
+                <el-input disabled v-model="formInline.companyLeader" placeholder="请输入"></el-input> </el-form-item></el-col>
+            <el-col :span="8"><el-form-item label="联系方式：">
+                <el-input disabled v-model="formInline.companyLeaderPhone" placeholder="请输入"></el-input> </el-form-item></el-col>
           </el-row>
           <el-row>
             <el-col :span="8">
               <el-form-item label="路产保护大队：">
-                <el-input
-                  v-model="formInline.childOrgName"
-                  
-                  placeholder="请输入"
-                ></el-input> </el-form-item
-            ></el-col>
+                <el-input disabled v-model="formInline.deptName" placeholder="请输入"></el-input> </el-form-item></el-col>
             <el-col :span="8">
               <el-form-item label="大队长：">
-                <el-input
-                  v-model="formInline.childUserName"
-                  
-                  placeholder="请输入"
-                ></el-input> </el-form-item
-            ></el-col>
+                <el-input disabled v-model="formInline.deptLeader" placeholder="请输入"></el-input> </el-form-item></el-col>
             <el-col :span="8">
               <el-form-item label="联系方式：">
-                <el-input
-                  v-model="formInline.childMobile"
-                  
-                  placeholder="请输入"
-                ></el-input> </el-form-item
-            ></el-col>
+                <el-input disabled v-model="formInline.deptLeaderPhone" placeholder="请输入"></el-input> </el-form-item></el-col>
           </el-row>
           <el-row>
             <el-col :span="8">
               <el-form-item label="办公驻地：">
-                <el-input
-                  v-model="formInline.location"
-                  
-                  placeholder="请输入"
-                ></el-input>
+                <el-input disabled v-model="formInline.location" placeholder="请输入"></el-input>
               </el-form-item>
             </el-col>
             <el-col :span="8">
               <el-form-item label="所辖中队数：">
-                <el-input
-                  v-model="formInline.midCnt"
-                  
-                  placeholder="请输入"
-                ></el-input> </el-form-item
-            ></el-col>
+                <el-input disabled v-model="formInline.subDeptNumber" placeholder="请输入"></el-input> </el-form-item></el-col>
           </el-row>
           <el-row>
             <el-form-item label="备注：">
-              <el-input
-                type="textarea"
-                
-                :autosize="{ minRows: 4, maxRows: 4 }"
-                v-model="formInline.remark"
-              ></el-input>
+              <el-input disabled type="textarea" :autosize="{ minRows: 4, maxRows: 4 }" v-model="formInline.remark"></el-input>
             </el-form-item>
           </el-row>
         </el-form>
@@ -94,13 +51,8 @@
           </el-button>
         </el-row>
         <br />
-        <el-table
-          :data="midInfoData"
-          border
-          row-key="id"
-          :header-cell-style="{ background: '#eef6fa', color: '#000' }"
-          :span-method="objectSpanMethod"
-        >
+        <el-table :data="midInfoData" border row-key="id" :header-cell-style="{ background: '#eef6fa', color: '#000' }"
+          :span-method="objectSpanMethod">
           <el-table-column prop="orgDesc" label="所辖中队" />
           <el-table-column prop="location" label="办公驻地">
             <!-- 自定义表项/单元格内容 -->
@@ -111,51 +63,27 @@
               <el-input v-show="editStatus" @blur='setFocus(scope.row)' v-model="scope.row.location" />
             </template>
           </el-table-column>
-          <el-table-column
-            prop="midUserName"
-            label="中队长"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="phone"
-            label="联系方式"
-            show-overflow-tooltip
-          />
+          <el-table-column prop="midUserName" label="中队长" show-overflow-tooltip />
+          <el-table-column prop="phone" label="联系方式" show-overflow-tooltip />
           <el-table-column prop="roadDesc" label="管辖路线编号及名称" show-overflow-tooltip>
             <template slot-scope="scope">
-              <span>{{ renLX(scope.row.roadCode,scope.row.roadDesc)}}</span>
+              <span>{{ renLX(scope.row.roadCode, scope.row.roadDesc) }}</span>
             </template>
           </el-table-column>
-          <el-table-column
-            prop="controlCaseDesc"
-            label="管辖起点名称"
-            show-overflow-tooltip
-          />
+          <el-table-column prop="controlCaseDesc" label="管辖起点名称" show-overflow-tooltip />
           <el-table-column prop="startLineKmLevel" label="管辖起点桩号" show-overflow-tooltip>
             <template slot-scope="scope">
-              <span>{{ renZH(scope.row.startLineKmLevel,scope.row.startLineMLevel)}}</span>
+              <span>{{ renZH(scope.row.startLineKmLevel, scope.row.startLineMLevel) }}</span>
             </template>
           </el-table-column>
           <el-table-column prop="startLineKmLevel" label="管辖终点桩号" show-overflow-tooltip>
             <template slot-scope="scope">
-              <span>{{ renZH(scope.row.endLineKmLevel,scope.row.endLineMLevel)}}</span>
+              <span>{{ renZH(scope.row.endLineKmLevel, scope.row.endLineMLevel) }}</span>
             </template>
           </el-table-column>
-          <el-table-column
-            prop="sumManagerRoadDistance"
-            label="管辖总里程(km)"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="mainRoadDistance"
-            label="主线里程(km)"
-            show-overflow-tooltip
-          />
-          <el-table-column
-            prop="rampLineDistance"
-            label="匝道、连接线里程(km)"
-            show-overflow-tooltip
-          />
+          <el-table-column prop="sumManagerRoadDistance" label="管辖总里程(km)" show-overflow-tooltip />
+          <el-table-column prop="mainRoadDistance" label="主线里程(km)" show-overflow-tooltip />
+          <el-table-column prop="rampLineDistance" label="匝道、连接线里程(km)" show-overflow-tooltip />
           <el-table-column prop="remark" label="备注" show-overflow-tooltip>
             <!-- 自定义表项/单元格内容 -->
             <template slot-scope="scope">
@@ -172,7 +100,7 @@
 </template>
 <script >
 import { getDeptList, getDictList } from "@/api/common.js";
-import { reqCompanyOperationsCount ,getUpdList} from "@/api/organizationManagement";
+import { reqCompanyOperationsCount, getUpdList, departmentDetails } from "@/api/organizationManagement";
 export default {
   components: {},
   props: {
@@ -204,45 +132,47 @@ export default {
     };
   },
 
-  created() {},
+  created() {
+    // console.log(this.currentData);
+  },
   methods: {
-    setFocus(row){
-      for(let i=0;i<this.midInfoData.length;i++){
-        if(this.midInfoData[i].orgId == row.orgId) this.midInfoData[i].location = row.location;
+    setFocus(row) {
+      for (let i = 0; i < this.midInfoData.length; i++) {
+        if (this.midInfoData[i].orgId == row.orgId) this.midInfoData[i].location = row.location;
       }
     },
-    setUpData(){
+    setUpData() {
       this.editStatus = false;
 
-       this.$confirm('确定提交吗?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          
-           getUpdList(this.midInfoData).then((res) => {
-              this.$modal.msgSuccess("成功");
-              this.editStatus = false;
-              this.getData();
-            });
-        }).catch(() => {
-                  
-        });
+      this.$confirm('确定提交吗?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
 
-      
+        getUpdList(this.midInfoData).then((res) => {
+          this.$modal.msgSuccess("成功");
+          this.editStatus = false;
+          this.getData();
+        });
+      }).catch(() => {
+
+      });
+
+
     },
-  
-    renLX(ss,jj){
-      let s = '',j = '';
-      if(ss) s = ss;
-      if(jj) j = `(${jj})`;
-      return s+j;
+
+    renLX(ss, jj) {
+      let s = '', j = '';
+      if (ss) s = ss;
+      if (jj) j = `(${jj})`;
+      return s + j;
     },
-    renZH(ss,jj){
-      let s = '',j = '';
-      if(ss) s = `k${ss}`;
-      if(jj) j = `+${jj}`;
-      return s+j;
+    renZH(ss, jj) {
+      let s = '', j = '';
+      if (ss) s = `k${ss}`;
+      if (jj) j = `+${jj}`;
+      return s + j;
     },
     async initData() {
       let obj = {
@@ -274,11 +204,11 @@ export default {
     },
     setSaveForm() {
       this.setUpData();
-      
+
     },
     async getData() {
       const res1 = await reqCompanyOperationsCount({ companyId: this.crow.deptId });
-      console.log(res1)
+      // console.log(res1)
       let res = {};
       res = res1;
       let arr = [];
@@ -294,7 +224,7 @@ export default {
                 midName: item.midName,
                 phone: item.phone,
                 midUserName: item.midUserName,
-                controlCaseDesc: item.startLocationDesc, 
+                controlCaseDesc: item.startLocationDesc,
                 flage: false,
               };
               if (index === 0) {
@@ -309,9 +239,14 @@ export default {
             });
           }
         });
-        console.log(arr)
+        // console.log(arr)
         this.midInfoData = arr;
       }
+     const {data} = await departmentDetails(this.crow.deptId)
+     this.formInline = data
+    //  console.log(data);
+      
+
     },
     objectSpanMethod({ row, columnIndex }) {
       if (columnIndex <= 3) {

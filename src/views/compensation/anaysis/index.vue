@@ -468,10 +468,10 @@ export default {
 
       let timeChart = echarts.init(document.getElementById('timeChart'));
       let echartData = [
-        { value: this.processTimeList.within24Hours, name: '24小时内' },
-        { value: this.processTimeList.within24To48Hours, name: '24-48小时' },
-        { value: this.processTimeList.within48To72Hours, name: '48-72小时' },
-        { value: this.processTimeList.above72Hours, name: '72小时以上' },
+        { value: this.processTimeList?.within24Hours, name: '24小时内' },
+        { value: this.processTimeList?.within24To48Hours, name: '24-48小时' },
+        { value: this.processTimeList?.within48To72Hours, name: '48-72小时' },
+        { value: this.processTimeList?.above72Hours, name: '72小时以上' },
       ]
       // console.log(echartData);
       timeChart.setOption({

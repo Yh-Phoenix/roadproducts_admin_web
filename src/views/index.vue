@@ -148,6 +148,7 @@
                     <HomeCard :title="'赔补偿情况统计'" :itemTitle="['次', '路赔偿总金额', '已收总金额']" :imgIndex="2"
                         :leftNum="pbcData.totalCount" :rightTopNum="pbcData.totalAmount"
                         :rightBottomNum="pbcData.receivedAmount"
+                        :type="1"
                         :iconBgColor="['#3EB9FF', '#C0E8FF', '#9F8EE0', '#E2DAFE']">
                     </HomeCard>
 
@@ -194,7 +195,9 @@
 
                     <HomeCard :title="'涉路施工情况统计'" :itemTitle="['次', '涉路施工赔补偿总金额', '办结率', '%']" :imgIndex="4"
                         :leftNum="slsgData.totalCount" :rightTopNum="slsgData.totalAmount" :rightBottomNum="'100'"
-                        :iconBgColor="['#74D2EF', '#AFECFF', '#C798AA', '#FFD7E6']">
+                        :iconBgColor="['#74D2EF', '#AFECFF', '#C798AA', '#FFD7E6']"
+                        :type="1"
+                        >
                     </HomeCard>
 
                     <div ref="slsgChart" style="height: 150px; margin-top: 20px; width: 100%;"></div>
@@ -524,6 +527,7 @@ export default {
                     value: item.claimAmount
                 })
             })
+            console.log(res);
             this.pbcEcharts = echarts.init(document.getElementById('pbcEcharts'));
             this.pbcEcharts.setOption({
                 tooltip: {

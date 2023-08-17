@@ -3297,12 +3297,14 @@ export default {
       // if(this.editNum ==14) {
       //   this.$message.error('请先编辑文书！')
       // }else{
+        console.log(item,name);
       axios({
         method: 'get',
         headers: { Authorization: 'Bearer ' + getToken() },
         url: process.env.VUE_APP_BASE_API + `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
       }).then(
         res => {
+        console.log(res);
           let arr = res.headers['content-disposition'].split('.')[1]
           downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name + '.' + arr)
         }

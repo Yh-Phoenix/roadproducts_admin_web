@@ -26,6 +26,10 @@
       <vxe-grid :cell-style="cellStyle" highlight-hover-row stripe resizable auto-resize max-height="600"
         @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading" :columns="columns"
         :data="table.datas">
+
+        <template #date="{ row }">
+          {{ row.constructStartTime }}-{{ row.constructEndTime }}
+        </template>
         <template #option="{ row }">
           <el-button @click="handleDetail(row)" type="primary">查看 </el-button>
         </template>
@@ -104,7 +108,8 @@ export default {
         },
         {
           title: "施工日期",
-          field: "constructStartTime",
+          // field: "constructStartTime",
+          slots: { default: "date" },
           align: "center",
         },
         // {

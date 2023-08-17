@@ -23,12 +23,12 @@
               <div class="right" :title="detailInfo.companyName">{{ detailInfo.companyName }}</div>
             </div>
           </el-col>
-          <el-col :span="4">
+          <!-- <el-col :span="4">
             <div class="span-container">
               <div class="left">办理时间:</div>
               <div class="right" :title="detailInfo.createdAt">{{ detailInfo.createdAt }}</div>
             </div>
-          </el-col>
+          </el-col> -->
           <el-col :span="4">
             <div class="span-container">
               <div class="left">施工日期:</div>

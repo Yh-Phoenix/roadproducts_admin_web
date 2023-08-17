@@ -144,7 +144,7 @@
           clearable
         /> -->
               <!-- 没改 -->
-              <el-select v-model="ruleForm.vehicleModelid" clearable placeholder="请选择车型">
+              <el-select v-model="t.vehicleType" clearable placeholder="请选择车型">
                 <el-option v-for="item in cxList" :key="item.dictValue" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
               </el-select>
@@ -157,7 +157,7 @@
 
               <el-col :span="18">
                 <el-form-item label-width="80px" label="清障类型">
-                  <el-select v-model="ruleForm.sglxId" clearable placeholder="请选择事故类型">
+                  <el-select v-model="t.qzLx" clearable placeholder="请选择事故类型">
                     <el-option v-for="item in sglxList" :key="item.dictValue" :label="item.dictLabel"
                       :value="item.dictValue"></el-option>
                   </el-select>
@@ -461,6 +461,7 @@ export default {
         rescuedName: null, //客户姓名
         record: "", //注意事项
         brand: "",
+        qzLx:'',
         //
         coordinate: "2",
         rescueList: [
@@ -833,6 +834,8 @@ export default {
 
         if (valid) {
           const param = { ...this.ruleForm };
+
+          console.log(param);
 
           param.incomingCallDate = moment(param.incomingCallDate).format(
             "YYYY-MM-DD hh:mm:ss"

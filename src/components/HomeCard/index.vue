@@ -10,8 +10,8 @@
                 <img width="100%" height="100%" :src="require('@/assets/images/homeCard' + imgIndex + '.png')" alt="">
 
                 <div class="text">
-                    <span>{{ leftNum * 1>0?leftNum * 1:0 }}</span>
-                    <span :style="{ marginTop: imgIndex==3?'15px':''}">{{ itemTitle ? itemTitle[0] : '次' }}</span>
+                    <span>{{ leftNum * 1 > 0 ? leftNum * 1 : 0 }}</span>
+                    <span :style="{ marginTop: imgIndex == 3 ? '15px' : '' }">{{ itemTitle ? itemTitle[0] : '次' }}</span>
                 </div>
             </div>
 
@@ -25,7 +25,8 @@
                     </div>
 
                     <div class="text-item">
-                        <span> <b style="color: #007AEB; font-size: 20px;">{{ rightTopNum }} </b> {{title=='赔补偿情况统计'?'元':'km'}}</span>
+                        <span> <b style="color: #007AEB; font-size: 20px;">{{ rightTopNum }} </b>
+                            {{ type && type == 1 ? '元' : 'km' }}</span>
 
                         <span>{{ itemTitle ? itemTitle[1] : '作业总里程' }} </span>
                     </div>
@@ -41,7 +42,8 @@
                     </div>
 
                     <div class="text-item">
-                        <span> <b style="color: #FA766B; font-size: 20px;">{{ rightBottomNum }} </b> {{ itemTitle && itemTitle[3] || '元'  }}</span>
+                        <span> <b style="color: #FA766B; font-size: 20px;">{{ rightBottomNum }} </b> {{ itemTitle &&
+                            itemTitle[3] || '元' }}</span>
 
                         <span>{{ itemTitle ? itemTitle[2] : '收入总金额' }} </span>
                     </div>
@@ -57,7 +59,7 @@
 
 <script>
 export default {
-    props: ['itemTitle', 'title', 'leftNum', 'rightTopNum', 'rightBottomNum', 'imgIndex', 'iconBgColor']
+    props: ['itemTitle', 'title', 'leftNum', 'rightTopNum', 'rightBottomNum', 'imgIndex', 'iconBgColor', 'type']
 }
 </script>
 
@@ -82,7 +84,7 @@ export default {
     .content {
         display: flex;
         align-items: center;
-      justify-content: space-between;
+        justify-content: space-between;
         width: 90%;
         margin: 0 auto;
         padding: 15px;
@@ -118,6 +120,7 @@ export default {
 
         .right-items {
             margin-right: 100px;
+
             .item {
 
                 display: flex;
@@ -140,6 +143,7 @@ export default {
                 .text-item {
                     display: flex;
                     flex-direction: column;
+
                     span {
                         white-space: nowrap;
                     }
@@ -152,6 +156,5 @@ export default {
 
     }
 
-}
-</style>
+}</style>
 

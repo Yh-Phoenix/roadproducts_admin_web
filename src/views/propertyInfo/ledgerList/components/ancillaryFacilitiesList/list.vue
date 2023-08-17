@@ -663,7 +663,6 @@ export default {
 .app-container {
   background-color: #fff;
   min-height: 0;
-
 }
 
 .second-list ::v-deep.el-radio-button .el-radio-button__inner {

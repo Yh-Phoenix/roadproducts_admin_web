@@ -235,7 +235,7 @@
               </el-col>
             </el-row>
             <el-row>
-              <div style="display: flex;" v-for="(item, index) in arriveObj.fileList">
+              <div style="display: flex;" v-for="(item, index) in arriveObj.fileList" :key="index">
                 <el-image style="width: 100px; height: 100px" :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
@@ -264,7 +264,7 @@
               </el-col>
             </el-row>
             <el-row>
-              <div style="display: flex;" v-for="(item, index) in workObj.fileList">
+              <div style="display: flex;" v-for="(item, index) in workObj.fileList" :key="index+item.fileUrl">
                 <el-image style="width: 100px; height: 100px" :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
@@ -331,7 +331,7 @@
               </el-col>
             </el-row>
             <el-row>
-              <div style="display: flex;" v-for="(item, index) in overObj.fileList">
+              <div style="display: flex;" v-for="(item, index) in overObj.fileList" :key="index">
                 <el-image style="width: 100px; height: 100px" :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
@@ -380,7 +380,7 @@
               </el-col>
             </el-row>
             <el-row>
-              <div style="display: flex;" v-for="(item, index) in homeObj.fileList">
+              <div style="display: flex;" v-for="(item, index) in homeObj.fileList" :key="index">
                 <el-image style="width: 100px; height: 100px" :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
@@ -666,6 +666,7 @@ export default {
       const id = this.$route.query.id
       const res = await getInfo(id)
       this.detailInfo = res.data;
+      console.log(this.detailInfo);
       res.data.nodeList?.map((item) => {
         if (item.rStatus == 2) {
           this.arriveObj = item

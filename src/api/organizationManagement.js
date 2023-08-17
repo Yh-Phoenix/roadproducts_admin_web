@@ -7,6 +7,15 @@ export function reqRoadTypeTreeList(data) {
     data: data
   })
 }
+
+// 部门详细信息
+export function departmentDetails(companyId) {
+  return request({
+    url: `/system/dept/getInfoByCompanyId/${companyId}`,
+    method: 'get'
+  })
+}
+
 // 路线名称列表
 export function reqMainRoadInfoList(data) {
   return request({
