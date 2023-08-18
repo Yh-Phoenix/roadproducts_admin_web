@@ -3,12 +3,7 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="年份" prop=""> </el-form-item>
-        <el-date-picker
-          v-model="formInline.value"
-          type="year"
-          placeholder="选择年"
-          value-format="yyyy"
-        >
+        <el-date-picker v-model="formInline.value" type="year" placeholder="选择年" value-format="yyyy">
         </el-date-picker>
         <el-form-item style="margin-left: 10px">
           <el-button @click="getData" type="primary">查询</el-button>
@@ -27,22 +22,22 @@
         {{
           formInline.value
         }}年，集团公司路赔、清障、涉路施工赔补偿三项收入共计{{
-          topObj.yearTotalAmount | formatSum
-        }}万元，同比增长{{
-          topObj.yearRatio
-        }}%。其中，路赔收入基本与上一年度持平;清障收入累计{{
-          topObj.qzjyTotalAmount | formatSum
-        }}万元，是{{ formInline.value - 1 }}年的{{  
-          topObj.qzjyMultiple
-        }}倍；涉路施工收入{{
-          topObj.slsgTotalAmount | formatSum
-        }}万元，是{{ formInline.value - 1 }}年的{{
-          topObj.slsgMultiple
-        }}倍；赔补偿收入{{
-          topObj.pbcTotalAmount | formatSum
-        }}万元，是{{ formInline.value - 1 }}年的{{
-          topObj.pbcMultiple
-        }}倍。现将各项具体情况分析如下:
+  topObj.yearTotalAmount | formatSum
+}}万元，同比增长{{
+  topObj.yearRatio
+}}%。其中，路赔收入基本与上一年度持平;清障收入累计{{
+  topObj.qzjyTotalAmount | formatSum
+}}万元，是{{ formInline.value - 1 }}年的{{
+  topObj.qzjyMultiple
+}}倍；涉路施工收入{{
+  topObj.slsgTotalAmount | formatSum
+}}万元，是{{ formInline.value - 1 }}年的{{
+  topObj.slsgMultiple
+}}倍；赔补偿收入{{
+  topObj.pbcTotalAmount | formatSum
+}}万元，是{{ formInline.value - 1 }}年的{{
+  topObj.pbcMultiple
+}}倍。现将各项具体情况分析如下:
       </p>
       <p class="title1 sj">一、{{ formInline.value }} 年路赔收入情况</p>
       <p class="title2 sj">(一)总体情况</p>
@@ -52,10 +47,10 @@
           {{ formInline.value }}年度集团公司累计发生路产赔偿事件{{
             item.total1.total
           }}起，其中，高速公路管理公司年累计发生{{
-            item.total1.totalCQ
-          }}起，占比{{ item.total1.totalCZ }}%;经营性路段公司年累发生{{
-            item.total1.totalJQ
-          }}起，占比{{ item.total1.totalJZ }}%。
+  item.total1.totalCQ
+}}起，占比{{ item.total1.totalCZ }}%;经营性路段公司年累发生{{
+  item.total1.totalJQ
+}}起，占比{{ item.total1.totalJZ }}%。
         </p>
       </div>
       <div class="item">
@@ -64,10 +59,10 @@
           全年完成路赔收入{{
             item.total2.total | formatSum
           }}万元，其中，高速公路管理公司年累计收入{{
-            item.total2.totalCQ | formatSum
-          }}万元，收入占比{{ item.total2.totalCZ }}%；经营性路段公司年累计收入{{
-            item.total2.totalJQ | formatSum
-          }}万元，收入占比{{ item.total2.totalJZ }}%。
+  item.total2.totalCQ | formatSum
+}}万元，收入占比{{ item.total2.totalCZ }}%；经营性路段公司年累计收入{{
+  item.total2.totalJQ | formatSum
+}}万元，收入占比{{ item.total2.totalJZ }}%。
         </p>
       </div>
       <div class="item fljcb">
@@ -81,19 +76,12 @@
         <p class="txt">
           全年月平均发生路赔事件{{
             item.total3.totalPJ | formatIsPJ
-          }}起，其中，<span
-            v-if="item.total3CList && item.total3CList.length >= 1"
-            >{{ item.total3CList[0].time }}</span
-          >月份路赔事件发生情况最高，共<span
-            v-if="item.total3CList && item.total3CList.length >= 1"
-            >{{ item.total3CList[0].totalCount }}</span
-          >起，其次是<span
-            v-if="item.total3CList && item.total3CList.length >= 1"
-            >{{ item.total3CList[1].time }}</span
-          >月份<span v-if="item.total3CList && item.total3CList.length >= 1">{{
-            item.total3CList[1].totalCount ? item.total3CList[1].totalCount : 0
-          }}</span
-          >起。整体趋势呈向减少。
+          }}起，其中，<span v-if="item.total3CList && item.total3CList.length >= 1">{{ item.total3CList[0].time
+}}</span>月份路赔事件发生情况最高，共<span v-if="item.total3CList && item.total3CList.length >= 1">{{
+  item.total3CList[0].totalCount }}</span>起，其次是<span v-if="item.total3CList && item.total3CList.length >= 1">{{
+    item.total3CList[1].time }}</span>月份<span v-if="item.total3CList && item.total3CList.length >= 1">{{
+    item.total3CList[1].totalCount ? item.total3CList[1].totalCount : 0
+  }}</span>起。整体趋势呈向减少。
         </p>
       </div>
       <div class="item fljcc">
@@ -104,12 +92,9 @@
         <p class="title3 sj">2.{{ formInline.value }}年各月路赔收入情况.</p>
         <p class="txt">
           全年月平均收入{{ item.total4.totalPJ | formatSum }}万元，其中，<span
-            v-if="item.total3JList && item.total3JList.length >= 1"
-            >{{ item.total3JList[0].time }}</span
-          >月份收入最高, .共计<span
-            v-if="item.total3JList && item.total3JList.length >= 1"
-            >{{ item.total3JList[0].totalAmount | formatSum }}</span
-          >万元，较去年同期增长30%。
+            v-if="item.total3JList && item.total3JList.length >= 1">{{ item.total3JList[0].time }}</span>月份收入最高, .共计<span
+            v-if="item.total3JList && item.total3JList.length >= 1">{{ item.total3JList[0].totalAmount | formatSum
+            }}</span>万元，较去年同期增长30%。
         </p>
       </div>
       <div class="item fljcc">
@@ -121,21 +106,15 @@
         <p class="title3 sj">1.各公司路赔事件情况比较.</p>
         <p class="txt">
           {{ formInline.value }}年发生路赔事件最多的公司分别是:
-          <span
-            v-for="(item, index) in item.total4zCList"
-            :key="index"
-            >{{ item.orgName }}，共{{
-              item.totalCount?item.totalCount:0
-            }}起；</span
-          >
+          <span v-for="(item, index) in item.total4zCList" :key="(index + Math.random() * 100) * Math.random() * 100">{{
+            item.orgName }}，共{{
+    item.totalCount ? item.totalCount : 0
+  }}起；</span>
           经营性路段公司中发生路赔事件最多的公司主要集中在交投集团辖区路段,分别是：
-          <span
-            v-for="(item, index) in item.total4CList"
-            :key="index"
-            >{{ item.orgName }}，共{{
-              item.totalCount?item.totalCount:0
-            }}起；</span
-          >
+          <span v-for="(item, index) in item.total4CList" :key="(index + Math.random() * 100) * Math.random() * 100">{{
+            item.orgName }}，共{{
+    item.totalCount ? item.totalCount : 0
+  }}起；</span>
         </p>
       </div>
       <div class="item fljcb">
@@ -153,23 +132,16 @@
         <p class="title3 sj">2.各公司路赔收入情况比较.</p>
         <p class="txt">
           {{ formInline.value }}年路赔收入排名前三的公司分别是：
-          <span
-            v-for="(item, index) in item.total4zJList"
-            :key="index"
-            >{{ item.orgName }}，共计{{
-              item.totalAmount | formatSum
-            }}万元。</span
-          >
-          经营性路段公司中，收入最多的是<span
-            v-if="item.total4JList && item.total4JList.length >= 1"
-            >{{ item.total4JList[0].orgName }}</span
-          ><span v-if="item.total4JList && item.total4JList.length >= 1"
-            >，共{{
-              item.total4JList[0].totalAmount
-                ? item.total4JList[0].totalAmount / 10000
-                : 0
-            }}万元。</span
-          >
+          <span v-for="(item, index) in item.total4zJList" :key="(index + Math.random() * 100) * Math.random() * 100">{{
+            item.orgName }}，共计{{
+    item.totalAmount | formatSum
+  }}万元。</span>
+          经营性路段公司中，收入最多的是<span v-if="item.total4JList && item.total4JList.length >= 1">{{ item.total4JList[0].orgName
+          }}</span><span v-if="item.total4JList && item.total4JList.length >= 1">，共{{
+  item.total4JList[0].totalAmount
+  ? item.total4JList[0].totalAmount / 10000
+  : 0
+}}万元。</span>
         </p>
       </div>
       <div class="item fljcb">
@@ -193,10 +165,10 @@
           {{ formInline.value }}年度集团公司办理涉路施工项目{{
             item.total5.total
           }}起，其中，涉及高速公路管理公司项目累计办理{{
-            item.total5.totalCQ
-          }}起，占比{{ item.total5.totalCZ }}%；涉及经营性路段公司项目累计办理{{
-            item.total5.totalJQ
-          }}起，占比{{ item.total5.totalJZ }}%。
+  item.total5.totalCQ
+}}起，占比{{ item.total5.totalCZ }}%；涉及经营性路段公司项目累计办理{{
+  item.total5.totalJQ
+}}起，占比{{ item.total5.totalJZ }}%。
         </p>
       </div>
       <div class="item fljcc">
@@ -208,13 +180,11 @@
         <p class="txt">
           {{ formInline.value }}年度集团公司办理的{{
             item.total7.total
-          }}起涉路施工项目中，<span
-            v-for="(item, index) in item.total7List"
-            :key="index"
-            >{{ item.type }}，共{{
-              item.totalCount ? item.totalCount : 0
-            }}起，占比{{ item.countRatio ? item.countRatio : 0 }}%。</span
-          >
+          }}起涉路施工项目中，<span v-for="(item, index) in item.total7List"
+            :key="(index + Math.random() * 100) * Math.random() * 100">{{
+              item.type }}，共{{
+    item.totalCount ? item.totalCount : 0
+  }}起，占比{{ item.countRatio ? item.countRatio : 0 }}%。</span>
         </p>
       </div>
       <div class="item fljcc">
@@ -227,12 +197,12 @@
           {{ formInline.value }}年度集团公司累计完成涉路施工赔补偿收入{{
             item.total6.total | formatSum
           }}万元，是{{
-            formInline.value - 1
-          }}年的6.68倍。其中，管理公司累计收入{{
-            item.total6.totalCQ | formatSum
-          }}万元，占比{{ item.total6.totalCZ }}%;经营性公司累计收入{{
-            item.total6.totalJQ | formatSum
-          }}万元，占比{{ item.total6.totalJZ }}%。
+  formInline.value - 1
+}}年的6.68倍。其中，管理公司累计收入{{
+  item.total6.totalCQ | formatSum
+}}万元，占比{{ item.total6.totalCZ }}%;经营性公司累计收入{{
+  item.total6.totalJQ | formatSum
+}}万元，占比{{ item.total6.totalJZ }}%。
         </p>
       </div>
       <div class="item fljcc">
@@ -264,11 +234,10 @@
           全年涉及办理涉路施工项目的公司共有{{ item.total8.total }}家。其中{{
             item.total8.totalGS
           }}家高速公路管理公司、{{
-            item.total8.totalJS
-          }}家经营性路段办理涉路施工项目。办理涉路施工项目最多的公司分别为
-          <span v-for="(item, index) in item.total8.PXList" :key="index"
-            >,{{ item.orgName }}</span
-          >。
+  item.total8.totalJS
+}}家经营性路段办理涉路施工项目。办理涉路施工项目最多的公司分别为
+          <span v-for="(item, index) in item.total8.PXList" :key="(index + Math.random() * 100) * Math.random() * 100">,{{
+            item.orgName }}</span>。
         </p>
       </div>
       <div class="item fljcc">
@@ -283,13 +252,10 @@
           2.{{ formInline.value }}年各公司涉路施工收入情况比较.
         </p>
         <p class="txt">
-          {{ formInline.value }}年涉路施工赔补偿收入排名前三的公司分别是：<span
-            v-for="(item, index) in item.total8.SRList"
-            :key="index"
-            >{{ item.orgName }}，共计{{
+          {{ formInline.value }}年涉路施工赔补偿收入排名前三的公司分别是：<span v-for="(item, index) in item.total8.SRList"
+            :key="(index + Math.random() * 100) * Math.random() * 100">{{ item.orgName }}，共计{{
               item.totalAmount | formatSum
-            }}万元.</span
-          >。部分公司因涉及项目赔补偿费用正在协商中，暂未收取相关赔补偿费用。
+            }}万元.</span>。部分公司因涉及项目赔补偿费用正在协商中，暂未收取相关赔补偿费用。
         </p>
       </div>
       <div class="item fljcc">
@@ -306,14 +272,14 @@
           {{
             formInline.value
           }}年1月20日起启用新的清障收费标准，集团公司全年累计完成清障收入{{
-            item.total9.total
-          }}万元,是{{
-            formInline.value - 1
-          }}年的2.18倍。其中，高速公路管理公司年累计收入{{
-            item.total9.totalGS
-          }}万元，占比{{ item.total9.totalGZ }}%;经营性路段公司年累计收入{{
-            item.total9.totalJS
-          }}万元，占比{{ item.total9.totalJZ }}%。
+  item.total9.total
+}}万元,是{{
+  formInline.value - 1
+}}年的2.18倍。其中，高速公路管理公司年累计收入{{
+  item.total9.totalGS
+}}万元，占比{{ item.total9.totalGZ }}%;经营性路段公司年累计收入{{
+  item.total9.totalJS
+}}万元，占比{{ item.total9.totalJZ }}%。
         </p>
       </div>
       <div class="item fljcc">
@@ -329,11 +295,8 @@
           {{ formInline.value }}年月平均收入{{
             item.total10.totalPJ
           }}万元，收入最高的月份分别为
-          <span
-            v-for="(item, index) in item.total10.totalList.slice(0, 3)"
-            :key="index"
-            >{{ item.time }}月份</span
-          >
+          <span v-for="(item, index) in item.total10.totalList.slice(0, 3)"
+            :key="(index + Math.random() * 100) * Math.random() * 100">{{ item.time }}月份</span>
           <!-- 。主要收入集中在第二、第三季度。 -->
         </p>
       </div>
@@ -347,16 +310,11 @@
       <p class="title2 sj">3.各公司清障收入情况比较</p>
       <div class="item">
         <p class="txt">
-          {{ formInline.value }}年清障收入排名前三的公司分别为，<span
-            v-for="(item, index) in item.total11.totalHBList"
-            :key="index"
-            >{{ item.orgName }},共计收入
-            {{ item.totalAmount | formatSum }}万元;</span
-          >经营性路段公司中清障收入最多的公司分别是<span
-            v-for="(item, index) in item.total11.totalList"
-            :key="index"
-            >{{ item.orgName }}、</span
-          >。
+          {{ formInline.value }}年清障收入排名前三的公司分别为，<span v-for="(item, index) in item.total11.totalHBList"
+            :key="(index + Math.random() * 100) * Math.random() * 100">{{ item.orgName }},共计收入
+            {{ item.totalAmount | formatSum }}万元;</span>经营性路段公司中清障收入最多的公司分别是<span
+            v-for="(item, index) in item.total11.totalList" :key="(index + Math.random() * 100) * Math.random() * 100">{{
+              item.orgName }}、</span>。
         </p>
       </div>
       <div class="item fljcc">
@@ -470,7 +428,7 @@ export default {
     this.getData();
     this.getData2();
   },
-  mounted() {},
+  mounted() { },
   filters: {
     formatSum(e) {
       if (!e) return 0;
@@ -533,27 +491,35 @@ export default {
         ];
       }
       let arr = JSON.parse(JSON.stringify(qzjyOrgList));
+      console.log(arr);
 
       let arr2 = arr.经营性路段公司.sort(this.compare("totalAmount"));
-      let hb = arr.经营性路段公司.concat(arr.高速公路管理公司);
-      let hbA = hb.sort(this.compare("totalAmount"));
+      if (arr.经营性路段公司) {
+        arr.高速公路管理公司 = arr.高速公路管理公司 || [{}]
+        let hb = arr.经营性路段公司.concat(arr.高速公路管理公司);
+        let hbA = hb.sort(this.compare("totalAmount"));
 
-      this.item.total11.totalHBList = hbA;
-      this.item.total11.totalList = arr2;
-      console.log({
-        arr2: arr2,
-      });
-      for (let i = 0; i < ls1.经营性路段公司.length; i++) {
-        let obj2 = {};
-        obj2.value = parseFloat(ls1.经营性路段公司[i].totalAmount) / 10000;
-        obj2.name = ls1.经营性路段公司[i].orgName;
-        ls2s.push(obj2);
+        this.item.total11.totalHBList = hbA;
+        this.item.total11.totalList = arr2;
       }
-      for (let i = 0; i < ls1.高速公路管理公司.length; i++) {
-        let obj2 = {};
-        obj2.value = parseFloat(ls1.高速公路管理公司[i].totalAmount) / 10000;
-        obj2.name = ls1.高速公路管理公司[i].orgName;
-        ls2gs.push(obj2);
+
+
+      if (ls1.经营性路段公司) {
+        for (let i = 0; i < ls1.经营性路段公司.length; i++) {
+          let obj2 = {};
+          obj2.value = parseFloat(ls1.经营性路段公司[i].totalAmount) / 10000;
+          obj2.name = ls1.经营性路段公司[i].orgName;
+          ls2s.push(obj2);
+        }
+      }
+
+      if (ls1.高速公路管理公司) {
+        for (let i = 0; i < ls1.高速公路管理公司.length; i++) {
+          let obj2 = {};
+          obj2.value = parseFloat(ls1.高速公路管理公司[i].totalAmount) / 10000;
+          obj2.name = ls1.高速公路管理公司[i].orgName;
+          ls2gs.push(obj2);
+        }
       }
 
       ChartBar.init(this.$refs["Chart17"]);
@@ -730,41 +696,64 @@ export default {
         ls2gs = [];
       let arr = JSON.parse(JSON.stringify(pbcOrgList));
 
-      let arr1 = arr.经营性路段公司.sort(this.compare("totalCount"));
-      let arr2 = arr.经营性路段公司.sort(this.compare("totalAmount"));
 
-      let hb = arr.经营性路段公司.concat(arr.高速公路管理公司);
-      let hbA = hb.sort(this.compare("totalAmount"));
-      let hbC = hb.sort(this.compare("totalCount"));
+      if (arr.经营性路段公司) {
+        let arr1 = arr.经营性路段公司.sort(this.compare("totalCount"));
+        this.item.total4CList = arr1;
 
-      this.item.total4zCList = hbC;
-      this.item.total4zJList = hbA;
-      this.item.total4CList = arr1;
-      this.item.total4JList = arr2;
+      }
+
+      if (arr.经营性路段公司) {
+        let arr2 = arr.经营性路段公司.sort(this.compare("totalAmount"));
+        this.item.total4JList = arr2;
+
+      }
+      arr.高速公路管理公司 = arr.高速公路管理公司 || [{}]
+      if (arr.经营性路段公司) {
+        let hb = arr.经营性路段公司.concat(arr.高速公路管理公司);
+        let hbA = hb.sort(this.compare("totalAmount"));
+        let hbC = hb.sort(this.compare("totalCount"));
+        this.item.total4zCList = hbC;
+        this.item.total4zJList = hbA;
+      }
+
+
+
+
+
       // console.log({
       //   hbA: hbA,
       //   hbC: hbC,
       // });
-      for (let i = 0; i < ls1.经营性路段公司.length; i++) {
-        let obj = {};
-        obj.value = parseFloat(ls1.经营性路段公司[i].totalCount);
-        obj.name = ls1.经营性路段公司[i].orgName;
-        ls1s.push(obj);
-        let obj2 = {};
-        obj2.value = parseFloat(ls1.经营性路段公司[i].totalAmount) / 10000;
-        obj2.name = ls1.经营性路段公司[i].orgName;
-        ls2s.push(obj2);
+
+      if (ls1.经营性路段公司) {
+        for (let i = 0; i < ls1.经营性路段公司.length; i++) {
+          let obj = {};
+          obj.value = parseFloat(ls1.经营性路段公司[i].totalCount);
+          obj.name = ls1.经营性路段公司[i].orgName;
+          ls1s.push(obj);
+          let obj2 = {};
+          obj2.value = parseFloat(ls1.经营性路段公司[i].totalAmount) / 10000;
+          obj2.name = ls1.经营性路段公司[i].orgName;
+          ls2s.push(obj2);
+        }
       }
-      for (let i = 0; i < ls1.高速公路管理公司.length; i++) {
-        let obj = {};
-        obj.value = parseFloat(ls1.高速公路管理公司[i].totalCount);
-        obj.name = ls1.高速公路管理公司[i].orgName;
-        ls1gs.push(obj);
-        let obj2 = {};
-        obj2.value = parseFloat(ls1.高速公路管理公司[i].totalAmount) / 10000;
-        obj2.name = ls1.高速公路管理公司[i].orgName;
-        ls2gs.push(obj2);
+
+      if (ls1.高速公路管理公司) {
+        for (let i = 0; i < ls1.高速公路管理公司.length; i++) {
+          let obj = {};
+          obj.value = parseFloat(ls1.高速公路管理公司[i].totalCount);
+          obj.name = ls1.高速公路管理公司[i].orgName;
+          ls1gs.push(obj);
+          let obj2 = {};
+          obj2.value = parseFloat(ls1.高速公路管理公司[i].totalAmount) / 10000;
+          obj2.name = ls1.高速公路管理公司[i].orgName;
+          ls2gs.push(obj2);
+        }
       }
+
+
+      console.log(ls1gs);
       ChartBar.init(this.$refs["Chart5"]);
       ChartBar.show(ls1gs);
       ChartBar.init(this.$refs["Chart6"]);
@@ -886,27 +875,34 @@ export default {
     font-size: 24px;
     font-weight: bold;
   }
+
   .title2 {
     font-size: 20px;
     font-weight: bold;
   }
+
   .title3 {
     font-size: 16px;
     font-weight: bold;
   }
-  .item + .item {
+
+  .item+.item {
     margin-top: 40px;
   }
+
   .txt {
     font-size: 14px;
   }
+
   .sj {
     text-indent: 24px;
   }
+
   .fljcc {
     display: flex;
     justify-content: center;
   }
+
   .fljcb {
     display: flex;
     justify-content: space-between;

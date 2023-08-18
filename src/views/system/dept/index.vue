@@ -117,7 +117,6 @@
           </el-col>
 
           <el-col :span="12">
-
             <el-form-item label="办公地点" prop="type">
               <el-input v-model="form.location" placeholder="请输入地址"  />
             </el-form-item>

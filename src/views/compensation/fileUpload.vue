@@ -1258,12 +1258,14 @@
                   <p>1</p>公路赔偿事件现场勘察报告
                 </div>
                 <!--              <el-form-item label="公路赔偿事件现场勘察报告">-->
-                <!--              <upload-file :keyId="fileKey[1]" :filesList="fileKey.doc[fileKey[1]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+               
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[1]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[1]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                  <upload-file :keyId="fileKey[1]" :filesList="fileKey.doc[fileKey[1]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
+
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[1])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1275,6 +1277,7 @@
                   <el-button style="margin-left: 10px" size="small" type="warning"
                     @click="downloadDoc('kybg', '公路赔偿事件现场勘察报告')" icon="el-icon-download">下载文书
                   </el-button>
+
                 </div>
               </div>
               <!--              </el-form-item>-->
@@ -1283,10 +1286,10 @@
                 <div>
                   <p>2</p>现场勘察平面图
                 </div>
-                <div style="margin-right:100px">
-                  <!--              <upload-file :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"-->
-                  <!--                           @returnResDel="_returnResDel">-->
-                  <!--              </upload-file>-->
+                <div style="margin-right:100px; display: flex;align-items: center;justify-content: space-around;">
+                  <upload-file :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel">
+                  </upload-file>
                   <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[2]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[2]])">在线编辑</el-button> -->
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[2])"
@@ -1310,12 +1313,13 @@
                 <div>
                   <p>3</p>公路赔偿事件审批表
                 </div>
-                <!--              <upload-file :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+               
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[0]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[0]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                  <upload-file :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[0])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1333,13 +1337,14 @@
                 <div>
                   <p>4</p>公路赔偿事件勘察验查笔录
                 </div>
-                <!--              <el-form-item label="公路赔偿事件勘察验查笔录">-->
-                <!--              <upload-file :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+                <!-- <el-form-item label="公路赔偿事件勘察验查笔录"> -->
+               
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[3]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[3]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                  <upload-file :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[3])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1348,6 +1353,10 @@
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(3)"
                     icon="el-icon-edit">在线编辑
                   </el-button>
+
+                  <!-- <upload :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel" /> -->
+
                   <el-button style="margin-left: 10px" size="small" type="warning"
                     @click="downloadDoc('kyjcbl', '公路赔偿事件勘察验查笔录')" icon="el-icon-download">下载文书
                   </el-button>
@@ -1377,12 +1386,14 @@
                   <p>5</p>公路赔偿事件询问笔录
                 </div>
                 <!--              <el-form-item label="公路赔偿事件询问笔录">-->
-                <!--              <upload-file :keyId="fileKey[5]" :filesList="fileKey.doc[fileKey[5]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+                
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[5]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[5]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                  <upload-file :keyId="fileKey[5]" :filesList="fileKey.doc[fileKey[5]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
+
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[5])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1402,12 +1413,13 @@
                   <p>6</p>公路赔偿事件调查报告
                 </div>
                 <!--              <el-form-item label="公路赔偿事件调查报告">-->
-                <!--              <upload-file :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+               
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[6]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[6]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                  <upload-file :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[6])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1428,12 +1440,14 @@
                   <p>7</p>公路赔偿通知书
                 </div>
                 <!--              <el-form-item label="公路赔偿通知书">-->
-                <!--              <upload-file :keyId="fileKey[7]" :filesList="fileKey.doc[fileKey[7]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+              
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[7]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[7]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                  
+                  <upload-file :keyId="fileKey[7]" :filesList="fileKey.doc[fileKey[7]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[7])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1456,12 +1470,15 @@
                   <p>8</p>行驶证、驾驶证及身份证复印件
                 </div>
                 <!--              <el-form-item label="驾驶证行车证复印件">-->
-                <!--              <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[8]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+               
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[8]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[12]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                  
+                  <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[8]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
+
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[8])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1483,12 +1500,14 @@
                   <p>9</p>照片
                 </div>
                 <!--              <el-form-item label="照片">-->
-                <!--              <upload-file :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+               
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[9]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[9]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                 
+                  <upload-file :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[9])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1509,12 +1528,14 @@
                   <p>10</p>票据复印件
                 </div>
                 <!--              <el-form-item label="票据复印件">-->
-                <!--              <upload-file :keyId="fileKey[10]" :filesList="fileKey.doc[fileKey[10]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+               
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[10]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[10]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
+                  <upload-file :keyId="fileKey[10]" :filesList="fileKey.doc[fileKey[10]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
+                  
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[10])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1535,12 +1556,14 @@
                   <p>11</p>公路赔偿事件管理文书送达回证
                 </div>
                 <!--              <el-form-item label="公路赔偿事件管理文书送达回证">-->
-                <!--              <upload-file :keyId="fileKey[11]" :filesList="fileKey.doc[fileKey[11]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+               
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[11]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[11]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                  <upload-file :keyId="fileKey[11]" :filesList="fileKey.doc[fileKey[11]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
+                 
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[11])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1559,12 +1582,14 @@
                   <p>12</p>公路赔偿事件结案报告
                 </div>
                 <!--              <el-form-item label="公路赔偿事件结案报告">-->
-                <!--              <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+              
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[12]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[12]])">在线编辑</el-button> -->
                 <div style="margin-right:100px">
+                  <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
+                 
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[12])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1585,13 +1610,14 @@
                 <div>
                   <p>13</p>高速公路路产赔偿协议
                 </div>
-                <!--              <el-form-item label="高速公路路产赔偿协议">-->
-                <!--              <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"-->
-                <!--                           @returnResDel="_returnResDel">-->
-                <!--              </upload-file>-->
+                <!-- <el-form-item label="高速公路路产赔偿协议"> -->
+
                 <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[12]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[12]])">在线编辑</el-button> -->
-                <div style="margin-right:100px">
+                <div style="margin-right:100px;">
+                  <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel">
+                  </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[12])"
                     icon="el-icon-download">模板下载
                   </el-button>
@@ -1630,7 +1656,7 @@
           <!--          <el-col :span="24">-->
           <div class="list">
             <div class="title">路产损失清单</div>
-            <div class="list-item" v-for="(item, index) in ruleForm.lossesInfoList">
+            <div class="list-item" v-for="(item, index) in ruleForm.lossesInfoList" :key="index + Date.now()">
               <div>
                 <p>{{ index + 1 }}</p>名字 <span>{{ item.name }}</span>
               </div>
@@ -1640,8 +1666,7 @@
             </div>
 
             <el-form-item label-width="80px" label="总计" prop="claimAmount">
-              <el-input class="w_w" v-model="ruleForm.claimAmount"  style="width: 164px"
-                disabled></el-input>
+              <el-input class="w_w" v-model="ruleForm.claimAmount" style="width: 164px" disabled></el-input>
             </el-form-item>
             <!--            <el-form-item label="路产损失清单" style="width:100%">-->
             <!--              <el-table :data="ruleForm.lossesInfoList" style="width: 1200px">-->
@@ -2344,6 +2369,7 @@ export default {
       if (this.isShowUp) return
       this.isShowUp = true
       this.ruleForm.status = status
+  
       reqDocHandler(this.ruleForm)
         .then((res) => {
           let { code } = res
@@ -3297,14 +3323,14 @@ export default {
       // if(this.editNum ==14) {
       //   this.$message.error('请先编辑文书！')
       // }else{
-        console.log(item,name);
+      console.log(item, name);
       axios({
         method: 'get',
         headers: { Authorization: 'Bearer ' + getToken() },
         url: process.env.VUE_APP_BASE_API + `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
       }).then(
         res => {
-        console.log(res);
+          console.log(res);
           let arr = res.headers['content-disposition'].split('.')[1]
           downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name + '.' + arr)
         }

@@ -3,7 +3,7 @@
   <div class="app-container">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="所属公司2" prop="companyId">
+        <el-form-item label="所属公司" prop="companyId">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
