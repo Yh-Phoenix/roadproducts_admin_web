@@ -136,7 +136,7 @@
         </el-form-item>
         <br />
         <el-form-item label="处理人" prop="handler">
-          <el-select class="w_w" v-model="ruleForm.handler" placeholder="请选择">
+          <el-select class="w_w" v-model="ruleForm.handler" placeholder="请选择" filterable>
             <el-option v-for="(item, index) in handlerList" :key="index" :label="item.nickName"
               :value="item.userId"></el-option>
           </el-select>
@@ -469,9 +469,17 @@ export default {
       }, 10)
     },
     async getHandleUser() {
+      let num = 1
       const user = this.$store.getters.userInfo;
-      const res = await getUserList({ deptId: user.dept.deptId })
+      const res = await getUserList({ deptId: user.dept.deptId,pageNum:num })
       this.handlerList = res.rows
+      for(let i = 1; i < Math.ceil(res.total/500) ; i++){
+        if(this.handlerList.length < res.total){
+          num+=1
+          const res = await getUserList({ deptId: user.dept.deptId,pageNum:num })
+          this.handlerList = [...this.handlerList,...res.rows]
+      }
+      }
     },
     _returnRes(row) {
       // const obj = {
@@ -524,6 +532,7 @@ export default {
 
         this.filesList = ls;
         this.ruleForm = res.data;
+        this.ruleForm.handler = Number(this.ruleForm.handler)
         this.ruleForm.accidentRoad = this.sgldList.filter(e => e.roadDesc == this.ruleForm.accidentRoad)[0]?.id
         this.ldfx = this.sgldList.filter(e => e.id == this.ruleForm.accidentRoad)[0]?.ldfxList
         this.getlistRoadInfoByTypeData(res.data.accidentLocationType)
@@ -737,7 +746,6 @@ export default {
 .baseInfo{
   margin-top: 23px;
   width: 1679px;
-  height: 134px;
   background: #FFFFFF;
   box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
   border-radius: 4px;
@@ -746,7 +754,6 @@ export default {
 .position{
   position: relative;
   width: 1679px;
-  height: 382px;
   background: #FFFFFF;
   box-shadow: 1px 1px 8px 0px rgba(0,0,0,0.1);
   border-radius: 4px;

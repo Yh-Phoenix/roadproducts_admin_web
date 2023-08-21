@@ -506,7 +506,7 @@ export default {
     },
     async getHandleUser() {
       const user = this.$store.getters.userInfo;
-      const res = await getUserList({ deptId: user.dept.deptId })
+      const res = await getUserList({ deptId: user.dept.deptId,pageNum:1 })
       this.handlerList = res.rows
     },
     _returnRes(row, key) {

@@ -31,11 +31,11 @@
           </div>
           <!--        <el-divider></el-divider>-->
           <el-form-item label="处理人" prop="handler" style="padding-left: 20px">
-            <!-- <el-input class="w_w" v-model="ruleForm.handler" disabled></el-input> -->
-            <el-select class="w_w" v-model="ruleForm.handler" disabled placeholder="请选择">
+            <el-input class="w_w" v-model="ruleForm.handlerDesc" disabled></el-input>
+            <!-- <el-select class="w_w" v-model="ruleForm.handler" disabled placeholder="请选择">
               <el-option v-for="(item, index) in handlerList" :key="index" :label="item.nickName"
                 :value="item.userId"></el-option>
-            </el-select>
+            </el-select> -->
           </el-form-item>
           <el-button style="position: absolute;top:140px; left:800px;" type="primary"
             @click="allDocDownLoad">整体导出</el-button>
@@ -1241,6 +1241,113 @@
                 </div>
               </div>
             </div>
+            <!-- 公路赔偿通知书存根 -->
+            <div v-show="editNum ==14">
+              <el-row>
+                <el-col :span="8">
+                  <el-form-item label="事件编号" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.tzs_cg.caseNumber" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
+                 <el-col :span="8">
+                  <el-form-item label="时间" prop="kyjcbl.weather">
+                    <el-date-picker v-model="ruleForm.tzs_cg.date" value-format="yyyy年MM月dd日HH时mm分" type="datetime"
+                      placeholder="选择日期时间" align="right">
+                    </el-date-picker>
+                  </el-form-item>
+                </el-col>
+                 <el-col :span="8">
+                  <el-form-item label="地点" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.tzs_cg.address" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row style="margin: 0 20px 20px 0; text-align: right">
+                <el-button type="primary" @click="addOne(21)" icon="el-icon-plus" size="mini">新增</el-button>
+              </el-row>
+              <div v-for="(item, index) in ruleForm.tzs_cg.inners" :key="'tzsinners' + index" class="border-line">
+                <el-row style="margin: 0 20px 20px 0; text-align: right">
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(21, index)" icon="el-icon-delete" type="danger"
+                    size="mini" class="deleteBtn">删除</el-button>
+                </el-row>
+                <el-row>
+                  <el-col :span="8">
+                    <el-form-item label="当事人姓名" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.name" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="当事人地址" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.address" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="法定代表人" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.dlr.name" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                </el-row>
+
+                <el-row>
+                  <el-col :span="8">
+                    <el-form-item label="当事人车牌号" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.carPlate" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="当事人车型" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.carModel" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="当事人车辆所在地" prop="kyjcbl.weather" class="change-label-calss">
+                      <el-input class="w_w" v-model="item.dsr.carAddress" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                </el-row>
+                <el-row>
+                  <el-col :span="8">
+                    <el-form-item label="当事人单位名称" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.dsr.occupation" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                    <el-form-item label="当事人记录" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.ext1" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="8">
+                  <el-form-item label="金额" prop="kyjcbl.weather">
+                      <el-input class="w_w" v-model="item.amount" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                </el-row>
+                <el-row>
+                  <el-col :span="12">
+                    <el-form-item label="事实认定" prop="kyjcbl.weather">
+                      <el-input class="w_w" type="textarea" v-model="item.record" :rows="8" placeholder="请输入"></el-input>
+                    </el-form-item>
+                  </el-col>
+                </el-row>
+              </div>
+              <el-row>
+                <el-col :span="8">
+                  <el-form-item label="执行人" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.tzs_cg.zxr" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="备注" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.tzs_cg.remark" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="8">
+                  <el-form-item label="处理人" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.tzs_cg.clrNames" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </div>
           </div>
           <span slot="footer" class="dialog-footer">
             <el-button @click="dialogVisible = false">取 消</el-button>
@@ -1266,7 +1373,7 @@
                   @returnResDel="_returnResDel">
                 </upload-file>
 
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[1])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[1],'公路赔偿事件现场勘察报告')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1280,9 +1387,7 @@
 
                 </div>
               </div>
-              <!--              </el-form-item>-->
               <div class="bg-div">
-
                 <div>
                   <p>2</p>现场勘察平面图
                 </div>
@@ -1292,7 +1397,7 @@
                   </upload-file>
                   <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[2]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[2]])">在线编辑</el-button> -->
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[2])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[2],'现场勘察平面图')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1306,8 +1411,6 @@
                 </div>
               </div>
             </div>
-
-
             <div class="line-container">
               <div class="bg-div">
                 <div>
@@ -1320,7 +1423,7 @@
                   <upload-file :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel">
                 </upload-file>
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[0])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[0],'公路赔偿事件审批表')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary" v-if="ruleForm.doc[fileKey[0]].length < 2"-->
@@ -1345,7 +1448,7 @@
                   <upload-file :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel">
                 </upload-file>
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[3])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[3],'公路赔偿事件勘察验查笔录')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1363,23 +1466,6 @@
                 </div>
               </div>
             </div>
-            <!--          <el-col :span="12">-->
-            <!--            <el-form-item label="事情经过">-->
-            <!--&lt;!&ndash;              <upload-file :keyId="fileKey[4]" :filesList="fileKey.doc[fileKey[4]]" @returnRes="_returnRes"&ndash;&gt;-->
-            <!--&lt;!&ndash;                           @returnResDel="_returnResDel">&ndash;&gt;-->
-            <!--&lt;!&ndash;              </upload-file>&ndash;&gt;-->
-            <!--              &lt;!&ndash; <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[4]].length > 0"-->
-            <!--                @click="handleOnlineEdit(ruleForm.doc[fileKey[4]])">在线编辑</el-button> &ndash;&gt;-->
-            <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-            <!--                         @click="handleDownload(fileKey[4])">模板下载</el-button>-->
-            <!--              &lt;!&ndash;              <el-button style="margin-left: 10px" size="small" type="primary"&ndash;&gt;-->
-            <!--              &lt;!&ndash;                @click="handleEdit(fileKey[4])">在线编辑</el-button>&ndash;&gt;-->
-            <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-            <!--                         @click="openDialog(6)">在线编辑</el-button>-->
-            <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-            <!--                         @click="downloadDoc('sqjg')">下载文书</el-button>-->
-            <!--            </el-form-item>-->
-            <!--          </el-col>-->
             <div class="line-container">
               <div class="bg-div">
                 <div>
@@ -1394,7 +1480,7 @@
                   @returnResDel="_returnResDel">
                 </upload-file>
 
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[5])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[5],'公路赔偿事件询问笔录')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1407,7 +1493,6 @@
                   </el-button>
                 </div>
               </div>
-
               <div class="bg-div">
                 <div>
                   <p>6</p>公路赔偿事件调查报告
@@ -1420,7 +1505,7 @@
                   <upload-file :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel">
                 </upload-file>
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[6])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[6],'公路赔偿事件调查报告')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1448,7 +1533,7 @@
                   <upload-file :keyId="fileKey[7]" :filesList="fileKey.doc[fileKey[7]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel">
                 </upload-file>
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[7])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[7],'公路赔偿通知书')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1459,15 +1544,47 @@
                   <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('tzs', '公路赔偿通知书')"
                     icon="el-icon-download">下载文书
                   </el-button>
-                  <el-button style="margin-left: 10px" size="small" type="warning"
+                  <!-- <el-button style="margin-left: 10px" size="small" type="warning"
                     @click="downloadDoc('tzs_cg', '公路赔偿通知书（存根）')" icon="el-icon-download">下载通知书存根
+                  </el-button> -->
+                </div>
+              </div>
+              <div class="bg-div">
+                <div>
+                  <p>8</p>公路赔偿通知书(存根)
+                </div>
+                <!--              <el-form-item label="公路赔偿通知书">-->
+              
+                <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[7]].length > 0"
+                  @click="handleOnlineEdit(ruleForm.doc[fileKey[7]])">在线编辑</el-button> -->
+                <div style="margin-right:100px;display: flex;align-items: center;justify-content: space-around;">
+                  
+                  <upload-file :keyId="fileKey[14]" :filesList="fileKey.doc[fileKey[14]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel">
+                </upload-file>
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[14],'公路赔偿通知书(存根)')"
+                    icon="el-icon-download">模板下载
                   </el-button>
+                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
+                  <!--                @click="handleEdit(fileKey[7])">在线编辑</el-button>-->
+                  <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(14)"
+                    icon="el-icon-edit">在线编辑
+                  </el-button>
+                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('tzs', '公路赔偿通知书')"
+                    icon="el-icon-download">下载文书
+                  </el-button>
+                  <!-- <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('tzs_cg', '公路赔偿通知书（存根）')" icon="el-icon-download">下载通知书存根
+                  </el-button> -->
                 </div>
               </div>
 
+            </div>
+
+            <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>8</p>行驶证、驾驶证及身份证复印件
+                  <p>9</p>行驶证、驾驶证及身份证复印件
                 </div>
                 <!--              <el-form-item label="驾驶证行车证复印件">-->
                
@@ -1479,7 +1596,7 @@
                   @returnResDel="_returnResDel">
                 </upload-file>
 
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[8])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[8],'行驶证、驾驶证及身份证复印件')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1492,12 +1609,9 @@
                   </el-button>
                 </div>
               </div>
-            </div>
-
-            <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>9</p>照片
+                  <p>10</p>照片
                 </div>
                 <!--              <el-form-item label="照片">-->
                
@@ -1508,7 +1622,7 @@
                   <upload-file :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel">
                 </upload-file>
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[9])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[9],'照片')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--             <el-button style="margin-left: 10px" size="small" type="primary"&ndash;&gt;-->
@@ -1521,11 +1635,11 @@
                   </el-button>
                 </div>
               </div>
-              <!--              </el-form-item>-->
-
+            </div>
+            <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>10</p>票据复印件
+                  <p>11</p>票据复印件
                 </div>
                 <!--              <el-form-item label="票据复印件">-->
                
@@ -1536,7 +1650,7 @@
                   @returnResDel="_returnResDel">
                 </upload-file>
                   
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[10])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[10],'票据复印件')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1549,11 +1663,9 @@
                   </el-button>
                 </div>
               </div>
-            </div>
-            <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>11</p>公路赔偿事件管理文书送达回证
+                  <p>12</p>公路赔偿事件管理文书送达回证
                 </div>
                 <!--              <el-form-item label="公路赔偿事件管理文书送达回证">-->
                
@@ -1564,7 +1676,7 @@
                   @returnResDel="_returnResDel">
                 </upload-file>
                  
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[11])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[11],'公路赔偿事件管理文书送达回证')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1577,9 +1689,12 @@
                   </el-button>
                 </div>
               </div>
+            </div>
+
+            <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>12</p>公路赔偿事件结案报告
+                  <p>13</p>公路赔偿事件结案报告
                 </div>
                 <!--              <el-form-item label="公路赔偿事件结案报告">-->
               
@@ -1590,7 +1705,7 @@
                   @returnResDel="_returnResDel">
                 </upload-file>
                  
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[12])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[12],'公路赔偿事件结案报告')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1603,12 +1718,9 @@
                   </el-button>
                 </div>
               </div>
-            </div>
-
-            <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>13</p>高速公路路产赔偿协议
+                  <p>14</p>高速公路路产赔偿协议
                 </div>
                 <!-- <el-form-item label="高速公路路产赔偿协议"> -->
 
@@ -1618,7 +1730,7 @@
                   <upload-file :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
                     @returnResDel="_returnResDel">
                   </upload-file>
-                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[12])"
+                  <el-button style="margin-left: 10px" size="small" type="primary" @click="handleDownload(fileKey[12],'高速公路路产赔偿协议')"
                     icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
@@ -1632,10 +1744,11 @@
                 </div>
 
               </div>
-              <el-col :span="12">
+            </div>
+            <el-col :span="24">
                 <div class="bg-div">
                   <div>
-                    <p>14</p>导出清单
+                    <p>15</p>导出清单
                   </div>
                   <!--              <el-form-item label="导出清单">-->
                   <div style="margin-right:100px">
@@ -1645,7 +1758,6 @@
                   <!--              </el-form-item>-->
                 </div>
               </el-col>
-            </div>
           </el-row>
         </div>
         <div v-else>
@@ -1731,7 +1843,8 @@ import {
   reqDocHandler,
   detailTReportClaimInfo,
   getlistTemplates,
-  getonlyOfficeCopy
+  getonlyOfficeCopy,
+  getDocTemplate
 } from '@/api/roadProducts/tReportAccidentInfo'
 import { getDicts } from '@/api/system/dict/data'
 import axios from 'axios'
@@ -1742,10 +1855,7 @@ import { getToken } from '@/utils/auth'
 import upload from '@/components/upload/upload'
 import uploadFile from '@/components/upload/uploadFile'
 import moment from 'moment'
-import { saveDocument, createDocument, getDocument } from '@/api/compensation/filingDocuments'
-import { getDeptList } from '@/api/common.js'
 import { downloadGet, download } from '../../utils/request'
-import permission from '../../store/modules/permission'
 import { detailDoc, AllDocDown } from '../../api/roadProducts/tReportClaimInfo'
 import ShowDoc from './showDoc.vue'
 
@@ -1760,7 +1870,7 @@ export default {
       routerFrom: '',
       // 提交数据的key值
       dataKey: '',
-      isShow: true,
+      isShow: false,
       // 对话框
       dialogVisible: false,
       title: '',
@@ -1768,19 +1878,20 @@ export default {
       isShowUp: false,
       fileKey: {
         0: 'sjspb',
-        1: 'kcbg',
+        1: 'kybg',
         2: 'kcpmt',
-        3: 'kcycbl',
+        3: 'kyjcbl',
         4: 'sqjg',
         5: 'xwbl',
         6: 'dcbg',
         7: 'tzs',
-        8: 'fyj',
+        8: 'zfyj',
         9: 'zp',
         10: 'pjfyj',
         11: 'hz',
         12: 'jabg',
         13: 'qd',
+        14:'tzs_cg',
         doc: {
           sjspb: [],
           kcbg: [],
@@ -1816,6 +1927,7 @@ export default {
       ruleForm: {
         businessId: this.$route.query.id,
         status: '',
+        handlerDesc:null,
         handler: '',
         claimType: '',
         date: moment(new Date()).format('YYYY-MM-DD'),
@@ -2039,6 +2151,34 @@ export default {
           }
           ]
         },
+        // 公路赔偿通知书_存根
+        tzs_cg:{
+          caseNumber:null,
+          date:null,
+          address:null,
+          inners:[
+            {
+              record:null,
+              ext1:null,
+              amount:null,
+              dsr:{
+                name:null,
+                address:null,
+                carAddress:null,
+                carPlate:null,
+                carModel:null,
+                occupation:null,
+                dlr:{
+                  name:null
+                }
+              }
+            }
+          ],
+          zxr:null,
+          remark:null,
+          clrNames:null,
+          clrAddress:null
+        },
         //  公路赔（补）偿票据复印件
         pjfyj: {
           inners: [
@@ -2180,7 +2320,7 @@ export default {
     this.path = process.env.VUE_APP_BASE_API
   },
   mounted() {
-    this.getFileList()
+    // this.getFileList()
     this.edit = this.$route.query.type ? true : false
     if (this.$route.query.id) this.getEditData()
     if (JSON.parse(localStorage.getItem('pmtUrl'))?.lpId == this.$route.query.id && !this.ruleForm.kcpmt.kcpmt.id) {
@@ -2216,11 +2356,12 @@ export default {
       }
       this.ruleForm.unreceivedAmount = this.ruleForm.claimAmount - this.ruleForm.receivedAmount
     },
-    async handleDownload(code) {
-      const id = this.fileList.filter(e => e.name == code)[0]?.data
-      const res = await getonlyOfficeCopy(id)
-      let fileName = res.data.fileName.slice(0, res.data.fileName.length - 5) + '_电子版.docx'
-      this.downloadGet(`/roadProducts/attach/download/${res.data.id}`, fileName)
+    async handleDownload(docCode,name) {
+
+      // const id = this.fileList.filter(e => e.name == code)[0]?.data
+      // const res = await getonlyOfficeCopy(id)
+      // let fileName = res.data.fileName.slice(0, res.data.fileName.length - 5) + '_电子版.docx'
+      this.downloadGet(`/roadProducts/pbcDocData/download/template/${docCode}`,`${name}_电子版.docx`)
     },
     async handleDC() {
       this.downloadGet(`/roadProducts/tReportClaimInfo/exportLossesInfo/${this.$route.query.id}`, `路产损失清单_${new Date().getTime()}.xlsx`)
@@ -2264,10 +2405,10 @@ export default {
       // 关闭输出流
       newWin.document.close()
     },
-    async getFileList() {
-      const res = await getlistTemplates('pbc')
-      this.fileList = res.data
-    },
+    // async getFileList() {
+    //   const res = await getlistTemplates('pbc')
+    //   this.fileList = res.data
+    // },
     async handleOnlineEdit(data) {
       const res = await editOnlyOffice(data[0].attachId)
       // 必须要存进localstorage，否则会报错，显示不完全
@@ -2281,8 +2422,16 @@ export default {
     },
     async getHandleUser() {
       const user = this.$store.getters.userInfo
-      const res = await getUserList({ deptId: user.dept.deptId })
-      this.handlerList = res.rows
+      await getUserList({ deptId: user.dept.deptId,pageNum:1 }).then(
+        res=>{
+          this.handlerList = res.rows
+          res.rows.find((item)=>{
+            if(item.userId == '110'){
+              console.log(item);
+            }
+          })
+        }
+       )
     },
     _returnRes(row, key) {
       const obj = {
@@ -2344,8 +2493,9 @@ export default {
     async getEditData() {
       const res = await detailTReportClaimInfo(this.$route.query.id)
       const doc = res.data.doc
-      if (res.data.status == '待审核') this.isShow = false
+      if (res.data.status == '待完善') this.isShow = true
       // this.ruleForm = {...this.ruleForm,...res.data}
+      this.ruleForm.handlerDesc = res.data.handlerDesc
       this.ruleForm.handler = Number(res.data.handler)
       this.ruleForm.claimType = res.data.claimType
       this.ruleForm.receivedAmount = res.data.receivedAmount
@@ -2836,7 +2986,7 @@ export default {
             }
             this.dsrList = res.data.dsrList
           })
-          break
+          break;
         case 13:
           this.title = '公路赔（补）偿票据复印件'
           this.dataKey = 'pjfyj'
@@ -2867,6 +3017,56 @@ export default {
             //   return item
             // })
             this.dsrList = res.data.dsrList
+          })
+          break;
+        case 14:         
+         this.title = '公路赔偿通知书(存根)'
+          this.dataKey = 'tzs_cg' 
+          detailDoc(this.$route.query.id, this.dataKey).then(res=>{
+            const { tzs_cg } = res.data
+            console.log(tzs_cg);
+            if (tzs_cg) this.ruleForm.tzs_cg = tzs_cg
+            if(!this.ruleForm.tzs_cg.inners ||this.ruleForm.tzs_cg.inners.length == 0){
+              this.ruleForm.tzs_cg.inners = [
+                {
+                  record:null,
+                  ext1:null,
+                  amount:null,
+                  dsr:{
+                    name:null,
+                    address:null,
+                    carAddress:null,
+                    carPlate:null,
+                    carModel:null,
+                    occupation:null,
+                    dlr:{
+                      name:null
+                    }
+                  }
+                }
+              ]
+            }
+            this.ruleForm.tzs_cg.inners = this.ruleForm.tzs_cg.inners.map((item) => {
+              if (!item.dsr || item.dsr == {}) {
+                item.dsr = {
+                  name:null,
+                address:null,
+                carAddress:null,
+                carPlate:null,
+                carModel:null,
+                occupation:null,
+                dlr:{
+                  name:null
+                }
+                }
+              }
+              if (!item.dsr.dlr || item.dsr.dlr == {}) {
+                item.dsr.dlr = {
+                  name:null
+                }
+              }
+              return item
+            })
           })
       }
 
@@ -2918,6 +3118,8 @@ export default {
         case 'pjfyj':
           this.docSendData({ pjfyj: this.ruleForm.pjfyj })
           break
+        case 'tzs_cg':
+          this.docSendData({tzs_cg:this.ruleForm.tzs_cg})
       }
     },
     // 生成勘验记录
@@ -3067,6 +3269,7 @@ export default {
               subtotal: ''
             }]
           })
+          break;
         case 10:
           this.ruleForm.hz.inners.push(
             {
@@ -3167,6 +3370,24 @@ export default {
             ext2: ''
           })
           break
+        case 21:
+          this.ruleForm.tzs_cg.inners.push({
+            record:null,
+            ext1:null,
+            amount:null,
+            dsr:{
+              name:null,
+              address:null,
+              carAddress:null,
+              carPlate:null,
+              carModel:null,
+              occupation:null,
+              dlr:{
+                name:null
+              }
+            }
+          })
+          break
       }
     },
     //   删除人员函数
@@ -3232,6 +3453,8 @@ export default {
         case 20:
           this.ruleForm.sqjg.inners.splice(index, 1)
           break
+        case 21:
+          this.ruleForm.tzs_cg.inners.splice(index,1)
       }
     },
     //  上传图片触发函数
@@ -3323,14 +3546,12 @@ export default {
       // if(this.editNum ==14) {
       //   this.$message.error('请先编辑文书！')
       // }else{
-      console.log(item, name);
       axios({
         method: 'get',
         headers: { Authorization: 'Bearer ' + getToken() },
         url: process.env.VUE_APP_BASE_API + `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
       }).then(
         res => {
-          console.log(res);
           let arr = res.headers['content-disposition'].split('.')[1]
           downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name + '.' + arr)
         }
@@ -3342,17 +3563,6 @@ export default {
       download(`/roadProducts/pbcDocData/downloadAll/${this.$route.query.id}`, {}, '赔补偿.zip')
     }
   },
-  watch: {
-    dialogVisible: {
-      handler(newVal, oldVal) {
-        if (newVal) {
-          this.labelWidth = '111px'
-        } else {
-          this.labelWidth = '111px'
-        }
-      }
-    }
-  },
   beforeDestroy() {
     localStorage.removeItem('pmtUrl')
   }
@@ -3361,7 +3571,6 @@ export default {
 
 <style lang="scss" scoped>
 .header {
-  width: 1680px;
   height: 49px;
   background: #FFFFFF;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
@@ -3397,7 +3606,6 @@ export default {
 }
 
 .base {
-  width: 1679px;
   height: 117px;
   background: #FFFFFF;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
@@ -3406,8 +3614,6 @@ export default {
 
 .uploadDoc {
   margin-top: 20px;
-  width: 1679px;
-  height: 581px;
   background: #FFFFFF;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
@@ -3445,7 +3651,7 @@ export default {
 .bg-div {
   margin-left: 18px;
   margin-bottom: 12px;
-  width: 803px;
+  width: 48%;
   height: 62px;
   background: #F8F8F9;
   display: flex;
@@ -3475,7 +3681,6 @@ export default {
 }
 
 .list {
-  width: 1679px;
   background: #FFFFFF;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
@@ -3530,7 +3735,6 @@ export default {
 }
 
 .record {
-  width: 1679px;
   //height: 129px;
   background: #FFFFFF;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);

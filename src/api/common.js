@@ -49,7 +49,7 @@ export function getDeptList(data) {
 // 获取人员列表(根据角色roleKey或者公司deptId)
 export function getUserList(data) {
   return request({
-    url: `/system/user/list?pageNum=1&pageSize=100&roleKey=${data.roleKey ? data.roleKey : ''}&deptId=${data.deptId ? data.deptId : ''}&isFilter=${data.isFilter ? data.isFilter : ''}`,
+    url: `/system/user/list?pageNum=${data.pageNum}&pageSize=500&roleKey=${data.roleKey ? data.roleKey : ''}&deptId=${data.deptId ? data.deptId : ''}&isFilter=${data.isFilter ? data.isFilter : ''}`,
     method: 'get'
   })
 }

@@ -385,10 +385,10 @@ export default {
       const res2 = await getDictList({ dictType: "qzjy_sglx" });
       this.sglxList = res2.rows;
       // { roleKey: 'qzsj' }
-      const res3 = await getUserList({ orgId: user.dept.deptId,roleKey: "qzjy" });
+      const res3 = await getUserList({ orgId: user.dept.deptId,roleKey: "qzjy",pageNum:1 });
       this.qzsjList = res3.rows;
       // { roleKey: 'qzry' }
-      const res4 = await getUserList({ orgId: user.dept.deptId,roleKey: "qzjy" });
+      const res4 = await getUserList({ orgId: user.dept.deptId,roleKey: "qzjy",pageNum:1 });
       this.qzryList = res4.rows;
     },
     submitForm(formName) {

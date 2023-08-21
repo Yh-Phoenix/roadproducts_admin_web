@@ -636,6 +636,7 @@ export default {
         orgId: "",
         roleKey: "qzjy",
         isFilter: 2,
+        pageNum:1,
         deptId: this.ruleForm.rescueList[this.rescueList_i].orgId,
       });
       console.log(res1);
@@ -795,6 +796,7 @@ export default {
       // 签发人列表请求
       const { rows } = await getUserList({
         orgId: user.dept.deptId,
+        pageNum:1
       });
 
       this.qfrList = rows
@@ -812,6 +814,7 @@ export default {
       // { roleKey: 'qzsj' }
       const res3 = await getUserList({
         orgId: user.dept.deptId,
+        pageNum:1,
         roleKey: "qzjy",
       });
       this.qzsjList = res3.rows;
@@ -820,6 +823,7 @@ export default {
       const res4 = await getUserList({
         orgId: user.dept.deptId,
         roleKey: "qzjy",
+        pageNum:1
       });
       this.qzryList = res4.rows;
       this.ruleForm.rescueList[0].qzryList = res4.rows;

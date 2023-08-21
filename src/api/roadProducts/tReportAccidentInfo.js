@@ -137,3 +137,10 @@ export function exportLossesInfo(data) {
     data
   })
 }
+// 获取文书模板
+export function getDocTemplate(docCode){
+  return request({
+    url:`/roadProducts/pbcDocData/download/template/${docCode}`,
+    method:'get',
+  })
+}
