@@ -359,7 +359,7 @@ export default {
                         orient: 'vertical',
                         icon: 'circle',
                     },
-                    color: ['#00A2FF', '#32C5E9', '#FFDB5C', '#FF9F7F', '#00A2FF'],
+                    color: ['#00A2FF', '#FFDB5C', '#FF9F7F','#fba5ff','#5470c6','pink'],
                     series: [
                         {
                             type: 'pie',
@@ -392,16 +392,15 @@ export default {
 
         },
 
-        // 初始化方法
+        // echart图初始化方法
         initFn() {
+
+            let dataArr =  this.personnelAgeVO.map(t=>{
+                return {value:t.data,name:t.name}
+            }).reverse()
+           
             // 人员年龄统计echart图初始化
-            this.initEchartFn('rynltjEcharts', [
-                { value: this.personnelAgeVO.sixteenToTwentyNum, name: this.personnelAgeVO.sixteenToTwentyRange },
-                { value: this.personnelAgeVO.twentyOneToThirtyNum, name: this.personnelAgeVO.twentyOneToThirtyRange },
-                { value: this.personnelAgeVO.thirtyOneToFortyNum, name: this.personnelAgeVO.thirtyOneToFortyRange },
-                { value: this.personnelAgeVO.fortyOneToFiftyNum, name: this.personnelAgeVO.fortyOneToFiftyRange },
-                { value: this.personnelAgeVO.fiftyOneAndAboveNum, name: this.personnelAgeVO.fiftyOneAndAboveRange },
-            ])
+            this.initEchartFn('rynltjEcharts', dataArr)
 
             // 人员性别统计echart图初始化
             this.initEchartFn('ryxbtjEcharts', [

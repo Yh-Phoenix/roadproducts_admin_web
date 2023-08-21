@@ -33,13 +33,19 @@
                   :value="item.deptId"></el-option>
               </el-select>
             </el-form-item>
+
             <el-form-item label="路产保护中队：" prop="orgId" v-if="formInline.roadTypeCode != '附属设施'">
-              <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable
+              <el-cascader :key="cascaderKey" :disabled="!DWList" :options="DWList" @change="handleChange"
+                :props="{ value: 'id' }"></el-cascader>
+
+              <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable
                 placeholder="请选择">
                 <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
-              </el-select>
+              </el-select> -->
+
             </el-form-item>
+
             <el-form-item label="路线名称：" prop="roadId" v-if="formInline.roadTypeCode == '非主线路段' ||
               formInline.roadTypeCode == '隧道' ||
               formInline.roadTypeCode == '桥梁' ||
@@ -147,7 +153,7 @@
 
 <script>
 import { reqUnMainLinkInfoList, reqMainLineRampList, reqRoadTypeTreeList } from "@/api/propertyInfo";
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList, getDictList, getDepartmentList } from "@/api/common.js";
 import mainList from "./components/mainList/list.vue";
 import noMain from "./components/noMainList/list.vue";
 import tunnelList from "./components/tunnelList/list.vue";
@@ -168,6 +174,8 @@ export default {
   },
   data() {
     return {
+      // 联级选择器的key
+      cascaderKey: 0,
       activeNames: ["1"],
       lenTypeList: [],
       formInline: {
@@ -234,6 +242,13 @@ export default {
   },
   methods: {
 
+    // 部门级联选择器
+    handleChange(ids) {
+      this.formInline.orgId = ids[ids.length - 1]
+      console.log(this.formInline.orgId);
+
+    },
+
     // 获取路产类型
     async getRoadType() {
       let { data } = await reqRoadTypeTreeList({})
@@ -284,6 +299,9 @@ export default {
       }
     },
     setInput(e) {
+      // 清空部门选择
+      this.DWList = []
+      this.cascaderKey = 0
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
           this.formInline.relationId = this.typeList[i].id;
@@ -297,9 +315,11 @@ export default {
         this.onSubmit();
       }, 500);
     },
-    async setZDID(e) {
+    async setZDID(v) {
       this.formInline.orgId = null;
-      const res1 = await getDeptList({ parentId: e, status: 0 });
+      // 为了保证部门级联选择器 数据切换为空时报错 加一个key去识别
+      this.cascaderKey++
+      const res1 = await getDepartmentList(v);
       this.DWList = res1.data || [];
     },
     async onSubmit() {
@@ -358,11 +378,6 @@ export default {
 
 
 <style lang="scss" scoped>
-
-::v-deep.app-container {
-  background-color: #fff;
-}
-
 ::v-deep.el-radio-button .el-radio-button__inner {
   background-color: #e1f1ff;
 }

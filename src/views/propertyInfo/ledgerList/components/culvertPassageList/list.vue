@@ -14,7 +14,7 @@
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
         <template #optionMidLineKmLevel="{ row }">
-          {{ renText(row.midLineKmLevel, row.midLineMLevel) }}
+          {{ renText(row.mi+-dLineKmLevel, row.midLineMLevel) }}
         </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>

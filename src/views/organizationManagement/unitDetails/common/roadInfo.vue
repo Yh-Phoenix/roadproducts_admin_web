@@ -35,6 +35,7 @@
             :value="item.roadCode"></el-option>
         </el-select>
       </el-form-item>
+
     </el-form>
     <div>
       <div class="table-box">
@@ -132,6 +133,7 @@ export default {
       const res1 = await TreeDept(this.crow.deptId);
       this.DWList = res1.data;
     },
+    
     setCompanyVOList(tObjz) {
 
       const tObj = tObjz.companyVOList;
@@ -306,7 +308,7 @@ export default {
     },
     async getData() {
       const res1 = await reqRoadSituationCount({ companyId: this.crow.deptId, ...this.formInline, });
-      console.log(res1);
+      // console.log(res1);
       const tObjz = res1.data;
       this.setCompanyVOList(tObjz);
       this.setCompanyVOList2(tObjz);
@@ -325,9 +327,10 @@ export default {
         pageNum: 1,
         pageSize: 99,
       };
-      console.log(param);
+      // console.log(param);
       const res = await reqUnMainLinkInfoList(param);
       this.XLList = res.rows;
+      // console.log(res);
       this.getData();
     },
     async setGetLX(e) {

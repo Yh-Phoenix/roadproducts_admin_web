@@ -70,7 +70,7 @@ export function reqMainRoadInfoDel(data) {
 // 台账-非主线线路列表
 export function reqUnMainLinkInfoList(data) {
   return request({
-    url: `/roadProducts/unMainLinkInfo/list`,
+    url: `/roadProducts/mainRoadInfo/list`,
     method: 'post',
     data:data
   })
