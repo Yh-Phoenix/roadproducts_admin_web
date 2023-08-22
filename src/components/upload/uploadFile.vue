@@ -79,10 +79,13 @@ export default {
   // 监听父组件是否传参进来
   watch: {
     objParams: function (newVal, oldVal) {
-      this.atmParams = newVal;
     },
-    filesList: function (newVal, oldVal) {
+    filesList: {
+      handler(newVal, oldVal) {
       this.fileList = newVal;
+    },
+    deep:true,
+    immediate:true
     },
     keyId: {
       handler(newName, oldName) {
@@ -137,7 +140,6 @@ export default {
     },
     // 删除图片后的操作
     removeImage(file, fileList) {
-      console.log(file)
       if (this.objKey)
         this.$emit("returnResDel", file, this.objKey);
       else this.$emit("returnResDel", file);
