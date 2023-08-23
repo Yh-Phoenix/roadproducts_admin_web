@@ -177,7 +177,7 @@
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="发案时间" prop="kybg.faTime">
-                    <el-date-picker v-model="ruleForm.kybg.faTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                    <el-date-picker v-model="ruleForm.kybg.faTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分" format="yyyy-MM-dd HH:mm"
                       placeholder="选择日期时间" align="right">
                     </el-date-picker>
                   </el-form-item>
@@ -196,14 +196,14 @@
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="报案时间" prop="kybg.baTime">
-                    <el-date-picker v-model="ruleForm.kybg.baTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                    <el-date-picker v-model="ruleForm.kybg.baTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分" format="yyyy-MM-dd HH:mm"
                       placeholder="选择日期时间" align="right">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="达到现场时间" prop="kybg.ddTime">
-                    <el-date-picker v-model="ruleForm.kybg.ddTime" type="datetime" placeholder="选择日期时间" align="right"
+                    <el-date-picker v-model="ruleForm.kybg.ddTime" type="datetime" placeholder="选择日期时间" align="right" format="yyyy-MM-dd HH:mm"
                       value-format="yyyy年MM月dd日HH时mm分">
                     </el-date-picker>
                   </el-form-item>
@@ -389,14 +389,14 @@
                     </el-col>
                     <el-col :span="8">
                       <el-form-item label="现场勘验开始时间" prop="kybg.kyStartTime" class="change-label-calss">
-                        <el-date-picker v-model="ruleForm.kybg.kyStartTime" type="datetime" placeholder="选择日期时间"
+                        <el-date-picker v-model="ruleForm.kybg.kyStartTime" type="datetime" placeholder="选择日期时间" format="yyyy-MM-dd HH:mm"
                           value-format="yyyy年MM月dd日HH时mm分" align="right">
                         </el-date-picker>
                       </el-form-item>
                     </el-col>
                     <el-col :span="8">
                       <el-form-item label="现场勘验结束时间" prop="kybg.kyEndTime" class="change-label-calss">
-                        <el-date-picker v-model="ruleForm.kybg.kyEndTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                        <el-date-picker v-model="ruleForm.kybg.kyEndTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分" format="yyyy-MM-dd HH:mm"
                           placeholder="选择日期时间" align="right">
                         </el-date-picker>
                       </el-form-item>
@@ -481,7 +481,7 @@
               <el-row>
                 <el-col :span="6">
                   <el-form-item label="勘查日期" prop="kybg.count">
-                    <el-date-picker v-model="ruleForm.kcpmt.date" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                    <el-date-picker v-model="ruleForm.kcpmt.date" type="datetime" value-format="yyyy年MM月dd日HH时mm分" format="yyyy-MM-dd HH:mm"
                       placeholder="选择日期">
                     </el-date-picker>
                   </el-form-item>
@@ -535,14 +535,14 @@
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="现场勘验开始时间" prop="kyjcbl.weather" class="change-label-calss">
-                    <el-date-picker v-model="ruleForm.kyjcbl.kyStartTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                    <el-date-picker v-model="ruleForm.kyjcbl.kyStartTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分" format="yyyy-MM-dd HH:mm"
                       placeholder="选择日期">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="现场勘验结束时间" prop="kyjcbl.weather" class="change-label-calss">
-                    <el-date-picker v-model="ruleForm.kyjcbl.kyEndTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                    <el-date-picker v-model="ruleForm.kyjcbl.kyEndTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分" format="yyyy-MM-dd HH:mm"
                       placeholder="选择日期">
                     </el-date-picker>
                   </el-form-item>
@@ -721,7 +721,7 @@
                   <el-input class="w_w" v-model="item.ext1" placeholder="请输入"></el-input>
                 </el-form-item>
                 <el-form-item label="日期" prop="kyjcbl.weather">
-                  <el-date-picker v-model="item.ext2" type="date" value-format="yyyy年MM月dd日" placeholder="选择日期">
+                  <el-date-picker v-model="item.ext2" type="date" value-format="yyyy年MM月dd日"  placeholder="选择日期">
                   </el-date-picker>
                 </el-form-item>
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
@@ -741,7 +741,7 @@
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="时间" prop="kybg.ddTime">
-                    <el-date-picker v-model="ruleForm.xwbl.date" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
+                    <el-date-picker v-model="ruleForm.xwbl.date" type="datetime" value-format="yyyy年MM月dd日HH时mm分" format="yyyy-MM-dd HH:mm"
                       placeholder="选择日期时间" align="right">
                     </el-date-picker>
                   </el-form-item>
@@ -998,7 +998,7 @@
               <el-row>
                 <el-col :span="8">
                   <el-form-item label="时间" prop="kyjcbl.weather">
-                    <el-date-picker v-model="ruleForm.tzs.date" value-format="yyyy年MM月dd日HH时mm分" type="datetime"
+                    <el-date-picker v-model="ruleForm.tzs.date" value-format="yyyy年MM月dd日HH时mm分" type="datetime" format="yyyy-MM-dd HH:mm"
                       placeholder="选择日期时间" align="right">
                     </el-date-picker>
                   </el-form-item>
@@ -1251,7 +1251,7 @@
                 </el-col>
                  <el-col :span="8">
                   <el-form-item label="时间" prop="kyjcbl.weather">
-                    <el-date-picker v-model="ruleForm.tzs_cg.date" value-format="yyyy年MM月dd日HH时mm分" type="datetime"
+                    <el-date-picker v-model="ruleForm.tzs_cg.date" value-format="yyyy年MM月dd日HH时mm分" type="datetime" format="yyyy-MM-dd HH:mm"
                       placeholder="选择日期时间" align="right">
                     </el-date-picker>
                   </el-form-item>
@@ -1748,7 +1748,7 @@
             <el-col :span="24">
                 <div class="bg-div">
                   <div>
-                    <p>15</p>导出清单
+                    <p>15</p>路产损失清单
                   </div>
                   <!--              <el-form-item label="导出清单">-->
                   <div style="margin-right:50px">
