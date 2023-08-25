@@ -25,6 +25,13 @@
           <!-- <el-date-picker v-model="formInline.patrolDate"  value-format="yyyy-MM-dd" type="date"  placeholder="选择日期时间">
         </el-date-picker> -->
         </el-form-item>
+
+        <el-form-item label="任务状态" prop="status">
+          <el-select v-model="status" clearable placeholder="请选择">
+            <el-option v-for="item in statusOpt" :key="item.id" :label="item.label" :value="item.val"></el-option>
+          </el-select>
+        </el-form-item>
+
         <!-- <el-form-item label="业务编号" prop="businessId">
           <el-input v-model="formInline.businessId" clearable placeholder="请输入"></el-input>
         </el-form-item>
@@ -90,13 +97,14 @@
             >查看轨迹</el-button
           > -->
           <el-row>
-            <el-col :span="6">
+            <el-col :span="12">
               <el-button type="text" @click="handleDetail(row)">查看</el-button>
             </el-col>
-            <el-col :span="6">
+            <el-col :span="12">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <!-- <el-col :span="6">
+            <!--             
+            <el-col :span="6">
               <el-button type="text" @click="handleDelete(row)">删除</el-button>
             </el-col>
             <el-col :span="6">
@@ -132,6 +140,21 @@ export default {
   components: { VideoPreview },
   data() {
     return {
+      // 状态
+      status: '',
+      //  状态下拉框数据
+      statusOpt: [
+        {
+          id: 0,
+          val: 3,
+          label: '已完结'
+        },
+        {
+          id: 1,
+          val: 6,
+          label: '已取消'
+        }
+      ],
       visible: false,
       isVideoPreview: false,
       videoDate: [],
@@ -312,7 +335,7 @@ export default {
       this.cllist = res.rows;
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 });
+      const res = await getDeptList({ parentId: 10137, status: 0 });
       this.depList = res.data;
     },
     handlePrint(data, type) {
@@ -360,6 +383,9 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      if (this.status == 6) {
+        param.status = this.status
+      }
       if (param.xcdate?.length > 0) {
         param.startTime = moment(param.xcdate[0]).format("YYYY-MM-DD");
         param.endTime = moment(param.xcdate[1]).format("YYYY-MM-DD");

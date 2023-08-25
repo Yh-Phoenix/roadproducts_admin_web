@@ -8,6 +8,18 @@ export function getGsCountList(data) {
     data: data
   })
 }
+
+// 取消
+export function cancelTReportRoadInfoRemove(data) {
+  return request({
+    url: `/roadProducts/tReportRoadInfo/cancel/${data.id}`,
+    method: 'PATCH',
+    data:{
+      cancelReason:data.cancelReason
+    }
+  })
+}
+
 // 巡查任务列表
 export function getList(data) {
   return request({
@@ -96,7 +108,7 @@ export function reqFindCameraPage(data) {
 // 删除工单
 export function reqTReportRoadInfoRemove(data) {
   return request({
-    url: `/roadProducts/tReportRoadInfo/remove/${data}`,
+    url: '/roadProducts/tReportRoadInfo/remove?ids='+data,
     method: 'DELETE',
   })
 }

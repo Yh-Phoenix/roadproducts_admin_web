@@ -364,10 +364,11 @@ export default {
       const res1 = await TreeDept(this.crow.deptId)
       res1.data = res1.data.map((item)=>{
         item.value = item.id
-        if(item.children.length ==0){
+        // console.log(item.children);
+        if(item.children?.length == 0){
             item.children =null
         }else{
-          item.children.map((item1)=>{
+          item.children?.map((item1)=>{
             item1.value = item1.id
           })
         }

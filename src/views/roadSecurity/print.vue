@@ -87,7 +87,7 @@
         </div>
         <div class="text2">
           <div class="js_xz">
-            <div>天气：{{ info.weather }}</div>
+            <div>天气：{{ info.weatherName }}</div>
             <div>路况：{{ info.roadConditions }}</div>
             <div>桥隧：{{ info.bridgesTunnels }}</div>
           </div>

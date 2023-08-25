@@ -11,6 +11,13 @@
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
+
+        <el-form-item label="任务状态" prop="status">
+          <el-select v-model="status" clearable placeholder="请选择">
+            <el-option v-for="item in statusList" :key="item.id" :label="item.label" :value="item.val"></el-option>
+          </el-select>
+        </el-form-item>
+
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -21,8 +28,15 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+      <!-- <el-row v-show="table.datas.length > 0" style="padding-bottom: 15px;">
+        <el-col :span="2">
+          <el-button :type="isDel ? 'primary' : ''" @click="changeTabDelState">编辑</el-button>
+        </el-col>
+      </el-row> -->
+
+      <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
+        stripe resizable auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
+        :loading="table.loading" :columns="columns" :data="table.datas">
 
         <template #option="{ row }">
           <!-- <el-popover placement="right" trigger="click">
@@ -49,20 +63,24 @@
           </el-popover> -->
           <!-- <el-button type="text" @click="toLaneRouteMap(row)">查看轨迹</el-button> -->
           <el-row>
-            <el-col :span="6">
+            <el-col :span="row.status == 8 ? 12 : 8">
               <el-button type="text" @click="handleDetail(row)">详情</el-button>
             </el-col>
-            <el-col :span="6">
+            <el-col :span="row.status == 8 ? 12 : 8">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <el-col :span="6">
+            <!-- <el-col :span="6">
               <el-button type="text" @click="handleDelete(row)">删除</el-button>
-            </el-col>
-            <el-col :span="6">
+            </el-col> -->
+            <el-col :span="8" v-if="row.status != 8">
               <el-button type="text" @click="handleFallback(row)">回退</el-button>
             </el-col>
 
           </el-row>
+        </template>
+
+        <template #status="{ row }">
+          {{ row.status == 8 ? '已取消' : '已完结' }}
         </template>
       </vxe-grid>
     </div>
@@ -70,24 +88,53 @@
     <template v-if="isVideoPreview">
       <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
     </template>
+
+    <el-row style="padding-top: 15px;" v-show="isDel">
+      <div class="btn-group" style="display: flex; justify-content: center;">
+        <el-button type="primary" @click="delTabData">删除</el-button>
+        <el-button @click="changeTabDelState">取消</el-button>
+      </div>
+
+
+    </el-row>
+
   </div>
 </template>
 
 <script>
-import { getClearanceRescueQuery, delClearanceRescueList, fallback } from '@/api/clearanceRescue/index.js'
+import { getClearanceRescueQuery, delClearanceRescueList, fallback, workOrderFallback } from '@/api/clearanceRescue/index.js'
 import { getDeptList, getDictList } from '@/api/common.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
   data() {
     return {
+      // 删除按钮样式切换
+      isDel: false,
+
       isVideoPreview: false,
       videoDate: [],
       videoMap: {},
       formInline: {
         companyId: '',
-        wreckerNumber: ''
+        wreckerNumber: '',
       },
+      // 状态
+      status: '',
+      //  状态下拉框数据
+      statusList: [
+        {
+          id: 0,
+          val: 0,
+          label: '已完结'
+        },
+        {
+          id: 1,
+          val: 8,
+          label: '已取消'
+        }
+      ],
+
       depList: [],
       stateList: [],
       // 表格配置
@@ -153,10 +200,13 @@ export default {
         },
         {
           title: "状态",
-          field: "statusName",
+          // field: "statusName",
+          slots: { default: 'status' },
           align: "center"
         },
       ],
+
+      checkedRows: ''
     }
   },
   mounted() {
@@ -165,6 +215,56 @@ export default {
     this.getstateList()
   },
   methods: {
+
+    // 《表单编辑事件
+    // 当前选择
+    checkboxChange() {
+      this.checkedRows = this.$refs.table.getCheckboxRecords()
+      console.log(this.checkedRows)
+    },
+    // 全选
+    selectAllCheckboxChange(checked) {
+      this.checkedRows = checked.records
+      console.log(this.checkedRows)
+    },
+    // 改变编辑状态
+    changeTabDelState() {
+      this.isDel = !this.isDel
+      // 清除上一次选中的复选框
+      this.$refs.table.clearCheckboxRow()
+      this.$set(this.columns, 0, { type: 'checkbox', width: 50, visible: this.isDel })
+    },
+
+    // 删除选中的工单
+    delTabData() {
+
+
+      this.$confirm(`是否确认删除?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(res => {
+        let ids = this.checkedRows.map(t => t.id).join(',')
+
+
+        delClearanceRescueList(ids).then(res => {
+          this.$message({
+            message: '删除成功',
+            type: 'success'
+          });
+          this.getData()
+          this.changeTabDelState()
+
+
+        })
+
+      })
+
+
+
+    },
+    // /表单编辑事件》
+
     toLaneVideoMap(row) {
       console.log(this.videoDate)
       if (this.videoDate.length != 2) {
@@ -203,7 +303,7 @@ export default {
       })
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 })
+      const res = await getDeptList({ parentId: 10137, status: 0 })
       this.depList = res.data
     },
     async getstateList() {
@@ -220,15 +320,48 @@ export default {
     },
     // 删除方法
     handleDelete(data) {
-      delClearanceRescueList(data.id).then((res) => {
+      delClearanceRescueList([data.id]).then((res) => {
         this.getData()
       })
     },
     // 回退方法
     handleFallback(data) {
-      fallback({id:data.id}).then((res) => {
-        this.getData()
+
+
+      this.$confirm(`此操作将回退${data.workNumber}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
       })
+        .then(() => {
+          this.$prompt(`请填写回退原因?`, '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            inputValidator: (value) => {
+              if (!value) {
+                return '回退原因不能为空'
+              }
+            }
+          }).then(({ value }) => {
+
+            // console.log({ businessId: data.workNumber, returnReason: value ,businessType:'QZ'});
+            workOrderFallback({ businessId: data.workNumber, returnReason: value, businessType: 'QZ' }).then((res) => {
+              this.getData()
+              this.$message({
+                message: '已回退',
+                type: 'success'
+              });
+            })
+
+          }).catch(() => {
+
+          });
+
+
+        })
+        .catch(() => { });
+
+
     },
     toEdit(data) {
       this.$router.push({
@@ -248,7 +381,10 @@ export default {
     },
     async getData() {
       this.table.loading = true
-      const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
+      const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize, }
+      if (this.status == 8) {
+        param.status = this.status
+      }
       const res = await getClearanceRescueQuery(param)
       this.table.datas = res.rows
       console.log(this.table.datas);

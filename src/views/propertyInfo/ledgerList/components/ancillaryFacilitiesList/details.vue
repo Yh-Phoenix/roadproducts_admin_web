@@ -39,6 +39,10 @@
                     <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                       :value="item.deptId"></el-option>
                   </el-select>
+
+                  <!-- <el-cascader :disabled="depList.length <= 0" :options="depList"
+                    @change="cascdaerChange" :props="{ value: 'id' }"></el-cascader> -->
+
                 </el-form-item>
               </el-col>
 
@@ -62,7 +66,8 @@
 
               <el-col :span="9">
                 <el-form-item label="路段名称">
-                  <el-select :disabled="XLList.length <= 0" v-model="ruleForm.roadDesc" clearable placeholder="选择路段">
+                  <el-select :disabled="XLList.length <= 0" v-model="ruleForm.roadDesc" clearable placeholder="选择路段"
+                    @change="ldSelect">
                     <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc"
                       :value="item.roadDesc"></el-option>
                   </el-select>
@@ -71,7 +76,7 @@
 
               <el-col :span="9">
                 <el-form-item label="路段编码：">
-                  <el-input v-model="ruleForm.roadCode" placeholder="输入路段编码"></el-input>
+                  <el-input v-model="ruleForm.roadCode" disabled placeholder="输入路段编码"></el-input>
                 </el-form-item>
               </el-col>
 
@@ -102,8 +107,8 @@
               <el-col :span="9">
 
                 <el-form-item label="建立时间：" prop="buildDate">
-                  <el-date-picker v-model="ruleForm.buildDate" type="datetime" placeholder="请选择日期"
-                    value-format="yyyy-MM-dd hh:mm" />
+                  <el-date-picker v-model="ruleForm.buildDate" type="date" placeholder="请选择日期"
+                    value-format="yyyy-MM-dd" />
                 </el-form-item>
               </el-col>
 
@@ -172,17 +177,17 @@
                 </el-form-item>
               </el-col> -->
               <el-col :span="9">
-                <el-form-item label="起点桩号：" prop="startLineKmLevel">
+                <el-form-item label="中心桩号：" prop="startLineKmLevel">
                   <el-row>
                     <el-col :span="12">
                       <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.startLineKmLevel">
+                        v-model="ruleForm.lineKmLevel">
                         <template slot="prepend">k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
                       <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.startLineMLevel">
+                        v-model="ruleForm.lineMLevel">
                         <template slot="prepend">+</template>
                       </el-input>
                     </el-col>
@@ -269,16 +274,16 @@
                   <upload v-model="ruleForm.installationPic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
                     @returnRes="_returnRes" @returnResDel="_returnResDel" />
                 </el-form-item>
-                <el-form-item label="设施照片：" prop="farPic" v-else>
-                  <upload v-model="ruleForm.farPic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
+                <el-form-item label="设施照片：" prop="pic" v-else>
+                  <upload v-model="ruleForm.pic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
                     @returnRes="_returnRes" @returnResDel="_returnResDel" />
                 </el-form-item>
               </el-row>
               <el-row>
-                <el-form-item label="拍摄时间：" prop="farPickTime">
-                  <el-date-picker v-if="Number(ruleForm.relationId) <= 121" v-model="ruleForm.farPickTime" type="datetime"
+                <el-form-item label="拍摄时间：" prop="picTime">
+                  <el-date-picker v-if="Number(ruleForm.relationId) <= 121" v-model="ruleForm.picTime" type="datetime"
                     placeholder="请选择日期" value-format="yyyy-MM-dd hh:mm" />
-                  <el-date-picker v-else v-model="ruleForm.farPickTime" type="datetime" placeholder="请选择日期"
+                  <el-date-picker v-else v-model="ruleForm.picTime" type="datetime" placeholder="请选择日期"
                     value-format="yyyy-MM-dd hh:mm" />
                 </el-form-item>
               </el-row>
@@ -320,7 +325,7 @@
 </template>
 
 <script>
-import { getDeptList, getDictList, getDepartmentList } from "@/api/common.js";
+import { getDeptList, getDictList, getDepartmentList, getDepartmentTree } from "@/api/common.js";
 import {
   reqRoadAccessoryInfoAdd,
   reqRoadTypeList,
@@ -408,6 +413,8 @@ export default {
         startLineMLevel: "",
         endLineKmLevel: "",
         endLineMLevel: "",
+        lineKmLevel: '',
+        lineMLevel: '',
         numCnt: "",
         installationCategory: "",
         entryName: "",
@@ -422,21 +429,23 @@ export default {
         // 路产内容
         facilityDesc: '',
         // 设施状态
-        status:''
+        status: '',
+        pic: '',
+        picTime: ''
       },
       // -------------
       status: [
         {
-          label:'在用',
-          value:1
+          label: '在用',
+          value: 1
         },
         {
-          label:'废弃',
-          value:0
+          label: '废弃',
+          value: 0
         },
         {
-          label:'停用',
-          value:2
+          label: '停用',
+          value: 2
         }
       ],
       ssTypeList: [],
@@ -506,7 +515,30 @@ export default {
     this.getData();
     this.getstateList();
   },
-  methods: {
+  methods: { 
+
+    // 用递归把数据数分割 data：需要分割的数据  limit：分割多少层 conunt:当前层数
+    // handleTreeData(data, limit = 2, count = 1) {
+    //   return data?.map((x) => ({
+    //     ...x,
+    //     children: count < limit ? this.handleTreeData(x.children, limit, count + 1) : null,
+    //   }))
+    // },
+
+    // 单位名称联级选择方法
+    // cascdaerChange(ids) {     
+    //   this.ruleForm.companyDesc = ids[ids.length - 1]
+    //   this.setZDID(this.ruleForm.companyDesc)
+    // },
+
+
+    ldSelect(v) {
+      this.XLList.map(t => {
+        if (t.roadDesc == v) {
+          this.ruleForm.roadCode = t.roadCode
+        }
+      })
+    },
 
     // 部门级联选择器
     async handleChange(ids) {
@@ -589,18 +621,23 @@ export default {
         pageNum: 1,
         pageSize: 99,
       };
+      // 请求路段名称
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
       // console.log(res.rows);
     },
     submitForm(formName) {
       console.log(this.ruleForm);
-      return
       let mod = this.reqUrl == "add" ? "post" : "put";
 
       if (this.imgsList.length != 0) {
         if (Number(this.ruleForm.relationId) <= 121) this.ruleForm.installationPic = this.imgsList[0].fileUrl;
-        else this.ruleForm.farPic = this.imgsList[0].fileUrl;
+        else {
+          this.ruleForm.farPic = this.imgsList[0].fileUrl;
+          this.ruleForm.pic = this.imgsList[0].fileUrl;
+
+        }
+
       }
 
       if (this.imgsList1.length != 0)
@@ -650,6 +687,13 @@ export default {
       this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.installationTypeId = undefined;
+      this.ruleForm.companyDesc = undefined
+      this.ruleForm.roadCode = undefined
+      this.ruleForm.roadDesc = undefined
+      this.resetForm.lineKmLevel = undefined
+      this.resetForm.lineMLevel = undefined
+
+
       this.filesList = [];
       this.imgsList = [];
       this.filesList1 = [];
@@ -686,17 +730,35 @@ export default {
         },
         row = {},
         row2 = {};
-      obj.name = ig.installationPic ? ig.installationPic : ig.farPic;
-      obj.url = ig.installationPic ? process.env.VUE_APP_BASE_API + ig.installationPic : process.env.VUE_APP_BASE_API + ig.farPic;
 
-      obj.response.data.name = ig.installationPic ? ig.installationPic : ig.farPic;
-      obj.response.data.url = ig.installationPic ? process.env.VUE_APP_BASE_API + ig.installationPic : process.env.VUE_APP_BASE_API + ig.farPic;
 
+      // obj.name = ig.installationPic ? ig.installationPic : ig.farPic;
+
+      // obj.url = ig.installationPic ? process.env.VUE_APP_BASE_API + ig.installationPic : process.env.VUE_APP_BASE_API + ig.farPic;
+
+      // obj.response.data.name = ig.installationPic ? ig.installationPic : ig.farPic;
+      // obj.response.data.url = ig.installationPic ? process.env.VUE_APP_BASE_API + ig.installationPic : process.env.VUE_APP_BASE_API + ig.farPic;
       row.fileUrl = ig.installationPic ? ig.installationPic : ig.farPic;
-      ls.push(obj);
+
+      // 不知道上面farPic这个是干嘛的 但接口返回的picList才是图片集合
+      ig.picList.map(t => {
+        obj.name = t.installationPic ? t.installationPic : t.fileName;
+        obj.url = t.installationPic ? process.env.VUE_APP_BASE_API + t.installationPic : process.env.VUE_APP_BASE_API + t.fileUrl;
+        obj.response.data.name = t.installationPic ? t.installationPic : t.fileName;
+        obj.response.data.url = t.installationPic ? process.env.VUE_APP_BASE_API + t.installationPic : process.env.VUE_APP_BASE_API + t.fileUrl;;
+
+        ls.push(obj);
+
+      })
+
+
+
+
+      // console.log(ls);
+      // ls.push(obj);
       this.imgsList.push(row);
       this.filesList = ls;
-      // -
+      // 
       obj2.name = ig.nearPic;
       obj2.url = process.env.VUE_APP_BASE_API + ig.nearPic;
 
@@ -713,9 +775,11 @@ export default {
       console.log(this.imgsList1)
     },
     async setZDID(e) {
+      // 先把部门上一次的数据清空
       this.DWList = [];
       this.ruleForm.orgId = undefined;
       this.ruleForm.orgDesc = undefined;
+
       // 为了保证部门级联选择器 数据切换为空时报错 加一个key去识别
       this.cascaderKey++
       const res1 = await getDepartmentList(e);
@@ -727,9 +791,13 @@ export default {
       this.upAndDownList = res5.rows;
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      const res1 = await getDeptList({ parentId: 100, status: 0 });
-      console.log(res1.data)
-      this.depList = res1.data;
+      const res1 = await getDeptList({ parentId: 10137, status: 0 });
+      this.depList = res1.data
+      // const res1 = await getDepartmentTree(100)
+      // 把多于两层的数据树过滤掉
+      // this.depList = this.handleTreeData(res1.data)
+      // console.log(this.depList)
+
       const res = await getDictList({ dictType: "accessory_ss_type" });
       this.ssTypeList = res.rows;
       const res3 = await getDictList({ dictType: "accessory_ss_location" });

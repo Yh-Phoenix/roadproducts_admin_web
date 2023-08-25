@@ -63,19 +63,19 @@
                     <div class="progress-bars">
                         <div class="current-bar">
                             <el-progress :color="'#8BD9CC'" :width="89" :stroke-width="10" type="circle"
-                                :percentage="qzinfo.ywcRwNum"></el-progress>
+                                :percentage="qzinfo.ywcRwNum*1"></el-progress>
                             <p>已完成任务数</p>
 
                         </div>
                         <div class="current-bar">
                             <el-progress :width="89" :stroke-width="10" type="circle"
-                                :percentage="qzinfo.ywcXjLdNum"></el-progress>
+                                :percentage="qzinfo.ywcXjLdNum*1"></el-progress>
                             <p>已完成路段数</p>
 
                         </div>
                         <div class="current-bar">
                             <el-progress :color="'#CFA2CF'" :width="89" :stroke-width="10" type="circle"
-                                :percentage="qzinfo.ywcXjRwGsNum"></el-progress>
+                                :percentage="qzinfo.ywcXjRwGsNum*1"></el-progress>
                             <p>已完成公司数</p>
 
                         </div>
@@ -441,6 +441,7 @@ export default {
 
             const res = await getCount(obj);
             this.qzinfo = res.data;
+            // console.log(res.data);
             // pieChartOption.init(this.$refs["rws"]);
             // pieChartOption.show({
             //     num: res.data.ywcRwNum ? res.data.ywcRwNum : 0,

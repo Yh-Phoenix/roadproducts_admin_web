@@ -21,20 +21,39 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+      <el-row v-show="table.datas.length > 0" style="padding-bottom: 15px;">
+        <el-col :span="2">
+          <el-button :type="isDel ? 'primary' : ''" @click="changeTabDelState">编辑</el-button>
+        </el-col>
+      </el-row>
+
+      <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
+        stripe resizable auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
+        :loading="table.loading" :columns="columns" :data="table.datas">
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row,'info')">详情</el-button>
+          <el-button type="text" @click="handleDetail(row, 'info')">详情</el-button>
           <el-button v-if="row.status == 5" type="text" @click="handleDetail(row, 'edit')">审核</el-button>
         </template>
       </vxe-grid>
+
+      <el-row style="padding-top: 15px;" v-show="isDel">
+      <div class="btn-group" style="display: flex; justify-content: center;">
+        <el-button type="primary" @click="delTabData">删除</el-button>
+        <el-button @click="changeTabDelState">取消</el-button>
+      </div>
+    </el-row>
+
     </div>
+
+  
+
+
   </div>
 </template>
 
 <script>
-import {getClearanceRescueSHList} from '@/api/clearanceRescue/index.js'
-import { getDeptList ,getDictList} from '@/api/common.js'
+import { getClearanceRescueSHList, delClearanceRescueList } from '@/api/clearanceRescue/index.js'
+import { getDeptList, getDictList } from '@/api/common.js'
 export default {
   data() {
     return {
@@ -43,7 +62,7 @@ export default {
         wreckerNumber: ''
       },
       depList: [],
-      stateList:[],
+      stateList: [],
       // 表格配置
       table: {
         loading: false,
@@ -111,6 +130,12 @@ export default {
           align: "center"
         }
       ],
+
+      // 删除按钮样式切换
+      isDel: false,
+      // 选中的表格数据
+      checkedRows: ''
+
     }
   },
   mounted() {
@@ -119,12 +144,59 @@ export default {
     this.getstateList()
   },
   methods: {
-    async getstateList(){
-      const res = await getDictList({dictType:'qzjy_status'})
+
+    // 《表单编辑事件
+    // 当前选择
+    checkboxChange() {
+      this.checkedRows = this.$refs.table.getCheckboxRecords()
+      console.log(this.checkedRows)
+    },
+    // 全选
+    selectAllCheckboxChange(checked) {
+      this.checkedRows = checked.records
+      console.log(this.checkedRows)
+    },
+    // 改变编辑状态
+    changeTabDelState() {
+      this.isDel = !this.isDel
+      // 清除上一次选中的复选框
+      this.$refs.table.clearCheckboxRow()
+      this.$set(this.columns, 0, { type: 'checkbox', width: 50, visible: this.isDel })
+    },
+
+    // 删除选中的工单
+    delTabData() {
+
+
+      this.$confirm(`是否确认删除?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(res => {
+        let ids = this.checkedRows.map(t => t.id).join(',')
+
+
+        delClearanceRescueList(ids).then(res => {
+          this.$message({
+            message: '删除成功',
+            type: 'success'
+          });
+          this.getData()
+          this.changeTabDelState()
+        })
+
+      })
+
+    },
+    // /表单编辑事件》
+
+
+    async getstateList() {
+      const res = await getDictList({ dictType: 'qzjy_status' })
       this.stateList = res.rows
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 })
+      const res = await getDeptList({ parentId: 10137, status: 0 })
       this.depList = res.data
     },
     handleDetail(data, type) {

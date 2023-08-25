@@ -331,8 +331,10 @@ export default {
       let data = await getDictList({ dictType: 'road_construct_type' })
 
       data.rows.map(item => {
-        if (item.dictSort == this.detailInfo.type) {
+        if (item.dictSort == this.detailInfo.type && item.dictSort != 6) {
           this.type = item.dictLabel
+        } else if (item.dictSort == 6) {
+          this.type = this.detailInfo.typeDesc
         }
       })
       // console.log(data);

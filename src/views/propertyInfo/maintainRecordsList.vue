@@ -231,7 +231,7 @@ export default {
       const res1 = await getDictList({ dictType: "log_business_type" });
       this.WHFSList = res1.rows;
 
-      const res2 = await getDeptList({ parentId: 100, status: 0 });
+      const res2 = await getDeptList({ parentId: 10137, status: 0 });
       // console.log(res1.data)
       this.depList = res2.data;
     },

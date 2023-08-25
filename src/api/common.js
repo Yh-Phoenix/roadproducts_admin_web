@@ -7,6 +7,14 @@ export function reqRoadProductsList(data) {
     data: data
   })
 } 
+// 获取部门树
+export function getDepartmentTree(ancestors) {
+  return request({
+    url: `/system/dept/getOrgTree?ancestors=${ancestors}`,
+    method: 'get',
+  })
+} 
+
 
 // 获取部门信息
 export function  getDepartmentList(ancestors) {

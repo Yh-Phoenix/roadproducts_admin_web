@@ -5,9 +5,20 @@
         <div class="params">
             <el-form ref="ruleForm" :model="formInline">
                 <el-row>
+
+                    <el-col :span="4">
+                        <el-form-item label-width="100px" label="公司类型" prop="orgType">
+                            <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
+                                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+
                     <el-col :span="4">
                         <el-form-item label-width="100px" label="公司名称" prop="companyId">
-                            <el-select @change="selectCompany" v-model="formInline.companyId" clearable placeholder="选择公司">
+                            <el-select @change="selectCompany" :disabled="!companyTypeList" v-model="formInline.companyId"
+                                clearable placeholder="选择公司">
                                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
                             </el-select>
@@ -90,7 +101,7 @@ export default {
             // 人员年龄统计数据
             personnelAgeVO: '',
             // 人员年龄统计echarts对象
-            rynltjEcharts: '1',
+            rynltjEcharts: '',
             // 人员性别统计数据
             sexRatioVO: '',
             // 人员性别统计echarts对象
@@ -127,13 +138,19 @@ export default {
             depList: [],
             // 部门数据
             departmentalList: null,
+            //公司类型数据 
+            companyTypeList: null,
 
             // 联级选择器的key
             cascaderKey: 0,
             // 提交的数据
             formInline: {
+                // 部门id
                 orgId: "",
-                companyId: ''
+                // 公司id
+                companyId: '',
+                // 公司类型
+                orgType: ''
             },
         };
     },
@@ -181,6 +198,13 @@ export default {
                 this.departmentalList = data
                 // console.log(this.departmentalList);
             })
+        },
+
+        // 公司类型选择方法
+       async selectOrgType(v){
+            this.formInline.companyId = null
+            const { data } = await getDeptList({ parentId: v, status: 0 });
+            this.depList = data;
         },
 
         // 获取统计数据
@@ -306,7 +330,7 @@ export default {
                         data: xDataArr,
                         axisLabel: {
                             interval: 0,
-                            show:true,
+                            show: true,
                             // textStyle: {
                             //     fontSize: 9,
                             // }
@@ -359,7 +383,7 @@ export default {
                         orient: 'vertical',
                         icon: 'circle',
                     },
-                    color: ['#00A2FF', '#FFDB5C', '#FF9F7F','#fba5ff','#5470c6','pink'],
+                    color: ['#00A2FF', '#FFDB5C', '#FF9F7F', '#fba5ff', '#5470c6', 'pink'],
                     series: [
                         {
                             type: 'pie',
@@ -395,10 +419,10 @@ export default {
         // echart图初始化方法
         initFn() {
 
-            let dataArr =  this.personnelAgeVO.map(t=>{
-                return {value:t.data,name:t.name}
+            let dataArr = this.personnelAgeVO.map(t => {
+                return { value: t.data, name: t.name }
             }).reverse()
-           
+
             // 人员年龄统计echart图初始化
             this.initEchartFn('rynltjEcharts', dataArr)
 
@@ -462,7 +486,7 @@ export default {
         async getDptData() {
             // console.log(deptId);
             const { data } = await getDeptList({ parentId: 100, status: 0 });
-            this.depList = data;
+            this.companyTypeList = data;
             console.log(data);
         },
     },

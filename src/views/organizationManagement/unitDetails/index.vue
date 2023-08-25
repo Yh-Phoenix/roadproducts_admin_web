@@ -94,7 +94,7 @@ export default {
       // }
     },
     async initData() {
-      const res2 = await getDeptList({ parentId: 100, status: 0 });
+      const res2 = await getDeptList({ parentId: 10137, status: 0 });
       this.depList = res2.data;
     },
     changeCompany(e) {

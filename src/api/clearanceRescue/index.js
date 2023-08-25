@@ -1,9 +1,21 @@
 // 清障救援管理
 import request from '@/utils/request'
-// 清障救援列表
+
+// 取消清障救援工单
+export function cancelClearanceRescueList(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/cancel/${data.id}`,
+    method: 'patch',
+    data: {
+      cancelReason: data.cancelReason
+    }
+  })
+}
+
+// 删除清障救援列表
 export function delClearanceRescueList(data) {
   return request({
-    url: '/roadProducts/clearanceRescue/remove/'+data,
+    url: '/roadProducts/clearanceRescue/remove?ids='+data,
     method: 'DELETE',
   })
 }
@@ -39,7 +51,7 @@ export function getInfo(id) {
   })
 }
 // 清障救援管理新增
-export function addClearanceRescue(data,url) {
+export function addClearanceRescue(data, url) {
   return request({
     url: `/roadProducts/clearanceRescue/${url}`,
     method: 'post',
@@ -92,6 +104,25 @@ export function editHF(data) {
 export function fallback(data) {
   return request({
     url: `/roadProducts/clearanceRescue/ht`,
+    method: 'post',
+    data: data
+  })
+}
+
+// 回退新接口 
+export function workOrderFallback(data) {
+  return request({
+    url: `/roadProducts/workOrderReturn/workOrderReturn`,
+    method: 'patch',
+    data: data
+  })
+}
+
+
+// 回退信息 
+export function fallbackInformation(data) {
+  return request({
+    url: `/roadProducts/workOrderReturn/list`,
     method: 'post',
     data: data
   })

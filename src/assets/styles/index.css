@@ -635,7 +635,7 @@ aside a:hover {
 .app-container {
   padding: 20px;
   min-width: 1400px;
-  min-height: 100vh;
+  height: 100vh;
   background-color: #ecf0f4;
   overflow: auto !important;
   font-size: 14px;

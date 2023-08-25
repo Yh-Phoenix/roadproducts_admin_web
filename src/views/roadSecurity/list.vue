@@ -36,12 +36,11 @@
           {{ row.rwksTime + "~" + row.rwjsTime }}
           <!-- {{ row.patrolDate }} -->
         </template>
-
+      
         <template #option="{ row }">
           <div class="btn-group">
             <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDelete(row)">删除</el-button>
-            <el-button style="width: 61px; padding: 7px;" v-if="row.is_del" type="warning"
-              @click="handleDel(row)">取消</el-button>
+            <el-button   v-if="row.is_del" style="width: 61px; padding: 7px;" type="warning" @click="handleDel(row)">取消</el-button>
             <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
             <el-button style="width: 61px; padding: 7px;" type="success" @click="handleEdit(row)"
               v-if="row.is_del">修改</el-button>
@@ -54,7 +53,7 @@
 </template>
 
 <script>
-import { getList, reqTReportRoadInfoRemove } from "@/api/roadSecurity/index.js";
+import { getList, reqTReportRoadInfoRemove, cancelTReportRoadInfoRemove } from "@/api/roadSecurity/index.js";
 import { getDeptList, gettVehicleInfo } from "@/api/common.js";
 export default {
   data() {
@@ -163,9 +162,41 @@ export default {
         type: "warning",
       })
         .then(() => {
-          this.setDel(row);
+
+          this.$prompt(`请填写取消原因?`, '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            inputValidator: (value) => {
+              if (!value) {
+                return '取消原因不能为空'
+              }
+            }
+          }).then(({ value }) => {
+
+            cancelTReportRoadInfoRemove({ id: row.id, cancelReason: value }).then(res => {
+
+              console.log(res);
+
+              if (res.code == 200) {
+                this.$message({
+                  type: "success",
+                  message: "已取消!",
+                });
+                this.getData();
+              }
+            })
+
+
+          }).catch(() => {
+
+          });
+
         })
         .catch(() => { });
+
+
+
+
     },
 
 
@@ -175,6 +206,7 @@ export default {
       })
     },
 
+    // 删除工单
     async setDel(row) {
       let res = await reqTReportRoadInfoRemove(row.id);
       console.log(res);
@@ -196,7 +228,7 @@ export default {
       this.cllist = res.rows;
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 });
+      const res = await getDeptList({ parentId: 10137, status: 0 });
       this.depList = res.data;
     },
     handleDetail(data, type) {

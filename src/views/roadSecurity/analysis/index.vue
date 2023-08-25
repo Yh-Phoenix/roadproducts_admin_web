@@ -6,6 +6,16 @@
 
       <el-form :inline="true" :model="formInline">
         <el-row>
+
+          <el-col :span="5">
+            <el-form-item label-width="100px" label="公司类型" prop="orgType">
+              <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
+                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
           <el-col :span="5">
             <el-form-item :label="roles == 'admin' ? '所属公司' : '所属中队'">
               <el-select v-model="formInline.companyId" clearable placeholder="请选择">
@@ -15,8 +25,8 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="19">
-            
+          <el-col :span="14">
+
             <ParamsCard @parentQueryFn="getData"></ParamsCard>
           </el-col>
 
@@ -73,12 +83,15 @@ export default {
     return {
       roles: '', //admin公司角色 
       formInline: {
+        orgType: '',//公司类型id
         timeType: 'MONTH',
         companyId: '', //公司id
         orgId: '', //中队id
         // year: moment(new Date()).format("YYYY"),
         // month: moment(new Date()).format('MM')
       },
+      //公司类型数据 
+      companyTypeList: null,
       // 单选框绑定数据
       radio: '1',
       iconlist: [
@@ -189,6 +202,13 @@ export default {
   },
 
   methods: {
+    // 公司类型选择方法
+    async selectOrgType(v) {
+      this.formInline.companyId = null
+      const { data } = await getDeptList({ parentId: v, status: 0 });
+      this.depList = data;
+    },
+
     changeTJSJ(value) {
       if (value != 3) {
         this.formInline.date = []
@@ -196,7 +216,7 @@ export default {
     },
     async getDptData() {
       const res = await getDeptList({ parentId: 100, status: 0 })
-      this.depList = res.data
+      this.companyTypeList = res.data
     },
     // 传的值是筛选数据 只做筛选
     async getData(propsObj) {

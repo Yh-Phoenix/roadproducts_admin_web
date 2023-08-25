@@ -6,6 +6,15 @@
       <el-form :inline="true" :model="formInline">
 
         <el-row>
+
+          <el-col :span="5">
+            <el-form-item label-width="100px" label="公司类型" prop="orgType">
+              <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
+                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
           <el-col :span="5">
             <el-form-item label="所属公司" prop="companyId">
               <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
@@ -15,7 +24,7 @@
             </el-form-item>
           </el-col>
           <!-- 筛选组件 -->
-          <el-col :span="19">
+          <el-col :span="14">
             <el-form-item label="">
               <ParamsCard @parentQueryFn="getData"></ParamsCard>
             </el-form-item>
@@ -59,7 +68,7 @@
 
     <div class="chart-card-list">
 
-      <ChartCard :title="'各公司清障救援工单占比统计'+queryType">
+      <ChartCard :title="'各公司清障救援工单占比统计' + queryType">
 
         <div ref="pbcChart-gd" style="width: 86%; height: 235px; margin: 0 auto;"></div>
 
@@ -68,7 +77,7 @@
 
       </ChartCard>
 
-      <ChartCard :title="'各公司清障救援工单数（次）统计'+queryType">
+      <ChartCard :title="'各公司清障救援工单数（次）统计' + queryType">
 
         <div class="b_table">
           <div class="t_item header">
@@ -94,7 +103,7 @@
       </ChartCard>
 
 
-      <ChartCard :title="'各公司清障救援作业里程（km）统计'+queryType">
+      <ChartCard :title="'各公司清障救援作业里程（km）统计' + queryType">
         <!-- <div ref="tChart" style="height: 314px; width: 100%"></div> -->
         <!-- <div ref="pbcChart" style="width: 70%; height: 235px; margin: 0 auto;"></div> -->
 
@@ -121,13 +130,13 @@
 
 
 
-      <ChartCard :title="'各公司清障救援收入占比统计'+queryType">
+      <ChartCard :title="'各公司清障救援收入占比统计' + queryType">
         <div ref="pbcChart" style="width: 70%; height: 235px; margin: 0 auto;"></div>
 
       </ChartCard>
 
 
-      <ChartCard :title="'各公司清障救援收入（万元）统计'+queryType">
+      <ChartCard :title="'各公司清障救援收入（万元）统计' + queryType">
 
         <!-- <div ref="tChart-sr" style="width: 70%; height: 235px; margin: 0 auto;"></div> -->
 
@@ -167,7 +176,7 @@
 
       </ChartCard> -->
 
-      <ChartCard :title="'清障救援类型占比'+queryType">
+      <ChartCard :title="'清障救援类型占比' + queryType">
 
         <div ref="sChart" style="width: 70%; height: 235px; margin: 0 auto;"></div>
 
@@ -218,6 +227,9 @@ export default {
       // 2小时完成作业率
       completionRate: 0,
       formInline: {
+        // 公司类型:
+        orgType: '',
+        // 公司id
         companyId: "",
         date: moment(new Date()).format('YYYY'),
         month: moment(new Date()).format('MM'),
@@ -226,6 +238,8 @@ export default {
       // 单选框绑定数据
       radio: '1',
       depList: [],
+      //公司类型数据 
+      companyTypeList: null,
       companyGsGdRatioList: [],
       sortList: [],
       companyMileagelist: [],//月排行,
@@ -290,8 +304,8 @@ export default {
 
     // 当前是按本月查询 还是本年查询
     queryType() {
-      let str =   this.formInline.timeType == 'MONTH'?'(本月)':'(本年)'
-      if (this.formInline.timeType=='CUSTOM') str = '' 
+      let str = this.formInline.timeType == 'MONTH' ? '(本月)' : '(本年)'
+      if (this.formInline.timeType == 'CUSTOM') str = ''
       return str
     }
 
@@ -309,13 +323,21 @@ export default {
   },
 
   methods: {
+
+    // 公司类型选择方法
+    async selectOrgType(v) {
+      this.formInline.companyId = null
+      const { data } = await getDeptList({ parentId: v, status: 0 });
+      this.depList = data;
+    },
+
     setTabs(e) {
       console.log(this.activeName);
       this.getData();
     },
     async getDptData() {
       const res = await getDeptList({ parentId: 100, status: 0 });
-      this.depList = res.data;
+      this.companyTypeList = res.data;
     },
     onSubmit() {
       this.getData();
@@ -346,9 +368,11 @@ export default {
     async getData(propsObj) {
       let obj = {};
       obj.companyId = this.formInline.companyId;
+      obj.orgType = this.formInline.orgType;
+
       // obj.year = this.radio == '1' ? this.formInline.date : this.formInline.month;
       // obj.yearMonth = this.formInline.time;
-      obj.orgType = this.activeName == 1 ? 2 : this.activeName == 2 ? 1 : null;
+      // obj.orgType = this.activeName == 1 ? 2 : this.activeName == 2 ? 1 : null;
       // 时间类型(默认查月)
       obj.timeType = 'MONTH'
 

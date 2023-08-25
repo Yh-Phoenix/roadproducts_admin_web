@@ -264,7 +264,7 @@
               </el-col>
             </el-row>
             <el-row>
-              <div style="display: flex;" v-for="(item, index) in workObj.fileList" :key="index+item.fileUrl">
+              <div style="display: flex;" v-for="(item, index) in workObj.fileList" :key="index + item.fileUrl">
                 <el-image style="width: 100px; height: 100px" :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
@@ -407,6 +407,40 @@
       <el-divider></el-divider> -->
 
 
+      <div class="title_wrap" style="margin-top: 25px;" v-if="fallbackInfoData.length > 0">
+        <div class="title">退回操作记录</div>
+        <div style="padding:16px 0 0 44px;" v-for="f in fallbackInfoData" :key="f.id + Date.now()">
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_list" style="margin-top: 0">
+                <div class="tb_item">
+                  <div class="left">时间:</div>
+                  <div class="right" :title="f.updateTime">{{ f.updateTime }}</div>
+                </div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_list" style="margin-top: 0">
+                <div class="tb_item">
+                  <div class="left">操作人:</div>
+                  <div class="right" :title="f.updateBy">{{ f.operator||'' }}</div>
+                </div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_list" style="margin-top: 0">
+                <div class="tb_item">
+                  <div class="left">提交时间:</div>
+                  <div class="right" :title="f.createTime">{{ f.createTime }}</div>
+                </div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+    
+      </div>
+
+
       <div class="shenpi" v-if="edit || info">
         <div class="title">工单审批</div>
         <div class="shenpi-item">
@@ -471,7 +505,7 @@
 <script>
 import moment from "moment";
 import { getDictList } from '@/api/common.js'
-import { getInfo, addClearanceRescue, editHF } from '@/api/clearanceRescue/index.js'
+import { getInfo, addClearanceRescue, editHF, fallbackInformation } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
@@ -558,7 +592,9 @@ export default {
       // 结束对象
       overObj: {},
       // 收车对象
-      homeObj: {}
+      homeObj: {},
+      // 回退信息
+      fallbackInfoData: [],
     }
   },
   mounted() {
@@ -567,6 +603,8 @@ export default {
     this.hf = this.$route.query.type == 'hf' ? 1 : this.$route.query.type == 'xhf' ? 2 : '';
     this.getData()
     this.getCdList()
+
+
   },
   methods: {
     setShowStatus() {
@@ -666,7 +704,12 @@ export default {
       const id = this.$route.query.id
       const res = await getInfo(id)
       this.detailInfo = res.data;
-      console.log(this.detailInfo);
+      // console.log(this.detailInfo);
+      // let { data } = await fallbackInformation({ id: this.$route.query.id })
+      let { data } = await fallbackInformation({ businessId: this.detailInfo.workNumber })
+      this.fallbackInfoData = data
+      console.log(data);
+
       res.data.nodeList?.map((item) => {
         if (item.rStatus == 2) {
           this.arriveObj = item
@@ -728,7 +771,7 @@ export default {
       }
     },
     setRenTxt(v, ls) {
-      console.log(v, ls)
+      // console.log(v, ls)
       let n = '';
       ls.forEach((item) => {
         if (item.dictValue == v) n = item.dictLabel

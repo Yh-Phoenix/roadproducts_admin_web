@@ -180,7 +180,7 @@ export default {
       this.orgList = res.data
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 });
+      const res = await getDeptList({ parentId: 10137, status: 0 });
       this.depList = res.data;
     },
     resetForm(formName) {

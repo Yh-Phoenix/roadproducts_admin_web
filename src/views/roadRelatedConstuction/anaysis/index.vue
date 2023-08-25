@@ -5,6 +5,16 @@
       <el-form :inline="true" :model="formInline">
 
         <el-row>
+
+          <el-col :span="5">
+            <el-form-item label-width="100px" label="公司类型" prop="orgType">
+              <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
+                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
           <el-col :span="5">
             <el-form-item label="所属公司" prop="companyId">
               <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
@@ -14,7 +24,7 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="19">
+          <el-col :span="14">
             <ParamsCard @parentQueryFn="getData"></ParamsCard>
           </el-col>
         </el-row>
@@ -107,7 +117,7 @@
 
     <div class="card-list">
 
-      <ChartCard :title="'各月涉路施工数量情况'+ queryType">
+      <ChartCard :title="'各月涉路施工数量情况' + queryType">
 
         <!-- <div v-if="statTimeList.length > 1" ref="tChartNum" style="height: 314px;width: 100%;"></div> -->
 
@@ -130,7 +140,7 @@
 
       </ChartCard>
 
-      <ChartCard :title="'各月涉路施工赔补偿收入情况'+ queryType">
+      <ChartCard :title="'各月涉路施工赔补偿收入情况' + queryType">
 
         <!-- <div ref="tChart" style="height: 314px;width: 100%;"></div> -->
 
@@ -153,11 +163,11 @@
 
       </ChartCard>
 
-      <ChartCard :title="'涉路施工赔补偿数量占比'+ queryType">
+      <ChartCard :title="'涉路施工赔补偿数量占比' + queryType">
         <div ref="pbcChart" style="width:100%;height:235px"></div>
       </ChartCard>
 
-      <ChartCard :title="'涉路施工赔补偿月排名'+ queryType">
+      <ChartCard :title="'涉路施工赔补偿月排名' + queryType">
 
         <div class="b_table">
           <div class="t_item header">
@@ -177,7 +187,7 @@
 
       </ChartCard>
 
-      <ChartCard :title="'公司涉路施工赔补偿月排名'+ queryType">
+      <ChartCard :title="'公司涉路施工赔补偿月排名' + queryType">
 
         <div class="b_table">
           <div class="t_item header">
@@ -273,12 +283,15 @@ export default {
       activeName: 1,
       formInline: {
         companyId: "",
-        timeType: 'MONTH'
-
+        timeType: 'MONTH',
+        // 公司类型
+        orgType: '',
         // year: moment(new Date()).format('YYYY'),
         // month: moment(new Date()).format('MM')
 
       },
+      //公司类型数据 
+      companyTypeList: null,
       // 单选框绑定数据
       radio: '1',
       statTimeList: [],
@@ -329,9 +342,17 @@ export default {
 
 
   methods: {
+
+    // 公司类型选择方法
+    async selectOrgType(v) {
+      this.formInline.companyId = null
+      const { data } = await getDeptList({ parentId: v, status: 0 });
+      this.depList = data;
+    },
+
     async getDptData() {
       const res = await getDeptList({ parentId: 100, status: 0 });
-      this.depList = res.data;
+      this.companyTypeList = res.data;
     },
     // 传的值是筛选数据 只做筛选
     async getData(propsObj) {

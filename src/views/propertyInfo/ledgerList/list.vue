@@ -367,7 +367,7 @@ export default {
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      const res1 = await getDeptList({ parentId: 100, status: 0 });
+      const res1 = await getDeptList({ parentId: 10137, status: 0 });
       // console.log(res1.data)
       this.depList = res1.data;
     },

@@ -35,10 +35,13 @@
           <el-input v-model="ruleForm.constructOrgName" placeholder="请输入"></el-input>
         </el-form-item>
         <el-form-item label="项目类型" prop="type">
+
           <el-select v-model="ruleForm.type" clearable placeholder="请选择">
             <el-option v-for="item in roadList" :key="item.dictValue" :label="item.dictLabel"
               :value="item.dictValue"></el-option>
           </el-select>
+          <el-input style="margin-top: 15px;" v-show="ruleForm.type == 6" v-model="ruleForm.typeDesc"
+            placeholder="请输入具体类型"></el-input>
         </el-form-item>
         <!-- <el-form-item label="验收日期" prop="acceptanceTime">
           <el-date-picker v-model="ruleForm.acceptanceTime" type="date" format="yyyy-MM-dd" value-format="yyyy-MM-dd"
@@ -78,6 +81,7 @@ export default {
       // 表单数据 
       ruleForm: {
         acceptanceTime: "",
+        typeDesc: ''
       },
       rules: {
         constructTime: [
@@ -102,8 +106,8 @@ export default {
           val: 0,
         },
         {
-          name:'待改正',
-          val:1
+          name: '待改正',
+          val: 1
         },
         {
           name: "未完结",
@@ -141,6 +145,8 @@ export default {
         this.ruleForm.constructStartTime,
         this.ruleForm.constructEndTime,
       ];
+
+      // console.log(this.ruleForm);
       this.lsStatus.forEach((item) => {
         if (item.name == this.ruleForm.status) this.ruleForm.status = item.val
       });
@@ -152,7 +158,7 @@ export default {
   },
   methods: {
     async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 });
+      const res = await getDeptList({ parentId: 10137, status: 0 });
       this.depList = res.data;
     },
     async getCdList() {
@@ -170,6 +176,14 @@ export default {
           )[0].deptName;
           // this.ruleForm.constructStartTime = this.ruleForm.date[0];
           // this.ruleForm.constructEndTime = this.ruleForm.date[1];
+
+          if (this.ruleForm.type == 6 && !this.ruleForm.typeDesc) {
+            
+            this.$message({
+              message: '请填写具体类型',
+              type: 'warning'
+            });
+          }
 
           // console.log(this.ruleForm);
           const res = await saveRoadConstruct({ ...this.ruleForm });
