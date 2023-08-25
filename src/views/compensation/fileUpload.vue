@@ -2500,7 +2500,7 @@ export default {
     async getEditData() {
       const res = await detailTReportClaimInfo(this.$route.query.id)
       const doc = res.data.doc
-      if (res.data.status == '待完善') this.isShow = true
+      if (res.data.status == 0 || res.data.status == 1) this.isShow = true
       // this.ruleForm = {...this.ruleForm,...res.data}
       this.ruleForm.handlerDesc = res.data.handlerDesc
       this.ruleForm.handler = Number(res.data.handler)
