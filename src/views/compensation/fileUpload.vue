@@ -37,7 +37,7 @@
                 :value="item.userId"></el-option>
             </el-select> -->
           </el-form-item>
-          <el-button style="position: absolute;top:140px; left:800px;" type="primary"
+          <el-button style="position: absolute;top:52px; left:800px;" type="primary"
             @click="allDocDownLoad">整体导出</el-button>
         </div>
 
@@ -3617,6 +3617,7 @@ export default {
   background: #FFFFFF;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
+  position: relative;
 }
 
 .uploadDoc {
