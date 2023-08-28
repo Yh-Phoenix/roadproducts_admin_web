@@ -24,7 +24,7 @@
       </el-form-item> -->
 
       <el-form-item label="部门名称" prop="orgId">
-        <el-cascader :options="DWList" @change="setGetList" :props="{ value: 'id' }" ></el-cascader>
+        <el-cascader :key="cascaderKey" :options="DWList" @change="setGetList" :props="{ value: 'id' }" ></el-cascader>
       </el-form-item>
 
 
@@ -106,6 +106,7 @@ export default {
     currentData: {
       handler(newName, oldName) {
         this.crow = newName;
+        this.cascaderKey = 0
         this.initData();
         this.getData();
       },
@@ -121,6 +122,7 @@ export default {
       XLList: [],
       midInfoData: [],
       midInfoData2: [],
+      cascaderKey:0,
     };
   },
 
@@ -131,6 +133,7 @@ export default {
     async initData() {
       this.formInline.orgId = null;
       const res1 = await TreeDept(this.crow.deptId);
+      this.cascaderKey++
       this.DWList = res1.data;
     },
     

@@ -40,17 +40,16 @@
 
         </el-row>
         <el-row>
-          <el-col :span="9">
+          <el-col :span="18">
             <el-form-item label="身份证号：" prop="idCard">
               <el-input v-model="ruleForm.idCard" placeholder="请输入"></el-input>
             </el-form-item>
           </el-col>
-          <el-col :span="9">
+          <!-- <el-col :span="9">
             <el-form-item label="年龄：" prop="birthday">
-              <!-- <el-input v-model="ruleForm.age" placeholder="请输入"></el-input> -->
               <el-date-picker v-model="ruleForm.birthday" type="date" placeholder="请选择" value-format="yyyy-MM-dd" />
             </el-form-item>
-          </el-col>
+          </el-col> -->
         </el-row>
         <el-row>
           <el-col :span="9">
@@ -70,7 +69,7 @@
                 <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select> -->
-              <el-cascader :options="DWList" @change="handleChange"></el-cascader>
+              <el-cascader :options="DWList" @change="handleChange" :props="{ value: 'id' }"></el-cascader>
 
             </el-form-item>
 

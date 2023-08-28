@@ -78,9 +78,19 @@
 
         <el-row>
           <el-col :span="6">
-            <el-form-item label="清障路段" prop="sectionId">
+            <!-- 清障路段 -->
+            <el-form-item label="事故路段" prop="sectionId">
               <el-select v-model="ruleForm.sectionId" @change="changesgld" placeholder="请选择">
                 <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6">
+            <el-form-item label="事故位置类型" prop="accidentLocationType">
+              <el-select class="w_w" v-model="ruleForm.accidentLocationType" placeholder="请选择">
+                <el-option v-for="(item, index) in accidentLocationTypeList" :key="index" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -95,7 +105,8 @@
           </el-col>
 
           <el-col :span="6">
-            <el-form-item label="桩号位置">
+            <!-- 桩号位置 -->
+            <el-form-item label="事故位置">
 
               <div style="display: flex">
                 <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
@@ -434,6 +445,8 @@ export default {
       sglxList: [],
       qzsjList: [],
       qzryList: [],
+      // 事故位置类型数据
+      accidentLocationTypeList: [],
       // 签发人列表
       qfrList: [],
       ruleForm: {
@@ -461,7 +474,9 @@ export default {
         rescuedName: null, //客户姓名
         record: "", //注意事项
         brand: "",
-        qzLx:'',
+        qzLx: '',
+        // 事故位置类型
+        accidentLocationType: '',
         //
         coordinate: "2",
         rescueList: [
@@ -495,7 +510,8 @@ export default {
             cxList: [],
             sglxList: [],
           }
-        ]
+        ],
+
       },
       rules: {
         policePhone: [
@@ -570,21 +586,22 @@ export default {
     this.ruleForm.singLssueId = user.userId;
     // this.ruleForm.singLssue = user.userName;
 
+    this.getCdList();
+    this.getMainRoadInfoData();
     if (this.$route.query.id) {
       this.getInfo();
-
-
       return
     }
 
     this.gettVehicleInfoList();
     this.getDptData();
-    this.getCdList();
-    this.getMainRoadInfoData();
 
     console.log(this.ruleForm);
   },
   methods: {
+
+
+
     setCoordinate() {
       // 点击出车配合按钮修改他状态
       this.isCooperate = !this.isCooperate
@@ -636,7 +653,7 @@ export default {
         orgId: "",
         roleKey: "qzjy",
         isFilter: 2,
-        pageNum:1,
+        pageNum: 1,
         deptId: this.ruleForm.rescueList[this.rescueList_i].orgId,
       });
       console.log(res1);
@@ -769,7 +786,14 @@ export default {
       res.data.companyId = Number(res.data.companyId);
       // res.data.sourceId = Number(res.data.sourceId);
       this.ruleForm = res.data;
-      this.ruleForm.companyDesc = this.ruleForm.company;
+      this.ruleForm .rescueVehicleList.map(t=>{
+        t.vehicleType = String(t.vehicleType)
+        t.qzLx =  String(t.qzLx)
+      }) 
+
+      console.log( this.ruleForm);
+      // this.ruleForm.companyDesc = this.ruleForm.company;
+      // this.ruleForm.singLssue = res.data.singLssue
     },
     async getDptData() {
       const res = await getDeptList({
@@ -777,6 +801,10 @@ export default {
         status: 0,
         orgTypeStr: "1,2",
       });
+
+
+      // console.log(this.accidentLocationTypeList);
+
       this.depList = res.data;
       const user = this.$store.getters.userInfo;
       this.ruleForm.companyId = user.companyId;
@@ -796,7 +824,7 @@ export default {
       // 签发人列表请求
       const { rows } = await getUserList({
         orgId: user.dept.deptId,
-        pageNum:1
+        pageNum: 1
       });
 
       this.qfrList = rows
@@ -804,26 +832,39 @@ export default {
       // { dictType: 'qzjy_xxly' }
       const res1 = await getDictList({ dictType: "qzjy_xxly" });
       this.xxlyList = res1.rows;
+      // 车辆类型获取
       const res11 = await getDictList({ dictType: "qzjy_bjyc_type" });
       this.cxList = res11.rows;
+      console.log();
       this.ruleForm.rescueVehicleList[0].cxList = res11.rows;
+
+      // 获取事故位置类型
+      const accidentLocationTypeList = await getDictList({ dictType: "accident_location_type" });
+      this.accidentLocationTypeList = accidentLocationTypeList.rows;
+
       // { dictType: 'qzjy_sglx' }
       const res2 = await getDictList({ dictType: "qzjy_qzlx" });
       this.sglxList = res2.rows;
       this.ruleForm.rescueVehicleList[0].sglxList = res2.rows;
       // { roleKey: 'qzsj' }
+
+      // 如果是修改 那下面请求是不需要发送
+      if (this.$route.query.id) {
+        return
+      }
       const res3 = await getUserList({
         orgId: user.dept.deptId,
-        pageNum:1,
+        pageNum: 1,
         roleKey: "qzjy",
       });
       this.qzsjList = res3.rows;
+      console.log(this.ruleForm);
       this.ruleForm.rescueList[0].qzsjList = res3.rows;
       // { roleKey: 'qzry' }
       const res4 = await getUserList({
         orgId: user.dept.deptId,
         roleKey: "qzjy",
-        pageNum:1
+        pageNum: 1
       });
       this.qzryList = res4.rows;
       this.ruleForm.rescueList[0].qzryList = res4.rows;
@@ -839,7 +880,7 @@ export default {
         if (valid) {
           const param = { ...this.ruleForm };
 
-          console.log(param);
+          // console.log(param);
 
           param.incomingCallDate = moment(param.incomingCallDate).format(
             "YYYY-MM-DD hh:mm:ss"
@@ -854,8 +895,7 @@ export default {
             url = "edit";
           }
           // param.personnelIds = String(param.personnelIds[0])
-          console.log(param);
-
+          // console.log(param);
           const res = await addClearanceRescue(param, url);
           if (res.code == 200) {
             this.$message.success("清障服务上报成功!");

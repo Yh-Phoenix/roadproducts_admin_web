@@ -1,6 +1,6 @@
 <!-- 清障命令 -->
 <template>
-  <div class="app-container">
+  <div class="app-container" v-if="info">
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
@@ -22,10 +22,11 @@
         <span class="left" style="flex:2.5">清障路段</span>
         <span style="flex:5.5">{{ info.section }}</span>
         <span class="left" style="flex:3">命令由来</span>
-        <span style="flex:5.5">{{ info.sourceId }}</span>
+        <span style="flex:5.5">{{ info.sourceValue }}</span>
       </div>
       <div class="th1">
-        <span class="left" style="flex:8">{{ info.rescuedWreckerNumber }}</span>
+        <!-- <span class="left" style="flex:2.5"></span> -->
+        <span class="left" style="flex:8">{{ info.rescuedWreckerNumber }}被清车辆</span>
         <span class="left" style="flex:3">出车时间</span>
         <span style="flex:5.5">{{ info.departureDate }}</span>
       </div>
@@ -39,7 +40,7 @@
           </div>
           <div style="height: 40px;display: flex;">
             <span style="height: 40px;flex: 1;">车型</span>
-            <span style="height: 40px;flex: 3;">{{ info.vehicleModelid }}</span>
+            <span style="height: 40px;flex: 3;"> {{ info.rescueVehicleList.map(t=>t.vehicleTypeName).join(',') }}</span>
           </div>
         </div>
         <span class="left" style="flex:3">出车里程指数</span>
@@ -71,11 +72,11 @@
       <div class="th1">
         <span class="left">清障路段</span>
         <span>{{ info.section }}</span>
-        <span style="flex:11">{{ info.rescuedWreckerNumber }}</span>
+        <span style="flex:11">{{ info.rescuedWreckerNumber||'被清车辆' }}</span>
       </div>
       <div class="th1">
         <span class="left">命令由来</span>
-        <span>{{ info.sourceId }}</span>
+        <span>{{ info.sourceValue }}</span>
         <span class="left">车号</span>
         <span>{{ info.wreckerNumber }}</span>
         <div style="flex:5.5;">
@@ -85,7 +86,7 @@
           </div>
           <div style="height: 20px;line-height: 20px;display: flex;">
             <span style="height: 20px;line-height: 20px;flex: 2.5;">车型</span>
-            <span style="height: 20px;line-height: 20px;flex: 3;">{{ info.vehicleModelid }}</span>
+            <span style="height: 20px;line-height: 20px;flex: 3;"> {{ info.rescueVehicleList.map(t=>t.vehicleTypeName).join(',') }}</span>
           </div>
         </div>
       </div>
@@ -122,15 +123,15 @@
       </div>
       <div class="th1" style="margin-top:60px">
         <span class="left" style="flex:2.5">司机姓名</span>
-        <span style="flex:5.5">{{ info.driver }}</span>
+        <span style="flex:5.5">{{ info.rescueVehicleList.map(t=>t.rescuedName).join(',') }}</span>
         <span class="left" style="flex:3">电话</span>
-        <span style="flex:5.5">{{ info.policePhone }}</span>
+        <span style="flex:5.5">{{ info.rescueVehicleList.map(t=>t.rescuedPhone).join(',') }}</span>
       </div>
       <div class="th1">
         <span class="left" style="flex:2.5">车牌号</span>
-        <span style="flex:5.5">{{ info.vehicleNum }}</span>
-        <span class="left" style="flex:3">发票号</span>
-        <span style="flex:5.5">{{ info.invoiceNum }}</span>
+        <span style="flex:5.5">{{ info.rescueVehicleList.map(t=>t.rescuedWreckerNumber).join(',') }}</span>
+        <!-- <span class="left" style="flex:3">发票号</span> -->
+        <!-- <span style="flex:5.5">{{ info.invoiceNum }}</span> -->
       </div>
       <div class="th1">
         <span style="flex:8">到达照片</span>
@@ -183,7 +184,7 @@ export default {
         standard: "",
         extraCss: "",
       },
-      info: {}
+      info: ''
     };
   },
   mounted() {

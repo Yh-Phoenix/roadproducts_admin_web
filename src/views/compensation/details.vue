@@ -35,7 +35,7 @@
 <!--        <div style="display: flex; align-items: center">-->
           <div  class="tb_item">
             <div class="left">工单状态</div>
-            <div class="right" :title="detailInfo.status">{{ detailInfo.status }}</div>
+            <div class="right" :title="detailInfo.statusDesc">{{ detailInfo.statusDesc }}</div>
           </div>
           <div  class="tb_item">
             <div class="left">赔补偿总金额</div>
@@ -251,7 +251,7 @@
       <div class="imgList">
         <div
           class="img_item"
-          v-for="(item, index) in detailInfo.picUrlList"
+          v-for="item in detailInfo.picUrlList"
           :key="item.id"
         >
           <viewer :images="detailInfo.picUrlList">

@@ -8,13 +8,13 @@
 
                     <el-col :span="4">
                         <el-form-item label-width="100px" label="公司类型" prop="orgType">
-                            <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
+                            <el-select @change="selectOrgType" v-model="orgType" clearable placeholder="选择公司">
                                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
                             </el-select>
                         </el-form-item>
                     </el-col>
-
+                    
                     <el-col :span="4">
                         <el-form-item label-width="100px" label="公司名称" prop="companyId">
                             <el-select @change="selectCompany" :disabled="!companyTypeList" v-model="formInline.companyId"
@@ -24,7 +24,7 @@
                             </el-select>
                         </el-form-item>
                     </el-col>
-
+                    
                     <el-col :span="4">
                         <!-- <el-form-item label-width="100px" label="部门名称" prop="companyId">
                             <el-select :disabled="!company" v-model="department" clearable placeholder="选择部门">
@@ -149,9 +149,10 @@ export default {
                 orgId: "",
                 // 公司id
                 companyId: '',
-                // 公司类型
-                orgType: ''
+
             },
+            // 公司类型
+            orgType: '',
         };
     },
 
@@ -201,10 +202,11 @@ export default {
         },
 
         // 公司类型选择方法
-       async selectOrgType(v){
+        async selectOrgType(v) {
             this.formInline.companyId = null
             const { data } = await getDeptList({ parentId: v, status: 0 });
             this.depList = data;
+            console.log(data);
         },
 
         // 获取统计数据

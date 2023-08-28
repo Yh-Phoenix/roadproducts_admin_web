@@ -423,7 +423,7 @@
               <div class="tb_list" style="margin-top: 0">
                 <div class="tb_item">
                   <div class="left">操作人:</div>
-                  <div class="right" :title="f.updateBy">{{ f.operator||'' }}</div>
+                  <div class="right" :title="f.operator">{{ f.operator }}</div>
                 </div>
               </div>
             </el-col>

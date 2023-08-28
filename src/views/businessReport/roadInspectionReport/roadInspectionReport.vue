@@ -38,8 +38,8 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+      <vxe-grid :span-method="colspanMethod" highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+         :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
     </div>
   </div>
@@ -137,6 +137,33 @@ export default {
     this.getData()
   },
   methods: {
+
+    // 表格合并咧方法
+    colspanMethod({ row, $rowIndex, column, data }) {
+
+      // 合并的的列项 也就是columns里定义的field  
+      // 现在的需求是合并公司相同项和中队项 所以拿companyDesc和orgDesc
+      // console.log(row);
+      let fields = ['companyDesc','orgDesc']
+      let cellValue = row[column.property]
+      if (cellValue && fields.includes(column.property)) {
+        let prevRow = data[$rowIndex - 1]
+        let nextRow = data[$rowIndex + 1]
+        if (prevRow && prevRow[column.property] == cellValue) {
+          return { rowspan: 0, colspan: 0 }
+        } else {
+          let countRowspan = 1
+          while (nextRow && nextRow[column.property] == cellValue) {
+            nextRow = data[++countRowspan + $rowIndex]
+          }
+          if (countRowspan > 1) {
+            return { rowspan: countRowspan, colspan: 1 }
+          }
+        }
+      }
+    },
+
+
     exportReport() {
       this.table.loading = true;
       switch (this.formInline.resource) {

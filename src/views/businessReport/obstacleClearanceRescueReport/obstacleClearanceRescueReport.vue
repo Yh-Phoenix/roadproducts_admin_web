@@ -33,8 +33,9 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+      <!-- :pager-config="table.page" 分页功能(暂时不要) -->
+      <vxe-grid :span-method="colspanMethod" highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+         :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
     </div>
   </div>
@@ -98,6 +99,21 @@ export default {
           field: "qzjyje",
           align: "center",
         },
+        {
+          title: "10分钟出发率",
+          field: "within10MinutesSetOut",
+          align: "center",
+        },
+        {
+          title: "30~40分钟到达率",
+          field: "within30To40MinutesReach",
+          align: "center",
+        },
+        {
+          title: "2小时完成作业率",
+          field: "within2HourComplete",
+          align: "center",
+        },
       ],
     };
   },
@@ -115,6 +131,29 @@ export default {
     this.getData()
   },
   methods: {
+
+    // 表格合并咧方法
+    colspanMethod({ row, $rowIndex, column, data }) {
+      // console.log(row);
+      let fields = ['companyDesc', 'orgDesc']
+      let cellValue = row[column.property]
+      if (cellValue && fields.includes(column.property)) {
+        let prevRow = data[$rowIndex - 1]
+        let nextRow = data[$rowIndex + 1]
+        if (prevRow && prevRow[column.property] == cellValue) {
+          return { rowspan: 0, colspan: 0 }
+        } else {
+          let countRowspan = 1
+          while (nextRow && nextRow[column.property] == cellValue) {
+            nextRow = data[++countRowspan + $rowIndex]
+          }
+          if (countRowspan > 1) {
+            return { rowspan: countRowspan, colspan: 1 }
+          }
+        }
+      }
+    },
+
     exportReport() {
       this.table.loading = true;
       switch (this.formInline.resource) {
@@ -178,8 +217,11 @@ export default {
         pageSize: this.table.page.pageSize,
       };
       const res = await getlistQZJYReport(param);
-      this.table.datas = res.rows;
-      this.table.page.total = res.total;
+      // console.log(res);
+      // this.table.datas = res.rows;
+      // this.table.page.total = res.total;
+      this.table.datas = res.data;
+      this.table.page.total = res.data.length;
       this.table.loading = false;
     },
   },

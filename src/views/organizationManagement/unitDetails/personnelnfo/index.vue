@@ -13,7 +13,7 @@
       </el-form-item> -->
 
       <el-form-item label="所属部门：" prop="deptId">
-        <el-cascader :options="DWList" @change="handleChange"></el-cascader>
+        <el-cascader :key="cascaderKey" :options="DWList" @change="handleChange" :props="{ value: 'id' }"></el-cascader>
       </el-form-item>
 
       <el-form-item label="岗位" prop="postIds">
@@ -93,6 +93,8 @@ export default {
       handler(newName, oldName) {
         this.crow = newName;
         this.formInline.deptId = newName.deptId;
+        this.cascaderKey = 0
+        console.log(this.formInline.deptId);
         this.getData();
         this.initData();
       },
@@ -101,6 +103,7 @@ export default {
   },
   data() {
     return {
+      cascaderKey:0,
       isShowAdd: false,
       isShowUser: false,
       formInline: {
@@ -280,7 +283,7 @@ export default {
     async initData() {
       // const res1 = await getDeptList({ parentId: this.crow.deptId, status: 0 });
       const res1 = await TreeDept(this.crow.deptId)
-
+      this.cascaderKey++
       this.DWList = res1.data;
       console.log(this.DWList);
       // this.DWList.label = 
