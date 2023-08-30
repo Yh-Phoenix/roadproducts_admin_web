@@ -44,8 +44,16 @@ export function delUser(userId) {
   })
 }
 
+// 获取岗位
+export function getPost() {
+return request({
+    url: 'system/post/list?pageNum=1&pageSize=10',
+    method: 'get'
+  })
+}
+
 // 用户密码重置
-export function resetUserPwd(userId, password) {
+export function resetUserPwd (userId, password) {
   const data = {
     userId,
     password

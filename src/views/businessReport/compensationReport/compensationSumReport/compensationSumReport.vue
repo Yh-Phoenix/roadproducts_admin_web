@@ -38,8 +38,9 @@
     </div>
     <!-- 表格数据 -->
     <div>
+      <!-- :pager-config="table.page" -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+        :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
     </div>
   </div>
@@ -86,6 +87,7 @@ export default {
       },
       columns: [
         { field: "companyDesc", title: "单位名称", align: "center" },
+        { field: "deptDesc", title: "部门名称", align: "center" },
         {
           title: "当月路赔情况(万元)",
           align: "center",
@@ -103,6 +105,7 @@ export default {
           title: "截止至当月累计情况(万元)",
           align: "center",
           children: [
+            
             { field: "sumClaimCnt", title: "事件总数", align: "center" },
             { field: "sumHandleCnt", title: "已办结数", align: "center" },
             { field: "sumUnHandleCnt", title: "未办结数", align: "center" },

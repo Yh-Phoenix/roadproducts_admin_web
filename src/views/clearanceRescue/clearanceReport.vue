@@ -266,6 +266,7 @@
                 <el-form-item class="" el-form-item label="单位名称" prop="company">
                   <el-row>
                     <el-col :span="12">
+                      
                       <el-input class="w_w change-input-w change-input-w2 " v-model="item.company" :disabled="index == 0"
                         v-if="index == 0">
                       </el-input>
@@ -277,10 +278,12 @@
                           :value="item.deptId"></el-option>
                       </el-select>
                     </el-col>
+
                     <el-col :span="12">
                       <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
                         v-if="index == 0"></el-input>
-                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)" @change="setItemOrg"
+
+                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)" @change="setItemOrg($event, index)"
                         v-else v-model="item.orgId" clearable placeholder="请选择">
                         <el-option v-for="item in item.orgList" :key="item.deptId" :label="item.deptName"
                           :value="item.deptId"></el-option>
@@ -612,7 +615,7 @@ export default {
       this.addDomain(1);
     },
     setRescueListI(e, i) {
-      // console.log(e, i);
+      // console.log(i);
       this.rescueList_i = i;
     },
     setRescueVehicleListI(e, i) {
@@ -634,8 +637,9 @@ export default {
       });
       this.ruleForm.rescueList[this.rescueList_i].orgList = res1?.data;
     },
-    async setItemOrg(e) {
+    async setItemOrg(e,i) {
 
+      this.ruleForm.rescueList[i].wreckerNumberId = ''
       const param = this.ruleForm.rescueList[this.rescueList_i];
       param.orgDesc = param.orgList.filter(
         (e) => e.deptId == param.orgId
@@ -643,6 +647,7 @@ export default {
       const res1 = await reqRoadProductsList({ orgId: e, isFilter: 2 });
       this.ruleForm.rescueList[this.rescueList_i].cllist = res1?.rows;
     },
+
     async setItemWreckerNumber(e) {
       const param = this.ruleForm.rescueList[this.rescueList_i];
       param.wreckerNumber = param.cllist.filter(
@@ -652,7 +657,7 @@ export default {
       const res1 = await getUserList({
         orgId: "",
         roleKey: "qzjy",
-        isFilter: 2,
+        isFilter: true,
         pageNum: 1,
         deptId: this.ruleForm.rescueList[this.rescueList_i].orgId,
       });
@@ -787,8 +792,8 @@ export default {
       // res.data.sourceId = Number(res.data.sourceId);
       this.ruleForm = res.data;
       this.ruleForm .rescueVehicleList.map(t=>{
-        t.vehicleType = String(t.vehicleType)
-        t.qzLx =  String(t.qzLx)
+        t.vehicleType = t.vehicleType?String(t.vehicleType):''
+        t.qzLx =  t.qzLx?String(t.qzLx):''
       }) 
 
       console.log( this.ruleForm);

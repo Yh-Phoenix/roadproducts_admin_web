@@ -16,33 +16,57 @@
       <div class="title">基础数据</div>
       <!-- <el-divider></el-divider> -->
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-        <el-form-item label="项目名称" prop="projectName">
-          <el-input v-model="ruleForm.projectName" placeholder="请输入"></el-input>
-        </el-form-item>
-        <el-form-item label="建设单位" prop="buildOrgName">
-          <el-input v-model="ruleForm.buildOrgName" placeholder="请输入"></el-input>
-        </el-form-item>
 
-        <el-form-item label="施工地点" prop="place">
-          <el-input v-model="ruleForm.place" placeholder="请输入"></el-input>
-        </el-form-item>
-        <el-form-item label="所属公司：" prop="companyId">
-          <el-select v-model="ruleForm.companyId" clearable placeholder="请选择">
+        <el-row style="display: flex;justify-content: space-around;">
+          <el-col :span="6">
+            <el-form-item label="项目名称：" prop="projectName">
+              <el-input v-model="ruleForm.projectName" placeholder="请输入"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6">
+            <el-form-item label="建设单位：" prop="buildOrgName">
+              <el-input v-model="ruleForm.buildOrgName" placeholder="请输入"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6">
+            <el-form-item label="施工地点：" prop="place">
+              <el-input v-model="ruleForm.place" placeholder="请输入"></el-input>
+            </el-form-item>
+          </el-col>
+
+        </el-row>
+
+        <el-row style="display: flex;justify-content: space-around;margin-top: 15px;">
+          <el-col :span="6">
+            <el-form-item label="所属公司：" prop="companyName">
+              <el-input v-model="ruleForm.companyName" placeholder="请输入"></el-input>
+              <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="施工单位" prop="constructOrgName">
-          <el-input v-model="ruleForm.constructOrgName" placeholder="请输入"></el-input>
-        </el-form-item>
-        <el-form-item label="项目类型" prop="type">
+          </el-select> -->
+            </el-form-item>
+          </el-col>
 
-          <el-select v-model="ruleForm.type" clearable placeholder="请选择">
-            <el-option v-for="item in roadList" :key="item.dictValue" :label="item.dictLabel"
-              :value="item.dictValue"></el-option>
-          </el-select>
-          <el-input style="margin-top: 15px;" v-show="ruleForm.type == 6" v-model="ruleForm.typeDesc"
-            placeholder="请输入具体类型"></el-input>
-        </el-form-item>
+          <el-col :span="6">
+            <el-form-item label="施工单位：" prop="constructOrgName">
+              <el-input v-model="ruleForm.constructOrgName" placeholder="请输入"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6">
+            <el-form-item label="项目类型：" prop="type">
+
+              <el-select v-model="ruleForm.type" clearable placeholder="请选择">
+                <el-option v-for="item in roadList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
+              </el-select>
+              <el-input style="margin-top: 15px;" v-show="ruleForm.type == 6" v-model="ruleForm.typeDesc"
+                placeholder="请输入具体类型："></el-input>
+            </el-form-item>
+          </el-col>
+
+        </el-row>
         <!-- <el-form-item label="验收日期" prop="acceptanceTime">
           <el-date-picker v-model="ruleForm.acceptanceTime" type="date" format="yyyy-MM-dd" value-format="yyyy-MM-dd"
             placeholder="选择日期时间">
@@ -137,6 +161,11 @@ export default {
     };
   },
   mounted() {
+    // console.log(this.$store.state.user.userInfo.companyName);
+    // 默认所属公司为当前用户所在的公司
+    this.ruleForm.companyName = this.$store.state.user.userInfo.companyName
+    this.ruleForm.companyId = this.$store.state.user.userInfo.companyId
+
     if (this.$route.query.businessId) {
       this.ruleForm = JSON.parse(localStorage.getItem("project"));
       this.ruleForm.companyId = Number(this.ruleForm.companyId);
@@ -178,7 +207,7 @@ export default {
           // this.ruleForm.constructEndTime = this.ruleForm.date[1];
 
           if (this.ruleForm.type == 6 && !this.ruleForm.typeDesc) {
-            
+
             this.$message({
               message: '请填写具体类型',
               type: 'warning'

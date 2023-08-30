@@ -65,7 +65,7 @@
     <!-- 表格数据 -->
     <div class="my-vxe-grid">
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+         :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
     </div>
   </div>
@@ -240,7 +240,7 @@ export default {
       // console.log(data);
       // console.log(res);
       // this.table.datas = res.tableDataInfo?.rows
-      this.table.datas = res.rows
+      this.table.datas = res.data
       this.table.page.total = res.total
       this.$set(this.iconlist[0], 'number', data.zxcRwNum)
       this.$set(this.iconlist[1], 'number', data.ywcRwNum)

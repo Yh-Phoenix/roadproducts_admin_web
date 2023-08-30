@@ -38,7 +38,7 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid :span-method="colspanMethod" highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+      <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="600" @page-change="handlePageChange"
          :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
     </div>

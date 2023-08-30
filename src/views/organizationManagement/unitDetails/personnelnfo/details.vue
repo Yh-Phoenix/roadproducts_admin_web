@@ -52,6 +52,14 @@
           </el-col> -->
         </el-row>
         <el-row>
+          <el-col :span="18">
+            <el-form-item label="电子邮箱：" prop="email">
+              <el-input v-model="ruleForm.email" placeholder="请输入" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row>
           <el-col :span="9">
             <el-form-item label="性别：" prop="sex">
               <el-select v-model="ruleForm.sex" clearable placeholder="请选择">
@@ -120,13 +128,7 @@
               @returnResDel="_returnResDel" />
           </el-form-item>
         </el-row>
-        <el-row>
-          <el-col :span="20">
-            <el-form-item label="电子邮箱：" prop="email">
-              <el-input v-model="ruleForm.email" placeholder="请输入" />
-            </el-form-item>
-          </el-col>
-        </el-row>
+      
         <el-row>
           <el-col :span="20">
             <el-form-item label="备注：" prop="remark">

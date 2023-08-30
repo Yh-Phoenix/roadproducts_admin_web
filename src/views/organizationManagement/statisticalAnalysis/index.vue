@@ -42,7 +42,7 @@
                     </el-col>
 
                     <el-col :span="6" style="margin-left: 20px;">
-                        <el-button type="primary" icon="el-icon-search" @click="getData(formInline)">搜索</el-button>
+                        <el-button type="primary" icon="el-icon-search" @click="searchFn(formInline)">搜索</el-button>
                         <el-button icon="el-icon-refresh" @click="resetFrom">重置</el-button>
                     </el-col>
 
@@ -180,6 +180,7 @@ export default {
                 companyId: ''
             }
 
+            this.orgType = ''
             this.departmentalList = []
             this.cascaderKey = 0
         },
@@ -199,6 +200,13 @@ export default {
                 this.departmentalList = data
                 // console.log(this.departmentalList);
             })
+        },
+
+        searchFn(formInline){
+            this.getData(formInline).then(() => {
+            this.initFn()
+        })
+
         },
 
         // 公司类型选择方法

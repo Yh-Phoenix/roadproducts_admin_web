@@ -53,7 +53,7 @@
                       :value="item.deptId"></el-option>
                   </el-select> -->
 
-                  <el-cascader :key="cascaderKey" :disabled="DWList.length <= 0" :options="DWList" @change="handleChange"
+                  <el-cascader v-model="ruleForm.orgId" :key="cascaderKey" :disabled="DWList.length <= 0" :options="DWList" @change="handleChange"
                     :props="{ value: 'id' }"></el-cascader>
 
                 </el-form-item>
@@ -546,10 +546,11 @@ export default {
       this.ruleForm.orgId = ids[ids.length - 1]
 
       const param = {
-        ...this.formInline,
+        orgId:this.ruleForm.orgId,
         pageNum: 1,
         pageSize: 99,
       };
+      this.ruleForm.roadDesc = ''
       const res = await reqUnMainLinkInfoList(param);
       console.log(res.rows);
       this.XLList = res.rows;
