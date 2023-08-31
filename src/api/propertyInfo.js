@@ -45,6 +45,17 @@ export function reqRoadTypeList(data) {
     data:data
   })
 }
+
+// 台账主线和非主线列表
+export function reqlistRoadInfoByType(data) {
+  console.log(data);
+  return request({
+    url: `/roadProducts/mainRoadInfo/listRoadInfoByType`,
+    method: 'post',
+    data:data
+  })
+}
+
 // 台账-主线线路新增
 export function reqMainRoadInfoAdd(data,url,mod) {
   return request({

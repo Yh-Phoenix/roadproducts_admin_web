@@ -21,7 +21,7 @@
               </el-form-item>
             </el-col>
              <el-col :span="9"> -->
-              <!-- <el-form-item label="方向：" prop="bridgeDirection">
+          <!-- <el-form-item label="方向：" prop="bridgeDirection">
               <el-select
                 v-model="ruleForm.bridgeDirection"
                 clearable
@@ -35,7 +35,7 @@
                 ></el-option>
               </el-select>
             </el-form-item> -->
-            <!-- </el-col> -->
+          <!-- </el-col> -->
           <!-- </el-row>  -->
 
           <el-row>
@@ -62,18 +62,22 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="单位名称：">
-                <el-select v-model="ruleForm.companyDesc" clearable placeholder="请选择" @change="setZDID" disabled>
+                <!-- <el-select v-model="ruleForm.companyDesc" clearable placeholder="请选择" @change="setZDID" disabled>
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select>
+                </el-select> -->
+                <el-input disabled v-model="ruleForm.companyDesc"></el-input>
+
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="9">
               <el-form-item label="路产保护中队：">
-                <el-select v-model="ruleForm.orgDesc" clearable placeholder="请选择" disabled>
+                <!-- <el-select v-model="ruleForm.orgDesc" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select> </el-form-item></el-col>
+                </el-select>  -->
+                <el-input disabled v-model="ruleForm.orgDesc"></el-input>
+              </el-form-item></el-col>
           </el-row>
         </div>
 
@@ -92,17 +96,17 @@
                 </el-form-item>
               </el-col>
               <el-col :span="9">
-                <el-form-item label="中心桩号：" prop="midLineKmLevel">
+                <el-form-item label="中心桩号：" prop="">
                   <el-row>
                     <el-col :span="12">
                       <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.midLineKmLevel">
+                        v-model="ruleForm.lineKmLevel">
                         <template slot="prepend">k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
                       <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.midLineMLevel">
+                        v-model="ruleForm.lineMLevel">
                         <template slot="prepend">+</template>
                       </el-input>
                     </el-col>
@@ -121,7 +125,7 @@
               </el-col>
               <el-col :span="9">
                 <el-form-item label="位置类型：" prop="locationTypeId">
-                  <el-select v-model="ruleForm.locationTypeId" clearable placeholder="请选择">
+                  <el-select v-model="ruleForm.locationTypeId" clearable placeholder="请选择" @change="changeLocationTypeId">
                     <el-option v-for="item in WZLXList" :key="item.dictValue" :label="item.dictLabel"
                       :value="item.dictValue"></el-option>
                   </el-select>
@@ -140,8 +144,7 @@
 
               <el-col :span="9">
                 <el-form-item label="匝道名称（方向）：" prop="rampDir">
-                  <el-select v-model="ruleForm.rampDir" placeholder="请选择" @change="changeRampDesc"
-                    @visible-change="showrampDesc">
+                  <el-select v-model="ruleForm.rampDir" placeholder="请选择" @change="changeRampDesc" @focus="showrampDesc">
                     <el-option :label="item.rampDesc" :value="item.rampId" v-for="item in rampDescList"
                       :key="item.rampId"></el-option>
                   </el-select>
@@ -168,9 +171,9 @@
             </el-row>
             <el-row>
               <el-col :span="9">
-                <el-form-item label="涵洞净高：" prop="culvertHight">
+                <el-form-item label="涵洞净高：" prop="culvertHeight">
                   <el-input oninput="value=value.replace(/[^0-9.]/g,'')" placeholder="请输入"
-                    v-model="ruleForm.culvertHight" />
+                    v-model="ruleForm.culvertHeight" />
                 </el-form-item>
               </el-col>
               <el-col :span="9">
@@ -193,7 +196,7 @@
               其他
             </div>
             <!-- <el-collapse-item title="其他" name="2"> -->
-              <!-- <el-row>
+            <!-- <el-row>
               <el-col :span="9">
                 <el-form-item label="地理位置：" prop="locationDesc">
                   <el-select
@@ -210,29 +213,31 @@
                 </el-form-item>
               </el-col>
             </el-row> -->
-              <el-row>
-                <el-form-item label="照片：" prop="picCulvert">
-                  <upload v-model="ruleForm.picCulvert" :filesList="filesList" :objParams="{ atmLimit: 1 }"
-                    @returnRes="_returnRes" @returnResDel="_returnResDel" />
+            <el-row>
+              <el-form-item label="照片：" prop="pic">
+                <!-- <upload v-model="ruleForm.picCulvert" :filesList="filesList" :objParams="{ atmLimit: 1 }"
+                  @returnRes="_returnRes" @returnResDel="_returnResDel" /> -->
+                <upload v-model="ruleForm.pic" :filesList="filesList" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+              </el-form-item>
+            </el-row>
+            <el-row>
+              <el-col :span="9">
+                <el-form-item label="拍摄时间：" prop="picPickTime">
+                  <el-date-picker v-model="ruleForm.picPickTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                    placeholder="选择日期时间">
+                  </el-date-picker>
                 </el-form-item>
-              </el-row>
-              <el-row>
-                <el-col :span="9">
-                  <el-form-item label="拍摄时间：" prop="picPickTime">
-                    <el-date-picker v-model="ruleForm.picPickTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
-                      placeholder="选择日期时间">
-                    </el-date-picker>
-                  </el-form-item>
-                </el-col>
-              </el-row>
+              </el-col>
+            </el-row>
 
-              <el-row>
-                <el-form-item label="备注：" prop="remark">
-                  <el-input type="textarea" v-model="ruleForm.remark"></el-input>
-                </el-form-item>
-              </el-row>
+            <el-row>
+              <el-form-item label="备注：" prop="remark">
+                <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+              </el-form-item>
+            </el-row>
             <!-- </el-collapse-item> -->
-            </div>
+          </div>
 
         </el-collapse>
 
@@ -275,7 +280,7 @@ export default {
     },
     search: {
       handler(newName, oldName) {
-        console.log(newName);
+        // console.log(newName);
         this.ruleForm.relationId = newName.relationId;
       },
       immediate: true,
@@ -311,20 +316,21 @@ export default {
         culvertTypeId: "",
         rampId: "",
         locationTypeId: "",
+        locationTypeDesc: '',
         crossTypeId: "",
         culvertLength: "",
         culvertSpan: "",
-        culvertHight: "",
+        culvertHeight: "",
         picPickTime: "",
-
+        pic: '',
         bridgeDesc: "",
         bridgeCode: "",
         startLineKmLevel: "",
         startLineMLevel: "",
         endLineKmLevel: "",
         endLineMLevel: "",
-        midLineKmLevel: "",
-        midLineMLevel: "",
+        lineKmLevel: "",
+        lineMLevel: "",
         picSecond: "",
         picFirst: "",
         totalCost: "",
@@ -364,7 +370,7 @@ export default {
         bridgeDirection: [
           { required: true, message: "请选择", trigger: "change" },
         ],
-        picCulvert: [
+        pic: [
           { required: true, message: "请选择", trigger: "change" },
         ],
         roadId: [{ required: true, message: "请选择", trigger: "change" }],
@@ -392,7 +398,7 @@ export default {
         bridgeWidth: [{ required: true, message: "请填写", trigger: "blur" }],
         linkWidth: [{ required: true, message: "请填写", trigger: "blur" }],
         linkLength: [{ required: true, message: "请填写", trigger: "blur" }],
-        midLineKmLevel: [
+        lineKmLevel: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
         interFlowDesc: [{ required: true, message: "请填写", trigger: "blur" }],
@@ -433,6 +439,16 @@ export default {
     this.getstateList();
   },
   methods: {
+
+    changeLocationTypeId(v) {
+      console.log(v);
+      this.WZLXList.map(t => {
+        if (t.dictValue == v) {
+          this.ruleForm.locationTypeDesc = t.dictLabel
+        }
+      })
+    },
+
     changeRampDesc(val) {
       this.rampDescList.forEach((ele) => {
         if (ele.rampId == val) {
@@ -450,12 +466,12 @@ export default {
     },
     async getrampDesc(v) {
       const res = await reqMainLineRampList({ relationId: v });
-      console.log(res);
+      // console.log(res);
       this.rampDescList = res.rows;
     },
     // 出现匝道方向下拉
     showrampDesc(val) {
-      if (!this.ruleForm.rampId) {
+      if (!this.ruleForm.interFlowId) {
         this.$message({
           message: "请选择所属互通",
           type: "warning",
@@ -464,7 +480,7 @@ export default {
     },
     setRelationId(v) {
       this.ruleForm.relationId = v;
-      console.log(Number(v));
+      // console.log(Number(v));
       if (Number(v) <= 116) this.ruleForm.bridgeClass = "1";
       else this.ruleForm.bridgeClass = "0";
     },
@@ -477,7 +493,10 @@ export default {
       this.imgsList.push(obj);
     },
     _returnResDel(items) {
-      this.imgsList = [];
+      this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
+      // console.log(this.imgsList);
+
+
     },
 
     async getstateList() {
@@ -491,7 +510,7 @@ export default {
       this.crossTypeList = res16.rows;
       const res15 = await reqMainLineRampDownList({ relationId: '111' });
       this.interFlowDescList = res15;
-      console.log(res15)
+      // console.log(res15)
     },
     setInitPage(e) {
       for (let i = 0; i < this.roadList.length; i++) {
@@ -520,7 +539,7 @@ export default {
       }
       const formInline = {
         // relationId: "105",
-        companyId: companyId,
+        // companyId: companyId,
         orgId: orgId,
         // roadDesc: "",
         // technicalLevel: "",
@@ -532,13 +551,19 @@ export default {
       };
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
-      console.log(res.rows);
+      // console.log(res.rows);
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
     },
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";
 
       if (this.imgsList.length != 0)
-        this.ruleForm.picCulvert = this.imgsList[0].fileUrl;
+        // this.ruleForm.picCulvert = this.imgsList[0].fileUrl;
+        this.ruleForm.pic = this.imgsList.map(t => t.attachId).join(',')
+      // console.log(this.ruleForm.pic);
 
       this.$refs[formName].validate((valid) => {
         if (valid) {
@@ -550,7 +575,11 @@ export default {
           }
           if (this.isShowLoading) return;
           this.isShowLoading = true;
-
+          this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+          this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+          this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+          this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+          // console.log(this.ruleForm);
           reqRoadCulvertInfoAdd(this.ruleForm, this.reqUrl, mod)
             .then((res) => {
               console.log({
@@ -568,7 +597,7 @@ export default {
               }
             })
             .catch((err) => {
-              console.log(err);
+              // console.log(err);
               this.isShowLoading = false;
             });
         } else {
@@ -584,6 +613,12 @@ export default {
       this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.endDirection = undefined;
+      this.ruleForm.rampDir = undefined
+      this.ruleForm.lineKmLevel = undefined
+      this.ruleForm.lineMLevel = undefined
+      // 清空图片
+      this.imgsList = [];
+      this.filesList = [];
       this.$refs[formName].resetFields();
     },
     setIsShowBtn(status) {
@@ -594,44 +629,60 @@ export default {
     },
     async getInfo(id) {
       this.isShow = true;
+      // 清空图片
+      this.imgsList = [];
+      this.filesList = [];
       const res = await reqRoadCulvertInfoInfo(id);
       this.setZDID(res.data.companyId);
       this.getrampDesc(res.data.rampId);
       this.ruleForm = res.data;
-      console.log(res);
-      const ig = res.data,
-        ls = [],
-        ls2 = [];
-      let obj = {
-        response: {
-          data: {},
-        },
-      },
-        obj2 = {
-          response: {
-            data: {},
-          },
-        },
-        row = {},
-        row2 = {};
-      obj.name = ig.picCulvert;
-      obj.fileName = ig.picCulvert;
-      obj.id = ig.picCulvert;
-      obj.fileUrl = ig.picCulvert;
-      obj.url = process.env.VUE_APP_BASE_API + ig.picCulvert;
+      // 将值转成字符串 因为下拉框的value是字符串
+      this.ruleForm.culvertTypeId = this.ruleForm.culvertTypeId ? String(this.ruleForm.culvertTypeId) : ''
+      this.ruleForm.locationTypeId = this.ruleForm.locationTypeId ? String(this.ruleForm.locationTypeId) : ''
+      // this.ruleForm.rampDir = this.ruleForm.rampDir? String(this.ruleForm.rampDir):''
+      this.ruleForm.crossTypeId = this.ruleForm.crossTypeId ? String(this.ruleForm.crossTypeId) : ''
+      // console.log(res);
+      const ig = res.data
 
-      obj.response.data.name = ig.picCulvert;
-      obj.response.data.fileName = ig.picCulvert;
-      obj.response.data.id = ig.picCulvert;
-      obj.response.data.fileUrl = ig.picCulvert;
-      obj.response.data.url = process.env.VUE_APP_BASE_API + ig.picCulvert;
 
-      row.name = ig.picCulvert;
-      row.attachId = ig.picCulvert;
-      row.fileUrl = ig.picCulvert;
-      ls.push(obj);
-      this.imgsList.push(row);
-      this.filesList = ls;
+      // 图片数据设置
+      if (ig.picList) {
+
+        this.filesList = ig.picList.map(t => {
+
+          let obj = {
+            response: {
+              data: {},
+            },
+          }
+          let row = {}
+
+          obj.name = t.fileName;
+          obj.fileName = t.fileName;
+          obj.id = t.id;
+          obj.fileUrl = t.fileUrl;
+          obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          obj.response.data.name = t.fileName;
+          obj.response.data.fileName = t.fileName;
+          obj.response.data.id = t.id;
+          obj.response.data.fileUrl = t.fileUrl;
+          obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          row.name = t.fileName;
+          row.attachId = t.id;
+          row.fileUrl = t.fileUrl;
+
+          this.imgsList.push(row);
+          return obj
+        })
+
+
+      }
+
+
+
+
     },
     async setZDID(e) {
       this.DWList = [];

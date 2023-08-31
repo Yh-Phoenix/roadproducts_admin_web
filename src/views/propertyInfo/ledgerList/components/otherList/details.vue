@@ -43,18 +43,23 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="单位名称：">
-                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID" disabled>
+                <el-input disabled v-model="ruleForm.companyDesc"></el-input>
+
+                <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID" disabled>
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select>
+                </el-select> -->
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="9">
               <el-form-item label="路产保护中队：">
-                <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
+                <el-input disabled v-model="ruleForm.orgDesc"></el-input>
+
+                <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select> </el-form-item></el-col>
+                </el-select>  -->
+              </el-form-item></el-col>
           </el-row>
         </div>
 
@@ -113,20 +118,20 @@
               其他
             </div>
             <!-- <el-collapse-item title="其他" name="2"> -->
-              <el-row>
-                <el-form-item label="照片：" prop="otherPic">
-                  <upload v-model="ruleForm.otherPic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
-                    @returnRes="_returnRes" @returnResDel="_returnResDel" />
-                </el-form-item>
-              </el-row>
-              <el-row>
-                <el-form-item label="备注：" prop="remark">
-                  <el-input type="textarea" v-model="ruleForm.remark"></el-input>
-                </el-form-item>
-              </el-row>
+            <el-row>
+              <el-form-item label="照片：" prop="pic">
+                <upload v-model="ruleForm.pic" :filesList="filesList" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+              </el-form-item>
+            </el-row>
+            <el-row>
+              <el-form-item label="备注：" prop="remark">
+                <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+              </el-form-item>
+            </el-row>
             <!-- </el-collapse-item> -->
           </div>
-          
+
         </el-collapse>
 
         <el-form-item v-if="isBtn" style="margin-top: 40px">
@@ -196,7 +201,7 @@ export default {
         rampDir: "",
         rampName: "",
         // ------------------
-        otherPic: "",
+        pic: "",
         buildTime: "",
         monitorCenter: "",
         monitorSystemDesc: "",
@@ -210,7 +215,7 @@ export default {
       imgsList: [],
       rules: {
         roadId: [{ required: true, message: "请选择", trigger: "change" }],
-        otherPic: [{ required: true, message: "请选择", trigger: "change" }],
+        pic: [{ required: true, message: "请选择", trigger: "change" }],
         buildTime: [{ required: true, message: "请选择", trigger: "change" }],
         companyId: [{ required: true, message: "请选择", trigger: "change" }],
         orgId: [{ required: true, message: "请选择", trigger: "change" }],
@@ -245,7 +250,8 @@ export default {
       this.imgsList.push(obj);
     },
     _returnResDel(items) {
-      this.imgsList = [];
+      this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
+
     },
 
     async getstateList() { },
@@ -288,13 +294,17 @@ export default {
       };
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
-      console.log(res.rows);
+      // console.log(res.rows);
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
     },
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";
 
       if (this.imgsList.length != 0)
-        this.ruleForm.otherPic = this.imgsList[0].fileUrl;
+        this.ruleForm.pic = this.imgsList.map(t => t.attachId).join(',')
 
       this.$refs[formName].validate((valid) => {
         if (valid) {
@@ -306,7 +316,10 @@ export default {
           }
           if (this.isShowLoading) return;
           this.isShowLoading = true;
-
+          this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+          this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+          this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+          this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
           reqRoadOtherInfoAdd(this.ruleForm, this.reqUrl, mod)
             .then((res) => {
               console.log({
@@ -337,6 +350,9 @@ export default {
       this.ruleForm.orgId = undefined;
       this.ruleForm.companyId = undefined;
       this.ruleForm.technicalLevel = undefined;
+      // 清空图片
+      this.imgsList = [];
+      this.filesList = [];
       this.$refs[formName].resetFields();
     },
     setIsShowBtn(status) {
@@ -351,39 +367,76 @@ export default {
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
       console.log(res);
-      const ig = res.data,
-        ls = [],
-        ls2 = [];
-      let obj = {
-        response: {
-          data: {},
-        },
-      },
-        obj2 = {
-          response: {
-            data: {},
-          },
-        },
-        row = {},
-        row2 = {};
-      obj.name = ig.otherPic;
-      obj.fileName = ig.otherPic;
-      obj.id = ig.otherPic;
-      obj.fileUrl = ig.otherPic;
-      obj.url = process.env.VUE_APP_BASE_API + ig.otherPic;
+      const ig = res.data
+      //   ls = [],
+      //   ls2 = [];
+      // let obj = {
+      //   response: {
+      //     data: {},
+      //   },
+      // },
+      //   obj2 = {
+      //     response: {
+      //       data: {},
+      //     },
+      //   },
+      //   row = {},
+      //   row2 = {};
+      // obj.name = ig.otherPic;
+      // obj.fileName = ig.otherPic;
+      // obj.id = ig.otherPic;
+      // obj.fileUrl = ig.otherPic;
+      // obj.url = process.env.VUE_APP_BASE_API + ig.otherPic;
 
-      obj.response.data.name = ig.otherPic;
-      obj.response.data.fileName = ig.otherPic;
-      obj.response.data.id = ig.otherPic;
-      obj.response.data.fileUrl = ig.otherPic;
-      obj.response.data.url = process.env.VUE_APP_BASE_API + ig.otherPic;
+      // obj.response.data.name = ig.otherPic;
+      // obj.response.data.fileName = ig.otherPic;
+      // obj.response.data.id = ig.otherPic;
+      // obj.response.data.fileUrl = ig.otherPic;
+      // obj.response.data.url = process.env.VUE_APP_BASE_API + ig.otherPic;
 
-      row.name = ig.otherPic;
-      row.attachId = ig.otherPic;
-      row.fileUrl = ig.otherPic;
-      ls.push(obj);
-      this.imgsList.push(row);
-      this.filesList = ls;
+      // row.name = ig.otherPic;
+      // row.attachId = ig.otherPic;
+      // row.fileUrl = ig.otherPic;
+      // ls.push(obj);
+      // this.imgsList.push(row);
+      // this.filesList = ls;
+
+      // 图片数据设置
+      if (ig.picList) {
+
+        this.filesList = ig.picList.map(t => {
+
+          let obj = {
+            response: {
+              data: {},
+            },
+          }
+          let row = {}
+
+          obj.name = t.fileName;
+          obj.fileName = t.fileName;
+          obj.id = t.id;
+          obj.fileUrl = t.fileUrl;
+          obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          obj.response.data.name = t.fileName;
+          obj.response.data.fileName = t.fileName;
+          obj.response.data.id = t.id;
+          obj.response.data.fileUrl = t.fileUrl;
+          obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          row.name = t.fileName;
+          row.attachId = t.id;
+          row.fileUrl = t.fileUrl;
+
+          this.imgsList.push(row);
+          return obj
+        })
+
+
+      }
+
+
     },
     async setZDID(e) {
       this.DWList = [];

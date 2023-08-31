@@ -35,10 +35,12 @@
 
               <el-col :span="9">
                 <el-form-item label="单位名称：">
-                  <el-select v-model="ruleForm.companyDesc" clearable placeholder="请选择" @change="setZDID">
+                  <el-input disabled v-model="ruleForm.companyDesc"></el-input>
+
+                  <!-- <el-select v-model="ruleForm.companyDesc" clearable placeholder="请选择" @change="setZDID">
                     <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                       :value="item.deptId"></el-option>
-                  </el-select>
+                  </el-select> -->
 
                   <!-- <el-cascader :disabled="depList.length <= 0" :options="depList"
                     @change="cascdaerChange" :props="{ value: 'id' }"></el-cascader> -->
@@ -52,9 +54,10 @@
                     <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                       :value="item.deptId"></el-option>
                   </el-select> -->
-
+                  <!-- 
                   <el-cascader v-model="ruleForm.orgId" :key="cascaderKey" :disabled="DWList.length <= 0" :options="DWList" @change="handleChange"
-                    :props="{ value: 'id' }"></el-cascader>
+                    :props="{ value: 'id' }"></el-cascader> -->
+                  <el-input disabled v-model="ruleForm.orgDesc"></el-input>
 
                 </el-form-item>
               </el-col>
@@ -66,9 +69,8 @@
 
               <el-col :span="9">
                 <el-form-item label="路段名称">
-                  <el-select :disabled="XLList.length <= 0" v-model="ruleForm.roadDesc" clearable placeholder="选择路段"
-                    @change="ldSelect">
-                    <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc"
+                  <el-select v-model="ruleForm.roadDesc" clearable placeholder="选择路段" @change="ldSelect">
+                    <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc"
                       :value="item.roadDesc"></el-option>
                   </el-select>
                 </el-form-item>
@@ -271,12 +273,12 @@
             <el-collapse-item title="" name="3">
               <el-row>
                 <el-form-item label="照片：" prop="installationPic" v-if="Number(ruleForm.relationId) <= 121">
-                  <upload v-model="ruleForm.installationPic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
-                    @returnRes="_returnRes" @returnResDel="_returnResDel" />
+                  <upload v-model="ruleForm.installationPic" :filesList="filesList" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel" />
                 </el-form-item>
                 <el-form-item label="设施照片：" prop="pic" v-else>
-                  <upload v-model="ruleForm.pic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
-                    @returnRes="_returnRes" @returnResDel="_returnResDel" />
+                  <upload v-model="ruleForm.pic" :filesList="filesList" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel" />
                 </el-form-item>
               </el-row>
               <el-row>
@@ -495,15 +497,15 @@ export default {
         directionId: [
           { required: true, message: "请选择", trigger: "change" },
         ],
-        lineKmLevel: [
-          { required: true, message: "请输入", trigger: "blur" },
-        ],
-        startLineKmLevel: [
-          { required: true, message: "请输入", trigger: "blur" },
-        ],
-        endLineKmLevel: [
-          { required: true, message: "请输入", trigger: "blur" },
-        ],
+        // lineKmLevel: [
+        //   { required: true, message: "请输入", trigger: "blur" },
+        // ],
+        // startLineKmLevel: [
+        //   { required: true, message: "请输入", trigger: "blur" },
+        // ],
+        // endLineKmLevel: [
+        //   { required: true, message: "请输入", trigger: "blur" },
+        // ],
         numCnt: [
           { required: true, message: "请输入", trigger: "blur" },
         ],
@@ -515,7 +517,7 @@ export default {
     this.getData();
     this.getstateList();
   },
-  methods: { 
+  methods: {
 
     // 用递归把数据数分割 data：需要分割的数据  limit：分割多少层 conunt:当前层数
     // handleTreeData(data, limit = 2, count = 1) {
@@ -542,11 +544,12 @@ export default {
 
     // 部门级联选择器
     async handleChange(ids) {
-      // console.log(ids);
+      if (!ids) return
       this.ruleForm.orgId = ids[ids.length - 1]
+      console.log(ids);
 
       const param = {
-        orgId:this.ruleForm.orgId,
+        orgId: this.ruleForm.orgId,
         pageNum: 1,
         pageSize: 99,
       };
@@ -570,7 +573,8 @@ export default {
       this.imgsList.push(obj);
     },
     _returnResDel(items) {
-      this.imgsList = [];
+      this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
+
     },
     _returnRes1(row) {
       const obj = {
@@ -589,12 +593,12 @@ export default {
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.roadList[i].id == e) {
           this.ruleForm.roadCode = this.roadList[i].roadCode;
-          this.ruleForm.companyId = this.roadList[i].companyId;
-          this.ruleForm.companyDesc = this.roadList[i].companyDesc;
+          // this.ruleForm.companyId = this.roadList[i].companyId;
+          // this.ruleForm.companyDesc = this.roadList[i].companyDesc;
           this.ruleForm.technicalLevel = this.roadList[i].technicalLevel;
-          this.setZDID(this.ruleForm.companyId);
-          this.ruleForm.orgId = this.roadList[i].orgId;
-          this.ruleForm.orgDesc = this.roadList[i].orgDesc;
+          // this.setZDID(this.ruleForm.companyId);
+          // this.ruleForm.orgId = this.roadList[i].orgId;
+          // this.ruleForm.orgDesc = this.roadList[i].orgDesc;
           break;
         }
       }
@@ -612,7 +616,7 @@ export default {
       }
       const formInline = {
         // relationId: "105",
-        companyId: companyId,
+        // companyId: companyId,
         orgId: orgId,
         // roadDesc: "",
         // technicalLevel: "",
@@ -625,24 +629,32 @@ export default {
       // 请求路段名称
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
-      // console.log(res.rows);
+      console.log(res.rows);
+
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+
     },
     submitForm(formName) {
-      console.log(this.ruleForm);
       let mod = this.reqUrl == "add" ? "post" : "put";
 
       if (this.imgsList.length != 0) {
-        if (Number(this.ruleForm.relationId) <= 121) this.ruleForm.installationPic = this.imgsList[0].fileUrl;
-        else {
-          this.ruleForm.farPic = this.imgsList[0].fileUrl;
-          this.ruleForm.pic = this.imgsList[0].fileUrl;
+        this.ruleForm.pic = this.imgsList.map(t => t.attachId).join(',')
 
-        }
+        // if (Number(this.ruleForm.relationId) <= 121) this.ruleForm.installationPic = this.imgsList[0].fileUrl;
+        // else {
+        //   this.ruleForm.farPic = this.imgsList[0].fileUrl;
+        //   this.ruleForm.pic = this.imgsList[0].fileUrl;
+
+        // }
 
       }
 
       if (this.imgsList1.length != 0)
         this.ruleForm.nearPic = this.imgsList1[0].fileUrl;
+      console.log(this.ruleForm);
 
       this.$refs[formName].validate((valid) => {
         if (valid) {
@@ -654,7 +666,10 @@ export default {
           }
           if (this.isShowLoading) return;
           this.isShowLoading = true;
-
+          this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+          this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+          this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+          this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
           reqRoadAccessoryInfoAdd(this.ruleForm, this.reqUrl, mod)
             .then((res) => {
               console.log({
@@ -682,17 +697,17 @@ export default {
       });
     },
     resetForm(formName) {
-      this.ruleForm.orgId = undefined;
-      this.ruleForm.companyId = undefined;
+      // this.ruleForm.orgId = undefined;
+      // this.ruleForm.companyId = undefined;
       this.ruleForm.technicalLevel = undefined;
       this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.installationTypeId = undefined;
-      this.ruleForm.companyDesc = undefined
+      // this.ruleForm.companyDesc = undefined
       this.ruleForm.roadCode = undefined
       this.ruleForm.roadDesc = undefined
-      this.resetForm.lineKmLevel = undefined
-      this.resetForm.lineMLevel = undefined
+      this.ruleForm.lineKmLevel = undefined
+      this.ruleForm.lineMLevel = undefined
 
 
       this.filesList = [];
@@ -702,6 +717,7 @@ export default {
       this.$refs[formName].resetFields();
 
       this.cascaderKey = 0
+      // console.log(this.roadList);
 
     },
     setIsShowBtn(status) {
@@ -716,21 +732,21 @@ export default {
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
       console.log(res);
-      const ig = res.data,
-        ls = [],
-        ls2 = [];
-      let obj = {
-        response: {
-          data: {},
-        },
-      },
-        obj2 = {
-          response: {
-            data: {},
-          },
-        },
-        row = {},
-        row2 = {};
+      const ig = res.data
+      //   ls = [],
+      //   ls2 = [];
+      // let obj = {
+      //   response: {
+      //     data: {},
+      //   },
+      // },
+      //   obj2 = {
+      //     response: {
+      //       data: {},
+      //     },
+      //   },
+      //   row = {},
+      //   row2 = {};
 
 
       // obj.name = ig.installationPic ? ig.installationPic : ig.farPic;
@@ -739,41 +755,74 @@ export default {
 
       // obj.response.data.name = ig.installationPic ? ig.installationPic : ig.farPic;
       // obj.response.data.url = ig.installationPic ? process.env.VUE_APP_BASE_API + ig.installationPic : process.env.VUE_APP_BASE_API + ig.farPic;
-      row.fileUrl = ig.installationPic ? ig.installationPic : ig.farPic;
+      // row.fileUrl = ig.installationPic ? ig.installationPic : ig.farPic;
 
       // 不知道上面farPic这个是干嘛的 但接口返回的picList才是图片集合
-      ig.picList.map(t => {
-        obj.name = t.installationPic ? t.installationPic : t.fileName;
-        obj.url = t.installationPic ? process.env.VUE_APP_BASE_API + t.installationPic : process.env.VUE_APP_BASE_API + t.fileUrl;
-        obj.response.data.name = t.installationPic ? t.installationPic : t.fileName;
-        obj.response.data.url = t.installationPic ? process.env.VUE_APP_BASE_API + t.installationPic : process.env.VUE_APP_BASE_API + t.fileUrl;;
+      // if(ig.picList)
+      // ig.picList.map(t => {
+      //   obj.name = t.installationPic ? t.installationPic : (t.fileName||t.name);
+      //   obj.url = t.installationPic ? process.env.VUE_APP_BASE_API + t.installationPic : process.env.VUE_APP_BASE_API + t.fileUrl;
+      //   obj.response.data.name = t.installationPic ? t.installationPic : (t.fileName||t.name);
+      //   obj.response.data.url = t.installationPic ? process.env.VUE_APP_BASE_API + t.installationPic : process.env.VUE_APP_BASE_API + t.fileUrl;;
 
-        ls.push(obj);
+      //   ls.push(obj);
 
-      })
-
-
-
+      // })
 
       // console.log(ls);
       // ls.push(obj);
-      this.imgsList.push(row);
-      this.filesList = ls;
-      // 
-      obj2.name = ig.nearPic;
-      obj2.url = process.env.VUE_APP_BASE_API + ig.nearPic;
+      // this.imgsList.push(row);
+      // this.filesList = ls;
+      // obj2.name = ig.nearPic;
+      // obj2.url = process.env.VUE_APP_BASE_API + ig.nearPic;
 
-      obj2.response.data.name = ig.nearPic;
-      obj2.response.data.url = process.env.VUE_APP_BASE_API + ig.nearPic;
+      // obj2.response.data.name = ig.nearPic;
+      // obj2.response.data.url = process.env.VUE_APP_BASE_API + ig.nearPic;
 
-      row2.fileUrl = ig.nearPic;
-      ls2.push(obj2);
-      this.imgsList1.push(row2);
-      this.filesList1 = ls2;
+      // row2.fileUrl = ig.nearPic;
+      // ls2.push(obj2);
+      // this.imgsList1.push(row2);
+      // this.filesList1 = ls2;
+
+      // 图片数据设置
+      if (ig.picList) {
+
+        this.filesList = ig.picList.map(t => {
+
+          let obj = {
+            response: {
+              data: {},
+            },
+          }
+          let row = {}
+
+          obj.name = t.fileName;
+          obj.fileName = t.fileName;
+          obj.id = t.id;
+          obj.fileUrl = t.fileUrl;
+          obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          obj.response.data.name = t.fileName;
+          obj.response.data.fileName = t.fileName;
+          obj.response.data.id = t.id;
+          obj.response.data.fileUrl = t.fileUrl;
+          obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          row.name = t.fileName;
+          row.attachId = t.id;
+          row.fileUrl = t.fileUrl;
+
+          this.imgsList.push(row);
+          return obj
+        })
 
 
-      console.log(this.filesList1)
-      console.log(this.imgsList1)
+      }
+
+
+
+      // console.log(this.filesList1)
+      // console.log(this.imgsList1)
     },
     async setZDID(e) {
       // 先把部门上一次的数据清空
@@ -794,10 +843,6 @@ export default {
       this.stateList = res2.rows;
       const res1 = await getDeptList({ parentId: 10137, status: 0 });
       this.depList = res1.data
-      // const res1 = await getDepartmentTree(100)
-      // 把多于两层的数据树过滤掉
-      // this.depList = this.handleTreeData(res1.data)
-      // console.log(this.depList)
 
       const res = await getDictList({ dictType: "accessory_ss_type" });
       this.ssTypeList = res.rows;

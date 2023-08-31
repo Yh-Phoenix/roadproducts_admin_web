@@ -21,11 +21,11 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadId">
-              <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
-                <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
-                  :value="item.id"></el-option>
-              </el-select>
-            </el-form-item>
+                <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                  <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
+                    :value="item.id"></el-option>
+                </el-select>
+              </el-form-item>
             </el-col>
 
             <el-col :span="9">
@@ -44,18 +44,21 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="单位名称：">
-                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID" disabled>
+                <el-input disabled v-model="ruleForm.companyDesc"></el-input>
+                <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID" disabled>
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select>
+                </el-select> -->
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="9">
               <el-form-item label="路产保护中队：">
-                <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
+                <el-input disabled v-model="ruleForm.orgDesc"></el-input>
+                <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select> </el-form-item></el-col>
+                </el-select>  -->
+              </el-form-item></el-col>
           </el-row>
         </div>
 
@@ -72,8 +75,8 @@
               </el-row>
               <el-row>
                 <el-col :span="9">
-                  <el-form-item label="隧道名称：" prop="tunnelDec">
-                    <el-input v-model="ruleForm.tunnelDec"></el-input>
+                  <el-form-item label="隧道名称：" prop="tunnelDesc">
+                    <el-input v-model="ruleForm.tunnelDesc"></el-input>
                   </el-form-item>
                 </el-col>
                 <el-col :span="9">
@@ -129,15 +132,15 @@
               </el-row>
               <el-row>
                 <el-col :span="9">
-                  <el-form-item label="中心桩号：" prop="midLineKmLevel">
+                  <el-form-item label="中心桩号：" prop="lineKmLevel">
                     <el-row>
                       <el-col :span="12">
-                        <el-input placeholder="请输入" v-model="ruleForm.midLineKmLevel">
+                        <el-input placeholder="请输入" v-model="ruleForm.lineKmLevel">
                           <template slot="prepend">k</template>
                         </el-input>
                       </el-col>
                       <el-col :span="12">
-                        <el-input placeholder="请输入" v-model="ruleForm.midLineMLevel">
+                        <el-input placeholder="请输入" v-model="ruleForm.lineMLevel">
                           <template slot="prepend">+</template>
                         </el-input>
                       </el-col>
@@ -294,9 +297,9 @@
             </div>
             <el-collapse-item title="" name="3">
               <el-row>
-                <el-form-item label="照片" prop="picTunnel">
-                  <upload v-model="ruleForm.picTunnel" :filesList="filesList" :objParams="{ atmLimit: 1 }"
-                    @returnRes="_returnRes" @returnResDel="_returnResDel" />
+                <el-form-item label="照片" prop="pic">
+                  <upload v-model="ruleForm.pic" :filesList="filesList" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel" />
                 </el-form-item>
               </el-row>
               <el-row>
@@ -389,6 +392,8 @@ export default {
         orgDesc: "",
         companyId: "",
         picTunnel: "",
+        pic: '',
+        picList: '',
         companyDesc: "",
         roadCode: "",
         roadDesc: "",
@@ -407,11 +412,11 @@ export default {
         linkLength: "",
         linkWidth: "",
 
-        tunnelDec: "",
+        tunnelDesc: "",
         tunnelCode: "",
         tunnelLengthTypeId: "",
-        midLineMLevel: "",
-        midLineKmLevel: "",
+        lineMLevel: "",
+        lineKmLevel: "",
         isSeparateTunnelId: "",
         upAndDownDirectionId: "",
         tunnelLength: "",
@@ -440,7 +445,7 @@ export default {
       imgsList: [],
       rules: {
         roadId: [{ required: true, message: "请选择", trigger: "change" }],
-        picTunnel: [{ required: true, message: "请选择", trigger: "change" }],
+        pic: [{ required: true, message: "请选择", trigger: "change" }],
         upAndDownDirectionId: [
           { required: true, message: "请选择", trigger: "change" },
         ],
@@ -457,9 +462,9 @@ export default {
         ],
         linkWidth: [{ required: true, message: "请填写", trigger: "blur" }],
         linkLength: [{ required: true, message: "请填写", trigger: "blur" }],
-        midLineKmLevel: [
-          { required: true, message: "请填写", trigger: "blur" },
-        ],
+        // lineKmLevel: [
+        //   { required: true, message: "请填写", trigger: "blur" },
+        // ],
         interFlowDesc: [{ required: true, message: "请填写", trigger: "blur" }],
         startLocationDesc: [
           { required: true, message: "请填写", trigger: "blur" },
@@ -468,7 +473,7 @@ export default {
           { required: true, message: "请填写", trigger: "blur" },
         ],
         endDirection: [{ required: true, message: "请填写", trigger: "blur" }],
-        tunnelDec: [{ required: true, message: "请填写", trigger: "blur" }],
+        tunnelDesc: [{ required: true, message: "请填写", trigger: "blur" }],
         startDirection: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
@@ -542,12 +547,13 @@ export default {
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.roadList[i].id == e) {
           this.ruleForm.roadCode = this.roadList[i].roadCode;
-          this.ruleForm.companyId = this.roadList[i].companyId;
-          this.ruleForm.companyDesc = this.roadList[i].companyDesc;
+
           this.ruleForm.technicalLevel = this.roadList[i].technicalLevel;
-          this.setZDID(this.ruleForm.companyId);
-          this.ruleForm.orgId = this.roadList[i].orgId;
-          this.ruleForm.orgDesc = this.roadList[i].orgDesc;
+          // this.setZDID(this.ruleForm.companyId);
+          // this.ruleForm.companyId = this.roadList[i].companyId;
+          // this.ruleForm.companyDesc = this.roadList[i].companyDesc;
+          // this.ruleForm.orgId = this.roadList[i].orgId;
+          // this.ruleForm.orgDesc = this.roadList[i].orgDesc;
           break;
         }
       }
@@ -577,7 +583,8 @@ export default {
       };
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
-      console.log(res.rows);
+      // console.log(res.rows);
+
     },
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";
@@ -588,9 +595,17 @@ export default {
           break;
         }
       }
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
       if (this.imgsList.length != 0)
-        this.ruleForm.picTunnel = this.imgsList[0].fileUrl;
+        // this.ruleForm.picTunnel = this.imgsList[0].fileUrl;
+        this.ruleForm.pic = this.imgsList.map(t => t.attachId).join(',');
 
+
+        // 传picList会报错
+      delete this.ruleForm.picList
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.isShowLoading) return;
@@ -629,6 +644,10 @@ export default {
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.endDirection = undefined;
       this.$refs[formName].resetFields();
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
     },
     setIsShowBtn(status) {
       this.isBtn = status;
@@ -642,32 +661,69 @@ export default {
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
       console.log(res);
-      const ig = res.data,
-        ls = [];
-      let obj = {
-        response: {
-          data: {},
-        },
-      },
-        row = {};
-      obj.name = ig.picTunnel;
-      obj.fileName = ig.picTunnel;
-      obj.id = ig.picTunnel;
-      obj.fileUrl = ig.picTunnel;
-      obj.url = process.env.VUE_APP_BASE_API + ig.picTunnel;
+      // this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId?String(this.ruleForm.upAndDownDirectionId):''
+      const ig = res.data
+      //   ls = [];
+      // let obj = {
+      //   response: {
+      //     data: {},
+      //   },
+      // },
+      //   row = {};
+      // obj.name = ig.picTunnel;
+      // obj.fileName = ig.picTunnel;
+      // obj.id = ig.picTunnel;
+      // obj.fileUrl = ig.picTunnel;
+      // obj.url = process.env.VUE_APP_BASE_API + ig.picTunnel;
 
-      obj.response.data.name = ig.picTunnel;
-      obj.response.data.fileName = ig.picTunnel;
-      obj.response.data.id = ig.picTunnel;
-      obj.response.data.fileUrl = ig.picTunnel;
-      obj.response.data.url = process.env.VUE_APP_BASE_API + ig.picTunnel;
+      // obj.response.data.name = ig.picTunnel;
+      // obj.response.data.fileName = ig.picTunnel;
+      // obj.response.data.id = ig.picTunnel;
+      // obj.response.data.fileUrl = ig.picTunnel;
+      // obj.response.data.url = process.env.VUE_APP_BASE_API + ig.picTunnel;
 
-      row.name = ig.picTunnel;
-      row.attachId = ig.picTunnel;
-      row.fileUrl = ig.picTunnel;
-      ls.push(obj);
-      this.imgsList.push(row);
-      this.filesList = ls;
+      // row.name = ig.picTunnel;
+      // row.attachId = ig.picTunnel;
+      // row.fileUrl = ig.picTunnel;
+      // ls.push(obj);
+      // this.imgsList.push(row);
+      // this.filesList = ls;
+
+      // 图片数据设置
+      if (ig.picList) {
+
+        this.filesList = ig.picList.map(t => {
+
+          let obj = {
+            response: {
+              data: {},
+            },
+          }
+          let row = {}
+
+          obj.name = t.fileName;
+          obj.fileName = t.fileName;
+          obj.id = t.id;
+          obj.fileUrl = t.fileUrl;
+          obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          obj.response.data.name = t.fileName;
+          obj.response.data.fileName = t.fileName;
+          obj.response.data.id = t.id;
+          obj.response.data.fileUrl = t.fileUrl;
+          obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          row.name = t.fileName;
+          row.attachId = t.id;
+          row.fileUrl = t.fileUrl;
+
+          this.imgsList.push(row);
+          return obj
+        })
+
+
+      }
+
     },
     async setZDID(e) {
       this.DWList = [];
@@ -688,8 +744,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-
-
 .app-container {
   background-color: #fff;
 }
@@ -731,6 +785,7 @@ export default {
 .demo-ruleForm {
   max-height: 700px;
   overflow-y: auto;
+
   &::-webkit-scrollbar {
     display: none;
   }

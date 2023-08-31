@@ -402,12 +402,12 @@ export default {
         },
         {
           title: "方向",
-          field: "bridgeDirectionName",
+          field: "direction",
           align: "center",
         },
         {
           title: "桥梁名称",
-          field: "bridgeDesc",
+          field: "facilityName",
           align: "center",
         },
         // {

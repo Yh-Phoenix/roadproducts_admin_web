@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import { reqUnMainLinkInfoList, reqUnMainRoadInfoDel } from "@/api/propertyInfo";
+import { reqlistRoadInfoByType, reqUnMainRoadInfoDel } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 const detailsNoDialog = () => import("./detailsNo");
 export default {
@@ -172,7 +172,7 @@ export default {
         },
         {
           title: "连接线宽度",
-          field: "rampNum",
+          field: "linkWidth",
           align: "center",
         },
         {
@@ -261,12 +261,13 @@ export default {
       }, 500);
     },
     handleEdit(row) {
-      this.$refs.details.getInfo(row.id);
+    
+      this.$refs.details.getInfo(row.roadId);
       this.$refs.details.setUrl("edit");
       this.$refs.details.setIsShowBtn(true);
     },
     handleDetail(row) {
-      this.$refs.details.getInfo(row.id);
+      this.$refs.details.getInfo(row.roadId);
       this.$refs.details.setIsShowBtn(false);
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -277,15 +278,20 @@ export default {
 
     async getData() {
       this.table.loading = true;
+
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
+        lineType: '2'
       };
+      if (this.roadTypeName == '连接线') {
+        param.lineType = '3'
+      }
       param.roadTypeName = ''
       param.roadTypeCode = ''
       // console.log(param);
-      const res = await reqUnMainLinkInfoList(param);
+      const res = await reqlistRoadInfoByType(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       this.table.loading = false;
@@ -295,10 +301,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 ::v-deep.app-container {
   background-color: #fff;
   min-height: 0;
 }
-
 </style>

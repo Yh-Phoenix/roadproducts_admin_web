@@ -87,8 +87,8 @@
           </el-col>
 
           <el-col :span="6">
-            <el-form-item label="事故位置类型" prop="accidentLocationType">
-              <el-select class="w_w" v-model="ruleForm.accidentLocationType" placeholder="请选择">
+            <el-form-item label="事故位置类型" prop="roadSectionType">
+              <el-select class="w_w" v-model="ruleForm.roadSectionType" placeholder="请选择" >
                 <el-option v-for="(item, index) in accidentLocationTypeList" :key="index" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
               </el-select>
@@ -266,7 +266,7 @@
                 <el-form-item class="" el-form-item label="单位名称" prop="company">
                   <el-row>
                     <el-col :span="12">
-                      
+
                       <el-input class="w_w change-input-w change-input-w2 " v-model="item.company" :disabled="index == 0"
                         v-if="index == 0">
                       </el-input>
@@ -283,8 +283,8 @@
                       <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
                         v-if="index == 0"></el-input>
 
-                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)" @change="setItemOrg($event, index)"
-                        v-else v-model="item.orgId" clearable placeholder="请选择">
+                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
+                        @change="setItemOrg($event, index)" v-else v-model="item.orgId" clearable placeholder="请选择">
                         <el-option v-for="item in item.orgList" :key="item.deptId" :label="item.deptName"
                           :value="item.deptId"></el-option>
                       </el-select>
@@ -479,7 +479,7 @@ export default {
         brand: "",
         qzLx: '',
         // 事故位置类型
-        accidentLocationType: '',
+        roadSectionType: '',
         //
         coordinate: "2",
         rescueList: [
@@ -605,6 +605,7 @@ export default {
 
 
 
+
     setCoordinate() {
       // 点击出车配合按钮修改他状态
       this.isCooperate = !this.isCooperate
@@ -637,7 +638,7 @@ export default {
       });
       this.ruleForm.rescueList[this.rescueList_i].orgList = res1?.data;
     },
-    async setItemOrg(e,i) {
+    async setItemOrg(e, i) {
 
       this.ruleForm.rescueList[i].wreckerNumberId = ''
       const param = this.ruleForm.rescueList[this.rescueList_i];
@@ -650,6 +651,8 @@ export default {
 
     async setItemWreckerNumber(e) {
       const param = this.ruleForm.rescueList[this.rescueList_i];
+      // console.log(this.ruleForm);
+      // console.log(this.rescueList_i);
       param.wreckerNumber = param.cllist.filter(
         (e) => e.id == param.wreckerNumberId
       )[0]?.vehicleNo;
@@ -661,7 +664,7 @@ export default {
         pageNum: 1,
         deptId: this.ruleForm.rescueList[this.rescueList_i].orgId,
       });
-      console.log(res1);
+      // console.log(res1);
       this.ruleForm.rescueList[this.rescueList_i].qzsjList = res1?.rows;
       this.ruleForm.rescueList[this.rescueList_i].qzryList = res1?.rows;
     },
@@ -681,7 +684,7 @@ export default {
 
       param.personnelIds = param._personnelIds.join(",");
 
-      console.log(param);
+      // console.log(param);
     },
     async addVehicle() {
       this.rescueVehicleList_i = this.ruleForm.rescueVehicleList.length;
@@ -732,8 +735,8 @@ export default {
         status: 0,
         type: 1,
       });
-      console.log(this.ruleForm.rescueList);
-      console.log(this.rescueList_i)
+      // console.log(this.ruleForm.rescueList);
+      // console.log(this.rescueList_i)
       this.ruleForm.rescueList[this.rescueList_i].depList = res1?.data;
     },
     removeDomain(item) {
@@ -791,12 +794,13 @@ export default {
       res.data.companyId = Number(res.data.companyId);
       // res.data.sourceId = Number(res.data.sourceId);
       this.ruleForm = res.data;
-      this.ruleForm .rescueVehicleList.map(t=>{
-        t.vehicleType = t.vehicleType?String(t.vehicleType):''
-        t.qzLx =  t.qzLx?String(t.qzLx):''
-      }) 
+      this.ruleForm.roadSectionType = this.ruleForm.roadSectionType?String(this.ruleForm.roadSectionType ):''
+      this.ruleForm.rescueVehicleList.map(t => {
+        t.vehicleType = t.vehicleType ? String(t.vehicleType) : ''
+        t.qzLx = t.qzLx ? String(t.qzLx) : ''
+      })
 
-      console.log( this.ruleForm);
+      console.log(this.ruleForm);
       // this.ruleForm.companyDesc = this.ruleForm.company;
       // this.ruleForm.singLssue = res.data.singLssue
     },

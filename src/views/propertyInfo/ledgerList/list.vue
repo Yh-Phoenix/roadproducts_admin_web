@@ -326,7 +326,8 @@ export default {
       if (this.formInline.roadTypeCode == "主线路段") this.$refs.main.getData();
       if (this.formInline.roadTypeCode == "非主线路段") {
         this.getReqMainLineRampList();
-        this.$refs.noMain.getData();
+        // console.log(this.formInline.roadTypeCode);
+        this.$refs.noMain.getData(1);
       }
       if (this.formInline.roadTypeCode == "隧道") {
         const res3 = await getDictList({ dictType: "tunnel_length_type" });
