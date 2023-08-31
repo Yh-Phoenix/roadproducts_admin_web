@@ -3560,7 +3560,8 @@ export default {
       }).then(
         res => {
           let arr = res.headers['content-disposition'].split('.')[1]
-          downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name + '.' + arr)
+           let arr1 = arr.split(';')[0]
+          downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name + '.' + arr1)
         }
       )
       // }
