@@ -11,31 +11,40 @@
           </div>
           <el-row>
             <el-col :span="12">
-              <el-form-item label="单位名称：" prop="companyId">
-                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
+              <el-form-item label="单位名称：" style="width: 347px;" prop="companyDesc">
+                <el-input disabled v-model="ruleForm.companyDesc"></el-input>
+                <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select>
+                </el-select> -->
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="中队：" prop="orgId">
+              <el-form-item label="中队：" style="width: 347px;" prop="orgDesc">
+                <el-input disabled v-model="ruleForm.orgDesc"></el-input>
+                <!-- 
                 <el-select v-model="ruleForm.orgId" clearable placeholder="请选择">
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select> </el-form-item></el-col>
+                </el-select>  -->
+              </el-form-item>
+            </el-col>
           </el-row>
 
           <el-row>
             <el-col :span="12">
               <el-form-item style="width: 347px;" label="路段名称：" prop="roadDesc">
-                <el-input v-model="ruleForm.roadDesc"></el-input>
+                <!-- <el-select v-model="ruleForm.roadCode" clearable placeholder="请选择" >
+                  <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
+                    :value="item.roadCode"></el-option>
+                </el-select> -->
+                <el-input v-model="ruleForm.roadDesc" placeholder="请输入路段名称"></el-input>
               </el-form-item>
             </el-col>
 
             <el-col :span="12">
               <el-form-item style="width: 347px;" label="路线编码：" prop="roadCode">
-                <el-input v-model="ruleForm.roadCode"></el-input>
+                <el-input  v-model="ruleForm.roadCode" placeholder="请输入路线编码"></el-input>
               </el-form-item>
             </el-col>
 
@@ -94,7 +103,7 @@
 
           <el-row>
             <el-col :span="12">
-              <el-form-item  label="路段方向：" prop="startDirection">
+              <el-form-item label="路段方向：" prop="startDirection">
                 <el-row>
                   <el-col :span="11">
                     <el-input v-model="ruleForm.startDirection"></el-input>
@@ -153,7 +162,7 @@
 
 <script>
 import { getDeptList, getDictList } from "@/api/common.js";
-import { reqMainRoadInfoAdd, reqMainRoadInfoInfo } from "@/api/propertyInfo";
+import { reqMainRoadInfoAdd, reqMainRoadInfoInfo, reqRoadTypeList } from "@/api/propertyInfo";
 export default {
   props: {
     show: {
@@ -189,6 +198,8 @@ export default {
       stateList: [],
       depList: [],
       DWList: [],
+      // 路段名称数据
+      roadList: [],
       ruleForm: {
         relationId: "",
         companyId: "",
@@ -246,9 +257,23 @@ export default {
     this.INITDATA();
   },
   methods: {
+
+    // 路段名称选择
+    // setRoad(v) {
+    //   console.log(v);
+    //   this.ruleForm.roadId = v
+    // },
+
     submitForm(formName) {
       let mod = this.reqUrl == 'add' ? 'post' : 'put';
+      // 单位名称和中队用当前用户默认
+      // this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      // this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      // this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+
       const param = { ...this.ruleForm };
+      console.log(param);
       param.companyDesc = this.depList.filter(
         (e) => e.deptId == param.companyId
       )[0]?.deptName;
@@ -269,10 +294,14 @@ export default {
                   message: "成功!",
                   type: "success",
                 });
+
                 this.$emit("notice");
                 this.isShowLoading = false;
                 this.resetForm('ruleForm');
                 this.isShow = false;
+
+
+
               }
             })
             .catch((err) => {
@@ -289,7 +318,16 @@ export default {
       this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.endDirection = undefined;
+      this.ruleForm.roadId = undefined
+      
       this.$refs[formName].resetFields();
+      // 单位名称和中队用当前用户默认
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+      // console.log(this.ruleForm);
+
     },
     setIsShowBtn(status) {
       this.isBtn = status;
@@ -300,24 +338,62 @@ export default {
     async getInfo(id) {
       this.isShow = true;
       const res = await reqMainRoadInfoInfo(id);
-      this.setZDID(res.data.companyId);
+      // this.setZDID(res.data.companyId);
       // res.data.orgId = res.data.orgId+'';
       this.ruleForm = res.data;
       // console.log(res)
+      // 单位名称和中队用当前用户默认
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+
+      // const param = {
+      //   orgId: this.$store.getters.userInfo.dept.deptId,
+      //   pageNum: 1,
+      //   pageSize: 99,
+      // };
+      // const res1 = await reqRoadTypeList(param);
+      // this.roadList = res1.rows;
+
+      // this.roadList.map(t => {
+      //   if (t.roadDesc == this.ruleForm.roadDesc) {
+      //     this.ruleForm.roadCode = t.roadCode
+      //   }
+      // })
+      // console.log(this.roadList);
+
     },
     async setZDID(e) {
       this.DWList = [];
       this.ruleForm.orgId = undefined;
       this.ruleForm.orgDesc = undefined;
-      const res1 = await getDeptList({ parentId: e, status: 0 });
-      this.DWList = res1.data;
+      // const res1 = await getDeptList({ parentId: e, status: 0 });
+      // this.DWList = res1.data;
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      const res1 = await getDeptList({ parentId: 100, status: 0 });
+
+      const param = {
+        orgId: this.$store.getters.userInfo.dept.deptId,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      const res = await reqRoadTypeList(param);
+      this.roadList = res.rows;
+      console.log(this.roadList);
+
+
+      // 获取单位
+      // const res1 = await getDeptList({ parentId: 10137, status: 0 });
+      // this.depList = res1.data;
       // console.log(res1.data)
-      this.depList = res1.data;
+      // console.log(this.$store.getters.userInfo);
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
     },
   },
 };

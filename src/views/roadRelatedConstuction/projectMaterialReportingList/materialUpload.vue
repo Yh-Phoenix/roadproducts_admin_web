@@ -84,7 +84,7 @@
 
               <div class="bg-div">
                 <div>
-                  <p>7</p>专家意见
+                  <p>7</p>初步审核意见
                 </div>
                 <!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
                 <upload :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
@@ -149,6 +149,24 @@
 
             </div>
 
+
+            <div class="line-container">
+
+              <div class="bg-div ">
+                <div>
+                  <p>13</p>涉路施工许可事项申请表
+                </div>
+                <upload :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
+              </div>
+
+              <div class="bg-div bg">
+              
+              </div>
+
+            </div>
+
+
             <!-- <div class="line-container" style="width: 50.5%;">
               <div class="bg-div bg">
                 <div>
@@ -198,7 +216,7 @@
               <upload :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel" />
             </el-form-item>
 
-            
+
 
           </div>
         </div>
@@ -232,6 +250,7 @@ export default {
         9: "sjfa",
         10: "yjya",
         11: "apbg",
+        12:'xksx',
         // 12: 'qt',
         doc: {
           yjh: [],
@@ -246,6 +265,7 @@ export default {
           sjfa: [],
           yjya: [],
           apbg: [],
+          xksx:[]
           // qt: [],
         }
       },
@@ -269,6 +289,7 @@ export default {
           sjfa: [],
           yjya: [],
           apbg: [],
+          xksx:[]
           // qt: [],
         },
         attachList: []

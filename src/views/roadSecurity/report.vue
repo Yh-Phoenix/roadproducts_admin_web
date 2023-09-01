@@ -595,6 +595,7 @@ export default {
     },
     async getxcbzData() {
       const user = this.$store.getters.userInfo;
+      console.log(user);
       const res = await getUserList({
         pageNum: 1,
         pageSize: 100,
@@ -602,6 +603,7 @@ export default {
         deptId: user.dept.deptId,
       });
       this.xcbzList = res.rows;
+      console.log(this.xcbzList);
     },
     async getxcsjData() {
       const res = await getUserList({
@@ -615,6 +617,8 @@ export default {
       this.ruleForm.patrolTimesName = [];
     },
     submitForm(formName) {
+
+
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
           let bool = this.detectionLentQfcs();
@@ -672,14 +676,14 @@ export default {
           if (this.edit) {
             res = await editReportInfo(param);
           } else {
-            res = await addReportInfo(param);
+            res = await addReportInfo(param);                                                                                                                                                        
           }
           if (res.code == 200) {
             this.$message.success(
               this.edit ? "巡查任务编辑成功!" : "巡查任务创建成功!"
             );
-            this.$router.go(-1)
-            // this.$router.push("/roadSecurity/roadSecurityList");
+            // this.$router.go(-1)
+            this.$router.push("/roadSecurity/roadSecurityList");
             this.resetForm("queryForm");
           }
         } else {

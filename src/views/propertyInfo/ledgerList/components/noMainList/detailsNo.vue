@@ -1,35 +1,12 @@
 <template>
   <div class="app-container">
-    <el-dialog
-      title="非主线路段"
-      :visible.sync="isShow"
-      :isShow="show"
-      @close="[$emit('update:show', false)]"
-      append-to-body
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-    >
-      <el-form
-        :model="ruleForm"
-        :rules="rules"
-        ref="ruleForm"
-        label-width="120px"
-        class="demo-ruleForm"
-        :disabled="!isBtn"
-      >
+    <el-dialog title="非主线路段" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
+      :close-on-click-modal="false" :close-on-press-escape="false">
+      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
+        :disabled="!isBtn">
         <el-form-item label="路线名称：" prop="roadId">
-          <el-select
-            v-model="ruleForm.roadId"
-            clearable
-            placeholder="请选择"
-            @change="setInitPage"
-          >
-            <el-option
-              v-for="(item,index) in roadList"
-              :key="index"
-              :label="item.roadDesc"
-              :value="item.id"
-            ></el-option>
+          <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+            <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc" :value="item.id"></el-option>
           </el-select>
         </el-form-item>
         <el-row> </el-row>
@@ -39,27 +16,19 @@
               <el-input v-model="ruleForm.roadCode" disabled></el-input>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :span="9">
             <el-form-item label="技术等级：">
-              <el-select
-                v-model="ruleForm.technicalLevel"
-                clearable
-                placeholder="请选择"
-                disabled
-              >
-                <el-option
-                  v-for="item in stateList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
+              <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择" disabled>
+                <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
+              </el-select> </el-form-item></el-col>
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="单位名称：">
-              <el-select
+              <el-input disabled v-model="ruleForm.companyDesc"></el-input>
+
+              <!-- <el-select
                 v-model="ruleForm.companyId"
                 clearable
                 placeholder="请选择"
@@ -72,12 +41,13 @@
                   :label="item.deptName"
                   :value="item.deptId"
                 ></el-option>
-              </el-select>
+              </el-select> -->
             </el-form-item>
           </el-col>
-          <el-col :span="12">
+          <el-col :span="9">
             <el-form-item label="路产保护中队：">
-              <el-select
+              <el-input disabled v-model="ruleForm.orgDesc"></el-input>
+              <!-- <el-select
                 v-model="ruleForm.orgId"
                 clearable
                 placeholder="请选择"
@@ -89,24 +59,14 @@
                   :label="item.deptName"
                   :value="item.deptId"
                 ></el-option>
-              </el-select> </el-form-item
-          ></el-col>
+              </el-select> -->
+            </el-form-item></el-col>
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="路段分类：" prop="roadSectionClassId">
-              <el-select
-                v-model="ruleForm.roadSectionClassId"
-                clearable
-                placeholder="请选择"
-                disabled
-              >
-                <el-option
-                  v-for="item in typeList"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
-                ></el-option>
+              <el-select v-model="ruleForm.roadSectionClassId" clearable placeholder="请选择">
+                <el-option v-for="item in typeList" :key="item.value" :label="item.label" :value="item.value"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -114,10 +74,7 @@
         <el-row>
           <el-col :span="9">
             <el-form-item label="收费站名称：" prop="tollStationDesc">
-              <el-input
-                placeholder="请输入内容"
-                v-model="ruleForm.tollStationDesc"
-              >
+              <el-input placeholder="请输入内容" v-model="ruleForm.tollStationDesc">
               </el-input>
             </el-form-item>
           </el-col>
@@ -144,9 +101,7 @@
         </el-form-item>
 
         <el-form-item v-if="isBtn">
-          <el-button type="primary" @click="submitForm('ruleForm')"
-            >立即创建</el-button
-          >
+          <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
       </el-form>
@@ -298,12 +253,13 @@ export default {
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.roadList[i].id == e) {
           this.ruleForm.roadCode = this.roadList[i].roadCode;
-          this.ruleForm.companyId = this.roadList[i].companyId;
-          this.ruleForm.companyDesc = this.roadList[i].companyDesc;
+
           this.ruleForm.technicalLevel = this.roadList[i].technicalLevel;
-          this.setZDID(this.ruleForm.companyId);
-          this.ruleForm.orgId = this.roadList[i].orgId;
-          this.ruleForm.orgDesc = this.roadList[i].orgDesc;
+          // this.setZDID(this.ruleForm.companyId);
+          // this.ruleForm.orgId = this.roadList[i].orgId;
+          // this.ruleForm.orgDesc = this.roadList[i].orgDesc;
+          // this.ruleForm.companyId = this.roadList[i].companyId;
+          // this.ruleForm.companyDesc = this.roadList[i].companyDesc;
           break;
         }
       }
@@ -311,17 +267,17 @@ export default {
     async getData() {
       const user = this.$store.getters.userInfo;
       // console.log(user)
-      let companyId = '',orgId = '';
-      if(!user.admin){
-        if(user.gly){
+      let companyId = '', orgId = '';
+      if (!user.admin) {
+        if (user.gly) {
           companyId = user.companyId;
-        }else{
+        } else {
           orgId = user.orgId;
         }
       }
       const formInline = {
         // relationId: "105",
-        companyId: companyId,
+        // companyId: companyId,
         orgId: orgId,
         // roadDesc: "",
         // technicalLevel: "",
@@ -338,13 +294,16 @@ export default {
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";
 
-      for(let i=0;i<this.roadList.length;i++){
-        if(this.ruleForm.roadCode == this.roadList[i].roadCode){
+      for (let i = 0; i < this.roadList.length; i++) {
+        if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
           this.ruleForm.roadDesc = this.roadList[i].roadDesc;
           break;
         }
       }
-
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.isShowLoading) return;
@@ -383,6 +342,10 @@ export default {
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.endDirection = undefined;
       this.$refs[formName].resetFields();
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
     },
     setIsShowBtn(status) {
       this.isBtn = status;
@@ -393,9 +356,25 @@ export default {
     async getInfo(id) {
       this.isShow = true;
       const res = await reqUnMainLinkInfoInfo(id);
-      this.setZDID(res.data.companyId);
+      // this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
-      console.log(res);
+      // console.log(res);
+
+      const param = {
+        orgId: this.$store.getters.userInfo.dept.deptId,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      const res1 = await reqRoadTypeList(param);
+      this.roadList = res1.rows;
+
+      this.roadList.map(t => {
+        if (t.roadDesc == this.ruleForm.roadDesc) {
+          this.ruleForm.roadCode = t.roadCode
+          // console.log(t.roadCode);
+        }
+      })
+
     },
     async setZDID(e) {
       this.DWList = [];
@@ -407,13 +386,12 @@ export default {
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      const res1 = await getDeptList({ parentId: 100, status: 0 });
+      // const res1 = await getDeptList({ parentId: 100, status: 0 });
       // console.log(res1.data)
-      this.depList = res1.data;
+      // this.depList = res1.data;
     },
   },
 };
 </script>
 
-<style scoped lang="scss">
-</style>
+<style scoped lang="scss"></style>

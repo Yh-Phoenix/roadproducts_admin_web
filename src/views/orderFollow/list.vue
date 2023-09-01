@@ -24,6 +24,9 @@
         <template #type>
           <span>清障救援</span>
         </template>
+        <template #rescuedName="{ row }">
+          <span>{{ row.rescueVehicleList.map(t=>t.rescuedName).join(' ') }}</span>
+        </template>
         <template #hfStatus="{ row }">
           <span>{{ row.hfStatus == 1 ? '已回访' : '未回访' }}</span>
         </template>
@@ -72,8 +75,10 @@ export default {
       columns: [
         {
           title: "客户名称",
-          field: "rescuedName",
+          // field: "rescuedName",
           align: "center",
+          slots: { default: 'rescuedName' }
+
         },
         {
           title: "业务类型",

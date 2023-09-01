@@ -13,10 +13,10 @@
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #optionMidLineKmLevel="{ row }">
-          {{ renText(row.midLineKmLevel, row.midLineMLevel) }}
+          {{ renText(row.lineKmLevel, row.lineMLevel) }}
         </template>
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)">详情1</el-button>
+          <el-button type="text" @click="handleDetail(row)">详情</el-button>
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
           <el-button type="text" @click="handleDel(row)">删除</el-button>
         </template>
@@ -100,7 +100,7 @@ export default {
         },
         {
           title: "隧道名称",
-          field: "tunnelDec",
+          field: "tunnelDesc",
           align: "center",
         },
         {

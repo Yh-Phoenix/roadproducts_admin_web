@@ -14,7 +14,7 @@
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
         <template #optionMidLineKmLevel="{ row }">
-          {{ renText(row.mi+-dLineKmLevel, row.midLineMLevel) }}
+          {{ renText(row.lineKmLevel, row.lineMLevel) }}
         </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
@@ -49,7 +49,7 @@ export default {
   watch: {
     search: {
       handler(newName, oldName) {
-        console.log(newName);
+        // console.log(newName);
         this.formInline = newName;
         // this.formInline.relationId = this.roadTypeCode;
         // this.search.relationId = this.roadTypeCode;
@@ -107,22 +107,22 @@ export default {
             field: "roadCode",
             align: "center",
           },
-          // {
-          //   title: "涵洞编码",
-          //   field: "culvertCode",
-          //   align: "center",
-          // },
-          // {
-          //   title: "中心桩号",
-          //   field: "midLineKmLevel",
-          //   slots: { default: "optionMidLineKmLevel" },
-          //   align: "center",
-          // },
-          // {
-          //   title: "匝道编号",
-          //   field: "rampDir",
-          //   align: "center",
-          // },
+          {
+            title: "涵洞编码",
+            field: "culvertCode",
+            align: "center",
+          },
+          {
+            title: "中心桩号",
+            // field: "midLineKmLevel",
+            slots: { default: "optionMidLineKmLevel" },
+            align: "center",
+          },
+          {
+            title: "位置类型",
+            field: "locationTypeDesc",
+            align: "center",
+          },
           {
             title: "操作",
             slots: { default: "option" },
@@ -278,6 +278,7 @@ export default {
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       this.table.loading = false;
+      console.log( res.rows);
     },
   },
 };
