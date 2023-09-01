@@ -1,5 +1,6 @@
 // 业务报表
 import request from '@/utils/request'
+import { re } from 'mathjs'
 // 路网巡查报表
 export function getlistLWXCReport(data) {
   return request({
@@ -22,6 +23,22 @@ export function getlistQZJYReport(data) {
     url: '/roadProducts/businessReport/listQZJYReport',
     method: 'post',
     data: data
+  })
+}
+// 路产数量统计报表
+export function getRoadNumReport(data){
+  return request({
+    url:'/roadProducts/businessReport/statRoadAssetCount',
+    method:'post',
+    data
+  })
+}
+// 路产里程统计报表
+export function getRoadMileageReport(data){
+  return request({
+    url:'/roadProducts/businessReport/statRoadMileage',
+    method:'post',
+    data
   })
 }
 // 路产赔偿详情情况统计表

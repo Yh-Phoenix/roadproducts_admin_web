@@ -8,14 +8,27 @@
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="统计时间">
+        <!-- <el-form-item label="所属部门" prop="companyId">
+          <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="清账路段" prop="companyId">
+          <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          </el-select>
+        </el-form-item> -->
+        <div>
+          <el-form-item label="统计时间">
           <el-radio-group v-model="formInline.resource" @change="changeTJSJ">
             <el-radio :label="1">本月</el-radio>
             <el-radio :label="2">本年</el-radio>
             <el-radio :label="3">自定义</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="">
+        </div>
+        <div>
+          <el-form-item label="">
           <el-date-picker :disabled="formInline.resource == 3 ? false : true" v-model="formInline.date" type="daterange"
             range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
           </el-date-picker>
@@ -26,6 +39,7 @@
         <el-form-item>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
+        </div>
       </el-form>
       <el-row>
         <el-button type="primary" @click="exportReport()">导出报表<i class="el-icon-arrow-right"></i></el-button>
@@ -37,6 +51,15 @@
       <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="600" @page-change="handlePageChange"
          :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
+      <vxe-pager
+          background
+          size="small"
+          :current-page="table.page.currentPage"
+          :page-size="table.page.pageSize"
+          :total="table.page.total"
+          :layouts="['PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Sizes', 'Total']"
+          @page-change="handlePageChange1">
+        </vxe-pager>
     </div>
   </div>
 </template>
@@ -50,6 +73,7 @@ export default {
     return {
       formInline: {
         companyId: "",
+        deptId:null,
         resource: 1,
         timeType: 'MONTH',
         date: []
@@ -90,6 +114,11 @@ export default {
           align: "center",
         },
         {
+          title: "清障路段",
+          field: "roadDesc",
+          align: "center",
+        },
+        {
           title: "清障数量",
           field: "qzsl",
           align: "center",
@@ -113,6 +142,37 @@ export default {
           title: "2小时完成作业率",
           field: "within2HourComplete",
           align: "center",
+        },
+        {
+          title: "清障类型",
+          align: "center",
+          children: [
+            { field: 'sgTotal', title: '事故',align: "center", },
+            { field: 'gzTotal', title: '故障',align: "center", },
+            { field: 'qtTotal', title: '其它',align: "center", },
+          ]
+        },
+        {
+          title: "信息来源",
+          align: "center",
+          children: [
+            { field: 'xxzxTotal', title: '信息中心',align: "center", },
+            { field: 'xcTotal', title: '巡查',align: "center", },
+            { field: 'sjTotal', title: '司机',align: "center", },
+          ]
+        },
+        {
+          title: "清障车辆类型数量",
+          align: "center",
+          children: [
+            { field: 'vehicleClass1', title: '1类',align: "center", },
+            { field: 'vehicleClass2', title: '2类',align: "center", },
+            { field: 'vehicleClass3', title: '3类',align: "center", },
+            { field: 'vehicleClass4', title: '4类',align: "center", },
+            { field: 'vehicleClass5', title: '5类',align: "center", },
+            { field: 'vehicleClass6', title: '6类',align: "center", },
+
+          ]
         },
       ],
     };
@@ -153,7 +213,11 @@ export default {
         }
       }
     },
-
+    handlePageChange1 ({ currentPage, pageSize }) {
+      this.table.page.currentPage = currentPage
+      this.table.page.pageSize = pageSize
+      this.getData()
+            },
     exportReport() {
       this.table.loading = true;
       switch (this.formInline.resource) {
@@ -217,11 +281,12 @@ export default {
         pageSize: this.table.page.pageSize,
       };
       const res = await getlistQZJYReport(param);
+      console.log(res.data);
       // console.log(res);
       // this.table.datas = res.rows;
       // this.table.page.total = res.total;
-      this.table.datas = res.data;
-      this.table.page.total = res.data.length;
+      this.table.datas = res.rows;
+      this.table.page.total = res.total;
       this.table.loading = false;
     },
   },
