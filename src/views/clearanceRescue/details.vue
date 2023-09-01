@@ -367,7 +367,7 @@
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">加油情况:</div>
-                  <div class="right">{{ detailInfo.isRefuel == 1 ? detailInfo.refuel : '否' }}</div>
+                  <div class="right">{{ detailInfo.refuel > 0 ? detailInfo.refuel+' L' : '否' }}</div>
                 </div>
               </el-col>
             </el-row>

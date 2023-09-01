@@ -449,6 +449,7 @@ export default {
       });
     },
     renXcli(item) {
+      console.log(item);
       if (!item.endMileage) item.endMileage = 0
       if (!item.startMileage) item.startMileage = 0
       return Number(item.endMileage) - Number(item.startMileage)

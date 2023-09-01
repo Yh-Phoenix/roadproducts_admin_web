@@ -21,6 +21,27 @@
         <template #optionStartLineKmLevel="{ row }">
           {{ renText(row.startLineKmLevel, row.endLineMLevel) }}
         </template>
+
+        <template #rampDesc="{ row }">
+          <p v-for="r in row.rampList" :key="r.id">{{ r.rampDesc}}</p>
+        </template>
+
+        <template #startLineMileage="{ row }">
+          <p v-for="r in row.rampList" :key="r.id">{{r.startLineMileage}}</p>
+        </template>
+
+        <template #endLineMileage="{ row }">
+          <p v-for="r in row.rampList" :key="r.id">{{r.endLineMileage}}</p>
+        </template>
+
+        <template #highWayWidth="{ row }">
+          <p v-for="r in row.rampList" :key="r.id">{{ r.highWayWidth}}</p>
+        </template>
+
+        <template #highWayLength="{ row }">
+          <p v-for="r in row.rampList" :key="r.id">{{ r.highWayLength}}</p>
+        </template>
+
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
@@ -114,23 +135,48 @@ export default {
         },
         {
           title: "互通名称",
-          field: "interFlowDesc",
+          field: "interflowDesc",
+          align: "center",
+        },
+        // {
+        //   title: "互通桩号",
+        //   field: "startLineKmLevel",
+        //   slots: { default: "optionStartLineKmLevel" },
+        //   align: "center",
+        // },
+        // {
+        //   title: "匝道数量",
+        //   field: "rampCount",
+        //   align: "center",
+        // },
+        {
+          title: "匝道名称（方向）",
+          // field: "rampDesc",
+          slots: { default: "rampDesc" },
           align: "center",
         },
         {
-          title: "互通桩号",
-          field: "startLineKmLevel",
-          slots: { default: "optionStartLineKmLevel" },
+          title: "起点桩号",
+          // field: "startLineKmLevel",
+          slots: { default: "startLineMileage" },
           align: "center",
         },
         {
-          title: "匝道数量",
-          field: "rampCount",
+          title: "终点桩号",
+          slots: { default: "endLineMileage" },
+
           align: "center",
         },
         {
-          title: "匝道总长度",
-          field: "rampDistance",
+          title: "路面长度（m）",
+          slots: { default: "highWayLength" },
+
+          align: "center",
+        },
+        {
+          title: "路面宽度（m）",
+          slots: { default: "highWayWidth" },
+
           align: "center",
         },
         {
@@ -261,7 +307,7 @@ export default {
       }, 500);
     },
     handleEdit(row) {
-    
+
       this.$refs.details.getInfo(row.roadId);
       this.$refs.details.setUrl("edit");
       this.$refs.details.setIsShowBtn(true);
