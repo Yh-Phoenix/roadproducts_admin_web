@@ -16,14 +16,14 @@
               <el-input v-model="ruleForm.nickName" maxlength="30" placeholder="请输入"></el-input>
             </el-form-item>
           </el-col>
-          <el-col :span="9">
+          <!-- <el-col :span="9">
             <el-form-item label="是否为用户：" prop="status">
               <el-select v-model="ruleForm.status" placeholder="请选择" class="width100">
                 <el-option label="是" value="0" />
                 <el-option label="否" value="2" />
               </el-select>
             </el-form-item>
-          </el-col>
+          </el-col> -->
         </el-row>
         <el-row v-if="reqUrl == 'add'">
           <el-col :span="9">
@@ -128,7 +128,7 @@
               @returnResDel="_returnResDel" />
           </el-form-item>
         </el-row>
-      
+
         <el-row>
           <el-col :span="20">
             <el-form-item label="备注：" prop="remark">
@@ -179,7 +179,7 @@
 
 <script>
 import { TreeDept } from "@/api/system/dept";
-import { getDeptList, getSystemDeptList, getDictList, getSystemDeptLists } from "@/api/common.js";
+import { getDeptList, getSystemDeptList, getDictList, getSystemDeptLists, getPostList } from "@/api/common.js";
 import { listUserAdd, listUserInfo } from "@/api/organizationManagement.js";
 import upload from "@/components/upload/upload";
 const checkIdcard = (s) => {
@@ -297,7 +297,7 @@ export default {
         remark: "",
       },
       // -------------
-
+      postList: [],
       filesList: [],
       imgsList: [],
       staffTitleInfosList: [],
@@ -353,7 +353,7 @@ export default {
 
     // 级联选择器
     handleChange(id) {
-      this.ruleForm.deptId = id[id.length - 1]
+      this.ruleForm.orgId = id[id.length - 1]
     },
 
     // 根据身份证获取年龄
@@ -427,10 +427,11 @@ export default {
 
       const res1 = await TreeDept(crow.deptId)
 
-     
       // const res1 = await getDeptList({ parentId: crow.deptId, status: 0 });
       this.DWList = res1.data;
       // console.log(this.DWList);
+
+
     },
     submitForm(formName) {
       // for (let i = 0; i < this.DWList.length; i++) {
@@ -492,6 +493,11 @@ export default {
       this.filesList = [];
       this.imgsList = [];
       this.$refs[formName].resetFields();
+ 
+      for (const key in this.ruleForm) {
+        this.ruleForm[key] = undefined
+      }
+      console.log(this.ruleForm);
     },
     setUrl(v) {
       this.reqUrl = v;
@@ -499,8 +505,12 @@ export default {
     },
     async getUser() {
       const res = await listUserInfo();
-      this.postOptions = res.posts;
+      // this.postOptions = res.posts;
       this.roleOptions = res.roles;
+
+      const { rows } = await getPostList()
+      // console.log(rows);
+      this.postOptions = rows
     },
     change(e) {
       this.$forceUpdate();
@@ -512,8 +522,14 @@ export default {
       this.ruleForm.orgId = res.data.deptId;
       this.ruleForm.postIds = res.postIds;
       this.ruleForm.roleIds = res.roleIds;
-      console.log(res);
-      this.postOptions = res.posts;
+      this.ruleForm.sex = res.data.sex ? String(res.data.sex) : '';
+
+      // console.log(res);
+
+      const { rows } = await getPostList()
+      this.postOptions = res.posts.length > 0 ? res.posts : rows;
+      // console.log(this.postOptions);
+
       this.roleOptions = res.roles;
       const ig = res.data,
         ls = [],

@@ -47,8 +47,7 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-      <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="600" @page-change="handlePageChange"
+      <vxe-grid border   resizable auto-resize max-height="600" @page-change="handlePageChange"
          :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
       <vxe-pager
@@ -193,26 +192,26 @@ export default {
   methods: {
 
     // 表格合并咧方法
-    colspanMethod({ row, $rowIndex, column, data }) {
-      // console.log(row);
-      let fields = ['companyDesc', 'orgDesc']
-      let cellValue = row[column.property]
-      if (cellValue && fields.includes(column.property)) {
-        let prevRow = data[$rowIndex - 1]
-        let nextRow = data[$rowIndex + 1]
-        if (prevRow && prevRow[column.property] == cellValue) {
-          return { rowspan: 0, colspan: 0 }
-        } else {
-          let countRowspan = 1
-          while (nextRow && nextRow[column.property] == cellValue) {
-            nextRow = data[++countRowspan + $rowIndex]
-          }
-          if (countRowspan > 1) {
-            return { rowspan: countRowspan, colspan: 1 }
-          }
-        }
-      }
-    },
+    // colspanMethod({ row, $rowIndex, column, data }) {
+    //   console.log(column);
+    //   let fields = ['companyDesc', 'orgDesc']
+    //   let cellValue = row[column.property]
+    //   if (cellValue && fields.includes(column.property)) {
+    //     let prevRow = data[$rowIndex - 1]
+    //     let nextRow = data[$rowIndex + 1]
+    //     if (prevRow && prevRow[column.property] == cellValue) {
+    //       return { rowspan: 0, colspan: 0 }
+    //     } else {
+    //       let countRowspan = 1
+    //       while (nextRow && nextRow[column.property] == cellValue) {
+    //         nextRow = data[++countRowspan + $rowIndex]
+    //       }
+    //       if (countRowspan > 1) {
+    //         return { rowspan: countRowspan, colspan: 1 }
+    //       }
+    //     }
+    //   }
+    // },
     handlePageChange1 ({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage
       this.table.page.pageSize = pageSize

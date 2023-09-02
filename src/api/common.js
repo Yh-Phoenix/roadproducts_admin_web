@@ -6,30 +6,41 @@ export function reqRoadProductsList(data) {
     method: 'post',
     data: data
   })
-} 
+
+ 
+}
+
+ // 获取岗位列表
+ export function getPostList() {
+  return request({
+    url: `/system/post/list`,
+    method: 'get',
+  })
+}
+
 // 获取部门树
 export function getDepartmentTree(ancestors) {
   return request({
     url: `/system/dept/getOrgTree?ancestors=${ancestors}`,
     method: 'get',
   })
-} 
+}
 
 
 // 获取部门信息
-export function  getDepartmentList(ancestors) {
+export function getDepartmentList(ancestors) {
   // 传公司id
   return request({
     url: `/system/user/deptTree?ancestors=${ancestors}`,
     method: 'get',
   })
-} 
+}
 
 
 // 获取公司列表
 export function getSystemDeptList(data) {
   return request({
-    url: `/system/dept/list?parentId=${data.parentId?data.parentId:''}&status=${data.status}`,
+    url: `/system/dept/list?parentId=${data.parentId ? data.parentId : ''}&status=${data.status}`,
     // url: `/system/dept/listDept?parentId=${data.parentId}&status=${data.status}`,
     method: 'get',
     data: data
@@ -49,7 +60,7 @@ export function getSystemDeptLists(data) {
 export function getDeptList(data) {
   return request({
     // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
-    url: `/system/dept/listDept?parentId=${data.parentId}&status=${data.status}`, 
+    url: `/system/dept/listDept?parentId=${data.parentId}&status=${data.status}`,
     method: 'get',
     data: data
   })
@@ -122,8 +133,8 @@ export function uploadFile(data) {
     url: `/roadProducts/attach/upload`,
     method: 'post',
     data,
-    headers:{
-      'Content-Type':'multipart/form-data'
+    headers: {
+      'Content-Type': 'multipart/form-data'
     }
   })
 }
