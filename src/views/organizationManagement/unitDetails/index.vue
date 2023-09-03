@@ -52,7 +52,7 @@
   </div>
 </template>
 <script >
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList,getDeptListByUser, getDictList } from "@/api/common.js";
 
 // import {
 //   orgGetAllRoadInfo,
@@ -94,7 +94,8 @@ export default {
       // }
     },
     async initData() {
-      const res2 = await getDeptList({ parentId: 10137, status: 0 });
+      const res2 = await getDeptListByUser();
+      console.log(res2);
       this.depList = res2.data;
     },
     changeCompany(e) {

@@ -207,6 +207,7 @@ export default {
       SYZTList: [],
       cllxList: [],
       depList: [],
+      nylxList:[],
       crow: {},
       ruleForm: {
         companyId: "",
