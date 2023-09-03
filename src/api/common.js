@@ -57,6 +57,16 @@ export function getSystemDeptLists(data) {
   })
 }
 // 获取公司列表
+export function getSystemDeptListsByAncest(data) {
+  return request({
+    // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
+    // url: `/system/dept/listDept?parentId=${data.parentId}&status=${data.status}&ancestors=${data.ancestors}&type=${data.type}`,
+    url: `/system/dept/listDept?status=${data.status}&ancestors=${data.ancestors}`,
+    method: 'get',
+    data: data
+  })
+}
+// 获取公司列表
 export function getDeptList(data) {
   return request({
     // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,

@@ -36,6 +36,7 @@
   export default {
     data() {
       return {
+        isDept:false,
         formInline: {
           companyId:null,
           // resource: 1,
@@ -90,7 +91,7 @@
             this.formInline.date = []
           }
         }
-      }
+      },
     },
     mounted() {
       this.getDptData();
@@ -142,6 +143,23 @@
         this.depList = res.data;
       },
       resetForm(formName) {
+        if(this.formInline.companyId){
+          this.columns = [
+          {
+            title: "路产里程情况",
+            align: "center",
+            children: [
+              { field: 'companyDesc', title: '所属公司',align: "center", },
+              { field: 'total', title: '路段总长(km)',align: "center", },
+              { field: 'zxMileage', title: '主线路段里程(km)',align: "center", },
+              { field: 'fzxMileage', title: '匝道、连接线里程(km)',align: "center", },
+              { field: 'qlMileage', title: '桥梁里程(km)',align: "center", },
+              { field: 'sdMileage', title: '隧道里程(km)',align: "center", },
+              { field: 'qsRatio', title: '桥隧占比',align: "center", },
+            ]
+          },
+        ]
+        }
         this.formInline.companyId = null
         this.getData()
       },
@@ -151,6 +169,28 @@
         this.getData();
       },
       async getData() {
+        if(this.formInline.companyId && !this.isDept){
+          this.columns =  [
+          {
+            title: "路产里程情况",
+            align: "center",
+            children: [
+              { field: 'companyDesc', title: '所属公司',align: "center", },
+              {title: "单位名称",field: "deptDesc", align: "center",},
+              { field: 'total', title: '路段总长(km)',align: "center", },
+              { field: 'zxMileage', title: '主线路段里程(km)',align: "center", },
+              { field: 'fzxMileage', title: '匝道、连接线里程(km)',align: "center", },
+              { field: 'qlMileage', title: '桥梁里程(km)',align: "center", },
+              { field: 'sdMileage', title: '隧道里程(km)',align: "center", },
+              { field: 'qsRatio', title: '桥隧占比',align: "center", },
+            ]
+          },
+        ],
+        this.isDept = true
+        }
+        if(!this.formInline.companyId){
+          this.isDept = false
+        }
         this.table.loading = true;
         const param = {
           ...this.formInline,

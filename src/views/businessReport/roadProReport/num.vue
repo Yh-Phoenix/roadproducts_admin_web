@@ -44,6 +44,7 @@
   export default {
     data() {
       return {
+        isDept:false,
         formInline: {
           companyId:null,
           // resource: 1,
@@ -190,6 +191,49 @@
       },
       resetForm(formName) {
         // this.$refs[formName].resetFields();
+        if(this.formInline.companyId){
+          this.columns = [
+          {
+            title: "路产里程情况",
+            align: "center",
+            children: [
+              { field: 'companyDesc', title: '所属公司',align: "center", },
+              { title: '路段情况',align: "center", 
+              children:[
+              { field: 'zxCount', title: '主线路段(个)',align: "center", },
+              { field: 'zdCount', title: '匝道(个)',align: "center", },
+              { field: 'ljxCount', title: '连接线(个)',align: "center", },
+              { field: 'htCount', title: '互通数(个)',align: "center", },
+              ]
+                },
+              {  title: '桥梁情况',align: "center",
+              children:[
+              { field: 'mainBridgeCount', title: '主线桥(座)',align: "center", },
+              { field: 'rampBridgeCount', title: '匝道桥(座)',align: "center", },
+              { field: 'transferBridgeCount', title: '渡桥(座)',align: "center", },
+              { field: 'connectingBridgeCount', title: '连接线桥(座)',align: "center", },
+              { field: 'overpassCount', title: '跨线天桥(座)',align: "center", },
+              { field: 'bridgeTotalCount', title: '桥梁合计(座)',align: "center", },
+              ]
+             },
+             {  title: '涵洞情况',align: "center",
+              children:[
+              { field: 'mainLineCulvertCount', title: '主线涵洞(座)',align: "center", },
+              { field: 'rampCulvertCount', title: '匝道涵洞(座)',align: "center", },
+              { field: 'connectingLineCulvertCount', title: '连接线涵洞(座)',align: "center", },
+              { field: 'offLineCulvertCount', title: '线外涵洞(座)',align: "center", },
+              { field: 'culvertTotalCount', title: '涵洞合计(座)',align: "center", },
+              ]
+             },
+              {  title: '隧道情况',align: "center",
+              children:[
+              { field: 'tunnelCount', title: '隧道(座)',align: "center", },
+              ]
+            },
+            ]
+          },
+        ]
+        }
         this.formInline.companyId = null
         this.getData()
       },
@@ -202,20 +246,55 @@
         this.getData()
       },
       async getData() {
+        if(this.formInline.companyId && !this.isDept){
+          this.columns =  [
+          {
+            title: "路产里程情况",
+            align: "center",
+            children: [
+              { field: 'companyDesc', title: '所属公司',align: "center", },
+              {title: "单位名称",field: "deptDesc", align: "center",},
+              { title: '路段情况',align: "center", 
+              children:[
+              { field: 'zxCount', title: '主线路段(个)',align: "center", },
+              { field: 'zdCount', title: '匝道(个)',align: "center", },
+              { field: 'ljxCount', title: '连接线(个)',align: "center", },
+              { field: 'htCount', title: '互通数(个)',align: "center", },
+              ]
+                },
+              {  title: '桥梁情况',align: "center",
+              children:[
+              { field: 'mainBridgeCount', title: '主线桥(座)',align: "center", },
+              { field: 'rampBridgeCount', title: '匝道桥(座)',align: "center", },
+              { field: 'transferBridgeCount', title: '渡桥(座)',align: "center", },
+              { field: 'connectingBridgeCount', title: '连接线桥(座)',align: "center", },
+              { field: 'overpassCount', title: '跨线天桥(座)',align: "center", },
+              { field: 'bridgeTotalCount', title: '桥梁合计(座)',align: "center", },
+              ]
+             },
+             {  title: '涵洞情况',align: "center",
+              children:[
+              { field: 'mainLineCulvertCount', title: '主线涵洞(座)',align: "center", },
+              { field: 'rampCulvertCount', title: '匝道涵洞(座)',align: "center", },
+              { field: 'connectingLineCulvertCount', title: '连接线涵洞(座)',align: "center", },
+              { field: 'offLineCulvertCount', title: '线外涵洞(座)',align: "center", },
+              { field: 'culvertTotalCount', title: '涵洞合计(座)',align: "center", },
+              ]
+             },
+              {  title: '隧道情况',align: "center",
+              children:[
+              { field: 'tunnelCount', title: '隧道(座)',align: "center", },
+              ]
+            },
+            ]
+          },
+        ],
+        this.isDept = true
+        }
+        if(!this.formInline.companyId){
+          this.isDept = false
+        }
         this.table.loading = true;
-        // switch (this.formInline.resource) {
-        //   case 1:
-        //     this.formInline.timeType = 'MONTH';
-        //     break;
-        //   case 2:
-        //     this.formInline.timeType = 'YEAR';
-        //     break;
-        //   case 3:
-        //     this.formInline.timeType = 'CUSTOM';
-        //     this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-        //     this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-        //     break;
-        // }
         const param = {
           ...this.formInline,
           pageNum: this.table.page.currentPage,

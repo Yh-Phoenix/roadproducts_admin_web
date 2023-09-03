@@ -93,7 +93,7 @@
 
 <script>
 import { getCarNumReport,getCarMileage } from '@/api/businessReport/index.js'
-import { getDeptList,getDeptListByOurSelf } from "@/api/common.js";
+import { getDeptList,getDeptListByOurSelf,getSystemDeptListsByAncest } from "@/api/common.js";
 import {getDicts} from '@/api/system/dict/data'
 export default {
   data() {
@@ -395,7 +395,7 @@ export default {
           field: "deptDesc",
           align: "center",
         },)
-        const res2 = await getDeptList({ parentId: this.formInline.companyId, status: 0 });
+        const res2 = await getSystemDeptListsByAncest({ ancestors: this.formInline.companyId, status: 0 });
         this.departmentList = res2.data
         this.getData()
       }
@@ -453,7 +453,7 @@ export default {
     }
     }else{
       if(typeof(value) == 'number'){
-      const res = await getDeptList({ parentId: value, status: 0 });
+      const res = await getSystemDeptListsByAncest({ ancestors: value, status: 0 });
       this.formInline.deptId = null
       this.departmentList = res.data;
     }else{
@@ -507,8 +507,8 @@ export default {
       const res = await getCarNumReport(param);
       this.table.datas = res.data;
       this.table.loading = false;
-      const res2 = await getDictList({ dictType: "vehicle_class" });
-      this.CLFLList = res2.rows;
+      // const res2 = await getDictList({ dictType: "vehicle_class" });
+      // this.CLFLList = res2.rows;
     },
     async getData1() {
       this.table1.loading = true;

@@ -44,7 +44,7 @@
   <script>
   import moment from 'moment'
   import { gerPersonReport } from '@/api/businessReport/index.js'
-  import { getDeptList,getDeptListByOurSelf } from "@/api/common.js";
+  import { getDeptList,getDeptListByOurSelf,getSystemDeptListsByAncest } from "@/api/common.js";
   export default {
     data() {
       return {
@@ -144,7 +144,7 @@
           this.formInline.companyId = value.row.companyId
           const res1 = await getDeptList({ parentId: this.formInline.companyType, status: 0 });
           this.depList = res1.data;
-          const res2 = await getDeptList({ parentId: this.formInline.companyId, status: 0 });
+          const res2 = await getSystemDeptListsByAncest({ ancestors: this.formInline.companyId, status: 0 });
           this.departList = res2.data
           this.isShow = true
           this.columns.splice(1,0, {
@@ -204,7 +204,7 @@
         }else{
           this.formInline.deptId =null
           if(typeof(value) == 'number'){
-          const res = await getDeptList({ parentId: value, status: 0 });
+          const res = await getSystemDeptListsByAncest({ ancestors: value, status: 0 });
           this.departList = res.data;
         }else{
           this.formInline.companyId = null
