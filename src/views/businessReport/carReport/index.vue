@@ -507,6 +507,8 @@ export default {
       const res = await getCarNumReport(param);
       this.table.datas = res.data;
       this.table.loading = false;
+      const res2 = await getDictList({ dictType: "vehicle_class" });
+      this.CLFLList = res2.rows;
     },
     async getData1() {
       this.table1.loading = true;

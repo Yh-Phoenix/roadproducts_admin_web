@@ -251,7 +251,6 @@ export default {
     },
     _returnResDel(items) {
       this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
-
     },
 
     async getstateList() { },

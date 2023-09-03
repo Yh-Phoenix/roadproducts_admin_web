@@ -19,7 +19,8 @@
       <el-form-item label="岗位" prop="postIds">
         <!-- @change="changeCompany"  -->
         <el-select v-model="formInline.postIds" clearable placeholder="请选择">
-          <el-option v-for="item in table.datas.postIds" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          <el-option v-for="item in postList" :key="item.deptId" :label="item.postName"
+            :value="item.postId"></el-option>
         </el-select>
       </el-form-item>
 
@@ -66,7 +67,7 @@
   </div>
 </template>
 <script >
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList, getDictList, getPostList } from "@/api/common.js";
 import { reqUserDel } from "@/api/organizationManagement.js";
 import { listUser } from "@/api/system/user.js";
 import { TreeDept } from "@/api/system/dept";
@@ -103,7 +104,7 @@ export default {
   },
   data() {
     return {
-      cascaderKey:0,
+      cascaderKey: 0,
       isShowAdd: false,
       isShowUser: false,
       formInline: {
@@ -118,6 +119,7 @@ export default {
       },
       crow: {},
       DWList: [],
+      postList:[],
       table: {
         loading: false,
         page: {
@@ -234,6 +236,7 @@ export default {
     },
     // 级联选择器
     handleChange(id) {
+      console.log( id[id.length - 1]);
       this.formInline.deptId = id[id.length - 1]
     },
     handleDel(row) {
@@ -276,8 +279,11 @@ export default {
       this.$refs.details.setUrl("edit");
     },
     submitForm() {
-      if (!this.form.deptId) this.formInline.deptId = this.crow.deptId;
-      else this.formInline.deptId = this.form.deptId;
+      console.log(this.formInline.deptId);
+
+      // if (!this.form.deptId) this.formInline.deptId = this.crow.deptId;
+      // else this.formInline.deptId = this.form.deptId;
+
       this.getData();
     },
     async initData() {
@@ -287,6 +293,10 @@ export default {
       this.DWList = res1.data;
       console.log(this.DWList);
       // this.DWList.label = 
+
+      const {rows} = await getPostList()
+      this.postList = rows
+      console.log(rows);
     },
     resetForm(formName) {
       this.form.deptId = null;
@@ -299,6 +309,7 @@ export default {
     },
     async getData() {
       this.table.loading = true;
+      console.log(this.formInline);
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,

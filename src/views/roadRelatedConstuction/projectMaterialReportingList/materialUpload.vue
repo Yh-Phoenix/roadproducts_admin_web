@@ -84,7 +84,7 @@
 
               <div class="bg-div">
                 <div>
-                  <p>7</p>初步审核意见
+                  <p>7</p>专家意见
                 </div>
                 <!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
                 <upload :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
