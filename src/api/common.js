@@ -54,6 +54,15 @@ export function getDeptList(data) {
     data: data
   })
 }
+// 获取公司列表(自己的那个数据)
+export function getDeptListByOurSelf(data) {
+  return request({
+    // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
+    url: `/system/dept/listDept?deptId=${data.deptId}`, 
+    method: 'get',
+    data: data
+  })
+}
 // 获取人员列表(根据角色roleKey或者公司deptId)
 export function getUserList(data) {
   return request({

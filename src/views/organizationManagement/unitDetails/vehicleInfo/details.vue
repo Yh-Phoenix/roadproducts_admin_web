@@ -183,6 +183,20 @@
         </el-row>
         <el-row>
           <el-col :span="9">
+            <el-form-item label="能源类型：" prop="energy_type">
+              <el-select
+                v-model="ruleForm.energyType"
+                clearable
+                placeholder="请选择"
+              >
+                <el-option
+                  v-for="item in nylxList"
+                  :key="item.dictValue"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                ></el-option> </el-select></el-form-item
+          ></el-col>
+          <el-col :span="9">
             <el-form-item label="车辆编号：" prop="vehicleNumber">
               <el-input v-model="ruleForm.vehicleNumber" /> </el-form-item
           ></el-col>
@@ -272,6 +286,7 @@ export default {
       SYZTList: [],
       cllxList: [],
       depList: [],
+      nylxList:[],
       crow:{},
       ruleForm: {
         companyId: "",
@@ -288,6 +303,7 @@ export default {
         endLineDate: "",
         vehicleBrand: "",
         vehicleType: "",
+        energyType:null,
         approvedManned: "",
         technicalLevel: "",
         vehicleWidth: "",
@@ -330,6 +346,8 @@ export default {
       this.SYZTList = res2.rows;
       const res3 = await getDictList({ dictType: "vehicle_type" });
       this.cllxList = res3.rows;
+      const res4 = await getDictList({dictType: "energy_type"})
+      this.nylxList = res4.rows
       const res1 = await getSystemDeptLists({
         parentId: "",
         ancestors: crow.deptId,
@@ -411,8 +429,11 @@ export default {
     async getInfo(id) {
       this.isShow = true;
       const res = await reqTVehicleInfoInfo(id);
+      if(res.data.vehicleType)
+      res.data.vehicleType = res.data.vehicleType+''
+      if(res.data.energyType)
+      res.data.energyType =res.data.energyType+''
       this.ruleForm = res.data;
-      console.log(res);
       this.ruleForm.useType = this.ruleForm.useType+'';
       this.ruleForm.vehicleClass = this.ruleForm.vehicleClass+'';
       const ig = res.data,

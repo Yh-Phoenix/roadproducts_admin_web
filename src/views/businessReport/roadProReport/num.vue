@@ -4,7 +4,7 @@
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-form-item label="公司名称" prop="companyId">
-            <el-select v-model="formInline.ancestors" clearable placeholder="请选择">
+            <el-select v-model="formInline.companyId" clearable placeholder="请选择">
               <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
             </el-select>
           </el-form-item>
@@ -45,7 +45,7 @@
     data() {
       return {
         formInline: {
-          ancestors:null,
+          companyId:null,
           // resource: 1,
           // timeType: 'MONTH',
           // date: []
@@ -79,7 +79,7 @@
             title: "路产里程情况",
             align: "center",
             children: [
-              { field: 'orgDesc', title: '所属公司',align: "center", },
+              { field: 'companyDesc', title: '所属公司',align: "center", },
               { title: '路段情况',align: "center", 
               children:[
               { field: 'zxCount', title: '主线路段(个)',align: "center", },
@@ -190,7 +190,7 @@
       },
       resetForm(formName) {
         // this.$refs[formName].resetFields();
-        this.formInline.ancestors = null
+        this.formInline.companyId = null
         this.getData()
       },
       handlePageChange({ currentPage, pageSize }) {

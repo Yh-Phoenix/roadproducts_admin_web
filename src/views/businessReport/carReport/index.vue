@@ -1,21 +1,32 @@
 <!-- 清障救援报表 -->
 <template>
   <div class="app-container">
-    <div class="params">
+    <el-button @click="returnData" v-show="!typeShow || !mileageShow" style="margin: 10px 0;">返回</el-button>
+    <div style="margin: 10px 0;" v-show="typeShow && mileageShow">
+      <el-button :type="activeName =='first'?'primary':''" @click="handleClick('first')">车辆数量</el-button>
+      <el-button :type="activeName =='second'?'primary':''" @click="handleClick('second')">使用年限和行驶里程数</el-button>
+    </div>
+      <div v-show="activeName =='first'">
+        <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="公司名称" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择"  @change ='companyChange'>
+        <el-form-item label="公司类型" prop="companyId" v-show="typeShow">
+          <el-select v-model="formInline.companyType" clearable placeholder="请选择"  @change ="value =>companyChange(value,'type')">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="所属部门" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+        <el-form-item label="公司名称" prop="companyId">
+          <el-select v-model="formInline.companyId" :disabled="!typeShow" clearable placeholder="请选择" @change ="value =>companyChange(value,'other')">
             <el-option v-for="item in departList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="车辆类型" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择">
-            <el-option v-for="item in carTypeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+        <el-form-item label="所属部门" prop="companyId" v-show="deptShow">
+          <el-select v-model="formInline.deptId" clearable placeholder="请选择">
+            <el-option v-for="item in departmentList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="车辆能源类型" prop="companyId">
+          <el-select v-model="formInline.energyType" clearable placeholder="请选择">
+            <el-option v-for="item in careEnergyTypeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -26,38 +37,108 @@
         </el-form-item>
       </el-form>
       <el-row>
-        <el-button type="primary" @click="exportReport()">导出报表<i class="el-icon-arrow-right"></i></el-button>
+        <el-button type="primary" @click="exportReport('num')">导出报表<i class="el-icon-arrow-right"></i></el-button>
       </el-row>
     </div>
-    <!-- 表格数据 -->
+          <!-- 表格数据 -->
     <div>
       <!-- :pager-config="table.page" 分页功能(暂时不要) -->
       <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="600" @page-change="handlePageChange"
-         :loading="table.loading" :columns="columns" :data="table.datas">
+         :loading="table.loading" :columns="columns" :data="table.datas" @cell-click="cellClickEvent">
       </vxe-grid>
     </div>
+      </div>
+      <div v-show="activeName == 'second'">
+        <div class="params">
+      <el-form :inline="true" ref="ruleForm1" :model="formInline">
+        <el-form-item label="公司类型" prop="companyId" >
+          <el-select v-model="formInline.companyType" :disabled="!mileageShow" clearable placeholder="请选择"  @change ="value =>companyChange(value,'type')">
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="公司名称" prop="companyId" >
+          <el-select v-model="formInline.companyId" :disabled="!mileageShow" clearable placeholder="请选择" >
+            <el-option v-for="item in departList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="车辆类型" prop="companyId">
+          <el-select v-model="formInline.type" clearable placeholder="请选择" >
+            <el-option v-for="item in carTypeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="车辆能源类型" prop="companyId">
+          <el-select v-model="formInline.energyType" clearable placeholder="请选择">
+            <el-option v-for="item in careEnergyTypeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="getData1">查询</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="resetForm('ruleForm1')">重置</el-button>
+        </el-form-item>
+      </el-form>
+      <el-row>
+        <el-button type="primary" @click="exportReport('exportMeleage')">导出报表<i class="el-icon-arrow-right"></i></el-button>
+      </el-row>
+    </div>
+    <div>
+      <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="600" @page-change="handlePageChange"
+         :loading="table1.loading" :columns="column1s" :data="table1.datas"   @cell-click="cellClickEvent">
+      </vxe-grid>
+    </div>
+      </div>
   </div>
 </template>
 
 <script>
-import moment from 'moment'
-import { getlistQZJYReport } from '@/api/businessReport/index.js'
-import { getDeptList } from "@/api/common.js";
+import { getCarNumReport,getCarMileage } from '@/api/businessReport/index.js'
+import { getDeptList,getDeptListByOurSelf } from "@/api/common.js";
 import {getDicts} from '@/api/system/dict/data'
 export default {
   data() {
     return {
+      typeShow:true,
+      deptShow:false,
+      mileageShow:true,
       formInline: {
-        companyId: "",
-        resource: 1,
-        timeType: 'MONTH',
-        date: []
+        companyType:null,
+        companyId: null,
+        type:null,
+        deptId:null,
+        energyType:null
       },
       depList: [],
       departList:[],
+      departmentList:[],
+      careEnergyTypeList:[],
       carTypeList:[],
+      activeName:'first',
       // 表格配置
       table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: "left",
+          pageSizes: [10, 20, 50],
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
+        },
+        datas: [],
+      },
+      // 表格配置
+      table1: {
         loading: false,
         page: {
           total: 0,
@@ -85,80 +166,185 @@ export default {
           field: "companyDesc",
           align: "center",
         },
-        {
-          title: "单位名称",
-          field: "orgDesc",
-          align: "center",
-        },
+        // {
+        //   title: "单位名称",
+        //   field: "orgDesc",
+        //   align: "center",
+        // },
         {
           title: "巡查车辆情况",
           align: "center",
-          children: [
-            { field: 'nickname', title: '在用车辆数量(辆)',align: "center", },
-            { field: 'age', title: '维修维保数量(辆)',align: "center", },
-            { field: 'age', title: '巡查车辆总计(辆)',align: "center", },
+          children:[{
+            title: "车辆数量(辆)",
+            align: "center",
+            children: [
+            { field: 'xcInUseCount', title: '在用',align: "center", },
+            { field: 'xcMaintainCount', title: '维修维保',align: "center", },
+            { field: 'xcTotalCount', title: '合计',align: "center", },
+          ]
+          },
+          {
+            title: "车辆类型(辆)",
+            align: "center",
+            children: [
+            { field: 'xcJCCount', title: '轿车',align: "center", },
+            { field: 'xcPKCCount', title: '皮卡车',align: "center", },
+            { field: 'xcQTCount', title: '合计',align: "center", },
+          ]
+          }]
+        },
+        {
+          title: "清障车辆情况",
+          align: "center",
+          children:[{
+            title: "车辆数量(辆)",
+            align: "center",
+            children: [
+            { field: 'qzInUseCount', title: '在用',align: "center", },
+            { field: 'qzMaintainCount', title: '维修维保',align: "center", },
+            { field: 'qzTotalCount', title: '合计',align: "center", },
+          ]
+          },
+          {
+            title: "车辆类型(辆)",
+            align: "center",
+            children: [
+            { field: 'qzPBCCount', title: '平板车',align: "center", },
+            { field: 'qzTDCCount', title: '拖吊车',align: "center", },
+            { field: 'qzDCCount', title: '旋转型（吊车）',align: "center", },
+            { field: 'qzQTCount', title: '其它',align: "center", },
+          ]
+          }]
+        }
+      ],
+      column1s:[
+          {
+            title: "所属公司",
+            field: "companyDesc",
+            align: "center",
+          },
+          // {
+          //   title: "单位名称",
+          //   field: "orgDesc",
+          //   align: "center",
+          // },
+        {
+          title: "巡查车辆情况",
+          align: "center",
+          children:[
+          {
+            title: "使用年限",
+            align: "center",
+            children:[
+              {
+                title: "3年以内",
+                field: "xcVehicleLifeWithin3Years",
+                align: "center",
+              }, 
+              {
+                title: "3-5年",
+                field: "xcVehicleLife3To5Years",
+                align: "center",
+              }, 
+              {
+                title: "6-10年",
+                field: "xcVehicleLife6To10Years",
+                align: "center",
+              }, 
+              {
+                title: "10年以上",
+                field: "xcVehicleLifeMoreThan10Years",
+                align: "center",
+              }, 
+            ]
+          },
+          {
+            title: "行驶里程数",
+            align: "center",
+            children:[
+              {
+                title: "10万以内",
+                field: "xcVehicleMileageWithin10",
+                align: "center",
+              }, 
+              {
+                title: "10-20万",
+                field: "xcVehicleMileage10To20",
+                align: "center",
+              }, 
+              {
+                title: "20-30万",
+                field: "xcVehicleMileage20To30",
+                align: "center",
+              }, 
+              {
+                title: "30万以上",
+                field: "xcVehicleMileageThan30",
+                align: "center",
+              }, 
+            ]
+          },
           ]
         },
         {
           title: "清障车辆情况",
           align: "center",
-          children: [
-            { field: 'nickname', title: '在用车辆数量(辆)',align: "center", },
-            { field: 'age', title: '维修维保数量(辆)',align: "center", },
-            { field: 'age', title: '清障车辆总计(辆)',align: "center", },
+          children:[
+          {
+            title: "使用年限",
+            align: "center",
+            children:[
+              {
+                title: "3年以内",
+                field: "qzVehicleLifeWithin3Years",
+                align: "center",
+              }, 
+              {
+                title: "3-5年",
+                field: "qzVehicleLife3To5Years",
+                align: "center",
+              }, 
+              {
+                title: "6-10年",
+                field: "qzVehicleLife6To10Years",
+                align: "center",
+              }, 
+              {
+                title: "10年以上",
+                field: "qzVehicleLifeMoreThan10Years",
+                align: "center",
+              }, 
+            ]
+          },
+          {
+            title: "行驶里程数",
+            align: "center",
+            children:[
+              {
+                title: "10万以内",
+                field: "qzVehicleMileageWithin10",
+                align: "center",
+              }, 
+              {
+                title: "10-20万",
+                field: "qzVehicleMileage10To20",
+                align: "center",
+              }, 
+              {
+                title: "20-30万",
+                field: "qzVehicleMileage20To30",
+                align: "center",
+              }, 
+              {
+                title: "30万以上",
+                field: "qzVehicleMileageThan30",
+                align: "center",
+              }, 
+            ]
+          },
           ]
         },
-        {
-          title: "巡查车辆类型数量",
-          field: "orgDesc",
-          align: "center",
-        },
-        {
-          title: "清障车辆类型数量",
-          field: "qzsl",
-          align: "center",
-        },
-        {
-          title: "巡查车辆使用年限",
-          align: "center",
-          children: [
-            { field: 'nickname', title: '3年以内',align: "center", },
-            { field: 'age', title: '3-5年',align: "center", },
-            { field: 'age', title: '5-10年',align: "center", },
-            { field: 'age', title: '10年以上',align: "center", },
-          ]
-        },
-        {
-          title: "清障车辆使用年限",
-          align: "center",
-          children: [
-            { field: 'nickname', title: '3年以内',align: "center", },
-            { field: 'age', title: '3-5年',align: "center", },
-            { field: 'age', title: '5-10年',align: "center", },
-            { field: 'age', title: '10年以上',align: "center", },
-          ]
-        },
-        {
-          title: "巡查车辆行驶里程数(km)",
-          align: "center",
-          children: [
-            { field: 'nickname', title: '10万以内',align: "center", },
-            { field: 'nickname', title: '10-20万',align: "center", },
-            { field: 'nickname', title: '20-30万',align: "center", },
-            { field: 'nickname', title: '30万以上',align: "center", },
-          ]
-        },
-        {
-          title: "清障车辆行驶里程数(km)",
-          align: "center",
-          children: [
-            { field: 'nickname', title: '10万以内',align: "center", },
-            { field: 'nickname', title: '10-20万',align: "center", },
-            { field: 'nickname', title: '20-30万',align: "center", },
-            { field: 'nickname', title: '30万以上',align: "center", },
-          ]
-        },
-      ],
+      ]
     };
   },
   watch: {
@@ -173,14 +359,62 @@ export default {
   mounted() {
     this.getDptData();
     this.getData()
+    getDicts('energy_type').then(
+      res=>{
+        this.careEnergyTypeList = res.data
+      }
+    )
     getDicts('vehicle_type').then(
       res=>{
         this.carTypeList = res.data
       }
     )
   },
-  methods: {
 
+  methods: {
+    handleClick(value){
+      this.activeName =value
+      if(value.name == 'first'){
+        this.getData()
+      }else{
+        this.getData1()
+      }
+    },
+    async cellClickEvent(value){
+      if(value.$columnIndex == 0 && this.typeShow && this.activeName=='first'){
+        const res =  await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
+      this.formInline.companyType= res.data[0].parentId
+      this.formInline.companyId = value.row.companyId
+      const res1 = await getDeptList({ parentId: this.formInline.companyType, status: 0 });
+        this.departList = res1.data;
+        this.table.loading = true;
+        this.typeShow = false
+        this.deptShow = true
+        this.columns.splice(1,0, {
+          title: "单位名称",
+          field: "deptDesc",
+          align: "center",
+        },)
+        const res2 = await getDeptList({ parentId: this.formInline.companyId, status: 0 });
+        this.departmentList = res2.data
+        this.getData()
+      }
+      if(value.$columnIndex == 0 && this.mileageShow && this.activeName=='second'){
+        const res =  await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
+      this.formInline.companyType= res.data[0].parentId
+      this.formInline.companyId = value.row.companyId
+      const res1 = await getDeptList({ parentId: this.formInline.companyType, status: 0 });
+        this.departList = res1.data;
+        this.mileageShow = false
+        this.table1.loading = true;
+        this.column1s.splice(1,0, {
+          title: "单位名称",
+          field: "deptDesc",
+          align: "center",
+        },)
+        this.getData1()
+      }
+    },
     // 表格合并咧方法
     colspanMethod({ row, $rowIndex, column, data }) {
       // console.log(row);
@@ -202,38 +436,51 @@ export default {
         }
       }
     },
-   async companyChange(value){
-    if(typeof(value) == 'number'){
+   async companyChange(value,type){
+    if(type =='type'){
+      if(typeof(value) == 'number'){
       const res = await getDeptList({ parentId: value, status: 0 });
+      this.formInline.companyId = null
+      this.formInline.deptId = null
       this.departList = res.data;
+      this.departmentList = []
     }else{
+      this.formInline.companyType =null
+      this.formInline.companyId = null
+      this.formInline.deptId = null
       this.departList = []
+      this.departmentList = []
+    }
+    }else{
+      if(typeof(value) == 'number'){
+      const res = await getDeptList({ parentId: value, status: 0 });
+      this.formInline.deptId = null
+      this.departmentList = res.data;
+    }else{
+      this.formInline.companyId = null
+      this.formInline.deptId = null
+      this.departmentList = []
+    }
     }
     },
-    exportReport() {
-      this.table.loading = true;
-      switch (this.formInline.resource) {
-        case 1:
-          this.formInline.timeType = 'MONTH';
-          break;
-        case 2:
-          this.formInline.timeType = 'YEAR';
-          break;
-        case 3:
-          this.formInline.timeType = 'CUSTOM';
-          this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          break;
-      }
+    exportReport(value) {
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
-      this.download('/roadProducts/businessReport/exportQZJYReport', {
+      if(value == 'num'){
+      this.download('/roadProducts/businessReport/exportStatVehicleCount', {
         ...param
-      }, `清障救援报表_${new Date().getTime()}.xlsx`)
-      this.table.loading = false;
+      }, `统计车辆信息报表_${new Date().getTime()}.xlsx`)
+      this.table.loading = false;  
+      }else{
+        this.download('/roadProducts/businessReport/exportStatVehicleAgeAndMileage', {
+        ...param
+      }, `统计车辆使用年限和行驶里程数报表_${new Date().getTime()}.xlsx`)
+      this.table1.loading = false;
+      }
+
     },
     changeTJSJ(value) {
       if (value != 3) {
@@ -241,11 +488,11 @@ export default {
       }
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 });
+      const res = await getDeptList({ parentId: 100, status: 0 });
       this.depList = res.data;
     },
     resetForm(formName) {
-      this.$refs[formName].resetFields();
+      this.returnData()
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage;
@@ -254,32 +501,40 @@ export default {
     },
     async getData() {
       this.table.loading = true;
-      switch (this.formInline.resource) {
-        case 1:
-          this.formInline.timeType = 'MONTH';
-          break;
-        case 2:
-          this.formInline.timeType = 'YEAR';
-          break;
-        case 3:
-          this.formInline.timeType = 'CUSTOM';
-          this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          break;
-      }
       const param = {
         ...this.formInline,
-        pageNum: this.table.page.currentPage,
-        pageSize: this.table.page.pageSize,
       };
-      const res = await getlistQZJYReport(param);
-      // console.log(res);
-      // this.table.datas = res.rows;
-      // this.table.page.total = res.total;
+      const res = await getCarNumReport(param);
       this.table.datas = res.data;
-      // this.table.page.total = res.data.length;
       this.table.loading = false;
     },
+    async getData1() {
+      this.table1.loading = true;
+      const param = {
+        ...this.formInline,
+      };
+      const res1 = await getCarMileage(param)
+      this.table1.datas = res1.data;
+      this.table1.loading = false;
+    },
+    returnData(){
+      this.formInline.companyType = null
+      this.formInline.companyId = null
+      this.departList = [],
+      this.departmentList=[],
+      this.formInline.type =null
+      this.formInline.deptId =null
+      if(this.activeName == 'first'){
+        this.typeShow = true
+        this.deptShow = false
+        this.columns.splice(1,1)
+        this.getData()
+      }else{
+        this.mileageShow = true
+        this.column1s.splice(1,1)
+        this.getData1()
+      }
+    }
   },
 };
 </script>

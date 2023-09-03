@@ -41,6 +41,30 @@ export function getRoadMileageReport(data){
     data
   })
 }
+//  车辆数量统计报表
+export function getCarNumReport(data){
+  return request({
+    url:'/roadProducts/businessReport/statVehicleCount',
+    method:'post',
+    data
+  })
+}
+//  车辆年限和里程统计报表
+export function getCarMileage(data){
+  return request({
+    url:'/roadProducts/businessReport/statVehicleAgeAndMileage',
+    method:'post',
+    data
+  })
+}
+// 人员统计报表
+export function gerPersonReport(data){
+  return request({
+    url:'/roadProducts/businessReport/statPerson',
+    method:'post',
+    data
+  })
+}
 // 路产赔偿详情情况统计表
 export function getlistPBCXQReport(data) {
   return request({
