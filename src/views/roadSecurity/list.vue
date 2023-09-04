@@ -54,7 +54,7 @@
 
 <script>
 import { getList, reqTReportRoadInfoRemove, cancelTReportRoadInfoRemove } from "@/api/roadSecurity/index.js";
-import { getDeptList, gettVehicleInfo } from "@/api/common.js";
+import { getDeptList, gettVehicleInfo,getDeptListByUser } from "@/api/common.js";
 export default {
   data() {
     return {
@@ -228,7 +228,7 @@ export default {
       this.cllist = res.rows;
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 });
+      const res = await getDeptListByUser();
       this.depList = res.data;
     },
     handleDetail(data, type) {

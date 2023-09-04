@@ -134,7 +134,7 @@
 
 <script>
 import { reqRoadProductsOperLogList } from "@/api/propertyInfo";
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList, getDictList,getDeptListByUser } from "@/api/common.js";
 export default {
   name: "maintainRecordsList",
   data() {
@@ -231,7 +231,7 @@ export default {
       const res1 = await getDictList({ dictType: "log_business_type" });
       this.WHFSList = res1.rows;
 
-      const res2 = await getDeptList({ parentId: 10137, status: 0 });
+      const res2 = await getDeptListByUser()
       // console.log(res1.data)
       this.depList = res2.data;
     },

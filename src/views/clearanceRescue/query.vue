@@ -103,7 +103,7 @@
 
 <script>
 import { getClearanceRescueQuery, delClearanceRescueList, fallback, workOrderFallback } from '@/api/clearanceRescue/index.js'
-import { getDeptList, getDictList } from '@/api/common.js'
+import { getDeptList, getDictList,getDeptListByUser} from '@/api/common.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
@@ -303,7 +303,7 @@ export default {
       })
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 })
+      const res = await getDeptListByUser()
       this.depList = res.data
     },
     async getstateList() {

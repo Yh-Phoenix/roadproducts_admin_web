@@ -134,6 +134,7 @@ import {
   getDeptList,
   gettVehicleInfo,
   getMainRoadInfoList,
+  getDeptListByUser
 } from "@/api/common.js";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
@@ -335,7 +336,7 @@ export default {
       this.cllist = res.rows;
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 });
+      const res = await getDeptListByUser();
       this.depList = res.data;
     },
     handlePrint(data, type) {

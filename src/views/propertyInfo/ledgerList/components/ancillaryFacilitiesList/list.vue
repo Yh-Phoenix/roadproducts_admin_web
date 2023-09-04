@@ -96,7 +96,7 @@ import {
   reqUnMainLinkInfoList,
   reqRoadTypeTreeList
 } from "@/api/propertyInfo";
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList, getDictList,getDeptListByUser } from "@/api/common.js";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
@@ -499,7 +499,7 @@ export default {
       this.ssTypeList = res.rows;
       const res1 = await getDictList({ dictType: "accessory_ss_location" });
       this.sswzList = res1.rows;
-      const res2 = await getDeptList({ parentId: 10137, status: 0 });
+      const res2 = await getDeptListByUser()
       // console.log(res1.data)
       this.depList = res2.data;
     },

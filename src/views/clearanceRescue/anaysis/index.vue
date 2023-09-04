@@ -8,7 +8,7 @@
         <el-row>
 
           <el-col :span="5">
-            <el-form-item label-width="100px" label="公司类型" prop="orgType">
+            <el-form-item label-width="100px" label="公司类型" prop="orgType" v-if="isPower">
               <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
@@ -198,7 +198,7 @@ import moment from 'moment'
 import tChartOption from "../../echartsComponents/barChartOne";
 import pChartOption from "../../echartsComponents/pieChartThree";
 import czllChartOption from "../../echartsComponents/pieChartFour";
-import { getDeptList } from "@/api/common.js";
+import { getDeptList,getDeptListByUser } from "@/api/common.js";
 import { reqGetCount } from '@/api/clearanceRescue/index.js'
 import ItemCard from '@/components/ClearanceRescue/ItemCard.vue'
 import ChartCard from '@/components/ChartCard'
@@ -207,6 +207,7 @@ import ParamsCard from '@/components/ParamsCard';
 export default {
   data() {
     return {
+      isPower:false,
       // 作业里程总计
       totalMileage: 0,
       // 作业里程总计环比上个月
@@ -319,7 +320,18 @@ export default {
   mounted() {
     this.getDptData();
     this.getData();
-
+    this.$store.getters.userInfo.roles.map((item) =>{
+            if(item.roleKey == 'jtld' || item.admin){
+                this.isPower = true
+            }
+        })
+        if(!this.isPower){
+            getDeptListByUser().then(
+                res=>{
+                    this.depList = res.data
+                }
+            )
+        }
   },
 
   methods: {

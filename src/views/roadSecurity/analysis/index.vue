@@ -8,7 +8,7 @@
         <el-row>
 
           <el-col :span="5">
-            <el-form-item label-width="100px" label="公司类型" prop="orgType">
+            <el-form-item label-width="100px" label="公司类型" prop="orgType" v-if="isPower">
               <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
@@ -17,7 +17,8 @@
           </el-col>
 
           <el-col :span="5">
-            <el-form-item :label="roles == 'admin' ? '所属公司' : '所属中队'">
+            <!-- <el-form-item :label="roles == 'admin' ? '所属公司' : '所属中队'"> -->
+              <el-form-item label="所属公司" >
               <el-select v-model="formInline.companyId" clearable placeholder="请选择">
                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
@@ -73,7 +74,7 @@
 
 <script>
 import moment from 'moment';
-import { getDeptList } from '@/api/common.js'
+import { getDeptList,getDeptListByUser } from '@/api/common.js'
 import { getGsCountList, getIconlist } from '@/api/roadSecurity/index.js'
 import ParamsCard from '@/components/ParamsCard';
 
@@ -81,6 +82,7 @@ export default {
   components: { ParamsCard },
   data() {
     return {
+      isPower:false,
       roles: '', //admin公司角色 
       formInline: {
         orgType: '',//公司类型id
@@ -188,6 +190,18 @@ export default {
   mounted() {
     this.getDptData()
     this.getData()
+    this.$store.getters.userInfo.roles.map((item) =>{
+            if(item.roleKey == 'jtld' || item.admin){
+                this.isPower = true
+            }
+        })
+        if(!this.isPower){
+            getDeptListByUser().then(
+                res=>{
+                    this.depList = res.data
+                }
+            )
+        }
   },
   computed: {
 

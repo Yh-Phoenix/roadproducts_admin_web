@@ -4,7 +4,15 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="单位名称" prop="companyDesc">
-          <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input>
+          <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
+          <el-select v-model="formInline.companyId" placeholder="请选择单位名称">
+            <el-option
+              v-for="item in deplist"
+              :key="item.deptId"
+              :label="item.deptName"
+              :value="item.deptId">
+            </el-option>
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleQuery">查询</el-button>
@@ -31,12 +39,14 @@
 
 <script>
 import { getReportClaimQueryList, exporttReportClaimInfo ,getclaimQueryList} from '@/api/compensation/anaysis.js'
+import {getDeptListByUser} from '@/api/common.js'
 export default {
   data() {
     return {
       formInline: {
-        companyDesc: '',
+        companyId: null,
       },
+      deplist:[],
       // 表格配置
       table: {
         loading: false,
@@ -98,6 +108,11 @@ export default {
   },
   mounted() {
     this.getData()
+    getDeptListByUser().then(
+      res=>{
+        this.deplist = res.data
+      }
+    )
   },
   methods: {
     handleQuery(){
@@ -113,7 +128,8 @@ export default {
       })
     },
     resetForm(formName) {
-      this.$refs[formName].resetFields();
+      this.formInline.companyId = null
+      this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage

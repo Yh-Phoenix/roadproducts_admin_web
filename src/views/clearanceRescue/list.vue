@@ -50,7 +50,7 @@
 
 <script>
 import { getClearanceRescueList, delClearanceRescueList, cancelClearanceRescueList, getClearanceRescueQuery } from '@/api/clearanceRescue/index.js'
-import { getDeptList, getDictList } from '@/api/common.js'
+import { getDeptList, getDictList,getDeptListByUser } from '@/api/common.js'
 import { getInfo } from '@/api/login.js'
 import { mapState } from 'vuex'
 export default {
@@ -162,7 +162,7 @@ export default {
   },
   methods: {
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 })
+      const res = await getDeptListByUser()
       this.depList = res.data
     },
     async getstateList() {

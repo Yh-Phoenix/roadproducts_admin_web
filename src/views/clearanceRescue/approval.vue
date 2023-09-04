@@ -53,7 +53,7 @@
 
 <script>
 import { getClearanceRescueSHList, delClearanceRescueList } from '@/api/clearanceRescue/index.js'
-import { getDeptList, getDictList } from '@/api/common.js'
+import { getDeptList, getDictList,getDeptListByUser } from '@/api/common.js'
 export default {
   data() {
     return {
@@ -196,7 +196,7 @@ export default {
       this.stateList = res.rows
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 })
+      const res = await getDeptListByUser()
       this.depList = res.data
     },
     handleDetail(data, type) {

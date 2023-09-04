@@ -66,7 +66,7 @@ import {
   reqRoadAreaFacilitiesDel,
   reqUnMainLinkInfoList,
 } from "@/api/propertyInfo";
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList, getDictList,getDeptListByUser } from "@/api/common.js";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
@@ -161,7 +161,7 @@ export default {
       return s + j;
     },
     async initData() {
-      const res2 = await getDeptList({ parentId: 10137, status: 0 });
+      const res2 = await getDeptListByUser();
       this.depList = res2.data;
     },
     async setZDID(e) {

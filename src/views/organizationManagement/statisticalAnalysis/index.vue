@@ -7,7 +7,7 @@
                 <el-row>
 
                     <el-col :span="4">
-                        <el-form-item label-width="100px" label="公司类型" prop="orgType">
+                        <el-form-item label-width="100px" label="公司类型" prop="orgType" v-if="isPower">
                             <el-select @change="selectOrgType" v-model="orgType" clearable placeholder="选择公司">
                                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
@@ -16,8 +16,18 @@
                     </el-col>
                     
                     <el-col :span="4">
-                        <el-form-item label-width="100px" label="公司名称" prop="companyId">
+                        <el-form-item label-width="100px" label="公司名称" prop="companyId" v-if="isPower">
                             <el-select @change="selectCompany" :disabled="!companyTypeList" v-model="formInline.companyId"
+                                clearable placeholder="选择公司">
+                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+
+                    <el-col :span="4">
+                        <el-form-item label-width="100px" label="公司名称" prop="companyId" v-if="!isPower">
+                            <el-select @change="selectCompany" v-model="formInline.companyId"
                                 clearable placeholder="选择公司">
                                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
@@ -90,7 +100,7 @@
 </template>
 
 <script>
-import { getDeptList, getDepartmentList } from "@/api/common.js";
+import { getDeptList, getDepartmentList,getDeptListByUser } from "@/api/common.js";
 import ChartCard from '@/components/ChartCard'
 import { getStatisticalData } from '@/api/organizationalStructure'
 import * as echarts from 'echarts';
@@ -98,6 +108,7 @@ import * as echarts from 'echarts';
 export default {
     data() {
         return {
+            isPower:false,
             // 人员年龄统计数据
             personnelAgeVO: '',
             // 人员年龄统计echarts对象
@@ -165,7 +176,18 @@ export default {
         this.getDptData()
     },
     mounted() {
-
+        this.$store.getters.userInfo.roles.map((item) =>{
+            if(item.roleKey == 'jtld' || item.admin){
+                this.isPower = true
+            }
+        })
+        if(!this.isPower){
+            getDeptListByUser().then(
+                res=>{
+                    this.depList = res.data
+                }
+            )
+        }
         // this.$nextTick(() => this.initFn())
     },
 

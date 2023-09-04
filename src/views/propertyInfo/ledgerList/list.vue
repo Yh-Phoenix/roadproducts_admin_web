@@ -153,7 +153,7 @@
 
 <script>
 import { reqUnMainLinkInfoList, reqMainLineRampList, reqRoadTypeTreeList } from "@/api/propertyInfo";
-import { getDeptList, getDictList, getDepartmentList } from "@/api/common.js";
+import { getDeptList, getDictList, getDepartmentList,getDeptListByUser } from "@/api/common.js";
 import mainList from "./components/mainList/list.vue";
 import noMain from "./components/noMainList/list.vue";
 import tunnelList from "./components/tunnelList/list.vue";
@@ -368,7 +368,7 @@ export default {
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      const res1 = await getDeptList({ parentId: 10137, status: 0 });
+      const res1 = await getDeptListByUser()
       // console.log(res1.data)
       this.depList = res1.data;
     },
