@@ -207,16 +207,25 @@ export default {
       this.form.parentId = row.id;
     },
     handleDelete(row) {
+      const that =this
       this.$modal
         .confirm('是否确认删除名称为"' + row.label + '"的数据项？')
-        .then(function () {
-          return reqRoadTypeTreeDel(row.id);
-        })
-        .then(() => {
-          this.getList();
-          this.$modal.msgSuccess("删除成功");
-        })
+        .then(
+          function () {
+            if(row.children){
+              that.$alert('当前类型下有路产信息数据，请先去删除路产信息数据！', '系统提示', {
+                confirmButtonText: '确定',
+                callback: action => {}
+              });
+            }else{
+          reqRoadTypeTreeDel(row.id).then(res =>{
+            that.getList();
+            that.$modal.msgSuccess("删除成功");
+          }
+        )
         .catch(() => {});
+            }
+        })
     },
     /** 展开/折叠操作 */
     toggleExpandAll() {
