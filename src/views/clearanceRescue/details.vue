@@ -467,7 +467,7 @@
         </div>
       </div>
       <!-- 回访 -->
-      <div class="service-evaluation">
+      <div class="service-evaluation" v-if="hf == 1 || hf == 2 || detailInfo.rate || detailInfo.customerCommt">
         <div class="title">服务质量评价</div>
 
         <div class="content">
@@ -476,12 +476,12 @@
             <el-rate v-model="zlfw.rate"></el-rate>
           </div>
 
-          <div class="star-rating" v-if="hf == 2"><el-rate disabled v-model="detailInfo.rate"></el-rate></div>
+          <div class="star-rating" v-if="hf == 2 || detailInfo.rate"><el-rate disabled v-model="detailInfo.rate"></el-rate></div>
 
           <div class="customer-view" v-if="hf == 1"><el-input type="textarea" :rows="4" placeholder="客户意见"
               v-model="zlfw.customerCommt"></el-input>
           </div>
-          <div class="customer-view" v-if="hf == 2">
+          <div class="customer-view" v-if="hf == 2 || detailInfo.customerCommt">
             意见：{{ detailInfo.customerCommt }}
           </div>
         </div>
@@ -490,7 +490,7 @@
 
       <div class="btn">
         <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
-        <!-- <el-button @click="handleHF" type="primary" v-if="hf == 1">提交</el-button> -->
+        <el-button @click="handleHF" type="primary" v-if="hf == 1">回访提交</el-button>
         <el-button @click="goBack">返回</el-button>
       </div>
 
@@ -603,8 +603,6 @@ export default {
     this.hf = this.$route.query.type == 'hf' ? 1 : this.$route.query.type == 'xhf' ? 2 : '';
     this.getData()
     this.getCdList()
-
-
   },
   methods: {
     setShowStatus() {
@@ -703,6 +701,9 @@ export default {
       this.imgList = []
       const id = this.$route.query.id
       const res = await getInfo(id)
+      if(res.data.rate){
+        res.data.rate = Number(res.data.rate)
+      }
       this.detailInfo = res.data;
       // console.log(this.detailInfo);
       // let { data } = await fallbackInformation({ id: this.$route.query.id })
