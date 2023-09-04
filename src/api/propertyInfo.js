@@ -58,7 +58,7 @@ export function reqRoadTypeList(data) {
 
 // 台账主线和非主线列表
 export function reqlistRoadInfoByType(data) {
-  console.log(data);
+  // console.log(data);
   return request({
     url: `/roadProducts/mainRoadInfo/listRoadInfoByType`,
     method: 'post',

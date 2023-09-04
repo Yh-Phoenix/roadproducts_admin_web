@@ -23,23 +23,23 @@
         </template>
 
         <template #rampDesc="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.rampDesc}}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.rampDesc }}</p>
         </template>
 
         <template #startLineMileage="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{r.startLineMileage}}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.startLineMileage }}</p>
         </template>
 
         <template #endLineMileage="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{r.endLineMileage}}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.endLineMileage }}</p>
         </template>
 
         <template #highWayWidth="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.highWayWidth}}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.highWayWidth }}</p>
         </template>
 
         <template #highWayLength="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.highWayLength}}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.highWayLength }}</p>
         </template>
 
         <template #option="{ row }">
@@ -322,7 +322,7 @@ export default {
       this.getData();
     },
 
-    async getData() {
+    async getData(data) {
       this.table.loading = true;
 
       const param = {
@@ -336,6 +336,13 @@ export default {
       }
       param.roadTypeName = ''
       param.roadTypeCode = ''
+
+      if (data) {
+        for (const key in data) {
+          param[key] = data[key]
+        }
+      }
+   
       // console.log(param);
       const res = await reqlistRoadInfoByType(param);
       this.table.datas = res.rows;

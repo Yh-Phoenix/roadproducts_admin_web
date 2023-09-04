@@ -52,8 +52,8 @@
               formInline.roadTypeCode == '涵洞通道' ||
               formInline.roadTypeCode == '其他'
               ">
-              <el-select @focus="setRoadIsNull" v-model="formInline.roadId" clearable placeholder="请选择">
-                <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
+              <el-select @focus="setRoadIsNull" v-model="formInline.roadCode" clearable placeholder="请选择">
+                <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc" :value="item.roadCode"></el-option>
               </el-select>
             </el-form-item>
             <el-form-item label="长度分类：" prop="tunnelLengthTypeId" v-if="formInline.roadTypeCode == '隧道'">
@@ -152,8 +152,9 @@
 </template>
 
 <script>
-import { reqUnMainLinkInfoList, reqMainLineRampList, reqRoadTypeTreeList } from "@/api/propertyInfo";
-import { getDeptList, getDictList, getDepartmentList,getDeptListByUser } from "@/api/common.js";
+
+import { reqUnMainLinkInfoList, reqMainLineRampList, reqRoadTypeTreeList, getRoadLineOrgList, reqRoadTypeList } from "@/api/propertyInfo";
+import { getDeptList, getDictList, getDepartmentList, getDeptListByUser } from "@/api/common.js";
 import mainList from "./components/mainList/list.vue";
 import noMain from "./components/noMainList/list.vue";
 import tunnelList from "./components/tunnelList/list.vue";
@@ -191,6 +192,8 @@ export default {
         technicalLevel: "",
         roadTypeCode: "主线路段",
         roadTypeName: "105",
+        roadCode:'',
+        roadDesc:''
       },
       // 路产类型数据
       typeList: [],
@@ -265,7 +268,7 @@ export default {
         pageSize: 99,
       };
       const res = await getRoadLineOrgList(param);
-      // console.log(res.rows)
+      console.log(res.rows)
 
 
       this.XLList = res.rows;
@@ -290,7 +293,7 @@ export default {
       }
     },
     setRoadTypeIsNull(e) {
-      if (!this.formInline.roadId) {
+      if (!this.formInline.roadCode) {
         this.$message({
           message: "请选择路线!",
           type: "warning",
@@ -327,7 +330,11 @@ export default {
       if (this.formInline.roadTypeCode == "非主线路段") {
         this.getReqMainLineRampList();
         // console.log(this.formInline.roadTypeCode);
-        this.$refs.noMain.getData(1);
+        this.$refs.noMain.getData({
+          orgId: this.formInline.orgId,
+          companyId: this.formInline.companyId,
+          roadCode: this.formInline.roadCode,
+        });
       }
       if (this.formInline.roadTypeCode == "隧道") {
         const res3 = await getDictList({ dictType: "tunnel_length_type" });
@@ -356,14 +363,14 @@ export default {
       //     console.log({
       //       res
       //     });
-   
+
       //   }
       // );
 
       const param = {
-        orgId:this.formInline.orgId,
+        orgId: this.formInline.orgId,
         companyId: this.formInline.companyId,
-        roadId:this.formInline.roadId,
+        roadCode: this.formInline.roadCode,
         pageNum: 1,
         pageSize: 99,
       };
