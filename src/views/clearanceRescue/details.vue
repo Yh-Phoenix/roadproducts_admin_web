@@ -236,7 +236,7 @@
             </el-row>
             <el-row>
               <div style="display: flex;" v-for="(item, index) in arriveObj.fileList" :key="index">
-                <el-image style="width: 100px; height: 100px" :src="imgUrl + item.fileUrl"
+                <el-image style="width: 100px; height: 100px;object-fit: cover;" :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
               </div>
@@ -265,7 +265,7 @@
             </el-row>
             <el-row>
               <div style="display: flex;" v-for="(item, index) in workObj.fileList" :key="index + item.fileUrl">
-                <el-image style="width: 100px; height: 100px" :src="imgUrl + item.fileUrl"
+                <el-image style="width: 100px; height: 100px;object-fit: cover;" :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
               </div>
@@ -332,7 +332,7 @@
             </el-row>
             <el-row>
               <div style="display: flex;" v-for="(item, index) in overObj.fileList" :key="index">
-                <el-image style="width: 100px; height: 100px" :src="imgUrl + item.fileUrl"
+                <el-image style="width: 100px; height: 100px;object-fit: cover;" :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
               </div>
@@ -381,7 +381,7 @@
             </el-row>
             <el-row>
               <div style="display: flex;" v-for="(item, index) in homeObj.fileList" :key="index">
-                <el-image style="width: 100px; height: 100px" :src="imgUrl + item.fileUrl"
+                <el-image style="width: 100px; height: 100px;object-fit: cover;"  :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
               </div>
@@ -865,7 +865,7 @@ export default {
 
       .item-left {
         padding-left: 44px;
-        width: 35%;
+        width: 50%;
         padding-bottom: 16px;
       }
 

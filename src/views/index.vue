@@ -12,7 +12,7 @@
             <div class="home home_left">
                 <div class="card">
                     <HomeCard :title="'清障救援情况统计'" :imgIndex="1" :leftNum="qzinfo.rescueNum"
-                        :rightTopNum="qzinfo.totalMileage" :rightBottomNum="qzinfo.totalAmount"
+                        :rightTopNum="qzinfo.totalMileage > 0 ? qzinfo.totalMileage: 0" :rightBottomNum="qzinfo.totalAmount"
                         :iconBgColor="['#8FDC86', '#D7F9D3', '#FA766B', '#FAC1BC']">
                     </HomeCard>
 
@@ -57,25 +57,28 @@
                 <div class="card">
                     <HomeCard :iconBgColor="['#94BCE5', '#D6EAFE', '#CCA4A4', '#FFE0E0']"
                         :itemTitle="['完成次数', '已完成里程数', '环比上月同期', '%']" :title="'路网巡查情况统计'" :imgIndex="3"
-                        :leftNum="qzinfo.hbRescueNum" :rightTopNum="qzinfo.ywcXcLcNum" :rightBottomNum="qzinfo.hbXcLcNum">
+                        :leftNum="qzinfo.hbRescueNum" :rightTopNum="qzinfo.ywcXcLcNum > 0 ? qzinfo.ywcXcLcNum:0" :rightBottomNum="qzinfo.hbXcLcNum">
                     </HomeCard>
 
                     <div class="progress-bars">
                         <div class="current-bar">
                             <el-progress :color="'#8BD9CC'" :width="89" :stroke-width="10" type="circle"
-                                :percentage="qzinfo.ywcRwNum*1"></el-progress>
+                            v-if="qzinfo.ywcRwNum"
+                                :percentage="qzinfo.ywcRwNum*1" > 100 ? 100 :qzinfo.ywcRwNum*1"></el-progress>
                             <p>已完成任务数</p>
 
                         </div>
                         <div class="current-bar">
                             <el-progress :width="89" :stroke-width="10" type="circle"
-                                :percentage="qzinfo.ywcXjLdNum*1"></el-progress>
+                            v-if="qzinfo.ywcXjLdNum"
+                                :percentage="qzinfo.ywcXjLdNum*1> 100? 100 :qzinfo.ywcXjLdNum*1"></el-progress>
                             <p>已完成路段数</p>
 
                         </div>
-                        <div class="current-bar">
+                        <div class="current-bar" v-show="qzinfo.ywcXjRwGsNum">
                             <el-progress :color="'#CFA2CF'" :width="89" :stroke-width="10" type="circle"
-                                :percentage="qzinfo.ywcXjRwGsNum*1"></el-progress>
+                            v-if="qzinfo.ywcXjLdNum"
+                                :percentage="qzinfo.ywcXjRwGsNum*1> 100? 100 :qzinfo.ywcXjRwGsNum*1"></el-progress>
                             <p>已完成公司数</p>
 
                         </div>
@@ -193,8 +196,8 @@
 
                 <div class="card">
 
-                    <HomeCard :title="'涉路施工情况统计'" :itemTitle="['次', '涉路施工赔补偿总金额', '办结率', '%']" :imgIndex="4"
-                        :leftNum="slsgData.totalCount" :rightTopNum="slsgData.totalAmount" :rightBottomNum="'100'"
+                    <HomeCard :title="'涉路施工情况统计'" :itemTitle="['次', '涉路施工赔补偿总金额', '环比金额']" :imgIndex="4"
+                        :leftNum="slsgData.totalCount" :rightTopNum="slsgData.totalAmount" :rightBottomNum="slsgData.monthAmountRatio"
                         :iconBgColor="['#74D2EF', '#AFECFF', '#C798AA', '#FFD7E6']"
                         :type="1"
                         >
@@ -264,7 +267,7 @@ export default {
         //   this.getinWorkOrderData()
         // }, 10000)
         this.initQzjy()
-        this.initPbc()
+        this.initPbc({ timeType: 'MONTH' })
     },
     destroyed() {
         clearInterval(this.timer)
@@ -277,6 +280,7 @@ export default {
             this.getData(propsObj);
             this.getRoadConstructData(propsObj);
             this.getCountData(propsObj);
+            this.initPbc(propsObj)
             // this.getinWorkOrderData(propsObj)
         },
 
@@ -517,18 +521,19 @@ export default {
             })
         },
         //     初始化配补偿情况echarts图
-        async initPbc() {
+        async initPbc(data) {
             // const res = await getClaimTotalInfo({ year: moment(new Date()).format('YYYY') })
 
-            const res = await getClaimTotalInfo({ timeType: 'MONTH' })
+            // const res = await getClaimTotalInfo({ timeType: 'MONTH' })
+            const res = await getClaim(data)
+            console.log(res);
             let res1 = []
-            res.data.claimOrgList.map((item) => {
+            res.data.statOrgList.map((item) => {
                 res1.push({
                     name: item.orgDesc,
                     value: item.claimAmount
                 })
             })
-            console.log(res);
             this.pbcEcharts = echarts.init(document.getElementById('pbcEcharts'));
             this.pbcEcharts.setOption({
                 tooltip: {

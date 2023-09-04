@@ -258,7 +258,7 @@ export default {
       this.table.page.total = res.total
       this.$set(this.iconlist[0], 'number', data.zxcRwNum)
       this.$set(this.iconlist[1], 'number', data.ywcRwNum)
-      this.$set(this.iconlist[2], 'number', data.ywcXcLcNum)
+      this.$set(this.iconlist[2], 'number', data.ywcXcLcNum>0 ? data.ywcXcLcNum: 0)
       this.$set(this.iconlist[3], 'number', data.wwcXjLdNum)
       this.$set(this.iconlist[4], 'number', data.wwcXjRwGsNum)
       // console.log(this.iconlist);

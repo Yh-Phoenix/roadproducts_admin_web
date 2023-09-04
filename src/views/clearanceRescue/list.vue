@@ -127,7 +127,8 @@ export default {
         {
           title: "操作",
           slots: { default: 'option' },
-          align: "center"
+          align: "center",
+          width:'200px'
         }
       ],
     }

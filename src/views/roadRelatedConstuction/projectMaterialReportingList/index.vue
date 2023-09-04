@@ -136,6 +136,7 @@ export default {
           title: "操作",
           slots: { default: "option" },
           align: "center",
+          width:'280px'
         },
       ],
     };
@@ -240,7 +241,7 @@ export default {
 
   .btn-group {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     flex-wrap: nowrap;
   }
 

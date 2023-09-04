@@ -269,7 +269,7 @@ export default {
         },
         {
           title: '作业里程总计',
-          num: this.totalMileage,
+          num: this.totalMileage>0?this.totalMileage:0,
           hbNum: this.hbMileage,
           lineColor: '#DCBDEE',
           color: '#B17ECE'
