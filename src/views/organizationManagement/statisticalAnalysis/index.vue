@@ -263,7 +263,7 @@ export default {
 
             // 配置项
             if (type == 'bar') {
-
+               
                 let dataZoom = isZoom ? [{
                     show: true,
                     type: "slider",

@@ -2,7 +2,7 @@
     <div class="params-card">
 
 
-        <el-form :inline="true" :model="formInline">
+        <el-form :inline="true" :model="formInline" style="display: flex;align-items: center;">
             <el-form-item label="统计时间">
                 <el-radio-group v-model="radio">
                     <el-radio :label="'MONTH'">本月</el-radio>
@@ -77,4 +77,9 @@ export default {
     width: 100%;
     height: 100%;
 }
+
+.params-card ::v-deep .el-form-item {
+    margin-bottom: 0;
+}
+
 </style>

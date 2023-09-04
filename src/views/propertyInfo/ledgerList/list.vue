@@ -255,7 +255,7 @@ export default {
     // 获取路产类型
     async getRoadType() {
       let { data } = await reqRoadTypeTreeList({})
-      // console.log(data);
+      console.log(data);
       this.typeList = data[0].children
       // console.log(this.typeList);
     },
@@ -339,19 +339,33 @@ export default {
       if (this.formInline.roadTypeCode == "隧道") {
         const res3 = await getDictList({ dictType: "tunnel_length_type" });
         this.lenTypeList = res3.rows;
-        this.$refs.tunnel.getData();
+        this.$refs.tunnel.getData({
+          orgId: this.formInline.orgId,
+          companyId: this.formInline.companyId,
+          roadCode: this.formInline.roadCode,
+          tunnelLengthTypeId:this.formInline.tunnelLengthTypeId
+        });
       }
       if (this.formInline.roadTypeCode == "桥梁") {
         const res3 = await getDictList({ dictType: "tunnel_direction" });
         this.upAndDownList = res3.rows;
         const res = await getDictList({ dictType: "bridge_lenght_type" });
         this.KJLXList = res.rows;
-        this.$refs.bridge.getData();
+        this.$refs.bridge.getData({
+          orgId: this.formInline.orgId,
+          companyId: this.formInline.companyId,
+          roadCode: this.formInline.roadCode,
+          upAndDownDirectionId:this.formInline.upAndDownDirectionId,
+        });
       }
       if (this.formInline.roadTypeCode == "涵洞通道") {
         const res = await getDictList({ dictType: "culvert_location_type" });
         this.WZLXList = res.rows;
-        this.$refs.culvertPassage.getData();
+        this.$refs.culvertPassage.getData({
+          orgId: this.formInline.orgId,
+          companyId: this.formInline.companyId,
+          roadCode: this.formInline.roadCode,
+        });
       }
       if (this.formInline.roadTypeCode == "其他") {
         this.$refs.other.getData();
@@ -383,6 +397,13 @@ export default {
       // 清空部门选择
       this.DWList = []
       this.cascaderKey = 0
+
+      // console.log(this.formInline);
+
+      // 清空路线名称
+      this.XLList = []
+      this.formInline.roadCode = ''
+
 
     },
     async INITDATA() {

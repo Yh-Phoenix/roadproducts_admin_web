@@ -261,9 +261,6 @@ export default {
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
           this.formInline.relationId = this.typeList[i].id;
-
-
-
           break;
         }
       }
@@ -279,7 +276,8 @@ export default {
         type: "warning",
       })
         .then(() => {
-          reqUnMainRoadInfoDel(row.id)
+          
+          reqUnMainRoadInfoDel(row.roadId)
             .then((res) => {
               // console.log({
               //   res: res,
@@ -337,6 +335,7 @@ export default {
       param.roadTypeName = ''
       param.roadTypeCode = ''
 
+      // 查询条件
       if (data) {
         for (const key in data) {
           param[key] = data[key]

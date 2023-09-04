@@ -21,7 +21,7 @@
             </el-col>
             <el-col :span="9">
               <el-form-item label="方向：" prop="direction">
-                <el-select v-model="ruleForm.direction" clearable placeholder="请选择">
+                <el-select @change="directionChange" v-model="ruleForm.direction" clearable placeholder="请选择">
                   <el-option v-for="item in upAndDownList" :key="item.dictValue" :label="item.dictLabel"
                     :value="item.dictValue"></el-option>
                 </el-select>
@@ -75,7 +75,7 @@
             <el-row>
               <el-col :span="9">
                 <el-form-item label="桥梁分类：" prop="bridgeClass">
-                  <el-select v-model="ruleForm.bridgeClass"  clearable placeholder="请选择">
+                  <el-select v-model="ruleForm.bridgeClass" clearable placeholder="请选择">
                     <el-option v-for="item in bridgeClassList" :key="item.deptId" :label="item.deptName"
                       :value="item.deptId"></el-option>
                   </el-select>
@@ -142,7 +142,7 @@
             </el-row>
             <el-row>
               <el-col :span="9">
-                <el-form-item label="中心桩号：" prop="midLineKmLevel">
+                <el-form-item label="中心桩号：" prop="">
                   <el-row>
                     <el-col :span="12">
                       <el-input placeholder="请输入" v-model="ruleForm.midLineKmLevel">
@@ -412,6 +412,7 @@ export default {
         technicalLevel: "",
         bridgeDirection: "",
         direction: '',
+        directionDesc: '',
         // ------------------
         bridgeClass: "",
         spanLengthType: "",
@@ -445,7 +446,7 @@ export default {
         pickFirstTime: "",
         pickSecondTime: "",
         remark: "",
-        picTime:'',
+        picTime: '',
       },
       bridgeClassList: [
         {
@@ -537,6 +538,18 @@ export default {
     this.getstateList();
   },
   methods: {
+
+    directionChange(v) {
+      console.log(this.upAndDownList);
+
+      this.upAndDownList.map(t => {
+        if (t.dictValue == v) {
+          this.ruleForm.directionDesc = t.dictLabel
+          return
+        }
+      })
+    },
+
     setRelationId(v) {
       this.ruleForm.relationId = v;
       console.log(Number(v))
@@ -631,6 +644,10 @@ export default {
       this.roadList = res.rows;
       // console.log(res.rows);
 
+      
+      
+      
+
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
@@ -707,6 +724,12 @@ export default {
       const res = await reqRoadBridgeInfoInfo(id);
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
+
+      this.ruleForm.direction = this.ruleForm.direction ? String(this.ruleForm.direction) : ''
+      this.ruleForm.designLoadId = this.ruleForm.designLoadId ? String(this.ruleForm.designLoadId) : ''
+      this.ruleForm.crossingFeatureTypeId = this.ruleForm.crossingFeatureTypeId ? String(this.ruleForm.crossingFeatureTypeId) : ''
+      this.ruleForm.isInterChangeId = this.ruleForm.isInterChangeId ? String(this.ruleForm.isInterChangeId) : ''
+
       console.log(res);
       const ig = res.data
       //   ls = [], ls2 = [];

@@ -800,7 +800,7 @@ export default {
         t.qzLx = t.qzLx ? String(t.qzLx) : ''
       })
 
-      console.log(this.ruleForm);
+      // console.log(this.ruleForm);
       // this.ruleForm.companyDesc = this.ruleForm.company;
       // this.ruleForm.singLssue = res.data.singLssue
     },

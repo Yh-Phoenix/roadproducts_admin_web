@@ -511,7 +511,7 @@ export default {
       this.getData();
     },
 
-    async getData() {
+    async getData(data) {
       this.table.loading = true;
       const param = {
         ...this.formInline,
@@ -522,6 +522,12 @@ export default {
       param.roadTypeName = ""
       param.roadTypeCode = ""
 
+      // 查询条件
+      if (data) {
+        for (const key in data) {
+          param[key] = data[key]
+        }
+      }
       const res = await reqRoadBridgeInfoList(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;

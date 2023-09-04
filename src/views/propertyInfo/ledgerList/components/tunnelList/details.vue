@@ -200,16 +200,16 @@
               </el-row>
               <el-row>
                 <el-col :span="9">
-                  <el-form-item label="隧道照明：" prop="tunnelLight">
-                    <el-select v-model="ruleForm.tunnelLight" clearable placeholder="请选择">
+                  <el-form-item label="隧道照明：" prop="tunnelLightId">
+                    <el-select v-model="ruleForm.tunnelLightId" clearable placeholder="请选择">
                       <el-option v-for="item in tunnelLightList" :key="item.dictValue" :label="item.dictLabel"
                         :value="item.dictValue"></el-option>
                     </el-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="9">
-                  <el-form-item label="隧道通风：" prop="tunnelWind">
-                    <el-select v-model="ruleForm.tunnelWind" clearable placeholder="请选择">
+                  <el-form-item label="隧道通风：" prop="tunnelWindId">
+                    <el-select v-model="ruleForm.tunnelWindId" clearable placeholder="请选择">
                       <el-option v-for="item in tunnelWindList" :key="item.dictValue" :label="item.dictLabel"
                         :value="item.dictValue"></el-option>
                     </el-select>
@@ -304,8 +304,8 @@
               </el-row>
               <el-row>
                 <el-col :span="9">
-                  <el-form-item label="拍摄时间：" prop="picPickTime">
-                    <el-date-picker v-model="ruleForm.picPickTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                  <el-form-item label="拍摄时间：" prop="picTime">
+                    <el-date-picker v-model="ruleForm.picTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
                       placeholder="选择日期时间">
                     </el-date-picker>
                   </el-form-item>
@@ -423,8 +423,8 @@ export default {
         tunnelTotalWidth: "",
         tunnelHeight: "",
         tunnelWidth: "",
-        tunnelLight: "",
-        tunnelWind: "",
+        tunnelLightId: "",
+        tunnelWindId: "",
         buildOrgDesc: "",
         builderOrgDesc: "",
         controlDesc: "",
@@ -432,7 +432,7 @@ export default {
         buildEndDate: "",
         buildStartDate: "",
         totalCost: "",
-        picPickTime: "",
+        picTime: "",
         roadUpTypeId: "",
       },
       lenTypeList: [],
@@ -643,11 +643,14 @@ export default {
       this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.endDirection = undefined;
+      this.ruleForm.roadId = undefined
+      console.log(this.ruleForm);
       this.$refs[formName].resetFields();
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
       this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+
     },
     setIsShowBtn(status) {
       this.isBtn = status;
@@ -660,6 +663,9 @@ export default {
       const res = await reqRoadTunnelInfo(id);
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
+      this.ruleForm.tunnelWindId = this.ruleForm.tunnelWindId?String(this.ruleForm.tunnelWindId):''
+      this.ruleForm.tunnelLightId = this.ruleForm.tunnelLightId?String(this.ruleForm.tunnelLightId):''
+
       console.log(res);
       // this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId?String(this.ruleForm.upAndDownDirectionId):''
       const ig = res.data
