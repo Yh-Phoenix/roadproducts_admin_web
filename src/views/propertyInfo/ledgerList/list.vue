@@ -244,9 +244,9 @@ export default {
 
     // 部门级联选择器
     handleChange(ids) {
-      this.formInline.orgId = ids[ids.length - 1]
-      console.log(this.formInline.orgId);
-
+      this.formInline.orgId = ids ? ids[ids.length - 1] : ''
+      // console.log(this.formInline);
+      this.setGetList()
     },
 
     // 获取路产类型
@@ -258,13 +258,13 @@ export default {
     },
 
     async setGetList(e) {
-      this.formInline.roadId = "";
       const param = {
-        ...this.formInline,
+        companyId: this.formInline.companyId,
+        orgId: this.formInline.orgId,
         pageNum: 1,
         pageSize: 99,
       };
-      const res = await reqUnMainLinkInfoList(param);
+      const res = await getRoadLineOrgList(param);
       // console.log(res.rows)
 
 
@@ -350,20 +350,33 @@ export default {
         this.$refs.other.getData();
       }
     },
-    getReqMainLineRampList() {
-      reqMainLineRampList({ roadId: this.formInline.relationId }).then(
-        (res) => {
-          console.log({
-            res: res,
-          });
-          // if (res.code == 200) {
-          //   this.dirList = false;
-          // }
-        }
-      );
+    async getReqMainLineRampList() {
+      // reqMainLineRampList({ roadId: this.formInline.relationId }).then(
+      //   (res) => {
+      //     console.log({
+      //       res
+      //     });
+   
+      //   }
+      // );
+
+      const param = {
+        orgId:this.formInline.orgId,
+        companyId: this.formInline.companyId,
+        roadId:this.formInline.roadId,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      const data = await reqRoadTypeList(param);
+      console.log(data);
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();
+      // this.handleChange()
+      // 清空部门选择
+      this.DWList = []
+      this.cascaderKey = 0
+
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });

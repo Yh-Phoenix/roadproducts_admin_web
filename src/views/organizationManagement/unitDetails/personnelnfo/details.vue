@@ -493,7 +493,7 @@ export default {
       this.filesList = [];
       this.imgsList = [];
       this.$refs[formName].resetFields();
- 
+
       for (const key in this.ruleForm) {
         this.ruleForm[key] = undefined
       }
@@ -546,6 +546,7 @@ export default {
         },
         row = {},
         row2 = {};
+      if (!ig.avatar) { return}
       obj.name = ig.avatar;
       obj.url = process.env.VUE_APP_BASE_API + ig.avatar;
       obj.response.data.name = ig.avatar;

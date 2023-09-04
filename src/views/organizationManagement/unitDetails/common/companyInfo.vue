@@ -70,7 +70,9 @@
               <span>{{ renLX(scope.row.roadCode, scope.row.roadDesc) }}</span>
             </template>
           </el-table-column>
-          <el-table-column prop="controlCaseDesc" label="管辖起点名称" show-overflow-tooltip />
+          <!-- <el-table-column prop="controlCaseDesc" label="管辖起点名称" show-overflow-tooltip /> -->
+          <el-table-column prop="startLocationDesc" label="管辖起点名称" show-overflow-tooltip />
+          
           <el-table-column prop="startLineKmLevel" label="管辖起点桩号" show-overflow-tooltip>
             <template slot-scope="scope">
               <span>{{ renZH(scope.row.startLineKmLevel, scope.row.startLineMLevel) }}</span>

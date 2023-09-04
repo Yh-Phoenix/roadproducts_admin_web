@@ -7,6 +7,16 @@ export function reqRoadTypeTreeList(data) {
     data: data
   })
 }
+
+// 获取查询路线列表
+export function getRoadLineOrgList(data) {
+  return request({
+    url: `/roadProducts/mainRoadInfo/list`,
+    method: 'post',
+    data: data
+  })
+}
+
 // 路产类型列表-新增节点
 export function reqRoadTypeTreeAdd(data) {
   return request({

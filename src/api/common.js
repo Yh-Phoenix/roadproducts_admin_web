@@ -70,7 +70,7 @@ export function getSystemDeptListsByAncest(data) {
 export function getDeptList(data) {
   return request({
     // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
-    url: `/system/dept/listDept?parentId=${data.parentId}&status=${data.status}`,
+    url: `/system/dept/listCompany`,
     method: 'get',
     data: data
   })

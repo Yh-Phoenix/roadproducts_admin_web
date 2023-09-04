@@ -123,6 +123,7 @@
                 <el-input v-model="ruleForm.startLocationDesc"></el-input>
               </el-form-item>
             </el-col>
+
             <el-col :span="12">
               <el-form-item label="终点名称：" prop="endLocationDesc">
                 <el-input v-model="ruleForm.endLocationDesc"></el-input>
@@ -219,6 +220,7 @@ export default {
         startLocationDesc: "",
         mainRoadDistance: "",
         remark: "",
+        endLocationDesc:''
       },
       rules: {
         companyId: [{ required: true, message: "请选择", trigger: "change" }],

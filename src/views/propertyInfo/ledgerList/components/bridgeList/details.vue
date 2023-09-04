@@ -75,7 +75,7 @@
             <el-row>
               <el-col :span="9">
                 <el-form-item label="桥梁分类：" prop="bridgeClass">
-                  <el-select v-model="ruleForm.bridgeClass" disabled clearable placeholder="请选择">
+                  <el-select v-model="ruleForm.bridgeClass"  clearable placeholder="请选择">
                     <el-option v-for="item in bridgeClassList" :key="item.deptId" :label="item.deptName"
                       :value="item.deptId"></el-option>
                   </el-select>
@@ -193,8 +193,8 @@
             </el-row>
             <el-row>
               <el-col :span="9">
-                <el-form-item label="设计荷载：" prop="designLoadDesc">
-                  <el-select v-model="ruleForm.designLoadDesc" placeholder="请选择">
+                <el-form-item label="设计荷载：" prop="designLoadId">
+                  <el-select v-model="ruleForm.designLoadId" placeholder="请选择">
                     <el-option :label="item.dictLabel" :value="item.dictValue" v-for="item in designLoadList"
                       :key="item.dictValue"></el-option>
                   </el-select>
@@ -445,6 +445,7 @@ export default {
         pickFirstTime: "",
         pickSecondTime: "",
         remark: "",
+        picTime:'',
       },
       bridgeClassList: [
         {

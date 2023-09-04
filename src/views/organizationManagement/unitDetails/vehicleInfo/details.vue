@@ -69,7 +69,7 @@
 
           <el-col :span="9">
             <el-form-item label="车辆类型：" prop="vehicleType">
-              <el-select v-model="ruleForm.vehicleType" clearable placeholder="请选择">
+              <el-select @focus="vehicleTypeFocus" v-model="ruleForm.vehicleType" clearable placeholder="请选择">
                 <el-option v-show="item.remark == remark || !item.remark" v-for="item in cllxList" :key="item.dictValue"
                   :label="item.dictLabel" :value="item.dictValue"></el-option> </el-select></el-form-item></el-col>
         </el-row>
@@ -198,6 +198,7 @@ export default {
   },
   data() {
     return {
+      // 用来区分车辆类型是哪种
       remark: '',
       isShowLoading: false,
       isShow: this.show,
@@ -261,11 +262,21 @@ export default {
   },
   methods: {
 
+    
+    vehicleTypeFocus() {
+      if (!this.ruleForm.vehicleClass) {
+        this.$message({
+          message: '请先选择车辆分类',
+          type: 'warning'
+        });
+      }
+
+    },
+
+    // 车辆分类下拉事件
     vehicleClassChange(v) {
       // console.log(v);
       this.remark = v == 1 ? '巡查车辆' : '清障车辆'
-
-
 
     },
 
