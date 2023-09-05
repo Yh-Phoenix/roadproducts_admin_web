@@ -69,10 +69,9 @@ export function getSystemDeptListsByAncest(data) {
 // 获取公司列表
 export function getDeptList(data) {
   return request({
-    // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
-    url: `/system/dept/listCompany`,
+    url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
+    // url: `/system/dept/listCompany`,
     method: 'get',
-    data: data
   })
 }
 // 查询公司，默认获取当前用户公司

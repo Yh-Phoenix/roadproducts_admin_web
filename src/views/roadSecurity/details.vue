@@ -239,7 +239,7 @@
           <div style="margin-right: 50px; margin-left: 10px">
             巡查车辆：{{ detailInfo.patrolNub }}
           </div>
-          <div>巡查班长：{{ detailInfo.leader }}</div>
+          <!-- <div>巡查班长：{{ detailInfo.leader }}</div> -->
         </div>
         <el-steps space="14%" :active="active">
           <el-step v-for="(item, index) in stepList" :key="index" :title="item.title" :status="item.status">

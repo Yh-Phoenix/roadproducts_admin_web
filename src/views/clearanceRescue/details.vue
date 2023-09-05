@@ -75,7 +75,7 @@
               </div>
             </el-col>
           </el-row>
-          <div class="kehu" v-for="item in detailInfo.rescueVehicleList" :key="item.id">
+          <div class="kehu" v-for="(item,index) in detailInfo.rescueVehicleList" :key="item.id">
             <el-row>
               <el-col :span="4">
                 <div class="tb_item">
@@ -95,7 +95,7 @@
                   <div class="right" :title="item.vehicleTypeName">{{ item.vehicleTypeName }}</div>
                 </div>
               </el-col>
-              <el-col :span="4">
+              <el-col :span="4" v-if="index == 0">
                 <div class="tb_item">
                   <div class="left">清障类型:</div>
                   <div class="right" :title="item.qzLxName">{{ item.qzLxName }}</div>
