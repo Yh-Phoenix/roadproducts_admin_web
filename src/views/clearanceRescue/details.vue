@@ -367,7 +367,7 @@
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">加油情况:</div>
-                  <div class="right">{{ detailInfo.refuel > 0 ? detailInfo.refuel+' L' : '否' }}</div>
+                  <div class="right">{{ detailInfo.refuel > 0 ? detailInfo.refuel + ' L' : '否' }}</div>
                 </div>
               </el-col>
             </el-row>
@@ -381,7 +381,7 @@
             </el-row>
             <el-row>
               <div style="display: flex;" v-for="(item, index) in homeObj.fileList" :key="index">
-                <el-image style="width: 100px; height: 100px;object-fit: cover;"  :src="imgUrl + item.fileUrl"
+                <el-image style="width: 100px; height: 100px;object-fit: cover;" :src="imgUrl + item.fileUrl"
                   :preview-src-list="[imgUrl + item.fileUrl]">
                 </el-image>
               </div>
@@ -405,6 +405,37 @@
         </el-table>
       </div>
       <el-divider></el-divider> -->
+
+      <div class="cost-details card" v-if="$route.query.id && detailInfo.rescueCost">
+        <div class="title">救援费用详情</div>
+        <el-row style="padding: 25px 35px;">
+          <el-col :span="5">
+            <div class="tb_item">
+              <div class="left">基本救援费用:</div>
+              <div class="right" :title="detailInfo.rescueCost.baseCost">{{ detailInfo.rescueCost.baseCost }}</div>
+            </div>
+          </el-col>
+          <el-col :span="5">
+            <div class="tb_item">
+              <div class="left">其他救援服务:</div>
+              <div class="right" :title="detailInfo.rescueCost.otherService">{{ detailInfo.rescueCost.otherService }}
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="5">
+            <div class="tb_item">
+              <div class="left">其它救援费用:</div>
+              <div class="right" :title="detailInfo.rescueCost.otherCost">{{ detailInfo.rescueCost.otherCost }}</div>
+            </div>
+          </el-col>
+          <el-col :span="5">
+            <div class="tb_item">
+              <div class="left">总计:</div>
+              <div class="right" :title="detailInfo.rescueCost.totalCost">{{ detailInfo.rescueCost.totalCost }}</div>
+            </div>
+          </el-col>
+        </el-row>
+      </div>
 
 
       <div class="title_wrap" style="margin-top: 25px;" v-if="fallbackInfoData.length > 0">
@@ -437,7 +468,7 @@
             </el-col>
           </el-row>
         </div>
-    
+
       </div>
 
 
@@ -476,7 +507,8 @@
             <el-rate v-model="zlfw.rate"></el-rate>
           </div>
 
-          <div class="star-rating" v-if="hf == 2 || detailInfo.rate"><el-rate disabled v-model="detailInfo.rate"></el-rate></div>
+          <div class="star-rating" v-if="hf == 2 || detailInfo.rate"><el-rate disabled
+              v-model="detailInfo.rate"></el-rate></div>
 
           <div class="customer-view" v-if="hf == 1"><el-input type="textarea" :rows="4" placeholder="客户意见"
               v-model="zlfw.customerCommt"></el-input>
@@ -701,7 +733,7 @@ export default {
       this.imgList = []
       const id = this.$route.query.id
       const res = await getInfo(id)
-      if(res.data.rate){
+      if (res.data.rate) {
         res.data.rate = Number(res.data.rate)
       }
       this.detailInfo = res.data;
@@ -848,6 +880,14 @@ export default {
   }
 
   .progress {
+    margin-top: 20px;
+    background: #FFFFFF;
+    box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+  }
+
+  // 基础类 
+  .card {
     margin-top: 20px;
     background: #FFFFFF;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);

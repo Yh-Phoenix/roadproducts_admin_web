@@ -268,7 +268,7 @@ export default {
         pageSize: 99,
       };
       const res = await getRoadLineOrgList(param);
-      console.log(res.rows)
+      // console.log(res.rows)
 
 
       this.XLList = res.rows;
@@ -361,11 +361,7 @@ export default {
       if (this.formInline.roadTypeCode == "涵洞通道") {
         const res = await getDictList({ dictType: "culvert_location_type" });
         this.WZLXList = res.rows;
-        this.$refs.culvertPassage.getData({
-          orgId: this.formInline.orgId,
-          companyId: this.formInline.companyId,
-          roadCode: this.formInline.roadCode,
-        });
+        this.$refs.culvertPassage.getData();
       }
       if (this.formInline.roadTypeCode == "其他") {
         this.$refs.other.getData();

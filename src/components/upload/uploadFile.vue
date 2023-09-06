@@ -155,7 +155,7 @@ export default {
     // 图片预览
     imagePreview(file, fileList) {
       console.log(file)
-      this.downloadGet(`/roadProducts/attach/download/${file.id}`, file.fileName)
+      this.downloadGet(`/roadProducts/attach/download/${file.id||file.response.data.id}`, file.fileName||file.name)
       // this.selectId = file.id
       // this.isShowBtn = true;
     },

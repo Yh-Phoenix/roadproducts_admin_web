@@ -107,7 +107,7 @@
 	height: 25px;
 	margin-bottom: 10px;
 	margin-top: 15px;
-	padding: 10px 20px !important;
+	padding: 25px 20px !important;
 }
 
 /* tree border */
@@ -121,6 +121,9 @@
 .pagination-container .el-pagination {
 	right: 0;
 	position: absolute;
+	top: 50%;
+	margin: 0 10px;
+	transform: translateY(-50%);
 }
 
 @media ( max-width : 768px) {

@@ -31,7 +31,7 @@
 
       <el-row v-show="table.datas.length > 0" style="padding-bottom: 15px;">
         <el-col :span="2">
-          <el-button :type="isDel ? 'primary' : ''" @click="changeTabDelState">编辑</el-button>
+          <el-button :type="isDel ? 'primary' : ''" @click="changeTabDelState">批量删除</el-button>
         </el-col>
       </el-row>
 
@@ -51,7 +51,7 @@
             </el-col>
 
             <el-col :span="6">
-              <el-button type="text" @click="handleFallback(row)">退回</el-button>
+              <!-- <el-button type="text" @click="handleFallback(row)">退回</el-button> -->
             </el-col>
             <el-col :span="6">
               <el-button type="text" @click="handleDetail(row, 'info')">详情</el-button>

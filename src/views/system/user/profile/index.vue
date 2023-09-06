@@ -77,16 +77,33 @@ export default {
   },
   created() {
     this.getUser();
+    // 当用户密码过于简单时直接跳转到修改密码
+    this.activeTab = this.$route.query.activeTab || this.activeTab
   },
   methods: {
     getUser() {
       getUserProfile().then(response => {
         this.user = response.data;
-        console.log(this.user);
+        // console.log(this.user);
         this.roleGroup = response.roleGroup;
         this.postGroup = response.postGroup;
       });
     }
-  }
+  },
+
+
+  //  做路由判断  如果用户的密码还是admin就不允许跳转  只能修改密码后跳转
+  // beforeRouteLeave(form, to, next) {
+  //   console.log(this.user.newPassword);
+  //   getUserProfile().then(({ data }) => {
+  //     console.log(data);
+
+  //     if (data.password == 'admin123') {
+  //            return
+  //     }
+
+  //     next()
+  //   })
+  // },
 };
 </script>

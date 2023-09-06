@@ -130,6 +130,19 @@ export default {
             Cookies.remove('rememberMe');
           }
           this.$store.dispatch("Login", this.loginForm).then(() => {
+
+            if (this.loginForm.password == 'admin123') {
+              this.$alert('当前登录密码过于简单，请先去修改密码！', '系统提示', {
+                confirmButtonText: '确定',
+                type: 'warning',
+              }).then(res => {
+                this.$router.push({ path: "/user/profile" ,query:{
+                  activeTab:'resetPwd'
+                }})
+              })
+              return
+            }
+
             this.$router.push({ path: this.redirect || "/" }).catch(() => { });
           }).catch(() => {
             this.loading = false;

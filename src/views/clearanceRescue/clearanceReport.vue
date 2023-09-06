@@ -79,7 +79,7 @@
         <el-row>
           <el-col :span="6">
             <!-- 清障路段 -->
-            <el-form-item label="事故路段" prop="sectionId">
+            <el-form-item label="所属路段" prop="sectionId">
               <el-select v-model="ruleForm.sectionId" @change="changesgld" placeholder="请选择">
                 <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
               </el-select>
@@ -87,26 +87,95 @@
           </el-col>
 
           <el-col :span="6">
-            <el-form-item label="事故位置类型" prop="roadSectionType">
-              <el-select class="w_w" v-model="ruleForm.roadSectionType" placeholder="请选择" >
+            <el-form-item label="位置类型" prop="roadSectionType">
+              <el-select class="w_w" v-model="ruleForm.roadSectionType" placeholder="请选择" @change="roadSectionTypeChange">
                 <el-option v-for="(item, index) in accidentLocationTypeList" :key="index" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
 
+          <!-- 主线路段显示 -->
           <el-col :span="6">
-            <el-form-item label="路线方向" prop="direction">
-              <el-select v-model="ruleForm.direction" placeholder="请选择">
+            <el-form-item v-show="ruleForm.roadSectionType == 1" label="路线方向" prop="direction">
+              <el-select @focus="directionFocus" v-model="ruleForm.direction" placeholder="请选择">
                 <el-option v-for="(item, index) in ldfx" :key="index" :label="item.value" :value="item.key"></el-option>
               </el-select>
               <!-- <el-input v-model="ruleForm.direction" placeholder="请输入路线方向" clearable /> -->
             </el-form-item>
           </el-col>
 
+          <!-- 互通匝道显示 -->
           <el-col :span="6">
-            <!-- 桩号位置 -->
-            <el-form-item label="事故位置">
+            <el-form-item label="所属互通" prop="interflowDesc" v-show="ruleForm.roadSectionType == 2">
+              <el-select class="w_w" v-model="ruleForm.interflowDesc" placeholder="请选择" @change="changessht">
+                <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.roadDesc"
+                  :value="item.roadDesc"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6" v-show="ruleForm.roadSectionType == 2">
+            <el-form-item label="匝道名称(方向)" prop="rampCode">
+              <div style="display: flex;">
+                <!-- <div class="fiexArr">{{ ruleForm.rampCode }}</div> -->
+                <el-select class="w_w" v-model="ruleForm.rampCode" placeholder="请选择">
+                  <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
+                    :value="item.rampCode"></el-option>
+                </el-select>
+              </div>
+            </el-form-item>
+          </el-col>
+
+          <!-- <el-col :span="6">
+              <el-form-item label="位置" prop="accidentLocationKm">
+                <div style="display: flex;">
+                  <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 120px;">
+                    <template slot="prepend">{{ ruleForm.rampCode }}K</template>
+                  </el-input>
+                  <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 100px;">
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </div>
+              </el-form-item>
+            </el-col> -->
+
+          <el-col :span="6" v-show="ruleForm.roadSectionType == 2">
+            <el-form-item label="位置">
+
+              <div style="display: flex">
+                <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
+                  <!-- <template slot="prepend">{{ ruleForm.rampCode }}K</template> -->
+                  <template slot="prepend">K</template>
+
+                </el-input>
+                <el-input placeholder="米" v-model="ruleForm.locationM" style="width: 96px">
+                  <template slot="prepend">+</template>
+                </el-input>
+              </div>
+
+            </el-form-item>
+          </el-col>
+
+          <!--连接线显示 -->
+          <el-col :span="6">
+            <el-form-item label="所属连接线" prop="linkDesc" v-show="ruleForm.roadSectionType == 3">
+              <el-select class="w_w" v-model="ruleForm.linkDesc" placeholder="请选择">
+                <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.roadDesc"
+                  :value="item.roadDesc"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <!-- 其他显示 -->
+          <el-col :span="6">
+            <el-form-item label="位置描述" prop="locationDesc" v-show="ruleForm.roadSectionType == 4">
+              <el-input class="w_w" v-model="ruleForm.locationDesc"></el-input>
+            </el-form-item>
+          </el-col>
+
+
+          <!-- <el-col :span="6">
+            <el-form-item label="位置">
 
               <div style="display: flex">
                 <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
@@ -118,7 +187,7 @@
               </div>
 
             </el-form-item>
-          </el-col>
+          </el-col> -->
 
 
         </el-row>
@@ -433,6 +502,11 @@ import {
   getSystemDeptLists,
   reqRoadProductsList,
 } from "@/api/common.js";
+
+import {
+  getlistRoadInfoByType,
+} from "@/api/roadProducts/tReportAccidentInfo";
+
 import { addClearanceRescue, getInfo } from "@/api/clearanceRescue/index.js";
 export default {
   data() {
@@ -448,7 +522,7 @@ export default {
       sglxList: [],
       qzsjList: [],
       qzryList: [],
-      // 事故位置类型数据
+      // 位置类型数据
       accidentLocationTypeList: [],
       // 签发人列表
       qfrList: [],
@@ -478,7 +552,7 @@ export default {
         record: "", //注意事项
         brand: "",
         qzLx: '',
-        // 事故位置类型
+        // 位置类型
         roadSectionType: '',
         //
         coordinate: "2",
@@ -580,6 +654,9 @@ export default {
           label: "否",
         },
       ],
+      roadTypeList: [],
+      rampList: [], // 匝道名称列表
+
       // 是否需要其他单位出车配合
       isCooperate: false
     };
@@ -603,8 +680,40 @@ export default {
   },
   methods: {
 
+    directionFocus() {
+      if (!this.ruleForm.sectionId) {
+        this.$message({
+          message: '请先选择所属路段',
+          type: 'warning'
+        })
+      }
+    },
 
+    // 选择所属路段
+    changesgld(value) {
 
+      this.ldfx = this.lxList.filter((e) => e.id == value)[0]?.ldfxList;
+    },
+
+    // 位置类型选择框
+    roadSectionTypeChange(lineType) {
+      this.getlistRoadInfoByTypeData(lineType)
+      this.ldfx = this.lxList.filter((e) => e.id == this.ruleForm.sectionId)[0]?.ldfxList;
+
+    },
+
+    // 选择所属互通
+    changessht() {
+      this.rampList = this.roadTypeList.filter(e => e.roadDesc == this.ruleForm.interflowDesc)[0]?.rampList
+    },
+    async getlistRoadInfoByTypeData(lineType) {
+      const res = await getlistRoadInfoByType({ lineType,id: this.ruleForm.accidentRoad })
+      this.roadTypeList = res.rows
+      // console.log(res);
+      if (this.ruleForm.interflowDesc) {
+        this.changessht()
+      }
+    },
 
     setCoordinate() {
       // 点击出车配合按钮修改他状态
@@ -779,13 +888,12 @@ export default {
         ];
       });
       this.lxList = res.rows;
-      this.ruleForm.sectionId = res.rows[0]?.id;
-      this.ldfx = res.rows[0]?.ldfxList;
+      // this.ruleForm.sectionId = res.rows[0]?.id;
+      // this.ldfx = res.rows[0]?.ldfxList;
+      // console.log(res.rows);
+
     },
-    // 选择事故路段
-    changesgld(value) {
-      this.ldfx = this.lxList.filter((e) => e.id == value)[0]?.ldfxList;
-    },
+
     async getInfo() {
       const res = await getInfo(this.$route.query.id);
       // let arr = res.data.personnelIds.split(",");
@@ -794,7 +902,7 @@ export default {
       res.data.companyId = Number(res.data.companyId);
       // res.data.sourceId = Number(res.data.sourceId);
       this.ruleForm = res.data;
-      this.ruleForm.roadSectionType = this.ruleForm.roadSectionType?String(this.ruleForm.roadSectionType ):''
+      this.ruleForm.roadSectionType = this.ruleForm.roadSectionType ? String(this.ruleForm.roadSectionType) : ''
       this.ruleForm.rescueVehicleList.map(t => {
         t.vehicleType = t.vehicleType ? String(t.vehicleType) : ''
         t.qzLx = t.qzLx ? String(t.qzLx) : ''
@@ -847,7 +955,7 @@ export default {
       console.log();
       this.ruleForm.rescueVehicleList[0].cxList = res11.rows;
 
-      // 获取事故位置类型
+      // 获取位置类型
       const accidentLocationTypeList = await getDictList({ dictType: "accident_location_type" });
       this.accidentLocationTypeList = accidentLocationTypeList.rows;
 

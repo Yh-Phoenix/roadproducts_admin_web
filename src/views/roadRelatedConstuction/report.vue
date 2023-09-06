@@ -105,13 +105,14 @@ export default {
       // 表单数据 
       ruleForm: {
         acceptanceTime: "",
-        typeDesc: ''
+        typeDesc: '',
+        companyName:''
       },
       rules: {
         constructTime: [
           { required: true, message: "请选择", trigger: "change" },
         ],
-        companyId: [{ required: true, message: "请选择", trigger: "change" }],
+        companyName: [{ required: true, message: "请填写", trigger: "change" }],
         projectName: [{ required: true, message: "请填写", trigger: "blur" }],
         buildOrgName: [{ required: true, message: "请填写", trigger: "blur" }],
         place: [{ required: true, message: "请填写", trigger: "blur" }],
@@ -165,6 +166,7 @@ export default {
     // 默认所属公司为当前用户所在的公司
     this.ruleForm.companyName = this.$store.state.user.userInfo.companyName
     this.ruleForm.companyId = this.$store.state.user.userInfo.companyId
+    // console.log(this.ruleForm.companyName);
 
     if (this.$route.query.businessId) {
       this.ruleForm = JSON.parse(localStorage.getItem("project"));
@@ -200,9 +202,12 @@ export default {
           this.ruleForm.constructTime = moment(
             this.ruleForm.constructTime
           ).format("YYYY-MM-DD");
-          this.ruleForm.companyName = this.depList.filter(
-            (e) => e.deptId == this.ruleForm.companyId
-          )[0].deptName;
+
+          // 所属公司选中的id转成名称
+          // this.ruleForm.companyName = this.depList.filter(
+          //   (e) => e.deptId == this.ruleForm.companyId
+          // )[0]?.deptName;
+
           // this.ruleForm.constructStartTime = this.ruleForm.date[0];
           // this.ruleForm.constructEndTime = this.ruleForm.date[1];
 

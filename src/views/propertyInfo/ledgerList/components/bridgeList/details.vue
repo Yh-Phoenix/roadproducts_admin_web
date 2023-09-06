@@ -72,7 +72,7 @@
               桥梁信息
             </div>
             <!-- <el-collapse-item title="" name="1"> -->
-            <el-row>
+            <!-- <el-row>
               <el-col :span="9">
                 <el-form-item label="桥梁分类：" prop="bridgeClass">
                   <el-select v-model="ruleForm.bridgeClass" clearable placeholder="请选择">
@@ -82,7 +82,7 @@
                 </el-form-item>
               </el-col>
               <el-col :span="9"> </el-col>
-            </el-row>
+            </el-row> -->
             <el-row>
               <el-col :span="9">
                 <el-form-item label="桥梁名称：" prop="facilityName">
@@ -140,30 +140,29 @@
                 </el-form-item>
               </el-col>
             </el-row>
+         
             <el-row>
               <el-col :span="9">
                 <el-form-item label="中心桩号：" prop="">
                   <el-row>
                     <el-col :span="12">
-                      <el-input placeholder="请输入" v-model="ruleForm.midLineKmLevel">
+                      <el-input placeholder="请输入" v-model="ruleForm.lineKmLevel">
                         <template slot="prepend">k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input placeholder="请输入" v-model="ruleForm.midLineMLevel">
+                      <el-input placeholder="请输入" v-model="ruleForm.lineMLevel">
                         <template slot="prepend">+</template>
                       </el-input>
                     </el-col>
                   </el-row>
                 </el-form-item>
               </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="9">
+              <!-- <el-col :span="9">
                 <el-form-item label="功能：" prop="functionType">
                   <el-input placeholder="请输入" v-model="ruleForm.functionType" />
                 </el-form-item>
-              </el-col>
+              </el-col> -->
               <el-col :span="9">
                 <el-form-item label="桥梁全长：" prop="bridgeLength">
                   <el-input oninput="value=value.replace(/[^0-9.]/g,'')" placeholder="请输入"
@@ -389,6 +388,10 @@ export default {
   },
   data() {
     return {
+
+      // 关联id  当表单重置时就用这个id
+      relationId:'',
+
       isBtn: true,
       isShowLoading: false,
       isShow: this.show,
@@ -421,8 +424,8 @@ export default {
         startLineMLevel: "",
         endLineKmLevel: "",
         endLineMLevel: "",
-        midLineKmLevel: "",
-        midLineMLevel: "",
+        lineKmLevel: "",
+        lineMLevel: "",
         picSecond: "",
         pic: "",
         totalCost: "",
@@ -497,7 +500,7 @@ export default {
         bridgeWidth: [{ required: true, message: "请填写", trigger: "blur" }],
         linkWidth: [{ required: true, message: "请填写", trigger: "blur" }],
         linkLength: [{ required: true, message: "请填写", trigger: "blur" }],
-        // midLineKmLevel: [
+        // lineKmLevel: [
         //   { required: true, message: "请填写", trigger: "blur" },
         // ],
         interFlowDesc: [{ required: true, message: "请填写", trigger: "blur" }],
@@ -552,7 +555,8 @@ export default {
 
     setRelationId(v) {
       this.ruleForm.relationId = v;
-      console.log(Number(v))
+      this.relationId = v
+      // console.log(v);
       if (Number(v) <= 116) this.ruleForm.bridgeClass = '1';
       else this.ruleForm.bridgeClass = '0';
     },
@@ -674,6 +678,9 @@ export default {
           this.ruleForm.companyId = this.$store.getters.userInfo.companyId
           this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
           this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+          this.ruleForm.relationId = this.ruleForm.relationId?this.ruleForm.relationId:this.relationId
+
+          console.log(this.ruleForm);
           reqRoadBridgeInfoAdd(this.ruleForm, this.reqUrl, mod)
             .then((res) => {
               console.log({
@@ -701,12 +708,12 @@ export default {
       });
     },
     resetForm(formName) {
-      this.ruleForm.orgId = undefined;
-      this.ruleForm.companyId = undefined;
-      this.ruleForm.technicalLevel = undefined;
-      this.ruleForm.startLineMLevel = undefined;
-      this.ruleForm.endLineMLevel = undefined;
-      this.ruleForm.endDirection = undefined;
+      // this.ruleForm.orgId = undefined;
+      // this.ruleForm.companyId = undefined;
+      // this.ruleForm.technicalLevel = undefined;
+      // this.ruleForm.startLineMLevel = undefined;
+      // this.ruleForm.endLineMLevel = undefined;
+      // this.ruleForm.endDirection = undefined;
       // 清空图片
       this.imgsList = [];
       this.filesList = [];
@@ -729,7 +736,8 @@ export default {
       this.ruleForm.designLoadId = this.ruleForm.designLoadId ? String(this.ruleForm.designLoadId) : ''
       this.ruleForm.crossingFeatureTypeId = this.ruleForm.crossingFeatureTypeId ? String(this.ruleForm.crossingFeatureTypeId) : ''
       this.ruleForm.isInterChangeId = this.ruleForm.isInterChangeId ? String(this.ruleForm.isInterChangeId) : ''
-
+      this.ruleForm.spanLengthType = this.ruleForm.spanLengthType ? String(this.ruleForm.spanLengthType) : ''
+      
       console.log(res);
       const ig = res.data
       //   ls = [], ls2 = [];

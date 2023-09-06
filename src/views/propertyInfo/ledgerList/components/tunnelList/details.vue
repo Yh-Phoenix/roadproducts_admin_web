@@ -643,8 +643,7 @@ export default {
       this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.endDirection = undefined;
-      this.ruleForm.roadId = undefined
-      console.log(this.ruleForm);
+      // this.ruleForm.roadId = undefined
       this.$refs[formName].resetFields();
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId

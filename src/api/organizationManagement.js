@@ -35,44 +35,44 @@ export function reqTVehicleInfoList(data) {
 // 车辆信息列表-详情
 export function reqTVehicleInfoInfo(data) {
   return request({
-    url: `/roadProducts/tVehicleInfo/info/`+data,
+    url: `/roadProducts/tVehicleInfo/info/` + data,
     method: 'get',
   })
 }
 // 车辆信息列表-添加
-export function reqTVehicleInfoAdd(data,url,mod) {
+export function reqTVehicleInfoAdd(data, url, mod) {
   return request({
-    url: `/roadProducts/tVehicleInfo/`+url,
+    url: `/roadProducts/tVehicleInfo/` + url,
     method: mod,
-    data:data
+    data: data
   })
 }
 // 车辆信息列表-删除
 export function reqTVehicleInfoDel(data) {
   return request({
-    url: `/roadProducts/tVehicleInfo/remove/`+data,
+    url: `/roadProducts/tVehicleInfo/remove/` + data,
     method: 'delete',
   })
 }
 // 查询用户列表添加
-export function listUserAdd(data,mod) {
+export function listUserAdd(data, mod) {
   return request({
     url: '/system/user',
     method: mod,
-    data:data
+    data: data
   })
 }
 // 查询用户列表详情
-export function listUserInfo(data='') {  
+export function listUserInfo(data = '') {
   return request({
-    url: '/system/user/'+data,
+    url: '/system/user/' + data,
     method: 'get',
   })
 }
 // 删除
 export function reqUserDel(data) {
   return request({
-    url: `/system/user/`+data,
+    url: `/system/user/` + data,
     method: 'delete',
   })
 }
@@ -81,7 +81,7 @@ export function reqCompanyOperationsCount(data) {
   return request({
     url: `/orgManager/count/companyOperationsCount`,
     method: 'post',
-    data:data
+    data: data
   })
 }
 // 路产情况统计
@@ -89,7 +89,7 @@ export function reqRoadSituationCount(data) {
   return request({
     url: `/orgManager/count/roadSituationCount`,
     method: 'post',
-    data:data
+    data: data
   })
 }
 // 条件获取所有类型路段信息
@@ -98,7 +98,7 @@ export function getRoadList(data) {
   return request({
     url: `/roadProducts/mainRoadInfo/getRoadList`,
     method: 'post',
-    data:data
+    data: data
   })
 }
 // 运营公司编辑保存
@@ -106,13 +106,14 @@ export function getUpdList(data) {
   return request({
     url: `/orgManager/count/updList`,
     method: 'post',
-    data:data
+    data: data
   })
 }
 // 路产概况-路网保障机构情况
 export function reqAllRoadInfo(data) {
+  let companyType = data ? data.companyType : ''
   return request({
-    url: `/orgManager/count/getAllRoadInfo`,
+    url: `/orgManager/count/getAllRoadInfo?companyType=${companyType}`,
     method: 'get',
     // data:data
   })

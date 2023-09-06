@@ -91,6 +91,7 @@
               :value="item.roadDesc"></el-option>
           </el-select>
         </el-form-item>
+
         <div v-if="ruleForm.accidentLocationType == 2">
           <br />
           <el-form-item label="匝道名称(方向)" prop="rampCode">
@@ -113,6 +114,7 @@
             </div>
           </el-form-item>
         </div>
+        
         <!--连接线显示 -->
         <el-form-item label="所属连接线" prop="linkDesc" v-if="ruleForm.accidentLocationType == 3">
           <el-select class="w_w" v-model="ruleForm.linkDesc" placeholder="请选择">
@@ -124,6 +126,7 @@
         <el-form-item label="位置描述" prop="locationDesc" v-if="ruleForm.accidentLocationType == 4">
           <el-input class="w_w" v-model="ruleForm.locationDesc"></el-input>
         </el-form-item>
+
         <el-form-item label="事故位置" prop="accidentLocationKm" v-if="ruleForm.accidentLocationType != 2">
           <div style="display: flex;">
             <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 110px;">

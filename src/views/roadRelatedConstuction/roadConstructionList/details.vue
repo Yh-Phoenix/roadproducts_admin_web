@@ -134,6 +134,9 @@
 
     <div class="materials">
       <div class="title">材料相关</div>
+
+      <el-button style="margin-left: 15px;" type="primary" @click="multipleFileDownloads()">下载全部 </el-button>
+
       <div class="imgList">
         <!-- <el-row>
         <el-form :inline="true" :model="ruleForm" class="demo-form-inline">
@@ -217,7 +220,8 @@
 
 <script>
 import { getRoadInfo, updateStatus } from '@/api/roadRelatedConstuction/index.js'
-import { downloadFile, viewFile, getDictList } from '@/api/common.js'
+import { downloadFile, viewFile, getDictList, downloadZip } from '@/api/common.js'
+import axios from 'axios';
 export default {
   data() {
     return {
@@ -458,6 +462,12 @@ export default {
       //   // _this.url = reader.result
       // }
 
+    },
+
+    // 多文件下载
+    async multipleFileDownloads() {
+      let ids = this.attachDocList.map(t => t.id)
+      this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, ids,'相关材料.zip')
     }
   },
 };

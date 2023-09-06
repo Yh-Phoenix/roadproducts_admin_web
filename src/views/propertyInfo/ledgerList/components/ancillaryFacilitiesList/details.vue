@@ -21,11 +21,11 @@
                 </el-form-item>
               </el-col>
 
-              <el-col :span="9">
+              <!-- <el-col :span="9">
                 <el-form-item label="路产编号" prop="roadPropertyNumber">
                   <el-input v-model="ruleForm.roadPropertyNumber" placeholder="输入编号"></el-input>
                 </el-form-item>
-              </el-col>
+              </el-col> -->
 
 
             </el-row>
@@ -535,6 +535,8 @@ export default {
 
 
     ldSelect(v) {
+      // console.log(v);
+      // console.log(this.XLList);
       this.XLList.map(t => {
         if (t.roadDesc == v) {
           this.ruleForm.roadCode = t.roadCode
@@ -635,6 +637,7 @@ export default {
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
       this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+      this.handleChange(this.ruleForm.orgId)
 
     },
     submitForm(formName) {

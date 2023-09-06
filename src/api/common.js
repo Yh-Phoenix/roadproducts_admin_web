@@ -10,6 +10,16 @@ export function reqRoadProductsList(data) {
  
 }
 
+ // 多文件下载
+ export function downloadZip(data) {
+  return request({
+    url: `/roadProducts/attach/downloadZip?zipName=${data.zipName}`,
+    method: 'post',
+    data:data.ids
+  })
+}
+
+
  // 获取岗位列表
  export function getPostList() {
   return request({

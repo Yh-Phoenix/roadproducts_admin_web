@@ -4,7 +4,7 @@
       :close-on-click-modal="false" :close-on-press-escape="false">
       <div class="radio-group-box" style="text-align: center; margin-bottom: 40px">
         <el-radio-group v-model="radioGroup">
-          <el-radio-button label="form1">人员信息</el-radio-button>
+          <!-- <el-radio-button label="form1">人员信息</el-radio-button> -->
           <!-- <el-radio-button label="form2">职称或职业资格</el-radio-button> -->
         </el-radio-group>
       </div>
@@ -12,7 +12,7 @@
         v-if="radioGroup == 'form1'">
         <el-row>
           <el-col :span="9">
-            <el-form-item label="用户昵称：" prop="nickName">
+            <el-form-item label="用户姓名：" prop="nickName">
               <el-input v-model="ruleForm.nickName" maxlength="30" placeholder="请输入"></el-input>
             </el-form-item>
           </el-col>

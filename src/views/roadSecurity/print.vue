@@ -14,7 +14,10 @@
         <span class="left">巡查车号</span>
         <span>{{ info.patrolNub }}</span>
         <span class="left">巡查人员</span>
-        <span style="flex:8.6">{{ info.patrolUserName }}</span>
+        <!-- <span style="flex:8.6">{{ info.patrolUserName }}</span> -->
+        <span>{{ info.patrolUserName }}</span>
+        <span class="left">驾驶员</span>
+        <span >{{ info.patrolUserName }}</span>
       </div>
       <div class="th1">
         <span class="left">巡查路段</span>
@@ -54,7 +57,10 @@
         <span class="left">巡查车号</span>
         <span>{{ info.patrolNub }}</span>
         <span class="left">巡查人员</span>
-        <span style="flex:8.6">{{ info.patrolUserName }}</span>
+        <!-- <span style="flex:8.6">{{ info.patrolUserName }}</span> -->
+        <span>{{ info.patrolUserName }}</span>
+        <span class="left">驾驶员</span>
+        <span >{{ info.patrolUserName }}</span>
       </div>
       <div class="th1">
         <span class="left">巡查路段</span>
@@ -77,6 +83,27 @@
         <span>
           {{ info.inspectionPrecautions }}
         </span>
+
+        <span>天气</span>
+        <span>
+          {{ info.weatherName }}
+        </span>
+      </div>
+
+      <div class="th1 th3">
+        <div style="width: 9.3%; border-right: 1px solid #000;"></div>
+        <div style="width: 90%;display: flex; justify-content: space-around;padding: 15px 20px;">
+
+          <div>时间</div>
+          <div>项目</div>
+          <div>桩号</div>
+          <div>方向</div>
+          <div>具体情况</div>
+          <div>处理结果</div>
+
+
+        </div>
+
       </div>
       <div class="th1 th4">
         <div class="text">

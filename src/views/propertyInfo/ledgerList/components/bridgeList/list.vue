@@ -11,7 +11,7 @@
         </el-radio-group>
       </div>
 
-      <el-row class="third-list" v-show="typeList[levelIndex].children">
+      <el-row class="third-list" v-show="typeList[levelIndex].children && roadTypeName">
         <el-col :span="1.5" style="margin: 0px 10px;">
           {{ roadTypeName }}：
         </el-col>
@@ -80,6 +80,7 @@ export default {
     return {
       isShowAdd: false,
       formInline: {},
+      // 二级列表选中的值
       roadTypeName: "",
       roadTypeCode: "",
       table: {
@@ -198,7 +199,7 @@ export default {
           },
           {
             title: "方向",
-            field: "bridgeDirectionName",
+            field: "directionDesc",
             align: "center",
           },
           {
@@ -240,7 +241,7 @@ export default {
           },
           {
             title: "方向",
-            field: "bridgeDirectionName",
+            field: "directionDesc",
             align: "center",
           },
           {
@@ -282,7 +283,7 @@ export default {
           },
           {
             title: "方向",
-            field: "bridgeDirectionName",
+            field: "directionDesc",
             align: "center",
           },
           {
@@ -324,7 +325,7 @@ export default {
           },
           {
             title: "方向",
-            field: "bridgeDirectionName",
+            field: "directionDesc",
             align: "center",
           },
           {
@@ -374,8 +375,11 @@ export default {
       return
     }
     this.typeList = this.list
-    this.roadTypeName = this.list[0]?.label
-    this.roadTypeCode = this.list[0]?.id
+    // 二级列表默认选择第一个
+    // this.roadTypeName = this.list[0]?.label
+    // this.roadTypeCode = this.list[0]?.id
+    // this.formInline.relationId = this.list[0]?.id
+
     console.log(this.list);
     // 把表格标题改成传进来的
     this.list.map(item => {
@@ -402,7 +406,7 @@ export default {
         },
         {
           title: "方向",
-          field: "direction",
+          field: "directionDesc",
           align: "center",
         },
         {
@@ -428,10 +432,10 @@ export default {
 
     // 三级列表选择
     setThirdLabel(e) {
-
+      console.log(e);
       this.typeList[this.levelIndex].children.map(item => {
         if (e == item.label) {
-          console.log(item);
+          // console.log(item);
           this.formInline.relationId = item.id;
           return
         }
@@ -488,6 +492,29 @@ export default {
         .catch(() => { });
     },
     setAdd() {
+
+      if (!this.roadTypeName) {
+
+        this.$message({
+          message: '请先选择' + this.formInline.roadTypeCode,
+          type: "warning",
+
+        })
+
+        return
+      }
+
+      if (!this.levelLabel) {
+
+        this.$message({
+          message: '请先选择' + this.roadTypeName,
+          type: "warning",
+
+        })
+
+        return
+      }
+
       this.$refs.details.setUrl("add");
       this.$refs.details.setIsShowBtn(true);
       this.isShowAdd = true;
@@ -538,7 +565,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 ::v-deep.app-container {
   background-color: #fff;
   min-height: 0;

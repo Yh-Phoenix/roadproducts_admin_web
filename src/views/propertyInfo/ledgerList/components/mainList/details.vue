@@ -44,7 +44,7 @@
 
             <el-col :span="12">
               <el-form-item style="width: 347px;" label="路线编码：" prop="roadCode">
-                <el-input  v-model="ruleForm.roadCode" placeholder="请输入路线编码"></el-input>
+                <el-input v-model="ruleForm.roadCode" placeholder="请输入路线编码"></el-input>
               </el-form-item>
             </el-col>
 
@@ -133,6 +133,12 @@
 
           <el-row>
             <el-col :span="12">
+              <!-- <el-form-item label="主线里程：" prop="mainRoadDistance">
+                <el-input @focus="mainRoadDistanceFocus" placeholder="请输入内容" v-model="ruleForm.mainRoadDistance">
+                  <template slot="append">km</template>
+                </el-input>
+              </el-form-item> -->
+
               <el-form-item label="主线里程：" prop="mainRoadDistance">
                 <el-input placeholder="请输入内容" v-model="ruleForm.mainRoadDistance">
                   <template slot="append">km</template>
@@ -188,6 +194,25 @@ export default {
       },
       immediate: true,
     },
+
+    // 监听起点和终点桩号计算值的变换
+    mainRoadDistance(n, o) {
+
+      this.ruleForm.mainRoadDistance =  n ? n.toFixed(3) : ''
+    }
+
+  },
+  computed: {
+    // 计算出主线里程
+    mainRoadDistance() {
+      let num = ''
+      if (this.ruleForm.endLineKmLevel && this.ruleForm.endLineMLevel && this.ruleForm.startLineKmLevel && this.ruleForm.startLineMLevel) {
+        num = (this.ruleForm.endLineKmLevel * 1 + this.ruleForm.endLineMLevel / 1000) - (this.ruleForm.startLineKmLevel * 1 + this.ruleForm.startLineMLevel / 1000)
+      }
+
+      return num;
+    },
+
   },
   components: {},
   data() {
@@ -220,7 +245,7 @@ export default {
         startLocationDesc: "",
         mainRoadDistance: "",
         remark: "",
-        endLocationDesc:''
+        endLocationDesc: ''
       },
       rules: {
         companyId: [{ required: true, message: "请选择", trigger: "change" }],
@@ -321,7 +346,7 @@ export default {
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.endDirection = undefined;
       this.ruleForm.roadId = undefined
-      
+
       this.$refs[formName].resetFields();
       // 单位名称和中队用当前用户默认
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
