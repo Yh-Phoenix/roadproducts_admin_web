@@ -7,7 +7,7 @@
         <el-form-item label="公司类型" prop="companyId">
           <el-select v-model="formInline.companyType" clearable placeholder="请选择" :disabled="isShow"
             @change="value => depTypeChange(value, 'type')">
-            <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+            <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName" :value="item.orgType"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="公司名称" prop="companyId" v-show="isShow">

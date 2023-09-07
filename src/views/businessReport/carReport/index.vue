@@ -11,7 +11,7 @@
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="公司类型" prop="companyId" v-show="typeShow">
           <el-select v-model="formInline.companyType" clearable placeholder="请选择"  @change ="value =>companyChange(value,'type')">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.orgType"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="公司名称" prop="companyId">
@@ -53,7 +53,7 @@
       <el-form :inline="true" ref="ruleForm1" :model="formInline">
         <el-form-item label="公司类型" prop="companyId" >
           <el-select v-model="formInline.companyType" :disabled="!mileageShow" clearable placeholder="请选择"  @change ="value =>companyChange(value,'type')">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.orgType"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="公司名称" prop="companyId" >
