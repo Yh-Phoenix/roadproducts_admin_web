@@ -75,6 +75,15 @@ export function getInvoiceList(data) {
   })
 }
 
+// 新增开票
+export function addInvoice(data) {
+  return request({
+    url: `/roadProducts/invoice/add`,
+    method: 'post',
+    data: data
+  })
+}
+
 // 修改开票状态
 export function editInvoice(data) {
   return request({

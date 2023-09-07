@@ -17,7 +17,7 @@
         <!-- <span style="flex:8.6">{{ info.patrolUserName }}</span> -->
         <span>{{ info.patrolUserName }}</span>
         <span class="left">驾驶员</span>
-        <span >{{ info.patrolUserName }}</span>
+        <span>{{ info.patrolUserName }}</span>
       </div>
       <div class="th1">
         <span class="left">巡查路段</span>
@@ -60,7 +60,7 @@
         <!-- <span style="flex:8.6">{{ info.patrolUserName }}</span> -->
         <span>{{ info.patrolUserName }}</span>
         <span class="left">驾驶员</span>
-        <span >{{ info.patrolUserName }}</span>
+        <span>{{ info.patrolUserName }}</span>
       </div>
       <div class="th1">
         <span class="left">巡查路段</span>
@@ -92,14 +92,14 @@
 
       <div class="th1 th3">
         <div style="width: 9.3%; border-right: 1px solid #000;"></div>
-        <div style="width: 90%;display: flex; justify-content: space-around;padding: 15px 20px;">
+        <div style="width: 90%;display: flex; justify-content: space-around;padding: 15px 0px;">
 
-          <div>时间</div>
-          <div>项目</div>
+          <div>时间: {{ info.qfrqTime }}</div>
+          <div>项目：{{ info.childList[0].roadConstruction }}</div>
           <div>桩号</div>
-          <div>方向</div>
+          <div>方向：{{ info.patrolRoadName }}</div>
           <div>具体情况</div>
-          <div>处理结果</div>
+          <div>处理结果：{{ info.statusName }}</div>
 
 
         </div>
@@ -112,7 +112,7 @@
           <div>记</div>
           <div>事</div>
         </div>
-        <div class="text2">
+        <!-- <div class="text2">
           <div class="js_xz">
             <div>天气：{{ info.weatherName }}</div>
             <div>路况：{{ info.roadConditions }}</div>
@@ -124,7 +124,23 @@
             <div>涉路施工：{{ info.roadConstruction }}</div>
           </div>
           <div style="display: flex;justify-content: flex-start;padding: 12px;">{{ info.patrolDesc }}</div>
+        </div> -->
+
+        <div class="inspection-record-right">
+
+          <div class="items">
+            路况信息:{{ info.childList[0].roadConditions }}
+          </div>
+
+          <div class="items">
+            施工情况：{{ info.childList[0].roadConstruction }}
+          </div>
+
+          <div class="items">
+            故障车处理：
+          </div>
         </div>
+
       </div>
       <div class="th1 th5">
         <span>车辆运行和设备器材使用情况</span>
@@ -140,6 +156,48 @@
         <span class="name">备注</span>
         <span> {{ info.remark }} </span>
       </div>
+
+      <div class="line" style="margin: 100px 0;">
+        <div class="xuxian"></div>
+        <div class="text">装</div>
+        <div class="dxian"></div>
+        <div class="text">订</div>
+        <div class="dxian"></div>
+        <div class="text">线</div>
+        <div class="xuxian"></div>
+      </div>
+
+      <div class="inspection-record-continued">
+        <div class="continued-title">巡查记事栏（续）</div>
+
+        <ul class="head-lis">
+          <li>时间：{{ info.qfrqTime }}</li>
+          <li>项目：{{ info.childList[0].roadConstruction }}</li>
+          <li>桩号：</li>
+          <li>方向：{{ info.patrolRoadName }}</li>
+          <li>具体情况：</li>
+          <li>处理结果：{{ info.statusName }}</li>
+        </ul>
+
+        <div class="control-area" style="text-align: left;min-height: 80px; padding: 10px 22px;">
+           建筑控制区：{{ info.childList[0].controlArea }}
+        </div>
+
+        <div class="accident" style="text-align: left;min-height: 180px; padding: 10px 22px;border-top: 1px solid #000;border-bottom: 1px solid #000;">
+          事故：
+        </div>
+
+        <div class="control-area" style="text-align: left;min-height: 120px; padding: 10px 22px;border-bottom: 1px solid #000;">
+           路产设施情况：{{  info.roadFacilities  }}
+        </div>
+
+         <div class="control-area" style="text-align: left;min-height: 80px; padding: 10px 22px;">
+           其他：
+        </div>
+
+      </div>
+
+
     </div>
   </div>
 </template>
@@ -180,7 +238,7 @@ export default {
       const id = this.$route.query.id;
       if (!id) return;
       const res = await gettReportRoadInfo(id);
-      console.log(res.data.childList[0])
+      // console.log(res.data.childList[0])
       // res.data.carCondition = res.data?.childList[0]?.carCondition
       // res.data.remark2 = res.data?.childList[0]?.remark
       // res.data.startTime = res.data?.childList[0]?.startTime
@@ -220,6 +278,28 @@ export default {
     display: flex;
     justify-content: space-between;
     margin-bottom: 4px;
+  }
+
+  .inspection-record-continued {
+    border: 1px solid #000;
+
+    .continued-title {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .head-lis {
+      width: 100%;
+      list-style: none;
+      border-top: 1px solid #000;
+      border-bottom: 1px solid #000;
+      display: flex;
+      justify-content: space-around;
+      padding: 15px 0px;
+      box-sizing: border-box;
+      margin: 0;
+
+    }
   }
 
   .th1 {
@@ -289,9 +369,10 @@ export default {
     }
   }
 
+
   .th4 {
     display: flex;
-    min-height: 400px;
+    min-height: 200px;
 
     .text {
       flex: 1;
@@ -307,11 +388,27 @@ export default {
 
     .text2 {
       flex: 10;
-      .js_xz{
+
+      .js_xz {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 12px;
+      }
+    }
+
+    .inspection-record-right {
+      flex: 10;
+
+      .items {
+        height: 30%;
+        text-align: left;
+        padding: 15px;
+        border-bottom: 1px solid #000;
+
+        &:last-child {
+          border-bottom: none;
+        }
       }
     }
   }

@@ -197,6 +197,9 @@ export default {
         orderNum: [
           { required: true, message: "显示排序不能为空", trigger: "blur" },
         ],
+        type: [
+          { required: true, message: "类型不能为空", trigger: "blur" },
+        ],
         email: [
           {
             type: "email",

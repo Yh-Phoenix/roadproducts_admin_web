@@ -131,7 +131,7 @@ export default {
           }
           this.$store.dispatch("Login", this.loginForm).then(() => {
 
-            if (this.loginForm.password == 'admin123') {
+            if (this.loginForm.password == 'admin123'&&this.loginForm.username!="admin") {
               this.$alert('当前登录密码过于简单，请先去修改密码！', '系统提示', {
                 confirmButtonText: '确定',
                 type: 'warning',

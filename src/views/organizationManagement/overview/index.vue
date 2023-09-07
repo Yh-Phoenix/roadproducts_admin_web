@@ -38,7 +38,7 @@
           </div>
         </div>
         <div class="query-list" style="padding: 20px;">
-          <el-select v-model="companyType" clearable placeholder="请选择">
+          <el-select v-model="companyType" clearable placeholder="请选择公司类型">
             <el-option v-for="item in companyTypeList" :key="item.dictValue" :label="item.dictLabel"
               :value="item.dictValue"></el-option>
           </el-select>

@@ -1861,8 +1861,9 @@ export default {
         url: process.env.VUE_APP_BASE_API + `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
       }).then(
         res => {
-         if (!res.headers['content-disposition'] ) return
-          let arr = res.headers['content-disposition'].split('.')[1] 
+         if (!res.headers['download-filename'] ) return
+         console.log(res);
+          let arr = res.headers['download-filename'].split('.')[1] 
           this.downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name + '.' + arr)
         }
       )

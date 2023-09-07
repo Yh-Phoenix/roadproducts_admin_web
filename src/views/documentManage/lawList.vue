@@ -230,12 +230,8 @@ export default {
         type: 'warning'
       }).then(async () => {
         // await downLoadDocument({ id })
-        await this.downloadGet(`/roadProducts/attach/download/count/${data.id}`, data.fileName)
-        this.$message({
-          type: 'success',
-          message: '下载成功!'
-        });
-        this.getData()
+        await this.downloadGet(`/roadProducts/standardization/download/${data.id}`, data.fileName)
+   
       }).catch(() => {
         // this.$message({
         //   type: 'info',

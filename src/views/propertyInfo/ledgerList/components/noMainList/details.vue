@@ -155,7 +155,7 @@
                     <el-col :span="12">
                       <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
                         v-model="scope.row.startLineKmLevel" class="x_w_l">
-                        <template slot="prepend">k</template>
+                        <template slot="prepend">{{scope.row.rampCode}}k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
@@ -173,7 +173,7 @@
                     <el-col :span="12">
                       <el-input class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
                         v-model="scope.row.endLineKmLevel">
-                        <template slot="prepend">k</template>
+                        <template slot="prepend">{{scope.row.rampCode}}k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">

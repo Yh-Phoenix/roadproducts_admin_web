@@ -609,7 +609,7 @@ export default {
 
     .params {
         background-color: #fff;
-        padding: 15px 15px 0;
+        padding: 15px;
         margin-bottom: 15px;
     }
 

@@ -507,7 +507,7 @@ import {
   getlistRoadInfoByType,
 } from "@/api/roadProducts/tReportAccidentInfo";
 
-import { addClearanceRescue, getInfo } from "@/api/clearanceRescue/index.js";
+import { addClearanceRescue, getInfo ,addInvoice} from "@/api/clearanceRescue/index.js";
 export default {
   data() {
     return {
@@ -676,7 +676,7 @@ export default {
     this.gettVehicleInfoList();
     this.getDptData();
 
-    console.log(this.ruleForm);
+    // console.log(this.ruleForm);
   },
   methods: {
 
@@ -997,7 +997,6 @@ export default {
         if (valid) {
           const param = { ...this.ruleForm };
 
-          // console.log(param);
 
           param.incomingCallDate = moment(param.incomingCallDate).format(
             "YYYY-MM-DD hh:mm:ss"
@@ -1013,11 +1012,14 @@ export default {
           }
           // param.personnelIds = String(param.personnelIds[0])
           // console.log(param);
+          // return
           const res = await addClearanceRescue(param, url);
-          if (res.code == 200) {
+          if (res.code == 200) { 
             this.$message.success("清障服务上报成功!");
             this.$router.push("/clearanceRescue/clearanceList");
             this.resetForm("queryForm");
+          //   let {data} = await addInvoice({status:0})
+          //  console.log(data);
           }
         } else {
           console.log("error submit!!");

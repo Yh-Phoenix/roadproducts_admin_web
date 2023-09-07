@@ -24,7 +24,7 @@
         </el-col>
 
         <el-col :span="20">
-          <el-radio-group text-color="#f98f62"  @input="setThirdLabel" v-model="levelLabel">
+          <el-radio-group text-color="#f98f62" @input="setThirdLabel" v-model="levelLabel">
             <el-radio-button v-for="item in typeList[levelIndex].children" :key="item.id"
               :label="item.label"></el-radio-button>
           </el-radio-group>
@@ -96,7 +96,7 @@ import {
   reqUnMainLinkInfoList,
   reqRoadTypeTreeList
 } from "@/api/propertyInfo";
-import { getDeptList, getDictList,getDeptListByUser } from "@/api/common.js";
+import { getDeptList, getDictList, getDeptListByUser } from "@/api/common.js";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
@@ -676,13 +676,21 @@ export default {
   & ::v-deep.el-radio-button .el-radio-button__inner {
     border: none;
     height: 16px;
-    border-right: 1px solid #DCDFE6;
+    border-left: 1px solid #DCDFE6;
     padding: 0 20px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     margin-bottom: 0;
     background-color: #fff;
+
+
+  }
+
+  & ::v-deep.el-radio-button.el-radio-button--medium {
+    &:nth-child(1) .el-radio-button__inner {
+         border-left: none;
+    }
   }
 }
 

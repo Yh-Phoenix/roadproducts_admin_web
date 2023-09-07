@@ -447,8 +447,6 @@ export default {
       attachDocList: [],
       imgUrl: process.env.VUE_APP_BASE_API,
       // 赔补偿文书上传的数据
-      tableData: [],
-
       documentList: [
         {
           code: 'kybg',
@@ -545,7 +543,7 @@ export default {
       const id = this.$route.query.id;
       const res = await getDetails(id);
       let doc = res.data.doc;
-      // console.log(doc);
+      // console.log(res);
       for (let key in doc) {
         if (doc[key].length >= 1) this.setFiles(doc[key]);
 

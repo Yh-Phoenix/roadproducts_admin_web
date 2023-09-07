@@ -14,7 +14,7 @@
                             </el-select>
                         </el-form-item>
                     </el-col>
-                    
+
                     <el-col :span="4">
                         <el-form-item label-width="100px" label="公司名称" prop="companyId" v-if="isPower">
                             <el-select @change="selectCompany" :disabled="!companyTypeList" v-model="formInline.companyId"
@@ -27,14 +27,13 @@
 
                     <el-col :span="4">
                         <el-form-item label-width="100px" label="公司名称" prop="companyId" v-if="!isPower">
-                            <el-select @change="selectCompany" v-model="formInline.companyId"
-                                clearable placeholder="选择公司">
+                            <el-select @change="selectCompany" v-model="formInline.companyId" clearable placeholder="选择公司">
                                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
                             </el-select>
                         </el-form-item>
                     </el-col>
-                    
+
                     <el-col :span="4">
                         <!-- <el-form-item label-width="100px" label="部门名称" prop="companyId">
                             <el-select :disabled="!company" v-model="department" clearable placeholder="选择部门">
@@ -68,7 +67,7 @@
             <ChartCard :title="'人员性别统计'">
                 <div id="ryxbtjEcharts" style="height: 240px; width: 100%"></div>
             </ChartCard>
-            <ChartCard :title="'人员岗位统计'">
+            <ChartCard :title="'人员角色统计'">
                 <div id="rygwtjEcharts" ref="rygwtjEcharts" style="height: 240px; width: 100%"></div>
             </ChartCard>
 
@@ -100,7 +99,7 @@
 </template>
 
 <script>
-import { getDeptList, getDepartmentList,getDeptListByUser } from "@/api/common.js";
+import { getDeptList, getDepartmentList, getDeptListByUser } from "@/api/common.js";
 import ChartCard from '@/components/ChartCard'
 import { getStatisticalData } from '@/api/organizationalStructure'
 import * as echarts from 'echarts';
@@ -108,7 +107,7 @@ import * as echarts from 'echarts';
 export default {
     data() {
         return {
-            isPower:false,
+            isPower: false,
             // 人员年龄统计数据
             personnelAgeVO: '',
             // 人员年龄统计echarts对象
@@ -131,8 +130,8 @@ export default {
             vehicleMileageRangeVOList: '',
             clzlcEcharts: '',
 
-            // 人员岗位统计数据
-            postRatioVOList: [],
+            // 人员角色统计数据
+            personRoleList: [],
             rygwtjEcharts: '',
 
             // 车辆年限统计统计数据
@@ -176,14 +175,14 @@ export default {
         this.getDptData()
     },
     mounted() {
-        this.$store.getters.userInfo.roles.map((item) =>{
-            if(item.roleKey == 'jtld' || item.admin){
+        this.$store.getters.userInfo.roles.map((item) => {
+            if (item.roleKey == 'jtld' || item.admin) {
                 this.isPower = true
             }
         })
-        if(!this.isPower){
+        if (!this.isPower) {
             getDeptListByUser().then(
-                res=>{
+                res => {
                     this.depList = res.data
                 }
             )
@@ -224,10 +223,10 @@ export default {
             })
         },
 
-        searchFn(formInline){
+        searchFn(formInline) {
             this.getData(formInline).then(() => {
-            this.initFn()
-        })
+                this.initFn()
+            })
 
         },
 
@@ -247,7 +246,7 @@ export default {
             this.sexRatioVO = data.data.sexRatioVO
             this.vehicleRatioVOList = data.data.vehicleRatioVOList
             this.vehicleStatusVOList = data.data.vehicleStatusVOList
-            this.postRatioVOList = data.data.postRatioVOList
+            this.personRoleList = data.data.personRoleList
             this.vehicleDateRangeVOList = data.data.vehicleDateRangeVOList
             this.vehicleSevenDayVOList = data.data.vehicleSevenDayVOList
             this.vehicleMileageRangeVOList = data.data.vehicleMileageRangeVOList
@@ -263,7 +262,7 @@ export default {
 
             // 配置项
             if (type == 'bar') {
-               
+
                 let dataZoom = isZoom ? [{
                     show: true,
                     type: "slider",
@@ -287,26 +286,6 @@ export default {
                         },
 
                         dataZoom: dataZoom,
-
-
-                        //滚动条样式
-                        // dataZoom: [{
-                        //     type: "slider",
-                        //     show: true,
-                        //     xAxisIndex: 0,
-                        //     bottom: 10,
-                        //     start: document.body.clientWidth < 1920 ? 40 : 50,
-                        //     end: 0,
-                        //     handleSize: '0px',
-                        //     handleStyle: {
-                        //         color: "#3AAAF0",
-                        //         borderColor: "#007acc",
-                        //     },
-                        //     fillerColor: 'rgba(27, 102, 177, 1)',
-                        //     backgroundColor: "rgba(4, 28, 52, 1)",
-                        //     showDetail: true,
-                        //     borderColor: '#002944',
-                        // }],
 
 
                         yAxis: {
@@ -462,7 +441,6 @@ export default {
             this.initEchartFn('ryxbtjEcharts', [
                 { value: this.sexRatioVO.maleCount, name: this.sexRatioVO.maleStr + ' ' + this.sexRatioVO.malePercentage + '%' },
                 { value: this.sexRatioVO.femaleCount, name: this.sexRatioVO.femaleStr + ' ' + this.sexRatioVO.femalePercentage + '%' },
-                { value: this.sexRatioVO.unknownCount, name: this.sexRatioVO.unknownStr + ' ' + this.sexRatioVO.unknownPercentage + '%' },
             ])
 
             // 车辆工作分类统计echart图初始化
@@ -478,10 +456,41 @@ export default {
             this.initEchartFn('clsyztEcharts', clsyztArr)
 
             // 车辆总里程统计echart图初始化
-            let clzlcArr = this.vehicleMileageRangeVOList.map(item => {
-                return { value: item.vehicleCount, name: item.mileageRange + ' ' + item.percentage + '%' }
+
+            let clzlcArr = [
+                {
+                    value: 0,
+                    name: '10万km以内'
+                },
+                {
+                    value: 0,
+                    name: '10-20万km之间'
+                },
+                {
+                    value: 0,
+                    name: '20-30万km之间'
+                },
+                {
+                    value: 0,
+                    name: '30万km以上'
+                },
+            ]
+
+            clzlcArr.map(t => {
+
+                this.vehicleMileageRangeVOList.map(item => {
+                    if (t.name == item.mileageRange) {
+                        t.value = item.vehicleCount
+                        t.name = item.mileageRange + ' ' + item.percentage + '%'
+                    }
+                })
+
             })
+
+            // console.log(clzlcArr);
             this.initEchartFn('clzlcEcharts', clzlcArr)
+
+
 
 
             // 过去7日车辆行驶里程情况echart图初始化(折线图)
@@ -495,13 +504,13 @@ export default {
             })
             this.initEchartFn('clxslcEcharts', clxslcArr, 'line', clxslcXArr)
 
-            // 人员岗位统计echart图初始化(柱状图)
+            // 人员角色统计echart图初始化(柱状图)
             let rygwXArr = []
-            let rygwArr = this.postRatioVOList.map(item => {
-                rygwXArr.push(item.postName)
-                return item.postCount * 1
+            let rygwArr = this.personRoleList.map(item => {
+                rygwXArr.push(item.name)
+                return item.data * 1
             })
-            this.initEchartFn('rygwtjEcharts', rygwArr, 'bar', rygwXArr, true)
+            this.initEchartFn('rygwtjEcharts', rygwArr, 'bar', rygwXArr)
 
 
 
