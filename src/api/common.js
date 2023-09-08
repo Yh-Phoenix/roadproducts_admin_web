@@ -10,6 +10,16 @@ export function reqRoadProductsList(data) {
  
 }
 
+// 工单回退接口 
+export function workOrderFallback(data) {
+  return request({
+    url: `/roadProducts/workOrderReturn/workOrderReturn`,
+    method: 'patch',
+    data: data
+  })
+}
+
+
  // 多文件下载
  export function downloadZip(data) {
   return request({

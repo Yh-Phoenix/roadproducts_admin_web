@@ -75,6 +75,16 @@ export function getInvoiceList(data) {
   })
 }
 
+// 新增 修改 删除开票三合一
+export function changeInvoice(data,type) {
+  return request({
+    url: `/roadProducts/invoice/${type}`,
+    method: 'post',
+    data: data
+  })
+}
+
+
 // 新增开票
 export function addInvoice(data) {
   return request({
@@ -84,6 +94,16 @@ export function addInvoice(data) {
   })
 }
 
+
+// 开票详情
+export function invoiceInfo(id) {
+  return request({
+    url: `/roadProducts/invoice/info/${id}`,
+    method: 'get',
+  })
+}
+
+
 // 修改开票状态
 export function editInvoice(data) {
   return request({
@@ -92,6 +112,16 @@ export function editInvoice(data) {
     data: data
   })
 }
+
+// 删除开票状态
+export function delInvoice(data) {
+  return request({
+    url: `/roadProducts/invoice/remove`,
+    method: 'post',
+    data: data
+  })
+}
+
 // 工单回访
 export function getgdList(data) {
   return request({
@@ -118,14 +148,6 @@ export function fallback(data) {
   })
 }
 
-// 回退新接口 
-export function workOrderFallback(data) {
-  return request({
-    url: `/roadProducts/workOrderReturn/workOrderReturn`,
-    method: 'patch',
-    data: data
-  })
-}
 
 
 // 回退信息 

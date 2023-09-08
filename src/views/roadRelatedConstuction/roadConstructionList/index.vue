@@ -32,6 +32,8 @@
         </template>
         <template #option="{ row }">
           <el-button @click="handleDetail(row)" type="primary">查看 </el-button>
+          <el-button v-if="fallbackAuthority" @click="handleFallback(row)" type="warning">回退 </el-button>
+
         </template>
       </vxe-grid>
     </div>
@@ -40,7 +42,7 @@
 
 <script>
 import { getRoadConstructList } from "@/api/roadRelatedConstuction/index.js";
-import { getDeptList } from "@/api/common.js";
+import { getDeptList, workOrderFallback } from "@/api/common.js";
 export default {
   data() {
     return {
@@ -128,9 +130,18 @@ export default {
           align: "center",
         },
       ],
+
+      // 回退权限
+      fallbackAuthority: false
     };
   },
   mounted() {
+    // admin或者大队长显示回退按钮
+    this.$store.state.user.roles.map(t => {
+      if (t == 'admin' || t == 'jtld') {
+        this.fallbackAuthority = true
+      }
+    })
     this.getDptData();
     this.getData();
   },
@@ -139,6 +150,43 @@ export default {
     cellStyle(data) {
       // console.log(data);
       // console.log(col);
+    },
+
+    // 回退方法
+    handleFallback(data) {
+
+      this.$confirm(`此操作将回退${data.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.$prompt(`请填写回退原因?`, '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            inputValidator: (value) => {
+              if (!value) {
+                return '回退原因不能为空'
+              }
+            }
+          }).then(({ value }) => {
+            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'SL' }).then((res) => {
+              this.getData()
+              this.$message({
+                message: '已回退',
+                type: 'success'
+              });
+            })
+
+          }).catch(() => {
+
+          });
+
+
+        })
+        .catch(() => { });
+
+
     },
 
     async getDptData() {

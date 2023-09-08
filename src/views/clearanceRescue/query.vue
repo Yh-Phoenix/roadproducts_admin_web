@@ -102,8 +102,8 @@
 </template>
 
 <script>
-import { getClearanceRescueQuery, delClearanceRescueList, fallback, workOrderFallback } from '@/api/clearanceRescue/index.js'
-import { getDeptList, getDictList,getDeptListByUser} from '@/api/common.js'
+import { getClearanceRescueQuery, delClearanceRescueList, fallback } from '@/api/clearanceRescue/index.js'
+import { getDeptList, getDictList, getDeptListByUser, workOrderFallback } from '@/api/common.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },

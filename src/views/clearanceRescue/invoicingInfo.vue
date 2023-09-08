@@ -24,84 +24,132 @@
     <div>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
-        <template #option="{ row }">
+        <!-- <template #option="{ row }">
           <el-button type="text" v-if="row.status == 0" @click="handleDetail(row)">开去发票</el-button>
           <el-button type="text" v-else @click="handleDetail(row)">详情</el-button>
+        </template> -->
+
+        <template #option="{ row }">
+          <el-row>
+            <el-col :span="8">
+              <el-button type="text" size="mini" icon="el-icon-plus" @click="handleDetail(row, 'add')">新增</el-button>
+            </el-col>
+            <el-col :span="8">
+              <el-button type="text" size="mini" icon="el-icon-edit" @click="handleDetail(row, 'edit')">编辑</el-button>
+            </el-col>
+            <el-col :span="8">
+              <el-button type="text" size="mini" icon="el-icon-delete" @click="handleDel(row)">删除</el-button>
+            </el-col>
+          </el-row>
         </template>
+
         <template #bankNameId="{ row }">
           <span>{{ row.bankNameId && yhList.filter(e => e.dictValue == row.bankNameId)[0] && yhList.filter(e =>
             e.dictValue
             == row.bankNameId)[0].dictLabel }}</span>
         </template>
-        <template #status="{ row }">
+
+        <!-- <template #status="{ row }">
           <span>{{ row.status && stateList.filter(e => e.dictValue == row.status)[0] && stateList.filter(e => e.dictValue
             ==
             row.status)[0].dictLabel }}</span>
+        </template> -->
+
+        <template #status="{ row }">
+          <span>{{ row.status == 1 ? '已开票' : '未开票' }}</span>
         </template>
       </vxe-grid>
     </div>
-    <el-dialog :title="!edit ? '发票详情' : '开取发票'" width="500px" :visible.sync="dialogFormVisible">
-      <el-form label-width="140px">
-        <el-form-item label="发票号">
-          <span>{{ form.invoiceNum }}</span>
+
+    <el-dialog :title="edit ? '编辑发票' : '新增发票'" width="500px" :visible.sync="dialogFormVisible">
+
+      <el-form :model="form" :rules="rules" ref="form" label-width="120px">
+        <el-form-item label="被清障车牌号" prop="rescueLicensePlate">
+          <el-input placeholder="请输入车牌号" v-model="form.rescueLicensePlate"></el-input>
         </el-form-item>
-        <el-form-item label="车牌号">
-          <span>{{ form.vehicleNum }}</span>
+        <el-form-item label="发票号" prop="invoiceNum">
+          <el-input v-model="form.invoiceNum" placeholder="请输入发票号"></el-input>
         </el-form-item>
-        <!-- <el-form-item label="单位地址">
-          <span>{{ form.customerAddress }}</span>
+        <el-form-item label="开票时间" prop="invoiceTime">
+          <el-date-picker v-model="form.invoiceTime" type="datetime" placeholder="请选择开票时间"
+            value-format="yyyy-MM-dd HH:mm" />
         </el-form-item>
-        <el-form-item label="开户银行">
-          <span>{{ form.customerAddress }}</span>
+        <el-form-item label="发票金额" prop="invoiceAmount">
+          <el-input v-model="form.invoiceAmount" placeholder="请输入金额"></el-input>
         </el-form-item>
-        <el-form-item label="银行账号">
-          <span>{{ form.bankNumber }}</span>
-        </el-form-item> -->
-        <el-form-item label="开票时间">
-          <span>{{ form.invoiceTime }}</span>
-        </el-form-item> 
-        <el-form-item label="发票金额">
-          <span>{{ form.invoiceAmount }}</span>
+
+        <el-form-item label="状态" prop="status">
+          <el-radio :disabled="disabledRadio" v-model="form.status" label="0">未开票</el-radio>
+          <el-radio :disabled="disabledRadio" v-model="form.status" label="1">已开票</el-radio>
         </el-form-item>
-        <el-form-item v-if="!edit" label="状态">
+
+        <el-form-item label="发票照片" prop="invoicePic">
+          <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes"
+            @returnResDel="_returnResDel" />
+        </el-form-item>
+
+
+        <el-form-item label="备注：" prop="remark">
+          <el-input v-model="form.remark" type="textarea" placeholder="请输入" />
+        </el-form-item>
+
+        <!-- <el-form-item v-if="!edit" label="状态">
           <span>{{ form.status && stateList.filter(e => e.dictValue == form.status)[0] && stateList.filter(e =>
             e.dictValue
             ==
             form.status)[0].dictLabel }}</span>
         </el-form-item>
+
         <el-form-item v-else label="状态">
           <el-select v-model="form.status" placeholder="请选择活动区域" clearable>
             <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
               :value="item.dictValue"></el-option>
           </el-select>
-        </el-form-item>
+        </el-form-item> -->
+        <!-- 
         <el-form-item label="发票图片">
           <img :src="form.invoicePic" style="width: 200px;height:140px;" alt="">
-        </el-form-item>
+
+        </el-form-item> -->
+
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogFormVisible = false">取 消</el-button>
-        <el-button type="primary" @click="handleSave" v-if="edit">确 定</el-button>
+        <el-button type="primary" @click="handleSave">确 定</el-button>
       </div>
     </el-dialog>
   </div>
 </template>
 
 <script>
-import { getInvoiceList, editInvoice } from '@/api/clearanceRescue/index.js'
+import { getInvoiceList, editInvoice, changeInvoice, invoiceInfo } from '@/api/clearanceRescue/index.js'
 import { getDictList } from '@/api/common.js'
+import upload from "@/components/upload/upload";
+
 export default {
+  components: { upload },
   data() {
     return {
       edit: false,
       dialogFormVisible: false,
       stateList: [],
       yhList: [],
+      filesList: [],
+      imgsList: [],
       formInline: {
         companyId: '',
         status: ''
       },
-      form: {},
+      form: {
+        status: "0",
+        rescueLicensePlate: '',
+        invoiceNum: '',
+        invoiceTime: '',
+        invoiceAmount: '',
+        remark: ''
+      },
+      // 单选框是否禁用
+      disabledRadio: false,
       // 表格配置
       table: {
         loading: false,
@@ -117,7 +165,18 @@ export default {
         },
         datas: []
       },
-      columns: [
+
+      rules: {
+        rescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
+        invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
+        invoiceTime: [{ required: true, message: "请选择开票时间", trigger: "blur" }],
+        invoiceAmount: [{ required: true, message: "请输入金额", trigger: "blur" }],
+        status: [{ required: true, message: "请选择状态", trigger: "blur" }],
+
+      },
+
+      // (09-08)改标题
+      columns2: [
         {
           title: "发票号",
           field: "invoiceNum",
@@ -161,6 +220,66 @@ export default {
           align: "center"
         }
       ],
+      columns: [
+        {
+          title: "清障车号",
+          field: "vehicleNum",
+          align: "center"
+        },
+        {
+          title: "清障司机",
+          field: "driver",
+          align: "center"
+        },
+        {
+          title: "清障派发时间",
+          field: "dispatchTime",
+          align: "center"
+        },
+        {
+          title: "清障人员",
+          field: "person",
+          align: "center"
+        },
+        {
+          title: "清障到达位置",
+          field: "ArrivalPosition",
+          align: "center"
+        },
+        {
+          title: "被清障车牌号",
+          field: "rescueLicensePlate",
+          align: "center"
+        },
+
+        {
+          title: "发票金额",
+          field: "invoiceAmount",
+          align: "center"
+        },
+        {
+          title: "发票号",
+          field: "invoiceNum",
+          align: "center"
+        },
+        {
+          title: "开票时间",
+          field: "invoiceTime",
+          align: "center"
+        },
+        {
+          title: "发票开取状态",
+          field: "status",
+          slots: { default: 'status' },
+          align: "center"
+        },
+        {
+          title: "操作",
+          slots: { default: 'option' },
+          align: "center"
+        }
+      ],
+
     }
   },
   mounted() {
@@ -168,19 +287,120 @@ export default {
     this.getcdList()
   },
   methods: {
+    _returnRes(row) {
+      const obj = {
+        name: row.fileName,
+        attachId: row.id,
+        fileUrl: row.fileUrl,
+      };
+      this.imgsList.push(obj);
+    },
+    _returnResDel(items) {
+      this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
+    },
+
     async getcdList() {
       const res = await getDictList({ dictType: 'qzjy_invoice_status' })
       const res2 = await getDictList({ dictType: 'qzjy_invoice_bank_name' })
       this.stateList = res.rows
       this.yhList = res2.rows
     },
-    handleDetail(data) {
+
+    // 删除发票
+    handleDel(data) {
+      this.$confirm(`是否确认删除发票号为 ${data.invoiceNum || ''} 的数据项?`, '系统提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        changeInvoice(data.id, 'remove').then(res => {
+          if (res.code == 200) {
+            this.getData()
+          }
+        })
+      })
+    },
+
+    // 发票窗口
+    handleDetail(data, type) {
+      // 判断是编辑按钮进来还是新增按钮进来的
+      this.edit = type == 'edit'
+
       this.form = { ...data }
-      if (data.status == 0) {
-        this.edit = true
+
+
+      // 如果是编辑按钮进来  那就直接拿传过来的值
+      if (this.edit) {
+        this.getInvoiceInfo(this.form.id)
+      } else {
+        //如果是新增 把窗口上一次的内容清空 状态设置成默认 
+        this.form.status = '0'
+        this.form.rescueLicensePlate = ''
+        this.form.invoiceNum = ''
+        this.form.invoiceTime = ''
+        this.form.invoiceAmount = ''
+        this.form.remark = ''
+        this.disabledRadio = false
+        this.filesList = []
+        this.imgsList = []
+
       }
+
+      // console.log(this.form);
+
       this.dialogFormVisible = true
     },
+
+    async getInvoiceInfo(id) {
+      let { data } = await invoiceInfo(id)
+      this.form = data
+
+      this.form.status = this.form.status == 0 || this.form.status == 1 ? String(this.form.status) : ''
+
+      if (this.form.status == 1) {
+        this.disabledRadio = true
+      }
+
+      // 图片数据设置
+      if (this.form.picList) {
+
+        this.filesList = this.form.picList.map(t => {
+
+          let obj = {
+            response: {
+              data: {},
+            },
+          }
+          let row = {}
+
+          obj.name = t.fileName;
+          obj.fileName = t.fileName;
+          obj.id = t.id;
+          obj.fileUrl = t.fileUrl;
+          obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          obj.response.data.name = t.fileName;
+          obj.response.data.fileName = t.fileName;
+          obj.response.data.id = t.id;
+          obj.response.data.fileUrl = t.fileUrl;
+          obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+          row.name = t.fileName;
+          row.attachId = t.id;
+          row.fileUrl = t.fileUrl;
+
+          this.imgsList.push(row);
+          return obj
+        })
+
+
+      }else {
+        this.filesList = []
+        this.imgsList = []
+      }
+
+    },
+
     resetForm(formName) {
       this.$refs[formName].resetFields();
     },
@@ -198,7 +418,17 @@ export default {
       this.table.loading = false
     },
     async handleSave() {
-      const res = await editInvoice(this.form)
+      let res = {}
+      this.form.invoicePic =  this.imgsList.map(t => t.attachId).join(',')
+      console.log(this.form);
+
+      // 判断是修改还是新增
+      if (this.edit) {
+        res = await editInvoice(this.form)
+      } else {
+        res = await changeInvoice(this.form, 'add')
+      }
+
       if (res.code == 200) {
         this.$message.success('操作成功！')
         this.dialogFormVisible = false

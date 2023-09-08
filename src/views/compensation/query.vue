@@ -6,11 +6,7 @@
         <el-form-item label="单位名称" prop="companyDesc">
           <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
           <el-select v-model="formInline.companyId" placeholder="请选择单位名称">
-            <el-option
-              v-for="item in deplist"
-              :key="item.deptId"
-              :label="item.deptName"
-              :value="item.deptId">
+            <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
             </el-option>
           </el-select>
         </el-form-item>
@@ -31,6 +27,9 @@
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #option="{ row }">
           <el-button type="primary" @click="handleDetail(row)">查看</el-button>
+          <el-button v-if="fallbackAuthority" @click="handleFallback(row)" type="warning">回退 </el-button>
+
+
         </template>
       </vxe-grid>
     </div>
@@ -38,15 +37,15 @@
 </template>
 
 <script>
-import { getReportClaimQueryList, exporttReportClaimInfo ,getclaimQueryList} from '@/api/compensation/anaysis.js'
-import {getDeptListByUser} from '@/api/common.js'
+import { getReportClaimQueryList, exporttReportClaimInfo, getclaimQueryList } from '@/api/compensation/anaysis.js'
+import { getDeptListByUser, workOrderFallback } from '@/api/common.js'
 export default {
   data() {
     return {
       formInline: {
         companyId: null,
       },
-      deplist:[],
+      deplist: [],
       // 表格配置
       table: {
         loading: false,
@@ -104,18 +103,68 @@ export default {
           align: "center"
         }
       ],
+
+      // 回退权限
+      fallbackAuthority: false
     }
   },
   mounted() {
+
+    // admin或者大队长显示回退按钮
+    this.$store.state.user.roles.map(t => {
+      if (t == 'admin' || t == 'ddz') {
+        this.fallbackAuthority = true
+      }
+    })
+
     this.getData()
     getDeptListByUser().then(
-      res=>{
+      res => {
         this.deplist = res.data
       }
     )
   },
+
   methods: {
-    handleQuery(){
+
+    // 回退方法
+    handleFallback(data) {
+
+      this.$confirm(`此操作将回退${data.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.$prompt(`请填写回退原因?`, '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            inputValidator: (value) => {
+              if (!value) {
+                return '回退原因不能为空'
+              }
+            }
+          }).then(({ value }) => {
+            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'SL' }).then((res) => {
+              this.getData()
+              this.$message({
+                message: '已回退',
+                type: 'success'
+              });
+            })
+
+          }).catch(() => {
+
+          });
+
+
+        })
+        .catch(() => { });
+
+
+    },
+
+    handleQuery() {
       this.table.page.currentPage = 1
       this.getData()
     },

@@ -22,15 +22,17 @@
           v-hasPermi="['system:dept:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="info" plain icon="el-icon-sort" size="mini" @click="toggleExpandAll">展开/折叠</el-button>
+        <el-button :type="isExpandAll?'primary':'info'" plain icon="el-icon-sort" size="mini" @click="toggleExpandAll">展开/折叠</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-if="refreshTable" v-loading="loading" :data="deptList" row-key="deptId"
+    <el-table :default-expand-all="isExpandAll" v-if="refreshTable" v-loading="loading" :data="deptList" row-key="deptId"
       :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
+
       <el-table-column prop="deptName" label="部门名称" width="260"></el-table-column>
       <el-table-column prop="orderNum" label="排序" width="200"></el-table-column>
+
       <el-table-column prop="status" label="状态" width="100">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.sys_normal_disable" :value="scope.row.status" />
@@ -41,6 +43,7 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
+
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button size="small" type="primary" icon="el-icon-edit" @click="handleUpdate(scope.row)"
@@ -53,6 +56,7 @@
             @click="handleDelete(scope.row)" v-hasPermi="['system:dept:remove']">删除</el-button>
         </template>
       </el-table-column>
+
     </el-table>
 
     <!-- 添加或修改部门对话框 -->
@@ -219,7 +223,7 @@ export default {
   },
   created() {
     const user = this.$store.getters.userInfo;
-    console.log(user)
+    // console.log(user)
     this.getList();
     this.initData();
   },
@@ -229,7 +233,7 @@ export default {
       this.optionsList = res.rows;
     },
     _returnRes(row) {
-      console.log(row);
+      // console.log(row);
       this.form.payCode = row.fileUrl;
     },
     _returnResDel(items) {

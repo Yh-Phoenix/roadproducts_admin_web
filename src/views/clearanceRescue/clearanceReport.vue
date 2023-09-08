@@ -140,7 +140,7 @@
               </el-form-item>
             </el-col> -->
 
-          <el-col :span="6" v-show="ruleForm.roadSectionType == 2">
+          <el-col :span="6" >
             <el-form-item label="位置">
 
               <div style="display: flex">

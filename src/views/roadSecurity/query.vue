@@ -97,19 +97,20 @@
             >查看轨迹</el-button
           > -->
           <el-row>
-            <el-col :span="12">
+            <el-col :span="6">
               <el-button type="text" @click="handleDetail(row)">查看</el-button>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="6">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <!--             
-            <el-col :span="6">
+
+            <!-- <el-col :span="6">
               <el-button type="text" @click="handleDelete(row)">删除</el-button>
-            </el-col>
-            <el-col :span="6">
-              <el-button type="text" @click="handleFallback(row)">回退</el-button>
             </el-col> -->
+
+            <el-col :span="6" v-if="fallbackAuthority">
+              <el-button type="text" @click="handleFallback(row)">回退</el-button>
+            </el-col>
 
           </el-row>
 
@@ -134,7 +135,8 @@ import {
   getDeptList,
   gettVehicleInfo,
   getMainRoadInfoList,
-  getDeptListByUser
+  getDeptListByUser,
+  workOrderFallback
 } from "@/api/common.js";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
@@ -143,6 +145,7 @@ export default {
     return {
       // 状态
       status: '',
+      fallbackAuthority:'',
       //  状态下拉框数据
       statusOpt: [
         {
@@ -289,6 +292,14 @@ export default {
     };
   },
   mounted() {
+
+    // admin或者大队长显示回退按钮
+    this.$store.state.user.roles.map(t => {
+      if (t == 'admin' || t == 'ddz') {
+        this.fallbackAuthority = true
+      }
+    })
+
     this.getDptData();
     this.getData();
     this.gettVehicleInfoList();
@@ -365,9 +376,42 @@ export default {
     },
     // 回退方法
     handleFallback(data) {
-      fallback(data.id).then((res) => {
-        this.getData()
+
+      console.log(data);
+
+      this.$confirm(`此操作将回退${data.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
       })
+        .then(() => {
+          this.$prompt(`请填写回退原因?`, '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            inputValidator: (value) => {
+              if (!value) {
+                return '回退原因不能为空'
+              }
+            }
+          }).then(({ value }) => {
+
+            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'XC' }).then((res) => {
+              this.getData()
+              this.$message({
+                message: '已回退',
+                type: 'success'
+              });
+            })
+
+          }).catch(() => {
+
+          });
+
+
+        })
+        .catch(() => { });
+
+
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();

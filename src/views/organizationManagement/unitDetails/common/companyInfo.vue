@@ -296,7 +296,6 @@ export default {
         this.midInfoData = arr;
 
 
-
         // 判断如果有两个或以上的类型就显示选项卡
         let type = this.midInfoData[0]?.deptType
         this.midInfoData.map(t => {

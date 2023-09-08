@@ -37,6 +37,14 @@
             </el-button>
           </div>
         </div>
+
+        <div class="total-company">
+          <vxe-grid highlight-hover-row stripe auto-resize max-height="600" :loading="table.loading" :columns="columns"
+            :data="table.datas">
+
+          </vxe-grid>
+        </div>
+
         <div class="query-list" style="padding: 20px;">
           <el-select v-model="companyType" clearable placeholder="请选择公司类型">
             <el-option v-for="item in companyTypeList" :key="item.dictValue" :label="item.dictLabel"
@@ -54,6 +62,8 @@
             <el-table-column prop="midRoadUserCount" label="路网保障中队工作人员数量" />
             <el-table-column prop="midWreckerCount" label="清障队伍数量" />
             <el-table-column prop="midWreckerUserCount" label="清障人员数量" />
+            <el-table-column prop="midWreckerUserCount" label="公司总数数量统计" />
+
           </el-table>
         </div>
       </div>
@@ -174,8 +184,55 @@ export default {
       companyType: '',
       // 公司类型列表
       companyTypeList: '',
+
+      // 表格配置
+      table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: 'left',
+          pageSizes: [10, 20, 50],
+          layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
+            'Total'],
+          perfect: true
+        },
+        datas: []
+      },
+
+      columns: [
+        {
+          title: "公司类型",
+          field: "companyType",
+          align: "center"
+        },
+        {
+          title: "路网保障中队数量",
+          field: "midRoadCount",
+          align: "center"
+        },
+        {
+          title: "路网保障中队工作人员数量",
+          field: "midRoadUserCount",
+          align: "center"
+        },
+        {
+          title: "清障队伍数量",
+          field: "midWreckerCount",
+          align: "center"
+        },
+        {
+          title: "清障人员数量",
+          field: "midWreckerUserCount",
+          align: "center"
+        },
+
+      ],
+
     };
   },
+
 
   created() {
     // this.initData();
@@ -191,8 +248,26 @@ export default {
       a.scrollIntoView({ block: "start", bahavior: "smooth" });
     },
     async getData() {
+      this.table.loading = true
       const res4 = await reqAllRoadInfo();
       this.firstTableData = res4.data || [];
+
+
+      this.firstTableData.map(t => {
+        if (!t.companyDesc) {
+          this.table.datas.push(t)
+        }
+      })
+
+      this.firstTableData = this.firstTableData.filter(t => {
+        return t.companyDesc
+      })
+
+
+     
+      this.table.loading = false
+
+
       const res5 = await reqAllRoadSourceInfos();
       this.secondTableData = res5.data || [];
       const res6 = await reqVehicleTotalInfos();
@@ -202,8 +277,8 @@ export default {
       this.companyTypeList = rows
     },
 
-    async onSubmit(){
-      const res4 = await reqAllRoadInfo({companyType:this.companyType });
+    async onSubmit() {
+      const res4 = await reqAllRoadInfo({ companyType: this.companyType });
       this.firstTableData = res4.data || [];
     }
   },

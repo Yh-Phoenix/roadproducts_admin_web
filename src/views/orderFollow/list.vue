@@ -25,7 +25,7 @@
           <span>清障救援</span>
         </template>
         <template #rescuedName="{ row }">
-          <span>{{ row.rescueVehicleList.map(t=>t.rescuedName).join(' ') }}</span>
+          <span>{{ row.rescueVehicleList?row.rescueVehicleList.map(t => t.rescuedName).join(' '):'' }}</span>
         </template>
         <template #hfStatus="{ row }">
           <span>{{ row.hfStatus == 1 ? '已回访' : '未回访' }}</span>
@@ -165,6 +165,7 @@ export default {
       this.table.page.pageSize = pageSize;
       this.getData();
     },
+
     async getData() {
       this.table.loading = true;
       const param = {
@@ -173,6 +174,7 @@ export default {
         pageSize: this.table.page.pageSize,
       };
       const res = await getgdList(param);
+      console.log(res);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       this.table.loading = false;
