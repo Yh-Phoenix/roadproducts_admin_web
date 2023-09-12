@@ -34,14 +34,19 @@ export default {
         newPassword: undefined,
         confirmPassword: undefined
       },
-      // 表单校验
+      // 表单校验/^\S*(?=\S{6,})(?=\S*\d)(?=\S*[A-Z])(?=\S*[a-z])(?=\S*[!@#$%^&*? ])\S*$/
       rules: {
         oldPassword: [
           { required: true, message: "旧密码不能为空", trigger: "blur" }
         ],
         newPassword: [
           { required: true, message: "密码包括字母大小写（区分大小写）、数字、符号，最少8位数！", trigger: "blur" },
-          { min: 8, max: 20, message: "长度在 8 到 20 个字符", trigger: "blur" }
+          { min: 8, max: 20, message: "长度在 8 到 20 个字符", trigger: "blur" },
+          {
+            pattern:/^\S*(?=\S{8,})(?=\S*\d)(?=\S*[A-Z])(?=\S*[a-z])(?=\S*[!@#$%^&*? ])\S*$/,
+            message:'密码包括字母大小写（区分大小写）、数字、符号，最少8位数！',
+            trigger:'blur'
+          }
         ],
         confirmPassword: [
           { required: true, message: "确认密码不能为空", trigger: "blur" },

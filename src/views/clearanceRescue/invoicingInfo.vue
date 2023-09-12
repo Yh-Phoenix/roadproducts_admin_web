@@ -61,58 +61,43 @@
       </vxe-grid>
     </div>
 
-    <el-dialog :title="edit ? '编辑发票' : '新增发票'" width="500px" :visible.sync="dialogFormVisible">
+    <el-dialog v-if="form" :title="edit ? '编辑发票' : '新增发票'" width="500px" :visible.sync="dialogFormVisible">
 
-      <el-form :model="form" :rules="rules" ref="form" label-width="120px">
-        <el-form-item label="被清障车牌号" prop="rescueLicensePlate">
-          <el-input placeholder="请输入车牌号" v-model="form.rescueLicensePlate"></el-input>
+      <el-form :model="form[i]" label-width="120px" v-for="(f, i) in form" :key="i">
+
+        <el-form-item label="被清障车牌号" prop="brescueLicensePlate" :rules="rules.brescueLicensePlate">
+          <el-input placeholder="请输入车牌号" v-model="f.brescueLicensePlate"></el-input>
         </el-form-item>
-        <el-form-item label="发票号" prop="invoiceNum">
-          <el-input v-model="form.invoiceNum" placeholder="请输入发票号"></el-input>
+
+        <el-form-item label="发票号" prop="invoiceNum" :rules="rules.invoiceNum">
+          <el-input v-model="f.invoiceNum" placeholder="请输入发票号"></el-input>
         </el-form-item>
-        <el-form-item label="开票时间" prop="invoiceTime">
-          <el-date-picker v-model="form.invoiceTime" type="datetime" placeholder="请选择开票时间"
-            value-format="yyyy-MM-dd HH:mm" />
+        <el-form-item label="开票时间" prop="invoiceTime" :rules="rules.invoiceTime">
+          <el-date-picker v-model="f.invoiceTime" type="datetime" placeholder="请选择开票时间" value-format="yyyy-MM-dd HH:mm" />
         </el-form-item>
-        <el-form-item label="发票金额" prop="invoiceAmount">
-          <el-input v-model="form.invoiceAmount" placeholder="请输入金额"></el-input>
+        <el-form-item label="发票金额" prop="invoiceAmount" :rules="rules.invoiceAmount">
+          <el-input v-model="f.invoiceAmount" placeholder="请输入金额"></el-input>
         </el-form-item>
 
         <el-form-item label="状态" prop="status">
-          <el-radio :disabled="disabledRadio" v-model="form.status" label="0">未开票</el-radio>
-          <el-radio :disabled="disabledRadio" v-model="form.status" label="1">已开票</el-radio>
+          <el-radio :disabled="f.disabledRadio" v-model="f.status" label="0">未开票</el-radio>
+          <el-radio :disabled="f.disabledRadio" v-model="f.status" label="1">已开票</el-radio>
         </el-form-item>
 
-        <el-form-item label="发票照片" prop="invoicePic">
-          <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes"
-            @returnResDel="_returnResDel" />
+        <el-form-item label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
+          <upload v-model="f.invoicePic" :filesList="filesList[i]" @returnRes="_returnRes($event, i)"
+            @returnResDel="_returnResDel($event, i)" />
         </el-form-item>
 
 
         <el-form-item label="备注：" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入" />
+          <el-input v-model="f.remark" type="textarea" placeholder="请输入" />
         </el-form-item>
 
-        <!-- <el-form-item v-if="!edit" label="状态">
-          <span>{{ form.status && stateList.filter(e => e.dictValue == form.status)[0] && stateList.filter(e =>
-            e.dictValue
-            ==
-            form.status)[0].dictLabel }}</span>
-        </el-form-item>
-
-        <el-form-item v-else label="状态">
-          <el-select v-model="form.status" placeholder="请选择活动区域" clearable>
-            <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
-              :value="item.dictValue"></el-option>
-          </el-select>
-        </el-form-item> -->
-        <!-- 
-        <el-form-item label="发票图片">
-          <img :src="form.invoicePic" style="width: 200px;height:140px;" alt="">
-
-        </el-form-item> -->
 
       </el-form>
+
+
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogFormVisible = false">取 消</el-button>
         <el-button type="primary" @click="handleSave">确 定</el-button>
@@ -134,22 +119,37 @@ export default {
       dialogFormVisible: false,
       stateList: [],
       yhList: [],
-      filesList: [],
-      imgsList: [],
+      filesList: [[], []],
+      imgsList: [[]],
       formInline: {
         companyId: '',
         status: ''
       },
-      form: {
+      // 发票的数据
+      form: [{
         status: "0",
-        rescueLicensePlate: '',
+        brescueLicensePlate: '',
         invoiceNum: '',
         invoiceTime: '',
         invoiceAmount: '',
-        remark: ''
+        remark: '',
+        // 单选框是否禁用
+        disabledRadio: false,
+
+
+      }],
+
+      // 发送修改接口时传的值
+      param: [],
+
+      rules: {
+        brescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
+        invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
+        invoiceTime: [{ required: true, message: "请选择开票时间", trigger: "blur" }],
+        invoiceAmount: [{ required: true, message: "请输入金额", trigger: "blur" }],
+        status: [{ required: true, message: "请选择状态", trigger: "blur" }],
       },
-      // 单选框是否禁用
-      disabledRadio: false,
+
       // 表格配置
       table: {
         loading: false,
@@ -166,14 +166,7 @@ export default {
         datas: []
       },
 
-      rules: {
-        rescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
-        invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
-        invoiceTime: [{ required: true, message: "请选择开票时间", trigger: "blur" }],
-        invoiceAmount: [{ required: true, message: "请输入金额", trigger: "blur" }],
-        status: [{ required: true, message: "请选择状态", trigger: "blur" }],
 
-      },
 
       // (09-08)改标题
       columns2: [
@@ -243,30 +236,30 @@ export default {
         },
         {
           title: "清障到达位置",
-          field: "ArrivalPosition",
+          field: "arrivalPosition",
           align: "center"
         },
         {
           title: "被清障车牌号",
-          field: "rescueLicensePlate",
+          field: "brescueLicensePlate",
           align: "center"
         },
 
-        {
-          title: "发票金额",
-          field: "invoiceAmount",
-          align: "center"
-        },
-        {
-          title: "发票号",
-          field: "invoiceNum",
-          align: "center"
-        },
-        {
-          title: "开票时间",
-          field: "invoiceTime",
-          align: "center"
-        },
+        // {
+        //   title: "发票金额",
+        //   field: "invoiceAmount",
+        //   align: "center"
+        // },
+        // {
+        //   title: "发票号",
+        //   field: "invoiceNum",
+        //   align: "center"
+        // },
+        // {
+        //   title: "开票时间",
+        //   field: "invoiceTime",
+        //   align: "center"
+        // },
         {
           title: "发票开取状态",
           field: "status",
@@ -287,16 +280,18 @@ export default {
     this.getcdList()
   },
   methods: {
-    _returnRes(row) {
+    _returnRes(row, i) {
       const obj = {
         name: row.fileName,
         attachId: row.id,
         fileUrl: row.fileUrl,
       };
-      this.imgsList.push(obj);
+      this.imgsList[i] = this.imgsList[i] ? this.imgsList[i] : []
+      this.imgsList[i].push(obj);
+      console.log(this.imgsList[i]);
     },
-    _returnResDel(items) {
-      this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
+    _returnResDel(items, i) {
+      this.imgsList[i] = this.imgsList[i].filter(t => t.attachId != items.id)
     },
 
     async getcdList() {
@@ -326,78 +321,98 @@ export default {
       // 判断是编辑按钮进来还是新增按钮进来的
       this.edit = type == 'edit'
 
-      this.form = { ...data }
 
+      this.filesList = [
+      ]
+      this.imgsList = [
+      ]
 
-      // 如果是编辑按钮进来  那就直接拿传过来的值
+      // 把窗口上一次的内容清空 状态设置成默认 
+      this.form = [
+        {
+          status: "0",
+          brescueLicensePlate: '',
+          invoiceNum: '',
+          invoiceTime: '',
+          invoiceAmount: '',
+          remark: '',
+          disabledRadio: false
+        }
+      ]
+
+      // 如果是编辑按钮进来  那就直接拿传过来的id
       if (this.edit) {
-        this.getInvoiceInfo(this.form.id)
-      } else {
-        //如果是新增 把窗口上一次的内容清空 状态设置成默认 
-        this.form.status = '0'
-        this.form.rescueLicensePlate = ''
-        this.form.invoiceNum = ''
-        this.form.invoiceTime = ''
-        this.form.invoiceAmount = ''
-        this.form.remark = ''
-        this.disabledRadio = false
-        this.filesList = []
-        this.imgsList = []
-
+        this.getInvoiceInfo(data.id)
       }
-
-      // console.log(this.form);
 
       this.dialogFormVisible = true
     },
 
     async getInvoiceInfo(id) {
       let { data } = await invoiceInfo(id)
-      this.form = data
+      // 拿子项里面的值修改
+      this.form = data.childList || this.form
+      //这个是需要传的值  等修改完成之后将 form 赋给 param.childList
+      this.param = data
 
-      this.form.status = this.form.status == 0 || this.form.status == 1 ? String(this.form.status) : ''
+      this.form.map((f, i) => {
 
-      if (this.form.status == 1) {
-        this.disabledRadio = true
-      }
+        f.status = f.status == 0 || f.status == 1 ? String(f.status) : ''
+        f.disabledRadio = f.status == 1 ? true : false
 
-      // 图片数据设置
-      if (this.form.picList) {
+        // 图片数据设置
+        if (f.picList) {
+          this.imgsList[i] = this.imgsList[i] ? this.imgsList[i] : []
+          this.imgsList[i] = f.picList
+          f.picList.map((t, j) => {
 
-        this.filesList = this.form.picList.map(t => {
+            let obj = {
+              response: {
+                data: {},
+              },
+            }
+            // let row = {}
 
-          let obj = {
-            response: {
-              data: {},
-            },
-          }
-          let row = {}
+            obj.name = t.fileName;
+            obj.fileName = t.fileName;
+            obj.id = t.id;
+            obj.fileUrl = t.fileUrl;
+            obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
 
-          obj.name = t.fileName;
-          obj.fileName = t.fileName;
-          obj.id = t.id;
-          obj.fileUrl = t.fileUrl;
-          obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
-
-          obj.response.data.name = t.fileName;
-          obj.response.data.fileName = t.fileName;
-          obj.response.data.id = t.id;
-          obj.response.data.fileUrl = t.fileUrl;
-          obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
-
-          row.name = t.fileName;
-          row.attachId = t.id;
-          row.fileUrl = t.fileUrl;
-
-          this.imgsList.push(row);
-          return obj
-        })
+            obj.response.data.name = t.fileName;
+            obj.response.data.fileName = t.fileName;
+            obj.response.data.id = t.id;
+            obj.response.data.fileUrl = t.fileUrl;
+            obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
 
 
-      }else {
-        this.filesList = []
-        this.imgsList = []
-      }
+            // this.imgsList[i] = this.imgsList[i] ? this.imgsList[i] : []
+            // this.imgsList[i].push(row);
+
+
+
+            this.imgsList[i][j].name = t.fileName;
+            this.imgsList[i][j].attachId = t.id;
+            this.imgsList[i][j].fileUrl = t.fileUrl;
+
+
+            this.filesList[i] = this.filesList[i] ? this.filesList[i] : []
+            this.filesList[i].push(obj);
+          })
+
+
+
+
+        } else {
+          this.filesList[i] = []
+          this.imgsList[i] = []
+        }
+
+      })
+
+      // console.log(this.rules);
+      // console.log(this.form);
+
 
     },
 
@@ -419,14 +434,34 @@ export default {
     },
     async handleSave() {
       let res = {}
-      this.form.invoicePic =  this.imgsList.map(t => t.attachId).join(',')
-      console.log(this.form);
+      // 处理图片和图片id
+      this.form.map((f, i) => {
+
+        if (this.imgsList[i]) {
+          f.invoicePic = this.imgsList[i].map(t => t.attachId).join(',')
+          // 由于传id后端不处理了 所以也得传图片列表
+          f.picList = this.imgsList[i].map(t => {
+            t.fileName = t.name
+            t.id = t.attachId
+            t.fileUrl = t.fileUrl
+            return t
+          })
+
+        }
+
+
+      })
+
+
+
+      // 传值得传全部 不能只传列表 
+      this.param.childList = this.form
 
       // 判断是修改还是新增
       if (this.edit) {
-        res = await editInvoice(this.form)
+        res = await editInvoice(this.param)
       } else {
-        res = await changeInvoice(this.form, 'add')
+        res = await changeInvoice(this.param, 'add')
       }
 
       if (res.code == 200) {

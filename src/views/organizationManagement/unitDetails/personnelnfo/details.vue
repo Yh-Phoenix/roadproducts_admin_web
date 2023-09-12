@@ -522,7 +522,8 @@ export default {
       this.ruleForm.orgId = res.data.deptId;
       this.ruleForm.postIds = res.postIds;
       this.ruleForm.roleIds = res.roleIds;
-      this.ruleForm.sex = res.data.sex ? String(res.data.sex) : '';
+      this.ruleForm.sex = res.data.sex == 1 || res.data.sex == 0 ? String(res.data.sex) : '';
+
 
       // console.log(res);
 
@@ -546,7 +547,7 @@ export default {
         },
         row = {},
         row2 = {};
-      if (!ig.avatar) { return}
+      if (!ig.avatar) { return }
       obj.name = ig.avatar;
       obj.url = process.env.VUE_APP_BASE_API + ig.avatar;
       obj.response.data.name = ig.avatar;

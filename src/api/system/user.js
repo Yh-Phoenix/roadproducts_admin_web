@@ -95,6 +95,15 @@ export function updateUserProfile(data) {
   })
 }
 
+// 检查用户密码是否符合规定
+export function checkPassword() {
+  return request({
+    url: '/system/user/profile/checkUserPassword',
+    method: 'get',
+  })
+}
+
+
 // 用户密码重置
 export function updateUserPwd(oldPassword, newPassword) {
   const data = {

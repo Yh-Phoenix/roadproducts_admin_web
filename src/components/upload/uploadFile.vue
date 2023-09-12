@@ -1,36 +1,14 @@
 <template>
   <div class="uploadStyle">
-    <el-upload
-      class="upload-demo"
-      :action="actionUrl"
-      :headers="headersToken"
-      name="file"
-      multiple
-      enctype="multipart/form-data"
-      :disabled="isEdit"
-      :file-list="fileList"
-      :limit="atmLimit"
-      :data="atmData"
-      :accept="atmAccepts"
-      :before-upload="beforeUpload"
-      :on-preview="imagePreview"
-      :on-remove="removeImage"
-      :on-success="isSuccess"
-      :on-exceed="handleExceed"
-    >
+    <el-upload class="upload-demo" :action="actionUrl" :headers="headersToken" name="file" multiple
+      enctype="multipart/form-data" :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData"
+      :accept="atmAccepts" :before-upload="beforeUpload" :on-preview="imagePreview" :on-remove="removeImage"
+      :on-success="isSuccess" :on-exceed="handleExceed">
       <el-button size="small" type="primary">点击上传</el-button>
     </el-upload>
     <!--  -->
-    <el-dialog
-      width="30%"
-      title="设置"
-      center
-      :modal="false"
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      :visible.sync="isShowBtn"
-      append-to-body
-    >
+    <el-dialog width="30%" title="设置" center :modal="false" :close-on-click-modal="false" :close-on-press-escape="false"
+      :visible.sync="isShowBtn" append-to-body>
       <span slot="footer" class="dialog-footer">
         <el-button @click="isShowBtn = false">取 消</el-button>
         <el-button @click="download" type="primary">下载</el-button>
@@ -41,6 +19,7 @@
 
 <script>
 import { getToken } from "@/utils/auth";
+import { number } from 'echarts';
 export default {
   name: "upload",
   data() {
@@ -62,7 +41,7 @@ export default {
       objKey: "",
       fileList: [],
       imgList: [], // 组装后的图片顺序
-      selectId:''
+      selectId: ''
     };
   },
   props: {
@@ -75,6 +54,9 @@ export default {
     keyId: {
       type: String,
     },
+    ParamsAtmLimit: {
+      type: number
+    }
   },
   // 监听父组件是否传参进来
   watch: {
@@ -82,10 +64,10 @@ export default {
     },
     filesList: {
       handler(newVal, oldVal) {
-      this.fileList = newVal;
-    },
-    deep:true,
-    immediate:true
+        this.fileList = newVal;
+      },
+      deep: true,
+      immediate: true
     },
     keyId: {
       handler(newName, oldName) {
@@ -93,6 +75,12 @@ export default {
       },
       immediate: true,
     },
+    ParamsAtmLimit: {
+      handler(n, o) {
+        this.atmLimit = n;
+      },
+      immediate: true,
+    }
   },
   // 组件加载时调用该钩子,只执行一次
   mounted() {
@@ -100,7 +88,7 @@ export default {
   },
   methods: {
     download() {
-      let v = this.fileList.filter(e=>e.id==this.selectId)[0];
+      let v = this.fileList.filter(e => e.id == this.selectId)[0];
       this.downloadGet(`/roadProducts/attach/download/${v.response.data.id}`, v.response.data.fileName)
 
       // let eleLink = document.createElement("a");
@@ -155,7 +143,7 @@ export default {
     // 图片预览
     imagePreview(file, fileList) {
       console.log(file)
-      this.downloadGet(`/roadProducts/attach/download/${file.id||file.response.data.id}`, file.fileName||file.name)
+      this.downloadGet(`/roadProducts/attach/download/${file.id || file.response.data.id}`, file.fileName || file.name)
       // this.selectId = file.id
       // this.isShowBtn = true;
     },

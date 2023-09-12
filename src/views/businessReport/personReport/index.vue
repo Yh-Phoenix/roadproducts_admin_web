@@ -4,10 +4,11 @@
     <el-button @click="returnData" v-show="isShow" style="margin: 10px 0;">返回</el-button>
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="公司类型" prop="companyId">
+        <el-form-item label="公司类型" prop="companyId" v-show="!isShow">
           <el-select v-model="formInline.companyType" clearable placeholder="请选择" :disabled="isShow"
             @change="value => depTypeChange(value, 'type')">
-            <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName" :value="item.orgType"></el-option>
+            <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName"
+              :value="item.orgType"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="公司名称" prop="companyId" v-show="isShow">
@@ -196,8 +197,10 @@ export default {
     tableCellStyle({ row, column, rowIndex, columnIndex }) {
       let rowStyle = {}
 
-      if (columnIndex == 0 && column.field=="companyDesc") {
+      if (columnIndex == 0 && column.field == "companyDesc" && !this.isShow) {
         rowStyle.color = '#1890ff'
+        rowStyle.cursor= 'pointer'
+
       }
       return rowStyle
     },

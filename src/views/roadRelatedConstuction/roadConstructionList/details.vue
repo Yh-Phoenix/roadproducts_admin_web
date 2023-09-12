@@ -164,13 +164,16 @@
     </div>
 
 
-    <div class="materials" v-if="active >= 4">
+    <!--  v-if="active >= 4" -->
+    <div class="materials">
       <div class="title">许可相关</div>
       <div class="imgList">
-        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
+        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns2"
           :data="licenseList">
-
-
+          
+          <template #fileType>
+            <span>行政许可决定书</span>
+          </template>
 
           <template #option="{ row }">
             <!-- <el-button type="primary" @click="handlePreview(row)">预览 </el-button> -->
@@ -287,7 +290,7 @@ export default {
         },
         {
           title: "材料类型",
-          field: "fileType",
+          field: "label",
           align: "center",
         },
         {
@@ -297,7 +300,41 @@ export default {
         },
         {
           title: "上传时间",
-          field: "createdAt",
+          field: "createTime",
+          align: "center",
+        },
+        {
+          title: "下载次数",
+          field: "downloadCount",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+      ],
+      columns2: [
+        {
+          title: "材料编号",
+          // field: "id",
+          field: "index",
+          align: "center",
+        },
+        {
+          title: "材料类型",
+          // field: "fileType",
+          slots: { default: "fileType" },
+          align: "center",
+        },
+        {
+          title: "材料名称",
+          field: "fileName",
+          align: "center",
+        },
+        {
+          title: "上传时间",
+          field: "createTime",
           align: "center",
         },
         {
@@ -316,7 +353,62 @@ export default {
       },
 
       // 项目类型
-      type: ''
+      type: '',
+      docs: [
+        {
+          label: '征求意见函',
+          code: 'yjh'
+        },
+        {
+          label: '立项依据',
+          code: 'yj'
+        },
+        {
+          label: '申请人身份证明',
+          code: 'sfz'
+        },
+        {
+          label: '安全承诺书',
+          code: 'cls'
+        },
+        {
+          label: '初步审核表',
+          code: 'shb'
+        },
+        {
+          label: '涉路施工路产赔（补）偿协议',
+          code: 'pbcxy'
+        },
+        {
+          label: '专家意见',
+          code: 'zxyj'
+        },
+        {
+          label: '施工图设计',
+          code: 'sgtsj'
+        },
+        {
+          label: '施工方案',
+          code: 'sgfa'
+        },
+        {
+          label: '设计方案',
+          code: 'sjfa'
+        },
+        {
+          label: '应急预案',
+          code: 'yjya'
+        },
+        {
+          label: '安全技术评价报告',
+          code: 'apbg'
+        },
+        {
+          label: '涉路施工许可事项申请表',
+          code: 'xksx'
+        },
+      ]
+
     };
   },
   mounted() {
@@ -330,7 +422,7 @@ export default {
       const id = this.$route.query.id;
       const res = await getRoadInfo(id);
       this.detailInfo = res.data;
-      // console.log(this.detailInfo);
+      console.log(this.detailInfo);
 
       let data = await getDictList({ dictType: 'road_construct_type' })
 
@@ -351,18 +443,33 @@ export default {
 
       // console.log(this.active);
       let doc = res.data.doc;
-      if (this.detailInfo?.attachList?.length > 0) {
-        this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
-      }
-      if (this.detailInfo?.licenseList?.length > 0) {
-        this.attachDocList = this.attachDocList.concat(this.detailInfo.licenseList)
-      }
+      // if (this.detailInfo?.attachList?.length > 0) {
+      //   this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
+      // }
+
+
+      // if (this.detailInfo?.licenseList?.length > 0) {
+      //   this.attachDocList = this.attachDocList.concat(this.detailInfo.licenseList)
+      // }
+      // 处理表格数据
       for (let key in doc) {
-        if (doc[key].length >= 1) this.setFiles(doc[key]);
+        if (doc[key].length >= 1) {
+          // 表格要加一个材料类型的内容
+          let label = ''
+          this.docs.map(t => {
+            if (t.code == key) {
+              label = t.label
+            }
+          })
+
+          this.setFiles(doc[key],label)
+
+        };
       }
 
       // 许可列表
       this.licenseList = res.data.licenseList
+      // console.log(this.licenseList);
 
       // 材料编号改为索引值
       this.attachDocList.map((item, i) => {
@@ -378,8 +485,9 @@ export default {
       // console.log(this.attachDocList);
 
     },
-    setFiles(ig) {
+    setFiles(ig,label) {
       for (let i = 0; i < ig.length; i++) {
+        ig[i].label = label
         this.attachDocList.push(ig[i]);
       }
     },
@@ -467,7 +575,7 @@ export default {
     // 多文件下载
     async multipleFileDownloads() {
       let ids = this.attachDocList.map(t => t.id)
-      this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, ids,'相关材料.zip')
+      this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, ids, '相关材料.zip')
     }
   },
 };

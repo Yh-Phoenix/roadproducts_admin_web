@@ -434,6 +434,14 @@
               <div class="right" :title="detailInfo.rescueCost.totalCost">{{ detailInfo.rescueCost.totalCost }}</div>
             </div>
           </el-col>
+
+          <el-col :span="10">
+            <div class="tb_item">
+              <div class="left">总计:</div>
+              <div class="right" :title="detailInfo.rescueCost.totalCost">{{ detailInfo.rescueCost.totalCost }}</div>
+            </div>
+          </el-col>
+
         </el-row>
       </div>
 

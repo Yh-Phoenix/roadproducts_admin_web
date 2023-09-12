@@ -161,7 +161,7 @@
               </div>
 
               <div class="bg-div bg">
-              
+
               </div>
 
             </div>
@@ -213,7 +213,8 @@
 
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
-              <upload :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel" />
+              <upload :atmLimit="999" :filesList="ruleForm.attachList" @returnRes="_returnRes"
+                @returnResDel="_returnResDel" />
             </el-form-item>
 
 
@@ -250,7 +251,7 @@ export default {
         9: "sjfa",
         10: "yjya",
         11: "apbg",
-        12:'xksx',
+        12: 'xksx',
         // 12: 'qt',
         doc: {
           yjh: [],
@@ -265,7 +266,7 @@ export default {
           sjfa: [],
           yjya: [],
           apbg: [],
-          xksx:[]
+          xksx: []
           // qt: [],
         }
       },
@@ -289,7 +290,7 @@ export default {
           sjfa: [],
           yjya: [],
           apbg: [],
-          xksx:[]
+          xksx: []
           // qt: [],
         },
         attachList: []
@@ -313,11 +314,19 @@ export default {
       this.ruleForm.occupyCompAmount = res.data.occupyCompAmount
       this.ruleForm.servicesAmount = res.data.servicesAmount
       if (res.data?.attachList?.length > 0) {
-        const obj = {
-          attachId: res.data?.attachList[0]?.id,
-          name: res.data?.attachList[0]?.fileName
-        }
-        this.ruleForm.attachList = [obj]
+        res.data.attachList.map(t => {
+
+          const obj = {
+            attachId: t.id,
+            name: t.fileName
+          }
+
+          this.ruleForm.attachList.push(obj)
+
+        })
+
+
+
       }
       const doc = res.data.doc;
       for (let key in doc) {
@@ -380,7 +389,7 @@ export default {
         attachId: row.id,
       };
       if (!key) {
-        this.ruleForm.attachList = [obj]
+        this.ruleForm.attachList.push(obj)
         return
       }
       // console.log(key);
@@ -397,13 +406,14 @@ export default {
         attachId: items.id,
       };
       if (!key) {
-        const ls = this.ruleForm.attachList;
-        for (let i = 0; i < ls.length; i++) {
-          if (ls[i].attachId == obj.attachId) {
-            this.ruleForm.attachList.splice(i, 1);
-            break;
-          }
-        }
+        this.ruleForm.attachList.filter(t => t.attachId = obj.attachId)
+        // const ls = this.ruleForm.attachList;
+        // for (let i = 0; i < ls.length; i++) {
+        //   if (ls[i].attachId == obj.attachId) {
+        //     this.ruleForm.attachList.splice(i, 1);
+        //     break;
+        //   }
+        // }
         return
       }
       const ls = this.ruleForm.doc[key];
@@ -419,6 +429,13 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+::v-deep .upload-demo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+
 .header {
   height: 49px;
   background: #FFFFFF;

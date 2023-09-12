@@ -221,7 +221,7 @@ export default {
 
           // console.log(this.ruleForm);
           const res = await saveRoadConstruct({ ...this.ruleForm });
-          if (res.data) {
+          if (res.code==200) {
             this.$message.success("数据填报成功");
             this.$router.go(-1);
           }

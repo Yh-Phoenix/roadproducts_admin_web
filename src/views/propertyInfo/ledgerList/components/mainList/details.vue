@@ -101,7 +101,7 @@
             </el-col>
           </el-row>
 
-          <el-row>
+          <el-row >
             <el-col :span="12">
               <el-form-item label="路段方向：" prop="startDirection">
                 <el-row>
@@ -112,9 +112,17 @@
                   <el-col :span="11">
                     <el-input v-model="ruleForm.endDirection"></el-input>
                   </el-col>
+
+
+
                 </el-row>
               </el-form-item>
+
             </el-col>
+            <el-col :span="11">
+              <span style="height: 36px; display: flex;align-items: center;">（例：太原~大同）</span>
+            </el-col>
+
           </el-row>
 
           <el-row>
@@ -198,7 +206,7 @@ export default {
     // 监听起点和终点桩号计算值的变换
     mainRoadDistance(n, o) {
 
-      this.ruleForm.mainRoadDistance =  n ? n.toFixed(3) : ''
+      this.ruleForm.mainRoadDistance = n ? n.toFixed(3) : ''
     }
 
   },
