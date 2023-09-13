@@ -191,3 +191,45 @@ export function reqMessageNoticeList(data) {
     data,
   })
 }
+
+// 新增消息
+export function addMessageNotice(data) {
+  return request({
+    url: `/roadProducts/messageNotice`,
+    method: 'post',
+    data,
+  })
+}
+
+// 修改消息
+export function editMessageNotice(data) {
+  return request({
+    url: `/roadProducts/messageNotice`,
+    method: 'put',
+    data,
+  })
+}
+
+// 消息详情
+export function messageNoticeInfo(id) {
+  return request({
+    url: `/roadProducts/messageNotice/${id}`,
+    method: 'get',
+  })
+}
+
+// 修改消息状态
+export function setMessageNoticeState(id) {
+  return request({
+    url: `/roadProducts/messageNotice/read/${id}`,
+    method: 'get',
+  })
+}
+
+// 删除消息状态
+export function deleteMessageNotice(id) {
+  return request({
+    url: `/roadProducts/messageNotice/${id}`,
+    method: 'DELETE',
+  })
+}

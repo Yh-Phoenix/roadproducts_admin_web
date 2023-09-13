@@ -7,20 +7,24 @@
 
         <div class="content">
 
-          <el-row style="margin: 10px 0;">
-            <el-button size="mini" type="primary">新增</el-button>
+          <el-row style="margin: 10px 0;" v-if="fallbackAuthority">
+            <el-button size="mini" type="primary" @click="addFn">新增</el-button>
           </el-row>
 
-          <vxe-grid ref="laneMonitorXTable" highlight-hover-row border show-overflow show-header-overflow sync-resize
-            auto-resize class="vxe-table-element" :max-height="800" :loading="tableData.loading"
-            :columns="tableData.tableColumns" :data="tableData.columnsDataList" @checkbox-all="({ selection }) => {
+          <vxe-grid @page-change="handlePageChange" :pager-config="tableData.page" ref="laneMonitorXTable"
+            highlight-hover-row border show-overflow show-header-overflow sync-resize auto-resize
+            class="vxe-table-element" :max-height="800" :loading="tableData.loading" :columns="tableData.tableColumns"
+            :data="announcementMessageList" @checkbox-all="({ selection }) => {
               selections = selection;
             }
               " @checkbox-change="({ selection }) => {
     selections = selection;
   }
     ">
-
+            <template #attachName="{ row }">
+              <span @click="download(row.attachId, i, a)" style="color: #1890ff; cursor: pointer; margin-right: 5px;"
+                v-for="(a, i) in row.attachName " :key="a">{{ a }}</span>
+            </template>
             <template #status="{ row }">
               <span>{{ row.isRead == 1 ? '已读' : '未读' }}</span>
             </template>
@@ -31,11 +35,13 @@
               }}</span>
             </template>
 
-            <template #operation>
+            <template #operation="{ row }">
               <el-row>
-                <el-button size="mini" type="primary">详情</el-button>
-                <el-button size="mini" icon="el-icon-edit" type="success">编辑</el-button>
-                <el-button size="mini" icon="el-icon-delete" type="warning">删除</el-button>
+                <el-button size="mini" type="primary" @click="getInfo(row.id)">详情</el-button>
+                <el-button size="mini" v-if="row.createBy == user.userName" icon="el-icon-edit" type="success"
+                  @click="editFn(row)">编辑</el-button>
+                <el-button @click="delFn(row.id)" size="mini" v-if="row.createBy == user.userName" icon="el-icon-delete"
+                  type="warning">删除</el-button>
               </el-row>
             </template>
           </vxe-grid>
@@ -50,19 +56,25 @@
 
         <div class="content">
 
-          <el-row style="margin: 10px 0;">
-            <el-button size="mini" type="primary" @click="editFn">新增</el-button>
+          <el-row v-if="fallbackAuthority" style="margin: 10px 0;">
+            <el-button size="mini" type="primary" @click="addFn">新增</el-button>
           </el-row>
 
-          <vxe-grid ref="laneMonitorXTable" highlight-hover-row border show-overflow show-header-overflow sync-resize
-            auto-resize class="vxe-table-element" :max-height="800" :loading="tableData.loading"
-            :columns="tableData.tableColumns" :data="tableData.columnsDataList" @checkbox-all="({ selection }) => {
+          <vxe-grid @page-change="handlePageChange2" :pager-config="tableData2.page" ref="laneMonitorXTable"
+            highlight-hover-row border show-overflow show-header-overflow sync-resize auto-resize
+            class="vxe-table-element" :max-height="800" :loading="tableData2.loading" :columns="tableData2.tableColumns"
+            :data="businessMessages" @checkbox-all="({ selection }) => {
               selections = selection;
             }
               " @checkbox-change="({ selection }) => {
     selections = selection;
   }
     ">
+
+            <template #attachName="{ row }">
+              <span @click="download(row.attachId, i, a)" style="color: #1890ff; cursor: pointer; margin-right: 5px;"
+                v-for="(a, i) in row.attachName " :key="a">{{ a }}</span>
+            </template>
 
             <template #status="{ row }">
               <span>{{ row.isRead == 1 ? '已读' : '未读' }}</span>
@@ -74,11 +86,13 @@
               }}</span>
             </template>
 
-            <template #operation>
+            <template #operation="{ row }">
               <el-row>
-                <el-button size="mini" type="primary">详情</el-button>
-                <el-button size="mini" icon="el-icon-edit" type="success">编辑</el-button>
-                <el-button size="mini" icon="el-icon-delete" type="warning">删除</el-button>
+                <el-button size="mini" type="primary" @click="getInfo(row.id)">详情</el-button>
+                <el-button v-if="row.createBy == user.userName" size="mini" icon="el-icon-edit" type="success"
+                  @click="editFn(row)">编辑</el-button>
+                <el-button @click="delFn(row.id)" v-if="row.createBy == user.userName" size="mini" icon="el-icon-delete"
+                  type="warning">删除</el-button>
               </el-row>
             </template>
           </vxe-grid>
@@ -91,10 +105,10 @@
       <!-- 弹出层 -->
       <el-dialog :title="edit ? '编辑消息' : '添加消息'" width="500px" :visible.sync="dialogFormVisible">
 
-        <el-form :inline="true" ref="ruleForm" :model="formInline">
+        <el-form style="padding-bottom: 40px;" :rules="rules" :inline="true" ref="formInline" :model="formInline">
 
           <el-row>
-            <el-form-item label="消息类型" prop="status">
+            <el-form-item label="消息类型" prop="businessType">
               <el-select v-model="formInline.businessType" clearable placeholder="请选择">
                 <el-option v-for="item in businessTypeList" :key="item.id" :label="item.lable"
                   :value="item.id"></el-option>
@@ -113,14 +127,106 @@
             </el-form-item>
           </el-row>
 
-          <el-row v-show="formInline.recipientType != 1">
-            <el-form-item label="接收人" prop="status">
-              <el-select v-model="formInline.receiverId" clearable placeholder="请选择">
+          <el-row v-show="recipientType != '1'">
+            <el-form-item label="接收人" prop="receiverId">
+              <!-- <el-select v-model="formInline.receiverId" clearable placeholder="请选择">
                 <el-option v-for="item in recipientList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
-              </el-select>
+              </el-select> -->
+
+              <el-cascader :key="cascaderKey" :options="handleRecipientList" @change="setGetList"
+                :props="{ value: 'id' }"></el-cascader>
+
+
             </el-form-item>
           </el-row>
+
+          <el-row>
+            <el-form-item label="附件" prop="attachId">
+              <uploadFile :filesList="filesList" :objParams="{ atmLimit: 1 }" @returnRes="_returnRes"
+                @returnResDel="_returnResDel" />
+            </el-form-item>
+
+          </el-row>
+          <el-row>
+            <el-col :span="24">
+              <el-form-item label="内容" prop="content">
+                <el-input v-model="formInline.content" type="textarea" placeholder="请输入" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <div class="btns"
+            style="position: absolute; bottom: 15px; transform: translateX(-5%); width: 100%; display: flex;justify-content: center;">
+            <el-button @click="dialogFormVisible = false">取 消</el-button>
+            <el-button type="primary" @click="handleSave">确 定</el-button>
+          </div>
+        </el-form>
+
+      </el-dialog>
+
+      <!-- 详情弹出层 -->
+      <el-dialog :title="'信息详情'" width="500px" :visible.sync="showDetails">
+        <el-form style="padding-bottom: 40px;" :rules="rules" :inline="true" ref="form" :model="form">
+
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="发送人：" prop="">
+                {{ form.senderOrgDesc }}
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="12">
+              <el-form-item label="接收人：" prop="">
+                {{ form.senderOrgDesc }}
+              </el-form-item>
+
+            </el-col>
+          </el-row>
+
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="消息类型：" prop="">
+                {{ form.businessType == 'XT' ? '公告消息' : '业务消息' }}
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="12">
+              <el-form-item label="发送时间：" prop="">
+                {{ form.createTime }}
+              </el-form-item>
+
+            </el-col>
+          </el-row>
+
+          <el-row>
+            <el-col :span="24">
+              <el-form-item label="内容：" prop="">
+                {{ form.content }}
+              </el-form-item>
+            </el-col>
+
+
+          </el-row>
+
+          <el-row v-if="form.attachName">
+            <el-col :span="24">
+              <el-form-item label="附件：" prop="">
+
+                <p style="color: #1890ff; cursor: pointer;" @click="download(form.attachId, i, t)"
+                  v-for="(t, i) in form.attachName" :key="t">
+                  {{ t }}
+                </p>
+              </el-form-item>
+            </el-col>
+
+          </el-row>
+
+          <div class="btns"
+            style="position: absolute; bottom: 15px; transform: translateX(-5%); width: 100%; display: flex;justify-content: center;">
+            <el-button type="primary" @click="readFn" v-if="form.isRead == 0">已 读</el-button>
+            <el-button @click="showDetails = false">关 闭</el-button>
+          </div>
 
         </el-form>
 
@@ -130,18 +236,21 @@
 </template>
 
 <script>
-import { reqMessageNoticeList, getDeptListByUser, getDepartmentList } from "@/api/common.js";
+import uploadFile from "@/components/upload/uploadFile";
+import moment from 'moment'
+import { deleteMessageNotice, setMessageNoticeState, reqMessageNoticeList, getDeptListByUser, getDepartmentTree, addMessageNotice, messageNoticeInfo, editMessageNotice } from "@/api/common.js";
 export default {
-  components: {},
+  components: { uploadFile },
   data() {
     return {
+
 
       // 用户信息
       user: [],
 
       isSpecialDialog: false,
       selections: [],
-      // 表格数据
+      // 公告消息表格数据
       tableData: {
         loading: false,
         columnsDataList: [],
@@ -166,14 +275,75 @@ export default {
 
           {
             title: "附件",
-            field: "attachName",
+            slots: { default: "attachName" },
+            // field: "attachName",
             align: "center",
           },
           {
             title: "状态",
-            // field: "status",
             slots: { default: "status" },
 
+            align: "center",
+          },
+
+          {
+            title: "操作",
+            align: "center",
+            slots: { default: "operation" },
+          },
+        ],
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: "right",
+          pageSizes: [5, 10, 20, 50, 100, 200, 500],
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
+        },
+      },
+
+      // 业务消息表格数据
+      tableData2: {
+        loading: false,
+        columnsDataList: [],
+        tableColumns: [
+          { type: "seq", title: "序号", align: "center" },
+          {
+            title: "发送人",
+            field: "senderId",
+            align: "center",
+          },
+          {
+            title: "内容",
+            field: "content",
+            align: "center",
+          },
+          {
+            title: "发送时间",
+            field: "createTime",
+            slots: { default: "optionChargeSituationTime" },
+            align: "center",
+          },
+
+          {
+            title: "附件",
+            // field: "attachName",
+            slots: { default: "attachName" },
+            align: "center",
+          },
+          {
+            title: "状态",
+            slots: { default: "status" },
             align: "center",
           },
 
@@ -208,15 +378,33 @@ export default {
 
       // 弹出层是否展示
       dialogFormVisible: false,
+      // 详情弹出层
+      showDetails: false,
 
       // 用来判断当前是新增还是编辑
       edit: false,
 
       // 弹出层表单数据
       formInline: {
+        // 消息类型
         businessType: '',
-        recipientType: '',
-        receiverId:'',
+        // 接收人类型
+        recipientType: '1',
+        // 接收人id
+        receiverId: '',
+        // 消息内容
+        content: '',
+        // 附件id
+        attachId: '',
+      },
+
+      // 消息详情弹出层数据
+      form: {},
+
+      rules: {
+        businessType: [{ required: true, message: "请选择消息类型", trigger: "blur" }],
+        recipientType: [{ required: true, message: "请选择接收人类型", trigger: "blur" }],
+        content: [{ required: true, message: "请选择状态", trigger: "blur" }],
       },
 
       // 消息类型列表
@@ -244,21 +432,47 @@ export default {
       ],
 
       // 接收人列表
-      recipientList: []
+      recipientList: [],
+      // 接收人列表处理后的数据
+      handleRecipientList: [],
+      // 附件列表
+      imgsList: [],
+      filesList: [],
 
+      cascaderKey: 0,
+
+      // 公告消息列表
+      announcementMessageList: [],
+      // 业务消息列表
+      businessMessages: [],
+
+      // 新增权限
+      fallbackAuthority: false
     };
   },
   watch: {
+    // 监听单选框的变化
     recipientType(nVal, oVal) {
 
       if (nVal != oVal) {
-
+        this.formInline.recipientType = nVal
         switch (nVal) {
           case '0':
-            this.getCompanyList()
+            this.formInline.receiverId = ''
+            this.handleRecipientList = this.handleTreeData(this.recipientList, 2)
+            break;
+          case '1':
+            this.formInline.receiverId = ''
             break;
           case '2':
-            this.getDeptList()
+            this.formInline.receiverId = ''
+            this.handleRecipientList = this.handleTreeData(this.recipientList, 3)
+
+            break;
+          case '3':
+            this.formInline.receiverId = ''
+            this.handleRecipientList = this.handleTreeData(this.recipientList, 4)
+
             break;
           default:
             break;
@@ -268,50 +482,270 @@ export default {
 
 
     },
+
+
   },
   mounted() { },
   created() {
     this.$nextTick(() => {
+      this.user = this.$store.getters.userInfo;
+
+      // admin或者大队长显示回退按钮
+      this.user.roles.map(t => {
+        if (t == 'admin' || t == 'jtld' || t == 'zdz') {
+          this.fallbackAuthority = true
+        }
+      })
+
       this.getData();
       // this.getDeptList()
-      this.user = this.$store.getters.userInfo;
-      console.log(this.user);
-
+      this.getDeptList()
 
     });
   },
   methods: {
 
-    async getData() {
-      this.tableData.loading = true;
-      const res = await reqMessageNoticeList({ receiverId: this.user.userId });
-      this.tableData.loading = false;
-      this.tableData.page.total = res.total;
+    handlePageChange({ currentPage, pageSize }) {
+      this.tableData.page.currentPage = currentPage
+      this.tableData.page.pageSize = pageSize
+      this.getData()
+    },
+    handlePageChange2({ currentPage, pageSize }) {
+      this.tableData2.page.currentPage = currentPage
+      this.tableData2.page.pageSize = pageSize
+      this.getData()
+    },
 
-      this.tableData.columnsDataList = res.rows;
+    // 删除方法
+    delFn(id) {
+      deleteMessageNotice(id).then(res => {
+        if (res.code == 200) {
+          this.$confirm(`是否确认删除当前消息`, "系统提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            type: "warning",
+          }).then(res=>{
+            this.$message.success('删除成功')
+            this.getData();
+          })
+        }
+      })
+    },
+
+    // 已读方法
+    readFn() {
+      setMessageNoticeState(this.form.id).then(res => {
+        if (res.code == 200) {
+          this.$message.success('修改成功')
+          this.showDetails = false
+          this.getData();
+        }
+      })
+    },
+
+    // 下载方法
+    download(ids, i, fileName) {
+      let id = ids.split(',')[i]
+      this.downloadGet(`/roadProducts/standardization/download/${id}`, fileName)
+    },
+
+    _returnRes(row) {
+      const obj = {
+        name: row.fileName,
+        attachId: row.id,
+        fileUrl: row.fileUrl,
+      };
+      this.imgsList.push(obj);
+      console.log(this.imgsList);
+    },
+    _returnResDel(items) {
+      console.log(items);
+      if (!items.id) {
+        this.imgsList = this.imgsList.filter(t => t.attachId != items.response.id)
+        return
+      }
+
+      this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
 
     },
 
-    // 获取公司列表
-    async getCompanyList() {
-      let { data } = await getDeptListByUser()
-      this.recipientList = data
-      console.log(this.recipientList);
+
+    // 联级选择框方法
+    setGetList(id) {
+      this.formInline.receiverId = id[id.length - 1]
+
     },
 
-    // 获取部门列表
-    async getDeptList() {
-      // 传99可获取全部
-      let { data } = await getDepartmentList(99)
-      this.recipientList = data
-      console.log(this.recipientList);
+    getInfo(id) {
+      messageNoticeInfo(id).then(({ data }) => {
+        this.showDetails = true
+        this.form = data
+        this.form.attachName = this.form.attachName ? this.form.attachName.split(',') : ''
+
+      })
+    },
+
+    // 新增方法
+
+    addFn() {
+      this.dialogFormVisible = true
+      // 清空数据
+      this.$refs.formInline?.resetFields();
+      this.recipientType = '1'
+      this.formInline.receiverId = ''
+      this.imgsList = []
+      this.filesList = []
+      this.edit = false
     },
 
     // 消息编辑方法
-    editFn() {
+    editFn(row) {
       this.dialogFormVisible = true
       this.edit = true
+      // 清空数据
+      this.$refs.formInline?.resetFields();
+      this.recipientType = '1'
+      this.formInline.receiverId = ''
+      this.imgsList = []
+      this.filesList = []
+      messageNoticeInfo(row.id).then(({ data }) => {
+        this.formInline = data
+        this.recipientType = this.formInline.recipientType || '1'
+
+        // 附件数据设置
+        if (data.attachList) {
+          data.attachList.map(t => {
+            let obj = {
+              response: {
+                data: {},
+              },
+            }
+            let obj2 = {}
+            obj.name = t.fileName;
+            obj.fileName = t.fileName;
+            obj.id = t.id;
+            obj.fileUrl = t.fileUrl;
+            obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+            obj.response.data.name = t.fileName;
+            obj.response.data.fileName = t.fileName;
+            obj.response.data.id = t.id;
+            obj.response.data.fileUrl = t.fileUrl;
+            obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+            obj2.name = t.fileName;
+            obj2.attachId = t.id;
+            obj2.fileUrl = t.fileUrl;
+
+
+            this.imgsList.push(obj2)
+            this.filesList.push(obj);
+          })
+
+
+
+
+        } else {
+          this.filesList = []
+          this.imgsList = []
+        }
+
+      })
+
     },
+
+    // 提交方法
+    handleSave() {
+      // 处理图片
+      this.formInline.attachId = this.imgsList.map(t => t.attachId).join(',')
+      console.log(this.imgsList);
+      this.formInline.attachName = this.imgsList.map(t => t.name).join(',')
+      this.formInline.senderId = this.user.userId
+
+      if (this.edit) {
+        editMessageNotice(this.formInline).then(res => {
+          if (res.code == 200) {
+            this.$message.success('修改成功')
+            this.dialogFormVisible = false
+            this.getData();
+          }
+        })
+        return
+      }
+
+      addMessageNotice(this.formInline).then(res => {
+        if (res.code == 200) {
+          setMessageNoticeState(this.formInline.id)
+          this.$message.success('添加成功')
+          this.dialogFormVisible = false
+          this.getData();
+        }
+      })
+    },
+
+    // 用递归把数据数分割 data：需要分割的数据  limit：分割多少层 conunt:当前层数
+    handleTreeData(data, limit = 2, count = 1) {
+      return data?.map((x) => ({
+        ...x,
+        children: count < limit ? this.handleTreeData(x.children, limit, count + 1) : null,
+      }))
+    },
+
+
+
+    async getData() {
+      this.tableData.loading = true;
+      this.tableData2.loading = true;
+
+      this.announcementMessageList = []
+      this.businessMessages = []
+
+
+      const res = await reqMessageNoticeList({ queryType: 1 });
+      this.tableData.loading = false;
+      this.tableData.page.total = res.total;
+
+      res.rows.map(t => {
+        t.attachName = t.attachName ? t.attachName.split(',') : ''
+        // if (t.createBy == this.user.userName) {
+        //   t.isRead = 1
+        // }
+      })
+
+      this.announcementMessageList = res.rows
+
+      const res2 = await reqMessageNoticeList({ queryType: 2 });
+      this.tableData2.loading = false
+      this.tableData2.page.total = res2.total
+
+      res2.rows.map(t => {
+        t.attachName = t.attachName ? t.attachName.split(',') : ''
+        // if (t.createBy == this.user.userName) {
+        //   t.isRead = 1
+        // }
+      })
+      this.businessMessages = res2.rows
+
+
+      // this.tableData.columnsDataList = res.rows;
+
+
+
+
+
+    },
+
+
+    // 获取部门列表
+    async getDeptList() {
+
+      this.recipientList = []
+      // 传99可获取全部(公司类型 公司名称 部门 中队)
+      let { data } = await getDepartmentTree(this.user.deptId)
+      this.recipientList = data[0].children
+
+    },
+
 
   },
 };

@@ -7,7 +7,11 @@
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
 
     <div class="right-menu">
-      <i style="color:#fff" @click="toAllMessage" class=" el-icon-message-solid "></i>
+
+      <el-badge class="my-badge item" :value="200" :max="99">
+        <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
+        <!-- <el-button class="share-button" icon="el-icon-share" type="primary"></el-button> -->
+      </el-badge>
       <template v-if="device !== 'mobile'">
         <!-- <search id="header-search" class="right-menu-item" /> -->
 
@@ -115,6 +119,19 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.my-badge {
+  position: relative;
+  top: -17px;
+  right: 24px;
+  width: 30px;
+  height: 30px;
+
+  i {
+    width: 30px;
+    height: 30px;
+  }
+}
+
 .el-icon-message-solid {
   height: 75%;
   font-size: 24px;
@@ -124,14 +141,14 @@ export default {
 }
 
 .el-icon-message-solid::after {
-  content: "";
+  // content: "";
   position: absolute;
   top: -10px;
   right: 0;
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: red;
+  // background-color: red;
 }
 
 .navbar {

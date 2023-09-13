@@ -26,6 +26,7 @@
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #option="{ row }">
           <el-button type="success"  @click="handleDetail(row, 'edit')" v-if="row.status == '待审批'">审批</el-button>
+          <el-button type="success"  @click="handleDetail(row, 'edit')" v-if="row.status == '待审核'">审核</el-button>
           <el-button @click="handleDetail(row, 'info')" type="primary">详情</el-button>
           
         </template>

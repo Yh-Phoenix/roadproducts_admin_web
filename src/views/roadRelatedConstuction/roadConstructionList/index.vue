@@ -32,7 +32,8 @@
         </template>
         <template #option="{ row }">
           <el-button @click="handleDetail(row)" type="primary">查看 </el-button>
-          <el-button v-if="fallbackAuthority" @click="handleFallback(row)" type="warning">回退 </el-button>
+          <!-- v-if="fallbackAuthority" -->
+          <el-button v-hasPermi="['roadRelatedConstuction:jtld']"  @click="handleFallback(row)" type="warning">回退 </el-button>
 
         </template>
       </vxe-grid>
@@ -43,6 +44,7 @@
 <script>
 import { getRoadConstructList } from "@/api/roadRelatedConstuction/index.js";
 import { getDeptList, workOrderFallback } from "@/api/common.js";
+
 export default {
   data() {
     return {
@@ -144,6 +146,7 @@ export default {
     })
     this.getDptData();
     this.getData();
+
   },
   methods: {
 
