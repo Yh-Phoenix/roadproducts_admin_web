@@ -81,3 +81,11 @@ export function getlistPBCSLReport(data) {
     data: data
   })
 }
+// 附属设施统计表
+export function getDeviceReport(data){
+  return request({
+    url:'/roadProducts/businessReport/statRoadAccessory',
+    method:'post',
+    data
+  })
+}

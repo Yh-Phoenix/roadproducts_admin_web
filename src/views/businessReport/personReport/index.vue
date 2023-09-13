@@ -5,10 +5,10 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="公司类型" prop="companyId" v-show="!isShow">
-          <el-select v-model="formInline.companyType" clearable placeholder="请选择" :disabled="isShow"
+          <el-select v-model="companyType" clearable placeholder="请选择" :disabled="isShow"
             @change="value => depTypeChange(value, 'type')">
             <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName"
-              :value="item.orgType"></el-option>
+              :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="公司名称" prop="companyId" v-show="isShow">
@@ -56,8 +56,9 @@ export default {
       formInline: {
         companyType: null,
         companyId: null,
-        deptId: null
+        deptId: null,
       },
+      companyType:null,
       depType: [],
       depList: [],
       departList: [],
@@ -144,23 +145,74 @@ export default {
       if (value.$columnIndex == 0 && !this.isShow) {
         this.table.loading = true;
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
-        this.formInline.companyType = res.data[0].parentId
+        this.companyType = res.data[0].parentId
+        if(this.companyType == 10137){
+            this.formInline.companyType = 2
+          }else{
+            this.formInline.companyType = 1
+          }
         this.formInline.companyId = value.row.companyId
-        const res1 = await getDeptList({ parentId: this.formInline.companyType, status: 0 });
+        const res1 = await getDeptList({ parentId: this.companyType, status: 0 });
         this.depList = res1.data;
         const res2 = await getSystemDeptListsByAncest({ ancestors: this.formInline.companyId, status: 0 });
         this.departList = res2.data
         this.isShow = true
-        this.columns.splice(1, 0, {
+        // this.columns.splice(1, 0, {
+        //   title: "单位名称",
+        //   field: "deptDesc",
+        //   align: "center",
+        // })
+        this.columns = [
+        {
+          title: "公司名称",
+          field: "companyDesc",
+          align: "center",
+        },
+        {
           title: "单位名称",
           field: "deptDesc",
           align: "center",
-        })
+        },
+        {
+          title: "总数量",
+          field: "totalPersonCount",
+          align: "center",
+        },
+        {
+          title: "清障人员数量",
+          field: "qzPersonCount",
+          align: "center",
+        },
+        {
+          title: "巡查人员数量",
+          field: "xcPersonCount",
+          align: "center",
+        },
+        {
+          title: "性别分布",
+          align: "center",
+          children: [
+            { field: 'man', title: '男', align: "center", },
+            { field: 'women', title: '女', align: "center", },
+          ]
+        },
+        {
+          title: "年龄阶段分布",
+          align: "center",
+          children: [
+            { field: 'under25YearsOld', title: '25以下', align: "center", },
+            { field: 'between25To35YearsOld', title: '25-35', align: "center", },
+            { field: 'between36To45YearsOld', title: '36-45', align: "center", },
+            { field: 'over45YearsOld', title: '45-55', align: "center", },
+          ]
+        },
+      ],
         this.getData()
       }
     },
     returnData() {
       this.table.loading = true
+      this.companyType = null
       this.formInline.companyType = null
       this.formInline.companyId = null
       this.formInline.deptId = null
@@ -211,6 +263,11 @@ export default {
         this.formInline.companyId = null
         this.formInline.deptId = null
         if (typeof (value) == 'number') {
+          if(value == 10137){
+            this.formInline.companyType = 2
+          }else{
+            this.formInline.companyType = 1
+          }
           const res = await getDeptList({ parentId: value, status: 0 });
           this.depList = res.data;
           this.departList = []

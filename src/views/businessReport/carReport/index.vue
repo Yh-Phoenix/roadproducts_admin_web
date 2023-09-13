@@ -10,10 +10,10 @@
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-form-item label="公司类型" prop="companyId" v-show="typeShow">
-            <el-select v-model="formInline.companyType" clearable placeholder="请选择"
+            <el-select v-model="companyType" clearable placeholder="请选择"
               @change="value => companyChange(value, 'type')">
               <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                :value="item.orgType"></el-option>
+                :value="item.deptId"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="公司名称" prop="companyId" v-show="!typeShow">
@@ -59,10 +59,10 @@
       <div class="params">
         <el-form :inline="true" ref="ruleForm1" :model="formInline">
           <el-form-item label="公司类型" prop="companyId">
-            <el-select v-model="formInline.companyType" :disabled="!mileageShow" clearable placeholder="请选择"
+            <el-select v-model="companyType" :disabled="!mileageShow" clearable placeholder="请选择"
               @change="value => companyChange(value, 'type')">
               <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                :value="item.orgType"></el-option>
+                :value="item.deptId"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="公司名称" prop="companyId">
@@ -120,8 +120,9 @@ export default {
         companyId: null,
         type: null,
         deptId: null,
-        energyType: null
+        energyType: null,
       },
+      companyType:null,
       depList: [],
       departList: [],
       departmentList: [],
@@ -412,35 +413,230 @@ export default {
     async cellClickEvent(value) {
       if (value.$columnIndex == 0 && this.typeShow && this.activeName == 'first') {
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
-        this.formInline.companyType = res.data[0].parentId
+        this.companyType = res.data[0].parentId
+        if(this.companyType == 10137){
+            this.formInline.companyType = 2
+          }else{
+            this.formInline.companyType = 1
+          }
         this.formInline.companyId = value.row.companyId
-        const res1 = await getDeptList({ parentId: this.formInline.companyType, status: 0 });
+        const res1 = await getDeptList({ parentId: this.companyType, status: 0 });
         this.departList = res1.data;
         this.table.loading = true;
         this.typeShow = false
         this.deptShow = true
-        this.columns.splice(1, 0, {
+        // this.columns.splice(1, 0, {
+        //   title: "单位名称",
+        //   field: "deptDesc",
+        //   align: "center",
+        // })
+        this.columns = [
+        {
+          title: "所属公司",
+          field: "companyDesc",
+          align: "center",
+        },
+        {
           title: "单位名称",
           field: "deptDesc",
           align: "center",
-        })
+        },
+        {
+          title: "巡查车辆情况",
+          align: "center",
+          children: [{
+            title: "车辆数量(辆)",
+            align: "center",
+            children: [
+              { field: 'xcInUseCount', title: '在用', align: "center", },
+              { field: 'xcMaintainCount', title: '维修维保', align: "center", },
+              { field: 'xcTotalCount', title: '合计', align: "center", },
+            ]
+          },
+          {
+            title: "车辆类型(辆)",
+            align: "center",
+            children: [
+              { field: 'xcJCCount', title: '轿车', align: "center", },
+              { field: 'xcPKCCount', title: '皮卡车', align: "center", },
+              { field: 'xcQTCount', title: '合计', align: "center", },
+            ]
+          }]
+        },
+        {
+          title: "清障车辆情况",
+          align: "center",
+          children: [{
+            title: "车辆数量(辆)",
+            align: "center",
+            children: [
+              { field: 'qzInUseCount', title: '在用', align: "center", },
+              { field: 'qzMaintainCount', title: '维修维保', align: "center", },
+              { field: 'qzTotalCount', title: '合计', align: "center", },
+            ]
+          },
+          {
+            title: "车辆类型(辆)",
+            align: "center",
+            children: [
+              { field: 'qzPBCCount', title: '平板车', align: "center", },
+              { field: 'qzTDCCount', title: '拖吊车', align: "center", },
+              { field: 'qzDCCount', title: '旋转型（吊车）', align: "center", },
+              { field: 'qzQTCount', title: '其它', align: "center", },
+            ]
+          }]
+        }
+      ]
         const res2 = await getSystemDeptListsByAncest({ ancestors: this.formInline.companyId, status: 0 });
         this.departmentList = res2.data
         this.getData()
       }
       if (value.$columnIndex == 0 && this.mileageShow && this.activeName == 'second') {
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
-        this.formInline.companyType = res.data[0].parentId
+        this.companyType = res.data[0].parentId
+        if(this.companyType == 10137){
+            this.formInline.companyType = 2
+          }else{
+            this.formInline.companyType = 1
+          }
         this.formInline.companyId = value.row.companyId
-        const res1 = await getDeptList({ parentId: this.formInline.companyType, status: 0 });
+        const res1 = await getDeptList({ parentId: this.companyType, status: 0 });
         this.departList = res1.data;
         this.mileageShow = false
         this.table1.loading = true;
-        this.column1s.splice(1, 0, {
+        // this.column1s.splice(1, 0, {
+        //   title: "单位名称",
+        //   field: "deptDesc",
+        //   align: "center",
+        // })
+        this.column1s = [
+        {
+          title: "所属公司",
+          field: "companyDesc",
+          align: "center",
+        },
+        {
           title: "单位名称",
           field: "deptDesc",
           align: "center",
-        })
+        },
+        {
+          title: "巡查车辆情况",
+          align: "center",
+          children: [
+            {
+              title: "使用年限",
+              align: "center",
+              children: [
+                {
+                  title: "3年以内",
+                  field: "xcVehicleLifeWithin3Years",
+                  align: "center",
+                },
+                {
+                  title: "3-5年",
+                  field: "xcVehicleLife3To5Years",
+                  align: "center",
+                },
+                {
+                  title: "6-10年",
+                  field: "xcVehicleLife6To10Years",
+                  align: "center",
+                },
+                {
+                  title: "10年以上",
+                  field: "xcVehicleLifeMoreThan10Years",
+                  align: "center",
+                },
+              ]
+            },
+            {
+              title: "行驶里程数",
+              align: "center",
+              children: [
+                {
+                  title: "10万以内",
+                  field: "xcVehicleMileageWithin10",
+                  align: "center",
+                },
+                {
+                  title: "10-20万",
+                  field: "xcVehicleMileage10To20",
+                  align: "center",
+                },
+                {
+                  title: "20-30万",
+                  field: "xcVehicleMileage20To30",
+                  align: "center",
+                },
+                {
+                  title: "30万以上",
+                  field: "xcVehicleMileageThan30",
+                  align: "center",
+                },
+              ]
+            },
+          ]
+        },
+        {
+          title: "清障车辆情况",
+          align: "center",
+          children: [
+            {
+              title: "使用年限",
+              align: "center",
+              children: [
+                {
+                  title: "3年以内",
+                  field: "qzVehicleLifeWithin3Years",
+                  align: "center",
+                },
+                {
+                  title: "3-5年",
+                  field: "qzVehicleLife3To5Years",
+                  align: "center",
+                },
+                {
+                  title: "6-10年",
+                  field: "qzVehicleLife6To10Years",
+                  align: "center",
+                },
+                {
+                  title: "10年以上",
+                  field: "qzVehicleLifeMoreThan10Years",
+                  align: "center",
+                },
+              ]
+            },
+            {
+              title: "行驶里程数",
+              align: "center",
+              children: [
+                {
+                  title: "10万以内",
+                  field: "qzVehicleMileageWithin10",
+                  align: "center",
+                },
+                {
+                  title: "10-20万",
+                  field: "qzVehicleMileage10To20",
+                  align: "center",
+                },
+                {
+                  title: "20-30万",
+                  field: "qzVehicleMileage20To30",
+                  align: "center",
+                },
+                {
+                  title: "30万以上",
+                  field: "qzVehicleMileageThan30",
+                  align: "center",
+                },
+              ]
+            },
+          ]
+        },
+      ]
         this.getData1()
       }
     },
@@ -468,6 +664,11 @@ export default {
     async companyChange(value, type) {
       if (type == 'type') {
         if (typeof (value) == 'number') {
+          if(value == 10137){
+            this.formInline.companyType = 2
+          }else{
+            this.formInline.companyType = 1
+          }
           const res = await getDeptList({ parentId: value, status: 0 });
           this.formInline.companyId = null
           this.formInline.deptId = null
@@ -549,6 +750,7 @@ export default {
       this.table1.loading = false;
     },
     returnData() {
+      this.companyType = null
       this.formInline.companyType = null
       this.formInline.companyId = null
       this.departList = [],
