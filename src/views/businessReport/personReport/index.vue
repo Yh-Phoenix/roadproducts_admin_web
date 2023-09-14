@@ -1,6 +1,6 @@
 <!-- 清障救援报表 -->
 <template>
-  <div class="app-container">
+  <div class="app-container" v-loading="table.loading">
     <el-button @click="returnData" v-show="isShow" style="margin: 10px 0;">返回</el-button>
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
@@ -38,7 +38,7 @@
     <div>
       <!-- :pager-config="table.page" 分页功能(暂时不要) -->
       <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="600"
-        @page-change="handlePageChange" @cell-click="cellClickEvent" :loading="table.loading" :columns="columns"
+        @page-change="handlePageChange" @cell-click="cellClickEvent"  :columns="columns"
         :data="table.datas">
       </vxe-grid>
     </div>
@@ -291,8 +291,9 @@ export default {
       this.table.loading = true;
       const param = {
         ...this.formInline,
-        pageNum: this.table.page.currentPage,
-        pageSize: this.table.page.pageSize,
+        // pageNum: this.table.page.currentPage,
+        // pageSize: this.table.page.pageSize,
+        companyType:this.companyType
       };
       this.download('/roadProducts/businessReport/exportStatPerson', {
         ...param

@@ -89,3 +89,11 @@ export function getDeviceReport(data){
     data
   })
 }
+// 根据部门id获取路段列表
+export function getRoadList(data){
+  return request({
+    url:'/roadProducts/mainRoadInfo/list',
+    method:'post',
+    data
+  })
+}

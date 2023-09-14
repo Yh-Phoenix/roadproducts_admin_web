@@ -1,6 +1,6 @@
 <!-- 清障救援报表 -->
 <template>
-    <div class="app-container">
+    <div class="app-container" v-loading="table.loading">
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-form-item label="公司名称" prop="companyId">

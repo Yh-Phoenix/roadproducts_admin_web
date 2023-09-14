@@ -1,6 +1,6 @@
 <!-- 清障救援报表 -->
 <template>
-  <div class="app-container">
+  <div class="app-container" v-loading="table.loading || table1.loading">
     <el-button @click="returnData" v-show="!typeShow || !mileageShow" style="margin: 10px 0;">返回</el-button>
     <div style="margin: 10px 0;" v-show="typeShow && mileageShow">
       <el-button :type="activeName == 'first' ? 'primary' : ''" @click="handleClick('first')">车辆数量</el-button>
@@ -396,7 +396,6 @@ export default {
       if (columnIndex == 0 && column.field == "companyDesc" && this.typeShow) {
         rowStyle.color = '#1890ff'
         rowStyle.cursor = 'pointer'
-
       }
       return rowStyle
     },
@@ -696,8 +695,9 @@ export default {
     exportReport(value) {
       const param = {
         ...this.formInline,
-        pageNum: this.table.page.currentPage,
-        pageSize: this.table.page.pageSize,
+        // pageNum: this.table.page.currentPage,
+        // pageSize: this.table.page.pageSize,
+        companyType:this.companyType
       };
       if (value == 'num') {
         this.download('/roadProducts/businessReport/exportStatVehicleCount', {
