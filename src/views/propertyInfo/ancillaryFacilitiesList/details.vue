@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-dialog title="路域设施" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
+    <el-dialog title="" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
       :close-on-click-modal="false" :close-on-press-escape="false">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
         :disabled="!isBtn">
@@ -62,7 +62,7 @@
         <el-row>
           <el-col :span="9">
             <el-form-item label="公司名称：">
-              <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID" disabled v-if="isBtn">
+              <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" disabled @change="setZDID"  v-if="isBtn">
                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select>
@@ -218,7 +218,7 @@
 
 <script>
 import { uuid } from "@/utils/utils";
-import { getDeptList, getDictList, getUserList } from "@/api/common.js";
+import { getDeptList, getDictList, getUserList,getDeptListByUser } from "@/api/common.js";
 import {
   reqRoadAreaFacilitiesAdd,
   reqRoadTypeList,
@@ -338,6 +338,7 @@ export default {
         deptId: orgId,
       });
       this.qfldList = res.rows;
+      // console.log(this.qfldList);
     },
 
     _returnRes(row) {
@@ -473,11 +474,15 @@ export default {
       const res = await reqRoadAreaFacilitiesInfo(id);
       this.setZDID(res.data.companyId);
       this.getqfldData(res.data.companyId);
-      res.data.photographerId = Number(res.data.photographerId);
       res.data.recorderId = Number(res.data.recorderId);
       res.data.reviewerId = Number(res.data.reviewerId);
+      res.data.photographerId= res.data.photographerId ? Number(res.data.photographerId) : ''
+      const res1 = await getDeptListByUser();
+      this.depList = res1.data;
+
+      // res.data.companyId = res.data.companyId ? String(res.data.companyId) : ''
       this.ruleForm = res.data;
-      console.log(res);
+      // console.log(res);
       let ls = res.data.fileList || [], ils = [], fls = [];
 
       for (let i = 0; i < ls.length; i++) {
@@ -521,9 +526,9 @@ export default {
       this.upAndDownList = res5.rows;
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      const res1 = await getDeptList({ parentId: 100, status: 0 });
-      // console.log(res1.data)
+      const res1 = await getDeptListByUser()
       this.depList = res1.data;
+      // console.log(this.depList);
     },
   },
 };

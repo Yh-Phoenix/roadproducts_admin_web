@@ -20,8 +20,8 @@
           <!--              <el-button  @click="toLaneVideoMap(detailInfo)" type="primary">确定</el-button>-->
           <!--            </el-row>-->
           <!--            <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference" @click="visible = !visible">查看回放</el-button>-->
-          <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference"
-            @click="toLaneVideoMap(detailInfo)">查看回放</el-button>
+          <!-- <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference"
+            @click="toLaneVideoMap(detailInfo)">查看回放</el-button> -->
           <!--          </el-popover>-->
           <el-button style="margin-right: 10px;" type="warning" size="mini" v-if="detailInfo.status == 3"
             @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
@@ -317,7 +317,48 @@
       </div>
     </div>
 
-    <div>
+    <div class="card"  v-if="detailInfo.processList&&detailInfo.processList.length > 0">
+      <div class="title">审核记录</div>
+      <div style="padding:0 0 0 44px;" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
+        <el-row>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">时间:</div>
+                <div class="right" :title="p.updateTime">{{ p.processTime }}</div>
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">操作人:</div>
+                <div class="right" :title="p.userName">{{ p.userName }}</div>
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">审批状态:</div>
+                <div class="right" :title="p.processStatus">{{ p.processStatus }}</div>
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">审批意见:</div>
+                <div class="right" :title="p.systemMsg">{{ p.systemMsg }}</div>
+              </div>
+            </div>
+          </el-col>
+        </el-row>
+      </div>
+
+    </div>
+
+    <div v-if="edit || info">
       <div v-if="edit">
         审批结果
         <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
@@ -328,20 +369,21 @@
         <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
         </el-input>
       </div>
-      <div v-if="info">审批结果：{{ detailInfo.statusName }}</div>
-      <div v-if="info" style="margin-top: 20px">
-        审批意见：{{ detailInfo.spyj }}
+      <div v-if="info">{{ detailInfo.status < 4 ? '巡查结果：' : '审批结果：' }}{{ detailInfo.statusName }}</div>
+          <div v-if="info && detailInfo.status == 4" style="margin-top: 20px">
+            审批意见：{{ detailInfo.spyj }}
+          </div>
+
       </div>
       <div class="btn">
         <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
         <el-button @click="goBack">返回</el-button>
       </div>
+      <!--  -->
+      <template v-if="isVideoPreview">
+        <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
+      </template>
     </div>
-    <!--  -->
-    <template v-if="isVideoPreview">
-      <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
-    </template>
-  </div>
 </template>
 
 <script>
@@ -449,7 +491,7 @@ export default {
       });
     },
     renXcli(item) {
-      console.log(item);
+      // console.log(item);
       if (!item.endMileage) item.endMileage = 0
       if (!item.startMileage) item.startMileage = 0
       return Number(item.endMileage) - Number(item.startMileage)

@@ -16,6 +16,7 @@
 <!--          ></el-option>-->
 <!--        </el-select>-->
         <el-cascader
+         v-model="formInline.orgId"
           :options="DWList"
           @change="handleChange"
           ></el-cascader>

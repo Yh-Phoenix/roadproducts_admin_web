@@ -109,8 +109,8 @@
           <el-col :span="6">
             <el-form-item label="所属互通" prop="interflowDesc" v-show="ruleForm.roadSectionType == 2">
               <el-select class="w_w" v-model="ruleForm.interflowDesc" placeholder="请选择" @change="changessht">
-                <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.roadDesc"
-                  :value="item.roadDesc"></el-option>
+                <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.interflowDesc"
+                  :value="item.interflowDesc"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -146,7 +146,7 @@
               <div style="display: flex">
                 <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
                   <!-- <template slot="prepend">{{ ruleForm.rampCode }}K</template> -->
-                  <template slot="prepend">K</template>
+                  <template slot="prepend">{{ ruleForm.roadSectionType == 2? ruleForm.rampCode:'' }}K</template>
 
                 </el-input>
                 <el-input placeholder="米" v-model="ruleForm.locationM" style="width: 96px">
@@ -507,7 +507,7 @@ import {
   getlistRoadInfoByType,
 } from "@/api/roadProducts/tReportAccidentInfo";
 
-import { addClearanceRescue, getInfo ,addInvoice} from "@/api/clearanceRescue/index.js";
+import { addClearanceRescue, getInfo, addInvoice } from "@/api/clearanceRescue/index.js";
 export default {
   data() {
     return {
@@ -555,6 +555,7 @@ export default {
         // 位置类型
         roadSectionType: '',
         //
+        rampCode:'',
         coordinate: "2",
         rescueList: [
           {
@@ -693,21 +694,38 @@ export default {
     changesgld(value) {
 
       this.ldfx = this.lxList.filter((e) => e.id == value)[0]?.ldfxList;
+      this.ruleForm.roadSectionType = ''
     },
 
     // 位置类型选择框
     roadSectionTypeChange(lineType) {
+      // this.ldfx = this.lxList.filter((e) => e.id == this.ruleForm.sectionId)[0]?.ldfxList;
+      this.rampList = []
+      this.ruleForm.interflowDesc = ''
+      this.ruleForm.rampCode = ''
       this.getlistRoadInfoByTypeData(lineType)
-      this.ldfx = this.lxList.filter((e) => e.id == this.ruleForm.sectionId)[0]?.ldfxList;
+
 
     },
 
     // 选择所属互通
     changessht() {
-      this.rampList = this.roadTypeList.filter(e => e.roadDesc == this.ruleForm.interflowDesc)[0]?.rampList
+      // console.log(this.ruleForm.interflowDesc);
+      // console.log(this.roadTypeList);
+      this.ruleForm.rampCode = ''
+      this.roadTypeList.map(e => {
+        if (e.interflowDesc == this.ruleForm.interflowDesc) {
+          this.rampList = e.rampList
+          return
+        }
+      })
+      // console.log(this.rampList);
+
+  
+      // this.rampList = this.roadTypeList.filter(e => e.roadDesc == this.ruleForm.interflowDesc)[0]?.rampList
     },
     async getlistRoadInfoByTypeData(lineType) {
-      const res = await getlistRoadInfoByType({ lineType,id: this.ruleForm.accidentRoad })
+      const res = await getlistRoadInfoByType({ lineType, id: this.ruleForm.sectionId })
       this.roadTypeList = res.rows
       // console.log(res);
       if (this.ruleForm.interflowDesc) {
@@ -888,6 +906,7 @@ export default {
         ];
       });
       this.lxList = res.rows;
+      // console.log(this.lxList);
       // this.ruleForm.sectionId = res.rows[0]?.id;
       // this.ldfx = res.rows[0]?.ldfxList;
       // console.log(res.rows);
@@ -975,7 +994,7 @@ export default {
         roleKey: "qzjy",
       });
       this.qzsjList = res3.rows;
-      console.log(this.ruleForm);
+      // console.log(this.ruleForm);
       this.ruleForm.rescueList[0].qzsjList = res3.rows;
       // { roleKey: 'qzry' }
       const res4 = await getUserList({
@@ -1014,12 +1033,12 @@ export default {
           // console.log(param);
           // return
           const res = await addClearanceRescue(param, url);
-          if (res.code == 200) { 
+          if (res.code == 200) {
             this.$message.success("清障服务上报成功!");
             this.$router.push("/clearanceRescue/clearanceList");
             this.resetForm("queryForm");
-          //   let {data} = await addInvoice({status:0})
-          //  console.log(data);
+            //   let {data} = await addInvoice({status:0})
+            //  console.log(data);
           }
         } else {
           console.log("error submit!!");

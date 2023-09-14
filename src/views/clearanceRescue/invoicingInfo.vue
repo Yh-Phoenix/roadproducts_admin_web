@@ -32,13 +32,16 @@
         <template #option="{ row }">
           <el-row>
             <el-col :span="8">
-              <el-button type="text" size="mini" icon="el-icon-plus" @click="handleDetail(row, 'add')">新增</el-button>
+              <el-button style="padding: 7px 9px;" type="primary" size="mini" icon="el-icon-plus"
+                @click="handleDetail(row, 'add')">新增</el-button>
             </el-col>
             <el-col :span="8">
-              <el-button type="text" size="mini" icon="el-icon-edit" @click="handleDetail(row, 'edit')">编辑</el-button>
+              <el-button style="padding: 7px 9px;" type="success" size="mini" icon="el-icon-edit"
+                @click="handleDetail(row, 'edit')">编辑</el-button>
             </el-col>
             <el-col :span="8">
-              <el-button type="text" size="mini" icon="el-icon-delete" @click="handleDel(row)">删除</el-button>
+              <el-button style="padding: 7px 9px;" type="warning" size="mini" icon="el-icon-delete"
+                @click="handleDel(row)">删除</el-button>
             </el-col>
           </el-row>
         </template>
@@ -61,9 +64,10 @@
       </vxe-grid>
     </div>
 
-    <el-dialog v-if="form" :title="edit ? '编辑发票' : '新增发票'" width="500px" :visible.sync="dialogFormVisible">
+    <el-dialog v-if="form" :title="edit ? '编辑发票' : '新增发票'" width="550px" :visible.sync="dialogFormVisible">
 
-      <el-form :model="form[i]" label-width="120px" v-for="(f, i) in form" :key="i">
+      <el-form style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;" :model="form[i]"
+        label-width="120px" v-for="(f, i) in form" :key="i">
 
         <el-form-item label="被清障车牌号" prop="brescueLicensePlate" :rules="rules.brescueLicensePlate">
           <el-input placeholder="请输入车牌号" v-model="f.brescueLicensePlate"></el-input>
@@ -288,7 +292,6 @@ export default {
       };
       this.imgsList[i] = this.imgsList[i] ? this.imgsList[i] : []
       this.imgsList[i].push(obj);
-      console.log(this.imgsList[i]);
     },
     _returnResDel(items, i) {
       this.imgsList[i] = this.imgsList[i].filter(t => t.attachId != items.id)
@@ -340,78 +343,78 @@ export default {
         }
       ]
 
-      // 如果是编辑按钮进来  那就直接拿传过来的id
-      if (this.edit) {
-        this.getInvoiceInfo(data.id)
-      }
+      // 编辑按钮 和新增按钮都需要拿详情  直接拿传过来的id
+      this.getInvoiceInfo(data.id)
 
       this.dialogFormVisible = true
     },
 
     async getInvoiceInfo(id) {
       let { data } = await invoiceInfo(id)
-      // 拿子项里面的值修改
-      this.form = data.childList || this.form
+      // 如果是新增按钮就不需要修改子项内容
+      if (this.edit) {
+        // 拿子项里面的值修改
+        this.form = data.childList || this.form
+
+        this.form.map((f, i) => {
+
+          f.status = f.status == 0 || f.status == 1 ? String(f.status) : ''
+          f.disabledRadio = f.status == 1 ? true : false
+
+          // 图片数据设置
+          if (f.picList) {
+            this.imgsList[i] = this.imgsList[i] ? this.imgsList[i] : []
+            this.imgsList[i] = f.picList
+            f.picList.map((t, j) => {
+
+              let obj = {
+                response: {
+                  data: {},
+                },
+              }
+              // let row = {}
+
+              obj.name = t.fileName;
+              obj.fileName = t.fileName;
+              obj.id = t.id;
+              obj.fileUrl = t.fileUrl;
+              obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+              obj.response.data.name = t.fileName;
+              obj.response.data.fileName = t.fileName;
+              obj.response.data.id = t.id;
+              obj.response.data.fileUrl = t.fileUrl;
+              obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+
+              // this.imgsList[i] = this.imgsList[i] ? this.imgsList[i] : []
+              // this.imgsList[i].push(row);
+
+
+
+              this.imgsList[i][j].name = t.fileName;
+              this.imgsList[i][j].attachId = t.id;
+              this.imgsList[i][j].fileUrl = t.fileUrl;
+
+
+              this.filesList[i] = this.filesList[i] ? this.filesList[i] : []
+              this.filesList[i].push(obj);
+            })
+
+
+
+
+          } else {
+            this.filesList[i] = []
+            this.imgsList[i] = []
+          }
+
+        })
+
+      }
       //这个是需要传的值  等修改完成之后将 form 赋给 param.childList
       this.param = data
 
-      this.form.map((f, i) => {
-
-        f.status = f.status == 0 || f.status == 1 ? String(f.status) : ''
-        f.disabledRadio = f.status == 1 ? true : false
-
-        // 图片数据设置
-        if (f.picList) {
-          this.imgsList[i] = this.imgsList[i] ? this.imgsList[i] : []
-          this.imgsList[i] = f.picList
-          f.picList.map((t, j) => {
-
-            let obj = {
-              response: {
-                data: {},
-              },
-            }
-            // let row = {}
-
-            obj.name = t.fileName;
-            obj.fileName = t.fileName;
-            obj.id = t.id;
-            obj.fileUrl = t.fileUrl;
-            obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
-
-            obj.response.data.name = t.fileName;
-            obj.response.data.fileName = t.fileName;
-            obj.response.data.id = t.id;
-            obj.response.data.fileUrl = t.fileUrl;
-            obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
-
-
-            // this.imgsList[i] = this.imgsList[i] ? this.imgsList[i] : []
-            // this.imgsList[i].push(row);
-
-
-
-            this.imgsList[i][j].name = t.fileName;
-            this.imgsList[i][j].attachId = t.id;
-            this.imgsList[i][j].fileUrl = t.fileUrl;
-
-
-            this.filesList[i] = this.filesList[i] ? this.filesList[i] : []
-            this.filesList[i].push(obj);
-          })
-
-
-
-
-        } else {
-          this.filesList[i] = []
-          this.imgsList[i] = []
-        }
-
-      })
-
-      // console.log(this.rules);
-      // console.log(this.form);
 
 
     },
@@ -433,7 +436,6 @@ export default {
       this.table.loading = false
     },
     async handleSave() {
-      let res = {}
       // 处理图片和图片id
       this.form.map((f, i) => {
 
@@ -453,17 +455,21 @@ export default {
       })
 
 
-
       // 传值得传全部 不能只传列表 
-      this.param.childList = this.form
-
+      console.log(this.param);
       // 判断是修改还是新增
       if (this.edit) {
-        res = await editInvoice(this.param)
+        this.param.childList = this.form
+
+        // res = await editInvoice(this.param)
       } else {
-        res = await changeInvoice(this.param, 'add')
+        this.param.childList = this.param.childList || []
+        this.param.childList.push(this.form[0])
+
+        // res = await changeInvoice(this.param, 'add')
       }
 
+      let res = await editInvoice(this.param)
       if (res.code == 200) {
         this.$message.success('操作成功！')
         this.dialogFormVisible = false
@@ -474,4 +480,11 @@ export default {
 }
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+::v-deep .el-dialog__body .el-form-item .el-form-item__content .el-input {
+  max-width: 70%;
+  box-sizing: border-box;
+
+
+}
+</style>

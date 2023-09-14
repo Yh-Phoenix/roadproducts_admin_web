@@ -101,7 +101,7 @@ export default {
         },
         {
           title: "上报人",
-          field: "uploader",
+          field: "reporter",
           align: "center",
         },
         {

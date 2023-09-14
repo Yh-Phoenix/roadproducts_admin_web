@@ -94,12 +94,12 @@
         <div style="width: 9.3%; border-right: 1px solid #000;"></div>
         <div style="width: 90%;display: flex; justify-content: space-around;padding: 15px 0px;">
 
-          <div>时间: {{ info.qfrqTime }}</div>
-          <div>项目：{{ info.childList[0].roadConstruction }}</div>
+          <div>时间</div>
+          <div>项目</div>
           <div>桩号</div>
-          <div>方向：{{ info.patrolRoadName }}</div>
+          <div>方向</div>
           <div>具体情况</div>
-          <div>处理结果：{{ info.statusName }}</div>
+          <div>处理结果</div>
 
 
         </div>
@@ -171,28 +171,55 @@
         <div class="continued-title">巡查记事栏（续）</div>
 
         <ul class="head-lis">
-          <li>时间：{{ info.qfrqTime }}</li>
+          <!-- <li>时间：{{ info.qfrqTime }}</li>
           <li>项目：{{ info.childList[0].roadConstruction }}</li>
           <li>桩号：</li>
           <li>方向：{{ info.patrolRoadName }}</li>
           <li>具体情况：</li>
-          <li>处理结果：{{ info.statusName }}</li>
+          <li>处理结果：{{ info.statusName }}</li> -->
+
+          <li>时间</li>
+          <li>项目</li>
+          <li>桩号</li>
+          <li>方向</li>
+          <li>具体情况</li>
+          <li>处理结果</li>
         </ul>
 
         <div class="control-area" style="text-align: left;min-height: 80px; padding: 10px 22px;">
-           建筑控制区：{{ info.childList[0].controlArea }}
+          建筑控制区：{{ info.childList[0].controlArea }}
         </div>
 
-        <div class="accident" style="text-align: left;min-height: 180px; padding: 10px 22px;border-top: 1px solid #000;border-bottom: 1px solid #000;">
-          事故：
+        <div class="accident"
+          style="text-align: left;min-height: 180px; padding: 10px 22px;border-top: 1px solid #000;border-bottom: 1px solid #000;display: flex;align-items: center;">
+          <div class="left-label">
+            事故：
+          </div>
+          <div class="right-item" style="display: flex;flex-direction: column;">
+            <ul style="margin-bottom: 15px;list-style: none;" v-for="n in info.childList[0].nodeList" :key="n.id">
+              <li>时间:{{ n.createTime }}</li>
+              <li>项目:涉路施工项目</li>
+              <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+              <li>方向:{{ info.patrolRoadName }}</li>
+              <li>具体情况:</li>
+              <li>处理结果:</li>
+
+            </ul>
+          </div>
         </div>
 
-        <div class="control-area" style="text-align: left;min-height: 120px; padding: 10px 22px;border-bottom: 1px solid #000;">
-           路产设施情况：{{  info.roadFacilities  }}
+        <div class="control-area"
+          style="text-align: left;min-height: 120px; padding: 10px 22px;border-bottom: 1px solid #000;">
+          路产设施情况：{{ info.roadFacilities }}
         </div>
 
-         <div class="control-area" style="text-align: left;min-height: 80px; padding: 10px 22px;">
-           其他：
+        <div class="control-area"
+          style="text-align: left;min-height: 80px; padding: 10px 22px;border-bottom: 1px solid #000;">
+          桥隧：{{ info.bridgesTunnels }}
+        </div>
+
+        <div class="control-area" style="text-align: left;min-height: 80px; padding: 10px 22px;">
+          其他：
         </div>
 
       </div>
@@ -248,7 +275,10 @@ export default {
       // res.data.endMileage = res.data?.childList[0]?.endMileage
       // res.data.patrolDesc = res.data?.childList[0]?.patrolDesc
       // res.data.refuelDesc = res.data?.childList[0]?.refuelDesc
-      this.info = { ...res.data, ...res.data?.childList[0] };
+      if (res.code == 200) {
+        this.info = { ...res.data, ...res.data?.childList[0] };
+
+      }
     },
   },
 };

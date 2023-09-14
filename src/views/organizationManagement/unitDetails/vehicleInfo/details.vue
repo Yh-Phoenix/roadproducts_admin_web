@@ -289,13 +289,14 @@ export default {
       this.cllxList = res3.rows;
       const res4 = await getDictList({dictType: "energy_type"})
       this.nylxList = res4.rows
-      const res1 = await getSystemDeptLists({
+      const res1 = await getDeptList({
         parentId: "",
         ancestors: crow.deptId,
         status: 0,
         type: "101",
       });
       this.DWList = res1.data;
+      console.log(this.DWList);
       const res5 = await getDeptList({ parentId: 100, status: 0 });
       this.depList = res5.data;
     },

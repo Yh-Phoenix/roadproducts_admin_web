@@ -89,7 +89,7 @@ export function getSystemDeptListsByAncest(data) {
 // 获取公司列表
 export function getDeptList(data) {
   return request({
-    url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
+    url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}&ancestors=${data.ancestors}`,
     // url: `/system/dept/listCompany`,
     method: 'get',
   })

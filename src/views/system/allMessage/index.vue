@@ -490,9 +490,8 @@ export default {
     this.$nextTick(() => {
       this.user = this.$store.getters.userInfo;
 
-      // admin或者大队长显示回退按钮
-      this.user.roles.map(t => {
-        if (t == 'admin' || t == 'jtld' || t == 'zdz') {
+      this.$store.state.user.roles.map(t => {
+        if (t == 'admin' || t.roleKey == 'jtld' || t == 'zdz') {
           this.fallbackAuthority = true
         }
       })
@@ -585,7 +584,7 @@ export default {
       })
     },
 
-    // 新增方法
+    // 新增按钮
 
     addFn() {
       this.dialogFormVisible = true
@@ -598,7 +597,7 @@ export default {
       this.edit = false
     },
 
-    // 消息编辑方法
+    // 消息编辑按钮
     editFn(row) {
       this.dialogFormVisible = true
       this.edit = true
@@ -701,7 +700,7 @@ export default {
       this.businessMessages = []
 
 
-      const res = await reqMessageNoticeList({ queryType: 1 });
+      const res = await reqMessageNoticeList({ queryType: 1 ,receiverId:this.user.userId ,createBy:this.user.userId});
       this.tableData.loading = false;
       this.tableData.page.total = res.total;
 
@@ -714,7 +713,7 @@ export default {
 
       this.announcementMessageList = res.rows
 
-      const res2 = await reqMessageNoticeList({ queryType: 2 });
+      const res2 = await reqMessageNoticeList({ queryType: 2,receiverId:this.user.userId ,createBy:this.user.userId});
       this.tableData2.loading = false
       this.tableData2.page.total = res2.total
 

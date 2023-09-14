@@ -6,8 +6,8 @@
         <div class="title">基本信息</div>
         <div>
           <div class="btn-right">
-            <el-button slot="reference" type="primary" class="btn1" icon="el-icon-video-camera-solid"
-              @click="toLaneVideoMap(detailInfo)">视频回放</el-button>
+            <!-- <el-button slot="reference" type="primary" class="btn1" icon="el-icon-video-camera-solid"
+              @click="toLaneVideoMap(detailInfo)">视频回放</el-button> -->
             <el-button type="warning" icon="el-icon-map-location" v-if="homeObj.locationName" class="btn1"
               @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
           </div>
@@ -75,7 +75,7 @@
               </div>
             </el-col>
           </el-row>
-          <div class="kehu" v-for="(item,index) in detailInfo.rescueVehicleList" :key="item.id">
+          <div class="kehu" v-for="(item, index) in detailInfo.rescueVehicleList" :key="item.id">
             <el-row>
               <el-col :span="4">
                 <div class="tb_item">
@@ -406,39 +406,40 @@
       </div>
       <el-divider></el-divider> -->
 
-      <div class="cost-details card" v-if="$route.query.id && detailInfo.rescueCost">
+      <div class="cost-details card"
+        v-if="$route.query.id && (detailInfo.rescueCostList && detailInfo.rescueCostList.length > 0)">
         <div class="title">救援费用详情</div>
-        <el-row style="padding: 25px 35px;">
+        <el-row style="padding: 25px 35px 15px;" v-for="r in detailInfo.rescueCostList" :key="r.id">
           <el-col :span="5">
             <div class="tb_item">
               <div class="left">基本救援费用:</div>
-              <div class="right" :title="detailInfo.rescueCost.baseCost">{{ detailInfo.rescueCost.baseCost }}</div>
+              <div class="right" :title="r.baseCost">{{ r.baseCost }}</div>
             </div>
           </el-col>
           <el-col :span="5">
             <div class="tb_item">
               <div class="left">其他救援服务:</div>
-              <div class="right" :title="detailInfo.rescueCost.otherService">{{ detailInfo.rescueCost.otherService }}
+              <div class="right" :title="r.otherService">{{ r.otherService }}
               </div>
             </div>
           </el-col>
           <el-col :span="5">
             <div class="tb_item">
               <div class="left">其它救援费用:</div>
-              <div class="right" :title="detailInfo.rescueCost.otherCost">{{ detailInfo.rescueCost.otherCost }}</div>
+              <div class="right" :title="r.otherCost">{{ r.otherCost }}</div>
             </div>
           </el-col>
           <el-col :span="5">
             <div class="tb_item">
               <div class="left">总计:</div>
-              <div class="right" :title="detailInfo.rescueCost.totalCost">{{ detailInfo.rescueCost.totalCost }}</div>
+              <div class="right" :title="r.totalCost">{{ r.totalCost }}</div>
             </div>
           </el-col>
 
-          <el-col :span="10">
+          <el-col :span="10" v-if="r.remark">
             <div class="tb_item">
-              <div class="left">总计:</div>
-              <div class="right" :title="detailInfo.rescueCost.totalCost">{{ detailInfo.rescueCost.totalCost }}</div>
+              <div class="left">修改金额原因:</div>
+              <div class="right" :title="r.remark">{{ r.remark }}</div>
             </div>
           </el-col>
 
@@ -479,6 +480,47 @@
 
       </div>
 
+      <div class="title_wrap" style="margin-top: 25px;" v-if="detailInfo.processList&&detailInfo.processList.length > 0">
+        <div class="title">审核记录</div>
+        <div style="padding:0 0 0 44px;" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_list" style="margin-top: 0">
+                <div class="tb_item">
+                  <div class="left">时间:</div>
+                  <div class="right" :title="p.updateTime">{{ p.processTime }}</div>
+                </div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_list" style="margin-top: 0">
+                <div class="tb_item">
+                  <div class="left">操作人:</div>
+                  <div class="right" :title="p.userName">{{ p.userName }}</div>
+                </div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_list" style="margin-top: 0">
+                <div class="tb_item">
+                  <div class="left">审批状态:</div>
+                  <div class="right" :title="p.processStatus">{{ p.processStatus }}</div>
+                </div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_list" style="margin-top: 0">
+                <div class="tb_item">
+                  <div class="left">审批意见:</div>
+                  <div class="right" :title="p.systemMsg">{{ p.systemMsg }}</div>
+                </div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+
+      </div>
+
 
       <div class="shenpi" v-if="edit || info">
         <div class="title">工单审批</div>
@@ -491,55 +533,55 @@
                 }}</el-button>
             </template>
           </div>
+
           <div style="margin-top:20px;display: flex;" v-if="edit">
             <div style="flex-shrink: 0;margin-right: 20px;"> 审批意见：</div>
-            <el-input v-if="edit" type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
+            <el-input required v-if="edit" type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
             </el-input>
           </div>
           <div v-if="info">
-            审批结果： {{ detailInfo.statusName }}
-          </div>
-          <div style="margin-top:20px;display: flex;" v-if="info">
-            审批意见：
-            {{ detailInfo.spyj }}
-          </div>
-        </div>
-      </div>
-      <!-- 回访 -->
-      <div class="service-evaluation" v-if="hf == 1 || hf == 2 || detailInfo.rate || detailInfo.customerCommt">
-        <div class="title">服务质量评价</div>
-
-        <div class="content">
-
-          <div class="star-rating" v-if="hf == 1">
-            <el-rate v-model="zlfw.rate"></el-rate>
-          </div>
-
-          <div class="star-rating" v-if="hf == 2 || detailInfo.rate"><el-rate disabled
-              v-model="detailInfo.rate"></el-rate></div>
-
-          <div class="customer-view" v-if="hf == 1"><el-input type="textarea" :rows="4" placeholder="客户意见"
-              v-model="zlfw.customerCommt"></el-input>
-          </div>
-          <div class="customer-view" v-if="hf == 2 || detailInfo.customerCommt">
-            意见：{{ detailInfo.customerCommt }}
+            {{ detailInfo.status < 6 ? '清障结果：' : '审批结果：' }} {{ detailInfo.statusName }} </div>
+              <div style="margin-top:20px;display: flex;" v-if="info && detailInfo.status > 6">
+                审批意见：
+                {{ detailInfo.spyj }}
+              </div>
           </div>
         </div>
+        <!-- 回访 -->
+        <div class="service-evaluation" v-if="hf == 1 || hf == 2 || detailInfo.rate || detailInfo.customerCommt">
+          <div class="title">服务质量评价</div>
+
+          <div class="content">
+
+            <div class="star-rating" v-if="hf == 1">
+              <el-rate v-model="zlfw.rate"></el-rate>
+            </div>
+
+            <div class="star-rating" v-if="hf == 2 || detailInfo.rate"><el-rate disabled
+                v-model="detailInfo.rate"></el-rate></div>
+
+            <div class="customer-view" v-if="hf == 1"><el-input type="textarea" :rows="4" placeholder="客户意见"
+                v-model="zlfw.customerCommt"></el-input>
+            </div>
+            <div class="customer-view" v-if="hf == 2 || detailInfo.customerCommt">
+              意见：{{ detailInfo.customerCommt }}
+            </div>
+          </div>
+
+        </div>
+
+        <div class="btn">
+          <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
+          <el-button @click="handleHF" type="primary" v-if="hf == 1">回访提交</el-button>
+          <el-button @click="goBack">返回</el-button>
+        </div>
 
       </div>
-
-      <div class="btn">
-        <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
-        <el-button @click="handleHF" type="primary" v-if="hf == 1">回访提交</el-button>
-        <el-button @click="goBack">返回</el-button>
-      </div>
-
+      <!--  -->
+      <template v-if="isVideoPreview">
+        <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
+      </template>
     </div>
-    <!--  -->
-    <template v-if="isVideoPreview">
-      <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
-    </template>
-  </div>
 </template>
 
 <script>
@@ -671,6 +713,12 @@ export default {
       })
     },
     setUp() {
+
+      if (this.param.status == 7 && !this.param.spyj) {
+        this.$message.warning('请填写审批意见')
+        return
+      }
+
       let title = "";
       for (let i = 0; i < this.statusList.length; i++) {
         if (this.statusList[i].type == this.param.status) {
@@ -749,7 +797,7 @@ export default {
       // let { data } = await fallbackInformation({ id: this.$route.query.id })
       let { data } = await fallbackInformation({ businessId: this.detailInfo.workNumber })
       this.fallbackInfoData = data
-      console.log(data);
+      // console.log(data);
 
       res.data.nodeList?.map((item) => {
         if (item.rStatus == 2) {

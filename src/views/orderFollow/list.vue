@@ -21,8 +21,8 @@
     <div>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
-        <template #type>
-          <span>清障救援</span>
+        <template #type="{ row }">
+          <span>{{ row.rescueVehicleList?row.rescueVehicleList.map(t => t.qzLxName).join(' '):'' }}</span>
         </template>
         <template #rescuedName="{ row }">
           <span>{{ row.rescueVehicleList?row.rescueVehicleList.map(t => t.rescuedName).join(' '):'' }}</span>
@@ -82,7 +82,7 @@ export default {
         },
         {
           title: "业务类型",
-          field: "type",
+          // field: "type",
           align: "center",
           slots: { default: 'type' }
         },
@@ -97,7 +97,7 @@ export default {
           align: "center",
         },
         {
-          title: "涉及金额",
+          title: "金额",
           field: "qzfwf",
           align: "center",
         },

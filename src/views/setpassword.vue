@@ -64,11 +64,13 @@ export default {
                     { required: true, message: "密码包括字母大小写（区分大小写）、数字、符号，最少8位数！", trigger: "blur" },
                     { min: 8, max: 20, message: "长度在 8 到 20 个字符", trigger: "blur" },
                     {
-                        pattern: /^\S*(?=\S{8,})(?=\S*\d)(?=\S*[A-Z])(?=\S*[a-z])(?=\S*[!@#$%^&*? ])\S*$/,
+                        pattern: /^(?![A-Za-z0-9]+$)(?![a-z0-9\\W]+$)(?![A-Za-z\\W]+$)(?![A-Z0-9\\W]+$)[a-zA-Z0-9\\W]{8,}$/,
                         message: '密码包括字母大小写（区分大小写）、数字、符号，最少8位数！',
                         trigger: 'blur'
                     }
                 ],
+
+                
                 confirmPassword: [
                     { required: true, message: "确认密码不能为空", trigger: "blur" },
                     { required: true, validator: equalToPassword, trigger: "blur" }

@@ -208,17 +208,17 @@ export default {
         },
         {
           title: "收费站名称",
-          field: "tollStationDesc",
+          field: "roadDesc",
           align: "center",
         },
         {
           title: "连接线长度",
-          field: "linkLength",
+          field: "highWayWidth",
           align: "center",
         },
         {
           title: "连接线宽度",
-          field: "linkWidth",
+          field: "highWayLength",
           align: "center",
         },
         {

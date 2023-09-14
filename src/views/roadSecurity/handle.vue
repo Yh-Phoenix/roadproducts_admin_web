@@ -13,11 +13,11 @@
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="状态" prop="status">
+        <!-- <el-form-item label="状态" prop="status">
           <el-select v-model="formInline.status" clearable placeholder="请选择">
             <el-option v-for="item in statusList" :key="item.type" :label="item.name" :value="item.type"></el-option>
           </el-select>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
