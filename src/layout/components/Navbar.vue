@@ -102,8 +102,10 @@ export default {
 
   mounted() {
 
-   this.pollingGetNum()
-
+    this.pollingGetNum()
+    getMessageNoticeNum().then(({ data }) => {
+      this.messageNoticeNum = data
+    })
   },
 
 
