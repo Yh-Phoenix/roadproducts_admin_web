@@ -62,7 +62,41 @@
             </el-col>
             <el-col :span="4">
               <div class="tb_item">
+                <div class="left">位置类型:</div>
+                <div class="right" :title="detailInfo.roadSectionTypeDesc">{{ detailInfo.roadSectionTypeDesc }}</div>
+              </div>
+            </el-col>
+            <!-- 主线路段 -->
+            <el-col :span="4" v-if="detailInfo.roadSectionType == 1">
+              <div class="tb_item">
                 <div class="left">路线方向:</div>
+                <div class="right" :title="detailInfo.direction">{{ detailInfo.direction }}</div>
+              </div>
+            </el-col>
+            <!-- 互通匝道 -->
+            <el-col :span="4" v-if="detailInfo.roadSectionType == 2">
+              <div class="tb_item">
+                <div class="left">所属互通:</div>
+                <div class="right" :title="detailInfo.interflowDesc">{{ detailInfo.interflowDesc }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4" v-if="detailInfo.roadSectionType == 2">
+              <div class="tb_item">
+                <div class="left">匝道名称（方向）:</div>
+                <div class="right" :title="detailInfo.direction">{{ detailInfo.direction }}</div>
+              </div>
+            </el-col>
+            <!-- 连接线 -->
+            <el-col :span="4" v-if="detailInfo.roadSectionType == 3">
+              <div class="tb_item">
+                <div class="left">所属连接线:</div>
+                <div class="right" :title="detailInfo.linkDesc">{{ detailInfo.linkDesc }}</div>
+              </div>
+            </el-col>
+            <!-- 其他 -->
+            <el-col :span="4" v-if="detailInfo.roadSectionType == 4">
+              <div class="tb_item">
+                <div class="left">位置描述:</div>
                 <div class="right" :title="detailInfo.direction">{{ detailInfo.direction }}</div>
               </div>
             </el-col>
@@ -480,7 +514,7 @@
 
       </div>
 
-      <div class="title_wrap" style="margin-top: 25px;" v-if="detailInfo.processList&&detailInfo.processList.length > 0">
+      <div class="title_wrap" style="margin-top: 25px;" v-if="detailInfo.processList && detailInfo.processList.length > 0">
         <div class="title">审核记录</div>
         <div style="padding:0 0 0 44px;" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
           <el-row>

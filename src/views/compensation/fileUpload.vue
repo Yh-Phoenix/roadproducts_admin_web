@@ -171,12 +171,12 @@
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
-                  <el-form-item label="发案地点" prop="kybg.count">
+                  <el-form-item label="事件地点" prop="kybg.count">
                     <el-input class="w_w" v-model="ruleForm.kybg.faAddress" placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
-                  <el-form-item label="发案时间" prop="kybg.faTime">
+                  <el-form-item label="事发时间" prop="kybg.faTime">
                     <el-date-picker v-model="ruleForm.kybg.faTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
                       format="yyyy-MM-dd HH:mm" placeholder="选择日期时间" align="right">
                     </el-date-picker>

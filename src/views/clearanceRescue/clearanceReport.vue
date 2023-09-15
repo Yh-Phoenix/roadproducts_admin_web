@@ -33,7 +33,6 @@
                 <el-option v-for="item in qfrList" :key="item.userId" :label="item.nickName"
                   :value="item.nickName"></el-option>
               </el-select>
-              <!-- <el-input v-model="ruleForm.sourceId" placeholder="请输入" clearable /> -->
             </el-form-item>
           </el-col>
 
@@ -48,18 +47,14 @@
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
         </el-select>
       </el-form-item> -->
-          <!-- <el-form-item label="信息来源" prop="sourceId"> -->
           <el-col :span="6">
             <el-form-item label="信息来源">
               <el-select v-model="ruleForm.sourceId" clearable placeholder="请选择信息来源">
                 <el-option v-for="item in xxlyList" :key="item.dictValue" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
               </el-select>
-              <!-- <el-input v-model="ruleForm.sourceId" placeholder="请输入" clearable /> -->
             </el-form-item>
           </el-col>
-
-          <!-- <br /> -->
           <el-col :span="6">
             <el-form-item label="来电时间" prop="incomingCallDate">
               <el-date-picker v-model="ruleForm.incomingCallDate" type="datetime" format="yyyy-MM-dd HH:mm"
@@ -116,10 +111,9 @@
           </el-col>
 
           <el-col :span="6" v-show="ruleForm.roadSectionType == 2">
-            <el-form-item label="匝道名称(方向)" prop="rampCode">
+            <el-form-item label="匝道名称(方向)" prop="direction">
               <div style="display: flex;">
-                <!-- <div class="fiexArr">{{ ruleForm.rampCode }}</div> -->
-                <el-select class="w_w" v-model="ruleForm.rampCode" placeholder="请选择">
+                <el-select class="w_w" v-model="ruleForm.direction" placeholder="请选择">
                   <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
                     :value="item.rampCode"></el-option>
                 </el-select>
@@ -131,7 +125,7 @@
               <el-form-item label="位置" prop="accidentLocationKm">
                 <div style="display: flex;">
                   <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 120px;">
-                    <template slot="prepend">{{ ruleForm.rampCode }}K</template>
+                    <template slot="prepend">{{ ruleForm.direction }}K</template>
                   </el-input>
                   <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 100px;">
                     <template slot="prepend">+</template>
@@ -140,13 +134,12 @@
               </el-form-item>
             </el-col> -->
 
-          <el-col :span="6" >
-            <el-form-item label="位置">
+          <el-col :span="6">
+            <el-form-item label="桩号位置">
 
               <div style="display: flex">
                 <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
-                  <!-- <template slot="prepend">{{ ruleForm.rampCode }}K</template> -->
-                  <template slot="prepend">{{ ruleForm.roadSectionType == 2? ruleForm.rampCode:'' }}K</template>
+                  <template slot="prepend">{{ ruleForm.roadSectionType == 2 ? ruleForm.direction : '' }}K</template>
 
                 </el-input>
                 <el-input placeholder="米" v-model="ruleForm.locationM" style="width: 96px">
@@ -168,8 +161,8 @@
           </el-col>
           <!-- 其他显示 -->
           <el-col :span="6">
-            <el-form-item label="位置描述" prop="locationDesc" v-show="ruleForm.roadSectionType == 4">
-              <el-input class="w_w" v-model="ruleForm.locationDesc"></el-input>
+            <el-form-item label="位置描述" prop="direction" v-show="ruleForm.roadSectionType == 4">
+              <el-input class="w_w" v-model="ruleForm.direction"></el-input>
             </el-form-item>
           </el-col>
 
@@ -179,7 +172,7 @@
 
               <div style="display: flex">
                 <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
-                  <template slot="prepend">{{ ruleForm.rampCode }}K</template>
+                  <template slot="prepend">{{ ruleForm.direction }}K</template>
                 </el-input>
                 <el-input placeholder="米" v-model="ruleForm.locationM" style="width: 96px">
                   <template slot="prepend">+</template>
@@ -212,7 +205,7 @@
           <el-col :span="6">
             <el-form-item label="车牌号码">
               <!-- <el-input v-model="ruleForm.clearingVehicle" placeholder="请输入车牌号" clearable /> -->
-              <el-input v-model="t.rescuedWreckerNumber" placeholder="请输入车牌号" clearable />
+              <el-input v-model="t.rescuedWreckerNumber" :maxlength="11" placeholder="请输入车牌号" clearable />
 
             </el-form-item>
           </el-col>
@@ -484,7 +477,7 @@
       <div class="btns" style=" display: flex;justify-content: center;">
         <el-button @click="resetForm('queryForm')">取消</el-button>
         <el-button type="primary" @click="submitForm('queryForm')">{{
-          $route.query.id ? "提交审核" : "提交并发单"
+          $route.query.id ? "保存" : "提交并发单"
         }}</el-button>
       </div>
     </div>
@@ -555,7 +548,7 @@ export default {
         // 位置类型
         roadSectionType: '',
         //
-        rampCode:'',
+        direction: '',
         coordinate: "2",
         rescueList: [
           {
@@ -665,19 +658,16 @@ export default {
   created() {
     const user = this.$store.getters.userInfo;
     this.ruleForm.singLssueId = user.userId;
-    // this.ruleForm.singLssue = user.userName;
-
-    this.getCdList();
-    this.getMainRoadInfoData();
     if (this.$route.query.id) {
       this.getInfo();
       return
+    } else {
+      this.getCdList();
+      this.getMainRoadInfoData();
     }
 
     this.gettVehicleInfoList();
     this.getDptData();
-
-    // console.log(this.ruleForm);
   },
   methods: {
 
@@ -702,34 +692,28 @@ export default {
       // this.ldfx = this.lxList.filter((e) => e.id == this.ruleForm.sectionId)[0]?.ldfxList;
       this.rampList = []
       this.ruleForm.interflowDesc = ''
-      this.ruleForm.rampCode = ''
+      this.ruleForm.direction = ''
       this.getlistRoadInfoByTypeData(lineType)
-
-
     },
 
     // 选择所属互通
-    changessht() {
-      // console.log(this.ruleForm.interflowDesc);
-      // console.log(this.roadTypeList);
-      this.ruleForm.rampCode = ''
+    changessht(type) {
+      if(!type){
+        this.ruleForm.direction = ''
+      }
       this.roadTypeList.map(e => {
         if (e.interflowDesc == this.ruleForm.interflowDesc) {
           this.rampList = e.rampList
           return
         }
       })
-      // console.log(this.rampList);
-
-  
-      // this.rampList = this.roadTypeList.filter(e => e.roadDesc == this.ruleForm.interflowDesc)[0]?.rampList
+      console.log( this.rampList)
     },
-    async getlistRoadInfoByTypeData(lineType) {
+    async getlistRoadInfoByTypeData(lineType,type) {
       const res = await getlistRoadInfoByType({ lineType, id: this.ruleForm.sectionId })
       this.roadTypeList = res.rows
-      // console.log(res);
       if (this.ruleForm.interflowDesc) {
-        this.changessht()
+        this.changessht(type)
       }
     },
 
@@ -743,16 +727,12 @@ export default {
       this.addDomain(1);
     },
     setRescueListI(e, i) {
-      // console.log(i);
       this.rescueList_i = i;
     },
     setRescueVehicleListI(e, i) {
       this.rescueVehicleList_i = i;
     },
     async setItemCompany(e) {
-      //       console.log(this.$refs.companyId[0].$el
-      // .dataset.index)
-
       const param = this.ruleForm.rescueList[this.rescueList_i];
       param.company = param.depList.filter(
         (e) => e.deptId == param.companyId
@@ -778,8 +758,6 @@ export default {
 
     async setItemWreckerNumber(e) {
       const param = this.ruleForm.rescueList[this.rescueList_i];
-      // console.log(this.ruleForm);
-      // console.log(this.rescueList_i);
       param.wreckerNumber = param.cllist.filter(
         (e) => e.id == param.wreckerNumberId
       )[0]?.vehicleNo;
@@ -791,7 +769,6 @@ export default {
         pageNum: 1,
         deptId: this.ruleForm.rescueList[this.rescueList_i].orgId,
       });
-      // console.log(res1);
       this.ruleForm.rescueList[this.rescueList_i].qzsjList = res1?.rows;
       this.ruleForm.rescueList[this.rescueList_i].qzryList = res1?.rows;
     },
@@ -810,8 +787,6 @@ export default {
         .join(",");
 
       param.personnelIds = param._personnelIds.join(",");
-
-      // console.log(param);
     },
     async addVehicle() {
       this.rescueVehicleList_i = this.ruleForm.rescueVehicleList.length;
@@ -823,8 +798,6 @@ export default {
         cxList: [],
         sglxList: [],
       });
-
-      // console.log(this.ruleForm.rescueVehicleList);
 
       const res11 = await getDictList({ dictType: "qzjy_bjyc_type" });
       this.ruleForm.rescueVehicleList[this.rescueVehicleList_i].cxList = res11.rows;
@@ -862,8 +835,6 @@ export default {
         status: 0,
         type: 1,
       });
-      // console.log(this.ruleForm.rescueList);
-      // console.log(this.rescueList_i)
       this.ruleForm.rescueList[this.rescueList_i].depList = res1?.data;
     },
     removeDomain(item) {
@@ -889,7 +860,7 @@ export default {
       this.cllist = res.rows;
       this.ruleForm.rescueList[0].cllist = res.rows;
     },
-    async getMainRoadInfoData() {
+    async getMainRoadInfoData(id) {
       const user = this.$store.getters.userInfo;
       // const res = await getMainRoadInfoList({ orgId: user.dept.deptId })
       const res = await getMainRoadInfoList({ orgId: "" });
@@ -906,10 +877,9 @@ export default {
         ];
       });
       this.lxList = res.rows;
-      // console.log(this.lxList);
-      // this.ruleForm.sectionId = res.rows[0]?.id;
-      // this.ldfx = res.rows[0]?.ldfxList;
-      // console.log(res.rows);
+      if (id) {
+        this.ldfx = this.lxList.filter((e) => e.id == this.ruleForm.sectionId)[0]?.ldfxList;
+      }
 
     },
 
@@ -919,17 +889,20 @@ export default {
       // res.data.personnelIds = arr.map((e) => Number(e));
       res.data.driverId = Number(res.data.driverId);
       res.data.companyId = Number(res.data.companyId);
-      // res.data.sourceId = Number(res.data.sourceId);
+      res.data.sourceId = String(res.data.sourceId);
       this.ruleForm = res.data;
       this.ruleForm.roadSectionType = this.ruleForm.roadSectionType ? String(this.ruleForm.roadSectionType) : ''
       this.ruleForm.rescueVehicleList.map(t => {
         t.vehicleType = t.vehicleType ? String(t.vehicleType) : ''
         t.qzLx = t.qzLx ? String(t.qzLx) : ''
       })
-
-      // console.log(this.ruleForm);
-      // this.ruleForm.companyDesc = this.ruleForm.company;
-      // this.ruleForm.singLssue = res.data.singLssue
+      if (this.ruleForm.sectionId) {
+        this.getCdList();
+        this.getMainRoadInfoData(this.ruleForm.sectionId);
+      }
+      if (this.ruleForm.roadSectionType == 2 || this.ruleForm.roadSectionType==3) {
+        this.getlistRoadInfoByTypeData(this.ruleForm.roadSectionType,1)
+      }
     },
     async getDptData() {
       const res = await getDeptList({
@@ -937,9 +910,6 @@ export default {
         status: 0,
         orgTypeStr: "1,2",
       });
-
-
-      // console.log(this.accidentLocationTypeList);
 
       this.depList = res.data;
       const user = this.$store.getters.userInfo;
@@ -971,7 +941,6 @@ export default {
       // 车辆类型获取
       const res11 = await getDictList({ dictType: "qzjy_bjyc_type" });
       this.cxList = res11.rows;
-      console.log();
       this.ruleForm.rescueVehicleList[0].cxList = res11.rows;
 
       // 获取位置类型
@@ -994,7 +963,6 @@ export default {
         roleKey: "qzjy",
       });
       this.qzsjList = res3.rows;
-      // console.log(this.ruleForm);
       this.ruleForm.rescueList[0].qzsjList = res3.rows;
       // { roleKey: 'qzry' }
       const res4 = await getUserList({
@@ -1016,7 +984,9 @@ export default {
         if (valid) {
           const param = { ...this.ruleForm };
 
-
+          if(param.roadSectionType == 2){
+            param.direction = this.rampList.filter(e=>e.rampCode==param.direction)[0].rampDesc
+          }
           param.incomingCallDate = moment(param.incomingCallDate).format(
             "YYYY-MM-DD hh:mm:ss"
           );
@@ -1030,18 +1000,14 @@ export default {
             url = "edit";
           }
           // param.personnelIds = String(param.personnelIds[0])
-          // console.log(param);
           // return
           const res = await addClearanceRescue(param, url);
           if (res.code == 200) {
             this.$message.success("清障服务上报成功!");
             this.$router.push("/clearanceRescue/clearanceList");
             this.resetForm("queryForm");
-            //   let {data} = await addInvoice({status:0})
-            //  console.log(data);
           }
         } else {
-          console.log("error submit!!");
           return false;
         }
       });

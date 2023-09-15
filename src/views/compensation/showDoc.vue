@@ -23,7 +23,7 @@
             <el-row>
 
               <el-col :span="8">
-                <el-form-item label="案件" prop="kybg.count">
+                <el-form-item label="事件" prop="kybg.count">
                   <el-input class="w_w" v-model="ruleForm1.kybg.caseDesc" disabled placeholder=" "></el-input>
                 </el-form-item>
               </el-col>
@@ -35,7 +35,7 @@
               </el-col>
 
               <el-col :span="8">
-                <el-form-item label="发案地点" prop="">
+                <el-form-item label="事件地点" prop="">
                   <el-input class="w_w" v-model="ruleForm1.kybg.faAddress" disabled placeholder=" "></el-input>
                 </el-form-item>
               </el-col>
@@ -43,7 +43,7 @@
 
             <el-row>
               <el-col :span="8">
-                <el-form-item label="发案时间" prop="">
+                <el-form-item label="事发时间" prop="">
                   <el-input class="w_w" v-model="ruleForm1.kybg.faTime" disabled placeholder=" "></el-input>
                 </el-form-item>
               </el-col>
@@ -328,7 +328,7 @@
             <el-row>
 
               <el-col :span="8">
-                <el-form-item label="案件来源" prop="kybg.count">
+                <el-form-item label="事件来源" prop="kybg.count">
                   <el-input class="w_w" v-model="ruleForm1.sjspb.caseSource" disabled placeholder=" "></el-input>
                 </el-form-item>
               </el-col>
@@ -341,7 +341,7 @@
 
 
               <el-col :span="8">
-                <el-form-item label="案由" prop="kybg.count">
+                <el-form-item label="事件原由" prop="kybg.count">
                   <el-input class="w_w" v-model="ruleForm1.sjspb.caseDesc" disabled placeholder=" "></el-input>
                 </el-form-item>
               </el-col>
@@ -417,7 +417,7 @@
 
 
                 <el-col :span="8">
-                  <el-form-item label="案件基本情况" prop="kybg.count">
+                  <el-form-item label="事件基本情况" prop="kybg.count">
                     <el-input type="textarea" class="w_w" v-model="t.record" :rows="6" disabled
                       placeholder=" "></el-input>
                   </el-form-item>
@@ -447,13 +447,13 @@
 
             <el-row>
               <el-col :span="8">
-                <el-form-item label="案号" prop="">
+                <el-form-item label="事件编号" prop="">
                   <el-input class="w_w" v-model="ruleForm1.kyjcbl.caseNumber" disabled></el-input>
                 </el-form-item>
               </el-col>
 
               <el-col :span="8">
-                <el-form-item label="案由" prop="">
+                <el-form-item label="事件原由" prop="">
                   <el-input class="w_w" v-model="ruleForm1.kyjcbl.caseDesc" disabled></el-input>
                 </el-form-item>
               </el-col>
@@ -595,7 +595,7 @@
 
             <el-row>
               <el-col :span="8">
-                <el-form-item label="案号" prop="">
+                <el-form-item label="事件编号" prop="">
                   <el-input class="w_w" v-model="ruleForm1.xwbl.caseNumber" disabled></el-input>
                 </el-form-item>
               </el-col>
@@ -641,7 +641,7 @@
               </el-col>
 
               <el-col :span="8">
-                <el-form-item label="与案件关系" prop="">
+                <el-form-item label="与事件关系" prop="">
                   <el-input class="w_w" v-model="t.relation" disabled></el-input>
                 </el-form-item>
               </el-col>
@@ -693,18 +693,18 @@
             <el-form :model="ruleForm1" label-width="140px" ref="ruleForm1" class="demo-ruleForm">
               <el-row>
                 <el-col :span="8">
-                  <el-form-item label="案号" prop="">
+                  <el-form-item label="事件编号" prop="">
                     <el-input class="w_w" v-model="ruleForm1.dcbg.caseNumber" disabled></el-input>
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
-                  <el-form-item label="案由" prop="">
+                  <el-form-item label="事件原由" prop="">
                     <el-input class="w_w" v-model="ruleForm1.dcbg.caseDesc" disabled></el-input>
                   </el-form-item>
                 </el-col>
               </el-row>
               <div class="third-title">
-                <p></p>案件调查人员姓名及证件号
+                <p></p>事件调查人员姓名及证件号
               </div>
               <el-row v-for="(t, i) in ruleForm1.dcbg.dcrList" :key="('6' + i) * Date.now()">
                 <el-col :span="8">
@@ -783,7 +783,7 @@
 
               <el-row>
                 <el-col :span="8">
-                  <el-form-item label="案件调查经过及结论" prop="">
+                  <el-form-item label="事件调查经过及讨论" prop="">
                     <el-input type="textarea" class="w_w" :rows="6" v-model="ruleForm1.dcbg.inners[0].record"
                       disabled></el-input>
                   </el-form-item>
@@ -912,7 +912,7 @@
               </el-form-item>
               <div style="margin-bottom: 20px;margin-left: 17px;display: flex">
                 <span class="spanName">车辆行驶证复印件</span>
-                <div v-for="(item1, index1) in item.xszList" style="margin-right: 10px">
+                <div v-for="(item1, index1) in item.xszList" style="margin-right: 10px" :key="index1">
                   <el-image style="width: 100px; height: 100px" :src="imgPath + item1.path"
                     :preview-src-list="[imgPath + item1.path]">
                   </el-image>
@@ -920,7 +920,7 @@
               </div>
               <div style="margin-bottom: 20px;margin-left: 17px;display: flex">
                 <span class="spanName">车辆驾驶证复印件</span>
-                <div v-for="(item1, index1) in item.jszList" style="margin-right: 10px">
+                <div v-for="(item1, index1) in item.jszList" style="margin-right: 10px" :key="index1">
                   <el-image style="width: 100px; height: 100px" :src="imgPath + item1.path"
                     :preview-src-list="[imgPath + item1.path]">
                   </el-image>
@@ -929,7 +929,7 @@
 
               <div style="margin-bottom: 20px;margin-left: 44px;display: flex">
                 <span class="spanName">身份证复印件</span>
-                <div v-for="(item1, index1) in item.sfzList" style="margin-right: 10px">
+                <div v-for="(item1, index1) in item.sfzList" style="margin-right: 10px" :key="index1">
                   <el-image style="width: 100px; height: 100px" :src="imgPath + item1.path"
                     :preview-src-list="[imgPath + item1.path]">
                   </el-image>
@@ -984,7 +984,7 @@
                   </el-form-item>
                 </el-col>
               </el-row>
-              <div v-for="(item, index) in t.images" :Key="item.ch">
+              <div v-for="(item) in t.images" :Key="item.ch">
                 <el-image style="width: 150px; height: 150px;margin-left: 140px;margin-bottom: 20px"
                   :src="imgPath + item.path" :preview-src-list="[imgPath + item.path]">
                 </el-image>
@@ -1013,7 +1013,7 @@
               <el-form-item label="车牌" prop="">
                 <el-input class="w_w" v-model="t.carPlate" disabled></el-input>
               </el-form-item>
-              <div v-for="(item, index) in t.images" :key="item.id">
+              <div v-for="(item) in t.images" :key="item.id">
                 <el-image style="width: 150px; height: 150px;margin-left: 140px;margin-bottom: 20px"
                   :src="imgPath + item.path" :preview-src-list="[imgPath + item.path]">
                 </el-image>
@@ -1040,12 +1040,12 @@
 
             <el-row>
               <el-col :span="8">
-                <el-form-item label="案号" prop="">
+                <el-form-item label="事件编号" prop="">
                   <el-input class="w_w" v-model="ruleForm1.kyjcbl.caseNumber" disabled></el-input>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="案由" prop="">
+                <el-form-item label="事件原由" prop="">
                   <el-input class="w_w" v-model="ruleForm1.hz.caseDesc" disabled></el-input>
                 </el-form-item>
               </el-col>
@@ -1067,7 +1067,7 @@
             <div class="third-title">
               <p></p>送达文书信息
             </div>
-            <div v-for="(item, index) in ruleForm1.hz.inners">
+            <div v-for="(item, index) in ruleForm1.hz.inners" :key="index">
 
               <el-row>
                 <el-col :span="8">
@@ -1112,12 +1112,12 @@
 
             <el-row>
               <el-col :span="8">
-                <el-form-item label="案号" prop="">
+                <el-form-item label="事件编号" prop="">
                   <el-input class="w_w" v-model="ruleForm1.jabg.caseNumber" disabled></el-input>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="案由" prop="">
+                <el-form-item label="事件原由" prop="">
                   <el-input class="w_w" v-model="ruleForm1.jabg.caseDesc" disabled></el-input>
                 </el-form-item>
               </el-col>

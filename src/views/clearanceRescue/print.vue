@@ -4,25 +4,25 @@
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
-      <h2>清障命令</h2>
+      <h2 style="margin-bottom:20px">清障命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
         <div>{{ info.singDate }}</div>
         <div>No:{{ info.workNumber }}</div>
       </div>
-      <div class="th1">
+      <div class="th1" style="margin-top:0px">
         <span class="left">清障车号</span>
         <span>{{ info.wreckerNumber }}</span>
         <span class="left">司&emsp;机</span>
         <span>{{ info.driver }}</span>
-        <span class="left">清障员</span>
-        <span>{{ info.personnel }}</span>
+        <span class="left">命令由来</span>
+        <span>{{ info.sourceValue }}</span>
       </div>
       <div class="th1">
         <span class="left" style="flex:2.5">清障路段</span>
         <span style="flex:5.5">{{ info.section }}</span>
-        <span class="left" style="flex:3">命令由来</span>
-        <span style="flex:5.5">{{ info.sourceValue }}</span>
+        <span class="left" style="flex:3">清障员</span>
+        <span style="flex:5.5">{{ info.personnel }}</span>
       </div>
       <div class="th1">
         <!-- <span class="left" style="flex:2.5"></span> -->
@@ -40,7 +40,7 @@
           </div>
           <div style="height: 40px;display: flex;">
             <span style="height: 40px;flex: 1;">车型</span>
-            <span style="height: 40px;flex: 3;"> {{ info.rescueVehicleList.map(t=>t.vehicleTypeName).join(',') }}</span>
+            <span style="height: 40px;flex: 3;"> {{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
           </div>
         </div>
         <span class="left" style="flex:3">出车里程指数</span>
@@ -55,83 +55,199 @@
         <div class="text">线</div>
         <div class="xuxian"></div>
       </div>
-      <h2 style="margin-top: 40px">清障命令</h2>
+      <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
         <div>{{ info.singDate }}</div>
         <div>No:{{ info.workNumber }}</div>
       </div>
       <div class="th1">
-        <span class="left">清障车号</span>
-        <span>{{ info.wreckerNumber }}</span>
-        <span class="left">司&emsp;机</span>
-        <span>{{ info.driver }}</span>
-        <span class="left">清障员</span>
-        <span>{{ info.personnel }}</span>
+        <span>被清车辆</span>
       </div>
       <div class="th1">
-        <span class="left">清障路段</span>
-        <span>{{ info.section }}</span>
-        <span style="flex:11">{{ info.rescuedWreckerNumber||'被清车辆' }}</span>
-      </div>
-      <div class="th1">
-        <span class="left">命令由来</span>
-        <span>{{ info.sourceValue }}</span>
         <span class="left">车号</span>
         <span>{{ info.wreckerNumber }}</span>
-        <div style="flex:5.5;">
-          <div style="height: 20px;line-height: 20px;display: flex;border-bottom: 1px solid #000;">
-            <span style="height: 20px;line-height: 20px;flex: 2.5;line-height: 20px;">方向</span>
-            <span style="height:20px;line-height: 20px;flex: 3;">{{ info.direction }}</span>
-          </div>
-          <div style="height: 20px;line-height: 20px;display: flex;">
-            <span style="height: 20px;line-height: 20px;flex: 2.5;">车型</span>
-            <span style="height: 20px;line-height: 20px;flex: 3;"> {{ info.rescueVehicleList.map(t=>t.vehicleTypeName).join(',') }}</span>
-          </div>
-        </div>
+        <span class="left">方向</span>
+        <span>{{ info.direction }}</span>
+        <span class="left">车型</span>
+        <span>{{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
+      </div>
+      <div class="th1">
+        <span class="left">搬运地点</span>
+        <span style="flex:14;"> {{ info.bydd }}</span>
       </div>
       <div class="th1">
         <span class="left">出车时间</span>
         <span>{{ info.departureDate }}</span>
         <span class="left">出车里程指数</span>
         <span>{{ info.departureMileage }}</span>
-        <span class="left">清障注意事项</span>
-        <span>{{ info.note }}</span>
+        <span style="flex:5.5">出车延误时间说明</span>
       </div>
       <div class="th1">
         <span class="left">收车时间</span>
         <span>{{ info.collectionDate }}</span>
         <span class="left">收车里程指数</span>
         <span>{{ info.collectionMileage }}</span>
+        <span style="flex:5.5">{{ info.departureDelayTimeDesc }}</span>
+      </div>
+      <div class="th1">
+        <span class="left" style="flex:4">清障注意事项</span>
+        <span style="flex:12">{{ info.record }}</span>
+      </div>
+      <div class="th1">
+        <span class="left">清障由来</span>
+        <span>{{ info.sourceValue }}</span>
+        <span class="left">清障车号</span>
+        <span>{{ info.wreckerNumber }}</span>
+        <span class="left">司机</span>
+        <span>{{ info.driver }}</span>
+        <!-- <div style="flex:5.5;">
+          <div style="height: 20px;line-height: 20px;display: flex;border-bottom: 1px solid #000;">
+            <span style="height: 20px;line-height: 20px;flex: 2.5;line-height: 20px;">方向</span>
+            <span style="height:20px;line-height: 20px;flex: 3;">{{ info.direction }}</span>
+          </div>
+          <div style="height: 20px;line-height: 20px;display: flex;">
+            <span style="height: 20px;line-height: 20px;flex: 2.5;">车型</span>
+            <span style="height: 20px;line-height: 20px;flex: 3;"> {{
+              info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
+          </div>
+        </div> -->
+      </div>
+      <div class="th1">
+        <span class="left">清障员</span>
+        <span style="flex:8.5">{{ info.personnel }}</span>
         <span class="left">加油</span>
-        <span>{{ info.refuel }}</span>
+        <span>{{ info.refuel || '无' }}</span>
       </div>
       <div class="th1 th4">
         <div class="text">
-          <div>清</div>
+          清障记事
+          <!-- <div>清</div>
           <div>障</div>
           <div>记</div>
-          <div>事</div>
+          <div>事</div> -->
         </div>
         <div class="text2">
-          {{ info.record }}
+          <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.conyent }}</div>
         </div>
       </div>
-      <div class="th1" style="border-bottom: 1px solid #000;">
+      <div class="th1">
         <span class="left">清障人员签名</span>
         <span style="flex:14;"></span>
       </div>
-      <div class="th1" style="margin-top:60px">
-        <span class="left" style="flex:2.5">司机姓名</span>
-        <span style="flex:5.5">{{ info.rescueVehicleList.map(t=>t.rescuedName).join(',') }}</span>
-        <span class="left" style="flex:3">电话</span>
-        <span style="flex:5.5">{{ info.rescueVehicleList.map(t=>t.rescuedPhone).join(',') }}</span>
+      <div class="th1" style="border-bottom: 1px solid #000;">
+        <span class="left" style="height: 60px;line-height:60px;">备注</span>
+        <div style="flex:14;">
+          <div style="height: 30px;line-height:30px;display: flex;border-bottom: 1px solid #000;">
+            <span style="height:30px;line-height:30px">
+              <el-checkbox-group v-model="check">
+                <el-checkbox :label="2">故障车</el-checkbox>
+                <el-checkbox :label="1">事故车</el-checkbox>
+                <el-checkbox :label="4">空驶</el-checkbox>
+              </el-checkbox-group>
+            </span>
+          </div>
+          <div style="height:30px;line-height:30px;display: flex;">
+            <span style="height:30px;line-height:30px;flex: 1;">费用收取情况</span>
+            <span style="height:30px;line-height:30px;flex: 1;">
+              <el-checkbox-group v-model="checkfy">
+                <el-checkbox :label="1">是</el-checkbox>
+                <el-checkbox :label="0">否</el-checkbox>
+              </el-checkbox-group>
+            </span>
+            <span style="height:30px;line-height:30px;flex: 1.5;text-align: left;"> 备注：</span>
+          </div>
+        </div>
+      </div>
+      <div class="line" style="margin-top:100px;margin-bottom:40px">
+        <div class="xuxian"></div>
+        <div class="text">装</div>
+        <div class="dxian"></div>
+        <div class="text">订</div>
+        <div class="dxian"></div>
+        <div class="text">线</div>
+        <div class="xuxian"></div>
       </div>
       <div class="th1">
-        <span class="left" style="flex:2.5">车牌号</span>
-        <span style="flex:5.5">{{ info.rescueVehicleList.map(t=>t.rescuedWreckerNumber).join(',') }}</span>
-        <!-- <span class="left" style="flex:3">发票号</span> -->
-        <!-- <span style="flex:5.5">{{ info.invoiceNum }}</span> -->
+        <!-- style="height: 60px;line-height:60px;" -->
+        <span class="left"
+          style="height: 347px;line-height:344px;display: flex;flex-direction: column;justify-content: center;">
+          <span style="border:none;">备</span>
+          <span style="border:none;">注</span>
+          <span style="border:none;">(续)</span>
+        </span>
+        <div style="flex:14;">
+          <div style="height: 60px;display: flex;border-bottom: 1px solid #000;">
+            <span style="height:60px;text-align: left;">
+              车辆安全检查情况：
+            </span>
+          </div>
+          <div style="display: flex;">
+            <span class="left"
+              style="height: 123px;line-height:123px;flex:1;display: flex;flex-direction: column;border-bottom: 1px solid #000;">
+              <span style="border:none">费</span>
+              <span style="border:none">用</span>
+            </span>
+            <div style="flex:14;">
+              <div style="display: flex;border-bottom: 1px solid #000;">
+                <span style="flex:1">票号</span>
+                <span>{{
+                  info.clearanceRescueInvoice && info.clearanceRescueInvoice.childList && info.clearanceRescueInvoice.childList[0].invoiceNum
+                }}</span>
+                <span style="flex:1">金额</span>
+                <span>{{
+                  info.clearanceRescueInvoice && info.clearanceRescueInvoice.childList && info.clearanceRescueInvoice.childList[0].invoiceAmount
+                }}</span>
+              </div>
+              <div style="display: flex;border-bottom: 1px solid #000;">
+                <span>空驶(元)</span>
+                <span></span>
+                <span>重驶(元)</span>
+                <span></span>
+                <span>吊车(元)</span>
+                <span></span>
+              </div>
+              <div style="display: flex;border-bottom: 1px solid #000;">
+                <span style="flex:1">基价</span>
+                <span>{{ info.baseCost }}</span>
+                <span style="flex:1.5">清障里程</span>
+                <span>{{ info.totalmileage }}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex;">
+            <span class="left"
+              style="height: 82px;line-height:82px;flex:1;display: flex;flex-direction: column;border-bottom: 1px solid #000;">
+              <span style="border:none">事</span>
+              <span style="border:none">故</span>
+            </span>
+            <div style="flex:14;">
+              <div style="display: flex;border-bottom: 1px solid #000;">
+                <span>天气情况</span>
+                <span>{{ info.rescueCostList[0].weatherTypeName }}</span>
+                <span>清障用时</span>
+                <span>{{ info.sumConsumeTime }}</span>
+              </div>
+              <div style="display: flex;border-bottom: 1px solid #000;">
+                <span>接警时间</span>
+                <span>{{ info.incomingCallDate }}</span>
+                <span>到达现场时间</span>
+                <span>{{ info.yddTime }}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex;">
+            <span class="left" style="height: 82px;line-height:82px;flex:1;display: flex;flex-direction: column;">
+              <span style="border:none">空</span>
+              <span style="border:none">驶</span>
+            </span>
+            <div style="flex:14;">
+              <div style="text-align: left;">
+                说明：
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="th1">
         <span style="flex:8">到达照片</span>
@@ -166,6 +282,8 @@ import { getInfo } from '@/api/clearanceRescue/index.js'
 export default {
   data() {
     return {
+      check: [],
+      checkfy: [],
       imgUrl: process.env.VUE_APP_BASE_API,
       print: {
         id: "printWrap",
@@ -202,7 +320,58 @@ export default {
       this.info.ddimg = this.info.nodeList.filter(e => e.rStatus == 2)[0]?.fileList[0]?.fileUrl
       this.info.xcimg = this.info.nodeList.filter(e => e.rStatus == 3)[0]?.fileList[0]?.fileUrl
       this.info.jsimg = this.info.nodeList.filter(e => e.rStatus == 4)[0]?.fileList[0]?.fileUrl
-      console.log(this.info)
+      this.info.bydd = this.info.section + '-' + this.info.roadSectionTypeDesc + '-' + this.info.direction + '-K' + this.info.locationKm + '+' + this.info.locationM
+      this.check = this.info.rescueVehicleList.map(e => e.qzLx)
+      if (this.info.optNotDrive) {
+        this.check.push(4)
+      }
+      this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
+      let arr = []
+      this.info.nodeList.map(e => {
+        switch (e.rStatus) {
+          case 1:
+            if (e.onsiteRecord) {
+              arr.push({
+                title: '出发',
+                content: e.onsiteRecord
+              })
+            }
+            break;
+          case 2:
+            if (e.onsiteRecord) {
+              arr.push({
+                title: '到达',
+                content: e.onsiteRecord
+              })
+            }
+            break;
+          case 3:
+            if (e.onsiteRecord) {
+              arr.push({
+                title: '作业',
+                content: e.onsiteRecord
+              })
+            }
+            break;
+          case 4:
+            if (e.onsiteRecord) {
+              arr.push({
+                title: '结束',
+                content: e.onsiteRecord
+              })
+            }
+            break;
+          case 5:
+            if (e.onsiteRecord) {
+              arr.push({
+                title: '收车',
+                content: e.onsiteRecord
+              })
+            }
+            break;
+        }
+      })
+      this.info.jsArr = arr
     },
   },
 };
@@ -210,14 +379,9 @@ export default {
 
 <style lang="scss" scoped>
 #printWrap {
+
   // margin-top: -200px;
   // transform: scale(0.8);
-
-  h2 {
-    font-weight: bold;
-    margin-top: 34px;
-  }
-
   box-sizing: border-box;
   width: 595px;
   // height: 842px;
@@ -226,7 +390,33 @@ export default {
   text-align: center;
   font-size: 12px;
   line-height: 1.5;
+
   // margin-top: -180px;
+  ::v-deep .el-checkbox__label {
+    color: #000;
+  }
+
+  ::v-deep .el-checkbox__input.is-checked .el-checkbox__inner,
+  ::v-deep .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+    border-color: #000 !important;
+    background-color: #000 !important;
+  }
+
+  ::v-deep .el-checkbox__inner:hover {
+    border-color: #000 !important;
+  }
+
+  ::v-deep .el-checkbox__input.is-focus .el-checkbox__inner {
+    border-color: #000 !important;
+  }
+
+
+  h2 {
+    font-weight: bold;
+    margin-top: 34px;
+  }
+
+
 
   .title {
     padding: 0 20px;
@@ -311,7 +501,9 @@ export default {
 
   .th4 {
     display: flex;
-    min-height: 400px;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 120px;
 
     .text {
       flex: 2.5;
@@ -319,6 +511,7 @@ export default {
       flex-direction: column;
       justify-content: center;
       border-right: 1px solid #000;
+      min-height: 120px;
 
       div {
         margin: 6px 0;
@@ -362,7 +555,7 @@ export default {
   }
 
   .line {
-    margin: 40px 0;
+    margin: 60px 0;
     display: flex;
     justify-content: center;
     width: 100%;
@@ -407,5 +600,4 @@ export default {
       /* this affects the margin in the printer settings */
     }
   }
-}
-</style>
+}</style>
