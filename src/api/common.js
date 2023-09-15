@@ -233,3 +233,11 @@ export function deleteMessageNotice(id) {
     method: 'DELETE',
   })
 }
+
+// 获取消息条数
+export function getMessageNoticeNum() {
+  return request({
+    url: `/roadProducts/messageNotice/getUnreadNumber`,
+    method: 'get',
+  })
+}

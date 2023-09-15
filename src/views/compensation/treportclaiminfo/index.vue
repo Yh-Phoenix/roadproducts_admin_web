@@ -427,7 +427,12 @@ export default {
     // 选择所属互通
     changessht() {
       // this.rampList = this.roadTypeList.filter(e => e.interflowDesc == this.ruleForm.interflowDesc)[0]?.rampList
-      this.ruleForm.rampCode = ''
+      //  判断是否是从修改按钮进来 如果是 那数据第一次初始化就不要清空 匝道方向数据
+      if (!this.ruleForm.isEdit) {
+        this.ruleForm.rampCode = '';
+      }
+      this.ruleForm.isEdit = false
+
       this.roadTypeList.map(e => {
         if (e.interflowDesc == this.ruleForm.interflowDesc) {
           this.rampList = e.rampList
@@ -476,6 +481,7 @@ export default {
       } else {
         const res = await getMainRoadInfoList({ orgId: user.dept.deptId })
         res.rows.forEach(e => {
+
           e.ldfxList = [
             {
               key: e.startDirection,
@@ -559,6 +565,7 @@ export default {
         this.filesList = ls;
         this.ruleForm = res.data;
         this.ruleForm.handler = Number(this.ruleForm.handler)
+        this.ruleForm.isEdit = true
         this.ruleForm.accidentRoad = this.sgldList.filter(e => e.roadDesc == this.ruleForm.accidentRoad)[0]?.id
         this.ldfx = this.sgldList.filter(e => e.id == this.ruleForm.accidentRoad)[0]?.ldfxList
         this.getlistRoadInfoByTypeData(res.data.accidentLocationType)

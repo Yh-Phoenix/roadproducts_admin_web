@@ -1808,7 +1808,7 @@
                 </el-select>
               </el-form-item>
 
-              <el-form-item label="处理日期" prop="date">
+              <el-form-item label="开始处理时间" prop="date">
                 <el-date-picker class="w_w" v-model="ruleForm.date" type="date" placeholder="选择日期时间"
                   value-format="yyyy-MM-dd" :disabled="!isShow" style="width: 164px">
                 </el-date-picker>
@@ -1822,16 +1822,38 @@
                   :disabled="!isShow"></el-input>
               </el-form-item>
               <el-form-item label="未收金额" prop="unreceivedAmount">
-                <el-input class="w_w" v-model="ruleForm.unreceivedAmount" style="width: 164px" disabled></el-input>
+                <el-input class="w_w" v-model="ruleForm.unreceivedAmount" style="width: 164px" ></el-input>
               </el-form-item>
             </div>
+
+              <div class="record-item">
+              <el-form-item label="办结日期" prop="completionDate">
+                <el-date-picker class="w_w" v-model="ruleForm.completionDate" type="datetime" placeholder="选择日期时间"
+                  value-format="yyyy-MM-dd HH:mm" :disabled="!isShow" style="width: 164px">
+                </el-date-picker>
+              </el-form-item>
+              <br />
+              
+              <el-form-item label="办结状态" prop="completionStatus">
+                <el-select class="w_w" v-model="ruleForm.completionStatus" placeholder="请选择" :disabled="!isShow"
+                  style="width: 164px">
+                  <el-option v-for="item in completionStatusList" :key="item.id" :label="item.label"
+                    :value="item.id"></el-option>
+                </el-select>
+              </el-form-item>
+
+              <el-form-item v-show="ruleForm.completionStatus==0" label="未办结原因" prop="notCompletionReason">
+                <el-input class="w_w" v-model="ruleForm.notCompletionReason" style="width: 164px" ></el-input>
+              </el-form-item>
+            </div>
+
           </div>
         </el-row>
         <!--        <el-divider></el-divider>-->
         <div class="btn">
           <el-button @click="goBack('ruleForm')">返回</el-button>
           <el-button type="primary" @click="submitForm('ruleForm', 0)" v-if="isShow">保存</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 3)" v-if="isShow">提交审核</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm', 3)" v-show="isShow&&ruleForm.completionStatus==1">提交审核</el-button>
         </div>
       </el-form>
     </div>
@@ -1863,6 +1885,19 @@ export default {
   components: { upload, uploadFile, ShowDoc },
   data() {
     return {
+
+      // 办结状态列表
+      completionStatusList:[
+        {
+          label:'未办结',
+          id:0
+        },
+        {
+          label:'已办结',
+          id:1
+        },
+      ],
+
       loading: true,
       // 天气列表
       weatherList: [],
@@ -1938,6 +1973,9 @@ export default {
         claimAmount: 0,
         receivedAmount: '',
         unreceivedAmount: '',
+        completionDate:'',
+        completionStatus:'',
+        notCompletionReason:'',
         doc: {
           sjspb: [],
           kcbg: [],
@@ -2268,6 +2306,9 @@ export default {
         }
       },
       rules: {
+        
+        notCompletionReason:[{ required: true, message: "请填写", trigger: "blur" }],
+
         //   // handler: [{ required: true, message: "请选择", trigger: "change" }],
         //   caseNumber:[{ required: true, message: "请填写", trigger: "blur" }],
         //   'dsrList.divideWork': [{ required: true, message: "请填写", trigger: "blur" }],
@@ -2507,6 +2548,10 @@ export default {
       this.ruleForm.claimType = res.data.claimType
       this.ruleForm.receivedAmount = res.data.receivedAmount
       this.ruleForm.lossesInfoList = res.data.lossesInfoList
+      this.ruleForm.completionDate = res.data.completionDate
+      this.ruleForm.completionStatus = res.data.completionStatus
+      this.ruleForm.notCompletionReason = res.data.notCompletionReason
+
       for (let key in doc) {
         if (doc[key].length >= 1) this.setFiles(doc[key], key)
       }

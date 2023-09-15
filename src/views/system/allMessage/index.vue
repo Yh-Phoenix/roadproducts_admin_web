@@ -238,7 +238,7 @@
 <script>
 import uploadFile from "@/components/upload/uploadFile";
 import moment from 'moment'
-import { deleteMessageNotice, setMessageNoticeState, reqMessageNoticeList, getDeptListByUser, getDepartmentTree, addMessageNotice, messageNoticeInfo, editMessageNotice } from "@/api/common.js";
+import { getMessageNoticeNum, deleteMessageNotice, setMessageNoticeState, reqMessageNoticeList, getDeptListByUser, getDepartmentTree, addMessageNotice, messageNoticeInfo, editMessageNotice } from "@/api/common.js";
 export default {
   components: { uploadFile },
   data() {
@@ -523,7 +523,7 @@ export default {
             confirmButtonText: "确定",
             cancelButtonText: "取消",
             type: "warning",
-          }).then(res=>{
+          }).then(res => {
             this.$message.success('删除成功')
             this.getData();
           })
@@ -535,6 +535,9 @@ export default {
     readFn() {
       setMessageNoticeState(this.form.id).then(res => {
         if (res.code == 200) {
+          getMessageNoticeNum().then(({ data }) => {
+            
+          })
           this.$message.success('修改成功')
           this.showDetails = false
           this.getData();
@@ -589,9 +592,22 @@ export default {
     addFn() {
       this.dialogFormVisible = true
       // 清空数据
-      this.$refs.formInline?.resetFields();
+      // this.$refs.formInline.resetFields();
+
+      this.formInline = {
+        // 消息类型
+        businessType: '',
+        // 接收人类型
+        recipientType: '1',
+        // 接收人id
+        receiverId: '',
+        // 消息内容
+        content: '',
+        // 附件id
+        attachId: '',
+      }
+      console.log(this.formInline);
       this.recipientType = '1'
-      this.formInline.receiverId = ''
       this.imgsList = []
       this.filesList = []
       this.edit = false
@@ -657,7 +673,7 @@ export default {
     handleSave() {
       // 处理图片
       this.formInline.attachId = this.imgsList.map(t => t.attachId).join(',')
-      console.log(this.imgsList);
+      // console.log(this.imgsList);
       this.formInline.attachName = this.imgsList.map(t => t.name).join(',')
       this.formInline.senderId = this.user.userId
 
@@ -671,6 +687,8 @@ export default {
         })
         return
       }
+
+      console.log(this.formInline);
 
       addMessageNotice(this.formInline).then(res => {
         if (res.code == 200) {
@@ -700,7 +718,7 @@ export default {
       this.businessMessages = []
 
 
-      const res = await reqMessageNoticeList({ queryType: 1 ,receiverId:this.user.userId ,createBy:this.user.userId});
+      const res = await reqMessageNoticeList({ queryType: 1, receiverId: this.user.userId, createBy: this.user.userId });
       this.tableData.loading = false;
       this.tableData.page.total = res.total;
 
@@ -713,7 +731,7 @@ export default {
 
       this.announcementMessageList = res.rows
 
-      const res2 = await reqMessageNoticeList({ queryType: 2,receiverId:this.user.userId ,createBy:this.user.userId});
+      const res2 = await reqMessageNoticeList({ queryType: 2, receiverId: this.user.userId, createBy: this.user.userId });
       this.tableData2.loading = false
       this.tableData2.page.total = res2.total
 

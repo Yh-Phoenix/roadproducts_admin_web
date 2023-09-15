@@ -3,7 +3,7 @@
     <div class="title">文书填报预览：</div>
     <el-form :model="ruleForm1" label-width="140px" ref="ruleForm1" class="demo-ruleForm">
 
-      <el-tabs tab-position="left" style="padding:10px">
+      <el-tabs v-model="activeIndex" tab-position="left" style="padding:10px">
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">1</p>公路赔偿事件现场勘察报告<i class="el-icon-caret-right"></i>
@@ -1249,6 +1249,8 @@ export default {
     return {
       loading: true,
       imgPath: '',
+      // tab切换的绑定值
+      activeIndex:0,
       ruleForm1: {
         businessId: this.$route.query.id,
         status: '',
@@ -1560,9 +1562,13 @@ export default {
       }
     }
   },
+
   mounted() {
     this.imgPath = process.env.VUE_APP_BASE_API
     this.getData()
+
+    this.activeIndex = this.$route.query.activeIndex || this.activeIndex
+
   },
   methods: {
     getData() {

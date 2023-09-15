@@ -1,6 +1,6 @@
 <!-- 巡查行车命令 -->
 <template>
-  <div class="app-container">
+  <div v-if="info" class="app-container">
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
@@ -12,12 +12,12 @@
       </div>
       <div class="th1">
         <span class="left">巡查车号</span>
-        <span>{{ info.patrolNub }}</span>
+        <span style="flex:7">{{ info.patrolNub }}</span>
         <span class="left">巡查人员</span>
         <!-- <span style="flex:8.6">{{ info.patrolUserName }}</span> -->
-        <span>{{ info.patrolUserName }}</span>
-        <span class="left">驾驶员</span>
-        <span>{{ info.patrolUserName }}</span>
+        <span style="flex:4.5">{{ info.patrolUserName }}</span>
+        <!-- <span class="left">驾驶员</span> -->
+        <!-- <span>{{ info.patrolUserName }}</span> -->
       </div>
       <div class="th1">
         <span class="left">巡查路段</span>
@@ -55,12 +55,11 @@
       </div>
       <div class="th1">
         <span class="left">巡查车号</span>
-        <span>{{ info.patrolNub }}</span>
+        <span style="flex:7">{{ info.patrolNub }}</span>
         <span class="left">巡查人员</span>
-        <!-- <span style="flex:8.6">{{ info.patrolUserName }}</span> -->
-        <span>{{ info.patrolUserName }}</span>
-        <span class="left">驾驶员</span>
-        <span>{{ info.patrolUserName }}</span>
+        <span style="flex:4.5">{{ info.patrolUserName }}</span>
+        <!-- <span class="left">驾驶员</span>
+        <span>{{ info.patrolUserName }}</span> -->
       </div>
       <div class="th1">
         <span class="left">巡查路段</span>
@@ -129,11 +128,11 @@
         <div class="inspection-record-right">
 
           <div class="items">
-            路况信息:{{ info.childList[0].roadConditions }}
+            路况信息:{{ info.roadConditions }}
           </div>
 
           <div class="items">
-            施工情况：{{ info.childList[0].roadConstruction }}
+            施工情况：{{ info.roadConstruction }}
           </div>
 
           <div class="items">
@@ -150,7 +149,7 @@
         <span class="name">加油</span>
         <span class="text">{{ info.refuelDesc }}</span>
         <span class="name">巡查人员签名</span>
-        <span class="text"></span>
+        <span class="text">{{info.patrolUserName}}</span>
       </div>
       <div class="th1 th7">
         <span class="name">备注</span>
@@ -187,7 +186,7 @@
         </ul>
 
         <div class="control-area" style="text-align: left;min-height: 80px; padding: 10px 22px;">
-          建筑控制区：{{ info.childList[0].controlArea }}
+          建筑控制区：{{ info.controlArea }}
         </div>
 
         <div class="accident"
@@ -196,13 +195,13 @@
             事故：
           </div>
           <div class="right-item" style="display: flex;flex-direction: column;">
-            <ul style="margin-bottom: 15px;list-style: none;" v-for="n in info.childList[0].nodeList" :key="n.id">
-              <li>时间:{{ n.createTime }}</li>
-              <li>项目:涉路施工项目</li>
+            <ul style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
+              <li>时间:{{ n.time }}</li>
+              <li>项目:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
-              <li>方向:{{ info.patrolRoadName }}</li>
-              <li>具体情况:</li>
-              <li>处理结果:</li>
+              <li>方向:{{ n.direction }}</li>
+              <li>具体情况:{{ n.patrolDesc }}</li>
+              <li>处理结果:{{n.processingResult }}</li>
 
             </ul>
           </div>
@@ -276,8 +275,7 @@ export default {
       // res.data.patrolDesc = res.data?.childList[0]?.patrolDesc
       // res.data.refuelDesc = res.data?.childList[0]?.refuelDesc
       if (res.code == 200) {
-        this.info = { ...res.data, ...res.data?.childList[0] };
-
+        this.info = { ...res.data, ...res.data.childList[0] };
       }
     },
   },

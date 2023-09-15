@@ -8,7 +8,7 @@
 
     <div class="right-menu">
 
-      <el-badge class="my-badge item" :value="200" :max="99">
+      <el-badge class="my-badge item" :value="messageNoticeNum" :max="99">
         <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
         <!-- <el-button class="share-button" icon="el-icon-share" type="primary"></el-button> -->
       </el-badge>
@@ -52,7 +52,7 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex";
+import { mapGetters, mapMutations } from "vuex";
 import Breadcrumb from "@/components/Breadcrumb";
 import TopNav from "@/components/TopNav";
 import Hamburger from "@/components/Hamburger";
@@ -61,8 +61,15 @@ import SizeSelect from "@/components/SizeSelect";
 import Search from "@/components/HeaderSearch";
 import RuoYiGit from "@/components/RuoYi/Git";
 import RuoYiDoc from "@/components/RuoYi/Doc";
+import { getMessageNoticeNum } from "@/api/common.js";
 
 export default {
+  data() {
+    return {
+      messageNoticeNum: '',
+      timer: null
+    };
+  },
   components: {
     Breadcrumb,
     TopNav,
@@ -92,7 +99,27 @@ export default {
       },
     },
   },
+
+  mounted() {
+
+   this.pollingGetNum()
+
+  },
+
+
   methods: {
+
+    // 轮询获取未读消息
+    pollingGetNum() {
+      if (!this.timer) {
+        this.timer = setInterval(() => {
+          getMessageNoticeNum().then(({ data }) => {
+            this.messageNoticeNum = data
+          })
+        }, 3600000)
+      }
+    },
+
     toAllMessage() {
       this.$router.push({
         path: "/system/allMessage",

@@ -5,13 +5,21 @@ const user = {
   state: {
     userInfo: {},
     token: getToken(),
-    name: '',
+    name: 'user',
     avatar: '',
     roles: [],
-    permissions: []
+    permissions: [],
+    // 未读消息
+    messageNoticeNum:0,
   },
 
   mutations: {
+
+    setMessageNoticeNum(state,num){
+      state.messageNoticeNum = num
+      console.log(num);
+    },
+
     SET_USERINFO: (state, user) => {
       state.userInfo = user
     },

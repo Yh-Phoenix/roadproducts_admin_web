@@ -47,17 +47,17 @@
         <template #option="{ row }">
           <el-row>
             <el-col :span="6">
-              <el-button type="text" @click="handleDelete(row)">删除</el-button>
+              <!-- <el-button type="text" @click="handleDelete(row)">删除</el-button> -->
             </el-col>
 
             <el-col :span="6">
               <!-- <el-button type="text" @click="handleFallback(row)">退回</el-button> -->
             </el-col>
-            <el-col :span="6">
-              <el-button type="text" @click="handleDetail(row, 'info')">详情</el-button>
+            <el-col :span="12">
+              <el-button type="primary" @click="handleDetail(row, 'info')">详情</el-button>
             </el-col>
-            <el-col :span="6">
-              <el-button type="text" v-if="row.status == 3" @click="handleDetail(row, 'edit')">审批</el-button>
+            <el-col :span="12">
+              <el-button type="warning" v-if="row.status == 3" @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
 
           </el-row>

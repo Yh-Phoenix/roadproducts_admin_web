@@ -238,6 +238,8 @@
             <el-table-column prop="subtotal" align="center" label="总价格">
             </el-table-column>
           </el-table>
+
+
           <!-- <div class="tb_list" v-for="(item, index) in detailInfo.lossesInfoList" :key="index">
           <div class="tb_item">
             <div style="margin-right:10px">{{ item.name }}:</div>
@@ -245,6 +247,8 @@
           </div>
         </div> -->
         </div>
+
+        <div class="total" style="padding: 15px;text-align: right; width: 80%;margin: 0 auto;">总计：{{ detailInfo.claimAmount }}</div>
       </div>
 
       <div class="pic">
@@ -275,7 +279,7 @@
             </div>
           </div>
           <div class="tb_item">
-            <div class="left">处理日期:</div>
+            <div class="left">开始处理时间:</div>
             <div class="right">{{ detailInfo.date }}</div>
           </div>
           <!-- <div class="tb_item">
@@ -302,55 +306,92 @@
           </div>
         </div>
 
-        <div class="document-list">
-
-          <div class="document-title" style="margin: 20px 0 20px 30px;">
-            <span style="font-weight: bold;">赔补偿文书</span>
-            <el-button style="margin-left: 40px;" @click="lookUpBook" type="primary">查看文书填报</el-button>
+        <div style="display: flex;padding: 25px 0">
+          <div class="tb_item item1">
+            <div class="left">办结日期:</div>
+            <div class="right">
+              {{ detailInfo.completionDate }}
+            </div>
           </div>
 
-          <div class="list-table">
-            <ul>
-              <li>
-                <span>文书标题</span>
-                <span>状态</span>
-              </li>
-              <li v-for="t in documentList[0]" :key="t.code">
-                <span>{{ t.label }}</span>
-                <span>
-                  <i v-if="t.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px;">
-
-                  </i>
-
-                  <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px;">
-
-                  </i>
-                </span>
-              </li>
-            </ul>
-
-            <ul>
-              <li>
-                <span>文书标题</span>
-                <span>状态</span>
-              </li>
-              <li v-for="t in documentList[1]" :key="t.code">
-                <span>{{ t.label }}</span>
-                <span>
-                  <i v-if="t.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px;">
-
-                  </i>
-
-                  <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px;">
-
-                  </i>
-                </span>
-              </li>
-            </ul>
+          <div class="tb_item">
+            <div class="left">办结状态:</div>
+            <div class="right">
+              {{ detailInfo.isHandle == 1 ? "已办结" : "未办结" }}
+            </div>
           </div>
+
+          <div class="tb_item">
+            <div class="left">未办结原因:</div>
+            <div class="right">{{ detailInfo.notCompletionReason }}</div>
+          </div>
+
         </div>
 
+
       </div>
+
+
+      <div class="document-list record">
+        <div class="title">赔补偿文书</div>
+
+        <div class="document-title" style="margin: 15px auto ;width: 80%;">
+          <el-button style="margin-left: 40px;" @click="lookUpBook" type="primary">查看文书填报</el-button>
+        </div>
+
+        <div class="list-table">
+          <ul v-for="(d, i) in documentList" :key="i">
+            <li>
+              <div class="th">文书标题</div>
+              <div class="th">状态</div>
+              <div class="th">附件</div>
+
+
+            </li>
+            <li v-for="(t, index) in d" :key="t.code">
+              <!-- 数据已经切割了 所以索引值要变一下 -->
+              <div style="cursor: pointer;" class="td" @click="lookUpBook(i * 7 + index)">{{ t.label }}</div>
+              <div class="td">
+                <i v-if="t.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px;">
+
+                </i>
+
+                <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px;">
+
+                </i>
+              </div>
+              <div class="td">
+                <p @click="downloadFn(p.id, p.fileName)" v-for="p in t.fileList" :key="p.id">{{ p.fileName }}</p>
+              </div>
+            </li>
+          </ul>
+
+          <!-- <ul>
+            <li>
+              <div class="th">文书标题</div>
+              <div class="th">状态</div>
+              <div class="th">附件</div>
+           
+            </li>
+            <li v-for="t in documentList[1]" :key="t.code">
+              <div class="td">{{ t.label }}</div>
+              <div class="td">
+                <i v-if="t.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px;">
+
+                </i>
+
+                <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px;">
+
+                </i>
+              </div>
+              <div class="td">
+                附件名字
+              </div>
+            </li>
+          </ul> -->
+        </div>
+      </div>
+
 
 
       <div class="progress">
@@ -429,6 +470,7 @@
 import { reqUpdateStatus } from "@/api/roadProducts/tReportAccidentInfo";
 import { getDetails } from "@/api/compensation/anaysis";
 import { getDictList, getUserList, viewFile } from "@/api/common.js";
+import { download } from "../../utils/request";
 export default {
   data() {
     return {
@@ -484,11 +526,6 @@ export default {
           state: 0
         },
         {
-          code: 'tzs_cg',
-          label: '公路赔偿通知书（存根）',
-          state: 0
-        },
-        {
           code: 'zfyj',
           label: '驾驶证行车证复印件',
           state: 0
@@ -513,6 +550,11 @@ export default {
           label: '公路赔偿事件结案报告',
           state: 0
         },
+        {
+          code: 'pcxy',
+          label: '高速公路路产赔偿协议',
+          state: 0
+        },
       ]
 
     };
@@ -527,6 +569,12 @@ export default {
     this.getData();
   },
   methods: {
+
+    // 附件下载
+    downloadFn(id, name) {
+      this.downloadGet(`/roadProducts/standardization/download/${id}`, name)
+    },
+
     async getHandleUser() {
       const user = this.$store.getters.userInfo;
       const res = await getUserList({ deptId: user.dept.deptId, pageNum: 1 });
@@ -542,19 +590,27 @@ export default {
       this.attachDocList = [];
       const id = this.$route.query.id;
       const res = await getDetails(id);
-      let doc = res.data.doc;
-      // console.log(res);
-      for (let key in doc) {
-        if (doc[key].length >= 1) this.setFiles(doc[key]);
+      this.detailInfo = res.data;
+      this.status = res.data.status
+
+      if (res.data.doc) {
+        let doc = res.data.doc;
+        doc.kybg = doc.kcbg
+        delete doc.kcbg
+        for (let key in doc) {
+          if (doc[key].length >= 1) this.setFiles(doc[key]);
 
 
-        // 处理赔补偿文书状态
-        this.documentList.map(t => {
-          if (t.code == key && doc[key].length > 0) {
-            t.state = 1
-          }
-        })
+          // 处理赔补偿文书状态
+          this.documentList.map(t => {
+            if (t.code == key && doc[key].length > 0) {
+              t.state = 1
+              t.fileList = doc[key]
+            }
+          })
+        }
       }
+
 
       // 切成两边
       let arr = []
@@ -563,8 +619,6 @@ export default {
       this.documentList = arr
 
 
-      this.detailInfo = res.data;
-      this.status = res.data.status
     },
     setFiles(ig) {
       for (let i = 0; i < ig.length; i++) {
@@ -647,8 +701,8 @@ export default {
       // document.body.removeChild(eleLink);
     },
     //   查看文书字段填报信息
-    lookUpBook() {
-      this.$router.push({ path: `/compensationManagement/compensationFileUpload?id=${this.$route.query.id}` })
+    lookUpBook(activeIndex) {
+      this.$router.push({ path: `/compensationManagement/compensationFileUpload?id=${this.$route.query.id}`, query: { activeIndex } })
     },
   },
 };
@@ -755,10 +809,12 @@ export default {
     border-radius: 4px;
     min-height: 124px;
 
-    .document-list {
-      padding: 15px;
+    &.document-list {
+      padding-bottom: 15px;
 
       .list-table {
+        width: 80%;
+        margin: 0 auto;
 
         display: flex;
 
@@ -767,18 +823,45 @@ export default {
           li {
             display: flex;
 
-            span {
-              width: 120px;
-              height: 50px;
-              line-height: 50px;
+            .th,
+            .td {
+              width: 220px;
+              min-height: 50px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
               border: 1px solid #ccc;
-              text-align: center;
 
-              &:nth-child(1) {
+
+              &:nth-child(2) {
                 border-right: none;
-                width: 220px;
+                border-left: none;
+                width: 120px;
 
               }
+
+              &:last-child {
+                display: flex;
+                flex-direction: column;
+                font-size: 12px;
+
+                p {
+                  width: 100%;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  text-align: center;
+                  cursor: pointer;
+
+                  &:hover {
+                    color: #1890ff;
+                  }
+                }
+              }
+
+
+
+
             }
           }
         }

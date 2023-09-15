@@ -311,7 +311,9 @@ export default {
       ],
       rules: {
         orgId: [{ required: true, message: "请选择", trigger: "change" }],
+        roleIds: [{ required: true, message: "请选择", trigger: "change" }],
         nickName: [{ required: true, message: "请输入", trigger: "blur" }],
+        sex: [{ required: true, message: "请输入", trigger: "blur" }],
         age: [{ required: true, message: "请输入", trigger: "blur" }],
         phonenumber: [
           {

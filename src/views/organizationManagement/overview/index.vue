@@ -39,7 +39,7 @@
         </div>
 
         <div class="total-company">
-          <vxe-grid highlight-hover-row stripe auto-resize max-height="600" :loading="table.loading" :columns="columns"
+          <vxe-grid border :header-cell-style="{ background: '#eef6fa', color: '#000' }" highlight-hover-row  auto-resize max-height="600" :loading="table.loading" :columns="columns"
             :data="table.datas">
 
           </vxe-grid>
@@ -62,7 +62,7 @@
             <el-table-column prop="midRoadUserCount" label="路网保障中队工作人员数量" />
             <el-table-column prop="midWreckerCount" label="清障队伍数量" />
             <el-table-column prop="midWreckerUserCount" label="清障人员数量" />
-            <el-table-column prop="midWreckerUserCount" label="公司总数数量统计" />
+            <el-table-column prop="midWreckerUserCount" label="公司总人数统计" />
 
           </el-table>
         </div>
@@ -143,6 +143,7 @@
         <div class="card-cont" v-show="showCont.thirda">
           <el-table :data="thirdaTableData" border :loading="thirdaLoading" row-key="companyId"
             :header-cell-style="{ background: '#eef6fa', color: '#000' }">
+
             <el-table-column prop="companyDesc" label="单位名称" />
             <el-table-column label="巡查车辆情况" align="center">
               <el-table-column prop="onLinePatrolVehiclesCnt" label="在用数量(辆)" />

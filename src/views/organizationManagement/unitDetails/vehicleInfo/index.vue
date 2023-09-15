@@ -16,7 +16,7 @@
 <!--          ></el-option>-->
 <!--        </el-select>-->
         <el-cascader
-         v-model="formInline.orgId"
+          ref="cascader"
           :options="DWList"
           @change="handleChange"
           ></el-cascader>
@@ -236,6 +236,11 @@ export default {
         datas: [],
       },
       columns: [
+      {
+          title: "序号",
+          type: "seq",
+          align: "center",
+        },
         {
           title: "所属公司",
           field: "companyDesc",
@@ -382,6 +387,7 @@ export default {
       this.SYZTList = res2.rows;
     },
     resetForm(formName) {
+      this.$refs.cascader.checkedValue = []
       this.$refs[formName].resetFields();
     },
     handlePageChange({ currentPage, pageSize }) {

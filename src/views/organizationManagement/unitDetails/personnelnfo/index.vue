@@ -13,14 +13,14 @@
       </el-form-item> -->
 
       <el-form-item label="所属部门：" prop="deptId">
-        <el-cascader :key="cascaderKey" :options="DWList" @change="handleChange" :props="{ value: 'id' }"></el-cascader>
+        <el-cascader ref="cascader" :key="cascaderKey" :options="DWList" @change="handleChange"
+          :props="{ value: 'id' }"></el-cascader>
       </el-form-item>
 
       <el-form-item label="岗位" prop="postIds">
         <!-- @change="changeCompany"  -->
         <el-select v-model="formInline.postIds" clearable placeholder="请选择">
-          <el-option v-for="item in postList" :key="item.deptId" :label="item.postName"
-            :value="item.postId"></el-option>
+          <el-option v-for="item in postList" :key="item.deptId" :label="item.postName" :value="item.postId"></el-option>
         </el-select>
       </el-form-item>
 
@@ -39,9 +39,6 @@
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
 
-        <!-- <template #index="{ row }">
-          {{ row.index }}
-        </template> -->
 
         <template #status="{ row }">
           {{ row.status == 0 ? '是' : row.status == 2 ? '否' : '-' }}
@@ -119,7 +116,7 @@ export default {
       },
       crow: {},
       DWList: [],
-      postList:[],
+      postList: [],
       table: {
         loading: false,
         page: {
@@ -143,17 +140,16 @@ export default {
         datas: [],
       },
       columns: [
-        // {
-        //   title: "序列号",
-        //   field: "index",
-        //   slots: { default: "index" },
-        //   align: "center",
-        // },
         {
-          title: "用户编号",
-          field: "userId",
+          title: "序号",
+          type: "seq",
           align: "center",
         },
+        // {
+        //   title: "用户编号",
+        //   field: "userId",
+        //   align: "center",
+        // },
         {
           title: "部门名称",
           field: "dept.deptName",
@@ -236,7 +232,7 @@ export default {
     },
     // 级联选择器
     handleChange(id) {
-      console.log( id[id.length - 1]);
+      console.log(id[id.length - 1]);
       this.formInline.deptId = id[id.length - 1]
     },
     handleDel(row) {
@@ -294,12 +290,13 @@ export default {
       console.log(this.DWList);
       // this.DWList.label = 
 
-      const {rows} = await getPostList()
+      const { rows } = await getPostList()
       this.postList = rows
       console.log(rows);
     },
     resetForm(formName) {
       this.form.deptId = null;
+      this.$refs.cascader.checkedValue = []
       this.$refs[formName].resetFields();
     },
     handlePageChange({ currentPage, pageSize }) {
