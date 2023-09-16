@@ -40,6 +40,12 @@
               </el-option>
             </el-select>
           </el-form-item>
+          <el-form-item label="归属" prop="model" v-if="form.attchType =='2'">
+            <el-select v-model="form.model" placeholder="请选择">
+              <el-option v-for="item in modelList" :key="item.value" :label="item.label" :value="item.value">
+              </el-option>
+            </el-select>
+          </el-form-item>
           <!-- <el-form-item label="模块名" prop="modelName">
             <el-select v-model="form.modelName" placeholder="请选择">
               <el-option v-for="item in attchModelNameList" :key="item.dictValue" :label="item.dictLabel"
@@ -72,10 +78,14 @@ export default {
       form: {
         attchType: '',
         modelName: 'bzwd',
-        files: []
+        files: [],
+        model:null
       },
       rules: {
         attchType: [
+          { required: true, message: '请选择', trigger: 'change' }
+        ],
+        model: [
           { required: true, message: '请选择', trigger: 'change' }
         ],
         // modelName: [
@@ -90,6 +100,16 @@ export default {
         modelName: 'bzwd',
         fileName: ''
       },
+      modelList:[
+        {
+          label:'路网巡查',
+          value:'lwxc'
+        },
+         {
+          label:'清障救援',
+          value:'qzjy'
+        },
+      ],
       typeList: [],
       attchModelNameList: [],
       // 表格配置
@@ -149,12 +169,12 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
-          console.log(this.form)
           const param = {
             relationId: this.form.files[0].id,
             fileName: this.form.files[0].fileName,
             fileUrl: this.form.files[0].fileUrl,
             attchType: this.form.attchType,
+            model:this.form.model,
             modelName: 'bzwd',
           }
           await addStandardization(param)
