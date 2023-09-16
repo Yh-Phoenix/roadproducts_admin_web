@@ -127,17 +127,70 @@
 
         <div class="inspection-record-right">
 
-          <div class="items">
+          <!-- <div class="items">
             路况信息:{{ info.roadConditions }}
           </div>
-
           <div class="items">
             施工情况：{{ info.roadConstruction }}
           </div>
 
           <div class="items">
             故障车处理：
+          </div> -->
+
+          <div class="accident">
+            <div class="left-label">
+              路况信息：
+            </div>
+            <div class="right-item">
+              <ul v-show="n.patrolType==1" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
+                <li>时间:{{ n.time }}</li>
+                <li>项目:{{ n.patrolTypeDesc }}</li>
+                <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+                <li>方向:{{ n.roadDirectionDesc }}</li>
+                <li>具体情况:{{ n.patrolDesc }}</li>
+                <li>处理结果:{{ n.processingResult }}</li>
+              </ul>
+            </div>
           </div>
+
+          <div class="accident">
+            <div class="left-label">
+              施工情况：
+            </div>
+            <div class="right-item" style="display: flex;flex-direction: column;">
+              <ul v-show="n.patrolType==2" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
+                <li>时间:{{ n.time }}</li>
+                <li>项目:{{ n.patrolTypeDesc }}</li>
+                <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+                <li>方向:{{ n.roadDirectionDesc }}</li>
+                <li>具体情况:{{ n.patrolDesc }}</li>
+                <li>处理结果:{{ n.processingResult }}</li>
+
+              </ul>
+            </div>
+          </div>
+
+
+          <div class="accident" style="border-bottom: none;">
+            <div class="left-label">
+              故障车处理：
+            </div>
+            <div class="right-item" style="display: flex;flex-direction: column;">
+              <ul v-show="n.patrolType==3" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
+                <li>时间:{{ n.time }}</li>
+                <li>项目:{{ n.patrolTypeDesc }}</li>
+                <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+                <li>方向:{{ n.roadDirectionDesc }}</li>
+                <li>具体情况:{{ n.patrolDesc }}</li>
+                <li>处理结果:{{ n.processingResult }}</li>
+
+              </ul>
+            </div>
+          </div>
+
+
+
         </div>
 
       </div>
@@ -149,7 +202,7 @@
         <span class="name">加油</span>
         <span class="text">{{ info.refuelDesc }}</span>
         <span class="name">巡查人员签名</span>
-        <span class="text">{{info.patrolUserName}}</span>
+        <span class="text">{{ info.patrolUserName }}</span>
       </div>
       <div class="th1 th7">
         <span class="name">备注</span>
@@ -185,40 +238,89 @@
           <li>处理结果</li>
         </ul>
 
-        <div class="control-area" style="text-align: left;min-height: 80px; padding: 10px 22px;">
-          建筑控制区：{{ info.controlArea }}
-        </div>
-
-        <div class="accident"
-          style="text-align: left;min-height: 180px; padding: 10px 22px;border-top: 1px solid #000;border-bottom: 1px solid #000;display: flex;align-items: center;">
+        <div class="accident" style="border-top: none;">
           <div class="left-label">
-            事故：
+            建筑控制区：
           </div>
           <div class="right-item" style="display: flex;flex-direction: column;">
-            <ul style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
+            <ul v-show="n.patrolType==4" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
               <li>时间:{{ n.time }}</li>
               <li>项目:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
-              <li>方向:{{ n.direction }}</li>
+              <li>方向:{{ n.roadDirectionDesc }}</li>
               <li>具体情况:{{ n.patrolDesc }}</li>
-              <li>处理结果:{{n.processingResult }}</li>
+              <li>处理结果:{{ n.processingResult }}</li>
 
             </ul>
           </div>
         </div>
 
-        <div class="control-area"
-          style="text-align: left;min-height: 120px; padding: 10px 22px;border-bottom: 1px solid #000;">
-          路产设施情况：{{ info.roadFacilities }}
+        <div class="accident">
+          <div class="left-label">
+            事故：
+          </div>
+          <div class="right-item" style="display: flex;flex-direction: column;">
+            <ul v-show="n.patrolType==5" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
+              <li>时间:{{ n.time }}</li>
+              <li>项目:{{ n.patrolTypeDesc }}</li>
+              <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+              <li>方向:{{ n.roadDirectionDesc }}</li>
+              <li>具体情况:{{ n.patrolDesc }}</li>
+              <li>处理结果:{{ n.processingResult }}</li>
+
+            </ul>
+          </div>
         </div>
 
-        <div class="control-area"
-          style="text-align: left;min-height: 80px; padding: 10px 22px;border-bottom: 1px solid #000;">
-          桥隧：{{ info.bridgesTunnels }}
+        <div class="accident">
+          <div class="left-label">
+            路产设施情况：
+          </div>
+          <div class="right-item" style="display: flex;flex-direction: column;">
+            <ul v-show="n.patrolType==6" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
+              <li>时间:{{ n.time }}</li>
+              <li>项目:{{ n.patrolTypeDesc }}</li>
+              <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+              <li>方向:{{ n.roadDirectionDesc }}</li>
+              <li>具体情况:{{ n.patrolDesc }}</li>
+              <li>处理结果:{{ n.processingResult }}</li>
+
+            </ul>
+          </div>
         </div>
 
-        <div class="control-area" style="text-align: left;min-height: 80px; padding: 10px 22px;">
-          其他：
+        <div class="accident">
+          <div class="left-label">
+            桥隧：
+          </div>
+          <div class="right-item" style="display: flex;flex-direction: column;">
+            <ul v-show="n.patrolType==7" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
+              <li>时间:{{ n.time }}</li>
+              <li>项目:{{ n.patrolTypeDesc }}</li>
+              <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+              <li>方向:{{ n.roadDirectionDesc }}</li>
+              <li>具体情况:{{ n.patrolDesc }}</li>
+              <li>处理结果:{{ n.processingResult }}</li>
+
+            </ul>
+          </div>
+        </div>
+
+        <div class="accident">
+          <div class="left-label">
+            其他：
+          </div>
+          <div class="right-item" style="display: flex;flex-direction: column;">
+            <ul v-show="n.patrolType==8" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
+              <li>时间:{{ n.time }}</li>
+              <li>项目:{{ n.patrolTypeDesc }}</li>
+              <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+              <li>方向:{{ n.roadDirectionDesc }}</li>
+              <li>具体情况:{{ n.patrolDesc }}</li>
+              <li>处理结果:{{ n.processingResult }}</li>
+
+            </ul>
+          </div>
         </div>
 
       </div>
@@ -300,6 +402,40 @@ export default {
   font-size: 12px;
   line-height: 1.5;
   // margin-top: -180px;
+
+  .accident {
+    text-align: left;
+    min-height: 100px;
+    padding: 10px 22px;
+    border-top: 1px solid #000;
+    display: flex;
+    align-items: center;
+
+    &:first-child {
+      border-top: none;
+    }
+
+    &:last-child {
+      border-bottom: 1px solid #000;
+    }
+
+    .right-item {
+      display: flex;
+      flex-wrap: wrap;
+
+      ul {
+        flex: 49%;
+        margin-top: 15px;
+        li {
+          line-height: 20px;
+        }
+      }
+    }
+
+    .left-label {
+      width: 16%;
+    }
+  }
 
   .title {
     padding: 0 20px;

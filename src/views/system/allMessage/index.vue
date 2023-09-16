@@ -134,9 +134,12 @@
                   :value="item.deptId"></el-option>
               </el-select> -->
 
-              <el-cascader :key="cascaderKey" :options="handleRecipientList" @change="setGetList"
-                :props="{ value: 'id' }"></el-cascader>
-
+              <!-- <el-cascader :key="cascaderKey" :options="recipientList" @change="setGetList"
+                :props="{ value: 'id' }"></el-cascader> -->
+              <el-select v-model="formInline.businessType" clearable placeholder="请选择">
+                <el-option v-for="item in recipientList" :key="item.id" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
 
             </el-form-item>
           </el-row>
@@ -237,8 +240,7 @@
 
 <script>
 import uploadFile from "@/components/upload/uploadFile";
-import moment from 'moment'
-import { getMessageNoticeNum, deleteMessageNotice, setMessageNoticeState, reqMessageNoticeList, getDeptListByUser, getDepartmentTree, addMessageNotice, messageNoticeInfo, editMessageNotice } from "@/api/common.js";
+import { getDeptList, getMessageNoticeNum, deleteMessageNotice, setMessageNoticeState, reqMessageNoticeList, getDeptDataByUser, getDepartmentTree, addMessageNotice, messageNoticeInfo, editMessageNotice } from "@/api/common.js";
 export default {
   components: { uploadFile },
   data() {
@@ -457,21 +459,29 @@ export default {
       if (nVal != oVal) {
         this.formInline.recipientType = nVal
         switch (nVal) {
+          // 选择公司
           case '0':
             this.formInline.receiverId = ''
-            this.handleRecipientList = this.handleTreeData(this.recipientList, 2)
-            break;
+            this.getDeptData(1)
+            // this.handleRecipientList = this.handleTreeData(this.recipientList, 2)
+            this.
+              break;
           case '1':
             this.formInline.receiverId = ''
             break;
+          // 选择部门
           case '2':
             this.formInline.receiverId = ''
-            this.handleRecipientList = this.handleTreeData(this.recipientList, 3)
+            this.getDeptData('100')
+            // this.handleRecipientList = this.handleTreeData(this.recipientList, 3)
 
             break;
+          // 选择中队
           case '3':
             this.formInline.receiverId = ''
-            this.handleRecipientList = this.handleTreeData(this.recipientList, 4)
+            this.getDeptData('101,102,103')
+
+            // this.handleRecipientList = this.handleTreeData(this.recipientList, 4)
 
             break;
           default:
@@ -497,8 +507,6 @@ export default {
       })
 
       this.getData();
-      // this.getDeptList()
-      this.getDeptList()
 
     });
   },
@@ -536,7 +544,7 @@ export default {
       setMessageNoticeState(this.form.id).then(res => {
         if (res.code == 200) {
           getMessageNoticeNum().then(({ data }) => {
-            
+
           })
           this.$message.success('修改成功')
           this.showDetails = false
@@ -578,6 +586,7 @@ export default {
 
     },
 
+    // 获取详情
     getInfo(id) {
       messageNoticeInfo(id).then(({ data }) => {
         this.showDetails = true
@@ -754,12 +763,18 @@ export default {
 
 
     // 获取部门列表
-    async getDeptList() {
+    async getDeptData(typeStr) {
 
       this.recipientList = []
       // 传99可获取全部(公司类型 公司名称 部门 中队)
-      let { data } = await getDepartmentTree(this.user.deptId)
-      this.recipientList = data[0].children
+      let { data } = await getDeptList({ typeStr, optFullPath: 1 })
+   
+      data.map(t => {
+        t.deptName = t.orgFullPath.split(',').join('-')
+
+      })
+      this.recipientList = data
+
 
     },
 

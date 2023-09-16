@@ -254,6 +254,7 @@
 
     <div class="card">
       <div class="title">巡查记事</div>
+
       <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
         <div>({{ idx + 1 }}) {{ item.patrolDesc }}</div>
       </div>
@@ -302,6 +303,91 @@
 
       </el-row>
 
+
+      <div class="node-list" v-if="detailInfo.childList">
+        <div class="node" v-for="(item, i) in detailInfo.childList[0].nodeList" :key="item.id">
+
+          <div class="node-title" style="padding: 12px 12px 6px;">
+            巡查节点{{ i + 1 }}：
+          </div>
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">巡查内容:</div>
+                <div class="right" :title="item.patrolTypeDesc">{{ item.patrolTypeDesc }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">时间:</div>
+                <div class="right" :title="item.time">{{ item.time }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">路段:</div>
+                <div class="right" :title="item.roadDesc">{{ item.roadDesc }}</div>
+              </div>
+            </el-col>
+
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">路段方向:</div>
+                <div class="right" :title="item.roadDirectionDesc">{{ item.roadDirectionDesc }}</div>
+              </div>
+            </el-col>
+
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">桩号:</div>
+                <div class="right" :title="`k${item.locationKm}+${item.locationM}`">k{{ item.locationKm }}+{{
+                  item.locationM }}</div>
+              </div>
+            </el-col>
+
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">具体情况:</div>
+                <div class="right" :title="item.patrolDesc">{{ item.patrolDesc }}</div>
+              </div>
+            </el-col>
+
+          </el-row>
+
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">处理结果:</div>
+                <div class="right" :title="item.processingResult">{{ item.processingResult }}</div>
+              </div>
+            </el-col>
+
+            <el-col :span="8">
+              <div class="tb_item">
+                <div class="left">照片:</div>
+                <div class="right">
+
+                  <div class="img-list" v-for="img in item.fileList" :key="img.id">
+                    <el-image style="width: 100px; height: 100px;margin: 8px 10px; object-fit: cover;"
+                      :src="src + img.fileUrl" :preview-src-list="[src + img.fileUrl]">
+                    </el-image>
+                  </div>
+
+
+                </div>
+              </div>
+            </el-col>
+
+
+          </el-row>
+
+        </div>
+
+       
+
+      </div>
+
+
     </div>
 
     <div class="card" v-if="imgList.length != 0">
@@ -317,7 +403,7 @@
       </div>
     </div>
 
-    <div class="card"  v-if="detailInfo.processList&&detailInfo.processList.length > 0">
+    <div class="card" v-if="detailInfo.processList && detailInfo.processList.length > 0">
       <div class="title">审核记录</div>
       <div style="padding:0 0 0 44px;" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
         <el-row>
@@ -394,6 +480,7 @@ export default {
   components: { VideoPreview },
   data() {
     return {
+      src: process.env.VUE_APP_BASE_API,
       active: null,
       visible: false,
       isVideoPreview: false,
@@ -663,7 +750,7 @@ export default {
 .tb_item {
   display: flex;
   // width: 460px;
-  height: 40px;
+  min-height: 40px;
   line-height: 40px;
 
   .left {

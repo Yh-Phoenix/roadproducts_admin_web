@@ -39,9 +39,9 @@ export function workOrderFallback(data) {
 }
 
 // 获取部门树
-export function getDepartmentTree(ancestors) {
+export function getDepartmentTree({ancestors,typeStr=''}) {
   return request({
-    url: `/system/dept/getOrgTree?ancestors=${ancestors}`,
+    url: `/system/dept/getOrgTree?deptId=${ancestors}&typeStr=${typeStr}`,
     method: 'get',
   })
 }
@@ -87,9 +87,9 @@ export function getSystemDeptListsByAncest(data) {
   })
 }
 // 获取公司列表
-export function getDeptList(data) {
+export function getDeptList({parentId='',status='',ancestors='',typeStr='',optFullPath=''}) {
   return request({
-    url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}&ancestors=${data.ancestors}`,
+    url: `/system/dept/list?parentId=${parentId}&typeStr=${typeStr}&status=${status}&ancestors=${ancestors}&optFullPath=${optFullPath}`,
     // url: `/system/dept/listCompany`,
     method: 'get',
   })

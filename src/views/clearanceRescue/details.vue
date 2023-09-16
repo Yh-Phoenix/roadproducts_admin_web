@@ -330,15 +330,15 @@
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">拖车里程:</div>
-                  <div class="right" v-if="detailInfo.rescueCost" :title="detailInfo.rescueCost.trailerMileage">
-                    {{ detailInfo.rescueCost.trailerMileage }}</div>
+                  <div class="right" v-if="detailInfo.rescueCostList" :title="detailInfo.rescueCostList[0].trailerMileage">
+                    {{ detailInfo.rescueCostList[0].trailerMileage }}</div>
                 </div>
               </el-col>
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">超出里程:</div>
-                  <div class="right" v-if="detailInfo.rescueCost" :title="detailInfo.rescueCost.exceedingKm">
-                    {{ detailInfo.rescueCost.exceedingKm }}</div>
+                  <div class="right" v-if="detailInfo.rescueCostList" :title="detailInfo.rescueCostList[0].exceedingKm">
+                    {{ detailInfo.rescueCostList[0].exceedingKm }}</div>
                 </div>
               </el-col>
             </el-row>

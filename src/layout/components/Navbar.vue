@@ -8,10 +8,12 @@
 
     <div class="right-menu">
 
-      <el-badge class="my-badge item" :value="messageNoticeNum" :max="99">
+      <el-badge v-if="messageNoticeNum!=0" class="my-badge item" :value="messageNoticeNum" :max="99">
         <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
-        <!-- <el-button class="share-button" icon="el-icon-share" type="primary"></el-button> -->
       </el-badge>
+
+      <i v-else style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
+
       <template v-if="device !== 'mobile'">
         <!-- <search id="header-search" class="right-menu-item" /> -->
 

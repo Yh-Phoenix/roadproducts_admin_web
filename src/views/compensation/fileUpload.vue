@@ -1842,7 +1842,7 @@
                 </el-select>
               </el-form-item>
 
-              <el-form-item v-show="ruleForm.completionStatus==0" label="未办结原因" prop="notCompletionReason">
+              <el-form-item :rules="ruleForm.completionStatus==0?rules.notCompletionReason:{}" v-show="ruleForm.completionStatus==0" label="未办结原因" prop="">
                 <el-input class="w_w" v-model="ruleForm.notCompletionReason" style="width: 164px" ></el-input>
               </el-form-item>
             </div>

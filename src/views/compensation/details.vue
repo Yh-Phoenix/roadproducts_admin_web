@@ -317,11 +317,11 @@
           <div class="tb_item">
             <div class="left">办结状态:</div>
             <div class="right">
-              {{ detailInfo.isHandle == 1 ? "已办结" : "未办结" }}
+              {{ detailInfo.completionStatus == 1 ? "已办结" : "未办结" }}
             </div>
           </div>
 
-          <div class="tb_item">
+          <div class="tb_item" v-if="detailInfo.completionStatus==0">
             <div class="left">未办结原因:</div>
             <div class="right">{{ detailInfo.notCompletionReason }}</div>
           </div>

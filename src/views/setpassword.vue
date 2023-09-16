@@ -61,9 +61,10 @@ export default {
                     { required: true, message: "旧密码不能为空", trigger: "blur" }
                 ],
                 newPassword: [
-                    { required: true, message: "密码包括字母大小写（区分大小写）、数字、符号，最少8位数！", trigger: "blur" },
+                    // { required: true, message: "密码包括字母大小写（区分大小写）、数字、符号，最少8位数！", trigger: "blur" },
                     { min: 8, max: 20, message: "长度在 8 到 20 个字符", trigger: "blur" },
                     {
+                        required: true,
                         pattern: /^(?![A-Za-z0-9]+$)(?![a-z0-9\\W]+$)(?![A-Za-z\\W]+$)(?![A-Z0-9\\W]+$)[a-zA-Z0-9\\W]{8,}$/,
                         message: '密码包括字母大小写（区分大小写）、数字、符号，最少8位数！',
                         trigger: 'blur'
