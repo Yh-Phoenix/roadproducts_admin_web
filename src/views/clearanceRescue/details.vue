@@ -200,6 +200,13 @@
                 <div class="right" :title="detailInfo.ypdTime">{{ detailInfo.ypdTime }}</div>
               </div>
             </el-col>
+
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">空驶:</div>
+                <div class="right" :title="isEmpty">{{ isEmpty }}</div>
+              </div>
+            </el-col>
           </el-row>
         </div>
       </div>
@@ -330,14 +337,16 @@
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">拖车里程:</div>
-                  <div class="right" v-if="detailInfo.rescueCostList" :title="detailInfo.rescueCostList[0].trailerMileage">
-                    {{ detailInfo.rescueCostList[0].trailerMileage }}</div>
+                  <div class="right" v-if="detailInfo.rescueCostList && detailInfo.rescueCostList.length > 0"
+                    :title="detailInfo.rescueCostList[0].trailerMileage || ''">
+                    {{ detailInfo.rescueCostList[0].trailerMileage || '' }}</div>
                 </div>
               </el-col>
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">超出里程:</div>
-                  <div class="right" v-if="detailInfo.rescueCostList" :title="detailInfo.rescueCostList[0].exceedingKm">
+                  <div class="right" v-if="detailInfo.rescueCostList && detailInfo.rescueCostList.length > 0"
+                    :title="detailInfo.rescueCostList[0].exceedingKm">
                     {{ detailInfo.rescueCostList[0].exceedingKm }}</div>
                 </div>
               </el-col>
@@ -443,7 +452,13 @@
       <div class="cost-details card"
         v-if="$route.query.id && (detailInfo.rescueCostList && detailInfo.rescueCostList.length > 0)">
         <div class="title">救援费用详情</div>
-        <el-row style="padding: 25px 35px 15px;" v-for="r in detailInfo.rescueCostList" :key="r.id">
+        <el-row style="padding: 25px 35px 15px;" v-for="(r,i) in detailInfo.rescueCostList" :key="r.id">
+          <el-row>
+            <div class="tb_item">
+              <div class="left">救援费用{{ i+1 }}：</div>
+            </div>
+          </el-row>
+
           <el-col :span="5">
             <div class="tb_item">
               <div class="left">基本救援费用:</div>
@@ -514,7 +529,8 @@
 
       </div>
 
-      <div class="title_wrap" style="margin-top: 25px;" v-if="detailInfo.processList && detailInfo.processList.length > 0">
+      <div class="title_wrap" style="margin-top: 25px;"
+        v-if="detailInfo.processList && detailInfo.processList.length > 0">
         <div class="title">审核记录</div>
         <div style="padding:0 0 0 44px;" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
           <el-row>
@@ -627,6 +643,8 @@ export default {
   components: { VideoPreview },
   data() {
     return {
+      // 当前哪个流程空驶
+      optNotDrive: '',
       active: null,
       imgUrl: process.env.VUE_APP_BASE_API,
       zlfw: {
@@ -713,6 +731,24 @@ export default {
       fallbackInfoData: [],
     }
   },
+
+  computed: {
+    isEmpty() {
+
+      let str = ''
+      if (this.optNotDrive == 2) {
+        str = '是（到达流程选择）'
+      } else if (this.optNotDrive == 1) {
+        str = '是（出发流程选择）'
+      } else {
+        str = '否'
+
+      }
+      return str
+    },
+
+  },
+
   mounted() {
     this.edit = this.$route.query.type == 'edit' ? true : false
     this.info = this.$route.query.type == 'info' ? true : false;
@@ -834,6 +870,7 @@ export default {
       // console.log(data);
 
       res.data.nodeList?.map((item) => {
+
         if (item.rStatus == 2) {
           this.arriveObj = item
         } else if (item.rStatus == 3) {
@@ -843,6 +880,12 @@ export default {
         } else if (item.rStatus == 5) {
           this.homeObj = item
         }
+
+        // 处理空驶
+        if (item.optNotDrive == 1) {
+          this.optNotDrive = item.rStatus
+        }
+
       })
       this.param.status = res.data.status;
       this.param.spyj = res.data.spyj;

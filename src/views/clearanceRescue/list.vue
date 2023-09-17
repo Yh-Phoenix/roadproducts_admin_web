@@ -27,14 +27,23 @@
     <div>
       <vxe-grid highlight-hover-row stripe auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+
+
+        <template #rescuedWreckerNumber="{ row }">
+          {{ row.rescueVehicleList ? row.rescueVehicleList.map(t => t.rescuedWreckerNumber).join('') : '' }}
+        </template>
+
+        <template #totalCost="{ row }">
+          {{ row.rescueCostList ? row.rescueCostList.map(t => t.totalCost).join(',') : '' }}
+        </template>
+
         <template #option="{ row }">
           <!-- <el-button type="text" @click="handleDetail(row)">详情</el-button>
           <el-button @click="toEdit(row)" v-if="row.status <= 5" type="text">修改</el-button>
           <el-button @click="toDel(row)" v-if="row.status == 0" type="text">取消</el-button> -->
 
           <div class="btn-group">
-            <el-button v-if="roleKey"
-              style="width: 61px; padding: 7px;" type="primary" @click="toDel(row)">取消</el-button>
+            <el-button v-if="roleKey" style="width: 61px; padding: 7px;" type="primary" @click="toDel(row)">取消</el-button>
             <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
             <el-button icon="el-icon-edit" style="width: 61px; padding: 7px;" @click="toEdit(row)" type="success">
               修改</el-button>
@@ -50,7 +59,7 @@
 
 <script>
 import { getClearanceRescueList, delClearanceRescueList, cancelClearanceRescueList, getClearanceRescueQuery } from '@/api/clearanceRescue/index.js'
-import { getDeptList, getDictList,getDeptListByUser } from '@/api/common.js'
+import { getDeptList, getDictList, getDeptListByUser } from '@/api/common.js'
 import { getInfo } from '@/api/login.js'
 import { mapState } from 'vuex'
 export default {
@@ -106,17 +115,19 @@ export default {
         },
         {
           title: "被清理车辆",
-          field: "rescuedWreckerNumber",
+          slots: { default: 'rescuedWreckerNumber' },
+          // field: "rescuedWreckerNumber",
           align: "center"
         },
         {
           title: "清障出车时间",
-          field: "yksTime",
+          field: "departureDate",
           align: "center"
         },
         {
           title: "清障服务费",
-          field: "qzfwf",
+          slots: { default: 'totalCost' },
+          // field: "qzfwf",
           align: "center"
         },
         {
@@ -128,7 +139,7 @@ export default {
           title: "操作",
           slots: { default: 'option' },
           align: "center",
-          width:'200px'
+          width: '200px'
         }
       ],
     }

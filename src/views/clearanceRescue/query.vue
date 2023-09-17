@@ -37,7 +37,9 @@
       <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
         stripe resizable auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
         :loading="table.loading" :columns="columns" :data="table.datas">
-
+        <template #rescuedWreckerNumber="{ row }">
+          {{ row.rescueVehicleList ? row.rescueVehicleList.map(t => t.rescuedWreckerNumber).join('') : '' }}
+        </template>
         <template #option="{ row }">
           <!-- <el-popover placement="right" trigger="click">
             <el-row > 
@@ -185,7 +187,8 @@ export default {
         },
         {
           title: "被清理车辆",
-          field: "rescuedWreckerNumber",
+          slots: { default: 'rescuedWreckerNumber' },
+          // field: "rescuedWreckerNumber",
           align: "center"
         },
         {
