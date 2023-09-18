@@ -32,15 +32,15 @@
         <template #option="{ row }">
           <el-row>
             <el-col :span="8">
-              <el-button style="padding: 7px 9px;" type="primary" size="mini" icon="el-icon-plus"
+              <el-button style="padding: 7px 5px;" type="primary" size="mini" icon="el-icon-plus"
                 @click="handleDetail(row, 'add')">新增</el-button>
             </el-col>
             <el-col :span="8">
-              <el-button style="padding: 7px 9px;" type="success" size="mini" icon="el-icon-edit"
+              <el-button style="padding: 7px 5px;" type="success" size="mini" icon="el-icon-edit"
                 @click="handleDetail(row, 'edit')">编辑</el-button>
             </el-col>
             <el-col :span="8">
-              <el-button style="padding: 7px 9px;" type="warning" size="mini" icon="el-icon-delete"
+              <el-button style="padding: 7px 5px;" type="warning" size="mini" icon="el-icon-delete"
                 @click="handleDel(row)">删除</el-button>
             </el-col>
           </el-row>
@@ -218,6 +218,8 @@ export default {
         }
       ],
       columns: [
+      { type: "seq", title: "序号", align: "center" },
+
         {
           title: "清障车号",
           field: "vehicleNum",

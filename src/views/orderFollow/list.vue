@@ -73,6 +73,8 @@ export default {
         datas: [],
       },
       columns: [
+      { type: "seq", title: "序号", align: "center" },
+
         {
           title: "客户名称",
           // field: "rescuedName",
