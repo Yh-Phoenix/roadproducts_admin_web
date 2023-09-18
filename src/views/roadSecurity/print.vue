@@ -94,7 +94,7 @@
         <div style="width: 90%;display: flex; justify-content: space-around;padding: 15px 0px;">
 
           <div>时间</div>
-          <div>项目</div>
+          <div>内容</div>
           <div>桩号</div>
           <div>方向</div>
           <div>具体情况</div>
@@ -145,7 +145,7 @@
             <div class="right-item">
               <ul v-show="n.patrolType==1" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
                 <li>时间:{{ n.time }}</li>
-                <li>项目:{{ n.patrolTypeDesc }}</li>
+                <li>内容:{{ n.patrolTypeDesc }}</li>
                 <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
                 <li>方向:{{ n.roadDirectionDesc }}</li>
                 <li>具体情况:{{ n.patrolDesc }}</li>
@@ -161,7 +161,7 @@
             <div class="right-item" style="display: flex;flex-direction: column;">
               <ul v-show="n.patrolType==2" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
                 <li>时间:{{ n.time }}</li>
-                <li>项目:{{ n.patrolTypeDesc }}</li>
+                <li>内容:{{ n.patrolTypeDesc }}</li>
                 <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
                 <li>方向:{{ n.roadDirectionDesc }}</li>
                 <li>具体情况:{{ n.patrolDesc }}</li>
@@ -179,7 +179,7 @@
             <div class="right-item" style="display: flex;flex-direction: column;">
               <ul v-show="n.patrolType==3" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
                 <li>时间:{{ n.time }}</li>
-                <li>项目:{{ n.patrolTypeDesc }}</li>
+                <li>内容:{{ n.patrolTypeDesc }}</li>
                 <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
                 <li>方向:{{ n.roadDirectionDesc }}</li>
                 <li>具体情况:{{ n.patrolDesc }}</li>
@@ -224,14 +224,14 @@
 
         <ul class="head-lis">
           <!-- <li>时间：{{ info.qfrqTime }}</li>
-          <li>项目：{{ info.childList[0].roadConstruction }}</li>
+          <li>内容：{{ info.childList[0].roadConstruction }}</li>
           <li>桩号：</li>
           <li>方向：{{ info.patrolRoadName }}</li>
           <li>具体情况：</li>
           <li>处理结果：{{ info.statusName }}</li> -->
 
           <li>时间</li>
-          <li>项目</li>
+          <li>内容</li>
           <li>桩号</li>
           <li>方向</li>
           <li>具体情况</li>
@@ -245,7 +245,7 @@
           <div class="right-item" style="display: flex;flex-direction: column;">
             <ul v-show="n.patrolType==4" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
               <li>时间:{{ n.time }}</li>
-              <li>项目:{{ n.patrolTypeDesc }}</li>
+              <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
               <li>方向:{{ n.roadDirectionDesc }}</li>
               <li>具体情况:{{ n.patrolDesc }}</li>
@@ -262,7 +262,7 @@
           <div class="right-item" style="display: flex;flex-direction: column;">
             <ul v-show="n.patrolType==5" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
               <li>时间:{{ n.time }}</li>
-              <li>项目:{{ n.patrolTypeDesc }}</li>
+              <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
               <li>方向:{{ n.roadDirectionDesc }}</li>
               <li>具体情况:{{ n.patrolDesc }}</li>
@@ -279,7 +279,7 @@
           <div class="right-item" style="display: flex;flex-direction: column;">
             <ul v-show="n.patrolType==6" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
               <li>时间:{{ n.time }}</li>
-              <li>项目:{{ n.patrolTypeDesc }}</li>
+              <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
               <li>方向:{{ n.roadDirectionDesc }}</li>
               <li>具体情况:{{ n.patrolDesc }}</li>
@@ -296,7 +296,7 @@
           <div class="right-item" style="display: flex;flex-direction: column;">
             <ul v-show="n.patrolType==7" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
               <li>时间:{{ n.time }}</li>
-              <li>项目:{{ n.patrolTypeDesc }}</li>
+              <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
               <li>方向:{{ n.roadDirectionDesc }}</li>
               <li>具体情况:{{ n.patrolDesc }}</li>
@@ -313,7 +313,7 @@
           <div class="right-item" style="display: flex;flex-direction: column;">
             <ul v-show="n.patrolType==8" style="margin-bottom: 15px;list-style: none;" v-for="n in info.nodeList" :key="n.id">
               <li>时间:{{ n.time }}</li>
-              <li>项目:{{ n.patrolTypeDesc }}</li>
+              <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
               <li>方向:{{ n.roadDirectionDesc }}</li>
               <li>具体情况:{{ n.patrolDesc }}</li>

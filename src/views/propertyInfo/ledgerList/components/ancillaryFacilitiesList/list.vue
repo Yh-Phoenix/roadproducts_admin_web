@@ -572,7 +572,7 @@ export default {
         }
       }
 
-      console.log(this.typeList[this.levelIndex].children);
+      // console.log(this.typeList[this.levelIndex].children);
 
 
 
@@ -650,7 +650,7 @@ export default {
 
     async getTypeList() {
       let { data } = await reqRoadTypeTreeList({})
-      console.log(data);
+      // console.log(data);
 
     }
 

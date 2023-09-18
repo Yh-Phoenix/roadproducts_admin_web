@@ -68,10 +68,10 @@ export default {
   watch: {
     search: {
       handler(newName, oldName) {
-        console.log(newName);
         this.formInline = newName;
-        this.formInline.relationId = this.roadTypeCode;
-        this.search.relationId = this.roadTypeCode;
+        console.log(newName);
+        this.formInline.relationId = newName.roadTypeName;
+        // this.search.relationId = this.roadTypeCode;
       },
       immediate: true,
     },

@@ -543,7 +543,7 @@ export default {
   methods: {
 
     directionChange(v) {
-      console.log(this.upAndDownList);
+      // console.log(this.upAndDownList);
 
       this.upAndDownList.map(t => {
         if (t.dictValue == v) {
