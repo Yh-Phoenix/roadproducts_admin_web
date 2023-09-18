@@ -128,7 +128,7 @@
           <div>事</div> -->
         </div>
         <div class="text2">
-          <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.conyent }}</div>
+          <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.content }}</div>
         </div>
       </div>
       <div class="th1">
@@ -192,26 +192,31 @@
               <div style="display: flex;border-bottom: 1px solid #000;">
                 <span style="flex:1">票号</span>
                 <span>{{
-                  info.clearanceRescueInvoice && info.clearanceRescueInvoice.childList && info.clearanceRescueInvoice.childList[0].invoiceNum
+                  info.clearanceRescueInvoice && info.clearanceRescueInvoice.childList &&
+                  info.clearanceRescueInvoice.childList[0].invoiceNum
                 }}</span>
                 <span style="flex:1">金额</span>
                 <span>{{
-                  info.clearanceRescueInvoice && info.clearanceRescueInvoice.childList && info.clearanceRescueInvoice.childList[0].invoiceAmount
+                  info.clearanceRescueInvoice && info.clearanceRescueInvoice.childList &&
+                  info.clearanceRescueInvoice.childList[0].invoiceAmount
                 }}</span>
               </div>
               <div style="display: flex;border-bottom: 1px solid #000;">
                 <span>空驶(元)</span>
-                <span></span>
+                <span>{{ kongShiCost }}</span>
                 <span>重驶(元)</span>
-                <span></span>
+                <span>{{ zhongShiCost }}</span>
                 <span>吊车(元)</span>
-                <span></span>
+                <span>{{ craneCost }}</span>
               </div>
               <div style="display: flex;border-bottom: 1px solid #000;">
                 <span style="flex:1">基价</span>
-                <span>{{ info.baseCost }}</span>
+                <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{ info.rescueCostList[0].baseCost
+                }}</span>
+                 <span v-else>{{ this.kongShiCost===0?this.kongShiCost:info.rescueCostList[0].baseCost
+                }}</span>
                 <span style="flex:1.5">清障里程</span>
-                <span>{{ info.totalmileage }}</span>
+                <span>{{ info.totalMileage }}</span>
               </div>
             </div>
           </div>
@@ -224,7 +229,8 @@
             <div style="flex:14;">
               <div style="display: flex;border-bottom: 1px solid #000;">
                 <span>天气情况</span>
-                <span>{{ info.rescueCostList[0].weatherTypeName }}</span>
+                <span v-if="info.rescueCostList && info.rescueCostList[0] && info.rescueCostList[0].weatherTypeName">{{
+                  info.rescueCostList[0].weatherTypeName }}</span>
                 <span>清障用时</span>
                 <span>{{ info.sumConsumeTime }}</span>
               </div>
@@ -279,6 +285,8 @@
 
 <script>
 import { getInfo } from '@/api/clearanceRescue/index.js'
+import { messageNoticeInfo } from "@/api/common.js";
+
 export default {
   data() {
     return {
@@ -302,7 +310,14 @@ export default {
         standard: "",
         extraCss: "",
       },
-      info: ''
+      info: '',
+      // 空驶费用计算
+      kongShiCost: '',
+      // 重驶费用计算
+      zhongShiCost: '',
+      // 吊车费用计算
+      craneCost: '',
+
     };
   },
   mounted() {
@@ -315,6 +330,8 @@ export default {
     async getData() {
       const id = this.$route.query.id;
       if (!id) return;
+      // let {data} = await messageNoticeInfo(id)
+      // console.log(data);
       const res = await getInfo(id);
       this.info = res.data
       this.info.ddimg = this.info.nodeList.filter(e => e.rStatus == 2)[0]?.fileList[0]?.fileUrl
@@ -372,6 +389,16 @@ export default {
         }
       })
       this.info.jsArr = arr
+
+      this.info.nodeList.map(t => {
+        if (t.optNotDrive == 1 && t.rStatus == 1) {
+          this.kongShiCost = 0
+        } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
+          this.kongShiCost = this.info.qzfwf
+        }else {
+          this.zhongShiCost= this.info.qzfwf||''
+        }
+      })
     },
   },
 };
@@ -600,4 +627,5 @@ export default {
       /* this affects the margin in the printer settings */
     }
   }
-}</style>
+}
+</style>

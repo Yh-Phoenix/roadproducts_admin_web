@@ -33,9 +33,9 @@
           {{ row.rescueVehicleList ? row.rescueVehicleList.map(t => t.rescuedWreckerNumber).join('') : '' }}
         </template>
 
-        <template #totalCost="{ row }">
+        <!-- <template #totalCost="{ row }">
           {{ row.rescueCostList ? row.rescueCostList.map(t => t.totalCost).join(',') : '' }}
-        </template>
+        </template> -->
 
         <template #option="{ row }">
           <!-- <el-button type="text" @click="handleDetail(row)">详情</el-button>
@@ -126,8 +126,8 @@ export default {
         },
         {
           title: "清障服务费",
-          slots: { default: 'totalCost' },
-          // field: "qzfwf",
+          // slots: { default: 'totalCost' },
+          field: "qzfwf",
           align: "center"
         },
         {

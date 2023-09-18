@@ -537,7 +537,7 @@ export default {
         politicalStatus: undefined,
         nativePlace: undefined,
         jobStatus: undefined,
-        avatar:undefined
+        avatar: undefined
 
 
       };
@@ -630,8 +630,14 @@ export default {
       this.$refs["form"].validate(valid => {
         if (valid) {
           if (this.imgsList.length != 0) this.form.avatar = this.imgsList[0].fileUrl;
-          if (this.form.userId != undefined) {
 
+          // 如果没有上传头像就用默认的
+          if (!this.form.avatar) {
+            this.form.avatar = '/profile/avatar/2023/09/18/blob_20230918115925A002.png'
+          }
+          // console.log(this.form.avatar);
+
+          if (this.form.userId != undefined) {
             updateUser(this.form).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
