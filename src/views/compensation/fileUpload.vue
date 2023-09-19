@@ -1374,7 +1374,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[1], '公路赔偿事件现场勘察报告')" icon="el-icon-download">模板下载
+                    @click="handleDownload('kybg', '公路赔偿事件现场勘察报告')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[1], ruleForm.doc[fileKey[1]])">在线编辑</el-button>-->
@@ -1449,7 +1449,7 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[3], '公路赔偿事件勘察验查笔录')" icon="el-icon-download">模板下载
+                    @click="handleDownload('kyjcbl', '公路赔偿事件勘察验查笔录')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[3])">在线编辑</el-button>-->
@@ -1597,7 +1597,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[8], '行驶证、驾驶证及身份证复印件')" icon="el-icon-download">模板下载
+                    @click="handleDownload('zfyj', '行驶证、驾驶证及身份证复印件')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[8])">在线编辑</el-button>-->

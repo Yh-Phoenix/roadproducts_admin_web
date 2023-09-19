@@ -336,7 +336,7 @@
         <div class="title">赔补偿文书</div>
 
         <div class="document-title" style="margin: 15px auto ;width: 80%;">
-          <el-button style="margin-left: 40px;" @click="lookUpBook" type="primary">查看文书填报</el-button>
+          <el-button style="margin-left: 40px;" @click="lookUpBook(0)" type="primary">查看文书填报</el-button>
         </div>
 
         <div class="list-table">

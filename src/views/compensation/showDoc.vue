@@ -1250,7 +1250,7 @@ export default {
       loading: true,
       imgPath: '',
       // tab切换的绑定值
-      activeIndex:0,
+      activeIndex: 0,
       ruleForm1: {
         businessId: this.$route.query.id,
         status: '',
@@ -1861,15 +1861,25 @@ export default {
     },
 
     downloadFn(item, name) {
+      // console.log(item, name);
       axios({
         method: 'get',
         headers: { Authorization: 'Bearer ' + getToken() },
         url: process.env.VUE_APP_BASE_API + `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
       }).then(
         res => {
-         if (!res.headers['download-filename'] ) return
-         console.log(res);
-          let arr = res.headers['download-filename'].split('.')[1] 
+          // console.log(res);
+          let arr = []
+          if (res.headers['download-filename']) {
+            arr = res.headers['download-filename'].split('.')[1]
+
+          } else if (res.headers['content-disposition']) {
+            arr = res.headers['content-disposition'].split('.')[1]
+
+          }else {
+            return
+          }
+          // let arr = res.headers['download-filename'].split('.')[1] 
           this.downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name + '.' + arr)
         }
       )
