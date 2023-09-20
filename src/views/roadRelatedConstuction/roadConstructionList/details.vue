@@ -170,7 +170,7 @@
       <div class="imgList">
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns2"
           :data="licenseList">
-          
+
           <template #fileType>
             <span>行政许可决定书</span>
           </template>
@@ -421,8 +421,9 @@ export default {
       this.attachDocList = []
       const id = this.$route.query.id;
       const res = await getRoadInfo(id);
+      // res.data.attachList.push(res.data.attachList[0])
       this.detailInfo = res.data;
-      console.log(this.detailInfo);
+      // console.log(this.detailInfo);
 
       let data = await getDictList({ dictType: 'road_construct_type' })
 
@@ -443,9 +444,7 @@ export default {
 
       // console.log(this.active);
       let doc = res.data.doc;
-      // if (this.detailInfo?.attachList?.length > 0) {
-      //   this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
-      // }
+
 
 
       // if (this.detailInfo?.licenseList?.length > 0) {
@@ -462,9 +461,17 @@ export default {
             }
           })
 
-          this.setFiles(doc[key],label)
+          this.setFiles(doc[key], label)
 
         };
+      }
+
+
+      if (this.detailInfo?.attachList?.length > 0) {
+        this.detailInfo.attachList.map(t=>{
+          t.label = '其他附属文件'
+        })
+        this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
       }
 
       // 许可列表
@@ -485,7 +492,7 @@ export default {
       // console.log(this.attachDocList);
 
     },
-    setFiles(ig,label) {
+    setFiles(ig, label) {
       for (let i = 0; i < ig.length; i++) {
         ig[i].label = label
         this.attachDocList.push(ig[i]);
