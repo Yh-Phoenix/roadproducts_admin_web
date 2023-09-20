@@ -248,7 +248,8 @@
         </div> -->
         </div>
 
-        <div class="total" style="padding: 15px;text-align: right; width: 80%;margin: 0 auto;">总计：{{ detailInfo.claimAmount }}</div>
+        <div class="total" style="padding: 15px;text-align: right; width: 80%;margin: 0 auto;">总计：{{
+          detailInfo.claimAmount }}</div>
       </div>
 
       <div class="pic">
@@ -321,7 +322,7 @@
             </div>
           </div>
 
-          <div class="tb_item" v-if="detailInfo.completionStatus==0">
+          <div class="tb_item" v-if="detailInfo.completionStatus == 0">
             <div class="left">未办结原因:</div>
             <div class="right">{{ detailInfo.notCompletionReason }}</div>
           </div>
@@ -471,6 +472,8 @@ import { reqUpdateStatus } from "@/api/roadProducts/tReportAccidentInfo";
 import { getDetails } from "@/api/compensation/anaysis";
 import { getDictList, getUserList, viewFile } from "@/api/common.js";
 import { download } from "../../utils/request";
+import { getAllDocData } from '@/api/roadProducts/tReportClaimInfo'
+
 export default {
   data() {
     return {
@@ -592,21 +595,36 @@ export default {
       const res = await getDetails(id);
       this.detailInfo = res.data;
       this.status = res.data.status
-
+      // 文书上传的数据
       if (res.data.doc) {
         let doc = res.data.doc;
         doc.kybg = doc.kcbg
         delete doc.kcbg
         for (let key in doc) {
           if (doc[key].length >= 1) this.setFiles(doc[key]);
-
-
           // 处理赔补偿文书状态
           this.documentList.map(t => {
             if (t.code == key && doc[key].length > 0) {
               t.state = 1
               t.fileList = doc[key]
             }
+
+          })
+        }
+
+      }
+
+      // 文书填报的数据
+      let { data } = await getAllDocData(id)
+      // console.log(data);
+      for (let key2 in data) {
+        if (data[key2]) {
+          // 处理赔补偿文书状态
+          this.documentList.map(t => {
+            if (t.code == key2) {
+              t.state = 1
+            }
+
           })
         }
       }

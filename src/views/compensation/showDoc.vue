@@ -17,221 +17,18 @@
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
                   @click="downloadFn('kybg', '公路赔偿事件现场勘察报告')">下载文书</el-button>
               </el-col>
+
+              <el-col :span="14" style="display: flex;justify-content: end;">
+                <el-button @click="printTitle='公路赔偿事件现场勘察报告'" v-print="print" style="margin-left: 10px" size="small" type="success"
+                  icon="el-icon-download">打印文书</el-button>
+              </el-col>
             </el-row>
 
 
-            <el-row>
-
-              <el-col :span="8">
-                <el-form-item label="事件" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kybg.caseDesc" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="初次或补充勘验" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kybg.count" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="事件地点" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kybg.faAddress" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="事发时间" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kybg.faTime" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="报案单位" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kybg.baUnit" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="报案人" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kybg.baPerson" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="报案时间" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kybg.baTime" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="到达现场时间" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kybg.ddTime" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <div class="third-title">
-              <p></p>保护现场人员
+            <div id="print">
+              <kybgCom :data="ruleForm1.kybg"></kybgCom>
             </div>
-            <el-row v-for="(t, i) in ruleForm1.kybg.bhPersonList" :key="i + Date.now()">
-              <el-col :span="8">
-                <el-form-item label="姓名" prop="">
-                  <el-input class="w_w" v-model="t.name" disabled placeholder=" ">
 
-                  </el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="职业" prop="">
-                  <el-input class="w_w" v-model="t.occupation" disabled placeholder=" ">
-
-                  </el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="住址" prop="">
-                  <el-input class="w_w" v-model="t.address" disabled placeholder=" ">
-
-                  </el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-
-            <el-row>
-              <el-col>
-                <el-form-item label="现场有无变动或变动记录" prop="" class="change-label-calss">
-                  <el-input class="w_w" v-model="ruleForm1.kybg.changeRecord" disabled placeholder=" "></el-input>
-
-                </el-form-item>
-              </el-col>
-
-              <el-col>
-                <el-form-item label="勘验记录" prop="">
-                  <el-input type="textarea" class="w_w" v-model="ruleForm1.kybg.record" :rows="6" disabled
-                    placeholder=" "></el-input>
-
-                </el-form-item>
-              </el-col>
-            </el-row>
-
-            <div class="third-title">
-              <p></p>现场勘验组成人员
-            </div>
-            <el-row v-for="(t, i) in ruleForm1.kybg.kyPersonList" :key="i + t.name">
-
-              <el-col :span="8">
-
-                <el-form-item label="姓名" prop="">
-                  <el-input style="width:150px" class="w_w" v-model="t.name" disabled placeholder=" ">
-
-                  </el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="单位及职务" prop="">
-                  <el-input class="w_w" v-model="t.occupation" disabled placeholder=" ">
-
-                  </el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="分工" prop="">
-                  <el-input class="w_w" v-model="t.name" disabled placeholder=" ">
-
-                  </el-input>
-                </el-form-item>
-
-
-              </el-col>
-
-              <!--        <el-col :span="8">-->
-              <!--          <el-form-item label="签名" prop="">-->
-              <!--            <el-input style="width:200px" class="w_w" v-model="t.address" disabled placeholder=" ">-->
-
-              <!--            </el-input>-->
-              <!--          </el-form-item>-->
-              <!--        </el-col>-->
-            </el-row>
-
-            <el-row>
-              <el-col>
-                <el-form-item label="勘测时间" prop="">
-
-                  <el-input class="w_w" v-model="ruleForm1.kybg.kyStartTime" disabled placeholder=" "></el-input>
-                  至
-                  <el-input class="w_w" v-model="ruleForm1.kybg.kyEndTime" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-
-            <div class="third-title">
-              <p></p>当事人情况
-            </div>
-            <el-row v-for="(t, i) in ruleForm1.kybg.dsrList" :key="('1' + i) * Date.now()">
-              <el-col :span="8">
-                <el-form-item label="姓名" prop="kybg.count">
-                  <el-input style="width:150px" class="w_w" v-model="t.name" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="性别" prop="kybg.count">
-                  <el-input style="width:150px" class="w_w" v-model="t.gender" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="年龄" prop="kybg.count">
-                  <el-input style="width:150px" class="w_w" v-model="t.age" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="所在单位及职业" prop="kybg.count">
-                  <el-input class="w_w" v-model="t.occupation" disabled placeholder=" "></el-input>
-                  <!--            <span style="min-width: 150px; display: inline-block; padding: 3px 10px; background-color: #f5f7fa;">{{-->
-                  <!--              t.address + ' ' + t.occupation }}</span>-->
-                </el-form-item>
-              </el-col>
-
-              <!--        <el-col :span="3">-->
-              <!--          <el-form-item label="签名" prop="kybg.count">-->
-              <!--            <el-input style="width:150px" class="w_w" v-model="t.name" disabled placeholder=" "></el-input>-->
-              <!--          </el-form-item>-->
-              <!--        </el-col>-->
-
-            </el-row>
-            <div class="third-title">
-              <p></p>见证人
-            </div>
-            <el-row v-for="(t, i) in ruleForm1.kybg.jzPersonList" :key="('2' + i) * Date.now()">
-              <el-col :span="8">
-                <el-form-item label="姓名" prop="kybg.count">
-                  <el-input style="width:150px" class="w_w" v-model="t.name" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="性别" prop="kybg.count">
-                  <el-input style="width:150px" class="w_w" v-model="t.gender" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="年龄" prop="kybg.count">
-                  <el-input style="width:150px" class="w_w" v-model="t.age" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="所在单位及职业" prop="kybg.count">
-                  <!-- <el-input class="w_w" v-model="t.address" disabled placeholder=" "></el-input> -->
-                  <el-input class="w_w" v-model="t.occupation" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
           </div>
         </el-tab-pane>
         <el-tab-pane>
@@ -1243,10 +1040,31 @@ import { getAllDocData } from '@/api/roadProducts/tReportClaimInfo'
 import moment from 'moment/moment'
 import axios from 'axios'
 import { getToken } from '@/utils/auth'
+import kybgCom from './components/documentsList/kybgCom.vue'
 
 export default {
+  components: { kybgCom },
   data() {
     return {
+      // 打印的标题
+      printTitle: '',
+      print: {
+        id: "print",
+        popTitle: this.printTitle||'', // 打印配置页上方标题
+        extraHead: "", //最上方的头部文字，附加在head标签上的额外标签,使用逗号分隔
+        preview: "", // 是否启动预览模式，默认是false（开启预览模式，可以先预览后打印）
+        previewTitle: "", // 打印预览的标题（开启预览模式后出现）,
+        previewPrintBtnLabel: "", // 打印预览的标题的下方按钮文本，点击可进入打印（开启预览模式后出现）
+        zIndex: "", // 预览的窗口的z-index，默认是 20002（此值要高一些，这涉及到预览模式是否显示在最上面）
+        previewBeforeOpenCallback() { }, //预览窗口打开之前的callback（开启预览模式调用）
+        previewOpenCallback() { }, // 预览窗口打开之后的callback（开启预览模式调用）
+        beforeOpenCallback() { }, // 开启打印前的回调事件
+        openCallback() { }, // 调用打印之后的回调事件
+        closeCallback() { }, //关闭打印的回调事件（无法确定点击的是确认还是取消）
+        url: "",
+        standard: "",
+        extraCss: "",
+      },
       loading: true,
       imgPath: '',
       // tab切换的绑定值
@@ -1876,7 +1694,7 @@ export default {
           } else if (res.headers['content-disposition']) {
             arr = res.headers['content-disposition'].split('.')[1]
 
-          }else {
+          } else {
             return
           }
           // let arr = res.headers['download-filename'].split('.')[1] 
@@ -1888,8 +1706,32 @@ export default {
   }
 }
 </script>
-
+Printing documents
 <style lang="scss" scoped>
+@media print {
+  #print {
+    width: 210mm;
+    /* A4 纸张宽度 */
+    height: 297mm;
+    /* A4 纸张高度 */
+    margin: 0 auto;
+    transform: scale(1);
+
+    flex-wrap: wrap;
+
+    .no-print {
+      display: none;
+    }
+
+    @page {
+      size: auto A4 landscape;
+      /* auto is the initial value */
+      margin: 3mm;
+      /* this affects the margin in the printer settings */
+    }
+  }
+}
+
 .form {
   margin-top: 19px;
   background: #FFFFFF;
