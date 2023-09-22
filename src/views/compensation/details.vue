@@ -340,7 +340,7 @@
           <el-button style="margin-left: 40px;" @click="lookUpBook(0)" type="primary">查看文书填报</el-button>
         </div>
 
-        <div class="list-table">
+        <div class="list-table" v-if="documentList.length > 0">
           <ul v-for="(d, i) in documentList" :key="i">
             <li>
               <div class="th">文书标题</div>
@@ -841,6 +841,15 @@ export default {
           li {
             display: flex;
 
+            .td {
+              &:first-child {
+
+                &:hover {
+                  color: #1890ff;
+                }
+              }
+            }
+
             .th,
             .td {
               width: 220px;
@@ -857,6 +866,8 @@ export default {
                 width: 120px;
 
               }
+
+
 
               &:last-child {
                 display: flex;

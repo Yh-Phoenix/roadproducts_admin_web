@@ -18,14 +18,14 @@
                   @click="downloadFn('kybg', '公路赔偿事件现场勘察报告')">下载文书</el-button>
               </el-col>
 
-              <el-col :span="14" style="display: flex;justify-content: end;">
-                <el-button @click="printTitle='公路赔偿事件现场勘察报告'" v-print="print" style="margin-left: 10px" size="small" type="success"
-                  icon="el-icon-download">打印文书</el-button>
+              <el-col  :span="14" style="display: flex;justify-content: end;">
+                <el-button  v-print="print" style="margin-left: 10px" size="small" type="warning"
+                  icon="el-icon-printer" @click="printTitle='公路赔偿事件现场勘察报告'">打印文书</el-button>
               </el-col>
             </el-row>
 
 
-            <div id="print">
+            <div id="print" v-if="activeIndex==0">
               <kybgCom :data="ruleForm1.kybg"></kybgCom>
             </div>
 
@@ -46,16 +46,21 @@
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
                   @click="downloadFn('kcpmt', '现场勘察平面图')">下载文书</el-button>
               </el-col>
+              
             </el-row>
+            <div>
+              <kcpmtCom :data="ruleForm1.kcpmt"></kcpmtCom>
+            </div>
 
-            <div class="img-div" style="margin: 0 auto; width:150px; height:150px">
+
+            <!-- <div class="img-div" style="margin: 0 auto; width:150px; height:150px">
               <el-image style="width: 100%; height: 100%" :src="imgPath + ruleForm1.kcpmt.kcpmt.path"
                 :preview-src-list="[imgPath + ruleForm1.kcpmt.kcpmt.path]">
               </el-image>
-              <!--        <img width="100%" height="100%" style="margin: 0px auto;" :src="imgPath + ruleForm1.kcpmt.kcpmt.path" alt="">-->
-            </div>
+             
+            </div> -->
 
-            <el-row style="margin-top: 10px;">
+            <!-- <el-row style="margin-top: 10px;">
               <el-col :span="8">
                 <el-form-item label="时间" prop="kybg.count">
                   <el-input class="w_w" v-model="ruleForm1.kcpmt.date" disabled placeholder=" "></el-input>
@@ -104,7 +109,9 @@
                   <el-input class="w_w" v-model="ruleForm1.kcpmt.date" disabled placeholder=" "></el-input>
                 </el-form-item>
               </el-col>
-            </el-row>
+            </el-row> -->
+
+
           </div>
         </el-tab-pane>
         <el-tab-pane>
@@ -121,111 +128,16 @@
                   @click="downloadFn('sjspb', '公路赔偿事件审批表')">下载文书</el-button>
               </el-col>
             </el-row>
-
-            <el-row>
-
-              <el-col :span="8">
-                <el-form-item label="事件来源" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.sjspb.caseSource" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="受案时间" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.sjspb.saDate" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
+            
+              <sjspbCom :data="ruleForm1.sjspb"></sjspbCom>
+            
 
 
-              <el-col :span="8">
-                <el-form-item label="事件原由" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.sjspb.caseDesc" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-
-            </el-row>
-            <div class="third-title">
-              <p></p>当事人基本情况
-            </div>
-            <div v-for="(t, i) in ruleForm1.sjspb.inners" :key="('3' + i) * Date.now()">
-              <el-row>
-                <el-col :span="8">
-                  <el-form-item label="姓名" prop="kybg.count">
-                    <el-input style="width:150px" class="w_w" v-model="t.dsr.name" disabled placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-
-                <el-col :span="8">
-                  <el-form-item label="性别" prop="kybg.count">
-                    <el-input style="width:150px" class="w_w" v-model="t.dsr.gender" disabled placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-
-                <el-col :span="8">
-                  <el-form-item label="年龄" prop="kybg.count">
-                    <el-input style="width:150px" class="w_w" v-model="t.dsr.age" disabled placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-
-                <el-col :span="8">
-                  <el-form-item label="身份证号" prop="kybg.count">
-                    <el-input class="w_w" v-model="t.dsr.idNumber" disabled placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-
-                <el-col :span="8">
-                  <el-form-item label="住址" prop="kybg.count">
-                    <el-input class="w_w" v-model="t.dsr.address" disabled placeholder=" "></el-input>
-                  </el-form-item>
-
-                </el-col>
-
-                <el-col :span="8">
-                  <el-form-item label="联系电话" prop="kybg.count">
-                    <el-input class="w_w" v-model="t.dsr.phone" disabled placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-              <el-row>
-                <div class="third-title">
-                  <p></p>法人或其他组织
-                </div>
-                <el-col :span="8">
-                  <el-form-item label="名称" prop="kybg.count">
-                    <el-input class="w_w" v-model="t.frmc" disabled placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="法定代表人" prop="kybg.count">
-                    <el-input class="w_w" v-model="t.fddbr" disabled placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="地址" prop="kybg.count">
-                    <el-input class="w_w" v-model="t.dz" disabled placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="24">
-                  <el-form-item label="联系电话" prop="kybg.count">
-                    <el-input class="w_w" v-model="t.lxdh" disabled placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-
-
-                <el-col :span="8">
-                  <el-form-item label="事件基本情况" prop="kybg.count">
-                    <el-input type="textarea" class="w_w" v-model="t.record" :rows="6" disabled
-                      placeholder=" "></el-input>
-                  </el-form-item>
-                </el-col>
-
-              </el-row>
-            </div>
 
           </div>
 
         </el-tab-pane>
+        
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">4</p>公路赔偿事件勘察验查笔录<i class="el-icon-caret-right"></i>
@@ -1041,15 +953,19 @@ import moment from 'moment/moment'
 import axios from 'axios'
 import { getToken } from '@/utils/auth'
 import kybgCom from './components/documentsList/kybgCom.vue'
+import kcpmtCom from './components/documentsList/kcpmtCom.vue'
+import sjspbCom from './components/documentsList/sjspbCom.vue'
 
 export default {
-  components: { kybgCom },
+  components: { kybgCom ,kcpmtCom,sjspbCom},
   data() {
     return {
       // 打印的标题
       printTitle: '',
+      // 打印的id
+      currentId:'',
       print: {
-        id: "print",
+        id: 'print',
         popTitle: this.printTitle||'', // 打印配置页上方标题
         extraHead: "", //最上方的头部文字，附加在head标签上的额外标签,使用逗号分隔
         preview: "", // 是否启动预览模式，默认是false（开启预览模式，可以先预览后打印）
@@ -1064,6 +980,12 @@ export default {
         url: "",
         standard: "",
         extraCss: "",
+        clickMounted(vue) {
+          vue.print.popTitle = vue.printTitle; // 动态设置页眉
+          // console.log(vue.currentId);
+
+          // vue.print.id = vue.currentId;
+        },
       },
       loading: true,
       imgPath: '',
@@ -1712,10 +1634,10 @@ Printing documents
   #print {
     width: 210mm;
     /* A4 纸张宽度 */
-    height: 297mm;
+    height: 299mm;
     /* A4 纸张高度 */
     margin: 0 auto;
-    transform: scale(1);
+    transform: scale(1) translateX(7%);
 
     flex-wrap: wrap;
 

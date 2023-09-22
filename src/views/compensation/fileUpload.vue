@@ -1764,8 +1764,7 @@
           <ShowDoc />
         </div>
 
-        <el-row>
-          <!--          <el-col :span="24">-->
+        <!-- <el-row>
           <div class="list">
             <div class="title">路产损失清单</div>
             <div class="list-item" v-for="(item, index) in ruleForm.lossesInfoList" :key="index + Date.now()">
@@ -1780,23 +1779,8 @@
             <el-form-item label-width="80px" label="总计" prop="claimAmount">
               <el-input class="w_w" v-model="ruleForm.claimAmount" style="width: 164px" disabled></el-input>
             </el-form-item>
-            <!--            <el-form-item label="路产损失清单" style="width:100%">-->
-            <!--              <el-table :data="ruleForm.lossesInfoList" style="width: 1200px">-->
-            <!--                <el-table-column prop="name" align="center" label="名字">-->
-            <!--                </el-table-column>-->
-            <!--                <el-table-column prop="count" align="center" label="数量">-->
-            <!--                  <template slot-scope="scope">-->
-            <!--                    {{ scope.row.count }}{{ scope.row.unit }}-->
-            <!--                  </template>-->
-            <!--                </el-table-column>-->
-            <!--                <el-table-column prop="unitPrice" align="center" label="单价">-->
-            <!--                </el-table-column>-->
-            <!--                <el-table-column prop="subtotal" align="center" label="总价格">-->
-            <!--                </el-table-column>-->
-            <!--              </el-table>-->
-            <!--            </el-form-item>-->
+         
           </div>
-          <!--          </el-col>-->
           <div class="record" style="margin-top:40px;">
             <p class="title">赔补偿记录</p>
             <div class="record-item">
@@ -1848,7 +1832,7 @@
             </div>
 
           </div>
-        </el-row>
+        </el-row> -->
         <!--        <el-divider></el-divider>-->
         <div class="btn">
           <el-button @click="goBack('ruleForm')">返回</el-button>

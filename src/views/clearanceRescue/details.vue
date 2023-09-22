@@ -211,6 +211,69 @@
         </div>
       </div>
 
+      <div class="paifa" v-if="cooperateInformation && cooperateInformation.length > 0">
+        <div class="title">配合信息</div>
+        <div style="padding:16px 0 16px 44px" v-for="c in cooperateInformation" :key="c.id">
+
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">单位名称:</div>
+                <div class="right" :title="c.orgDesc">{{ c.orgDesc }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">清障车号:</div>
+                <div class="right" :title="c.wreckerNumber">{{ c.wreckerNumber }}
+                </div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">清障司机:</div>
+                <div class="right" :title="c.driver">{{ c.driver }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">清障人员:</div>
+                <div class="right" :title="c.personnel">{{ c.personnel }}</div>
+              </div>
+            </el-col>
+          </el-row>
+
+
+          <el-row>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">签发人:</div>
+                <div class="right" :title="c.singLssue">{{ c.singLssue }}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
+                <div class="left">派发时间:</div>
+                <div class="right" :title="c.ypdTime">{{ c.ypdTime }}</div>
+              </div>
+            </el-col>
+
+
+          </el-row>
+
+          <el-row>
+            <el-col :span="24">
+              <div class="tb_item">
+                <div class="left">配合原因:</div>
+                <div class="right" :title="c.coordinateReason">{{ c.coordinateReason }}</div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+
+
+      </div>
+
 
       <div class="progress">
         <div class="title">流程进度</div>
@@ -452,10 +515,10 @@
       <div class="cost-details card"
         v-if="$route.query.id && (detailInfo.rescueCostList && detailInfo.rescueCostList.length > 0)">
         <div class="title">救援费用详情</div>
-        <el-row style="padding: 25px 35px 15px;" v-for="(r,i) in detailInfo.rescueCostList" :key="r.id">
+        <el-row style="padding: 25px 35px 15px;" v-for="(r, i) in detailInfo.rescueCostList" :key="r.id">
           <el-row>
             <div class="tb_item">
-              <div class="left">救援费用{{ i+1 }}：</div>
+              <div class="left">救援费用{{ i + 1 }}：</div>
             </div>
           </el-row>
 
@@ -637,12 +700,14 @@
 <script>
 import moment from "moment";
 import { getDictList } from '@/api/common.js'
-import { getInfo, addClearanceRescue, editHF, fallbackInformation } from '@/api/clearanceRescue/index.js'
+import { getInfo, addClearanceRescue, editHF, fallbackInformation, getIddnfoByParentId } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
   data() {
     return {
+      // 配合信息
+      cooperateInformation: [],
       // 当前哪个流程空驶
       optNotDrive: '',
       active: null,
@@ -863,8 +928,13 @@ export default {
         res.data.rate = Number(res.data.rate)
       }
       this.detailInfo = res.data;
+
+
+      const res2 = await getIddnfoByParentId(this.detailInfo.parentId)
+      this.cooperateInformation = res2.data.filter(t => t.id != this.$route.query.id)
       // console.log(this.detailInfo);
       // let { data } = await fallbackInformation({ id: this.$route.query.id })
+      // 回退信息
       let { data } = await fallbackInformation({ businessId: this.detailInfo.workNumber })
       this.fallbackInfoData = data
       // console.log(data);

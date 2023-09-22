@@ -214,16 +214,16 @@
             </div>
           </el-col>
         </el-row>
-        <!--
-        <el-row>
-        <el-col :span="4">
-          <div class="tb_item">
-            <div class="left">备注:</div>
-            <div class="right">{{ item.remark }}</div>
-          </div>
-        </el-col>
 
-        </el-row> -->
+        <el-row>
+          <el-col :span="4">
+            <div class="tb_item">
+              <div class="left">备注:</div>
+              <div class="right">{{ item.remark }}</div>
+            </div>
+          </el-col>
+
+        </el-row>
 
 
 
@@ -383,7 +383,7 @@
 
         </div>
 
-       
+
 
       </div>
 

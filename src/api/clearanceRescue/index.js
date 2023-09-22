@@ -43,6 +43,15 @@ export function getClearanceRescueSHList(data) {
     data: data
   })
 }
+
+// 清障救援详情(用于其他车辆配合)
+export function getIddnfoByParentId(parentId) {
+  return request({
+    url: `/roadProducts/clearanceRescue/infoByParentId/${parentId}`,
+    method: 'get',
+  })
+}
+
 // 清障救援详情
 export function getInfo(id) {
   return request({

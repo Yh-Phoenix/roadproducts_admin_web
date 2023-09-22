@@ -128,15 +128,8 @@
           </el-row>
 
           <el-row v-show="recipientType != '1'">
-            <el-form-item label="接收人" prop="receiverId">
-              <!-- <el-select v-model="formInline.receiverId" clearable placeholder="请选择">
-                <el-option v-for="item in recipientList" :key="item.deptId" :label="item.deptName"
-                  :value="item.deptId"></el-option>
-              </el-select> -->
-
-              <!-- <el-cascader :key="cascaderKey" :options="recipientList" @change="setGetList"
-                :props="{ value: 'id' }"></el-cascader> -->
-              <el-select v-model="formInline.businessType" clearable placeholder="请选择">
+            <el-form-item label="接收人" prop="orgId">
+              <el-select v-model="formInline.orgId" clearable placeholder="请选择">
                 <el-option v-for="item in recipientList" :key="item.id" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select>
@@ -154,7 +147,7 @@
           <el-row>
             <el-col :span="24">
               <el-form-item label="内容" prop="content">
-                <el-input v-model="formInline.content" type="textarea" placeholder="请输入" />
+                <el-input style="width: 180%;" :rows="5" v-model="formInline.content" type="textarea" placeholder="请输入" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -260,7 +253,7 @@ export default {
           { type: "seq", title: "序号", align: "center" },
           {
             title: "发送人",
-            field: "senderId",
+            field: "updateBy",
             align: "center",
           },
           {
@@ -322,7 +315,7 @@ export default {
           { type: "seq", title: "序号", align: "center" },
           {
             title: "发送人",
-            field: "senderId",
+            field: "updateBy",
             align: "center",
           },
           {
@@ -393,7 +386,7 @@ export default {
         // 接收人类型
         recipientType: '1',
         // 接收人id
-        receiverId: '',
+        orgId: '',
         // 消息内容
         content: '',
         // 附件id
@@ -449,7 +442,10 @@ export default {
       businessMessages: [],
 
       // 新增权限
-      fallbackAuthority: false
+      fallbackAuthority: false,
+
+      // 单选框是否是回显值
+      isEcho: false,
     };
   },
   watch: {
@@ -457,30 +453,27 @@ export default {
     recipientType(nVal, oVal) {
 
       if (nVal != oVal) {
-        this.formInline.recipientType = nVal
+        this.formInline.recipientType = nVal == 1 ? 1 : 2
+        this.formInline.orgId = this.isEcho ? this.formInline.orgId : ''
         switch (nVal) {
           // 选择公司
           case '0':
-            this.formInline.receiverId = ''
             this.getDeptData(1)
             // this.handleRecipientList = this.handleTreeData(this.recipientList, 2)
             this.
               break;
+          // 选择全部
           case '1':
-            this.formInline.receiverId = ''
             break;
           // 选择部门
           case '2':
-            this.formInline.receiverId = ''
             this.getDeptData('100')
             // this.handleRecipientList = this.handleTreeData(this.recipientList, 3)
 
             break;
           // 选择中队
           case '3':
-            this.formInline.receiverId = ''
             this.getDeptData('101,102,103')
-
             // this.handleRecipientList = this.handleTreeData(this.recipientList, 4)
 
             break;
@@ -488,6 +481,9 @@ export default {
             break;
         }
 
+        // 只有第一次进来是回显触发的监听器
+        this.isEcho = false
+        // console.log(this.formInline.recipientType);
       }
 
 
@@ -566,10 +562,10 @@ export default {
         fileUrl: row.fileUrl,
       };
       this.imgsList.push(obj);
-      console.log(this.imgsList);
+      // console.log(this.imgsList);
     },
     _returnResDel(items) {
-      console.log(items);
+      // console.log(items);
       if (!items.id) {
         this.imgsList = this.imgsList.filter(t => t.attachId != items.response.id)
         return
@@ -582,7 +578,8 @@ export default {
 
     // 联级选择框方法
     setGetList(id) {
-      this.formInline.receiverId = id[id.length - 1]
+      // console.log(id);
+      this.formInline.orgId = id[id.length - 1]
 
     },
 
@@ -609,7 +606,7 @@ export default {
         // 接收人类型
         recipientType: '1',
         // 接收人id
-        receiverId: '',
+        orgId: '',
         // 消息内容
         content: '',
         // 附件id
@@ -627,14 +624,36 @@ export default {
       this.dialogFormVisible = true
       this.edit = true
       // 清空数据
-      this.$refs.formInline?.resetFields();
+      this.formInline = {
+        // 消息类型
+        businessType: '',
+        // 接收人类型
+        recipientType: '1',
+        // 接收人id
+        orgId: '',
+        // 消息内容
+        content: '',
+        // 附件id
+        attachId: '',
+      }
       this.recipientType = '1'
-      this.formInline.receiverId = ''
       this.imgsList = []
       this.filesList = []
+
+
       messageNoticeInfo(row.id).then(({ data }) => {
         this.formInline = data
-        this.recipientType = this.formInline.recipientType || '1'
+
+        // console.log(this.formInline.remark);
+
+        // 由于正常修改可能导致没有响应式 从而影响到选择框选了没值 所以通过$set修改
+        this.$set(this.formInline, 'orgId', (this.formInline.remark && this.formInline.remark.split(',')[1]) || '')
+        this.formInline.orgId = this.formInline.orgId ? Number(this.formInline.orgId) : ''
+
+
+        this.recipientType = (this.formInline.remark && this.formInline.remark.split(',')[0]) || '1'
+        this.isEcho = true
+        // console.log(this.formInline.orgId);
 
         // 附件数据设置
         if (data.attachList) {
@@ -685,7 +704,10 @@ export default {
       // console.log(this.imgsList);
       this.formInline.attachName = this.imgsList.map(t => t.name).join(',')
       this.formInline.senderId = this.user.userId
+      // 由于接收人类型和接收人id在详情接口里没有字段 所以暂用备注字段存储
+      this.formInline.remark = this.recipientType + ',' + this.formInline.orgId
 
+      // console.log(this.formInline);
       if (this.edit) {
         editMessageNotice(this.formInline).then(res => {
           if (res.code == 200) {
@@ -727,7 +749,7 @@ export default {
       this.businessMessages = []
 
 
-      const res = await reqMessageNoticeList({ queryType: 1, receiverId: this.user.userId, createBy: this.user.userId });
+      const res = await reqMessageNoticeList({ queryType: 1, receiverId: this.user.userId, createBy: this.user.userId, pageNum: this.tableData.page.currentPage, pageSize: this.tableData.page.pageSize });
       this.tableData.loading = false;
       this.tableData.page.total = res.total;
 
@@ -740,7 +762,7 @@ export default {
 
       this.announcementMessageList = res.rows
 
-      const res2 = await reqMessageNoticeList({ queryType: 2, receiverId: this.user.userId, createBy: this.user.userId });
+      const res2 = await reqMessageNoticeList({ queryType: 2, receiverId: this.user.userId, createBy: this.user.userId, pageNum: this.tableData2.page.currentPage, pageSize: this.tableData2.page.pageSize });
       this.tableData2.loading = false
       this.tableData2.page.total = res2.total
 
@@ -757,8 +779,6 @@ export default {
 
 
 
-
-
     },
 
 
@@ -768,9 +788,14 @@ export default {
       this.recipientList = []
       // 传99可获取全部(公司类型 公司名称 部门 中队)
       let { data } = await getDeptList({ typeStr, optFullPath: 1 })
-   
+
+
       data.map(t => {
-        t.deptName = t.orgFullPath.split(',').join('-')
+
+        if (t.orgFullPath) {
+          t.deptName = t.orgFullPath.split(',').join('-')
+
+        }
 
       })
       this.recipientList = data

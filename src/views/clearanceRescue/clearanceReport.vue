@@ -423,8 +423,10 @@
                   @click.prevent="removeDomain(item)">删除</el-button> -->
                 </el-form-item>
               </el-col>
+            </el-row>
 
-              <el-col :span="6" v-if="index == 0">
+            <el-row v-if="index == 0">
+              <el-col :span="6">
                 <el-form-item label=" ">
 
                   <!-- <el-select @change="setCoordinate" v-model="ruleForm.coordinate" placeholder="请选择">
@@ -451,7 +453,19 @@
                 </el-form-item>
               </el-col>
 
+              <el-col :span="12" v-show="isCooperate">
+                <el-form-item label="配合原因" prop="coordinateReason" :rules="{
+                  required: true,
+                  message: '配合原因不能为空',
+                  trigger: 'blur',
+                }">
+                  <el-input required v-model="ruleForm.coordinateReason" type="textarea" :rows="2" placeholder="请输入配合原因"
+                    style="width: 625px" clearable />
+                </el-form-item>
+              </el-col>
+
             </el-row>
+
 
 
 
@@ -520,6 +534,7 @@ export default {
       // 签发人列表
       qfrList: [],
       ruleForm: {
+        coordinateReason: '',//配合原因
         companyDesc: "",
         singLssue: "", //签发人
         singLssueId: "",
@@ -600,6 +615,7 @@ export default {
         ],
         sectionId: [{ required: true, message: "请选择", trigger: "change" }],
         direction: [{ required: true, message: "请输入", trigger: "blur" }],
+        coordinateReason: [{ required: true, message: "请输入", trigger: "blur" }],
         qzfwf: [{ required: true, message: "请输入", trigger: "blur" }],
         rescuedWreckerNumber: [
           { required: true, message: "请输入", trigger: "blur" },
@@ -698,7 +714,7 @@ export default {
 
     // 选择所属互通
     changessht(type) {
-      if(!type){
+      if (!type) {
         this.ruleForm.direction = ''
       }
       this.roadTypeList.map(e => {
@@ -707,9 +723,9 @@ export default {
           return
         }
       })
-      console.log( this.rampList)
+      console.log(this.rampList)
     },
-    async getlistRoadInfoByTypeData(lineType,type) {
+    async getlistRoadInfoByTypeData(lineType, type) {
       const res = await getlistRoadInfoByType({ lineType, id: this.ruleForm.sectionId })
       this.roadTypeList = res.rows
       if (this.ruleForm.interflowDesc) {
@@ -900,8 +916,8 @@ export default {
         this.getCdList();
         this.getMainRoadInfoData(this.ruleForm.sectionId);
       }
-      if (this.ruleForm.roadSectionType == 2 || this.ruleForm.roadSectionType==3) {
-        this.getlistRoadInfoByTypeData(this.ruleForm.roadSectionType,1)
+      if (this.ruleForm.roadSectionType == 2 || this.ruleForm.roadSectionType == 3) {
+        this.getlistRoadInfoByTypeData(this.ruleForm.roadSectionType, 1)
       }
     },
     async getDptData() {
@@ -982,10 +998,15 @@ export default {
       this.$refs[formName].validate(async (valid) => {
 
         if (valid) {
+
+          this.ruleForm.rescueList.map(t => {
+            t.coordinateReason = this.ruleForm.coordinateReason
+          })
+
           const param = { ...this.ruleForm };
 
-          if(param.roadSectionType == 2){
-            param.direction = this.rampList.filter(e=>e.rampCode==param.direction)[0].rampDesc
+          if (param.roadSectionType == 2) {
+            param.direction = this.rampList.filter(e => e.rampCode == param.direction)[0].rampDesc
           }
           param.incomingCallDate = moment(param.incomingCallDate).format(
             "YYYY-MM-DD hh:mm:ss"

@@ -585,7 +585,7 @@ export default {
     },
     async getData() {
       const res = await getClaim({
-        yearMonth: moment(new Date()).format("YYYY-MM"),
+        yearMonth: (new Date()).format("YYYY-MM"),
       });
       this.pbcData = res.data;
       let arr = res.data.statOrgList.map((e) => {

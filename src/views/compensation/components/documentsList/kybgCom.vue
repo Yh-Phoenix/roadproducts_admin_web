@@ -181,7 +181,7 @@
                 </td>
             </tr>
 
-            <tr v-for="(t,i) in 6" :key="i">
+            <tr v-for="(t, i) in 6" :key="i">
                 <td colspan="2">
                     {{ data && data.kyPersonList[i] ? data.kyPersonList[i].name : '' }}
                 </td>
@@ -196,12 +196,26 @@
                 </td>
                 <td colspan="2">
                     {{ data && data.kyPersonList[i] ? data.kyPersonList[i].name : '' }}
-                    
+
                 </td>
             </tr>
 
 
 
+
+        </table>
+
+        <div class="line">
+            <div class="xuxian"></div>
+            <div class="text">装</div>
+            <div class="dxian"></div>
+            <div class="text">订</div>
+            <div class="dxian"></div>
+            <div class="text">线</div>
+            <div class="xuxian"></div>
+        </div>
+
+        <table border="1" cellspacing="0px" align="center" width="700px">
 
             <tr>
                 <td rowspan="2" colspan="3">
@@ -209,8 +223,10 @@
                 </td>
                 <td rowspan="2" colspan="9">
                     <div class="col-center">
-                        <span>自 {{ data ? data.kyStartTime : '' }}起</span>
-                        <span>至 {{ data ? data.kyEndTime : '' }}止</span>
+                        <span>自 <span style="display: inline-block;min-width: 45px;text-align: right;"
+                                v-for="s in kyStartTime" :key="s">{{ s }}</span> 起</span>
+                        <span>至 <span style="display: inline-block;min-width: 45px;text-align: right;"
+                                v-for="e in kyEndTime" :key="e">{{ e }}</span> 止</span>
                         <span>(该时间需于勘验笔录中勘验时间一致)</span>
                     </div>
                 </td>
@@ -220,8 +236,6 @@
             <tr>
 
             </tr>
-
-
             <tr>
                 <td colspan="1" rowspan="5">
                     <div class="col-center">
@@ -251,7 +265,7 @@
                 </td>
             </tr>
 
-            <tr v-for="i in 4" :key="(i+1)*10">
+            <tr v-for="i in 4" :key="(i + 1) * 10">
                 <td colspan="2">
                     {{ data && data.dsrList[i] ? data.dsrList[i].name : '' }}
                 </td>
@@ -271,7 +285,7 @@
                 </td>
             </tr>
 
-           
+
 
             <tr>
                 <td colspan="1" rowspan="4">
@@ -301,23 +315,23 @@
                 </td>
             </tr>
 
-            <tr v-for="i in 3"  :key="(i + 2) * 20">
+            <tr v-for="i in 3" :key="(i + 2) * 20">
                 <td colspan="2">
-                    {{ data && data.jzPersonList[i+1] ? data.jzPersonList[i+1].name : '' }}
+                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].name : '' }}
                 </td>
 
                 <td colspan="2">
-                    {{ data && data.jzPersonList[i+1] ? data.jzPersonList[i+1].gender : '' }}
+                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].gender : '' }}
                 </td>
                 <td colspan="1">
-                    {{ data && data.jzPersonList[i+1] ? data.jzPersonList[i+1].age : '' }}
+                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].age : '' }}
                 </td>
                 <td colspan="3">
-                    {{ data && data.jzPersonList[i+1] ? data.jzPersonList[i+1].occupation : '' }}
+                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].occupation : '' }}
 
                 </td>
                 <td colspan="2">
-                    {{ data && data.jzPersonList[i+1] ? data.jzPersonList[i+1].name : '' }}
+                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].name : '' }}
                 </td>
             </tr>
 
@@ -339,13 +353,65 @@
 </template>
 
 <script>
+import moment from 'moment';
 export default {
-    props: ['data']
+    props: ['data'],
+    computed: {
+        kyStartTime() {
+            let time = ['年', '月', '日', '时', '分']
+            if (this.data.kyStartTime) {
+                time = [this.data.kyStartTime]
+
+            }
+
+            return time;
+        },
+
+        kyEndTime() {
+            let time = ['年', '月', '日', '时', '分']
+            if (this.data.kyEndTime) {
+
+                time = [this.data.kyEndTime]
+            }
+
+            return time;
+        },
+
+    },
+    mounted() {
+        // console.log(this.data);
+    },
+
 }
 </script>
 
 
 <style lang="scss" scoped>
+.line {
+    margin: 80px 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    font-size: 12px;
+    font-weight: bold;
+
+    .xuxian {
+        width: 140px;
+        border-bottom: 2px dotted #000;
+        margin-bottom: 4px;
+    }
+
+    .dxian {
+        width: 60px;
+        border-bottom: 2px dotted #000;
+        margin-bottom: 4px;
+    }
+
+    .text {
+        padding: 0 2px;
+    }
+}
+
 td {
     text-align: center;
 }
@@ -371,7 +437,7 @@ td {
 
         td {
             width: 12.33%;
-            height: 50px;
+            height: 65px;
         }
     }
 }
