@@ -336,11 +336,39 @@
       <div class="document-list record">
         <div class="title">赔补偿文书</div>
 
-        <div class="document-title" style="margin: 15px auto ;width: 80%;">
+        <!-- <div class="document-title" style="margin: 15px auto ;width: 80%;">
           <el-button style="margin-left: 40px;" @click="lookUpBook(0)" type="primary">查看文书填报</el-button>
-        </div>
+        </div> -->
 
-        <div class="list-table" v-if="documentList.length > 0">
+        <el-row>
+          <el-col style="display: flex;justify-content: end;" :span="23">
+            <el-button type="primary" @click="allDocDownLoad">整体导出已填报文书</el-button>
+          </el-col>
+        </el-row>
+        <div class="table" style="padding: 15px;">
+          <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :loading="table.loading"
+            :columns="columns" :data="documentList">
+            <template #state="{ row }">
+              <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px;">
+
+              </i>
+
+              <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px;">
+
+              </i>
+            </template>
+
+            <template #fileList="{ row }">
+              <p style="color: #1890ff;cursor: pointer;" @click="downloadFn(p.id, p.fileName)" v-for="p in row.fileList"
+                :key="p.id">{{ p.fileName }}</p>
+            </template>
+
+            <template #option="{ rowIndex }">
+              <el-button type="primary" @click="lookUpBook(rowIndex)">查看</el-button>
+            </template>
+          </vxe-grid>
+        </div>
+        <!-- <div class="list-table" v-if="documentList.length > 0">
           <ul v-for="(d, i) in documentList" :key="i">
             <li>
               <div class="th">文书标题</div>
@@ -350,7 +378,7 @@
 
             </li>
             <li v-for="(t, index) in d" :key="t.code">
-              <!-- 数据已经切割了 所以索引值要变一下 -->
+              数据已经切割了 所以索引值要变一下
               <div style="cursor: pointer;" class="td" @click="lookUpBook(i * 7 + index)">{{ t.label }}</div>
               <div class="td">
                 <i v-if="t.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px;">
@@ -366,31 +394,7 @@
               </div>
             </li>
           </ul>
-
-          <!-- <ul>
-            <li>
-              <div class="th">文书标题</div>
-              <div class="th">状态</div>
-              <div class="th">附件</div>
-           
-            </li>
-            <li v-for="t in documentList[1]" :key="t.code">
-              <div class="td">{{ t.label }}</div>
-              <div class="td">
-                <i v-if="t.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px;">
-
-                </i>
-
-                <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px;">
-
-                </i>
-              </div>
-              <div class="td">
-                附件名字
-              </div>
-            </li>
-          </ul> -->
-        </div>
+        </div> -->
       </div>
 
 
@@ -495,70 +499,112 @@ export default {
       documentList: [
         {
           code: 'kybg',
-          label: '公路赔偿事件现场勘察报告',
+          label: '高速公路赔（补）偿事件现场勘察报告',
           state: 0
         },
         {
           code: 'kcpmt',
-          label: '现场勘察平面图',
+          label: '高速公路现场勘察平面图',
           state: 0
         },
-        {
-          code: 'sjspb',
-          label: '公路赔偿事件审批表',
-          state: 0
-        },
-        {
-          code: 'kyjcbl',
-          label: '公路赔偿事件勘察验查笔录',
-          state: 0
-        },
-        {
-          code: 'xwbl',
-          label: '公路赔偿事件询问笔录',
-          state: 0
-        },
-        {
-          code: 'dcbg',
-          label: '公路赔偿事件调查报告',
-          state: 0
-        },
+        // {
+        //   code: 'sjspb',
+        //   label: '公路赔偿事件审批表',
+        //   state: 0
+        // },
+        // {
+        //   code: 'kyjcbl',
+        //   label: '公路赔偿事件勘察验查笔录',
+        //   state: 0
+        // },
+        // {
+        //   code: 'xwbl',
+        //   label: '公路赔偿事件询问笔录',
+        //   state: 0
+        // },
+        // {
+        //   code: 'dcbg',
+        //   label: '公路赔偿事件调查报告',
+        //   state: 0
+        // },
         {
           code: 'tzs',
-          label: '公路赔偿通知书',
+          label: '高速公路赔（补）偿通知书',
           state: 0
         },
         {
           code: 'zfyj',
-          label: '驾驶证行车证复印件',
+          label: '高速公路驾驶证行车证复印件',
           state: 0
         },
         {
           code: 'zp',
-          label: '照片',
+          label: '高速公路事件现场照片',
           state: 0
         },
         {
           code: 'pjfyj',
-          label: '票据复印件',
+          label: '高速公路票据复印件',
           state: 0
         },
         {
           code: 'hz',
-          label: '公路赔偿事件管理文书送达回证',
+          label: '高速公路赔（补）偿通知书送达回证',
           state: 0
         },
         {
           code: 'jabg',
-          label: '公路赔偿事件结案报告',
+          label: '高速公路赔（补）偿事件结案报告',
           state: 0
         },
         {
           code: 'pcxy',
-          label: '高速公路路产赔偿协议',
+          label: '高速公路路产赔（补）偿协议',
           state: 0
         },
-      ]
+      ],
+
+      table: {
+        loading: false,
+        page: {
+          total: 0,
+          currentPage: 1,
+          pageSize: 10,
+          align: 'left',
+          pageSizes: [10, 20, 50],
+          layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
+            'Total'],
+          perfect: true
+        },
+        datas: []
+      },
+
+      columns: [
+        { type: "seq", title: "序号", align: "center" },
+        {
+          title: "文书标题",
+          field: "label",
+          align: "center"
+        },
+
+        {
+          title: "状态",
+          slots: { default: 'state' },
+          align: "center"
+        },
+        {
+          title: "附件",
+          // field: "label",
+          slots: { default: 'fileList' },
+
+          align: "center"
+        },
+        {
+          title: "操作",
+          slots: { default: 'option' },
+          align: "center"
+        }
+      ],
 
     };
   },
@@ -572,6 +618,11 @@ export default {
     this.getData();
   },
   methods: {
+
+    //   全部文书下载
+    allDocDownLoad() {
+      download(`/roadProducts/pbcDocData/downloadAll/${this.$route.query.id}`, {}, '赔补偿.zip')
+    },
 
     // 附件下载
     downloadFn(id, name) {
@@ -631,10 +682,10 @@ export default {
 
 
       // 切成两边
-      let arr = []
-      arr[0] = this.documentList.slice(0, 7)
-      arr[1] = this.documentList.slice(7)
-      this.documentList = arr
+      // let arr = []
+      // arr[0] = this.documentList.slice(0, 7)
+      // arr[1] = this.documentList.slice(7)
+      // this.documentList = arr
 
 
     },
@@ -720,6 +771,7 @@ export default {
     },
     //   查看文书字段填报信息
     lookUpBook(activeIndex) {
+      //  console.log(activeIndex);
       this.$router.push({ path: `/compensationManagement/compensationFileUpload?id=${this.$route.query.id}`, query: { activeIndex } })
     },
   },

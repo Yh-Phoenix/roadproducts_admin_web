@@ -455,7 +455,7 @@
 
               <el-col :span="12" v-show="isCooperate">
                 <el-form-item label="配合原因" prop="coordinateReason" :rules="{
-                  required: true,
+                  required: isCooperate?true:false,
                   message: '配合原因不能为空',
                   trigger: 'blur',
                 }">

@@ -135,8 +135,11 @@
                     <div class="col-center">
                         <span>勘</span>
                         <span>验</span>
-                        <span>记</span>
-                        <span>录</span>
+                        <span>情</span>
+                        <span>况</span>
+                        <span>及</span>
+                        <span>结</span>
+                        <span>果</span>
                     </div>
 
                 </td>

@@ -6,21 +6,21 @@
       <el-tabs v-model="activeIndex" tab-position="left" style="padding:10px">
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">1</p>公路赔偿事件现场勘察报告<i class="el-icon-caret-right"></i>
+            <p class="p">1</p> <p class="label-text">高速公路赔（补）偿事件现场勘察报告</p> <i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>公路赔偿事件现场勘察报告</span></div>
+                <div class="second-title"><span>高速公路赔（补）偿事件现场勘察报告</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('kybg', '公路赔偿事件现场勘察报告')">下载文书</el-button>
+                  @click="downloadFn('kybg', '高速公路赔（补）偿事件现场勘察报告')">下载文书</el-button>
               </el-col>
 
               <el-col  :span="14" style="display: flex;justify-content: end;">
                 <el-button  v-print="print" style="margin-left: 10px" size="small" type="warning"
-                  icon="el-icon-printer" @click="printTitle='公路赔偿事件现场勘察报告'">打印文书</el-button>
+                  icon="el-icon-printer" @click="printTitle='高速公路赔（补）偿事件现场勘察报告'">打印文书</el-button>
               </el-col>
             </el-row>
 
@@ -33,18 +33,18 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">2</p>现场勘察平面图<i class="el-icon-caret-right"></i>
+            <p class="p">2</p><p class="label-text">高速公路现场勘察平面图</p><i class="el-icon-caret-right"></i>
 
 
           </div>
           <div class="box">
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>现场勘察平面图</span></div>
+                <div class="second-title"><span>高速公路现场勘察平面图</span></div>
               </el-col>
               <el-col :span="4">
-                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('kcpmt', '现场勘察平面图')">下载文书</el-button>
+                <el-button  style="margin-left: 10px;" size="small" type="warning" icon="el-icon-download"
+                  @click="downloadFn('kcpmt', '高速公路现场勘察平面图')">下载文书</el-button>
               </el-col>
               
             </el-row>
@@ -53,68 +53,12 @@
             </div>
 
 
-            <!-- <div class="img-div" style="margin: 0 auto; width:150px; height:150px">
-              <el-image style="width: 100%; height: 100%" :src="imgPath + ruleForm1.kcpmt.kcpmt.path"
-                :preview-src-list="[imgPath + ruleForm1.kcpmt.kcpmt.path]">
-              </el-image>
-             
-            </div> -->
 
-            <!-- <el-row style="margin-top: 10px;">
-              <el-col :span="8">
-                <el-form-item label="时间" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kcpmt.date" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="地点" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kcpmt.location" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-
-              <el-col :span="8">
-                <el-form-item label="车辆" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kcpmt.car" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="出事人" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kcpmt.dsr" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="勘查单位" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kcpmt.unit" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="勘查人" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kcpmt.kcr" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-
-              <el-col :span="8">
-                <el-form-item label="被勘查人" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kcpmt.bkcr" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="时间" prop="kybg.count">
-                  <el-input class="w_w" v-model="ruleForm1.kcpmt.date" disabled placeholder=" "></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row> -->
 
 
           </div>
         </el-tab-pane>
-        <el-tab-pane>
+        <!-- <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">3</p>公路赔偿事件审批表<i class="el-icon-caret-right"></i>
           </div>
@@ -136,9 +80,9 @@
 
           </div>
 
-        </el-tab-pane>
+        </el-tab-pane> -->
         
-        <el-tab-pane>
+        <!-- <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">4</p>公路赔偿事件勘察验查笔录<i class="el-icon-caret-right"></i>
           </div>
@@ -285,8 +229,8 @@
               </el-col>
             </el-row>
           </div>
-        </el-tab-pane>
-        <el-tab-pane>
+        </el-tab-pane> -->
+        <!-- <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">5</p>公路赔偿事件询问笔录<i class="el-icon-caret-right"></i>
           </div>
@@ -382,8 +326,8 @@
 
             </el-row>
           </div>
-        </el-tab-pane>
-        <el-tab-pane>
+        </el-tab-pane> -->
+        <!-- <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">6</p>公路赔偿事件调查报告<i class="el-icon-caret-right"></i>
           </div>
@@ -499,32 +443,24 @@
                 </el-col>
               </el-row>
 
-              <!--      <p>备注</p>-->
-              <!--      <el-row>-->
-              <!--        <el-col :span="8">-->
-              <!--          <el-form-item label="" prop="">-->
-              <!--            <el-input type="textarea" class="w_w" v-model="ruleForm1.dcbg.inners[0].remark" disabled></el-input>-->
-              <!--          </el-form-item>-->
-              <!--        </el-col>-->
-              <!--      </el-row>-->
 
 
             </el-form>
           </div>
-        </el-tab-pane>
+        </el-tab-pane> -->
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">7</p>公路赔偿通知书<i class="el-icon-caret-right"></i>
+            <p class="p">3</p><p class="label-text">高速公路赔（补）偿通知书</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>公路赔偿通知书</span></div>
+                <div class="second-title"><span>高速公路赔（补）偿通知书</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('tzs', '公路赔偿通知书')">下载文书</el-button>
+                  @click="downloadFn('tzs', '高速公路赔（补）偿通知书')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -600,18 +536,18 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">8</p>驾驶证行车证复印件<i class="el-icon-caret-right"></i>
+            <p class="p">4</p><p class="label-text">高速公路驾驶证行车证复印件</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>驾驶证行车证复印件</span></div>
+                <div class="second-title"><span>高速公路驾驶证行车证复印件</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('zfyj', '驾驶证行车证复印件')">下载文书</el-button>
+                  @click="downloadFn('zfyj', '高速公路驾驶证行车证复印件')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -649,18 +585,18 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">9</p>照片<i class="el-icon-caret-right"></i>
+            <p class="p">5</p><p class="label-text">高速公路事件现场照片</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>照片</span></div>
+                <div class="second-title"><span>高速公路事件现场照片</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('zp', '照片')">下载文书</el-button>
+                  @click="downloadFn('zp', '高速公路事件现场照片')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -703,18 +639,18 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">10</p>票据复印件<i class="el-icon-caret-right"></i>
+            <p class="p">6</p><p class="label-text">高速公路票据复印件</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>票据复印件</span></div>
+                <div class="second-title"><span>高速公路票据复印件</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('pjfyj', '票据复印件')">下载文书</el-button>
+                  @click="downloadFn('pjfyj', '高速公路票据复印件')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -733,24 +669,24 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">11</p>公路赔偿事件管理文书送达回证<i class="el-icon-caret-right"></i>
+            <p class="p">7</p><p class="label-text">高速公路赔（补）偿通知书送达回证</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>公路赔偿事件管理文书送达回证</span></div>
+                <div class="second-title"><span>高速公路赔（补）偿通知书送达回证</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('hz', '公路赔偿事件管理文书送达回证')">下载文书</el-button>
+                  @click="downloadFn('hz', '高速公路赔（补）偿通知书送达回证')">下载文书</el-button>
               </el-col>
             </el-row>
 
             <el-row>
               <el-col :span="8">
                 <el-form-item label="事件编号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.caseNumber" disabled></el-input>
+                  <el-input class="w_w" v-model="ruleForm1.hz.caseNumber" disabled></el-input>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
@@ -805,17 +741,17 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">12</p>公路赔偿事件结案报告<i class="el-icon-caret-right"></i>
+            <p class="p">8</p><p class="label-text">高速公路赔（补）偿事件结案报告</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>公路赔偿事件结案报告</span></div>
+                <div class="second-title"><span>高速公路赔（补）偿事件结案报告</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('jabg', '公路赔偿事件结案报告')">下载文书</el-button>
+                  @click="downloadFn('jabg', '高速公路赔（补）偿事件结案报告')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -864,17 +800,17 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">13</p>高速公路路产赔偿协议<i class="el-icon-caret-right"></i>
+            <p class="p">9</p><p class="label-text">高速公路路产赔（补）偿协议</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路路产赔偿协议</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿协议</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('pcxy', '高速公路路产赔偿协议')">下载文书</el-button>
+                  @click="downloadFn('pcxy', '高速公路路产赔（补）偿协议')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -1316,13 +1252,14 @@ export default {
         res => {
           this.ruleForm1 = res.data
 
-          console.log(this.ruleForm1);
+
+          // console.log(this.ruleForm1);
           for (const key in this.ruleForm1) {
             if (!this.ruleForm1[key]) {
               this.ruleForm1[key] = {}
             }
           }
-          console.log(this.ruleForm1);
+          // console.log(this.ruleForm1);
 
           // 数据处理
           if (!this.ruleForm1.kybg.bhPersonList) {
@@ -1377,28 +1314,28 @@ export default {
             }
           }
           // 公路赔偿事件勘察验查笔录数据处理
-          if (!this.ruleForm1.kyjcbl.kcrList || this.ruleForm1.kyjcbl.kcrList.length == 0) {
-            this.ruleForm1.kyjcbl.kcrList = [
-              {
-                name: '',
-                occupation: ''
-              }
-            ]
-          }
-          if (!this.ruleForm1.kyjcbl.dsrList || this.ruleForm1.kyjcbl.dsrList.length == 0) {
-            this.ruleForm1.kyjcbl.dsrList = [
-              {
-                name: '',
-                occupation: ''
-              }
-            ]
-          }
-          if (!this.ruleForm1.kyjcbl.jlr) {
-            this.ruleForm1.kyjcbl.jlr = {
-              name: '',
-              occupation: ''
-            }
-          }
+          // if (!this.ruleForm1.kyjcbl.kcrList || this.ruleForm1.kyjcbl.kcrList.length == 0) {
+          //   this.ruleForm1.kyjcbl.kcrList = [
+          //     {
+          //       name: '',
+          //       occupation: ''
+          //     }
+          //   ]
+          // }
+          // if (!this.ruleForm1.kyjcbl.dsrList || this.ruleForm1.kyjcbl.dsrList.length == 0) {
+          //   this.ruleForm1.kyjcbl.dsrList = [
+          //     {
+          //       name: '',
+          //       occupation: ''
+          //     }
+          //   ]
+          // }
+          // if (!this.ruleForm1.kyjcbl.jlr) {
+          //   this.ruleForm1.kyjcbl.jlr = {
+          //     name: '',
+          //     occupation: ''
+          //   }
+          // }
           // 行驶证、驾驶证及身份证复印件数据处理
           if (!this.ruleForm1.zfyj.inners || this.ruleForm1.zfyj.inners.length == 0) {
             this.ruleForm1.zfyj.inners = [
@@ -1434,62 +1371,62 @@ export default {
             this.ruleForm1.zp.inners[0].images = []
           }
           //公路赔偿事件询问笔录数据处理
-          if (!this.ruleForm1.xwbl.inners || this.ruleForm1.xwbl.inners?.length == 0) {
-            this.ruleForm1.xwbl.inners = [{
-              relation: '',
-              yb: '',
-              person: {
-                name: '',
-                gender: '',
-                age: '',
-                address: '',
-                phone: '',
-                occupation: ''
-              }
-            }]
-          }
-          if (!this.ruleForm1.xwbl.inners[0].person || this.ruleForm1.xwbl.inners[0].person == {}) {
-            this.ruleForm1.xwbl.inners[0].person = {
-              name: '',
-              gender: '',
-              age: '',
-              address: '',
-              phone: '',
-              occupation: ''
-            }
-          }
+          // if (!this.ruleForm1.xwbl.inners || this.ruleForm1.xwbl.inners?.length == 0) {
+          //   this.ruleForm1.xwbl.inners = [{
+          //     relation: '',
+          //     yb: '',
+          //     person: {
+          //       name: '',
+          //       gender: '',
+          //       age: '',
+          //       address: '',
+          //       phone: '',
+          //       occupation: ''
+          //     }
+          //   }]
+          // }
+          // if (!this.ruleForm1.xwbl.inners[0].person || this.ruleForm1.xwbl.inners[0].person == {}) {
+          //   this.ruleForm1.xwbl.inners[0].person = {
+          //     name: '',
+          //     gender: '',
+          //     age: '',
+          //     address: '',
+          //     phone: '',
+          //     occupation: ''
+          //   }
+          // }
           // 公路赔偿事件调查报告数据处理
-          if (!this.ruleForm1.dcbg.inners || this.ruleForm1.dcbg.inners.length == 0) {
-            this.ruleForm1.dcbg.inners = [{
-              record: '',
-              remark: '',
-              dbr: '',
-              dsr: {
-                name: '',
-                address: '',
-                occupation: '',
-                carModel: '',
-                carPlate: '',
-                carAddress: ''
-              }
-            }]
-          }
-          if (!this.ruleForm1.dcbg.dcrList || this.ruleForm1.dcbg.dcrList.length == 0) {
-            this.ruleForm1.dcbg.dcrList = [{
-              name: '',
-              idNumber: ''
-            }]
-          }
-          if (!this.ruleForm1.dcbg.inners[0].dsr || this.ruleForm1.dcbg.inners[0].dsr == {}) {
-            this.ruleForm1.dcbg.inners[0].dsr = {
-              name: '',
-              address: '',
-              occupation: '',
-              carModel: '',
-              carPlate: '',
-              carAddress: ''
-            }
-          }
+          // if (!this.ruleForm1.dcbg.inners || this.ruleForm1.dcbg.inners.length == 0) {
+          //   this.ruleForm1.dcbg.inners = [{
+          //     record: '',
+          //     remark: '',
+          //     dbr: '',
+          //     dsr: {
+          //       name: '',
+          //       address: '',
+          //       occupation: '',
+          //       carModel: '',
+          //       carPlate: '',
+          //       carAddress: ''
+          //     }
+          //   }]
+          // }
+          // if (!this.ruleForm1.dcbg.dcrList || this.ruleForm1.dcbg.dcrList.length == 0) {
+          //   this.ruleForm1.dcbg.dcrList = [{
+          //     name: '',
+          //     idNumber: ''
+          //   }]
+          // }
+          // if (!this.ruleForm1.dcbg.inners[0].dsr || this.ruleForm1.dcbg.inners[0].dsr == {}) {
+          //   this.ruleForm1.dcbg.inners[0].dsr = {
+          //     name: '',
+          //     address: '',
+          //     occupation: '',
+          //     carModel: '',
+          //     carPlate: '',
+          //     carAddress: ''
+          //   }
+          // }
           // 公路赔偿通知书数据处理
           if (!this.ruleForm1.tzs) this.ruleForm1.tzs = {
             caseNumber: '',
@@ -1697,6 +1634,13 @@ Printing documents
     align-items: center;
     line-height: 62px;
 
+    .label-text {
+      max-width: 70%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .p {
       margin: 0;
       width: 22px;
@@ -1716,6 +1660,7 @@ Printing documents
 
   .box {
     padding: 0 29px;
+    z-index: 1;
   }
 }
 
@@ -1756,6 +1701,7 @@ Printing documents
   text-align: center;
   line-height: 35px;
   margin-bottom: 23px;
+  padding:0 8px;
 
   span {
     font-size: 14px;

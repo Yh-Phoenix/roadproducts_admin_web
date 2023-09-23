@@ -132,7 +132,7 @@
 
         </el-row>
 
-        <el-row>
+        <el-row style="padding-bottom: 5px;">
           <el-col :span="12">
             <el-form-item v-if="form.userId == undefined" label="用户账号" prop="userName">
               <el-input v-model="form.userName" placeholder="请输入用户账号" maxlength="30" />
@@ -396,7 +396,8 @@ export default {
         ],
         password: [
           { required: true, message: "用户密码不能为空", trigger: "blur" },
-          { min: 5, max: 20, message: '用户密码长度必须介于 5 和 20 之间', trigger: 'blur' }
+           
+          { pattern:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/, min: 5, max: 20, message: '密码包括字母大小写（区分大小写）、数字、符号，最少8位数！', trigger: 'blur' }
         ],
         email: [
           {

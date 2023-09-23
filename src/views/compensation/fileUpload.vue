@@ -4,12 +4,12 @@
     element-loading-background="#ffffff">
     <div class="com_details">
       <el-form :model="ruleForm" :rules="rules" :label-width="labelWidth" ref="ruleForm" class="demo-ruleForm">
-        <div class="header">
+        <div class="header" v-if="isShow">
           <div>
             <p>!</p> 注意：全部文书材料必须上传，否则审批可能不通过。
           </div>
         </div>
-        <div class="base">
+        <div class="base" v-if="isShow">
           <div class="title">
             基础数据
             <!--          <el-popover placement="right" width="400" trigger="click">-->
@@ -38,7 +38,7 @@
             </el-select> -->
           </el-form-item>
           <el-button style="position: absolute;top:52px; left:800px;" type="primary"
-            @click="allDocDownLoad">整体导出</el-button>
+            @click="allDocDownLoad">整体导出已填报文书</el-button>
         </div>
 
 
@@ -1362,7 +1362,7 @@
             <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>1</p>公路赔偿事件现场勘察报告
+                  <p>1</p>高速公路赔（补）偿事件现场勘察报告
                 </div>
                 <!--              <el-form-item label="公路赔偿事件现场勘察报告">-->
 
@@ -1374,7 +1374,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload('kybg', '公路赔偿事件现场勘察报告')" icon="el-icon-download">模板下载
+                    @click="handleDownload('kybg', '高速公路赔（补）偿事件现场勘察报告')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[1], ruleForm.doc[fileKey[1]])">在线编辑</el-button>-->
@@ -1382,14 +1382,14 @@
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(1)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('kybg', '公路赔偿事件现场勘察报告')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('kybg', '高速公路赔（补）偿事件现场勘察报告')" icon="el-icon-download">下载文书
                   </el-button>
 
                 </div>
               </div>
               <div class="bg-div">
                 <div>
-                  <p>2</p>现场勘察平面图
+                  <p>2</p>高速公路现场勘察平面图
                 </div>
                 <div style="margin-right:50px; display: flex;align-items: center;justify-content: space-around;">
                   <upload-file :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"
@@ -1398,7 +1398,7 @@
                   <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[2]].length > 0"
                   @click="handleOnlineEdit(ruleForm.doc[fileKey[2]])">在线编辑</el-button> -->
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[2], '现场勘察平面图')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[2], '高速公路现场勘察平面图')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[2], ruleForm.doc[fileKey[2]])">在线编辑</el-button>-->
@@ -1406,19 +1406,17 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('kcpmt', '现场勘察平面图')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('kcpmt', '高速公路现场勘察平面图')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
             </div>
             <div class="line-container">
-              <div class="bg-div">
+              <!-- <div class="bg-div">
                 <div>
                   <p>3</p>公路赔偿事件审批表
                 </div>
 
-                <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[0]].length > 0"
-                  @click="handleOnlineEdit(ruleForm.doc[fileKey[0]])">在线编辑</el-button> -->
                 <div style="margin-right:50px;display: flex;align-items: center;justify-content: space-around;">
                   <upload-file :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
                     @returnResDel="_returnResDel">
@@ -1426,8 +1424,7 @@
                   <el-button style="margin-left: 10px" size="small" type="primary"
                     @click="handleDownload(fileKey[0], '公路赔偿事件审批表')" icon="el-icon-download">模板下载
                   </el-button>
-                  <!--              <el-button style="margin-left: 10px" size="small" type="primary" v-if="ruleForm.doc[fileKey[0]].length < 2"-->
-                  <!--                @click="handleEdit(fileKey[0])">在线编辑</el-button>-->
+                 
                   <el-button style="margin-left: 10px" size="small" type="success"
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(0)" icon="el-icon-edit">在线编辑
                   </el-button>
@@ -1435,15 +1432,12 @@
                     @click="downloadDoc('sjspb', '公路赔偿事件审批表')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
-              </div>
-              <div class="bg-div">
+              </div> -->
+              <!-- <div class="bg-div">
                 <div>
                   <p>4</p>公路赔偿事件勘察验查笔录
                 </div>
-                <!-- <el-form-item label="公路赔偿事件勘察验查笔录"> -->
-
-                <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[3]].length > 0"
-                  @click="handleOnlineEdit(ruleForm.doc[fileKey[3]])">在线编辑</el-button> -->
+               
                 <div style="margin-right:50px;display: flex;align-items: center;justify-content: space-around;">
                   <upload-file :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"
                     @returnResDel="_returnResDel">
@@ -1451,30 +1445,24 @@
                   <el-button style="margin-left: 10px" size="small" type="primary"
                     @click="handleDownload('kyjcbl', '公路赔偿事件勘察验查笔录')" icon="el-icon-download">模板下载
                   </el-button>
-                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                  <!--                @click="handleEdit(fileKey[3])">在线编辑</el-button>-->
+                 
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(3)"
                     icon="el-icon-edit">在线编辑
                   </el-button>
 
-                  <!-- <upload :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
-                    @returnResDel="_returnResDel" /> -->
-
+                 
                   <el-button style="margin-left: 10px" size="small" type="warning"
                     @click="downloadDoc('kyjcbl', '公路赔偿事件勘察验查笔录')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
-              </div>
+              </div> -->
             </div>
             <div class="line-container">
-              <div class="bg-div">
+              <!-- <div class="bg-div">
                 <div>
                   <p>5</p>公路赔偿事件询问笔录
                 </div>
-                <!--              <el-form-item label="公路赔偿事件询问笔录">-->
-
-                <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[5]].length > 0"
-                  @click="handleOnlineEdit(ruleForm.doc[fileKey[5]])">在线编辑</el-button> -->
+              
                 <div style="margin-right:50px;display: flex;align-items: center;justify-content: space-around;">
                   <upload-file :keyId="fileKey[5]" :filesList="fileKey.doc[fileKey[5]]" @returnRes="_returnRes"
                     @returnResDel="_returnResDel">
@@ -1483,8 +1471,7 @@
                   <el-button style="margin-left: 10px" size="small" type="primary"
                     @click="handleDownload(fileKey[5], '公路赔偿事件询问笔录')" icon="el-icon-download">模板下载
                   </el-button>
-                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                  <!--                @click="handleEdit(fileKey[5])">在线编辑</el-button>-->
+                
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(7)"
                     icon="el-icon-edit">在线编辑
                   </el-button>
@@ -1492,15 +1479,13 @@
                     @click="downloadDoc('xwbl', '公路赔偿事件询问笔录')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
-              </div>
-              <div class="bg-div">
+              </div> -->
+
+              <!-- <div class="bg-div">
                 <div>
                   <p>6</p>公路赔偿事件调查报告
                 </div>
-                <!--              <el-form-item label="公路赔偿事件调查报告">-->
-
-                <!-- <el-button size="small" type="primary" style="margin-left: 10px" v-if="ruleForm.doc[fileKey[6]].length > 0"
-                  @click="handleOnlineEdit(ruleForm.doc[fileKey[6]])">在线编辑</el-button> -->
+               
                 <div style="margin-right:50px;display: flex;align-items: center;justify-content: space-around;">
                   <upload-file :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
                     @returnResDel="_returnResDel">
@@ -1508,8 +1493,6 @@
                   <el-button style="margin-left: 10px" size="small" type="primary"
                     @click="handleDownload(fileKey[6], '公路赔偿事件调查报告')" icon="el-icon-download">模板下载
                   </el-button>
-                  <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
-                  <!--                @click="handleEdit(fileKey[6])">在线编辑</el-button>-->
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(8)"
                     icon="el-icon-edit">在线编辑
                   </el-button>
@@ -1517,12 +1500,15 @@
                     @click="downloadDoc('dcbg', '公路赔偿事件调查报告')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
-              </div>
+              </div> -->
+
             </div>
+
+
             <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>7</p>公路赔偿通知书
+                  <p>3</p>高速公路赔（补）偿通知书
                 </div>
                 <!--              <el-form-item label="公路赔偿通知书">-->
 
@@ -1534,14 +1520,14 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[7], '公路赔偿通知书')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[7], '高速公路赔（补）偿通知书')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[7])">在线编辑</el-button>-->
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(9)"
                     icon="el-icon-edit">在线编辑
                   </el-button>
-                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('tzs', '公路赔偿通知书')"
+                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('tzs', '公路高速公路赔（补）偿通知书赔偿通知书')"
                     icon="el-icon-download">下载文书
                   </el-button>
                   <!-- <el-button style="margin-left: 10px" size="small" type="warning"
@@ -1551,7 +1537,7 @@
               </div>
               <div class="bg-div">
                 <div>
-                  <p>8</p>公路赔偿通知书(存根)
+                  <p>4</p>高速公路赔（补）偿通知书（存根）
                 </div>
                 <!--              <el-form-item label="公路赔偿通知书">-->
 
@@ -1563,7 +1549,7 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[14], '公路赔偿通知书(存根)')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[14], '高速公路赔（补）偿通知书（存根）')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[7])">在线编辑</el-button>-->
@@ -1571,7 +1557,7 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('tzs_cg', '公路赔偿通知书(存根)')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('tzs_cg', '高速公路赔（补）偿通知书（存根）')" icon="el-icon-download">下载文书
                   </el-button>
                   <!-- <el-button style="margin-left: 10px" size="small" type="warning"
                     @click="downloadDoc('tzs_cg', '公路赔偿通知书（存根）')" icon="el-icon-download">下载通知书存根
@@ -1584,7 +1570,7 @@
             <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>9</p>行驶证、驾驶证及身份证复印件
+                  <p>5</p>高速公路驾驶证行车证复印件
                 </div>
                 <!--              <el-form-item label="驾驶证行车证复印件">-->
 
@@ -1597,7 +1583,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload('zfyj', '行驶证、驾驶证及身份证复印件')" icon="el-icon-download">模板下载
+                    @click="handleDownload('zfyj', '高速公路驾驶证行车证复印件')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[8])">在线编辑</el-button>-->
@@ -1605,13 +1591,13 @@
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(4)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('zfyj', '驾驶证行车证复印件')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('zfyj', '高速公路驾驶证行车证复印件')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
               <div class="bg-div">
                 <div>
-                  <p>10</p>照片
+                  <p>6</p>高速公路事件现场照片
                 </div>
                 <!--              <el-form-item label="照片">-->
 
@@ -1623,14 +1609,14 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[9], '照片')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[9], '高速公路事件现场照片')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--             <el-button style="margin-left: 10px" size="small" type="primary"&ndash;&gt;-->
                   <!--              @click="handleEdit(fileKey[9])">在线编辑</el-button>-->
                   <el-button style="margin-left: 10px" size="small" type="success"
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(5)" icon="el-icon-edit">在线编辑
                   </el-button>
-                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('zp', '照片')"
+                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('zp', '高速公路事件现场照片')"
                     icon="el-icon-download">下载文书
                   </el-button>
                 </div>
@@ -1639,7 +1625,7 @@
             <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>11</p>票据复印件
+                  <p>7</p>高速公路票据复印件
                 </div>
                 <!--              <el-form-item label="票据复印件">-->
 
@@ -1651,21 +1637,21 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[10], '票据复印件')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[10], '高速公路票据复印件')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                         @click="handleEdit(fileKey[10])">在线编辑</el-button>-->
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(13)"
                     icon="el-icon-edit">在线编辑
                   </el-button>
-                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('pjfyj', '票据复印件')"
+                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('pjfyj', '高速公路票据复印件')"
                     icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
               <div class="bg-div">
                 <div>
-                  <p>12</p>公路赔偿事件管理文书送达回证
+                  <p>8</p>高速公路赔（补）偿通知书送达回证
                 </div>
                 <!--              <el-form-item label="公路赔偿事件管理文书送达回证">-->
 
@@ -1677,7 +1663,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[11], '公路赔偿事件管理文书送达回证')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[11], '高速公路赔（补）偿通知书送达回证')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[11])">在线编辑</el-button>-->
@@ -1685,7 +1671,7 @@
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(10)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('hz', '公路赔偿事件管理文书送达回证')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('hz', '高速公路赔（补）偿通知书送达回证')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -1694,7 +1680,7 @@
             <div class="line-container">
               <div class="bg-div">
                 <div class="div-title">
-                  <p>13</p>公路赔偿事件结案报告
+                  <p>9</p>高速公路赔（补）偿事件结案报告
                 </div>
                 <!--              <el-form-item label="公路赔偿事件结案报告">-->
 
@@ -1706,7 +1692,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[12], '公路赔偿事件结案报告')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[12], '高速公路赔（补）偿事件结案报告')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[12])">在线编辑</el-button>-->
@@ -1714,13 +1700,13 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('jabg', '公路赔偿事件结案报告')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('jabg', '高速公路赔（补）偿事件结案报告')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
               <div class="bg-div">
                 <div>
-                  <p>14</p>高速公路路产赔偿协议
+                  <p>10</p>高速公路路产赔（补）偿协议
                 </div>
                 <!-- <el-form-item label="高速公路路产赔偿协议"> -->
 
@@ -1731,7 +1717,7 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[15], '高速公路路产赔偿协议')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[15], '高速公路路产赔（补）偿协议')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[12])">在线编辑</el-button>-->
@@ -1739,7 +1725,7 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('pcxy', '高速公路路产赔偿协议')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('pcxy', '高速公路路产赔（补）偿协议')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
 
@@ -1748,7 +1734,7 @@
             <el-col :span="24">
               <div class="bg-div">
                 <div>
-                  <p>15</p>路产损失清单
+                  <p>11</p>路产损失清单
                 </div>
                 <!--              <el-form-item label="导出清单">-->
                 <div style="margin-right:50px">
@@ -1764,7 +1750,7 @@
           <ShowDoc />
         </div>
 
-        <!-- <el-row>
+        <el-row v-if="isShow">
           <div class="list">
             <div class="title">路产损失清单</div>
             <div class="list-item" v-for="(item, index) in ruleForm.lossesInfoList" :key="index + Date.now()">
@@ -1832,12 +1818,13 @@
             </div>
 
           </div>
-        </el-row> -->
+        </el-row>
         <!--        <el-divider></el-divider>-->
         <div class="btn">
           <el-button @click="goBack('ruleForm')">返回</el-button>
           <el-button type="primary" @click="submitForm('ruleForm', 0)" v-if="isShow">保存</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 3)" v-show="isShow&&ruleForm.completionStatus==1">提交审核</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm', 3)"
+            v-show="isShow && ruleForm.completionStatus == 1">提交审核</el-button>
         </div>
       </el-form>
     </div>
@@ -1871,14 +1858,14 @@ export default {
     return {
 
       // 办结状态列表
-      completionStatusList:[
+      completionStatusList: [
         {
-          label:'未办结',
-          id:0
+          label: '未办结',
+          id: 0
         },
         {
-          label:'已办结',
-          id:1
+          label: '已办结',
+          id: 1
         },
       ],
 
@@ -1957,9 +1944,9 @@ export default {
         claimAmount: 0,
         receivedAmount: '',
         unreceivedAmount: '',
-        completionDate:'',
-        completionStatus:'',
-        notCompletionReason:'',
+        completionDate: '',
+        completionStatus: '',
+        notCompletionReason: '',
         doc: {
           sjspb: [],
           kcbg: [],
@@ -2290,8 +2277,8 @@ export default {
         }
       },
       rules: {
-        
-        notCompletionReason:[{ required: true, message: "请填写", trigger: "blur" }],
+
+        notCompletionReason: [{ required: true, message: "请填写", trigger: "blur" }],
 
         //   // handler: [{ required: true, message: "请选择", trigger: "change" }],
         //   caseNumber:[{ required: true, message: "请填写", trigger: "blur" }],
@@ -3608,13 +3595,13 @@ export default {
 
 <style lang="scss" scoped>
 ::v-deep .uploadStyle .upload-demo {
-   position: relative;
+  position: relative;
 
   .el-upload-list {
     position: absolute;
     top: 150%;
     left: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
 
   }
 

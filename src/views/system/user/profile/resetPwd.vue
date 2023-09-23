@@ -42,8 +42,8 @@ export default {
         newPassword: [
           { required: true, message: "密码包括字母大小写（区分大小写）、数字、符号，最少8位数！", trigger: "blur" },
           { min: 8, max: 20, message: "长度在 8 到 20 个字符", trigger: "blur" },
-          {
-            pattern:/^\S*(?=\S{8,})(?=\S*\d)(?=\S*[A-Z])(?=\S*[a-z])(?=\S*[!@#$%^&*? ])\S*$/,
+          { 
+            pattern:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/,
             message:'密码包括字母大小写（区分大小写）、数字、符号，最少8位数！',
             trigger:'blur'
           }
