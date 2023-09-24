@@ -255,7 +255,7 @@
     <div class="card">
       <div class="title">巡查记事</div>
 
-      <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
+      <!-- <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
         <div>({{ idx + 1 }}) {{ item.patrolDesc }}</div>
       </div>
 
@@ -385,9 +385,159 @@
 
 
 
-      </div>
-
-
+      </div> -->
+      <el-table
+        :data="detailInfo.childList"
+        style="width: 96%;margin: 0 30px;">
+        <el-table-column label="基础信息" align="center">
+          <el-table-column
+            prop="name"
+            label="巡查内容"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            prop="weatherName"
+            label="天气"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            prop="roadConditions"
+            label="路况"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            prop="bridgesTunnels"
+            label="桥隧"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            prop="controlArea"
+            label="建筑控制区"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            prop="roadFacilities"
+            label="路产设施"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            prop="roadConstruction"
+            label="施工"
+            align="center"
+           >
+          </el-table-column>
+          <el-table-column
+            prop="accident"
+            label="事故"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            prop="troubleCarHandling"
+            label="故障车情况"
+            align="center"
+            >
+          </el-table-column>
+            </el-table-column>
+      </el-table>
+        <div v-if="detailInfo.childList && detailInfo.childList[0].nodeList" class="">
+          <el-table
+          row-height="80"
+        :data="detailInfo.childList[0].nodeList"
+        style="width: 96%;margin: 20px 30px;">
+        <el-table-column label="巡查内容详情" align="center">
+          <el-table-column
+            width="50px"
+            prop="index"
+            label="序号"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+          width="100px"
+            prop="patrolTypeDesc"
+            label="巡查内容"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+          width="150px"
+            prop="time"
+            label="时间"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            prop="roadDesc"
+            label="路段"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            prop="roadDirectionDesc"
+            label="路段方向"
+            align="center"
+            >
+          </el-table-column>
+          <el-table-column
+            label="桩号"
+            align="center"
+            >
+            <template slot-scope="scope">
+              <div v-if="!scope.row.endLocationKm || !scope.row.endLocationM">{{ scope.row.startZh }}</div>
+              <div v-else>
+                <div>起点桩号:<span>{{ scope.row.startZh }}</span></div>
+                <div>终点桩号:<span>{{ scope.row.endZh }}</span></div>
+              </div>
+           </template>
+          </el-table-column>
+          <el-table-column
+            label="具体情况"
+            align="center"
+            >
+            <template slot-scope="scope">
+              <div class="over" :title="scope.row.patrolDesc">{{ scope.row.patrolDesc }}</div>
+           </template>
+          </el-table-column>
+          <el-table-column
+            label="处理结果"
+            align="center"
+           >
+           <template slot-scope="scope">
+              <div class="over" :title="scope.row.processingResult">{{ scope.row.processingResult }}</div>
+           </template>
+          </el-table-column>
+          <el-table-column
+            label="备注"
+            align="center"
+           >
+           <template slot-scope="scope">
+              <div class="over" :title="scope.row.remark">{{ scope.row.remark }}</div>
+           </template>
+          </el-table-column>
+          <el-table-column
+            label="图片"
+            align="center"
+           >
+           <template slot-scope="scope">
+            <el-image 
+            v-for="(item,index) in scope.row.fileList"
+            :key="index"
+              style="width: 70px; height: 70px"
+              :src="src+item.fileUrl" 
+              :preview-src-list="[...src+item.fileUrl]">
+            </el-image>
+           </template>
+          </el-table-column>
+            </el-table-column>
+      </el-table>
+        </div>
     </div>
 
     <div class="card" v-if="imgList.length != 0">
@@ -624,6 +774,17 @@ export default {
       this.imgList = [];
       const id = this.$route.query.id;
       const res = await gettReportRoadInfo(id);
+      console.log(res);
+      res.data.childList.forEach((item)=>{
+        item.name = '状态'
+      })
+      res.data.childList[0].nodeList.forEach((item,index)=>{
+        item.index = index+1
+        item.startZh = 'K'+item.locationKm+'+'+item.locationM
+        if(item.endLocationKm ||item.endLocationM){
+          item.endZh = 'K'+item.endLocationKm+'+'+item.endLocationM
+        }
+      })
       this.detailInfo = res.data;
       this.detailInfo.nodeList = res.data.nodeList || [];
       if (this.detailInfo.nodeList.length > 0) {
@@ -688,10 +849,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+
 .app-container {
   background-color: #edf1f5;
   min-height: 100vh;
-
   .card {
     background-color: #fff;
     padding: 0 0 20px 0;
@@ -743,7 +904,11 @@ export default {
   // font-size: 17px;
   // font-weight: bold;
 }
-
+.over{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 // display: flex;
 
