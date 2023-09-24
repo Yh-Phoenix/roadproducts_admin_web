@@ -3,10 +3,11 @@
     <div class="title">文书填报预览：</div>
     <el-form :model="ruleForm1" label-width="140px" ref="ruleForm1" class="demo-ruleForm">
 
-      <el-tabs v-model="activeIndex" tab-position="left" style="padding:10px">
+      <el-tabs v-if="!loading" v-model="activeIndex" tab-position="left" style="padding:10px">
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">1</p> <p class="label-text">高速公路赔（补）偿事件现场勘察报告</p> <i class="el-icon-caret-right"></i>
+            <p class="p">1</p>
+            <p class="label-text">高速公路赔（补）偿事件现场勘察报告</p> <i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
             <el-row>
@@ -18,14 +19,14 @@
                   @click="downloadFn('kybg', '高速公路赔（补）偿事件现场勘察报告')">下载文书</el-button>
               </el-col>
 
-              <el-col  :span="14" style="display: flex;justify-content: end;">
-                <el-button  v-print="print" style="margin-left: 10px" size="small" type="warning"
-                  icon="el-icon-printer" @click="printTitle='高速公路赔（补）偿事件现场勘察报告'">打印文书</el-button>
+              <el-col :span="14" style="display: flex;justify-content: end;">
+                <el-button v-print="print" style="margin-left: 10px" size="small" type="warning" icon="el-icon-printer"
+                  @click="printTitle = '高速公路赔（补）偿事件现场勘察报告'">打印文书</el-button>
               </el-col>
             </el-row>
 
 
-            <div id="print" v-if="activeIndex==0">
+            <div id="print" v-if="activeIndex == 0">
               <kybgCom :data="ruleForm1.kybg"></kybgCom>
             </div>
 
@@ -33,7 +34,8 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">2</p><p class="label-text">高速公路现场勘察平面图</p><i class="el-icon-caret-right"></i>
+            <p class="p">2</p>
+            <p class="label-text">高速公路现场勘察平面图</p><i class="el-icon-caret-right"></i>
 
 
           </div>
@@ -43,12 +45,12 @@
                 <div class="second-title"><span>高速公路现场勘察平面图</span></div>
               </el-col>
               <el-col :span="4">
-                <el-button  style="margin-left: 10px;" size="small" type="warning" icon="el-icon-download"
+                <el-button style="margin-left: 10px;" size="small" type="warning" icon="el-icon-download"
                   @click="downloadFn('kcpmt', '高速公路现场勘察平面图')">下载文书</el-button>
               </el-col>
-              
+
             </el-row>
-            <div>
+            <div class="doc-com">
               <kcpmtCom :data="ruleForm1.kcpmt"></kcpmtCom>
             </div>
 
@@ -81,7 +83,7 @@
           </div>
 
         </el-tab-pane> -->
-        
+
         <!-- <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">4</p>公路赔偿事件勘察验查笔录<i class="el-icon-caret-right"></i>
@@ -450,7 +452,8 @@
         </el-tab-pane> -->
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">3</p><p class="label-text">高速公路赔（补）偿通知书</p><i class="el-icon-caret-right"></i>
+            <p class="p">3</p>
+            <p class="label-text">高速公路赔（补）偿通知书</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
@@ -464,8 +467,11 @@
               </el-col>
             </el-row>
 
+            <div class="doc-com">
+              <tzsCom :data="ruleForm1.tzs"></tzsCom>
+            </div>
 
-            <el-row>
+            <!-- <el-row>
               <el-col :span="8">
                 <el-form-item label="事件编号" prop="">
                   <el-input class="w_w" v-model="ruleForm1.tzs.caseNumber" disabled></el-input>
@@ -530,13 +536,14 @@
                   </el-form-item>
                 </el-col>
               </el-row>
-            </div>
+            </div> -->
 
           </div>
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">4</p><p class="label-text">高速公路驾驶证行车证复印件</p><i class="el-icon-caret-right"></i>
+            <p class="p">4</p>
+            <p class="label-text">高速公路驾驶证行车证复印件</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
@@ -551,7 +558,11 @@
               </el-col>
             </el-row>
 
-            <div v-for="(item, index) in ruleForm1.zfyj.inners" :key="index * Date.now()">
+            <div class="doc-com">
+              <zfyjCom :data="ruleForm1.zfyj"></zfyjCom>
+            </div>
+
+            <!-- <div v-for="(item, index) in ruleForm1.zfyj.inners" :key="index * Date.now()">
               <el-form-item label="当事人姓名" prop="">
                 <el-input class="w_w" v-model="item.dsr.name" disabled></el-input>
               </el-form-item>
@@ -580,12 +591,13 @@
                   </el-image>
                 </div>
               </div>
-            </div>
+            </div> -->
           </div>
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">5</p><p class="label-text">高速公路事件现场照片</p><i class="el-icon-caret-right"></i>
+            <p class="p">5</p>
+            <p class="label-text">高速公路事件现场照片</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
@@ -639,7 +651,8 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">6</p><p class="label-text">高速公路票据复印件</p><i class="el-icon-caret-right"></i>
+            <p class="p">6</p>
+            <p class="label-text">高速公路票据复印件</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
@@ -669,7 +682,8 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">7</p><p class="label-text">高速公路赔（补）偿通知书送达回证</p><i class="el-icon-caret-right"></i>
+            <p class="p">7</p>
+            <p class="label-text">高速公路赔（补）偿通知书送达回证</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
@@ -683,6 +697,10 @@
               </el-col>
             </el-row>
 
+            <div class="doc-com">
+              <hzCom :data="ruleForm1.hz"></hzCom>
+            </div>
+            <!-- 
             <el-row>
               <el-col :span="8">
                 <el-form-item label="事件编号" prop="">
@@ -700,8 +718,6 @@
                 </el-form-item>
               </el-col>
 
-              <!--      <p>送达地点：</p>-->
-              <!--      <el-row>-->
               <el-col :span="8">
                 <el-form-item label="送达地点" prop="">
                   <el-input class="w_w" v-model="ruleForm1.hz.sdAddress" disabled></el-input>
@@ -737,11 +753,13 @@
                 </el-col>
               </el-row>
             </div>
+             -->
           </div>
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">8</p><p class="label-text">高速公路赔（补）偿事件结案报告</p><i class="el-icon-caret-right"></i>
+            <p class="p">8</p>
+            <p class="label-text">高速公路赔（补）偿事件结案报告</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
@@ -755,7 +773,11 @@
               </el-col>
             </el-row>
 
-            <el-row>
+            <div class="doc-com">
+              <jabgCom :data="ruleForm1.jabg"></jabgCom>
+            </div>
+
+            <!-- <el-row>
               <el-col :span="8">
                 <el-form-item label="事件编号" prop="">
                   <el-input class="w_w" v-model="ruleForm1.jabg.caseNumber" disabled></el-input>
@@ -795,12 +817,13 @@
                   <el-input class="w_w" type="textarea" :rows="6" v-model="ruleForm1.jabg.zxqk" disabled></el-input>
                 </el-form-item>
               </el-col>
-            </el-row>
+            </el-row> -->
           </div>
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">9</p><p class="label-text">高速公路路产赔（补）偿协议</p><i class="el-icon-caret-right"></i>
+            <p class="p">9</p>
+            <p class="label-text">高速公路路产赔（补）偿协议</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
@@ -874,6 +897,35 @@
 
         </el-tab-pane>
 
+
+        <el-tab-pane>
+          <div slot="label" class="div">
+            <p class="p">10</p>
+            <p class="label-text">高速公路赔（补）偿通知书（存根）</p><i class="el-icon-caret-right"></i>
+
+
+          </div>
+          <div class="box">
+            <el-row>
+              <el-col :span="6">
+                <div class="second-title"><span>高速公路赔（补）偿通知书（存根）</span></div>
+              </el-col>
+              <el-col :span="4">
+                <el-button style="margin-left: 10px;" size="small" type="warning" icon="el-icon-download"
+                  @click="downloadFn('tzs_cg', '高速公路赔（补）偿通知书（存根）')">下载文书</el-button>
+              </el-col>
+
+            </el-row>
+            <div>
+              <kcpmtCom :data="ruleForm1.kcpmt"></kcpmtCom>
+            </div>
+
+
+
+
+
+          </div>
+        </el-tab-pane>
       </el-tabs>
 
 
@@ -891,18 +943,23 @@ import { getToken } from '@/utils/auth'
 import kybgCom from './components/documentsList/kybgCom.vue'
 import kcpmtCom from './components/documentsList/kcpmtCom.vue'
 import sjspbCom from './components/documentsList/sjspbCom.vue'
+import tzsCom from './components/documentsList/tzsCom.vue'
+import zfyjCom from './components/documentsList/zfyjCom.vue'
+import hzCom from './components/documentsList/hzCom.vue'
+import jabgCom from './components/documentsList/jabgCom.vue'
+
 
 export default {
-  components: { kybgCom ,kcpmtCom,sjspbCom},
+  components: { kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom },
   data() {
     return {
       // 打印的标题
       printTitle: '',
       // 打印的id
-      currentId:'',
+      currentId: '',
       print: {
         id: 'print',
-        popTitle: this.printTitle||'', // 打印配置页上方标题
+        popTitle: this.printTitle || '', // 打印配置页上方标题
         extraHead: "", //最上方的头部文字，附加在head标签上的额外标签,使用逗号分隔
         preview: "", // 是否启动预览模式，默认是false（开启预览模式，可以先预览后打印）
         previewTitle: "", // 打印预览的标题（开启预览模式后出现）,
@@ -1615,7 +1672,7 @@ Printing documents
 
   ::v-deep .el-tabs__nav-wrap {
     background-color: #F8F8F9;
-    width: 303px;
+    width: 350px;
   }
 
   ::v-deep .el-tabs__active-bar {
@@ -1634,12 +1691,12 @@ Printing documents
     align-items: center;
     line-height: 62px;
 
-    .label-text {
-      max-width: 70%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    // .label-text {
+    //   max-width: 70%;
+    //   overflow: hidden;
+    //   text-overflow: ellipsis;
+    //   white-space: nowrap;
+    // }
 
     .p {
       margin: 0;
@@ -1694,14 +1751,13 @@ Printing documents
 }
 
 .second-title {
-  width: 213px;
+  max-width: 275px;
   height: 35px;
   background: linear-gradient(-90deg, #FFC82C, #FF6638);
   border-radius: 0 20px 0 20px;
   text-align: center;
   line-height: 35px;
   margin-bottom: 23px;
-  padding:0 8px;
 
   span {
     font-size: 14px;

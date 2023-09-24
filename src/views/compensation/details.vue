@@ -562,6 +562,11 @@ export default {
           label: '高速公路路产赔（补）偿协议',
           state: 0
         },
+        {
+          code: 'tzs_cg',
+          label: '高速公路赔（补）偿通知书（存根）',
+          state: 0
+        },
       ],
 
       table: {

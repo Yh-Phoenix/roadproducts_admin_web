@@ -775,10 +775,10 @@ export default {
       const id = this.$route.query.id;
       const res = await gettReportRoadInfo(id);
       console.log(res);
-      res.data.childList.forEach((item)=>{
+      res.data.childList?.forEach((item)=>{
         item.name = '状态'
       })
-      res.data.childList[0].nodeList.forEach((item,index)=>{
+      res.data.childList[0].nodeList?.forEach((item,index)=>{
         item.index = index+1
         item.startZh = 'K'+item.locationKm+'+'+item.locationM
         if(item.endLocationKm ||item.endLocationM){
@@ -788,7 +788,7 @@ export default {
       this.detailInfo = res.data;
       this.detailInfo.nodeList = res.data.nodeList || [];
       if (this.detailInfo.nodeList.length > 0) {
-        this.detailInfo.nodeList.forEach((e) => {
+        this.detailInfo.nodeList?.forEach((e) => {
           this.imgList = [...this.imgList, ...e.fileList];
         });
       }
