@@ -12,7 +12,7 @@
         </div>
 
         <div class="content" v-for="(t, i) in data.inners" :key="i" style="margin-bottom: 100px;">
-            <div class="card" style="min-height: 200px;">
+            <div class="card" style="min-height: 130px;">
                 <p class="lebel">
                     车辆行驶证复印件：
                 </p>
@@ -25,7 +25,7 @@
 
             </div>
 
-            <div class="card" style="min-height: 200px;">
+            <div class="card" style="min-height: 130px;">
                 <p class="lebel">
                     驾驶员驾驶证复印件：
                 </p>
@@ -39,7 +39,7 @@
             </div>
 
 
-            <div class="card" style="min-height: 200px;">
+            <div class="card" style="min-height: 130px;">
                 <p class="lebel">
                     驾驶员身份证复印件：
                 </p>
@@ -97,4 +97,33 @@ export default {
     },
 }
 </script>
+
+
+<style lang="scss" scoped>
+
+@media print {
+    #print-zfyj {
+        width: 220mm;
+        /* A4 纸张宽度 */
+        height: 297mm;
+        /* A4 纸张高度 */
+        margin: 0 auto;
+        transform: scale(1) translateX(3%);
+
+        flex-wrap: wrap;
+
+        .no-print {
+            display: none;
+        }
+
+        @page {
+            size: auto A4 landscape;
+            /* auto is the initial value */
+            margin: 3mm;
+            /* this affects the margin in the printer settings */
+        }
+    }
+}
+
+</style>
 

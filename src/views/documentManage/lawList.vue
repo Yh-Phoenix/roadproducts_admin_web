@@ -36,13 +36,13 @@
         <el-form :model="form" ref="form" label-width="100px" :rules="rules" class="demo-ruleForm">
           <el-form-item label="分类" prop="attchType">
             <el-select v-model="form.attchType" placeholder="请选择">
-              <el-option v-for="item in typeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue">
+              <el-option v-show="item.dictValue!=3" v-for="item in typeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue">
               </el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="归属" prop="model" v-if="form.attchType =='2'">
             <el-select v-model="form.model" placeholder="请选择">
-              <el-option v-for="item in modelList" :key="item.value" :label="item.label" :value="item.value">
+              <el-option  v-for="item in modelList" :key="item.value" :label="item.label" :value="item.value">
               </el-option>
             </el-select>
           </el-form-item>
@@ -136,6 +136,11 @@ export default {
         {
           title: "分类",
           field: "attchTypeName",
+          align: "center",
+        },
+        {
+          title: "归属业务",
+          field: "modelName",
           align: "center",
         },
         {
@@ -263,8 +268,8 @@ export default {
     async getTypeList() {
       const res = await getDictList({ dictType: 'standardization_attch_type' })
       this.typeList = res.rows
-      const res2 = await getDictList({ dictType: 'attch_model_name' })
-      this.attchModelNameList = res2.rows
+      // const res2 = await getDictList({ dictType: 'attch_model_name' })
+      // this.attchModelNameList = res2.rows
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage

@@ -612,7 +612,11 @@
               </el-col>
             </el-row>
 
-            <el-row>
+            <div class="doc-com">
+              <zpCom :data="ruleForm1.zp"></zpCom>
+            </div>
+
+            <!-- <el-row>
               <el-col :span="8">
                 <el-form-item label="时间" prop="">
                   <el-input class="w_w" v-model="ruleForm1.zp.date" disabled></el-input>
@@ -636,7 +640,6 @@
               <el-row>
                 <el-col :span="12">
                   <el-form-item label="车号" prop="">
-                    <!-- <el-input  class="w_w" v-model="ruleForm1.zp.zh " disabled></el-input> -->
                     <el-input class="w_w" v-model="t.ch" disabled></el-input>
                   </el-form-item>
                 </el-col>
@@ -646,7 +649,7 @@
                   :src="imgPath + item.path" :preview-src-list="[imgPath + item.path]">
                 </el-image>
               </div>
-            </div>
+            </div> -->
           </div>
         </el-tab-pane>
         <el-tab-pane>
@@ -667,7 +670,11 @@
               </el-col>
             </el-row>
 
-            <div class="bill" v-for="(t, i) in ruleForm1.pjfyj.inners" :key="('9' + i) * Date.now()">
+            <div class="doc-com">
+              <pjfyjCom :data="ruleForm1.pjfyj"></pjfyjCom>
+            </div>
+
+            <!-- <div class="bill" v-for="(t, i) in ruleForm1.pjfyj.inners" :key="('9' + i) * Date.now()">
               <el-form-item label="车牌" prop="">
                 <el-input class="w_w" v-model="t.carPlate" disabled></el-input>
               </el-form-item>
@@ -676,8 +683,7 @@
                   :src="imgPath + item.path" :preview-src-list="[imgPath + item.path]">
                 </el-image>
               </div>
-              <!--        <img v-for="img in t.images" :key="img.id" width="200px" height="200px" :src="imgPath + t.path" alt="">-->
-            </div>
+            </div> -->
           </div>
         </el-tab-pane>
         <el-tab-pane>
@@ -837,7 +843,11 @@
               </el-col>
             </el-row>
 
-            <el-row>
+            <div class="doc-com">
+              <pcxyCom :data="ruleForm1.pcxy"></pcxyCom>
+            </div>
+
+            <!-- <el-row>
               <el-col :span="8">
                 <el-form-item label="事件编号" prop="">
                   <el-input class="w_w" v-model="ruleForm1.pcxy.caseNumber" disabled></el-input>
@@ -892,7 +902,8 @@
                   <el-input type="textarea" :rows="6" class="w_w" v-model="t.record" disabled></el-input>
                 </el-form-item>
               </el-col>
-            </el-row>
+            </el-row> -->
+
           </div>
 
         </el-tab-pane>
@@ -917,7 +928,7 @@
 
             </el-row>
             <div>
-              <kcpmtCom :data="ruleForm1.kcpmt"></kcpmtCom>
+              <tzsCgCom :data="ruleForm1.tzs_cg"></tzsCgCom>
             </div>
 
 
@@ -947,10 +958,15 @@ import tzsCom from './components/documentsList/tzsCom.vue'
 import zfyjCom from './components/documentsList/zfyjCom.vue'
 import hzCom from './components/documentsList/hzCom.vue'
 import jabgCom from './components/documentsList/jabgCom.vue'
+import tzsCgCom from './components/documentsList/tzsCgCom.vue'
+import zpCom from './components/documentsList/zpCom.vue'
+import pjfyjCom from './components/documentsList/pjfyjCom.vue'
+import pcxyCom from './components/documentsList/pcxyCom.vue'
+
 
 
 export default {
-  components: { kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom },
+  components: {pcxyCom,pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom },
   data() {
     return {
       // 打印的标题

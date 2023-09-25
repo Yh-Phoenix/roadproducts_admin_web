@@ -44,7 +44,7 @@
 
 
         <!--对话框-->
-        <el-dialog :title="title" :visible.sync="dialogVisible" width="70%">
+        <el-dialog :title="title" :visible.sync="dialogVisible" width="70%" :close-on-click-modal="false">
           <div style=" width:90%;margin:0 auto">
             <!--      公路赔偿事件审批表      -->
             <div v-show="editNum == 0">

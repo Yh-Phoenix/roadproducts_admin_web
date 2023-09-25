@@ -223,6 +223,8 @@ export default {
     },
     // 设置选中节点
     setCheckedKeys(ls = []) {
+      // console.log(ls);
+      // console.log(this.$refs);
       this.$refs.tree.setCheckedKeys(ls);
     },
     nodeClick(e, n, v) {
