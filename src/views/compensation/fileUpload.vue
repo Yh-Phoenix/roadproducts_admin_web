@@ -1680,7 +1680,7 @@
             <div class="line-container">
               <div class="bg-div">
                 <div class="div-title">
-                  <p>9</p>高速公路赔（补）偿事件结案报告
+                  <p>9</p>高速公路赔（补）偿事件办结报告
                 </div>
                 <!--              <el-form-item label="公路赔偿事件结案报告">-->
 
@@ -1692,7 +1692,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[12], '高速公路赔（补）偿事件结案报告')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[12], '高速公路赔（补）偿事件办结报告')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[12])">在线编辑</el-button>-->
@@ -1700,7 +1700,7 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('jabg', '高速公路赔（补）偿事件结案报告')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('jabg', '高速公路赔（补）偿事件办结报告')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -2623,7 +2623,7 @@ export default {
           })
           break
         case 1:
-          this.title = '公路赔偿事件现场勘察报告'
+          this.title = '高速公路赔（补）偿事件现场勘察报告'
           this.dataKey = 'kybg'
           await detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { kybg } = res.data
@@ -2680,7 +2680,7 @@ export default {
           })
           break;
         case 2:
-          this.title = '现场勘察平面图'
+          this.title = '高速公路现场勘察平面图'
           this.dataKey = 'kcpmt'
           await detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { kcpmt } = res.data
@@ -2734,7 +2734,7 @@ export default {
           })
           break;
         case 4:
-          this.title = '行驶证、驾驶证及身份证复印件'
+          this.title = '高速公路驾驶证行车证复印件'
           this.dataKey = 'zfyj'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { zfyj } = res.data
@@ -2777,7 +2777,7 @@ export default {
           })
           break
         case 5:
-          this.title = '照片'
+          this.title = '高速公路事件现场照片'
           this.dataKey = 'zp'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { zp } = res.data
@@ -2909,7 +2909,7 @@ export default {
           })
           break
         case 9:
-          this.title = '公路赔偿通知书'
+          this.title = '高速公路赔（补）偿通知书'
           this.dataKey = 'tzs'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { tzs } = res.data
@@ -2956,7 +2956,7 @@ export default {
           })
           break
         case 10:
-          this.title = '公路赔偿事件管理文书送达回证'
+          this.title = '高速公路赔（补）偿通知书送达回证'
           this.dataKey = 'hz'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { hz } = res.data
@@ -2976,7 +2976,7 @@ export default {
           })
           break
         case 11:
-          this.title = '公路赔偿事件结案报告'
+          this.title = '高速公路赔（补）偿事件办结报告'
           this.dataKey = 'jabg'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { jabg } = res.data
@@ -2993,7 +2993,7 @@ export default {
           })
           break
         case 12:
-          this.title = '高速公路路产赔偿协议'
+          this.title = '高速公路路产赔（补）偿协议'
           this.dataKey = 'pcxy'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { pcxy } = res.data
@@ -3011,7 +3011,7 @@ export default {
           })
           break;
         case 13:
-          this.title = '公路赔（补）偿票据复印件'
+          this.title = '高速公路票据复印件'
           this.dataKey = 'pjfyj'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { pjfyj } = res.data
@@ -3043,7 +3043,7 @@ export default {
           })
           break;
         case 14:
-          this.title = '公路赔偿通知书(存根)'
+          this.title = '高速公路赔（补）偿通知书（存根）'
           this.dataKey = 'tzs_cg'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { tzs_cg } = res.data

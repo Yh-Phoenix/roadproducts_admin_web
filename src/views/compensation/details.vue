@@ -364,7 +364,7 @@
             </template>
 
             <template #option="{ rowIndex }">
-              <el-button type="primary" @click="lookUpBook(rowIndex)">查看</el-button>
+              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="rowIndex!=10">查看</el-button>
             </template>
           </vxe-grid>
         </div>
@@ -554,7 +554,7 @@ export default {
         },
         {
           code: 'jabg',
-          label: '高速公路赔（补）偿事件结案报告',
+          label: '高速公路赔（补）偿事件办结报告',
           state: 0
         },
         {
@@ -565,6 +565,11 @@ export default {
         {
           code: 'tzs_cg',
           label: '高速公路赔（补）偿通知书（存根）',
+          state: 0
+        },
+        {
+          code: 'dcb',
+          label: '高速公路路产损坏调查表',
           state: 0
         },
       ],
@@ -683,6 +688,11 @@ export default {
 
           })
         }
+      }
+
+
+      if (this.detailInfo.lossesInfoList.length   > 0) {
+        this.documentList[10].state = 1
       }
 
 

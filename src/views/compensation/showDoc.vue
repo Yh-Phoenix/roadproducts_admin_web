@@ -765,17 +765,17 @@
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">8</p>
-            <p class="label-text">高速公路赔（补）偿事件结案报告</p><i class="el-icon-caret-right"></i>
+            <p class="label-text">高速公路赔（补）偿事件办结报告</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路赔（补）偿事件结案报告</span></div>
+                <div class="second-title"><span>高速公路赔（补）偿事件办结报告</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('jabg', '高速公路赔（补）偿事件结案报告')">下载文书</el-button>
+                  @click="downloadFn('jabg', '高速公路赔（补）偿事件办结报告')">下载文书</el-button>
               </el-col>
             </el-row>
 

@@ -12,7 +12,7 @@
             <div class="home home_left">
                 <div class="card">
                     <HomeCard :title="'清障救援情况统计'" :imgIndex="1" :leftNum="qzinfo.rescueNum"
-                        :rightTopNum="qzinfo.totalMileage > 0 ? qzinfo.totalMileage: 0" :rightBottomNum="qzinfo.totalAmount"
+                        :rightTopNum="qzinfo.totalMileage > 0 ? qzinfo.totalMileage : 0" :rightBottomNum="qzinfo.totalAmount"
                         :iconBgColor="['#8FDC86', '#D7F9D3', '#FA766B', '#FAC1BC']">
                     </HomeCard>
 
@@ -57,28 +57,28 @@
                 <div class="card">
                     <HomeCard :iconBgColor="['#94BCE5', '#D6EAFE', '#CCA4A4', '#FFE0E0']"
                         :itemTitle="['完成次数', '已完成里程数', '环比上月同期', '%']" :title="'路网巡查情况统计'" :imgIndex="3"
-                        :leftNum="qzinfo.hbRescueNum" :rightTopNum="qzinfo.ywcXcLcNum > 0 ? qzinfo.ywcXcLcNum:0" :rightBottomNum="qzinfo.hbXcLcNum">
+                        :leftNum="qzinfo.patrolNum" :rightTopNum="qzinfo.ywcXcLcNum > 0 ? qzinfo.ywcXcLcNum : 0"
+                        :rightBottomNum="qzinfo.hbXcLcNum">
                     </HomeCard>
 
                     <div class="progress-bars">
                         <div class="current-bar">
                             <el-progress :color="'#8BD9CC'" :width="89" :stroke-width="10" type="circle"
-                            v-if="qzinfo.ywcRwNum"
-                                :percentage="qzinfo.ywcRwNum*1" > 100 ? 100 :qzinfo.ywcRwNum*1"></el-progress>
+                                v-if="qzinfo.ywcRwNum" :percentage="qzinfo.ywcRwNum * 1"> 100 ? 100
+                                :qzinfo.ywcRwNum*1"></el-progress>
                             <p>已完成任务数</p>
 
                         </div>
                         <div class="current-bar">
-                            <el-progress :width="89" :stroke-width="10" type="circle"
-                            v-if="qzinfo.ywcXjLdNum"
-                                :percentage="qzinfo.ywcXjLdNum*1> 100? 100 :qzinfo.ywcXjLdNum*1"></el-progress>
+                            <el-progress :width="89" :stroke-width="10" type="circle" v-if="qzinfo.ywcXjLdNum"
+                                :percentage="qzinfo.ywcXjLdNum * 1 > 100 ? 100 : qzinfo.ywcXjLdNum * 1"></el-progress>
                             <p>已完成路段数</p>
 
                         </div>
                         <div class="current-bar" v-show="qzinfo.ywcXjRwGsNum">
                             <el-progress :color="'#CFA2CF'" :width="89" :stroke-width="10" type="circle"
-                            v-if="qzinfo.ywcXjLdNum"
-                                :percentage="qzinfo.ywcXjRwGsNum*1> 100? 100 :qzinfo.ywcXjRwGsNum*1"></el-progress>
+                                v-if="qzinfo.ywcXjLdNum"
+                                :percentage="qzinfo.ywcXjRwGsNum * 1 > 100 ? 100 : qzinfo.ywcXjRwGsNum * 1"></el-progress>
                             <p>已完成公司数</p>
 
                         </div>
@@ -95,7 +95,7 @@
                     查看进行中工单
                 </div>
                 <baidu-map class="map" style="width: 100%; height: 100%" :zoom="8" :min-zoom='7.5' :scroll-wheel-zoom="true"
-                    :double-click-zoom="false" center="太原" >
+                    :double-click-zoom="false" center="太原">
                     <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#0036FF" fillColor="#D9E5FB"
                         :fillOpacity="0.5"></bm-boundary>
                     <bm-marker v-for="(item, index) in pList" :position="item" :key="index"
@@ -150,8 +150,7 @@
 
                     <HomeCard :title="'赔补偿情况统计'" :itemTitle="['次', '路赔偿总金额', '已收总金额']" :imgIndex="2"
                         :leftNum="pbcData.totalCount" :rightTopNum="pbcData.totalAmount"
-                        :rightBottomNum="pbcData.receivedAmount"
-                        :type="1"
+                        :rightBottomNum="pbcData.receivedAmount" :type="1"
                         :iconBgColor="['#3EB9FF', '#C0E8FF', '#9F8EE0', '#E2DAFE']">
                     </HomeCard>
 
@@ -197,10 +196,9 @@
                 <div class="card">
 
                     <HomeCard :title="'涉路施工情况统计'" :itemTitle="['次', '涉路施工赔补偿总金额', '环比金额']" :imgIndex="4"
-                        :leftNum="slsgData.totalCount" :rightTopNum="slsgData.totalAmount" :rightBottomNum="slsgData.monthAmountRatio"
-                        :iconBgColor="['#74D2EF', '#AFECFF', '#C798AA', '#FFD7E6']"
-                        :type="1"
-                        >
+                        :leftNum="slsgData.totalCount" :rightTopNum="slsgData.totalAmount"
+                        :rightBottomNum="slsgData.monthAmountRatio"
+                        :iconBgColor="['#74D2EF', '#AFECFF', '#C798AA', '#FFD7E6']" :type="1">
                     </HomeCard>
 
                     <div ref="slsgChart" style="height: 150px; margin-top: 20px; width: 100%;"></div>

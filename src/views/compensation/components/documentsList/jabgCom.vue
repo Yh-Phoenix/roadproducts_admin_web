@@ -1,5 +1,5 @@
 <template>
-    <div class="jabg-com" >
+    <div class="jabg-com">
         <el-col :span="24" style="display: flex;justify-content: end;position: absolute;left: -30px;top: 0px;">
             <el-button v-print="print" style="margin-left: 10px" size="small" type="warning"
                 icon="el-icon-printer">打印文书</el-button>
@@ -9,11 +9,11 @@
 
             <el-row>
                 <el-col :span="20" style="display: flex;justify-content: end;padding: 15px 25px; margin: 0 auto; ">
-                    编号 （  {{ currentYear }}  ） 年（{{ data.caseNumber }}）号
+                    编号 （ {{ currentYear }} ） 年（{{ data.caseNumber }}）号
                 </el-col>
             </el-row>
 
-            <table  border="1" cellspacing="0px" align="center" width="800px">
+            <table border="1" cellspacing="0px" align="center" width="800px">
 
                 <tr>
                     <td rowspan="3">
@@ -51,11 +51,11 @@
 
                 <tr v-for="i in 2" :key="i + Date.now()">
                     <td colspan="2">
-                        {{ data.cbrList && data.cbrList[i-1] && data.cbrList[i-1].name }}
+                        {{ data.cbrList && data.cbrList[i - 1] && data.cbrList[i - 1].name }}
                     </td>
 
                     <td colspan="3">
-                        {{ data.cbrList && data.cbrList[i-1] && data.cbrList[i-1].idNumber }}
+                        {{ data.cbrList && data.cbrList[i - 1] && data.cbrList[i - 1].idNumber }}
 
                     </td>
 
@@ -65,7 +65,7 @@
                 <tr class="nocenter">
                     <td colspan="10" rowspan="8">
                         <div class="text">
-                            赔偿决定：{{ data && data.pcjd  }}
+                            赔偿决定：{{ data && data.pcjd }}
                         </div>
                     </td>
                 </tr>
@@ -77,9 +77,17 @@
 
                 <tr class="nocenter">
                     <td colspan="10" rowspan="8">
-                        <div class="text">
-                            执行情况：{{ data && data.zxqk  }}
+                        <div class="text" style="display: flex;flex-direction: column;justify-content: space-between;">
+                            执行情况：{{ data && data.zxqk }}
+
+                            <div class="bottom-text" style="display: flex;flex-direction: column;align-items: flex-end;">
+                                <p style="width: 30%;">承办人签字：</p>
+                                <p style="width: 20%;display: flex;justify-content: space-around;"><span>年</span><span>月</span><span>日</span></p>
+                            </div>
                         </div>
+
+
+
                     </td>
                 </tr>
 
@@ -117,7 +125,7 @@ export default {
         return {
             print: {
                 id: 'print-jabg',
-                popTitle: '高速公路赔（补）偿事件结案报告', // 打印配置页上方标题
+                popTitle: '高速公路赔（补）偿事件办结报告', // 打印配置页上方标题
                 extraHead: "", //最上方的头部文字，附加在head标签上的额外标签,使用逗号分隔
                 preview: "", // 是否启动预览模式，默认是false（开启预览模式，可以先预览后打印）
                 previewTitle: "", // 打印预览的标题（开启预览模式后出现）,
