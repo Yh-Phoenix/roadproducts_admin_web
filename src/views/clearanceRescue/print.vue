@@ -4,7 +4,7 @@
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
-      <h2 style="margin-bottom:20px">清障命令</h2>
+      <!-- <h2 style="margin-bottom:20px">清障命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
         <div>{{ info.singDate }}</div>
@@ -25,7 +25,6 @@
         <span style="flex:5.5">{{ info.personnel }}</span>
       </div>
       <div class="th1">
-        <!-- <span class="left" style="flex:2.5"></span> -->
         <span class="left" style="flex:8">{{ info.rescuedWreckerNumber }}被清车辆</span>
         <span class="left" style="flex:3">出车时间</span>
         <span style="flex:5.5">{{ info.departureDate }}</span>
@@ -54,7 +53,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-      </div>
+      </div> -->
       <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
@@ -73,7 +72,7 @@
         <span>{{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
       </div>
       <div class="th1">
-        <span class="left">搬运地点</span>
+        <span class="left">托运地点</span>
         <span style="flex:14;"> {{ info.bydd }}</span>
       </div>
       <div class="th1">
@@ -89,6 +88,10 @@
         <span class="left">收车里程指数</span>
         <span>{{ info.collectionMileage }}</span>
         <span style="flex:5.5">{{ info.departureDelayTimeDesc }}</span>
+      </div>
+      <div class="th1">
+        <span class="left" style="flex:4">清障路段</span>
+        <span style="flex:12">{{ info.section }}</span>
       </div>
       <div class="th1">
         <span class="left" style="flex:4">清障注意事项</span>
@@ -159,7 +162,7 @@
           </div>
         </div>
       </div>
-      <div class="line" style="margin-top:100px;margin-bottom:40px">
+      <div class="line">
         <div class="xuxian"></div>
         <div class="text">装</div>
         <div class="dxian"></div>
@@ -418,6 +421,7 @@ export default {
   font-size: 12px;
   line-height: 1.5;
 
+
   // margin-top: -180px;
   ::v-deep .el-checkbox__label {
     color: #000;
@@ -618,6 +622,10 @@ export default {
 
     .no-print {
       display: none;
+    }
+
+    .line {
+      margin: 250px 0;
     }
 
     @page {

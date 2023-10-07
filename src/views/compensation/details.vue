@@ -364,7 +364,7 @@
             </template>
 
             <template #option="{ rowIndex }">
-              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="rowIndex!=10">查看</el-button>
+              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="rowIndex != 10">查看</el-button>
             </template>
           </vxe-grid>
         </div>
@@ -656,6 +656,15 @@ export default {
       const res = await getDetails(id);
       this.detailInfo = res.data;
       this.status = res.data.status
+
+      this.detailInfo.processInfoList.map((t, i) => {
+        if (t.status == 0) {
+          if (t.processId = this.detailInfo.processInfoList[i + 1].processId && this.detailInfo.processInfoList[i + 1]&& this.detailInfo.processInfoList[i + 1].status == 1) {
+            this.detailInfo.processInfoList[i + 1].processType = this.detailInfo.processInfoList[i + 1].processType + '（退回）'
+          }
+        }
+      })
+
       // 文书上传的数据
       if (res.data.doc) {
         let doc = res.data.doc;
@@ -691,7 +700,7 @@ export default {
       }
 
 
-      if (this.detailInfo.lossesInfoList.length   > 0) {
+      if (this.detailInfo.lossesInfoList.length > 0) {
         this.documentList[10].state = 1
       }
 

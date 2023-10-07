@@ -15,7 +15,12 @@
                 <el-row>
 
                     <el-col class="tb-border" :span="8">票据名称：</el-col>
-                    <el-col class="tb-border" :span="16">公路赔（补）偿费收据</el-col>
+                    <el-col class="tb-border" :span="16">{{data.inners[i - 1] && data.inners[i - 1].carPlate }} 公路赔（补）偿费收据</el-col>
+
+                       
+                    <!-- <el-col class="tb-border" :span="6">车牌号码：</el-col>
+                    <el-col class="tb-border" :span="6">{{data.inners[i - 1] && data.inners[i - 1].carPlate }}</el-col> -->
+
 
                 </el-row>
 

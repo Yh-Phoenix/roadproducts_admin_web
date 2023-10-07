@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-dialog title="涵洞通道" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
+    <el-dialog title="其他" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
       :close-on-click-modal="false" :close-on-press-escape="false">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
         :disabled="!isBtn">
@@ -19,6 +19,16 @@
               </el-form-item>
             </el-col>
           </el-row> -->
+
+          <el-row>
+
+            <el-col :span="9">
+              <el-form-item label="设施名称：" prop="facilityName">
+                <el-input v-model="ruleForm.facilityName" placeholder="输入名称"></el-input>
+              </el-form-item>
+            </el-col>
+          </el-row>
+
           <el-row>
             <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadId">
@@ -64,7 +74,7 @@
         </div>
 
         <el-collapse v-model="activeNames">
-          <div class="card">
+          <div class="card" v-if="ruleForm.relationId=='123'">
 
             <div class="title">
               监控中心信息
@@ -111,6 +121,127 @@
             </el-row>
             <!-- </el-collapse-item> -->
           </div>
+
+
+          <div class="card" v-else>
+
+            <div class="title">
+              设施信息
+            </div>
+
+            <el-row>
+              <el-col :span="9">
+                <el-form-item label="路产内容：" prop="facilityDesc ">
+                  <el-input placeholder="输入路产内容" v-model="ruleForm.facilityDesc" />
+                </el-form-item>
+              </el-col>
+
+              <el-col :span="9">
+
+                <el-form-item label="建立时间：" prop="buildTime">
+                  <el-date-picker v-model="ruleForm.buildTime" type="date" placeholder="请选择日期"
+                    value-format="yyyy-MM-dd" />
+                </el-form-item>
+              </el-col>
+
+            </el-row>
+
+
+
+
+            <el-row>
+
+              <el-col :span="9">
+                <el-form-item label="起点桩号：" prop="startLineKmLevel">
+                  <el-row>
+                    <el-col :span="12">
+                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.startLineKmLevel">
+                        <template slot="prepend">k</template>
+                      </el-input>
+                    </el-col>
+                    <el-col :span="12">
+                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.startLineMLevel">
+                        <template slot="prepend">+</template>
+                      </el-input>
+                    </el-col>
+                  </el-row>
+                </el-form-item>
+              </el-col>
+
+              <el-col :span="9">
+                <el-form-item label="终点桩号：" prop="endLineKmLevel">
+                  <el-row>
+                    <el-col :span="12">
+                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.endLineKmLevel">
+                        <template slot="prepend">k</template>
+                      </el-input>
+                    </el-col>
+                    <el-col :span="12">
+                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.endLineMLevel">
+                        <template slot="prepend">+</template>
+                      </el-input>
+                    </el-col>
+                  </el-row>
+                </el-form-item>
+              </el-col>
+            </el-row>
+
+
+            <el-row>
+
+              <el-col :span="9">
+                <el-form-item label="中心桩号：" prop="startLineKmLevel">
+                  <el-row>
+                    <el-col :span="12">
+                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.lineKmLevel">
+                        <template slot="prepend">k</template>
+                      </el-input>
+                    </el-col>
+                    <el-col :span="12">
+                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.lineMLevel">
+                        <template slot="prepend">+</template>
+                      </el-input>
+                    </el-col>
+                  </el-row>
+                </el-form-item>
+              </el-col>
+
+              <el-col :span="9">
+                <el-form-item label="所在辖区：" prop="location">
+                  <el-input placeholder="请输入" v-model="ruleForm.location" />
+                </el-form-item>
+              </el-col>
+
+            </el-row>
+
+            <el-row>
+
+              <el-col :span="9">
+                <el-form-item label="路产数量：" prop="quantity">
+                  <el-input placeholder="请输入" v-model="ruleForm.quantity" />
+                </el-form-item>
+              </el-col>
+
+              <el-col :span="9">
+                <el-form-item label="设施状况：" prop="status">
+                  <el-select v-model="ruleForm.status" clearable placeholder="请选择">
+                    <el-option v-for="item in status" :key="item.value" :label="item.label"
+                      :value="item.value"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+            </el-row>
+
+
+
+          </div>
+
 
           <div class="card">
 
@@ -188,6 +319,20 @@ export default {
       DWList: [],
       roadList: [],
       activeNames: ["1", "2"],
+      status: [
+        {
+          label: '在用',
+          value: 1
+        },
+        {
+          label: '废弃',
+          value: 0
+        },
+        {
+          label: '停用',
+          value: 2
+        }
+      ],
       ruleForm: {
         relationId: "",
         orgId: "",
@@ -209,6 +354,7 @@ export default {
         monitorLevel: "",
         monitorEquipment: "",
         remark: "",
+        facilityName: '',
       },
       // -------------
       filesList: [],

@@ -102,7 +102,7 @@
 
                 <tr>
                     <td colspan="2" rowspan="2">
-                        赔偿义务人
+                        路产赔偿义务人
                     </td>
 
                     <td colspan="8" rowspan="2">
@@ -284,7 +284,7 @@
 
                 <tr>
                     <td colspan="2" rowspan="2">
-                        赔偿义务人
+                        路产赔偿义务人
                     </td>
 
                     <td colspan="8" rowspan="2">

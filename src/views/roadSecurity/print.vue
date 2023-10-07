@@ -4,7 +4,7 @@
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
-      <h2>巡查行车命令</h2>
+      <!-- <h2>巡查行车命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
         <div>{{ info.qfrqTime }}</div>
@@ -14,10 +14,8 @@
         <span class="left">巡查车号</span>
         <span style="flex:7">{{ info.patrolNub }}</span>
         <span class="left">巡查人员</span>
-        <!-- <span style="flex:8.6">{{ info.patrolUserName }}</span> -->
         <span style="flex:4.5">{{ info.patrolUserName }}</span>
-        <!-- <span class="left">驾驶员</span> -->
-        <!-- <span>{{ info.patrolUserName }}</span> -->
+     
       </div>
       <div class="th1">
         <span class="left">巡查路段</span>
@@ -46,7 +44,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-      </div>
+      </div> -->
       <h2 style="margin-top: 40px">巡查行车命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
@@ -209,7 +207,7 @@
         <span> {{ info.remark }} </span>
       </div>
 
-      <div class="line" style="margin: 100px 0;">
+      <div class="line" style="margin: 150px 0;">
         <div class="xuxian"></div>
         <div class="text">装</div>
         <div class="dxian"></div>

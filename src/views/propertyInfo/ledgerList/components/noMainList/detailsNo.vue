@@ -4,24 +4,28 @@
       :close-on-click-modal="false" :close-on-press-escape="false">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
         :disabled="!isBtn">
-        <el-form-item label="路线名称：" prop="roadId">
-          <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
-            <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc" :value="item.id"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-row> </el-row>
+
         <el-row>
+          <el-col :span="9">
+            <el-form-item label="路线名称：" prop="roadId">
+              <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
+                  :value="item.id"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
           <el-col :span="9">
             <el-form-item label="路线编码：">
               <el-input v-model="ruleForm.roadCode" disabled></el-input>
             </el-form-item>
           </el-col>
-          <el-col :span="9">
+          <!-- <el-col :span="9">
             <el-form-item label="技术等级：">
               <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择" disabled>
                 <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
-              </el-select> </el-form-item></el-col>
+              </el-select> </el-form-item></el-col> -->
         </el-row>
         <el-row>
           <el-col :span="9">
@@ -384,8 +388,8 @@ export default {
       this.DWList = res1.data;
     },
     async INITDATA() {
-      const res2 = await getDictList({ dictType: "road_main_line_level" });
-      this.stateList = res2.rows;
+      // const res2 = await getDictList({ dictType: "road_main_line_level" });
+      // this.stateList = res2.rows;
       // const res1 = await getDeptList({ parentId: 100, status: 0 });
       // console.log(res1.data)
       // this.depList = res1.data;

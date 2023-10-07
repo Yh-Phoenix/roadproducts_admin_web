@@ -2,15 +2,30 @@
 <template>
   <div>
     <!-- 表格数据 -->
-    <div >
+    <div>
       <div style="margin:0 60px 15px">
-        {{ formInline.roadTypeCode }}：
-        <el-button style="margin-left: 8px;" type="primary">{{ roadTypeName }}</el-button>
+        <!-- {{ formInline.roadTypeCode }}：
+        <el-button style="margin-left: 8px;" type="primary">{{ roadTypeName }}</el-button> -->
+
+
+        <el-row class="second-list">
+          <el-col :span="1.5" style="margin: 10px;">
+            其他：
+          </el-col>
+
+          <el-col :span="20">
+            <el-radio-group fill="#fdab35" @input="setInput" v-model="roadTypeName">
+              <el-radio-button v-for="item in typeList" :key="item.id" :label="item.label"></el-radio-button>
+            </el-radio-group>
+          </el-col>
+
+        </el-row>
+
       </div>
 
       <slot></slot>
 
-      <el-button  style="margin-top: 40px;"  @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
+      <el-button style="margin-top: 40px;" @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
       <el-divider></el-divider>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
@@ -138,6 +153,10 @@ export default {
   created() {
     // this.getData();
     this.typeList = this.list
+    // 由于之前用的是静态数据 导致现在有公司用的是静态数据的id  所以动态获取数据时把id改为之前用的静态id
+    this.list[0].id = '123'
+
+    // console.log(this.typeList);
     if (this.list.length > 0) {
       this.roadTypeName = this.list[0]?.label
       this.roadTypeCode = this.list[0]?.id
@@ -197,7 +216,7 @@ export default {
     setInput(e) {
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
-          this.formInline.relationId = this.typeList[i].value;
+          this.formInline.relationId = this.typeList[i].id;
           break;
         }
       }
@@ -265,7 +284,7 @@ export default {
       };
       param.roadTypeName = ""
       param.roadTypeCode = ""
-      
+
 
       const res = await reqRoadOtherInfoList(param);
       this.table.datas = res.rows;
@@ -277,10 +296,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 ::v-deep.app-container {
   background-color: #fff;
   min-height: 0;
 }
-
 </style>

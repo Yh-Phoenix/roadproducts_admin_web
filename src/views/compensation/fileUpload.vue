@@ -1136,6 +1136,13 @@
                   </el-form-item>
                 </el-col>
               </el-row>
+              <el-row>
+                <el-col :span="12">
+                  <el-form-item label="备注" prop="kyjcbl.remark">
+                    <el-input type="textarea" class="w_w" v-model="ruleForm.jabg.remark" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
             </div>
             <!--          高速公路路产赔偿协议-->
             <div v-show="editNum == 12">
@@ -1347,6 +1354,25 @@
                   </el-form-item>
                 </el-col>
               </el-row>
+
+              <el-row>
+                <el-col :span="24">
+                  <el-form-item label-width="120px" label="法律法规依据：" prop="kyjcbl.weather">
+                    违反了《中华人民共和国公路法》第  <el-input style="width: 55px;" class="w_w"  v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条，《公路安全保护条例》第  <el-input class="w_w" style="width: 55px;" v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条的规定。
+                   
+                  </el-form-item>
+                </el-col>
+              </el-row>
+
+              <el-row>
+                <el-col :span="24">
+                  <el-form-item label="赔偿决定：" prop="kyjcbl.weather">
+                    根据《中华人民共和国公路法》第 <el-input style="width: 55px;" class="w_w"  v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条，《公路安全保护条例》第  <el-input class="w_w" style="width: 55px;" v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条的规定，当事人应当赔偿如下。
+                   
+                  </el-form-item>
+                </el-col>
+              </el-row>
+
             </div>
           </div>
           <span slot="footer" class="dialog-footer">
@@ -1527,8 +1553,8 @@
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(9)"
                     icon="el-icon-edit">在线编辑
                   </el-button>
-                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('tzs', '公路高速公路赔（补）偿通知书赔偿通知书')"
-                    icon="el-icon-download">下载文书
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('tzs', '公路高速公路赔（补）偿通知书赔偿通知书')" icon="el-icon-download">下载文书
                   </el-button>
                   <!-- <el-button style="margin-left: 10px" size="small" type="warning"
                     @click="downloadDoc('tzs_cg', '公路赔偿通知书（存根）')" icon="el-icon-download">下载通知书存根
@@ -1616,8 +1642,8 @@
                   <el-button style="margin-left: 10px" size="small" type="success"
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(5)" icon="el-icon-edit">在线编辑
                   </el-button>
-                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('zp', '高速公路事件现场照片')"
-                    icon="el-icon-download">下载文书
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('zp', '高速公路事件现场照片')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -1644,8 +1670,8 @@
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(13)"
                     icon="el-icon-edit">在线编辑
                   </el-button>
-                  <el-button style="margin-left: 10px" size="small" type="warning" @click="downloadDoc('pjfyj', '高速公路票据复印件')"
-                    icon="el-icon-download">下载文书
+                  <el-button style="margin-left: 10px" size="small" type="warning"
+                    @click="downloadDoc('pjfyj', '高速公路票据复印件')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -1765,7 +1791,7 @@
             <el-form-item label-width="80px" label="总计" prop="claimAmount">
               <el-input class="w_w" v-model="ruleForm.claimAmount" style="width: 164px" disabled></el-input>
             </el-form-item>
-         
+
           </div>
           <div class="record" style="margin-top:40px;">
             <p class="title">赔补偿记录</p>
@@ -1792,18 +1818,18 @@
                   :disabled="!isShow"></el-input>
               </el-form-item>
               <el-form-item label="未收金额" prop="unreceivedAmount">
-                <el-input class="w_w" v-model="ruleForm.unreceivedAmount" style="width: 164px" ></el-input>
+                <el-input class="w_w" v-model="ruleForm.unreceivedAmount" style="width: 164px"></el-input>
               </el-form-item>
             </div>
 
-              <div class="record-item">
+            <div class="record-item">
               <el-form-item label="办结日期" prop="completionDate">
                 <el-date-picker class="w_w" v-model="ruleForm.completionDate" type="datetime" placeholder="选择日期时间"
                   value-format="yyyy-MM-dd HH:mm" :disabled="!isShow" style="width: 164px">
                 </el-date-picker>
               </el-form-item>
               <br />
-              
+
               <el-form-item label="办结状态" prop="completionStatus">
                 <el-select class="w_w" v-model="ruleForm.completionStatus" placeholder="请选择" :disabled="!isShow"
                   style="width: 164px">
@@ -1812,8 +1838,9 @@
                 </el-select>
               </el-form-item>
 
-              <el-form-item :rules="ruleForm.completionStatus==0?rules.notCompletionReason:{}" v-show="ruleForm.completionStatus==0" label="未办结原因" prop="">
-                <el-input class="w_w" v-model="ruleForm.notCompletionReason" style="width: 164px" ></el-input>
+              <el-form-item :rules="ruleForm.completionStatus == 0 ? rules.notCompletionReason : {}"
+                v-show="ruleForm.completionStatus == 0" label="未办结原因" prop="">
+                <el-input class="w_w" v-model="ruleForm.notCompletionReason" style="width: 164px"></el-input>
               </el-form-item>
             </div>
 
@@ -3602,6 +3629,15 @@ export default {
     top: 150%;
     left: 50%;
     transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+
+    li {
+      &:first-child {
+        margin-top:0;
+      }
+    }
 
   }
 

@@ -434,6 +434,15 @@ export default {
   justify-content: space-between;
   align-items: center;
 
+  .el-upload-list {
+
+
+    display: flex;
+    align-items: center;
+
+
+  }
+
 }
 
 .header {
