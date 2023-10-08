@@ -514,7 +514,7 @@ import {
   getlistRoadInfoByType,
 } from "@/api/roadProducts/tReportAccidentInfo";
 
-import { addClearanceRescue, getInfo, addInvoice } from "@/api/clearanceRescue/index.js";
+import { addClearanceRescue, getInfo, addInvoice,getCompanyList,getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
 export default {
   data() {
     return {
@@ -753,12 +753,16 @@ export default {
       param.company = param.depList.filter(
         (e) => e.deptId == param.companyId
       )[0]?.deptName;
+
       const res1 = await getSystemDeptLists({
         parentId: "",
         ancestors: e,
         status: 0,
         type: "101",
       });
+
+      // const res1 = await getDepartmentAndSquadron({ancestors: e,})
+
       this.ruleForm.rescueList[this.rescueList_i].orgList = res1?.data;
     },
     async setItemOrg(e, i) {
@@ -845,12 +849,15 @@ export default {
         qzryList: [],
       });
 
-      const res1 = await getSystemDeptLists({
-        parentId: "",
-        ancestors: 100,
-        status: 0,
-        type: 1,
-      });
+      // const res1 = await getSystemDeptLists({
+      //   parentId: "",
+      //   ancestors: 100,
+      //   status: 0,
+      //   type: 1,
+      // });
+
+      const res1 = await getCompanyList()
+
       this.ruleForm.rescueList[this.rescueList_i].depList = res1?.data;
     },
     removeDomain(item) {
@@ -926,6 +933,7 @@ export default {
         status: 0,
         orgTypeStr: "1,2",
       });
+
 
       this.depList = res.data;
       const user = this.$store.getters.userInfo;

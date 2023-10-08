@@ -2,34 +2,50 @@
 <template>
   <div class="app-container">
     <div class="com_details">
-      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="160px" class="demo-ruleForm">
+      <el-form
+        :model="ruleForm"
+        :rules="rules"
+        ref="ruleForm"
+        label-width="160px"
+        class="demo-ruleForm"
+      >
         <div class="header">
           <div>
-            <p>!</p> 注意：全部材料必须上传，费用全部必填，否则审批可能不通过。
+            <p>!</p>
+            注意：全部材料必须上传，费用全部必填，否则审批可能不通过。
           </div>
         </div>
         <div class="base">
           <div class="title">材料上传</div>
           <el-row>
             <div class="line-container">
-
               <div class="bg-div">
                 <div>
-                  <p>1</p>征求意见函
+                  <p>1</p>
+                  征求意见函
                 </div>
                 <!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
-                <upload :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[0]"
+                  :filesList="fileKey.doc[fileKey[0]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
                 <!--        </el-form-item>-->
               </div>
 
               <div class="bg-div bg">
                 <div>
-                  <p>2</p>立项依据
+                  <p>2</p>
+                  立项依据
                 </div>
                 <!--        <el-form-item label="施工方案" prop="name">-->
-                <upload :keyId="fileKey[1]" :filesList="fileKey.doc[fileKey[1]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[1]"
+                  :filesList="fileKey.doc[fileKey[1]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
                 <!--        </el-form-item>-->
               </div>
             </div>
@@ -37,68 +53,94 @@
             <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>3</p>申请人身份证明
+                  <p>3</p>
+                  申请人身份证明
                 </div>
                 <!--        <el-form-item label="应急预案" prop="name">-->
-                <upload :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[2]"
+                  :filesList="fileKey.doc[fileKey[2]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
                 <!--        </el-form-item>-->
               </div>
               <div class="bg-div bg">
                 <div>
-                  <p>4</p>安全承诺书
+                  <p>4</p>
+                  安全承诺书
                 </div>
                 <!--        <el-form-item label="安评报告" prop="name">-->
-                <upload :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[3]"
+                  :filesList="fileKey.doc[fileKey[3]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
                 <!--        </el-form-item>-->
               </div>
             </div>
             <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>5</p>初步审核表
+                  <p>5</p>
+                  初步审核表
                 </div>
                 <!--        <el-form-item label="赔补偿协议" prop="name">-->
-                <upload :keyId="fileKey[4]" :filesList="fileKey.doc[fileKey[4]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[4]"
+                  :filesList="fileKey.doc[fileKey[4]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
               </div>
               <!--        </el-form-item>-->
               <div class="bg-div bg">
                 <div>
-                  <p>6</p>涉路施工路产赔（补）偿协议
+                  <p>6</p>
+                  涉路施工路产赔（补）偿协议
                 </div>
                 <!--        <el-form-item label="专家咨询意见" prop="name">-->
-                <upload :keyId="fileKey[5]" :filesList="fileKey.doc[fileKey[5]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[5]"
+                  :filesList="fileKey.doc[fileKey[5]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
                 <!--        </el-form-item>-->
               </div>
             </div>
-
-
-
           </el-row>
 
           <el-row>
             <div class="line-container">
-
               <div class="bg-div">
                 <div>
-                  <p>7</p>专家意见
+                  <p>7</p>
+                  专家意见
                 </div>
                 <!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
-                <upload :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[6]"
+                  :filesList="fileKey.doc[fileKey[6]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
                 <!--        </el-form-item>-->
               </div>
 
               <div class="bg-div bg">
                 <div>
-                  <p>8</p>施工图设计
+                  <p>8</p>
+                  施工图设计
                 </div>
                 <!--        <el-form-item label="施工方案" prop="name">-->
-                <upload :keyId="fileKey[7]" :filesList="fileKey.doc[fileKey[7]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[7]"
+                  :filesList="fileKey.doc[fileKey[7]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
                 <!--        </el-form-item>-->
               </div>
             </div>
@@ -106,66 +148,81 @@
             <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>9</p>施工方案
+                  <p>9</p>
+                  施工方案
                 </div>
                 <!--        <el-form-item label="应急预案" prop="name">-->
-                <upload :keyId="fileKey[8]" :filesList="fileKey.doc[fileKey[8]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[8]"
+                  :filesList="fileKey.doc[fileKey[8]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
                 <!--        </el-form-item>-->
               </div>
 
               <div class="bg-div bg">
                 <div>
-                  <p>10</p>设计方案
+                  <p>10</p>
+                  设计方案
                 </div>
-                <upload :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[9]"
+                  :filesList="fileKey.doc[fileKey[9]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
               </div>
-
-
             </div>
 
             <div class="line-container">
-
-              <div class="bg-div ">
+              <div class="bg-div">
                 <div>
-                  <p>11</p>应急预案
+                  <p>11</p>
+                  应急预案
                 </div>
                 <!--        <el-form-item label="安评报告" prop="name">-->
-                <upload :keyId="fileKey[10]" :filesList="fileKey.doc[fileKey[10]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[10]"
+                  :filesList="fileKey.doc[fileKey[10]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
                 <!--        </el-form-item>-->
               </div>
 
               <div class="bg-div bg">
                 <div>
-                  <p>12</p>安全技术评价报告
+                  <p>12</p>
+                  安全技术评价报告
                 </div>
                 <!--        <el-form-item label="赔补偿协议" prop="name">-->
-                <upload :keyId="fileKey[11]" :filesList="fileKey.doc[fileKey[11]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[11]"
+                  :filesList="fileKey.doc[fileKey[11]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
               </div>
               <!--        </el-form-item>-->
-
             </div>
-
 
             <div class="line-container">
-
-              <div class="bg-div ">
+              <div class="bg-div">
                 <div>
-                  <p>13</p>涉路施工许可事项申请表
+                  <p>13</p>
+                  涉路施工许可事项申请表
                 </div>
-                <upload :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+                <upload
+                  :keyId="fileKey[12]"
+                  :filesList="fileKey.doc[fileKey[12]]"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
               </div>
 
-              <div class="bg-div bg">
-
-              </div>
-
+              <div class="bg-div bg"></div>
             </div>
-
 
             <!-- <div class="line-container" style="width: 50.5%;">
               <div class="bg-div bg">
@@ -176,15 +233,8 @@
                   @returnResDel="_returnResDel" />
               </div>
             </div> -->
-
-
-
           </el-row>
-
         </div>
-
-
-
 
         <div class="money">
           <div class="title">费用明细(万元)</div>
@@ -213,18 +263,23 @@
 
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
-              <upload :atmLimit="999" :filesList="ruleForm.attachList" @returnRes="_returnRes"
-                @returnResDel="_returnResDel" />
+              <upload
+                :atmLimit="999"
+                :filesList="ruleForm.attachList"
+                @returnRes="_returnRes"
+                @returnResDel="_returnResDel"
+              />
             </el-form-item>
-
-
-
           </div>
         </div>
         <div class="btn">
           <el-button @click="goBack('ruleForm')">返回</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 0)">保存</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 3)">提交审核</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm', 0)"
+            >保存</el-button
+          >
+          <el-button type="primary" @click="submitForm('ruleForm', 3)"
+            >提交审核</el-button
+          >
         </div>
       </el-form>
     </div>
@@ -232,7 +287,10 @@
 </template>
 
 <script>
-import { materialSubmit, getRoadInfo } from '@/api/roadRelatedConstuction/index.js'
+import {
+  materialSubmit,
+  getRoadInfo,
+} from "@/api/roadRelatedConstuction/index.js";
 const upload = () => import("@/components/upload/uploadFile");
 export default {
   components: { upload },
@@ -244,14 +302,14 @@ export default {
         2: "sfz",
         3: "cls",
         4: "shb",
-        5: 'pbcxy',
+        5: "pbcxy",
         6: "zxyj",
         7: "sgtsj",
         8: "sgfa",
         9: "sjfa",
         10: "yjya",
         11: "apbg",
-        12: 'xksx',
+        12: "xksx",
         // 12: 'qt',
         doc: {
           yjh: [],
@@ -266,15 +324,15 @@ export default {
           sjfa: [],
           yjya: [],
           apbg: [],
-          xksx: []
+          xksx: [],
           // qt: [],
-        }
+        },
       },
       ruleForm: {
-        servicesAmount: '',
-        compAmount: '',
-        occupyCompAmount: '',
-        lossCompAmount: '',
+        servicesAmount: "",
+        compAmount: "",
+        occupyCompAmount: "",
+        lossCompAmount: "",
         businessId: this.$route.query.id,
         status: "",
         doc: {
@@ -290,16 +348,22 @@ export default {
           sjfa: [],
           yjya: [],
           apbg: [],
-          xksx: []
+          xksx: [],
           // qt: [],
         },
-        attachList: []
+        attachList: [],
       },
       rules: {
-        servicesAmount: [{ required: true, message: "请输入", trigger: "blur" }],
+        servicesAmount: [
+          { required: true, message: "请输入", trigger: "blur" },
+        ],
         compAmount: [{ required: true, message: "请输入", trigger: "blur" }],
-        occupyCompAmount: [{ required: true, message: "请输入", trigger: "blur" }],
-        lossCompAmount: [{ required: true, message: "请输入", trigger: "blur" }],
+        occupyCompAmount: [
+          { required: true, message: "请输入", trigger: "blur" },
+        ],
+        lossCompAmount: [
+          { required: true, message: "请输入", trigger: "blur" },
+        ],
       },
     };
   },
@@ -309,24 +373,19 @@ export default {
   methods: {
     async getEditData() {
       const res = await getRoadInfo(this.$route.query.id);
-      this.ruleForm.compAmount = res.data.compAmount
-      this.ruleForm.lossCompAmount = res.data.lossCompAmount
-      this.ruleForm.occupyCompAmount = res.data.occupyCompAmount
-      this.ruleForm.servicesAmount = res.data.servicesAmount
+      this.ruleForm.compAmount = res.data.compAmount;
+      this.ruleForm.lossCompAmount = res.data.lossCompAmount;
+      this.ruleForm.occupyCompAmount = res.data.occupyCompAmount;
+      this.ruleForm.servicesAmount = res.data.servicesAmount;
       if (res.data?.attachList?.length > 0) {
-        res.data.attachList.map(t => {
-
+        res.data.attachList.map((t) => {
           const obj = {
             attachId: t.id,
-            name: t.fileName
-          }
+            name: t.fileName,
+          };
 
-          this.ruleForm.attachList.push(obj)
-
-        })
-
-
-
+          this.ruleForm.attachList.push(obj);
+        });
       }
       const doc = res.data.doc;
       for (let key in doc) {
@@ -337,10 +396,10 @@ export default {
       let ls = [];
       for (let i = 0; i < ig.length; i++) {
         let obj = {
-          response: {
-            data: {},
+            response: {
+              data: {},
+            },
           },
-        },
           row = {};
         obj.name = ig[i].fileName;
         obj.fileName = ig[i].fileName;
@@ -362,17 +421,16 @@ export default {
       this.fileKey.doc[key] = ls;
     },
     submitForm(formName, type) {
-
       // console.log(this.ruleForm.doc);
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
-          this.ruleForm.status = type
+          this.ruleForm.status = type;
 
           // console.log(this.ruleForm);
-          const res = await materialSubmit(this.ruleForm)
+          const res = await materialSubmit(this.ruleForm);
           if (res.code == 200) {
-            this.$message.success('提交成功！')
-            this.$router.go(-1)
+            this.$message.success("提交成功！");
+            this.$router.go(-1);
           }
         } else {
           return false;
@@ -389,16 +447,16 @@ export default {
         attachId: row.id,
       };
       if (!key) {
-        this.ruleForm.attachList.push(obj)
-        return
+        this.ruleForm.attachList.push(obj);
+        return;
       }
       // console.log(key);
       // console.log(obj);
       // console.log(this.ruleForm.doc[key]);
-      const list = this.ruleForm.doc[key].concat([obj])
+      const list = this.ruleForm.doc[key].concat([obj]);
       this.$nextTick(() => {
-        this.$set(this.ruleForm.doc, key, list)
-      })
+        this.$set(this.ruleForm.doc, key, list);
+      });
     },
     _returnResDel(items, key) {
       const obj = {
@@ -406,7 +464,7 @@ export default {
         attachId: items.id,
       };
       if (!key) {
-        this.ruleForm.attachList.filter(t => t.attachId = obj.attachId)
+        this.ruleForm.attachList.filter((t) => (t.attachId = obj.attachId));
         // const ls = this.ruleForm.attachList;
         // for (let i = 0; i < ls.length; i++) {
         //   if (ls[i].attachId == obj.attachId) {
@@ -414,7 +472,7 @@ export default {
         //     break;
         //   }
         // }
-        return
+        return;
       }
       const ls = this.ruleForm.doc[key];
       for (let i = 0; i < ls.length; i++) {
@@ -435,19 +493,17 @@ export default {
   align-items: center;
 
   .el-upload-list {
-
-
     display: flex;
     align-items: center;
-
-
+    li {
+      margin-top: 0;
+    }
   }
-
 }
 
 .header {
   height: 49px;
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   display: flex;
@@ -467,8 +523,8 @@ export default {
       margin: 0;
       width: 22px;
       height: 22px;
-      background: #FFAE00;
-      color: #FEFEFF;
+      background: #ffae00;
+      color: #fefeff;
       border-radius: 50%;
       line-height: 22px;
       text-align: center;
@@ -481,7 +537,7 @@ export default {
 }
 
 .base {
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 }
@@ -491,7 +547,7 @@ export default {
   margin-bottom: 12px;
   //width: 803px;
   height: 62px;
-  background: #F8F8F9;
+  background: #f8f8f9;
   display: flex;
   flex: 1;
   justify-content: flex-start;
@@ -508,12 +564,12 @@ export default {
       margin: 0;
       width: 22px;
       height: 22px;
-      background: #BCD8FE;
+      background: #bcd8fe;
       border-radius: 50%;
       font-size: 12px;
       font-family: Arial;
       font-weight: 400;
-      color: #0084FF;
+      color: #0084ff;
       line-height: 22px;
       margin: 0 11px 0 20px;
     }
@@ -530,7 +586,7 @@ export default {
 
 .money {
   margin-top: 21px;
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 
@@ -550,7 +606,7 @@ export default {
 }
 
 .doc {
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   margin-top: 22px;
@@ -567,7 +623,7 @@ export default {
   min-width: 108px;
   max-width: 150px;
   height: 32px;
-  background: #FDEAE3;
+  background: #fdeae3;
   border-radius: 4px;
   border-bottom-right-radius: 30px;
   text-align: center;
@@ -577,10 +633,10 @@ export default {
 
   &::before {
     display: block;
-    content: '';
+    content: "";
     width: 3px;
     height: 14px;
-    background: #FF7800;
+    background: #ff7800;
     border-radius: 1px;
     position: absolute;
     left: 0;

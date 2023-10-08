@@ -1,6 +1,23 @@
 // 清障救援管理
 import request from '@/utils/request'
 
+//只获取公司列表
+export function getCompanyList() {
+  return request({
+    url: `/system/dept/list?type=1&isFilter=false`,
+    method: 'get',
+  })
+}
+
+//获取部门及部门下的中队集合
+export function getDepartmentAndSquadron({ancestors}) {
+  return request({
+    url: `/system/dept/getOrgTree?ancestors=${ancestors}&isFilter=false`,
+    method: 'get',
+  })
+}
+
+
 // 取消清障救援工单
 export function cancelClearanceRescueList(data) {
   return request({

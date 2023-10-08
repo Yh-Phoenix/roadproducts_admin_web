@@ -65,7 +65,7 @@
                 <tr class="nocenter">
                     <td colspan="10" rowspan="8">
                         <div class="text">
-                            赔偿决定：{{ data && data.pcjd }}
+                            路产赔偿决定：{{ data && data.pcjd }}
                         </div>
                     </td>
                 </tr>
@@ -125,7 +125,7 @@ export default {
         return {
             print: {
                 id: 'print-jabg',
-                popTitle: '高速公路赔（补）偿事件办结报告', // 打印配置页上方标题
+                popTitle: '高速公路路产赔（补）偿事件办结报告', // 打印配置页上方标题
                 extraHead: "", //最上方的头部文字，附加在head标签上的额外标签,使用逗号分隔
                 preview: "", // 是否启动预览模式，默认是false（开启预览模式，可以先预览后打印）
                 previewTitle: "", // 打印预览的标题（开启预览模式后出现）,

@@ -7,21 +7,21 @@
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">1</p>
-            <p class="label-text">高速公路赔（补）偿事件现场勘察报告</p> <i class="el-icon-caret-right"></i>
+            <p class="label-text">高速公路路产赔（补）偿事件现场勘验报告</p> <i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路赔（补）偿事件现场勘察报告</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿事件现场勘验报告</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('kybg', '高速公路赔（补）偿事件现场勘察报告')">下载文书</el-button>
+                  @click="downloadFn('kybg', '高速公路路产赔（补）偿事件现场勘验报告')">下载文书</el-button>
               </el-col>
 
               <el-col :span="14" style="display: flex;justify-content: end;">
                 <el-button v-print="print" style="margin-left: 10px" size="small" type="warning" icon="el-icon-printer"
-                  @click="printTitle = '高速公路赔（补）偿事件现场勘察报告'">打印文书</el-button>
+                  @click="printTitle = '高速公路路产赔（补）偿事件现场勘验报告'">打印文书</el-button>
               </el-col>
             </el-row>
 
@@ -453,17 +453,17 @@
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">3</p>
-            <p class="label-text">高速公路赔（补）偿通知书</p><i class="el-icon-caret-right"></i>
+            <p class="label-text">高速公路路产赔（补）偿通知书</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路赔（补）偿通知书</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿通知书</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('tzs', '高速公路赔（补）偿通知书')">下载文书</el-button>
+                  @click="downloadFn('tzs', '高速公路路产赔（补）偿通知书')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -689,17 +689,17 @@
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">7</p>
-            <p class="label-text">高速公路赔（补）偿通知书送达回证</p><i class="el-icon-caret-right"></i>
+            <p class="label-text">高速公路路产赔（补）偿通知书送达回证</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路赔（补）偿通知书送达回证</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿通知书送达回证</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('hz', '高速公路赔（补）偿通知书送达回证')">下载文书</el-button>
+                  @click="downloadFn('hz', '高速公路路产赔（补）偿通知书送达回证')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -765,17 +765,17 @@
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">8</p>
-            <p class="label-text">高速公路赔（补）偿事件办结报告</p><i class="el-icon-caret-right"></i>
+            <p class="label-text">高速公路路产赔（补）偿事件办结报告</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路赔（补）偿事件办结报告</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿事件办结报告</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('jabg', '高速公路赔（补）偿事件办结报告')">下载文书</el-button>
+                  @click="downloadFn('jabg', '高速公路路产赔（补）偿事件办结报告')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -912,18 +912,18 @@
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">10</p>
-            <p class="label-text">高速公路赔（补）偿通知书（存根）</p><i class="el-icon-caret-right"></i>
+            <p class="label-text">高速公路路产赔（补）偿通知书（存根）</p><i class="el-icon-caret-right"></i>
 
 
           </div>
           <div class="box">
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路赔（补）偿通知书（存根）</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿通知书（存根）</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px;" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('tzs_cg', '高速公路赔（补）偿通知书（存根）')">下载文书</el-button>
+                  @click="downloadFn('tzs_cg', '高速公路路产赔（补）偿通知书（存根）')">下载文书</el-button>
               </el-col>
 
             </el-row>
@@ -1688,7 +1688,7 @@ Printing documents
 
   ::v-deep .el-tabs__nav-wrap {
     background-color: #F8F8F9;
-    width: 350px;
+    width: 375px;
   }
 
   ::v-deep .el-tabs__active-bar {

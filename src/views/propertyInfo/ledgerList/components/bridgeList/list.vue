@@ -449,7 +449,7 @@ export default {
     setInput(e) {
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
-          this.formInline.relationId = this.typeList[i].value;
+          this.formInline.relationId = this.typeList[i].id;
           this.levelIndex = i
           break;
         }

@@ -1,14 +1,24 @@
 <template>
   <div class="app-container">
-    <el-dialog title="其他" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
-      :close-on-click-modal="false" :close-on-press-escape="false">
-      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
-        :disabled="!isBtn">
+    <el-dialog
+      title="其他"
+      :visible.sync="isShow"
+      :isShow="show"
+      @close="[$emit('update:show', false)]"
+      append-to-body
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+    >
+      <el-form
+        :model="ruleForm"
+        :rules="rules"
+        ref="ruleForm"
+        label-width="120px"
+        class="demo-ruleForm"
+        :disabled="!isBtn"
+      >
         <div class="card">
-
-          <div class="title">
-            基础信息
-          </div>
+          <div class="title">基础信息</div>
           <!-- <el-row>
             <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadId">
@@ -21,10 +31,12 @@
           </el-row> -->
 
           <el-row>
-
             <el-col :span="9">
               <el-form-item label="设施名称：" prop="facilityName">
-                <el-input v-model="ruleForm.facilityName" placeholder="输入名称"></el-input>
+                <el-input
+                  v-model="ruleForm.facilityName"
+                  placeholder="输入名称"
+                ></el-input>
               </el-form-item>
             </el-col>
           </el-row>
@@ -32,9 +44,18 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadId">
-                <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
-                  <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
-                    :value="item.id"></el-option>
+                <el-select
+                  v-model="ruleForm.roadId"
+                  clearable
+                  placeholder="请选择"
+                  @change="setInitPage"
+                >
+                  <el-option
+                    v-for="(item, index) in roadList"
+                    :key="index"
+                    :label="item.roadDesc"
+                    :value="item.id"
+                  ></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
@@ -69,26 +90,34 @@
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select>  -->
-              </el-form-item></el-col>
+              </el-form-item></el-col
+            >
           </el-row>
         </div>
 
         <el-collapse v-model="activeNames">
-          <div class="card" v-if="ruleForm.relationId=='123'">
-
-            <div class="title">
-              监控中心信息
-            </div>
+          <div class="card" v-if="ruleForm.relationId == '123'">
+            <div class="title">监控中心信息</div>
             <!-- <el-collapse-item title="监控中心信息" name="1"> -->
             <el-row>
               <el-col :span="9">
                 <el-form-item label="监控中心名称：" prop="monitorCenter">
-                  <el-input placeholder="请输入" v-model="ruleForm.monitorCenter" />
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.monitorCenter"
+                  />
                 </el-form-item>
               </el-col>
               <el-col :span="9">
-                <el-form-item label-width="150px" label="监控系统管理体制：" prop="monitorSystemDesc">
-                  <el-input placeholder="请输入" v-model="ruleForm.monitorSystemDesc" />
+                <el-form-item
+                  label-width="150px"
+                  label="监控系统管理体制："
+                  prop="monitorSystemDesc"
+                >
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.monitorSystemDesc"
+                  />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -96,12 +125,18 @@
             <el-row>
               <el-col :span="9">
                 <el-form-item label="监控级别：" prop="monitorLevel">
-                  <el-input placeholder="请输入" v-model="ruleForm.monitorLevel" />
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.monitorLevel"
+                  />
                 </el-form-item>
               </el-col>
               <el-col :span="9">
                 <el-form-item label="监控设备：" prop="monitorEquipment">
-                  <el-input placeholder="请输入" v-model="ruleForm.monitorEquipment" />
+                  <el-input
+                    placeholder="请输入"
+                    v-model="ruleForm.monitorEquipment"
+                  />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -113,8 +148,12 @@
               </el-col>
               <el-col :span="9">
                 <el-form-item label="建设时间：" prop="buildTime">
-                  <el-date-picker v-model="ruleForm.buildTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
-                    placeholder="选择日期时间">
+                  <el-date-picker
+                    v-model="ruleForm.buildTime"
+                    type="datetime"
+                    value-format="yyyy-MM-dd HH:mm"
+                    placeholder="选择日期时间"
+                  >
                   </el-date-picker>
                 </el-form-item>
               </el-col>
@@ -122,47 +161,50 @@
             <!-- </el-collapse-item> -->
           </div>
 
-
           <div class="card" v-else>
-
-            <div class="title">
-              设施信息
-            </div>
+            <div class="title">设施信息</div>
 
             <el-row>
               <el-col :span="9">
                 <el-form-item label="路产内容：" prop="facilityDesc ">
-                  <el-input placeholder="输入路产内容" v-model="ruleForm.facilityDesc" />
+                  <el-input
+                    placeholder="输入路产内容"
+                    v-model="ruleForm.facilityDesc"
+                  />
                 </el-form-item>
               </el-col>
 
               <el-col :span="9">
-
                 <el-form-item label="建立时间：" prop="buildTime">
-                  <el-date-picker v-model="ruleForm.buildTime" type="date" placeholder="请选择日期"
-                    value-format="yyyy-MM-dd" />
+                  <el-date-picker
+                    v-model="ruleForm.buildTime"
+                    type="date"
+                    placeholder="请选择日期"
+                    value-format="yyyy-MM-dd"
+                  />
                 </el-form-item>
               </el-col>
-
             </el-row>
 
-
-
-
             <el-row>
-
               <el-col :span="9">
                 <el-form-item label="起点桩号：" prop="startLineKmLevel">
                   <el-row>
                     <el-col :span="12">
-                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.startLineKmLevel">
+                      <el-input
+                        placeholder="请输入"
+                        oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.startLineKmLevel"
+                      >
                         <template slot="prepend">k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.startLineMLevel">
+                      <el-input
+                        placeholder="请输入"
+                        oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.startLineMLevel"
+                      >
                         <template slot="prepend">+</template>
                       </el-input>
                     </el-col>
@@ -174,14 +216,20 @@
                 <el-form-item label="终点桩号：" prop="endLineKmLevel">
                   <el-row>
                     <el-col :span="12">
-                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.endLineKmLevel">
+                      <el-input
+                        placeholder="请输入"
+                        oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.endLineKmLevel"
+                      >
                         <template slot="prepend">k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.endLineMLevel">
+                      <el-input
+                        placeholder="请输入"
+                        oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.endLineMLevel"
+                      >
                         <template slot="prepend">+</template>
                       </el-input>
                     </el-col>
@@ -190,21 +238,25 @@
               </el-col>
             </el-row>
 
-
             <el-row>
-
               <el-col :span="9">
                 <el-form-item label="中心桩号：" prop="startLineKmLevel">
                   <el-row>
                     <el-col :span="12">
-                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.lineKmLevel">
+                      <el-input
+                        placeholder="请输入"
+                        oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.lineKmLevel"
+                      >
                         <template slot="prepend">k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="ruleForm.lineMLevel">
+                      <el-input
+                        placeholder="请输入"
+                        oninput="value=value.replace(/[^0-9]/g,'')"
+                        v-model="ruleForm.lineMLevel"
+                      >
                         <template slot="prepend">+</template>
                       </el-input>
                     </el-col>
@@ -217,11 +269,9 @@
                   <el-input placeholder="请输入" v-model="ruleForm.location" />
                 </el-form-item>
               </el-col>
-
             </el-row>
 
             <el-row>
-
               <el-col :span="9">
                 <el-form-item label="路产数量：" prop="quantity">
                   <el-input placeholder="请输入" v-model="ruleForm.quantity" />
@@ -230,29 +280,44 @@
 
               <el-col :span="9">
                 <el-form-item label="设施状况：" prop="status">
-                  <el-select v-model="ruleForm.status" clearable placeholder="请选择">
-                    <el-option v-for="item in status" :key="item.value" :label="item.label"
-                      :value="item.value"></el-option>
+                  <el-select
+                    v-model="ruleForm.status"
+                    clearable
+                    placeholder="请选择"
+                  >
+                    <el-option
+                      v-for="item in status"
+                      :key="item.value"
+                      :label="item.label"
+                      :value="item.value"
+                    ></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
             </el-row>
-
-
-
           </div>
 
-
           <div class="card">
-
-            <div class="title">
-              其他
-            </div>
+            <div class="title">设施照片</div>
             <!-- <el-collapse-item title="其他" name="2"> -->
             <el-row>
-              <el-form-item label="照片：" prop="pic">
-                <upload v-model="ruleForm.pic" :filesList="filesList" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
+              <el-form-item label="设施照片：" prop="pic">
+                <upload
+                  v-model="ruleForm.pic"
+                  :filesList="filesList"
+                  @returnRes="_returnRes"
+                  @returnResDel="_returnResDel"
+                />
+              </el-form-item>
+            </el-row>
+            <el-row v-if="ruleForm.relationId != '123'">
+              <el-form-item label="拍摄时间：" prop="picTime">
+                <el-date-picker
+                  v-model="ruleForm.picTime"
+                  type="datetime"
+                  placeholder="请选择日期"
+                  value-format="yyyy-MM-dd hh:mm"
+                />
               </el-form-item>
             </el-row>
             <el-row>
@@ -262,11 +327,12 @@
             </el-row>
             <!-- </el-collapse-item> -->
           </div>
-
         </el-collapse>
 
         <el-form-item v-if="isBtn" style="margin-top: 40px">
-          <el-button type="primary" @click="submitForm('ruleForm')">立即创建</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm')"
+            >立即创建</el-button
+          >
           <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
       </el-form>
@@ -321,17 +387,17 @@ export default {
       activeNames: ["1", "2"],
       status: [
         {
-          label: '在用',
-          value: 1
+          label: "在用",
+          value: 1,
         },
         {
-          label: '废弃',
-          value: 0
+          label: "废弃",
+          value: 0,
         },
         {
-          label: '停用',
-          value: 2
-        }
+          label: "停用",
+          value: 2,
+        },
       ],
       ruleForm: {
         relationId: "",
@@ -347,6 +413,7 @@ export default {
         rampName: "",
         // ------------------
         pic: "",
+        picTime:'',
         buildTime: "",
         monitorCenter: "",
         monitorSystemDesc: "",
@@ -354,7 +421,7 @@ export default {
         monitorLevel: "",
         monitorEquipment: "",
         remark: "",
-        facilityName: '',
+        facilityName: "",
       },
       // -------------
       filesList: [],
@@ -371,9 +438,13 @@ export default {
         roadCode: [{ required: true, message: "请选择", trigger: "change" }],
         roadDesc: [{ required: true, message: "请选择", trigger: "change" }],
         monitorCenter: [{ required: true, message: "请选择", trigger: "blur" }],
-        monitorSystemDesc: [{ required: true, message: "请选择", trigger: "blur" }],
+        monitorSystemDesc: [
+          { required: true, message: "请选择", trigger: "blur" },
+        ],
         monitorLevel: [{ required: true, message: "请选择", trigger: "blur" }],
-        monitorEquipment: [{ required: true, message: "请选择", trigger: "blur" }],
+        monitorEquipment: [
+          { required: true, message: "请选择", trigger: "blur" },
+        ],
         userName: [{ required: true, message: "请选择", trigger: "blur" }],
       },
     };
@@ -396,10 +467,10 @@ export default {
       this.imgsList.push(obj);
     },
     _returnResDel(items) {
-      this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
+      this.imgsList = this.imgsList.filter((t) => t.attachId != items.id);
     },
 
-    async getstateList() { },
+    async getstateList() {},
     setInitPage(e) {
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.roadList[i].id == e) {
@@ -417,7 +488,8 @@ export default {
     async getData() {
       const user = this.$store.getters.userInfo;
       // console.log(user)
-      let companyId = '', orgId = '';
+      let companyId = "",
+        orgId = "";
       if (!user.admin) {
         if (user.gly) {
           companyId = user.companyId;
@@ -440,16 +512,16 @@ export default {
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
       // console.log(res.rows);
-      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
-      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
-      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
-      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName;
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId;
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId;
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName;
     },
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";
 
       if (this.imgsList.length != 0)
-        this.ruleForm.pic = this.imgsList.map(t => t.attachId).join(',')
+        this.ruleForm.pic = this.imgsList.map((t) => t.attachId).join(",");
 
       this.$refs[formName].validate((valid) => {
         if (valid) {
@@ -461,10 +533,10 @@ export default {
           }
           if (this.isShowLoading) return;
           this.isShowLoading = true;
-          this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
-          this.ruleForm.companyId = this.$store.getters.userInfo.companyId
-          this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
-          this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+          this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName;
+          this.ruleForm.companyId = this.$store.getters.userInfo.companyId;
+          this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId;
+          this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName;
           reqRoadOtherInfoAdd(this.ruleForm, this.reqUrl, mod)
             .then((res) => {
               console.log({
@@ -512,7 +584,7 @@ export default {
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
       console.log(res);
-      const ig = res.data
+      const ig = res.data;
       //   ls = [],
       //   ls2 = [];
       // let obj = {
@@ -548,40 +620,34 @@ export default {
 
       // 图片数据设置
       if (ig.picList) {
-
-        this.filesList = ig.picList.map(t => {
-
+        this.filesList = ig.picList.map((t) => {
           let obj = {
             response: {
               data: {},
             },
-          }
-          let row = {}
+          };
+          let row = {};
 
           obj.name = t.fileName;
           obj.fileName = t.fileName;
           obj.id = t.id;
           obj.fileUrl = t.fileUrl;
-          obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+          obj.url = process.env.VUE_APP_BASE_API + t.fileUrl;
 
           obj.response.data.name = t.fileName;
           obj.response.data.fileName = t.fileName;
           obj.response.data.id = t.id;
           obj.response.data.fileUrl = t.fileUrl;
-          obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+          obj.response.data.url = process.env.VUE_APP_BASE_API + t.fileUrl;
 
           row.name = t.fileName;
           row.attachId = t.id;
           row.fileUrl = t.fileUrl;
 
           this.imgsList.push(row);
-          return obj
-        })
-
-
+          return obj;
+        });
       }
-
-
     },
     async setZDID(e) {
       this.DWList = [];
@@ -612,8 +678,7 @@ export default {
 }
 
 .card {
-
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 2px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   border: 1px solid #e8e8e8;
@@ -623,7 +688,7 @@ export default {
     width: 108px;
     height: 32px;
     line-height: 32px;
-    background: #FDEAE3;
+    background: #fdeae3;
     border-radius: 4px;
     text-align: center;
     border-bottom-right-radius: 999px;
@@ -632,10 +697,10 @@ export default {
 
     &::before {
       display: block;
-      content: '';
+      content: "";
       width: 3px;
       height: 14px;
-      background: #FF7800;
+      background: #ff7800;
       border-radius: 1px;
       position: absolute;
       left: 0;
@@ -643,6 +708,5 @@ export default {
       transform: translateY(-50%);
     }
   }
-
 }
 </style>

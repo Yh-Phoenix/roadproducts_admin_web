@@ -3,32 +3,51 @@
   <div>
     <!-- 表格数据 -->
     <div>
-      <div style="margin:0 60px 15px">
+      <div style="margin: 0 60px 15px">
         <!-- {{ formInline.roadTypeCode }}：
         <el-button style="margin-left: 8px;" type="primary">{{ roadTypeName }}</el-button> -->
 
-
         <el-row class="second-list">
-          <el-col :span="1.5" style="margin: 10px;">
-            其他：
-          </el-col>
+          <el-col :span="1.5" style="margin: 10px"> 其他： </el-col>
 
           <el-col :span="20">
-            <el-radio-group fill="#fdab35" @input="setInput" v-model="roadTypeName">
-              <el-radio-button v-for="item in typeList" :key="item.id" :label="item.label"></el-radio-button>
+            <el-radio-group
+              fill="#fdab35"
+              @input="setInput"
+              v-model="roadTypeName"
+            >
+              <el-radio-button
+                v-for="item in typeList"
+                :key="item.id"
+                :label="item.label"
+              ></el-radio-button>
             </el-radio-group>
           </el-col>
-
         </el-row>
-
       </div>
 
       <slot></slot>
 
-      <el-button style="margin-top: 40px;" @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
+      <el-button
+        style="margin-top: 40px"
+        @click="setAdd"
+        icon="el-icon-plus"
+        type="primary"
+        >新增</el-button
+      >
       <el-divider></el-divider>
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
+      <vxe-grid
+        highlight-hover-row
+        stripe
+        resizable
+        auto-resize
+        max-height="600"
+        @page-change="handlePageChange"
+        :pager-config="table.page"
+        :loading="table.loading"
+        :columns="colTitle[roadTypeName]"
+        :data="table.datas"
+      >
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
@@ -37,15 +56,17 @@
       </vxe-grid>
     </div>
     <!--  -->
-    <details-dialog ref="details" :search="search" @notice="_notice" :show.sync="isShowAdd"></details-dialog>
+    <details-dialog
+      ref="details"
+      :search="search"
+      @notice="_notice"
+      :show.sync="isShowAdd"
+    ></details-dialog>
   </div>
 </template>
 
 <script>
-import {
-  reqRoadOtherInfoList,
-  reqRoadOtherInfoDel,
-} from "@/api/propertyInfo";
+import { reqRoadOtherInfoList, reqRoadOtherInfoDel } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
@@ -56,7 +77,7 @@ export default {
         return {};
       },
     },
-    list: {}
+    list: {},
   },
   watch: {
     search: {
@@ -145,26 +166,15 @@ export default {
             align: "center",
           },
         ],
-      },
-      typeList: []
-    };
-  },
-
-  created() {
-    // this.getData();
-    this.typeList = this.list
-    // 由于之前用的是静态数据 导致现在有公司用的是静态数据的id  所以动态获取数据时把id改为之前用的静态id
-    this.list[0].id = '123'
-
-    // console.log(this.typeList);
-    if (this.list.length > 0) {
-      this.roadTypeName = this.list[0]?.label
-      this.roadTypeCode = this.list[0]?.id
-      this.list.map(item => {
-        this.colTitle[item.label] = [
+        其他: [
           {
             title: "单位名称",
             field: "companyDesc",
+            align: "center",
+          },
+          {
+            title: "路产保护中队",
+            field: "orgDesc",
             align: "center",
           },
           {
@@ -178,28 +188,23 @@ export default {
             align: "center",
           },
           {
-            title: "监控中心名称",
-            field: "monitorCenter",
+            title: "方向",
+            field: "directionName",
             align: "center",
           },
           {
-            title: "监控系统管理体制",
-            field: "monitorSystemDesc",
+            title: "设施类型",
+            field: "installationTypeName",
             align: "center",
           },
           {
-            title: "监控级别",
-            field: "monitorLevel",
+            title: "项目名称",
+            field: "entryName",
             align: "center",
           },
           {
-            title: "监控设备",
-            field: "monitorEquipment",
-            align: "center",
-          },
-          {
-            title: "建设时间",
-            field: "buildTime",
+            title: "设施位置",
+            field: "installationLocationName",
             align: "center",
           },
           {
@@ -207,9 +212,71 @@ export default {
             slots: { default: "option" },
             align: "center",
           },
-        ]
+        ],
+      },
+      typeList: [],
+    };
+  },
 
-      })
+  created() {
+    // this.getData();
+    this.typeList = this.list;
+    // 由于之前用的是静态数据 导致现在有公司用的是静态数据的id  所以动态获取数据时把id改为之前用的静态id
+    this.list[0].id = "123";
+
+    // console.log(this.typeList);
+    if (this.list.length > 0) {
+      this.roadTypeName = this.list[0]?.label;
+      this.roadTypeCode = this.list[0]?.id;
+      // this.list.map((item) => {
+      //   this.colTitle[item.label] = [
+      //     {
+      //       title: "单位名称",
+      //       field: "companyDesc",
+      //       align: "center",
+      //     },
+      //     {
+      //       title: "路线名称",
+      //       field: "roadDesc",
+      //       align: "center",
+      //     },
+      //     {
+      //       title: "路线编码",
+      //       field: "roadCode",
+      //       align: "center",
+      //     },
+      //     {
+      //       title: "监控中心名称",
+      //       field: "monitorCenter",
+      //       align: "center",
+      //     },
+      //     {
+      //       title: "监控系统管理体制",
+      //       field: "monitorSystemDesc",
+      //       align: "center",
+      //     },
+      //     {
+      //       title: "监控级别",
+      //       field: "monitorLevel",
+      //       align: "center",
+      //     },
+      //     {
+      //       title: "监控设备",
+      //       field: "monitorEquipment",
+      //       align: "center",
+      //     },
+      //     {
+      //       title: "建设时间",
+      //       field: "buildTime",
+      //       align: "center",
+      //     },
+      //     {
+      //       title: "操作",
+      //       slots: { default: "option" },
+      //       align: "center",
+      //     },
+      //   ];
+      // });
     }
   },
   methods: {
@@ -249,7 +316,7 @@ export default {
               console.log(err);
             });
         })
-        .catch(() => { });
+        .catch(() => {});
     },
     setAdd() {
       this.$refs.details.setUrl("add");
@@ -282,9 +349,8 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
-      param.roadTypeName = ""
-      param.roadTypeCode = ""
-
+      param.roadTypeName = "";
+      param.roadTypeCode = "";
 
       const res = await reqRoadOtherInfoList(param);
       this.table.datas = res.rows;

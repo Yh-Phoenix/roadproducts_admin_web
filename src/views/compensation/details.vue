@@ -533,7 +533,7 @@ export default {
           state: 0
         },
         {
-          code: 'zfyj',
+          code: 'fyj',
           label: '高速公路驾驶证行车证复印件',
           state: 0
         },

@@ -171,7 +171,7 @@
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
-                  <el-form-item label="事件地点" prop="kybg.count">
+                  <el-form-item label="事发地点" prop="kybg.count">
                     <el-input class="w_w" v-model="ruleForm.kybg.faAddress" placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
@@ -202,7 +202,7 @@
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
-                  <el-form-item label="达到现场时间" prop="kybg.ddTime">
+                  <el-form-item label="到达现场时间" prop="kybg.ddTime">
                     <el-date-picker v-model="ruleForm.kybg.ddTime" type="datetime" placeholder="选择日期时间" align="right"
                       format="yyyy-MM-dd HH:mm" value-format="yyyy年MM月dd日HH时mm分">
                     </el-date-picker>
@@ -1027,7 +1027,7 @@
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
-                  <el-form-item label="案由" prop="kyjcbl.weather">
+                  <el-form-item label="事由" prop="kyjcbl.weather">
                     <el-input class="w_w" v-model="ruleForm.hz.caseDesc" placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
@@ -1094,7 +1094,7 @@
                   </el-form-item>
                 </el-col>
                 <el-col :span="8">
-                  <el-form-item label="案由" prop="kyjcbl.weather">
+                  <el-form-item label="事由" prop="kyjcbl.weather">
                     <el-input class="w_w" v-model="ruleForm.jabg.caseDesc" placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
@@ -1124,7 +1124,7 @@
               </div>
               <el-row>
                 <el-col :span="12">
-                  <el-form-item label="赔（补）偿决定" prop="kyjcbl.weather">
+                  <el-form-item label-width="120px" label="路产赔偿决定" prop="kyjcbl.weather">
                     <el-input class="w_w" type="textarea" :rows="8" v-model="ruleForm.jabg.pcjd"
                       placeholder="请输入"></el-input>
                   </el-form-item>
@@ -1170,7 +1170,7 @@
               </el-row>
               <el-row>
                 <el-col :span="6">
-                  <el-form-item label="赔偿协议编号" prop="kyjcbl.weather">
+                  <el-form-item label="路产赔偿协议编号" prop="kyjcbl.weather">
                     <el-input class="w_w" v-model="ruleForm.pcxy.tzsNumber" placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
@@ -1366,7 +1366,7 @@
 
               <el-row>
                 <el-col :span="24">
-                  <el-form-item label="赔偿决定：" prop="kyjcbl.weather">
+                  <el-form-item label-width="120px" label="路产赔偿决定：" prop="kyjcbl.weather">
                     根据《中华人民共和国公路法》第 <el-input style="width: 55px;" class="w_w"  v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条，《公路安全保护条例》第  <el-input class="w_w" style="width: 55px;" v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条的规定，当事人应当赔偿如下。
                    
                   </el-form-item>
@@ -1388,7 +1388,7 @@
             <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>1</p>高速公路赔（补）偿事件现场勘察报告
+                  <p>1</p>高速公路路产赔（补）偿事件现场勘验报告
                 </div>
                 <!--              <el-form-item label="公路赔偿事件现场勘察报告">-->
 
@@ -1400,7 +1400,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload('kybg', '高速公路赔（补）偿事件现场勘察报告')" icon="el-icon-download">模板下载
+                    @click="handleDownload('kybg', '高速公路路产赔（补）偿事件现场勘验报告')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[1], ruleForm.doc[fileKey[1]])">在线编辑</el-button>-->
@@ -1408,7 +1408,7 @@
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(1)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('kybg', '高速公路赔（补）偿事件现场勘察报告')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('kybg', '高速公路路产赔（补）偿事件现场勘验报告')" icon="el-icon-download">下载文书
                   </el-button>
 
                 </div>
@@ -1534,7 +1534,7 @@
             <div class="line-container">
               <div class="bg-div">
                 <div>
-                  <p>3</p>高速公路赔（补）偿通知书
+                  <p>3</p>高速公路路产赔（补）偿通知书
                 </div>
                 <!--              <el-form-item label="公路赔偿通知书">-->
 
@@ -1546,7 +1546,7 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[7], '高速公路赔（补）偿通知书')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[7], '高速公路路产赔（补）偿通知书')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[7])">在线编辑</el-button>-->
@@ -1554,7 +1554,7 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('tzs', '公路高速公路赔（补）偿通知书赔偿通知书')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('tzs', '高速公路路产赔（补）偿通知书')" icon="el-icon-download">下载文书
                   </el-button>
                   <!-- <el-button style="margin-left: 10px" size="small" type="warning"
                     @click="downloadDoc('tzs_cg', '公路赔偿通知书（存根）')" icon="el-icon-download">下载通知书存根
@@ -1563,7 +1563,7 @@
               </div>
               <div class="bg-div">
                 <div>
-                  <p>4</p>高速公路赔（补）偿通知书（存根）
+                  <p>4</p>高速公路路产赔（补）偿通知书（存根）
                 </div>
                 <!--              <el-form-item label="公路赔偿通知书">-->
 
@@ -1575,7 +1575,7 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[14], '高速公路赔（补）偿通知书（存根）')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[14], '高速公路路产赔（补）偿通知书（存根）')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[7])">在线编辑</el-button>-->
@@ -1583,7 +1583,7 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('tzs_cg', '高速公路赔（补）偿通知书（存根）')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('tzs_cg', '高速公路路产赔（补）偿通知书（存根）')" icon="el-icon-download">下载文书
                   </el-button>
                   <!-- <el-button style="margin-left: 10px" size="small" type="warning"
                     @click="downloadDoc('tzs_cg', '公路赔偿通知书（存根）')" icon="el-icon-download">下载通知书存根
@@ -1677,7 +1677,7 @@
               </div>
               <div class="bg-div">
                 <div>
-                  <p>8</p>高速公路赔（补）偿通知书送达回证
+                  <p>8</p>高速公路路产赔（补）偿通知书送达回证
                 </div>
                 <!--              <el-form-item label="公路赔偿事件管理文书送达回证">-->
 
@@ -1689,7 +1689,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[11], '高速公路赔（补）偿通知书送达回证')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[11], '高速公路路产赔（补）偿通知书送达回证')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[11])">在线编辑</el-button>-->
@@ -1697,7 +1697,7 @@
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(10)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('hz', '高速公路赔（补）偿通知书送达回证')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('hz', '高速公路路产赔（补）偿通知书送达回证')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -1706,7 +1706,7 @@
             <div class="line-container">
               <div class="bg-div">
                 <div class="div-title">
-                  <p>9</p>高速公路赔（补）偿事件办结报告
+                  <p>9</p>高速公路路产赔（补）偿事件办结报告
                 </div>
                 <!--              <el-form-item label="公路赔偿事件结案报告">-->
 
@@ -1718,7 +1718,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[12], '高速公路赔（补）偿事件办结报告')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[12], '高速公路路产赔（补）偿事件办结报告')" icon="el-icon-download">模板下载
                   </el-button>
                   <!--              <el-button style="margin-left: 10px" size="small" type="primary"-->
                   <!--                @click="handleEdit(fileKey[12])">在线编辑</el-button>-->
@@ -1726,7 +1726,7 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('jabg', '高速公路赔（补）偿事件办结报告')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('jabg', '高速公路路产赔（补）偿事件办结报告')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -2650,7 +2650,7 @@ export default {
           })
           break
         case 1:
-          this.title = '高速公路赔（补）偿事件现场勘察报告'
+          this.title = '高速公路路产赔（补）偿事件现场勘验报告'
           this.dataKey = 'kybg'
           await detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { kybg } = res.data
@@ -2936,7 +2936,7 @@ export default {
           })
           break
         case 9:
-          this.title = '高速公路赔（补）偿通知书'
+          this.title = '高速公路路产赔（补）偿通知书'
           this.dataKey = 'tzs'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { tzs } = res.data
@@ -2983,7 +2983,7 @@ export default {
           })
           break
         case 10:
-          this.title = '高速公路赔（补）偿通知书送达回证'
+          this.title = '高速公路路产赔（补）偿通知书送达回证'
           this.dataKey = 'hz'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { hz } = res.data
@@ -3003,7 +3003,7 @@ export default {
           })
           break
         case 11:
-          this.title = '高速公路赔（补）偿事件办结报告'
+          this.title = '高速公路路产赔（补）偿事件办结报告'
           this.dataKey = 'jabg'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { jabg } = res.data
@@ -3070,7 +3070,7 @@ export default {
           })
           break;
         case 14:
-          this.title = '高速公路赔（补）偿通知书（存根）'
+          this.title = '高速公路路产赔（补）偿通知书（存根）'
           this.dataKey = 'tzs_cg'
           detailDoc(this.$route.query.id, this.dataKey).then(res => {
             const { tzs_cg } = res.data
@@ -3627,16 +3627,14 @@ export default {
   .el-upload-list {
     position: absolute;
     top: 150%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    left: -375%;
+    transform: translate(0%, -50%);
 
     display: flex;
     align-items: center;
 
     li {
-      &:first-child {
-        margin-top:0;
-      }
+      margin-top:0;
     }
 
   }
@@ -3727,6 +3725,7 @@ export default {
   margin-bottom: 12px;
   width: 48%;
   min-height: 62px;
+  padding: 28px 0;
   background: #F8F8F9;
   display: flex;
   justify-content: space-between;
