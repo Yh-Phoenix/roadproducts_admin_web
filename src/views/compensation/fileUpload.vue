@@ -1358,7 +1358,7 @@
               <el-row>
                 <el-col :span="24">
                   <el-form-item label-width="120px" label="法律法规依据：" prop="kyjcbl.weather">
-                    违反了《中华人民共和国公路法》第  <el-input style="width: 55px;" class="w_w"  v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条，《公路安全保护条例》第  <el-input class="w_w" style="width: 55px;" v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条的规定。
+                    违反了《中华人民共和国公路法》第  <el-input style="width: 55px;" class="w_w"  v-model="ruleForm.tzs_cg.lawsAndRegulationsOpt1"></el-input>  条，《公路安全保护条例》第  <el-input class="w_w" style="width: 55px;" v-model="ruleForm.tzs_cg.lawsAndRegulationsOpt2"></el-input>  条的规定。
                    
                   </el-form-item>
                 </el-col>
@@ -1367,7 +1367,7 @@
               <el-row>
                 <el-col :span="24">
                   <el-form-item label-width="120px" label="路产赔偿决定：" prop="kyjcbl.weather">
-                    根据《中华人民共和国公路法》第 <el-input style="width: 55px;" class="w_w"  v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条，《公路安全保护条例》第  <el-input class="w_w" style="width: 55px;" v-model="ruleForm.tzs_cg.caseNumber"></el-input>  条的规定，当事人应当赔偿如下。
+                    根据《中华人民共和国公路法》第 <el-input style="width: 55px;" class="w_w"  v-model="ruleForm.tzs_cg.roadPropertyCompensationOpt1"></el-input>  条，《公路安全保护条例》第  <el-input class="w_w" style="width: 55px;" v-model="ruleForm.tzs_cg.roadPropertyCompensationOpt2"></el-input>  条的规定，当事人应当赔偿如下。
                    
                   </el-form-item>
                 </el-col>

@@ -129,8 +129,8 @@
                     </td>
 
                     <td rowspan="2" colspan="6">
-                        违反了《 中华人民共和国公路法 》第 <span style="margin: 0 8px;"> </span> 条，《 公路安全保护条例 》第<span
-                            style="margin: 0 8px;"> </span> 条的规定。
+                        违反了《 中华人民共和国公路法 》第 <span style="margin: 0 8px;">{{data && data.lawsAndRegulationsOpt1}} </span> 条，《 公路安全保护条例 》第<span
+                            style="margin: 0 8px;">{{data && data.lawsAndRegulationsOpt2}} </span> 条的规定。
                     </td>
                 </tr>
 
@@ -149,7 +149,7 @@
                     </td>
 
                     <td rowspan="2" colspan="6">
-                        根据《 中华人民共和国公路法 》第<span style="margin: 0 8px;"> </span>条，《 公路安全保护条例 》第<span style="margin: 0 8px;">
+                        根据《 中华人民共和国公路法 》第<span style="margin: 0 8px;"> {{data && data.roadPropertyCompensationOpt1}} </span>条，《 公路安全保护条例 》第<span style="margin: 0 8px;">{{data && data.roadPropertyCompensationOpt2}}
                         </span>条的规定，当事人应当赔偿如下。
                     </td>
                 </tr>

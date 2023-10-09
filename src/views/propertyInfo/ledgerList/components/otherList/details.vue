@@ -166,10 +166,10 @@
 
             <el-row>
               <el-col :span="9">
-                <el-form-item label="路产内容：" prop="facilityDesc ">
+                <el-form-item label="路产内容：" prop="roadProductContent ">
                   <el-input
                     placeholder="输入路产内容"
-                    v-model="ruleForm.facilityDesc"
+                    v-model="ruleForm.roadProductContent"
                   />
                 </el-form-item>
               </el-col>
@@ -178,9 +178,9 @@
                 <el-form-item label="建立时间：" prop="buildTime">
                   <el-date-picker
                     v-model="ruleForm.buildTime"
-                    type="date"
-                    placeholder="请选择日期"
-                    value-format="yyyy-MM-dd"
+                    type="datetime"
+                  placeholder="请选择日期"
+                  value-format="yyyy-MM-dd hh:mm"
                   />
                 </el-form-item>
               </el-col>
@@ -240,7 +240,7 @@
 
             <el-row>
               <el-col :span="9">
-                <el-form-item label="中心桩号：" prop="startLineKmLevel">
+                <el-form-item label="中心桩号：" prop="lineKmLevel">
                   <el-row>
                     <el-col :span="12">
                       <el-input
@@ -265,16 +265,16 @@
               </el-col>
 
               <el-col :span="9">
-                <el-form-item label="所在辖区：" prop="location">
-                  <el-input placeholder="请输入" v-model="ruleForm.location" />
+                <el-form-item label="所在辖区：" prop="roadProductLocation">
+                  <el-input placeholder="请输入" v-model="ruleForm.roadProductLocation" />
                 </el-form-item>
               </el-col>
             </el-row>
 
             <el-row>
               <el-col :span="9">
-                <el-form-item label="路产数量：" prop="quantity">
-                  <el-input placeholder="请输入" v-model="ruleForm.quantity" />
+                <el-form-item label="路产数量：" prop="roadProductQuantity">
+                  <el-input placeholder="请输入" v-model="ruleForm.roadProductQuantity" />
                 </el-form-item>
               </el-col>
 
@@ -422,6 +422,15 @@ export default {
         monitorEquipment: "",
         remark: "",
         facilityName: "",
+        roadProductContent:'',
+        startLineKmLevel:'',
+        startLineMLevel:'',
+        endLineKmLevel:'',
+        endLineMLevel:'',
+        lineKmLevel:'',
+        lineMLevel:'',
+        roadProductLocation:'',
+        roadProductQuantity:'',
       },
       // -------------
       filesList: [],
