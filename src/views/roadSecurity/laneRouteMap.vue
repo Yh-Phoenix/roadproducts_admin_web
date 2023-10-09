@@ -2,9 +2,14 @@
 <template>
   <div class="app_container" v-loading="loading">
     <baidu-map class="map" style="width: 100%; height: 860px" :zoom="startPosition.lng ? 12:8" :scroll-wheel-zoom="true"
-               :double-click-zoom="false" :center="startPosition.lng ? startPosition:baiduMap.center" >
-      <bm-polyline :path="polylinePath" stroke-color="red" :stroke-opacity="1" 
-                   :stroke-weight="4"></bm-polyline>
+               :double-click-zoom="false" :center="startPosition.lng ? startPosition:baiduMap.center" @ready="ready" >
+      <newPolyline :path="polylinePath" stroke-color="green" :stroke-opacity="1" arrow
+                   :stroke-weight="4" :icons="icons"></newPolyline>
+      <!-- 行驶中车辆图标 -->
+      <bm-marker :top="true" v-if="carPosition" :position="carPosition"  :icon="{
+        url: mapCar,
+        size: { width: 32, height: 28 },
+      }" :offset="{ width: 2, height: -18 }"></bm-marker>
       <bm-marker :top="true" :position="startPosition" :icon="{
        url: mapStart,
        size: { width: 36, height: 44 },
@@ -54,12 +59,16 @@ import {
 import {getInfo} from "@/api/clearanceRescue/index.js";
 import {getFindLatestGps, searchStory,searchNow} from "@/api/home.js";
 import moment from "moment";
+import newPolyline from "@/components/Newpolyline";
 
 export default {
   watch: {},
-  components: {},
+  components: {newPolyline},
   data() {
     return {
+      carPosition:null,
+      BMap:null,
+      mapCar: require('@/assets/images/car.png'),
       mapStart: require('@/assets/images/laneRouteStart.png'),
       mapEnd: require('@/assets/images/laneRouteEnd.png'),
       icons:[],
@@ -130,6 +139,9 @@ export default {
     }
   },
   methods: {
+    ready({ BMap, map }) {
+      this.BMap = BMap
+  },
     // 获取路网巡查详情
     async getRwData(data) {
       await gettReportRoadInfo(data).then(
@@ -187,6 +199,15 @@ export default {
             this.endPosition ={lng: null, lat: null}
           }else{
             this.polylinePath = arr
+            if(this.polylinePath.length != 1){
+            let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
+              scale: 0.6, // 图标缩放大小
+              strokeColor: "#fff", // 设置矢量图标的线填充颜色
+              strokeWeight: "2" // 设置线宽
+            });
+            let icons = new BMap.IconSequence(sy, "10%", "3%");
+            this.icons.push(icons)
+          }
             if (this.endPosition.lng) this.polylinePath.push(this.endPosition)
           }
           this.loading = false
@@ -206,25 +227,35 @@ export default {
               arr.push({lng: Number(item.longitude), lat: Number(item.latitude)})
           })
           this.polylinePath = arr
+          if(this.polylinePath.length != 1){
+            this.carPosition = this.polylinePath[this.polylinePath.length -1]
+            let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
+              scale: 0.6, // 图标缩放大小
+              strokeColor: "#fff", // 设置矢量图标的线填充颜色
+              strokeWeight: "2" // 设置线宽
+            });
+            let icons = new BMap.IconSequence(sy, "10%", "3%");
+            this.icons.push(icons)
+          }
           this.loading = false
             }
           )
     },
     async getInWorkOrder() {
       let {data} = await reqInWorkOrder();
-      // console.log(data);
       this.data = data;
       const id = this.$route.query.id;
       const type = this.$route.query.type;
       if (id) {
+        const ids = this.$route.query.id;
+        if(!ids){
+          this.setCheckedKeys([id]);
+        }
         // this.nodeClick({id, type}, {}, {});
-        this.setCheckedKeys([id]);
       }
     },
     // 设置选中节点
     setCheckedKeys(ls = []) {
-      // console.log(ls);
-      // console.log(this.$refs);
       this.$refs.tree.setCheckedKeys(ls);
     },
     nodeClick(e, n, v) {
