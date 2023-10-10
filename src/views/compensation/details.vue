@@ -636,7 +636,7 @@ export default {
 
     // 附件下载
     downloadFn(id, name) {
-      this.downloadGet(`/roadProducts/standardization/download/${id}`, name)
+      this.downloadGet(`/roadProducts/attach/download/count/${id}`, name)
     },
 
     async getHandleUser() {

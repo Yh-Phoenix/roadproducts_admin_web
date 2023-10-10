@@ -122,7 +122,19 @@ export default {
           }
           this.$store.dispatch("Login", this.loginForm).then(() => {
 
-            if (this.loginForm.password == 'admin123'&&this.loginForm.username!="admin") {
+            let reg = /^(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F])[\da-zA-Z\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F]{8,}$/;
+
+            // if (this.loginForm.password == 'admin123'&&this.loginForm.username!="admin") {
+            //   this.$alert('当前登录密码过于简单，请先去修改密码！', '系统提示', {
+            //     confirmButtonText: '确定',
+            //     type: 'warning',
+            //   }).then(res => {
+            //     this.$router.push({ path: "/setpassword"})
+            //   })
+            //   return
+            // }
+
+            if (!reg.test(this.loginForm.password)) {
               this.$alert('当前登录密码过于简单，请先去修改密码！', '系统提示', {
                 confirmButtonText: '确定',
                 type: 'warning',
