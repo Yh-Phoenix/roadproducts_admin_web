@@ -22,6 +22,9 @@
           {{ renText(row.startLineKmLevel, row.endLineMLevel) }}
         </template>
 
+        <template #rampCode="{ row }">
+          <p v-for="r in row.rampList" :key="r.id">{{ r.rampCode }}</p>
+        </template>
         <template #rampDesc="{ row }">
           <p v-for="r in row.rampList" :key="r.id">{{ r.rampDesc }}</p>
         </template>
@@ -149,6 +152,11 @@ export default {
         //   field: "rampCount",
         //   align: "center",
         // },
+        {
+          title: "匝道编号",
+          slots: { default: "rampCode" },
+          align: "center",
+        },
         {
           title: "匝道名称（方向）",
           // field: "rampDesc",
