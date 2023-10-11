@@ -8,6 +8,7 @@
       <!-- 行驶中车辆图标 -->
       <bm-marker :top="true" v-if="carPosition" :position="carPosition"  :icon="{
         url: mapCar,
+        rotation:carRotation,
         size: { width: 32, height: 28 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker>
       <bm-marker :top="true" :position="startPosition" :icon="{
@@ -66,6 +67,8 @@ export default {
   components: {newPolyline},
   data() {
     return {
+      // 车旋转角度
+      carRotation:null,
       carPosition:null,
       BMap:null,
       mapCar: require('@/assets/images/car.png'),
@@ -227,19 +230,29 @@ export default {
               arr.push({lng: Number(item.longitude), lat: Number(item.latitude)})
           })
           this.polylinePath = arr
-          if(this.polylinePath.length != 1){
+          if(this.polylinePath.length > 1){
             this.carPosition = this.polylinePath[this.polylinePath.length -1]
-            let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
-              scale: 0.6, // 图标缩放大小
-              strokeColor: "#fff", // 设置矢量图标的线填充颜色
-              strokeWeight: "2" // 设置线宽
-            });
-            let icons = new BMap.IconSequence(sy, "10%", "3%");
-            this.icons.push(icons)
+            this.carRotation = this.getAngle(this.polylinePath[this.polylinePath.length -2],this.polylinePath[this.polylinePath.length -1])
+            console.log(this.carRotation);
+            // let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
+            //   scale: 0.6, // 图标缩放大小
+            //   strokeColor: "#fff", // 设置矢量图标的线填充颜色
+            //   strokeWeight: "2" // 设置线宽
+            // });
+            // let icons = new BMap.IconSequence(sy, "10%", "3%");
+            // this.icons.push(icons)
           }
           this.loading = false
             }
           )
+    },
+    // 计算车辆位置的角度
+    getAngle(fromPoint, toPoint) {
+      const x = toPoint.lng - fromPoint.lng;
+      const y = toPoint.lat - fromPoint.lat;
+      let angle = Math.atan2(y, x) * (180 / Math.PI); // 转换为角度
+      angle = (angle + 360) % 360; // 计算正角度（0~360）
+      return angle;
     },
     async getInWorkOrder() {
       let {data} = await reqInWorkOrder();
