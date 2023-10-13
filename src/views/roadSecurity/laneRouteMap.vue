@@ -7,10 +7,9 @@
                    :stroke-weight="4" :icons="icons"></newPolyline>
       <!-- 行驶中车辆图标 -->
       <bm-marker :top="true" v-if="carPosition" :position="carPosition"  :icon="{
-        url: mapCar,
-        rotation:carRotation,
-        size: { width: 32, height: 28 },
-      }" :offset="{ width: 2, height: -18 }"></bm-marker>
+        url: mapCar1,
+        size: { width: 35, height: 35 },
+      }"      :rotation="carRotation" :offset="{ width: 2, height: -18 }"></bm-marker>
       <bm-marker :top="true" :position="startPosition" :icon="{
        url: mapStart,
        size: { width: 36, height: 44 },
@@ -71,7 +70,9 @@ export default {
       carRotation:null,
       carPosition:null,
       BMap:null,
+      mapCar1:null,
       mapCar: require('@/assets/images/car.png'),
+      mapCarLeft:require('@/assets/images/car1.png'),
       mapStart: require('@/assets/images/laneRouteStart.png'),
       mapEnd: require('@/assets/images/laneRouteEnd.png'),
       icons:[],
@@ -231,27 +232,52 @@ export default {
           })
           this.polylinePath = arr
           if(this.polylinePath.length > 1){
-            this.carPosition = this.polylinePath[this.polylinePath.length -1]
+            console.log(this.polylinePath[this.polylinePath.length -2]);
+            console.log(this.polylinePath[this.polylinePath.length -1]);
             this.carRotation = this.getAngle(this.polylinePath[this.polylinePath.length -2],this.polylinePath[this.polylinePath.length -1])
             console.log(this.carRotation);
-            // let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
-            //   scale: 0.6, // 图标缩放大小
-            //   strokeColor: "#fff", // 设置矢量图标的线填充颜色
-            //   strokeWeight: "2" // 设置线宽
-            // });
-            // let icons = new BMap.IconSequence(sy, "10%", "3%");
-            // this.icons.push(icons)
+            if(this.carRotation>90 && this.carRotation<180){
+              this.mapCar1 = this.mapCarLeft
+              this.carRotation = this.carRotation -90
+            }else if(this.carRotation>180&& this.carRotation<270){
+              this.mapCar1 = this.mapCarLeft
+              this.carRotation = this.carRotation -180
+            }else if(this.carRotation>270){
+              this.mapCar1 = this.mapCar
+              this.carRotation = this.carRotation -270
+            }
+            else{
+              this.mapCar1 = this.mapCar
+            }
+            this.carPosition = this.polylinePath[this.polylinePath.length -1]
+            let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
+              scale: 0.6, // 图标缩放大小
+              strokeColor: "#fff", // 设置矢量图标的线填充颜色
+              strokeWeight: "2" // 设置线宽
+            });
+            let icons = new BMap.IconSequence(sy, "10%", "3%");
+            this.icons.push(icons)
           }
           this.loading = false
             }
           )
     },
     // 计算车辆位置的角度
-    getAngle(fromPoint, toPoint) {
-      const x = toPoint.lng - fromPoint.lng;
-      const y = toPoint.lat - fromPoint.lat;
-      let angle = Math.atan2(y, x) * (180 / Math.PI); // 转换为角度
-      angle = (angle + 360) % 360; // 计算正角度（0~360）
+    getAngle(startPoint, endPoint) {
+      const PI = Math.PI;
+      const x = Math.abs(endPoint.lng - startPoint.lng);
+      const y = Math.abs(endPoint.lat - startPoint.lat);
+      const z = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
+      let angle = (Math.asin(y / z) / PI) * 180;
+      if (endPoint.lng >= startPoint.lng && endPoint.lat >= startPoint.lat) {
+        angle = angle + 0;
+      } else if (endPoint.lng < startPoint.lng && endPoint.lat >= startPoint.lat) {
+        angle = 180 - angle;
+      } else if (endPoint.lng < startPoint.lng && endPoint.lat < startPoint.lat) {
+        angle = 180 + angle;
+      } else if (endPoint.lng >= startPoint.lng && endPoint.lat < startPoint.lat) {
+        angle = 360 - angle;
+      }
       return angle;
     },
     async getInWorkOrder() {
