@@ -6,7 +6,7 @@
 
         <div class="content">
           <el-row style="margin: 10px 0" v-hasPermi="['add:btn']">
-            <el-button size="mini" type="primary" @click="addFn"
+            <el-button size="mini" type="primary" @click="addFn(0)"
               >新增</el-button
             >
           </el-row>
@@ -86,7 +86,7 @@
 
         <div class="content">
           <el-row v-hasPermi="['add:btn']" style="margin: 10px 0">
-            <el-button size="mini" type="primary" @click="addFn"
+            <el-button size="mini" type="primary" @click="addFn(1)"
               >新增</el-button
             >
           </el-row>
@@ -187,6 +187,7 @@
                   :key="item.id"
                   :label="item.lable"
                   :value="item.id"
+                  v-show="addType==item.type"
                 ></el-option>
               </el-select>
             </el-form-item>
@@ -522,7 +523,7 @@ export default {
         recipientType: [
           { required: true, message: "请选择接收人类型", trigger: "blur" },
         ],
-        content: [{ required: true, message: "请选择状态", trigger: "blur" }],
+        content: [{ required: true, message: "请输入内容", trigger: "blur" }],
       },
 
       // 消息类型列表
@@ -530,21 +531,26 @@ export default {
         {
           lable: "系统消息",
           id: "XT",
+          type:0,
         },
         {
           lable: "路赔处理",
           id: "LP",
+          type:1,
         },
         {
           lable: "清障救援",
+          type:1,
           id: "QZ",
         },
         {
           lable: "路网巡查",
+          type:1,
           id: "XC",
         },
         {
           lable: "涉路施工",
+          type:1,
           id: "SL",
         },
       ],
@@ -569,6 +575,9 @@ export default {
 
       // 单选框是否是回显值
       isEcho: false,
+
+      // 新增的类型  0是公告消息模块新增  1是业务消息模块
+      addType:0,
     };
   },
   watch: {
@@ -711,7 +720,9 @@ export default {
 
     // 新增按钮
 
-    addFn() {
+    addFn(i) {
+      this.addType = i
+      
       this.dialogFormVisible = true;
       // 清空数据
       // this.$refs.formInline.resetFields();
@@ -728,7 +739,7 @@ export default {
         // 附件id
         attachId: "",
       };
-      console.log(this.formInline);
+      // console.log(this.formInline);
       this.recipientType = "1";
       this.imgsList = [];
       this.filesList = [];

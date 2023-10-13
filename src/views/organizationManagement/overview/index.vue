@@ -62,7 +62,7 @@
             <el-table-column prop="midRoadUserCount" label="路网保障中队工作人员数量" />
             <el-table-column prop="midWreckerCount" label="清障队伍数量" />
             <el-table-column prop="midWreckerUserCount" label="清障人员数量" />
-            <el-table-column prop="midWreckerUserCount" label="公司总人数统计" />
+            <el-table-column prop="total" label="公司总人数统计" />
 
           </el-table>
         </div>

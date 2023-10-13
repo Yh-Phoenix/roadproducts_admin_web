@@ -113,7 +113,7 @@ export default {
         },
         {
           title: "桩号位置",
-          field: "position",
+          field: "accidentLocation",
           align: "center",
         },
         {

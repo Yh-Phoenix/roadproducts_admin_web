@@ -48,6 +48,12 @@
         :columns="colTitle[roadTypeName]"
         :data="table.datas"
       >
+        <template #status="{ row }"> 
+          <span v-if="row.status==1">在用</span>
+          <span v-else-if="row.status==0">废弃</span>
+          <span v-else>停用</span>
+         </template>
+
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
@@ -188,23 +194,24 @@ export default {
             align: "center",
           },
           {
-            title: "方向",
-            field: "directionName",
+            title: "路产内容",
+            field: "roadProductContent",
             align: "center",
           },
           {
-            title: "设施类型",
-            field: "installationTypeName",
+            title: "所在辖区",
+            field: "roadProductLocation",
             align: "center",
           },
           {
-            title: "项目名称",
-            field: "entryName",
+            title: "路产数量",
+            field: "roadProductQuantity",
             align: "center",
           },
           {
-            title: "设施位置",
-            field: "installationLocationName",
+            title: "设施状况",
+            // field: "status",
+            slots: { default: "status" },
             align: "center",
           },
           {

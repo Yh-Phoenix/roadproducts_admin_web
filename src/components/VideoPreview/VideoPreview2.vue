@@ -14,7 +14,7 @@
       <div
         id="playWnd"
         class="playWnd"
-        :style="{ width: swfWidth/2 + 'px', height: swfHeight/2 + 'px' }"
+        :style="{ width: swfWidth + 'px', height: swfHeight + 'px' }"
       ></div>
     </el-dialog>
   </div>

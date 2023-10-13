@@ -25,7 +25,7 @@ var initCount = 0;
 var pubKey = "";
 var video_w = 900;
 var video_h = 600;
-import { reqFindCameraPage } from "@/api/roadSecurity/index.js";
+import { reqFindCameraPage ,testFn} from "@/api/roadSecurity/index.js";
 export default {
   props: {
     show: {
@@ -90,12 +90,18 @@ export default {
       let res = await reqFindCameraPage(obj);
       console.log(res);
       let ls = res?.data?.list;
+      // let {data} = await testFn({indexCode:ls[0].indexCode})
+      // console.log(data);
       if (this.rowMap?.startTimeStamp) this.setOpenVideo2(ls);
       else this.setOpenVideo(ls);
+
+      
     },
     setOpenVideo(ls) {
       console.log("实时");
       let cameraIndexCode = ls?.[0].indexCode; //获取输入的监控点编号值，必填
+      console.log(cameraIndexCode);
+
       // let cameraIndexCode = 'f8ffd62203bf4fc5af230261d273a855'; //获取输入的监控点编号值，必填
       let streamMode = 0; //主子码流标识：0-主码流，1-子码流
       let ezvizDirect = 0; //主子码流标识：0-主码流，1-子码流

@@ -314,9 +314,9 @@
               <el-form-item label="拍摄时间：" prop="picTime">
                 <el-date-picker
                   v-model="ruleForm.picTime"
-                  type="datetime"
+                  type="date"
                   placeholder="请选择日期"
-                  value-format="yyyy-MM-dd hh:mm"
+                  value-format="yyyy-MM-dd"
                 />
               </el-form-item>
             </el-row>

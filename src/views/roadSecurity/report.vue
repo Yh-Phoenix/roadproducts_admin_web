@@ -26,7 +26,7 @@
           </el-col>
 
           <el-col :span="6">
-            <el-form-item label-width="100px" label="签发领导" prop="signerId">
+            <el-form-item label-width="100px" label="签发人" prop="signerId">
               <el-select v-model="ruleForm.signerId" clearable placeholder="请选择">
                 <el-option v-for="item in qfldList" :key="item.userId" :label="item.nickName"
                   :value="item.userId"></el-option>

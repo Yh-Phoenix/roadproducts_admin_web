@@ -105,6 +105,15 @@ export function reqFindCameraPage(data) {
     data:data
   })
 }
+
+export function testFn(data) {
+  return request({
+    url: `/hk/api/rtsm/v1/resource/findVehicleByIndexCode`,
+    method: 'post',
+    data:data
+  })
+}
+
 // 删除工单
 export function reqTReportRoadInfoRemove(data) {
   return request({
