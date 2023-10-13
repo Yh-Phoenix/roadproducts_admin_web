@@ -232,10 +232,7 @@ export default {
           })
           this.polylinePath = arr
           if(this.polylinePath.length > 1){
-            console.log(this.polylinePath[this.polylinePath.length -2]);
-            console.log(this.polylinePath[this.polylinePath.length -1]);
             this.carRotation = this.getAngle(this.polylinePath[this.polylinePath.length -2],this.polylinePath[this.polylinePath.length -1])
-            console.log(this.carRotation);
             if(this.carRotation>90 && this.carRotation<180){
               this.mapCar1 = this.mapCarLeft
               this.carRotation = this.carRotation -90
