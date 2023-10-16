@@ -87,9 +87,9 @@ export function getSystemDeptListsByAncest(data) {
   })
 }
 // 获取公司列表
-export function getDeptList({parentId='',status='',ancestors='',typeStr='',optFullPath=''}) {
+export function getDeptList({parentId='',status='',ancestors='',typeStr='',optFullPath='',type=''}) {
   return request({
-    url: `/system/dept/list?parentId=${parentId}&typeStr=${typeStr}&status=${status}&ancestors=${ancestors}&optFullPath=${optFullPath}`,
+    url: `/system/dept/list?parentId=${parentId}&type=${type}&typeStr=${typeStr}&status=${status}&ancestors=${ancestors}&optFullPath=${optFullPath}`,
     // url: `/system/dept/listCompany`,
     method: 'get',
   })

@@ -4,14 +4,30 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="所属公司" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择" @change="change">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          <el-select
+            v-model="formInline.companyId"
+            clearable
+            placeholder="请选择"
+            @change="change"
+          >
+            <el-option
+              v-for="item in depList"
+              :key="item.deptId"
+              :label="item.deptName"
+              :value="item.deptId"
+            ></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="所属中队" prop="orgId">
-          <el-select v-model="formInline.orgId" clearable placeholder="请选择">
+          <!-- <el-select v-model="formInline.orgId" clearable placeholder="请选择">
             <el-option v-for="item in orgList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
+          </el-select> -->
+          <el-cascader
+            :key="cascaderKey"
+            :options="orgList"
+            @change="handleChange"
+            :props="{ value: 'id' }"
+          ></el-cascader>
         </el-form-item>
         <el-form-item label="统计时间">
           <el-radio-group v-model="formInline.resource" @change="changeTJSJ">
@@ -21,8 +37,14 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="">
-          <el-date-picker :disabled="formInline.resource == 3 ? false : true" v-model="formInline.date" type="daterange"
-            range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
+          <el-date-picker
+            :disabled="formInline.resource == 3 ? false : true"
+            v-model="formInline.date"
+            type="daterange"
+            range-separator="至"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+          >
           </el-date-picker>
         </el-form-item>
         <el-form-item>
@@ -33,31 +55,46 @@
         </el-form-item>
       </el-form>
       <el-row>
-        <el-button type="primary" @click="exportReport()">导出报表<i class="el-icon-arrow-right"></i></el-button>
+        <el-button type="primary" @click="exportReport()"
+          >导出报表<i class="el-icon-arrow-right"></i
+        ></el-button>
       </el-row>
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="600" @page-change="handlePageChange"
-         :loading="table.loading" :columns="columns" :data="table.datas">
+      <vxe-grid
+        border
+        :span-method="colspanMethod"
+        resizable
+        auto-resize
+        max-height="600"
+        @page-change="handlePageChange"
+        :loading="table.loading"
+        :columns="columns"
+        :data="table.datas"
+      >
       </vxe-grid>
     </div>
   </div>
 </template>
 
 <script>
-import moment from 'moment'
-import { getlistLWXCReport } from '@/api/businessReport/index.js'
+import moment from "moment";
+import { getlistLWXCReport } from "@/api/businessReport/index.js";
 import { getDeptList } from "@/api/common.js";
+import { TreeDept } from "@/api/system/dept";
+
 export default {
   data() {
     return {
+      cascaderKey: 0,
+
       formInline: {
         companyId: "",
         orgId: "",
         resource: 1,
-        timeType: 'MONTH',
-        date: []
+        timeType: "MONTH",
+        date: [],
       },
       depList: [],
       orgList: [],
@@ -124,59 +161,65 @@ export default {
     };
   },
   watch: {
-    'formInline.resource': {
+    "formInline.resource": {
       handler(news) {
         if (news != 3) {
-          this.formInline.date = []
+          this.formInline.date = [];
         }
-      }
-    }
+      },
+    },
   },
   mounted() {
     this.getDptData();
-    this.getData()
+    this.getData();
   },
   methods: {
+    // 级联选择器
+    handleChange(id) {
+      this.formInline.orgId = id[id.length - 1];
+    },
 
     // 表格合并咧方法
     colspanMethod({ row, $rowIndex, column, data }) {
-
-      // 合并的的列项 也就是columns里定义的field  
+      // 合并的的列项 也就是columns里定义的field
       // 现在的需求是合并公司相同项和中队项 所以拿companyDesc和orgDesc
       // console.log(row);
-      let fields = ['companyDesc','orgDesc']
-      let cellValue = row[column.property]
+      let fields = ["companyDesc", "orgDesc"];
+      let cellValue = row[column.property];
       if (cellValue && fields.includes(column.property)) {
-        let prevRow = data[$rowIndex - 1]
-        let nextRow = data[$rowIndex + 1]
+        let prevRow = data[$rowIndex - 1];
+        let nextRow = data[$rowIndex + 1];
         if (prevRow && prevRow[column.property] == cellValue) {
-          return { rowspan: 0, colspan: 0 }
+          return { rowspan: 0, colspan: 0 };
         } else {
-          let countRowspan = 1
+          let countRowspan = 1;
           while (nextRow && nextRow[column.property] == cellValue) {
-            nextRow = data[++countRowspan + $rowIndex]
+            nextRow = data[++countRowspan + $rowIndex];
           }
           if (countRowspan > 1) {
-            return { rowspan: countRowspan, colspan: 1 }
+            return { rowspan: countRowspan, colspan: 1 };
           }
         }
       }
     },
 
-
     exportReport() {
       this.table.loading = true;
       switch (this.formInline.resource) {
         case 1:
-          this.formInline.timeType = 'MONTH';
+          this.formInline.timeType = "MONTH";
           break;
         case 2:
-          this.formInline.timeType = 'YEAR';
+          this.formInline.timeType = "YEAR";
           break;
         case 3:
-          this.formInline.timeType = 'CUSTOM';
-          this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+          this.formInline.timeType = "CUSTOM";
+          this.formInline.startTime = this.formInline.date[0]
+            ? moment(this.formInline.date[0]).format("YYYY-MM-DD") + " 00:00:00"
+            : "";
+          this.formInline.endTime = this.formInline.date[1]
+            ? moment(this.formInline.date[1]).format("YYYY-MM-DD") + " 00:00:00"
+            : "";
           break;
       }
       const param = {
@@ -184,9 +227,13 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
-      this.download('/roadProducts/businessReport/exportLWXCReport', {
-        ...param
-      }, `路网巡查报表_${new Date().getTime()}.xlsx`)
+      this.download(
+        "/roadProducts/businessReport/exportLWXCReport",
+        {
+          ...param,
+        },
+        `路网巡查报表_${new Date().getTime()}.xlsx`
+      );
       this.table.loading = false;
     },
     changeTJSJ(value) {
@@ -196,18 +243,20 @@ export default {
     },
     change(event) {
       if (!event) {
-        this.orgList = []
-        this.formInline.orgId = ''
-        return false
+        this.orgList = [];
+        this.formInline.orgId = "";
+        this.cascaderKey=0;
+        return false;
       }
-      this.getUserListData(event)
+      this.getUserListData(event);
     },
     async getUserListData(deptId) {
-      const res = await getDeptList({ parentId: deptId, status: 0 })
-      this.orgList = res.data
+      const res = await TreeDept(deptId);
+      this.cascaderKey++;
+      this.orgList = res.data;
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 });
+      const res = await getDeptList({ type: 1, status: 0 });
       this.depList = res.data;
     },
     resetForm(formName) {
@@ -222,15 +271,19 @@ export default {
       this.table.loading = true;
       switch (this.formInline.resource) {
         case 1:
-          this.formInline.timeType = 'MONTH';
+          this.formInline.timeType = "MONTH";
           break;
         case 2:
-          this.formInline.timeType = 'YEAR';
+          this.formInline.timeType = "YEAR";
           break;
         case 3:
-          this.formInline.timeType = 'CUSTOM';
-          this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+          this.formInline.timeType = "CUSTOM";
+          this.formInline.startTime = this.formInline.date[0]
+            ? moment(this.formInline.date[0]).format("YYYY-MM-DD") + " 00:00:00"
+            : "";
+          this.formInline.endTime = this.formInline.date[1]
+            ? moment(this.formInline.date[1]).format("YYYY-MM-DD") + " 00:00:00"
+            : "";
           break;
       }
       const param = {

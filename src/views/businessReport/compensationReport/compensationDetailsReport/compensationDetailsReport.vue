@@ -9,9 +9,16 @@
           </el-select>
         </el-form-item>
         <el-form-item label="所属中队" prop="orgId">
-          <el-select v-model="formInline.orgId" clearable placeholder="请选择">
+          <!-- <el-select v-model="formInline.orgId" clearable placeholder="请选择">
             <el-option v-for="item in orgList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
+          </el-select> -->
+
+          <el-cascader
+            :key="cascaderKey"
+            :options="orgList"
+            @change="handleChange"
+            :props="{ value: 'id' }"
+          ></el-cascader>
         </el-form-item>
         <el-form-item label="统计时间">
           <el-radio-group v-model="formInline.resource" @change="changeTJSJ">
@@ -55,9 +62,13 @@
 import moment from 'moment'
 import { getlistPBCXQReport } from '@/api/businessReport/index.js'
 import { getDeptList } from "@/api/common.js";
+import { TreeDept } from "@/api/system/dept";
+
 export default {
   data() {
     return {
+      cascaderKey: 0,
+
       formInline: {
         companyId: "",
         orgId: "",
@@ -170,6 +181,11 @@ export default {
     this.getData()
   },
   methods: {
+     // 级联选择器
+     handleChange(id) {
+      this.formInline.orgId = id[id.length - 1];
+    },
+
     exportReport() {
       this.table.loading = true;
       switch (this.formInline.resource) {
@@ -199,12 +215,14 @@ export default {
       if (!event) {
         this.orgList = []
         this.formInline.orgId = ''
+        this.cascaderKey=0;
         return false
       }
       this.getUserListData(event)
     },
     async getUserListData(deptId) {
-      const res = await getDeptList({ parentId: deptId, status: 0 })
+      const res = await TreeDept(deptId);
+      this.cascaderKey++;
       this.orgList = res.data
     },
     changeTJSJ(value) {
@@ -213,7 +231,7 @@ export default {
       }
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 });
+      const res = await getDeptList({ type: 1, status: 0 });
       this.depList = res.data;
     },
     resetForm(formName) {

@@ -106,11 +106,30 @@ export function reqFindCameraPage(data) {
   })
 }
 
-export function testFn(data) {
+// 根据车牌号获取车辆信息
+export function getFindVehicleInfo(data) {
   return request({
-    url: `/hk/api/rtsm/v1/resource/findVehicleByIndexCode`,
+    url: `/roadProducts/gps/findVehicleInfo`,
     method: 'post',
     data:data
+  })
+}
+
+
+// 根据设备编号获取流
+export function getFindUrl(cameraIndexCode) {
+  return request({
+    url: `/roadProducts/gps/viewPreview/${cameraIndexCode}`,
+    method: 'get',
+  })
+}
+
+
+// 根据车辆id获取
+export function getFindVehicleByIndexCode(indexCode) {
+  return request({
+    url: `/roadProducts/gps/findVehicleByIndexCode/${indexCode}`,
+    method: 'get',
   })
 }
 

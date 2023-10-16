@@ -49,6 +49,7 @@
 import moment from 'moment'
 import { gerPersonReport } from '@/api/businessReport/index.js'
 import { getDeptList, getDeptListByOurSelf, getSystemDeptListsByAncest } from "@/api/common.js";
+import { number } from 'echarts';
 export default {
   data() {
     return {
@@ -150,8 +151,8 @@ export default {
             this.formInline.companyType = 2
           }else{
             this.formInline.companyType = 1
-          }
-        this.formInline.companyId = value.row.companyId
+          } 
+        this.formInline.companyId = Number(value.row.companyId)
         const res1 = await getDeptList({ parentId: this.companyType, status: 0 });
         this.depList = res1.data;
         const res2 = await getSystemDeptListsByAncest({ ancestors: this.formInline.companyId, status: 0 });

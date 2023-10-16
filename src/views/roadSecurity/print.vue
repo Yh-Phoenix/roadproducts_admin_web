@@ -154,6 +154,9 @@
                 <li>具体情况:{{ n.patrolDesc }}</li>
                 <li>处理结果:{{ n.processingResult }}</li>
               </ul>
+
+              <p v-if="!patrolTypeDescList[1]">正常</p>
+
             </div>
           </div>
 
@@ -164,7 +167,7 @@
               style="display: flex; flex-direction: column"
             >
               <ul
-                v-show="n.patrolType == 2 "
+                v-show="n.patrolType == 2"
                 style="margin-bottom: 15px; list-style: none"
                 v-for="n in info.nodeList"
                 :key="n.id"
@@ -173,11 +176,17 @@
                 <li>内容:{{ n.patrolTypeDesc }}</li>
                 <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
                 <li>方向:{{ n.roadDirectionDesc }}</li>
-                <li  v-if=" n.constructionSituation == '异常'">具体情况:{{ n.patrolDesc }}</li>
-                <li  v-if=" n.constructionSituation == '异常'">处理结果:{{ n.processingResult }}</li>
+                <li v-if="n.constructionSituation == '异常'">
+                  具体情况:{{ n.patrolDesc }}
+                </li>
+                <li v-if="n.constructionSituation == '异常'">
+                  处理结果:{{ n.processingResult }}
+                </li>
                 <li v-else>备注：{{ n.remark }}</li>
               </ul>
-             
+
+              <p v-if="!patrolTypeDescList[2]">无</p>
+
             </div>
           </div>
 
@@ -188,10 +197,10 @@
               style="display: flex; flex-direction: column"
             >
               <ul
-                v-show="n.patrolType == 3"
-                style="margin-bottom: 15px; list-style: none"
                 v-for="n in info.nodeList"
                 :key="n.id"
+                v-show="n.patrolType == 3"
+                style="margin-bottom: 15px; list-style: none"
               >
                 <li>时间:{{ n.time }}</li>
                 <li>内容:{{ n.patrolTypeDesc }}</li>
@@ -200,6 +209,9 @@
                 <li>具体情况:{{ n.patrolDesc }}</li>
                 <li>处理结果:{{ n.processingResult }}</li>
               </ul>
+
+              <p v-if="!patrolTypeDescList[3]">无</p>
+
             </div>
           </div>
         </div>
@@ -210,7 +222,7 @@
       </div>
       <div class="th1 th6">
         <span class="name">加油</span>
-        <span class="text">{{ info.refuelDesc }}</span>
+        <span class="text">{{ info.refuelDesc || '否' }}</span>
         <span class="name">巡查人员签名</span>
         <span class="text">{{ info.patrolUserName }}</span>
       </div>
@@ -264,6 +276,8 @@
               <li>具体情况:{{ n.patrolDesc }}</li>
               <li>处理结果:{{ n.processingResult }}</li>
             </ul>
+            <p v-if="!patrolTypeDescList[4]">正常</p>
+
           </div>
         </div>
 
@@ -283,6 +297,9 @@
               <li>具体情况:{{ n.patrolDesc }}</li>
               <li>处理结果:{{ n.processingResult }}</li>
             </ul>
+
+            <p v-if="!patrolTypeDescList[5]">无</p>
+
           </div>
         </div>
 
@@ -302,6 +319,9 @@
               <li>具体情况:{{ n.patrolDesc }}</li>
               <li>处理结果:{{ n.processingResult }}</li>
             </ul>
+
+            <p v-if="!patrolTypeDescList[6]">正常</p>
+
           </div>
         </div>
 
@@ -321,6 +341,9 @@
               <li>具体情况:{{ n.patrolDesc }}</li>
               <li>处理结果:{{ n.processingResult }}</li>
             </ul>
+
+            <p v-if="!patrolTypeDescList[7]">正常</p>
+
           </div>
         </div>
 
@@ -340,6 +363,9 @@
               <li>具体情况:{{ n.patrolDesc }}</li>
               <li>处理结果:{{ n.processingResult }}</li>
             </ul>
+
+            <p v-if="!patrolTypeDescList[8]">正常</p>
+
           </div>
         </div>
       </div>
@@ -370,6 +396,7 @@ export default {
         extraCss: "",
       },
       info: {},
+      patrolTypeDescList: [],
     };
   },
   mounted() {
@@ -395,6 +422,12 @@ export default {
       // res.data.refuelDesc = res.data?.childList[0]?.refuelDesc
       if (res.code == 200) {
         this.info = { ...res.data, ...res.data.childList[0] };
+
+        this.info.nodeList.map((t) => {
+          this.patrolTypeDescList[t.patrolType] = t.patrolTypeDesc;
+        });
+
+        // console.log(this.patrolTypeDescList);
       }
     },
   },

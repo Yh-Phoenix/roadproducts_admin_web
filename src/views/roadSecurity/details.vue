@@ -23,7 +23,7 @@
           <!-- <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference"
             @click="toLaneVideoMap(detailInfo)">查看回放</el-button> -->
           <!--          </el-popover>-->
-          <el-button style="margin-right: 10px;" type="warning" size="mini" v-if="detailInfo.status == 3"
+          <el-button style="margin-right: 10px;" type="warning" size="mini" v-if="detailInfo.status == 3||detailInfo.status == 4"
             @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
         </div>
       </div>

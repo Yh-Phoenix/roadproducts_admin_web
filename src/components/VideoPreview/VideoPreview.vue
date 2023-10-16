@@ -25,7 +25,12 @@ var initCount = 0;
 var pubKey = "";
 var video_w = 900;
 var video_h = 600;
-import { reqFindCameraPage ,testFn} from "@/api/roadSecurity/index.js";
+import {
+  reqFindCameraPage,
+  getFindVehicleByIndexCode,
+  getFindVehicleInfo,
+  getFindUrl
+} from "@/api/roadSecurity/index.js";
 export default {
   props: {
     show: {
@@ -87,15 +92,25 @@ export default {
         pageNo: "1",
         pageSize: "99",
       };
+
+      // 根据车牌号获取车辆编号
+      let res2 = await getFindVehicleInfo(obj);
+
+      // 根据车辆编号获取设备状态
+      let { data } = await getFindVehicleByIndexCode(res2.data?.indexCode);
+      console.log(data.status);
+
+      // 获取监控点的indexCode
       let res = await reqFindCameraPage(obj);
       console.log(res);
       let ls = res?.data?.list;
-      // let {data} = await testFn({indexCode:ls[0].indexCode})
-      // console.log(data);
+
+      // 根据设备编号获取流
+      let res3 = await getFindUrl(ls[0].indexCode)
+      console.log(res3);
+
       if (this.rowMap?.startTimeStamp) this.setOpenVideo2(ls);
       else this.setOpenVideo(ls);
-
-      
     },
     setOpenVideo(ls) {
       console.log("实时");
@@ -405,11 +420,8 @@ export default {
 
 <style scoped lang="scss">
 .playWnd {
-
   margin: 0;
   width: 900px;
   height: 600px;
 }
-
-
 </style>

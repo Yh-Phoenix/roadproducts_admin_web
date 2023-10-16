@@ -139,7 +139,7 @@
         }
       },
       async getDptData() {
-        const res = await getDeptList({ parentId: 10137, status: 0 });
+        const res = await getDeptList({ type: 1, status: 0 });
         this.depList = res.data;
       },
       resetForm(formName) {
