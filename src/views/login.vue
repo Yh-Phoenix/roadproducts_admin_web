@@ -35,9 +35,9 @@
       </el-form-item>
     </el-form>
     <!--  底部  -->
-    <div class="el-login-footer">
+    <!-- <div class="el-login-footer">
       <span>Copyright@2023 山西高速 All Rights Reserved.</span>
-    </div>
+    </div> -->
   </div>
 </template>
 

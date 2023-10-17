@@ -43,6 +43,10 @@ export default {
         return {};
       },
     },
+    type:{
+      type:Number,
+      default:0
+    }
   },
   watch: {
     show() {
@@ -265,6 +269,7 @@ export default {
               },
               function () {
                 // 启动插件服务失败
+                console.log('启动插件服务失败');
               }
             );
         },
@@ -308,12 +313,13 @@ export default {
     init() {
       let that = this;
       this.getPubKey(function () {
+         
         ////////////////////////////////// 请自行修改以下变量值	////////////////////////////////////
         var appkey = "23178514"; //综合安防管理平台提供的appkey，必填
         var secret = "QFnaLQaWelnfC52E3LA1"; //综合安防管理平台提供的secret，必填
         // var secret = that.setEncrypt("mOzzYGJZBuhOwhw2394r"); //综合安防管理平台提供的secret，必填
         var ip = "59.49.106.171"; //综合安防管理平台IP地址，必填
-        var playMode = 0; //初始播放模式：0-预览，1-回放
+        var playMode =0; //初始播放模式：0-预览，1-回放
         var port = 50443; //综合安防管理平台端口，若启用HTTPS协议，默认443
         var snapDir = "D:\\Snap"; //抓图存储路径
         var videoDir = "D:\\Video"; //紧急录像或录像剪辑存储路径
@@ -340,7 +346,7 @@ export default {
               enableHTTPS: 1,
               language: "zh_CN",
               layout: "1x1",
-              playMode: 0,
+              playMode: that.type,
               reconnectDuration: 5,
               reconnectTimes: 5,
               showSmart: 0,

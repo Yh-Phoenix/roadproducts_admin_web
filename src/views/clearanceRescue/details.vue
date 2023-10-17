@@ -692,7 +692,7 @@
       </div>
       <!--  -->
       <template v-if="isVideoPreview">
-        <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
+        <video-preview :type="1" :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
       </template>
     </div>
 </template>
@@ -906,14 +906,16 @@ export default {
       // };
       let startTime = new Date(this.detailInfo.yksTime).getTime()
       let endTime = new Date(this.detailInfo.yjsTime).getTime()
+
       this.videoMap = {
         vehcli: row.wreckerNumber,
         // startTimeStamp: this.videoDate[0]/1000,
         // endTimeStamp: this.videoDate[1]/1000,
         startTimeStamp: startTime / 1000,
         endTimeStamp: endTime / 1000,
-        playTimeStamp: this.videoDate[0] / 1000,
+        playTimeStamp: startTime / 1000,
       };
+      console.log(this.videoMap);
       // this.visible = false;
       this.isVideoPreview = true;
     },

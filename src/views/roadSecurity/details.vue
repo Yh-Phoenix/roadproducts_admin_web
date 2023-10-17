@@ -5,26 +5,53 @@
       <div class="title_wrap">
         <div class="title">基本信息</div>
         <div>
-          <!--          <el-popover placement="right" trigger="manual" v-model="visible">-->
-          <!--            <el-row>-->
-          <!--              <div style="font-weight: bold;">请选择回放日期</div>-->
-          <!--            </el-row>-->
-          <!--            <br />-->
-          <!--            <el-row>-->
-          <!--              <el-date-picker v-model="videoDate" type="datetimerange" range-separator="至"-->
-          <!--                :start-placeholder="detailInfo.rwksTime" :end-placeholder="detailInfo.rwjsTime" value-format="timestamp">-->
-          <!--              </el-date-picker>-->
-          <!--            </el-row>-->
-          <!--            <br />-->
-          <!--            <el-row style="text-align: center;">-->
-          <!--              <el-button  @click="toLaneVideoMap(detailInfo)" type="primary">确定</el-button>-->
-          <!--            </el-row>-->
-          <!--            <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference" @click="visible = !visible">查看回放</el-button>-->
-          <!-- <el-button style="margin-right: 10px;" size="mini" type="primary" slot="reference"
-            @click="toLaneVideoMap(detailInfo)">查看回放</el-button> -->
-          <!--          </el-popover>-->
-          <el-button style="margin-right: 10px;" type="warning" size="mini" v-if="detailInfo.status == 3||detailInfo.status == 4"
-            @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
+          <!-- <el-popover placement="right" trigger="manual" v-model="visible">
+            <el-row>
+              <div style="font-weight: bold">请选择回放日期</div>
+            </el-row>
+            <br />
+            <el-row>
+              <el-date-picker
+                v-model="videoDate"
+                type="datetimerange"
+                range-separator="至"
+                :start-placeholder="detailInfo.rwksTime"
+                :end-placeholder="detailInfo.rwjsTime"
+                value-format="timestamp"
+              >
+              </el-date-picker>
+            </el-row>
+            <br />
+            <el-row style="text-align: center">
+              <el-button @click="toLaneVideoMap(detailInfo)" type="primary"
+                >确定</el-button
+              >
+            </el-row>
+            <el-button
+              style="margin-right: 10px"
+              size="mini"
+              type="primary"
+              slot="reference"
+              @click="visible = !visible"
+              >查看回放</el-button
+            >
+          </el-popover> -->
+          <!-- <el-button
+            style="margin-right: 10px"
+            size="mini"
+            type="primary"
+            slot="reference"
+            @click="toLaneVideoMap(detailInfo)"
+            >查看回放
+          </el-button> -->
+          <el-button
+            style="margin-right: 10px"
+            type="warning"
+            size="mini"
+            v-if="detailInfo.status == 3 || detailInfo.status == 4"
+            @click="toLaneRouteMap(detailInfo)"
+            >查看轨迹</el-button
+          >
         </div>
       </div>
 
@@ -34,7 +61,9 @@
             <div class="tb_list" style="margin-top: 0">
               <div class="tb_item">
                 <div class="left">工单编号:</div>
-                <div class="right" :title="detailInfo.businessId">{{ detailInfo.businessId }}</div>
+                <div class="right" :title="detailInfo.businessId">
+                  {{ detailInfo.businessId }}
+                </div>
               </div>
             </div>
           </el-col>
@@ -42,31 +71,38 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">单位名称:</div>
-              <div class="right" :title="detailInfo.companyDesc">{{ detailInfo.companyDesc }}</div>
+              <div class="right" :title="detailInfo.companyDesc">
+                {{ detailInfo.companyDesc }}
+              </div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">部门名称:</div>
-              <div class="right" :title="detailInfo.orgDesc">{{ detailInfo.orgDesc }}</div>
+              <div class="right" :title="detailInfo.orgDesc">
+                {{ detailInfo.orgDesc }}
+              </div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">签发领导:</div>
-              <div class="right" :title="detailInfo.signer">{{ detailInfo.signer }}</div>
+              <div class="right" :title="detailInfo.signer">
+                {{ detailInfo.signer }}
+              </div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">签发日期:</div>
-              <div class="right" :title="detailInfo.qfrqTime">{{ detailInfo.qfrqTime }}</div>
+              <div class="right" :title="detailInfo.qfrqTime">
+                {{ detailInfo.qfrqTime }}
+              </div>
             </div>
           </el-col>
-
         </el-row>
 
         <!-- <div class="tb_list">
@@ -92,51 +128,55 @@
                 {{ detailInfo.rwksTime }}~{{ detailInfo.rwjsTime }}
               </div>
             </div>
-
           </el-col>
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">巡查路段:</div>
-              <div class="right" :title="detailInfo.patrolRoad">{{ detailInfo.patrolRoad }}</div>
+              <div class="right" :title="detailInfo.patrolRoad">
+                {{ detailInfo.patrolRoad }}
+              </div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">巡查车辆:</div>
-              <div class="right" :title="detailInfo.patrolNub">{{ detailInfo.patrolNub }}</div>
+              <div class="right" :title="detailInfo.patrolNub">
+                {{ detailInfo.patrolNub }}
+              </div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">巡查人员:</div>
-              <div class="right" :title="detailInfo.patrolUserName">{{ detailInfo.patrolUserName }}</div>
+              <div class="right" :title="detailInfo.patrolUserName">
+                {{ detailInfo.patrolUserName }}
+              </div>
             </div>
           </el-col>
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">签发次数:</div>
-              <div class="right" :title="detailInfo.signNum">{{ detailInfo.signNum }}</div>
+              <div class="right" :title="detailInfo.signNum">
+                {{ detailInfo.signNum }}
+              </div>
               <!-- <div class="right">{{ detailInfo.patrolTimes }}</div> -->
             </div>
           </el-col>
-
-
         </el-row>
         <el-row>
           <el-col :span="16">
             <div class="tb_item">
               <div class="left">巡查注意事项:</div>
-              <div class="right" :title="detailInfo.inspectionPrecautions">{{ detailInfo.inspectionPrecautions }}</div>
+              <div class="right" :title="detailInfo.inspectionPrecautions">
+                {{ detailInfo.inspectionPrecautions }}
+              </div>
             </div>
           </el-col>
         </el-row>
       </div>
-
-
     </div>
-
 
     <div class="card">
       <div class="title">巡查情况</div>
@@ -146,33 +186,40 @@
           <div class="tb_item">
             <!-- <div class="left" style="color:#409eff">巡查第{{ index + 1 }}次</div> -->
             <div class="left">趟次名称:</div>
-            <div class="right" :title="detailInfo.patrolTimesName">{{ detailInfo.patrolTimesName }}</div>
+            <div class="right" :title="detailInfo.patrolTimesName">
+              {{ detailInfo.patrolTimesName }}
+            </div>
             <!-- <div class="left" style="color:#409eff">{{ detailInfo.patrolTimesName }}</div> -->
           </div>
         </el-col>
       </el-row>
 
       <div v-for="item in detailInfo.childList" :key="item.id">
-
         <el-row>
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">出车时间:</div>
-              <div class="right" :title="item.startTime">{{ item.startTime }}</div>
+              <div class="right" :title="item.startTime">
+                {{ item.startTime }}
+              </div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">出车里程指数:</div>
-              <div class="right" :title="item.startMileage">{{ item.startMileage }}</div>
+              <div class="right" :title="item.startMileage">
+                {{ item.startMileage }}
+              </div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">车况:</div>
-              <div class="right" :title="item.carCondition">{{ item.carCondition }}</div>
+              <div class="right" :title="item.carCondition">
+                {{ item.carCondition }}
+              </div>
             </div>
           </el-col>
 
@@ -188,29 +235,36 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">巡查里程:</div>
-              <div class="right" :title="renXcli(item)">{{ renXcli(item) }}</div>
+              <div class="right" :title="renXcli(item)">
+                {{ renXcli(item) }}
+              </div>
             </div>
           </el-col>
-
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">收车里程指数:</div>
-              <div class="right" :title="item.endMileage">{{ item.endMileage }}</div>
+              <div class="right" :title="item.endMileage">
+                {{ item.endMileage }}
+              </div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">车辆运行和设备器材使用情况:</div>
-              <div class="right" :title="item.healthDesc">{{ item.healthDesc }}</div>
+              <div class="right" :title="item.healthDesc">
+                {{ item.healthDesc }}
+              </div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">加油情况:</div>
-              <div class="right" :title="item.refuelDesc">{{ item.refuelDesc }}</div>
+              <div class="right" :title="item.refuelDesc">
+                {{ item.refuelDesc }}
+              </div>
             </div>
           </el-col>
         </el-row>
@@ -222,27 +276,28 @@
               <div class="right">{{ item.remark }}</div>
             </div>
           </el-col>
-
         </el-row>
-
-
-
       </div>
     </div>
 
-
-
     <div class="card">
       <div class="title">流程进度</div>
-      <div style="padding: 0 35px;">
-        <div style="margin: 20px 0; display: flex; border-left: 5px solid #409eff">
+      <div style="padding: 0 35px">
+        <div
+          style="margin: 20px 0; display: flex; border-left: 5px solid #409eff"
+        >
           <div style="margin-right: 50px; margin-left: 10px">
             巡查车辆：{{ detailInfo.patrolNub }}
           </div>
           <!-- <div>巡查班长：{{ detailInfo.leader }}</div> -->
         </div>
         <el-steps space="14%" :active="active">
-          <el-step v-for="(item, index) in stepList" :key="index" :title="item.title" :status="item.status">
+          <el-step
+            v-for="(item, index) in stepList"
+            :key="index"
+            :title="item.title"
+            :status="item.status"
+          >
             <template slot="description">
               <div>{{ item.time }}</div>
             </template>
@@ -250,7 +305,6 @@
         </el-steps>
       </div>
     </div>
-
 
     <div class="card">
       <div class="title">巡查记事</div>
@@ -386,182 +440,162 @@
 
 
       </div> -->
-      <el-table
-        :data="detailInfo.childList"
-        style="width: 96%;margin: 0 30px;">
+      <el-table :data="detailInfo.childList" style="width: 96%; margin: 0 30px">
         <el-table-column label="基础信息" align="center">
-          <el-table-column
-            prop="name"
-            label="巡查内容"
-            align="center"
-            >
+          <el-table-column prop="name" label="巡查内容" align="center">
           </el-table-column>
-          <el-table-column
-            prop="weatherName"
-            label="天气"
-            align="center"
-            >
+          <el-table-column prop="weatherName" label="天气" align="center">
           </el-table-column>
-          <el-table-column
-            prop="roadConditions"
-            label="路况"
-            align="center"
-            >
+          <el-table-column prop="roadConditions" label="路况" align="center">
           </el-table-column>
-          <el-table-column
-            prop="bridgesTunnels"
-            label="桥隧"
-            align="center"
-            >
+          <el-table-column prop="bridgesTunnels" label="桥隧" align="center">
           </el-table-column>
-          <el-table-column
-            prop="controlArea"
-            label="建筑控制区"
-            align="center"
-            >
+          <el-table-column prop="controlArea" label="建筑控制区" align="center">
           </el-table-column>
           <el-table-column
             prop="roadFacilities"
             label="路产设施"
             align="center"
-            >
+          >
           </el-table-column>
-          <el-table-column
-            prop="roadConstruction"
-            label="施工"
-            align="center"
-           >
+          <el-table-column prop="roadConstruction" label="施工" align="center">
           </el-table-column>
-          <el-table-column
-            prop="accident"
-            label="事故"
-            align="center"
-            >
+          <el-table-column prop="accident" label="事故" align="center">
           </el-table-column>
           <el-table-column
             prop="troubleCarHandling"
             label="故障车情况"
             align="center"
-            >
+          >
           </el-table-column>
-            </el-table-column>
+        </el-table-column>
       </el-table>
-        <div v-if="detailInfo.childList && detailInfo.childList[0].nodeList" class="">
-          <el-table
+      <div
+        v-if="detailInfo.childList && detailInfo.childList[0].nodeList"
+        class=""
+      >
+        <el-table
           row-height="80"
-        :data="detailInfo.childList[0].nodeList"
-        style="width: 96%;margin: 20px 30px;">
-        <el-table-column label="巡查内容详情" align="center">
-          <el-table-column
-            width="50px"
-            prop="index"
-            label="序号"
-            align="center"
+          :data="detailInfo.childList[0].nodeList"
+          style="width: 96%; margin: 20px 30px"
+        >
+          <el-table-column label="巡查内容详情" align="center">
+            <el-table-column
+              width="50px"
+              prop="index"
+              label="序号"
+              align="center"
             >
-          </el-table-column>
-          <el-table-column
-          width="100px"
-            prop="patrolTypeDesc"
-            label="巡查内容"
-            align="center"
-            >
-          </el-table-column>
-          <el-table-column
-          width="150px"
-            prop="time"
-            label="时间"
-            align="center"
-            >
-          </el-table-column>
-          <el-table-column
-            prop="roadDesc"
-            label="路段"
-            align="center"
-            >
-          </el-table-column>
-          <el-table-column
-            prop="roadDirectionDesc"
-            label="路段方向"
-            align="center"
-            >
-          </el-table-column>
-          <el-table-column
-            label="桩号"
-            align="center"
-            >
-            <template slot-scope="scope">
-              <div v-if="!scope.row.endLocationKm || !scope.row.endLocationM">{{ scope.row.startZh }}</div>
-              <div v-else>
-                <div>起点桩号:<span>{{ scope.row.startZh }}</span></div>
-                <div>终点桩号:<span>{{ scope.row.endZh }}</span></div>
-              </div>
-           </template>
-          </el-table-column>
-          <el-table-column
-            label="具体情况"
-            align="center"
-            >
-            <template slot-scope="scope">
-              <div class="over" :title="scope.row.patrolDesc">{{ scope.row.patrolDesc }}</div>
-           </template>
-          </el-table-column>
-          <el-table-column
-            label="处理结果"
-            align="center"
-           >
-           <template slot-scope="scope">
-              <div class="over" :title="scope.row.processingResult">{{ scope.row.processingResult }}</div>
-           </template>
-          </el-table-column>
-          <el-table-column
-            label="备注"
-            align="center"
-           >
-           <template slot-scope="scope">
-              <div class="over" :title="scope.row.remark">{{ scope.row.remark }}</div>
-           </template>
-          </el-table-column>
-          <el-table-column
-            label="图片"
-            align="center"
-           >
-           <template slot-scope="scope">
-            <el-image 
-            v-for="(item,index) in scope.row.fileList"
-            :key="index"
-              style="width: 70px; height: 70px"
-              :src="src+item.fileUrl" 
-              :preview-src-list="[...src+item.fileUrl]">
-            </el-image>
-           </template>
-          </el-table-column>
             </el-table-column>
-      </el-table>
-        </div>
+            <el-table-column
+              width="100px"
+              prop="patrolTypeDesc"
+              label="巡查内容"
+              align="center"
+            >
+            </el-table-column>
+            <el-table-column
+              width="150px"
+              prop="time"
+              label="时间"
+              align="center"
+            >
+            </el-table-column>
+            <el-table-column prop="roadDesc" label="路段" align="center">
+            </el-table-column>
+            <el-table-column
+              prop="roadDirectionDesc"
+              label="路段方向"
+              align="center"
+            >
+            </el-table-column>
+            <el-table-column label="桩号" align="center">
+              <template slot-scope="scope">
+                <div v-if="!scope.row.endLocationKm || !scope.row.endLocationM">
+                  {{ scope.row.startZh }}
+                </div>
+                <div v-else>
+                  <div>
+                    起点桩号:<span>{{ scope.row.startZh }}</span>
+                  </div>
+                  <div>
+                    终点桩号:<span>{{ scope.row.endZh }}</span>
+                  </div>
+                </div>
+              </template>
+            </el-table-column>
+            <el-table-column label="具体情况" align="center">
+              <template slot-scope="scope">
+                <div class="over" :title="scope.row.patrolDesc">
+                  {{ scope.row.patrolDesc }}
+                </div>
+              </template>
+            </el-table-column>
+            <el-table-column label="处理结果" align="center">
+              <template slot-scope="scope">
+                <div class="over" :title="scope.row.processingResult">
+                  {{ scope.row.processingResult }}
+                </div>
+              </template>
+            </el-table-column>
+            <el-table-column label="备注" align="center">
+              <template slot-scope="scope">
+                <div class="over" :title="scope.row.remark">
+                  {{ scope.row.remark }}
+                </div>
+              </template>
+            </el-table-column>
+            <el-table-column label="图片" align="center">
+              <template slot-scope="scope">
+                <el-image
+                  v-for="(item, index) in scope.row.fileList"
+                  :key="index"
+                  style="width: 70px; height: 70px"
+                  :src="src + item.fileUrl"
+                  :preview-src-list="[...(src + item.fileUrl)]"
+                >
+                </el-image>
+              </template>
+            </el-table-column>
+          </el-table-column>
+        </el-table>
+      </div>
     </div>
 
     <div class="card" v-if="imgList.length != 0">
       <div class="title">巡查照片记录</div>
       <div class="imgList">
-
         <div class="img_item" v-for="(item, index) in imgList" :key="index">
           <viewer :images="imgList">
-            <img style="width: 80px; height: 60px; object-fit: cover" :src="imgUrl + item.fileUrl" alt="" />
+            <img
+              style="width: 80px; height: 60px; object-fit: cover"
+              :src="imgUrl + item.fileUrl"
+              alt=""
+            />
           </viewer>
           <span>图片{{ index + 1 }}</span>
         </div>
       </div>
     </div>
 
-    <div class="card" v-if="detailInfo.processList && detailInfo.processList.length > 0">
+    <div
+      class="card"
+      v-if="detailInfo.processList && detailInfo.processList.length > 0"
+    >
       <div class="title">审核记录</div>
-      <div style="padding:0 0 0 44px;" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
+      <div
+        style="padding: 0 0 0 44px"
+        v-for="p in detailInfo.processList"
+        :key="p.id + Date.now()"
+      >
         <el-row>
           <el-col :span="4">
             <div class="tb_list" style="margin-top: 0">
               <div class="tb_item">
                 <div class="left">时间:</div>
-                <div class="right" :title="p.updateTime">{{ p.processTime }}</div>
+                <div class="right" :title="p.updateTime">
+                  {{ p.processTime }}
+                </div>
               </div>
             </div>
           </el-col>
@@ -577,7 +611,9 @@
             <div class="tb_list" style="margin-top: 0">
               <div class="tb_item">
                 <div class="left">审批状态:</div>
-                <div class="right" :title="p.processStatus">{{ p.processStatus }}</div>
+                <div class="right" :title="p.processStatus">
+                  {{ p.processStatus }}
+                </div>
               </div>
             </div>
           </el-col>
@@ -591,35 +627,52 @@
           </el-col>
         </el-row>
       </div>
-
     </div>
 
     <div v-if="edit || info">
       <div v-if="edit">
         审批结果
-        <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
-          @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title }}</el-button>
+        <el-button
+          style="margin-left: 20px"
+          size="small"
+          v-for="(item, index) in statusList"
+          :key="index"
+          @click="handleType(item.type)"
+          :type="item.type == param.status ? 'primary' : ''"
+          >{{ item.title }}</el-button
+        >
       </div>
       <div v-if="edit" style="margin-top: 20px; display: flex">
         <div style="flex-shrink: 0; margin-right: 20px">审批意见</div>
-        <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
+        <el-input
+          type="textarea"
+          :rows="2"
+          placeholder="请输入内容"
+          v-model="param.spyj"
+        >
         </el-input>
       </div>
-      <div v-if="info">{{ detailInfo.status < 4 ? '巡查结果：' : '审批结果：' }}{{ detailInfo.statusName }}</div>
-          <div v-if="info && detailInfo.status == 4" style="margin-top: 20px">
-            审批意见：{{ detailInfo.spyj }}
-          </div>
-
+      <div v-if="info">
+        {{ detailInfo.status < 4 ? "巡查结果：" : "审批结果："
+        }}{{ detailInfo.statusName }}
       </div>
-      <div class="btn">
-        <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
-        <el-button @click="goBack">返回</el-button>
+      <div v-if="info && detailInfo.status == 4" style="margin-top: 20px">
+        审批意见：{{ detailInfo.spyj }}
       </div>
-      <!--  -->
-      <template v-if="isVideoPreview">
-        <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
-      </template>
     </div>
+    <div class="btn">
+      <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
+      <el-button @click="goBack">返回</el-button>
+    </div>
+    <!--  -->
+    <template v-if="isVideoPreview">
+      <video-preview
+        :show.sync="isVideoPreview"
+        :videoMap="videoMap"
+        :type="1"
+      ></video-preview>
+    </template>
+  </div>
 </template>
 
 <script>
@@ -704,15 +757,31 @@ export default {
       //   return;
       // };
       // this.visible = !this.visible
-      if (this.videoDate.length != 2) {
-        this.videoDate = [new Date(this.detailInfo.yksTime).getTime(), new Date(this.detailInfo.jsTime).getTime()]
-      }
+      // if (this.videoDate.length != 2) {
+      //   this.videoDate = [
+      //     new Date(this.detailInfo.yksTime).getTime(),
+      //     new Date(this.detailInfo.jsTime).getTime(),
+      //   ];
+      // }
 
+   
+
+
+      // this.videoMap = {
+      //   vehcli: row.patrolNub,
+      //   startTimeStamp: this.videoDate[0] / 1000,
+      //   endTimeStamp: this.videoDate[1] / 1000,
+      //   playTimeStamp: this.videoDate[0] / 1000,
+      // };
+
+
+      let startTime = new Date(this.detailInfo.yksTime).getTime()
+      let endTime = new Date(this.detailInfo.jsTime).getTime()
       this.videoMap = {
         vehcli: row.patrolNub,
-        startTimeStamp: this.videoDate[0] / 1000,
-        endTimeStamp: this.videoDate[1] / 1000,
-        playTimeStamp: this.videoDate[0] / 1000,
+        startTimeStamp: startTime / 1000,
+        endTimeStamp: endTime / 1000,
+        playTimeStamp: startTime / 1000,
       };
       // this.visible = false;
       this.isVideoPreview = true;
@@ -729,9 +798,9 @@ export default {
     },
     renXcli(item) {
       // console.log(item);
-      if (!item.endMileage) item.endMileage = 0
-      if (!item.startMileage) item.startMileage = 0
-      return Number(item.endMileage) - Number(item.startMileage)
+      if (!item.endMileage) item.endMileage = 0;
+      if (!item.startMileage) item.startMileage = 0;
+      return Number(item.endMileage) - Number(item.startMileage);
     },
     setUp() {
       let title = "";
@@ -763,9 +832,9 @@ export default {
                 this.goBack();
               }
             })
-            .catch((err) => { });
+            .catch((err) => {});
         })
-        .catch(() => { });
+        .catch(() => {});
     },
     async getData() {
       const user = this.$store.getters.userInfo;
@@ -775,16 +844,16 @@ export default {
       const id = this.$route.query.id;
       const res = await gettReportRoadInfo(id);
       console.log(res);
-      res.data.childList?.forEach((item)=>{
-        item.name = '状态'
-      })
-      res.data.childList[0].nodeList?.forEach((item,index)=>{
-        item.index = index+1
-        item.startZh = 'K'+item.locationKm+'+'+item.locationM
-        if(item.endLocationKm ||item.endLocationM){
-          item.endZh = 'K'+item.endLocationKm+'+'+item.endLocationM
+      res.data.childList?.forEach((item) => {
+        item.name = "状态";
+      });
+      res.data.childList[0].nodeList?.forEach((item, index) => {
+        item.index = index + 1;
+        item.startZh = "K" + item.locationKm + "+" + item.locationM;
+        if (item.endLocationKm || item.endLocationM) {
+          item.endZh = "K" + item.endLocationKm + "+" + item.endLocationM;
         }
-      })
+      });
       this.detailInfo = res.data;
       this.detailInfo.nodeList = res.data.nodeList || [];
       if (this.detailInfo.nodeList.length > 0) {
@@ -804,22 +873,22 @@ export default {
       if (this.detailInfo.yzpTime) {
         this.stepList[0 + sss].time = this.detailInfo.yzpTime;
         this.stepList[0 + sss].status = "finish";
-        this.active = 1
+        this.active = 1;
       }
       if (this.detailInfo.yksTime) {
         this.stepList[1 + sss].time = this.detailInfo.yksTime;
         this.stepList[1 + sss].status = "finish";
-        this.active = 2
+        this.active = 2;
       }
       if (this.detailInfo.xczTime) {
         this.stepList[2 + sss].time = this.detailInfo.xczTime;
         this.stepList[2 + sss].status = "finish";
-        this.active = 3
+        this.active = 3;
       }
       if (this.detailInfo.jsTime) {
         this.stepList[3 + sss].time = this.detailInfo.jsTime;
         this.stepList[3 + sss].status = "finish";
-        this.active = 4
+        this.active = 4;
       }
       // this.detailInfo.patrolNub = res2.rows.filter(e => e.id == this.detailInfo.patrolNubId)[0]?.vehicleNo
       // let ls = res.data.roadList,
@@ -835,7 +904,7 @@ export default {
       //     arr.push(ls[i].endDirection);
       //   }
       // }
-      let arr = res.data.roadList.map(e => e.roadDesc)
+      let arr = res.data.roadList.map((e) => e.roadDesc);
       this.detailInfo.patrolRoad = arr.join(",");
     },
     handleType(type) {
@@ -849,7 +918,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 .app-container {
   background-color: #edf1f5;
   min-height: 100vh;
@@ -862,14 +930,13 @@ export default {
     .tb_item {
       display: flex;
       padding-left: 40px;
-
     }
 
     .title {
       width: 108px;
       height: 36px;
       line-height: 36px;
-      background: #E1F1FF;
+      background: #e1f1ff;
       border-radius: 4px;
       text-align: center;
       box-sizing: border-box;
@@ -879,10 +946,10 @@ export default {
 
       &::before {
         display: block;
-        content: '';
+        content: "";
         width: 3px;
         height: 14px;
-        background: #349DFF;
+        background: #349dff;
         border-radius: 1px;
         position: absolute;
         left: 0;
@@ -892,7 +959,6 @@ export default {
     }
   }
 }
-
 
 .title_wrap {
   display: flex;
@@ -904,7 +970,7 @@ export default {
   // font-size: 17px;
   // font-weight: bold;
 }
-.over{
+.over {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -977,7 +1043,7 @@ export default {
   }
 }
 
-.item_r_info+.item_r_info {
+.item_r_info + .item_r_info {
   margin-top: 40px;
 }
 </style>
