@@ -3,7 +3,8 @@
         ...getCanvasStyle(canvasStyleData),
         width: changeStyleWithScale(canvasStyleData.width) + 'px',
         height: changeStyleWithScale(canvasStyleData.height) + 'px',
-    }" @contextmenu="handleContextMenu" @mousedown="handleMouseDown">
+    }" @contextmenu="handleContextMenu" @mousedown="handleMouseDown"
+    v-loading="loading">
         <!-- 网格线 -->
         <Grid />
 
@@ -29,6 +30,7 @@
         <MarkLine />
         <!-- 选中区域 -->
         <Area v-show="isShowArea" :start="start" :width="width" :height="height" />
+        <div v-if="isShowLine">
         <!-- 线 -->
         <div class="line line1"></div>
         <div class="line line2"></div>
@@ -39,6 +41,7 @@
         <div class="number number2">2</div>
         <div class="number number3">3</div>
         <div class="number number4">4</div>
+    </div>
     </div>
 </template>
 
@@ -53,6 +56,7 @@ import Area from './Area'
 import eventBus from '@/utils/eventBus'
 import Grid from './Grid'
 import { changeStyleWithScale } from '@/utils/translate'
+import { getDetails } from "@/api/compensation/anaysis";
 
 export default {
     components: { Shape, ContextMenu, MarkLine, Area, Grid },
@@ -64,6 +68,8 @@ export default {
     },
     data() {
         return {
+            loading:false,
+            isShowLine:true,
             editorX: 0,
             editorY: 0,
             start: { // 选中区域的起点
@@ -83,12 +89,20 @@ export default {
         'editor',
     ]),
     mounted() {
+        this.loading = true
         // 获取编辑器元素
         this.$store.commit('getEditor')
 
         eventBus.$on('hideArea', () => {
             this.hideArea()
         })
+        getDetails(this.$route.query.id).then(
+            res=>{
+                const {data} = res
+                if(data.accidentLocationType != '1') this.isShowLine = false
+                this.loading = false
+            }
+        )
     },
     methods: {
         getShapeStyle,

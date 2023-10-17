@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4021094 */
-  src: url('iconfont.woff2?t=1687309404984') format('woff2'),
-       url('iconfont.woff?t=1687309404984') format('woff'),
-       url('iconfont.ttf?t=1687309404984') format('truetype');
+  src: url('iconfont.woff2?t=1697437861539') format('woff2'),
+       url('iconfont.woff?t=1697437861539') format('woff'),
+       url('iconfont.ttf?t=1697437861539') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,202 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-quxian:before {
+  content: "\e606";
+}
+
+.icon-zhixian:before {
+  content: "\e605";
+}
+
+.icon-daibaifenbidehuanxingtu:before {
+  content: "\e627";
+}
+
+.icon-xiaoxi:before {
+  content: "\e632";
+}
+
+.icon-yanzhengma:before {
+  content: "\e62c";
+}
+
+.icon-31mima:before {
+  content: "\e604";
+}
+
+.icon-edit-1-copy:before {
+  content: "\e612";
+}
+
+.icon-quxiao:before {
+  content: "\e611";
+}
+
+.icon-menjia:before {
+  content: "\e692";
+}
+
+.icon-shipin:before {
+  content: "\e603";
+}
+
+.icon-locus-full:before {
+  content: "\ea05";
+}
+
+.icon-anquandao:before {
+  content: "\e62f";
+}
+
+.icon-biaoxian:before {
+  content: "\e636";
+}
+
+.icon-gangtaiting:before {
+  content: "\e637";
+}
+
+.icon-diangan:before {
+  content: "\e638";
+}
+
+.icon-hulanban:before {
+  content: "\e639";
+}
+
+.icon-huwang:before {
+  content: "\e63b";
+}
+
+.icon-jinggaobiaozhi:before {
+  content: "\e63c";
+}
+
+.icon-jinlingbiaozhi:before {
+  content: "\e63d";
+}
+
+.icon-jiayouzhan:before {
+  content: "\e63e";
+}
+
+.icon-jinggai:before {
+  content: "\e640";
+}
+
+.icon-huochepingmiantu:before {
+  content: "\e641";
+}
+
+.icon-chaiyouwuran:before {
+  content: "\e642";
+}
+
+.icon-huochecemiantu:before {
+  content: "\e643";
+}
+
+.icon-jiaochecemiantu:before {
+  content: "\e644";
+}
+
+.icon-renti2:before {
+  content: "\e646";
+}
+
+.icon-shengxu2:before {
+  content: "\e647";
+}
+
+.icon-gelizhuang:before {
+  content: "\e648";
+}
+
+.icon-lumiantuqi:before {
+  content: "\e649";
+}
+
+.icon-shengxu:before {
+  content: "\e64a";
+}
+
+.icon-renti3:before {
+  content: "\e64b";
+}
+
+.icon-kechepingmiantu:before {
+  content: "\e64c";
+}
+
+.icon-huodonghulan:before {
+  content: "\e64d";
+}
+
+.icon-shengxu3:before {
+  content: "\e64e";
+}
+
+.icon-renti:before {
+  content: "\e64f";
+}
+
+.icon-zhishibiaozhi:before {
+  content: "\e650";
+}
+
+.icon-jiaochepingmiantu:before {
+  content: "\e652";
+}
+
+.icon-lumianhuashang:before {
+  content: "\e653";
+}
+
+.icon-lajitong:before {
+  content: "\e654";
+}
+
+.icon-shoufeiting:before {
+  content: "\e655";
+}
+
+.icon-lumianaoxian:before {
+  content: "\e688";
+}
+
+.icon-ludeng:before {
+  content: "\e68a";
+}
+
+.icon-shumiao:before {
+  content: "\e68b";
+}
+
+.icon-lumianjishui:before {
+  content: "\e68c";
+}
+
+.icon-yingjidianhua:before {
+  content: "\e68d";
+}
+
+.icon-shoufeizhan:before {
+  content: "\e68e";
+}
+
+.icon-kechecemiantu:before {
+  content: "\e68f";
+}
+
+.icon-paosa:before {
+  content: "\e690";
+}
+
+.icon-qiyouwuran:before {
+  content: "\e691";
 }
 
 .icon-hulanban1:before {

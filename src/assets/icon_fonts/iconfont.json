@@ -6,6 +6,349 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "37687921",
+      "name": "曲线",
+      "font_class": "quxian",
+      "unicode": "e606",
+      "unicode_decimal": 58886
+    },
+    {
+      "icon_id": "37683327",
+      "name": "直线",
+      "font_class": "zhixian",
+      "unicode": "e605",
+      "unicode_decimal": 58885
+    },
+    {
+      "icon_id": "10451675",
+      "name": "带百分比的环形图",
+      "font_class": "daibaifenbidehuanxingtu",
+      "unicode": "e627",
+      "unicode_decimal": 58919
+    },
+    {
+      "icon_id": "9243944",
+      "name": "消息",
+      "font_class": "xiaoxi",
+      "unicode": "e632",
+      "unicode_decimal": 58930
+    },
+    {
+      "icon_id": "9234826",
+      "name": "验证码",
+      "font_class": "yanzhengma",
+      "unicode": "e62c",
+      "unicode_decimal": 58924
+    },
+    {
+      "icon_id": "201641",
+      "name": "3.1 密码",
+      "font_class": "31mima",
+      "unicode": "e604",
+      "unicode_decimal": 58884
+    },
+    {
+      "icon_id": "1029211",
+      "name": "修改",
+      "font_class": "edit-1-copy",
+      "unicode": "e612",
+      "unicode_decimal": 58898
+    },
+    {
+      "icon_id": "6560977",
+      "name": "取消",
+      "font_class": "quxiao",
+      "unicode": "e611",
+      "unicode_decimal": 58897
+    },
+    {
+      "icon_id": "36312990",
+      "name": "门架",
+      "font_class": "menjia",
+      "unicode": "e692",
+      "unicode_decimal": 59026
+    },
+    {
+      "icon_id": "2815701",
+      "name": " 视频",
+      "font_class": "shipin",
+      "unicode": "e603",
+      "unicode_decimal": 58883
+    },
+    {
+      "icon_id": "18171086",
+      "name": "轨迹",
+      "font_class": "locus-full",
+      "unicode": "ea05",
+      "unicode_decimal": 59909
+    },
+    {
+      "icon_id": "36125015",
+      "name": "安全岛",
+      "font_class": "anquandao",
+      "unicode": "e62f",
+      "unicode_decimal": 58927
+    },
+    {
+      "icon_id": "36125016",
+      "name": "标线",
+      "font_class": "biaoxian",
+      "unicode": "e636",
+      "unicode_decimal": 58934
+    },
+    {
+      "icon_id": "36125017",
+      "name": "岗台亭",
+      "font_class": "gangtaiting",
+      "unicode": "e637",
+      "unicode_decimal": 58935
+    },
+    {
+      "icon_id": "36125018",
+      "name": "电杆",
+      "font_class": "diangan",
+      "unicode": "e638",
+      "unicode_decimal": 58936
+    },
+    {
+      "icon_id": "36125019",
+      "name": "护拦板",
+      "font_class": "hulanban",
+      "unicode": "e639",
+      "unicode_decimal": 58937
+    },
+    {
+      "icon_id": "36125020",
+      "name": "护网",
+      "font_class": "huwang",
+      "unicode": "e63b",
+      "unicode_decimal": 58939
+    },
+    {
+      "icon_id": "36125021",
+      "name": "警告标志",
+      "font_class": "jinggaobiaozhi",
+      "unicode": "e63c",
+      "unicode_decimal": 58940
+    },
+    {
+      "icon_id": "36125022",
+      "name": "禁令标志",
+      "font_class": "jinlingbiaozhi",
+      "unicode": "e63d",
+      "unicode_decimal": 58941
+    },
+    {
+      "icon_id": "36125023",
+      "name": "加油站",
+      "font_class": "jiayouzhan",
+      "unicode": "e63e",
+      "unicode_decimal": 58942
+    },
+    {
+      "icon_id": "36125024",
+      "name": "井盖",
+      "font_class": "jinggai",
+      "unicode": "e640",
+      "unicode_decimal": 58944
+    },
+    {
+      "icon_id": "36125025",
+      "name": "货车平面图",
+      "font_class": "huochepingmiantu",
+      "unicode": "e641",
+      "unicode_decimal": 58945
+    },
+    {
+      "icon_id": "36125026",
+      "name": "柴油污染",
+      "font_class": "chaiyouwuran",
+      "unicode": "e642",
+      "unicode_decimal": 58946
+    },
+    {
+      "icon_id": "36125027",
+      "name": "货车侧面图",
+      "font_class": "huochecemiantu",
+      "unicode": "e643",
+      "unicode_decimal": 58947
+    },
+    {
+      "icon_id": "36125028",
+      "name": "轿车侧面图",
+      "font_class": "jiaochecemiantu",
+      "unicode": "e644",
+      "unicode_decimal": 58948
+    },
+    {
+      "icon_id": "36125029",
+      "name": "人体2",
+      "font_class": "renti2",
+      "unicode": "e646",
+      "unicode_decimal": 58950
+    },
+    {
+      "icon_id": "36125030",
+      "name": "牲畜2",
+      "font_class": "shengxu2",
+      "unicode": "e647",
+      "unicode_decimal": 58951
+    },
+    {
+      "icon_id": "36125031",
+      "name": "隔离桩",
+      "font_class": "gelizhuang",
+      "unicode": "e648",
+      "unicode_decimal": 58952
+    },
+    {
+      "icon_id": "36125032",
+      "name": "路面凸起",
+      "font_class": "lumiantuqi",
+      "unicode": "e649",
+      "unicode_decimal": 58953
+    },
+    {
+      "icon_id": "36125033",
+      "name": "牲畜",
+      "font_class": "shengxu",
+      "unicode": "e64a",
+      "unicode_decimal": 58954
+    },
+    {
+      "icon_id": "36125034",
+      "name": "人体3",
+      "font_class": "renti3",
+      "unicode": "e64b",
+      "unicode_decimal": 58955
+    },
+    {
+      "icon_id": "36125035",
+      "name": "客车平面图",
+      "font_class": "kechepingmiantu",
+      "unicode": "e64c",
+      "unicode_decimal": 58956
+    },
+    {
+      "icon_id": "36125036",
+      "name": "活动护栏",
+      "font_class": "huodonghulan",
+      "unicode": "e64d",
+      "unicode_decimal": 58957
+    },
+    {
+      "icon_id": "36125037",
+      "name": "牲畜3",
+      "font_class": "shengxu3",
+      "unicode": "e64e",
+      "unicode_decimal": 58958
+    },
+    {
+      "icon_id": "36125038",
+      "name": "人体",
+      "font_class": "renti",
+      "unicode": "e64f",
+      "unicode_decimal": 58959
+    },
+    {
+      "icon_id": "36125039",
+      "name": "指示标志",
+      "font_class": "zhishibiaozhi",
+      "unicode": "e650",
+      "unicode_decimal": 58960
+    },
+    {
+      "icon_id": "36125041",
+      "name": "轿车平面图",
+      "font_class": "jiaochepingmiantu",
+      "unicode": "e652",
+      "unicode_decimal": 58962
+    },
+    {
+      "icon_id": "36125043",
+      "name": "路面划伤",
+      "font_class": "lumianhuashang",
+      "unicode": "e653",
+      "unicode_decimal": 58963
+    },
+    {
+      "icon_id": "36125044",
+      "name": "垃圾桶",
+      "font_class": "lajitong",
+      "unicode": "e654",
+      "unicode_decimal": 58964
+    },
+    {
+      "icon_id": "36125045",
+      "name": "收费亭",
+      "font_class": "shoufeiting",
+      "unicode": "e655",
+      "unicode_decimal": 58965
+    },
+    {
+      "icon_id": "36125046",
+      "name": "路面凹陷",
+      "font_class": "lumianaoxian",
+      "unicode": "e688",
+      "unicode_decimal": 59016
+    },
+    {
+      "icon_id": "36125047",
+      "name": "路灯",
+      "font_class": "ludeng",
+      "unicode": "e68a",
+      "unicode_decimal": 59018
+    },
+    {
+      "icon_id": "36125048",
+      "name": "树苗",
+      "font_class": "shumiao",
+      "unicode": "e68b",
+      "unicode_decimal": 59019
+    },
+    {
+      "icon_id": "36125049",
+      "name": "路面积水",
+      "font_class": "lumianjishui",
+      "unicode": "e68c",
+      "unicode_decimal": 59020
+    },
+    {
+      "icon_id": "36125051",
+      "name": "应急电话",
+      "font_class": "yingjidianhua",
+      "unicode": "e68d",
+      "unicode_decimal": 59021
+    },
+    {
+      "icon_id": "36125052",
+      "name": "收费站",
+      "font_class": "shoufeizhan",
+      "unicode": "e68e",
+      "unicode_decimal": 59022
+    },
+    {
+      "icon_id": "36125053",
+      "name": "客车侧面图",
+      "font_class": "kechecemiantu",
+      "unicode": "e68f",
+      "unicode_decimal": 59023
+    },
+    {
+      "icon_id": "36125054",
+      "name": "抛洒",
+      "font_class": "paosa",
+      "unicode": "e690",
+      "unicode_decimal": 59024
+    },
+    {
+      "icon_id": "36125055",
+      "name": "汽油污染",
+      "font_class": "qiyouwuran",
+      "unicode": "e691",
+      "unicode_decimal": 59025
+    },
+    {
       "icon_id": "36092069",
       "name": "护拦板",
       "font_class": "hulanban1",
