@@ -8,7 +8,7 @@
       <!-- 行驶中车辆图标 -->
       <bm-marker :top="true" v-if="carPosition" :position="carPosition"  :icon="{
         url: mapCar1,
-        size: { width: 35, height: 35 },
+        size: { width: 50, height: 50 },
       }"      :rotation="carRotation" :offset="{ width: 2, height: -18 }"></bm-marker>
       <bm-marker :top="true" :position="startPosition" :icon="{
        url: mapStart,
