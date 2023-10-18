@@ -1,6 +1,6 @@
 <template>
     <div class="svg-star-container">
-        <svg t="1697423134938" class="icon" viewBox="0 0 14000 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="17942" width="16" height="16"><path d="M0 903.529412h14000.690196v120.470588H0z" fill="#2c2c2c" p-id="17943"></path></svg>
+        <svg t="1697599688592" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6298" width="128" height="128"><path d="M71.68 503.808h878.592V512H71.68z" fill="#0396f1" p-id="6299"></path></svg>
         </div>
 </template>
 
