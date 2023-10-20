@@ -2,104 +2,189 @@
   <div class="aaa">
     <div class="allBox">
       <div class="header-box">
-        <div class="head-title" :class="activeName == 'first' ? 'active' : null" @click="handleClick('first')">
+        <div
+          class="head-title"
+          :class="activeName == 'first' ? 'active' : null"
+          @click="handleClick('first')"
+        >
           路网保障机构情况
         </div>
-        <div class="head-title" :class="activeName == 'second' ? 'active' : null" @click="handleClick('second')">
+        <div
+          class="head-title"
+          :class="activeName == 'second' ? 'active' : null"
+          @click="handleClick('second')"
+        >
           路产概况
         </div>
-        <div class="head-title" :class="activeName == 'thirda' ? 'active' : null" @click="handleClick('thirda')">
+        <div
+          class="head-title"
+          :class="activeName == 'thirda' ? 'active' : null"
+          @click="handleClick('thirda')"
+        >
           车辆设备情况
         </div>
       </div>
     </div>
 
     <div class="main-box">
-
-
-
       <div class="card-box" id="first">
-
-
-
         <div class="card-title-box">
           <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
-          <div class="card-title-text">
-            路网保障机构情况
-          </div>
+          <div class="card-title-text">路网保障机构情况</div>
 
           <div class="card-title-button" @click="swichButton('first')">
-            <el-button type="primary" icon="el-icon-caret-top" text v-show="showCont.first">
+            <el-button
+              type="primary"
+              icon="el-icon-caret-top"
+              text
+              v-show="showCont.first"
+            >
               收起
             </el-button>
-            <el-button type="primary" icon="el-icon-caret-bottom" text v-show="!showCont.first">
+            <el-button
+              type="primary"
+              icon="el-icon-caret-bottom"
+              text
+              v-show="!showCont.first"
+            >
               展开
             </el-button>
           </div>
         </div>
 
-        <div class="total-company">
-          <vxe-grid border :header-cell-style="{ background: '#eef6fa', color: '#000' }" highlight-hover-row  auto-resize max-height="600" :loading="table.loading" :columns="columns"
-            :data="table.datas">
+      
 
+        <div class="card-cont" v-show="showCont.first">
+
+          <div class="total-company">
+          <vxe-grid
+            border
+            :header-cell-style="{ background: '#eef6fa', color: '#000' }"
+            highlight-hover-row
+            auto-resize
+            max-height="600"
+            :loading="table.loading"
+            :columns="columns"
+            :data="table.datas"
+          >
           </vxe-grid>
         </div>
-
-        <div class="query-list" style="padding: 20px;">
-          <el-select v-model="companyType" clearable placeholder="请选择公司类型">
-            <el-option v-for="item in companyTypeList" :key="item.dictValue" :label="item.dictLabel"
-              :value="item.dictValue"></el-option>
+        <div class="query-list" style="padding: 20px">
+          
+          <el-select
+            v-model="companyType"
+            clearable
+            placeholder="请选择公司类型"
+          >
+            <el-option
+              v-for="item in companyTypeList"
+              :key="item.dictValue"
+              :label="item.dictLabel"
+              :value="item.dictValue"
+            ></el-option>
           </el-select>
 
-          <el-button style="margin-left: 10px;" type="primary" @click="onSubmit">查询</el-button>
-
+          <el-button style="margin-left: 10px" type="primary" @click="onSubmit"
+            >查询</el-button
+          >
         </div>
-        <div class="card-cont" v-show="showCont.first">
-          <el-table :data="firstTableData" border :loading="firstLoading" row-key="id"
-            :header-cell-style="{ background: '#eef6fa' }">
+
+
+          <el-table
+            :data="firstTableData"
+            border
+            :loading="firstLoading"
+            row-key="id"
+            :header-cell-style="{ background: '#eef6fa' }"
+          >
             <el-table-column prop="companyDesc" label="单位名称" />
             <el-table-column prop="midRoadCount" label="路网保障中队数量" />
-            <el-table-column prop="midRoadUserCount" label="路网保障中队工作人员数量" />
+            <el-table-column
+              prop="midRoadUserCount"
+              label="路网保障中队工作人员数量"
+            />
             <el-table-column prop="midWreckerCount" label="清障队伍数量" />
             <el-table-column prop="midWreckerUserCount" label="清障人员数量" />
-            <el-table-column prop="total" label="公司总人数统计" />
-
+            <el-table-column prop="total" label="路网保障及清障总人数统计" />
           </el-table>
         </div>
       </div>
+
       <div class="card-box" id="second">
         <div class="card-title-box">
           <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
           <div class="card-title-text">路产概况</div>
           <div class="card-title-button" @click="swichButton('second')">
-            <el-button type="primary" icon="el-icon-caret-top" text v-show="showCont.second">
+            <el-button
+              type="primary"
+              icon="el-icon-caret-top"
+              text
+              v-show="showCont.second"
+            >
               收起
             </el-button>
-            <el-button type="primary" icon="el-icon-caret-bottom" text v-show="!showCont.second">
+            <el-button
+              type="primary"
+              icon="el-icon-caret-bottom"
+              text
+              v-show="!showCont.second"
+            >
               展开
             </el-button>
           </div>
         </div>
         <div class="card-cont" v-show="showCont.second">
+          <div class="total-company">
+            <vxe-grid
+              border
+              :header-cell-style="{ background: '#eef6fa', color: '#000' }"
+              highlight-hover-row
+              auto-resize
+              max-height="600"
+              :loading="table.loading"
+              :columns="columns2"
+              :data="table.datas2"
+            >
+            </vxe-grid>
+          </div>
+
           <div class="table-box">
-            <el-table :data="secondTableData" border :loading="secondLoading" row-key="companyId"
-              :header-cell-style="{ background: '#eef6fa' }">
+            <el-table
+              :data="secondTableData"
+              border
+              :loading="secondLoading"
+              row-key="companyId"
+              :header-cell-style="{ background: '#eef6fa' }"
+            >
               <el-table-column label="路产里程情况概览" align="center">
                 <el-table-column prop="companyDesc" label="单位名称" />
-                <el-table-column prop="allRoadDistance" label="路段总长（km）" />
-                <el-table-column prop="mainRoadDistance" label="主线路段里程（km）" />
-                <el-table-column prop="rampLinkDistance" label="匝道、连接线里程（km）" />
+                <el-table-column
+                  prop="allRoadDistance"
+                  label="路段总长（km）"
+                />
+                <el-table-column
+                  prop="mainRoadDistance"
+                  label="主线路段里程（km）"
+                />
+                <el-table-column
+                  prop="rampLinkDistance"
+                  label="匝道、连接线里程（km）"
+                />
                 <el-table-column prop="bridgeLength" label="桥梁里程（km）" />
                 <el-table-column prop="tunnelLength" label="隧道里程（km）" />
                 <el-table-column prop="bridgeTunnelPercent" label="桥隧占比" />
               </el-table-column>
             </el-table>
           </div>
-          <el-table :data="secondTableData" border :loading="secondLoading" row-key="companyId"
-            :header-cell-style="{ background: '#eef6fa' }" style="margin-top: 30px;">
-
+          <el-table
+            :data="secondTableData"
+            border
+            :loading="secondLoading"
+            row-key="companyId"
+            :header-cell-style="{ background: '#eef6fa' }"
+            style="margin-top: 30px"
+          >
             <el-table-column label="路产数量情况概览" align="center">
-
               <el-table-column prop="companyDesc" label="单位名称" />
               <el-table-column label="路段情况" align="center">
                 <el-table-column prop="mainRoadCnt" label="主线路段数" />
@@ -122,7 +207,6 @@
               <el-table-column label="隧道情况" align="center">
                 <el-table-column prop="tunnelCnt" label="隧道(座）" />
               </el-table-column>
-
             </el-table-column>
           </el-table>
         </div>
@@ -132,28 +216,114 @@
           <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
           <div class="card-title-text">车辆设备情况</div>
           <div class="card-title-button" @click="swichButton('thirda')">
-            <el-button type="primary" icon="el-icon-caret-top" text v-show="showCont.thirda">
+            <el-button
+              type="primary"
+              icon="el-icon-caret-top"
+              text
+              v-show="showCont.thirda"
+            >
               收起
             </el-button>
-            <el-button type="primary" icon="el-icon-caret-bottom" text v-show="!showCont.thirda">
+            <el-button
+              type="primary"
+              icon="el-icon-caret-bottom"
+              text
+              v-show="!showCont.thirda"
+            >
               展开
             </el-button>
           </div>
         </div>
         <div class="card-cont" v-show="showCont.thirda">
-          <el-table :data="thirdaTableData" border :loading="thirdaLoading" row-key="companyId"
-            :header-cell-style="{ background: '#eef6fa', color: '#000' }">
 
-            <el-table-column prop="companyDesc" label="单位名称" />
+          <div class="total-company">
+      
+
+          <el-table
+            :data="table.datas3"
+            border
+            :loading="table.loading"
+            row-key="companyId"
+            :header-cell-style="{ background: '#eef6fa', color: '#000' }"
+          >
+            <el-table-column prop="companyType" label="公司类型" align="center"/>
             <el-table-column label="巡查车辆情况" align="center">
-              <el-table-column prop="onLinePatrolVehiclesCnt" label="在用数量(辆)" />
-              <el-table-column prop="offLinePatrolVehiclesCnt" label="维修维保数量(辆)" />
-              <el-table-column prop="patrolVehiclesCnt" label="巡查车辆总计(辆)" />
+              <el-table-column
+                prop="onLinePatrolVehiclesCnt"
+                label="在用数量(辆)"
+                align="center"
+              />
+              <el-table-column
+                prop="offLinePatrolVehiclesCnt"
+                label="维修维保数量(辆)"
+                align="center"
+              />
+              <el-table-column prop="xcDeactivateCount" label="停用数量(辆)" align="center"/>
+              <el-table-column
+                prop="patrolVehiclesCnt"
+                label="巡查车辆总计(辆)"
+                align="center"
+              />
             </el-table-column>
             <el-table-column label="清障车辆情况" align="center">
-              <el-table-column prop="onLineWreckerVehiclesCnt" label="在用数量(辆)" />
-              <el-table-column prop="offLineWreckerVehiclesCnt" label="维修维保数量(辆)" />
-              <el-table-column prop="wreckerVehiclesCnt" label="清障车辆总计(辆)" />
+              <el-table-column
+                prop="onLineWreckerVehiclesCnt"
+                label="在用数量(辆)"
+                align="center"
+              />
+              <el-table-column
+                prop="offLineWreckerVehiclesCnt"
+                label="维修维保数量(辆)"
+                align="center"
+              />
+              <el-table-column prop="qzDeactivateCount" label="停用数量(辆)" align="center"/>
+              <el-table-column
+                prop="wreckerVehiclesCnt"
+                label="清障车辆总计(辆)"
+                align="center"
+              />
+            </el-table-column>
+          </el-table>
+
+        </div>
+
+          <el-table
+            :data="thirdaTableData"
+            border
+            :loading="thirdaLoading"
+            row-key="companyId"
+            :header-cell-style="{ background: '#eef6fa', color: '#000' }"
+          >
+            <el-table-column prop="companyDesc" label="单位名称" />
+            <el-table-column label="巡查车辆情况" align="center">
+              <el-table-column
+                prop="onLinePatrolVehiclesCnt"
+                label="在用数量(辆)"
+              />
+              <el-table-column
+                prop="offLinePatrolVehiclesCnt"
+                label="维修维保数量(辆)"
+              />
+              <el-table-column prop="xcDeactivateCount" label="停用数量(辆)" />
+              <el-table-column
+                prop="patrolVehiclesCnt"
+                label="巡查车辆总计(辆)"
+              />
+            </el-table-column>
+            <el-table-column label="清障车辆情况" align="center">
+              <el-table-column
+                prop="onLineWreckerVehiclesCnt"
+                label="在用数量(辆)"
+              />
+              <el-table-column
+                prop="offLineWreckerVehiclesCnt"
+                label="维修维保数量(辆)"
+              />
+              <el-table-column prop="qzDeactivateCount" label="停用数量(辆)" />
+              <el-table-column
+                prop="wreckerVehiclesCnt"
+                label="清障车辆总计(辆)"
+              />
             </el-table-column>
           </el-table>
         </div>
@@ -164,7 +334,11 @@
 <script >
 import { getDeptList, getDictList } from "@/api/common.js";
 
-import { reqAllRoadInfo, reqAllRoadSourceInfos, reqVehicleTotalInfos } from "@/api/organizationManagement";
+import {
+  reqAllRoadInfo,
+  reqAllRoadSourceInfos,
+  reqVehicleTotalInfos,
+} from "@/api/organizationManagement";
 export default {
   name: "overviewList",
   data() {
@@ -182,9 +356,9 @@ export default {
       thirdaTableData: [],
       thirdaLoading: false,
       // 公司类型选中
-      companyType: '',
+      companyType: "",
       // 公司类型列表
-      companyTypeList: '',
+      companyTypeList: "",
 
       // 表格配置
       table: {
@@ -193,47 +367,89 @@ export default {
           total: 0,
           currentPage: 1,
           pageSize: 10,
-          align: 'left',
+          align: "left",
           pageSizes: [10, 20, 50],
-          layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
-            'Total'],
-          perfect: true
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
         },
-        datas: []
+        datas: [],
+        datas2:[],
+        datas3:[],
       },
 
       columns: [
         {
           title: "公司类型",
           field: "companyType",
-          align: "center"
+          align: "center",
         },
         {
           title: "路网保障中队数量",
           field: "midRoadCount",
-          align: "center"
+          align: "center",
         },
         {
           title: "路网保障中队工作人员数量",
           field: "midRoadUserCount",
-          align: "center"
+          align: "center",
         },
         {
           title: "清障队伍数量",
           field: "midWreckerCount",
-          align: "center"
+          align: "center",
         },
         {
           title: "清障人员数量",
           field: "midWreckerUserCount",
-          align: "center"
+          align: "center",
         },
-
       ],
 
+      columns2: [
+        {
+          title: "公司类型",
+          field: "companyType",
+          align: "center",
+        },
+        {
+          title: "路段总长（km）",
+          field: "allRoadDistance",
+          align: "center",
+        },
+        {
+          title: "主线路段里程（km）",
+          field: "mainRoadDistance",
+          align: "center",
+        },
+        {
+          title: "匝道、连接线里程（km）",
+          field: "rampLinkDistance",
+          align: "center",
+        },
+        {
+          title: "桥梁里程（km）",
+          field: "bridgeLength",
+          align: "center",
+        },
+        {
+          title: "隧道里程（km）",
+          field: "tunnelLength",
+          align: "center",
+        },
+      ],
+
+  
     };
   },
-
 
   created() {
     // this.initData();
@@ -249,45 +465,70 @@ export default {
       a.scrollIntoView({ block: "start", bahavior: "smooth" });
     },
     async getData() {
-      this.table.loading = true
+      this.table.loading = true;
       const res4 = await reqAllRoadInfo();
       this.firstTableData = res4.data || [];
 
-
-      this.firstTableData.map(t => {
+      this.firstTableData.map((t) => {
         if (!t.companyDesc) {
-          this.table.datas.push(t)
+          this.table.datas.push(t);
         }
-      })
+      });
 
-      this.firstTableData = this.firstTableData.filter(t => {
-        return t.companyDesc
-      })
+      this.firstTableData = this.firstTableData.filter((t) => {
+        return t.companyDesc;
+      });
 
-
-     
-      this.table.loading = false
-
+      this.table.loading = false;
 
       const res5 = await reqAllRoadSourceInfos();
       this.secondTableData = res5.data || [];
+      
+      this.secondTableData.map((t) => {
+        if (!t.companyDesc) {
+          this.table.datas2.push(t);
+        }
+      });
+
+      this.secondTableData = this.secondTableData.filter((t) => {
+        return t.companyDesc;
+      });
+
+
       const res6 = await reqVehicleTotalInfos();
       this.thirdaTableData = res6.data || [];
 
-      let { rows } = await getDictList({ dictType: 'company_type' })
-      this.companyTypeList = rows
+      this.thirdaTableData.map((t) => {
+        if (!t.companyDesc) {
+          this.table.datas3.push(t);
+        }
+      });
+
+      this.thirdaTableData = this.thirdaTableData.filter((t) => {
+        return t.companyDesc;
+      });
+
+      let { rows } = await getDictList({ dictType: "company_type" });
+      this.companyTypeList = rows;
     },
 
     async onSubmit() {
       const res4 = await reqAllRoadInfo({ companyType: this.companyType });
       this.firstTableData = res4.data || [];
-    }
+      this.firstTableData = this.firstTableData.filter((t) => {
+        return t.companyDesc;
+      });
+    },
   },
 };
 </script>
 <style scoped lang="scss">
 .aaa {
   padding: 0;
+}
+
+.total-company {
+  margin: 15px 0 30px;
 }
 
 .header-box {

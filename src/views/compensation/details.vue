@@ -203,12 +203,12 @@
               <div class="span-container">
                 <div class="left">处理人:</div>
                 <div class="right">
-                  <!-- {{ detailInfo.handler }} -->
-                  {{
+                  {{ detailInfo.handlerDesc }}
+                  <!-- {{
                     handlerList.filter((e) => e.userId == detailInfo.handler)[0] &&
                     handlerList.filter((e) => e.userId == detailInfo.handler)[0]
                       .nickName
-                  }}
+                  }} -->
                 </div>
               </div>
             </el-col>

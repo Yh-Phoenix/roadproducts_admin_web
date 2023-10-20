@@ -447,7 +447,7 @@ export default {
         this.formInline.companyId = null
         this.formInline.deptId = null
         if (typeof (value) == 'number') {
-          if (value == 10137) {
+          if (value == 102) {
             this.formInline.companyType = 2
           } else {
             this.formInline.companyType = 1

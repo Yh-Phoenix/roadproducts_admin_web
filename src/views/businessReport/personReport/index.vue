@@ -143,7 +143,7 @@ export default {
   },
   methods: {
     async cellClickEvent(value) {
-      if (value.$columnIndex == 0 && !this.isShow) {
+      if (value.$columnIndex == 0 && !this.isShow&&value.row.companyDesc != '总计') {
         this.table.loading = true;
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
         this.companyType = res.data[0].parentId
@@ -250,7 +250,7 @@ export default {
     tableCellStyle({ row, column, rowIndex, columnIndex }) {
       let rowStyle = {}
 
-      if (columnIndex == 0 && column.field == "companyDesc" && !this.isShow) {
+      if (columnIndex == 0 && column.field == "companyDesc" && !this.isShow&& row.companyDesc != '总计') {
         rowStyle.color = '#1890ff'
         rowStyle.cursor= 'pointer'
 
@@ -264,7 +264,7 @@ export default {
         this.formInline.companyId = null
         this.formInline.deptId = null
         if (typeof (value) == 'number') {
-          if(value == 10137){
+          if(value == 102){
             this.formInline.companyType = 2
           }else{
             this.formInline.companyType = 1

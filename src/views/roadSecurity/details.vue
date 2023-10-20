@@ -847,7 +847,7 @@ export default {
       res.data.childList?.forEach((item) => {
         item.name = "状态";
       });
-      res.data.childList[0].nodeList?.forEach((item, index) => {
+      res.data.childList?.[0].nodeList?.forEach((item, index) => {
         item.index = index + 1;
         item.startZh = "K" + item.locationKm + "+" + item.locationM;
         if (item.endLocationKm || item.endLocationM) {

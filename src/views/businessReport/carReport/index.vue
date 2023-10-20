@@ -195,6 +195,7 @@ export default {
             children: [
               { field: 'xcInUseCount', title: '在用', align: "center", },
               { field: 'xcMaintainCount', title: '维修维保', align: "center", },
+              { field: 'xcDeactivateCount', title: '停用', align: "center", },
               { field: 'xcTotalCount', title: '合计', align: "center", },
             ]
           },
@@ -217,6 +218,7 @@ export default {
             children: [
               { field: 'qzInUseCount', title: '在用', align: "center", },
               { field: 'qzMaintainCount', title: '维修维保', align: "center", },
+              { field: 'qzDeactivateCount', title: '停用', align: "center", },
               { field: 'qzTotalCount', title: '合计', align: "center", },
             ]
           },
@@ -393,7 +395,7 @@ export default {
     // 列表单元格样式
     tableCellStyle({ row, column, rowIndex, columnIndex }) {
       let rowStyle = {}
-      if (columnIndex == 0 && column.field == "companyDesc" && this.typeShow) {
+      if (columnIndex == 0 && column.field == "companyDesc" && this.typeShow&& row.companyDesc != '总计') {
         rowStyle.color = '#1890ff'
         rowStyle.cursor = 'pointer'
       }
@@ -410,7 +412,7 @@ export default {
       }
     },
     async cellClickEvent(value) {
-      if (value.$columnIndex == 0 && this.typeShow && this.activeName == 'first') {
+      if (value.$columnIndex == 0 && this.typeShow && this.activeName == 'first'&& value.row.companyDesc != '总计') {
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
         this.companyType = res.data[0].parentId
         if(this.companyType == 10137){
@@ -663,7 +665,7 @@ export default {
     async companyChange(value, type) {
       if (type == 'type') {
         if (typeof (value) == 'number') {
-          if(value == 10137){
+          if(value == 102){
             this.formInline.companyType = 2
           }else{
             this.formInline.companyType = 1

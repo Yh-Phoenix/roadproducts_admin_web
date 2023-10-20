@@ -355,9 +355,9 @@ export default {
     setAdd() {
       this.$refs.details.setUrl("add");
       this.isShowAdd = true;
-      setTimeout(() => {
+      // setTimeout(() => {
         this.$refs.details.resetForm("ruleForm");
-      }, 500);
+      // }, 500);
     },
     handleEdit(row) {
       this.$refs.details.getInfo(row.id);
