@@ -57,3 +57,11 @@ export function getCodeImg() {
     timeout: 20000
   })
 }
+// 获取公钥
+export function getPublicKey() {
+  return request({
+    url: '/getPublicKey',
+    method: 'get',
+    timeout: 20000
+  })
+}
