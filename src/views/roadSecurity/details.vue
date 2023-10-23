@@ -133,7 +133,7 @@
             <div class="tb_item">
               <div class="left">巡查路段:</div>
               <div class="right" :title="detailInfo.patrolRoad">
-                {{ detailInfo.patrolRoad }}
+                {{ detailInfo.patrolRoad||detailInfo.patrolRoadName }}
               </div>
             </div>
           </el-col>

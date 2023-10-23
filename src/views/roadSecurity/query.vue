@@ -4,9 +4,10 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="单位名称" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+          <!-- <el-select v-model="formInline.companyId" clearable placeholder="请选择">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
+          </el-select> -->
+          <DeptTree></DeptTree>
         </el-form-item>
         <!-- <el-form-item label="部门名称" prop="orgId">
           <el-select v-model="formInline.orgId" clearable placeholder="请选择">
@@ -139,8 +140,9 @@ import {
   workOrderFallback
 } from "@/api/common.js";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
+import DeptTree from '@/components/DeptTree/index.vue'
 export default {
-  components: { VideoPreview },
+  components: { VideoPreview,DeptTree },
   data() {
     return {
       // 状态

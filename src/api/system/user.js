@@ -144,9 +144,9 @@ export function updateAuthRole(data) {
 }
 
 // 查询部门下拉树结构
-export function deptTreeSelect() {
+export function deptTreeSelect({type=''}) {
   return request({
-    url: '/system/user/deptTree',
+    url: `/system/user/deptTree?type=${type}`,
     method: 'get'
   })
 }

@@ -493,13 +493,13 @@ export default {
       this.secondTableData = this.secondTableData.filter((t) => {
         return t.companyDesc;
       });
-
+      
 
       const res6 = await reqVehicleTotalInfos();
       this.thirdaTableData = res6.data || [];
 
       this.thirdaTableData.map((t) => {
-        if (!t.companyDesc) {
+        if (!t.companyDesc) {           
           this.table.datas3.push(t);
         }
       });
@@ -515,7 +515,7 @@ export default {
     async onSubmit() {
       const res4 = await reqAllRoadInfo({ companyType: this.companyType });
       this.firstTableData = res4.data || [];
-      this.firstTableData = this.firstTableData.filter((t) => {
+      this.firstTableData = this.firstTableData.filter((t) => {     
         return t.companyDesc;
       });
     },

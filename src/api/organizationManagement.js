@@ -127,11 +127,12 @@ export function reqAllRoadSourceInfos(data) {
   })
 }
 // 路产概况-车辆概况
-export function reqVehicleTotalInfos(data) {
+export function reqVehicleTotalInfos(data={}) {
   return request({
     url: `/orgManager/count/getVehicleTotalInfos`,
-    method: 'get',
-    // data:data
+    // method: 'get',
+    method: 'post',
+    data:data
   })
 }
 // 过滤次数名称
