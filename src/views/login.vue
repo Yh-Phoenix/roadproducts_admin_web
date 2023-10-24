@@ -39,6 +39,7 @@
           auto-complete="off"
           placeholder="密码"
           @keyup.enter.native="handleLogin"
+          show-password
         >
           <svg-icon
             slot="prefix"

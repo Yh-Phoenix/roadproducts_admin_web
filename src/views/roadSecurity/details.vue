@@ -133,7 +133,7 @@
             <div class="tb_item">
               <div class="left">巡查路段:</div>
               <div class="right" :title="detailInfo.patrolRoad">
-                {{ detailInfo.patrolRoad||detailInfo.patrolRoadName }}
+                {{ detailInfo.patrolRoad || detailInfo.patrolRoadName }}
               </div>
             </div>
           </el-col>
@@ -440,7 +440,45 @@
 
 
       </div> -->
-      <el-table :data="detailInfo.childList" style="width: 96%; margin: 0 30px">
+
+      <div class="old-system-import" v-if="oldData.remark == '旧系统导入'">
+        <ul>
+          <li>
+            <div class="tb_left">来源</div>
+            <div class="tb_right">旧系统导入</div>
+          </li>
+          <li>
+            <div class="tb_left">巡查内容</div>
+            <div class="tb_right">
+              {{ oldData.patrolDesc }}
+            </div>
+          </li>
+          <li>
+            <div class="tb_left">备注</div>
+            <div class="tb_right">
+              {{ oldData.remark }}
+            </div>
+          </li>
+          <li>
+            <div class="tb_left">现场照片</div>
+            <div class="tb_right">
+              <el-image
+                v-for="(item, index) in oldData.fileList"
+                :key="index"
+                style="width: 70px; height: 70px"
+                :src="src + item.fileUrl"
+                :preview-src-list="[...(src + item.fileUrl)]"
+              />
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <el-table
+        v-else
+        :data="detailInfo.childList"
+        style="width: 96%; margin: 0 30px"
+      >
         <el-table-column label="基础信息" align="center">
           <el-table-column prop="name" label="巡查内容" align="center">
           </el-table-column>
@@ -470,11 +508,13 @@
           </el-table-column>
         </el-table-column>
       </el-table>
+
       <div
         v-if="detailInfo.childList && detailInfo.childList[0].nodeList"
         class=""
       >
         <el-table
+          v-if="oldData.remark != '旧系统导入'"
           row-height="80"
           :data="detailInfo.childList[0].nodeList"
           style="width: 96%; margin: 20px 30px"
@@ -683,6 +723,8 @@ export default {
   components: { VideoPreview },
   data() {
     return {
+      // 旧系统导入数据
+      oldData: [],
       src: process.env.VUE_APP_BASE_API,
       active: null,
       visible: false,
@@ -764,9 +806,6 @@ export default {
       //   ];
       // }
 
-   
-
-
       // this.videoMap = {
       //   vehcli: row.patrolNub,
       //   startTimeStamp: this.videoDate[0] / 1000,
@@ -774,9 +813,8 @@ export default {
       //   playTimeStamp: this.videoDate[0] / 1000,
       // };
 
-
-      let startTime = new Date(this.detailInfo.yksTime).getTime()
-      let endTime = new Date(this.detailInfo.jsTime).getTime()
+      let startTime = new Date(this.detailInfo.yksTime).getTime();
+      let endTime = new Date(this.detailInfo.jsTime).getTime();
       this.videoMap = {
         vehcli: row.patrolNub,
         startTimeStamp: startTime / 1000,
@@ -906,6 +944,8 @@ export default {
       // }
       let arr = res.data.roadList.map((e) => e.roadDesc);
       this.detailInfo.patrolRoad = arr.join(",");
+
+      this.oldData = this.detailInfo?.childList?.[0];
     },
     handleType(type) {
       this.param.status = type;
@@ -926,6 +966,34 @@ export default {
     padding: 0 0 20px 0;
     margin-bottom: 20px;
     //min-height: 150px;
+
+    .old-system-import {
+      padding: 15px;
+      ul {
+        min-width: 70%;
+        max-width: 90%;
+        border: 1px solid #eee;
+        padding: 0;
+      }
+      ul li {
+        list-style: none;
+        display: flex;
+        line-height: 18px;
+        background-color: #f2f2f2;
+        padding: 8px;
+
+        &:nth-child(2n) {
+          background-color: #fff;
+        }
+
+        .tb_left {
+          width: 15%;
+        }
+        .tb_right {
+          width: 85%;
+        }
+      }
+    }
 
     .tb_item {
       display: flex;

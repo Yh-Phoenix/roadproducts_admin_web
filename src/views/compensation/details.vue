@@ -6,22 +6,30 @@
         <div class="title">基本信息：</div>
         <!--        <div>-->
         <!--          <div class="tb_list">-->
-        <div style="display: flex;margin-top: 35px">
+        <div style="display: flex; margin-top: 35px">
           <div class="tb_item item1">
             <div class="left">工单编号:</div>
-            <div class="right" :title="$route.query.id">{{ $route.query.id }}</div>
+            <div class="right" :title="$route.query.id">
+              {{ $route.query.id }}
+            </div>
           </div>
           <div class="tb_item">
             <div class="left">单位名称:</div>
-            <div class="right" :title="detailInfo.companyDesc">{{ detailInfo.companyDesc }}</div>
+            <div class="right" :title="detailInfo.companyDesc">
+              {{ detailInfo.companyDesc }}
+            </div>
           </div>
           <div class="tb_item">
             <div class="left">部门名称:</div>
-            <div class="right" :title="detailInfo.orgDesc">{{ detailInfo.orgDesc }}</div>
+            <div class="right" :title="detailInfo.orgDesc">
+              {{ detailInfo.orgDesc }}
+            </div>
           </div>
           <div class="tb_item">
             <div class="left">记录人:</div>
-            <div class="right" :title="detailInfo.reporter">{{ detailInfo.reporter }}</div>
+            <div class="right" :title="detailInfo.reporter">
+              {{ detailInfo.reporter }}
+            </div>
           </div>
           <!--          </div>-->
           <!-- <div class="tb_list">
@@ -35,17 +43,22 @@
           <!--        <div style="display: flex; align-items: center">-->
           <div class="tb_item">
             <div class="left">工单状态</div>
-            <div class="right" :title="detailInfo.statusDesc">{{ detailInfo.statusDesc }}</div>
+            <div class="right" :title="detailInfo.statusDesc">
+              {{ detailInfo.statusDesc }}
+            </div>
           </div>
           <div class="tb_item">
             <div class="left">赔补偿总金额</div>
-            <div class="right right1" :title="(detailInfo.totalAmount / 10000).toFixed(2)">{{ (detailInfo.totalAmount /
-              10000).toFixed(2) }}万元</div>
+            <div
+              class="right right1"
+              :title="(detailInfo.totalAmount / 10000).toFixed(2)"
+            >
+              {{ (detailInfo.totalAmount / 10000).toFixed(2) }}万元
+            </div>
           </div>
           <!--        </div>-->
         </div>
       </div>
-
 
       <div class="position">
         <div class="title">事故情况</div>
@@ -66,13 +79,24 @@
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">事故类型:</div>
-                <div class="right" :title="sglx.filter((e) => e.dictValue == detailInfo.accidentType)[0] &&
-                  sglx.filter((e) => e.dictValue == detailInfo.accidentType)[0]
-                    .dictLabel">
+                <div
+                  class="right"
+                  :title="
+                    sglx.filter(
+                      (e) => e.dictValue == detailInfo.accidentType
+                    )[0] &&
+                    sglx.filter(
+                      (e) => e.dictValue == detailInfo.accidentType
+                    )[0].dictLabel
+                  "
+                >
                   {{
-                    sglx.filter((e) => e.dictValue == detailInfo.accidentType)[0] &&
-                    sglx.filter((e) => e.dictValue == detailInfo.accidentType)[0]
-                      .dictLabel
+                    sglx.filter(
+                      (e) => e.dictValue == detailInfo.accidentType
+                    )[0] &&
+                    sglx.filter(
+                      (e) => e.dictValue == detailInfo.accidentType
+                    )[0].dictLabel
                   }}
                 </div>
               </div>
@@ -80,13 +104,17 @@
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">事故日期:</div>
-                <div class="right" :title="detailInfo.accidentTime">{{ detailInfo.accidentTime }}</div>
+                <div class="right" :title="detailInfo.accidentTime">
+                  {{ detailInfo.accidentTime }}
+                </div>
               </div>
             </el-col>
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">事故时间:</div>
-                <div class="right" :title="detailInfo.accidentTime">{{ detailInfo.accidentTime }}</div>
+                <div class="right" :title="detailInfo.accidentTime">
+                  {{ detailInfo.accidentTime }}
+                </div>
               </div>
             </el-col>
           </el-row>
@@ -94,25 +122,33 @@
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">驾驶员名:</div>
-                <div class="right" :title="detailInfo.driverName">{{ detailInfo.driverName }}</div>
+                <div class="right" :title="detailInfo.driverName">
+                  {{ detailInfo.driverName }}
+                </div>
               </div>
             </el-col>
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">车辆品牌:</div>
-                <div class="right" :title="detailInfo.vehicleBrand">{{ detailInfo.vehicleBrand }}</div>
+                <div class="right" :title="detailInfo.vehicleBrand">
+                  {{ detailInfo.vehicleBrand }}
+                </div>
               </div>
             </el-col>
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">车辆车型:</div>
-                <div class="right" :title="detailInfo.vehicleTypeName">{{ detailInfo.vehicleTypeName }}</div>
+                <div class="right" :title="detailInfo.vehicleTypeName">
+                  {{ detailInfo.vehicleTypeName }}
+                </div>
               </div>
             </el-col>
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">车辆牌号:</div>
-                <div class="right" :title="detailInfo.vehicleNum">{{ detailInfo.vehicleNum }}</div>
+                <div class="right" :title="detailInfo.vehicleNum">
+                  {{ detailInfo.vehicleNum }}
+                </div>
               </div>
             </el-col>
           </el-row>
@@ -120,18 +156,25 @@
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">事故路段:</div>
-                <div class="right" :title="detailInfo.accidentRoad">{{ detailInfo.accidentRoad }}</div>
+                <div class="right" :title="detailInfo.accidentRoad">
+                  {{ detailInfo.accidentRoad }}
+                </div>
               </div>
             </el-col>
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">位置类型:</div>
-                <div class="right" :title="sgwz.filter(
-                  (e) => e.dictValue == detailInfo.accidentLocationType
-                )[0] &&
-                  sgwz.filter(
-                    (e) => e.dictValue == detailInfo.accidentLocationType
-                  )[0].dictLabel">
+                <div
+                  class="right"
+                  :title="
+                    sgwz.filter(
+                      (e) => e.dictValue == detailInfo.accidentLocationType
+                    )[0] &&
+                    sgwz.filter(
+                      (e) => e.dictValue == detailInfo.accidentLocationType
+                    )[0].dictLabel
+                  "
+                >
                   {{
                     sgwz.filter(
                       (e) => e.dictValue == detailInfo.accidentLocationType
@@ -144,7 +187,10 @@
               </div>
             </el-col>
             <el-col :span="4">
-              <div class="span-container" v-if="detailInfo.accidentLocationType == 4">
+              <div
+                class="span-container"
+                v-if="detailInfo.accidentLocationType == 4"
+              >
                 <div class="left">位置描述:</div>
                 <div class="right" :title="detailInfo.locationDesc">
                   {{ detailInfo.locationDesc }}
@@ -153,7 +199,10 @@
             </el-col>
             <!--          <div class="tb_item item1" v-if="detailInfo.accidentLocationType == 3">-->
             <el-col :span="4">
-              <div class="span-container" v-if="detailInfo.accidentLocationType == 3">
+              <div
+                class="span-container"
+                v-if="detailInfo.accidentLocationType == 3"
+              >
                 <div class="left">所属连接线:</div>
                 <div class="right" :title="detailInfo.linkDesc">
                   {{ detailInfo.linkDesc }}
@@ -161,16 +210,25 @@
               </div>
             </el-col>
             <el-col :span="4">
-              <div class="span-container" style="display: flex; align-items: center"
-                v-if="detailInfo.accidentLocationType == 2">
+              <div
+                class="span-container"
+                style="display: flex; align-items: center"
+                v-if="detailInfo.accidentLocationType == 2"
+              >
                 <div class="left">匝道名称(方向):</div>
-                <div class="right" :title="detailInfo.rampCode + detailInfo.rampDesc">
+                <div
+                  class="right"
+                  :title="detailInfo.rampCode + detailInfo.rampDesc"
+                >
                   {{ detailInfo.rampCode }}{{ detailInfo.rampDesc }}
                 </div>
               </div>
             </el-col>
             <el-col :span="4">
-              <div class="span-container" v-if="detailInfo.accidentLocationType == 1">
+              <div
+                class="span-container"
+                v-if="detailInfo.accidentLocationType == 1"
+              >
                 <div class="left">路段方向:</div>
                 <div class="right" :title="detailInfo.accidentDir">
                   {{ detailInfo.accidentDir }}
@@ -193,9 +251,9 @@
                 <!--          <div class="tb_item item1" v-else>-->
                 <div class="left">事故位置:</div>
                 <div class="right">
-                  {{ detailInfo.rampCode }}K{{ detailInfo.accidentLocationKm }}+{{
-                    detailInfo.accidentLocationM
-                  }}
+                  {{ detailInfo.rampCode }}K{{
+                    detailInfo.accidentLocationKm
+                  }}+{{ detailInfo.accidentLocationM }}
                 </div>
               </div>
             </el-col>
@@ -218,7 +276,9 @@
             <el-col :span="24">
               <div class="span-container">
                 <div class="left">事故描述:</div>
-                <div class="right" style="width: 100%">{{ detailInfo.accidentDesc }}</div>
+                <div class="right" style="width: 100%">
+                  {{ detailInfo.accidentDesc }}
+                </div>
               </div>
             </el-col>
           </el-row>
@@ -228,7 +288,29 @@
       <div class="list">
         <div class="title">路产损失清单</div>
         <div class="list-item">
-          <el-table :data="detailInfo.lossesInfoList" style="width: 100%">
+
+          <div class="old-system-import" v-if="detailInfo.remark=='旧系统导入'">
+            <ul>
+              <li>
+                <div class="tb_left">来源</div>
+                <div class="tb_right">{{ detailInfo.remark }}</div>
+              </li>
+              <li>
+                <div class="tb_left">清单内容</div>
+                <div class="tb_right">
+                  {{ detailInfo.oldSystemExt1 }}
+                </div>
+              </li>
+              <li>
+                <div class="tb_left">总计</div>
+                <div class="tb_right">
+                  {{ detailInfo.claimAmount }}
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <el-table :data="detailInfo.lossesInfoList" style="width: 100%" v-else>
             <el-table-column prop="name" align="center" label="名字">
             </el-table-column>
             <el-table-column prop="count" align="center" label="数量">
@@ -239,6 +321,7 @@
             </el-table-column>
           </el-table>
 
+    
 
           <!-- <div class="tb_list" v-for="(item, index) in detailInfo.lossesInfoList" :key="index">
           <div class="tb_item">
@@ -248,16 +331,29 @@
         </div> -->
         </div>
 
-        <div class="total" style="padding: 15px;text-align: right; width: 80%;margin: 0 auto;">总计：{{
-          detailInfo.claimAmount }}</div>
+        <div
+          v-if="!detailInfo.remark"
+          class="total"
+          style="padding: 15px; text-align: right; width: 80%; margin: 0 auto"
+        >
+          总计：{{ detailInfo.claimAmount }}
+        </div>
       </div>
 
       <div class="pic">
         <div class="title">路产损坏照片</div>
         <div class="imgList">
-          <div class="img_item" v-for="item in detailInfo.picUrlList" :key="item.id">
+          <div
+            class="img_item"
+            v-for="item in detailInfo.picUrlList"
+            :key="item.id"
+          >
             <viewer :images="detailInfo.picUrlList">
-              <img style="width: 80px; height: 60px; object-fit: cover" :src="imgUrl + item.fileUrl" alt="" />
+              <img
+                style="width: 80px; height: 60px; object-fit: cover"
+                :src="imgUrl + item.fileUrl"
+                alt=""
+              />
             </viewer>
             <!--          <span>图片{{ index + 1 }}</span>-->
           </div>
@@ -266,14 +362,14 @@
 
       <div class="record">
         <div class="title">赔补偿记录</div>
-        <div style="display: flex;margin-top: 35px">
+        <div style="display: flex; margin-top: 35px">
           <div class="tb_item item1">
             <div class="left">赔补偿类型:</div>
             <div class="right">
               {{
                 detailInfo.claimType == 1
-                ? "重大"
-                : detailInfo.claimType == 2
+                  ? "重大"
+                  : detailInfo.claimType == 2
                   ? "一般"
                   : "简易"
               }}
@@ -307,7 +403,7 @@
           </div>
         </div>
 
-        <div style="display: flex;padding: 25px 0">
+        <div style="display: flex; padding: 25px 0">
           <div class="tb_item item1">
             <div class="left">办结日期:</div>
             <div class="right">
@@ -326,12 +422,8 @@
             <div class="left">未办结原因:</div>
             <div class="right">{{ detailInfo.notCompletionReason }}</div>
           </div>
-
         </div>
-
-
       </div>
-
 
       <div class="document-list record">
         <div class="title">赔补偿文书</div>
@@ -341,30 +433,57 @@
         </div> -->
 
         <el-row>
-          <el-col style="display: flex;justify-content: end;" :span="23">
-            <el-button type="primary" @click="allDocDownLoad">整体导出已填报文书</el-button>
+          <el-col style="display: flex; justify-content: end" :span="23">
+            <el-button type="primary" @click="allDocDownLoad"
+              >整体导出已填报文书</el-button
+            >
           </el-col>
         </el-row>
-        <div class="table" style="padding: 15px;">
-          <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :loading="table.loading"
-            :columns="columns" :data="documentList">
+        <div class="table" style="padding: 15px">
+          <vxe-grid
+            highlight-hover-row
+            stripe
+            resizable
+            auto-resize
+            max-height="600"
+            :loading="table.loading"
+            :columns="columns"
+            :data="documentList"
+          >
             <template #state="{ row }">
-              <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px;">
-
+              <i
+                v-if="row.state == 1"
+                class="el-icon-success"
+                style="color: #a2ef4d; font-size: 20px"
+              >
               </i>
 
-              <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px;">
-
+              <i
+                v-else
+                class="el-icon-error"
+                style="color: #bc3023; font-size: 20px"
+              >
               </i>
             </template>
 
             <template #fileList="{ row }">
-              <p style="color: #1890ff;cursor: pointer;" @click="downloadFn(p.id, p.fileName)" v-for="p in row.fileList"
-                :key="p.id">{{ p.fileName }}</p>
+              <p
+                style="color: #1890ff; cursor: pointer"
+                @click="downloadFn(p.id, p.fileName)"
+                v-for="p in row.fileList"
+                :key="p.id"
+              >
+                {{ p.fileName }}
+              </p>
             </template>
 
             <template #option="{ rowIndex }">
-              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="rowIndex != 10">查看</el-button>
+              <el-button
+                type="primary"
+                @click="lookUpBook(rowIndex)"
+                v-if="rowIndex != 10"
+                >查看</el-button
+              >
             </template>
           </vxe-grid>
         </div>
@@ -397,14 +516,16 @@
         </div> -->
       </div>
 
-
-
       <div class="progress">
         <div class="title">流程进度</div>
-        <div style="margin-top: 20px;margin-left: 58px;padding:16px">
+        <div style="margin-top: 20px; margin-left: 58px; padding: 16px">
           <el-steps space="14%">
-            <el-step v-for="(item, index) in detailInfo.processInfoList" :key="index" :title="item.processType"
-              :status="item.status ? 'finish' : ''">
+            <el-step
+              v-for="(item, index) in detailInfo.processInfoList"
+              :key="index"
+              :title="item.processType"
+              :status="item.status ? 'finish' : ''"
+            >
               <template slot="description">
                 <div>{{ item.userName }}</div>
                 <div>{{ item.processTime }}</div>
@@ -444,8 +565,16 @@
         <div class="title">工单审核</div>
         <el-form label-width="80px" :model="ruleForm" style="margin-top: 40px">
           <el-form-item label="审批结果" v-if="isApprove">
-            <el-button @click="setBtnStatus(4)" :type="ruleForm.status == 4 ? 'warning' : ''">通过</el-button>
-            <el-button @click="setBtnStatus(1)" :type="ruleForm.status == 1 ? 'warning' : ''">不通过</el-button>
+            <el-button
+              @click="setBtnStatus(4)"
+              :type="ruleForm.status == 4 ? 'warning' : ''"
+              >通过</el-button
+            >
+            <el-button
+              @click="setBtnStatus(1)"
+              :type="ruleForm.status == 1 ? 'warning' : ''"
+              >不通过</el-button
+            >
             <!-- <el-button @click="setBtnStatus(5)" :type="ruleForm.status == 5 ? 'primary' : ''">终止</el-button>
           <el-button @click="setBtnStatus(7)" :type="ruleForm.status == 7 ? 'primary' : ''">忽略</el-button> -->
           </el-form-item>
@@ -453,17 +582,23 @@
             {{ detailInfo.approvalResult }}
           </el-form-item>
           <el-form-item label="审批意见">
-            <el-input v-if="isApprove" type="textarea" :autosize="{ minRows: 4, maxRows: 4 }" placeholder="请输入内容"
-              v-model="ruleForm.remark">
+            <el-input
+              v-if="isApprove"
+              type="textarea"
+              :autosize="{ minRows: 4, maxRows: 4 }"
+              placeholder="请输入内容"
+              v-model="ruleForm.remark"
+            >
             </el-input>
             <span v-else>{{ detailInfo.approvalOpinion }}</span>
           </el-form-item>
         </el-form>
       </div>
 
-
       <div class="btn">
-        <el-button v-if="isApprove" @click="setUp" type="primary">提交</el-button>
+        <el-button v-if="isApprove" @click="setUp" type="primary"
+          >提交</el-button
+        >
         <el-button @click="goBack">返回</el-button>
         <!-- <el-button @click="lookUpBook" type="primary" v-if="status=='待审核'">查看文书填报</el-button> -->
       </div>
@@ -476,13 +611,13 @@ import { reqUpdateStatus } from "@/api/roadProducts/tReportAccidentInfo";
 import { getDetails } from "@/api/compensation/anaysis";
 import { getDictList, getUserList, viewFile } from "@/api/common.js";
 import { download } from "../../utils/request";
-import { getAllDocData } from '@/api/roadProducts/tReportClaimInfo'
+import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
 
 export default {
   data() {
     return {
       // 业务状态
-      status: '',
+      status: "",
       handlerList: [],
       sglx: [],
       sgwz: [],
@@ -498,14 +633,14 @@ export default {
       // 赔补偿文书上传的数据
       documentList: [
         {
-          code: 'kybg',
-          label: '高速公路赔（补）偿事件现场勘察报告',
-          state: 0
+          code: "kybg",
+          label: "高速公路赔（补）偿事件现场勘察报告",
+          state: 0,
         },
         {
-          code: 'kcpmt',
-          label: '高速公路现场勘察平面图',
-          state: 0
+          code: "kcpmt",
+          label: "高速公路现场勘察平面图",
+          state: 0,
         },
         // {
         //   code: 'sjspb',
@@ -528,49 +663,49 @@ export default {
         //   state: 0
         // },
         {
-          code: 'tzs',
-          label: '高速公路赔（补）偿通知书',
-          state: 0
+          code: "tzs",
+          label: "高速公路赔（补）偿通知书",
+          state: 0,
         },
         {
-          code: 'fyj',
-          label: '高速公路驾驶证行车证复印件',
-          state: 0
+          code: "fyj",
+          label: "高速公路驾驶证行车证复印件",
+          state: 0,
         },
         {
-          code: 'zp',
-          label: '高速公路事件现场照片',
-          state: 0
+          code: "zp",
+          label: "高速公路事件现场照片",
+          state: 0,
         },
         {
-          code: 'pjfyj',
-          label: '高速公路票据复印件',
-          state: 0
+          code: "pjfyj",
+          label: "高速公路票据复印件",
+          state: 0,
         },
         {
-          code: 'hz',
-          label: '高速公路赔（补）偿通知书送达回证',
-          state: 0
+          code: "hz",
+          label: "高速公路赔（补）偿通知书送达回证",
+          state: 0,
         },
         {
-          code: 'jabg',
-          label: '高速公路赔（补）偿事件办结报告',
-          state: 0
+          code: "jabg",
+          label: "高速公路赔（补）偿事件办结报告",
+          state: 0,
         },
         {
-          code: 'pcxy',
-          label: '高速公路路产赔（补）偿协议',
-          state: 0
+          code: "pcxy",
+          label: "高速公路路产赔（补）偿协议",
+          state: 0,
         },
         {
-          code: 'tzs_cg',
-          label: '高速公路赔（补）偿通知书（存根）',
-          state: 0
+          code: "tzs_cg",
+          label: "高速公路赔（补）偿通知书（存根）",
+          state: 0,
         },
         {
-          code: 'dcb',
-          label: '高速公路路产损坏调查表',
-          state: 0
+          code: "dcb",
+          label: "高速公路路产损坏调查表",
+          state: 0,
         },
       ],
 
@@ -580,13 +715,21 @@ export default {
           total: 0,
           currentPage: 1,
           pageSize: 10,
-          align: 'left',
+          align: "left",
           pageSizes: [10, 20, 50],
-          layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
-            'Total'],
-          perfect: true
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
         },
-        datas: []
+        datas: [],
       },
 
       columns: [
@@ -594,28 +737,27 @@ export default {
         {
           title: "文书标题",
           field: "label",
-          align: "center"
+          align: "center",
         },
 
         {
           title: "状态",
-          slots: { default: 'state' },
-          align: "center"
+          slots: { default: "state" },
+          align: "center",
         },
         {
           title: "附件",
           // field: "label",
-          slots: { default: 'fileList' },
+          slots: { default: "fileList" },
 
-          align: "center"
+          align: "center",
         },
         {
           title: "操作",
-          slots: { default: 'option' },
-          align: "center"
-        }
+          slots: { default: "option" },
+          align: "center",
+        },
       ],
-
     };
   },
   created() {
@@ -628,15 +770,18 @@ export default {
     this.getData();
   },
   methods: {
-
     //   全部文书下载
     allDocDownLoad() {
-      download(`/roadProducts/pbcDocData/downloadAll/${this.$route.query.id}`, {}, '赔补偿.zip')
+      download(
+        `/roadProducts/pbcDocData/downloadAll/${this.$route.query.id}`,
+        {},
+        "赔补偿.zip"
+      );
     },
 
     // 附件下载
     downloadFn(id, name) {
-      this.downloadGet(`/roadProducts/attach/download/count/${id}`, name)
+      this.downloadGet(`/roadProducts/attach/download/count/${id}`, name);
     },
 
     async getHandleUser() {
@@ -655,63 +800,62 @@ export default {
       const id = this.$route.query.id;
       const res = await getDetails(id);
       this.detailInfo = res.data;
-      this.status = res.data.status
+      this.status = res.data.status;
 
       this.detailInfo.processInfoList.map((t, i) => {
         if (t.status == 0) {
-          if (t.processId = this.detailInfo.processInfoList[i + 1].processId && this.detailInfo.processInfoList[i + 1]&& this.detailInfo.processInfoList[i + 1].status == 1) {
-            this.detailInfo.processInfoList[i + 1].processType = this.detailInfo.processInfoList[i + 1].processType + '（退回）'
+          if (
+            (t.processId =
+              this.detailInfo.processInfoList[i + 1].processId &&
+              this.detailInfo.processInfoList[i + 1] &&
+              this.detailInfo.processInfoList[i + 1].status == 1)
+          ) {
+            this.detailInfo.processInfoList[i + 1].processType =
+              this.detailInfo.processInfoList[i + 1].processType + "（退回）";
           }
         }
-      })
+      });
 
       // 文书上传的数据
       if (res.data.doc) {
         let doc = res.data.doc;
-        doc.kybg = doc.kcbg
-        delete doc.kcbg
+        doc.kybg = doc.kcbg;
+        delete doc.kcbg;
         for (let key in doc) {
           if (doc[key].length >= 1) this.setFiles(doc[key]);
           // 处理赔补偿文书状态
-          this.documentList.map(t => {
+          this.documentList.map((t) => {
             if (t.code == key && doc[key].length > 0) {
-              t.state = 1
-              t.fileList = doc[key]
+              t.state = 1;
+              t.fileList = doc[key];
             }
-
-          })
+          });
         }
-
       }
 
       // 文书填报的数据
-      let { data } = await getAllDocData(id)
+      let { data } = await getAllDocData(id);
       // console.log(data);
       for (let key2 in data) {
         if (data[key2]) {
           // 处理赔补偿文书状态
-          this.documentList.map(t => {
+          this.documentList.map((t) => {
             if (t.code == key2) {
-              t.state = 1
+              t.state = 1;
             }
-
-          })
+          });
         }
       }
 
-
-      if (this.detailInfo.lossesInfoList.length > 0) {
-        this.documentList[10].state = 1
+      if (this.detailInfo?.lossesInfoList?.length > 0) {
+        this.documentList[10].state = 1;
       }
-
 
       // 切成两边
       // let arr = []
       // arr[0] = this.documentList.slice(0, 7)
       // arr[1] = this.documentList.slice(7)
       // this.documentList = arr
-
-
     },
     setFiles(ig) {
       for (let i = 0; i < ig.length; i++) {
@@ -761,7 +905,7 @@ export default {
               console.log(err);
             });
         })
-        .catch(() => { });
+        .catch(() => {});
     },
     goBack() {
       this.$router.go(-1);
@@ -796,13 +940,42 @@ export default {
     //   查看文书字段填报信息
     lookUpBook(activeIndex) {
       //  console.log(activeIndex);
-      this.$router.push({ path: `/compensationManagement/compensationFileUpload?id=${this.$route.query.id}`, query: { activeIndex } })
+      this.$router.push({
+        path: `/compensationManagement/compensationFileUpload?id=${this.$route.query.id}`,
+        query: { activeIndex },
+      });
     },
   },
 };
 </script>
 
 <style lang="scss" scoped>
+.old-system-import {
+  ul {
+    width: 70%;
+    border: 1px solid #eee;
+    padding: 0;
+  }
+  ul li {
+    list-style: none;
+    display: flex;
+    line-height: 18px;
+    background-color: #f2f2f2;
+    padding: 8px;
+
+    &:nth-child(2n) {
+      background-color: #fff;
+    }
+
+    .tb_left {
+      width: 15%;
+    }
+    .tb_right {
+      width: 85%;
+    }
+  }
+}
+
 .btn {
   margin-top: 40px;
   text-align: center;
@@ -814,7 +987,7 @@ export default {
   .basic {
     //width: 1679px;
     height: 124px;
-    background: #FFFFFF;
+    background: #ffffff;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
 
@@ -836,7 +1009,7 @@ export default {
       }
 
       .right1 {
-        color: #0083FE
+        color: #0083fe;
       }
     }
 
@@ -849,7 +1022,7 @@ export default {
     margin-top: 21px;
     //height: 260px;
     //width: 1679px;
-    background: #FFFFFF;
+    background: #ffffff;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
 
@@ -873,7 +1046,7 @@ export default {
     //width: 1679px;
     //height: 229px;
     margin-top: 20px;
-    background: #FFFFFF;
+    background: #ffffff;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
 
@@ -886,7 +1059,7 @@ export default {
     margin-top: 27px;
     //width: 1679px;
     //height: 164px;
-    background: #FFFFFF;
+    background: #ffffff;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
 
@@ -898,7 +1071,7 @@ export default {
 
   .record {
     margin-top: 23px;
-    background: #FFFFFF;
+    background: #ffffff;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
     min-height: 124px;
@@ -913,13 +1086,11 @@ export default {
         display: flex;
 
         ul {
-
           li {
             display: flex;
 
             .td {
               &:first-child {
-
                 &:hover {
                   color: #1890ff;
                 }
@@ -935,15 +1106,11 @@ export default {
               align-items: center;
               border: 1px solid #ccc;
 
-
               &:nth-child(2) {
                 border-right: none;
                 border-left: none;
                 width: 120px;
-
               }
-
-
 
               &:last-child {
                 display: flex;
@@ -963,16 +1130,10 @@ export default {
                   }
                 }
               }
-
-
-
-
             }
           }
         }
-
       }
-
     }
 
     .tb_item {
@@ -989,7 +1150,7 @@ export default {
       }
 
       .right1 {
-        color: #0083FE
+        color: #0083fe;
       }
     }
 
@@ -1007,14 +1168,14 @@ export default {
 
   .progress {
     margin-top: 25px;
-    background: #FFFFFF;
+    background: #ffffff;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
   }
 
   .check {
     margin-top: 24px;
-    background: #FFFFFF;
+    background: #ffffff;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
     padding: 16px;
@@ -1027,7 +1188,7 @@ export default {
     min-width: 108px;
     max-width: 150px;
     height: 32px;
-    background: #E1F1FF;
+    background: #e1f1ff;
     border-radius: 4px;
     border-bottom-right-radius: 30px;
     text-align: center;
@@ -1037,10 +1198,10 @@ export default {
 
     &::before {
       display: block;
-      content: '';
+      content: "";
       width: 3px;
       height: 14px;
-      background: #349DFF;
+      background: #349dff;
       border-radius: 1px;
       position: absolute;
       left: 0;
@@ -1048,7 +1209,6 @@ export default {
       transform: translateY(-50%);
     }
   }
-
 
   //.tb_list {
   //  color: #666;

@@ -4,17 +4,46 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="清障车牌号" prop="wreckerNumber">
-          <el-input v-model="formInline.wreckerNumber" placeholder="请输入" clearable />
+          <el-input
+            v-model="formInline.wreckerNumber"
+            placeholder="请输入"
+            clearable
+          />
         </el-form-item>
         <el-form-item label="所属公司" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          <el-select
+            v-model="formInline.companyId"
+            clearable
+            placeholder="请选择运营公司"
+          >
+            <el-option
+              v-for="item in depList"
+              :key="item.deptId"
+              :label="item.deptName"
+              :value="item.deptId"
+            ></el-option>
           </el-select>
         </el-form-item>
 
         <el-form-item label="任务状态" prop="status">
           <el-select v-model="status" clearable placeholder="请选择">
-            <el-option v-for="item in statusList" :key="item.id" :label="item.label" :value="item.val"></el-option>
+            <el-option
+              v-for="item in statusList"
+              :key="item.id"
+              :label="item.label"
+              :value="item.val"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+
+        <el-form-item label="工单是否回退" prop="optReturn">
+          <el-select v-model="formInline.optReturn" clearable placeholder="请选择">
+            <el-option
+              v-for="item in optReturnList"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            ></el-option>
           </el-select>
         </el-form-item>
 
@@ -34,11 +63,29 @@
         </el-col>
       </el-row> -->
 
-      <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
-        stripe resizable auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
-        :loading="table.loading" :columns="columns" :data="table.datas">
+      <vxe-grid
+        ref="table"
+        @checkbox-change="checkboxChange"
+        @checkbox-all="selectAllCheckboxChange"
+        highlight-hover-row
+        stripe
+        resizable
+        auto-resize
+        max-height="600"
+        @page-change="handlePageChange"
+        :pager-config="table.page"
+        :loading="table.loading"
+        :columns="columns"
+        :data="table.datas"
+      >
         <template #rescuedWreckerNumber="{ row }">
-          {{ row.rescueVehicleList ? row.rescueVehicleList.map(t => t.rescuedWreckerNumber).join('') : '' }}
+          {{
+            row.rescueVehicleList
+              ? row.rescueVehicleList
+                  .map((t) => t.rescuedWreckerNumber)
+                  .join("")
+              : ""
+          }}
         </template>
         <template #option="{ row }">
           <!-- <el-popover placement="right" trigger="click">
@@ -75,42 +122,64 @@
               <el-button type="text" @click="handleDelete(row)">删除</el-button>
             </el-col> -->
             <el-col :span="8" v-if="row.status != 8">
-              <el-button type="text" @click="handleFallback(row)">回退</el-button>
+              <el-button type="text" @click="handleFallback(row)"
+                >回退</el-button
+              >
             </el-col>
-
           </el-row>
         </template>
 
         <template #status="{ row }">
-          {{ row.status == 8 ? '已取消' : '已完结' }}
+          {{ row.status == 8 ? "已取消" : "已完结" }}
         </template>
       </vxe-grid>
     </div>
     <!--  -->
     <template v-if="isVideoPreview">
-      <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
+      <video-preview
+        :show.sync="isVideoPreview"
+        :videoMap="videoMap"
+      ></video-preview>
     </template>
 
-    <el-row style="padding-top: 15px;" v-show="isDel">
-      <div class="btn-group" style="display: flex; justify-content: center;">
+    <el-row style="padding-top: 15px" v-show="isDel">
+      <div class="btn-group" style="display: flex; justify-content: center">
         <el-button type="primary" @click="delTabData">删除</el-button>
         <el-button @click="changeTabDelState">取消</el-button>
       </div>
-
-
     </el-row>
-
   </div>
 </template>
 
 <script>
-import { getClearanceRescueQuery, delClearanceRescueList, fallback } from '@/api/clearanceRescue/index.js'
-import { getDeptList, getDictList, getDeptListByUser, workOrderFallback } from '@/api/common.js'
+import {
+  getClearanceRescueQuery,
+  delClearanceRescueList,
+  fallback,
+} from "@/api/clearanceRescue/index.js";
+import {
+  getDeptList,
+  getDictList,
+  getDeptListByUser,
+  workOrderFallback,
+} from "@/api/common.js";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
   data() {
     return {
+      //工单是否回退筛选条件
+      optReturnList: [
+        {
+          label: "否",
+          value: 0,
+        },
+        {
+          label: "是",
+          value: 1,
+        },
+      ],
+
       // 删除按钮样式切换
       isDel: false,
 
@@ -118,23 +187,24 @@ export default {
       videoDate: [],
       videoMap: {},
       formInline: {
-        companyId: '',
-        wreckerNumber: '',
+        companyId: "",
+        wreckerNumber: "",
+        optReturn:'',
       },
       // 状态
-      status: '',
+      status: "",
       //  状态下拉框数据
       statusList: [
         {
           id: 0,
           val: 0,
-          label: '已完结'
+          label: "已完结",
         },
         {
           id: 1,
           val: 8,
-          label: '已取消'
-        }
+          label: "已取消",
+        },
       ],
 
       depList: [],
@@ -146,138 +216,140 @@ export default {
           total: 0,
           currentPage: 1,
           pageSize: 10,
-          align: 'left',
+          align: "left",
           pageSizes: [10, 20, 50],
-          layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
-            'Total'],
-          perfect: true
+          layouts: [
+            "Sizes",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "FullJump",
+            "Total",
+          ],
+          perfect: true,
         },
-        datas: []
+        datas: [],
       },
       columns: [
         {
           title: "操作",
-          slots: { default: 'option' },
-          align: "center"
+          slots: { default: "option" },
+          align: "center",
         },
         {
           title: "公司名称",
           field: "company",
-          align: "center"
+          align: "center",
         },
         {
           title: "清障车号",
           field: "wreckerNumber",
-          align: "center"
+          align: "center",
         },
         {
           title: "司机",
           field: "driver",
-          align: "center"
+          align: "center",
         },
         {
           title: "清障人员",
           field: "personnel",
-          align: "center"
+          align: "center",
         },
         {
           title: "清障路段",
           field: "section",
-          align: "center"
+          align: "center",
         },
         {
           title: "被清理车辆",
-          slots: { default: 'rescuedWreckerNumber' },
+          slots: { default: "rescuedWreckerNumber" },
           // field: "rescuedWreckerNumber",
-          align: "center"
+          align: "center",
         },
         {
           title: "清障出车时间",
           field: "yksTime",
-          align: "center"
+          align: "center",
         },
         {
           title: "清障服务费",
           field: "qzfwf",
-          align: "center"
+          align: "center",
         },
         {
           title: "状态",
           // field: "statusName",
-          slots: { default: 'status' },
-          align: "center"
+          slots: { default: "status" },
+          align: "center",
         },
       ],
 
-      checkedRows: ''
-    }
+      checkedRows: "",
+    };
   },
   mounted() {
-    this.getDptData()
-    this.getData()
-    this.getstateList()
+    this.getDptData();
+    this.getData();
+    this.getstateList();
   },
   methods: {
-
     // 《表单编辑事件
     // 当前选择
     checkboxChange() {
-      this.checkedRows = this.$refs.table.getCheckboxRecords()
-      console.log(this.checkedRows)
+      this.checkedRows = this.$refs.table.getCheckboxRecords();
+      console.log(this.checkedRows);
     },
     // 全选
     selectAllCheckboxChange(checked) {
-      this.checkedRows = checked.records
-      console.log(this.checkedRows)
+      this.checkedRows = checked.records;
+      console.log(this.checkedRows);
     },
     // 改变编辑状态
     changeTabDelState() {
-      this.isDel = !this.isDel
+      this.isDel = !this.isDel;
       // 清除上一次选中的复选框
-      this.$refs.table.clearCheckboxRow()
-      this.$set(this.columns, 0, { type: 'checkbox', width: 50, visible: this.isDel })
+      this.$refs.table.clearCheckboxRow();
+      this.$set(this.columns, 0, {
+        type: "checkbox",
+        width: 50,
+        visible: this.isDel,
+      });
     },
 
     // 删除选中的工单
     delTabData() {
-
-
       this.$confirm(`是否确认删除?`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      }).then(res => {
-        let ids = this.checkedRows.map(t => t.id).join(',')
+      }).then((res) => {
+        let ids = this.checkedRows.map((t) => t.id).join(",");
 
-
-        delClearanceRescueList(ids).then(res => {
+        delClearanceRescueList(ids).then((res) => {
           this.$message({
-            message: '删除成功',
-            type: 'success'
+            message: "删除成功",
+            type: "success",
           });
-          this.getData()
-          this.changeTabDelState()
-
-
-        })
-
-      })
-
-
-
+          this.getData();
+          this.changeTabDelState();
+        });
+      });
     },
     // /表单编辑事件》
 
     toLaneVideoMap(row) {
-      console.log(this.videoDate)
+      console.log(this.videoDate);
       if (this.videoDate.length != 2) {
         this.$notify({
-          title: '警告',
-          message: '请选择回放日期！',
-          type: 'warning'
+          title: "警告",
+          message: "请选择回放日期！",
+          type: "warning",
         });
         return;
-      };
+      }
       this.videoMap = {
         vehcli: row.wreckerNumber,
         startTimeStamp: this.videoDate[0] / 1000,
@@ -287,122 +359,122 @@ export default {
       this.isVideoPreview = true;
     },
     toLaneRouteMap(row) {
-      console.log(row)
+      console.log(row);
       this.$router.push({
         path: "/roadSecurity/laneRouteMap",
         query: {
           type: 2,
-          id: row.id
-        }
-      })
+          id: row.id,
+        },
+      });
     },
     handlePrint(data, type) {
       this.$router.push({
-        path: 'print',
+        path: "print",
         query: {
           id: data.id,
-          type
-        }
-      })
+          type,
+        },
+      });
     },
     async getDptData() {
-      const res = await getDeptListByUser()
-      this.depList = res.data
+      const res = await getDeptListByUser();
+      this.depList = res.data;
     },
     async getstateList() {
-      const res = await getDictList({ dictType: 'qzjy_status' })
-      this.stateList = res.rows
+      const res = await getDictList({ dictType: "qzjy_status" });
+      this.stateList = res.rows;
     },
     handleDetail(data) {
       this.$router.push({
-        path: '/clearanceRescue/clearanceDetails',
+        path: "/clearanceRescue/clearanceDetails",
         query: {
-          id: data.id
-        }
-      })
+          id: data.id,
+        },
+      });
     },
     // 删除方法
     handleDelete(data) {
       delClearanceRescueList([data.id]).then((res) => {
-        this.getData()
-      })
+        this.getData();
+      });
     },
     // 回退方法
     handleFallback(data) {
-
-
       this.$confirm(`此操作将回退${data.workNumber}该工单, 是否继续?`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
       })
         .then(() => {
-          this.$prompt(`请填写回退原因?`, '提示', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
+          this.$prompt(`请填写回退原因?`, "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
             inputValidator: (value) => {
               if (!value) {
-                return '回退原因不能为空'
+                return "回退原因不能为空";
               }
-            }
-          }).then(({ value }) => {
-
-            // console.log({ businessId: data.workNumber, returnReason: value ,businessType:'QZ'});
-            workOrderFallback({ businessId: data.workNumber, returnReason: value, businessType: 'QZ' }).then((res) => {
-              this.getData()
-              this.$message({
-                message: '已回退',
-                type: 'success'
+            },
+          })
+            .then(({ value }) => {
+              // console.log({ businessId: data.workNumber, returnReason: value ,businessType:'QZ'});
+              workOrderFallback({
+                businessId: data.workNumber,
+                returnReason: value,
+                businessType: "QZ",
+              }).then((res) => {
+                this.getData();
+                this.$message({
+                  message: "已回退",
+                  type: "success",
+                });
               });
             })
-
-          }).catch(() => {
-
-          });
-
-
+            .catch(() => {});
         })
-        .catch(() => { });
-
-
+        .catch(() => {});
     },
     toEdit(data) {
       this.$router.push({
-        path: '/clearanceRescue/clearanceReport',
+        path: "/clearanceRescue/clearanceReport",
         query: {
-          id: data.id
-        }
-      })
+          id: data.id,
+        },
+      });
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();
     },
     handlePageChange({ currentPage, pageSize }) {
-      this.table.page.currentPage = currentPage
-      this.table.page.pageSize = pageSize
-      this.getData()
+      this.table.page.currentPage = currentPage;
+      this.table.page.pageSize = pageSize;
+      this.getData();
     },
     async getData() {
-      this.table.loading = true
-      const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize, }
+      this.table.loading = true;
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+      };
       if (this.status == 8) {
-        param.status = this.status
+        param.status = this.status;
       }
-      const res = await getClearanceRescueQuery(param)
-      this.table.datas = res.rows
-      this.table.datas.map(d => {
-        d.nodeList.map(t => {
-          if (t.optNotDrive == 1 & t.rStatus == 1) {
-            d.qzfwf = 0
+      const res = await getClearanceRescueQuery(param);
+      this.table.datas = res.rows;
+      this.table.datas.map((d) => {
+        d.nodeList.map((t) => {
+          if ((t.optNotDrive == 1) & (t.rStatus == 1)) {
+            d.qzfwf = 0;
           }
-        })
-      })
+        });
+      });
       console.log(this.table.datas);
-      this.table.page.total = res.total
-      this.table.loading = false
-    }
-  }
-}
+      this.table.page.total = res.total;
+      this.table.loading = false;
+    },
+  },
+};
 </script>
 
 <style></style>

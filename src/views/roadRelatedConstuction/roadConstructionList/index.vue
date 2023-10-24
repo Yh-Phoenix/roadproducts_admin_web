@@ -12,6 +12,17 @@
           </el-select>
         </el-form-item>
 
+        <el-form-item label="工单是否回退" prop="optReturn">
+          <el-select v-model="formInline.optReturn" clearable placeholder="请选择">
+            <el-option
+              v-for="item in optReturnList"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -48,10 +59,25 @@ import { getDeptList, workOrderFallback } from "@/api/common.js";
 export default {
   data() {
     return {
+
+           //工单是否回退筛选条件
+           optReturnList: [
+        {
+          label: "否",
+          value: 0,
+        },
+        {
+          label: "是",
+          value: 1,
+        },
+      ],
+
       formInline: {
         companyId: "",
         businessType: "",
-        statusList: [4]
+        statusList: [4],
+        optReturn:'',
+
       },
       businessTypeList: [],
 

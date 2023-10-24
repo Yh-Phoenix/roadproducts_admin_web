@@ -120,8 +120,9 @@ export function reqAllRoadInfo(data) {
 }
 // 路产概况-路产概况
 export function reqAllRoadSourceInfos(data) {
+  let companyType = data ? data.companyType : ''
   return request({
-    url: `/orgManager/count/getAllRoadSourceInfos`,
+    url: `/orgManager/count/getAllRoadSourceInfos?companyType=${companyType}`,
     method: 'get',
     // data:data
   })
