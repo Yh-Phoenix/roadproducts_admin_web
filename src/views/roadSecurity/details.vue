@@ -444,24 +444,19 @@
       <div class="old-system-import" v-if="oldData.remark == '旧系统导入'">
         <ul>
           <li>
-            <div class="tb_left">来源</div>
-            <div class="tb_right">旧系统导入</div>
+            <div class="tb_item">来源</div>
+            <div class="tb_item">巡查内容</div>
+            <div class="tb_item">备注</div>
+            <div class="tb_item">现场照片</div>
           </li>
+
           <li>
-            <div class="tb_left">巡查内容</div>
-            <div class="tb_right">
-              {{ oldData.patrolDesc }}
-            </div>
-          </li>
-          <li>
-            <div class="tb_left">备注</div>
-            <div class="tb_right">
+            <div class="tb_item">导入</div>
+            <div class="tb_item">{{ oldData.patrolDesc }}</div>
+            <div class="tb_item">
               {{ oldData.remark }}
             </div>
-          </li>
-          <li>
-            <div class="tb_left">现场照片</div>
-            <div class="tb_right">
+            <div class="tb_item">
               <el-image
                 v-for="(item, index) in oldData.fileList"
                 :key="index"
@@ -968,29 +963,34 @@ export default {
     //min-height: 150px;
 
     .old-system-import {
-      padding: 15px;
       ul {
-        min-width: 70%;
-        max-width: 90%;
         border: 1px solid #eee;
-        padding: 0;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
       }
       ul li {
         list-style: none;
         display: flex;
+        align-items: center;
         line-height: 18px;
         background-color: #f2f2f2;
-        padding: 8px;
+        padding: 15px 0;
+        border: 1px solid #eee;
+        .tb_item {
+          width: 25%;
+          display: flex;
+          justify-content: center;
+          border-right: 1px solid #ccc;
+        }
 
-        &:nth-child(2n) {
+        &:last-child {
           background-color: #fff;
-        }
 
-        .tb_left {
-          width: 15%;
-        }
-        .tb_right {
-          width: 85%;
+          .tb_item {
+          border-right: none;
+
+          }
         }
       }
     }

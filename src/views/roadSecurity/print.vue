@@ -483,7 +483,7 @@ export default {
     }
 
     .left-label {
-      width: 16%;
+      width: 17%;
     }
   }
 

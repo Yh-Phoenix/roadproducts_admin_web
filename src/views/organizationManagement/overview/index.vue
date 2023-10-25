@@ -23,13 +23,13 @@
         >
           车辆设备情况
         </div>
-        <div
+        <!-- <div
           class="head-title"
           :class="activeName == 'fourth' ? 'active' : null"
           @click="handleClick('fourth')"
         >
           人员情况
-        </div>
+        </div> -->
       </div>
     </div>
 
@@ -72,7 +72,31 @@
               :data="table.datas"
             >
             </vxe-grid>
+
+            <!-- <el-table
+            :data="table.datas"
+            border
+            :loading="table.loading"
+            row-key="id"
+            :header-cell-style="{ background: '#eef6fa' }"
+          >
+          <el-table-column prop="" label="公司层级信息" align="center">
+            <el-table-column prop="companyType" label="公司名称" align="center"/>
+            <el-table-column prop="midRoadCount" label="路网运行保障大队数量" align="center"/>
+            <el-table-column prop="midRoadCount" label="总计" align="center"/>
+          </el-table-column>
+
+          <el-table-column prop="" label="中队层级信息" align="center">
+            <el-table-column prop="midRoadCount" label="清障救援队伍数量" align="center"/>
+            <el-table-column prop="midRoadCount" label="路网保障队伍数量" align="center"/>
+            <el-table-column prop="midRoadCount" label="总计" align="center"/>
+          </el-table-column>
+
+          </el-table> -->
+
           </div>
+
+
           <div class="query-list" style="padding: 20px">
             <el-select
               v-model="companyType"
@@ -111,6 +135,19 @@
             <el-table-column prop="midWreckerCount" label="清障队伍数量" />
             <el-table-column prop="midWreckerUserCount" label="清障人员数量" />
             <el-table-column prop="total" label="路网保障及清障总人数统计" />
+
+          <!-- <el-table-column prop="" label="公司层级信息" align="center">
+            <el-table-column prop="companyDesc" label="公司名称" align="center"/>
+            <el-table-column prop="midRoadCount" label="路网运行保障大队数量" align="center"/>
+            <el-table-column prop="midRoadCount" label="总计" align="center"/>
+          </el-table-column>
+
+          <el-table-column prop="" label="中队层级信息" align="center">
+            <el-table-column prop="midRoadCount" label="清障救援队伍数量" align="center"/>
+            <el-table-column prop="midRoadCount" label="路网保障队伍数量" align="center"/>
+            <el-table-column prop="midRoadCount" label="总计" align="center"/>
+          </el-table-column> -->
+
           </el-table>
         </div>
       </div>
@@ -203,8 +240,30 @@
               </el-table-column>
             </el-table>
           </div>
+
+          <div class="query-list" style="padding: 20px">
+              <el-select
+                v-model="companyType4"
+                clearable
+                placeholder="请选择公司类型"
+              >
+                <el-option
+                  v-for="item in companyTypeList"
+                  :key="item.dictValue"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                ></el-option>
+              </el-select>
+
+              <el-button
+                style="margin-left: 10px"
+                type="primary"
+                @click="onSubmit(4)"
+                >查询</el-button
+              >
+            </div>
           <el-table
-            :data="secondTableData"
+            :data="secondTableData2"
             border
             :loading="secondLoading"
             row-key="companyId"
@@ -238,6 +297,7 @@
           </el-table>
         </div>
       </div>
+      
       <div class="card-box" id="thirda">
         <div class="card-title-box">
           <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
@@ -263,27 +323,7 @@
         </div>
         <div class="card-cont" v-show="showCont.thirda">
           <div class="total-company">
-            <div class="query-list" style="padding: 20px">
-              <el-select
-                v-model="companyType3"
-                clearable
-                placeholder="请选择公司类型"
-              >
-                <el-option
-                  v-for="item in companyTypeList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
-              </el-select>
-
-              <el-button
-                style="margin-left: 10px"
-                type="primary"
-                @click="onSubmit(3)"
-                >查询</el-button
-              >
-            </div>
+        
             <el-table
               :data="table.datas3"
               border
@@ -343,6 +383,27 @@
             </el-table>
           </div>
 
+          <div class="query-list" style="padding: 20px">
+              <el-select
+                v-model="companyType3"
+                clearable
+                placeholder="请选择公司类型"
+              >
+                <el-option
+                  v-for="item in companyTypeList"
+                  :key="item.dictValue"
+                  :label="item.dictLabel"
+                  :value="item.dictValue"
+                ></el-option>
+              </el-select>
+
+              <el-button
+                style="margin-left: 10px"
+                type="primary"
+                @click="onSubmit(3)"
+                >查询</el-button
+              >
+            </div>
           <el-table
             :data="thirdaTableData"
             border
@@ -386,7 +447,7 @@
       </div>
 
 
-      <div class="card-box" id="fourth">
+      <!-- <div class="card-box" id="fourth">
         <div class="card-title-box">
           <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
           <div class="card-title-text">人员情况</div>
@@ -465,7 +526,7 @@
             <el-table-column prop="total" label="路网保障及清障总人数统计" />
           </el-table>
         </div>
-      </div>
+      </div> -->
 
     </div>
   </div>
@@ -485,20 +546,22 @@ export default {
       activeName: "first",
       showCont: {
         first: true,
-        second: true,
-        thirda: true,
-        fourth: true,
+        second: false,
+        thirda: false,
+        fourth: false,
       },
       firstTableData: [],
       firstLoading: false,
       secondTableData: [],
       secondLoading: false,
+      secondTableData2:[],
       thirdaTableData: [],
       thirdaLoading: false,
       // 公司类型选中
       companyType: "",
       companyType2: "",
       companyType3: "",
+      companyType4:'',
       // 公司类型列表
       companyTypeList: "",
 
@@ -602,7 +665,12 @@ export default {
     handleClick(tab) {
       this.activeName = tab;
       const a = document.getElementById(tab);
-      a.scrollIntoView({ block: "start", bahavior: "smooth" });
+      a.parentNode.scrollTop = a.offsetTop;
+      // a.scrollIntoView({ block: "start", bahavior: "smooth" });
+      for (const key in this.showCont) {
+        this.showCont[key] = false
+      }
+      this.showCont[tab] = true
     },
     async getData() {
       this.table.loading = true;
@@ -633,6 +701,8 @@ export default {
       this.secondTableData = this.secondTableData.filter((t) => {
         return t.companyDesc;
       });
+      //把路产里程情况概况和路产数量情况概况区分开 
+      this.secondTableData2 =  this.secondTableData
 
       const res6 = await reqVehicleTotalInfos();
       this.thirdaTableData = res6.data || [];
@@ -659,17 +729,26 @@ export default {
           return t.companyDesc;
         });
       } else if (i == 2) {
+        // 路产里程查询
         const res5 = await reqAllRoadSourceInfos({ companyType: this.companyType2 });
         this.secondTableData = res5.data || [];
 
         this.secondTableData = this.secondTableData.filter((t) => {
           return t.companyDesc;
         });
-      } else {
+      } else if(i==3){
         const res6 = await reqVehicleTotalInfos({ companyType: this.companyType3 });
         this.thirdaTableData = res6.data || [];
 
         this.thirdaTableData = this.thirdaTableData.filter((t) => {
+          return t.companyDesc;
+        });
+      }else {
+        // 路产数量查询
+        const res5 = await reqAllRoadSourceInfos({ companyType: this.companyType4 });
+        this.secondTableData2 = res5.data || [];
+
+        this.secondTableData2 = this.secondTableData2.filter((t) => {
           return t.companyDesc;
         });
       }

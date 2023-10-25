@@ -276,7 +276,7 @@
             <el-col :span="24">
               <div class="span-container">
                 <div class="left">事故描述:</div>
-                <div class="right" style="width: 100%">
+                <div class="right" :title="detailInfo.accidentDesc" style="width: 100%">
                   {{ detailInfo.accidentDesc }}
                 </div>
               </div>
@@ -289,21 +289,18 @@
         <div class="title">路产损失清单</div>
         <div class="list-item">
 
-          <div class="old-system-import" v-if="detailInfo.remark=='旧系统导入'">
+          <div class="old-system-import" v-if="detailInfo.remark">
             <ul>
               <li>
-                <div class="tb_left">来源</div>
-                <div class="tb_right">{{ detailInfo.remark }}</div>
+                <div class="tb_item">来源</div>
+                <div class="tb_item">清单内容</div>
+                <div class="tb_item">总计</div>
               </li>
+
               <li>
-                <div class="tb_left">清单内容</div>
-                <div class="tb_right">
-                  {{ detailInfo.oldSystemExt1 }}
-                </div>
-              </li>
-              <li>
-                <div class="tb_left">总计</div>
-                <div class="tb_right">
+                <div class="tb_item">导入</div>
+                <div class="tb_item">{{ detailInfo.oldSystemExt1 }}</div>
+                <div class="tb_item">
                   {{ detailInfo.claimAmount }}
                 </div>
               </li>
@@ -315,9 +312,11 @@
             </el-table-column>
             <el-table-column prop="count" align="center" label="数量">
             </el-table-column>
-            <el-table-column prop="unitPrice" align="center" label="单价">
+            <el-table-column prop="unit" align="center" label="单位">
             </el-table-column>
-            <el-table-column prop="subtotal" align="center" label="总价格">
+            <el-table-column prop="unitPrice" align="center" label="单价（元）">
+            </el-table-column>
+            <el-table-column prop="subtotal" align="center" label="总价格（元）">
             </el-table-column>
           </el-table>
 
@@ -336,7 +335,7 @@
           class="total"
           style="padding: 15px; text-align: right; width: 80%; margin: 0 auto"
         >
-          总计：{{ detailInfo.claimAmount }}
+          总计：{{ detailInfo.claimAmount }}（元）
         </div>
       </div>
 
@@ -425,7 +424,7 @@
         </div>
       </div>
 
-      <div class="document-list record">
+      <div v-if="!detailInfo.remark" class="document-list record">
         <div class="title">赔补偿文书</div>
 
         <!-- <div class="document-title" style="margin: 15px auto ;width: 80%;">
@@ -516,7 +515,7 @@
         </div> -->
       </div>
 
-      <div class="progress">
+      <div v-if="!detailInfo.remark" class="progress">
         <div class="title">流程进度</div>
         <div style="margin-top: 20px; margin-left: 58px; padding: 16px">
           <el-steps space="14%">
@@ -952,26 +951,26 @@ export default {
 <style lang="scss" scoped>
 .old-system-import {
   ul {
-    width: 70%;
     border: 1px solid #eee;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    
   }
   ul li {
     list-style: none;
     display: flex;
+    align-items: center;
     line-height: 18px;
     background-color: #f2f2f2;
-    padding: 8px;
+    padding: 15px 0;
+    .tb_item {
+      width: 30%;
+      text-align: center;
+    }
 
-    &:nth-child(2n) {
+    &:last-child {
       background-color: #fff;
-    }
-
-    .tb_left {
-      width: 15%;
-    }
-    .tb_right {
-      width: 85%;
     }
   }
 }
