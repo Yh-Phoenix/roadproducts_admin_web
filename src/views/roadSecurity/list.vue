@@ -4,28 +4,60 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="巡查车牌号" prop="patrolNubId">
-          <el-select v-model="formInline.patrolNubId" clearable placeholder="请选择">
-            <el-option v-for="item in cllist" :key="item.id" :label="item.vehicleNo" :value="item.id"></el-option>
+          <el-select
+            v-model="formInline.patrolNubId"
+            clearable
+            placeholder="请选择"
+          >
+            <el-option
+              v-for="item in cllist"
+              :key="item.id"
+              :label="item.vehicleNo"
+              :value="item.id"
+            ></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="所属公司" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+          <el-select
+            v-model="formInline.companyId"
+            clearable
+            placeholder="请选择运营公司"
+          >
+            <el-option
+              v-for="item in depList"
+              :key="item.deptId"
+              :label="item.deptName"
+              :value="item.deptId"
+            ></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="getData" icon="el-icon-search">查询</el-button>
+          <el-button type="primary" @click="getData" icon="el-icon-search"
+            >查询</el-button
+          >
         </el-form-item>
         <el-form-item>
-          <el-button @click="resetForm('ruleForm')" icon="el-icon-refresh">重置</el-button>
+          <el-button @click="resetForm('ruleForm')" icon="el-icon-refresh"
+            >重置</el-button
+          >
         </el-form-item>
       </el-form>
     </div>
     <!-- 表格数据 -->
     <div class="my-vxe-grid">
-      <vxe-grid :cell-style="setStatusColor" highlight-hover-row stripe resizable auto-resize max-height="600"
-        @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading" :columns="columns"
-        :data="table.datas">
+      <vxe-grid
+        :cell-style="setStatusColor"
+        highlight-hover-row
+        stripe
+        resizable
+        auto-resize
+        max-height="600"
+        @page-change="handlePageChange"
+        :pager-config="table.page"
+        :loading="table.loading"
+        :columns="columns"
+        :data="table.datas"
+      >
         <template #optionPatrolRoad="{ row }">
           {{ renPatrolRoad(row) }}
         </template>
@@ -36,16 +68,36 @@
           {{ row.rwksTime + "~" + row.rwjsTime }}
           <!-- {{ row.patrolDate }} -->
         </template>
-      
+
         <template #option="{ row }">
           <div class="btn-group">
-            <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDelete(row)">删除</el-button>
-            <el-button   v-if="row.is_del" style="width: 61px; padding: 7px;" type="warning" @click="handleDel(row)">取消</el-button>
-            <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
-            <el-button style="width: 61px; padding: 7px;" type="success" @click="handleEdit(row)"
-              v-if="row.is_del">修改</el-button>
+            <el-button
+              style="width: 61px; padding: 7px"
+              type="primary"
+              @click="handleDelete(row)"
+              >删除</el-button
+            >
+            <el-button
+              v-if="row.is_del"
+              style="width: 61px; padding: 7px"
+              type="warning"
+              @click="handleDel(row)"
+              >取消</el-button
+            >
+            <el-button
+              style="width: 61px; padding: 7px"
+              type="primary"
+              @click="handleDetail(row)"
+              >详情</el-button
+            >
+            <el-button
+              style="width: 61px; padding: 7px"
+              type="success"
+              @click="handleEdit(row)"
+              v-if="row.is_del"
+              >修改</el-button
+            >
           </div>
-
         </template>
       </vxe-grid>
     </div>
@@ -53,8 +105,16 @@
 </template>
 
 <script>
-import { getList, reqTReportRoadInfoRemove, cancelTReportRoadInfoRemove } from "@/api/roadSecurity/index.js";
-import { getDeptList, gettVehicleInfo,getDeptListByUser } from "@/api/common.js";
+import {
+  getList,
+  reqTReportRoadInfoRemove,
+  cancelTReportRoadInfoRemove,
+} from "@/api/roadSecurity/index.js";
+import {
+  getDeptList,
+  gettVehicleInfo,
+  getDeptListByUser,
+} from "@/api/common.js";
 export default {
   data() {
     return {
@@ -162,48 +222,50 @@ export default {
         type: "warning",
       })
         .then(() => {
-
-          this.$prompt(`请填写取消原因?`, '提示', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
+          this.$prompt(`请填写取消原因?`, "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
             inputValidator: (value) => {
               if (!value) {
-                return '取消原因不能为空'
+                return "取消原因不能为空";
               }
-            }
-          }).then(({ value }) => {
+            },
+          })
+            .then(({ value }) => {
+              cancelTReportRoadInfoRemove({
+                id: row.id,
+                cancelReason: value,
+              }).then((res) => {
+                console.log(res);
 
-            cancelTReportRoadInfoRemove({ id: row.id, cancelReason: value }).then(res => {
-
-              console.log(res);
-
-              if (res.code == 200) {
-                this.$message({
-                  type: "success",
-                  message: "已取消!",
-                });
-                this.getData();
-              }
+                if (res.code == 200) {
+                  this.$message({
+                    type: "success",
+                    message: "已取消!",
+                  });
+                  this.getData();
+                }
+              });
             })
-
-
-          }).catch(() => {
-
-          });
-
+            .catch(() => {});
         })
-        .catch(() => { });
-
-
-
-
+        .catch(() => {});
     },
 
-
     handleDelete(data) {
-      reqTReportRoadInfoRemove(data.id).then((res) => {
-        this.getData()
-      })
+      this.$confirm(`此操作将删除${data.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then((res) => {
+        reqTReportRoadInfoRemove(data.id).then((res) => {
+          this.$message({
+            type: "success",
+            message: "已删除!",
+          });
+          this.getData();
+        });
+      });
     },
 
     // 删除工单
@@ -267,7 +329,8 @@ export default {
       };
       const res = await getList(param);
       res.rows.forEach((item) => {
-        if (item.createBy == u.userId && item.statusName == '已指派') item.is_del = true;
+        if (item.createBy == u.userId && item.statusName == "已指派")
+          item.is_del = true;
         else item.is_del = false;
       });
       this.table.datas = res.rows;
@@ -276,11 +339,14 @@ export default {
     },
 
     setStatusColor({ row, columnIndex }) {
-      if (row.statusName == '已指派' && columnIndex == 7) {
-        return { color: '#0084FF' }
-      } else if (row.statusName == '巡查中' && columnIndex == 7) { return { color: '#FF7E00' } }
-      else if (columnIndex == 7) { return { color: '#B35DB8' } }
-    }
+      if (row.statusName == "已指派" && columnIndex == 7) {
+        return { color: "#0084FF" };
+      } else if (row.statusName == "巡查中" && columnIndex == 7) {
+        return { color: "#FF7E00" };
+      } else if (columnIndex == 7) {
+        return { color: "#B35DB8" };
+      }
+    },
   },
 };
 </script>
@@ -290,7 +356,6 @@ export default {
   background-color: #eef2f6;
 
   .params {
-
     height: 55px;
     background-color: #fff;
     padding: 10px 15px 15px;
@@ -300,7 +365,6 @@ export default {
     margin-top: 25px;
     padding: 15px;
     background-color: #fff;
-
   }
 
   .btn-group {
@@ -308,8 +372,5 @@ export default {
     justify-content: center;
     flex-wrap: nowrap;
   }
-
-
-
 }
 </style>
