@@ -10,6 +10,11 @@
         url: mapCar1,
         size: { width: 50, height: 50 },
       }"      :rotation="carRotation" :offset="{ width: 2, height: -18 }"></bm-marker>
+      <!-- 清障救援事件发生点 -->
+            <bm-marker :top="true" v-if="savePositon" :position="savePositon" :icon="{
+       url: mapSave,
+       size: { width: 64, height: 64 },
+     }" :offset="{ width: 2, height: -18 }"></bm-marker>
       <bm-marker :top="true" :position="startPosition" :icon="{
        url: mapStart,
        size: { width: 36, height: 44 },
@@ -69,12 +74,14 @@ export default {
       // 车旋转角度
       carRotation:null,
       carPosition:null,
+      savePositon:null,
       BMap:null,
       mapCar1:null,
       mapCar: require('@/assets/images/car.png'),
       mapCarLeft:require('@/assets/images/car1.png'),
       mapStart: require('@/assets/images/laneRouteStart.png'),
       mapEnd: require('@/assets/images/laneRouteEnd.png'),
+      mapSave:require('@/assets/images/救援服务.png'),
       icons:[],
       startPosition: {lng: null, lat: null},
       endPosition: {lng: null, lat: null},
@@ -172,6 +179,9 @@ export default {
             if (item.rStatus == 1) {
               this.startPosition.lng = Number(item.lng)
               this.startPosition.lat = Number(item.lat)
+            }
+            if(item.rStatus == 2){
+              this.savePositon = {lng:Number(item.lng),lat:Number(item.lat)}
             }
             if (item.rStatus == 5 && item.lng && item.lat) {
               this.endPosition.lng = Number(item.lng)
