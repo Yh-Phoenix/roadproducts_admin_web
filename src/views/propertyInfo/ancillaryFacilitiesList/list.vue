@@ -13,9 +13,12 @@
         </el-form-item>
 
         <el-form-item style="height: 100%;" label="建档部门：" prop="orgId">
-          <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable placeholder="请选择">
+          <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable placeholder="请选择">
             <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
+          </el-select> -->
+
+          <DeptTree ref="deptTree" :propsId="formInline.companyId" :cascaderKey="deptTreeCascaderKey"  @changeFn="setGetList"></DeptTree>
+
         </el-form-item>
 
         <el-form-item style="height: 100%;" label="路线名称：" prop="roadId">
@@ -66,10 +69,11 @@ import {
   reqRoadAreaFacilitiesDel,
   reqUnMainLinkInfoList,
 } from "@/api/propertyInfo";
-import { getDeptList, getDictList,getDeptListByUser } from "@/api/common.js";
+import { getDeptList, getDictList,getDeptListByUser,getDepartmentList } from "@/api/common.js";
 const detailsDialog = () => import("./details");
+import DeptTree from '@/components/DeptTree/index.vue';
 export default {
-  components: { detailsDialog },
+  components: { detailsDialog ,DeptTree},
   data() {
     return {
       isShowAdd: false,
@@ -146,6 +150,7 @@ export default {
       XLList: [],
       DWList: [],
       depList: [],
+      deptTreeCascaderKey:0
     };
   },
 
@@ -166,8 +171,12 @@ export default {
     },
     async setZDID(e) {
       this.formInline.orgId = null;
-      const res1 = await getDeptList({ parentId: e, status: 0 });
-      this.DWList = res1.data;
+      this.formInline.companyId = e;
+      this.deptTreeCascaderKey++
+      this.XLList = []
+      // const res1 = await getDepartmentList(e);
+      // this.DWList = res1.data;
+      // console.log(this.DWList);
     },
     setOrgIsNull(e) {
       if (this.DWList.length == 0) {
@@ -185,6 +194,7 @@ export default {
       this.$refs[formName].resetFields();
     },
     async setGetList(e) {
+      this.formInline.orgId = e
       const param = {
         ...this.formInline,
         pageNum: 1,
@@ -195,7 +205,7 @@ export default {
       this.XLList = res.rows;
     },
     setRoadIsNull(e) {
-      if (this.DWList.length == 0) {
+      if (!this.formInline.orgId) {
         this.$message({
           message: "请选择中队!",
           type: "warning",
@@ -236,10 +246,10 @@ export default {
       this.$refs.details.setUrl("add");
       this.$refs.details.setIsShowBtn(true);
       this.isShowAdd = true;
-      setTimeout(() => {
+      // setTimeout(() => {
         this.$refs.details.resetForm("ruleForm");
         // this.$refs.details.setRelationId(this.formInline.relationId);
-      }, 500);
+      // }, 500);
     },
     handleEdit(row) {
       this.$refs.details.getInfo(row.id);

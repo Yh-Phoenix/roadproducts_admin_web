@@ -186,6 +186,7 @@
                   :value="item.name"></el-option>
               </el-select>
             </el-form-item>
+
             <el-form-item label="单价" :prop="'lossesList.' + index + '.unitPrice'" :rules="{
               required: true,
               message: '不能为空',
@@ -194,6 +195,7 @@
               <el-input-number style="width:192px" class="w_w" :precision="2" v-model="domain.unitPrice" :min="0"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
+
             <el-form-item label="数量" :prop="'lossesList.' + index + '.count'" :rules="{
               required: true,
               message: '不能为空',
@@ -203,12 +205,17 @@
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
             <!-- <el-form-item label="单位" :prop="'lossesList.' + index + '.unit'" :rules="{
-            required: true,
+            required: trhuue,
             message: '不能为空',
             trigger: 'blur',
           }">
             <el-input class="w_w" :min="0" v-model="domain.unit" disabled></el-input>
           </el-form-item> -->
+
+          <el-form-item label="单位" :prop="'lossesList.' + index + '.unit'" >
+            <el-input class="w_w" :min="0"  v-model="domain.unit" disabled ></el-input>
+          </el-form-item>
+
             <el-form-item label="小计">
               <el-input style="width:192px" class="w_w" v-model="domain.subtotal" disabled></el-input>
             </el-form-item>
@@ -217,7 +224,7 @@
                 icon="el-icon-delete">删除</el-button>
             </el-form-item>
           </div>
-          <div style="margin-left:970px">
+          <div style="display: flex;justify-content: end;padding-right: 60px;">
             <el-form-item label="应收金额合计">
               <el-input style="width:192px" class="w_w" v-model="ruleForm.claimAmount" disabled></el-input>
             </el-form-item>

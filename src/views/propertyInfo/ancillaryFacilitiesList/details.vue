@@ -338,7 +338,7 @@ export default {
         deptId: orgId,
       });
       this.qfldList = res.rows;
-      // console.log(this.qfldList);
+      console.log(this.qfldList);
     },
 
     _returnRes(row) {
@@ -404,6 +404,9 @@ export default {
     },
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";
+      if (mod=='add') {
+        this.ruleForm.id = ''
+      }
 
       this.$refs[formName].validate((valid) => {
         if (valid) {
@@ -459,6 +462,7 @@ export default {
       this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.installationTypeId = undefined;
+      this.ruleForm.id = undefined;
       this.filesList = [];
       this.imgsList = [];
       this.$refs[formName].resetFields();
