@@ -67,11 +67,13 @@
         :span-method="colspanMethod"
         resizable
         auto-resize
-        max-height="600"
+        max-height="780"
         @page-change="handlePageChange"
         :loading="table.loading"
         :columns="columns"
         :data="table.datas"
+        show-overflow
+
       >
       </vxe-grid>
     </div>
@@ -158,6 +160,11 @@ export default {
           align: "center",
         },
       ],
+
+      currentCompany: "",
+      currentOrg: "",
+
+      mergeFields: ["companyDesc", "orgDesc"],
     };
   },
   watch: {
@@ -183,12 +190,36 @@ export default {
     colspanMethod({ row, $rowIndex, column, data }) {
       // 合并的的列项 也就是columns里定义的field
       // 现在的需求是合并公司相同项和中队项 所以拿companyDesc和orgDesc
-      // console.log(row);
       let fields = ["companyDesc", "orgDesc"];
       let cellValue = row[column.property];
+
       if (cellValue && fields.includes(column.property)) {
         let prevRow = data[$rowIndex - 1];
         let nextRow = data[$rowIndex + 1];
+
+        // <处理不同公司  但同一中队也合并的bug>
+        // 当前行数据
+        let current = data[$rowIndex];
+        // 上一行公司名
+        let p = prevRow?.companyDesc ;
+        // 当前行公司名
+        let c = current?.companyDesc ;
+        let n = nextRow?.companyDesc;
+
+        let p2 = prevRow?.orgDesc;
+        let c2 = current?.orgDesc;
+        let n2 = nextRow?.orgDesc;
+      
+        if (p != c && p2 == c2 && p && c) {
+          return;
+        }
+
+        if (n != c && n2 == c2 && n && c) {
+          return;
+        }
+        // </处理不同公司  但同一中队也合并的bug>
+
+
         if (prevRow && prevRow[column.property] == cellValue) {
           return { rowspan: 0, colspan: 0 };
         } else {
@@ -201,6 +232,55 @@ export default {
           }
         }
       }
+    },
+
+    // 通用行合并函数（将相同多列数据合并为一行）
+    colspanMethod2({ row, _rowIndex, column, visibleData }) {
+      const fields = this.mergeFields;
+      if (fields.length == 0) {
+        return;
+      }
+      const cellValue = row[column.property];
+      if (
+        cellValue != undefined &&
+        cellValue != null &&
+        fields.includes(column.property)
+      ) {
+        const prevRow = visibleData[_rowIndex - 1];
+        let nextRow = visibleData[_rowIndex + 1];
+        //if (prevRow && prevRow[column.property] === cellValue) {
+        if (prevRow && this.checkMergeFields(row, prevRow, column.property)) {
+          return { rowspan: 0, colspan: 0 };
+        } else {
+          let countRowspan = 1;
+          //while (nextRow && nextRow[column.property] === cellValue) {
+          while (
+            nextRow &&
+            this.checkMergeFields(row, nextRow, column.property)
+          ) {
+            nextRow = visibleData[++countRowspan + _rowIndex];
+          }
+          if (countRowspan > 1) {
+            return { rowspan: countRowspan, colspan: 1 };
+          }
+        }
+      }
+    },
+    //循环判断前面的列，如果值不一样的话就不合并
+    checkMergeFields(row, nextRow, property) {
+      var ret = true;
+      for (var i = 0; i < this.mergeFields.length; i++) {
+        var field = this.mergeFields[i];
+        if (nextRow[field] != row[field]) {
+          ret = false;
+          break;
+        }
+        if (field == property) {
+          break;
+        }
+      }
+
+      return ret;
     },
 
     exportReport() {
@@ -245,7 +325,7 @@ export default {
       if (!event) {
         this.orgList = [];
         this.formInline.orgId = "";
-        this.cascaderKey=0;
+        this.cascaderKey = 0;
         return false;
       }
       this.getUserListData(event);

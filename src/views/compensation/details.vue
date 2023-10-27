@@ -289,7 +289,7 @@
         <div class="title">路产损失清单</div>
         <div class="list-item">
 
-          <div class="old-system-import" v-if="detailInfo.remark">
+          <div class="old-system-import" v-if="detailInfo.remark=='导入'">
             <ul>
               <li>
                 <div class="tb_item">来源</div>

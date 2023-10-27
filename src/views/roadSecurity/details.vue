@@ -441,7 +441,7 @@
 
       </div> -->
 
-      <div class="old-system-import" v-if="oldData.remark == '旧系统导入'">
+      <div class="old-system-import" v-if="oldData.remark == '导入'">
         <ul>
           <li>
             <div class="tb_item">来源</div>
