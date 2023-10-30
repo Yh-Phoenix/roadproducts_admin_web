@@ -152,7 +152,7 @@ export default {
     this.roadTypeCode = this.list[0]?.id
 
     this.formInline.relationId = this.list[0]?.id
-    console.log(this.list);
+    // console.log(this.list);
     this.getData();
 
   },

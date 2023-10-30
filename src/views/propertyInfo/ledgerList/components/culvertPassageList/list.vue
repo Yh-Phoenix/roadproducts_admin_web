@@ -139,7 +139,7 @@ export default {
 
     this.$nextTick(() => {
       this.typeList = this.list
-      console.log(this.list);
+      // console.log(this.list);
       if (this.list.length > 0) {
         this.roadTypeName = this.list[0]?.label
         this.roadTypeCode = this.list[0]?.id
@@ -278,7 +278,7 @@ export default {
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       this.table.loading = false;
-      console.log( res.rows);
+      // console.log( res.rows);
     },
   },
 };

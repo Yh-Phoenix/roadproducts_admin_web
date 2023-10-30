@@ -358,7 +358,7 @@ export default {
     },
     search: {
       handler(newName, oldName) {
-        console.log(newName);
+        // console.log(newName);
         this.ruleForm.relationId = newName.relationId;
       },
       immediate: true,

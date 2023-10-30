@@ -69,7 +69,7 @@ export default {
     search: {
       handler(newName, oldName) {
         this.formInline = newName;
-        console.log(newName);
+        // console.log(newName);
         this.formInline.relationId = newName.roadTypeName;
         // this.search.relationId = this.roadTypeCode;
       },
@@ -380,7 +380,7 @@ export default {
     // this.roadTypeCode = this.list[0]?.id
     // this.formInline.relationId = this.list[0]?.id
 
-    console.log(this.list);
+    // console.log(this.list);
     // 把表格标题改成传进来的
     this.list.map(item => {
       this.colTitle[item.label] = [

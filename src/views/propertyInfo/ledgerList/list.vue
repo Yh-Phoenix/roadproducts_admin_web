@@ -255,7 +255,7 @@ export default {
     // 获取路产类型
     async getRoadType() {
       let { data } = await reqRoadTypeTreeList({})
-      console.log(data);
+      // console.log(data);
       this.typeList = data[0].children
       // console.log(this.typeList);
     },
@@ -385,7 +385,7 @@ export default {
         pageSize: 99,
       };
       const data = await reqRoadTypeList(param);
-      console.log(data);
+      // console.log(data);
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();

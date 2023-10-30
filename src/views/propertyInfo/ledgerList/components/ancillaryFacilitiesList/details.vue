@@ -548,7 +548,7 @@ export default {
     async handleChange(ids) {
       if (!ids) return
       this.ruleForm.orgId = ids[ids.length - 1]
-      console.log(ids);
+      // console.log(ids);
 
       const param = {
         orgId: this.ruleForm.orgId,
@@ -557,7 +557,7 @@ export default {
       };
       this.ruleForm.roadDesc = ''
       const res = await reqUnMainLinkInfoList(param);
-      console.log(res.rows);
+      // console.log(res.rows);
       this.XLList = res.rows;
 
     },
@@ -631,13 +631,13 @@ export default {
       // 请求路段名称
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
-      console.log(res.rows);
+      // console.log(res.rows);
 
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
       this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
-      this.handleChange(this.ruleForm.orgId)
+      // this.handleChange(this.ruleForm.orgId)
 
     },
     submitForm(formName) {

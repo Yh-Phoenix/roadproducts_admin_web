@@ -417,7 +417,7 @@ export default {
       };
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
-      console.log(this.roadList);
+      // console.log(this.roadList);
 
 
       // 获取单位
