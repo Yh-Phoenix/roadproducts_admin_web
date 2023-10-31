@@ -56,7 +56,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="来电时间" prop="incomingCallDate">
+            <el-form-item label="来电时间" prop="incomingCallDate" >
               <el-date-picker v-model="ruleForm.incomingCallDate" type="datetime" format="yyyy-MM-dd HH:mm"
                 placeholder="选择日期时间">
               </el-date-picker>
@@ -611,7 +611,7 @@ export default {
         companyId: [{ required: true, message: "请选择", trigger: "change" }],
         sourceId: [{ required: true, message: "请选择", trigger: "change" }],
         incomingCallDate: [
-          { required: true, message: "请选择", trigger: "blur" },
+          { required: true, message: "请选择", trigger: "change" },
         ],
         sectionId: [{ required: true, message: "请选择", trigger: "change" }],
         direction: [{ required: true, message: "请输入", trigger: "blur" }],
@@ -1007,6 +1007,17 @@ export default {
 
         if (valid) {
 
+          
+          if (!this.ruleForm.incomingCallDate) {
+            this.$message.warning('请选择来电时间')
+            return
+          }
+
+            if (!this.ruleForm.sectionId) {
+            this.$message.warning('请选择所属路段')
+            return
+          }
+
           this.ruleForm.rescueList.map(t => {
             t.coordinateReason = this.ruleForm.coordinateReason
           })
@@ -1016,6 +1027,8 @@ export default {
           if (param.roadSectionType == 2) {
             param.direction = this.rampList.filter(e => e.rampCode == param.direction)[0].rampDesc
           }
+
+
           param.incomingCallDate = moment(param.incomingCallDate).format(
             "YYYY-MM-DD hh:mm:ss"
           );

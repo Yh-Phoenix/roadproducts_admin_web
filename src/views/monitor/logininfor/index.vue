@@ -18,7 +18,6 @@
         </div>
         <div
           class="head-container"
-          style="min-height: 94.3vh; background-color: #fff"
         >
           <el-tree
             :data="deptOptions"
@@ -43,9 +42,9 @@
         >
           <el-row>
             <el-col :span="5">
-              <el-form-item label="登录地址" prop="loginLocation">
+              <el-form-item label="登录地址" prop="ipaddr">
                 <el-input
-                  v-model="queryParams.loginLocation"
+                  v-model="queryParams.ipaddr"
                   placeholder="请输入登录地址"
                   clearable
                   style="width: 200px"
@@ -138,14 +137,23 @@
           <el-table-column label="操作" align="center" prop="userId">
             <template slot-scope="scope">
               <el-button
+                icon="el-icon-view"
                 size="mini"
-                type="success"
+                type="primary"
                 @click="handleDetails(scope.row)"
                 >详情</el-button
               >
             </template>
           </el-table-column>
         </el-table>
+
+        <pagination
+          v-show="total > 0"
+          :total="total"
+          :page.sync="queryParams.pageNum"
+          :limit.sync="queryParams.pageSize"
+          @pagination="getJournalList"
+        />
       </div>
 
       <div class="rigth-content" v-else>
@@ -159,7 +167,7 @@
 import ItemCard from "../components/ItemCard";
 import Details from "./details.vue";
 import { deptTreeSelect } from "@/api/system/user";
-import { listStat ,getStat} from "@/api/monitor/logininfor";
+import { listStat, getStat } from "@/api/monitor/logininfor";
 
 export default {
   components: { ItemCard, Details },
@@ -171,7 +179,12 @@ export default {
     },
 
     loginTime(newVal, oldVal) {
-      this.queryParams.beginTime = newVal[0];
+      if (!newVal) {
+        this.queryParams.startTime = undefined;
+        this.queryParams.endTime = undefined;
+        return
+      }
+      this.queryParams.startTime = newVal[0];
       this.queryParams.endTime = newVal[1];
     },
   },
@@ -179,9 +192,10 @@ export default {
     return {
       // 顶部统计数据
       listItem: [],
-
+      // 总条数
+      total: 0,
       loading: true,
-      // 是否显示详情
+      // 是否显示详情表格
       showDetails: false,
       // 日志表格数据
       journalList: [],
@@ -202,10 +216,10 @@ export default {
         pageNum: 1,
         pageSize: 10,
         userName: undefined,
-        loginLocation: undefined,
+        ipaddr: undefined,
         status: undefined,
         deptId: undefined,
-        beginTime: undefined,
+        startTime: undefined,
         endTime: undefined,
       },
     };
@@ -225,43 +239,52 @@ export default {
     // },
 
     handleDetails(data) {
+      // console.log(data);
       this.showDetails = !this.showDetails;
+      if (!this.showDetails) {
+        return
+      }
+      this.$nextTick(function () {
+        // this.$refs.details.queryParams.userName = data.username;
+        this.$refs.details.getList(data.username)
+      });
     },
 
     async getJournalList() {
       this.loading = true;
-      let { rows } = await listStat(this.queryParams);
-      this.journalList = rows;
+      let res = await listStat(this.queryParams);
+      this.journalList = res.rows;
+      this.total = res.total
       this.loading = false;
-      console.log(rows);
+      // console.log(rows);
 
-      let {data} = await getStat(this.queryParams)
+      let { data } = await getStat(this.queryParams);
 
-      this.listItem =[
+      this.listItem = [
         {
           label: "登录总人数",
-          field:'loginPersonTotal',
+          field: "loginPersonTotal",
           id: 0,
         },
         {
           label: "登录总次数",
-          field:'loginTotal',
+          field: "loginTotal",
           id: 1,
         },
         {
           label: "登录成功总次数",
-          field:'successTotal',
+          field: "successTotal",
           id: 2,
         },
         {
           label: "登录失败总次数",
-          field:'failTotal',
+          field: "failTotal",
           id: 3,
         },
-      ],
-      this.listItem.map(t=>{
-         t.val = data[t.field]
-      })
+      ];
+      this.listItem.map((t) => {
+        t.val = data[t.field];
+      });
       // console.log(data);
     },
 
@@ -281,6 +304,12 @@ export default {
 
     // 节点单击事件
     handleNodeClick(data) {
+      if (this.showDetails) {
+        this.$refs.details.queryParams.deptId = data.id;
+        this.$refs.details.getList();
+        return;
+      }
+
       this.queryParams.deptId = data.id;
       this.handleQuery();
     },
@@ -294,16 +323,16 @@ export default {
 
     /** 重置按钮操作 */
     resetQuery() {
-      this.queryParams= {
+      this.queryParams = {
         pageNum: 1,
         pageSize: 10,
         userName: undefined,
-        loginLocation: undefined,
+        ipaddr: undefined,
         status: undefined,
         deptId: undefined,
-        beginTime: undefined,
+        startTime: undefined,
         endTime: undefined,
-      }
+      };
     },
   },
 };
@@ -318,16 +347,16 @@ export default {
 
   .content {
     display: flex;
+    justify-content: space-between;
   }
   .left-trre {
-    width: 13%;
+    width: 14%;
   }
 
   .rigth-content {
     width: 85%;
     height: 100vh;
-    margin-left: 10px;
-    background-color: #fff;
+    // background-color: #fff;
     padding: 15px;
   }
 }

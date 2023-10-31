@@ -6,7 +6,7 @@
           v-model="queryParams.title"
           placeholder="请输入系统模块"
           clearable
-          style="width: 240px;"
+          style="width: 160px;"
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
@@ -15,7 +15,7 @@
           v-model="queryParams.operName"
           placeholder="请输入操作人员"
           clearable
-          style="width: 240px;"
+          style="width: 160px;"
           @keyup.enter.native="handleQuery"
         />
       </el-form-item>
@@ -24,7 +24,7 @@
           v-model="queryParams.businessType"
           placeholder="操作类型"
           clearable
-          style="width: 240px"
+          style="width: 140px"
         >
           <el-option
             v-for="dict in dict.type.sys_oper_type"
@@ -39,7 +39,7 @@
           v-model="queryParams.status"
           placeholder="操作状态"
           clearable
-          style="width: 240px"
+          style="width: 140px"
         >
           <el-option
             v-for="dict in dict.type.sys_common_status"
@@ -52,7 +52,7 @@
       <el-form-item label="操作时间">
         <el-date-picker
           v-model="dateRange"
-          style="width: 240px"
+          style="width: 190px"
           value-format="yyyy-MM-dd HH:mm:ss"
           type="daterange"
           range-separator="-"
@@ -68,6 +68,16 @@
     </el-form>
 
     <el-row :gutter="10" class="mb8">
+      <el-col :span="1.5">
+        <el-button
+          type="info"
+          plain
+          icon="el-icon-arrow-left"
+          size="mini"
+          @click="handleReturn"
+        >返回</el-button>
+      </el-col>
+
       <el-col :span="1.5">
         <el-button
           type="danger"
@@ -112,6 +122,7 @@
         </template>
       </el-table-column>
       <el-table-column label="操作人员" align="center" prop="operName" width="110" :show-overflow-tooltip="true" sortable="custom" :sort-orders="['descending', 'ascending']" />
+      <el-table-column label="操作人员名称" align="center" prop="nickname" width="130" :show-overflow-tooltip="true" />
       <el-table-column label="操作地址" align="center" prop="operIp" width="130" :show-overflow-tooltip="true" />
       <el-table-column label="操作地点" align="center" prop="operLocation" :show-overflow-tooltip="true" />
       <el-table-column label="操作状态" align="center" prop="status">
@@ -232,18 +243,26 @@ export default {
         title: undefined,
         operName: undefined,
         businessType: undefined,
-        status: undefined
+        status: undefined,
+        deptId: undefined,
       }
     };
   },
   created() {
-    this.getList();
+    // this.getList();
   },
   methods: {
+
+    
     /** 查询登录日志 */
-    getList() {
+    getList(operName) {
+      // console.log(userName);
+      let param = {...this.queryParams}
+      if(operName) param.operName = operName
+
+
       this.loading = true;
-      list(this.addDateRange(this.queryParams, this.dateRange)).then( response => {
+      list(this.addDateRange(param, this.dateRange)).then( response => {
           this.list = response.rows;
           this.total = response.total;
           this.loading = false;
@@ -277,11 +296,18 @@ export default {
       this.queryParams.isAsc = column.order;
       this.getList();
     },
+
+      // 返回按钮操作
+      handleReturn(){
+      this.$emit('changeShowDetails' );
+    },
+
     /** 详细按钮操作 */
     handleView(row) {
       this.open = true;
       this.form = row;
     },
+    
     /** 删除按钮操作 */
     handleDelete(row) {
       const operIds = row.operId || this.ids;

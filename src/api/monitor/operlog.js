@@ -1,9 +1,18 @@
 import request from '@/utils/request'
 
-// 查询操作日志列表
+// 查询操作日志详情列表
 export function list(query) {
   return request({
     url: '/monitor/operlog/list',
+    method: 'get',
+    params: query
+  })
+}
+
+// 统计操作记录
+export function getStat(query) {
+  return request({
+    url: '/monitor/operlog/stat',
     method: 'get',
     params: query
   })

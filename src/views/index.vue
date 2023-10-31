@@ -522,8 +522,12 @@ export default {
             // const res = await getClaimTotalInfo({ year: moment(new Date()).format('YYYY') })
 
             // const res = await getClaimTotalInfo({ timeType: 'MONTH' })
+            let right = '40px'
             const res = await getClaim(data)
             console.log(res);
+            if (res.data.statOrgList.length>9) {
+                right = '-38px'
+            }
             let res1 = []
             res.data.statOrgList.map((item) => {
                 res1.push({
@@ -537,7 +541,7 @@ export default {
                     trigger: 'item'
                 },
                 legend: {
-                    right: '120px',
+                    right: right,
                     top: '70px',
                     // left: 'center'
                     orient: 'vertical',
@@ -545,7 +549,7 @@ export default {
                     textStyle: {
                         rich: {
                             one: {
-                                width: 100,
+                                width: 60,
                                 color: '#444444',
                                 fontWeight: 'bolder'
                             },
