@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询登录日志列表
+// 查询登录日志详情列表
 export function list(query) {
   return request({
     url: '/monitor/logininfor/list',
@@ -8,6 +8,24 @@ export function list(query) {
     params: query
   })
 }
+
+// 查询登录日志列表
+export function listStat(query) {
+  return request({
+    url: '/monitor/logininfor/listStat',
+    method: 'get',
+    params: query
+  })
+}
+// 统计操作记录
+export function getStat(query) {
+  return request({
+    url: '/monitor/logininfor/stat',
+    method: 'get',
+    params: query
+  })
+}
+
 
 // 删除登录日志
 export function delLogininfor(infoId) {
