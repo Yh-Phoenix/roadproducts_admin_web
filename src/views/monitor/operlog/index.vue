@@ -242,10 +242,11 @@ export default {
     handleDetails(data) {
       this.showDetails = !this.showDetails;
       if (!this.showDetails) {
-        return
+        return;
       }
-      this.$nextTick( ()=> {
-        this.$refs.details.getList(data.nickname)
+      this.$nextTick(() => {
+        this.$refs.details.popsData = data.nickname;
+        this.$refs.details.getList();
       });
     },
 

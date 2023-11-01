@@ -245,11 +245,13 @@ export default {
         return
       }
       this.$nextTick(function () {
-        // this.$refs.details.queryParams.userName = data.username;
-        this.$refs.details.getList(data.username)
+        this.$refs.details.popsData = data.username;
+        this.$refs.details.getList()
+
       });
     },
 
+    // 获取表格数据
     async getJournalList() {
       this.loading = true;
       let res = await listStat(this.queryParams);
@@ -257,7 +259,7 @@ export default {
       this.total = res.total
       this.loading = false;
       // console.log(rows);
-
+ 
       let { data } = await getStat(this.queryParams);
 
       this.listItem = [

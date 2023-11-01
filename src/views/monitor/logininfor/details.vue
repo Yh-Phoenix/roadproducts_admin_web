@@ -250,6 +250,8 @@ export default {
         status: undefined,
         deptId: undefined,
       },
+      // 接收父组件传过来的查询参数
+      popsData: "",
     };
   },
   created() {
@@ -260,7 +262,7 @@ export default {
       if (!newVal) {
         this.queryParams.startTime = undefined;
         this.queryParams.endTime = undefined;
-        return
+        return;
       }
       this.queryParams.startTime = newVal[0];
       this.queryParams.endTime = newVal[1];
@@ -268,18 +270,16 @@ export default {
   },
   methods: {
     /** 查询登录日志列表 */
-    getList(userName) {
-      let param = {...this.queryParams}
-    if(userName) param.userName = userName
-
+    getList() {
+      let param = { ...this.queryParams };
+      param.userName = param.userName || this.popsData;
+      // console.log(param.userName);
       this.loading = true;
-      list(param).then(
-        (response) => {
-          this.list = response.rows;
-          this.total = response.total;
-          this.loading = false;
-        }
-      );
+      list(param).then((response) => {
+        this.list = response.rows;
+        this.total = response.total;
+        this.loading = false;
+      });
     },
     /** 搜索按钮操作 */
     handleQuery() {
