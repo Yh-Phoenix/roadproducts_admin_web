@@ -252,7 +252,7 @@ export default {
       const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
       const res = await getClearanceRescueList(param)
       this.table.datas = res.rows
-      console.log(res.rows);
+      // console.log(res.rows);
       this.table.page.total = res.total
       this.table.loading = false
     }

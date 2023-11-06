@@ -1,10 +1,20 @@
 <template>
   <div class="r_pages">
     <el-form ref="ruleForm" label-width="120px" :inline="true" :model="formInline">
+
+      <el-form-item label="" prop="" v-if="type">
+        <el-button @click="setIsShow">返回</el-button>
+      </el-form-item>
+
+      <el-form-item label="公司名称:" prop="" v-if="type">
+        {{ currentData.companyDesc }}
+      </el-form-item>
+
       <el-form-item label="展示层级：">
         <el-checkbox label="保障中队" disabled checked />
         <el-checkbox v-model="formInline.checked2" label="路段" />
       </el-form-item>
+
 
 
       <!-- <el-form-item label="部门名称：" prop="orgId">
@@ -39,7 +49,7 @@
     </el-form>
     <div>
       <div class="table-box">
-        <el-table :data="midInfoData" border row-key="id" :header-cell-style="{ background: '#eef6fa', color: '#000' }"
+        <el-table v-if="!type||type==1" :data="midInfoData" border row-key="id" :header-cell-style="{ background: '#eef6fa', color: '#000' }"
           :span-method="objectSpanMethod">
           <el-table-column label="基本信息" align="center">
             <el-table-column prop="orgName" label="路产保护中队" />
@@ -55,7 +65,8 @@
           </el-table-column>
         </el-table>
       </div>
-      <el-table :data="midInfoData2" border row-key="id" :header-cell-style="{ background: '#eef6fa', color: '#000' }"
+
+      <el-table v-if="!type||type==2" :data="midInfoData2" border row-key="id" :header-cell-style="{ background: '#eef6fa', color: '#000' }"
         :span-method="objectSpanMethod">
         <el-table-column label="基本信息" align="center">
           <el-table-column prop="orgName" label="路产保护中队" show-overflow-tooltip />
@@ -101,10 +112,15 @@ export default {
         return {};
       },
     },
+
+    type:{
+      type:Number
+    }
   },
   watch: {
     currentData: {
       handler(newName, oldName) {
+        // console.log(newName);
         this.crow = newName;
         this.cascaderKey = 0
         this.initData();
@@ -128,6 +144,10 @@ export default {
 
   created() { },
   methods: {
+
+    setIsShow(){
+      this.$emit('changeIsShow',this.type);
+    },
 
 
     async initData() {

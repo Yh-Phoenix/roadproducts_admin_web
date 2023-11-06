@@ -309,21 +309,9 @@
             <div class="radio">
               <p>1</p><span>到达</span>
             </div>
-            <el-row>
-              <el-col :span="10">
-                <div class="tb_item">
-                  <div class="left">当前位置:</div>
-                  <div class="right" :title="arriveObj.locationName">{{ arriveObj.locationName }}</div>
-                </div>
-              </el-col>
-              <el-col :span="10">
-                <div class="tb_item">
-                  <div class="left">桩号位置:</div>
-                  <div class="right" :title="'K' + detailInfo.locationKm + '+' + detailInfo.locationM">K{{
-                    detailInfo.locationKm }}+{{ detailInfo.locationM }}</div>
-                </div>
-              </el-col>
-            </el-row>
+
+       
+
             <el-row>
               <el-col :span="10">
                 <div class="tb_item">
@@ -338,6 +326,23 @@
                 </div>
               </el-col>
             </el-row>
+
+            <el-row>
+              <!-- <el-col :span="10">
+                <div class="tb_item">
+                  <div class="left">当前位置:</div>
+                  <div class="right" :title="arriveObj.locationName">{{ arriveObj.locationName }}</div>
+                </div>
+              </el-col> -->
+              <el-col :span="10">
+                <div class="tb_item">
+                  <div class="left">桩号位置:</div>
+                  <div class="right" :title="'K' + detailInfo.locationKm + '+' + detailInfo.locationM">K{{
+                    detailInfo.locationKm }}+{{ detailInfo.locationM }}</div>
+                </div>
+              </el-col>
+            </el-row>
+
             <el-row>
               <div style="display: flex;" v-for="(item, index) in arriveObj.fileList" :key="index">
                 <el-image style="width: 100px; height: 100px;object-fit: cover;" :src="imgUrl + item.fileUrl"

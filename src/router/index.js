@@ -69,6 +69,18 @@ export const constantRoutes = [
     hidden: true
   },
   {
+  path: '/allMessage',
+  component: Layout,
+  redirect: 'allMessage',
+  children: [
+    {
+      path: '/allMessage',
+      component: () => import('@/views/allMessage'),
+    },
+  ]
+},
+ 
+  {
     path: '',
     component: Layout,
     redirect: 'index',

@@ -156,7 +156,7 @@ export default {
           align: "center",
         },
         {
-          title: "用户昵称",
+          title: "用户姓名",
           field: "nickName",
           align: "center",
         },

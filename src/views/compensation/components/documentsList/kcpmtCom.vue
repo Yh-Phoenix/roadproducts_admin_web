@@ -32,6 +32,7 @@
                 <span> 勘查单位：{{ data ? data.unit : '' }}</span>
                 <span> 勘查人：{{ data ? data.kcr : '' }}</span>
                 <span> 被勘查人：{{ data ? data.bkcr : '' }}</span>
+                <span> {{ date ? date : '_____年_____月_____日' }}</span>
             </div>
         </div>
 
@@ -39,10 +40,12 @@
 </template>
 
 <script>
+import moment from "moment";
 export default {
     props: ['data'],
     data() {
         return {
+            date:'',
             imgPath: '',
             print: {
                 id: 'print',
@@ -69,6 +72,7 @@ export default {
 
         // console.log(this.data);
         this.imgPath = process.env.VUE_APP_BASE_API
+        this.date =  this.data.recordDate?moment('2023-12-01').format("YYYY年MM月DD日"): ''
 
     }
 }
@@ -94,10 +98,14 @@ export default {
     .tr {
         padding: 15px;
         border: 1px solid black !important;
-        display: flex;
+
+        display:flex;
+        justify-content: space-between;
+
 
         span {
-            min-width: 25%;
+            // min-width: 25%;
+            
         }
     }
 }

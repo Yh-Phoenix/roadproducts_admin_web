@@ -357,7 +357,7 @@ export default {
 
   .rigth-content {
     width: 85%;
-    height: 100vh;
+    min-height: 100vh;
     // background-color: #fff;
     padding: 15px;
   }

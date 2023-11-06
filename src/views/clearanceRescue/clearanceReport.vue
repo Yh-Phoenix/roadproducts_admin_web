@@ -28,7 +28,7 @@
           </el-col> -->
 
           <el-col :span="6">
-            <el-form-item label="签发人">
+            <el-form-item label="签发人" prop="singLssue">
               <el-select v-model="ruleForm.singLssue" clearable placeholder="请选择签发人">
                 <el-option v-for="item in qfrList" :key="item.userId" :label="item.nickName"
                   :value="item.nickName"></el-option>
@@ -38,7 +38,11 @@
 
 
           <el-col :span="6">
-            <el-form-item label="报警电话" prop="policePhone">
+            <el-form-item label="报警电话" prop="policePhone" :rules="{
+              required: true,
+              message: '报警电话不能为空',
+              trigger: 'change',
+            }">
               <el-input v-model="ruleForm.policePhone" :maxlength="11" placeholder="请输入报警电话" clearable />
             </el-form-item>
           </el-col>
@@ -48,7 +52,11 @@
         </el-select>
       </el-form-item> -->
           <el-col :span="6">
-            <el-form-item label="信息来源">
+            <el-form-item label="信息来源" prop="sourceId" :rules="{
+              required: true,
+              message: '信息来源不能为空',
+              trigger: 'change',
+            }">
               <el-select v-model="ruleForm.sourceId" clearable placeholder="请选择信息来源">
                 <el-option v-for="item in xxlyList" :key="item.dictValue" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
@@ -56,7 +64,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="来电时间" prop="incomingCallDate" >
+            <el-form-item label="来电时间" prop="incomingCallDate">
               <el-date-picker v-model="ruleForm.incomingCallDate" type="datetime" format="yyyy-MM-dd HH:mm"
                 placeholder="选择日期时间">
               </el-date-picker>
@@ -455,7 +463,7 @@
 
               <el-col :span="12" v-show="isCooperate">
                 <el-form-item label="配合原因" prop="coordinateReason" :rules="{
-                  required: isCooperate?true:false,
+                  required: isCooperate ? true : false,
                   message: '配合原因不能为空',
                   trigger: 'blur',
                 }">
@@ -514,7 +522,7 @@ import {
   getlistRoadInfoByType,
 } from "@/api/roadProducts/tReportAccidentInfo";
 
-import { addClearanceRescue, getInfo, addInvoice,getCompanyList,getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
+import { addClearanceRescue, getInfo, addInvoice, getCompanyList, getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
 export default {
   data() {
     return {
@@ -608,6 +616,7 @@ export default {
             trigger: "blur",
           },
         ],
+        singLssue: [{ required: true, message: "请选择", trigger: "change" }],
         companyId: [{ required: true, message: "请选择", trigger: "change" }],
         sourceId: [{ required: true, message: "请选择", trigger: "change" }],
         incomingCallDate: [
@@ -1007,16 +1016,36 @@ export default {
 
         if (valid) {
 
-          
+          if (!this.ruleForm.singLssue) {
+            this.$message.warning('请选择签发人')
+            return
+          }
+
+          if (!this.ruleForm.policePhone) {
+            this.$message.warning('请选择报警电话')
+            return
+          }
+
+          if (!this.ruleForm.sourceId) {
+            this.$message.warning('请选择信息来源')
+            return
+          }
+
           if (!this.ruleForm.incomingCallDate) {
             this.$message.warning('请选择来电时间')
             return
           }
 
-            if (!this.ruleForm.sectionId) {
+          if (!this.ruleForm.sectionId) {
             this.$message.warning('请选择所属路段')
             return
           }
+        
+     
+
+     
+
+          
 
           this.ruleForm.rescueList.map(t => {
             t.coordinateReason = this.ruleForm.coordinateReason

@@ -118,7 +118,7 @@ export default {
 
     computed: {
         currentYear() {
-            let date = (this.data.inners && this.data.inners.length > 0) ? this.data.inners[0].sdrq.slice(0, 4) : ''
+            let date = (this.data.inners && this.data.inners.length > 0&&this.data.inners[0].sdrq) ? this.data.inners[0].sdrq.slice(0, 4) : ''
             return date;
         },
 

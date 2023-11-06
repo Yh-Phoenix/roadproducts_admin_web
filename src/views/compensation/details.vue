@@ -362,7 +362,7 @@
       <div class="record">
         <div class="title">赔补偿记录</div>
         <div style="display: flex; margin-top: 35px">
-          <div class="tb_item item1">
+          <!-- <div class="tb_item item1">
             <div class="left">赔补偿类型:</div>
             <div class="right">
               {{
@@ -373,8 +373,8 @@
                   : "简易"
               }}
             </div>
-          </div>
-          <div class="tb_item">
+          </div> -->
+          <div class="tb_item item1">
             <div class="left">开始处理时间:</div>
             <div class="right">{{ detailInfo.date }}</div>
           </div>

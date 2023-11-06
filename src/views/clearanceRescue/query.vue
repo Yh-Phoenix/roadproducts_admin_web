@@ -469,7 +469,7 @@ export default {
           }
         });
       });
-      console.log(this.table.datas);
+      // console.log(this.table.datas);
       this.table.page.total = res.total;
       this.table.loading = false;
     },
