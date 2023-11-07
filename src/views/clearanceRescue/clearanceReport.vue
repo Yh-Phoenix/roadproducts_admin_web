@@ -1022,7 +1022,7 @@ export default {
           }
 
           if (!this.ruleForm.policePhone) {
-            this.$message.warning('请选择报警电话')
+            this.$message.warning('请输入报警电话')
             return
           }
 

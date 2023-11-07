@@ -340,7 +340,7 @@
                   <div class="right" :title="'K' + detailInfo.locationKm + '+' + detailInfo.locationM">K{{
                     detailInfo.locationKm }}+{{ detailInfo.locationM }}</div>
                 </div>
-              </el-col>
+              </el-col> 
             </el-row>
 
             <el-row>

@@ -1,0 +1,57 @@
+<template>
+    <div class="information" style="padding: 25px 0;">
+        <el-form :inline="true" ref="ruleForm" :model="formInline" class="demo-form-inline">
+            <el-form-item label="公司名称：" prop="companyId" label-width="140px">
+                <el-select v-model="formInline.companyId" clearable @change="changeCompany" placeholder="请选择">
+                    <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                        :value="item.deptId"></el-option>
+                </el-select>
+            </el-form-item>
+        </el-form>
+        <vehicleInfo :currentData="currentData"></vehicleInfo>
+    </div>
+</template>
+
+<script>
+import { getDeptListByUser } from "@/api/common.js";
+import vehicleInfo from '../unitDetails/vehicleInfo/index.vue'
+
+export default {
+    components: { vehicleInfo },
+    data() {
+        return {
+            formInline: {
+                companyId: ''
+            },
+            depList: [],
+            currentData: {},
+            curretnCompanyId: ''
+        };
+    },
+    created() {
+        this.curretnCompanyId = this.$store.getters.userInfo.companyId;
+        this.initData();
+    },
+    methods: {
+        async initData() {
+            const res2 = await getDeptListByUser();
+            this.depList = res2.data;
+            this.depList.map(t => {
+                if (t.deptId == this.curretnCompanyId) {
+                    this.changeCompany(t.deptId)
+                    this.formInline.companyId = t.deptId
+                }
+            })
+            // console.log(res2);
+
+        },
+
+        changeCompany(e) {
+            let arr = this.depList.filter((item) => {
+                return item.deptId == e;
+            });
+            this.currentData = arr[0];
+        },
+    },
+}
+</script>

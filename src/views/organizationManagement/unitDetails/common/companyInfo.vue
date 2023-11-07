@@ -148,7 +148,7 @@ export default {
         this.tabPosition = ''
         this.initData();
         this.getData();
-        
+
       },
       immediate: true,
     },
@@ -158,7 +158,18 @@ export default {
     return {
       editStatus: false,
       activeNames: ["1", "2"],
-      formInline: {},
+      formInline: {
+        companyName: '',
+        companyLeader: '',
+        companyLeaderPhone: '',
+        deptName: '',
+        deptLeader: '',
+        deptLeaderPhone: '',
+        location: '',
+        subDeptNumber: '',
+        subPersonTotal: '',
+        remark: '',
+      },
       crow: {},
       // 处理过的表格数据
       midInfoData: [],
@@ -305,6 +316,10 @@ export default {
           }
         })
 
+      }
+
+      if (!this.crow.deptId) {
+        return
       }
       const { data } = await departmentDetails(this.crow.deptId)
       this.formInline = data

@@ -92,7 +92,7 @@ export default {
         this.crow = newName;
         this.formInline.deptId = newName.deptId;
         this.cascaderKey = 0
-        console.log(this.formInline.deptId);
+        // console.log(this.formInline.deptId);
         this.getData();
         this.initData();
       },
@@ -287,12 +287,12 @@ export default {
       const res1 = await TreeDept(this.crow.deptId)
       this.cascaderKey++
       this.DWList = res1.data;
-      console.log(this.DWList);
+      // console.log(this.DWList);
       // this.DWList.label = 
 
       const { rows } = await getPostList()
       this.postList = rows
-      console.log(rows);
+      // console.log(rows);
     },
     resetForm(formName) {
       this.form.deptId = null;
@@ -306,7 +306,7 @@ export default {
     },
     async getData() {
       this.table.loading = true;
-      console.log(this.formInline);
+      // console.log(this.formInline);
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -317,7 +317,7 @@ export default {
       // this.table.datas.map((item, i) => {
       //   item.index = i + 1
       // })
-      console.log(this.table.datas);
+      // console.log(this.table.datas);
       this.table.page.total = res.total;
       this.table.loading = false;
     },
