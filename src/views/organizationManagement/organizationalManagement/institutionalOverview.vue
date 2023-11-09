@@ -6,26 +6,7 @@
                     auto-resize max-height="600" :loading="table.loading" :columns="columns" :data="table.datas">
                 </vxe-grid>
 
-                <!-- <el-table
-            :data="table.datas"
-            border
-            :loading="table.loading"
-            row-key="id"
-            :header-cell-style="{ background: '#eef6fa' }"
-          >
-          <el-table-column prop="" label="公司层级信息" align="center">
-            <el-table-column prop="companyType" label="公司名称" align="center"/>
-            <el-table-column prop="midRoadCount" label="路网运行保障大队数量" align="center"/>
-            <el-table-column prop="midRoadCount" label="总计" align="center"/>
-          </el-table-column>
-
-          <el-table-column prop="" label="中队层级信息" align="center">
-            <el-table-column prop="midRoadCount" label="清障救援队伍数量" align="center"/>
-            <el-table-column prop="midRoadCount" label="路网保障队伍数量" align="center"/>
-            <el-table-column prop="midRoadCount" label="总计" align="center"/>
-          </el-table-column>
-
-          </el-table> -->
+      
 
             </div>
 
@@ -42,11 +23,10 @@
             <el-table :data="tableData" border :loading="loading" row-key="id"
                 :header-cell-style="{ background: '#eef6fa' }">
                 <el-table-column prop="companyDesc" label="公司名称" />
-                <el-table-column prop="midRoadCount" label="路网保障中队数量" />
-                <el-table-column prop="midRoadUserCount" label="路网保障中队工作人员数量" />
+                <el-table-column prop="midRoadCount" label="巡查队伍数量" />
                 <el-table-column prop="midWreckerCount" label="清障队伍数量" />
-                <el-table-column prop="midWreckerUserCount" label="清障人员数量" />
-                <el-table-column prop="total" label="路网保障及清障总人数统计" />
+                <el-table-column prop="roadAndWreckerCount" label="巡查清障队伍数量" />
+                <el-table-column prop="total" label="队伍总数" />
 
                 <!-- <el-table-column prop="" label="公司层级信息" align="center">
             <el-table-column prop="companyDesc" label="公司名称" align="center"/>
@@ -113,13 +93,8 @@ export default {
                     align: "center",
                 },
                 {
-                    title: "路网保障中队数量",
+                    title: "巡查队伍数量",
                     field: "midRoadCount",
-                    align: "center",
-                },
-                {
-                    title: "路网保障中队工作人员数量",
-                    field: "midRoadUserCount",
                     align: "center",
                 },
                 {
@@ -128,8 +103,13 @@ export default {
                     align: "center",
                 },
                 {
-                    title: "清障人员数量",
-                    field: "midWreckerUserCount",
+                    title: "巡查清障队伍数量",
+                    field: "roadAndWreckerCount",
+                    align: "center",
+                },
+                {
+                    title: "队伍总数",
+                    field: "total",
                     align: "center",
                 },
             ],

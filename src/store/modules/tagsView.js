@@ -18,6 +18,8 @@ const mutations = {
     state.visitedViews.push(
       Object.assign({}, view, {
         title: view.meta.title || 'no-name'
+
+        
       })
     )
   },

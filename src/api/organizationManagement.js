@@ -144,3 +144,35 @@ export function reqPatrolTimesNameList() {
     // data:data
   })
 }
+
+
+// 获取情况概览-公司部门信息
+export function getStatDept(data) {
+  return request({
+    url: `/orgManager/count/statDept`,
+    method: 'post',
+    data:data
+  })
+}
+
+// 修改公司部门信息
+export function updateDept(data) {
+  return request({
+    url: `/orgManager/count/updateDept`,
+    method: 'post',
+    data:data
+  })
+}
+
+
+// 获取情况概览-人员概况
+export function getStatPerson(data) {
+  let companyType = data ? data.companyType : ''
+  return request({
+    url: `/orgManager/count/statPerson?companyType=${companyType}`,
+    method: 'get',
+    data:data
+  })
+}
+
+

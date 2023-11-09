@@ -126,7 +126,7 @@ export default {
 
     toAllMessage() {
       this.$router.push({
-        path: "/system/allMessage",
+        path: "/allMessage/allMessage",
       })
     },
     toggleSideBar() {

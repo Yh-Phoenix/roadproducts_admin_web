@@ -282,6 +282,8 @@ export default {
       const res = await getStandardizationList(param)
       this.table.datas = res.rows
       this.table.page.total = res.total
+
+      
       this.table.loading = false
     }
   }

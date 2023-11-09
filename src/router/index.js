@@ -68,17 +68,17 @@ export const constantRoutes = [
     component: () => import('@/views/error/401'),
     hidden: true
   },
-  {
-  path: '/allMessage',
-  component: Layout,
-  redirect: 'allMessage',
-  children: [
-    {
-      path: '/allMessage',
-      component: () => import('@/views/allMessage'),
-    },
-  ]
-},
+//   {
+//   path: '/allMessage',
+//   component: Layout,
+//   redirect: 'allMessage',
+//   children: [
+//     {
+//       path: '/allMessage',
+//       component: () => import('@/views/allMessage'),
+//     },
+//   ]
+// },
  
   {
     path: '',
@@ -111,6 +111,7 @@ export const constantRoutes = [
 
 // 动态路由，基于用户权限动态去加载
 export const dynamicRoutes = [
+  
   {
     path: '/system/user-auth',
     component: Layout,

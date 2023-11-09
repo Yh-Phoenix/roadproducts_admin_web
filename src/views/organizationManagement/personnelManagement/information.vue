@@ -1,6 +1,6 @@
 <!-- 人员管理/人员信息 -->
 <template>
-    <div class="information" style="padding: 25px 0;">
+    <div class="information" style="padding: 25px;">
         <el-form :inline="true" ref="ruleForm" :model="formInline" class="demo-form-inline">
             <el-form-item label="公司名称：" prop="companyId" label-width="140px">
                 <el-select v-model="formInline.companyId" clearable @change="changeCompany" placeholder="请选择">

@@ -43,8 +43,8 @@
                         </el-form-item> -->
 
                         <el-form-item label-width="100px" label="所属部门：" prop="orgId">
-                            <el-cascader :key="cascaderKey" :disabled="!departmentalList" :options="departmentalList"
-                                @change="handleChange" :props="{ value: 'id' }"></el-cascader>
+                            <el-cascader ref="cascader" :key="cascaderKey" :disabled="!departmentalList"
+                                :options="departmentalList" @change="handleChange" :props="{ value: 'id' }"></el-cascader>
                         </el-form-item>
 
 
@@ -60,7 +60,7 @@
 
         </div>
 
-        <div class="card-list" v-show="personnelAgeVO">
+        <div class="card-list" v-show="personnelAgeVO && (type == 1 || !type)">
             <ChartCard :title="'人员年龄统计'">
                 <div id="rynltjEcharts" style="height: 240px; width: 100%"></div>
             </ChartCard>
@@ -68,9 +68,12 @@
                 <div id="ryxbtjEcharts" style="height: 240px; width: 100%"></div>
             </ChartCard>
             <ChartCard :title="'人员角色统计'">
-                <div id="rygwtjEcharts" ref="rygwtjEcharts" style="height: 240px; width: 100%"></div>
+                <div id="rygwtjEcharts" ref="rygwtjEcharts" style="height: 300px; width: 100%"></div>
             </ChartCard>
 
+        </div>
+
+        <div class="card-list" v-show="personnelAgeVO && (type == 2 || !type)">
             <ChartCard :title="'车辆工作分类统计'">
                 <div id="clgzflEcharts" style="height: 240px; width: 100%"></div>
             </ChartCard>
@@ -105,6 +108,7 @@ import { getStatisticalData } from '@/api/organizationalStructure'
 import * as echarts from 'echarts';
 
 export default {
+    props: ['type'],
     data() {
         return {
             isPower: false,
@@ -175,6 +179,7 @@ export default {
         this.getDptData()
     },
     mounted() {
+
         this.$store.getters.userInfo.roles.map((item) => {
             if (item.roleKey == 'jtld' || item.admin) {
                 this.isPower = true
@@ -216,6 +221,8 @@ export default {
         selectCompany(v) {
             // 为了保证部门级联选择器 数据切换为空时报错 加一个key去识别
             this.cascaderKey++
+            this.departmentalList = []
+            this.formInline.orgId = null
             getDepartmentList(v).then(({ data }) => {
                 // console.log(data);
                 this.departmentalList = data
@@ -233,9 +240,13 @@ export default {
         // 公司类型选择方法
         async selectOrgType(v) {
             this.formInline.companyId = null
+            this.formInline.orgId = null
+            this.$refs.cascader.checkedValue = []
+
+            // console.log(this.$refs.cascader);
             const { data } = await getDeptList({ parentId: v, status: 0 });
             this.depList = data;
-            console.log(data);
+            // console.log(data);
         },
 
         // 获取统计数据
@@ -256,7 +267,7 @@ export default {
 
         // dom:绑定元素id dataArr:传入的数据 也就是echart需要的[{value:'',name:''}] type:echarts图类型(默认是饼图)
         // 注意id 和echarts对象名字一样就不需要传echarts对象 如果不一致请传echarts对象 this.$data[dom]就是 如果不一致请传echarts对象
-        initEchartFn(dom, dataArr, type, xDataArr, isZoom) { //isZoom是否开启滚动条
+        initEchartFn(dom, dataArr, type, xDataArr, isZoom, isTilted) { //isZoom是否开启滚动条 //x轴 isTilted是否倾斜
             //饼状图(中间空)方法 
             this.$data[dom] = echarts.init(document.getElementById(dom));
 
@@ -271,18 +282,27 @@ export default {
                     height: 3
                 }] : ''
 
+                let axisLabel = isTilted ? {
+                    interval: 0,
+                    rotate: 30
+                } : { interval: 0 }
+
                 this.$nextTick(() => {
                     // 绘制图表
                     this.$data[dom].setOption({
                         tooltip: {
                             trigger: 'item'
                         },
+                        grid: {
+                            left: '3%',
+                            right: '6%',
+                            bottom: '1%',
+                            containLabel: true
+                        },
                         // color: ['#00A2FF', '#32C5E9', '#FFDB5C', '#FF9F7F', '#00A2FF'],
                         xAxis: {
                             data: xDataArr,
-                            axisLabel: {
-                                interval: 0,
-                            }
+                            axisLabel: axisLabel
                         },
 
                         dataZoom: dataZoom,
@@ -432,7 +452,7 @@ export default {
 
             let dataArr = this.personnelAgeVO.map(t => {
                 return { value: t.data, name: t.name }
-            }).reverse()
+            })
 
             // 人员年龄统计echart图初始化
             this.initEchartFn('rynltjEcharts', dataArr)
@@ -487,7 +507,6 @@ export default {
 
             })
 
-            // console.log(clzlcArr);
             this.initEchartFn('clzlcEcharts', clzlcArr)
 
 
@@ -510,7 +529,7 @@ export default {
                 rygwXArr.push(item.name)
                 return item.data * 1
             })
-            this.initEchartFn('rygwtjEcharts', rygwArr, 'bar', rygwXArr)
+            this.initEchartFn('rygwtjEcharts', rygwArr, 'bar', rygwXArr, false, true)
 
 
 
@@ -525,10 +544,9 @@ export default {
         },
 
         async getDptData() {
-            // console.log(deptId);
             const { data } = await getDeptList({ parentId: 100, status: 0 });
             this.companyTypeList = data;
-            console.log(data);
+            // console.log(data);
         },
     },
 }
@@ -538,7 +556,7 @@ export default {
 .statistical-analysis {
     min-height: 1036px;
     background-color: #ecf0f4;
-    padding: 15px;
+    // padding: 15px;
 
     .params {
         height: 65px;
@@ -549,7 +567,7 @@ export default {
 
     .card-list {
         width: 100%;
-        min-height: 100vh;
+        // min-height: 100vh;
         display: flex;
         justify-content: space-between;
         flex-wrap: wrap;

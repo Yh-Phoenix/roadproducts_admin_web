@@ -1,32 +1,42 @@
 <!-- 人员管理/人员概况 -->
 <template>
-    <div class="personnel-overview" style="padding: 25px;">
-        <div class="card-cont">
-            <div class="total-company">
-                <vxe-grid border :header-cell-style="{ background: '#eef6fa', color: '#000' }" highlight-hover-row
-                    auto-resize max-height="600" :loading="table.loading" :columns="columns" :data="table.datas">
-                </vxe-grid>
-            </div>
-            <div class="query-list" style="padding: 20px">
-                <el-select v-model="companyType" clearable placeholder="请选择公司类型">
-                    <el-option v-for="item in companyTypeList" :key="item.dictValue" :label="item.dictLabel"
-                        :value="item.dictValue"></el-option>
-                </el-select>
+    <div class="personnel-overview">
 
-                <el-button style="margin-left: 10px" type="primary" @click="onSubmit()">查询</el-button>
-            </div>
+        <el-tabs v-model="activeName">
+            <el-tab-pane label="人员数量" name="numbers">
+                <div class="card-cont">
 
-            <el-table :data="tableData" border :loading="loading" row-key="id"
-                :header-cell-style="{ background: '#eef6fa' }">
-                <el-table-column prop="companyDesc" label="公司名称" />
-                <el-table-column prop="midRoadCount" label="路网保障中队数量" />
-                <el-table-column prop="midRoadUserCount" label="路网保障中队工作人员数量" />
-                <el-table-column prop="midWreckerCount" label="清障队伍数量" />
-                <el-table-column prop="midWreckerUserCount" label="清障人员数量" />
-                <el-table-column prop="total" label="路网保障及清障总人数统计" />
-            </el-table>
-        </div>
+                    <div class="table-card">
+                        <vxe-grid border :header-cell-style="{ background: '#eef6fa', color: '#000' }" highlight-hover-row
+                            auto-resize max-height="600" :loading="table.loading" :columns="columns" :data="table.datas">
+                        </vxe-grid>
+                    </div>
 
+
+                    <div class="table-card">
+                        <el-select v-model="companyType" clearable placeholder="请选择公司类型">
+                            <el-option v-for="item in companyTypeList" :key="item.dictValue" :label="item.dictLabel"
+                                :value="item.dictValue"></el-option>
+                        </el-select>
+
+                        <el-button style="margin: 20px 10px;" type="primary" @click="onSubmit()">查询</el-button>
+
+
+
+                        <vxe-grid border :header-cell-style="{ background: '#eef6fa', color: '#000' }" highlight-hover-row
+                            auto-resize max-height="800" :loading="loading" :columns="columns2" :data="tableData">
+                        </vxe-grid>
+
+                    </div>
+
+
+                </div>
+            </el-tab-pane>
+
+            <el-tab-pane lazy label="统计分析" name="statistics">
+                <statiscalAnalysis :type="1" />
+            </el-tab-pane>
+        </el-tabs>
     </div>
 </template>
 
@@ -34,12 +44,16 @@
 <script>
 import {
     reqAllRoadInfo,
+    getStatPerson
 } from "@/api/organizationManagement";
-import {  getDictList } from "@/api/common.js";
+import { getDictList } from "@/api/common.js";
+import statiscalAnalysis from '../statisticalAnalysis/index.vue'
 
 export default {
+    components: { statiscalAnalysis },
     data() {
         return {
+            activeName: 'numbers',
             tableData: [],
             loading: false,
             // 表格配置
@@ -77,25 +91,135 @@ export default {
                     align: "center",
                 },
                 {
-                    title: "路网保障中队数量",
-                    field: "midRoadCount",
+                    title: "清障人数",
+                    field: "qzCount",
                     align: "center",
                 },
                 {
-                    title: "路网保障中队工作人员数量",
-                    field: "midRoadUserCount",
+                    title: "巡查人数",
+                    field: "xcCount",
                     align: "center",
                 },
                 {
-                    title: "清障队伍数量",
-                    field: "midWreckerCount",
+                    title: "巡查清障重叠人数",
+                    field: "overlapCount",
                     align: "center",
                 },
                 {
-                    title: "清障人员数量",
-                    field: "midWreckerUserCount",
+                    title: "巡查及清障人员总数",
+                    field: "intersectionCount",
                     align: "center",
                 },
+                {
+                    title: "大队长人数",
+                    field: "ddzCount",
+                    align: "center",
+                },
+                {
+                    title: "副大队长人数",
+                    field: "fddzCount",
+                    align: "center",
+                },
+                {
+                    title: "大队内勤人员人数",
+                    field: "ddnqCount",
+                    align: "center",
+                },
+                {
+                    title: "中队长人数",
+                    field: "zdzCount",
+                    align: "center",
+                },
+                {
+                    title: "副中队长人数",
+                    field: "fzdzCount",
+                    align: "center",
+                },
+                {
+                    title: "中队内勤人数",
+                    field: "zdnqCount",
+                    align: "center",
+                },
+                {
+                    title: "清障救援站长人数",
+                    field: "qzZZCount",
+                    align: "center",
+                },
+                {
+                    title: "清障救援副站长人数",
+                    field: "qzFZZCount",
+                    align: "center",
+                },
+
+            ],
+
+            columns2: [
+                {
+                    title: "公司名",
+                    field: "companyName",
+                    align: "center",
+                },
+                {
+                    title: "清障人数",
+                    field: "qzCount",
+                    align: "center",
+                },
+                {
+                    title: "巡查人数",
+                    field: "xcCount",
+                    align: "center",
+                },
+                {
+                    title: "巡查清障重叠人数",
+                    field: "overlapCount",
+                    align: "center",
+                },
+                {
+                    title: "巡查及清障人员总数",
+                    field: "intersectionCount",
+                    align: "center",
+                },
+                {
+                    title: "大队长人数",
+                    field: "ddzCount",
+                    align: "center",
+                },
+                {
+                    title: "副大队长人数",
+                    field: "fddzCount",
+                    align: "center",
+                },
+                {
+                    title: "大队内勤人员人数",
+                    field: "ddnqCount",
+                    align: "center",
+                },
+                {
+                    title: "中队长人数",
+                    field: "zdzCount",
+                    align: "center",
+                },
+                {
+                    title: "副中队长人数",
+                    field: "fzdzCount",
+                    align: "center",
+                },
+                {
+                    title: "中队内勤人数",
+                    field: "zdnqCount",
+                    align: "center",
+                },
+                {
+                    title: "清障救援站长人数",
+                    field: "qzZZCount",
+                    align: "center",
+                },
+                {
+                    title: "清障救援副站长人数",
+                    field: "qzFZZCount",
+                    align: "center",
+                },
+
             ],
 
         };
@@ -107,17 +231,20 @@ export default {
         async getData() {
             this.table.loading = true;
             this.loading = true
-            const res4 = await reqAllRoadInfo();
+            const res4 = await getStatPerson();
             this.tableData = res4.data || [];
 
             this.tableData.map((t) => {
-                if (!t.companyDesc) {
+                if (!t.companyName) {
                     this.table.datas.push(t);
                 }
             });
             this.tableData = this.tableData.filter((t) => {
-                return t.companyDesc;
+                return t.companyName;
             });
+
+            this.table.datas = this.table.datas.reverse()
+        
 
             this.table.loading = false;
             this.loading = false
@@ -131,10 +258,10 @@ export default {
         async onSubmit() {
             this.loading = true
 
-            const res4 = await reqAllRoadInfo({ companyType: this.companyType });
+            const res4 = await getStatPerson({ companyType: this.companyType });
             this.tableData = res4.data || [];
             this.tableData = this.tableData.filter((t) => {
-                return t.companyDesc;
+                return t.companyName;
             });
             this.loading = false
 
@@ -142,3 +269,28 @@ export default {
     },
 }
 </script>
+
+<style lang="scss" scoped>
+::v-deep .el-tabs__nav-wrap {
+    background: #FFF;
+    padding: 15px;
+}
+
+.personnel-overview {
+    padding: 25px;
+    background-color: #ecf0f4;
+
+
+    .card-cont {
+
+        .table-card {
+            padding: 15px;
+            background-color: #fff;
+            margin-bottom: 15px;
+            
+        }
+    }
+
+
+}
+</style>
