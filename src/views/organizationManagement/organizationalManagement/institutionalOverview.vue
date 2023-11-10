@@ -133,6 +133,9 @@ export default {
                 }
             });
             this.tableData = this.tableData.filter((t) => {
+                if (t.companyType=='总计') {
+                    t.companyDesc = '总计'
+                }
                 return t.companyDesc;
             });
 

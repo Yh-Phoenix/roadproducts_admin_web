@@ -2,7 +2,7 @@
     <div class="information" style="padding: 25px 0;">
         <el-form :inline="true" ref="ruleForm" :model="formInline" class="demo-form-inline">
             <el-form-item label="公司名称：" prop="companyId" label-width="140px">
-                <el-select v-model="formInline.companyId" clearable @change="changeCompany" placeholder="请选择">
+                <el-select :disabled="isChoice" v-model="formInline.companyId" clearable @change="changeCompany" placeholder="请选择">
                     <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                         :value="item.deptId"></el-option>
                 </el-select>
@@ -25,7 +25,9 @@ export default {
             },
             depList: [],
             currentData: {},
-            curretnCompanyId: ''
+            curretnCompanyId: '',
+            // 公司名称下拉框是否可选
+            isChoice: false
         };
     },
     created() {
@@ -40,6 +42,8 @@ export default {
                 if (t.deptId == this.curretnCompanyId) {
                     this.changeCompany(t.deptId)
                     this.formInline.companyId = t.deptId
+                    this.isChoice = true
+
                 }
             })
             // console.log(res2);

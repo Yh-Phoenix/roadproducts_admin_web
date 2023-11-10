@@ -24,7 +24,7 @@
 
 
                         <vxe-grid border :header-cell-style="{ background: '#eef6fa', color: '#000' }" highlight-hover-row
-                            auto-resize max-height="800" :loading="loading" :columns="columns2" :data="tableData">
+                            auto-resize  :loading="loading" :columns="columns2" :data="tableData">
                         </vxe-grid>
 
                     </div>
@@ -235,11 +235,21 @@ export default {
             this.tableData = res4.data || [];
 
             this.tableData.map((t) => {
+
+           
+
                 if (!t.companyName) {
                     this.table.datas.push(t);
                 }
+
+
+
             });
             this.tableData = this.tableData.filter((t) => {
+                if (t.companyType=='总计') {
+                    t.companyName = '总计'
+                }
+
                 return t.companyName;
             });
 

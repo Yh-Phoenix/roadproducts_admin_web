@@ -2,7 +2,8 @@
     <div class="information" style="padding: 25px">
         <el-form :inline="true" ref="ruleForm" :model="formInline" class="demo-form-inline">
             <el-form-item label="公司名称：" prop="companyId" label-width="100px">
-                <el-select v-model="formInline.companyId" clearable @change="changeCompany" placeholder="请选择">
+                <el-select :disabled="isChoice" v-model="formInline.companyId" clearable @change="changeCompany"
+                    placeholder="请选择">
                     <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                         :value="item.deptId"></el-option>
                 </el-select>
@@ -43,7 +44,8 @@
                             <p v-show="!editStatus">
                                 {{ scope.row.deptAddress }}
                             </p>
-                            <el-input v-show="editStatus" @change='setFocus(scope.row, "deptId", "deptAddress")'
+                            <el-input v-show="editStatus"
+                                @change='setFocus(scope.row, { identificationId: "deptId", label: "deptAddress", tableLabel: "companyDeptList" })'
                                 v-model="scope.row.deptAddress" />
                         </template>
                     </el-table-column>
@@ -52,7 +54,8 @@
                             <p v-show="!editStatus">
                                 {{ scope.row.principal }}
                             </p>
-                            <el-input v-show="editStatus" @change='setFocus(scope.row, "deptId", "principal")'
+                            <el-input v-show="editStatus"
+                                @change='setFocus(scope.row, { identificationId: "deptId", label: "principal", tableLabel: "companyDeptList" })'
                                 v-model="scope.row.principal" />
                         </template>
                     </el-table-column>
@@ -61,7 +64,8 @@
                             <p v-show="!editStatus">
                                 {{ scope.row.contactInformation }}
                             </p>
-                            <el-input v-show="editStatus" @change='setFocus(scope.row, "deptId", "contactInformation")'
+                            <el-input v-show="editStatus"
+                                @change='setFocus(scope.row, { identificationId: "deptId", label: "contactInformation", tableLabel: "companyDeptList" })'
                                 v-model="scope.row.contactInformation" />
                         </template>
 
@@ -74,7 +78,8 @@
                             <p v-show="!editStatus">
                                 {{ scope.row.remark }}
                             </p>
-                            <el-input v-show="editStatus" @change='setFocus(scope.row, "deptId", "remark")'
+                            <el-input v-show="editStatus"
+                                @change='setFocus(scope.row, { identificationId: "deptId", label: "remark", tableLabel: "companyDeptList" })'
                                 v-model="scope.row.remark" />
                         </template>
                     </el-table-column>
@@ -107,7 +112,7 @@
                 </el-button>
                 <el-table :data="tableData.patrolList" border :loading="loading" row-key="companyId"
                     :header-cell-style="{ background: '#eef6fa' }">
-                    <el-table-column prop="orgDesc" label="部门名称" />
+                    <el-table-column prop="companyDesc" label="部门名称" />
                     <el-table-column prop="orgDesc" label="所辖机构" />
                     <el-table-column prop="deptFunctions" label="机构职能" />
                     <el-table-column prop="location" label="办公驻地">
@@ -115,7 +120,8 @@
                             <p v-show="!editStatus2">
                                 {{ scope.row.location }}
                             </p>
-                            <el-input v-show="editStatus2" @change='setFocus(scope.row, "orgDesc", "location")'
+                            <el-input v-show="editStatus2"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "location", tableLabel: "patrolList" })'
                                 v-model="scope.row.location" />
                         </template>
                     </el-table-column>
@@ -125,7 +131,8 @@
                             <p v-show="!editStatus2">
                                 {{ scope.row.midUserName }}
                             </p>
-                            <el-input v-show="editStatus2" @change='setFocus(scope.row, "orgDesc", "midUserName")'
+                            <el-input v-show="editStatus2"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "midUserName", tableLabel: "patrolList" })'
                                 v-model="scope.row.midUserName" />
                         </template>
                     </el-table-column>
@@ -134,14 +141,15 @@
                             <p v-show="!editStatus2">
                                 {{ scope.row.phone }}
                             </p>
-                            <el-input v-show="editStatus2" @change='setFocus(scope.row, "orgDesc", "phone")'
+                            <el-input v-show="editStatus2"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "phone", tableLabel: "patrolList" })'
                                 v-model="scope.row.phone" />
                         </template>
 
                     </el-table-column>
                     <el-table-column prop="deptPersonCount" label="管辖路线编号及名称">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.roadCode }} {{ t.roadDesc }}
                             </p>
                         </template>
@@ -149,7 +157,7 @@
 
                     <el-table-column prop="startLocationDesc" label="管辖起点名称">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.startLocationDesc }}
                             </p>
                         </template>
@@ -157,7 +165,7 @@
 
                     <el-table-column prop="" label="管辖起点桩号">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.startLineKmLevel }} + {{ t.startLineMLevel }}
                             </p>
                         </template>
@@ -165,7 +173,7 @@
 
                     <el-table-column prop="" label="管辖终点桩号">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.endLineKmLevel }} + {{ t.endLineMLevel }}
                             </p>
                         </template>
@@ -173,7 +181,7 @@
 
                     <el-table-column prop="" label="管辖总里程(km)">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.sumManagerRoadDistance }}
                             </p>
                         </template>
@@ -181,7 +189,7 @@
 
                     <el-table-column prop="" label="主线里程(km)">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.mainRoadDistance }}
                             </p>
                         </template>
@@ -189,7 +197,7 @@
 
                     <el-table-column prop="" label="匝道、连接线里程(km)">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.rampLineDistance }}
                             </p>
                         </template>
@@ -203,7 +211,8 @@
                             <p v-show="!editStatus2">
                                 {{ scope.row.remark }}
                             </p>
-                            <el-input v-show="editStatus2" @change='setFocus(scope.row, "orgDesc", "remark")'
+                            <el-input v-show="editStatus2"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "remark", tableLabel: "patrolList" })'
                                 v-model="scope.row.remark" />
                         </template>
                     </el-table-column>
@@ -237,7 +246,7 @@
                 </el-button>
                 <el-table :data="tableData.clearanceList" border :loading="loading" row-key="companyId"
                     :header-cell-style="{ background: '#eef6fa' }">
-                    <el-table-column prop="orgDesc" label="部门名称" />
+                    <el-table-column prop="companyDesc" label="部门名称" />
                     <el-table-column prop="orgDesc" label="所辖机构" />
                     <el-table-column prop="deptFunctions" label="机构职能" />
                     <el-table-column prop="location" label="办公驻地">
@@ -245,7 +254,8 @@
                             <p v-show="!editStatus3">
                                 {{ scope.row.location }}
                             </p>
-                            <el-input v-show="editStatus3" @change='setFocus(scope.row, "orgDesc", "location")'
+                            <el-input v-show="editStatus3"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "location", tableLabel: "clearanceList" })'
                                 v-model="scope.row.location" />
                         </template>
                     </el-table-column>
@@ -255,7 +265,8 @@
                             <p v-show="!editStatus3">
                                 {{ scope.row.midUserName }}
                             </p>
-                            <el-input v-show="editStatus3" @change='setFocus(scope.row, "orgDesc", "midUserName")'
+                            <el-input v-show="editStatus3"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "midUserName", tableLabel: "clearanceList" })'
                                 v-model="scope.row.midUserName" />
                         </template>
                     </el-table-column>
@@ -264,14 +275,15 @@
                             <p v-show="!editStatus3">
                                 {{ scope.row.phone }}
                             </p>
-                            <el-input v-show="editStatus3" @change='setFocus(scope.row, "orgDesc", "phone")'
+                            <el-input v-show="editStatus3"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "phone", tableLabel: "clearanceList" })'
                                 v-model="scope.row.phone" />
                         </template>
 
                     </el-table-column>
                     <el-table-column prop="" label="管辖路线编号及名称">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.roadCode }} {{ t.roadDesc }}
                             </p>
                         </template>
@@ -279,7 +291,7 @@
 
                     <el-table-column prop="startLocationDesc" label="管辖起点名称">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.startLocationDesc }}
                             </p>
                         </template>
@@ -287,7 +299,7 @@
 
                     <el-table-column prop="" label="管辖起点桩号">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.startLineKmLevel }} + {{ t.startLineMLevel }}
                             </p>
                         </template>
@@ -295,7 +307,7 @@
 
                     <el-table-column prop="" label="管辖终点桩号">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.endLineKmLevel }} + {{ t.endLineMLevel }}
                             </p>
                         </template>
@@ -303,7 +315,7 @@
 
                     <el-table-column prop="" label="管辖总里程(km)">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.sumManagerRoadDistance }}
                             </p>
                         </template>
@@ -311,7 +323,7 @@
 
                     <el-table-column prop="" label="主线里程(km)">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.mainRoadDistance }}
                             </p>
                         </template>
@@ -319,7 +331,7 @@
 
                     <el-table-column prop="" label="匝道、连接线里程(km)">
                         <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.rampLineDistance }}
                             </p>
                         </template>
@@ -333,7 +345,8 @@
                             <p v-show="!editStatus3">
                                 {{ scope.row.remark }}
                             </p>
-                            <el-input v-show="editStatus3" @change='setFocus(scope.row, "deptId", "remark")'
+                            <el-input v-show="editStatus3"  
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "remark", tableLabel: "clearanceList" })'
                                 v-model="scope.row.remark" />
                         </template>
                     </el-table-column>
@@ -362,8 +375,8 @@ export default {
             editStatus3: false,
             showCont: {
                 first: true,
-                second: false,
-                thirda: false,
+                second: true,
+                thirda: true,
             },
             formInline: {
                 companyId: ''
@@ -380,7 +393,9 @@ export default {
                 companyDeptList: [],
                 patrolList: [],
             },
-            loading: true
+            loading: true,
+            // 公司名称下拉框是否可选
+            isChoice: false
         };
     },
 
@@ -406,13 +421,29 @@ export default {
             }
         },
 
-        // 参数二:标识id  参数三:要修改的字段
-        setFocus(row, identificationId, label) {
-            this.tableData.companyDeptList.map(t => {
+        // identificationId:标识id  label:要修改的字段 tableLabel:表格数据中的哪个
+        setFocus(row, { identificationId = '', label = '', tableLabel = '' }) {
+            this.tableData[tableLabel].map(t => {
                 if (t[identificationId] == row[identificationId]) {
                     t[label] = row[label]
                 }
             })
+
+
+            // 为了避免同一中队两个都有  比如一中队的机构职能是:巡查、清障   这样一个修改了 另一个也需修改 不然另一个会覆盖掉你所修改的
+            if (tableLabel == 'patrolList') {
+                this.tableData.clearanceList.map(t => {
+                    if (t.orgId == row.orgId) {
+                        t[label] = row[label]
+                    }
+                })
+            } else if (tableLabel == 'clearanceList') {
+                this.tableData.patrolList.map(t => {
+                    if (t.orgId == row.orgId) {
+                        t[label] = row[label]
+                    }
+                })
+            }
 
         },
 
@@ -425,10 +456,13 @@ export default {
 
             const res2 = await getDeptListByUser();
             this.depList = res2.data;
+
+            // console.log(this.curretnCompany);
             this.depList.map(t => {
                 if (t.deptId == this.curretnCompany.companyId) {
                     this.formInline.companyId = t.deptId
                     this.changeCompany(this.curretnCompany.companyId)
+                    this.isChoice = true
                 }
             })
 
@@ -500,5 +534,4 @@ export default {
             }
         }
     }
-}
-</style>
+}</style>

@@ -223,6 +223,15 @@
             </div>
           </el-col>
 
+          <el-col :span="4" v-if="item.carCondition=='异常'">
+            <div class="tb_item">
+              <div class="left">车况描述:</div>
+              <div class="right" :title="item.carConditionDesc">
+                {{ item.carConditionDesc }}
+              </div>
+            </div>
+          </el-col>
+
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">收车时间:</div>
