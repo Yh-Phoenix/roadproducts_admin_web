@@ -27,6 +27,14 @@
       <el-form-item label="姓名" prop="nickName">
         <el-input v-model="formInline.nickName" placeholder="请输入" style="width: 100%" />
       </el-form-item>
+
+
+      <el-form-item label="是否为用户" prop="status">
+        <el-select v-model="formInline.status" clearable placeholder="请选择">
+          <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
+        </el-select>
+      </el-form-item>
+
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
         <el-button @click="resetForm('ruleForm')">重置</el-button>
@@ -41,7 +49,14 @@
 
 
         <template #status="{ row }">
-          {{ row.status == 0 ? '是' : row.status == 2 ? '否' : '-' }}
+
+
+          <span v-if="!isSwitch">{{ row.status == 0 ? '是' : row.status == 1 ? '否' : '-' }}</span>
+
+          <el-switch v-else v-model="row.status" active-value="0" inactive-value="1"
+            @change="handleStatusChange(row)"></el-switch>
+
+
         </template>
         <template #sex="{ row }">
           {{ row.sex == 0 ? '男' : row.sex == 1 ? '女' : '-' }}
@@ -51,7 +66,18 @@
         </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleEdit(row)">修改</el-button>
-          <el-button type="text" @click="handleDel(row)">删除</el-button>
+          <el-button type="text" @click="handleDel(row)" style=" margin-right: 5px;">删除</el-button>
+
+          <el-dropdown @command="(command) => handleCommand(command, row)"
+            v-hasPermi="['organizationManagement:personnel:information:resetPwd']">
+            <el-button type="text">更多</el-button>
+            <el-dropdown-menu slot="dropdown">
+              <el-dropdown-item command="handleResetPwd" icon="el-icon-key"
+                v-hasPermi="['organizationManagement:personnel:information:resetPwd']">重置密码</el-dropdown-item>
+              <!-- <el-dropdown-item command="handleAuthRole" icon="el-icon-circle-check"
+                v-hasPermi="['system:user:edit']">分配角色</el-dropdown-item> -->
+            </el-dropdown-menu>
+          </el-dropdown>
         </template>
       </vxe-grid>
     </div>
@@ -66,7 +92,7 @@
 <script >
 import { getDeptList, getDictList, getPostList } from "@/api/common.js";
 import { reqUserDel } from "@/api/organizationManagement.js";
-import { listUser } from "@/api/system/user.js";
+import { listUser, resetUserPwd, changeUserStatus } from "@/api/system/user.js";
 import { TreeDept } from "@/api/system/dept";
 
 // import {
@@ -101,6 +127,18 @@ export default {
   },
   data() {
     return {
+      // 是否有改变账号状态的开关
+      isSwitch: false,
+      statusList: [
+        {
+          label: '是',
+          status: 0
+        },
+        {
+          label: '否',
+          status: 1
+        }
+      ],
       cascaderKey: 0,
       isShowAdd: false,
       isShowUser: false,
@@ -225,8 +263,60 @@ export default {
 
   created() {
 
+    if (this.$store.getters.userInfo.admin) {
+      this.isSwitch = true
+      return
+    }
+
+    this.$store.getters.permissions.map(t => {
+      if (t == 'organizationManagement:personnel:information:switch') {
+        this.isSwitch = true
+      }
+    })
   },
   methods: {
+
+    // 用户状态修改
+    handleStatusChange(row) {
+      let text = row.status === "0" ? "启用" : "停用";
+      this.$modal.confirm('确认要"' + text + '""' + row.userName + '"用户吗？').then(function () {
+        return changeUserStatus(row.userId, row.status);
+      }).then(() => {
+        this.$modal.msgSuccess(text + "成功");
+      }).catch(function () {
+        row.status = row.status === "0" ? "1" : "0";
+      });
+    },
+
+    // 更多操作触发
+    handleCommand(command, row) {
+      switch (command) {
+        case "handleResetPwd":
+          this.handleResetPwd(row);
+          break;
+        case "handleAuthRole":
+          this.handleAuthRole(row);
+          break;
+        default:
+          break;
+      }
+    },
+
+    /** 重置密码按钮操作 */
+    handleResetPwd(row) {
+      this.$prompt('请输入"' + row.userName + '"的新密码', "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        closeOnClickModal: false,
+        inputPattern: /^.{8,20}$/,
+        inputErrorMessage: "用户密码长度必须介于 8 和 20 之间"
+      }).then(({ value }) => {
+        resetUserPwd(row.userId, value).then(response => {
+          this.$modal.msgSuccess("修改成功，新密码是：" + value);
+        });
+      }).catch(() => { });
+    },
+
     _notice() {
       this.getData();
     },

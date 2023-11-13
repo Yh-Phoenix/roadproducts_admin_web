@@ -125,7 +125,7 @@
             <el-form-item label="是否为用户" prop="status">
               <el-select v-model="form.status" placeholder="请选择" class="width100">
                 <el-option label="是" value="0" />
-                <el-option label="否" value="2" />
+                <el-option label="否" value="1" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -614,8 +614,8 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         closeOnClickModal: false,
-        inputPattern: /^.{5,20}$/,
-        inputErrorMessage: "用户密码长度必须介于 5 和 20 之间"
+        inputPattern: /^.{8,20}$/,
+        inputErrorMessage: "用户密码长度必须介于 8 和 20 之间"
       }).then(({ value }) => {
         resetUserPwd(row.userId, value).then(response => {
           this.$modal.msgSuccess("修改成功，新密码是：" + value);
