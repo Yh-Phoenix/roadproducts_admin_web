@@ -33,8 +33,8 @@
                   :value="item.deptId"
                 ></el-option>
               </el-select> -->
-              <el-cascader style="color: #000;" ref="cascader" v-model="ruleForm.orgId" :options="DWList" :props="{ value: 'id' }"
-                :placeholder="pleasett" :show-all-levels="false"></el-cascader>
+              <el-cascader style="color: #000;" ref="cascader" v-model="ruleForm.orgId" :options="DWList"
+                :props="{ value: 'id' }" :placeholder="pleasett" :show-all-levels="false"></el-cascader>
             </el-form-item></el-col>
           <!-- <el-col :span="9">
             <el-form-item label="购置/调拨日期：" prop="purchaseDate">
@@ -125,6 +125,7 @@
         </el-row>
         <el-row>
           <el-col :span="9">
+
             <el-form-item label="能源类型：" prop="energy_type">
               <el-select v-model="ruleForm.energyType" clearable placeholder="请选择">
                 <el-option v-for="item in nylxList" :key="item.dictValue" :label="item.dictLabel"
@@ -132,6 +133,10 @@
           <el-col :span="9">
             <el-form-item label="车辆编号：" prop="vehicleNumber">
               <el-input v-model="ruleForm.vehicleNumber" /> </el-form-item></el-col>
+         
+        </el-row>
+
+        <el-row>
           <el-col :span="9">
             <el-form-item label="现有里程：" prop="publishedMileage">
               <el-input v-model="ruleForm.publishedMileage">
@@ -139,6 +144,7 @@
               </el-input>
             </el-form-item></el-col>
         </el-row>
+
         <el-row>
           <el-form-item label="照片：" prop="vehiclePic">
             <upload v-model="ruleForm.vehiclePic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
@@ -398,6 +404,7 @@ export default {
     resetForm(formName) {
       this.ruleForm.orgId = undefined;
       this.ruleForm.energyType = undefined;
+      this.pleasett = '请选择'
       this.filesList = [];
       this.imgsList = [];
       this.$refs[formName].resetFields();
@@ -437,6 +444,9 @@ export default {
         ls = [],
         ls2 = [];
       if (!ig.vehiclePic) {
+        this.imgsList = [];
+        this.filesList = [];
+        this.ruleForm.vehiclePic = ''
         return;
       }
       let obj = {

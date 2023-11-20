@@ -7,9 +7,9 @@
                    :stroke-weight="4" :icons="icons"></newPolyline>
       <!-- 行驶中车辆图标 -->
       <bm-marker :top="true" v-if="carPosition" :position="carPosition"  :icon="{
-        url: mapCar1,
-        size: { width: 50, height: 50 },
-      }"      :rotation="carRotation" :offset="{ width: 2, height: -18 }"></bm-marker>
+        url: newCar,
+        size: { width: 40, height: 50 },
+      }"       :offset="{ width: 2, height: -18 }"></bm-marker>
       <!-- 清障救援事件发生点 -->
             <bm-marker :top="true" v-if="savePositon" :position="savePositon" :icon="{
        url: mapSave,
@@ -76,6 +76,7 @@ export default {
       carPosition:null,
       savePositon:null,
       BMap:null,
+      newCar:require('@/assets/images/greencar.png'),
       mapCar1:null,
       mapCar: require('@/assets/images/car.png'),
       mapCarLeft:require('@/assets/images/car1.png'),
