@@ -1,36 +1,14 @@
 <template>
   <div class="app-container">
-    <el-dialog
-      title="车辆信息"
-      :visible.sync="isShow"
-      :isShow="show"
-      @close="[$emit('update:show', false)]"
-      append-to-body
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-    >
-      <el-form
-        :model="ruleForm"
-        :rules="rules"
-        ref="ruleForm"
-        label-width="130px"
-        class="demo-ruleForm"
-      >
+    <el-dialog title="车辆信息" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
+      :close-on-click-modal="false" :close-on-press-escape="false">
+      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="130px" class="demo-ruleForm">
         <el-row>
           <el-col :span="9">
             <el-form-item label="车辆分类：" prop="vehicleClass">
-              <el-select
-                v-model="ruleForm.vehicleClass"
-                clearable
-                placeholder="请选择"
-                @change="vehicleClassChange"
-              >
-                <el-option
-                  v-for="item in CLFLList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option>
+              <el-select v-model="ruleForm.vehicleClass" clearable placeholder="请选择" @change="vehicleClassChange">
+                <el-option v-for="item in CLFLList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -55,13 +33,9 @@
                   :value="item.deptId"
                 ></el-option>
               </el-select> -->
-              <el-cascader
-                ref="cascader"
-                :options="DWList"
-                :props="{ value: 'id' }"
-                v-model="ruleForm.orgId"
-              ></el-cascader> </el-form-item
-          ></el-col>
+              <el-cascader style="color: #000;" ref="cascader" v-model="ruleForm.orgId" :options="DWList" :props="{ value: 'id' }"
+                :placeholder="pleasett" :show-all-levels="false"></el-cascader>
+            </el-form-item></el-col>
           <!-- <el-col :span="9">
             <el-form-item label="购置/调拨日期：" prop="purchaseDate">
               <el-date-picker
@@ -74,35 +48,18 @@
           ></el-col> -->
           <el-col :span="9">
             <el-form-item label="购置/调拨日期：" prop="purchaseDate">
-              <el-date-picker
-                class="width100"
-                v-model="ruleForm.purchaseDate"
-                value-format="yyyy-MM-dd"
-                placeholder="请选择"
-              /> </el-form-item
-          ></el-col>
+              <el-date-picker class="width100" v-model="ruleForm.purchaseDate" value-format="yyyy-MM-dd"
+                placeholder="请选择" /> </el-form-item></el-col>
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="使用状态：" prop="useType">
-              <el-select
-                v-model="ruleForm.useType"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in SYZTList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option> </el-select></el-form-item
-          ></el-col>
+              <el-select v-model="ruleForm.useType" clearable placeholder="请选择">
+                <el-option v-for="item in SYZTList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option> </el-select></el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="保险配置：" prop="insuranceInfo">
-              <el-input
-                v-model="ruleForm.insuranceInfo"
-                placeholder="请输入" /></el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.insuranceInfo" placeholder="请输入" /></el-form-item></el-col>
         </el-row>
         <el-row>
           <!-- <el-col :span="9">
@@ -116,131 +73,87 @@
 
           <el-col :span="9">
             <el-form-item label="到险日期：" prop="endLineDate">
-              <el-date-picker
-                v-model="ruleForm.endLineDate"
-                placeholder="请选择"
-                value-format="yyyy-MM-dd" /></el-form-item
-          ></el-col>
+              <el-date-picker v-model="ruleForm.endLineDate" placeholder="请选择"
+                value-format="yyyy-MM-dd" /></el-form-item></el-col>
 
           <el-col :span="9">
             <el-form-item label="车辆类型：" prop="vehicleType">
-              <el-select
-                @focus="vehicleTypeFocus"
-                v-model="ruleForm.vehicleType"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-show="item.remark == remark || !item.remark"
-                  v-for="item in cllxList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option> </el-select></el-form-item
-          ></el-col>
+              <el-select @focus="vehicleTypeFocus" v-model="ruleForm.vehicleType" clearable placeholder="请选择">
+                <el-option v-show="item.remark == remark || !item.remark" v-for="item in cllxList" :key="item.dictValue"
+                  :label="item.dictLabel" :value="item.dictValue"></el-option> </el-select></el-form-item></el-col>
         </el-row>
         <el-row v-if="ruleForm.vehicleClass == 2">
           <el-col :span="9">
             <el-form-item label="车辆品牌：" prop="vehicleBrand">
-              <el-input v-model="ruleForm.vehicleBrand" /></el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.vehicleBrand" /></el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="核定载人：" prop="approvedManned">
-              <el-input v-model="ruleForm.approvedManned" /></el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.approvedManned" /></el-form-item></el-col>
         </el-row>
         <el-row v-if="ruleForm.vehicleClass == 2">
           <el-col :span="9">
             <el-form-item label="大架号码：" prop="frameNumber">
-              <el-input v-model="ruleForm.frameNumber" /></el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.frameNumber" /></el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="总质量：" prop="totalMass">
               <el-input v-model="ruleForm.totalMass">
                 <template slot="append">KG</template>
               </el-input>
-            </el-form-item></el-col
-          >
+            </el-form-item></el-col>
         </el-row>
         <el-row v-if="ruleForm.vehicleClass == 2">
           <el-col :span="9">
             <el-form-item label="发动机号码：" prop="engineNo">
-              <el-input v-model="ruleForm.engineNo" /></el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.engineNo" /></el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="车身长：" prop="vehicleLength">
               <el-input v-model="ruleForm.vehicleLength">
                 <template slot="append">mm</template>
               </el-input>
-            </el-form-item></el-col
-          >
+            </el-form-item></el-col>
         </el-row>
         <el-row v-if="ruleForm.vehicleClass == 2">
           <el-col :span="9">
             <el-form-item label="车身宽：" prop="vehicleWidth">
-              <el-input v-model="ruleForm.vehicleWidth" /></el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.vehicleWidth" /></el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="车身高：" prop="vehicleHeight">
               <el-input v-model="ruleForm.vehicleHeight">
                 <template slot="append">mm</template>
               </el-input>
-            </el-form-item></el-col
-          >
+            </el-form-item></el-col>
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="能源类型：" prop="energy_type">
-              <el-select
-                v-model="ruleForm.energyType"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in nylxList"
-                  :key="item.dictValue"
-                  :label="item.dictLabel"
-                  :value="item.dictValue"
-                ></el-option> </el-select></el-form-item
-          ></el-col>
+              <el-select v-model="ruleForm.energyType" clearable placeholder="请选择">
+                <el-option v-for="item in nylxList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option> </el-select></el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="车辆编号：" prop="vehicleNumber">
-              <el-input v-model="ruleForm.vehicleNumber" /> </el-form-item
-          ></el-col>
+              <el-input v-model="ruleForm.vehicleNumber" /> </el-form-item></el-col>
           <el-col :span="9">
             <el-form-item label="现有里程：" prop="publishedMileage">
               <el-input v-model="ruleForm.publishedMileage">
                 <template slot="append">KM</template>
               </el-input>
-            </el-form-item></el-col
-          >
+            </el-form-item></el-col>
         </el-row>
         <el-row>
           <el-form-item label="照片：" prop="vehiclePic">
-            <upload
-              v-model="ruleForm.vehiclePic"
-              :filesList="filesList"
-              :objParams="{ atmLimit: 1 }"
-              @returnRes="_returnRes"
-              @returnResDel="_returnResDel"
-            />
+            <upload v-model="ruleForm.vehiclePic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
+              @returnRes="_returnRes" @returnResDel="_returnResDel" />
           </el-form-item>
         </el-row>
         <el-row>
           <el-col :span="20">
             <el-form-item label="备注：" prop="remark">
-              <el-input
-                v-model="ruleForm.remark"
-                type="textarea"
-                placeholder="请输入"
-              />
+              <el-input v-model="ruleForm.remark" type="textarea" placeholder="请输入" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-form-item style="margin-top: 40px">
-          <el-button type="primary" @click="submitForm('ruleForm')"
-            >确定</el-button
-          >
+          <el-button type="primary" @click="submitForm('ruleForm')">确定</el-button>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
       </el-form>
@@ -292,6 +205,7 @@ export default {
   },
   data() {
     return {
+      pleasett: '请选择',
       // 用来区分车辆类型是哪种
       remark: "",
       isShowLoading: false,
@@ -319,7 +233,7 @@ export default {
         endLineDate: "",
         vehicleBrand: "",
         vehicleType: "",
-        energyType: null,
+        energyType: "",
         approvedManned: "",
         technicalLevel: "",
         vehicleWidth: "",
@@ -354,9 +268,14 @@ export default {
     // this.getData();
   },
   methods: {
+
     // 级联选择器
     handleChange(id) {
-      this.ruleForm.orgId = id[id.length - 1];
+      this.ruleForm.orgId = id[0];
+      if (this.$refs.cascader.getCheckedNodes()[0]?.data.label) {
+        this.ruleForm.orgDesc = this.$refs.cascader.getCheckedNodes()[0].data.label //获取联级选择器的label值
+      }
+
       // console.log(this.$refs.cascader);
     },
 
@@ -403,16 +322,35 @@ export default {
         fileUrl: row.fileUrl,
       };
       this.imgsList.push(obj);
-    },
-    _returnResDel(items) {
-      this.imgsList = [];
-    },
-    submitForm(formName) {
-      let mod = this.reqUrl == "add" ? "post" : "put";
+
       if (this.imgsList.length != 0)
         this.ruleForm.vehiclePic = this.imgsList[0].fileUrl;
 
-      this.ruleForm.orgId && this.handleChange(this.ruleForm.orgId);
+
+      // console.log(this.ruleForm.vehiclePic);
+
+
+    },
+
+    _returnResDel(items) {
+
+      this.imgsList = [];
+      this.ruleForm.vehiclePic = ''
+    },
+    submitForm(formName) {
+      let mod = this.reqUrl == "add" ? "post" : "put";
+
+
+      // this.ruleForm.orgId && this.handleChange(this.ruleForm.orgId);
+
+      if (this.ruleForm.orgId) {
+        this.ruleForm.orgId = this.ruleForm.orgId[0] || this.ruleForm.orgId;
+        if (this.$refs.cascader.getCheckedNodes()[0]?.data.label) {
+          this.ruleForm.orgDesc = this.$refs.cascader.getCheckedNodes()[0].data.label //获取联级选择器的label值
+        }
+      }
+
+
 
       for (let i = 0; i < this.depList.length; i++) {
         if (this.depList[i].deptId == this.ruleForm.companyId) {
@@ -459,10 +397,11 @@ export default {
     },
     resetForm(formName) {
       this.ruleForm.orgId = undefined;
+      this.ruleForm.energyType = undefined;
       this.filesList = [];
       this.imgsList = [];
       this.$refs[formName].resetFields();
-    
+
       this.$refs.cascader.$refs.panel.checkedValue = []; // 清空选中值
 
       this.$refs.cascader.$refs.panel.clearCheckedNodes(); // 清空级联选择器选中状态
@@ -473,6 +412,7 @@ export default {
       this.reqUrl = v;
     },
     async getInfo(id) {
+
       this.isShow = true;
       const res = await reqTVehicleInfoInfo(id);
       if (res.data.vehicleType)
@@ -482,7 +422,9 @@ export default {
       // console.log(res);
       this.ruleForm.useType = this.ruleForm.useType + "";
       this.ruleForm.vehicleClass = this.ruleForm.vehicleClass + "";
+      this.pleasett = this.ruleForm.orgDesc
 
+      // console.log(this.$refs.cascader);
       // this.$refs.cascader.checkedValue = [this.ruleForm.orgId]
       // this.DWList = [
       //   {
@@ -498,10 +440,10 @@ export default {
         return;
       }
       let obj = {
-          response: {
-            data: {},
-          },
+        response: {
+          data: {},
         },
+      },
         obj2 = {
           response: {
             data: {},
@@ -528,5 +470,9 @@ export default {
 .demo-ruleForm {
   max-height: 700px;
   overflow-y: auto;
+
+  ::v-deep.el-input__inner::placeholder {
+    color: rgba(0, 0, 0) !important;
+  }
 }
 </style>

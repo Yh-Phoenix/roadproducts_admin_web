@@ -77,7 +77,7 @@
                 <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select> -->
-              <el-cascader :options="DWList" @change="handleChange" :props="{ value: 'id' }"></el-cascader>
+              <el-cascader ref="cascader" :options="DWList" @change="handleChange" :props="{ value: 'id' }"></el-cascader>
 
             </el-form-item>
 
@@ -429,6 +429,8 @@ export default {
 
       const res1 = await TreeDept(crow.deptId)
 
+      console.log(res1);
+
       // const res1 = await getDeptList({ parentId: crow.deptId, status: 0 });
       this.DWList = res1.data;
       // console.log(this.DWList);
@@ -495,11 +497,12 @@ export default {
       this.filesList = [];
       this.imgsList = [];
       this.$refs[formName].resetFields();
+      this.$refs.cascader.checkedValue = ''
 
       for (const key in this.ruleForm) {
         this.ruleForm[key] = undefined
       }
-      console.log(this.ruleForm);
+      // console.log(this.ruleForm);
     },
     setUrl(v) {
       this.reqUrl = v;

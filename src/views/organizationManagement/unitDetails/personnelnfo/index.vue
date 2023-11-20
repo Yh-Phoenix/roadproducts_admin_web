@@ -69,11 +69,11 @@
           <el-button type="text" @click="handleDel(row)" style=" margin-right: 5px;">删除</el-button>
 
           <el-dropdown @command="(command) => handleCommand(command, row)"
-            v-hasPermi="['organizationManagement:personnel:information:resetPwd']">
+            v-hasPermi="['system:user:resetPwd']">
             <el-button type="text">更多</el-button>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="handleResetPwd" icon="el-icon-key"
-                v-hasPermi="['organizationManagement:personnel:information:resetPwd']">重置密码</el-dropdown-item>
+                v-hasPermi="['system:user:resetPwd']">重置密码</el-dropdown-item>
               <!-- <el-dropdown-item command="handleAuthRole" icon="el-icon-circle-check"
                 v-hasPermi="['system:user:edit']">分配角色</el-dropdown-item> -->
             </el-dropdown-menu>
@@ -127,7 +127,7 @@ export default {
   },
   data() {
     return {
-      // 是否有改变账号状态的开关
+      // 是否有权限修改用户状态
       isSwitch: false,
       statusList: [
         {
@@ -269,7 +269,7 @@ export default {
     }
 
     this.$store.getters.permissions.map(t => {
-      if (t == 'organizationManagement:personnel:information:switch') {
+      if (t == 'system:user:edit') {
         this.isSwitch = true
       }
     })

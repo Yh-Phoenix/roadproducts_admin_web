@@ -141,12 +141,12 @@ export default {
                     align: "center",
                 },
                 {
-                    title: "清障救援站长人数",
+                    title: "中队长 (清障)人数",
                     field: "qzZZCount",
                     align: "center",
                 },
                 {
-                    title: "清障救援副站长人数",
+                    title: "副中队长 (清障)人数",
                     field: "qzFZZCount",
                     align: "center",
                 },
@@ -210,12 +210,12 @@ export default {
                     align: "center",
                 },
                 {
-                    title: "清障救援站长人数",
+                    title: "中队长 (清障)人数",
                     field: "qzZZCount",
                     align: "center",
                 },
                 {
-                    title: "清障救援副站长人数",
+                    title: "副中队长 (清障)人数",
                     field: "qzFZZCount",
                     align: "center",
                 },
