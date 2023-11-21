@@ -25,7 +25,7 @@
         <template #option="{ row }">
           <el-button type="primary" @click="handleDel(row.id)">删除</el-button>
           <el-button type="primary" @click="handleDownLoad(row)">
-              下载
+            下载
           </el-button>
 
         </template>
@@ -36,13 +36,14 @@
         <el-form :model="form" ref="form" label-width="100px" :rules="rules" class="demo-ruleForm">
           <el-form-item label="分类" prop="attchType">
             <el-select v-model="form.attchType" placeholder="请选择">
-              <el-option v-show="item.dictValue!=3" v-for="item in typeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue">
+              <el-option v-show="item.dictValue != 3" v-for="item in typeList" :key="item.dictValue" :label="item.dictLabel"
+                :value="item.dictValue">
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="归属" prop="model" v-if="form.attchType =='2'">
+          <el-form-item label="归属" prop="model" v-if="form.attchType == '2'">
             <el-select v-model="form.model" placeholder="请选择">
-              <el-option  v-for="item in modelList" :key="item.value" :label="item.label" :value="item.value">
+              <el-option v-for="item in modelList" :key="item.value" :label="item.label" :value="item.value">
               </el-option>
             </el-select>
           </el-form-item>
@@ -53,7 +54,7 @@
               </el-option>
             </el-select>
           </el-form-item> -->
-          <el-form-item label="文件" prop="files">
+          <el-form-item label="文件" prop="files" >
             <upload-file keyId="files" :filesList="form.files" @returnRes="_returnRes" @returnResDel="_returnResDel">
             </upload-file>
           </el-form-item>
@@ -79,7 +80,7 @@ export default {
         attchType: '',
         modelName: 'bzwd',
         files: [],
-        model:null
+        model: null
       },
       rules: {
         attchType: [
@@ -100,14 +101,14 @@ export default {
         modelName: 'bzwd',
         fileName: ''
       },
-      modelList:[
+      modelList: [
         {
-          label:'路网巡查',
-          value:'lwxc'
+          label: '路网巡查',
+          value: 'lwxc'
         },
-         {
-          label:'清障救援',
-          value:'qzjy'
+        {
+          label: '清障救援',
+          value: 'qzjy'
         },
       ],
       typeList: [],
@@ -154,6 +155,9 @@ export default {
           align: "center"
         }
       ],
+
+      modelNameList: ['lwxc', 'qzjy', 'lcpbc', 'slsg'],
+
     }
   },
   watch: {
@@ -179,7 +183,7 @@ export default {
             fileName: this.form.files[0].fileName,
             fileUrl: this.form.files[0].fileUrl,
             attchType: this.form.attchType,
-            model:this.form.model,
+            model: this.form.model,
             modelName: 'bzwd',
           }
           await addStandardization(param)
@@ -248,7 +252,7 @@ export default {
     },
 
     handleDownLoad(data) {
-      
+
       this.$confirm('是否下载文件?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -256,7 +260,7 @@ export default {
       }).then(async () => {
         // await downLoadDocument({ id })
         await this.downloadGet(`/roadProducts/standardization/download/${data.id}`, data.fileName)
-   
+
       }).catch(() => {
         // this.$message({
         //   type: 'info',
@@ -280,14 +284,22 @@ export default {
       this.table.loading = true
       const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
       const res = await getStandardizationList(param)
-      this.table.datas = res.rows
-      this.table.page.total = res.total
+      this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) == -1||t.attchType)
+      this.table.page.total = this.table.datas.length
 
-      
+
       this.table.loading = false
     }
   }
 }
 </script>
 
-<style></style>
+<style scoped lang="scss">
+::v-deep.uploadStyle {
+  width: 100%;
+
+  .el-upload-list__item-name {
+    white-space: wrap;
+  }
+}
+</style>

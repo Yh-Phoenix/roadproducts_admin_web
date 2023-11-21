@@ -177,9 +177,9 @@ export default {
     },
     methods: {
 
-        changeMode(v){
-            this.typeList.map(t=>{
-                if (t.dictValue==v) {
+        changeMode(v) {
+            this.typeList.map(t => {
+                if (t.dictValue == v) {
                     this.form.modelName = t.dictLabel
 
                 }
@@ -287,7 +287,6 @@ export default {
 
         async getTypeList() {
 
-
             const res = await getDictList({ dictType: 'attch_model_name' })
 
             this.typeList = res.rows.filter(t => this.modelNameList.indexOf(t.dictValue) != -1)
@@ -305,9 +304,8 @@ export default {
             const res = await getStandardizationList(param)
 
 
-            this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) != -1)
-            // console.log(this.table.datas);
-            this.table.page.total = res.total
+            this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) != -1 && !t.attchType)
+            this.table.page.total = this.table.datas.length
             this.table.loading = false
         }
     }
@@ -315,5 +313,12 @@ export default {
 </script>
   
   
-  
-<style></style>
+<style scoped lang="scss">
+::v-deep.uploadStyle {
+  width: 100%;
+
+  .el-upload-list__item-name {
+    white-space: wrap;
+  }
+}
+</style>
