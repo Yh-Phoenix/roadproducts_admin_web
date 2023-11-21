@@ -16,8 +16,8 @@
         </div>
         <!-- 表格数据 -->
         <div>
-            <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+            <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="760" @page-change="handlePageChange"
+                :loading="table.loading" :columns="columns" :data="table.datas">
                 <!-- <template #attchType="{ row }">
             <span>{{ typeList.filter(e => e.dictValue == row.attchType).length > 0 ? typeList.filter(e => e.dictValue ==
               row.attchType)[0].dictLabel : '' }}</span>
@@ -275,7 +275,8 @@ export default {
                 type: 'warning'
             }).then(async () => {
                 // await downLoadDocument({ id })
-                await this.downloadGet(`/roadProducts/standardization/download/${data.id}`, data.fileName)
+                console.log(data);
+                await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
 
             }).catch(() => {
                 // this.$message({
@@ -300,12 +301,13 @@ export default {
 
         async getData() {
             this.table.loading = true
-            const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
+            // const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
+            const param = { ...this.formInline, pageSize: 100 }
             const res = await getStandardizationList(param)
-
-
             this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) != -1 && !t.attchType)
             this.table.page.total = this.table.datas.length
+            // console.log(this.table.datas);
+            // console.log(this.table.page.total);
             this.table.loading = false
         }
     }
@@ -314,11 +316,16 @@ export default {
   
   
 <style scoped lang="scss">
-::v-deep.uploadStyle {
-  width: 100%;
+.app-container {
+    height: 91vh;
+    box-sizing: border-box;
+}
 
-  .el-upload-list__item-name {
-    white-space: wrap;
-  }
+::v-deep.uploadStyle {
+    width: 100%;
+
+    .el-upload-list__item-name {
+        white-space: wrap;
+    }
 }
 </style>
