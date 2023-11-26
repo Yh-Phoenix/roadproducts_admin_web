@@ -1,72 +1,40 @@
 <template>
   <div class="r_pages">
-    <el-form
-      ref="ruleForm"
-      label-width="120px"
-      :inline="true"
-      :model="formInline"
-    >
+    <el-form ref="ruleForm" label-width="120px" :inline="true" :model="formInline">
       <el-form-item label="所属部门：" prop="orgId">
-<!--        <el-select v-model="formInline.orgId" clearable placeholder="请选择">-->
-<!--          <el-option-->
-<!--            v-for="item in DWList"-->
-<!--            :key="item.deptId"-->
-<!--            :label="item.deptName"-->
-<!--            :value="item.deptId"-->
-<!--          ></el-option>-->
-<!--        </el-select>-->
-        <el-cascader
-          ref="cascader"
-          :options="DWList"
-          @change="handleChange"
-          ></el-cascader>
+        <!--        <el-select v-model="formInline.orgId" clearable placeholder="请选择">-->
+        <!--          <el-option-->
+        <!--            v-for="item in DWList"-->
+        <!--            :key="item.deptId"-->
+        <!--            :label="item.deptName"-->
+        <!--            :value="item.deptId"-->
+        <!--          ></el-option>-->
+        <!--        </el-select>-->
+        <el-cascader popper-class="cascader" ref="cascader" :options="DWList" @change="handleChange"
+          :props="{ value: 'id', checkStrictly: true }" expand-trigger="hover"></el-cascader>
       </el-form-item>
 
       <el-form-item label="车辆分类：" prop="vehicleClass">
-        <el-select
-          v-model="formInline.vehicleClass"
-          clearable
-          placeholder="请选择"
-        >
-          <el-option
-            v-for="item in CLFLList"
-            :key="item.dictValue"
-            :label="item.dictLabel"
-            :value="item.dictValue"
-          ></el-option>
+        <el-select v-model="formInline.vehicleClass" clearable placeholder="请选择">
+          <el-option v-for="item in CLFLList" :key="item.dictValue" :label="item.dictLabel"
+            :value="item.dictValue"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item label="使用状态：" prop="useType">
         <el-select v-model="formInline.useType" clearable placeholder="请选择">
-          <el-option
-            v-for="item in SYZTList"
-            :key="item.dictValue"
-            :label="item.dictLabel"
-            :value="item.dictValue"
-          ></el-option>
+          <el-option v-for="item in SYZTList" :key="item.dictValue" :label="item.dictLabel"
+            :value="item.dictValue"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item label="车牌号码：" prop="vehicleNo">
-        <el-input
-          v-model="formInline.vehicleNo"
-          placeholder="请输入"
-          style="width: 100%"
-        />
+        <el-input v-model="formInline.vehicleNo" placeholder="请输入" style="width: 100%" />
       </el-form-item>
       <el-form-item label="车牌编号：" prop="vehicleNumber">
-        <el-input
-          v-model="formInline.vehicleNumber"
-          placeholder="请输入"
-          style="width: 100%"
-        />
+        <el-input v-model="formInline.vehicleNumber" placeholder="请输入" style="width: 100%" />
       </el-form-item>
       <el-form-item label="购置/调拨时间：" prop="purchaseDate">
-        <el-date-picker
-          v-model="formInline.purchaseDate"
-          type="datetime"
-          placeholder="请选择"
-          value-format="yyyy-MM-dd HH:mm"
-        />
+        <el-date-picker v-model="formInline.purchaseDate" type="datetime" placeholder="请选择"
+          value-format="yyyy-MM-dd HH:mm" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
@@ -76,18 +44,8 @@
     <br />
     <el-button @click="setAdd" type="primary">新增</el-button>
     <div style="margin-top: 40px">
-      <vxe-grid
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="columns"
-        :data="table.datas"
-      >
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #optionImg="{ row }">
           <img v-if="row.vehiclePic" @click="setFD(row)" :src="setImgUrl(row)" class="img_w" alt="">
         </template>
@@ -98,27 +56,11 @@
       </vxe-grid>
     </div>
     <!--  -->
-    <details-dialog
-      ref="details"
-      :search="crow"
-      @notice="_notice"
-      :show.sync="isShowAdd"
-    ></details-dialog>
+    <details-dialog ref="details" :search="crow" @notice="_notice" :show.sync="isShowAdd"></details-dialog>
     <!--  -->
-    <el-dialog
-      title="车辆信息"
-      :visible.sync="isShowLane"
-      append-to-body
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      width="500px"
-    >
-      <el-form
-        :model="laneForm"
-        :rules="rulesLane"
-        ref="laneForm"
-        label-width="120px"
-      >
+    <el-dialog title="车辆信息" :visible.sync="isShowLane" append-to-body :close-on-click-modal="false"
+      :close-on-press-escape="false" width="500px">
+      <el-form :model="laneForm" :rules="rulesLane" ref="laneForm" label-width="120px">
         <el-row>
           <el-form-item label="车牌号码：" prop="vehicleNo">
             <el-input v-model="laneForm.vehicleNo" disabled />
@@ -126,37 +68,21 @@
         </el-row>
         <el-row>
           <el-form-item label="使用状态：" prop="useType">
-            <el-select
-              v-model="laneForm.useType"
-              clearable
-              placeholder="请选择"
-              style="width:100%"
-            >
-              <el-option
-                v-for="item in DWList"
-                :key="item.deptId"
-                :label="item.deptName"
-                :value="item.deptId"
-              ></el-option>
+            <el-select v-model="laneForm.useType" clearable placeholder="请选择" style="width:100%">
+              <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option>
             </el-select>
           </el-form-item>
         </el-row>
 
         <el-form-item style="margin-top: 40px">
-          <el-button type="primary" @click="submitLaneForm('laneForm')"
-            >确定</el-button
-          >
+          <el-button type="primary" @click="submitLaneForm('laneForm')">确定</el-button>
           <el-button @click="resetLaneForm('laneForm')">重置</el-button>
         </el-form-item>
       </el-form>
     </el-dialog>
     <!--  -->
-    <el-dialog
-      :visible.sync="imgDialogVisible"
-      size="full"
-      :modal="false"
-      title="查看大图片"
-    >
+    <el-dialog :visible.sync="imgDialogVisible" size="full" :modal="false" title="查看大图片">
       <img width="100%" :src="imgUrl" alt="" />
     </el-dialog>
   </div>
@@ -167,7 +93,7 @@ import {
   reqTVehicleInfoDel,
   reqTVehicleInfoList,
 } from '@/api/organizationManagement'
-import {TreeDept} from "../../../../api/system/dept";
+import { TreeDept } from "../../../../api/system/dept";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
@@ -195,7 +121,7 @@ export default {
       isShowAdd: false,
       imgDialogVisible: false,
       isShowLane: false,
-      imgUrl:"",
+      imgUrl: "",
       laneForm: {
         vehicleNo: "",
         useType: "",
@@ -236,7 +162,7 @@ export default {
         datas: [],
       },
       columns: [
-      {
+        {
           title: "序号",
           type: "seq",
           align: "center",
@@ -303,8 +229,8 @@ export default {
 
   },
   methods: {
-    setImgUrl(row){
-      return row.vehiclePic?process.env.VUE_APP_BASE_API+row.vehiclePic:'';
+    setImgUrl(row) {
+      return row.vehiclePic ? process.env.VUE_APP_BASE_API + row.vehiclePic : '';
     },
     handleDel(row) {
       this.$confirm(`确定删除该条数据吗?`, "提示", {
@@ -330,7 +256,7 @@ export default {
               console.log(err);
             });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     handleEdit(row) {
       this.$refs.details.getInfo(row.id);
@@ -356,25 +282,28 @@ export default {
       this.$refs.details.setUrl("add");
       this.isShowAdd = true;
       // setTimeout(() => {
-        this.$refs.details.resetForm("ruleForm");
+      this.$refs.details.resetForm("ruleForm");
       // }, 500);
     },
     handleEdit(row) {
       this.$refs.details.getInfo(row.id);
       this.$refs.details.setUrl("edit");
     },
-    submitForm() {this.getData();},
+    submitForm() {
+      this.formInline.isFilter = true
+      this.getData();
+    },
     async initData() {
       this.formInline.orgId = null;
       // const res1 = await getDeptList({ parentId: this.crow.deptId, status: 0 });
       const res1 = await TreeDept(this.crow.deptId)
-      res1.data = res1.data.map((item)=>{
+      res1.data = res1.data.map((item) => {
         item.value = item.id
         // console.log(item.children);
-        if(item.children?.length == 0){
-            item.children =null
-        }else{
-          item.children?.map((item1)=>{
+        if (item.children?.length == 0) {
+          item.children = null
+        } else {
+          item.children?.map((item1) => {
             item1.value = item1.id
           })
         }
@@ -396,12 +325,15 @@ export default {
       this.getData();
     },
     // 级联选择器
-    handleChange(id){
-      console.log(id);
-      this.formInline.orgId = id[id.length-1]
+    handleChange(id) {
+      this.formInline.orgId = id[id.length - 1]
+
+      if (this.$refs.cascader) {
+        this.$refs.cascader.dropDownVisible = false
+      }
     },
-    setFD(row){
-      this.imgUrl = process.env.VUE_APP_BASE_API+row.vehiclePic;
+    setFD(row) {
+      this.imgUrl = process.env.VUE_APP_BASE_API + row.vehiclePic;
       this.imgDialogVisible = true;
     },
     async getData() {
@@ -415,14 +347,36 @@ export default {
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       this.table.loading = false;
+
+      this.formInline.isFilter = false
+
     },
   },
 };
 </script>
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
 <style scoped lang="scss">
 .r_pages {
   padding: 20px;
-  .img_w{
+
+  .img_w {
     width: 50px;
     height: 50px;
   }

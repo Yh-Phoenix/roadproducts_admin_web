@@ -13,8 +13,8 @@
       </el-form-item> -->
 
       <el-form-item label="所属部门：" prop="deptId">
-        <el-cascader ref="cascader" :key="cascaderKey" :options="DWList" @change="handleChange"
-          :props="{ value: 'id' }"></el-cascader>
+        <el-cascader popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList" @change="handleChange"
+          :props="{ value: 'id', checkStrictly: true }" expand-trigger="hover"></el-cascader>
       </el-form-item>
 
       <el-form-item label="岗位" prop="postIds">
@@ -68,8 +68,7 @@
           <el-button type="text" @click="handleEdit(row)">修改</el-button>
           <el-button type="text" @click="handleDel(row)" style=" margin-right: 5px;">删除</el-button>
 
-          <el-dropdown @command="(command) => handleCommand(command, row)"
-            v-hasPermi="['system:user:resetPwd']">
+          <el-dropdown @command="(command) => handleCommand(command, row)" v-hasPermi="['system:user:resetPwd']">
             <el-button type="text">更多</el-button>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="handleResetPwd" icon="el-icon-key"
@@ -147,7 +146,8 @@ export default {
         // phonenumber: "",
         nickName: "",
         postDesc: "",
-        postIds: ''
+        postIds: '',
+        isFilter: false
       },
       form: {
         deptId: "",
@@ -263,6 +263,13 @@ export default {
 
   created() {
 
+    // setInterval(function () {
+    //   document.querySelectorAll('.el-cascader-node__label').forEach(el => {
+    //     el.onclick = function () {
+    //       if (this.previousElementSibling) this.previousElementSibling.click()
+    //     }
+    //   })
+    // }, 1000)
     if (this.$store.getters.userInfo.admin) {
       this.isSwitch = true
       return
@@ -273,8 +280,11 @@ export default {
         this.isSwitch = true
       }
     })
+
   },
   methods: {
+    
+
 
     // 用户状态修改
     handleStatusChange(row) {
@@ -322,8 +332,13 @@ export default {
     },
     // 级联选择器
     handleChange(id) {
-      console.log(id[id.length - 1]);
+      // console.log(id[id.length - 1]);
       this.formInline.deptId = id[id.length - 1]
+
+      if (this.$refs.cascader) {
+        this.$refs.cascader.dropDownVisible = false
+      }
+
     },
     handleDel(row) {
       this.$confirm(`确定删除该用户吗?`, "提示", {
@@ -365,8 +380,7 @@ export default {
       this.$refs.details.setUrl("edit");
     },
     submitForm() {
-      console.log(this.formInline.deptId);
-
+      this.formInline.isFilter = true
       // if (!this.form.deptId) this.formInline.deptId = this.crow.deptId;
       // else this.formInline.deptId = this.form.deptId;
 
@@ -410,11 +424,53 @@ export default {
       // console.log(this.table.datas);
       this.table.page.total = res.total;
       this.table.loading = false;
+
+      this.formInline.isFilter = false
+
     },
   },
 };
 </script>
+
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
+
 <style scoped lang="scss">
+.cascader {}
+
+// ::v-deep.el-cascader-panel .el-cascader-menu .el-cascader-menu__wrap .el-scrollbar__view .el-radio {
+//   width: 100% !important;
+//   height: 100% !important;
+//   z-index: 10;
+//   position: absolute;
+//   top: 10px;
+//   right: 10px;
+// }
+
+// ::v-deep.el-cascader-panel .el-radio__input {
+//   visibility: hidden;
+// }
+
+// ::v-deep.el-cascader-panel .el-cascader-node__postfix {
+//   top: 10px;
+// }
+
 .r_pages {
   padding: 20px;
 }

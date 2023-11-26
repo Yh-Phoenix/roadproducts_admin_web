@@ -33,8 +33,9 @@
                   :value="item.deptId"
                 ></el-option>
               </el-select> -->
-              <el-cascader style="color: #000;" ref="cascader" v-model="ruleForm.orgId" :options="DWList"
-                :props="{ value: 'id' }" :placeholder="pleasett" :show-all-levels="false"></el-cascader>
+              <el-cascader popper-class="cascader" style="color: #000;" ref="cascader" @change="handleChange"
+                :options="DWList" :props="{ value: 'id', checkStrictly: true }" :placeholder="pleasett"
+                :show-all-levels="false" expand-trigger="hover"></el-cascader>
             </el-form-item></el-col>
           <!-- <el-col :span="9">
             <el-form-item label="购置/调拨日期：" prop="purchaseDate">
@@ -133,7 +134,7 @@
           <el-col :span="9">
             <el-form-item label="车辆编号：" prop="vehicleNumber">
               <el-input v-model="ruleForm.vehicleNumber" /> </el-form-item></el-col>
-         
+
         </el-row>
 
         <el-row>
@@ -277,9 +278,14 @@ export default {
 
     // 级联选择器
     handleChange(id) {
-      this.ruleForm.orgId = id[0];
+      this.ruleForm.orgId = id[id.length - 1];
+      // console.log(this.ruleForm.orgId);
       if (this.$refs.cascader.getCheckedNodes()[0]?.data.label) {
         this.ruleForm.orgDesc = this.$refs.cascader.getCheckedNodes()[0].data.label //获取联级选择器的label值
+      }
+
+      if (this.$refs.cascader) {
+        this.$refs.cascader.dropDownVisible = false
       }
 
       // console.log(this.$refs.cascader);
@@ -350,7 +356,7 @@ export default {
       // this.ruleForm.orgId && this.handleChange(this.ruleForm.orgId);
 
       if (this.ruleForm.orgId) {
-        this.ruleForm.orgId = this.ruleForm.orgId[0] || this.ruleForm.orgId;
+        // this.ruleForm.orgId = this.ruleForm.orgId[0] || this.ruleForm.orgId;
         if (this.$refs.cascader.getCheckedNodes()[0]?.data.label) {
           this.ruleForm.orgDesc = this.$refs.cascader.getCheckedNodes()[0].data.label //获取联级选择器的label值
         }
@@ -409,6 +415,7 @@ export default {
       this.imgsList = [];
       this.$refs[formName].resetFields();
 
+
       this.$refs.cascader.$refs.panel.checkedValue = []; // 清空选中值
 
       this.$refs.cascader.$refs.panel.clearCheckedNodes(); // 清空级联选择器选中状态
@@ -419,12 +426,12 @@ export default {
       this.reqUrl = v;
     },
     async getInfo(id) {
-
       this.isShow = true;
       const res = await reqTVehicleInfoInfo(id);
       if (res.data.vehicleType)
         res.data.vehicleType = res.data.vehicleType + "";
       if (res.data.energyType) res.data.energyType = res.data.energyType + "";
+  
       this.ruleForm = res.data;
       // console.log(res);
       this.ruleForm.useType = this.ruleForm.useType + "";
@@ -432,7 +439,7 @@ export default {
       this.pleasett = this.ruleForm.orgDesc
 
       // console.log(this.$refs.cascader);
-      // this.$refs.cascader.checkedValue = [this.ruleForm.orgId]
+      this.$refs.cascader.checkedValue = [this.ruleForm.orgId]
       // this.DWList = [
       //   {
       //     deptId:this.ruleForm.orgId,
@@ -475,7 +482,24 @@ export default {
   },
 };
 </script>
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
 
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
 <style scoped lang="scss">
 .demo-ruleForm {
   max-height: 700px;

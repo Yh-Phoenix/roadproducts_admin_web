@@ -337,27 +337,38 @@
                   <el-row>
                     <el-col :span="12">
 
-                      <el-input class="w_w change-input-w change-input-w2 " v-model="item.company" :disabled="index == 0"
+                      <!-- <el-input class="w_w change-input-w change-input-w2 " v-model="item.company" :disabled="index == 0"
                         v-if="index == 0">
-                      </el-input>
+                      </el-input> -->
 
-                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)" @change="setItemCompany"
-                        v-else v-model="item.companyId" clearable placeholder="请选择">
+                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
+                        @change="setItemCompany($event, index)" v-model="item.companyId" clearable placeholder="请选择">
 
                         <el-option v-for="item in item.depList" :key="item.deptId" :label="item.deptName"
                           :value="item.deptId"></el-option>
                       </el-select>
+
+
                     </el-col>
 
                     <el-col :span="12">
-                      <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
-                        v-if="index == 0"></el-input>
+                      <!-- <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
+                        v-if="index == 0"></el-input> -->
 
-                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
+                      <!-- <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
                         @change="setItemOrg($event, index)" v-else v-model="item.orgId" clearable placeholder="请选择">
                         <el-option v-for="item in item.orgList" :key="item.deptId" :label="item.deptName"
                           :value="item.deptId"></el-option>
-                      </el-select>
+                      </el-select> -->
+
+                      <div class="change-input-w2">
+                        <el-cascader :show-all-levels="false" @focus="setRescueListI($event, index)"
+                          popper-class="change-input-w2" ref="cascader" :key="item.cascaderKey" :options="item.DWList"
+                          @change="setItemOrg($event, index)" :props="{ value: 'id' }"
+                          :disabled="item.DWList.length == 0"></el-cascader>
+                      </div>
+
+
                     </el-col>
 
                   </el-row>
@@ -517,7 +528,7 @@ import {
   getSystemDeptLists,
   reqRoadProductsList,
 } from "@/api/common.js";
-
+import { TreeDept } from "@/api/system/dept";
 import {
   getlistRoadInfoByType,
 } from "@/api/roadProducts/tReportAccidentInfo";
@@ -574,24 +585,7 @@ export default {
         direction: '',
         coordinate: "2",
         rescueList: [
-          {
-            orgId: "",
-            orgDesc: "",
-            companyId: "",
-            company: "",
-            wreckerNumberId: "",
-            wreckerNumber: "",
-            driverId: "",
-            driver: "",
-            personnelIds: "",
-            _personnelIds: "",
-            personnel: "",
-            depList: [],
-            orgList: [],
-            cllist: [],
-            qzsjList: [],
-            qzryList: [],
-          },
+
         ],
 
         // 添加多个被救援车辆信息
@@ -677,7 +671,7 @@ export default {
       rampList: [], // 匝道名称列表
 
       // 是否需要其他单位出车配合
-      isCooperate: false
+      isCooperate: false,
     };
   },
   created() {
@@ -689,10 +683,12 @@ export default {
     } else {
       this.getCdList();
       this.getMainRoadInfoData();
+      this.initData()
     }
 
     this.gettVehicleInfoList();
     this.getDptData();
+
   },
   methods: {
 
@@ -732,7 +728,6 @@ export default {
           return
         }
       })
-      console.log(this.rampList)
     },
     async getlistRoadInfoByTypeData(lineType, type) {
       const res = await getlistRoadInfoByType({ lineType, id: this.ruleForm.sectionId })
@@ -757,7 +752,19 @@ export default {
     setRescueVehicleListI(e, i) {
       this.rescueVehicleList_i = i;
     },
-    async setItemCompany(e) {
+    async setItemCompany(e, i) {
+      // 当点击右边清除图标时 是不会触发改变索引的方法 所以需要手动改(这里改的话其实就不用写setRescueListI这个函数了)
+      this.rescueList_i = i;
+
+      // 点击右边清除图标 
+      if (!e) {
+        this.ruleForm.rescueList[this.rescueList_i].cascaderKey++
+        console.log(this.ruleForm.rescueList[this.rescueList_i]);
+        this.ruleForm.rescueList[this.rescueList_i].orgId = ''
+        return
+      }
+
+      this.ruleForm.rescueList[this.rescueList_i].cascaderKey = 0
       const param = this.ruleForm.rescueList[this.rescueList_i];
       param.company = param.depList.filter(
         (e) => e.deptId == param.companyId
@@ -770,12 +777,18 @@ export default {
         type: "101",
       });
 
+      const res2 = await TreeDept(param.companyId)
+      this.ruleForm.rescueList[this.rescueList_i].DWList = res2?.data;
+      this.ruleForm.rescueList[this.rescueList_i].cascaderKey++
+
       // const res1 = await getDepartmentAndSquadron({ancestors: e,})
 
       this.ruleForm.rescueList[this.rescueList_i].orgList = res1?.data;
     },
-    async setItemOrg(e, i) {
-
+    async setItemOrg(id, i) {
+      let e = id[id.length - 1]
+      this.ruleForm.rescueList[i].orgId = e
+      console.log(this.ruleForm.rescueList[i].orgId);
       this.ruleForm.rescueList[i].wreckerNumberId = ''
       const param = this.ruleForm.rescueList[this.rescueList_i];
       param.orgDesc = param.orgList.filter(
@@ -856,7 +869,10 @@ export default {
         cllist: [],
         qzsjList: [],
         qzryList: [],
+        DWList: [],
+        cascaderKey: 0
       });
+
 
       // const res1 = await getSystemDeptLists({
       //   parentId: "",
@@ -864,10 +880,24 @@ export default {
       //   status: 0,
       //   type: 1,
       // });
-
       const res1 = await getCompanyList()
-
       this.ruleForm.rescueList[this.rescueList_i].depList = res1?.data;
+
+
+      setTimeout(() => {
+        this.ruleForm.rescueList.map(t => {
+
+          if (t.companyId == 99 || t.orgId == 99) {
+            t.companyId = ''
+            t.company = ''
+            t.orgId = ''
+            t.orgDesc = ''
+          }
+        })
+      }, 500);
+
+
+
     },
     removeDomain(item) {
       var index = this.ruleForm.rescueList.indexOf(item);
@@ -1040,12 +1070,12 @@ export default {
             this.$message.warning('请选择所属路段')
             return
           }
-        
-     
 
-     
 
-          
+
+
+
+
 
           this.ruleForm.rescueList.map(t => {
             t.coordinateReason = this.ruleForm.coordinateReason

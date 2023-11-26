@@ -17,11 +17,17 @@
     <!-- 表格数据 -->
     <div>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="760" @page-change="handlePageChange"
-         :loading="table.loading" :columns="columns" :data="table.datas">
+        :loading="table.loading" :columns="columns" :data="table.datas">
         <!-- <template #attchType="{ row }">
           <span>{{ typeList.filter(e => e.dictValue == row.attchType).length > 0 ? typeList.filter(e => e.dictValue ==
             row.attchType)[0].dictLabel : '' }}</span>
         </template> -->
+        <template #modelName="{ row }">
+          {{ row.model=='lwxc'?'路产赔补偿':row.modelName }}
+        </template>
+
+
+
         <template #option="{ row }">
           <el-button type="primary" @click="handleDel(row.id)">删除</el-button>
           <el-button type="primary" @click="handleDownLoad(row)">
@@ -36,8 +42,8 @@
         <el-form :model="form" ref="form" label-width="100px" :rules="rules" class="demo-ruleForm">
           <el-form-item label="分类" prop="attchType">
             <el-select v-model="form.attchType" placeholder="请选择">
-              <el-option v-show="item.dictValue != 3" v-for="item in typeList" :key="item.dictValue" :label="item.dictLabel"
-                :value="item.dictValue">
+              <el-option v-show="item.dictValue != 3" v-for="item in typeList" :key="item.dictValue"
+                :label="item.dictLabel" :value="item.dictValue">
               </el-option>
             </el-select>
           </el-form-item>
@@ -54,7 +60,7 @@
               </el-option>
             </el-select>
           </el-form-item> -->
-          <el-form-item label="文件" prop="files" >
+          <el-form-item label="文件" prop="files">
             <upload-file keyId="files" :filesList="form.files" @returnRes="_returnRes" @returnResDel="_returnResDel">
             </upload-file>
           </el-form-item>
@@ -103,7 +109,7 @@ export default {
       },
       modelList: [
         {
-          label: '路网巡查',
+          label: '路产赔补偿',
           value: 'lwxc'
         },
         {
@@ -141,7 +147,8 @@ export default {
         },
         {
           title: "归属业务",
-          field: "modelName",
+          slots: { default: 'modelName' },
+          // field: "modelName",
           align: "center",
         },
         {
@@ -259,7 +266,7 @@ export default {
         type: 'warning'
       }).then(async () => {
         // await downLoadDocument({ id })
-        await this.downloadGet(`/roadProducts/attach/download/${data.relationid}`, data.fileName)
+        await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
 
       }).catch(() => {
         // this.$message({
@@ -285,7 +292,7 @@ export default {
       // const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
       const param = { ...this.formInline, pageSize: 100 }
       const res = await getStandardizationList(param)
-      this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) == -1||t.attchType)
+      this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) == -1 || t.attchType)
       this.table.page.total = this.table.datas.length
 
 
@@ -297,9 +304,10 @@ export default {
 
 <style scoped lang="scss">
 .app-container {
-    height: 91vh;
-    box-sizing: border-box;
+  height: 91vh;
+  box-sizing: border-box;
 }
+
 ::v-deep.uploadStyle {
   width: 100%;
 

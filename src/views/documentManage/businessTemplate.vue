@@ -275,7 +275,7 @@ export default {
                 type: 'warning'
             }).then(async () => {
                 // await downLoadDocument({ id })
-                console.log(data);
+                // console.log(data);
                 await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
 
             }).catch(() => {

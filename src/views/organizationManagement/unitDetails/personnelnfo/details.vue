@@ -77,7 +77,8 @@
                 <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select> -->
-              <el-cascader ref="cascader" :options="DWList" @change="handleChange" :props="{ value: 'id' }"></el-cascader>
+              <el-cascader expand-trigger="hover" ref="cascader" popper-class='org_cascader' clearable :options="DWList"
+                @change="handleChange" :placeholder="pleasett" :props="{ value: 'id', checkStrictly: true }"></el-cascader>
 
             </el-form-item>
 
@@ -258,6 +259,7 @@ export default {
       }
     };
     return {
+      pleasett: '请选择',
       isShowLoading: false,
       isShow: this.show,
       reqUrl: "add",
@@ -356,6 +358,10 @@ export default {
     // 级联选择器
     handleChange(id) {
       this.ruleForm.orgId = id[id.length - 1]
+      console.log(this.$refs.cascader);
+      if (this.$refs.cascader) {
+        this.$refs.cascader.dropDownVisible = false
+      }
     },
 
     // 根据身份证获取年龄
@@ -494,6 +500,7 @@ export default {
     },
     resetForm(formName) {
       // this.ruleForm.orgId = null;
+      this.pleasett = '请选择'
       this.filesList = [];
       this.imgsList = [];
       this.$refs[formName].resetFields();
@@ -528,7 +535,10 @@ export default {
       this.ruleForm.postIds = res.postIds;
       this.ruleForm.roleIds = res.roleIds;
       this.ruleForm.sex = res.data.sex == 1 || res.data.sex == 0 ? String(res.data.sex) : '';
+      this.pleasett = this.ruleForm.dept.deptName
+      console.log(res.data);
 
+      this.$refs.cascader.checkedValue = [this.ruleForm.orgId]
 
       // console.log(res);
 
@@ -565,10 +575,50 @@ export default {
   },
 };
 </script>
+<style>
+.org_cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.org_cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.org_cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
 
 <style scoped lang="scss">
+::v-deep.org_cascader ::v-deep.el-radio__inner {
+  top: -18px;
+  left: -19px;
+  border-radius: 0;
+  border: 0;
+  width: 170px;
+  height: 34px;
+  background-color: transparent;
+  cursor: pointer;
+  box-sizing: border-box;
+  position: absolute;
+}
+
+::v-deep.org_cascader ::v-deep.el-radio__input.is-checked .el-radio__inner {
+  background: transparent;
+}
+
+
 .demo-ruleForm {
   max-height: 700px;
   overflow-y: auto;
+
+  ::v-deep.el-input__inner::placeholder {
+    color: rgba(0, 0, 0) !important;
+  }
 }
 </style>
