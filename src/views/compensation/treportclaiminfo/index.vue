@@ -187,7 +187,7 @@
               </el-select>
             </el-form-item>
 
-            <el-form-item label-width="100px" label="单价" :prop="'lossesList.' + index + '.unitPrice'" :rules="{
+            <el-form-item :label-width="isMainLoad?'50px':'100px'" label="单价" :prop="'lossesList.' + index + '.unitPrice'" :rules="{
               required: true,
               message: '不能为空',
               trigger: 'blur',
@@ -196,7 +196,15 @@
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
             
-            <el-form-item label-width="100px" label="数量" :prop="'lossesList.' + index + '.count'" :rules="{
+            <el-form-item :label-width="isMainLoad?'50px':'100px'" label="单位" :prop="'lossesList.' + index + '.unit'" :rules="{
+            required: true,
+            message: '不能为空',
+            trigger: 'blur',
+          }">
+            <el-input class="w_w" :min="0" v-model="domain.unit" disabled></el-input>
+          </el-form-item>
+
+            <el-form-item :label-width="isMainLoad?'50px':'100px'"  label="数量" :prop="'lossesList.' + index + '.count'" :rules="{
               required: true,
               message: '不能为空',
               trigger: 'blur',
@@ -204,14 +212,18 @@
               <el-input-number style="width:192px" class="w_w" :min="0" v-model="domain.count"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
-            <el-form-item label-width="100px" label="单位" :prop="'lossesList.' + index + '.unit'" :rules="{
-            required: true,
-            message: '不能为空',
-            trigger: 'blur',
-          }">
-            <el-input class="w_w" :min="0" v-model="domain.unit" disabled></el-input>
+            <el-form-item label-width="50px" label="位置" :prop="'lossesList.' + index + '.no'" v-if="ruleForm.accidentLocationType == 1">
+            <!-- <el-input class="w_w" :min="0" v-model="domain.no"></el-input> -->
+            <el-select v-model="domain.no" placeholder="请选择" class="w_w">
+              <el-option
+                v-for="item in options"
+                :key="item.value"
+                :label="item.value"
+                :value="item.value">
+              </el-option>
+            </el-select>
           </el-form-item>
-            <el-form-item label-width="100px" label="小计">
+            <el-form-item :label-width="isMainLoad?'50px':'100px'" label="小计">
               <el-input style="width:192px" class="w_w" v-model="domain.subtotal" disabled></el-input>
             </el-form-item>
 
@@ -220,7 +232,7 @@
                 icon="el-icon-delete">删除</el-button>
             </el-form-item>
           </div>
-          <div style="display: flex;justify-content: end;padding-right: 160px;">
+          <div style="display: flex;justify-content: end;" :class="isMainLoad? 'isMianRoad' :'isNoMainRoad'">
             <el-form-item label-width="100px"  label="应收金额合计">
               <el-input style="width:192px" class="w_w" v-model="ruleForm.claimAmount" disabled></el-input>
             </el-form-item>
@@ -282,6 +294,8 @@ export default {
   components: { upload },
   data() {
     return {
+      // 判断是否为主线路段
+      isMainLoad:false,
       edit: false,
       isShowUp: false,
       ruleForm: {
@@ -317,7 +331,8 @@ export default {
             unitPrice: "",
             count: "",
             subtotal: 0,
-            unit: ''
+            unit: '',
+            no:''
           },
         ],
         attachDocList: [],
@@ -383,6 +398,18 @@ export default {
         { value: 1, label: "已结办" },
         { value: 2, label: "未办结" },
       ],
+      options:[{
+        value:'1'
+      },
+      {
+        value:'2'
+      },
+      {
+        value:'3'
+      },
+      {
+        value:'4'
+      },]
     };
   },
   created() {
@@ -446,6 +473,11 @@ export default {
     },
     // 选择事故位置类型
     changesgwzlx(value) {
+      if(value == 1){
+        this.isMainLoad = true
+      }else{
+        this.isMainLoad = false
+      }
       this.getlistRoadInfoByTypeData(value)
       this.ruleForm.interflowDesc = ''
       this.rampList = []
@@ -618,7 +650,8 @@ export default {
         unitPrice: "",
         count: "",
         subtotal: 0,
-        unit: ''
+        unit: '',
+        no:''
       });
     },
     submitForm(formName) {
@@ -869,5 +902,12 @@ export default {
 
 .mingcheng {
   width: 260px;
+}
+
+.isMianRoad{
+  padding-right: 110px;
+}
+.isNoMainRoad{
+  padding-right: 160px;
 }
 </style>

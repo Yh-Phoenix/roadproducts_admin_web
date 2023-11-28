@@ -314,6 +314,11 @@
             </el-table-column>
             <el-table-column prop="unit" align="center" label="单位">
             </el-table-column>
+            <el-table-column  align="center" label="位置" v-if="detailInfo.accidentLocationType ==1">
+              <template slot-scope="scope">
+                <div>{{ scope.row.no }}线</div>
+              </template>
+            </el-table-column>
             <el-table-column prop="unitPrice" align="center" label="单价（元）">
             </el-table-column>
             <el-table-column prop="subtotal" align="center" label="总价格（元）">
