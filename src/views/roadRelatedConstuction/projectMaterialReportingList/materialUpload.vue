@@ -2,13 +2,7 @@
 <template>
   <div class="app-container">
     <div class="com_details">
-      <el-form
-        :model="ruleForm"
-        :rules="rules"
-        ref="ruleForm"
-        label-width="160px"
-        class="demo-ruleForm"
-      >
+      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="160px" class="demo-ruleForm">
         <div class="header">
           <div>
             <p>!</p>
@@ -25,12 +19,8 @@
                   征求意见函
                 </div>
                 <!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
-                <upload
-                  :keyId="fileKey[0]"
-                  :filesList="fileKey.doc[fileKey[0]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
 
@@ -40,12 +30,8 @@
                   立项依据
                 </div>
                 <!--        <el-form-item label="施工方案" prop="name">-->
-                <upload
-                  :keyId="fileKey[1]"
-                  :filesList="fileKey.doc[fileKey[1]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[1]" :filesList="fileKey.doc[fileKey[1]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
             </div>
@@ -57,12 +43,8 @@
                   申请人身份证明
                 </div>
                 <!--        <el-form-item label="应急预案" prop="name">-->
-                <upload
-                  :keyId="fileKey[2]"
-                  :filesList="fileKey.doc[fileKey[2]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
               <div class="bg-div bg">
@@ -71,12 +53,8 @@
                   安全承诺书
                 </div>
                 <!--        <el-form-item label="安评报告" prop="name">-->
-                <upload
-                  :keyId="fileKey[3]"
-                  :filesList="fileKey.doc[fileKey[3]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
             </div>
@@ -87,12 +65,8 @@
                   初步审核表
                 </div>
                 <!--        <el-form-item label="赔补偿协议" prop="name">-->
-                <upload
-                  :keyId="fileKey[4]"
-                  :filesList="fileKey.doc[fileKey[4]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[4]" :filesList="fileKey.doc[fileKey[4]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
               </div>
               <!--        </el-form-item>-->
               <div class="bg-div bg">
@@ -101,12 +75,8 @@
                   涉路施工路产赔（补）偿协议
                 </div>
                 <!--        <el-form-item label="专家咨询意见" prop="name">-->
-                <upload
-                  :keyId="fileKey[5]"
-                  :filesList="fileKey.doc[fileKey[5]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[5]" :filesList="fileKey.doc[fileKey[5]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
             </div>
@@ -120,12 +90,8 @@
                   专家意见
                 </div>
                 <!--        <el-form-item label="涉路施工初步审核表" prop="name">-->
-                <upload
-                  :keyId="fileKey[6]"
-                  :filesList="fileKey.doc[fileKey[6]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
 
@@ -135,12 +101,8 @@
                   施工图设计
                 </div>
                 <!--        <el-form-item label="施工方案" prop="name">-->
-                <upload
-                  :keyId="fileKey[7]"
-                  :filesList="fileKey.doc[fileKey[7]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[7]" :filesList="fileKey.doc[fileKey[7]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
             </div>
@@ -152,12 +114,8 @@
                   施工方案
                 </div>
                 <!--        <el-form-item label="应急预案" prop="name">-->
-                <upload
-                  :keyId="fileKey[8]"
-                  :filesList="fileKey.doc[fileKey[8]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[8]" :filesList="fileKey.doc[fileKey[8]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
 
@@ -166,12 +124,8 @@
                   <p>10</p>
                   设计方案
                 </div>
-                <upload
-                  :keyId="fileKey[9]"
-                  :filesList="fileKey.doc[fileKey[9]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
               </div>
             </div>
 
@@ -182,12 +136,8 @@
                   应急预案
                 </div>
                 <!--        <el-form-item label="安评报告" prop="name">-->
-                <upload
-                  :keyId="fileKey[10]"
-                  :filesList="fileKey.doc[fileKey[10]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[10]" :filesList="fileKey.doc[fileKey[10]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
                 <!--        </el-form-item>-->
               </div>
 
@@ -197,12 +147,8 @@
                   安全技术评价报告
                 </div>
                 <!--        <el-form-item label="赔补偿协议" prop="name">-->
-                <upload
-                  :keyId="fileKey[11]"
-                  :filesList="fileKey.doc[fileKey[11]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[11]" :filesList="fileKey.doc[fileKey[11]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
               </div>
               <!--        </el-form-item>-->
             </div>
@@ -213,18 +159,14 @@
                   <p>13</p>
                   涉路施工许可事项申请表
                 </div>
-                <upload
-                  :keyId="fileKey[12]"
-                  :filesList="fileKey.doc[fileKey[12]]"
-                  @returnRes="_returnRes"
-                  @returnResDel="_returnResDel"
-                />
+                <upload :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
+                  @returnResDel="_returnResDel" />
               </div>
 
               <div class="bg-div bg"></div>
             </div>
 
-            <!-- <div class="line-container" style="width: 50.5%;">
+          <!-- <div class="line-container" style="width: 50.5%;">
               <div class="bg-div bg">
                 <div>
                   <p>13</p>其他材料，最后许可证书
@@ -232,7 +174,7 @@
                 <upload :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
                   @returnResDel="_returnResDel" />
               </div>
-            </div> -->
+                      </div> -->
           </el-row>
         </div>
 
@@ -263,23 +205,15 @@
 
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
-              <upload
-                :atmLimit="999"
-                :filesList="ruleForm.attachList"
-                @returnRes="_returnRes"
-                @returnResDel="_returnResDel"
-              />
+              <upload :atmLimit="999" :filesList="ruleForm.attachList" @returnRes="_returnRes"
+                @returnResDel="_returnResDel" />
             </el-form-item>
           </div>
         </div>
         <div class="btn">
           <el-button @click="goBack('ruleForm')">返回</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 0)"
-            >保存</el-button
-          >
-          <el-button type="primary" @click="submitForm('ruleForm', 3)"
-            >提交审核</el-button
-          >
+          <el-button type="primary" @click="submitForm('ruleForm', 0)">保存</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm', 3)">提交审核</el-button>
         </div>
       </el-form>
     </div>
@@ -396,10 +330,10 @@ export default {
       let ls = [];
       for (let i = 0; i < ig.length; i++) {
         let obj = {
-            response: {
-              data: {},
-            },
+          response: {
+            data: {},
           },
+        },
           row = {};
         obj.name = ig[i].fileName;
         obj.fileName = ig[i].fileName;
@@ -460,11 +394,12 @@ export default {
     },
     _returnResDel(items, key) {
       const obj = {
-        name: items.fileName,
-        attachId: items.id,
+        name: items.fileName || items.response.data.fileName,
+        attachId: items.id || items.response.data.id,
       };
+
       if (!key) {
-        this.ruleForm.attachList.filter((t) => (t.attachId = obj.attachId));
+        this.ruleForm.attachList.filter((t) => (t.attachId == obj.attachId));
         // const ls = this.ruleForm.attachList;
         // for (let i = 0; i < ls.length; i++) {
         //   if (ls[i].attachId == obj.attachId) {
@@ -475,12 +410,14 @@ export default {
         return;
       }
       const ls = this.ruleForm.doc[key];
-      for (let i = 0; i < ls.length; i++) {
-        if (ls[i].attachId == obj.attachId) {
-          this.ruleForm.doc[key].splice(i, 1);
-          break;
-        }
-      }
+      this.ruleForm.doc[key] = this.ruleForm.doc[key].filter(t => (t.attachId != obj.attachId));
+
+      // for (let i = 0; i < ls.length; i++) {
+      //   if (ls[i].attachId == obj.attachId) {
+      //     this.ruleForm.doc[key].splice(i, 1);
+      //     break;
+      //   }
+      // }
     },
   },
 };
@@ -495,6 +432,7 @@ export default {
   .el-upload-list {
     display: flex;
     align-items: center;
+
     li {
       margin-top: 0;
     }

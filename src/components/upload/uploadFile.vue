@@ -128,6 +128,7 @@ export default {
     },
     // 删除图片后的操作
     removeImage(file, fileList) {
+
       if (this.objKey)
         this.$emit("returnResDel", file, this.objKey);
       else this.$emit("returnResDel", file);

@@ -7,11 +7,11 @@
         基本信息
       </div>
       <el-form :model="ruleForm" :rules="rules" ref="queryForm" :inline="true">
-        <!-- <el-form-item label="所属公司" prop="companyId">
+      <!-- <el-form-item label="所属公司" prop="companyId">
         <el-select v-model="ruleForm.companyId" clearable placeholder="请选择">
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
         </el-select>
-      </el-form-item> -->
+            </el-form-item> -->
         <el-row>
           <el-col :span="6">
             <el-form-item label-width="100px" label="单位名称" prop="companyDesc">
@@ -52,17 +52,17 @@
         巡查任务信息
       </div>
       <el-form :model="ruleForm" :rules="rules" ref="queryForm" :inline="true">
-        <!-- <el-form-item label="任务日期" prop="patrolDate">
+      <!-- <el-form-item label="任务日期" prop="patrolDate">
         <el-date-picker v-model="ruleForm.patrolDate" :picker-options="setDisabled" value-format="yyyy-MM-dd" type="date"  placeholder="选择日期时间">
         </el-date-picker>
-      </el-form-item> -->
+            </el-form-item> -->
 
 
-        <!-- <el-form-item label="任务时间" prop="date">
+      <!-- <el-form-item label="任务时间" prop="date">
         <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
           end-placeholder="结束日期">
         </el-date-picker>
-      </el-form-item> -->
+            </el-form-item> -->
         <!-- v-for="(item, index) in ruleForm.roadList" :key="index" -->
         <el-row>
           <el-col :span="6">
@@ -71,11 +71,11 @@
               message: '不能为空',
               trigger: 'change',
             }">
-              <el-select v-model="ruleForm.roadType" multiple placeholder="请选择">
+              <el-select @change="$forceUpdate()" v-model="ruleForm.roadType" multiple placeholder="请选择">
                 <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
-            <!-- <el-form-item label="巡查名称" :prop="'roadList.' + index + '.roadType'" :rules="{
+          <!-- <el-form-item label="巡查名称" :prop="'roadList.' + index + '.roadType'" :rules="{
             required: true,
             message: '不能为空',
             trigger: 'change',
@@ -83,8 +83,8 @@
             <el-select @focus='setIndex(index)' @change="setLXMC" v-model="item.roadType" clearable placeholder="请选择">
               <el-option v-for="item in deptList" :key="item.id" :label="item.label" :value="item.id"></el-option>
             </el-select>
-          </el-form-item> -->
-            <!-- <el-form-item label="路线名称" :prop="'roadList.' + index + '.roadId'" :rules="{
+                </el-form-item> -->
+          <!-- <el-form-item label="路线名称" :prop="'roadList.' + index + '.roadId'" :rules="{
             required: true,
             message: '不能为空',
             trigger: 'change',
@@ -93,8 +93,8 @@
               <el-option v-for="item in item.lxmcList" :key="item.roadId" :label="item.roadDesc"
                 :value="item.roadId"></el-option>
             </el-select>
-          </el-form-item> -->
-            <!-- <el-form-item v-if="item.roadType == 105" label="开始方向" :prop="'roadList.' + index + '.startDirection'"
+                </el-form-item> -->
+          <!-- <el-form-item v-if="item.roadType == 105" label="开始方向" :prop="'roadList.' + index + '.startDirection'"
             :rules="{
               required: true,
               message: '不能为空',
@@ -135,10 +135,10 @@
             type="primary"
             icon="el-icon-minus"
             circle
-          ></el-button> -->
+                ></el-button> -->
           </el-col>
-          <!-- <el-col :span="4"> 
-        </el-col> -->
+        <!-- <el-col :span="4"> 
+              </el-col> -->
 
           <el-col :span="6">
             <el-form-item label-width="100px" label="巡查人员" prop="patrolUserId">
@@ -154,29 +154,29 @@
               <el-select v-model="ruleForm.patrolNubId" placeholder="请选择">
                 <el-option v-for="item in cllist" :key="item.id" :label="item.vehicleNo" :value="item.id"></el-option>
               </el-select>
-              <!-- <el-input placeholder="请输入" clearable v-model="ruleForm.patrolNubId">
-        </el-input> -->
+            <!-- <el-input placeholder="请输入" clearable v-model="ruleForm.patrolNubId">
+              </el-input> -->
             </el-form-item>
           </el-col>
         </el-row>
 
 
-        <!-- <el-form-item label="巡查班长" prop="leaderId">
+      <!-- <el-form-item label="巡查班长" prop="leaderId">
         <el-select v-model="ruleForm.leaderId" multiple clearable placeholder="请选择">
           <el-option v-for="item in xcbzList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
         </el-select>
-      </el-form-item> -->
+            </el-form-item> -->
 
-        <!-- <el-form-item label="巡查司机" prop="driverId">
+      <!-- <el-form-item label="巡查司机" prop="driverId">
         <el-select v-model="ruleForm.driverId" multiple clearable placeholder="请选择">
           <el-option v-for="item in xcsjList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
         </el-select>
-      </el-form-item> -->
+            </el-form-item> -->
         <el-row>
           <el-col :span="6">
             <el-form-item label-width="100px" label="签发次数" prop="signNum">
-              <el-select @change="setEmpty" v-model="ruleForm.signNum" placeholder="请选择">
-                <el-option v-for="item in qfcsList" :key="item.userId" :label="item.nickName"
+              <el-select :disabled="isModify" @change="setEmpty" v-model="ruleForm.signNum" placeholder="请选择">
+                <el-option  v-for="item in qfcsList" :key="item.userId" :label="item.nickName"
                   :value="item.userId"></el-option>
               </el-select>
             </el-form-item>
@@ -192,12 +192,12 @@
           </el-col>
 
         </el-row>
-        <!-- <br />
+      <!-- <br />
       <el-form-item label="签发趟次" prop="patrolTimes">
         <el-select v-model="ruleForm.patrolTimes" placeholder="请选择">
           <el-option v-for="item in tcList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
         </el-select>
-      </el-form-item> -->
+            </el-form-item> -->
 
         <el-row>
           <el-col :span="6">
@@ -260,6 +260,8 @@ import moment from "moment";
 export default {
   data() {
     return {
+      // 是否是修改页面
+      isModify: false,
       edit: false,
       roadIndex: 0,
       lxList: [],
@@ -389,6 +391,9 @@ export default {
   },
   methods: {
     detectionLentQfcs(e) {
+      if (this.isModify) {
+        return
+      }
       let b = false;
       if (this.ruleForm.signNum != this.ruleForm.patrolTimesName.length) {
         this.$notify({
@@ -401,6 +406,9 @@ export default {
       return b;
     },
     setLentQfcs(e) {
+      if (this.isModify) {
+        return
+      }
       if (this.ruleForm.signNum < e.length) {
         this.$notify({
           title: '警告',
@@ -526,7 +534,9 @@ export default {
     },
     // 获取数据回显
     async getEditData(id) {
+      this.isModify = true
       const res = await gettReportRoadInfo(id);
+      // console.log(res.data);
       // const ls = res.data.info.roadList;
       // for (let i = 0; i < ls.length; i++) {
       //   ls[i].lxmcList = await reqMainRoadInfoList({ roadType: ls[i].roadType });
@@ -672,7 +682,7 @@ export default {
           if (this.edit) {
             res = await editReportInfo(param);
           } else {
-            res = await addReportInfo(param);                                                                                                                                                        
+            res = await addReportInfo(param);
           }
           if (res.code == 200) {
             this.$message.success(
