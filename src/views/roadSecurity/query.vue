@@ -404,6 +404,8 @@ export default {
     handleChange(ids) {
       // console.log(ids);
       this.formInline.orgId = ids[ids.length - 1];
+
+      this.getMainRoadInfoData(this.formInline.orgId)
     },
 
     // 单位名称选择方法
@@ -442,9 +444,9 @@ export default {
         },
       });
     },
-    async getMainRoadInfoData() {
-      const user = this.$store.getters.userInfo;
-      const res = await getMainRoadInfoList({ orgId: user.dept.deptId });
+    async getMainRoadInfoData(orgId) {
+      // const user = this.$store.getters.userInfo;
+      const res = await getMainRoadInfoList({ orgId });
 
       this.lxList = res.rows;
     },

@@ -460,7 +460,6 @@ export default {
       const user = this.$store.getters.userInfo;
       // const res = await getMainRoadInfoList({ orgId: user.dept.deptId });
       const res = await getMainRoadInfoList({ orgId: '' })
-      console.log(res.rows)
       this.lxList = res.rows;
     },
     async gettVehicleInfoList() {
@@ -528,7 +527,6 @@ export default {
     // 获取数据回显
     async getEditData(id) {
       const res = await gettReportRoadInfo(id);
-      console.log(res.data);
       // const ls = res.data.info.roadList;
       // for (let i = 0; i < ls.length; i++) {
       //   ls[i].lxmcList = await reqMainRoadInfoList({ roadType: ls[i].roadType });
@@ -595,7 +593,6 @@ export default {
     },
     async getxcbzData() {
       const user = this.$store.getters.userInfo;
-      console.log(user);
       const res = await getUserList({
         pageNum: 1,
         pageSize: 100,
@@ -603,7 +600,6 @@ export default {
         deptId: user.dept.deptId,
       });
       this.xcbzList = res.rows;
-      console.log(this.xcbzList);
     },
     async getxcsjData() {
       const res = await getUserList({

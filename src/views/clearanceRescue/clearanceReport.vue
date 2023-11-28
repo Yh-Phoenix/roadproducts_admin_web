@@ -9,7 +9,7 @@
       <el-form :model="ruleForm" ref="queryForm" :rules="rules" :inline="true" label-width="140px"
         style="background-color: #fff; margin-bottom: 15px;">
         <div class="header">基础数据</div>
-        <!-- <el-form-item label="单位名称" prop="companyDesc">
+      <!-- <el-form-item label="单位名称" prop="companyDesc">
         <el-input
           class="w_w"
           v-model="ruleForm.companyDesc"
@@ -18,14 +18,14 @@
       </el-form-item>
       <el-form-item label="部门名称" prop="orgDesc">
         <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input>
-      </el-form-item> -->
+                </el-form-item> -->
         <el-row>
-          <!-- 
+        <!-- 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
               <el-input v-model="ruleForm.singLssue" :maxlength="11" placeholder="请输入签发人" clearable />
             </el-form-item>
-          </el-col> -->
+                    </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
@@ -46,11 +46,11 @@
               <el-input v-model="ruleForm.policePhone" :maxlength="11" placeholder="请输入报警电话" clearable />
             </el-form-item>
           </el-col>
-          <!-- <el-form-item label="所属公司" prop="companyId">
+        <!-- <el-form-item label="所属公司" prop="companyId">
         <el-select v-model="ruleForm.companyId" clearable placeholder="请选择运营公司">
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
         </el-select>
-      </el-form-item> -->
+                </el-form-item> -->
           <el-col :span="6">
             <el-form-item label="信息来源" prop="sourceId" :rules="{
               required: true,
@@ -129,7 +129,7 @@
             </el-form-item>
           </el-col>
 
-          <!-- <el-col :span="6">
+        <!-- <el-col :span="6">
               <el-form-item label="位置" prop="accidentLocationKm">
                 <div style="display: flex;">
                   <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 120px;">
@@ -140,7 +140,7 @@
                   </el-input>
                 </div>
               </el-form-item>
-            </el-col> -->
+                      </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="桩号位置">
@@ -175,7 +175,7 @@
           </el-col>
 
 
-          <!-- <el-col :span="6">
+        <!-- <el-col :span="6">
             <el-form-item label="位置">
 
               <div style="display: flex">
@@ -188,7 +188,7 @@
               </div>
 
             </el-form-item>
-          </el-col> -->
+                    </el-col> -->
 
 
         </el-row>
@@ -219,11 +219,11 @@
           </el-col>
           <el-col :span="6">
             <el-form-item label="车辆类型">
-              <!-- <el-input
+            <!-- <el-input
           v-model="ruleForm.vehicleModelid"
           placeholder="请输入"
           clearable
-        /> -->
+                  /> -->
               <!-- 没改 -->
               <el-select v-model="t.vehicleType" clearable placeholder="请选择车型">
                 <el-option v-for="item in cxList" :key="item.dictValue" :label="item.dictLabel"
@@ -276,7 +276,7 @@
 
 
         </el-row>
-        <!-- <br />
+      <!-- <br />
       <div class="header">派发信息</div>
       <el-form-item label="清障车牌号" prop="wreckerNumberId">
         <el-select v-model="ruleForm.wreckerNumberId" placeholder="请选择">
@@ -316,7 +316,7 @@
             :value="item.userId"
           ></el-option>
         </el-select>
-      </el-form-item> -->
+                </el-form-item> -->
       </el-form>
 
 
@@ -337,11 +337,11 @@
                   <el-row>
                     <el-col :span="12">
 
-                      <!-- <el-input class="w_w change-input-w change-input-w2 " v-model="item.company" :disabled="index == 0"
+                      <el-input class="w_w change-input-w change-input-w2 " v-model="item.company" :disabled="index == 0"
                         v-if="index == 0">
-                      </el-input> -->
+                      </el-input>
 
-                      <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
+                      <el-select v-else class="change-input-w2" @focus="setRescueListI($event, index)"
                         @change="setItemCompany($event, index)" v-model="item.companyId" clearable placeholder="请选择">
 
                         <el-option v-for="item in item.depList" :key="item.deptId" :label="item.deptName"
@@ -352,20 +352,20 @@
                     </el-col>
 
                     <el-col :span="12">
-                      <!-- <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
-                        v-if="index == 0"></el-input> -->
+                    <!-- <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
+                                  v-if="index == 0"></el-input> -->
 
-                      <!-- <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
+                    <!-- <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
                         @change="setItemOrg($event, index)" v-else v-model="item.orgId" clearable placeholder="请选择">
                         <el-option v-for="item in item.orgList" :key="item.deptId" :label="item.deptName"
                           :value="item.deptId"></el-option>
-                      </el-select> -->
+                                </el-select> -->
 
                       <div class="change-input-w2">
                         <el-cascader :show-all-levels="false" @focus="setRescueListI($event, index)"
                           popper-class="change-input-w2" ref="cascader" :key="item.cascaderKey" :options="item.DWList"
                           @change="setItemOrg($event, index)" :props="{ value: 'id' }"
-                          :disabled="item.DWList.length == 0"></el-cascader>
+                          :disabled="item.DWList.length == 0 && index != 0"></el-cascader>
                       </div>
 
 
@@ -376,7 +376,7 @@
                 </el-form-item>
               </el-col>
 
-              <!-- <el-col :span="6">
+            <!-- <el-col :span="6">
                 <el-form-item class="change-input-w" label="部门名称" prop="orgDesc">
                   <el-input class="w_w" v-model="item.orgDesc" :disabled="index == 0" v-if="index == 0"></el-input>
                   <el-select @focus="setRescueListI($event, index)" @change="setItemOrg" v-else v-model="item.orgId"
@@ -385,7 +385,7 @@
                       :value="item.deptId"></el-option>
                   </el-select>
                 </el-form-item>
-              </el-col> -->
+                        </el-col> -->
 
               <el-col :span="6">
                 <el-form-item label="清障车牌号" :prop="'rescueList.' + index + '.wreckerNumberId'" :rules="{
@@ -437,9 +437,9 @@
                       <el-button v-if="index != 0" type="danger" @click.prevent="removeDomain(item)">删除</el-button>
                     </el-col>
                   </el-row>
-                  <!-- <el-button v-if="ruleForm.coordinate == 1" type="primary" @click.prevent="addDomain(index)">添加</el-button>
+                <!-- <el-button v-if="ruleForm.coordinate == 1" type="primary" @click.prevent="addDomain(index)">添加</el-button>
                 <el-button v-if="ruleForm.coordinate == 1 && index != 0" type="danger"
-                  @click.prevent="removeDomain(item)">删除</el-button> -->
+                            @click.prevent="removeDomain(item)">删除</el-button> -->
                 </el-form-item>
               </el-col>
             </el-row>
@@ -448,10 +448,10 @@
               <el-col :span="6">
                 <el-form-item label=" ">
 
-                  <!-- <el-select @change="setCoordinate" v-model="ruleForm.coordinate" placeholder="请选择">
+                <!-- <el-select @change="setCoordinate" v-model="ruleForm.coordinate" placeholder="请选择">
                     <el-option v-for="item in coordinateLs" :key="item.value" :label="item.label" :value="item.value">
                     </el-option>
-                  </el-select> -->
+                            </el-select> -->
 
                   <div class="cooperate-div" :class="{ 'active': isCooperate }" @click="setCoordinate()">
                     是否需要其他单位出车配合
@@ -498,9 +498,9 @@
 
 
 
-        <!-- <el-form-item label="被救援人" prop="rescuedName">
+      <!-- <el-form-item label="被救援人" prop="rescuedName">
         <el-input v-model="ruleForm.rescuedName" placeholder="请输入清障车牌号" clearable />
-      </el-form-item>-->
+                </el-form-item>-->
 
 
 
@@ -676,6 +676,7 @@ export default {
   },
   created() {
     const user = this.$store.getters.userInfo;
+    // console.log(user);
     this.ruleForm.singLssueId = user.userId;
     if (this.$route.query.id) {
       this.getInfo();
@@ -776,6 +777,7 @@ export default {
         status: 0,
         type: "101",
       });
+      // console.log(res1);
 
       const res2 = await TreeDept(param.companyId)
       this.ruleForm.rescueList[this.rescueList_i].DWList = res2?.data;
@@ -883,18 +885,24 @@ export default {
       const res1 = await getCompanyList()
       this.ruleForm.rescueList[this.rescueList_i].depList = res1?.data;
 
+      if (this.rescueList_i == 0) {
+        const res2 = await TreeDept(this.ruleForm.rescueList[this.rescueList_i].companyId)
+        this.ruleForm.rescueList[this.rescueList_i].DWList = res2?.data;
+        this.ruleForm.rescueList[this.rescueList_i].cascaderKey++
+      }
+      // console.log(this.ruleForm.rescueList);
 
-      setTimeout(() => {
-        this.ruleForm.rescueList.map(t => {
+      // setTimeout(() => {
+      //   this.ruleForm.rescueList.map(t => {
 
-          if (t.companyId == 99 || t.orgId == 99) {
-            t.companyId = ''
-            t.company = ''
-            t.orgId = ''
-            t.orgDesc = ''
-          }
-        })
-      }, 500);
+      //     if (t.companyId == 99 || t.orgId == 99) {
+      //       t.companyId = ''
+      //       t.company = ''
+      //       t.orgId = ''
+      //       t.orgDesc = ''
+      //     }
+      //   })
+      // }, 500);
 
 
 

@@ -3,9 +3,9 @@
   <div class="app-container">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="巡查车牌号" prop="patrolNubId">
+        <el-form-item label="巡查车牌号" prop="patrolNub">
           <el-select
-            v-model="formInline.patrolNubId"
+            v-model="formInline.patrolNub"
             clearable
             placeholder="请选择"
           >
@@ -13,7 +13,7 @@
               v-for="item in cllist"
               :key="item.id"
               :label="item.vehicleNo"
-              :value="item.id"
+              :value="item.vehicleNo"
             ></el-option>
           </el-select>
         </el-form-item>
@@ -120,7 +120,7 @@ export default {
     return {
       formInline: {
         companyId: "",
-        patrolNubId: "",
+        patrolNub: "",
       },
       businessTypeList: [],
       cllist: [],
