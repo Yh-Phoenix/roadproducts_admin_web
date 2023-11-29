@@ -184,7 +184,7 @@
           <el-col :span="6">
 
             <el-form-item v-if="ruleForm.signNum" label="巡查趟次名称" prop="patrolTimesName">
-              <el-select @change="setLentQfcs" v-model="ruleForm.patrolTimesName" multiple placeholder="请选择">
+              <el-select :disabled="isModify" @change="setLentQfcs" v-model="ruleForm.patrolTimesName" multiple placeholder="请选择">
                 <el-option v-for="item in qfcsNameList" :key="item.userId" :label="item.nickName" :value="item.nickName"
                   :disabled="item.disabled"></el-option>
               </el-select>

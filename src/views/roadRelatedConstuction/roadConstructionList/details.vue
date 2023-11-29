@@ -83,32 +83,32 @@
           <el-col :span="4">
             <div class="span-container">
               <div class="left-title">通行费损失补偿:</div>
-              <div class="right" :title="detailInfo.lossCompAmount">{{ detailInfo.lossCompAmount }}元</div>
+              <div class="right" :title="detailInfo.lossCompAmount">{{ detailInfo.lossCompAmount }}万元</div>
             </div>
           </el-col>
           <el-col :span="4">
             <div class="span-container">
               <div class="left-title1">涉路施工协调服务费:</div>
-              <div class="right" :title="detailInfo.servicesAmount">{{ detailInfo.servicesAmount }}元</div>
+              <div class="right" :title="detailInfo.servicesAmount">{{ detailInfo.servicesAmount }}万元</div>
             </div>
           </el-col>
 
           <el-col :span="4">
             <div class="span-container">
               <div class="left-title">路产赔补偿费:</div>
-              <div class="right" :title="detailInfo.compAmount">{{ detailInfo.compAmount }}元</div>
+              <div class="right" :title="detailInfo.compAmount">{{ detailInfo.compAmount }}万元</div>
             </div>
           </el-col>
           <el-col :span="4">
             <div class="span-container">
               <div class="left-title1">公路资源占(利)用补偿费:</div>
-              <div class="right" :title="detailInfo.occupyCompAmount">{{ detailInfo.occupyCompAmount }}元</div>
+              <div class="right" :title="detailInfo.occupyCompAmount">{{ detailInfo.occupyCompAmount }}万元</div>
             </div>
           </el-col>
           <el-col :span="4">
             <div class="span-container">
-              <div class="left-title">总计:</div>
-              <div class="right" :title="detailInfo.totalAmount">{{ detailInfo.totalAmount }}元</div>
+              <div class="left-title" style="width: 60px;">总计:</div>
+              <div class="right" :title="detailInfo.totalAmount">{{ detailInfo.totalAmount }}万元</div>
             </div>
           </el-col>
         </el-row>

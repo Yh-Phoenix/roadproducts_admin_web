@@ -328,7 +328,8 @@ export default {
           this.open = true;
         });
         this.title = "修改部门";
-        getDeptListByOurSelf({ deptId: row.parentId }).then((response) => {
+        // getDeptListByOurSelf({ deptId: row.parentId })
+        getDeptListByOurSelf({ deptId: ''}).then((response) => {
           this.deptOptions = this.handleTree(response.data, "deptId");
           if (this.deptOptions.length == 0) {
             const noResultsOptions = {
