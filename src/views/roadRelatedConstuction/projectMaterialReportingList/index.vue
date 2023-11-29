@@ -147,7 +147,7 @@ export default {
   },
   methods: {
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 });
+      const res = await getDeptList({ parentId: '', status: 0,type: 1 });
       this.depList = res.data;
     },
     toMaterialUploadDetails(data) {

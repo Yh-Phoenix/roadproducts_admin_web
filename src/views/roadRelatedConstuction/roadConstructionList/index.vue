@@ -178,7 +178,7 @@ export default {
 
     cellStyle(data) {
       // console.log(data);
-      // console.log(col);
+      // console.log(col); 
     },
 
     // 回退方法
@@ -219,7 +219,7 @@ export default {
     },
 
     async getDptData() {
-      const res = await getDeptList({ parentId: 10137, status: 0 });
+      const res = await getDeptList({ parentId: '', status: 0,type:1 });
       this.depList = res.data;
     },
     handleDetail(data) {
@@ -246,8 +246,7 @@ export default {
         pageSize: this.table.page.pageSize,
       };
       const res = await getRoadConstructList(param);
-      this.table.datas = res.rows;
-      this.table.page.total = res.total;
+         this.table.page.total = res.total;
       this.table.loading = false;
     },
   },
