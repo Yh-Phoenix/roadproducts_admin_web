@@ -246,10 +246,10 @@ export default {
       this.$refs.details.setUrl("add");
       this.$refs.details.setIsShowBtn(true);
       this.isShowAdd = true;
-      // setTimeout(() => {
+      setTimeout(() => {
         this.$refs.details.resetForm("ruleForm");
         // this.$refs.details.setRelationId(this.formInline.relationId);
-      // }, 500);
+      }, 500);
     },
     handleEdit(row) {
       this.$refs.details.getInfo(row.id);

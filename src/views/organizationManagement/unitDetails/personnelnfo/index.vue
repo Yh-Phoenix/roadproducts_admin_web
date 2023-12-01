@@ -418,6 +418,7 @@ export default {
       };
       const res = await listUser(param);
       this.table.datas = res.rows;
+      console.log(this.table.datas );
       // this.table.datas.map((item, i) => {
       //   item.index = i + 1
       // })

@@ -286,7 +286,7 @@ export default {
     },
     async gettVehicleInfoList() {
       const user = this.$store.getters.userInfo;
-      const res = await gettVehicleInfo({ orgId: user.deptId });
+      const res = await gettVehicleInfo({ orgId: user.deptId == 99 ? '' : user.deptId});
       this.cllist = res.rows;
     },
     async getDptData() {

@@ -42,9 +42,9 @@
           <el-col :span="6">
             <el-form-item label="所属公司：" prop="companyName">
               <el-input v-model="ruleForm.companyName" placeholder="请输入"></el-input>
-              <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择">
+            <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select> -->
+                            </el-select> -->
             </el-form-item>
           </el-col>
 
@@ -61,23 +61,38 @@
                 <el-option v-for="item in roadList" :key="item.dictValue" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
               </el-select>
-              <el-input style="margin-top: 15px;" v-show="ruleForm.type == 6" v-model="ruleForm.typeDesc"
-                placeholder="请输入具体类型："></el-input>
+
             </el-form-item>
           </el-col>
 
         </el-row>
-        <!-- <el-form-item label="验收日期" prop="acceptanceTime">
+
+        <el-row>
+          <el-col :span="8">
+            <el-form-item label-width="226px" label="监管部门：" prop="orgId">
+              <el-cascader v-model="ruleForm.orgId" clearable popper-class="cascader" ref="cascader" :options="deptList"
+                @change="handleChange" :props="{ value: 'id', }"></el-cascader>
+            </el-form-item>
+          </el-col>
+
+
+          <el-col :span="16" style="display: flex;justify-content: flex-end;">
+            <el-input style="width: 318.5px;margin-right: 125px;" v-show="ruleForm.type == 6" v-model="ruleForm.typeDesc"
+              placeholder="请输入具体类型："></el-input>
+          </el-col>
+
+        </el-row>
+      <!-- <el-form-item label="验收日期" prop="acceptanceTime">
           <el-date-picker v-model="ruleForm.acceptanceTime" type="date" format="yyyy-MM-dd" value-format="yyyy-MM-dd"
             placeholder="选择日期时间">
           </el-date-picker>
-        </el-form-item> -->
+                          </el-form-item> -->
 
-        <!-- <el-form-item label="施工日期" prop="date">
+      <!-- <el-form-item label="施工日期" prop="date">
           <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
             end-placeholder="结束日期">
           </el-date-picker>
-        </el-form-item> -->
+                          </el-form-item> -->
 
         <el-divider></el-divider>
 
@@ -96,9 +111,13 @@
 import moment from "moment";
 import { saveRoadConstruct } from "@/api/roadRelatedConstuction/index.js";
 import { getDeptList, getDictList } from "@/api/common.js";
+import { TreeDept } from "@/api/system/dept";
+
 export default {
   data() {
     return {
+      // 联级部门列表
+      deptList: [],
       depList: [],
       roadList: [],
       edit: false,
@@ -106,9 +125,11 @@ export default {
       ruleForm: {
         acceptanceTime: "",
         typeDesc: '',
-        companyName:''
+        companyName: '',
+        orgId: ''
       },
       rules: {
+        orgId: [{ required: true, message: "请选择", trigger: "change" }],
         constructTime: [
           { required: true, message: "请选择", trigger: "change" },
         ],
@@ -183,11 +204,17 @@ export default {
       });
 
     }
-    this.getDptData();
+    // this.getDptData();
     this.getCdList();
     this.edit = this.$route.query.type ? true : false;
   },
   methods: {
+
+    handleChange(e) {
+      // console.log(e);
+      // console.log(this.ruleForm.orgId);
+    },
+
     async getDptData() {
       const res = await getDeptList({ parentId: 10137, status: 0 });
       this.depList = res.data;
@@ -195,6 +222,9 @@ export default {
     async getCdList() {
       const res1 = await getDictList({ dictType: "road_construct_type" });
       this.roadList = res1.rows;
+      const res2 = await TreeDept(this.ruleForm.companyId)
+      this.deptList = res2.data
+
     },
     submitForm(formName) {
       this.$refs[formName].validate(async (valid) => {
@@ -219,9 +249,13 @@ export default {
             });
           }
 
+          this.ruleForm.orgId = this.ruleForm.orgId[this.ruleForm.orgId.length - 1]
+
+
           // console.log(this.ruleForm);
+          // return
           const res = await saveRoadConstruct({ ...this.ruleForm });
-          if (res.code==200) {
+          if (res.code == 200) {
             this.$message.success("数据填报成功");
             this.$router.go(-1);
           }

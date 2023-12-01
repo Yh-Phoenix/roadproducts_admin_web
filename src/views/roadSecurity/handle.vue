@@ -13,11 +13,11 @@
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
-        <!-- <el-form-item label="状态" prop="status">
+      <!-- <el-form-item label="状态" prop="status">
           <el-select v-model="formInline.status" clearable placeholder="请选择">
             <el-option v-for="item in statusList" :key="item.type" :label="item.name" :value="item.type"></el-option>
           </el-select>
-        </el-form-item> -->
+          </el-form-item> -->
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -35,8 +35,9 @@
         </el-col>
       </el-row>
 
-      <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+      <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
+        stripe resizable auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
+        :loading="table.loading" :columns="columns" :data="table.datas">
         <template #optionPatrolRoad="{ row }">
           {{ renPatrolRoad(row) }}
         </template>
@@ -65,11 +66,11 @@
       </vxe-grid>
 
       <el-row style="padding-top: 15px;" v-show="isDel">
-      <div class="btn-group" style="display: flex; justify-content: center;">
-        <el-button type="primary" @click="delTabData">删除</el-button>
-        <el-button @click="changeTabDelState">取消</el-button>
-      </div>
-    </el-row>
+        <div class="btn-group" style="display: flex; justify-content: center;">
+          <el-button type="primary" @click="delTabData">删除</el-button>
+          <el-button @click="changeTabDelState">取消</el-button>
+        </div>
+      </el-row>
 
     </div>
   </div>
@@ -77,7 +78,7 @@
 
 <script>
 import { reqTReportRoadInfoRemove, getclList, fallback } from '@/api/roadSecurity/index.js'
-import { getDeptList, gettVehicleInfo,getDeptListByUser } from '@/api/common.js'
+import { getDeptList, gettVehicleInfo, getDeptListByUser } from '@/api/common.js'
 export default {
   data() {
     return {
@@ -186,8 +187,8 @@ export default {
         }
       ],
 
-       // 删除按钮样式切换
-       isDel: false,
+      // 删除按钮样式切换
+      isDel: false,
       // 选中的表格数据
       checkedRows: ''
     }
@@ -199,7 +200,7 @@ export default {
   },
   methods: {
 
-        // 《表单编辑事件
+    // 《表单编辑事件
     // 当前选择
     checkboxChange() {
       this.checkedRows = this.$refs.table.getCheckboxRecords()
@@ -280,7 +281,7 @@ export default {
     },
     async gettVehicleInfoList() {
       const user = this.$store.getters.userInfo;
-      const res = await gettVehicleInfo({ orgId: user.deptId })
+      const res = await gettVehicleInfo({ orgId: user.deptId == 99 ? '' : user.deptId })
       this.cllist = res.rows
     },
     handlePageChange({ currentPage, pageSize }) {
