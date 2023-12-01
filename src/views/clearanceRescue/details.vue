@@ -561,6 +561,20 @@
           </el-col>
 
         </el-row>
+        <el-row style="padding: 25px 35px 15px;">
+          <el-col :span="5">
+            <div class="tb_item">
+              <div class="left">是否收取费用:</div>
+              <div class="right">{{detailInfo.isChargeFees == 1?'是':detailInfo.isChargeFees == 2?'否':'-' }}</div>
+            </div>
+          </el-col>
+          <el-col :span="5" v-if="detailInfo.isChargeFees ==2">
+            <div class="tb_item">
+              <div class="left">未收取费用原因:</div>
+              <div class="right">{{detailInfo.notChargeFeesReason ? detailInfo.notChargeFeesReason:'-'}}</div>
+            </div>
+          </el-col>
+        </el-row>
       </div>
 
 

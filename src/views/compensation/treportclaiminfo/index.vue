@@ -399,16 +399,16 @@ export default {
         { value: 2, label: "未办结" },
       ],
       options:[{
-        value:'1'
+        value:'1线'
       },
       {
-        value:'2'
+        value:'2线'
       },
       {
-        value:'3'
+        value:'3线'
       },
       {
-        value:'4'
+        value:'4线'
       },]
     };
   },

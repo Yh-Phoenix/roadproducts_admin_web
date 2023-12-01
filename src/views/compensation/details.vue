@@ -316,7 +316,7 @@
             </el-table-column>
             <el-table-column  align="center" label="位置" v-if="detailInfo.accidentLocationType ==1">
               <template slot-scope="scope">
-                <div>{{ scope.row.no }}线</div>
+                <div>{{ scope.row.no }}</div>
               </template>
             </el-table-column>
             <el-table-column prop="unitPrice" align="center" label="单价（元）">
