@@ -44,7 +44,7 @@
               <el-input v-model="ruleForm.companyName" placeholder="请输入"></el-input>
             <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-                            </el-select> -->
+                                        </el-select> -->
             </el-form-item>
           </el-col>
 
@@ -69,9 +69,9 @@
 
         <el-row>
           <el-col :span="8">
-            <el-form-item label-width="226px" label="监管部门：" prop="orgId">
-              <el-cascader v-model="ruleForm.orgId" clearable popper-class="cascader" ref="cascader" :options="deptList"
-                @change="handleChange" :props="{ value: 'id', }"></el-cascader>
+            <el-form-item label-width="226px" label="监管部门：" prop="regulatoryDeptId">
+              <el-cascader v-model="ruleForm.regulatoryDeptId" :show-all-levels="false"  clearable popper-class="cascader"
+                ref="cascader" :options="deptList" @change="handleChange"  :props="{ value: 'id',emitPath:false }"></el-cascader>
             </el-form-item>
           </el-col>
 
@@ -86,13 +86,13 @@
           <el-date-picker v-model="ruleForm.acceptanceTime" type="date" format="yyyy-MM-dd" value-format="yyyy-MM-dd"
             placeholder="选择日期时间">
           </el-date-picker>
-                          </el-form-item> -->
+                                      </el-form-item> -->
 
       <!-- <el-form-item label="施工日期" prop="date">
           <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
             end-placeholder="结束日期">
           </el-date-picker>
-                          </el-form-item> -->
+                                      </el-form-item> -->
 
         <el-divider></el-divider>
 
@@ -109,7 +109,7 @@
 
 <script>
 import moment from "moment";
-import { saveRoadConstruct } from "@/api/roadRelatedConstuction/index.js";
+import { saveRoadConstruct, getRoadInfo } from "@/api/roadRelatedConstuction/index.js";
 import { getDeptList, getDictList } from "@/api/common.js";
 import { TreeDept } from "@/api/system/dept";
 
@@ -126,10 +126,13 @@ export default {
         acceptanceTime: "",
         typeDesc: '',
         companyName: '',
-        orgId: ''
+        // 监管部门id
+        regulatoryDeptId: '',
+        // 监管部门名称
+        regulatoryDeptName: ''
       },
       rules: {
-        orgId: [{ required: true, message: "请选择", trigger: "change" }],
+        regulatoryDeptId: [{ required: true, message: "请选择", trigger: "change" }],
         constructTime: [
           { required: true, message: "请选择", trigger: "change" },
         ],
@@ -190,18 +193,18 @@ export default {
     // console.log(this.ruleForm.companyName);
 
     if (this.$route.query.businessId) {
-      this.ruleForm = JSON.parse(localStorage.getItem("project"));
-      this.ruleForm.companyId = Number(this.ruleForm.companyId);
-      this.ruleForm.type = String(this.ruleForm.type);
-      this.ruleForm.date = [
-        this.ruleForm.constructStartTime,
-        this.ruleForm.constructEndTime,
-      ];
+      // this.ruleForm = JSON.parse(localStorage.getItem("project"));
+      // this.ruleForm.companyId = Number(this.ruleForm.companyId);
+      // this.ruleForm.type = String(this.ruleForm.type);
+      // this.ruleForm.date = [
+      //   this.ruleForm.constructStartTime,
+      //   this.ruleForm.constructEndTime,
+      // ];
+      // this.lsStatus.forEach((item) => {
+      //   if (item.name == this.ruleForm.status) this.ruleForm.status = item.val
+      // });
 
-      // console.log(this.ruleForm);
-      this.lsStatus.forEach((item) => {
-        if (item.name == this.ruleForm.status) this.ruleForm.status = item.val
-      });
+      this.getInfo()
 
     }
     // this.getDptData();
@@ -210,8 +213,24 @@ export default {
   },
   methods: {
 
+    async getInfo() {
+      let { data } = await getRoadInfo(this.$route.query.businessId)
+      this.ruleForm = data
+      this.ruleForm.companyId = Number(this.ruleForm.companyId);
+      this.ruleForm.regulatoryDeptId = Number(this.ruleForm.regulatoryDeptId);
+      this.ruleForm.type = String(this.ruleForm.type);
+      this.ruleForm.date = [
+        this.ruleForm.constructStartTime,
+        this.ruleForm.constructEndTime,
+      ];
+      this.lsStatus.forEach((item) => {
+        if (item.name == this.ruleForm.status) this.ruleForm.status = item.val
+      });
+    },
+
     handleChange(e) {
-      // console.log(e);
+      // 获取选中的label值
+      this.ruleForm.regulatoryDeptName = this.$refs.cascader.getCheckedNodes()[0]?.label
       // console.log(this.ruleForm.orgId);
     },
 
@@ -249,7 +268,7 @@ export default {
             });
           }
 
-          this.ruleForm.orgId = this.ruleForm.orgId[this.ruleForm.orgId.length - 1]
+          // this.ruleForm.regulatoryDeptId = this.ruleForm.regulatoryDeptId[this.ruleForm.regulatoryDeptId.length - 1]
 
 
           // console.log(this.ruleForm);

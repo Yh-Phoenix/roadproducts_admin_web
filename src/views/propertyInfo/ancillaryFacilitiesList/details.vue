@@ -62,7 +62,7 @@
         <el-row>
           <el-col :span="9">
             <el-form-item label="公司名称：">
-              <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" disabled @change="setZDID"  v-if="isBtn">
+              <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" disabled @change="setZDID" v-if="isBtn">
                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select>
@@ -186,11 +186,18 @@
               <span v-else>{{ ruleForm.owner }}</span>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="9">
-            <el-form-item label="护网距离：" prop="hwDistance">
-              <el-input placeholder="请输入" v-model="ruleForm.hwDistance" />
+          <el-col :span="9">
+            <el-form-item label="路产类型： " prop="roadPropertyType">
+              <el-select @click="roadPropertyTypeChange" v-model="ruleForm.roadPropertyType" clearable placeholder="请选择"
+                v-if="isBtn">
+                <el-option v-for="item in roadPropertyTypeList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
+              </el-select>
+              <span v-else>
+                {{ roadPropertyType }}
+              </span>
             </el-form-item>
-          </el-col> -->
+          </el-col>
         </el-row>
         <el-row>
           <el-row>
@@ -218,7 +225,7 @@
 
 <script>
 import { uuid } from "@/utils/utils";
-import { getDeptList, getDictList, getUserList,getDeptListByUser } from "@/api/common.js";
+import { getDeptList, getDictList, getUserList, getDeptListByUser } from "@/api/common.js";
 import {
   reqRoadAreaFacilitiesAdd,
   reqRoadTypeList,
@@ -254,6 +261,10 @@ export default {
   },
   data() {
     return {
+      // 路产类型是否是其他
+      isOther: false,
+      // 路产类型详情按钮显示
+      roadPropertyType: '',
       isBtn: true,
       isShowLoading: false,
       isShow: this.show,
@@ -292,6 +303,7 @@ export default {
         affiliatedUnit: '',
         contactPerson: '',
         contactPhone: '',
+        roadPropertyType: '',
         // ------------------
       },
       // -------------
@@ -324,6 +336,9 @@ export default {
         midLineMLevel: [{ required: true, message: "请输入", trigger: "blur" }],
         facilityName: [{ required: true, message: "请输入", trigger: "blur" }],
       },
+
+      // 路产类型列表
+      roadPropertyTypeList: [],
     };
   },
   created() {
@@ -331,6 +346,17 @@ export default {
     this.getData();
   },
   methods: {
+
+    // 路产类型改变
+    roadPropertyTypeChange() {
+      if (this.ruleForm.roadPropertyType == 726) {
+        this.isOther = true
+        return
+      }
+      this.isOther = false
+
+    },
+
     async getqfldData(orgId) {
       const res = await getUserList({
         pageNum: 1,
@@ -338,7 +364,6 @@ export default {
         deptId: orgId,
       });
       this.qfldList = res.rows;
-      console.log(this.qfldList);
     },
 
     _returnRes(row) {
@@ -404,7 +429,7 @@ export default {
     },
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";
-      if (mod=='add') {
+      if (mod == 'add') {
         this.ruleForm.id = ''
       }
 
@@ -480,7 +505,12 @@ export default {
       this.getqfldData(res.data.companyId);
       res.data.recorderId = Number(res.data.recorderId);
       res.data.reviewerId = Number(res.data.reviewerId);
-      res.data.photographerId= res.data.photographerId ? Number(res.data.photographerId) : ''
+      res.data.photographerId = res.data.photographerId ? Number(res.data.photographerId) : ''
+      res.data.roadPropertyType = res.data.roadPropertyType ? String(res.data.roadPropertyType) : ''
+
+      //把选中的数据过滤出来
+      this.roadPropertyType = this.roadPropertyTypeList.filter(t => t.dictValue == res.data.roadPropertyType)[0]?.dictLabel
+      
       const res1 = await getDeptListByUser();
       this.depList = res1.data;
 
@@ -523,7 +553,6 @@ export default {
       this.ruleForm.orgDesc = undefined;
       const res1 = await getDeptList({ parentId: e, status: 0 });
       this.DWList = res1.data;
-      console.log(this.DWList);
     },
     async INITDATA() {
       const res5 = await getDictList({ dictType: "tunnel_direction" });
@@ -533,6 +562,11 @@ export default {
       const res1 = await getDeptListByUser()
       this.depList = res1.data;
       // console.log(this.depList);
+
+      const res3 = await getDictList({ dictType: "road_construct_type" });
+      this.roadPropertyTypeList = res3.rows
+      // console.log( this.roadPropertyTypeList);
+
     },
   },
 };

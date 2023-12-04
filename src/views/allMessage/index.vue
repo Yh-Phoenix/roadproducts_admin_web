@@ -6,45 +6,24 @@
 
         <div class="content">
           <el-row style="margin: 10px 0" v-hasPermi="['add:btn']">
-            <el-button size="mini" type="primary" @click="addFn(0)"
-              >新增</el-button
-            >
+            <el-button size="mini" type="primary" @click="addFn(0)">新增</el-button>
           </el-row>
 
-          <vxe-grid
-            @page-change="handlePageChange"
-            :pager-config="tableData.page"
-            ref="laneMonitorXTable"
-            highlight-hover-row
-            border
-            show-overflow
-            show-header-overflow
-            sync-resize
-            auto-resize
-            class="vxe-table-element"
-            :max-height="800"
-            :loading="tableData.loading"
-            :columns="tableData.tableColumns"
-            :data="announcementMessageList"
-            @checkbox-all="
+          <vxe-grid @page-change="handlePageChange" :pager-config="tableData.page" ref="laneMonitorXTable"
+            highlight-hover-row border show-overflow show-header-overflow sync-resize auto-resize
+            class="vxe-table-element" :max-height="800" :loading="tableData.loading" :columns="tableData.tableColumns"
+            :data="announcementMessageList" @checkbox-all="
               ({ selection }) => {
                 selections = selection;
               }
-            "
-            @checkbox-change="
-              ({ selection }) => {
-                selections = selection;
-              }
-            "
-          >
+            " @checkbox-change="
+  ({ selection }) => {
+    selections = selection;
+  }
+">
             <template #attachName="{ row }">
-              <span
-                @click="download(row.attachId, i, a)"
-                style="color: #1890ff; cursor: pointer; margin-right: 5px"
-                v-for="(a, i) in row.attachName"
-                :key="a"
-                >{{ a }}</span
-              >
+              <span @click="download(row.attachId, i, a)" style="color: #1890ff; cursor: pointer; margin-right: 5px"
+                v-for="(a, i) in row.attachName" :key="a">{{ a }}</span>
             </template>
             <template #status="{ row }">
               <span>{{ row.isRead == 1 ? "已读" : "未读" }}</span>
@@ -56,25 +35,11 @@
 
             <template #operation="{ row }">
               <el-row>
-                <el-button size="mini" type="primary" @click="getInfo(row.id)"
-                  >详情</el-button
-                >
-                <el-button
-                  size="mini"
-                  v-if="row.createBy == user.userName"
-                  icon="el-icon-edit"
-                  type="success"
-                  @click="editFn(row)"
-                  >编辑</el-button
-                >
-                <el-button
-                  @click="delFn(row.id)"
-                  size="mini"
-                  v-if="row.createBy == user.userName"
-                  icon="el-icon-delete"
-                  type="warning"
-                  >删除</el-button
-                >
+                <el-button size="mini" type="primary" @click="getInfo(row.id)">详情</el-button>
+                <el-button size="mini" v-if="row.createBy == user.userName" icon="el-icon-edit" type="success"
+                  @click="editFn(row)">编辑</el-button>
+                <el-button @click="delFn(row.id)" size="mini" v-if="row.createBy == user.userName" icon="el-icon-delete"
+                  type="warning">删除</el-button>
               </el-row>
             </template>
           </vxe-grid>
@@ -86,45 +51,24 @@
 
         <div class="content">
           <el-row v-hasPermi="['add:btn']" style="margin: 10px 0">
-            <el-button size="mini" type="primary" @click="addFn(1)"
-              >新增</el-button
-            >
+            <el-button size="mini" type="primary" @click="addFn(1)">新增</el-button>
           </el-row>
 
-          <vxe-grid
-            @page-change="handlePageChange2"
-            :pager-config="tableData2.page"
-            ref="laneMonitorXTable"
-            highlight-hover-row
-            border
-            show-overflow
-            show-header-overflow
-            sync-resize
-            auto-resize
-            class="vxe-table-element"
-            :max-height="800"
-            :loading="tableData2.loading"
-            :columns="tableData2.tableColumns"
-            :data="businessMessages"
-            @checkbox-all="
+          <vxe-grid @page-change="handlePageChange2" :pager-config="tableData2.page" ref="laneMonitorXTable"
+            highlight-hover-row border show-overflow show-header-overflow sync-resize auto-resize
+            class="vxe-table-element" :max-height="800" :loading="tableData2.loading" :columns="tableData2.tableColumns"
+            :data="businessMessages" @checkbox-all="
               ({ selection }) => {
                 selections = selection;
               }
-            "
-            @checkbox-change="
-              ({ selection }) => {
-                selections = selection;
-              }
-            "
-          >
+            " @checkbox-change="
+  ({ selection }) => {
+    selections = selection;
+  }
+">
             <template #attachName="{ row }">
-              <span
-                @click="download(row.attachId, i, a)"
-                style="color: #1890ff; cursor: pointer; margin-right: 5px"
-                v-for="(a, i) in row.attachName"
-                :key="a"
-                >{{ a }}</span
-              >
+              <span @click="download(row.attachId, i, a)" style="color: #1890ff; cursor: pointer; margin-right: 5px"
+                v-for="(a, i) in row.attachName" :key="a">{{ a }}</span>
             </template>
 
             <template #status="{ row }">
@@ -137,25 +81,11 @@
 
             <template #operation="{ row }">
               <el-row>
-                <el-button size="mini" type="primary" @click="getInfo(row.id)"
-                  >详情</el-button
-                >
-                <el-button
-                  v-if="row.createBy == user.userName"
-                  size="mini"
-                  icon="el-icon-edit"
-                  type="success"
-                  @click="editFn(row)"
-                  >编辑</el-button
-                >
-                <el-button
-                  @click="delFn(row.id)"
-                  v-if="row.createBy == user.userName"
-                  size="mini"
-                  icon="el-icon-delete"
-                  type="warning"
-                  >删除</el-button
-                >
+                <el-button size="mini" type="primary" @click="getInfo(row.id)">详情</el-button>
+                <el-button v-if="row.createBy == user.userName" size="mini" icon="el-icon-edit" type="success"
+                  @click="editFn(row)">编辑</el-button>
+                <el-button @click="delFn(row.id)" v-if="row.createBy == user.userName" size="mini" icon="el-icon-delete"
+                  type="warning">删除</el-button>
               </el-row>
             </template>
           </vxe-grid>
@@ -163,32 +93,13 @@
       </div>
 
       <!-- 弹出层 -->
-      <el-dialog
-        :title="edit ? '编辑消息' : '添加消息'"
-        width="500px"
-        :visible.sync="dialogFormVisible"
-      >
-        <el-form
-          style="padding-bottom: 40px"
-          :rules="rules"
-          :inline="true"
-          ref="formInline"
-          :model="formInline"
-        >
+      <el-dialog :title="edit ? '编辑消息' : '添加消息'" width="500px" :visible.sync="dialogFormVisible">
+        <el-form style="padding-bottom: 40px" :rules="rules" :inline="true" ref="formInline" :model="formInline">
           <el-row>
             <el-form-item label="消息类型" prop="businessType">
-              <el-select
-                v-model="formInline.businessType"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in businessTypeList"
-                  :key="item.id"
-                  :label="item.lable"
-                  :value="item.id"
-                  v-show="addType==item.type"
-                ></el-option>
+              <el-select v-model="formInline.businessType" clearable placeholder="请选择">
+                <el-option v-for="item in businessTypeList" :key="item.id" :label="item.lable" :value="item.id"
+                  v-show="addType == item.type"></el-option>
               </el-select>
             </el-form-item>
           </el-row>
@@ -196,64 +107,43 @@
           <el-row>
             <el-form-item label="接收人类型" prop="recipientType">
               <el-radio v-model="recipientType" label="1">全部</el-radio>
-              <el-radio v-model="recipientType" label="0">公司</el-radio>
-              <el-radio v-model="recipientType" label="2">部门</el-radio>
-              <el-radio v-model="recipientType" label="3">中队</el-radio>
+              <el-radio :disabled="user.admin" v-model="recipientType" label="0">公司</el-radio>
+              <el-radio :disabled="user.admin" v-model="recipientType" label="2">部门</el-radio>
+              <el-radio :disabled="user.admin" v-model="recipientType" label="3">中队</el-radio>
             </el-form-item>
           </el-row>
-
+          
           <el-row v-show="recipientType != '1'">
             <el-form-item label="接收人" prop="orgId">
-              <el-select
-                v-model="formInline.orgId"
-                clearable
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="item in recipientList"
-                  :key="item.id"
-                  :label="item.deptName"
-                  :value="item.deptId"
-                ></el-option>
+              <el-select v-model="formInline.orgId" clearable placeholder="请选择">
+                <el-option v-for="item in recipientList" :key="item.id" :label="item.deptName"
+                  :value="item.deptId"></el-option>
               </el-select>
             </el-form-item>
           </el-row>
 
           <el-row>
             <el-form-item label="附件" prop="attachId">
-              <uploadFile
-                :filesList="filesList"
-                :objParams="{ atmLimit: 1 }"
-                @returnRes="_returnRes"
-                @returnResDel="_returnResDel"
-              />
+              <uploadFile :filesList="filesList" :objParams="{ atmLimit: 1 }" @returnRes="_returnRes"
+                @returnResDel="_returnResDel" />
             </el-form-item>
           </el-row>
           <el-row>
             <el-col :span="24">
               <el-form-item label="内容" prop="content">
-                <el-input
-                  style="width: 180%"
-                  :rows="5"
-                  v-model="formInline.content"
-                  type="textarea"
-                  placeholder="请输入"
-                />
+                <el-input style="width: 180%" :rows="5" v-model="formInline.content" type="textarea" placeholder="请输入" />
               </el-form-item>
             </el-col>
           </el-row>
 
-          <div
-            class="btns"
-            style="
-              position: absolute;
-              bottom: 15px;
-              transform: translateX(-5%);
-              width: 100%;
-              display: flex;
-              justify-content: center;
-            "
-          >
+          <div class="btns" style="
+                  position: absolute;
+                  bottom: 15px;
+                  transform: translateX(-5%);
+                  width: 100%;
+                  display: flex;
+                  justify-content: center;
+                ">
             <el-button @click="dialogFormVisible = false">取 消</el-button>
             <el-button type="primary" @click="handleSave">确 定</el-button>
           </div>
@@ -262,13 +152,7 @@
 
       <!-- 详情弹出层 -->
       <el-dialog :title="'信息详情'" width="500px" :visible.sync="showDetails">
-        <el-form
-          style="padding-bottom: 40px"
-          :rules="rules"
-          :inline="true"
-          ref="form"
-          :model="form"
-        >
+        <el-form style="padding-bottom: 40px" :rules="rules" :inline="true" ref="form" :model="form">
           <el-row>
             <el-col :span="12">
               <el-form-item label="发送人：" prop="">
@@ -308,32 +192,23 @@
           <el-row v-if="form.attachName">
             <el-col :span="24">
               <el-form-item label="附件：" prop="">
-                <p
-                  style="color: #1890ff; cursor: pointer"
-                  @click="download(form.attachId, i, t)"
-                  v-for="(t, i) in form.attachName"
-                  :key="t"
-                >
+                <p style="color: #1890ff; cursor: pointer" @click="download(form.attachId, i, t)"
+                  v-for="(t, i) in form.attachName" :key="t">
                   {{ t }}
                 </p>
               </el-form-item>
             </el-col>
           </el-row>
 
-          <div
-            class="btns"
-            style="
-              position: absolute;
-              bottom: 15px;
-              transform: translateX(-5%);
-              width: 100%;
-              display: flex;
-              justify-content: center;
-            "
-          >
-            <el-button type="primary" @click="readFn" v-if="form.isRead == 0"
-              >已 读</el-button
-            >
+          <div class="btns" style="
+                  position: absolute;
+                  bottom: 15px;
+                  transform: translateX(-5%);
+                  width: 100%;
+                  display: flex;
+                  justify-content: center;
+                ">
+            <el-button type="primary" @click="readFn" v-if="form.isRead == 0">已 读</el-button>
             <el-button @click="showDetails = false">关 闭</el-button>
           </div>
         </el-form>
@@ -531,26 +406,26 @@ export default {
         {
           lable: "系统消息",
           id: "XT",
-          type:0,
+          type: 0,
         },
         {
           lable: "路赔处理",
           id: "LP",
-          type:1,
+          type: 1,
         },
         {
           lable: "清障救援",
-          type:1,
+          type: 1,
           id: "QZ",
         },
         {
           lable: "路网巡查",
-          type:1,
+          type: 1,
           id: "XC",
         },
         {
           lable: "涉路施工",
-          type:1,
+          type: 1,
           id: "SL",
         },
       ],
@@ -577,7 +452,7 @@ export default {
       isEcho: false,
 
       // 新增的类型  0是公告消息模块新增  1是业务消息模块
-      addType:0,
+      addType: 0,
     };
   },
   watch: {
@@ -617,7 +492,7 @@ export default {
       }
     },
   },
-  mounted() {},
+  mounted() { },
   created() {
     this.$nextTick(() => {
       this.user = this.$store.getters.userInfo;
@@ -663,7 +538,7 @@ export default {
     readFn() {
       setMessageNoticeState(this.form.id).then((res) => {
         if (res.code == 200) {
-          getMessageNoticeNum().then(({ data }) => {});
+          getMessageNoticeNum().then(({ data }) => { });
           this.$message.success("修改成功");
           this.showDetails = false;
           this.getData();
@@ -690,7 +565,6 @@ export default {
       // console.log(this.imgsList);
     },
     _returnResDel(items) {
-      // console.log(items);
       if (!items.id) {
         this.imgsList = this.imgsList.filter(
           (t) => t.attachId != items.response.id
@@ -722,7 +596,7 @@ export default {
 
     addFn(i) {
       this.addType = i
-      
+
       this.dialogFormVisible = true;
       // 清空数据
       // this.$refs.formInline.resetFields();
@@ -928,7 +802,7 @@ export default {
           if (t.deptName.length > 2) {
             t.deptName = t.deptName.splice(1)
           }
-          t.deptName  =  t.deptName.join("-");
+          t.deptName = t.deptName.join("-");
         }
       });
       this.recipientList = data;
