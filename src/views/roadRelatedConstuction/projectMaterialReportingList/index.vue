@@ -32,6 +32,8 @@
 
         <template #option="{ row }">
           <div class="btn-group">
+            <el-button size="mini" icon="el-icon-delete" type="danger" @click="handleDelete(row)"
+              v-hasPermi="['compensation:delete']">删除</el-button>
             <el-button size="mini" @click="handleDetail(row)" type="primary">详情</el-button>
             <el-button size="mini" icon="el-icon-upload2" @click="toMaterialUploadDetails(row)"
               v-if="['待完善', '待改正'].includes(row.status)" type="warning">材料上传
@@ -49,7 +51,7 @@
 </template>
 
 <script>
-import { getRoadConstructList } from '@/api/roadRelatedConstuction/index.js'
+import { getRoadConstructList,removeWorkOrder } from '@/api/roadRelatedConstuction/index.js'
 import { getDeptList } from "@/api/common.js";
 export default {
   data() {
@@ -136,7 +138,7 @@ export default {
           title: "操作",
           slots: { default: "option" },
           align: "center",
-          width:'280px'
+          width: '280px'
         },
       ],
     };
@@ -146,8 +148,37 @@ export default {
     this.getData()
   },
   methods: {
+    // 删除按钮操作
+    handleDelete(data) {
+      this.$confirm(`此操作将删除${data.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.$prompt(`请填写删除原因?`, "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            inputValidator: (value) => {
+              if (!value) {
+                return "回退原因不能为空";
+              }
+            },
+          })
+            .then(({ value }) => {
+              removeWorkOrder({ businessId: data.businessId }).then((res) => {
+                this.getData();
+                this.$message({
+                  message: "已删除",
+                  type: "success",
+                });
+              });
+            })
+        })
+    },
+
     async getDptData() {
-      const res = await getDeptList({ parentId: '', status: 0,type: 1 });
+      const res = await getDeptList({ parentId: '', status: 0, type: 1 });
       this.depList = res.data;
     },
     toMaterialUploadDetails(data) {
@@ -245,4 +276,5 @@ export default {
     flex-wrap: nowrap;
   }
 
-}</style>
+}
+</style>
