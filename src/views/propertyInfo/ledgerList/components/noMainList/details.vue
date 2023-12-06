@@ -78,11 +78,15 @@
                       <template slot="prepend">k</template>
                     </el-input>
                   </el-col>
+
                   <el-col :span="12">
-                    <el-input placeholder="请输入" v-model="ruleForm.endLineMLevel"
-                      oninput="value=value.replace(/[^0-9]/g,'')">
-                      <template slot="prepend">+</template>
-                    </el-input>
+                    <el-form-item label="" prop="endLineMLevel">
+                      <el-input placeholder="请输入" v-model="ruleForm.endLineMLevel"
+                        oninput="value=value.replace(/[^0-9]/g,'')">
+                        <template slot="prepend">+</template>
+                      </el-input>
+                    </el-form-item>
+
                   </el-col>
                 </el-row>
               </el-form-item>
@@ -149,6 +153,7 @@
                   <el-input v-model="scope.row.rampDesc"></el-input>
                 </template>
               </el-table-column>
+
               <el-table-column fixed prop="date" label="起点桩号" width="200">
                 <template slot-scope="scope">
                   <el-row>
@@ -352,6 +357,9 @@ export default {
         startLineKmLevel: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
+        endLineMLevel: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
         roadCode: [{ required: true, message: "请选择", trigger: "change" }],
         roadDesc: [{ required: true, message: "请选择", trigger: "change" }],
         endLocationDesc: [
@@ -473,8 +481,41 @@ export default {
           break;
         }
       }
+      this.ruleForm.rampList.map(t => {
+        // 手动校验 有一个填了另一个必须填
+        // 起点桩号验证
+        if (t.startLineKmLevel || t.startLineMLevel) {
+          let flag = false
+          if (t.startLineKmLevel && t.startLineMLevel) {
+            flag = true
+          }
 
+          if (!flag) {
+            this.$message({
+              message: "请填写完整的起点桩号",
+              type: "warning",
+            });
+            return
+          }
 
+        }
+        // 终点桩号验证
+        if (t.endLineKmLevel || t.endLineMLevel) {
+          let flag = false
+          if (t.endLineKmLevel && t.endLineMLevel) {
+            flag = true
+          }
+
+          if (!flag) {
+            this.$message({
+              message: "请填写完整的终点桩号",
+              type: "warning",
+            });
+            return
+          }
+
+        }
+      })
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
@@ -483,7 +524,6 @@ export default {
         if (valid) {
           if (this.isShowLoading) return;
           this.isShowLoading = true;
-
           reqUnMainLinkInfoAdd(this.ruleForm, this.reqUrl, mod)
             .then((res) => {
               // console.log({

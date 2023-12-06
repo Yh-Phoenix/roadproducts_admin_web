@@ -607,7 +607,8 @@ export default {
       const res = await getUserList({
         pageNum: 1,
         pageSize: 100,
-        roleKey: "lwxc",
+        // roleKey: "lwxc",
+        roleKeyStr: "lwxc,xcbz",
         deptId: user.dept.deptId,
       });
       this.xcbzList = res.rows;

@@ -11,7 +11,7 @@
             </el-form-item>
         </el-form>
 
-        <personnenfo :currentData="currentData"></personnenfo>
+        <personnenfo @changeCompanyName="changeCompany"  :currentData="currentData"></personnenfo>
     </div>
 </template>
 
@@ -55,6 +55,12 @@ export default {
         },
 
         changeCompany(e) {
+
+            if (!e) {
+                this.formInline.companyId = ''
+                return
+            }
+
             let arr = this.depList.filter((item) => {
                 return item.deptId == e;
             });

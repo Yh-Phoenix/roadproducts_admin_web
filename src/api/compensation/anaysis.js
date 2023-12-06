@@ -16,6 +16,16 @@ export function getReportClaimList(data) {
     data: data
   })
 }
+
+//删除工单
+export function removeWorkOrder(data) {
+  return request({
+    url: `/roadProducts/tReportClaimInfo/remove?businessId=${data.businessId}`,
+    method: 'post',
+    data: data
+  })
+}
+
 // 赔补偿查询列表
 // export function getReportClaimQueryList(data) {  
 // 赔补偿查询

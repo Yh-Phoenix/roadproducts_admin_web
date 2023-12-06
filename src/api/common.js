@@ -7,7 +7,7 @@ export function reqRoadProductsList(data) {
     data: data
   })
 
- 
+
 }
 
 // 工单回退接口 
@@ -20,18 +20,37 @@ export function workOrderFallback(data) {
 }
 
 
- // 多文件下载
- export function downloadZip(data) {
+
+// 获取所有部门的人员和车辆 不需要过滤  不同公司的账号也可以获取(联级数据)
+export function noFilterPersonnelVehicles(id) {
   return request({
-    url: `/roadProducts/attach/downloadZip?zipName=${data.zipName}`,
-    method: 'post',
-    data:data.ids
+    url: `/system/dept/getDeptDetails/${id}`,
+    method: 'get',
+  })
+}
+
+// 获取部门列表 不需要过滤  不同公司的账号也可以获取(联级数据)
+export function noFilterDepartmentList(ancestors) {
+  return request({
+    url: `/system/dept/getAllOrgTree?ancestors=${ancestors}`,
+    method: 'get',
   })
 }
 
 
- // 获取岗位列表
- export function getPostList() {
+
+// 多文件下载
+export function downloadZip(data) {
+  return request({
+    url: `/roadProducts/attach/downloadZip?zipName=${data.zipName}`,
+    method: 'post',
+    data: data.ids
+  })
+}
+
+
+// 获取岗位列表
+export function getPostList() {
   return request({
     url: `/system/post/list`,
     method: 'get',
@@ -39,7 +58,7 @@ export function workOrderFallback(data) {
 }
 
 // 获取部门树
-export function getDepartmentTree({ancestors,typeStr=''}) {
+export function getDepartmentTree({ ancestors, typeStr = '' }) {
   return request({
     url: `/system/dept/getOrgTree?deptId=${ancestors}&typeStr=${typeStr}`,
     method: 'get',
@@ -55,6 +74,7 @@ export function getDepartmentList(ancestors) {
     method: 'get',
   })
 }
+
 
 
 // 获取公司列表
@@ -87,7 +107,7 @@ export function getSystemDeptListsByAncest(data) {
   })
 }
 // 获取公司列表
-export function getDeptList({parentId='',status='',ancestors='',typeStr='',optFullPath='',type=''}) {
+export function getDeptList({ parentId = '', status = '', ancestors = '', typeStr = '', optFullPath = '', type = '' }) {
   return request({
     url: `/system/dept/list?parentId=${parentId}&type=${type}&typeStr=${typeStr}&status=${status}&ancestors=${ancestors}&optFullPath=${optFullPath}`,
     // url: `/system/dept/listCompany`,
@@ -106,14 +126,14 @@ export function getDeptListByUser() {
 export function getDeptListByOurSelf(data) {
   return request({
     // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
-    url: `/system/dept/listDept?deptId=${data.deptId}`, 
+    url: `/system/dept/listDept?deptId=${data.deptId}`,
     method: 'get',
   })
 }
 // 获取人员列表(根据角色roleKey或者公司deptId)
 export function getUserList(data) {
   return request({
-    url: `/system/user/list?pageNum=${data.pageNum}&pageSize=500&roleKey=${data.roleKey ? data.roleKey : ''}&deptId=${data.deptId ? data.deptId : ''}&isFilter=${data.isFilter ? data.isFilter : ''}`,
+    url: `/system/user/list?pageNum=${data.pageNum}&pageSize=500&roleKeyStr=${data.roleKeyStr ? data.roleKeyStr : ''}&roleKey=${data.roleKey ? data.roleKey : ''}&deptId=${data.deptId ? data.deptId : ''}&isFilter=${data.isFilter ? data.isFilter : ''}`,
     method: 'get'
   })
 }

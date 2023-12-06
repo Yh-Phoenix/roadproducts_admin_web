@@ -18,14 +18,14 @@
       </el-form-item>
       <el-form-item label="部门名称" prop="orgDesc">
         <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input>
-                </el-form-item> -->
+                                                    </el-form-item> -->
         <el-row>
         <!-- 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
               <el-input v-model="ruleForm.singLssue" :maxlength="11" placeholder="请输入签发人" clearable />
             </el-form-item>
-                    </el-col> -->
+                                                        </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
@@ -50,7 +50,7 @@
         <el-select v-model="ruleForm.companyId" clearable placeholder="请选择运营公司">
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
         </el-select>
-                </el-form-item> -->
+                                                    </el-form-item> -->
           <el-col :span="6">
             <el-form-item label="信息来源" prop="sourceId" :rules="{
               required: true,
@@ -140,7 +140,7 @@
                   </el-input>
                 </div>
               </el-form-item>
-                      </el-col> -->
+                                                          </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="桩号位置">
@@ -188,7 +188,7 @@
               </div>
 
             </el-form-item>
-                    </el-col> -->
+                                                        </el-col> -->
 
 
         </el-row>
@@ -223,7 +223,7 @@
           v-model="ruleForm.vehicleModelid"
           placeholder="请输入"
           clearable
-                  /> -->
+                                                      /> -->
               <!-- 没改 -->
               <el-select v-model="t.vehicleType" clearable placeholder="请选择车型">
                 <el-option v-for="item in cxList" :key="item.dictValue" :label="item.dictLabel"
@@ -316,7 +316,7 @@
             :value="item.userId"
           ></el-option>
         </el-select>
-                </el-form-item> -->
+                                                    </el-form-item> -->
       </el-form>
 
 
@@ -353,13 +353,13 @@
 
                     <el-col :span="12">
                     <!-- <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
-                                  v-if="index == 0"></el-input> -->
+                                                                      v-if="index == 0"></el-input> -->
 
                     <!-- <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
                         @change="setItemOrg($event, index)" v-else v-model="item.orgId" clearable placeholder="请选择">
                         <el-option v-for="item in item.orgList" :key="item.deptId" :label="item.deptName"
                           :value="item.deptId"></el-option>
-                                </el-select> -->
+                                                                    </el-select> -->
 
                       <div class="change-input-w2">
                         <el-cascader :show-all-levels="false" @focus="setRescueListI($event, index)"
@@ -385,7 +385,7 @@
                       :value="item.deptId"></el-option>
                   </el-select>
                 </el-form-item>
-                        </el-col> -->
+                                                            </el-col> -->
 
               <el-col :span="6">
                 <el-form-item label="清障车牌号" :prop="'rescueList.' + index + '.wreckerNumberId'" :rules="{
@@ -401,9 +401,11 @@
                 </el-form-item>
               </el-col>
 
-              <el-col :span="6">
+
+              <el-col :span="6" v-show="item.wreckerNumberId != 'third'">
+
                 <el-form-item label="清障司机" :prop="'rescueList.' + index + '.driverId'" :rules="{
-                  required: true,
+                  required: item.wreckerNumberId == 'third' ? false : true,
                   message: '清障司机不能为空',
                   trigger: 'change',
                 }">
@@ -412,8 +414,34 @@
                     <el-option v-for="item in item.qzsjList" :key="item.userId" :label="item.nickName"
                       :value="item.userId"></el-option>
                   </el-select>
+
                 </el-form-item>
+
               </el-col>
+
+              <!-- 选择第三方后显示 -->
+              <el-col :span="6" :style="{ height: index == 0 ? '50px' : '' }" v-show="item.wreckerNumberId == 'third'">
+                <el-form-item label="清障车牌号" :prop="'rescueList.' + index + '.wreckerNumber'" :rules="{
+                  required: item.wreckerNumberId == 'third' ? true : false,
+                  message: '清障车牌不能为空',
+                  trigger: 'change',
+                }">
+                  <el-input required class="w_w change-input-w " v-model="item.wreckerNumber" placeholder="请输入清障车牌号">
+                  </el-input>
+                </el-form-item>
+
+                <el-form-item style="position: relative;z-index: 1;" label="清障司机"
+                  :prop="'rescueList.' + index + '.driver'" :rules="{
+                    required: item.wreckerNumberId == 'third' ? true : false,
+                    message: '清障司机不能为空',
+                    trigger: 'change',
+                  }">
+                  <el-input class="w_w change-input-w" v-model="item.driver" placeholder="请输入清障司机">
+                  </el-input>
+                </el-form-item>
+
+              </el-col>
+
 
               <el-col :span="6">
 
@@ -439,7 +467,7 @@
                   </el-row>
                 <!-- <el-button v-if="ruleForm.coordinate == 1" type="primary" @click.prevent="addDomain(index)">添加</el-button>
                 <el-button v-if="ruleForm.coordinate == 1 && index != 0" type="danger"
-                            @click.prevent="removeDomain(item)">删除</el-button> -->
+                                                                @click.prevent="removeDomain(item)">删除</el-button> -->
                 </el-form-item>
               </el-col>
             </el-row>
@@ -451,7 +479,7 @@
                 <!-- <el-select @change="setCoordinate" v-model="ruleForm.coordinate" placeholder="请选择">
                     <el-option v-for="item in coordinateLs" :key="item.value" :label="item.label" :value="item.value">
                     </el-option>
-                            </el-select> -->
+                                                                </el-select> -->
 
                   <div class="cooperate-div" :class="{ 'active': isCooperate }" @click="setCoordinate()">
                     是否需要其他单位出车配合
@@ -472,14 +500,14 @@
                 </el-form-item>
               </el-col>
 
-              <el-col :span="12" v-show="isCooperate">
+              <el-col :span="8" v-show="isCooperate">
                 <el-form-item label="配合原因" prop="coordinateReason" :rules="{
                   required: isCooperate ? true : false,
                   message: '配合原因不能为空',
                   trigger: 'blur',
                 }">
                   <el-input required v-model="ruleForm.coordinateReason" type="textarea" :rows="2" placeholder="请输入配合原因"
-                    style="width: 625px" clearable />
+                    style="width: 320px" clearable />
                 </el-form-item>
               </el-col>
 
@@ -500,7 +528,7 @@
 
       <!-- <el-form-item label="被救援人" prop="rescuedName">
         <el-input v-model="ruleForm.rescuedName" placeholder="请输入清障车牌号" clearable />
-                </el-form-item>-->
+                                                    </el-form-item>-->
 
 
 
@@ -527,6 +555,8 @@ import {
   gettVehicleInfo,
   getSystemDeptLists,
   reqRoadProductsList,
+  noFilterDepartmentList,
+  noFilterPersonnelVehicles
 } from "@/api/common.js";
 import { TreeDept } from "@/api/system/dept";
 import {
@@ -546,13 +576,17 @@ export default {
       xxlyList: [],
       cxList: [],
       sglxList: [],
+      // 清障司机列表
       qzsjList: [],
+      // 清障人员列表
       qzryList: [],
       // 位置类型数据
       accidentLocationTypeList: [],
       // 签发人列表
       qfrList: [],
       ruleForm: {
+        // 车牌号码
+        vehicleNum: '',
         coordinateReason: '',//配合原因
         companyDesc: "",
         singLssue: "", //签发人
@@ -572,6 +606,8 @@ export default {
         note: null, //事件描述
         wreckerNumberId: null,
         wreckerNumber: null, //车牌号码
+        // 清障司机
+        driver: null,
         driverId: null,
         personnelIds: null,
         personnel: null,
@@ -687,7 +723,8 @@ export default {
       this.initData()
     }
 
-    this.gettVehicleInfoList();
+    // 车牌号码根据改变中队来获取 所以就不需要执行获取车牌号码的方法
+    // this.gettVehicleInfoList();
     this.getDptData();
 
   },
@@ -779,7 +816,7 @@ export default {
       });
       // console.log(res1);
 
-      const res2 = await TreeDept(param.companyId)
+      const res2 = await noFilterDepartmentList(param.companyId)
       this.ruleForm.rescueList[this.rescueList_i].DWList = res2?.data;
       this.ruleForm.rescueList[this.rescueList_i].cascaderKey++
 
@@ -787,37 +824,61 @@ export default {
 
       this.ruleForm.rescueList[this.rescueList_i].orgList = res1?.data;
     },
+
+    // 选择部门
     async setItemOrg(id, i) {
+
       let e = id[id.length - 1]
       this.ruleForm.rescueList[i].orgId = e
-      console.log(this.ruleForm.rescueList[i].orgId);
+      // console.log(this.ruleForm.rescueList[i].orgId);
+      // 把当前选择的车辆id清空
       this.ruleForm.rescueList[i].wreckerNumberId = ''
       const param = this.ruleForm.rescueList[this.rescueList_i];
+
       param.orgDesc = param.orgList.filter(
         (e) => e.deptId == param.orgId
       )[0]?.deptName;
-      const res1 = await reqRoadProductsList({ orgId: e, isFilter: 2 });
-      this.ruleForm.rescueList[this.rescueList_i].cllist = res1?.rows;
+
+
+      // const res1 = await reqRoadProductsList({ orgId: e, isFilter: 2 });
+      const res2 = await noFilterPersonnelVehicles(e);
+      // console.log(res1);
+      this.ruleForm.rescueList[this.rescueList_i].cllist = res2?.data.vehicles.filter(t => t.vehicleNo);
+      this.ruleForm.rescueList[this.rescueList_i].qzsjList = res2?.data.users.filter(t => t.nickName);
+      this.ruleForm.rescueList[this.rescueList_i].qzryList = res2?.data.users.filter(t => t.nickName);
+      console.log(this.ruleForm.rescueList[this.rescueList_i]);
+      // this.ruleForm.rescueList[this.rescueList_i].cllist = res1?.rows;
+      // 在每个清障车牌后面加个第三方
+      this.ruleForm.rescueList[this.rescueList_i].cllist.push({ id: 'third', vehicleNo: '第三方' })
+
     },
 
+    // 选择车牌
     async setItemWreckerNumber(e) {
       const param = this.ruleForm.rescueList[this.rescueList_i];
-      param.wreckerNumber = param.cllist.filter(
-        (e) => e.id == param.wreckerNumberId
-      )[0]?.vehicleNo;
 
-      const res1 = await getUserList({
-        orgId: "",
-        roleKey: "qzjy",
-        isFilter: true,
-        pageNum: 1,
-        deptId: this.ruleForm.rescueList[this.rescueList_i].orgId,
-      });
-      this.ruleForm.rescueList[this.rescueList_i].qzsjList = res1?.rows;
-      this.ruleForm.rescueList[this.rescueList_i].qzryList = res1?.rows;
+      // 如果是第三方 什么都不做
+      if (e == 'third') {
+        this.ruleForm.rescueList[this.rescueList_i].wreckerNumber = ''
+        this.ruleForm.rescueList[this.rescueList_i].driverId = ''
+        this.ruleForm.rescueList[this.rescueList_i].driver = ''
+        return
+      }
+      param.wreckerNumber = param.cllist.filter((e) => e.id == param.wreckerNumberId)[0]?.vehicleNo;
+
+      // const res1 = await getUserList({
+      //   orgId: "",
+      //   roleKey: "qzjy",
+      //   isFilter: true,
+      //   pageNum: 1,
+      //   deptId: this.ruleForm.rescueList[this.rescueList_i].orgId,
+      // });
+      // // console.log(res1);
+      // this.ruleForm.rescueList[this.rescueList_i].qzsjList = res1?.rows;
+      // this.ruleForm.rescueList[this.rescueList_i].qzryList = res1?.rows;
     },
+    // 选择司机
     async setItemDriver(e) {
-
       const param = this.ruleForm.rescueList[this.rescueList_i];
       param.driver = param.qzsjList.filter(
         (e) => e.userId == param.driverId
@@ -886,7 +947,8 @@ export default {
       this.ruleForm.rescueList[this.rescueList_i].depList = res1?.data;
 
       if (this.rescueList_i == 0) {
-        const res2 = await TreeDept(this.ruleForm.rescueList[this.rescueList_i].companyId)
+        // 第一次就拿当前账号的公司id去获取部门列表
+        const res2 = await TreeDept(this.$store.getters.userInfo.companyId)
         this.ruleForm.rescueList[this.rescueList_i].DWList = res2?.data;
         this.ruleForm.rescueList[this.rescueList_i].cascaderKey++
       }
@@ -927,8 +989,10 @@ export default {
       const user = this.$store.getters.userInfo;
       // const res = await gettVehicleInfo({ orgId: user.deptId })
       const res = await gettVehicleInfo({ vehicleClass: "2" });
+      // console.log(res.rows);
       this.cllist = res.rows;
       this.ruleForm.rescueList[0].cllist = res.rows;
+      this.ruleForm.rescueList[0].cllist.push({ id: 'third', vehicleNo: '第三方' })
     },
     async getMainRoadInfoData(id) {
       const user = this.$store.getters.userInfo;
@@ -974,7 +1038,9 @@ export default {
         this.getlistRoadInfoByTypeData(this.ruleForm.roadSectionType, 1)
       }
     },
+
     async getDptData() {
+
       const res = await getDeptList({
         parentId: 100,
         status: 0,
@@ -1028,27 +1094,28 @@ export default {
       if (this.$route.query.id) {
         return
       }
-      const res3 = await getUserList({
-        orgId: user.dept.deptId,
-        pageNum: 1,
-        roleKey: "qzjy",
-      });
-      this.qzsjList = res3.rows;
-      this.ruleForm.rescueList[0].qzsjList = res3.rows;
-      // { roleKey: 'qzry' }
-      const res4 = await getUserList({
-        orgId: user.dept.deptId,
-        roleKey: "qzjy",
-        pageNum: 1
-      });
-      this.qzryList = res4.rows;
-      this.ruleForm.rescueList[0].qzryList = res4.rows;
+
+
+      // 司机列表和清障人员列表通过选择部门获取 所以不需要执行下面
+      // const res3 = await getUserList({
+      //   orgId: user.dept.deptId,
+      //   pageNum: 1,
+      //   roleKey: "qzjy",
+      // });
+      // this.qzsjList = res3.rows;
+      // this.ruleForm.rescueList[0].qzsjList = res3.rows;
+      // const res4 = await getUserList({
+      //   orgId: user.dept.deptId,
+      //   roleKey: "qzjy",
+      //   pageNum: 1
+      // });
+      // this.qzryList = res4.rows;
+      // this.ruleForm.rescueList[0].qzryList = res4.rows;
 
 
 
     },
     submitForm(formName) {
-
 
       this.$refs[formName].validate(async (valid) => {
 
@@ -1081,10 +1148,6 @@ export default {
 
 
 
-
-
-
-
           this.ruleForm.rescueList.map(t => {
             t.coordinateReason = this.ruleForm.coordinateReason
           })
@@ -1109,6 +1172,16 @@ export default {
             url = "edit";
           }
           // param.personnelIds = String(param.personnelIds[0])
+          param.rescueList.map(t => {
+            delete t.cllist
+            delete t.orgList
+            delete t.qzsjList
+            t.isThirdPartyVehicle = 0
+            if (t.wreckerNumberId == "third") {
+              t.isThirdPartyVehicle = 1
+            }
+          })
+          // console.log(param);
           // return
           const res = await addClearanceRescue(param, url);
           if (res.code == 200) {

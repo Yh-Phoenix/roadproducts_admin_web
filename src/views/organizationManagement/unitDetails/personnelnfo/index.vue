@@ -110,12 +110,17 @@ export default {
         return {};
       },
     },
+    changeCompanyName: {
+      type: Function,
+    },
+
   },
   watch: {
     currentData: {
       handler(newName, oldName) {
         this.crow = newName;
         this.formInline.deptId = newName.deptId;
+        this.isFilter = false
         this.cascaderKey = 0
         // console.log(this.formInline.deptId);
         this.getData();
@@ -123,6 +128,14 @@ export default {
       },
       immediate: true,
     },
+
+    currentCompanyId: {
+      handler(n) {
+        if (n) {
+
+        }
+      }
+    }
   },
   data() {
     return {
@@ -283,8 +296,6 @@ export default {
 
   },
   methods: {
-    
-
 
     // 用户状态修改
     handleStatusChange(row) {
@@ -334,6 +345,7 @@ export default {
     handleChange(id) {
       // console.log(id[id.length - 1]);
       this.formInline.deptId = id[id.length - 1]
+      this.formInline.isFilter = true
 
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
@@ -380,7 +392,6 @@ export default {
       this.$refs.details.setUrl("edit");
     },
     submitForm() {
-      this.formInline.isFilter = true
       // if (!this.form.deptId) this.formInline.deptId = this.crow.deptId;
       // else this.formInline.deptId = this.form.deptId;
 
@@ -400,6 +411,7 @@ export default {
     },
     resetForm(formName) {
       this.form.deptId = null;
+      this.$emit('changeCompanyName');
       this.$refs.cascader.checkedValue = []
       this.$refs[formName].resetFields();
     },
@@ -416,9 +428,14 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+
+      if ( param.postIds) {
+        param.isFilter = true
+      }
+
       const res = await listUser(param);
       this.table.datas = res.rows;
-      console.log(this.table.datas );
+      // console.log(this.table.datas);
       // this.table.datas.map((item, i) => {
       //   item.index = i + 1
       // })

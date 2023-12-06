@@ -6,11 +6,7 @@
         <el-form-item label="单位名称" prop="companyDesc">
           <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
           <el-select v-model="formInline.companyId" placeholder="请选择单位名称">
-            <el-option
-              v-for="item in deplist"
-              :key="item.deptId"
-              :label="item.deptName"
-              :value="item.deptId">
+            <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
             </el-option>
           </el-select>
         </el-form-item>
@@ -26,24 +22,38 @@
       </div>
     </div>
     <!-- 表格数据 -->
-    <div>
-      <vxe-grid highlight-hover-row stripe  auto-resize max-height="600" @page-change="handlePageChange"
+    <div style="width: 100%;">
+      <vxe-grid highlight-hover-row stripe :auto-resize="true" max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #option="{ row }">
-          <!-- <el-button type="text" @click="handleDetail(row)">详情</el-button>
+        <!-- <el-button type="text" @click="handleDetail(row)">详情</el-button>
           <el-button v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'"
             @click="toPages(row, true)" type="text">修改</el-button>
           <el-button v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'"
-            @click="toFileUpPages(row)" type="text">文书信息填报</el-button> -->
+                      @click="toFileUpPages(row)" type="text">文书信息填报</el-button> -->
 
-          <div class="btn-group">
-            <el-button style="width: 51px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
-            <el-button style="width: 61px; padding: 7px;" v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toPages(row, true)" type="success"><i
-                class="el-icon-edit"></i> 修改</el-button>
+          <el-row>
+            <el-col :span="6">
+              <el-button size="mini" style=" padding: 7px 2px;" icon="el-icon-delete" type="danger"
+                @click="handleDelete(row)" v-hasPermi="['compensation:delete']">删除</el-button>
+            </el-col>
 
-            <el-button style="width: 61px; padding: 7px;" v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toFileUpPages(row)" type="warning"><i
-                class="el-icon-folder-opened"></i>文书</el-button>
-          </div>
+            <el-col :span="6">
+              <el-button size="mini" style=" padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
+            </el-col>
+
+            <el-col :span="6">
+              <el-button size="mini" style=" padding: 7px 2px;"
+                v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toPages(row, true)"
+                type="success"><i class="el-icon-edit"></i> 修改</el-button>
+            </el-col>
+
+            <el-col :span="6">
+              <el-button size="mini" style=" padding: 7px 2px;"
+                v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toFileUpPages(row)"
+                type="warning"><i class="el-icon-folder-opened"></i>文书</el-button>
+            </el-col>
+          </el-row>
 
         </template>
       </vxe-grid>
@@ -52,8 +62,8 @@
 </template>
 
 <script>
-import { getReportClaimList } from "@/api/compensation/anaysis.js";
-import {getDeptListByUser} from '@/api/common.js'
+import { getReportClaimList, removeWorkOrder } from "@/api/compensation/anaysis.js";
+import { getDeptListByUser } from '@/api/common.js'
 export default {
   data() {
     return {
@@ -125,18 +135,48 @@ export default {
           align: "center",
         },
       ],
-      deplist:[]
+      deplist: []
     };
   },
   mounted() {
     this.getData();
     getDeptListByUser().then(
-      res=>{
+      res => {
         this.deplist = res.data
       }
     )
   },
   methods: {
+
+    // 删除按钮操作
+    handleDelete(data) {
+      this.$confirm(`此操作将删除${data.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.$prompt(`请填写删除原因?`, "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            inputValidator: (value) => {
+              if (!value) {
+                return "回退原因不能为空";
+              }
+            },
+          })
+            .then(({ value }) => {
+              removeWorkOrder({ businessId: data.businessId }).then((res) => {
+                this.getData();
+                this.$message({
+                  message: "已删除",
+                  type: "success",
+                });
+              });
+            })
+        })
+    },
+
     handleQuery() {
       this.table.page.currentPage = 1
       this.getData()
@@ -193,7 +233,6 @@ export default {
 
 
 <style lang="scss" scoped>
-
 .app-container {
 
   .btn-group {
@@ -203,5 +242,4 @@ export default {
   }
 
 }
-
 </style>

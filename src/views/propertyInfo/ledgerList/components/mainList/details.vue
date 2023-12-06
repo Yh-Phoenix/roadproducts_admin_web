@@ -67,41 +67,53 @@
           </div>
           <el-row>
             <el-col :span="12">
-              <el-form-item label="起点桩号：" prop="startLineKmLevel">
-                <el-row>
-                  <el-col :span="12">
-                    <el-input placeholder="请输入" v-model="ruleForm.startLineKmLevel">
+
+              <el-row>
+                <el-col :span="14">
+                  <el-form-item label="起点桩号：" prop="startLineKmLevel">
+                    <el-input style="width: 150px;" placeholder="请输入" v-model="ruleForm.startLineKmLevel">
                       <template slot="prepend">k</template>
                     </el-input>
-                  </el-col>
-                  <el-col :span="12">
+                  </el-form-item>
+                </el-col>
+
+                <el-col :span="9">
+                  <el-form-item label-width="60" label="" prop="startLineMLevel">
                     <el-input placeholder="请输入" v-model="ruleForm.startLineMLevel">
                       <template slot="prepend">+</template>
                     </el-input>
-                  </el-col>
-                </el-row>
-              </el-form-item>
+                  </el-form-item><!--  -->
+                </el-col>
+
+              </el-row>
             </el-col>
 
             <el-col :span="12">
-              <el-form-item label="终点桩号：" prop="endLineKmLevel">
-                <el-row>
-                  <el-col :span="12">
-                    <el-input placeholder="请输入" v-model="ruleForm.endLineKmLevel">
+
+              <el-row>
+                <el-col :span="14">
+                  <el-form-item label="终点桩号：" prop="endLineKmLevel">
+                    <el-input style="width: 150px;" placeholder="请输入" v-model="ruleForm.endLineKmLevel">
                       <template slot="prepend">k</template>
                     </el-input>
-                  </el-col>
-                  <el-col :span="12">
+                  </el-form-item>
+                </el-col>
+
+                <el-col :span="9">
+                  <el-form-item label-width="60" label="" prop="endLineMLevel">
                     <el-input placeholder="请输入" v-model="ruleForm.endLineMLevel">
                       <template slot="prepend">+</template>
                     </el-input>
-                  </el-col>
-                </el-row>
-              </el-form-item>
+                  </el-form-item><!--  -->
+                </el-col>
+
+              </el-row>
+
+       
             </el-col>
           </el-row>
 
-          <el-row >
+          <el-row>
             <el-col :span="12">
               <el-form-item label="路段方向：" prop="startDirection">
                 <el-row>
@@ -271,7 +283,13 @@ export default {
         endLineKmLevel: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
+        endLineMLevel: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
         startLineKmLevel: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+        startLineMLevel: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
         roadCode: [{ required: true, message: "请填写", trigger: "blur" }],
