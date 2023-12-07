@@ -439,6 +439,61 @@ export default {
     this.getstateList();
   },
   methods: {
+        //校验桩号方法
+        checkLineLevel() {
+      let t = this.ruleForm
+      // 起点桩号验证
+      if (t.startLineKmLevel || t.startLineMLevel) {
+        let flag = false
+        if (t.startLineKmLevel && t.startLineMLevel) {
+          flag = true
+        }
+
+        if (!flag) {
+          this.$message({
+            message: "请填写完整的起点桩号",
+            type: "warning",
+          });
+          return flag
+        }
+
+      }
+
+      // 终点桩号验证
+      if (t.endLineKmLevel || t.endLineMLevel) {
+        let flag2 = false
+        if (t.endLineKmLevel && t.endLineMLevel) {
+          flag2 = true
+        }
+
+        if (!flag2) {
+          this.$message({
+            message: "请填写完整的终点桩号",
+            type: "warning",
+          });
+          return flag2
+        }
+
+      }
+
+      // 中点桩号验证
+      if (t.lineKmLevel || t.lineMLevel) {
+        let flag3 = false
+        if (t.lineKmLevel && t.lineMLevel) {
+          flag3 = true
+        }
+        if (!flag3) {
+          this.$message({
+            message: "请填写完整的中点桩号",
+            type: "warning",
+          });
+          return flag3
+        }
+
+      }
+
+      return true
+    },
 
     changeLocationTypeId(v) {
       console.log(v);
@@ -564,6 +619,25 @@ export default {
         // this.ruleForm.picCulvert = this.imgsList[0].fileUrl;
         this.ruleForm.pic = this.imgsList.map(t => t.attachId).join(',')
       // console.log(this.ruleForm.pic);
+
+      
+      // 手动校验 有一个填了另一个必须填
+      // 中点桩号验证
+      if (this.ruleForm.lineKmLevel || this.ruleForm.lineMLevel) {
+        let flag = false
+        if (this.ruleForm.lineKmLevel && this.ruleForm.lineMLevel) {
+          flag = true
+        }
+
+        if (!flag) {
+          this.$message({
+            message: "请填写完整的中点桩号",
+            type: "warning",
+          });
+          return
+        }
+
+      }
 
       this.$refs[formName].validate((valid) => {
         if (valid) {

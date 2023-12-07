@@ -105,9 +105,11 @@
                         </el-input>
                       </el-col>
                       <el-col :span="12">
-                        <el-input placeholder="请输入" v-model="ruleForm.startLineMLevel">
-                          <template slot="prepend">+</template>
-                        </el-input>
+                        <el-form-item label="" prop="startLineMLevel">
+                          <el-input placeholder="请输入" v-model="ruleForm.startLineMLevel">
+                            <template slot="prepend">+</template>
+                          </el-input>
+                        </el-form-item>
                       </el-col>
                     </el-row>
                   </el-form-item>
@@ -122,9 +124,12 @@
                         </el-input>
                       </el-col>
                       <el-col :span="12">
-                        <el-input placeholder="请输入" v-model="ruleForm.endLineMLevel">
-                          <template slot="prepend">+</template>
-                        </el-input>
+                        <el-form-item label="" prop="endLineMLevel">
+                          <el-input placeholder="请输入" v-model="ruleForm.endLineMLevel">
+                            <template slot="prepend">+</template>
+                          </el-input>
+                        </el-form-item>
+
                       </el-col>
                     </el-row>
                   </el-form-item>
@@ -480,7 +485,13 @@ export default {
         endLineKmLevel: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
+        endLineMLevel: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
         startLineKmLevel: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+        startLineMLevel: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
         roadCode: [{ required: true, message: "请选择", trigger: "change" }],
@@ -604,8 +615,27 @@ export default {
         this.ruleForm.pic = this.imgsList.map(t => t.attachId).join(',');
 
 
-        // 传picList会报错
+      // 传picList会报错
       delete this.ruleForm.picList
+
+      console.log(this.ruleForm);
+      // 手动校验 有一个填了另一个必须填
+      // 中心桩号验证
+      if (this.ruleForm.lineKmLevel || this.ruleForm.lineMLevel) {
+        let flag = false
+        if (this.ruleForm.lineKmLevel && this.ruleForm.lineMLevel) {
+          flag = true
+        }
+        if (!flag) {
+          this.$message({
+            message: "请填写完整的中心桩号",
+            type: "warning",
+          });
+          return
+        }
+
+      }
+
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.isShowLoading) return;
@@ -662,8 +692,8 @@ export default {
       const res = await reqRoadTunnelInfo(id);
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
-      this.ruleForm.tunnelWindId = this.ruleForm.tunnelWindId?String(this.ruleForm.tunnelWindId):''
-      this.ruleForm.tunnelLightId = this.ruleForm.tunnelLightId?String(this.ruleForm.tunnelLightId):''
+      this.ruleForm.tunnelWindId = this.ruleForm.tunnelWindId ? String(this.ruleForm.tunnelWindId) : ''
+      this.ruleForm.tunnelLightId = this.ruleForm.tunnelLightId ? String(this.ruleForm.tunnelLightId) : ''
 
       console.log(res);
       // this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId?String(this.ruleForm.upAndDownDirectionId):''
