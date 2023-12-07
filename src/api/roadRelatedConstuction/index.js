@@ -20,8 +20,8 @@ export function getRoadConstructList(data) {
 // 涉路施工工单删除
 export function removeWorkOrder(data) {
   return request({
-    url: '/roadProducts/roadConstruct/remove/{businessId}',
-    method: 'post',
+    url: '/roadProducts/roadConstruct/remove',
+    method: 'DELETE',
     data: data
   })
 }

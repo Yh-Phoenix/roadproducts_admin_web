@@ -20,8 +20,8 @@ export function getReportClaimList(data) {
 //删除工单
 export function removeWorkOrder(data) {
   return request({
-    url: `/roadProducts/tReportClaimInfo/remove?businessId=${data.businessId}`,
-    method: 'post',
+    url: `/roadProducts/tReportClaimInfo/remove`,
+    method: 'DELETE',
     data: data
   })
 }

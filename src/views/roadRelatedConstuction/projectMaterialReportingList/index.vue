@@ -166,7 +166,7 @@ export default {
             },
           })
             .then(({ value }) => {
-              removeWorkOrder({ businessId: data.businessId }).then((res) => {
+              removeWorkOrder({ id: data.businessId,reason:value }).then((res) => {
                 this.getData();
                 this.$message({
                   message: "已删除",

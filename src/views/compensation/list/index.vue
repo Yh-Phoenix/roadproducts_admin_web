@@ -30,7 +30,7 @@
           <el-button v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'"
             @click="toPages(row, true)" type="text">修改</el-button>
           <el-button v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'"
-                      @click="toFileUpPages(row)" type="text">文书信息填报</el-button> -->
+                        @click="toFileUpPages(row)" type="text">文书信息填报</el-button> -->
 
           <el-row>
             <el-col :span="6">
@@ -148,7 +148,7 @@ export default {
   },
   methods: {
 
-    // 删除按钮操作
+    //dd删除按钮操作
     handleDelete(data) {
       this.$confirm(`此操作将删除${data.businessId}该工单, 是否继续?`, "提示", {
         confirmButtonText: "确定",
@@ -166,7 +166,8 @@ export default {
             },
           })
             .then(({ value }) => {
-              removeWorkOrder({ businessId: data.businessId }).then((res) => {
+
+              removeWorkOrder({ id: data.businessId, reason: value, }).then((res) => {
                 this.getData();
                 this.$message({
                   message: "已删除",
