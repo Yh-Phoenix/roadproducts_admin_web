@@ -514,6 +514,17 @@ export default {
     this.getstateList();
   },
   methods: {
+    // 去重方法
+    removeDuplicate(arr) {
+      const newArr = []
+      arr.forEach(item => {
+        if (newArr.indexOf(item) === -1) {
+          newArr.push(item)
+        }
+      })
+      return newArr // 返回一个新数组
+    },
+
     _returnRes(row) {
       const obj = {
         name: row.fileName,
@@ -610,15 +621,14 @@ export default {
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
       this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
-      if (this.imgsList.length != 0)
-        // this.ruleForm.picTunnel = this.imgsList[0].fileUrl;
-        this.ruleForm.pic = this.imgsList.map(t => t.attachId).join(',');
-
-
+      if (this.imgsList.length != 0) {
+        console.log(this.imgsList);
+        this.ruleForm.pic = this.removeDuplicate(this.imgsList.map(t => t.attachId).join(','));
+      }
+      return
       // 传picList会报错
       delete this.ruleForm.picList
 
-      console.log(this.ruleForm);
       // 手动校验 有一个填了另一个必须填
       // 中心桩号验证
       if (this.ruleForm.lineKmLevel || this.ruleForm.lineMLevel) {
