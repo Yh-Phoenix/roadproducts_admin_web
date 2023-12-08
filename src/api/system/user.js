@@ -45,9 +45,9 @@ export function delUser(userId) {
 }
 
 // 获取岗位
-export function getPost() {
+export function getPost({pageSize=10}) {
 return request({
-    url: 'system/post/list?pageNum=1&pageSize=10',
+    url: `system/post/list?pageNum=1&pageSize=${pageSize}`,
     method: 'get'
   })
 }

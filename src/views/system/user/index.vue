@@ -467,7 +467,7 @@ export default {
 
     // 岗位获取
     async getPostData() {
-      let data = await getPost()
+      let data = await getPost({pageSize:100})
       this.postOptions = data.rows
       // console.log(this.deptOptions);
     },

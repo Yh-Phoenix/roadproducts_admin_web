@@ -110,7 +110,7 @@ export default {
         },
         {
           title: "隧道长度类型",
-          field: "tunnelLengthTypeId",
+          field: "tunnelLengthTypeDesc",
           align: "center",
         },
         {

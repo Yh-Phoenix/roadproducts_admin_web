@@ -80,7 +80,7 @@ export function getDepartmentList(ancestors) {
 // 获取公司列表
 export function getSystemDeptList(data) {
   return request({
-    url: `/system/dept/list?parentId=${data.parentId ? data.parentId : ''}&status=${data.status}`,
+    url: `/system/dept/list?parentId=${data.parentId ? data.parentId : ''}&status=${data.status ? data.status : ''}`,
     // url: `/system/dept/listDept?parentId=${data.parentId}&status=${data.status}`,
     method: 'get',
     data: data

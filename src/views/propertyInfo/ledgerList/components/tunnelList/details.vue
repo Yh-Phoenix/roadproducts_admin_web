@@ -704,7 +704,10 @@ export default {
       this.ruleForm = res.data;
       this.ruleForm.tunnelWindId = this.ruleForm.tunnelWindId ? String(this.ruleForm.tunnelWindId) : ''
       this.ruleForm.tunnelLightId = this.ruleForm.tunnelLightId ? String(this.ruleForm.tunnelLightId) : ''
-
+      this.ruleForm.tunnelLengthTypeId = this.ruleForm.tunnelLengthTypeId ? String(this.ruleForm.tunnelLengthTypeId) : ''
+      this.ruleForm.isSeparateTunnelId = this.ruleForm.isSeparateTunnelId ? String(this.ruleForm.isSeparateTunnelId) : ''
+      this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId ? String(this.ruleForm.upAndDownDirectionId) : ''
+      
       console.log(res);
       // this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId?String(this.ruleForm.upAndDownDirectionId):''
       const ig = res.data

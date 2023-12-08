@@ -153,7 +153,7 @@ import {
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 import upload from "@/components/upload/upload";
-import { getDictList, getDeptListByOurSelf } from "@/api/common.js";
+import { getDictList, getDeptListByOurSelf, getSystemDeptList } from "@/api/common.js";
 export default {
   name: "Dept",
   dicts: ["sys_normal_disable"],
@@ -329,7 +329,8 @@ export default {
         });
         this.title = "修改部门";
         // getDeptListByOurSelf({ deptId: row.parentId })
-        getDeptListByOurSelf({ deptId: ''}).then((response) => {
+        getSystemDeptList({}).then((response) => {
+          response.data.deptId = response.data.deptId ? String(response.data.deptId) : ''
           this.deptOptions = this.handleTree(response.data, "deptId");
           if (this.deptOptions.length == 0) {
             const noResultsOptions = {
