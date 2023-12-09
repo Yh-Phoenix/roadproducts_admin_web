@@ -58,9 +58,9 @@ export function getPostList() {
 }
 
 // 获取部门树
-export function getDepartmentTree({ ancestors, typeStr = '' }) {
+export function getDepartmentTree({ ancestors='', typeStr = '' }) {
   return request({
-    url: `/system/dept/getOrgTree?deptId=${ancestors}&typeStr=${typeStr}`,
+    url: `/system/dept/getOrgTree?ancestors=${ancestors}&typeStr=${typeStr}`,
     method: 'get',
   })
 }

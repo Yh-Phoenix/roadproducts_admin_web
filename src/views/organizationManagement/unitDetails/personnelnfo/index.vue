@@ -13,8 +13,8 @@
       </el-form-item> -->
 
       <el-form-item label="所属部门：" prop="deptId">
-        <el-cascader popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList" @change="handleChange"
-          :props="{ value: 'id', checkStrictly: true }" expand-trigger="hover"></el-cascader>
+        <el-cascader v-model="formInline.deptId" popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList" @change="handleChange"
+          :props="{ value: 'id', checkStrictly: true ,emitPath: false}" expand-trigger="hover"></el-cascader>
       </el-form-item>
 
       <el-form-item label="岗位" prop="postIds">
@@ -89,7 +89,7 @@
   </div>
 </template>
 <script >
-import { getDeptList, getDictList, getPostList } from "@/api/common.js";
+import { getDeptList, getDictList, getPostList ,getDepartmentTree} from "@/api/common.js";
 import { reqUserDel } from "@/api/organizationManagement.js";
 import { listUser, resetUserPwd, changeUserStatus } from "@/api/system/user.js";
 import { TreeDept } from "@/api/system/dept";
@@ -113,6 +113,7 @@ export default {
     changeCompanyName: {
       type: Function,
     },
+    isChoice: {}
 
   },
   watch: {
@@ -120,6 +121,11 @@ export default {
       handler(newName, oldName) {
         this.crow = newName;
         this.formInline.deptId = newName.deptId;
+        if (!this.isChoice) {
+          this.formInline.deptId = newName.deptId;
+        } else {
+          this.formInline.deptId = this.$store.getters.userInfo.dept.deptId
+        }
         this.isFilter = false
         this.cascaderKey = 0
         // console.log(this.formInline.deptId);
@@ -129,13 +135,6 @@ export default {
       immediate: true,
     },
 
-    currentCompanyId: {
-      handler(n) {
-        if (n) {
-
-        }
-      }
-    }
   },
   data() {
     return {
@@ -344,7 +343,7 @@ export default {
     // 级联选择器
     handleChange(id) {
       // console.log(id[id.length - 1]);
-      this.formInline.deptId = id[id.length - 1]
+      // this.formInline.deptId = id[id.length - 1]
       this.formInline.isFilter = true
 
       if (this.$refs.cascader) {
@@ -399,7 +398,8 @@ export default {
     },
     async initData() {
       // const res1 = await getDeptList({ parentId: this.crow.deptId, status: 0 });
-      const res1 = await TreeDept(this.crow.deptId)
+      // const res1 = await TreeDept(this.crow.deptId)
+      const res1 = await getDepartmentTree({ ancestors: this.crow.deptId, isFilter: true })
       this.cascaderKey++
       this.DWList = res1.data;
       // console.log(this.DWList);
@@ -429,7 +429,7 @@ export default {
         pageSize: this.table.page.pageSize,
       };
 
-      if ( param.postIds) {
+      if (param.postIds) {
         param.isFilter = true
       }
 

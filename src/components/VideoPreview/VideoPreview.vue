@@ -118,7 +118,7 @@ export default {
     },
     setOpenVideo(ls) {
       console.log("实时");
-      let cameraIndexCode = ls?.[0].indexCode; //获取输入的监控点编号值，必填
+      let cameraIndexCode = '3a8e59de74a249d1802bebc6a6c3cf95'; //获取输入的监控点编号值，必填
       console.log(cameraIndexCode);
 
       // let cameraIndexCode = 'f8ffd62203bf4fc5af230261d273a855'; //获取输入的监控点编号值，必填

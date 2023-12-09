@@ -11,7 +11,7 @@
             </el-form-item>
         </el-form>
 
-        <personnenfo @changeCompanyName="changeCompany"  :currentData="currentData"></personnenfo>
+        <personnenfo v-if="depList.length > 0" :isChoice="isChoice" @changeCompanyName="changeCompany"  :currentData="currentData"></personnenfo>
     </div>
 </template>
 

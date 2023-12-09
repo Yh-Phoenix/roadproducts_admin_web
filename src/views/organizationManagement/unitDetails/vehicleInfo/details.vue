@@ -144,6 +144,44 @@
                 <template slot="append">KM</template>
               </el-input>
             </el-form-item></el-col>
+          <el-col :span="9">
+            <el-form-item label="轴数：" prop="axesNumber">
+              <el-input v-model="ruleForm.axesNumber">
+
+              </el-input>
+            </el-form-item></el-col>
+        </el-row>
+
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="车辆电瓶电压：" prop="vehicleBatteryVoltage">
+              <el-select v-model="ruleForm.vehicleBatteryVoltage" clearable placeholder="请选择">
+                <el-option v-for="item in vehicleBatteryVoltageList" :key="item.id" :label="item.label" :value="item.id">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="9">
+            <el-form-item label="原值（元）：" prop="vehiclePrice">
+              <el-input v-model="ruleForm.vehiclePrice">
+              </el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="所属清障部门驻地：" prop="deptLocation">
+              <el-input v-model="ruleForm.deptLocation">
+              </el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="9">
+            <el-form-item label="车辆停放地：" prop="vehicleParkingArea">
+              <el-input v-model="ruleForm.vehicleParkingArea">
+              </el-input>
+            </el-form-item>
+          </el-col>
         </el-row>
 
         <el-row>
@@ -250,6 +288,12 @@ export default {
         publishedMileage: "",
         vehicleNumber: "",
         remark: "",
+
+        axesNumber: '',
+        vehicleBatteryVoltage: '',
+        vehiclePrice: '',
+        deptLocation: '',
+        vehicleParkingArea: '',
       },
       // -------------
 
@@ -269,6 +313,17 @@ export default {
         insuranceInfo: [{ required: true, message: "请输入", trigger: "blur" }],
         vehicleNo: [{ required: true, message: "请输入", trigger: "blur" }],
       },
+
+      vehicleBatteryVoltageList: [
+        {
+          label: '12V',
+          id: '12V'
+        },
+        {
+          label: '24V',
+          id: '24V'
+        }
+      ]
     };
   },
   created() {
@@ -431,7 +486,7 @@ export default {
       if (res.data.vehicleType)
         res.data.vehicleType = res.data.vehicleType + "";
       if (res.data.energyType) res.data.energyType = res.data.energyType + "";
-  
+
       this.ruleForm = res.data;
       // console.log(res);
       this.ruleForm.useType = this.ruleForm.useType + "";

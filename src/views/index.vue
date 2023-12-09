@@ -320,6 +320,7 @@ export default {
         //     await setGpsList(JSON.stringify(data)) 
         // },
         handleSP(v) {
+            console.log(v);
             this.videoMap = v;
             this.isVideoPreview = true
         },
