@@ -47,7 +47,7 @@
           <div class="title">事故情况</div>
           <el-form-item label="事故类型" prop="accidentType">
             <el-select class="w_w" v-model="ruleForm.accidentType" placeholder="请选择">
-              <el-option v-for="(item, index) in accidentTypeList" :key="index" :label="item.dictLabel"
+              <el-option  v-for="(item, index) in accidentTypeList" :key="index" :label="item.dictLabel"
                 :value="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
@@ -143,7 +143,7 @@
               <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 150px;">
                 <template slot="prepend">K</template>
               </el-input>
-              <el-input placeholder="米" v-model="ruleForm.accidentLoactionM" style="width: 95px;">
+              <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 95px;">
                 <template slot="prepend">+</template>
               </el-input>
             </div>
@@ -339,10 +339,11 @@ export default {
         accidentDir: "",
         rampCode: "",
         accidentLocationKm: "",
-        accidentLoactionM:'',
+        accidentLocationM:'',
+        // accidentLoactionM:'',
         interflowDesc: "",
         linkDesc: "",
-        locationDesc: ""
+        locationDesc: "",
       },
       rules: {
         date: [{ required: true, message: "请选择", trigger: "change" }],
@@ -425,6 +426,9 @@ export default {
     // }, 10)
   },
   methods: {
+    testFn(e){
+      console.log(e);
+    },
     // 计算价格
     changgeMoney() {
       let count = 0
@@ -664,6 +668,7 @@ export default {
       });
     },
     generateShiGu() {
+      console.log(this.ruleForm);
       if (!this.ruleForm.accidentType || !this.ruleForm.accidentDate || !this.ruleForm.accidentTime
         || !this.ruleForm.accidentRoad || !this.ruleForm.accidentLocationType || !this.ruleForm.accidentLocationKm
         || !this.ruleForm.accidentLocationM) {

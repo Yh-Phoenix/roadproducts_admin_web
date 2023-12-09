@@ -3,7 +3,7 @@
 
 
         <el-tabs v-model="activeName">
-            <el-tab-pane label="车辆设备数量1" name="numbers">
+            <el-tab-pane label="车辆设备数量" name="numbers">
                 <div class="card-cont">
                     <div class="table-card">
 

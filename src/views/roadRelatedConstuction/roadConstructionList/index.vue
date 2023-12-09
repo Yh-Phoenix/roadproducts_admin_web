@@ -14,12 +14,8 @@
 
         <el-form-item label="工单是否回退" prop="optReturn">
           <el-select v-model="formInline.optReturn" clearable placeholder="请选择">
-            <el-option
-              v-for="item in optReturnList"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            ></el-option>
+            <el-option v-for="item in optReturnList" :key="item.value" :label="item.label"
+              :value="item.value"></el-option>
           </el-select>
         </el-form-item>
 
@@ -44,7 +40,8 @@
         <template #option="{ row }">
           <el-button @click="handleDetail(row)" type="primary">查看 </el-button>
           <!-- v-if="fallbackAuthority" -->
-          <el-button v-hasPermi="['roadRelatedConstuction:jtld']"  @click="handleFallback(row)" type="warning">回退 </el-button>
+          <el-button v-hasPermi="['roadRelatedConstuction:jtld']" @click="handleFallback(row)" type="warning">回退
+          </el-button>
 
         </template>
       </vxe-grid>
@@ -60,8 +57,8 @@ export default {
   data() {
     return {
 
-           //工单是否回退筛选条件
-           optReturnList: [
+      //工单是否回退筛选条件
+      optReturnList: [
         {
           label: "否",
           value: 0,
@@ -76,7 +73,7 @@ export default {
         companyId: "",
         businessType: "",
         statusList: [4],
-        optReturn:'',
+        optReturn: '',
 
       },
       businessTypeList: [],
@@ -219,7 +216,7 @@ export default {
     },
 
     async getDptData() {
-      const res = await getDeptList({ parentId: '', status: 0,type:1 });
+      const res = await getDeptList({ parentId: '', status: 0, type: 1 });
       this.depList = res.data;
     },
     handleDetail(data) {
@@ -246,8 +243,9 @@ export default {
         pageSize: this.table.page.pageSize,
       };
       const res = await getRoadConstructList(param);
-         this.table.page.total = res.total;
+      this.table.page.total = res.total;
       this.table.loading = false;
+      this.table.datas = res.rows
     },
   },
 };

@@ -32,16 +32,17 @@
 
         <template #option="{ row }">
           <div class="btn-group">
-            <el-button size="mini" icon="el-icon-delete" type="danger" @click="handleDelete(row)"
-              v-hasPermi="['compensation:delete']">删除</el-button>
-            <el-button size="mini" @click="handleDetail(row)" type="primary">详情</el-button>
-            <el-button size="mini" icon="el-icon-upload2" @click="toMaterialUploadDetails(row)"
+            <el-button style="margin: 8px 0;" size="mini" icon="el-icon-delete" type="danger" @click="handleDelete(row)"
+              v-hasPermi="['roadRelatedConstuction:delete']">删除</el-button>
+            <el-button style="margin: 8px 0;" size="mini" @click="handleDetail(row)" type="primary">详情</el-button>
+            <el-button style="margin: 8px 0;" size="mini" icon="el-icon-edit" @click="toEdit(row)" type="success"
+              v-if="['待完善', '待改正'].includes(row.status)">修改</el-button>
+
+              <el-button style="margin: 8px 0;" size="mini" icon="el-icon-upload2" @click="toMaterialUploadDetails(row)"
               v-if="['待完善', '待改正'].includes(row.status)" type="warning">材料上传
             </el-button>
-            <el-button size="mini" @click="toLicenseUploadDetails(row)" v-if="row.status == '许可上传'"
+            <el-button style="margin: 8px 0;" size="mini" @click="toLicenseUploadDetails(row)" v-if="row.status == '许可上传'"
               type="warning ">许可证书上传</el-button>
-            <el-button size="mini" icon="el-icon-edit" @click="toEdit(row)" type="success"
-              v-if="['待完善', '待改正'].includes(row.status)">修改</el-button>
           </div>
 
         </template>
@@ -272,8 +273,8 @@ export default {
 
   .btn-group {
     display: flex;
-    justify-content: flex-start;
-    flex-wrap: nowrap;
+    justify-content: space-between;
+    flex-wrap: wrap;
   }
 
 }
