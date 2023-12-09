@@ -137,22 +137,8 @@
 
         </el-row>
 
-        <el-row>
-          <el-col :span="9">
-            <el-form-item label="现有里程：" prop="publishedMileage">
-              <el-input v-model="ruleForm.publishedMileage">
-                <template slot="append">KM</template>
-              </el-input>
-            </el-form-item></el-col>
-          <el-col :span="9">
-            <el-form-item label="轴数：" prop="axesNumber">
-              <el-input v-model="ruleForm.axesNumber">
 
-              </el-input>
-            </el-form-item></el-col>
-        </el-row>
-
-        <el-row>
+        <el-row v-if="ruleForm.vehicleClass == 2">
           <el-col :span="9">
             <el-form-item label="车辆电瓶电压：" prop="vehicleBatteryVoltage">
               <el-select v-model="ruleForm.vehicleBatteryVoltage" clearable placeholder="请选择">
@@ -169,7 +155,7 @@
           </el-col>
         </el-row>
 
-        <el-row>
+        <el-row v-if="ruleForm.vehicleClass == 2">
           <el-col :span="9">
             <el-form-item label="所属清障部门驻地：" prop="deptLocation">
               <el-input v-model="ruleForm.deptLocation">
@@ -182,6 +168,29 @@
               </el-input>
             </el-form-item>
           </el-col>
+        </el-row>
+        <el-row v-if="ruleForm.vehicleClass == 2">
+          <!-- <el-col :span="9">
+            <el-form-item label="现有里程：" prop="publishedMileage">
+              <el-input v-model="ruleForm.publishedMileage">
+                <template slot="append">KM</template>
+              </el-input>
+            </el-form-item></el-col> -->
+          <el-col :span="9">
+            <el-form-item label="轴数：" prop="axesNumber">
+              <el-input v-model="ruleForm.axesNumber">
+
+              </el-input>
+            </el-form-item></el-col>
+        </el-row>
+        
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="现有里程：" prop="publishedMileage">
+              <el-input v-model="ruleForm.publishedMileage">
+                <template slot="append">KM</template>
+              </el-input>
+            </el-form-item></el-col>
         </el-row>
 
         <el-row>
