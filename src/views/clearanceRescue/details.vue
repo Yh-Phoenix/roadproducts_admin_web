@@ -421,10 +421,10 @@
             </el-row>
             <el-row>
               <el-col :span="10">
-                <div class="tb_item">
+                <!-- <div class="tb_item">
                   <div class="left">结束位置:</div>
                   <div class="right" :title="overObj.locationName">{{ overObj.locationName }}</div>
-                </div>
+                </div> -->
               </el-col>
               <el-col :span="10">
                 <div class="tb_item">
@@ -469,12 +469,12 @@
               </el-col>
             </el-row>
             <el-row>
-              <el-col :span="10">
+              <!-- <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">收车位置:</div>
                   <div class="right" :title="homeObj.locationName">{{ homeObj.locationName }}</div>
                 </div>
-              </el-col>
+              </el-col> -->
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">加油情况:</div>
