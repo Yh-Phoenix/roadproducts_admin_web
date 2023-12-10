@@ -539,13 +539,15 @@ export default {
         attachId: items.id,
         fileUrl: items.fileUrl,
       };
-      const ls = this.imgsList;
-      for (let i = 0; i < ls.length; i++) {
-        if (ls[i].attachId == obj.attachId) {
-          this.imgsList.splice(i, 1);
-          break;
-        }
-      }
+      this.imgsList = this.imgsList.filter(t=>t.attachId!=obj.attachId)
+
+      // const ls = this.imgsList;
+      // for (let i = 0; i < ls.length; i++) {
+      //   if (ls[i].attachId == obj.attachId) {
+      //     this.imgsList.splice(i, 1);
+      //     break;
+      //   }
+      // }
     },
     async getstateList() {
       const res = await getDictList({ dictType: "un_main_line_htlx" });
@@ -623,9 +625,10 @@ export default {
       this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
       if (this.imgsList.length != 0) {
         console.log(this.imgsList);
-        this.ruleForm.pic = this.removeDuplicate(this.imgsList.map(t => t.attachId).join(','));
+        let arr = this.imgsList.map(t => t.attachId)
+        this.ruleForm.pic = this.removeDuplicate(arr).join(',');
       }
-      return
+      
       // 传picList会报错
       delete this.ruleForm.picList
 

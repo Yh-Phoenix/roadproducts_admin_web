@@ -272,11 +272,11 @@
             </div>
             <el-collapse-item title="" name="3">
               <el-row>
-                <el-form-item label="照片：" prop="installationPic" v-if="Number(ruleForm.relationId) <= 121">
+                <!-- <el-form-item label="照片：" prop="installationPic" v-if="Number(ruleForm.relationId) <= 121">
                   <upload v-model="ruleForm.installationPic" :filesList="filesList" @returnRes="_returnRes"
                     @returnResDel="_returnResDel" />
-                </el-form-item>
-                <el-form-item label="设施照片：" prop="pic" v-else>
+                </el-form-item> -->
+                <el-form-item label="设施照片：" prop="pic" >
                   <upload v-model="ruleForm.pic" :filesList="filesList" @returnRes="_returnRes"
                     @returnResDel="_returnResDel" />
                 </el-form-item>
@@ -289,7 +289,7 @@
                     value-format="yyyy-MM-dd hh:mm" />
                 </el-form-item>
               </el-row>
-              <el-row>
+              <!-- <el-row>
                 <el-form-item label="近景照片：" prop="nearPic" v-if="Number(ruleForm.relationId) == 122">
                   <upload v-model="ruleForm.nearPic" :filesList="filesList1" :objParams="{ atmLimit: 1 }"
                     @returnRes="_returnRes1" @returnResDel="_returnResDel1" />
@@ -302,7 +302,7 @@
                       value-format="yyyy-MM-dd hh:mm" />
                   </el-form-item>
                 </el-col>
-              </el-row>
+              </el-row> -->
               <el-row>
                 <el-form-item label="备注：" prop="remark">
                   <el-input type="textarea" v-model="ruleForm.remark"></el-input>
@@ -537,7 +537,7 @@ export default {
     ldSelect(v) {
       // console.log(v);
       // console.log(this.XLList);
-      this.XLList.map(t => {
+      this.roadList.map(t => {
         if (t.roadDesc == v) {
           this.ruleForm.roadCode = t.roadCode
         }

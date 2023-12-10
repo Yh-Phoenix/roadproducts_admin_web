@@ -45,10 +45,13 @@
             </el-select>
           </el-form-item>
           <el-form-item label="部门名称" prop="orgId">
-            <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable placeholder="请选择">
+            <el-cascader @change="handleChange" @focus="setOrgIsNull" v-model="formInline.deptId" clearable popper-class="cascader"
+              ref="cascader" :key="cascaderKey" :options="DWList"
+              :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+          <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable placeholder="请选择">
               <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                 :value="item.deptId"></el-option>
-            </el-select>
+                </el-select> -->
           </el-form-item>
           <el-form-item label="路线名称：" prop="roadId">
             <el-select @focus="setRoadIsNull" v-model="formInline.roadId" clearable placeholder="请选择">
@@ -96,7 +99,7 @@ import {
   reqUnMainLinkInfoList,
   reqRoadTypeTreeList
 } from "@/api/propertyInfo";
-import { getDeptList, getDictList, getDeptListByUser } from "@/api/common.js";
+import { getDeptList, getDictList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
@@ -422,7 +425,8 @@ export default {
 
       // 三级列表显示的索引值
       levelIndex: 0,
-      levelLabel: ''
+      levelLabel: '',
+      cascaderKey: 0
     };
   },
 
@@ -505,11 +509,21 @@ export default {
     },
     async setZDID(e) {
       this.formInline.orgId = null;
-      const res1 = await getDeptList({ parentId: e, status: 0 });
+      // const res1 = await getDeptList({ parentId: e, status: 0 });
+      // this.DWList = res1.data;
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+      this.cascaderKey++
       this.DWList = res1.data;
     },
+    // 级联选择器
+    handleChange() {
+      if (this.$refs.cascader) {
+        this.$refs.cascader.dropDownVisible = false
+      }
+
+    },
     setOrgIsNull(e) {
-      if (this.DWList.length == 0) {
+      if (!this.formInline.companyId) {
         this.$message({
           message: "请选择单位!",
           type: "warning",
@@ -530,11 +544,11 @@ export default {
         pageSize: 99,
       };
       const res = await reqUnMainLinkInfoList(param);
-      console.log(res.rows);
+      // console.log(res.rows);
       this.XLList = res.rows;
     },
     setRoadIsNull(e) {
-      if (this.DWList.length == 0) {
+      if (!this.formInline.orgId) {
         this.$message({
           message: "请选择中队!",
           type: "warning",
@@ -548,7 +562,7 @@ export default {
 
       this.typeList[this.levelIndex].children.map(item => {
         if (e == item.label) {
-          console.log(item);
+          // console.log(item);
           this.formInline.relationId = item.id;
           return
         }
@@ -559,6 +573,8 @@ export default {
     },
 
     setInput(e) {
+      // 把三级列表清空
+      this.levelLabel = ''
 
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
@@ -608,6 +624,28 @@ export default {
         .catch(() => { });
     },
     setAdd() {
+
+      // if (!this.roadTypeName) {
+
+      //   this.$message({
+      //     message: '请先选择' + this.formInline.roadTypeCode,
+      //     type: "warning",
+
+      //   })
+
+      //   return
+      // }
+
+      console.log(this.levelLabel);
+      if (!this.levelLabel) {
+        this.$message({
+          message: '请先选择' + this.roadTypeName,
+          type: "warning",
+
+        })
+        return
+      }
+
       this.$refs.details.setUrl("add");
       this.$refs.details.setIsShowBtn(true);
       this.isShowAdd = true;
@@ -658,6 +696,25 @@ export default {
 };
 </script>
 
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
+
 
 <style lang="scss" scoped>
 .app-container {
@@ -689,7 +746,7 @@ export default {
 
   & ::v-deep.el-radio-button.el-radio-button--medium {
     &:nth-child(1) .el-radio-button__inner {
-         border-left: none;
+      border-left: none;
     }
   }
 }
