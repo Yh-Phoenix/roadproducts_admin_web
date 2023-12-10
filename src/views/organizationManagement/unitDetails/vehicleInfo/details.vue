@@ -504,6 +504,10 @@ export default {
 
       // console.log(this.$refs.cascader);
       this.$refs.cascader.checkedValue = [this.ruleForm.orgId]
+      this.vehicleClassChange(this.ruleForm.vehicleClass)
+      const res3 = await getDictList({ dictType: "vehicle_type_v1" });
+      this.cllxList = res3.rows;
+      // console.log(this.cllxList);
       // this.DWList = [
       //   {
       //     deptId:this.ruleForm.orgId,
