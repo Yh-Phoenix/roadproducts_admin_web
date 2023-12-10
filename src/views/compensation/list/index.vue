@@ -161,7 +161,7 @@ export default {
             cancelButtonText: "取消",
             inputValidator: (value) => {
               if (!value) {
-                return "回退原因不能为空";
+                return "删除原因不能为空";
               }
             },
           })

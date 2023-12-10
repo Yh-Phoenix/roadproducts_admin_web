@@ -550,7 +550,7 @@ export default {
     download(ids, i, fileName) {
       let id = ids.split(",")[i];
       this.downloadGet(
-        `/roadProducts/standardization/download/${id}`,
+        `/roadProducts/attach/download/${id}`,
         fileName
       );
     },

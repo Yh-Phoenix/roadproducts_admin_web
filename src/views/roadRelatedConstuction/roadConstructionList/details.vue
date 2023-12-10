@@ -36,6 +36,15 @@
                 detailInfo.constructStartTime }} ~ {{ detailInfo.constructEndTime }}</div>
             </div>
           </el-col>
+
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left">监管中队:</div>
+              <div class="right" :title="detailInfo.regulatoryDeptName">{{
+                detailInfo.regulatoryDeptName }} </div>
+            </div>
+          </el-col>
+
         </el-row>
         <el-row :gutter="20">
           <el-col :span="4">

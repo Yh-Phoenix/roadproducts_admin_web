@@ -123,7 +123,7 @@ export default {
       edit: false,
       // 表单数据 
       ruleForm: {
-        acceptanceTime: "",
+        // acceptanceTime: "",
         typeDesc: '',
         companyName: '',
         // 监管部门id
@@ -261,12 +261,14 @@ export default {
           // this.ruleForm.constructEndTime = this.ruleForm.date[1];
 
           if (this.ruleForm.type == 6 && !this.ruleForm.typeDesc) {
-
             this.$message({
               message: '请填写具体类型',
               type: 'warning'
             });
+          }else if(this.ruleForm.type != 6 ){
+            delete this.ruleForm.typeDesc
           }
+          
 
           // this.ruleForm.regulatoryDeptId = this.ruleForm.regulatoryDeptId[this.ruleForm.regulatoryDeptId.length - 1]
 
