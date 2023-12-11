@@ -4,7 +4,7 @@
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
-      <!-- <h2 style="margin-bottom:20px">清障命令</h2>
+    <!-- <h2 style="margin-bottom:20px">清障命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
         <div>{{ info.singDate }}</div>
@@ -53,10 +53,10 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-      </div> -->
+            </div> -->
       <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
       <div class="title">
-        <div>签发人:{{ info.signer||info.singLssue }}</div>
+        <div>签发人:{{ info.signer || info.singLssue }}</div>
         <div>{{ info.singDate }}</div>
         <div>No:{{ info.workNumber }}</div>
       </div>
@@ -104,7 +104,7 @@
         <span>{{ info.wreckerNumber }}</span>
         <span class="left">司机</span>
         <span>{{ info.driver }}</span>
-        <!-- <div style="flex:5.5;">
+      <!-- <div style="flex:5.5;">
           <div style="height: 20px;line-height: 20px;display: flex;border-bottom: 1px solid #000;">
             <span style="height: 20px;line-height: 20px;flex: 2.5;line-height: 20px;">方向</span>
             <span style="height:20px;line-height: 20px;flex: 3;">{{ info.direction }}</span>
@@ -114,7 +114,7 @@
             <span style="height: 20px;line-height: 20px;flex: 3;"> {{
               info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
           </div>
-        </div> -->
+              </div> -->
       </div>
       <div class="th1">
         <span class="left">清障员</span>
@@ -125,10 +125,10 @@
       <div class="th1 th4">
         <div class="text">
           清障记事
-          <!-- <div>清</div>
+        <!-- <div>清</div>
           <div>障</div>
           <div>记</div>
-          <div>事</div> -->
+                <div>事</div> -->
         </div>
         <div class="text2">
           <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.content }}</div>
@@ -216,7 +216,7 @@
                 <span style="flex:1">基价</span>
                 <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{ info.rescueCostList[0].baseCost
                 }}</span>
-                 <span v-else>{{ this.kongShiCost===0?this.kongShiCost:info.rescueCostList[0].baseCost
+                <span v-else>{{ this.kongShiCost === 0 ? this.kongShiCost : info.rescueCostList[0].baseCost
                 }}</span>
                 <span style="flex:1.5">清障里程</span>
                 <span>{{ info.totalMileage }}</span>
@@ -243,7 +243,7 @@
                 <span>到达现场时间</span>
                 <!-- <span>{{ info.yddTime }}</span> -->
                 <span>{{ info.departureDate }}</span>
-                
+
               </div>
             </div>
           </div>
@@ -281,7 +281,8 @@
           <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;" alt="">
         </div>
         <div class="imgx" style="flex:8.5;">
-          <img :src="imgUrl + info.invoicePic" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;" alt="">
+          <img :src="imgUrl + info.invoicePic" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
+            alt="">
         </div>
       </div>
     </div>
@@ -342,7 +343,6 @@ export default {
       this.info.ddimg = this.info.nodeList.filter(e => e.rStatus == 2)[0]?.fileList[0]?.fileUrl
       this.info.xcimg = this.info.nodeList.filter(e => e.rStatus == 3)[0]?.fileList[0]?.fileUrl
       this.info.jsimg = this.info.nodeList.filter(e => e.rStatus == 4)[0]?.fileList[0]?.fileUrl
-      this.info.bydd = this.info.section + '-' + this.info.roadSectionTypeDesc + '-' + this.info.direction + '-K' + this.info.locationKm + '+' + this.info.locationM
       this.check = this.info.rescueVehicleList.map(e => e.qzLx)
       if (this.info.optNotDrive) {
         this.check.push(4)
@@ -360,6 +360,8 @@ export default {
             }
             break;
           case 2:
+            this.info.locationKm = e.locationKm || this.info.locationKm
+            this.info.locationM = e.locationM || this.info.locationM
             if (e.onsiteRecord) {
               arr.push({
                 title: '到达',
@@ -376,6 +378,8 @@ export default {
             }
             break;
           case 4:
+            // this.info.endLocationKm = e.locationKm || this.info.endLocationKm
+            // this.info.endLocationM = e.locationM || this.info.endLocationM
             if (e.onsiteRecord) {
               arr.push({
                 title: '结束',
@@ -393,6 +397,7 @@ export default {
             break;
         }
       })
+      this.info.bydd = this.info.section + '-' + this.info.roadSectionTypeDesc + '-' + this.info.direction + '-K' + this.info.locationKm + '+' + this.info.locationM
       this.info.jsArr = arr
 
       this.info.nodeList.map(t => {
@@ -400,8 +405,8 @@ export default {
           this.kongShiCost = 0
         } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
           this.kongShiCost = this.info.qzfwf
-        }else {
-          this.zhongShiCost= this.info.qzfwf||''
+        } else {
+          this.zhongShiCost = this.info.qzfwf || ''
         }
       })
     },

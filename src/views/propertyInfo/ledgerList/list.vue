@@ -13,12 +13,12 @@
             </el-form-item>
           </el-row>
 
-          <!-- <el-form-item label="公路等级：" prop="technicalLevel" v-if="formInline.roadTypeCode == '主线路段'">
+        <!-- <el-form-item label="公路等级：" prop="technicalLevel" v-if="formInline.roadTypeCode == '主线路段'">
             <el-select v-model="formInline.technicalLevel" clearable placeholder="请选择">
               <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
                 :value="item.dictValue"></el-option>
             </el-select>
-          </el-form-item> -->
+                  </el-form-item> -->
 
 
 
@@ -34,15 +34,16 @@
               </el-select>
             </el-form-item>
 
-            <el-form-item label="路产保护中队：" prop="orgId" v-if="formInline.roadTypeCode != '附属设施'">
-              <el-cascader :key="cascaderKey" :disabled="!DWList" :options="DWList" @change="handleChange"
-                :props="{ value: 'id' }"></el-cascader>
+            <el-form-item label="路产保护中队："  prop="orgId"
+              v-if="formInline.roadTypeCode != '附属设施'">
+              <el-cascader v-model="formInline.orgId" ref="cascader" popper-class="cascader" :key="cascaderKey" :disabled="!DWList" :options="DWList" @change="handleChange"
+                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
 
-              <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable
+            <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable
                 placeholder="请选择">
                 <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
-              </el-select> -->
+                      </el-select> -->
 
             </el-form-item>
 
@@ -51,9 +52,10 @@
               formInline.roadTypeCode == '桥梁' ||
               formInline.roadTypeCode == '涵洞通道' ||
               formInline.roadTypeCode == '其他'
-              ">
+            ">
               <el-select @focus="setRoadIsNull" v-model="formInline.roadCode" clearable placeholder="请选择">
-                <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc" :value="item.roadCode"></el-option>
+                <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc"
+                  :value="item.roadCode"></el-option>
               </el-select>
             </el-form-item>
             <el-form-item label="长度分类：" prop="tunnelLengthTypeId" v-if="formInline.roadTypeCode == '隧道'">
@@ -192,8 +194,8 @@ export default {
         technicalLevel: "",
         roadTypeCode: "主线路段",
         roadTypeName: "105",
-        roadCode:'',
-        roadDesc:''
+        roadCode: '',
+        roadDesc: ''
       },
       // 路产类型数据
       typeList: [],
@@ -247,8 +249,10 @@ export default {
 
     // 部门级联选择器
     handleChange(ids) {
-      this.formInline.orgId = ids ? ids[ids.length - 1] : ''
-      // console.log(this.formInline);
+      // this.formInline.orgId = ids ? ids[ids.length - 1] : ''
+      if (this.$refs.cascader) {
+        this.$refs.cascader.dropDownVisible = false
+      }
       this.setGetList()
     },
 
@@ -343,7 +347,7 @@ export default {
           orgId: this.formInline.orgId,
           companyId: this.formInline.companyId,
           roadCode: this.formInline.roadCode,
-          tunnelLengthTypeId:this.formInline.tunnelLengthTypeId
+          tunnelLengthTypeId: this.formInline.tunnelLengthTypeId
         });
       }
       if (this.formInline.roadTypeCode == "桥梁") {
@@ -355,7 +359,7 @@ export default {
           orgId: this.formInline.orgId,
           companyId: this.formInline.companyId,
           roadCode: this.formInline.roadCode,
-          upAndDownDirectionId:this.formInline.upAndDownDirectionId,
+          upAndDownDirectionId: this.formInline.upAndDownDirectionId,
         });
       }
       if (this.formInline.roadTypeCode == "涵洞通道") {
@@ -413,6 +417,25 @@ export default {
 };
 </script>
 
+
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
 
 
 <style lang="scss" scoped>

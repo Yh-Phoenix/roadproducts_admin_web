@@ -45,7 +45,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="部门名称" prop="orgId">
-            <el-cascader @change="handleChange" @focus="setOrgIsNull" v-model="formInline.deptId" clearable popper-class="cascader"
+            <el-cascader @change="handleChange" @focus="setOrgIsNull" v-model="formInline.orgId" clearable popper-class="cascader"
               ref="cascader" :key="cascaderKey" :options="DWList"
               :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
           <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable placeholder="请选择">

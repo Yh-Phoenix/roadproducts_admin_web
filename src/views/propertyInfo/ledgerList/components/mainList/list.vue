@@ -63,7 +63,7 @@ export default {
   watch: {
     search: {
       handler(newName, oldName) {
-        // console.log(newName)
+        console.log(newName)
         this.formInline = newName;
       },
       immediate: true,
