@@ -4,7 +4,7 @@
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
-      <!-- <h2>巡查行车命令</h2>
+    <!-- <h2>巡查行车命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
         <div>{{ info.qfrqTime }}</div>
@@ -44,7 +44,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-      </div> -->
+          </div> -->
       <h2 style="margin-top: 40px">巡查行车命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
@@ -56,8 +56,8 @@
         <span style="flex: 7">{{ info.patrolNub }}</span>
         <span class="left">巡查人员</span>
         <span style="flex: 4.5">{{ info.patrolUserName }}</span>
-        <!-- <span class="left">驾驶员</span>
-        <span>{{ info.patrolUserName }}</span> -->
+      <!-- <span class="left">驾驶员</span>
+            <span>{{ info.patrolUserName }}</span> -->
       </div>
       <div class="th1">
         <span class="left">巡查路段</span>
@@ -89,14 +89,12 @@
 
       <div class="th1 th3">
         <div style="width: 9.3%; border-right: 1px solid #000"></div>
-        <div
-          style="
-            width: 90%;
-            display: flex;
-            justify-content: space-around;
-            padding: 15px 0px;
-          "
-        >
+        <div style="
+                width: 90%;
+                display: flex;
+                justify-content: space-around;
+                padding: 15px 0px;
+              ">
           <div>时间</div>
           <div>内容</div>
           <div>桩号</div>
@@ -112,7 +110,7 @@
           <div>记</div>
           <div>事</div>
         </div>
-        <!-- <div class="text2">
+      <!-- <div class="text2">
           <div class="js_xz">
             <div>天气：{{ info.weatherName }}</div>
             <div>路况：{{ info.roadConditions }}</div>
@@ -124,10 +122,10 @@
             <div>涉路施工：{{ info.roadConstruction }}</div>
           </div>
           <div style="display: flex;justify-content: flex-start;padding: 12px;">{{ info.patrolDesc }}</div>
-        </div> -->
+            </div> -->
 
         <div class="inspection-record-right">
-          <!-- <div class="items">
+        <!-- <div class="items">
             路况信息:{{ info.roadConditions }}
           </div>
           <div class="items">
@@ -136,20 +134,19 @@
 
           <div class="items">
             故障车处理：
-          </div> -->
+              </div> -->
 
           <div class="accident">
             <div class="left-label">路况信息：</div>
             <div class="right-item">
-              <ul
-                v-show="n.patrolType == 1"
-                style="margin-bottom: 15px; list-style: none"
-                v-for="n in info.nodeList"
-                :key="n.id"
-              >
+              <ul v-show="n.patrolType == 1" style="margin-bottom: 15px; list-style: none" v-for="n in info.nodeList"
+                :key="n.id">
                 <li>时间:{{ n.time }}</li>
                 <li>内容:{{ n.patrolTypeDesc }}</li>
-                <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+                <li v-if="!n.endLocationKm">桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+                <li v-if="n.endLocationKm">起点桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
+                <li v-if="n.endLocationKm">终点桩号:k{{ n.endLocationKm }}+{{ n.endLocationM }}</li>
+
                 <li>方向:{{ n.roadDirectionDesc }}</li>
                 <li>具体情况:{{ n.patrolDesc }}</li>
                 <li>处理结果:{{ n.processingResult }}</li>
@@ -162,16 +159,9 @@
 
           <div class="accident">
             <div class="left-label">施工情况：</div>
-            <div
-              class="right-item"
-              style="display: flex; flex-direction: column"
-            >
-              <ul
-                v-show="n.patrolType == 2"
-                style="margin-bottom: 15px; list-style: none"
-                v-for="n in info.nodeList"
-                :key="n.id"
-              >
+            <div class="right-item" style="display: flex; flex-direction: column">
+              <ul v-show="n.patrolType == 2" style="margin-bottom: 15px; list-style: none" v-for="n in info.nodeList"
+                :key="n.id">
                 <li>时间:{{ n.time }}</li>
                 <li>内容:{{ n.patrolTypeDesc }}</li>
                 <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
@@ -192,16 +182,9 @@
 
           <div class="accident" style="border-bottom: none">
             <div class="left-label">故障车处理：</div>
-            <div
-              class="right-item"
-              style="display: flex; flex-direction: column"
-            >
-              <ul
-                v-for="n in info.nodeList"
-                :key="n.id"
-                v-show="n.patrolType == 3"
-                style="margin-bottom: 15px; list-style: none"
-              >
+            <div class="right-item" style="display: flex; flex-direction: column">
+              <ul v-for="n in info.nodeList" :key="n.id" v-show="n.patrolType == 3"
+                style="margin-bottom: 15px; list-style: none">
                 <li>时间:{{ n.time }}</li>
                 <li>内容:{{ n.patrolTypeDesc }}</li>
                 <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
@@ -245,12 +228,12 @@
         <div class="continued-title">巡查记事栏（续）</div>
 
         <ul class="head-lis">
-          <!-- <li>时间：{{ info.qfrqTime }}</li>
+        <!-- <li>时间：{{ info.qfrqTime }}</li>
           <li>内容：{{ info.childList[0].roadConstruction }}</li>
           <li>桩号：</li>
           <li>方向：{{ info.patrolRoadName }}</li>
           <li>具体情况：</li>
-          <li>处理结果：{{ info.statusName }}</li> -->
+              <li>处理结果：{{ info.statusName }}</li> -->
 
           <li>时间</li>
           <li>内容</li>
@@ -263,12 +246,8 @@
         <div class="accident" style="border-top: none">
           <div class="left-label">建筑控制区：</div>
           <div class="right-item" style="display: flex; flex-direction: column">
-            <ul
-              v-show="n.patrolType == 4"
-              style="margin-bottom: 15px; list-style: none"
-              v-for="n in info.nodeList"
-              :key="n.id"
-            >
+            <ul v-show="n.patrolType == 4" style="margin-bottom: 15px; list-style: none" v-for="n in info.nodeList"
+              :key="n.id">
               <li>时间:{{ n.time }}</li>
               <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
@@ -284,12 +263,8 @@
         <div class="accident">
           <div class="left-label">事故：</div>
           <div class="right-item" style="display: flex; flex-direction: column">
-            <ul
-              v-show="n.patrolType == 5"
-              style="margin-bottom: 15px; list-style: none"
-              v-for="n in info.nodeList"
-              :key="n.id"
-            >
+            <ul v-show="n.patrolType == 5" style="margin-bottom: 15px; list-style: none" v-for="n in info.nodeList"
+              :key="n.id">
               <li>时间:{{ n.time }}</li>
               <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
@@ -306,12 +281,8 @@
         <div class="accident">
           <div class="left-label">路产设施情况：</div>
           <div class="right-item" style="display: flex; flex-direction: column">
-            <ul
-              v-show="n.patrolType == 6"
-              style="margin-bottom: 15px; list-style: none"
-              v-for="n in info.nodeList"
-              :key="n.id"
-            >
+            <ul v-show="n.patrolType == 6" style="margin-bottom: 15px; list-style: none" v-for="n in info.nodeList"
+              :key="n.id">
               <li>时间:{{ n.time }}</li>
               <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
@@ -328,12 +299,8 @@
         <div class="accident">
           <div class="left-label">桥隧：</div>
           <div class="right-item" style="display: flex; flex-direction: column">
-            <ul
-              v-show="n.patrolType == 7"
-              style="margin-bottom: 15px; list-style: none"
-              v-for="n in info.nodeList"
-              :key="n.id"
-            >
+            <ul v-show="n.patrolType == 7" style="margin-bottom: 15px; list-style: none" v-for="n in info.nodeList"
+              :key="n.id">
               <li>时间:{{ n.time }}</li>
               <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
@@ -350,12 +317,8 @@
         <div class="accident">
           <div class="left-label">其他：</div>
           <div class="right-item" style="display: flex; flex-direction: column">
-            <ul
-              v-show="n.patrolType == 8"
-              style="margin-bottom: 15px; list-style: none"
-              v-for="n in info.nodeList"
-              :key="n.id"
-            >
+            <ul v-show="n.patrolType == 8" style="margin-bottom: 15px; list-style: none" v-for="n in info.nodeList"
+              :key="n.id">
               <li>时间:{{ n.time }}</li>
               <li>内容:{{ n.patrolTypeDesc }}</li>
               <li>桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
@@ -386,11 +349,11 @@ export default {
         previewTitle: "", // 打印预览的标题（开启预览模式后出现）,
         previewPrintBtnLabel: "", // 打印预览的标题的下方按钮文本，点击可进入打印（开启预览模式后出现）
         zIndex: "", // 预览的窗口的z-index，默认是 20002（此值要高一些，这涉及到预览模式是否显示在最上面）
-        previewBeforeOpenCallback() {}, //预览窗口打开之前的callback（开启预览模式调用）
-        previewOpenCallback() {}, // 预览窗口打开之后的callback（开启预览模式调用）
-        beforeOpenCallback() {}, // 开启打印前的回调事件
-        openCallback() {}, // 调用打印之后的回调事件
-        closeCallback() {}, //关闭打印的回调事件（无法确定点击的是确认还是取消）
+        previewBeforeOpenCallback() { }, //预览窗口打开之前的callback（开启预览模式调用）
+        previewOpenCallback() { }, // 预览窗口打开之后的callback（开启预览模式调用）
+        beforeOpenCallback() { }, // 开启打印前的回调事件
+        openCallback() { }, // 调用打印之后的回调事件
+        closeCallback() { }, //关闭打印的回调事件（无法确定点击的是确认还是取消）
         url: "",
         standard: "",
         extraCss: "",
@@ -476,6 +439,7 @@ export default {
       ul {
         flex: 49%;
         margin-top: 15px;
+
         li {
           line-height: 20px;
         }

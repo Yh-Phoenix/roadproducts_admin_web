@@ -11,7 +11,7 @@
         <el-select v-model="ruleForm.companyId" clearable placeholder="请选择">
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
         </el-select>
-              </el-form-item> -->
+                                </el-form-item> -->
         <el-row>
           <el-col :span="6">
             <el-form-item label-width="100px" label="单位名称" prop="companyDesc">
@@ -55,14 +55,14 @@
       <!-- <el-form-item label="任务日期" prop="patrolDate">
         <el-date-picker v-model="ruleForm.patrolDate" :picker-options="setDisabled" value-format="yyyy-MM-dd" type="date"  placeholder="选择日期时间">
         </el-date-picker>
-              </el-form-item> -->
+                                </el-form-item> -->
 
 
       <!-- <el-form-item label="任务时间" prop="date">
         <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
           end-placeholder="结束日期">
         </el-date-picker>
-              </el-form-item> -->
+                                </el-form-item> -->
         <!-- v-for="(item, index) in ruleForm.roadList" :key="index" -->
         <el-row>
           <el-col :span="6">
@@ -83,7 +83,7 @@
             <el-select @focus='setIndex(index)' @change="setLXMC" v-model="item.roadType" clearable placeholder="请选择">
               <el-option v-for="item in deptList" :key="item.id" :label="item.label" :value="item.id"></el-option>
             </el-select>
-                  </el-form-item> -->
+                                    </el-form-item> -->
           <!-- <el-form-item label="路线名称" :prop="'roadList.' + index + '.roadId'" :rules="{
             required: true,
             message: '不能为空',
@@ -93,7 +93,7 @@
               <el-option v-for="item in item.lxmcList" :key="item.roadId" :label="item.roadDesc"
                 :value="item.roadId"></el-option>
             </el-select>
-                  </el-form-item> -->
+                                    </el-form-item> -->
           <!-- <el-form-item v-if="item.roadType == 105" label="开始方向" :prop="'roadList.' + index + '.startDirection'"
             :rules="{
               required: true,
@@ -135,10 +135,10 @@
             type="primary"
             icon="el-icon-minus"
             circle
-                  ></el-button> -->
+                                    ></el-button> -->
           </el-col>
         <!-- <el-col :span="4"> 
-                </el-col> -->
+                                  </el-col> -->
 
           <el-col :span="6">
             <el-form-item label-width="100px" label="巡查人员" prop="patrolUserId">
@@ -155,7 +155,7 @@
                 <el-option v-for="item in cllist" :key="item.id" :label="item.vehicleNo" :value="item.id"></el-option>
               </el-select>
             <!-- <el-input placeholder="请输入" clearable v-model="ruleForm.patrolNubId">
-                </el-input> -->
+                                  </el-input> -->
             </el-form-item>
           </el-col>
         </el-row>
@@ -165,13 +165,13 @@
         <el-select v-model="ruleForm.leaderId" multiple clearable placeholder="请选择">
           <el-option v-for="item in xcbzList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
         </el-select>
-              </el-form-item> -->
+                                </el-form-item> -->
 
       <!-- <el-form-item label="巡查司机" prop="driverId">
         <el-select v-model="ruleForm.driverId" multiple clearable placeholder="请选择">
           <el-option v-for="item in xcsjList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
         </el-select>
-              </el-form-item> -->
+                                </el-form-item> -->
         <el-row>
           <el-col :span="6">
             <el-form-item label-width="100px" label="签发次数" prop="signNum">
@@ -198,7 +198,7 @@
         <el-select v-model="ruleForm.patrolTimes" placeholder="请选择">
           <el-option v-for="item in tcList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
         </el-select>
-              </el-form-item> -->
+                                </el-form-item> -->
 
         <el-row>
           <el-col :span="6">
@@ -234,7 +234,7 @@
 
     <div class="btn-group">
       <el-button @click="resetForm('queryForm')">取消</el-button>
-      <el-button type="primary" @click="submitForm('queryForm')">提交</el-button>
+      <el-button type="primary" @click="__debounce">提交</el-button>
     </div>
 
   </div>
@@ -261,6 +261,8 @@ import moment from "moment";
 export default {
   data() {
     return {
+      // 用来做防抖
+      debounce: false,
       // 是否是修改页面
       isModify: false,
       edit: false,
@@ -391,6 +393,14 @@ export default {
     }
   },
   methods: {
+
+    __debounce() {
+      if (this.debounce) {
+        return
+      }
+      this.submitForm('queryForm')
+    },
+
     detectionLentQfcs(e) {
       if (this.isModify) {
         return
@@ -625,6 +635,7 @@ export default {
       this.ruleForm.patrolTimesName = [];
     },
     submitForm(formName) {
+      this.debounce = true
 
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
@@ -635,7 +646,7 @@ export default {
           param.roadList = this.lxList.filter((e) =>
             param.roadType.includes(e.id)
           );
-          param.roadList = param.roadList.map(t=>{
+          param.roadList = param.roadList.map(t => {
             t.roadId = t.id
             return t
           })
@@ -683,7 +694,9 @@ export default {
           // param.driverId = param.driverId.join(",");
           param.patrolUserId = param.patrolUserId.join(",");
           param.patrolTimesName = param.patrolTimesName.join(",");
-    
+          setTimeout(() => {
+            this.debounce = false
+          }, 1000);
           let res = "";
           if (this.edit) {
             res = await editReportInfo(param);
@@ -706,7 +719,7 @@ export default {
     resetForm(formName) {
       this.$refs[formName].resetFields();
       // if (this.edit) {
-      //   this.$router.go(-1);
+        this.$router.go(-1);
       // }
     },
   },

@@ -6,8 +6,8 @@
         <div class="title">基本信息</div>
         <div>
           <div class="btn-right">
-            <!-- <el-button slot="reference" type="primary" class="btn1" icon="el-icon-video-camera-solid"
-              @click="toLaneVideoMap(detailInfo)">视频回放</el-button> -->
+          <!-- <el-button slot="reference" type="primary" class="btn1" icon="el-icon-video-camera-solid"
+                  @click="toLaneVideoMap(detailInfo)">视频回放</el-button> -->
             <el-button type="warning" icon="el-icon-map-location" v-if="homeObj.locationName" class="btn1"
               @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
           </div>
@@ -163,7 +163,8 @@
             <el-col :span="4">
               <div class="tb_item">
                 <div class="left">单位名称:</div>
-                <div class="right" :title="detailInfo.orgDesc">{{ detailInfo.orgDesc }}</div>
+                <div class="right" :title="detailInfo.company + ' ' + detailInfo.orgDesc">{{ detailInfo.company }} {{
+                  detailInfo.orgDesc }}</div>
               </div>
             </el-col>
             <el-col :span="4">
@@ -219,7 +220,7 @@
             <el-col :span="4">
               <div class="tb_item">
                 <div class="left">单位名称:</div>
-                <div class="right" :title="c.orgDesc">{{ c.orgDesc }}</div>
+                <div class="right" :title="c.company + ' ' + c.orgDesc">{{ c.company }} {{ c.orgDesc }}</div>
               </div>
             </el-col>
             <el-col :span="4">
@@ -310,7 +311,7 @@
               <p>1</p><span>到达</span>
             </div>
 
-       
+
 
             <el-row>
               <el-col :span="10">
@@ -328,19 +329,19 @@
             </el-row>
 
             <el-row>
-              <!-- <el-col :span="10">
+            <!-- <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">当前位置:</div>
                   <div class="right" :title="arriveObj.locationName">{{ arriveObj.locationName }}</div>
                 </div>
-              </el-col> -->
+                  </el-col> -->
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">桩号位置:</div>
                   <div class="right" :title="'K' + detailInfo.locationKm + '+' + detailInfo.locationM">K{{
                     detailInfo.locationKm }}+{{ detailInfo.locationM }}</div>
                 </div>
-              </el-col> 
+              </el-col>
             </el-row>
 
             <el-row>
@@ -421,10 +422,10 @@
             </el-row>
             <el-row>
               <el-col :span="10">
-                <!-- <div class="tb_item">
+              <!-- <div class="tb_item">
                   <div class="left">结束位置:</div>
                   <div class="right" :title="overObj.locationName">{{ overObj.locationName }}</div>
-                </div> -->
+                    </div> -->
               </el-col>
               <el-col :span="10">
                 <div class="tb_item">
@@ -469,12 +470,12 @@
               </el-col>
             </el-row>
             <el-row>
-              <!-- <el-col :span="10">
+            <!-- <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">收车位置:</div>
                   <div class="right" :title="homeObj.locationName">{{ homeObj.locationName }}</div>
                 </div>
-              </el-col> -->
+                  </el-col> -->
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">加油情况:</div>
@@ -501,7 +502,7 @@
         </div>
       </div>
 
-      <!-- <div class="title">清帐记录存档</div>
+    <!-- <div class="title">清帐记录存档</div>
       <div style="margin-top:20px">
         <el-table :data="detailInfo.attachDocList" style="width: 100%">
           <el-table-column prop="id" align="center" label="被救援车牌号">
@@ -515,7 +516,7 @@
           </el-table-column>
         </el-table>
       </div>
-      <el-divider></el-divider> -->
+          <el-divider></el-divider> -->
 
       <div class="cost-details card"
         v-if="$route.query.id && (detailInfo.rescueCostList && detailInfo.rescueCostList.length > 0)">
@@ -565,13 +566,13 @@
           <el-col :span="5">
             <div class="tb_item">
               <div class="left">是否收取费用:</div>
-              <div class="right">{{detailInfo.isChargeFees == 1?'是':detailInfo.isChargeFees == 2?'否':'-' }}</div>
+              <div class="right">{{ detailInfo.isChargeFees == 1 ? '是' : detailInfo.isChargeFees == 2 ? '否' : '-' }}</div>
             </div>
           </el-col>
-          <el-col :span="5" v-if="detailInfo.isChargeFees ==2">
+          <el-col :span="5" v-if="detailInfo.isChargeFees == 2">
             <div class="tb_item">
               <div class="left">未收取费用原因:</div>
-              <div class="right">{{detailInfo.notChargeFeesReason ? detailInfo.notChargeFeesReason:'-'}}</div>
+              <div class="right">{{ detailInfo.notChargeFeesReason ? detailInfo.notChargeFeesReason : '-' }}</div>
             </div>
           </el-col>
         </el-row>

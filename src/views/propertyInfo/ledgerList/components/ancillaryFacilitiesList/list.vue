@@ -227,11 +227,11 @@ export default {
             field: "roadCode",
             align: "center",
           },
-          {
-            title: "方向",
-            field: "directionName",
-            align: "center",
-          },
+          // {
+          //   title: "方向",
+          //   field: "directionName",
+          //   align: "center",
+          // },
           {
             title: "设施类型",
             field: "installationTypeName",
@@ -274,11 +274,11 @@ export default {
             field: "roadCode",
             align: "center",
           },
-          {
-            title: "方向",
-            field: "directionName",
-            align: "center",
-          },
+          // {
+          //   title: "方向",
+          //   field: "directionName",
+          //   align: "center",
+          // },
           {
             title: "设施类型",
             field: "installationTypeName",
@@ -321,11 +321,11 @@ export default {
             field: "roadCode",
             align: "center",
           },
-          {
-            title: "方向",
-            field: "directionName",
-            align: "center",
-          },
+          // {
+          //   title: "方向",
+          //   field: "directionName",
+          //   align: "center",
+          // },
           {
             title: "设施类型",
             field: "installationTypeName",
@@ -461,11 +461,11 @@ export default {
             field: "roadCode",
             align: "center",
           },
-          {
-            title: "方向",
-            field: "directionName",
-            align: "center",
-          },
+          // {
+          //   title: "方向",
+          //   field: "directionName",
+          //   align: "center",
+          // },
           {
             title: "设施类型",
             field: "relationDesc",

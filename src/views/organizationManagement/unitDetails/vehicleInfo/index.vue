@@ -10,8 +10,8 @@
         <!--            :value="item.deptId"-->
         <!--          ></el-option>-->
         <!--        </el-select>-->
-        <el-cascader popper-class="cascader" ref="cascader" :options="DWList" @change="handleChange"
-          :props="{ value: 'id', checkStrictly: true }" expand-trigger="hover"></el-cascader>
+        <el-cascader :key="cascaderKey" popper-class="cascader" ref="cascader" :options="DWList" @change="handleChange"
+          :props="{ value: 'id', checkStrictly: true }" clearable expand-trigger="hover"></el-cascader>
       </el-form-item>
 
       <el-form-item label="车辆分类：" prop="vehicleClass">
@@ -110,6 +110,9 @@ export default {
       handler(newName, oldName) {
         this.crow = newName;
         this.formInline.companyId = newName.deptId;
+        this.isFilter = false
+        this.cascaderKey++
+
         this.initData();
         this.getData();
       },
@@ -118,6 +121,7 @@ export default {
   },
   data() {
     return {
+      cascaderKey: 0,
       isShowAdd: false,
       imgDialogVisible: false,
       isShowLane: false,
@@ -290,11 +294,11 @@ export default {
       this.$refs.details.setUrl("edit");
     },
     submitForm() {
-      this.formInline.isFilter = true
       this.getData();
     },
     async initData() {
       this.formInline.orgId = null;
+      this.cascaderKey = 0
       // const res1 = await getDeptList({ parentId: this.crow.deptId, status: 0 });
       const res1 = await TreeDept(this.crow.deptId)
       res1.data = res1.data.map((item) => {
@@ -326,7 +330,10 @@ export default {
     },
     // 级联选择器
     handleChange(id) {
+
       this.formInline.orgId = id[id.length - 1]
+
+      id.length > 0 ? this.formInline.isFilter = true : this.formInline.isFilter = false
 
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
@@ -343,12 +350,18 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      // if (param.postIds) {
+      //   param.isFilter = true
+      // }
+      console.log(param.isFilter);
       const res = await reqTVehicleInfoList(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       this.table.loading = false;
 
       this.formInline.isFilter = false
+      // console.log(param.isFilter);
+
 
     },
   },

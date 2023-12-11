@@ -56,7 +56,7 @@
       </div> -->
       <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
       <div class="title">
-        <div>签发人:{{ info.signer }}</div>
+        <div>签发人:{{ info.signer||info.singLssue }}</div>
         <div>{{ info.singDate }}</div>
         <div>No:{{ info.workNumber }}</div>
       </div>
@@ -241,7 +241,9 @@
                 <span>接警时间</span>
                 <span>{{ info.incomingCallDate }}</span>
                 <span>到达现场时间</span>
-                <span>{{ info.yddTime }}</span>
+                <!-- <span>{{ info.yddTime }}</span> -->
+                <span>{{ info.departureDate }}</span>
+                
               </div>
             </div>
           </div>
@@ -264,10 +266,10 @@
       </div>
       <div class="th1 th10">
         <div class="imgx" style="flex:8;border-right: 1px solid #000;">
-          <img :src="imgUrl + info.ddimg" style="height:auto;max-width: 200px;object-fit: cover;" alt="">
+          <img :src="imgUrl + info.ddimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;" alt="">
         </div>
         <div class="imgx" style="flex:8.5;">
-          <img :src="imgUrl + info.xcimg" style="height:auto;max-width: 200px;object-fit: cover;" alt="">
+          <img :src="imgUrl + info.xcimg" style="height:auto;max-height: 80%; max-width: 200px;object-fit: cover;" alt="">
         </div>
       </div>
       <div class="th1">
@@ -276,10 +278,10 @@
       </div>
       <div class="th1 th10" style="border-bottom: 1px solid #000;">
         <div class="imgx" style="flex:8;border-right: 1px solid #000;">
-          <img :src="imgUrl + info.jsimg" style="height:auto;max-width: 200px;object-fit: cover;" alt="">
+          <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;" alt="">
         </div>
         <div class="imgx" style="flex:8.5;">
-          <img :src="imgUrl + info.invoicePic" style="height:auto;max-width: 200px;object-fit: cover;" alt="">
+          <img :src="imgUrl + info.invoicePic" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;" alt="">
         </div>
       </div>
     </div>

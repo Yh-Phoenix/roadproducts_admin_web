@@ -18,14 +18,14 @@
       </el-form-item>
       <el-form-item label="部门名称" prop="orgDesc">
         <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input>
-                                                    </el-form-item> -->
+                                                        </el-form-item> -->
         <el-row>
         <!-- 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
               <el-input v-model="ruleForm.singLssue" :maxlength="11" placeholder="请输入签发人" clearable />
             </el-form-item>
-                                                        </el-col> -->
+                                                            </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
@@ -50,7 +50,7 @@
         <el-select v-model="ruleForm.companyId" clearable placeholder="请选择运营公司">
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
         </el-select>
-                                                    </el-form-item> -->
+                                                        </el-form-item> -->
           <el-col :span="6">
             <el-form-item label="信息来源" prop="sourceId" :rules="{
               required: true,
@@ -140,7 +140,7 @@
                   </el-input>
                 </div>
               </el-form-item>
-                                                          </el-col> -->
+                                                              </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="桩号位置">
@@ -188,7 +188,7 @@
               </div>
 
             </el-form-item>
-                                                        </el-col> -->
+                                                            </el-col> -->
 
 
         </el-row>
@@ -223,7 +223,7 @@
           v-model="ruleForm.vehicleModelid"
           placeholder="请输入"
           clearable
-                                                      /> -->
+                                                          /> -->
               <!-- 没改 -->
               <el-select v-model="t.vehicleType" clearable placeholder="请选择车型">
                 <el-option v-for="item in cxList" :key="item.dictValue" :label="item.dictLabel"
@@ -316,7 +316,7 @@
             :value="item.userId"
           ></el-option>
         </el-select>
-                                                    </el-form-item> -->
+                                                        </el-form-item> -->
       </el-form>
 
 
@@ -353,17 +353,17 @@
 
                     <el-col :span="12">
                     <!-- <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
-                                                                      v-if="index == 0"></el-input> -->
+                                                                          v-if="index == 0"></el-input> -->
 
                     <!-- <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
                         @change="setItemOrg($event, index)" v-else v-model="item.orgId" clearable placeholder="请选择">
                         <el-option v-for="item in item.orgList" :key="item.deptId" :label="item.deptName"
                           :value="item.deptId"></el-option>
-                                                                    </el-select> -->
+                                                                        </el-select> -->
 
                       <div class="change-input-w2">
                         <el-cascader :show-all-levels="false" @focus="setRescueListI($event, index)"
-                          popper-class="change-input-w2" ref="cascader" :key="item.cascaderKey" :options="item.DWList"
+                          popper-class="change-input-w2" ref="myCascader" :key="item.cascaderKey" :options="item.DWList"
                           @change="setItemOrg($event, index)" :props="{ value: 'id' }"
                           :disabled="item.DWList.length == 0 && index != 0"></el-cascader>
                       </div>
@@ -385,7 +385,7 @@
                       :value="item.deptId"></el-option>
                   </el-select>
                 </el-form-item>
-                                                            </el-col> -->
+                                                                </el-col> -->
 
               <el-col :span="6">
                 <el-form-item label="清障车牌号" :prop="'rescueList.' + index + '.wreckerNumberId'" :rules="{
@@ -467,7 +467,7 @@
                   </el-row>
                 <!-- <el-button v-if="ruleForm.coordinate == 1" type="primary" @click.prevent="addDomain(index)">添加</el-button>
                 <el-button v-if="ruleForm.coordinate == 1 && index != 0" type="danger"
-                                                                @click.prevent="removeDomain(item)">删除</el-button> -->
+                                                                    @click.prevent="removeDomain(item)">删除</el-button> -->
                 </el-form-item>
               </el-col>
             </el-row>
@@ -479,7 +479,7 @@
                 <!-- <el-select @change="setCoordinate" v-model="ruleForm.coordinate" placeholder="请选择">
                     <el-option v-for="item in coordinateLs" :key="item.value" :label="item.label" :value="item.value">
                     </el-option>
-                                                                </el-select> -->
+                                                                    </el-select> -->
 
                   <div class="cooperate-div" :class="{ 'active': isCooperate }" @click="setCoordinate()">
                     是否需要其他单位出车配合
@@ -528,7 +528,7 @@
 
       <!-- <el-form-item label="被救援人" prop="rescuedName">
         <el-input v-model="ruleForm.rescuedName" placeholder="请输入清障车牌号" clearable />
-                                                    </el-form-item>-->
+                                                        </el-form-item>-->
 
 
 
@@ -790,6 +790,7 @@ export default {
     setRescueVehicleListI(e, i) {
       this.rescueVehicleList_i = i;
     },
+    // 公司选择
     async setItemCompany(e, i) {
       // 当点击右边清除图标时 是不会触发改变索引的方法 所以需要手动改(这里改的话其实就不用写setRescueListI这个函数了)
       this.rescueList_i = i;
@@ -827,18 +828,17 @@ export default {
 
     // 选择部门
     async setItemOrg(id, i) {
-
       let e = id[id.length - 1]
       this.ruleForm.rescueList[i].orgId = e
       // console.log(this.ruleForm.rescueList[i].orgId);
       // 把当前选择的车辆id清空
       this.ruleForm.rescueList[i].wreckerNumberId = ''
       const param = this.ruleForm.rescueList[this.rescueList_i];
-
-      param.orgDesc = param.orgList.filter(
-        (e) => e.deptId == param.orgId
-      )[0]?.deptName;
-
+      param.orgDesc = this.$refs.myCascader[0].getCheckedNodes()[0]?.label
+      // param.orgDesc = param.orgList.filter(
+      //   (e) => e.deptId == param.orgId
+      // )[0]?.deptName;
+      // console.log(param.orgDesc);
 
       // const res1 = await reqRoadProductsList({ orgId: e, isFilter: 2 });
       const res2 = await noFilterPersonnelVehicles(e);
@@ -846,7 +846,7 @@ export default {
       this.ruleForm.rescueList[this.rescueList_i].cllist = res2?.data.vehicles.filter(t => t.vehicleNo);
       this.ruleForm.rescueList[this.rescueList_i].qzsjList = res2?.data.users.filter(t => t.nickName);
       this.ruleForm.rescueList[this.rescueList_i].qzryList = res2?.data.users.filter(t => t.nickName);
-      console.log(this.ruleForm.rescueList[this.rescueList_i]);
+      // console.log(this.ruleForm.rescueList[this.rescueList_i]);
       // this.ruleForm.rescueList[this.rescueList_i].cllist = res1?.rows;
       // 在每个清障车牌后面加个第三方
       this.ruleForm.rescueList[this.rescueList_i].cllist.push({ id: 'third', vehicleNo: '第三方' })
@@ -951,6 +951,7 @@ export default {
         const res2 = await TreeDept(this.$store.getters.userInfo.companyId)
         this.ruleForm.rescueList[this.rescueList_i].DWList = res2?.data;
         this.ruleForm.rescueList[this.rescueList_i].cascaderKey++
+
       }
       // console.log(this.ruleForm.rescueList);
 
