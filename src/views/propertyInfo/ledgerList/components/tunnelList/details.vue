@@ -43,17 +43,20 @@
 
           <el-row>
             <el-col :span="9">
-              <el-form-item label="单位名称：">
-                <el-input disabled v-model="ruleForm.companyDesc"></el-input>
-                <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID" disabled>
+              <el-form-item label="单位名称：" prop="companyId">
+                <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
+                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select> -->
+                </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="9">
-              <el-form-item label="路产保护中队：">
-                <el-input disabled v-model="ruleForm.orgDesc"></el-input>
+              <el-form-item label="路产保护中队：" prop="orgId">
+                <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="tunneCascader" :key="cascaderKey"
+                  :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                  expand-trigger="hover"></el-cascader>
+                <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
                 <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
@@ -336,7 +339,7 @@
 </template>
 
 <script>
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList, getDictList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 import {
   reqRoadTunnelAdd,
   reqRoadTypeList,
@@ -371,6 +374,9 @@ export default {
   },
   data() {
     return {
+      // 是否显示公司和中队默认选择
+      isShowInformation: true,
+      cascaderKey: 0,
       isBtn: true,
       isShowLoading: false,
       isShow: this.show,
@@ -514,6 +520,15 @@ export default {
     this.getstateList();
   },
   methods: {
+
+    // 级联选择器
+    handleChange(id) {
+      if (this.$refs.tunneCascader) {
+        this.ruleForm.orgDesc = this.$refs.tunneCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
+        this.$refs.tunneCascader.dropDownVisible = false
+      }
+    },
+
     // 去重方法
     removeDuplicate(arr) {
       const newArr = []
@@ -539,7 +554,7 @@ export default {
         attachId: items.id,
         fileUrl: items.fileUrl,
       };
-      this.imgsList = this.imgsList.filter(t=>t.attachId!=obj.attachId)
+      this.imgsList = this.imgsList.filter(t => t.attachId != obj.attachId)
 
       // const ls = this.imgsList;
       // for (let i = 0; i < ls.length; i++) {
@@ -619,16 +634,16 @@ export default {
           break;
         }
       }
-      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
-      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
-      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
-      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+      // this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      // this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      // this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
       if (this.imgsList.length != 0) {
         console.log(this.imgsList);
         let arr = this.imgsList.map(t => t.attachId)
         this.ruleForm.pic = this.removeDuplicate(arr).join(',');
       }
-      
+
       // 传picList会报错
       delete this.ruleForm.picList
 
@@ -688,6 +703,10 @@ export default {
       this.ruleForm.endDirection = undefined;
       // this.ruleForm.roadId = undefined
       this.$refs[formName].resetFields();
+      if (!this.isShowInformation) {
+        return
+      }
+      // 单位名称和中队用当前用户默认
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
@@ -710,7 +729,7 @@ export default {
       this.ruleForm.tunnelLengthTypeId = this.ruleForm.tunnelLengthTypeId ? String(this.ruleForm.tunnelLengthTypeId) : ''
       this.ruleForm.isSeparateTunnelId = this.ruleForm.isSeparateTunnelId ? String(this.ruleForm.isSeparateTunnelId) : ''
       this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId ? String(this.ruleForm.upAndDownDirectionId) : ''
-      
+
       console.log(res);
       // this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId?String(this.ruleForm.upAndDownDirectionId):''
       const ig = res.data
@@ -780,15 +799,41 @@ export default {
       this.DWList = [];
       this.ruleForm.orgId = undefined;
       this.ruleForm.orgDesc = undefined;
-      const res1 = await getDeptList({ parentId: e, status: 0 });
+      this.ruleForm.companyDesc = this.depList.filter(t => t.deptId == e)[0].deptName
+      // const res1 = await getDeptList({ parentId: e, status: 0 });
+      // this.DWList = res1.data;
+
+      this.cascaderKey = 0
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       this.DWList = res1.data;
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      const res1 = await getDeptList({ parentId: 100, status: 0 });
-      // console.log(res1.data)
+      // 获取公司列表
+      const res1 = await getDeptListByUser()
       this.depList = res1.data;
+      //  获取中队列表
+      const res3 = await getDepartmentTree({ ancestors: this.$store.getters.userInfo.companyId, isFilter: true })
+      this.cascaderKey++
+      this.DWList = res3.data;
+
+      // 如果是集团领导或者admin就不用默认显示部门和中队
+      this.$store.getters.userInfo.roles.map(t => {
+        if (t.roleKey == "jtld" || t.admin) {
+          this.isShowInformation = false
+        }
+      })
+
+
+      if (!this.isShowInformation) {
+        return
+      }
+      // console.log(this.$store.getters.userInfo);
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
     },
   },
 };

@@ -42,17 +42,20 @@
           </el-row>
           <el-row>
             <el-col :span="9">
-              <el-form-item label="单位名称：">
-                <el-input disabled v-model="ruleForm.companyDesc"></el-input>
-                <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID" disabled>
+              <el-form-item label="单位名称：" prop="companyId">
+                <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
+                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select> -->
+                </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="9">
-              <el-form-item label="路产保护中队：">
-                <el-input disabled v-model="ruleForm.orgDesc"></el-input>
+              <el-form-item label="路产保护中队：" prop="orgId">
+                <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="myCascader" :key="cascaderKey"
+                  :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                  expand-trigger="hover"></el-cascader>
+                <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
                 <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
@@ -234,7 +237,7 @@
 </template>
 
 <script>
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList, getDictList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 import {
   reqUnMainLinkInfoAdd,
   reqRoadTypeList,
@@ -269,6 +272,9 @@ export default {
   components: {},
   data() {
     return {
+      // 是否显示公司和中队默认选择
+      isShowInformation: true,
+      cascaderKey: 0,
       isBtn: true,
       isShowLoading: false,
       isShow: this.show,
@@ -380,6 +386,15 @@ export default {
     this.getstateList();
   },
   methods: {
+
+    // 级联选择器
+    handleChange(id) {
+      if (this.$refs.myCascader) {
+        this.ruleForm.orgDesc = this.$refs.myCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
+        this.$refs.myCascader.dropDownVisible = false
+      }
+    },
+
     handleAdd(row) {
       // console.log(row);
       let obj = {
@@ -433,7 +448,6 @@ export default {
     },
     async getData() {
       const user = this.$store.getters.userInfo;
-      // console.log(user)
       let companyId = '', orgId = '';
       if (!user.admin) {
         if (user.gly) {
@@ -457,13 +471,30 @@ export default {
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
 
+      // 公司列表获取
+      const res1 = await getDeptListByUser()
+      this.depList = res1.data;
 
-      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
-      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
-      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
-      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+      const res2 = await getDepartmentTree({ ancestors: this.ruleForm.companyId, isFilter: true })
+      this.DWList = res2.data;
 
-      // console.log(res.rows);
+      // 如果是集团领导或者admin就不用默认显示部门和中队
+      user.roles.map(t => {
+        if (t.roleKey == "jtld" || t.admin) {
+          this.isShowInformation = false
+        }
+      })
+
+      if (!this.isShowInformation) {
+        return
+      }
+
+      this.ruleForm.companyDesc = user.companyName
+      this.ruleForm.companyId = user.companyId
+      this.ruleForm.orgId = user.dept.deptId
+      this.ruleForm.orgDesc = user.dept.deptName
+
+      // console.log(this.ruleForm);
     },
     setNums() {
       let ls = this.ruleForm.rampList, num = 0;
@@ -516,10 +547,10 @@ export default {
 
         }
       })
-      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
-      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
-      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
-      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+      // this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      // this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      // this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.isShowLoading) return;
@@ -568,8 +599,8 @@ export default {
       }
       this.ruleForm.rampList = [];
       this.ruleForm.rampList.push(obj);
-      this.ruleForm.orgId = undefined;
-      this.ruleForm.companyId = undefined;
+      // this.ruleForm.orgId = undefined;
+      // this.ruleForm.companyId = undefined;
       this.ruleForm.technicalLevel = undefined;
       this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
@@ -627,16 +658,17 @@ export default {
       this.DWList = [];
       this.ruleForm.orgId = undefined;
       this.ruleForm.orgDesc = undefined;
-      const res1 = await getDeptList({ parentId: e, status: 0 });
+      this.ruleForm.companyDesc = this.depList.filter(t => t.deptId == e)[0].deptName
+      // const res1 = await getDeptList({ parentId: e, status: 0 });
+      // this.DWList = res1.data;
+      this.cascaderKey = 0
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       this.DWList = res1.data;
+      // console.log(this.DWList);
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      // const res1 = await getDeptList({ parentId: 10137, status: 0 });
-      // console.log(res1.data)
-      // this.depList = res1.data;
-
     },
   },
 };

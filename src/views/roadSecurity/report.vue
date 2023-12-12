@@ -234,7 +234,7 @@
 
     <div class="btn-group">
       <el-button @click="resetForm('queryForm')">取消</el-button>
-      <el-button type="primary" @click="__debounce">提交</el-button>
+      <el-button type="primary" @click="submitForm('queryForm')">提交</el-button>
     </div>
 
   </div>
@@ -360,6 +360,9 @@ export default {
       },
       rules: {
         companyId: [{ required: true, message: "请选择", trigger: "change" }],
+        rwksTime: [{ required: true, message: "请选择", trigger: "change" }],
+        rwjsTime: [{ required: true, message: "请选择", trigger: "change" }],
+
         patrolDate: [{ required: true, message: "请选择", trigger: "change" }],
         date: [{ required: true, message: "请选择日期", trigger: "blur" }],
         signerId: [{ required: true, message: "请选择", trigger: "change" }],
@@ -707,8 +710,9 @@ export default {
             this.$message.success(
               this.edit ? "巡查任务编辑成功!" : "巡查任务创建成功!"
             );
-            // this.$router.go(-1)
-            this.$router.push("/roadSecurity/roadSecurityList");
+            // this.$router.push({
+            //   path:"roadSecurityList"
+            // })
             this.resetForm("queryForm");
           }
         } else {

@@ -310,7 +310,7 @@ export default {
       this.isShowAdd = true;
       setTimeout(() => {
         this.$refs.details.resetForm("ruleForm");
-      }, 500);
+      }, 10);
     },
     handleEdit(row) {
 

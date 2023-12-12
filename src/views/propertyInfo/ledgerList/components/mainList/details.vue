@@ -11,22 +11,26 @@
           </div>
           <el-row>
             <el-col :span="12">
-              <el-form-item label="单位名称：" style="width: 347px;" prop="companyDesc">
-                <el-input disabled v-model="ruleForm.companyDesc"></el-input>
-                <!-- <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
+              <el-form-item label="单位名称：" style="width: 347px;" prop="companyId">
+                <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
+                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
-                </el-select> -->
+                </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="中队：" style="width: 347px;" prop="orgDesc">
-                <el-input disabled v-model="ruleForm.orgDesc"></el-input>
+              <el-form-item label="中队：" style="width: 347px;" prop="orgId">
+                <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
                 <!-- 
                 <el-select v-model="ruleForm.orgId" clearable placeholder="请选择">
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select>  -->
+                <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
+                  :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                  expand-trigger="hover"></el-cascader>
+
               </el-form-item>
             </el-col>
           </el-row>
@@ -109,7 +113,7 @@
 
               </el-row>
 
-       
+
             </el-col>
           </el-row>
 
@@ -188,7 +192,7 @@
 </template>
 
 <script>
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList, getDictList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 import { reqMainRoadInfoAdd, reqMainRoadInfoInfo, reqRoadTypeList } from "@/api/propertyInfo";
 export default {
   props: {
@@ -237,6 +241,9 @@ export default {
   components: {},
   data() {
     return {
+      // 是否显示公司和中队默认选择
+      isShowInformation: true,
+      cascaderKey: 0,
       isBtn: true,
       isShowLoading: false,
       isShow: this.show,
@@ -311,6 +318,13 @@ export default {
   },
   methods: {
 
+    // 级联选择器
+    handleChange(id) {
+      if (this.$refs.cascader) {
+        this.$refs.cascader.dropDownVisible = false
+      }
+    },
+
     // 路段名称选择
     // setRoad(v) {
     //   console.log(v);
@@ -326,13 +340,14 @@ export default {
       // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
 
       const param = { ...this.ruleForm };
-      console.log(param);
-      param.companyDesc = this.depList.filter(
-        (e) => e.deptId == param.companyId
-      )[0]?.deptName;
-      param.orgDesc = this.DWList.filter(
-        (e) => e.deptId == param.orgId
-      )[0]?.deptName;
+      // console.log(param);
+      // param.companyDesc = this.depList.filter(
+      //   (e) => e.deptId == param.companyId
+      // )[0]?.deptName;
+      // param.orgDesc = this.DWList.filter(
+      //   (e) => e.deptId == param.orgId
+      // )[0]?.deptName;
+
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.isShowLoading) return;
@@ -374,6 +389,9 @@ export default {
       this.ruleForm.roadId = undefined
 
       this.$refs[formName].resetFields();
+      if (!this.isShowInformation) {
+        return
+      }
       // 单位名称和中队用当前用户默认
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
@@ -394,12 +412,18 @@ export default {
       // this.setZDID(res.data.companyId);
       // res.data.orgId = res.data.orgId+'';
       this.ruleForm = res.data;
-      // console.log(res)
+      console.log(res.data)
+      const res3 = await getDepartmentTree({ ancestors: this.ruleForm.companyId, isFilter: true })
+      this.cascaderKey++
+      this.DWList = res3.data;
+      // if (!this.isShowInformation) {
+      //   return
+      // }
       // 单位名称和中队用当前用户默认
-      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
-      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
-      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
-      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+      // this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      // this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      // this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
 
       // const param = {
       //   orgId: this.$store.getters.userInfo.dept.deptId,
@@ -423,6 +447,9 @@ export default {
       this.ruleForm.orgDesc = undefined;
       // const res1 = await getDeptList({ parentId: e, status: 0 });
       // this.DWList = res1.data;
+      this.cascaderKey = 0
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+      this.DWList = res1.data;
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
@@ -441,8 +468,28 @@ export default {
       // 获取单位
       // const res1 = await getDeptList({ parentId: 10137, status: 0 });
       // this.depList = res1.data;
+      const res1 = await getDeptListByUser()
+      this.depList = res1.data;
       // console.log(res1.data)
-      // console.log(this.$store.getters.userInfo);
+      //  获取中队列表
+      const res3 = await getDepartmentTree({ ancestors: this.$store.getters.userInfo.companyId, isFilter: true })
+      this.cascaderKey++
+      this.DWList = res3.data;
+      // console.log(this.DWList);
+
+
+      // 如果是集团领导或者admin就不用默认显示部门和中队
+      this.$store.getters.userInfo.roles.map(t => {
+        if (t.roleKey == "jtld" || t.admin) {
+          this.isShowInformation = false
+        }
+      })
+
+
+      if (!this.isShowInformation) {
+        return
+      }
+      console.log(this.$store.getters.userInfo);
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId

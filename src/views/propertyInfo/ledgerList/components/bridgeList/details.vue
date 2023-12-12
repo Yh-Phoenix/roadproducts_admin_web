@@ -43,18 +43,21 @@
           </el-row>
           <el-row>
             <el-col :span="9">
-              <el-form-item label="单位名称：">
-                <!-- <el-select v-model="ruleForm.companyDesc" clearable placeholder="请选择" @change="setZDID" disabled>
+              <el-form-item label="单位名称：" prop="companyId">
+                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                    :value="item.deptId"></el-option>
-                </el-select> -->
-                <el-input disabled v-model="ruleForm.companyDesc"></el-input>
+                    :value="item.deptId"></el-option> 
+                </el-select>
+                <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
 
               </el-form-item>
             </el-col>
             <el-col :span="9">
-              <el-form-item label="路产保护中队：">
-                <el-input disabled v-model="ruleForm.orgDesc"></el-input>
+              <el-form-item label="路产保护中队：" prop="orgId">
+                <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="bridgeCascader" :key="cascaderKey"
+                  :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                  expand-trigger="hover"></el-cascader>
+                <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
                 <!-- <el-select v-model="ruleForm.orgDesc" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
@@ -353,7 +356,7 @@
 </template>
 
 <script>
-import { getDeptList, getDictList } from "@/api/common.js";
+import { getDeptList, getDictList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 import {
   reqRoadBridgeInfoAdd,
   reqRoadTypeList,
@@ -388,7 +391,9 @@ export default {
   },
   data() {
     return {
-
+      // 是否显示公司和中队默认选择
+      isShowInformation: true,
+      cascaderKey: 0,
       // 关联id  当表单重置时就用这个id
       relationId: '',
 
@@ -541,6 +546,13 @@ export default {
     this.getstateList();
   },
   methods: {
+    // 级联选择器
+    handleChange(id) {
+      if (this.$refs.bridgeCascader) {
+        this.ruleForm.orgDesc = this.$refs.bridgeCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
+        this.$refs.bridgeCascader.dropDownVisible = false
+      }
+    },
 
     directionChange(v) {
       // console.log(this.upAndDownList);
@@ -650,12 +662,6 @@ export default {
 
 
 
-
-
-      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
-      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
-      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
-      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
     },
 
     //校验桩号方法
@@ -740,19 +746,19 @@ export default {
           }
           if (this.isShowLoading) return;
           this.isShowLoading = true;
-          this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
-          this.ruleForm.companyId = this.$store.getters.userInfo.companyId
-          this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
-          this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+          // this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+          // this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+          // this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+          // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
           this.ruleForm.relationId = this.ruleForm.relationId ? this.ruleForm.relationId : this.relationId
 
 
-          console.log(this.ruleForm);
+          // console.log(this.ruleForm);
           reqRoadBridgeInfoAdd(this.ruleForm, this.reqUrl, mod)
             .then((res) => {
-              console.log({
-                res: res,
-              });
+              // console.log({
+              //   res: res,
+              // });
               if (res.code == 200) {
                 this.$message({
                   message: "成功!",
@@ -775,8 +781,8 @@ export default {
       });
     },
     resetForm(formName) {
-      // this.ruleForm.orgId = undefined;
-      // this.ruleForm.companyId = undefined;
+      this.ruleForm.orgId = undefined;
+      this.ruleForm.companyId = undefined;
       // this.ruleForm.technicalLevel = undefined;
       // this.ruleForm.startLineMLevel = undefined;
       // this.ruleForm.endLineMLevel = undefined;
@@ -785,6 +791,14 @@ export default {
       this.imgsList = [];
       this.filesList = [];
       this.$refs[formName].resetFields();
+      if (!this.isShowInformation) {
+        return
+      }
+      // 单位名称和中队用当前用户默认
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
 
     },
     setIsShowBtn(status) {
@@ -796,7 +810,7 @@ export default {
     async getInfo(id) {
       this.isShow = true;
       const res = await reqRoadBridgeInfoInfo(id);
-      this.setZDID(res.data.companyId);
+      // this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
 
       this.ruleForm.direction = this.ruleForm.direction ? String(this.ruleForm.direction) : ''
@@ -805,7 +819,7 @@ export default {
       this.ruleForm.isInterChangeId = this.ruleForm.isInterChangeId ? String(this.ruleForm.isInterChangeId) : ''
       this.ruleForm.spanLengthType = this.ruleForm.spanLengthType ? String(this.ruleForm.spanLengthType) : ''
 
-      console.log(res);
+      // console.log(res);
       const ig = res.data
       //   ls = [], ls2 = [];
       // let obj = {
@@ -898,15 +912,40 @@ export default {
       this.DWList = [];
       this.ruleForm.orgId = undefined;
       this.ruleForm.orgDesc = undefined;
-      const res1 = await getDeptList({ parentId: e, status: 0 });
+      this.ruleForm.companyDesc = this.depList.filter(t => t.deptId == e)[0].deptName
+      this.cascaderKey = 0
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       this.DWList = res1.data;
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      const res1 = await getDeptList({ parentId: 100, status: 0 });
-      // console.log(res1.data)
+      // const res1 = await getDeptList({ parentId: 100, status: 0 });
+      // this.depList = res1.data;
+      // 获取公司列表
+      const res1 = await getDeptListByUser()
       this.depList = res1.data;
+
+      //  获取中队列表
+      const res3 = await getDepartmentTree({ ancestors: this.$store.getters.userInfo.companyId, isFilter: true })
+      this.cascaderKey++
+      this.DWList = res3.data;
+
+      // 如果是集团领导或者admin就不用默认显示部门和中队
+      this.$store.getters.userInfo.roles.map(t => {
+        if (t.roleKey == "jtld" || t.admin) {
+          this.isShowInformation = false
+        }
+      })
+
+      if (!this.isShowInformation) {
+        return
+      }
+      // console.log(this.$store.getters.userInfo);
+      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
     },
   },
 };

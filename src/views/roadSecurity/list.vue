@@ -320,7 +320,7 @@ export default {
     },
     async getData() {
       let u = this.$store.getters.userInfo;
-      console.log(u);
+      // console.log(u);
       this.table.loading = true;
       const param = {
         ...this.formInline,
