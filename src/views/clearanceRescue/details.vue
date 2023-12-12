@@ -7,7 +7,7 @@
         <div>
           <div class="btn-right">
           <!-- <el-button slot="reference" type="primary" class="btn1" icon="el-icon-video-camera-solid"
-                      @click="toLaneVideoMap(detailInfo)">视频回放</el-button> -->
+                            @click="toLaneVideoMap(detailInfo)">视频回放</el-button> -->
             <el-button type="warning" icon="el-icon-map-location" v-if="homeObj.locationName" class="btn1"
               @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
           </div>
@@ -103,9 +103,12 @@
             <el-col :span="4">
               <div class="tb_item">
                 <div class="left">桩号位置:</div>
-                <div class="right" :title="'K' + detailInfo.locationKm + '+' + detailInfo.locationM">K{{
-                  detailInfo.locationKm
-                }}+{{ detailInfo.locationM }}</div>
+                <div class="right" :title="'K' + detailInfo.locationKm + '+' + detailInfo.locationM">
+                  <!-- K{{
+                    detailInfo.locationKm
+                  }}+{{ detailInfo.locationM }} -->
+                  {{ detailInfo.locationKm ? 'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}
+                </div>
               </div>
             </el-col>
           </el-row>
@@ -333,7 +336,7 @@
                   <div class="left">当前位置:</div>
                   <div class="right" :title="arriveObj.locationName">{{ arriveObj.locationName }}</div>
                 </div>
-                      </el-col> -->
+                            </el-col> -->
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">桩号位置:</div>
@@ -393,13 +396,13 @@
                   <div class="right" :title="detailInfo.yjsTime">{{ detailInfo.yjsTime }}</div>
                 </div>
               </el-col>
-              <el-col :span="10">
+            <!-- <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">结束桩号:</div>
                   <div class="right" :title="'K' + detailInfo.endLocationKm + '+' + detailInfo.endLocationM">
                     K{{ detailInfo.endLocationKm }}+{{ detailInfo.endLocationM }}</div>
                 </div>
-              </el-col>
+                    </el-col> -->
             </el-row>
             <el-row>
               <el-col :span="10">
@@ -424,7 +427,7 @@
               <!-- <div class="tb_item">
                   <div class="left">结束位置:</div>
                   <div class="right" :title="overObj.locationName">{{ overObj.locationName }}</div>
-                        </div> -->
+                              </div> -->
               </el-col>
               <el-col :span="10">
                 <div class="tb_item">
@@ -474,7 +477,7 @@
                   <div class="left">收车位置:</div>
                   <div class="right" :title="homeObj.locationName">{{ homeObj.locationName }}</div>
                 </div>
-                      </el-col> -->
+                            </el-col> -->
               <el-col :span="10">
                 <div class="tb_item">
                   <div class="left">加油情况:</div>
@@ -515,7 +518,7 @@
           </el-table-column>
         </el-table>
       </div>
-              <el-divider></el-divider> -->
+                    <el-divider></el-divider> -->
 
       <div class="cost-details card"
         v-if="$route.query.id && (detailInfo.rescueCostList && detailInfo.rescueCostList.length > 0)">

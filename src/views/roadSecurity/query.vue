@@ -178,7 +178,7 @@
               <el-button type="text" @click="handleDelete(row)">删除</el-button>
             </el-col> -->
 
-            <el-col :span="6" v-if="fallbackAuthority">
+            <el-col :span="6" v-hasPermi="['system:workOrderReturn:workOrderReturn']">
               <el-button type="text" @click="handleFallback(row)"
                 >回退</el-button
               >

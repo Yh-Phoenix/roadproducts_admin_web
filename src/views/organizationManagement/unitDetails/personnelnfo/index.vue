@@ -17,12 +17,11 @@
           :props="{ value: 'id', checkStrictly: true ,emitPath: false}" expand-trigger="hover"></el-cascader>
       </el-form-item>
 
-      <el-form-item label="岗位" prop="postIds">
-        <!-- @change="changeCompany"  -->
+      <!-- <el-form-item label="岗位" prop="postIds">
         <el-select v-model="formInline.postIds" clearable placeholder="请选择">
           <el-option v-for="item in postList" :key="item.deptId" :label="item.postName" :value="item.postId"></el-option>
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
 
       <el-form-item label="姓名" prop="nickName">
         <el-input v-model="formInline.nickName" placeholder="请输入" style="width: 100%" />
@@ -405,8 +404,8 @@ export default {
       // console.log(this.DWList);
       // this.DWList.label = 
 
-      const { rows } = await getPostList()
-      this.postList = rows
+      // const { rows } = await getPostList()
+      // this.postList = rows
       // console.log(rows);
     },
     resetForm(formName) {

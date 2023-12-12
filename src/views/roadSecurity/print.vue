@@ -44,7 +44,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-          </div> -->
+                    </div> -->
       <h2 style="margin-top: 40px">巡查行车命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
@@ -57,16 +57,25 @@
         <span class="left">巡查人员</span>
         <span style="flex: 4.5">{{ info.patrolUserName }}</span>
       <!-- <span class="left">驾驶员</span>
-            <span>{{ info.patrolUserName }}</span> -->
+                      <span>{{ info.patrolUserName }}</span> -->
       </div>
-      <div class="th1">
+      <!-- <div class="th1">
         <span class="left">巡查路段</span>
         <span>{{ info.patrolRoadName }}</span>
         <span class="left">出车时间</span>
         <span>{{ info.startTime }}</span>
         <span class="left">出车里程指数</span>
         <span>{{ info.startMileage }}</span>
+      </div> -->
+      <div class="box_div ">
+        <div class="left" style="flex: 2.5;">巡查路段</div>
+        <div>{{ info.inspectionPrecautions }}</div>
+        <div class="left">出车时间</div>
+        <div style="flex: 3;">{{ info.startTime }}</div>
+        <div class="left">出车里程指数</div>
+        <div style="flex: 3;">{{ info.startMileage }}</div>
       </div>
+
       <div class="th1">
         <span class="left">巡查趟次名称</span>
         <span>{{ info.patrolTimesName }}</span>
@@ -75,26 +84,35 @@
         <span class="left">收车里程指数</span>
         <span>{{ info.endMileage }}</span>
       </div>
-      <div class="th1 th3">
+    <!-- <div class="th1 th3">
         <span>巡查注意事项</span>
         <span>
-          {{ info.inspectionPrecautions }}
+          {{ info.inspectionPrecautions }}巡查注意事项巡查注意事项巡查注意事项巡查注意事项巡查注意事项巡查注意事项
         </span>
 
         <span>天气</span>
         <span>
           {{ info.weatherName }}
         </span>
+        </div> -->
+
+      <div class="box_div ">
+        <div class="left" style="flex: 2.5;">巡查注意事项</div>
+        <div>{{ info.inspectionPrecautions }}</div>
+        <div class="left">天气</div>
+        <div style="flex: 3;">{{ info.weatherName }}</div>
       </div>
+
+
 
       <div class="th1 th3">
         <div style="width: 9.3%; border-right: 1px solid #000"></div>
         <div style="
-                width: 90%;
-                display: flex;
-                justify-content: space-around;
-                padding: 15px 0px;
-              ">
+                          width: 90%;
+                          display: flex;
+                          justify-content: space-around;
+                          padding: 15px 0px;
+                        ">
           <div>时间</div>
           <div>内容</div>
           <div>桩号</div>
@@ -122,7 +140,7 @@
             <div>涉路施工：{{ info.roadConstruction }}</div>
           </div>
           <div style="display: flex;justify-content: flex-start;padding: 12px;">{{ info.patrolDesc }}</div>
-            </div> -->
+                      </div> -->
 
         <div class="inspection-record-right">
         <!-- <div class="items">
@@ -134,7 +152,7 @@
 
           <div class="items">
             故障车处理：
-              </div> -->
+                        </div> -->
 
           <div class="accident">
             <div class="left-label">路况信息：</div>
@@ -215,16 +233,21 @@
       </div>
 
       <div class="line" style="margin: 150px 0">
-        <div class="xuxian"></div>
+      <!-- <div class="xuxian"></div>
         <div class="text">装</div>
         <div class="dxian"></div>
         <div class="text">订</div>
         <div class="dxian"></div>
         <div class="text">线</div>
-        <div class="xuxian"></div>
+                  <div class="xuxian"></div> -->
       </div>
 
-      <div class="inspection-record-continued">
+      <div class="inspection-record-continued box">
+        <div class="binding-line">
+          <span>装</span>
+          <span>订</span>
+          <span>线</span>
+        </div>
         <div class="continued-title">巡查记事栏（续）</div>
 
         <ul class="head-lis">
@@ -233,7 +256,7 @@
           <li>桩号：</li>
           <li>方向：{{ info.patrolRoadName }}</li>
           <li>具体情况：</li>
-              <li>处理结果：{{ info.statusName }}</li> -->
+                        <li>处理结果：{{ info.statusName }}</li> -->
 
           <li>时间</li>
           <li>内容</li>
@@ -402,6 +425,34 @@ export default {
   // margin-top: -200px;
   // transform: scale(0.8);
 
+  .box_div {
+    min-height: 50px;
+    position: relative;
+    border: 1px solid black;
+    border-bottom: none;
+    display: flex;
+
+    div {
+      flex: 3;
+      border-right: 1px solid black;
+      height: auto;
+      line-height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &.left {
+        flex: 2.5;
+      }
+
+      &:last-child {
+        flex: 5.5;
+        border-right: none;
+
+      }
+    }
+  }
+
   h2 {
     font-weight: bold;
   }
@@ -460,6 +511,36 @@ export default {
 
   .inspection-record-continued {
     border: 1px solid #000;
+
+    &.box {
+      position: relative;
+
+      &::before {
+        display: block;
+        content: '';
+        position: absolute;
+        left: -40px;
+        width: 1px;
+        height: 100%;
+        border-left: 1px solid black;
+      }
+
+      .binding-line {
+        position: absolute;
+        left: -45px;
+        top: 15px;
+        height: 80%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        z-index: 2;
+
+        span {
+          padding: 15px 0;
+          background-color: #ecf0f4;
+        }
+      }
+    }
 
     .continued-title {
       text-align: center;

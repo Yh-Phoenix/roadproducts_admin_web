@@ -39,7 +39,7 @@
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #option="{ row }">
           <el-button type="primary" @click="handleDetail(row)">查看</el-button>
-          <el-button v-if="fallbackAuthority" @click="handleFallback(row)" type="warning">回退 </el-button>
+          <el-button v-hasPermi="['system:workOrderReturn:workOrderReturn']"  @click="handleFallback(row)" type="warning">回退 </el-button>
 
 
         </template>
@@ -131,17 +131,19 @@ export default {
       ],
 
       // 回退权限
-      fallbackAuthority: false
+      // fallbackAuthority: false
     }
   },
   mounted() {
 
     // admin或者大队长显示回退按钮
-    this.$store.state.user.roles.map(t => {
-      if (t == 'admin' || t == 'ddz') {
-        this.fallbackAuthority = true
-      }
-    })
+    // this.$store.state.user.roles.map(t => {
+    //   if (t == 'admin' || t == 'ddz') {
+    //     this.fallbackAuthority = true
+    //   }
+    // })
+
+    
 
     this.getData()
     getDeptListByUser().then(

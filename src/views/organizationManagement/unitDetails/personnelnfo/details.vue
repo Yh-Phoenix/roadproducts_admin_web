@@ -78,18 +78,25 @@
                   :value="item.deptId"></el-option>
               </el-select> -->
               <el-cascader expand-trigger="hover" ref="cascader" popper-class='org_cascader' clearable :options="DWList"
-                @change="handleChange" :placeholder="pleasett" :props="{ value: 'id', checkStrictly: true }"></el-cascader>
+                @change="handleChange" :placeholder="pleasett"
+                :props="{ value: 'id', checkStrictly: true }"></el-cascader>
 
             </el-form-item>
 
 
           </el-col>
           <el-col :span="9">
+            <el-form-item label="任职状态：" prop="jobStatus">
+              <el-select v-model="ruleForm.jobStatus" placeholder="请选择">
+                <el-option v-for="item in optionsJobStatus" :key="item.value" :label="item.label" :value="item.value">
+                </el-option>
+              </el-select> </el-form-item></el-col>
+          <!-- <el-col :span="9">
             <el-form-item label="岗位：" prop="postIds">
               <el-select v-model="ruleForm.postIds" multiple placeholder="请选择岗位">
                 <el-option v-for="item in postOptions" :key="item.postId" :label="item.postName"
                   :value="item.postId"></el-option>
-              </el-select> </el-form-item></el-col>
+              </el-select> </el-form-item></el-col> -->
         </el-row>
         <el-row>
           <el-col :span="9">
@@ -98,30 +105,27 @@
                 <el-option v-for="item in roleOptions" :key="item.roleId" :label="item.roleName"
                   :value="item.roleId"></el-option>
               </el-select> </el-form-item></el-col>
+
           <el-col :span="9">
-            <el-form-item label="任职状态" prop="jobStatus">
-              <el-select v-model="ruleForm.jobStatus" placeholder="请选择">
-                <el-option v-for="item in optionsJobStatus" :key="item.value" :label="item.label" :value="item.value">
-                </el-option>
-              </el-select> </el-form-item></el-col>
+            <el-form-item label="政治面貌：" prop="politicalStatus">
+              <el-input v-model="ruleForm.politicalStatus" placeholder="请输入" /></el-form-item></el-col>
+
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="籍贯：" prop="nativePlace">
               <el-input v-model="ruleForm.nativePlace" placeholder="请输入" /></el-form-item></el-col>
           <el-col :span="9">
-            <el-form-item label="政治面貌：" prop="politicalStatus">
-              <el-input v-model="ruleForm.politicalStatus" placeholder="请输入" /></el-form-item></el-col>
+            <el-form-item label="进入本企时间：" prop="joinUsTime">
+              <el-date-picker v-model="ruleForm.joinUsTime" type="datetime" placeholder="请选择"
+                value-format="yyyy-MM-dd HH:mm" /></el-form-item></el-col>
         </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="参加工作时间：" prop="startWorkTime">
               <el-date-picker v-model="ruleForm.startWorkTime" type="datetime" placeholder="请选择"
                 value-format="yyyy-MM-dd HH:mm" /></el-form-item></el-col>
-          <el-col :span="9">
-            <el-form-item label="进入本企时间：" prop="joinUsTime">
-              <el-date-picker v-model="ruleForm.joinUsTime" type="datetime" placeholder="请选择"
-                value-format="yyyy-MM-dd HH:mm" /></el-form-item></el-col>
+
         </el-row>
         <el-row>
           <el-form-item label="照片：" prop="">
