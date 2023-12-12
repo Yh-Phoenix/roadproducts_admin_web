@@ -1212,6 +1212,18 @@
                     <el-input class="w_w" v-model="ruleForm.pcxy.roadDirection" placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
+                <el-col :span="6">
+                  <el-form-item label="缴费登录表支队" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.pcxy.jfzd" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="6">
+                  <el-form-item label="缴费登记表中队" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.pcxy.jfdd" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
               </el-row>
 
               <el-row style="margin: 0 20px 20px 0; text-align: right">
