@@ -238,9 +238,9 @@
                 </div>
                 <div style="display: flex;border-bottom: 1px solid #000;">
                   <span style="flex:1">基价</span>
-                  <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{ info.rescueCostList[0].baseCost
+                  <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{ info.rescueCostList[0].basePrice
                   }}</span>
-                  <span v-else>{{ this.kongShiCost === 0 ? this.kongShiCost : info.rescueCostList[0].baseCost
+                  <span v-else>{{ this.kongShiCost === 0 ? this.kongShiCost : info.rescueCostList[0].basePrice
                   }}</span>
                   <span style="flex:1.5">清障里程</span>
                   <span>{{ info.totalMileage }}</span>

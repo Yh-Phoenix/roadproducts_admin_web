@@ -824,9 +824,9 @@ export default {
 
       let str = ''
       if (this.optNotDrive == 2) {
-        str = '是（到达流程选择）'
+        str = '是（在到达流程中发现有空驶的情况）'
       } else if (this.optNotDrive == 1) {
-        str = '是（出发流程选择）'
+        str = '是（在出发流程中发现有空驶的情况）'
       } else {
         str = '否'
 

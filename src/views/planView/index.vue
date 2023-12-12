@@ -74,29 +74,29 @@ export default {
         this.restore()
         // 全局监听按键事件
         listenGlobalKeyDown()
-      // 进入页面时让画布置空
-      this.$store.commit('setComponentData',[])
+        // 进入页面时让画布置空
+        this.$store.commit('setComponentData', [])
     },
     methods: {
         handleSaveCanvas() {
-          const loading = this.$loading({
-            lock: true,
-            text: '绘制中',
-            spinner: 'el-icon-loading',
-            background: 'rgba(0, 0, 0, 0.7)'
-          });
-          const that = this
+            const loading = this.$loading({
+                lock: true,
+                text: '绘制中',
+                spinner: 'el-icon-loading',
+                background: 'rgba(0, 0, 0, 0.7)'
+            });
+            const that = this
             html2canvas(document.getElementById("content")).then(async function (canvas) {
                 let str = canvas.toDataURL("image/png").split(",")[1]
                 let file = base64toFile(str, '现场勘测平面图', 'image/png');
-                console.log(file)
+                // console.log(file)
                 const formData = new FormData()
-                formData.append('file',file)
+                formData.append('file', file)
                 const res = await uploadFile(formData)
-              console.log(res)
-              loading.close();
-              localStorage.setItem('pmtUrl', JSON.stringify({ url:res.data.fileUrl,id:res.data.id,lpId:that.$route.query.id}))
-              that.$router.replace({ path: '/compensationManagement/compensationFileUpload', query: { id:that.$route.query.id}})
+                //   console.log(res)
+                loading.close();
+                localStorage.setItem('pmtUrl', JSON.stringify({ url: res.data.fileUrl, id: res.data.id, lpId: that.$route.query.id }))
+                that.$router.replace({ path: '/compensationManagement/compensationFileUpload', query: { id: that.$route.query.id } })
             });
         },
         restore() {
@@ -163,16 +163,16 @@ export default {
     // overflow: hidden;
 
     main {
-        height: calc(100% - 64px);
-        position: relative;
+        height: calc(100vh - 64px);
+        // position: relative;
+        display: flex;
 
         .left {
-            position: absolute;
+            // position: absolute;
+            // left: 0;
+            // top: 0;
             height: 100%;
             width: 200px;
-            left: 0;
-            top: 0;
-
             &>div {
                 overflow: auto;
 
@@ -182,24 +182,26 @@ export default {
             }
         }
 
-        .right {
-            position: absolute;
-            height: 100%;
-            width: 200px;
-            right: 0;
-            top: 0;
+        // .right {
+        //     position: absolute;
+        //     height: 100%;
+        //     width: 200px;
+        //     right: 0;
+        //     top: 0;
 
-            .el-select {
-                width: 100%;
-            }
-        }
+        //     .el-select {
+        //         width: 100%;
+        //     }
+        // }
 
         .center {
-            margin-left: 200px;
-            margin-right: 240px;
+            // margin-left: 200px;
+            // margin-right: 240px;
+            width: 80%;
             background: #f5f5f5;
             height: 100%;
-            overflow: auto;
+            box-sizing: border-box;
+            // overflow: auto;
             padding: 20px;
 
             .content {
