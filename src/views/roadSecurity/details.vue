@@ -5,7 +5,7 @@
       <div class="title_wrap">
         <div class="title">基本信息</div>
         <div>
-          <!-- <el-popover placement="right" trigger="manual" v-model="visible">
+        <!-- <el-popover placement="right" trigger="manual" v-model="visible">
             <el-row>
               <div style="font-weight: bold">请选择回放日期</div>
             </el-row>
@@ -35,23 +35,17 @@
               @click="visible = !visible"
               >查看回放</el-button
             >
-          </el-popover> -->
-          <!-- <el-button
+            </el-popover> -->
+        <!-- <el-button
             style="margin-right: 10px"
             size="mini"
             type="primary"
             slot="reference"
             @click="toLaneVideoMap(detailInfo)"
             >查看回放
-          </el-button> -->
-          <el-button
-            style="margin-right: 10px"
-            type="warning"
-            size="mini"
-            v-if="detailInfo.status == 3 || detailInfo.status == 4"
-            @click="toLaneRouteMap(detailInfo)"
-            >查看轨迹</el-button
-          >
+            </el-button> -->
+          <el-button style="margin-right: 10px" type="warning" size="mini"
+            v-if="detailInfo.status == 3 || detailInfo.status == 4" @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
         </div>
       </div>
 
@@ -105,7 +99,7 @@
           </el-col>
         </el-row>
 
-        <!-- <div class="tb_list">
+      <!-- <div class="tb_list">
             <div class="tb_item">
               <div class="left">巡查班长:</div>
               <div class="right">{{ detailInfo.leader }}</div>
@@ -118,7 +112,7 @@
               <div class="left">巡查司机:</div>
               <div class="right">{{ detailInfo.driver }}</div>
             </div>
-          </div> -->
+            </div> -->
         <el-row>
           <el-col :span="4">
             <div class="tb_item">
@@ -223,7 +217,7 @@
             </div>
           </el-col>
 
-          <el-col :span="4" v-if="item.carCondition=='异常'">
+          <el-col :span="4" v-if="item.carCondition == '异常'">
             <div class="tb_item">
               <div class="left">车况描述:</div>
               <div class="right" :title="item.carConditionDesc">
@@ -292,21 +286,14 @@
     <div class="card">
       <div class="title">流程进度</div>
       <div style="padding: 0 35px">
-        <div
-          style="margin: 20px 0; display: flex; border-left: 5px solid #409eff"
-        >
+        <div style="margin: 20px 0; display: flex; border-left: 5px solid #409eff">
           <div style="margin-right: 50px; margin-left: 10px">
             巡查车辆：{{ detailInfo.patrolNub }}
           </div>
           <!-- <div>巡查班长：{{ detailInfo.leader }}</div> -->
         </div>
         <el-steps space="14%" :active="active">
-          <el-step
-            v-for="(item, index) in stepList"
-            :key="index"
-            :title="item.title"
-            :status="item.status"
-          >
+          <el-step v-for="(item, index) in stepList" :key="index" :title="item.title" :status="item.status">
             <template slot="description">
               <div>{{ item.time }}</div>
             </template>
@@ -318,7 +305,7 @@
     <div class="card">
       <div class="title">巡查记事</div>
 
-      <!-- <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
+    <!-- <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
         <div>({{ idx + 1 }}) {{ item.patrolDesc }}</div>
       </div>
 
@@ -448,7 +435,7 @@
 
 
 
-      </div> -->
+        </div> -->
 
       <div class="old-system-import" v-if="oldData.remark == '导入'">
         <ul>
@@ -466,23 +453,14 @@
               {{ oldData.remark }}
             </div>
             <div class="tb_item">
-              <el-image
-                v-for="(item, index) in oldData.fileList"
-                :key="index"
-                style="width: 70px; height: 70px"
-                :src="src + item.fileUrl"
-                :preview-src-list="[...(src + item.fileUrl)]"
-              />
+              <el-image v-for="(item, index) in oldData.fileList" :key="index" style="width: 70px; height: 70px"
+                :src="src + item.fileUrl" :preview-src-list="[...(src + item.fileUrl)]" />
             </div>
           </li>
         </ul>
       </div>
 
-      <el-table
-        v-else
-        :data="detailInfo.childList"
-        style="width: 96%; margin: 0 30px"
-      >
+      <el-table v-else :data="detailInfo.childList" style="width: 96%; margin: 0 30px">
         <el-table-column label="基础信息" align="center">
           <el-table-column prop="name" label="巡查内容" align="center">
           </el-table-column>
@@ -494,64 +472,30 @@
           </el-table-column>
           <el-table-column prop="controlArea" label="建筑控制区" align="center">
           </el-table-column>
-          <el-table-column
-            prop="roadFacilities"
-            label="路产设施"
-            align="center"
-          >
+          <el-table-column prop="roadFacilities" label="路产设施" align="center">
           </el-table-column>
           <el-table-column prop="roadConstruction" label="施工" align="center">
           </el-table-column>
           <el-table-column prop="accident" label="事故" align="center">
           </el-table-column>
-          <el-table-column
-            prop="troubleCarHandling"
-            label="故障车情况"
-            align="center"
-          >
+          <el-table-column prop="troubleCarHandling" label="故障车情况" align="center">
           </el-table-column>
         </el-table-column>
       </el-table>
 
-      <div
-        v-if="detailInfo.childList && detailInfo.childList[0].nodeList"
-        class=""
-      >
-        <el-table
-          v-if="oldData.remark != '旧系统导入'"
-          row-height="80"
-          :data="detailInfo.childList[0].nodeList"
-          style="width: 96%; margin: 20px 30px"
-        >
+      <div v-if="detailInfo.childList && detailInfo.childList[0].nodeList" class="">
+        <el-table v-if="oldData.remark != '旧系统导入'" row-height="80" :data="detailInfo.childList[0].nodeList"
+          style="width: 96%; margin: 20px 30px">
           <el-table-column label="巡查内容详情" align="center">
-            <el-table-column
-              width="50px"
-              prop="index"
-              label="序号"
-              align="center"
-            >
+            <el-table-column width="50px" prop="index" label="序号" align="center">
             </el-table-column>
-            <el-table-column
-              width="100px"
-              prop="patrolTypeDesc"
-              label="巡查内容"
-              align="center"
-            >
+            <el-table-column width="100px" prop="patrolTypeDesc" label="巡查内容" align="center">
             </el-table-column>
-            <el-table-column
-              width="150px"
-              prop="time"
-              label="时间"
-              align="center"
-            >
+            <el-table-column width="150px" prop="time" label="时间" align="center">
             </el-table-column>
             <el-table-column prop="roadDesc" label="路段" align="center">
             </el-table-column>
-            <el-table-column
-              prop="roadDirectionDesc"
-              label="路段方向"
-              align="center"
-            >
+            <el-table-column prop="roadDirectionDesc" label="路段方向" align="center">
             <!-- <template slot-scope="scope">
               <div v-if="scope.row.roadDirectionDesc.includes(',')">
                 <div>
@@ -564,19 +508,19 @@
               <div v-else>
                 {{ scope.row.roadDirectionDesc }}
               </div>
-            </template> -->
+              </template> -->
             </el-table-column>
             <el-table-column label="桩号" align="center">
               <template slot-scope="scope">
                 <div v-if="!scope.row.endLocationKm || !scope.row.endLocationM">
-                  {{ scope.row.startZh }}
+                  {{ scope.row.rampCode || '' }}{{ scope.row.startZh }}
                 </div>
                 <div v-else>
                   <div>
-                    起点桩号:<span>{{ scope.row.startZh }}</span>
+                    起点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.startZh }}</span>
                   </div>
                   <div>
-                    终点桩号:<span>{{ scope.row.endZh }}</span>
+                    终点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.endZh }}</span>
                   </div>
                 </div>
               </template>
@@ -604,13 +548,8 @@
             </el-table-column>
             <el-table-column label="图片" align="center">
               <template slot-scope="scope">
-                <el-image
-                  v-for="(item, index) in scope.row.fileList"
-                  :key="index"
-                  style="width: 70px; height: 70px"
-                  :src="src + item.fileUrl"
-                  :preview-src-list="[...(src + item.fileUrl)]"
-                >
+                <el-image v-for="(item, index) in scope.row.fileList" :key="index" style="width: 70px; height: 70px"
+                  :src="src + item.fileUrl" :preview-src-list="[...(src + item.fileUrl)]">
                 </el-image>
               </template>
             </el-table-column>
@@ -624,27 +563,16 @@
       <div class="imgList">
         <div class="img_item" v-for="(item, index) in imgList" :key="index">
           <viewer :images="imgList">
-            <img
-              style="width: 80px; height: 60px; object-fit: cover"
-              :src="imgUrl + item.fileUrl"
-              alt=""
-            />
+            <img style="width: 80px; height: 60px; object-fit: cover" :src="imgUrl + item.fileUrl" alt="" />
           </viewer>
           <span>图片{{ index + 1 }}</span>
         </div>
       </div>
     </div>
 
-    <div
-      class="card"
-      v-if="detailInfo.processList && detailInfo.processList.length > 0"
-    >
+    <div class="card" v-if="detailInfo.processList && detailInfo.processList.length > 0">
       <div class="title">审核记录</div>
-      <div
-        style="padding: 0 0 0 44px"
-        v-for="p in detailInfo.processList"
-        :key="p.id + Date.now()"
-      >
+      <div style="padding: 0 0 0 44px" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
         <el-row>
           <el-col :span="4">
             <div class="tb_list" style="margin-top: 0">
@@ -689,47 +617,29 @@
     <div v-if="edit || info">
       <div v-if="edit">
         审批结果
-        <el-button
-          style="margin-left: 20px"
-          size="small"
-          v-for="(item, index) in statusList"
-          :key="index"
-          @click="handleType(item.type)"
-          :type="item.type == param.status ? 'primary' : ''"
-          >{{ item.title }}</el-button
-        >
+        <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
+          @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title }}</el-button>
       </div>
       <div v-if="edit" style="margin-top: 20px; display: flex">
         <div style="flex-shrink: 0; margin-right: 20px">审批意见</div>
-        <el-input
-          type="textarea"
-          :rows="2"
-          placeholder="请输入内容"
-          v-model="param.spyj"
-        >
+        <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
         </el-input>
       </div>
       <div v-if="info">
-        {{ detailInfo.status < 4 ? "巡查结果：" : "审批结果："
-        }}{{ detailInfo.statusName }}
+        {{ detailInfo.status < 4 ? "巡查结果：" : "审批结果：" }}{{ detailInfo.statusName }} </div>
+          <div v-if="info && detailInfo.status == 4" style="margin-top: 20px">
+            审批意见：{{ detailInfo.spyj }}
+          </div>
       </div>
-      <div v-if="info && detailInfo.status == 4" style="margin-top: 20px">
-        审批意见：{{ detailInfo.spyj }}
+      <div class="btn">
+        <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
+        <el-button @click="goBack">返回</el-button>
       </div>
+      <!--  -->
+      <template v-if="isVideoPreview">
+        <video-preview :show.sync="isVideoPreview" :videoMap="videoMap" :type="1"></video-preview>
+      </template>
     </div>
-    <div class="btn">
-      <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
-      <el-button @click="goBack">返回</el-button>
-    </div>
-    <!--  -->
-    <template v-if="isVideoPreview">
-      <video-preview
-        :show.sync="isVideoPreview"
-        :videoMap="videoMap"
-        :type="1"
-      ></video-preview>
-    </template>
-  </div>
 </template>
 
 <script>
@@ -887,9 +797,9 @@ export default {
                 this.goBack();
               }
             })
-            .catch((err) => {});
+            .catch((err) => { });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     async getData() {
       const user = this.$store.getters.userInfo;
@@ -978,6 +888,7 @@ export default {
 .app-container {
   background-color: #edf1f5;
   min-height: 100vh;
+
   .card {
     background-color: #fff;
     padding: 0 0 20px 0;
@@ -991,6 +902,7 @@ export default {
         display: flex;
         flex-direction: column;
       }
+
       ul li {
         list-style: none;
         display: flex;
@@ -999,6 +911,7 @@ export default {
         background-color: #f2f2f2;
         padding: 15px 0;
         border: 1px solid #eee;
+
         .tb_item {
           width: 25%;
           display: flex;
@@ -1010,7 +923,7 @@ export default {
           background-color: #fff;
 
           .tb_item {
-          border-right: none;
+            border-right: none;
 
           }
         }
@@ -1060,6 +973,7 @@ export default {
   // font-size: 17px;
   // font-weight: bold;
 }
+
 .over {
   white-space: nowrap;
   overflow: hidden;
@@ -1133,7 +1047,7 @@ export default {
   }
 }
 
-.item_r_info + .item_r_info {
+.item_r_info+.item_r_info {
   margin-top: 40px;
 }
 </style>
