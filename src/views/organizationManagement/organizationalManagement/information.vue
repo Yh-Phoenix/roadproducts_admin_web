@@ -149,7 +149,7 @@
                     </el-table-column>
                     <el-table-column prop="deptPersonCount" label="管辖路线编号及名称">
                         <template slot-scope="scope">
-                            <p style="min-height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="min-height: 36px;word-wrap: break-word;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.roadCode }} {{ t.roadDesc }}
                             </p>
                         </template>
