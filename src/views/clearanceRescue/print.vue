@@ -310,7 +310,7 @@
               alt="">
           </div>
           <div class="imgx" style="flex:8.5;">
-            <img :src="imgUrl + info.invoicePic" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
+            <img :src="imgUrl + info.clearanceRescueInvoice.childList[0].picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
               alt="">
           </div>
         </div>
