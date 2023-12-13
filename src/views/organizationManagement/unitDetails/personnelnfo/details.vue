@@ -77,8 +77,8 @@
                 <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select> -->
-              <el-cascader expand-trigger="hover" ref="cascader" popper-class='org_cascader' clearable :options="DWList"
-                @change="handleChange" :placeholder="pleasett"
+              <el-cascader expand-trigger="hover" ref="cascader" :key="cascaderKey" popper-class='org_cascader' clearable
+                :options="DWList" @change="handleChange" :placeholder="pleasett"
                 :props="{ value: 'id', checkStrictly: true }"></el-cascader>
 
             </el-form-item>
@@ -125,6 +125,15 @@
             <el-form-item label="参加工作时间：" prop="startWorkTime">
               <el-date-picker v-model="ruleForm.startWorkTime" type="datetime" placeholder="请选择"
                 value-format="yyyy-MM-dd HH:mm" /></el-form-item></el-col>
+
+          <el-col :span="9">
+            <el-form-item label="其他所属部门：" prop="secondDeptId">
+
+              <el-cascader v-model="ruleForm.secondDeptId" popper-class="cascader" ref="otherCascader"
+                :key="otherCascaderKey" :options="DWList" @change="otherHandleChange"
+                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+            </el-form-item>
+          </el-col>
 
         </el-row>
         <el-row>
@@ -244,6 +253,9 @@ export default {
         // console.log(newName);
         this.ruleForm.companyId = newName.deptId;
         this.ruleForm.companyDesc = newName.deptName;
+        this.cascaderKey = 0
+        this.otherCascaderKey = 0
+        
         this.initData(newName);
       },
       immediate: true,
@@ -263,6 +275,8 @@ export default {
       }
     };
     return {
+      otherCascaderKey: 0,
+      cascaderKey: 0,
       pleasett: '请选择',
       isShowLoading: false,
       isShow: this.show,
@@ -272,6 +286,7 @@ export default {
       postOptions: [],
       roleOptions: [],
       ruleForm: {
+        secondDeptId:'',
         userType: "01",
         avatar: "",
         idCard: "",
@@ -359,12 +374,20 @@ export default {
   },
   methods: {
 
-    // 级联选择器
+    // 所属部门级联选择器
     handleChange(id) {
       this.ruleForm.orgId = id[id.length - 1]
-      console.log(this.$refs.cascader);
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
+      }
+    },
+
+
+    // 其他所属部门级联选择器
+    otherHandleChange(id) {
+      console.log(this.ruleForm);
+      if (this.$refs.otherCascader) {
+        this.$refs.otherCascader.dropDownVisible = false
       }
     },
 
@@ -454,7 +477,6 @@ export default {
       //         break;
       //       }
       //     }
-      // console.log(this.ruleForm.orgId)
       // console.log(this.ruleForm.orgDesc)
       // return;
       let mod = this.reqUrl == "add" ? "post" : "put";
@@ -476,11 +498,14 @@ export default {
           if (this.isShowLoading) return;
           this.isShowLoading = true;
 
+
+          // console.log(this.ruleForm);
+          // return
           listUserAdd(this.ruleForm, mod)
             .then((res) => {
-              console.log({
-                res: res,
-              });
+              // console.log({
+              //   res: res,
+              // });
               if (res.code == 200) {
                 this.$message({
                   message: "成功!",
@@ -540,6 +565,7 @@ export default {
       this.ruleForm.roleIds = res.roleIds;
       this.ruleForm.sex = res.data.sex == 1 || res.data.sex == 0 ? String(res.data.sex) : '';
       this.pleasett = this.ruleForm.dept.deptName
+      this.secondDeptId = res.data.secondDeptId
       console.log(res.data);
 
       this.$refs.cascader.checkedValue = [this.ruleForm.orgId]

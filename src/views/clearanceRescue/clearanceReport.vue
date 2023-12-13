@@ -1067,8 +1067,10 @@ export default {
 
       // 签发人列表请求
       const { rows } = await getUserList({
-        orgId: user.dept.deptId,
-        pageNum: 1
+        // orgId: user.dept.deptId,
+        pageNum: 1,
+        pageSize:100,
+        secondDeptld:10157
       });
 
       this.qfrList = rows

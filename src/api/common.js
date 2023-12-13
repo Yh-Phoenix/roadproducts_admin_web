@@ -133,8 +133,11 @@ export function getDeptListByOurSelf(data) {
 // 获取人员列表(根据角色roleKey或者公司deptId)
 export function getUserList(data) {
   return request({
-    url: `/system/user/list?pageNum=${data.pageNum}&pageSize=500&roleKeyStr=${data.roleKeyStr ? data.roleKeyStr : ''}&roleKey=${data.roleKey ? data.roleKey : ''}&deptId=${data.deptId ? data.deptId : ''}&isFilter=${data.isFilter ? data.isFilter : ''}`,
-    method: 'get'
+    url: `/system/user/list`,
+
+    // url: `/system/user/list?pageNum=${data.pageNum}&pageSize=500&roleKeyStr=${data.roleKeyStr ? data.roleKeyStr : ''}&roleKey=${data.roleKey ? data.roleKey : ''}&deptId=${data.deptId ? data.deptId : ''}&isFilter=${data.isFilter ? data.isFilter : ''}`,
+    method: 'get',
+    params:data
   })
 }
 // 获取字典表数据(根据字典)

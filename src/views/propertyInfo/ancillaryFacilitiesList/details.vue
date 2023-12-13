@@ -61,21 +61,25 @@
         </el-row>
         <el-row>
           <el-col :span="9">
-            <el-form-item label="公司名称：">
-              <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" disabled @change="setZDID" v-if="isBtn">
+            <el-form-item label="公司名称：" prop="companyId">
+
+              <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID" v-if="isBtn">
                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select>
+
               <span v-else>{{ ruleForm.companyDesc }}</span>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="建档部门：">
-              <!-- v-model="ruleForm.orgId"  -->
-              <el-select clearable v-model="ruleForm.orgDesc" placeholder="请选择" disabled v-if="isBtn">
+              <el-cascader v-if="isBtn" v-model="ruleForm.orgId" popper-class="cascader" ref="ancillaryFacilitiesCascader"
+                :key="cascaderKey" :options="DWList" @change="handleChange"
+                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+              <!-- <el-select clearable v-model="ruleForm.orgDesc" placeholder="请选择" disabled v-if="isBtn">
                 <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
-              </el-select>
+              </el-select> -->
               <span v-else>{{ ruleForm.orgDesc }}</span>
             </el-form-item></el-col>
         </el-row>
@@ -225,7 +229,7 @@
 
 <script>
 import { uuid } from "@/utils/utils";
-import { getDeptList, getDictList, getUserList, getDeptListByUser } from "@/api/common.js";
+import { getDeptList, getDictList, getUserList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 import {
   reqRoadAreaFacilitiesAdd,
   reqRoadTypeList,
@@ -261,6 +265,9 @@ export default {
   },
   data() {
     return {
+      // 是否显示公司和中队默认选择
+      isShowInformation: true,
+      cascaderKey: 0,
       // 路产类型是否是其他
       isOther: false,
       // 路产类型详情按钮显示
@@ -346,6 +353,13 @@ export default {
     this.getData();
   },
   methods: {
+    // 级联选择器
+    handleChange(id) {
+      if (this.$refs.ancillaryFacilitiesCascader) {
+        this.ruleForm.orgDesc = this.$refs.ancillaryFacilitiesCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
+        this.$refs.ancillaryFacilitiesCascader.dropDownVisible = false
+      }
+    },
 
     // 路产类型改变
     roadPropertyTypeChange() {
@@ -397,22 +411,24 @@ export default {
     setInitPage(e) {
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.roadList[i].id == e) {
-          console.log(this.roadList[i]);
+          // console.log(this.roadList[i]);
           this.ruleForm.startDirection = this.roadList[i].startDirection;
           this.ruleForm.endDirection = this.roadList[i].endDirection;
           this.ruleForm.roadCode = this.roadList[i].roadCode;
           this.ruleForm.roadCode = this.roadList[i].roadCode;
-          this.ruleForm.companyId = this.roadList[i].companyId;
-          this.ruleForm.companyDesc = this.roadList[i].companyDesc;
-          this.setZDID(this.ruleForm.companyId);
-          this.ruleForm.orgId = this.roadList[i].orgId;
-          this.ruleForm.orgDesc = this.roadList[i].orgDesc;
+          // this.ruleForm.companyId = this.roadList[i].companyId;
+          // this.ruleForm.companyDesc = this.roadList[i].companyDesc;
+          // this.setZDID(this.ruleForm.companyId);
+          // this.ruleForm.orgId = this.roadList[i].orgId;
+          // this.ruleForm.orgDesc = this.roadList[i].orgDesc;
           this.getqfldData(this.ruleForm.companyId);
           break;
         }
       }
     },
     async getData() {
+      const user = this.$store.getters.userInfo;
+
       const formInline = {
         relationId: "105",
         companyId: "",
@@ -426,6 +442,30 @@ export default {
       };
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
+
+      // 公司列表获取
+      const res1 = await getDeptListByUser()
+      this.depList = res1.data;
+
+      const res2 = await getDepartmentTree({ ancestors: this.ruleForm.companyId, isFilter: true })
+      this.DWList = res2.data;
+
+      // 如果是集团领导或者admin就不用默认显示部门和中队
+      user.roles.map(t => {
+        if (t.roleKey == "jtld" || t.admin) {
+          this.isShowInformation = false
+        }
+      })
+
+      if (!this.isShowInformation) {
+        return
+      }
+
+      this.ruleForm.companyDesc = user.companyName
+      this.ruleForm.companyId = user.companyId
+      this.ruleForm.orgId = user.dept.deptId
+      this.ruleForm.orgDesc = user.dept.deptName
+
     },
     submitForm(formName) {
       let mod = this.reqUrl == "add" ? "post" : "put";
@@ -501,7 +541,7 @@ export default {
     async getInfo(id) {
       this.isShow = true;
       const res = await reqRoadAreaFacilitiesInfo(id);
-      this.setZDID(res.data.companyId);
+      // this.setZDID(res.data.companyId);
       this.getqfldData(res.data.companyId);
       res.data.recorderId = Number(res.data.recorderId);
       res.data.reviewerId = Number(res.data.reviewerId);
@@ -510,7 +550,7 @@ export default {
 
       //把选中的数据过滤出来
       this.roadPropertyType = this.roadPropertyTypeList.filter(t => t.dictValue == res.data.roadPropertyType)[0]?.dictLabel
-      
+
       const res1 = await getDeptListByUser();
       this.depList = res1.data;
 
@@ -551,7 +591,12 @@ export default {
       this.DWList = [];
       this.ruleForm.orgId = undefined;
       this.ruleForm.orgDesc = undefined;
-      const res1 = await getDeptList({ parentId: e, status: 0 });
+      this.ruleForm.companyDesc = this.depList.filter(t => t.deptId == e)[0].deptName
+
+      // const res1 = await getDeptList({ parentId: e, status: 0 });
+      // this.DWList = res1.data;
+      this.cascaderKey = 0
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       this.DWList = res1.data;
     },
     async INITDATA() {
@@ -559,8 +604,7 @@ export default {
       this.upAndDownList = res5.rows;
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
-      const res1 = await getDeptListByUser()
-      this.depList = res1.data;
+
       // console.log(this.depList);
 
       const res3 = await getDictList({ dictType: "road_construct_type" });
@@ -571,6 +615,25 @@ export default {
   },
 };
 </script>
+
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
 
 <style scoped lang="scss">
 .demo-ruleForm {

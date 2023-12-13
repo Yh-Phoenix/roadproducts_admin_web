@@ -611,6 +611,8 @@ export default {
       const res = await getUserList({
         pageNum: 1,
         pageSize: 100,
+        secondDeptld:10157
+        
         // roleKey: "qfld",
       });
       this.qfldList = res.rows;

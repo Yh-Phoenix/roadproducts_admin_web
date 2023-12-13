@@ -1618,7 +1618,7 @@ export default {
         url: process.env.VUE_APP_BASE_API + `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
       }).then(
         res => {
-          // console.log(res);
+          console.log(res);
           let arr = []
           if (res.headers['download-filename']) {
             arr = res.headers['download-filename'].split('.')[1]
@@ -1630,7 +1630,7 @@ export default {
             return
           }
           // let arr = res.headers['download-filename'].split('.')[1] 
-          this.downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`, name + '.' + arr)
+          this.downloadGet(res.request.responseURL, name + '.' + arr)
         }
       )
     }
