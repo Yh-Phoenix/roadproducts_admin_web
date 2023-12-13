@@ -154,11 +154,11 @@ export default {
           field: "xcwclc",
           align: "center",
         },
-        {
-          title: "巡查完成路段数",
-          field: "xcwclds",
-          align: "center",
-        },
+        // {
+        //   title: "巡查完成路段数",
+        //   field: "xcwclds",
+        //   align: "center",
+        // },
       ],
 
       currentCompany: "",

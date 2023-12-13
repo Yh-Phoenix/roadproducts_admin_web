@@ -15,7 +15,7 @@
         <div class="card-box" id="first">
             <div class="card-title-box">
                 <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
-                <div class="card-title-text">公司部门信息</div>
+                <div class="card-title-text">路网运行保障部信息</div>
 
                 <div class="card-title-button" @click="swichButton('first')">
                     <el-button type="primary" icon="el-icon-caret-top" text v-show="showCont.first">
@@ -38,7 +38,11 @@
                 <el-table :data="tableData.companyDeptList" border :loading="loading" row-key="companyId"
                     :header-cell-style="{ background: '#eef6fa' }">
                     <el-table-column prop="deptName" label="部门名称" />
-                    <el-table-column prop="deptFunctions" label="部门职能" />
+                    <el-table-column prop="deptFunctions" label="部门职能">
+                        <template slot-scope="scope">
+                          {{ scope.row.deptFunctions=='巡查、巡查、清障'?'巡查、清障':scope.row.deptFunctions }}
+                        </template>
+                    </el-table-column>
                     <el-table-column prop="deptAddress" label="办公驻地">
                         <template slot-scope="scope">
                             <p v-show="!editStatus">
@@ -70,7 +74,7 @@
                         </template>
 
                     </el-table-column>
-                    <el-table-column prop="deptPersonCount" label="公司部门人数" />
+                    <el-table-column prop="deptPersonCount" label="部门/大队人数" />
                     <el-table-column prop="subDeptCount" label="所辖机构数" />
                     <el-table-column prop="subDeptPersonCount" label="所辖机构人数" />
                     <el-table-column prop="remark" label="备注">
@@ -91,7 +95,7 @@
         <div class="card-box" id="second">
             <div class="card-title-box">
                 <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
-                <div class="card-title-text">巡查中队信息</div>
+                <div class="card-title-text">路网运行保障队信息</div>
 
                 <div class="card-title-button" @click="swichButton('second')">
                     <el-button type="primary" icon="el-icon-caret-top" text v-show="showCont.second">
@@ -114,7 +118,7 @@
                     :header-cell-style="{ background: '#eef6fa' }">
                     <el-table-column prop="companyDesc" label="部门名称" />
                     <el-table-column prop="orgDesc" label="所辖机构" />
-                    <el-table-column prop="deptFunctions" label="机构职能" />
+                    <!-- <el-table-column prop="deptFunctions" label="机构职能" /> -->
                     <el-table-column prop="location" label="办公驻地">
                         <template slot-scope="scope">
                             <p v-show="!editStatus2">
@@ -225,7 +229,7 @@
         <div class="card-box" id="thirda">
             <div class="card-title-box">
                 <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
-                <div class="card-title-text">清障中队信息</div>
+                <div class="card-title-text">清障服务站点信息</div>
 
                 <div class="card-title-button" @click="swichButton('thirda')">
                     <el-button type="primary" icon="el-icon-caret-top" text v-show="showCont.thirda">
@@ -248,7 +252,7 @@
                     :header-cell-style="{ background: '#eef6fa' }">
                     <el-table-column prop="companyDesc" label="部门名称" />
                     <el-table-column prop="orgDesc" label="所辖机构" />
-                    <el-table-column prop="deptFunctions" label="机构职能" />
+                    <!-- <el-table-column prop="deptFunctions" label="机构职能" /> -->
                     <el-table-column prop="location" label="办公驻地">
                         <template slot-scope="scope">
                             <p v-show="!editStatus3">
@@ -331,7 +335,7 @@
 
                     <el-table-column prop="" label="匝道、连接线里程(km)">
                         <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
+                            <p  v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.rampLineDistance }}
                             </p>
                         </template>
