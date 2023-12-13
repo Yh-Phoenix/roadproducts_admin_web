@@ -1070,7 +1070,8 @@ export default {
         // orgId: user.dept.deptId,
         pageNum: 1,
         pageSize:100,
-        secondDeptld:10157
+        secondDeptld:10157,
+        // isFilter:false
       });
 
       this.qfrList = rows

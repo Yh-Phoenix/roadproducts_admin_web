@@ -172,7 +172,7 @@ export default {
       this.table.loading = true;
       const param = {
         ...this.formInline,
-        pageNo: this.table.page.currentPage,
+        pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
       const res = await getgdList(param);
