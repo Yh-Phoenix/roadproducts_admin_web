@@ -70,7 +70,15 @@
         label-width="120px" v-for="(f, i) in form" :key="i">
 
         <el-form-item label="被清障车牌号" prop="brescueLicensePlate" :rules="rules.brescueLicensePlate">
-          <el-input placeholder="请输入车牌号" v-model="f.brescueLicensePlate"></el-input>
+          <!-- <el-input placeholder="请输入车牌号" v-model="f.brescueLicensePlate"></el-input> -->
+          <el-select v-model="f.brescueLicensePlate" placeholder="请选择车牌号">
+            <el-option
+              v-for="item in options"
+              :key="item.value"
+              :label="item.value"
+              :value="item.value">
+            </el-option>
+          </el-select>
         </el-form-item>
 
         <el-form-item label="发票号" prop="invoiceNum" :rules="rules.invoiceNum">
@@ -111,7 +119,7 @@
 </template>
 
 <script>
-import { getInvoiceList, editInvoice, changeInvoice, invoiceInfo } from '@/api/clearanceRescue/index.js'
+import { getInvoiceList, editInvoice, changeInvoice, invoiceInfo,getInfo } from '@/api/clearanceRescue/index.js'
 import { getDictList } from '@/api/common.js'
 import upload from "@/components/upload/upload";
 
@@ -119,6 +127,7 @@ export default {
   components: { upload },
   data() {
     return {
+      options:[],
       edit: false,
       dialogFormVisible: false,
       stateList: [],
@@ -322,7 +331,12 @@ export default {
     },
 
     // 发票窗口
-    handleDetail(data, type) {
+   async handleDetail(data, type) {
+    this.options = []
+      const res = await getInfo(data.rId)
+    res.data.rescueVehicleList.map((item)=>{
+      this.options.push({value:item.rescuedWreckerNumber})
+    })
       // 判断是编辑按钮进来还是新增按钮进来的
       this.edit = type == 'edit'
 
