@@ -37,7 +37,7 @@
           <el-col :span="6">
             <el-form-item label-width="100px" label="签发时间" prop="qfrqTime">
               <el-date-picker @change="dateChange" v-model="ruleForm.qfrqTime" type="datetime"
-                value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>

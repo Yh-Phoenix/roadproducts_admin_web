@@ -752,7 +752,7 @@ export default {
       const res = await reqMessageNoticeList({
         queryType: 1,
         receiverId: this.user.userId,
-        createBy: this.user.userId,
+        senderId: this.user.userId,
         pageNum: this.tableData.page.currentPage,
         pageSize: this.tableData.page.pageSize,
       });
@@ -771,7 +771,7 @@ export default {
       const res2 = await reqMessageNoticeList({
         queryType: 2,
         receiverId: this.user.userId,
-        createBy: this.user.userId,
+        senderId: this.user.userId,
         pageNum: this.tableData2.page.currentPage,
         pageSize: this.tableData2.page.pageSize,
       });

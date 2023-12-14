@@ -14,7 +14,7 @@
             <div class="information-involved clearfix" v-for="(t, i) in data.inners" :key="i">
 
                 <div class="left">
-                    当事人：{{ t.dsr.name }}
+                    当事人：{{ t.dsr.name || '' }}
                 </div>
 
                 <div class="left">
@@ -60,7 +60,8 @@
                 </div>
 
                 <div class="right">
-                    <div class="span-list" style="width: 30%;margin-top: 15px; display: flex;justify-content: space-around;">
+                    <div class="span-list"
+                        style="width: 30%;margin-top: 15px; display: flex;justify-content: space-around;">
                         <span>年</span>
                         <span>月</span>
                         <span>日</span>
@@ -107,7 +108,7 @@ export default {
 
     computed: {
         currentYear() {
-            let date = this.data.date?this.data.date.slice(0, 4):''
+            let date = this.data.date ? this.data.date.slice(0, 4) : ''
             return date;
         },
 
