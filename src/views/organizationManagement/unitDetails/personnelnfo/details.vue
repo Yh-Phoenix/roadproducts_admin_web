@@ -470,7 +470,7 @@ export default {
 
       const res1 = await TreeDept(crow.deptId)
 
-      console.log(res1);
+      // console.log(res1);
 
       // const res1 = await getDeptList({ parentId: crow.deptId, status: 0 });
       this.DWList = res1.data;

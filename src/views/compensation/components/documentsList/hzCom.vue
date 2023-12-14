@@ -1,6 +1,11 @@
 <template>
     <div class="hz-com">
-        <el-col :span="24" style="display: flex;justify-content: end;position: absolute;left: -30px;top: 0px;">
+        <!-- <el-col :span="24" style="display: flex;justify-content: end;position: absolute;left: -30px;top: 0px;">
+            <el-button v-print="print" style="margin-left: 10px" size="small" type="warning"
+                icon="el-icon-printer">打印文书</el-button>
+        </el-col> -->
+
+        <el-col :span="12" style="display: flex;justify-content: end;position: absolute;right: 30px;top: 0px;">
             <el-button v-print="print" style="margin-left: 10px" size="small" type="warning"
                 icon="el-icon-printer">打印文书</el-button>
         </el-col>
@@ -62,10 +67,10 @@
                     <td></td>
                 </tr> -->
 
-                <tr class="center"  v-for="i in 2" :key="i+2">
-                    <td colspan="2">{{ data.inners && data.inners[i-1] ? data.inners[i-1].wsmc : '' }}</td>
-                    <td>{{ data.inners && data.inners[i-1] ? data.inners[i-1].sdr : '' }}</td>
-                    <td>{{ data.inners && data.inners[i-1] ? data.inners[i-1].sdrq : '' }}</td>
+                <tr class="center" v-for="i in 2" :key="i + 2">
+                    <td colspan="2">{{ data.inners && data.inners[i - 1] ? data.inners[i - 1].wsmc : '' }}</td>
+                    <td>{{ data.inners && data.inners[i - 1] ? data.inners[i - 1].sdr : '' }}</td>
+                    <td>{{ data.inners && data.inners[i - 1] ? data.inners[i - 1].sdrq : '' }}</td>
                     <td></td>
                 </tr>
 
@@ -83,7 +88,7 @@
 
             </table>
 
-          
+
 
         </div>
     </div>
@@ -118,7 +123,7 @@ export default {
 
     computed: {
         currentYear() {
-            let date = (this.data.inners && this.data.inners.length > 0&&this.data.inners[0].sdrq) ? this.data.inners[0].sdrq.slice(0, 4) : ''
+            let date = (this.data.inners && this.data.inners.length > 0 && this.data.inners[0].sdrq) ? this.data.inners[0].sdrq.slice(0, 4) : ''
             return date;
         },
 

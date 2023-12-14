@@ -459,12 +459,12 @@ export default {
       const formInline = {
         // relationId: "105",
         // companyId: companyId,
-        orgId: orgId,
+        // orgId: orgId,
         // roadDesc: "",
         // technicalLevel: "",
       };
       const param = {
-        ...formInline,
+        // ...formInline,
         pageNum: 1,
         pageSize: 99,
       };
@@ -639,7 +639,7 @@ export default {
       // console.log(res)
 
       const param = {
-        orgId: this.$store.getters.userInfo.dept.deptId,
+        // orgId: this.$store.getters.userInfo.dept.deptId,
         pageNum: 1,
         pageSize: 99,
       };

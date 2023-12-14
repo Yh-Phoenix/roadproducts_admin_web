@@ -1,6 +1,11 @@
 <template>
     <div class="jabg-com">
-        <el-col :span="24" style="display: flex;justify-content: end;position: absolute;left: -30px;top: 0px;">
+        <!-- <el-col :span="24" style="display: flex;justify-content: end;position: absolute;left: -30px;top: 0px;">
+            <el-button v-print="print" style="margin-left: 10px" size="small" type="warning"
+                icon="el-icon-printer">打印文书</el-button>
+        </el-col> -->
+
+        <el-col :span="12" style="display: flex;justify-content: end;position: absolute;right: 30px;top: 0px;">
             <el-button v-print="print" style="margin-left: 10px" size="small" type="warning"
                 icon="el-icon-printer">打印文书</el-button>
         </el-col>

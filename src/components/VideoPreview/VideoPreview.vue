@@ -1,16 +1,7 @@
 <template>
   <div class="container">
-    <el-dialog
-      title="视频预览"
-      :visible.sync="isShow"
-      :isShow="show"
-      @close="setCloseDialog"
-      top="30vh"
-      class="xVideoDia"
-      append-to-body
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-    >
+    <el-dialog title="视频预览" :visible.sync="isShow" :isShow="show" @close="setCloseDialog" top="30vh" class="xVideoDia"
+      append-to-body :close-on-click-modal="false" :close-on-press-escape="false">
       <div id="playWnd" class="playWnd"></div>
     </el-dialog>
   </div>
@@ -43,9 +34,9 @@ export default {
         return {};
       },
     },
-    type:{
-      type:Number,
-      default:0
+    type: {
+      type: Number,
+      default: 0
     }
   },
   watch: {
@@ -65,13 +56,14 @@ export default {
       isShowLoading: false,
       isShow: this.show,
       rowMap: this.videoMap,
+      indexCodeList: []
     };
   },
-  created() {},
+  created() { },
   mounted() {
     let that = this;
+    that.getData();
     setTimeout(() => {
-      that.initPlugin();
       $(window).resize(function () {
         if (oWebControl != null) {
           oWebControl.JS_Resize(video_w, video_h);
@@ -84,7 +76,7 @@ export default {
           that.setWndCover();
         }
       });
-      that.getData();
+      console.log(this.indexCodeList)
     }, 800);
   },
   methods: {
@@ -107,15 +99,19 @@ export default {
       // 获取监控点的indexCode
       let res = await reqFindCameraPage(obj);
       console.log(res);
-      let ls = res?.data?.list;
+      // let ls = res?.data?.list;
+      this.indexCodeList = res?.data?.list;
 
       // 根据设备编号获取流
-      let res3 = await getFindUrl(ls[0].indexCode)
+      let res3 = await getFindUrl(this.indexCodeList[0].indexCode)
       console.log(res3);
+      this.initPlugin(()=>this.setOpenVideo(this.indexCodeList));
+      // this.initPlugin(()=>this.setOpenVideo([{indexCode:'dcf38a43648d405fbe48bc314a680c51'}]));
 
-      if (this.rowMap?.startTimeStamp) this.setOpenVideo2(ls);
-      else this.setOpenVideo(ls);
+      // if (this.rowMap?.startTimeStamp) this.setOpenVideo2(ls);
+      // else this.setOpenVideo(ls);
     },
+    // 预览方法
     setOpenVideo(ls) {
       // console.log("实时");
       let cameraIndexCode = ls?.[0].indexCode; //获取输入的监控点编号值，必填
@@ -144,6 +140,8 @@ export default {
         }),
       });
     },
+
+    // 回放方法
     setOpenVideo2(ls) {
       console.log("回显");
       let cameraIndexCode = ls?.[0].indexCode; //获取输入的监控点编号值，必填
@@ -240,7 +238,7 @@ export default {
         }),
       });
     },
-    initPlugin() {
+    initPlugin(callback) {
       let that = this;
       oWebControl = new WebControl({
         szPluginContainer: "playWnd", // 指定容器id
@@ -264,7 +262,7 @@ export default {
 
                 oWebControl.JS_CreateWnd("playWnd", 900, 600).then(function () {
                   //JS_CreateWnd创建视频播放窗口，宽高可设定
-                  that.init(); // 创建播放实例成功后初始化
+                  that.init(callback); // 创建播放实例成功后初始化
                 });
               },
               function () {
@@ -310,16 +308,16 @@ export default {
       console.log(oData.responseMsg);
     },
     // 初始化
-    init() {
+    init(callback) {
       let that = this;
       this.getPubKey(function () {
-         
+
         ////////////////////////////////// 请自行修改以下变量值	////////////////////////////////////
         var appkey = "23178514"; //综合安防管理平台提供的appkey，必填
         var secret = "QFnaLQaWelnfC52E3LA1"; //综合安防管理平台提供的secret，必填
         // var secret = that.setEncrypt("mOzzYGJZBuhOwhw2394r"); //综合安防管理平台提供的secret，必填
         var ip = "59.49.106.171"; //综合安防管理平台IP地址，必填
-        var playMode =0; //初始播放模式：0-预览，1-回放
+        var playMode = 0; //初始播放模式：0-预览，1-回放
         var port = 50443; //综合安防管理平台端口，若启用HTTPS协议，默认443
         var snapDir = "D:\\Snap"; //抓图存储路径
         var videoDir = "D:\\Video"; //紧急录像或录像剪辑存储路径
@@ -360,6 +358,9 @@ export default {
           })
           .then(function (oData) {
             oWebControl.JS_Resize(900, 600); // 初始化后resize一次，规避firefox下首次显示窗口后插件窗口未与DIV窗口重合问题
+            if (callback) {
+              callback()
+            }
           });
       });
     },

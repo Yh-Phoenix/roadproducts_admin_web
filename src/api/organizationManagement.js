@@ -128,20 +128,20 @@ export function reqAllRoadSourceInfos(data) {
   })
 }
 // 路产概况-车辆概况
-export function reqVehicleTotalInfos(data={}) {
+export function reqVehicleTotalInfos(data = {}) {
   return request({
     url: `/orgManager/count/getVehicleTotalInfos`,
     // method: 'get',
     method: 'post',
-    data:data
+    data: data
   })
 }
 // 过滤次数名称
-export function reqPatrolTimesNameList() {
+export function reqPatrolTimesNameList(data) {
   return request({
     url: `/roadProducts/tReportRoadInfo/getPatrolTimesNameList`,
     method: 'get',
-    // data:data
+    params: data
   })
 }
 
@@ -151,7 +151,7 @@ export function getStatDept(data) {
   return request({
     url: `/orgManager/count/statDept`,
     method: 'post',
-    data:data
+    data: data
   })
 }
 
@@ -160,7 +160,7 @@ export function updateDept(data) {
   return request({
     url: `/orgManager/count/updateDept`,
     method: 'post',
-    data:data
+    data: data
   })
 }
 
@@ -171,7 +171,7 @@ export function getStatPerson(data) {
   return request({
     url: `/orgManager/count/statPerson?companyType=${companyType}`,
     method: 'get',
-    data:data
+    data: data
   })
 }
 

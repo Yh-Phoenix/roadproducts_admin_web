@@ -18,14 +18,14 @@
       </el-form-item>
       <el-form-item label="部门名称" prop="orgDesc">
         <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input>
-                                                        </el-form-item> -->
+                                                          </el-form-item> -->
         <el-row>
         <!-- 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
               <el-input v-model="ruleForm.singLssue" :maxlength="11" placeholder="请输入签发人" clearable />
             </el-form-item>
-                                                            </el-col> -->
+                                                              </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
@@ -50,7 +50,7 @@
         <el-select v-model="ruleForm.companyId" clearable placeholder="请选择运营公司">
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
         </el-select>
-                                                        </el-form-item> -->
+                                                          </el-form-item> -->
           <el-col :span="6">
             <el-form-item label="信息来源" prop="sourceId" :rules="{
               required: true,
@@ -140,7 +140,7 @@
                   </el-input>
                 </div>
               </el-form-item>
-                                                              </el-col> -->
+                                                                </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="桩号位置">
@@ -188,7 +188,7 @@
               </div>
 
             </el-form-item>
-                                                            </el-col> -->
+                                                              </el-col> -->
 
 
         </el-row>
@@ -223,7 +223,7 @@
           v-model="ruleForm.vehicleModelid"
           placeholder="请输入"
           clearable
-                                                          /> -->
+                                                            /> -->
               <!-- 没改 -->
               <el-select v-model="t.vehicleType" clearable placeholder="请选择车型">
                 <el-option v-for="item in cxList" :key="item.dictValue" :label="item.dictLabel"
@@ -316,7 +316,7 @@
             :value="item.userId"
           ></el-option>
         </el-select>
-                                                        </el-form-item> -->
+                                                          </el-form-item> -->
       </el-form>
 
 
@@ -353,13 +353,13 @@
 
                     <el-col :span="12">
                     <!-- <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
-                                                                          v-if="index == 0"></el-input> -->
+                                                                            v-if="index == 0"></el-input> -->
 
                     <!-- <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
                         @change="setItemOrg($event, index)" v-else v-model="item.orgId" clearable placeholder="请选择">
                         <el-option v-for="item in item.orgList" :key="item.deptId" :label="item.deptName"
                           :value="item.deptId"></el-option>
-                                                                        </el-select> -->
+                                                                          </el-select> -->
 
                       <div class="change-input-w2">
                         <el-cascader :show-all-levels="false" @focus="setRescueListI($event, index)"
@@ -385,7 +385,7 @@
                       :value="item.deptId"></el-option>
                   </el-select>
                 </el-form-item>
-                                                                </el-col> -->
+                                                                  </el-col> -->
 
               <el-col :span="6">
                 <el-form-item label="清障车牌号" :prop="'rescueList.' + index + '.wreckerNumberId'" :rules="{
@@ -467,7 +467,7 @@
                   </el-row>
                 <!-- <el-button v-if="ruleForm.coordinate == 1" type="primary" @click.prevent="addDomain(index)">添加</el-button>
                 <el-button v-if="ruleForm.coordinate == 1 && index != 0" type="danger"
-                                                                    @click.prevent="removeDomain(item)">删除</el-button> -->
+                                                                      @click.prevent="removeDomain(item)">删除</el-button> -->
                 </el-form-item>
               </el-col>
             </el-row>
@@ -479,7 +479,7 @@
                 <!-- <el-select @change="setCoordinate" v-model="ruleForm.coordinate" placeholder="请选择">
                     <el-option v-for="item in coordinateLs" :key="item.value" :label="item.label" :value="item.value">
                     </el-option>
-                                                                    </el-select> -->
+                                                                      </el-select> -->
 
                   <div class="cooperate-div" :class="{ 'active': isCooperate }" @click="setCoordinate()">
                     是否需要其他单位出车配合
@@ -528,7 +528,7 @@
 
       <!-- <el-form-item label="被救援人" prop="rescuedName">
         <el-input v-model="ruleForm.rescuedName" placeholder="请输入清障车牌号" clearable />
-                                                        </el-form-item>-->
+                                                          </el-form-item>-->
 
 
 
@@ -1069,9 +1069,9 @@ export default {
       const { rows } = await getUserList({
         // orgId: user.dept.deptId,
         pageNum: 1,
-        pageSize:100,
-        secondDeptld:10157,
-        // isFilter:false
+        pageSize: 100,
+        secondDeptId: user.dept.deptId,
+        isFilter: false
       });
 
       this.qfrList = rows
