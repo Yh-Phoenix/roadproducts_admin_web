@@ -130,7 +130,7 @@
             <el-form-item label="其他所属部门：" prop="secondDeptId">
 
               <el-cascader v-model="ruleForm.secondDeptId" popper-class="cascader" ref="otherCascader"
-                :key="otherCascaderKey" :options="DWList" @change="otherHandleChange"
+                :key="otherCascaderKey" :options="DWList2" @change="otherHandleChange"
                 :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
             </el-form-item>
           </el-col>
@@ -193,7 +193,7 @@
 
 <script>
 import { TreeDept } from "@/api/system/dept";
-import { getDeptList, getSystemDeptList, getDictList, getSystemDeptLists, getPostList } from "@/api/common.js";
+import { getDeptList, getSystemDeptList, getDictList, getSystemDeptLists, getPostList, noFilterDepartmentList } from "@/api/common.js";
 import { listUserAdd, listUserInfo } from "@/api/organizationManagement.js";
 import upload from "@/components/upload/upload";
 const checkIdcard = (s) => {
@@ -255,8 +255,10 @@ export default {
         this.ruleForm.companyDesc = newName.deptName;
         this.cascaderKey = 0
         this.otherCascaderKey = 0
-        
+
         this.initData(newName);
+
+
       },
       immediate: true,
     },
@@ -283,10 +285,11 @@ export default {
       reqUrl: "add",
       radioGroup: "form1",
       DWList: [],
+      DWList2: [],
       postOptions: [],
       roleOptions: [],
       ruleForm: {
-        secondDeptId:'',
+        secondDeptId: '',
         userType: "01",
         avatar: "",
         idCard: "",
@@ -373,6 +376,11 @@ export default {
     // this.getData();
   },
   methods: {
+
+    async getNoFilterDepartmentList(id) {
+      let { data } = await noFilterDepartmentList(id || this.ruleForm.companyId)
+      this.DWList2 = data
+    },
 
     // 所属部门级联选择器
     handleChange(id) {
@@ -466,6 +474,8 @@ export default {
 
       // const res1 = await getDeptList({ parentId: crow.deptId, status: 0 });
       this.DWList = res1.data;
+
+      this.getNoFilterDepartmentList(crow.deptId)
       // console.log(this.DWList);
 
 

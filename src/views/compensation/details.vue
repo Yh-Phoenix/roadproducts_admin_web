@@ -590,11 +590,6 @@ export default {
           state: 0,
         },
         {
-          code: "tzs_cg",
-          label: "高速公路赔（补）偿通知书（存根）",
-          state: 0,
-        },
-        {
           code: "fyj",
           label: "高速公路驾驶证行车证复印件",
           state: 0,
@@ -625,10 +620,16 @@ export default {
           state: 0,
         },
         {
+          code: "tzs_cg",
+          label: "高速公路赔（补）偿通知书（存根）",
+          state: 0,
+        },
+        {
           code: "dcb",
           label: "高速公路路产损坏调查表",
           state: 0,
         },
+    
       ],
 
       table: {

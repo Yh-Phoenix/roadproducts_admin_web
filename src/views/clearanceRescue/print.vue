@@ -53,7 +53,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-                                                    </div> -->
+                                                        </div> -->
       <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer || info.singLssue }}</div>
@@ -116,7 +116,7 @@
             <span style="height: 20px;line-height: 20px;flex: 3;"> {{
               info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
           </div>
-                                                      </div> -->
+                                                          </div> -->
       </div>
       <div class="th1">
         <span class="left">清障员</span>
@@ -132,7 +132,7 @@
         </div>
       </div>
 
-      <!-- <div class="th1 th4" style="min-height: 121px;">
+    <!-- <div class="th1 th4" style="min-height: 121px;">
         <div class="text" style="height: auto;min-height: 121px;">
           清障记事
         </div>
@@ -149,7 +149,7 @@
           清障记事清障记事清障记事清障记事清障记事清障记事清障记事清障记事清障记事清障记事清障记事清障记事
           <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.content }} </div>
         </div>
-      </div> -->
+          </div> -->
       <div class="th1">
         <span class="left">清障人员签名</span>
         <span style="flex:14;"></span>
@@ -185,7 +185,7 @@
         <div class="text">订</div>
         <div class="dxian"></div>
         <div class="text">线</div>
-                                          <div class="xuxian"></div> -->
+                                              <div class="xuxian"></div> -->
       </div>
 
       <div class="box">
@@ -237,12 +237,14 @@
                   <span>{{ craneCost }}</span>
                 </div>
                 <div style="display: flex;border-bottom: 1px solid #000;">
-                  <span style="flex:1">基价</span>
+                  <span>基价</span>
                   <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{ info.rescueCostList[0].basePrice
                   }}</span>
                   <span v-else>{{ this.kongShiCost === 0 ? this.kongShiCost : info.rescueCostList[0].basePrice
                   }}</span>
-                  <span style="flex:1.5">清障里程</span>
+                  <span>清障里程</span>
+                  <span>{{ info.rescueCostList[0].trailerMileage || '' }}</span>
+                  <span>行驶里程</span>
                   <span>{{ info.totalMileage }}</span>
                 </div>
               </div>
@@ -308,7 +310,7 @@
               alt="">
           </div>
           <div class="imgx" style="flex:8.5;">
-            <img :src="imgUrl + info.invoicePic" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
+            <img :src="imgUrl + info.clearanceRescueInvoice.childList[0].picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
               alt="">
           </div>
         </div>

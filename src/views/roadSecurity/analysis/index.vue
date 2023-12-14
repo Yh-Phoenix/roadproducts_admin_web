@@ -176,7 +176,7 @@ export default {
         },
         {
           title: "巡查完成里程",
-          field: "xcWcLcNum",
+          field: "ywcXcLcNum",
           align: "center"
         }
       ],

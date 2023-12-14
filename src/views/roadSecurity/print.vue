@@ -69,7 +69,7 @@
       </div> -->
       <div class="box_div ">
         <div class="left" style="flex: 2.5;">巡查路段</div>
-        <div>{{ info.inspectionPrecautions }}</div>
+        <div>{{ info.patrolRoadName }}</div>
         <div class="left">出车时间</div>
         <div style="flex: 3;">{{ info.startTime }}</div>
         <div class="left">出车里程指数</div>
