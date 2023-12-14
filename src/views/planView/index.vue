@@ -120,7 +120,8 @@ export default {
             if (index) {
                 const component = deepCopy(componentList[index])
                 if (component?.component == 'zhixian') {
-                    component.style.width = 600
+                    component.style.width = 1150
+                    component.style.height = 95
                 }
                 component.style.top = e.clientY - rectInfo.y
                 component.style.left = e.clientX - rectInfo.x
