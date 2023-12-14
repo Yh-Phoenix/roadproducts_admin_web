@@ -54,6 +54,7 @@
         <div class="text">线</div>
         <div class="xuxian"></div>
                                                         </div> -->
+      <div v-for="(item,index) in info.clearanceRescueInvoice.childList" :key="index">
       <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer || info.singLssue }}</div>
@@ -194,7 +195,7 @@
           <span>订</span>
           <span>线</span>
         </div>
-
+        <div style="height:100px"></div>
         <div class="th1">
           <!-- style="height: 60px;line-height:60px;" -->
           <span class="left"
@@ -219,28 +220,26 @@
                 <div style="display: flex;border-bottom: 1px solid #000;">
                   <span style="flex:1">票号</span>
                   <span>{{
-                    info.clearanceRescueInvoice && info.clearanceRescueInvoice.childList &&
-                    info.clearanceRescueInvoice.childList[0].invoiceNum
+                    item&&item.invoiceNum
                   }}</span>
                   <span style="flex:1">金额</span>
                   <span>{{
-                    info.clearanceRescueInvoice && info.clearanceRescueInvoice.childList &&
-                    info.clearanceRescueInvoice.childList[0].invoiceAmount
+                    item&&item.invoiceAmount
                   }}</span>
                 </div>
                 <div style="display: flex;border-bottom: 1px solid #000;">
                   <span>空驶(元)</span>
                   <span>{{ kongShiCost }}</span>
                   <span>重驶(元)</span>
-                  <span>{{ zhongShiCost }}</span>
+                  <span>{{ info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,info.rescueCostList)].baseCost }}</span>
                   <span>吊车(元)</span>
                   <span>{{ craneCost }}</span>
                 </div>
                 <div style="display: flex;border-bottom: 1px solid #000;">
                   <span>基价</span>
-                  <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{ info.rescueCostList[0].basePrice
+                  <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{ info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,info.rescueCostList)].basePrice
                   }}</span>
-                  <span v-else>{{ this.kongShiCost === 0 ? this.kongShiCost : info.rescueCostList[0].basePrice
+                  <span v-else>{{ this.kongShiCost === 0 ? this.kongShiCost : info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,info.rescueCostList)].basePrice
                   }}</span>
                   <span>清障里程</span>
                   <span>{{ info.rescueCostList[0].trailerMileage || '' }}</span>
@@ -310,16 +309,17 @@
               alt="">
           </div>
           <div class="imgx" style="flex:8.5;">
-            <img :src="imgUrl + info.clearanceRescueInvoice.childList[0].picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
+            <img :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
               alt="">
           </div>
         </div>
-
+        <div style="height:100px"></div>
       </div>
 
-
+    </div>
     </div>
   </div>
+
 </template>
 
 <script>
@@ -445,6 +445,18 @@ export default {
         }
       })
     },
+    // 根据车牌号获取数组下标
+    getIndexByCarnumber(Carnumber,data){
+      console.log(Carnumber,data);
+     let Index =null
+      data.map((item,index)=>{
+        if(item.carOwnerPlate == Carnumber || item.rescuedWreckerNumber){
+          Index = index
+        }
+      })
+      console.log(Index);
+      return Index
+    }
   },
 };
 </script>

@@ -1,7 +1,10 @@
 <template>
     <div class="svg-star-container">
-        <svg t="1697599688592" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6298" width="128" height="128"><path d="M71.68 503.808h878.592V512H71.68z" fill="#0396f1" p-id="6299"></path></svg>
-        </div>
+        <svg t="1702519675666" class="icon" viewBox="0 0 12288 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+            p-id="11433" width="128" height="128">
+            <path d="M0 507.904h12288v17.92H0v-17.92z" fill="#1296db" p-id="11434"></path>
+        </svg>
+    </div>
 </template>
 
 <script>
@@ -17,7 +20,7 @@ export default {
         },
         element: {
             type: Object,
-            default: () => {},
+            default: () => { },
         },
     },
     data() {
@@ -82,5 +85,4 @@ export default {
         width: 50%;
         height: 40%;
     }
-}
-</style>
+}</style>

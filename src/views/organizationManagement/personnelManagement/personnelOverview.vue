@@ -100,16 +100,16 @@ export default {
                     field: "xcCount",
                     align: "center",
                 },
-                {
-                    title: "巡查清障重叠人数",
-                    field: "overlapCount",
-                    align: "center",
-                },
-                {
-                    title: "巡查及清障人员总数",
-                    field: "intersectionCount",
-                    align: "center",
-                },
+                // {
+                //     title: "巡查清障重叠人数",
+                //     field: "overlapCount",
+                //     align: "center",
+                // },
+                // {
+                //     title: "巡查及清障人员总数",
+                //     field: "intersectionCount",
+                //     align: "center",
+                // },
                 {
                     title: "大队长人数",
                     field: "ddzCount",
@@ -169,16 +169,16 @@ export default {
                     field: "xcCount",
                     align: "center",
                 },
-                {
-                    title: "巡查清障重叠人数",
-                    field: "overlapCount",
-                    align: "center",
-                },
-                {
-                    title: "巡查及清障人员总数",
-                    field: "intersectionCount",
-                    align: "center",
-                },
+                // {
+                //     title: "巡查清障重叠人数",
+                //     field: "overlapCount",
+                //     align: "center",
+                // },
+                // {
+                //     title: "巡查及清障人员总数",
+                //     field: "intersectionCount",
+                //     align: "center",
+                // },
                 {
                     title: "大队长人数",
                     field: "ddzCount",
