@@ -226,8 +226,8 @@
             <div class="text" style="display: flex;justify-content: space-between; width: 800px;margin: 0 auto;padding: 0 25px;">
 
                 <p>
-                    <span class="under-line">{{ data && data.zd }}</span>支队
-                    <span class="under-line">{{ data && data.zd }}</span>大队
+                    <span class="under-line">{{ data && data.jfzd }}</span>支队
+                    <span class="under-line">{{ data && data.jfdd }}</span>大队
                 </p>
                  
                 <p>

@@ -1237,7 +1237,7 @@
               </el-row>
               <el-row>
                 <el-col :span="6">
-                  <el-form-item label="缴费登记表中队" prop="kyjcbl.weather">
+                  <el-form-item label="缴费登记表大队" prop="kyjcbl.weather">
                     <el-input class="w_w" v-model="ruleForm.pcxy.jfdd" placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
