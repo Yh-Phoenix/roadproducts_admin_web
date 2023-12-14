@@ -119,6 +119,9 @@ export default {
             const rectInfo = this.editor.getBoundingClientRect()
             if (index) {
                 const component = deepCopy(componentList[index])
+                if (component?.component == 'zhixian') {
+                    component.style.width = 600
+                }
                 component.style.top = e.clientY - rectInfo.y
                 component.style.left = e.clientX - rectInfo.x
                 component.id = generateID()
@@ -173,6 +176,7 @@ export default {
             // top: 0;
             height: 100%;
             width: 200px;
+
             &>div {
                 overflow: auto;
 
