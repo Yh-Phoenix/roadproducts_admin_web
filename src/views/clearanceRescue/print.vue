@@ -1,6 +1,6 @@
 <!-- 清障命令 -->
 <template>
-  <div class="app-container" v-if="info">
+  <div class="app-container" v-if="info.companyId">
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
@@ -309,7 +309,7 @@
               alt="">
           </div>
           <div class="imgx" style="flex:8.5;">
-            <img :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
+            <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
               alt="">
           </div>
         </div>
