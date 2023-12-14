@@ -151,7 +151,7 @@
                         </template>
 
                     </el-table-column>
-                    <el-table-column prop="deptPersonCount" label="管辖路线编号及名称">
+                    <el-table-column prop="deptPersonCount" width="220" label="管辖路线编号及名称">
                         <template slot-scope="scope">
                             <p style="min-height: 36px;word-wrap: break-word;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.roadCode }} {{ t.roadDesc }}
@@ -285,9 +285,9 @@
                         </template>
 
                     </el-table-column>
-                    <el-table-column prop="" label="管辖路线编号及名称">
+                    <el-table-column width="220" prop="" label="管辖路线编号及名称">
                         <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="min-height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.roadCode }} {{ t.roadDesc }}
                             </p>
                         </template>
@@ -295,7 +295,7 @@
 
                     <el-table-column prop="startLocationDesc" label="管辖起点名称">
                         <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="min-height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.startLocationDesc }}
                             </p>
                         </template>
@@ -303,7 +303,7 @@
 
                     <el-table-column prop="" label="管辖起点桩号">
                         <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
+                            <p style="min-height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.startLineKmLevel }} + {{ t.startLineMLevel }}
                             </p>
                         </template>
