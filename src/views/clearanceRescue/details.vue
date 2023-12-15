@@ -178,6 +178,12 @@
             </el-col>
             <el-col :span="4">
               <div class="tb_item">
+                <div class="left">清障车类型:</div>
+                <div class="right" v-if="detailInfo.rescueCostList&&detailInfo.rescueCostList.length>0&&detailInfo.rescueCostList[0].jycTypeName" :title="detailInfo.rescueCostList[0].jycTypeName">{{ detailInfo.rescueCostList[0].jycTypeName}}</div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_item">
                 <div class="left">清障司机:</div>
                 <div class="right" :title="detailInfo.driver">{{ detailInfo.driver }}</div>
               </div>
@@ -1006,7 +1012,7 @@ export default {
           // }
         })
       };
-      
+
       let sss = 0;
       if (this.detailInfo.transfer != null) {
         this.stepList.unshift({

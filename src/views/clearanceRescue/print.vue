@@ -53,7 +53,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-                                                                </div> -->
+                                                                                </div> -->
       <div v-for="(item, index) in info.clearanceRescueInvoice.childList" :key="index">
         <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
         <div class="title">
@@ -117,7 +117,7 @@
             <span style="height: 20px;line-height: 20px;flex: 3;"> {{
               info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
           </div>
-                                                                  </div> -->
+                                                                                  </div> -->
         </div>
         <div class="th1">
           <span class="left">清障员</span>
@@ -141,7 +141,7 @@
           清障记事
           <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.content }} </div>
         </div>
-                  </div> -->
+                                  </div> -->
         <div class="th1">
           <span class="left">清障人员签名</span>
           <span style="flex:14;"></span>
@@ -177,7 +177,7 @@
         <div class="text">订</div>
         <div class="dxian"></div>
         <div class="text">线</div>
-                                                      <div class="xuxian"></div> -->
+                                                                      <div class="xuxian"></div> -->
         </div>
 
         <div class="box">
@@ -186,7 +186,7 @@
             <span>订</span>
             <span>线</span>
           </div>
-          <div style="height:100px"></div>
+          <!-- <div style="height:100px"></div> -->
           <div class="th1">
             <!-- style="height: 60px;line-height:60px;" -->
             <span class="left"
@@ -223,7 +223,8 @@
                     <span>{{ kongShiCost }}</span>
                     <span>重驶(元)</span>
                     <span>{{
-                      info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate, info.rescueCostList)].baseCost
+                      info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                        info.rescueCostList)].baseCost : ''
                     }}</span>
                     <span>吊车(元)</span>
                     <span>{{ craneCost }}</span>
@@ -231,13 +232,15 @@
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span>基价</span>
                     <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{
-                      info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate, info.rescueCostList)].basePrice
+                      info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                        info.rescueCostList)].basePrice : ''
                     }}</span>
-                    <span v-else>{{ this.kongShiCost === 0 ? this.kongShiCost :
-                      info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate, info.rescueCostList)].basePrice
+                    <span v-else>{{ kongShiCost === 0 ? kongShiCost :
+                      info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                        info.rescueCostList)].basePrice : ''
                     }}</span>
                     <span>清障里程</span>
-                    <span>{{ info.rescueCostList[0].trailerMileage || '' }}</span>
+                    <span>{{ info.rescueCostList.length > 0 ? info.rescueCostList[0].trailerMileage : '' }}</span>
                     <span>行驶里程</span>
                     <span>{{ info.totalMileage }}</span>
                   </div>
@@ -287,16 +290,18 @@
           </div>
           <div class="th1 th10">
 
-            <div class="imgx" style="flex:8;border-right: 1px solid #000;">
-              <img :style="{ width: info.ddimg.length > 1 ? '49' : '80%' }" :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl"
-                style="" alt="">
-              <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-              <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
+            <div class="imgx" style="flex:8">
+              <img
+                :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', height: info.ddimg.length > 1 ? '150px' : '150px' }"
+                :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
+            <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
+                              <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
             </div>
 
-            <div class="imgx" style="flex:8.5;">
-              <img v-for="img in info.xcimg" :src="imgUrl + img.fileUrl"
-                style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;" alt="">
+            <div class="imgx" style="flex:8.5">
+              <img
+                :style="{ width: info.xcimg.length > 1 ? '49%' : '80%', height: info.xcimg.length > 1 ? '150px' : '150px' }"
+                v-for="img in info.xcimg" :src="imgUrl + img.fileUrl" alt="">
             </div>
 
           </div>
@@ -305,21 +310,23 @@
             <span style="flex:8.5">收费凭证照片</span>
           </div>
           <div class="th1 th10" style="border-bottom: 1px solid #000;">
-            <div class="imgx" style="flex:8;border-right: 1px solid #000;">
+            <div class="imgx" style="flex:8">
             <!-- <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                      alt=""> -->
-              <img v-for="img in info.jsimg" :src="imgUrl + img.fileUrl"
-                style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;" alt="">
+                                      alt=""> -->
+              <img
+                :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', height: info.jsimg.length > 1 ? '150px' : '150px' }"
+                v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
             </div>
-            <div class="imgx" style="flex:8.5;">
+            <div class="imgx" style="flex:8.5">
             <!-- <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                      alt=""> -->
+                                      alt=""> -->
 
-              <img v-for="img in item.picList" :src="imgUrl + img.fileUrl"
-                style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;" alt="">
+              <img
+                :style="{ width: item.picList.length > 1 ? '49%' : '80%', height: item.picList.length > 1 ? '150px' : '150px' }"
+                v-for="img in item.picList" :src="imgUrl + img.fileUrl" alt="">
             </div>
           </div>
-          <div style="height:100px"></div>
+          <!-- <div style="height:100px"></div> -->
         </div>
 
       </div>
@@ -386,8 +393,8 @@ export default {
       this.info.xcimg = this.info.nodeList.filter(e => e.rStatus == 3)[0]?.fileList
       this.info.jsimg = this.info.nodeList.filter(e => e.rStatus == 4)[0]?.fileList
 
-      this.info.ddimg.push(this.info.ddimg[0])
-      this.info.ddimg.push(this.info.ddimg[0])
+      // this.info.ddimg.push(this.info.ddimg[0])
+      // this.info.ddimg.push(this.info.ddimg[0])
 
       // console.log(this.info.ddimg);
 
@@ -606,18 +613,23 @@ export default {
   }
 
   .th10 {
-    min-height: 250px;
+    min-height: 300px;
 
     .imgx {
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 250px;
+      min-height: 300px;
       max-width: 268px;
       flex-wrap: wrap;
+      flex: 8.1;
+
+      &:nth-child(1) {
+        flex: 8;
+        border-right: 1px solid #000;
+      }
 
       img {
-        flex: 1;
         max-height: 80%;
         max-width: 200px;
         object-fit: cover;
@@ -751,59 +763,285 @@ export default {
 }
 
 @media print {
-  #printWrap {
-    width: 210mm;
-    /* A4 纸张宽度 */
-    height: 297mm;
-    /* A4 纸张高度 */
-    margin: 0 auto;
-    transform: scale(1);
 
-    .no-print {
-      display: none;
+  #printWrap {
+
+    // margin-top: -200px;
+    // transform: scale(0.8);
+    box-sizing: border-box;
+    width: 595px;
+    // height: 842px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+
+
+    // margin-top: -180px;
+    ::v-deep .el-checkbox__label {
+      color: #000;
     }
 
-    .line {
-      margin: 250px 0;
+    ::v-deep .el-checkbox__input.is-checked .el-checkbox__inner,
+    ::v-deep .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+      border-color: #000 !important;
+      background-color: #000 !important;
+    }
+
+    ::v-deep .el-checkbox__inner:hover {
+      border-color: #000 !important;
+    }
+
+    ::v-deep .el-checkbox__input.is-focus .el-checkbox__inner {
+      border-color: #000 !important;
     }
 
     .box {
       position: relative;
 
-      &::before {
-        display: block;
-        content: '';
-        position: absolute;
-        left: -40px;
-        width: 1px;
-        height: 100%;
-        border-left: 1px solid black;
-      }
+      // &::before {
+      //   display: block;
+      //   content: '';
+      //   position: absolute;
+      //   left: -40px;
+      //   width: 1px;
+      //   height: 100%;
+      //   border-left: 1px solid black;
+      // }
 
-      .binding-line {
-        position: absolute;
-        left: -45px;
-        top: 15px;
-        height: 80%;
+      // .binding-line {
+      //   position: absolute;
+      //   left: -45px;
+      //   top: 15px;
+      //   height: 80%;
+      //   display: flex;
+      //   flex-direction: column;
+      //   justify-content: space-around;
+      //   z-index: 2;
+
+      //   span {
+      //     padding: 15px 0;
+      //     background-color: #ecf0f4;
+      //   }
+      // }
+    }
+
+    .border_r {
+      min-height: 50px;
+      position: relative;
+      border: 1px solid black;
+      border-bottom: none;
+      display: flex;
+
+      div {
+        flex: 3;
+        border-right: 1px solid black;
+        height: auto;
+        line-height: auto;
         display: flex;
-        flex-direction: column;
-        justify-content: space-around;
-        z-index: 2;
+        align-items: center;
+        justify-content: center;
 
-        span {
-          padding: 15px 0;
-          background-color: #ecf0f4;
+        &.left {
+          flex: 2.5;
+        }
+
+        &:last-child {
+          flex: 5.5;
+          border-right: none;
+
         }
       }
     }
 
-    @page {
-      size: auto A4 landscape;
-      /* auto is the initial value */
-      margin: 3mm;
-      /* this affects the margin in the printer settings */
+
+    h2 {
+      font-weight: bold;
+      margin-top: 34px;
+    }
+
+
+
+    .title {
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .th1 {
+      border: 1px solid #000;
+      border-bottom: none;
+      display: flex;
+
+      span {
+        flex: 3;
+        border-right: 1px solid #000;
+        height: 40px;
+        line-height: 40px;
+
+        &:last-child {
+          border: none;
+        }
+      }
+
+      .left {
+        flex: 2.5;
+      }
+    }
+
+    .th10 {
+      min-height: 200px;
+
+      .imgx {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 200px;
+        max-width: 268px;
+        flex-wrap: wrap;
+        flex: 8.1;
+
+        &:nth-child(1) {
+          flex: 8;
+          border-right: 1px solid #000;
+        }
+
+        img {
+          max-height: 80%;
+          max-width: 200px;
+          object-fit: cover;
+          padding: 3px;
+          box-sizing: border-box;
+        }
+      }
+    }
+
+    .th2 {
+      min-height: 80px;
+      border-bottom: 1px solid #000;
+
+      span {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80px;
+
+        &:nth-child(1) {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+        }
+
+        &:nth-child(2) {
+          flex: 4;
+        }
+
+        &:nth-child(3) {
+          flex: 1;
+        }
+
+        &:nth-child(4) {
+          flex: 3;
+        }
+      }
+    }
+
+    .th3 {
+      span {
+        &:nth-child(1) {
+          flex: 1;
+        }
+
+        &:nth-child(2) {
+          flex: 4;
+        }
+      }
+    }
+
+    .th4 {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 120px;
+
+      .text {
+        flex: 2.5;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-right: 1px solid #000;
+        min-height: 120px;
+
+        div {
+          margin: 6px 0;
+        }
+      }
+
+      .text2 {
+        flex: 14;
+      }
+    }
+
+
+    .th6 {
+      .name {
+        flex: 2;
+      }
+
+      .text {
+        flex: 3;
+      }
+    }
+
+    .th7 {
+      min-height: 80px;
+      border-bottom: 1px solid #000;
+
+      span {
+        height: 80px;
+      }
+
+      .name {
+        flex: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .text {
+        flex: 8;
+      }
+    }
+
+    .line {
+      margin: 250px 0 60px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      font-size: 12px;
+      font-weight: bold;
+
+      .xuxian {
+        width: 140px;
+        border-bottom: 2px dotted #000;
+        margin-bottom: 4px;
+      }
+
+      .dxian {
+        width: 60px;
+        border-bottom: 2px dotted #000;
+        margin-bottom: 4px;
+      }
+
+      .text {
+        padding: 0 2px;
+      }
     }
   }
+
+
 
 
 }

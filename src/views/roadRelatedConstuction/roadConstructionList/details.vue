@@ -246,7 +246,7 @@
 
           <el-col :span="4">
             <div class="span-container">
-              <div class="left-title">提交时间：</div>
+              <div class="left-title">审批状态：</div>
               <div class="right" :title="p.processStatus">{{ p.processStatus }}</div>
             </div>
           </el-col>
