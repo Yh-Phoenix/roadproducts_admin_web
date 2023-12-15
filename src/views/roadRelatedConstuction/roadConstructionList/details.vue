@@ -23,12 +23,12 @@
               <div class="right" :title="detailInfo.companyName">{{ detailInfo.companyName }}</div>
             </div>
           </el-col>
-          <!-- <el-col :span="4">
+        <!-- <el-col :span="4">
             <div class="span-container">
               <div class="left">办理时间:</div>
               <div class="right" :title="detailInfo.createdAt">{{ detailInfo.createdAt }}</div>
             </div>
-          </el-col> -->
+                  </el-col> -->
           <el-col :span="4">
             <div class="span-container">
               <div class="left">施工日期:</div>
@@ -147,7 +147,7 @@
       <el-button style="margin-left: 15px;" type="primary" @click="multipleFileDownloads()">下载全部 </el-button>
 
       <div class="imgList">
-        <!-- <el-row>
+      <!-- <el-row>
         <el-form :inline="true" :model="ruleForm" class="demo-form-inline">
           <el-form-item label="材料类型：">
             <el-select v-model="ruleForm.region" placeholder="材料类型">
@@ -159,7 +159,7 @@
             <el-button type="primary" @click="getTable()">查询</el-button>
           </el-form-item>
         </el-form>
-      </el-row> -->
+              </el-row> -->
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
           :data="attachDocList">
 
@@ -190,6 +190,75 @@
           </template>
         </vxe-grid>
       </div>
+    </div>
+
+
+    <div class="fallback-info" v-if="fallbackInfoData.length > 0">
+      <div class="title">回退操作记录</div>
+      <div class="content">
+        <el-row :gutter="20" v-for="f in fallbackInfoData" :key="f.id + Date.now()">
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">时间：</div>
+              <div class="right" :title="f.updateTime">{{ f.updateTime }}</div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">操作人：</div>
+              <div class="right" :title="f.operator">{{ f.operator }}</div>
+            </div>
+          </el-col>
+
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">提交时间：</div>
+              <div class="right" :title="f.createTime">{{ f.createTime }}</div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">回退原因：</div>
+              <div class="right" :title="f.returnReason">{{ f.returnReason }}</div>
+            </div>
+          </el-col>
+        </el-row>
+      </div>
+
+    </div>
+
+    <div class="audit-records" v-if="detailInfo.auditRecordList&& detailInfo.auditRecordList.length > 0">
+      <div class="title">审核记录</div>
+      <div class="content">
+        <el-row :gutter="20" v-for="p in detailInfo.auditRecordList" :key="p.id + Date.now()">
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">时间：</div>
+              <div class="right" :title="p.processTime">{{ p.processTime }}</div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">操作人：</div>
+              <div class="right" :title="p.userName">{{ p.userName }}</div>
+            </div>
+          </el-col>
+
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">提交时间：</div>
+              <div class="right" :title="p.processStatus">{{ p.processStatus }}</div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="span-container">
+              <div class="left-title">审批意见：</div>
+              <div class="right" :title="p.systemMsg">{{ p.systemMsg }}</div>
+            </div>
+          </el-col>
+        </el-row>
+      </div>
+
     </div>
 
 
@@ -232,12 +301,15 @@
 
 <script>
 import { getRoadInfo, updateStatus } from '@/api/roadRelatedConstuction/index.js'
+import { fallbackInformation } from '@/api/clearanceRescue/index.js'
+
 import { downloadFile, viewFile, getDictList, downloadZip } from '@/api/common.js'
 import axios from 'axios';
 export default {
   data() {
     return {
-
+      // 回退信息
+      fallbackInfoData: [],
       attachDocList: [],
       // 许可列表
       licenseList: [],
@@ -434,6 +506,10 @@ export default {
       this.detailInfo = res.data;
       // console.log(this.detailInfo);
 
+      // 回退信息
+      let res2 = await fallbackInformation({ businessId: this.detailInfo.businessId, businessType: 'SL' })
+      this.fallbackInfoData = res2.data
+
       let data = await getDictList({ dictType: 'road_construct_type' })
 
       data.rows.map(item => {
@@ -477,7 +553,7 @@ export default {
 
 
       if (this.detailInfo?.attachList?.length > 0) {
-        this.detailInfo.attachList.map(t=>{
+        this.detailInfo.attachList.map(t => {
           t.label = '其他附属文件'
         })
         this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
@@ -628,10 +704,43 @@ export default {
 }
 
 
+
+.audit-records,
+.fallback-info {
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  margin-top: 20px;
+
+  .container,
+  .content {
+    margin-left: 47px;
+  }
+
+  .span-container {
+    display: flex;
+    margin-bottom: 30px;
+    align-items: center;
+
+    // .left {
+    //   width: 80px;
+    //   color: #333;
+    //   flex-shrink: 0;
+    // }
+
+    // .left-title {
+    //     margin-right: 15px;
+    // }
+
+    // .left-title1 {
+    //   width: 155px;
+    // }
+  }
+}
+
 .compensation-expenses {
   margin-top: 20px;
 }
-
 .com_details,
 .compensation-expenses {
   background: #FFFFFF;
@@ -646,6 +755,7 @@ export default {
   .span-container {
     display: flex;
     margin-bottom: 30px;
+    align-items: center;
 
     .left {
       width: 80px;

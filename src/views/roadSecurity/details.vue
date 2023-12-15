@@ -35,7 +35,7 @@
               @click="visible = !visible"
               >查看回放</el-button
             >
-            </el-popover> -->
+              </el-popover> -->
         <!-- <el-button
             style="margin-right: 10px"
             size="mini"
@@ -43,7 +43,7 @@
             slot="reference"
             @click="toLaneVideoMap(detailInfo)"
             >查看回放
-            </el-button> -->
+              </el-button> -->
           <el-button style="margin-right: 10px" type="warning" size="mini"
             v-if="detailInfo.status == 3 || detailInfo.status == 4" @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
         </div>
@@ -112,7 +112,7 @@
               <div class="left">巡查司机:</div>
               <div class="right">{{ detailInfo.driver }}</div>
             </div>
-            </div> -->
+              </div> -->
         <el-row>
           <el-col :span="4">
             <div class="tb_item">
@@ -435,7 +435,7 @@
 
 
 
-        </div> -->
+          </div> -->
 
       <div class="old-system-import" v-if="oldData.remark == '导入'">
         <ul>
@@ -508,7 +508,7 @@
               <div v-else>
                 {{ scope.row.roadDirectionDesc }}
               </div>
-              </template> -->
+                </template> -->
             </el-table-column>
             <el-table-column label="桩号" align="center">
               <template slot-scope="scope">
@@ -570,6 +570,50 @@
       </div>
     </div>
 
+    <div class="card" v-if="fallbackInfoData && fallbackInfoData.length > 0">
+      <div class="title">退回记录</div>
+      <div style="padding: 0 0 0 44px" v-for="f in fallbackInfoData" :key="f.id + Date.now()">
+        <el-row>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">时间:</div>
+                <div class="right" :title="f.updateTime">
+                  {{ f.updateTime }}
+                </div>
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">操作人:</div>
+                <div class="right" :title="f.operator">{{ f.operator }}</div>
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">提交时间:</div>
+                <div class="right" :title="f.createTime">
+                  {{ f.createTime }}
+                </div>
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">回退原因:</div>
+                <div class="right" :title="f.returnReason">{{ f.returnReason }}</div>
+              </div>
+            </div>
+          </el-col>
+        </el-row>
+      </div>
+    </div>
+
     <div class="card" v-if="detailInfo.processList && detailInfo.processList.length > 0">
       <div class="title">审核记录</div>
       <div style="padding: 0 0 0 44px" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
@@ -578,7 +622,7 @@
             <div class="tb_list" style="margin-top: 0">
               <div class="tb_item">
                 <div class="left">时间:</div>
-                <div class="right" :title="p.updateTime">
+                <div class="right" :title="p.processTime">
                   {{ p.processTime }}
                 </div>
               </div>
@@ -645,11 +689,15 @@
 <script>
 import { gettReportRoadInfo, reqjt } from "@/api/roadSecurity/index.js";
 import { gettVehicleInfo } from "@/api/common.js";
+import { fallbackInformation } from '@/api/clearanceRescue/index.js'
+
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
   data() {
     return {
+      // 回退记录
+      fallbackInfoData: [],
       // 旧系统导入数据
       oldData: [],
       src: process.env.VUE_APP_BASE_API,
@@ -752,7 +800,7 @@ export default {
       this.isVideoPreview = true;
     },
     toLaneRouteMap(row) {
-      console.log(row);
+      // console.log(row);
       this.$router.push({
         path: "/roadSecurity/laneRouteMap",
         query: {
@@ -807,6 +855,7 @@ export default {
       this.cllist = res2.rows;
       this.imgList = [];
       const id = this.$route.query.id;
+
       const res = await gettReportRoadInfo(id);
       console.log(res);
       res.data.childList?.forEach((item) => {
@@ -820,6 +869,13 @@ export default {
         }
       });
       this.detailInfo = res.data;
+
+      // 回退操作记录请求
+      let { data } = await fallbackInformation({ businessId: this.detailInfo.businessId, businessType: 'XC' })
+      this.fallbackInfoData = data
+
+      // console.log(data);
+
       this.detailInfo.nodeList = res.data.nodeList || [];
       if (this.detailInfo.nodeList.length > 0) {
         this.detailInfo.nodeList?.forEach((e) => {
