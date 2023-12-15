@@ -287,7 +287,13 @@
 
       <div class="progress">
         <div class="title">流程进度</div>
-        <div style="padding:16px 0 16px 44px">
+        <div style="padding:16px 0 16px 30px">
+          <div style="margin: 20px 0; display: flex; border-left: 5px solid #409eff">
+          <div style="margin-right: 50px; margin-left: 10px">
+           执行任务的总耗时：{{ detailInfo.sumConsumeTime }}
+          </div>
+          <!-- <div>巡查班长：{{ detailInfo.leader }}</div> -->
+        </div>
           <el-steps space="14%" :active="active">
             <el-step v-for="(item, index) in stepList" :key="index" :title="item.title" :status="item.status">
               <template slot="description">
@@ -772,7 +778,7 @@ export default {
 
       stepList: [
         {
-          title: '开始',
+          title: '通知',
           time: '',
           status: ''
         },
@@ -1025,12 +1031,12 @@ export default {
         // this.stepList[0].status = 'success'
       }
       if (this.detailInfo.ypdTime) {
-        this.stepList[0 + sss].time = this.detailInfo.ypdTime
+        this.stepList[0 + sss].time = this.detailInfo.incomingCallDate
         this.stepList[0 + sss].status = 'finish'
         this.active = 1
       }
       if (this.detailInfo.yksTime) {
-        this.stepList[1 + sss].time = this.detailInfo.yksTime
+        this.stepList[1 + sss].time = this.detailInfo.departureDate
         this.stepList[1 + sss].status = 'finish'
         this.active = 2
       }
