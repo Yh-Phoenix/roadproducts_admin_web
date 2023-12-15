@@ -582,7 +582,7 @@
 
 
       <div class="title_wrap" style="margin-top: 25px;" v-if="fallbackInfoData.length > 0">
-        <div class="title">退回操作记录</div>
+        <div class="title">回退操作记录</div>
         <div style="padding:16px 0 0 44px;" v-for="f in fallbackInfoData" :key="f.id + Date.now()">
           <el-row>
             <el-col :span="4">
@@ -606,6 +606,14 @@
                 <div class="tb_item">
                   <div class="left">提交时间:</div>
                   <div class="right" :title="f.createTime">{{ f.createTime }}</div>
+                </div>
+              </div>
+            </el-col>
+            <el-col :span="4">
+              <div class="tb_list" style="margin-top: 0">
+                <div class="tb_item">
+                  <div class="left">回退原因:</div>
+                  <div class="right" :title="f.returnReason">{{ f.returnReason }}</div>
                 </div>
               </div>
             </el-col>

@@ -17,6 +17,16 @@ export function getRoadLineOrgList(data) {
   })
 }
 
+// 查询非主线路段
+export function getUnMainLinkInfo(data) {
+  return request({
+    url: `/roadProducts/unMainLinkInfo/list`,
+    method: 'post',
+    data: data
+  })
+}
+
+
 // 路产类型列表-新增节点
 export function reqRoadTypeTreeAdd(data) {
   return request({

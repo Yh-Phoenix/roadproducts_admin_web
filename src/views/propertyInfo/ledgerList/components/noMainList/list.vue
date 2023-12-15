@@ -5,7 +5,6 @@
     <div>
       <div style="margin: 0 20px 15px">
         {{ formInline.roadTypeCode }}：
-
         <el-radio-group fill="#fdab35" @input="setInput" v-model="roadTypeName">
           <el-radio-button v-for="item in typeList" :key="item.value" :label="item.label"></el-radio-button>
         </el-radio-group>
@@ -60,7 +59,7 @@
 </template>
 
 <script>
-import { reqlistRoadInfoByType, reqUnMainRoadInfoDel } from "@/api/propertyInfo";
+import { reqlistRoadInfoByType, reqUnMainRoadInfoDel,getUnMainLinkInfo } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 const detailsNoDialog = () => import("./detailsNo");
 export default {
@@ -138,7 +137,7 @@ export default {
         },
         {
           title: "互通名称",
-          field: "interflowDesc",
+          field: "interFlowDesc",
           align: "center",
         },
         // {
@@ -216,7 +215,7 @@ export default {
         },
         {
           title: "收费站名称",
-          field: "roadDesc",
+          field: "tollStationDesc",
           align: "center",
         },
         {
@@ -335,11 +334,11 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
-        lineType: '2'
+        // lineType: '2'
       };
-      if (this.roadTypeName == '连接线') {
-        param.lineType = '3'
-      }
+      // if (this.roadTypeName == '连接线') {
+      //   param.lineType = '3'
+      // }
       param.roadTypeName = ''
       param.roadTypeCode = ''
 
@@ -351,7 +350,8 @@ export default {
       }
    
       // console.log(param);
-      const res = await reqlistRoadInfoByType(param);
+      // const res = await reqlistRoadInfoByType(param);
+      const res = await getUnMainLinkInfo(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       this.table.loading = false;

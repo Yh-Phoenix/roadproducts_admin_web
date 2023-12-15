@@ -117,7 +117,7 @@
                             }}km/h</div>
                             <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
                             <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
-                                info.location
+                                info.location||info.patrolRoadName
                             }}</div>
                             <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
                                 info.statusName }}
@@ -348,7 +348,8 @@ export default {
                 info.usrName = res.data.patrolUserName
                 info.startTime = res.data.yksTime
                 info.startTime = res.data.yksTime
-                info.location = res.data?.childList[0]?.location
+                // console.log(res.data.childList[0]);
+                info.location = res.data?.patrolRoadName
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
             } else {
                 res = await getInfo(data.id)
@@ -359,7 +360,7 @@ export default {
                 info.statusName = res.data.statusName
                 info.usrName = res.data.personnel
                 info.startTime = res.data.yksTime
-                info.location = res.data?.nodeList[0]?.locationName
+                info.location = res.data?.nodeList[0]?.locationName 
                 info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
             }
             const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
