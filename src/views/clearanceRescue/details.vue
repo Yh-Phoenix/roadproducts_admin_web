@@ -967,7 +967,7 @@ export default {
       // console.log(this.detailInfo);
       // let { data } = await fallbackInformation({ id: this.$route.query.id })
       // 回退信息
-      let { data } = await fallbackInformation({ businessId: this.detailInfo.workNumber })
+      let { data } = await fallbackInformation({ businessId: this.detailInfo.workNumber,businessType: 'QZ'  })
       this.fallbackInfoData = data
       // console.log(data);
 
@@ -1006,6 +1006,7 @@ export default {
           // }
         })
       };
+      
       let sss = 0;
       if (this.detailInfo.transfer != null) {
         this.stepList.unshift({

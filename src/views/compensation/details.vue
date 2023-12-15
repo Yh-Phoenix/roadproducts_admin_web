@@ -38,7 +38,7 @@
               <div class="left">记录时间:</div>
               <div class="right">{{ detailInfo.reportTime }}</div>
             </div>
-                        </div> -->
+                            </div> -->
           <!--        </div>-->
           <!--        <div style="display: flex; align-items: center">-->
           <div class="tb_item">
@@ -64,13 +64,13 @@
         <!-- <div class="tb_item">
             <div class="left">关联事件:</div>
             <div class="right">{{ detailInfo.accidentId }}</div>
-                        </div> -->
+                            </div> -->
         <!-- <div class="tb_item">
             <div class="left">事故类型:</div>
             <div class="right">{{ sglx.filter(e => e.dictValue == detailInfo.accidentType)[0] && sglx.filter(e =>
               e.dictValue
               == detailInfo.accidentType)[0].dictLabel }}</div>
-                        </div> -->
+                            </div> -->
           <!--        </div>-->
           <el-row :gutter="20">
             <el-col :span="4">
@@ -242,7 +242,7 @@
                     handlerList.filter((e) => e.userId == detailInfo.handler)[0] &&
                     handlerList.filter((e) => e.userId == detailInfo.handler)[0]
                       .nickName
-                                }} -->
+                                    }} -->
                 </div>
               </div>
             </el-col>
@@ -308,7 +308,7 @@
             <div style="margin-right:10px">{{ item.name }}:</div>
             <div class="right">{{ item.subtotal }}元</div>
           </div>
-                      </div> -->
+                          </div> -->
         </div>
 
         <div v-if="!detailInfo.remark" class="total" style="padding: 15px; text-align: right; width: 80%; margin: 0 auto">
@@ -342,7 +342,7 @@
                   : "简易"
               }}
             </div>
-                        </div> -->
+                            </div> -->
           <div class="tb_item item1">
             <div class="left">开始处理时间:</div>
             <div class="right">{{ detailInfo.date }}</div>
@@ -352,11 +352,11 @@
             <div class="right">
               {{ detailInfo.isHandle == 1 ? "办结" : "未办结" }}
             </div>
-                        </div> -->
+                            </div> -->
         <!-- <div class="tb_item">
             <div class="left">处理时间:</div>
             <div class="right">{{ detailInfo.time }}</div>
-                        </div> -->
+                            </div> -->
           <div class="tb_item">
             <div class="left">应收金额:</div>
             <div class="right">{{ detailInfo.claimAmount }}元</div>
@@ -398,7 +398,7 @@
 
       <!-- <div class="document-title" style="margin: 15px auto ;width: 80%;">
           <el-button style="margin-left: 40px;" @click="lookUpBook(0)" type="primary">查看文书填报</el-button>
-                      </div> -->
+                          </div> -->
 
         <el-row>
           <el-col style="display: flex; justify-content: end" :span="23">
@@ -454,7 +454,7 @@
               </div>
             </li>
           </ul>
-                      </div> -->
+                          </div> -->
       </div>
 
       <div v-if="!detailInfo.remark" class="progress">
@@ -471,6 +471,32 @@
             </el-step>
           </el-steps>
         </div>
+      </div>
+
+      <div class="record" v-if="detailInfo.auditRecordList&& detailInfo.auditRecordList.length > 0">
+        <div class="title">审核记录</div>
+        <div style="display: flex; margin-top: 35px">
+
+          <div class="tb_item item1">
+            <div class="left">时间：</div>
+            <div class="right" :title="p.processTime">{{ detailInfo.date }}</div>
+          </div>
+
+          <div class="tb_item">
+            <div class="left">应收金额:</div>
+            <div class="right">{{ detailInfo.claimAmount }}元</div>
+          </div>
+          <div class="tb_item">
+            <div class="left">实收金额:</div>
+            <div class="right">{{ detailInfo.receivedAmount }}元</div>
+          </div>
+          <div class="tb_item">
+            <div class="left">未收金额:</div>
+            <div class="right">{{ detailInfo.unreceivedAmount }}元</div>
+          </div>
+        </div>
+
+   
       </div>
 
       <!--      <div class="title">相关材料</div>-->
@@ -505,7 +531,7 @@
             <el-button @click="setBtnStatus(4)" :type="ruleForm.status == 4 ? 'warning' : ''">通过</el-button>
             <el-button @click="setBtnStatus(1)" :type="ruleForm.status == 1 ? 'warning' : ''">不通过</el-button>
           <!-- <el-button @click="setBtnStatus(5)" :type="ruleForm.status == 5 ? 'primary' : ''">终止</el-button>
-                        <el-button @click="setBtnStatus(7)" :type="ruleForm.status == 7 ? 'primary' : ''">忽略</el-button> -->
+                            <el-button @click="setBtnStatus(7)" :type="ruleForm.status == 7 ? 'primary' : ''">忽略</el-button> -->
           </el-form-item>
           <el-form-item label="审批结果" v-else>
             {{ detailInfo.approvalResult }}
@@ -629,7 +655,7 @@ export default {
           label: "高速公路路产损坏调查表",
           state: 0,
         },
-    
+
       ],
 
       table: {
