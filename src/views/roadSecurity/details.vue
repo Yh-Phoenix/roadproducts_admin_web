@@ -896,8 +896,8 @@ export default {
         this.stepList[0 + sss].status = "finish";
         this.active = 1;
       }
-      if (this.detailInfo.yksTime) {
-        this.stepList[1 + sss].time = this.detailInfo.yksTime;
+      if (this.detailInfo.childList[0] && this.detailInfo.childList[0].startTime) {
+        this.stepList[1 + sss].time = this.detailInfo.childList[0].startTime;
         this.stepList[1 + sss].status = "finish";
         this.active = 2;
       }
@@ -906,8 +906,8 @@ export default {
         this.stepList[2 + sss].status = "finish";
         this.active = 3;
       }
-      if (this.detailInfo.jsTime) {
-        this.stepList[3 + sss].time = this.detailInfo.jsTime;
+      if (this.detailInfo.childList[0] && this.detailInfo.childList[0].endTime) {
+        this.stepList[3 + sss].time = this.detailInfo.childList[0].endTime;
         this.stepList[3 + sss].status = "finish";
         this.active = 4;
       }
