@@ -1,24 +1,63 @@
 <!-- 8/1换完新地图 -->
 <template>
   <div class="app_container" v-loading="loading">
-    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="startPosition.lng ? 12:8" :scroll-wheel-zoom="true"
-               :double-click-zoom="false" :center="startPosition.lng ? startPosition:baiduMap.center" @ready="ready" >
-      <newPolyline :path="polylinePath" stroke-color="green" :stroke-opacity="1" arrow
-                   :stroke-weight="4" :icons="icons"></newPolyline>
+    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="startPosition.lng ? 12 : 8" :scroll-wheel-zoom="true"
+      :double-click-zoom="false" :center="startPosition.lng ? startPosition : baiduMap.center" @ready="ready">
+      <newPolyline :path="polylinePath" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4" :icons="icons">
+      </newPolyline>
       <!-- 行驶中车辆图标 -->
-      <bm-marker :top="true" v-if="carPosition" :position="carPosition"  :icon="{
+      <bm-marker :top="true" v-if="carPosition" :position="carPosition" :icon="{
         url: newCar,
         size: { width: 40, height: 50 },
-      }"       :offset="{ width: 2, height: -18 }"></bm-marker>
+      }" :offset="{ width: 2, height: -18 }" ></bm-marker>
+
+      <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="startPosition" :show="showTooltip">
+        <div class="overlay_xx">
+          <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
+            【{{
+              info.title }}】{{ info.vehcli }}
+          </div>
+          <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
+            info.typeName }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
+          }}
+          </div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
+          }}km/h</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
+            info.location || info.patrolRoadName
+          }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
+            info.statusName }}
+          </div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
+            1 ?
+            '巡查' :
+            '清障' }}人员：{{ info.usrName }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
+            1 ?
+            '巡查' :
+            '清障' }}开始时间：{{ info.startTime }}
+          </div>
+          <div style="padding:0 12px 4px;text-align:left;">
+            <img src="@/assets/shipin.png" @click="handleSP(info)"
+              style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
+            <img @click="toLaneRouteMap()" src="@/assets/guiji.png" style="width:20px;height:20px;cursor: pointer;"
+              alt="">
+          </div>
+        </div>
+      </bm-info-window> -->
+
       <!-- 清障救援事件发生点 -->
-            <bm-marker :top="true" v-if="savePositon" :position="savePositon" :icon="{
-       url: mapSave,
-       size: { width: 64, height: 64 },
-     }" :offset="{ width: 2, height: -18 }"></bm-marker>
-      <bm-marker :top="true" :position="startPosition" :icon="{
-       url: mapStart,
-       size: { width: 36, height: 44 },
-     }" :offset="{ width: 2, height: -18 }"></bm-marker>
+      <bm-marker :top="true" v-if="savePositon" :position="savePositon" :icon="{
+        url: mapSave,
+        size: { width: 64, height: 64 },
+      }" :offset="{ width: 2, height: -18 }"></bm-marker>
+
+      <bm-marker :top="true"  :position="startPosition" :icon="{
+        url: mapStart,
+        size: { width: 36, height: 44 },
+      }" :offset="{ width: 2, height: -18 }"></bm-marker>
       <!-- 图标点·结束 -->
       <bm-marker :top="true" :position="endPosition" v-if="endPosition.lng && endPosition.lat" :icon="{
         url: mapEnd,
@@ -34,16 +73,8 @@
     <div class="tree_wrap" v-if="isShow">
       <div class="t_title1">进行中工单列表</div>
       <!-- <div class="t_title2">路网巡查任务</div> -->
-      <el-tree
-        :data="data"
-        :props="defaultProps"
-        default-expand-all
-        node-key="id"
-        ref="tree"
-        class="xxx_tree"
-        highlight-current
-        @node-click="nodeClick"
-      >
+      <el-tree :data="data" :props="defaultProps" default-expand-all node-key="id" ref="tree" class="xxx_tree"
+        highlight-current @node-click="nodeClick">
       </el-tree>
       <!-- <div class="t_title2">清障救援任务</div> -->
     </div>
@@ -61,31 +92,34 @@ import {
   reqListLatestInfos,
   reqTRoadProductsGpsLs,
 } from "@/api/roadSecurity/index.js";
-import {getInfo} from "@/api/clearanceRescue/index.js";
-import {getFindLatestGps, searchStory,searchNow} from "@/api/home.js";
+import { getInfo } from "@/api/clearanceRescue/index.js";
+import { getFindLatestGps, searchStory, searchNow } from "@/api/home.js";
 import moment from "moment";
 import newPolyline from "@/components/Newpolyline";
 
 export default {
   watch: {},
-  components: {newPolyline},
+  components: { newPolyline },
   data() {
     return {
+      showTooltip: true,
+      info: [],
+      positionx: {},
       // 车旋转角度
-      carRotation:null,
-      carPosition:null,
-      savePositon:null,
-      BMap:null,
-      newCar:require('@/assets/images/greencar.png'),
-      mapCar1:null,
+      carRotation: null,
+      carPosition: null,
+      savePositon: null,
+      BMap: null,
+      newCar: require('@/assets/images/greencar.png'),
+      mapCar1: null,
       mapCar: require('@/assets/images/car.png'),
-      mapCarLeft:require('@/assets/images/car1.png'),
+      mapCarLeft: require('@/assets/images/car1.png'),
       mapStart: require('@/assets/images/laneRouteStart.png'),
       mapEnd: require('@/assets/images/laneRouteEnd.png'),
-      mapSave:require('@/assets/images/救援服务.png'),
-      icons:[],
-      startPosition: {lng: null, lat: null},
-      endPosition: {lng: null, lat: null},
+      mapSave: require('@/assets/images/救援服务.png'),
+      icons: [],
+      startPosition: { lng: null, lat: null },
+      endPosition: { lng: null, lat: null },
       loading: false,
       // endPosition: {lng: 116.423493, lat: 39.907445},
       polylinePath: [
@@ -97,7 +131,7 @@ export default {
       ],
       isShow: false,
       isShowLoading: false,
-  
+
       // 车辆信息
       carData: {},
       lwData: {}, // 信息框数据
@@ -106,7 +140,7 @@ export default {
         show: true,
         dragging: true,
         zoom: 10,
-        center: {lng: 112.534529, lat: 37.890675}, // 地图展示中心点坐标
+        center: { lng: 112.534529, lat: 37.890675 }, // 地图展示中心点坐标
         indexCode: "",
         path: [],
       },
@@ -119,7 +153,7 @@ export default {
       bmLabelMap: {
         // 信息框·数据集
         isBmLabel: false,
-        position: {lng: 112.549248, lat: 37.857014},
+        position: { lng: 112.549248, lat: 37.857014 },
         nodeData: "",
       },
       defaultProps: {
@@ -153,22 +187,77 @@ export default {
   methods: {
     ready({ BMap, map }) {
       this.BMap = BMap
-  },
+    },
+
+    // async handlePoint(data) {
+    //   this.showTooltip = false
+    //   let res = ''
+    //   let info = {}
+    //   if (data.type == 1) {
+    //     res = await gettReportRoadInfo(data.id)
+    //     info.title = res.data.companyDesc + res.data.orgDesc
+    //     info.vehcli = res.data.patrolNub
+    //     info.typeName = '路网巡查'
+    //     info.type = data.type
+    //     info.statusName = res.data.statusName
+    //     info.usrName = res.data.patrolUserName
+    //     info.startTime = res.data.yksTime
+    //     info.startTime = res.data.yksTime
+    //     // console.log(res.data.childList[0]);
+    //     info.location = res.data?.patrolRoadName
+    //     info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
+    //   } else {
+    //     res = await getInfo(data.id)
+    //     info.title = res.data.company + res.data.orgDesc
+    //     info.vehcli = res.data.wreckerNumber
+    //     info.typeName = '清障救援'
+    //     info.type = data.type
+    //     info.statusName = res.data.statusName
+    //     info.usrName = res.data.personnel
+    //     info.startTime = res.data.yksTime
+    //     info.location = res.data?.nodeList[0]?.locationName
+    //     info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+    //   }
+    //   const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
+    //   // const res2 = await getFindLatestGps('f6f3b847ae434ae8af11a3ff7737ed90')
+    //   info.id = data.id
+    //   info.speed = res2.data[0]?.speed
+    //   this.info = info
+    //   setTimeout(() => {
+    //     this.positionx = { lat: data.lat, lng: data.lng }
+    //     this.showTooltip = true
+    //   }, 0)
+    // },
+
     // 获取路网巡查详情
     async getRwData(data) {
       await gettReportRoadInfo(data).then(
         res => {
           this.carData = res.data
-          this.startPosition = {lng: Number(res.data.childList[0]?.lng), lat: Number(res.data.childList[0]?.lat)}
+          this.startPosition = { lng: Number(res.data.childList[0]?.lng), lat: Number(res.data.childList[0]?.lat) }
           if (res.data.childList[0]?.endLng) {
-            this.endPosition = {lng: Number(res.data.childList[0]?.endLng), lat: Number(res.data.childList[0]?.endLat)}
+            this.endPosition = { lng: Number(res.data.childList[0]?.endLng), lat: Number(res.data.childList[0]?.endLat) }
           }
+
+          // let info = {}
+          // info.title = res.data.companyDesc + res.data.orgDesc
+          // info.vehcli = res.data.patrolNub
+          // info.typeName = '路网巡查'
+          // info.type = this.$route.query.type
+          // info.statusName = res.data.statusName
+          // info.usrName = res.data.patrolUserName
+          // info.startTime = res.data.yksTime
+          // info.startTime = res.data.yksTime
+          // info.location = res.data?.patrolRoadName
+          // info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
+          // this.info = info
+
         }
       )
-      if(!this.isShow){
-        this.getPoition({relationId: data, pageSize: 5000})
-      }else{
-        this.getNowPoition({beginTime:this.carData.createTime,endTime:moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),vehiclePlate:this.carData.patrolNub,pageSize: 5000})
+      if (!this.isShow) {
+        this.getPoition({ relationId: data, pageSize: 5000 })
+      } else {
+        this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
       }
 
     },
@@ -181,24 +270,38 @@ export default {
               this.startPosition.lng = Number(item.lng)
               this.startPosition.lat = Number(item.lat)
             }
-            if(item.rStatus == 2){
-              this.savePositon = {lng:Number(item.lng),lat:Number(item.lat)}
+            if (item.rStatus == 2) {
+              this.savePositon = { lng: Number(item.lng), lat: Number(item.lat) }
             }
             if (item.rStatus == 5 && item.lng && item.lat) {
               this.endPosition.lng = Number(item.lng)
               this.endPosition.lat = Number(item.lat)
             }
           })
-          if(!this.isShow){
-        this.getPoition({relationId: data, pageSize: 5000})
-      }else{
-        this.getNowPoition({beginTime:this.carData.createTime,endTime:moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),vehiclePlate:this.carData.patrolNub,pageSize: 5000})
-      }
+
+          // let info = {}
+          // info.title = res.data.company + res.data.orgDesc
+          // info.vehcli = res.data.wreckerNumber
+          // info.typeName = '清障救援'
+          // info.type = this.$route.query.type
+          // info.statusName = res.data.statusName
+          // info.usrName = res.data.personnel
+          // info.startTime = res.data.yksTime
+          // info.location = res.data?.nodeList[0]?.locationName
+          // info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+          // this.info = info
+
+          if (!this.isShow) {
+            this.getPoition({ relationId: data, pageSize: 5000 })
+          } else {
+            this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
+          }
         }
       )
     },
     //   获取历史轨迹坐标点
     async getPoition(data) {
+      console.log(data);
       this.loading = true
       this.polylinePath = []
       let arr = []
@@ -207,22 +310,22 @@ export default {
         res => {
           res.rows.map((item) => {
             if (item.latitude && item.longitude)
-              arr.push({lng: Number(item.longitude), lat: Number(item.latitude)})
+              arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
           })
-          if(arr.length == 1){
+          if (arr.length == 1) {
             this.$message.warning("当前工单没有历史轨迹！")
-            this.endPosition ={lng: null, lat: null}
-          }else{
+            this.endPosition = { lng: null, lat: null }
+          } else {
             this.polylinePath = arr
-            if(this.polylinePath.length != 1){
-            let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
-              scale: 0.6, // 图标缩放大小
-              strokeColor: "#fff", // 设置矢量图标的线填充颜色
-              strokeWeight: "2" // 设置线宽
-            });
-            let icons = new BMap.IconSequence(sy, "10%", "3%");
-            this.icons.push(icons)
-          }
+            if (this.polylinePath.length != 1) {
+              let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
+                scale: 0.6, // 图标缩放大小
+                strokeColor: "#fff", // 设置矢量图标的线填充颜色
+                strokeWeight: "2" // 设置线宽
+              });
+              let icons = new BMap.IconSequence(sy, "10%", "3%");
+              this.icons.push(icons)
+            }
             if (this.endPosition.lng) this.polylinePath.push(this.endPosition)
           }
           this.loading = false
@@ -230,34 +333,34 @@ export default {
       )
     },
     // 获取实时轨迹坐标点
-    async getNowPoition(data){
+    async getNowPoition(data) {
       this.loading = true
       this.polylinePath = []
       let arr = []
       arr.push(this.startPosition)
-          await searchNow(data).then(
-            res=>{
-              res.data.map((item) => {
+      await searchNow(data).then(
+        res => {
+          res.data.map((item) => {
             if (item.latitude && item.longitude)
-              arr.push({lng: Number(item.longitude), lat: Number(item.latitude)})
+              arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
           })
           this.polylinePath = arr
-          if(this.polylinePath.length > 1){
-            this.carRotation = this.getAngle(this.polylinePath[this.polylinePath.length -2],this.polylinePath[this.polylinePath.length -1])
-            if(this.carRotation>90 && this.carRotation<180){
+          if (this.polylinePath.length > 1) {
+            this.carRotation = this.getAngle(this.polylinePath[this.polylinePath.length - 2], this.polylinePath[this.polylinePath.length - 1])
+            if (this.carRotation > 90 && this.carRotation < 180) {
               this.mapCar1 = this.mapCarLeft
-              this.carRotation = this.carRotation -90
-            }else if(this.carRotation>180&& this.carRotation<270){
+              this.carRotation = this.carRotation - 90
+            } else if (this.carRotation > 180 && this.carRotation < 270) {
               this.mapCar1 = this.mapCarLeft
-              this.carRotation = this.carRotation -180
-            }else if(this.carRotation>270){
+              this.carRotation = this.carRotation - 180
+            } else if (this.carRotation > 270) {
               this.mapCar1 = this.mapCar
-              this.carRotation = this.carRotation -270
+              this.carRotation = this.carRotation - 270
             }
-            else{
+            else {
               this.mapCar1 = this.mapCar
             }
-            this.carPosition = this.polylinePath[this.polylinePath.length -1]
+            this.carPosition = this.polylinePath[this.polylinePath.length - 1]
             let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
               scale: 0.6, // 图标缩放大小
               strokeColor: "#fff", // 设置矢量图标的线填充颜色
@@ -267,8 +370,8 @@ export default {
             this.icons.push(icons)
           }
           this.loading = false
-            }
-          )
+        }
+      )
     },
     // 计算车辆位置的角度
     getAngle(startPoint, endPoint) {
@@ -289,13 +392,13 @@ export default {
       return angle;
     },
     async getInWorkOrder() {
-      let {data} = await reqInWorkOrder();
+      let { data } = await reqInWorkOrder();
       this.data = data;
       const id = this.$route.query.id;
       const type = this.$route.query.type;
       if (id) {
         const ids = this.$route.query.id;
-        if(!ids){
+        if (!ids) {
           this.setCheckedKeys([id]);
         }
         // this.nodeClick({id, type}, {}, {});
@@ -306,7 +409,7 @@ export default {
       this.$refs.tree.setCheckedKeys(ls);
     },
     nodeClick(e, n, v) {
-  
+
       this.setCheckedKeys([]);
       // this.baiduMap.path = [];
       // console.log({
@@ -332,6 +435,16 @@ export default {
 .app_container {
   width: 100%;
   position: relative;
+
+  .overlay_xx {
+        margin: 4px 0;
+        font-size: 14px;
+        width: 100%;
+        background-color: #FFFFFF;
+        color: #000;
+        border: 2px solid #FF6000;
+        box-sizing: border-box;
+    }
 
   .mapBox {
     width: 100%;
@@ -379,11 +492,11 @@ export default {
 }
 </style>
 <style>
-.xxx_tree.el-tree--highlight-current .el-tree-node > .el-tree-node__children > .is-checked > .el-tree-node__content > .el-tree-node__label {
+.xxx_tree.el-tree--highlight-current .el-tree-node>.el-tree-node__children>.is-checked>.el-tree-node__content>.el-tree-node__label {
   color: #ff6000 !important;
 }
 
-.xxx_tree.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+.xxx_tree.el-tree--highlight-current .el-tree-node.is-current>.el-tree-node__content {
   color: #ff6000 !important;
 }
 </style>

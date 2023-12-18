@@ -502,7 +502,7 @@ export default {
     },
     async getMainRoadInfoData() {
       const user = this.$store.getters.userInfo;
-      if (user.admin) {
+      if (user.companyId==99) {
         const res = await getMainRoadInfoList({ orgId: '' })
         res.rows.forEach(e => {
           e.ldfxList = [
@@ -730,6 +730,8 @@ export default {
       }
       this.ruleForm.rampDesc = this.rampList.filter(e => e.rampCode == this.ruleForm.rampCode)[0]?.rampDesc
       this.ruleForm.accidentRoad = this.sgldList.filter(e => e.id == this.ruleForm.accidentRoad)[0]?.roadDesc
+    //  console.log(this.ruleForm);
+    //  return
       addTReportClaimInfo(this.ruleForm, url)
         .then((res) => {
           let { code } = res;

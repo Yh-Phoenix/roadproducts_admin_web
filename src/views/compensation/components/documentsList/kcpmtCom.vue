@@ -45,7 +45,7 @@ export default {
     props: ['data'],
     data() {
         return {
-            date:'',
+            date: '',
             imgPath: '',
             print: {
                 id: 'print',
@@ -72,11 +72,11 @@ export default {
 
         // console.log(this.data);
         this.imgPath = process.env.VUE_APP_BASE_API
-        this.date =  this.data.recordDate?moment('2023-12-01').format("YYYY年MM月DD日"): ''
+        this.date = this.data.recordDate ? moment(this.data.recordDate).format("YYYY年MM月DD日") : ''
 
     }
 }
-</script>
+</script> 
 
 <style lang="scss" scoped>
 .kcpmt-com {
@@ -99,13 +99,13 @@ export default {
         padding: 15px;
         border: 1px solid black !important;
 
-        display:flex;
+        display: flex;
         justify-content: space-between;
 
 
         span {
             // min-width: 25%;
-            
+
         }
     }
 }

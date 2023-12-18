@@ -361,6 +361,7 @@ export default {
         companyId: [{ required: true, message: "请选择", trigger: "change" }],
         rwksTime: [{ required: true, message: "请选择", trigger: "change" }],
         rwjsTime: [{ required: true, message: "请选择", trigger: "change" }],
+        qfrqTime: [{ required: true, message: "请选择", trigger: "change" }],
 
         patrolDate: [{ required: true, message: "请选择", trigger: "change" }],
         date: [{ required: true, message: "请选择日期", trigger: "blur" }],

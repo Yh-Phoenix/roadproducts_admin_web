@@ -43,7 +43,7 @@
           <el-button @click="toDel(row)" v-if="row.status == 0" type="text">取消</el-button> -->
 
           <div class="btn-group">
-            <el-button v-if="roleKey" style="width: 61px; padding: 7px;" type="primary" @click="toDel(row)">取消</el-button>
+            <el-button  style="width: 61px; padding: 7px;" type="primary" @click="toDel(row)">取消</el-button>
             <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
             <el-button icon="el-icon-edit" style="width: 61px; padding: 7px;" @click="toEdit(row)" type="success">
               修改</el-button>
