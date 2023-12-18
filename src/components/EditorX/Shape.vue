@@ -284,9 +284,17 @@ export default {
             this.$store.commit('setClickComponentStatus', true)
             e.stopPropagation()
             e.preventDefault()
-
-            const style = { ...this.defaultStyle }
-
+            let fontSize = null
+            if(this.defaultStyle.height<50){
+                fontSize=18
+            }else if(this.defaultStyle.height<100){
+                fontSize=30
+            }else if(this.defaultStyle.height<200){
+                fontSize=32
+            }else{
+                fontSize=40
+            }
+            const style = { ...this.defaultStyle,fontSize:fontSize}
             // 组件宽高比
             const proportion = style.width / style.height
 
@@ -338,7 +346,6 @@ export default {
                     curPoint,
                     symmetricPoint,
                 })
-
                 this.$store.commit('setShapeStyle', style)
             }
 
