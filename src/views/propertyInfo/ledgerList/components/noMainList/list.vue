@@ -313,12 +313,12 @@ export default {
     },
     handleEdit(row) {
 
-      this.$refs.details.getInfo(row.roadId);
+      this.$refs.details.getInfo(row.id);
       this.$refs.details.setUrl("edit");
       this.$refs.details.setIsShowBtn(true);
     },
     handleDetail(row) {
-      this.$refs.details.getInfo(row.roadId);
+      this.$refs.details.getInfo(row.id);
       this.$refs.details.setIsShowBtn(false);
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -329,7 +329,7 @@ export default {
 
     async getData(data) {
       this.table.loading = true;
-
+ 
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,

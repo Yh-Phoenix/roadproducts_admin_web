@@ -338,7 +338,7 @@ export default {
                     curPoint,
                     symmetricPoint,
                 })
-
+                
                 this.$store.commit('setShapeStyle', style)
             }
 

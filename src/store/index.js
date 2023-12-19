@@ -101,12 +101,13 @@ mutations: {
         state.curComponentIndex = index
     },
 
-    setShapeStyle({ curComponent }, { top, left, width, height, rotate }) {
+    setShapeStyle({ curComponent }, { top, left, width, height, rotate,fontSize }) {
         if (top) curComponent.style.top = Math.round(top)
         if (left) curComponent.style.left = Math.round(left)
         if (width) curComponent.style.width = Math.round(width)
         if (height) curComponent.style.height = Math.round(height)
         if (rotate) curComponent.style.rotate = Math.round(rotate)
+        if(fontSize) curComponent.style.fontSize = Math.round(fontSize)
     },
 
     setShapeSingleStyle({ curComponent }, { key, value }) {
