@@ -485,7 +485,7 @@ export default {
     },
     // 回退方法
     handleFallback(data) {
-      console.log(data);
+    
 
       this.$confirm(`此操作将回退${data.businessId}该工单, 是否继续?`, "提示", {
         confirmButtonText: "确定",
@@ -507,6 +507,7 @@ export default {
                 businessId: data.businessId,
                 returnReason: value,
                 businessType: "XC",
+                rId:data.id
               }).then((res) => {
                 this.getData();
                 this.$message({
