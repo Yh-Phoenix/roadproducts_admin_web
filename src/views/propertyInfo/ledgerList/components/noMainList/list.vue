@@ -29,11 +29,11 @@
         </template>
 
         <template #startLineMileage="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.startLineMileage }}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.startLineKmLevel?'k'+r.startLineKmLevel: r.startLineKmLevel}}{{ r.startLineMLevel ?'+'+r.startLineMLevel:r.startLineMLevel}}</p>
         </template>
 
         <template #endLineMileage="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.endLineMileage }}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.endLineKmLevel?'k'+r.endLineKmLevel: r.endLineKmLevel}}{{ r.endLineMLevel ?'+'+r.endLineMLevel:r.endLineMLevel}}</p>
         </template>
 
         <template #highWayWidth="{ row }">
@@ -220,12 +220,12 @@ export default {
         },
         {
           title: "连接线长度",
-          field: "highWayWidth",
+          field: "linkWidth",
           align: "center",
         },
         {
           title: "连接线宽度",
-          field: "highWayLength",
+          field: "linkLength",
           align: "center",
         },
         {
@@ -284,7 +284,7 @@ export default {
       })
         .then(() => {
           
-          reqUnMainRoadInfoDel(row.roadId)
+          reqUnMainRoadInfoDel(row.id)
             .then((res) => {
               // console.log({
               //   res: res,

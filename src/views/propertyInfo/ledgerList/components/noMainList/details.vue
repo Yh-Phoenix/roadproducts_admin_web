@@ -242,6 +242,7 @@ import {
   reqUnMainLinkInfoAdd,
   getUnMainLinkInfo,
   reqUnMainLinkInfoInfo,
+  reqRoadTypeList
 } from "@/api/propertyInfo";
 export default {
   props: {
@@ -467,9 +468,9 @@ export default {
         // ...formInline,
         pageNum: 1,
         pageSize: 99,
-        relationId:this.ruleForm.relationId
+        // relationId:this.ruleForm.relationId
       };
-      const res = await getUnMainLinkInfo(param);
+      const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
 
       // 公司列表获取
@@ -643,9 +644,9 @@ export default {
         // orgId: this.$store.getters.userInfo.dept.deptId,
         pageNum: 1,
         pageSize: 99,
-        relationId:this.ruleForm.relationId
+        // relationId:this.ruleForm.relationId
       };
-      const res1 = await getUnMainLinkInfo(param);
+      const res1 = await reqRoadTypeList(param);
       this.roadList = res1.rows;
 
       this.roadList.map(t => {

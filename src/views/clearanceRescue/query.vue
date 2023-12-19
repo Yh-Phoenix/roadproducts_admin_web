@@ -463,7 +463,7 @@ export default {
       const res = await getClearanceRescueQuery(param);
       this.table.datas = res.rows;
       this.table.datas.map((d) => {
-        d.nodeList.map((t) => {
+        d?.nodeList?.map((t) => {
           if ((t.optNotDrive == 1) & (t.rStatus == 1)) {
             d.qzfwf = 0;
           }
