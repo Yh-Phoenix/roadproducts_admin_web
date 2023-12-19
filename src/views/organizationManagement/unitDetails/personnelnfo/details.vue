@@ -129,9 +129,10 @@
           <el-col :span="9">
             <el-form-item label="其他所属部门：" prop="secondDeptId">
 
-              <el-cascader v-model="ruleForm.secondDeptId" popper-class="cascader" ref="otherCascader"
+              <el-cascader v-model="ruleForm.secondDeptId" popper-class="org_cascader" ref="otherCascader"
                 :key="otherCascaderKey" :options="DWList2" @change="otherHandleChange"
-                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+                :props="{ value: 'id', checkStrictly: true, emitPath: false, multiple: true }"
+                expand-trigger="hover"></el-cascader>
             </el-form-item>
           </el-col>
 
@@ -394,9 +395,9 @@ export default {
     // 其他所属部门级联选择器
     otherHandleChange(id) {
       console.log(this.ruleForm);
-      if (this.$refs.otherCascader) {
-        this.$refs.otherCascader.dropDownVisible = false
-      }
+      // if (this.$refs.otherCascader) {
+      //   this.$refs.otherCascader.dropDownVisible = false
+      // }
     },
 
     // 根据身份证获取年龄
@@ -504,14 +505,23 @@ export default {
 
           this.ruleForm.deptId = this.ruleForm.orgId;
           this.ruleForm.deptName = this.ruleForm.orgDesc;
+          // console.log(this.ruleForm);
 
           if (this.isShowLoading) return;
           this.isShowLoading = true;
 
 
-          // console.log(this.ruleForm);
+          let param = {
+            ...this.ruleForm
+          }
+
+
+          param.secondDeptId = this.ruleForm.secondDeptId ? this.ruleForm.secondDeptId.join(',') : ''
+          // console.log(param);
+
+          // console.log(this.ruleForm.secondDeptId);
           // return
-          listUserAdd(this.ruleForm, mod)
+          listUserAdd(param, mod)
             .then((res) => {
               // console.log({
               //   res: res,
@@ -575,8 +585,9 @@ export default {
       this.ruleForm.roleIds = res.roleIds;
       this.ruleForm.sex = res.data.sex == 1 || res.data.sex == 0 ? String(res.data.sex) : '';
       this.pleasett = this.ruleForm.dept.deptName
-      this.secondDeptId = res.data.secondDeptId
-      console.log(res.data);
+      this.ruleForm.secondDeptId = res.data.secondDeptId ? String(res.data.secondDeptId).split(',').map(t => Number(t)) : []
+
+      // console.log(this.ruleForm.secondDeptId);
 
       this.$refs.cascader.checkedValue = [this.ruleForm.orgId]
 
@@ -616,6 +627,7 @@ export default {
 };
 </script>
 <style>
+.org_cascader .el-cascader-panel .el-checkbox,
 .org_cascader .el-cascader-panel .el-radio {
   width: 100%;
   height: 100%;
@@ -625,6 +637,9 @@ export default {
   right: 10px;
 }
 
+
+
+.org_cascader .el-cascader-panel .el-checkbox__input,
 .org_cascader .el-cascader-panel .el-radio__input {
   visibility: hidden;
 }
