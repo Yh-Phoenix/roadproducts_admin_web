@@ -196,7 +196,7 @@ export default {
               }
             }
           }).then(({ value }) => {
-            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'SL' }).then((res) => {
+            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'SL' ,rId:data.id}).then((res) => {
               this.getData()
               this.$message({
                 message: '已回退',

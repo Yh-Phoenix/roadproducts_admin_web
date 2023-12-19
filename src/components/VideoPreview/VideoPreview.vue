@@ -1,9 +1,13 @@
 <template>
   <div class="container">
-    <el-dialog title="视频预览" :visible.sync="isShow" :isShow="show" @close="setCloseDialog" top="30vh" class="xVideoDia"
-      append-to-body :close-on-click-modal="false" :close-on-press-escape="false">
+    <el-dialog v-if="routeName == 'index'" title="视频预览" :visible.sync="isShow" :isShow="show" @close="setCloseDialog"
+      top="30vh" class="xVideoDia" append-to-body :close-on-click-modal="false" :close-on-press-escape="false">
       <div id="playWnd" class="playWnd"></div>
     </el-dialog>
+
+    <div v-else id="playWnd" class="playWnd ">
+    </div>
+
   </div>
 </template>
 
@@ -22,6 +26,7 @@ import {
   getFindVehicleInfo,
   getFindUrl
 } from "@/api/roadSecurity/index.js";
+import { number } from "echarts";
 export default {
   props: {
     show: {
@@ -37,6 +42,18 @@ export default {
     type: {
       type: Number,
       default: 0
+    },
+    width: {
+      type: Number,
+      default: 900
+    },
+    height: {
+      type: Number,
+      default: 600
+    },
+    routeName: {
+      type: String,
+      default: 'index'
     }
   },
   watch: {
@@ -61,6 +78,8 @@ export default {
   },
   created() { },
   mounted() {
+    video_w = this.width
+    video_h = this.height
     let that = this;
     that.getData();
     setTimeout(() => {
@@ -105,7 +124,7 @@ export default {
       // 根据设备编号获取流
       let res3 = await getFindUrl(this.indexCodeList[0].indexCode)
       console.log(res3);
-      this.initPlugin(()=>this.setOpenVideo(this.indexCodeList));
+      this.initPlugin(() => this.setOpenVideo(this.indexCodeList));
       // this.initPlugin(()=>this.setOpenVideo([{indexCode:'dcf38a43648d405fbe48bc314a680c51'}]));
 
       // if (this.rowMap?.startTimeStamp) this.setOpenVideo2(ls);
@@ -260,7 +279,7 @@ export default {
                   cbIntegrationCallBack: that.cbIntegrationCallBack,
                 });
 
-                oWebControl.JS_CreateWnd("playWnd", 900, 600).then(function () {
+                oWebControl.JS_CreateWnd("playWnd", video_w, video_h).then(function () {
                   //JS_CreateWnd创建视频播放窗口，宽高可设定
                   that.init(callback); // 创建播放实例成功后初始化
                 });
@@ -357,7 +376,7 @@ export default {
             funcName: "init",
           })
           .then(function (oData) {
-            oWebControl.JS_Resize(900, 600); // 初始化后resize一次，规避firefox下首次显示窗口后插件窗口未与DIV窗口重合问题
+            oWebControl.JS_Resize(video_w, video_h); // 初始化后resize一次，规避firefox下首次显示窗口后插件窗口未与DIV窗口重合问题
             if (callback) {
               callback()
             }
@@ -428,7 +447,9 @@ export default {
 <style scoped lang="scss">
 .playWnd {
   margin: 0;
-  width: 900px;
-  height: 600px;
+  // width: 900px;
+  // height: 600px;
+
+
 }
 </style>

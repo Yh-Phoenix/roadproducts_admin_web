@@ -41,12 +41,14 @@ export function clearCacheName(cacheName) {
 }
 
 // 清理指定键名缓存
-export function clearCacheKey(cacheKey) {
+export function clearCacheKey({ cacheKey, cacheName }) {
   return request({
-    url: '/monitor/cache/clearCacheKey/' + cacheKey,
+    url: '/monitor/cache/clearCacheKey/' + cacheName + '/' + cacheKey,
     method: 'delete'
   })
 }
+
+
 
 // 清理全部缓存
 export function clearCacheAll() {
