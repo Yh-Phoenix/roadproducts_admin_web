@@ -112,6 +112,7 @@ import {
   reqUnMainLinkInfoAdd,
   reqRoadTypeList,
   reqUnMainLinkInfoInfo,
+  getUnMainLinkInfo
 } from "@/api/propertyInfo";
 export default {
   props: {
@@ -274,15 +275,17 @@ export default {
     },
     async getData() {
       const user = this.$store.getters.userInfo;
-      // console.log(user)
       let companyId = '', orgId = '';
-      if (!user.admin) {
+      // console.log(user)
+
+      if (user.userName!='admin') {
         if (user.gly) {
           companyId = user.companyId;
         } else {
-          orgId = user.orgId;
+          orgId = user.dept.deptId;
         }
       }
+
       const formInline = {
         // relationId: "105",
         // companyId: companyId,
@@ -291,9 +294,10 @@ export default {
         // technicalLevel: "",
       };
       const param = {
-        ...formInline,
+        // ...formInline,
         pageNum: 1,
         pageSize: 99,
+        // relationId: this.ruleForm.relationId
       };
       const res = await reqRoadTypeList(param);
       this.roadList = res.rows;
@@ -398,9 +402,11 @@ export default {
       // console.log(res);
 
       const param = {
-        orgId: this.$store.getters.userInfo.dept.deptId,
+        // orgId: this.$store.getters.userInfo.dept.deptId,
         pageNum: 1,
         pageSize: 99,
+        // relationId: this.ruleForm.relationId
+
       };
       const res1 = await reqRoadTypeList(param);
       this.roadList = res1.rows;

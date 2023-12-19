@@ -286,6 +286,7 @@ export default {
             e.preventDefault()
 
             const style = { ...this.defaultStyle }
+            console.log(style,'@@');
 
             // 组件宽高比
             const proportion = style.width / style.height
