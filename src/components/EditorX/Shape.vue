@@ -291,13 +291,14 @@ export default {
                 fontSize=30
             }else if(this.defaultStyle.height<200){
                 fontSize=32
-            }else{
+            }else if(this.defaultStyle.height<350){
                 fontSize=40
+            }else{
+                fontSize=60
             }
             const style = { ...this.defaultStyle,fontSize:fontSize}
             // 组件宽高比
             const proportion = style.width / style.height
-
             // 组件中心点
             const center = {
                 x: style.left + style.width / 2,

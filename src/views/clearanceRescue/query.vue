@@ -422,6 +422,7 @@ export default {
                 businessId: data.workNumber,
                 returnReason: value,
                 businessType: "QZ",
+                rId:data.id
               }).then((res) => {
                 this.getData();
                 this.$message({

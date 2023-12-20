@@ -12,8 +12,8 @@
             <div class="home home_left">
                 <div class="card">
                     <HomeCard :title="'清障救援情况统计'" :imgIndex="1" :leftNum="qzinfo.rescueNum"
-                        :rightTopNum="qzinfo.totalMileage > 0 ? qzinfo.totalMileage : 0" :rightBottomNum="qzinfo.totalAmount"
-                        :iconBgColor="['#8FDC86', '#D7F9D3', '#FA766B', '#FAC1BC']">
+                        :rightTopNum="qzinfo.totalMileage > 0 ? qzinfo.totalMileage : 0"
+                        :rightBottomNum="qzinfo.totalAmount" :iconBgColor="['#8FDC86', '#D7F9D3', '#FA766B', '#FAC1BC']">
                     </HomeCard>
 
                     <div class="ranking" style="margin-top: 10px">
@@ -117,7 +117,7 @@
                             }}km/h</div>
                             <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
                             <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
-                                info.location||info.patrolRoadName
+                                info.location || info.patrolRoadName
                             }}</div>
                             <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
                                 info.statusName }}
@@ -134,7 +134,7 @@
                             <div style="padding:0 12px 4px;text-align:left;">
                                 <img src="@/assets/shipin.png" @click="handleSP(info)"
                                     style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
-                                <img @click="toLaneRouteMap()" src="@/assets/guiji.png"
+                                <img @click="toLaneRouteMap(info)" src="@/assets/guiji.png"
                                     style="width:20px;height:20px;cursor: pointer;" alt="">
                             </div>
                         </div>
@@ -324,15 +324,33 @@ export default {
             this.videoMap = v;
             this.isVideoPreview = true
         },
-        toLaneRouteMap() {
+        toLaneRouteMap(data) {
+            let vehicleIndexCode = ''
+            let lat = ''
+            let lng = ''
+            this.pList.map(t=>{
+                if (t.id==data.id) {
+                    vehicleIndexCode = t.inWorkVehicleList[0].vehicleIndexCode
+                    lat = t.lat
+                    lng = t.lng
+                }
+            })
+
             this.$router.push({
                 path: "/roadSecurity/laneRouteMap",
                 query: {
                     type: this.info.type,
                     id: this.info.id,
-                    status: true
-                }
+                    status: true,
+                    // 传过去给轨迹页面 用来做显示框数据
+                    vehicleIndexCode,
+                    lat,
+                    lng
+                },
+
+
             })
+
         },
         async handlePoint(data) {
             this.show = false
@@ -360,11 +378,10 @@ export default {
                 info.statusName = res.data.statusName
                 info.usrName = res.data.personnel
                 info.startTime = res.data.yksTime
-                info.location = res.data?.nodeList[0]?.locationName 
+                info.location = res.data?.nodeList[0]?.locationName
                 info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
             }
             const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
-            // const res2 = await getFindLatestGps('f6f3b847ae434ae8af11a3ff7737ed90')
             info.id = data.id
             info.speed = res2.data[0]?.speed
             this.info = info
@@ -527,7 +544,7 @@ export default {
             let right = '40px'
             const res = await getClaim(data)
             console.log(res);
-            if (res.data.statOrgList.length>9) {
+            if (res.data.statOrgList.length > 9) {
                 right = '-38px'
             }
             let res1 = []

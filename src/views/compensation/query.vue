@@ -173,7 +173,7 @@ export default {
               }
             }
           }).then(({ value }) => {
-            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'LP' }).then((res) => {
+            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'LP' ,rId:data.id}).then((res) => {
               this.getData()
               this.$message({
                 message: '已回退',

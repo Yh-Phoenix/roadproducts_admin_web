@@ -66,8 +66,8 @@ export default {
       // 表格配置
       table: {
         loading: false,
-        page: {
-          total: 0,
+          page: {
+            total: 0,
           currentPage: 1,
           pageSize: 10,
           align: "left",
@@ -93,7 +93,7 @@ export default {
           align: "center",
         },
         {
-          title: "总数量",
+          title: "人员总数",
           field: "totalPersonCount",
           align: "center",
         },
@@ -107,6 +107,25 @@ export default {
           field: "xcPersonCount",
           align: "center",
         },
+
+        {
+          title: "队长人员信息",
+          align: "center",
+          children: [
+            { field: 'ddzCount', title: '大队长人数', align: "center", },
+            { field: 'fddzCount', title: '副大队长人数', align: "center", },
+            { field: 'zdzCount', title: '中队长人数', align: "center", },
+            { field: 'fzdzCount', title: '副中队长人数', align: "center", },
+          ]
+        },
+        {
+          title: "内勤人员信息",
+          align: "center",
+          children: [
+            { field: 'ddnqCount', title: '大队内勤人员人数', align: "center", },
+            { field: 'zdnqCount', title: '中队内勤人员人数', align: "center", },
+          ]
+        },
         {
           title: "性别分布",
           align: "center",
@@ -115,16 +134,16 @@ export default {
             { field: 'women', title: '女', align: "center", },
           ]
         },
-        {
-          title: "年龄阶段分布",
-          align: "center",
-          children: [
-            { field: 'under25YearsOld', title: '25以下', align: "center", },
-            { field: 'between25To35YearsOld', title: '25-35', align: "center", },
-            { field: 'between36To45YearsOld', title: '36-45', align: "center", },
-            { field: 'over45YearsOld', title: '45-55', align: "center", },
-          ]
-        },
+        // {
+        //   title: "年龄阶段分布",
+        //   align: "center",
+        //   children: [
+        //     { field: 'under25YearsOld', title: '25以下', align: "center", },
+        //     { field: 'between25To35YearsOld', title: '25-35', align: "center", },
+        //     { field: 'between36To45YearsOld', title: '36-45', align: "center", },
+        //     { field: 'over45YearsOld', title: '45-55', align: "center", },
+        //   ]
+        // },
       ],
     };
   },

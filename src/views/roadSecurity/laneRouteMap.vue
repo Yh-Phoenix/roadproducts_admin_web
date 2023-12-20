@@ -9,9 +9,9 @@
       <bm-marker :top="true" v-if="carPosition" :position="carPosition" :icon="{
         url: newCar,
         size: { width: 40, height: 50 },
-      }" :offset="{ width: 2, height: -18 }" ></bm-marker>
+      }" :offset="{ width: 2, height: -18 }" @click="handlePoint(carPosition)"></bm-marker>
 
-      <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="startPosition" :show="showTooltip">
+      <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="!carPosition && isShowTooltip">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
@@ -24,6 +24,7 @@
           </div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
           }}km/h</div>
+          <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
             info.location || info.patrolRoadName
           }}</div>
@@ -40,13 +41,11 @@
             '清障' }}开始时间：{{ info.startTime }}
           </div>
           <div style="padding:0 12px 4px;text-align:left;">
-            <img src="@/assets/shipin.png" @click="handleSP(info)"
+            <img src="@/assets/shipin.png" @click="openVideoView(info)"
               style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
-            <img @click="toLaneRouteMap()" src="@/assets/guiji.png" style="width:20px;height:20px;cursor: pointer;"
-              alt="">
           </div>
         </div>
-      </bm-info-window> -->
+      </bm-info-window>
 
       <!-- 清障救援事件发生点 -->
       <bm-marker :top="true" v-if="savePositon" :position="savePositon" :icon="{
@@ -54,7 +53,7 @@
         size: { width: 64, height: 64 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker>
 
-      <bm-marker :top="true"  :position="startPosition" :icon="{
+      <bm-marker :top="true" @click="handlePoint(carPosition)" :position="startPosition" :icon="{
         url: mapStart,
         size: { width: 36, height: 44 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker>
@@ -78,6 +77,57 @@
       </el-tree>
       <!-- <div class="t_title2">清障救援任务</div> -->
     </div>
+
+    <div v-if="isVideoPreview" class="right_video"
+      style="position: absolute;right: 20px;top: 25px;width: 450px;height: 750px;background-color: #fff;padding:  15px;box-sizing: border-box;display: flex;flex-direction: column;justify-content: space-around;">
+
+      <div class="video_view" style="height: 300px;">
+        <template v-if="isVideoPreview">
+          <video-preview :width="420" :height="300" :routeName="'laneRouteMap'" :show.sync="isVideoPreview"
+            :videoMap='videoMap'></video-preview>
+        </template>
+      </div>
+
+
+      <div class="basic_information">
+        <h3>基础信息</h3>
+        <div class="overlay_xx">
+          <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
+            【{{
+              info.title }}】{{ info.vehcli }}
+          </div>
+          <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
+            info.typeName }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
+          }}
+          </div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
+          }}km/h</div>
+          <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
+            info.location || info.patrolRoadName
+          }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
+            info.statusName }}
+          </div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
+            1 ?
+            '巡查' :
+            '清障' }}人员：{{ info.usrName }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
+            1 ?
+            '巡查' :
+            '清障' }}开始时间：{{ info.startTime }}
+          </div>
+ 
+        </div>
+      </div>
+
+      <div @click="closeVideoView" class="close_icon"
+        style="position: absolute;right: 4px;top: 0px;width: 12px;height: 12px;cursor: pointer;z-index: 1;">
+        <i class="el-icon-close"></i>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -96,15 +146,24 @@ import { getInfo } from "@/api/clearanceRescue/index.js";
 import { getFindLatestGps, searchStory, searchNow } from "@/api/home.js";
 import moment from "moment";
 import newPolyline from "@/components/Newpolyline";
+import VideoPreview from "@/components/VideoPreview/VideoPreview";
 
 export default {
   watch: {},
-  components: { newPolyline },
+  components: { VideoPreview, newPolyline },
   data() {
     return {
-      showTooltip: true,
+      // bm-info-window 弹出框数据
       info: [],
+      // 是否显示弹出框
+      isShowTooltip: false,
+      // 弹出框位置
       positionx: {},
+      // 是否打开视频页面
+      isVideoPreview: false,
+      //传给视频页面的数据
+      videoMap: {},
+
       // 车旋转角度
       carRotation: null,
       carPosition: null,
@@ -189,48 +248,23 @@ export default {
       this.BMap = BMap
     },
 
-    // async handlePoint(data) {
-    //   this.showTooltip = false
-    //   let res = ''
-    //   let info = {}
-    //   if (data.type == 1) {
-    //     res = await gettReportRoadInfo(data.id)
-    //     info.title = res.data.companyDesc + res.data.orgDesc
-    //     info.vehcli = res.data.patrolNub
-    //     info.typeName = '路网巡查'
-    //     info.type = data.type
-    //     info.statusName = res.data.statusName
-    //     info.usrName = res.data.patrolUserName
-    //     info.startTime = res.data.yksTime
-    //     info.startTime = res.data.yksTime
-    //     // console.log(res.data.childList[0]);
-    //     info.location = res.data?.patrolRoadName
-    //     info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
-    //   } else {
-    //     res = await getInfo(data.id)
-    //     info.title = res.data.company + res.data.orgDesc
-    //     info.vehcli = res.data.wreckerNumber
-    //     info.typeName = '清障救援'
-    //     info.type = data.type
-    //     info.statusName = res.data.statusName
-    //     info.usrName = res.data.personnel
-    //     info.startTime = res.data.yksTime
-    //     info.location = res.data?.nodeList[0]?.locationName
-    //     info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
-    //   }
-    //   const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
-    //   // const res2 = await getFindLatestGps('f6f3b847ae434ae8af11a3ff7737ed90')
-    //   info.id = data.id
-    //   info.speed = res2.data[0]?.speed
-    //   this.info = info
-    //   setTimeout(() => {
-    //     this.positionx = { lat: data.lat, lng: data.lng }
-    //     this.showTooltip = true
-    //   }, 0)
-    // },
+    // 关闭视频页面
+    closeVideoView() {
+      this.isVideoPreview = false
+      this.isShowTooltip = true
+    },
+
+    // 打开视频页面
+    openVideoView(v) {
+      this.videoMap = v;
+      this.isVideoPreview = true
+      this.isShowTooltip = false
+    },
+
 
     // 获取路网巡查详情
     async getRwData(data) {
+      this.isShowTooltip = false
       await gettReportRoadInfo(data).then(
         res => {
           this.carData = res.data
@@ -239,18 +273,28 @@ export default {
             this.endPosition = { lng: Number(res.data.childList[0]?.endLng), lat: Number(res.data.childList[0]?.endLat) }
           }
 
-          // let info = {}
-          // info.title = res.data.companyDesc + res.data.orgDesc
-          // info.vehcli = res.data.patrolNub
-          // info.typeName = '路网巡查'
-          // info.type = this.$route.query.type
-          // info.statusName = res.data.statusName
-          // info.usrName = res.data.patrolUserName
-          // info.startTime = res.data.yksTime
-          // info.startTime = res.data.yksTime
-          // info.location = res.data?.patrolRoadName
-          // info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
-          // this.info = info
+          let info = {}
+          info.title = res.data.companyDesc + res.data.orgDesc
+          info.vehcli = res.data.patrolNub
+          info.typeName = '路网巡查'
+          info.type = this.$route.query.type
+          info.statusName = res.data.statusName
+          info.usrName = res.data.patrolUserName
+          info.startTime = res.data.yksTime
+          info.startTime = res.data.yksTime
+          info.location = res.data?.patrolRoadName
+          info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
+
+          getFindLatestGps(this.$route.query.vehicleIndexCode).then(res2 => {
+            info.id = data.id
+            info.speed = res2.data[0]?.speed
+            setTimeout(() => {
+              this.positionx = { lat: this.$route.query.lat, lng: this.$route.query.lng }
+              this.show = true
+            }, 0)
+          })
+          this.info = info
+
 
         }
       )
@@ -260,9 +304,14 @@ export default {
         this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
       }
 
+      this.isShowTooltip = true
+
+
     },
     //   获取清障详情
     async getQzData(data) {
+      this.isShowTooltip = false
+
       await getInfo(data).then(
         res => {
           res.data.nodeList?.map((item) => {
@@ -279,23 +328,35 @@ export default {
             }
           })
 
-          // let info = {}
-          // info.title = res.data.company + res.data.orgDesc
-          // info.vehcli = res.data.wreckerNumber
-          // info.typeName = '清障救援'
-          // info.type = this.$route.query.type
-          // info.statusName = res.data.statusName
-          // info.usrName = res.data.personnel
-          // info.startTime = res.data.yksTime
-          // info.location = res.data?.nodeList[0]?.locationName
-          // info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
-          // this.info = info
+          let info = {}
+          info.title = res.data.company + res.data.orgDesc
+          info.vehcli = res.data.wreckerNumber
+          info.typeName = '清障救援'
+          info.type = this.$route.query.type
+          info.statusName = res.data.statusName
+          info.usrName = res.data.personnel
+          info.startTime = res.data.yksTime
+          info.location = res.data?.nodeList[0]?.locationName
+          info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+
+          getFindLatestGps(this.$route.query.vehicleIndexCode).then(res2 => {
+            info.id = data.id
+            info.speed = res2.data[0]?.speed
+            setTimeout(() => {
+              this.positionx = { lat: this.$route.query.lat, lng: this.$route.query.lng }
+              this.show = true
+            }, 0)
+          })
+          this.info = info
 
           if (!this.isShow) {
             this.getPoition({ relationId: data, pageSize: 5000 })
           } else {
             this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
           }
+
+          this.isShowTooltip = true
+
         }
       )
     },
@@ -437,14 +498,14 @@ export default {
   position: relative;
 
   .overlay_xx {
-        margin: 4px 0;
-        font-size: 14px;
-        width: 100%;
-        background-color: #FFFFFF;
-        color: #000;
-        border: 2px solid #FF6000;
-        box-sizing: border-box;
-    }
+    margin: 4px 0;
+    font-size: 14px;
+    width: 100%;
+    background-color: #FFFFFF;
+    color: #000;
+    border: 2px solid #FF6000;
+    box-sizing: border-box;
+  }
 
   .mapBox {
     width: 100%;

@@ -111,11 +111,11 @@ export function getUpdList(data) {
 }
 // 路产概况-路网保障机构情况
 export function reqAllRoadInfo(data) {
-  let companyType = data ? data.companyType : ''
+  // let companyType = data ? data.companyType : ''
   return request({
-    url: `/orgManager/count/getAllRoadInfo?companyType=${companyType}`,
+    url: `/orgManager/count/getAllRoadInfo`,
     method: 'get',
-    // data:data
+    params:data
   })
 }
 // 路产概况-路产概况
