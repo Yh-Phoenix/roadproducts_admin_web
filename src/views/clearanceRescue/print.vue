@@ -64,14 +64,25 @@
         <div class="th1">
           <span>被清车辆</span>
         </div>
-        <div class="th1">
+        <!-- <div class="th1">
           <span class="left">车号</span>
-          <span>{{ info.wreckerNumber }}</span>
+          <span>{{ info.rescueVehicleList.map(t => t.rescuedWreckerNumber).join(',') }}</span>
           <span class="left">方向</span>
           <span>{{ info.direction }}</span>
           <span class="left">车型</span>
           <span>{{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
+        </div> -->
+
+
+        <div class="border_r ">
+          <div class="left" style="flex: 2.5;">车号</div>
+          <div style="flex: 3;">{{ info.rescueVehicleList.map(t => t.rescuedWreckerNumber).join(',') }}</div>
+          <div class="left" style="flex: 2.5;">方向</div>
+          <div>{{ info.direction }}</div>
+          <div class="left" style="flex: 2.5;">车型</div>
+          <div style="flex: 3;">{{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</div>
         </div>
+
         <div class="th1">
           <span class="left">托运地点</span>
           <span style="flex:14;"> {{ info.bydd }}</span>
@@ -85,7 +96,7 @@
         </div>
 
         <div class="border_r ">
-          <div class="left">收车时间</div>
+          <div class="left" style="flex: 2.5;">收车时间</div>
           <div>{{ info.collectionDate }}</div>
           <div class="left">收车里程指数</div>
           <div>{{ info.collectionMileage }}</div>
