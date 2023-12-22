@@ -53,7 +53,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-                                                                                                                    </div> -->
+                                                                                                                      </div> -->
       <div v-for="(item, index) in info.clearanceRescueInvoice.childList" :key="index">
         <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
         <div class="title">
@@ -64,14 +64,14 @@
         <div class="th1">
           <span>被清车辆</span>
         </div>
-        <!-- <div class="th1">
+      <!-- <div class="th1">
           <span class="left">车号</span>
           <span>{{ info.rescueVehicleList.map(t => t.rescuedWreckerNumber).join(',') }}</span>
           <span class="left">方向</span>
           <span>{{ info.direction }}</span>
           <span class="left">车型</span>
           <span>{{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
-        </div> -->
+          </div> -->
 
 
         <div class="border_r ">
@@ -111,23 +111,23 @@
           <span class="left" style="flex:4">清障注意事项</span>
           <span style="flex:12">{{ info.record }}</span>
         </div>
-        <!-- <div class="th1">
+      <!-- <div class="th1">
           <span class="left">清障由来</span>
           <span>{{ info.sourceValue }}</span>
           <span class="left">清障车号</span>
           <span>{{ info.wreckerNumber }}</span>
           <span class="left">司机</span>
           <span>{{ info.driver }}</span>
-        </div> -->
+          </div> -->
 
-        
+
         <div class="border_r ">
           <div class="left" style="flex: 2.5;">清障由来</div>
           <div style="flex: 3;">{{ info.sourceValue }}</div>
           <div class="left" style="flex: 2.5;">清障车号</div>
           <div>{{ info.wreckerNumber }}</div>
           <div class="left" style="flex: 2.5;">司机</div>
-          <div style="flex: 3;">{{ info.driver}}</div>
+          <div style="flex: 3;">{{ info.driver }}</div>
         </div>
 
 
@@ -153,7 +153,7 @@
           清障记事
           <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.content }} </div>
         </div>
-                                                                      </div> -->
+                                                                        </div> -->
         <div class="th1">
           <span class="left">清障人员签名</span>
           <span style="flex:14;"></span>
@@ -189,7 +189,7 @@
         <div class="text">订</div>
         <div class="dxian"></div>
         <div class="text">线</div>
-                                                                                                          <div class="xuxian"></div> -->
+                                                                                                            <div class="xuxian"></div> -->
         </div>
 
         <div class="box">
@@ -249,7 +249,7 @@
                     <!-- {{
                         info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
                           info.rescueCostList)].basePrice : ''
-                                                    }} -->
+                                                      }} -->
 
                       {{
                         info.rescueCostList.length > 0 ? (info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
@@ -319,7 +319,7 @@
                 :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', height: info.ddimg.length > 1 ? '150px' : '150px' }"
                 :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
             <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-                                                                  <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
+                                                                    <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
             </div>
 
             <div class="imgx" style="flex:8.5">
@@ -336,14 +336,14 @@
           <div class="th1 th10" style="border-bottom: 1px solid #000;">
             <div class="imgx" style="flex:8">
             <!-- <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                                                          alt=""> -->
+                                                                            alt=""> -->
               <img
                 :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', height: info.jsimg.length > 1 ? '150px' : '150px' }"
                 v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
             </div>
             <div class="imgx" style="flex:8.5">
             <!-- <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                                                          alt=""> -->
+                                                                            alt=""> -->
 
               <img
                 :style="{ width: item.picList.length > 1 ? '49%' : '80%', height: item.picList.length > 1 ? '150px' : '150px' }"
@@ -524,6 +524,14 @@ export default {
   },
 };
 </script>
+
+<style>
+.el-checkbox__input {
+  -webkit-print-color-adjust: exact;
+  -moz-print-color-adjust: exact;
+  color-adjust: exact;
+}
+</style>
 
 <style lang="scss" scoped>
 #printWrap {
