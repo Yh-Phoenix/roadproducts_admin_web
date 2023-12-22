@@ -141,7 +141,7 @@
         <div class="border_r " style="min-height: 121px;">
           <div class="left">清障记事</div>
           <div style="display: block;">
-            <div v-for="(item, index) in info.clearanceRecordList" :key="index" style="text-align: left; display: block;">{{ item.processTime }}：{{ item.systemMsg }} </div>
+            <div v-for="(item, index) in info.clearanceRecordList" :key="index" style="text-align: left; display: block;">{{ item.systemMsg }} </div>
           </div>
         </div>
 
