@@ -12,6 +12,21 @@
               :value="item.dictValue"></el-option>
           </el-select>
         </el-form-item>
+
+        <el-form-item label="清障车号" prop="vehicleNum">
+          <el-input v-model="formInline.vehicleNum" placeholder="请输入清障车号" clearable />
+        </el-form-item>
+
+        <el-form-item label="被清障车牌号" prop="bRescueLicensePlate">
+          <el-input v-model="formInline.bRescueLicensePlate" placeholder="请输入被清障车号" clearable />
+        </el-form-item>
+
+        
+        <el-form-item label="清障人员" prop="person">
+          <el-input v-model="formInline.person" placeholder="请输入清障人员" clearable />
+        </el-form-item>
+
+
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -48,8 +63,7 @@
 
         <template #bankNameId="{ row }">
           <span>{{ row.bankNameId && yhList.filter(e => e.dictValue == row.bankNameId)[0] && yhList.filter(e =>
-            e.dictValue
-            == row.bankNameId)[0].dictLabel }}</span>
+            e.dictValue == row.bankNameId)[0].dictLabel }}</span>
         </template>
 
         <!-- <template #status="{ row }">
@@ -69,9 +83,9 @@
       <el-form style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;" :model="form[i]"
         label-width="120px" v-for="(f, i) in form" :key="i">
 
-        <el-form-item label="被清障车牌号" prop="brescueLicensePlate" :rules="rules.brescueLicensePlate">
+        <el-form-item label="被清障车牌号" prop="bRescueLicensePlate" :rules="rules.bRescueLicensePlate">
           <!-- <el-input placeholder="请输入车牌号" v-model="f.brescueLicensePlate"></el-input> -->
-          <el-select v-model="f.brescueLicensePlate" placeholder="请选择车牌号">
+          <el-select v-model="f.bRescueLicensePlate" placeholder="请选择车牌号">
             <el-option
               v-for="item in options"
               :key="item.value"
@@ -141,7 +155,7 @@ export default {
       // 发票的数据
       form: [{
         status: "0",
-        brescueLicensePlate: '',
+        bRescueLicensePlate: '',
         invoiceNum: '',
         invoiceTime: '',
         invoiceAmount: '',
@@ -156,7 +170,7 @@ export default {
       param: [],
 
       rules: {
-        brescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
+        bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
         invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
         invoiceTime: [{ required: true, message: "请选择开票时间", trigger: "blur" }],
         invoiceAmount: [{ required: true, message: "请输入金额", trigger: "blur" }],
@@ -256,7 +270,7 @@ export default {
         },
         {
           title: "被清障车牌号",
-          field: "brescueLicensePlate",
+          field: "bRescueLicensePlate",
           align: "center"
         },
 
@@ -350,7 +364,7 @@ export default {
       this.form = [
         {
           status: "0",
-          brescueLicensePlate: '',
+          bRescueLicensePlate: '',
           invoiceNum: '',
           invoiceTime: '',
           invoiceAmount: '',

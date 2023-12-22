@@ -112,7 +112,7 @@
               <el-radio :disabled="user.admin" v-model="recipientType" label="3">中队</el-radio>
             </el-form-item>
           </el-row>
-          
+
           <el-row v-show="recipientType != '1'">
             <el-form-item label="接收人" prop="orgId">
               <el-select v-model="formInline.orgId" clearable placeholder="请选择">
@@ -137,13 +137,13 @@
           </el-row>
 
           <div class="btns" style="
-                  position: absolute;
-                  bottom: 15px;
-                  transform: translateX(-5%);
-                  width: 100%;
-                  display: flex;
-                  justify-content: center;
-                ">
+                        position: absolute;
+                        bottom: 15px;
+                        transform: translateX(-5%);
+                        width: 100%;
+                        display: flex;
+                        justify-content: center;
+                      ">
             <el-button @click="dialogFormVisible = false">取 消</el-button>
             <el-button type="primary" @click="handleSave">确 定</el-button>
           </div>
@@ -201,13 +201,13 @@
           </el-row>
 
           <div class="btns" style="
-                  position: absolute;
-                  bottom: 15px;
-                  transform: translateX(-5%);
-                  width: 100%;
-                  display: flex;
-                  justify-content: center;
-                ">
+                        position: absolute;
+                        bottom: 15px;
+                        transform: translateX(-5%);
+                        width: 100%;
+                        display: flex;
+                        justify-content: center;
+                      ">
             <el-button type="primary" @click="readFn" v-if="form.isRead == 0">已 读</el-button>
             <el-button @click="showDetails = false">关 闭</el-button>
           </div>
@@ -218,6 +218,8 @@
 </template>
 
 <script>
+import {mapMutations } from "vuex";
+
 import uploadFile from "@/components/upload/uploadFile";
 import {
   getDeptList,
@@ -507,6 +509,8 @@ export default {
     });
   },
   methods: {
+    ...mapMutations(['modifyMessageNoticeNum']),
+
     handlePageChange({ currentPage, pageSize }) {
       this.tableData.page.currentPage = currentPage;
       this.tableData.page.pageSize = pageSize;
@@ -538,10 +542,13 @@ export default {
     readFn() {
       setMessageNoticeState(this.form.id).then((res) => {
         if (res.code == 200) {
-          getMessageNoticeNum().then(({ data }) => { });
+          getMessageNoticeNum().then(({ data }) => {
+            this.modifyMessageNoticeNum(data)
+          });
           this.$message.success("修改成功");
           this.showDetails = false;
           this.getData();
+
         }
       });
     },

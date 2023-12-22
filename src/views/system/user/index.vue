@@ -29,7 +29,7 @@
                 :value="dict.value" />
             </el-select>
           </el-form-item>
-          
+
           <el-form-item label="创建时间">
             <el-date-picker v-model="dateRange" style="width: 240px" value-format="yyyy-MM-dd" type="daterange"
               range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
@@ -306,6 +306,9 @@ import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 import upload from "@/components/upload/upload";
 
+import { getPublicKey } from "@/api/login";
+import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
+
 export default {
   name: "User",
   dicts: ['sys_normal_disable', 'sys_user_sex'],
@@ -397,8 +400,8 @@ export default {
         ],
         password: [
           { required: true, message: "用户密码不能为空", trigger: "blur" },
-           
-          { pattern:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/, min: 5, max: 20, message: '密码包括字母大小写（区分大小写）、数字、符号，最少8位数！', trigger: 'blur' }
+
+          { pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/, min: 5, max: 20, message: '密码包括字母大小写（区分大小写）、数字、符号，最少8位数！', trigger: 'blur' }
         ],
         email: [
           {
@@ -467,7 +470,7 @@ export default {
 
     // 岗位获取
     async getPostData() {
-      let data = await getPost({pageSize:100})
+      let data = await getPost({ pageSize: 100 })
       this.postOptions = data.rows
       // console.log(this.deptOptions);
     },
@@ -614,12 +617,22 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         closeOnClickModal: false,
-        inputPattern: /^.{8,20}$/,
-        inputErrorMessage: "用户密码长度必须介于 8 和 20 之间"
+        inputPattern: /^(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F])[\da-zA-Z\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F]{8,}$/,
+        inputErrorMessage: "密码包括字母大小写（区分大小写）、数字、符号，最少8位数！"
       }).then(({ value }) => {
-        resetUserPwd(row.userId, value).then(response => {
-          this.$modal.msgSuccess("修改成功，新密码是：" + value);
-        });
+
+        getPublicKey().then(res => {
+          const encryptor = new JSEncrypt();
+          encryptor.setPublicKey(res.data); // 设置公钥
+          let encryptPwd = encryptor.encrypt(value);
+
+          resetUserPwd(row.userId, encryptPwd).then(response => {
+            this.$modal.msgSuccess("修改成功，新密码是：" + value);
+          });
+        })
+
+
+
       }).catch(() => { });
     },
     /** 分配角色操作 */
@@ -637,21 +650,28 @@ export default {
           if (!this.form.avatar) {
             this.form.avatar = '/profile/avatar/2023/09/18/blob_20230918115925A002.png'
           }
+
+          getPublicKey().then(res => {
+            const encryptor = new JSEncrypt();
+            encryptor.setPublicKey(res.data); // 设置公钥
+            this.form.password = encryptor.encrypt(this.form.password);//加密
+
+            if (this.form.userId != undefined) {
+              updateUser(this.form).then(response => {
+                this.$modal.msgSuccess("修改成功");
+                this.open = false;
+                this.getList();
+              });
+            } else {
+              addUser(this.form).then(response => {
+                this.$modal.msgSuccess("新增成功");
+                this.open = false;
+                this.getList();
+              });
+            }
+          })
           // console.log(this.form.avatar);
 
-          if (this.form.userId != undefined) {
-            updateUser(this.form).then(response => {
-              this.$modal.msgSuccess("修改成功");
-              this.open = false;
-              this.getList();
-            });
-          } else {
-            addUser(this.form).then(response => {
-              this.$modal.msgSuccess("新增成功");
-              this.open = false;
-              this.getList();
-            });
-          }
         }
       });
     },

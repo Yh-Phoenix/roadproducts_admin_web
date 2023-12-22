@@ -196,7 +196,7 @@ export default {
     setWndCover() {
       var iWidth = $(window).width();
       var iHeight = $(window).height();
-      var oDivRect = $("#playWnd").get(0).getBoundingClientRect();
+      var oDivRect = $("#playWnd")?.get(0)?.getBoundingClientRect();
 
       var iCoverLeft = oDivRect.left < 0 ? Math.abs(oDivRect.left) : 0;
       var iCoverTop = oDivRect.top < 0 ? Math.abs(oDivRect.top) : 0;

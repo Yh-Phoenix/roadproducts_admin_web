@@ -3,6 +3,7 @@ export default {
         menuTop: 0, // 右击菜单数据
         menuLeft: 0,
         menuShow: false,
+        messageNoticeNum: 0, //未读消息条数
     },
     mutations: {
         showContextMenu(state, { top, left }) {
@@ -14,5 +15,9 @@ export default {
         hideContextMenu(state) {
             state.menuShow = false
         },
+
+        modifyMessageNoticeNum(state, num) {
+            state.messageNoticeNum = num
+        }
     },
 }

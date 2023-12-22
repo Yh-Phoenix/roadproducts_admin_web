@@ -53,7 +53,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-                                                                                </div> -->
+                                                                                                                    </div> -->
       <div v-for="(item, index) in info.clearanceRescueInvoice.childList" :key="index">
         <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
         <div class="title">
@@ -117,7 +117,7 @@
             <span style="height: 20px;line-height: 20px;flex: 3;"> {{
               info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
           </div>
-                                                                                  </div> -->
+                                                                                                                      </div> -->
         </div>
         <div class="th1">
           <span class="left">清障员</span>
@@ -141,7 +141,7 @@
           清障记事
           <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.content }} </div>
         </div>
-                                  </div> -->
+                                                                      </div> -->
         <div class="th1">
           <span class="left">清障人员签名</span>
           <span style="flex:14;"></span>
@@ -177,7 +177,7 @@
         <div class="text">订</div>
         <div class="dxian"></div>
         <div class="text">线</div>
-                                                                      <div class="xuxian"></div> -->
+                                                                                                          <div class="xuxian"></div> -->
         </div>
 
         <div class="box">
@@ -223,18 +223,30 @@
                     <span>{{ kongShiCost }}</span>
                     <span>重驶(元)</span>
                     <span>{{
-                      info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
-                        info.rescueCostList)].baseCost : ''
+                      info.rescueCostList.length > 0 ? (info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                        info.rescueCostList)] && info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                          info.rescueCostList)].baseCost ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                            info.rescueCostList)].baseCost : '') : ''
                     }}</span>
                     <span>吊车(元)</span>
                     <span>{{ craneCost }}</span>
                   </div>
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span>基价</span>
-                    <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{
-                      info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
-                        info.rescueCostList)].basePrice : ''
-                    }}</span>
+                    <span v-if="info.rescueCostList && info.rescueCostList.length > 0">
+                    <!-- {{
+                        info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                          info.rescueCostList)].basePrice : ''
+                                                    }} -->
+
+                      {{
+                        info.rescueCostList.length > 0 ? (info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                          info.rescueCostList)] && info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                            info.rescueCostList)].basePrice ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                              info.rescueCostList)].basePrice : '') : ''
+                      }}
+
+                    </span>
                     <span v-else>{{ kongShiCost === 0 ? kongShiCost :
                       info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
                         info.rescueCostList)].basePrice : ''
@@ -295,7 +307,7 @@
                 :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', height: info.ddimg.length > 1 ? '150px' : '150px' }"
                 :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
             <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-                              <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
+                                                                  <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
             </div>
 
             <div class="imgx" style="flex:8.5">
@@ -312,14 +324,14 @@
           <div class="th1 th10" style="border-bottom: 1px solid #000;">
             <div class="imgx" style="flex:8">
             <!-- <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                      alt=""> -->
+                                                                          alt=""> -->
               <img
                 :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', height: info.jsimg.length > 1 ? '150px' : '150px' }"
                 v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
             </div>
             <div class="imgx" style="flex:8.5">
             <!-- <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                      alt=""> -->
+                                                                          alt=""> -->
 
               <img
                 :style="{ width: item.picList.length > 1 ? '49%' : '80%', height: item.picList.length > 1 ? '150px' : '150px' }"
@@ -371,6 +383,22 @@ export default {
 
     };
   },
+
+  computed: {
+    totalTime() {
+
+      // 清障用时的时间戳 转成秒
+      let totalTimeStamp = (new Date(this.info.collectionDate).getTime() - new Date(this.info.departureDate).getTime()) / 1000
+
+      let h = parseInt(totalTimeStamp / (60 * 60)) > 10 ? parseInt(totalTimeStamp / (60 * 60)) : '0' + parseInt(totalTimeStamp / (60 * 60))
+      let m = parseInt(totalTimeStamp / 60 % 60) > 10 ? parseInt(totalTimeStamp / 60 % 60) : '0' + parseInt(totalTimeStamp / 60 % 60)
+      let s = parseInt(totalTimeStamp % 60) > 10 ? parseInt(totalTimeStamp % 60) : '0' + parseInt(totalTimeStamp % 60)
+
+      return h + ':' + m + ':' + s;
+    },
+
+  },
+
   mounted() {
     this.getData();
   },
@@ -397,6 +425,7 @@ export default {
       // this.info.ddimg.push(this.info.ddimg[0])
 
       // console.log(this.info.ddimg);
+      console.log(this.totalTime);
 
 
       this.check = this.info.rescueVehicleList.map(e => e.qzLx)

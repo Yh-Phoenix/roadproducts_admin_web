@@ -112,18 +112,18 @@ export default {
           title: "队长人员信息",
           align: "center",
           children: [
-            { field: 'ddzCount', title: '大队长人数', align: "center", },
-            { field: 'fddzCount', title: '副大队长人数', align: "center", },
-            { field: 'zdzCount', title: '中队长人数', align: "center", },
-            { field: 'fzdzCount', title: '副中队长人数', align: "center", },
+            { field: 'ddCnt', title: '大队长人数', align: "center", },
+            { field: 'fddCnt', title: '副大队长人数', align: "center", },
+            { field: 'zdCnt', title: '中队长人数', align: "center", },
+            { field: 'fzdCnt', title: '副中队长人数', align: "center", },
           ]
         },
         {
           title: "内勤人员信息",
           align: "center",
           children: [
-            { field: 'ddnqCount', title: '大队内勤人员人数', align: "center", },
-            { field: 'zdnqCount', title: '中队内勤人员人数', align: "center", },
+            { field: 'ddnqCnt', title: '大队内勤人员人数', align: "center", },
+            { field: 'zdnqCnt', title: '中队内勤人员人数', align: "center", },
           ]
         },
         {

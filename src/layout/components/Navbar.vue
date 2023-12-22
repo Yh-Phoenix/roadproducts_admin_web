@@ -8,7 +8,7 @@
 
     <div class="right-menu">
 
-      <el-badge v-if="messageNoticeNum!=0" class="my-badge item" :value="messageNoticeNum" :max="99">
+      <el-badge v-if="messageNoticeNum != 0" class="my-badge item" :value="messageNoticeNum" :max="99">
         <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
       </el-badge>
 
@@ -54,7 +54,7 @@
 </template>
 
 <script>
-import { mapGetters, mapMutations } from "vuex";
+import { mapGetters, mapMutations, mapState } from "vuex";
 import Breadcrumb from "@/components/Breadcrumb";
 import TopNav from "@/components/TopNav";
 import Hamburger from "@/components/Hamburger";
@@ -68,7 +68,7 @@ import { getMessageNoticeNum } from "@/api/common.js";
 export default {
   data() {
     return {
-      messageNoticeNum: '',
+      // messageNoticeNum: '',
       timer: null
     };
   },
@@ -84,6 +84,7 @@ export default {
   },
   computed: {
     ...mapGetters(["sidebar", "avatar", "device"]),
+    ...mapState(['messageNoticeNum']),
     setting: {
       get() {
         return this.$store.state.settings.showSettings;
@@ -106,21 +107,24 @@ export default {
 
     this.pollingGetNum()
     getMessageNoticeNum().then(({ data }) => {
-      this.messageNoticeNum = data
+      this.modifyMessageNoticeNum(data)
     })
   },
 
 
   methods: {
+    ...mapMutations(['modifyMessageNoticeNum']),
 
     // 轮询获取未读消息
     pollingGetNum() {
       if (!this.timer) {
         this.timer = setInterval(() => {
           getMessageNoticeNum().then(({ data }) => {
-            this.messageNoticeNum = data
+            // this.messageNoticeNum = data
+            this.modifyMessageNoticeNum(data)
+
           })
-        }, 3600000)
+        }, 3600000) //1小时更一次
       }
     },
 

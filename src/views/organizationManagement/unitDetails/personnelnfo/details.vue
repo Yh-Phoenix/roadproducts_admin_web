@@ -32,7 +32,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="9">
-            <el-form-item label="用户密码：" prop="password">
+            <el-form-item class="password_error" label="用户密码：" prop="password">
               <el-input v-model="ruleForm.password" type="password" maxlength="20" show-password
                 placeholder="请输入"></el-input>
             </el-form-item>
@@ -197,6 +197,8 @@ import { TreeDept } from "@/api/system/dept";
 import { getDeptList, getSystemDeptList, getDictList, getSystemDeptLists, getPostList, noFilterDepartmentList } from "@/api/common.js";
 import { listUserAdd, listUserInfo } from "@/api/organizationManagement.js";
 import upload from "@/components/upload/upload";
+import { getPublicKey } from "@/api/login";
+import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
 const checkIdcard = (s) => {
   const _IDRe18 =
     /^([1-6][1-9]|50)\d{4}(18|19|20)\d{2}((0[1-9])|10|11|12)(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/;
@@ -362,6 +364,16 @@ export default {
             trigger: "blur",
           },
         ],
+
+        password: [
+          {
+            required: true,
+            pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/,
+            message: '密码包括字母大小写（区分大小写）、数字、符号，最少8位数！',
+            trigger: 'change'
+          }
+        ],
+
         // email: [
         //   { required: true, message: "请输入邮箱地址", trigger: "blur" },
         //   {
@@ -521,11 +533,13 @@ export default {
 
           // console.log(this.ruleForm.secondDeptId);
           // return
-          listUserAdd(param, mod)
-            .then((res) => {
-              // console.log({
-              //   res: res,
-              // });
+
+          getPublicKey().then(res => {
+            const encryptor = new JSEncrypt();
+            encryptor.setPublicKey(res.data); // 设置公钥
+            param.password = encryptor.encrypt(param.password);//加密
+
+            listUserAdd(param, mod).then((res) => {
               if (res.code == 200) {
                 this.$message({
                   message: "成功!",
@@ -537,10 +551,15 @@ export default {
                 this.isShow = false;
               }
             })
-            .catch((err) => {
-              console.log(err);
-              this.isShowLoading = false;
-            });
+              .catch((err) => {
+                console.log(err);
+                this.isShowLoading = false;
+              });
+
+          })
+
+
+
         } else {
           console.log("error submit!!");
           return false;
@@ -647,9 +666,17 @@ export default {
 .org_cascader .el-cascader-panel .el-cascader-node__postfix {
   top: 10px;
 }
+
+.password_error .el-form-item__error {
+  z-index: 1;
+}
+
+
 </style>
 
 <style scoped lang="scss">
+
+
 ::v-deep.org_cascader ::v-deep.el-radio__inner {
   top: -18px;
   left: -19px;

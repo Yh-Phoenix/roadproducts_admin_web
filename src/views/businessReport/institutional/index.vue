@@ -39,7 +39,6 @@
     
 <script>
 import { reqAllRoadInfo } from "@/api/organizationManagement";
-import { gerPersonReport } from '@/api/businessReport/index.js'
 import { getDeptList, } from "@/api/common.js";
 export default {
     data() {

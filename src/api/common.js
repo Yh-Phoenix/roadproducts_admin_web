@@ -22,10 +22,11 @@ export function workOrderFallback(data) {
 
 
 // 获取所有部门的人员和车辆 不需要过滤  不同公司的账号也可以获取(联级数据)
-export function noFilterPersonnelVehicles(id) {
+export function noFilterPersonnelVehicles(id,data) {
   return request({
     url: `/system/dept/getDeptDetails/${id}`,
     method: 'get',
+    params:data
   })
 }
 
