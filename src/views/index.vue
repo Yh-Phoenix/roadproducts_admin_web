@@ -314,6 +314,7 @@ export default {
                 arr.push(obj)
             })
             this.pList = res.data
+            console.log(this.pList);
             // this.setGpsListData(arr)
         },
         // async setGpsListData(data) {
