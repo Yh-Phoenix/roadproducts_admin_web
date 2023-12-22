@@ -11,7 +11,7 @@
         size: { width: 40, height: 50 },
       }" :offset="{ width: 2, height: -18 }" @click="handlePoint(carPosition)"></bm-marker>
 
-      <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="!carPosition && isShowTooltip">
+      <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="carPosition && isShowTooltip">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
@@ -103,7 +103,6 @@
           </div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
           }}km/h</div>
-          <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
             info.location || info.patrolRoadName
           }}</div>

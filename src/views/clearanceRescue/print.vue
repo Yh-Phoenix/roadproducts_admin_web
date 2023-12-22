@@ -64,14 +64,25 @@
         <div class="th1">
           <span>被清车辆</span>
         </div>
-        <div class="th1">
+        <!-- <div class="th1">
           <span class="left">车号</span>
-          <span>{{ info.wreckerNumber }}</span>
+          <span>{{ info.rescueVehicleList.map(t => t.rescuedWreckerNumber).join(',') }}</span>
           <span class="left">方向</span>
           <span>{{ info.direction }}</span>
           <span class="left">车型</span>
           <span>{{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
+        </div> -->
+
+
+        <div class="border_r ">
+          <div class="left" style="flex: 2.5;">车号</div>
+          <div style="flex: 3;">{{ info.rescueVehicleList.map(t => t.rescuedWreckerNumber).join(',') }}</div>
+          <div class="left" style="flex: 2.5;">方向</div>
+          <div>{{ info.direction }}</div>
+          <div class="left" style="flex: 2.5;">车型</div>
+          <div style="flex: 3;">{{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</div>
         </div>
+
         <div class="th1">
           <span class="left">托运地点</span>
           <span style="flex:14;"> {{ info.bydd }}</span>
@@ -85,7 +96,7 @@
         </div>
 
         <div class="border_r ">
-          <div class="left">收车时间</div>
+          <div class="left" style="flex: 2.5;">收车时间</div>
           <div>{{ info.collectionDate }}</div>
           <div class="left">收车里程指数</div>
           <div>{{ info.collectionMileage }}</div>
@@ -100,25 +111,26 @@
           <span class="left" style="flex:4">清障注意事项</span>
           <span style="flex:12">{{ info.record }}</span>
         </div>
-        <div class="th1">
+        <!-- <div class="th1">
           <span class="left">清障由来</span>
           <span>{{ info.sourceValue }}</span>
           <span class="left">清障车号</span>
           <span>{{ info.wreckerNumber }}</span>
           <span class="left">司机</span>
           <span>{{ info.driver }}</span>
-        <!-- <div style="flex:5.5;">
-          <div style="height: 20px;line-height: 20px;display: flex;border-bottom: 1px solid #000;">
-            <span style="height: 20px;line-height: 20px;flex: 2.5;line-height: 20px;">方向</span>
-            <span style="height:20px;line-height: 20px;flex: 3;">{{ info.direction }}</span>
-          </div>
-          <div style="height: 20px;line-height: 20px;display: flex;">
-            <span style="height: 20px;line-height: 20px;flex: 2.5;">车型</span>
-            <span style="height: 20px;line-height: 20px;flex: 3;"> {{
-              info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
-          </div>
-                                                                                                                      </div> -->
+        </div> -->
+
+        
+        <div class="border_r ">
+          <div class="left" style="flex: 2.5;">清障由来</div>
+          <div style="flex: 3;">{{ info.sourceValue }}</div>
+          <div class="left" style="flex: 2.5;">清障车号</div>
+          <div>{{ info.wreckerNumber }}</div>
+          <div class="left" style="flex: 2.5;">司机</div>
+          <div style="flex: 3;">{{ info.driver}}</div>
         </div>
+
+
         <div class="th1">
           <span class="left">清障员</span>
           <span style="flex:8.5">{{ info.personnel }}</span>
