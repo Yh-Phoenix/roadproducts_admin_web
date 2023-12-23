@@ -18,7 +18,8 @@
 
 <script>
 import { updateUserPwd } from "@/api/system/user";
-
+import { getPublicKey } from "@/api/login";
+import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
 export default {
   data() {
     const equalToPassword = (rule, value, callback) => {
@@ -42,10 +43,10 @@ export default {
         newPassword: [
           { required: true, message: "密码包括字母大小写（区分大小写）、数字、符号，最少8位数！", trigger: "blur" },
           { min: 8, max: 20, message: "长度在 8 到 20 个字符", trigger: "blur" },
-          { 
-            pattern:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/,
-            message:'密码包括字母大小写（区分大小写）、数字、符号，最少8位数！',
-            trigger:'blur'
+          {
+            pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/,
+            message: '密码包括字母大小写（区分大小写）、数字、符号，最少8位数！',
+            trigger: 'blur'
           }
         ],
         confirmPassword: [
@@ -64,12 +65,21 @@ export default {
 
       this.$refs["form"].validate(valid => {
         if (valid) {
-          updateUserPwd(this.user.oldPassword, this.user.newPassword).then(response => {
-            this.$modal.msgSuccess("修改成功");
-            this.$store.dispatch("LogOut").then(() => {
-              location.href = "/index";
+          getPublicKey().then(res => {
+            const encryptor = new JSEncrypt();
+            encryptor.setPublicKey(res.data); // 设置公钥
+            console.log(this.user);
+           let oldPassword = encryptor.encrypt(this.user.oldPassword);
+           let newPassword = encryptor.encrypt(this.user.newPassword);
+            updateUserPwd(oldPassword, newPassword).then(response => {
+              this.$modal.msgSuccess("修改成功");
+              this.$store.dispatch("LogOut").then(() => {
+                location.href = "/index";
+              });
             });
-          });
+          })
+
+
         }
       });
     },

@@ -4,7 +4,7 @@
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
-    <!-- <h2 style="margin-bottom:20px">清障命令</h2>
+      <!-- <h2 style="margin-bottom:20px">清障命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
         <div>{{ info.singDate }}</div>
@@ -53,7 +53,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-                                                                                </div> -->
+                                                                                                                                </div> -->
       <div v-for="(item, index) in info.clearanceRescueInvoice.childList" :key="index">
         <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
         <div class="title">
@@ -71,7 +71,7 @@
           <span>{{ info.direction }}</span>
           <span class="left">车型</span>
           <span>{{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
-        </div> -->
+                    </div> -->
 
 
         <div class="border_r ">
@@ -98,7 +98,7 @@
         <div class="border_r ">
           <div class="left" style="flex: 2.5;">收车时间</div>
           <div>{{ info.collectionDate }}</div>
-          <div class="left">收车里程指数</div>
+          <div class="left" style="flex: 2.5;">收车里程指数</div>
           <div>{{ info.collectionMileage }}</div>
           <div>{{ info.departureDelayTimeDesc }}</div>
         </div>
@@ -118,16 +118,16 @@
           <span>{{ info.wreckerNumber }}</span>
           <span class="left">司机</span>
           <span>{{ info.driver }}</span>
-        </div> -->
+                    </div> -->
 
-        
+
         <div class="border_r ">
           <div class="left" style="flex: 2.5;">清障由来</div>
           <div style="flex: 3;">{{ info.sourceValue }}</div>
           <div class="left" style="flex: 2.5;">清障车号</div>
           <div>{{ info.wreckerNumber }}</div>
           <div class="left" style="flex: 2.5;">司机</div>
-          <div style="flex: 3;">{{ info.driver}}</div>
+          <div style="flex: 3;">{{ info.driver }}</div>
         </div>
 
 
@@ -140,12 +140,13 @@
 
         <div class="border_r " style="min-height: 121px;">
           <div class="left">清障记事</div>
-          <div style="flex: 14;">
-            <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.content }} </div>
+          <div style="display: block;">
+            <div v-for="(item, index) in info.clearanceRecordList" :key="index" style="text-align: left; display: block;">
+              {{ item.systemMsg }} </div>
           </div>
         </div>
 
-      <!-- <div class="th1 th4" style="min-height: 121px;">
+        <!-- <div class="th1 th4" style="min-height: 121px;">
         <div class="text" style="height: auto;min-height: 121px;">
           清障记事
         </div>
@@ -153,7 +154,7 @@
           清障记事
           <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.content }} </div>
         </div>
-                                  </div> -->
+                                                                                  </div> -->
         <div class="th1">
           <span class="left">清障人员签名</span>
           <span style="flex:14;"></span>
@@ -183,13 +184,13 @@
           </div>
         </div>
         <div class="line">
-        <!-- <div class="xuxian"></div>
+          <!-- <div class="xuxian"></div>
         <div class="text">装</div>
         <div class="dxian"></div>
         <div class="text">订</div>
         <div class="dxian"></div>
         <div class="text">线</div>
-                                                                      <div class="xuxian"></div> -->
+                                                                                                                      <div class="xuxian"></div> -->
         </div>
 
         <div class="box">
@@ -235,18 +236,30 @@
                     <span>{{ kongShiCost }}</span>
                     <span>重驶(元)</span>
                     <span>{{
-                      info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
-                        info.rescueCostList)].baseCost : ''
+                      info.rescueCostList.length > 0 ? (info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                        info.rescueCostList)] && info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                          info.rescueCostList)].baseCost ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                            info.rescueCostList)].baseCost : '') : ''
                     }}</span>
                     <span>吊车(元)</span>
                     <span>{{ craneCost }}</span>
                   </div>
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span>基价</span>
-                    <span v-if="info.rescueCostList && info.rescueCostList.length > 0">{{
-                      info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
-                        info.rescueCostList)].basePrice : ''
-                    }}</span>
+                    <span v-if="info.rescueCostList && info.rescueCostList.length > 0">
+                      <!-- {{
+                        info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                          info.rescueCostList)].basePrice : ''
+                                                                }} -->
+
+                      {{
+                        info.rescueCostList.length > 0 ? (info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                          info.rescueCostList)] && info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                            info.rescueCostList)].basePrice ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
+                              info.rescueCostList)].basePrice : '') : ''
+                      }}
+
+                    </span>
                     <span v-else>{{ kongShiCost === 0 ? kongShiCost :
                       info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
                         info.rescueCostList)].basePrice : ''
@@ -271,7 +284,9 @@
                       v-if="info.rescueCostList && info.rescueCostList[0] && info.rescueCostList[0].weatherTypeName">{{
                         info.rescueCostList[0].weatherTypeName }}</span>
                     <span>清障用时</span>
-                    <span>{{ info.sumConsumeTime }}</span>
+                    <!-- <span>{{ info.sumConsumeTime }}</span> -->
+                    <span>{{ totalTime }}</span>
+                    
                   </div>
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span>接警时间</span>
@@ -296,46 +311,87 @@
               </div>
             </div>
           </div>
-          <div class="th1">
-            <span style="flex:8">到达照片</span>
-            <span style="flex:8.5">现场作业照片</span>
-          </div>
-          <div class="th1 th10">
-
-            <div class="imgx" style="flex:8">
-              <img
-                :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', height: info.ddimg.length > 1 ? '150px' : '150px' }"
-                :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-            <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-                              <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
+          <div>
+            <div v-if=" (info.ddimg && info.ddimg.length > 1) || (info.xcimg && info.xcimg.length > 1) || (info.jsimg && info.jsimg.length) > 1 || (item.picList &&item.picList.length > 1)">
+            <div class="border_r " style="min-height: 121px;">
+              <div class="left">到达照片</div>
+              <div style="display: block; text-align: left;">
+                <img
+                    :style="{ width:'25%', height: '120px' }"
+                    :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
+              <div class="border_r " style="min-height: 121px;">
+              <div class="left">现场作业照片</div>
+              <div style="display: block; text-align: left;">
+                <img
+                    :style="{ width:'25%', height: '120px' }"
+                    :key="img.id" v-for="img in info.xcimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
+              <div class="border_r " style="min-height: 121px;">
+              <div class="left">被清车辆拖至目的地照片</div>
+              <div style="display: block; text-align: left;">
+                <img
+                    :style="{ width:'25%', height: '120px' }"
+                    :key="img.id" v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
+              <div class="border_r " style="min-height: 121px;border-bottom: 1px solid #000;" >
+              <div class="left">收费凭证照片</div>
+              <div style="display: block; text-align: left;">
+                <img
+                    :style="{ width:'25%', height: '120px' }"
+                    :key="img.id" v-for="img in item.picList" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
             </div>
+            <div v-else>
+              <div class="th1">
+                <span style="flex:8">到达照片</span>
+                <span style="flex:8.5">现场作业照片</span>
+              </div>
+              <div class="th1 th10">
+                <div class="imgx" style="flex:8">
+                  <img
+                    :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', height: info.ddimg.length > 1 ? '150px' : '150px' }"
+                    :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
+                  <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
+                                                                    <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
+                </div>
 
-            <div class="imgx" style="flex:8.5">
-              <img
-                :style="{ width: info.xcimg.length > 1 ? '49%' : '80%', height: info.xcimg.length > 1 ? '150px' : '150px' }"
-                v-for="img in info.xcimg" :src="imgUrl + img.fileUrl" alt="">
+                <div class="imgx" style="flex:8.5">
+                  <img
+                    :style="{ width: info.xcimg.length > 1 ? '49%' : '80%', height: info.xcimg.length > 1 ? '150px' : '150px' }"
+                    v-for="img in info.xcimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+
+              </div>
+              <div class="th1">
+                <span style="flex:8">被清车辆拖至目的地照片</span>
+                <span style="flex:8.5">收费凭证照片</span>
+              </div>
+              <div class="th1 th10" style="border-bottom: 1px solid #000;">
+                <div class="imgx" style="flex:8">
+                  <!-- <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
+                                                                            alt=""> -->
+                  <img
+                    :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', height: info.jsimg.length > 1 ? '150px' : '150px' }"
+                    v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+                <div class="imgx" style="flex:8.5">
+                  <!-- <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
+                                                                            alt=""> -->
+
+                  <img
+                    :style="{ width: item.picList.length > 1 ? '49%' : '80%', height: item.picList.length > 1 ? '150px' : '150px' }"
+                    v-for="img in item.picList" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
             </div>
-
-          </div>
-          <div class="th1">
-            <span style="flex:8">被清车辆拖至目的地照片</span>
-            <span style="flex:8.5">收费凭证照片</span>
-          </div>
-          <div class="th1 th10" style="border-bottom: 1px solid #000;">
-            <div class="imgx" style="flex:8">
-            <!-- <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                      alt=""> -->
-              <img
-                :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', height: info.jsimg.length > 1 ? '150px' : '150px' }"
-                v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
             </div>
-            <div class="imgx" style="flex:8.5">
-            <!-- <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                      alt=""> -->
-
-              <img
-                :style="{ width: item.picList.length > 1 ? '49%' : '80%', height: item.picList.length > 1 ? '150px' : '150px' }"
-                v-for="img in item.picList" :src="imgUrl + img.fileUrl" alt="">
+          </div>
+            </div>
             </div>
           </div>
           <!-- <div style="height:100px"></div> -->
@@ -383,6 +439,28 @@ export default {
 
     };
   },
+
+  computed: {
+    totalTime() {
+
+      // 清障用时的时间戳 转成秒
+      let totalTimeStamp = (new Date(this.info.collectionDate).getTime() - new Date(this.info.departureDate).getTime()) / 1000
+      // let totalTimeStamp = (new Date('2023-12-23 12:30').getTime() - new Date('2023-12-21 16:28').getTime()) / 1000
+
+
+      let d = parseInt(totalTimeStamp / (60 * 60) / 24)
+
+      let h = parseInt((totalTimeStamp / (60 * 60)) % 24) >= 10 ? parseInt(totalTimeStamp / (60 * 60) % 24) : '0' + parseInt(totalTimeStamp / (60 * 60) % 24)
+
+      let m = parseInt(totalTimeStamp / 60 % 60) >= 10 ? parseInt(totalTimeStamp / 60 % 60) : '0' + parseInt(totalTimeStamp / 60 % 60)
+      let s = parseInt(totalTimeStamp % 60) >= 10 ? parseInt(totalTimeStamp % 60) : '0' + parseInt(totalTimeStamp % 60)
+      
+      let strDate = d > 0 ? d + '天' + h + ':' + m + ':' + s : h + ':' + m + ':' + s
+      return strDate;
+    },
+
+  },
+
   mounted() {
     this.getData();
   },
@@ -409,6 +487,7 @@ export default {
       // this.info.ddimg.push(this.info.ddimg[0])
 
       // console.log(this.info.ddimg);
+      // console.log(this.totalTime);
 
 
       this.check = this.info.rescueVehicleList.map(e => e.qzLx)
@@ -496,6 +575,14 @@ export default {
 };
 </script>
 
+<style>
+.el-checkbox__input {
+  -webkit-print-color-adjust: exact;
+  -moz-print-color-adjust: exact;
+  color-adjust: exact;
+}
+</style>
+
 <style lang="scss" scoped>
 #printWrap {
 
@@ -577,7 +664,7 @@ export default {
       justify-content: center;
 
       &.left {
-        flex: 2.5;
+        flex: 1;
       }
 
       &:last-child {

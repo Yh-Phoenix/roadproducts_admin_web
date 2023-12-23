@@ -1,33 +1,13 @@
 <template>
   <div class="uploadStyle">
-    <el-upload
-      :class="{ uploadHide: isuploadHide }"
-      :action="actionUrl"
-      :headers="headersToken"
-      name="file"
-      enctype="multipart/form-data"
-      :list-type="listType"
-      class="companyLogo-img"
-      :disabled="isEdit"
-      :file-list="fileList"
-      :limit="atmLimit"
-      :data="atmData"
-      :accept="atmAccepts"
-      :before-upload="beforeUpload"
-      :on-preview="imagePreview"
-      :on-remove="removeImage"
-      :on-success="isSuccess"
-      :on-exceed="handleExceed"
-    >
+    <el-upload :class="{ uploadHide: isuploadHide }" :action="actionUrl" :headers="headersToken" name="file"
+      enctype="multipart/form-data" :list-type="listType" class="companyLogo-img" :disabled="isEdit" :file-list="fileList"
+      :limit="atmLimit" :data="atmData" :accept="atmAccepts" :before-upload="beforeUpload" :on-preview="imagePreview"
+      :on-remove="removeImage" :on-success="isSuccess" :on-exceed="handleExceed">
       <i v-if="listType === 'picture-card'" class="el-icon-plus"></i>
-      <div v-if="atmParams.describe"  slot="tip" class="el-upload__tip">{{atmParams.describe}}</div>
+      <div v-if="atmParams.describe" slot="tip" class="el-upload__tip">{{ atmParams.describe }}</div>
     </el-upload>
-    <el-dialog
-      :visible.sync="imgDialogVisible"
-      size="full"
-      :modal="false"
-      title="查看大图片"
-    >
+    <el-dialog :visible.sync="imgDialogVisible" size="full" :modal="false" title="查看大图片">
       <img width="100%" :src="assemblePreviewImageUrl" alt="" />
     </el-dialog>
   </div>
@@ -42,9 +22,9 @@ export default {
       isEdit: false,
       isuploadHide: false, // 图片上传按钮显示状态
       imgDialogVisible: false, // 图片预览弹出框禁用
-      actionUrl:process.env.VUE_APP_BASE_API+"/roadProducts/attach/upload/",
-      headersToken:{
-        Authorization:getToken(),
+      actionUrl: process.env.VUE_APP_BASE_API + "/roadProducts/attach/upload/",
+      headersToken: {
+        Authorization: 'Bearer ' + getToken(),
       },
       assemblePreviewImageUrl: "", // 组装预览图片请求
       atmData: {
@@ -64,26 +44,26 @@ export default {
   props: {
     objParams: {
       type: Object,
-      default: ()=>{
-        return{
+      default: () => {
+        return {
           describe: null
           // atmLimit: 999
         }
       }
 
     },
-    filesList:{
+    filesList: {
       type: Array
     },
-    isChange:{
-      type:Boolean,
-      default:false
+    isChange: {
+      type: Boolean,
+      default: false
     },
-    different:{
-      type:Number
+    different: {
+      type: Number
     },
-    Index:{
-      type:Number
+    Index: {
+      type: Number
     },
     subscript: {
       type: Number,
@@ -97,11 +77,11 @@ export default {
       this.atmLimit = newVal.atmLimit;
     },
     filesList: {
-      handler(newVal,oldVal){
+      handler(newVal, oldVal) {
         this.fileList = newVal
       },
-      deep:true,
-      immediate:true
+      deep: true,
+      immediate: true
     }
 
   },
@@ -111,8 +91,8 @@ export default {
   },
   methods: {
     handleExceed(files, fileList) {
-        this.$message.warning(`当前限制选择 ${this.atmLimit} 个文件，,请删除后操作!`);
-      },
+      this.$message.warning(`当前限制选择 ${this.atmLimit} 个文件，,请删除后操作!`);
+    },
     // 上传文件前对类型和大小进行过滤
     beforeUpload(file) {
       // 获取上传文件的类型
@@ -140,9 +120,9 @@ export default {
         file,
         fileList
       })
-      if(this.isChange){
-        this.$emit("returnResDel", { ...file,different:this.different, subscript:this.subscript, Index:this.Index});
-      }else{
+      if (this.isChange) {
+        this.$emit("returnResDel", { ...file, different: this.different, subscript: this.subscript, Index: this.Index });
+      } else {
         this.$emit("returnResDel", file.response.data);
       }
 
@@ -152,9 +132,9 @@ export default {
       console.log(result)
       //   this.atmId = result.data;
       //   this.uploadStatus = result.status;
-      if(this.isChange){
-        this.$emit("returnRes", { ...result.data,different:this.different,subscript:this.subscript, Index:this.Index });
-      }else{
+      if (this.isChange) {
+        this.$emit("returnRes", { ...result.data, different: this.different, subscript: this.subscript, Index: this.Index });
+      } else {
         this.$emit("returnRes", result.data);
       }
     },

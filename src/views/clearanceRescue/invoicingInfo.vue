@@ -3,15 +3,30 @@
   <div class="app-container">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <!-- <el-form-item label="客户名称" prop="customName">
+      <!-- <el-form-item label="客户名称" prop="customName">
           <el-input v-model="formInline.customName" placeholder="请输入" clearable />
-        </el-form-item> -->
+          </el-form-item> -->
         <el-form-item label="发票状态" prop="status">
           <el-select v-model="formInline.status" clearable placeholder="请选择">
             <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
               :value="item.dictValue"></el-option>
           </el-select>
         </el-form-item>
+
+        <el-form-item label="清障车号" prop="vehicleNum">
+          <el-input v-model="formInline.vehicleNum" placeholder="请输入清障车号" clearable />
+        </el-form-item>
+
+        <el-form-item label="被清障车牌号" prop="bRescueLicensePlate">
+          <el-input v-model="formInline.bRescueLicensePlate" placeholder="请输入被清障车号" clearable />
+        </el-form-item>
+
+
+        <el-form-item label="清障人员" prop="person">
+          <el-input v-model="formInline.person" placeholder="请输入清障人员" clearable />
+        </el-form-item>
+
+
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -24,10 +39,10 @@
     <div>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
-        <!-- <template #option="{ row }">
+      <!-- <template #option="{ row }">
           <el-button type="text" v-if="row.status == 0" @click="handleDetail(row)">开去发票</el-button>
           <el-button type="text" v-else @click="handleDetail(row)">详情</el-button>
-        </template> -->
+          </template> -->
 
         <template #option="{ row }">
           <el-row>
@@ -48,15 +63,14 @@
 
         <template #bankNameId="{ row }">
           <span>{{ row.bankNameId && yhList.filter(e => e.dictValue == row.bankNameId)[0] && yhList.filter(e =>
-            e.dictValue
-            == row.bankNameId)[0].dictLabel }}</span>
+            e.dictValue == row.bankNameId)[0].dictLabel }}</span>
         </template>
 
-        <!-- <template #status="{ row }">
+      <!-- <template #status="{ row }">
           <span>{{ row.status && stateList.filter(e => e.dictValue == row.status)[0] && stateList.filter(e => e.dictValue
             ==
             row.status)[0].dictLabel }}</span>
-        </template> -->
+          </template> -->
 
         <template #status="{ row }">
           <span>{{ row.status == 1 ? '已开票' : '未开票' }}</span>
@@ -69,14 +83,10 @@
       <el-form style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;" :model="form[i]"
         label-width="120px" v-for="(f, i) in form" :key="i">
 
-        <el-form-item label="被清障车牌号" prop="brescueLicensePlate" :rules="rules.brescueLicensePlate">
+        <el-form-item label="被清障车牌号" prop="bRescueLicensePlate" :rules="rules.bRescueLicensePlate">
           <!-- <el-input placeholder="请输入车牌号" v-model="f.brescueLicensePlate"></el-input> -->
-          <el-select v-model="f.brescueLicensePlate" placeholder="请选择车牌号">
-            <el-option
-              v-for="item in options"
-              :key="item.value"
-              :label="item.value"
-              :value="item.value">
+          <el-select v-model="f.bRescueLicensePlate" placeholder="请选择车牌号">
+            <el-option v-for="item in options" :key="item.value" :label="item.value" :value="item.value">
             </el-option>
           </el-select>
         </el-form-item>
@@ -119,7 +129,7 @@
 </template>
 
 <script>
-import { getInvoiceList, editInvoice, changeInvoice, invoiceInfo,getInfo } from '@/api/clearanceRescue/index.js'
+import { getInvoiceList, editInvoice, changeInvoice, invoiceInfo, getInfo } from '@/api/clearanceRescue/index.js'
 import { getDictList } from '@/api/common.js'
 import upload from "@/components/upload/upload";
 
@@ -127,7 +137,7 @@ export default {
   components: { upload },
   data() {
     return {
-      options:[],
+      options: [],
       edit: false,
       dialogFormVisible: false,
       stateList: [],
@@ -141,7 +151,7 @@ export default {
       // 发票的数据
       form: [{
         status: "0",
-        brescueLicensePlate: '',
+        bRescueLicensePlate: '',
         invoiceNum: '',
         invoiceTime: '',
         invoiceAmount: '',
@@ -156,7 +166,7 @@ export default {
       param: [],
 
       rules: {
-        brescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
+        bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
         invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
         invoiceTime: [{ required: true, message: "请选择开票时间", trigger: "blur" }],
         invoiceAmount: [{ required: true, message: "请输入金额", trigger: "blur" }],
@@ -227,8 +237,13 @@ export default {
         }
       ],
       columns: [
-      { type: "seq", title: "序号", align: "center" },
-
+        { type: "seq", title: "序号", align: "center",width:'100' },
+        {
+          title: "业务编号",
+          field: "businessId",
+          align: "center",
+          width:'180'
+        },
         {
           title: "清障车号",
           field: "vehicleNum",
@@ -256,7 +271,7 @@ export default {
         },
         {
           title: "被清障车牌号",
-          field: "brescueLicensePlate",
+          field: "bRescueLicensePlate",
           align: "center"
         },
 
@@ -279,12 +294,14 @@ export default {
           title: "发票开取状态",
           field: "status",
           slots: { default: 'status' },
-          align: "center"
+          align: "center",
+          width:'120'
         },
         {
           title: "操作",
           slots: { default: 'option' },
-          align: "center"
+          align: "center",
+          width:'200'
         }
       ],
 
@@ -331,12 +348,12 @@ export default {
     },
 
     // 发票窗口
-   async handleDetail(data, type) {
-    this.options = []
+    async handleDetail(data, type) {
+      this.options = []
       const res = await getInfo(data.rId)
-    res.data.rescueVehicleList.map((item)=>{
-      this.options.push({value:item.rescuedWreckerNumber})
-    })
+      res.data.rescueVehicleList.map((item) => {
+        this.options.push({ value: item.rescuedWreckerNumber })
+      })
       // 判断是编辑按钮进来还是新增按钮进来的
       this.edit = type == 'edit'
 
@@ -350,7 +367,7 @@ export default {
       this.form = [
         {
           status: "0",
-          brescueLicensePlate: '',
+          bRescueLicensePlate: '',
           invoiceNum: '',
           invoiceTime: '',
           invoiceAmount: '',

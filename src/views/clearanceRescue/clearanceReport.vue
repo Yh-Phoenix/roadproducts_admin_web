@@ -984,7 +984,7 @@ export default {
       // console.log(param.orgDesc);
 
       // const res1 = await reqRoadProductsList({ orgId: e, isFilter: 2 });
-      const res2 = await noFilterPersonnelVehicles(e);
+      const res2 = await noFilterPersonnelVehicles(e,{vehicleClass:2});
       // console.log(res1);
       this.ruleForm.rescueList[this.rescueList_i].cllist = res2?.data.vehicles.filter(t => t.vehicleNo);
       this.ruleForm.rescueList[this.rescueList_i].qzsjList = res2?.data.users.filter(t => t.nickName);
@@ -1133,6 +1133,7 @@ export default {
       const user = this.$store.getters.userInfo;
       // const res = await gettVehicleInfo({ orgId: user.deptId })
       const res = await gettVehicleInfo({ vehicleClass: "2" });
+      // console.log(res.rows);  
       this.cllist = res.rows;
       this.ruleForm.rescueList[0].cllist = res.rows;
       this.ruleForm.rescueList[0].cllist.push({ id: 'third', vehicleNo: '第三方' })

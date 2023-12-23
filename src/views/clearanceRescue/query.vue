@@ -4,46 +4,24 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="清障车牌号" prop="wreckerNumber">
-          <el-input
-            v-model="formInline.wreckerNumber"
-            placeholder="请输入"
-            clearable
-          />
+          <el-input v-model="formInline.wreckerNumber" placeholder="请输入" clearable />
         </el-form-item>
         <el-form-item label="所属公司" prop="companyId">
-          <el-select
-            v-model="formInline.companyId"
-            clearable
-            placeholder="请选择运营公司"
-          >
-            <el-option
-              v-for="item in depList"
-              :key="item.deptId"
-              :label="item.deptName"
-              :value="item.deptId"
-            ></el-option>
+          <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
 
         <el-form-item label="任务状态" prop="status">
           <el-select v-model="status" clearable placeholder="请选择">
-            <el-option
-              v-for="item in statusList"
-              :key="item.id"
-              :label="item.label"
-              :value="item.val"
-            ></el-option>
+            <el-option v-for="item in statusList" :key="item.id" :label="item.label" :value="item.val"></el-option>
           </el-select>
         </el-form-item>
 
         <el-form-item label="工单是否回退" prop="optReturn">
           <el-select v-model="formInline.optReturn" clearable placeholder="请选择">
-            <el-option
-              v-for="item in optReturnList"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            ></el-option>
+            <el-option v-for="item in optReturnList" :key="item.value" :label="item.label"
+              :value="item.value"></el-option>
           </el-select>
         </el-form-item>
 
@@ -57,38 +35,26 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <!-- <el-row v-show="table.datas.length > 0" style="padding-bottom: 15px;">
+    <!-- <el-row v-show="table.datas.length > 0" style="padding-bottom: 15px;">
         <el-col :span="2">
           <el-button :type="isDel ? 'primary' : ''" @click="changeTabDelState">编辑</el-button>
         </el-col>
-      </el-row> -->
+        </el-row> -->
 
-      <vxe-grid
-        ref="table"
-        @checkbox-change="checkboxChange"
-        @checkbox-all="selectAllCheckboxChange"
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="columns"
-        :data="table.datas"
-      >
+      <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
+        stripe resizable auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
+        :loading="table.loading" :columns="columns" :data="table.datas">
         <template #rescuedWreckerNumber="{ row }">
           {{
             row.rescueVehicleList
-              ? row.rescueVehicleList
-                  .map((t) => t.rescuedWreckerNumber)
-                  .join("")
-              : ""
+            ? row.rescueVehicleList
+              .map((t) => t.rescuedWreckerNumber)
+              .join("")
+            : ""
           }}
         </template>
         <template #option="{ row }">
-          <!-- <el-popover placement="right" trigger="click">
+        <!-- <el-popover placement="right" trigger="click">
             <el-row > 
               <div style="font-weight: bold;">请选择回放日期</div>
             </el-row>
@@ -109,7 +75,7 @@
                <el-button @click="toLaneVideoMap(row)" type="primary">确定</el-button>
             </el-row>
             <el-button slot="reference" type="text">查看回放</el-button>
-          </el-popover> -->
+            </el-popover> -->
           <!-- <el-button type="text" @click="toLaneRouteMap(row)">查看轨迹</el-button> -->
           <el-row>
             <el-col :span="row.status == 8 ? 12 : 8">
@@ -118,13 +84,11 @@
             <el-col :span="row.status == 8 ? 12 : 8">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <!-- <el-col :span="6">
+          <!-- <el-col :span="6">
               <el-button type="text" @click="handleDelete(row)">删除</el-button>
-            </el-col> -->
+              </el-col> -->
             <el-col :span="8" v-if="row.status != 8">
-              <el-button type="text" @click="handleFallback(row)"
-                >回退</el-button
-              >
+              <el-button type="text" @click="handleFallback(row)">回退</el-button>
             </el-col>
           </el-row>
         </template>
@@ -136,10 +100,7 @@
     </div>
     <!--  -->
     <template v-if="isVideoPreview">
-      <video-preview
-        :show.sync="isVideoPreview"
-        :videoMap="videoMap"
-      ></video-preview>
+      <video-preview :show.sync="isVideoPreview" :videoMap="videoMap"></video-preview>
     </template>
 
     <el-row style="padding-top: 15px" v-show="isDel">
@@ -189,7 +150,7 @@ export default {
       formInline: {
         companyId: "",
         wreckerNumber: "",
-        optReturn:'',
+        optReturn: '',
       },
       // 状态
       status: "",
@@ -237,6 +198,12 @@ export default {
           title: "操作",
           slots: { default: "option" },
           align: "center",
+        },
+        {
+          title: "业务编号",
+          field: "workNumber",
+          align: "center",
+          width: '180'
         },
         {
           title: "公司名称",
@@ -422,7 +389,7 @@ export default {
                 businessId: data.workNumber,
                 returnReason: value,
                 businessType: "QZ",
-                rId:data.id
+                rId: data.id
               }).then((res) => {
                 this.getData();
                 this.$message({
@@ -431,9 +398,9 @@ export default {
                 });
               });
             })
-            .catch(() => {});
+            .catch(() => { });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     toEdit(data) {
       this.$router.push({

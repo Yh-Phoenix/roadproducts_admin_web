@@ -93,6 +93,9 @@ import { reqUserDel } from "@/api/organizationManagement.js";
 import { listUser, resetUserPwd, changeUserStatus } from "@/api/system/user.js";
 import { TreeDept } from "@/api/system/dept";
 
+import { getPublicKey } from "@/api/login";
+import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
+
 // import {
 //   orgGetAllRoadInfo,
 //   orgGetAllRoadSourceInfos,
@@ -330,9 +333,17 @@ export default {
         inputPattern: /^.{8,20}$/,
         inputErrorMessage: "用户密码长度必须介于 8 和 20 之间"
       }).then(({ value }) => {
-        resetUserPwd(row.userId, value).then(response => {
-          this.$modal.msgSuccess("修改成功，新密码是：" + value);
-        });
+
+        getPublicKey().then(res => {
+          const encryptor = new JSEncrypt();
+          encryptor.setPublicKey(res.data); // 设置公钥
+          let encryptPwd = encryptor.encrypt(value);
+
+          resetUserPwd(row.userId, encryptPwd).then(response => {
+            this.$modal.msgSuccess("修改成功，新密码是：" + value);
+          });
+        })
+
       }).catch(() => { });
     },
 

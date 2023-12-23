@@ -39,7 +39,6 @@
     
 <script>
 import { reqAllRoadInfo } from "@/api/organizationManagement";
-import { gerPersonReport } from '@/api/businessReport/index.js'
 import { getDeptList, } from "@/api/common.js";
 export default {
     data() {
@@ -77,26 +76,32 @@ export default {
                 datas: [],
             },
             columns: [
+
                 {
                     title: "公司名称",
                     field: "companyDesc",
                     align: "center",
                 },
                 {
-                    title: "巡查队伍数量",
+                    title: "部门/大队数量",
+                    field: "total",
+                    align: "center",
+                },
+                {
+                    title: "路网运行保障队数量",
                     field: "midRoadCount",
                     align: "center",
                 },
                 {
-                    title: "清障队伍数量",
+                    title: "清障服务站点数量",
                     field: "midWreckerCount",
                     align: "center",
                 },
-                {
-                    title: "巡查清障队伍数量",
-                    field: "roadAndWreckerCount",
-                    align: "center",
-                },
+                // {
+                //     title: "巡查清障队伍数量",
+                //     field: "roadAndWreckerCount",
+                //     align: "center",
+                // },
                 {
                     title: "队伍总数",
                     field: "total",
@@ -126,7 +131,7 @@ export default {
                 return
             }
             this.formInline.companyType = e == 102 ? 2 : 1
-            const res1 = await getDeptList({ parentId:e, status: 0 });
+            const res1 = await getDeptList({ parentId: e, status: 0 });
             this.depList = res1.data;
         },
 
