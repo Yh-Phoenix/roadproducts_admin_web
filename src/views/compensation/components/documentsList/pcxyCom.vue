@@ -10,13 +10,15 @@
 
             <div class="title" style=" width: 800px; margin: 20px auto;text-align: center;">
                 <p style="font-weight: bold; font-size: 20px; ">
-                    <span class="under-line">{{ data && data.dd }}</span>公司
+                    <span class="under-line">{{ data && data.companyDesc }}</span>
                 </p>
 
-                <p style="text-align: left;">
-                    <span class="under-line">{{ data && data.companyDesc }}</span>路网运行保障大队<span class="under-line">{{ data
+                <p style="text-align: left;display: flex;align-items: center;">
+                    <span class="under-line">{{ data && data.dd }}</span> 
+                    <span class="under-line" style="margin-left: 3px;">{{ data && data.zd }}</span>（公章）
+                    <!-- <span class="under-line">{{ data
                         && data.handlingUnit
-                    }}</span>中队（公章）
+                    }}</span>中队（公章） -->
                 </p>
             </div>
 
@@ -46,7 +48,7 @@
                     </td>
                     <td colspan="2">
 
-                        <p v-for="(t,i) in data.inners" :key="i">{{ t.amount }}</p>
+                        <p v-for="(t, i) in data.inners" :key="i">{{ t.amount }}</p>
 
                     </td>
                 </tr>
@@ -59,7 +61,7 @@
 
                     <td colspan="4">
                         {{ data && data.roadDirection }}
-                        
+
                     </td>
 
 
@@ -67,7 +69,7 @@
                         车型车牌
                     </td>
                     <td colspan="2">
-                        <p v-for="(t,i) in data.inners" :key="i">{{ t.car }}</p>
+                        <p v-for="(t, i) in data.inners" :key="i">{{ t.car }}</p>
                     </td>
                 </tr>
 
@@ -84,14 +86,14 @@
                     </td>
 
                     <td colspan="8" rowspan="4">
-                        <p v-for="(t,i) in data.inners" :key="i">{{ t.record }}</p>
-                        
+                        <p v-for="(t, i) in data.inners" :key="i">{{ t.record }}</p>
+
 
 
                         <div class="bottom" style="height: 40%; width: 80%; text-align: right; padding: 0 15px;">
-                            合计：{{data.inners.map(t=>t.chineseAmount).join('，')  }}
+                            合计：{{ data.inners.map(t => t.chineseAmount).join('，') }}
                         </div>
-                        
+
                     </td>
 
                 </tr>
@@ -218,20 +220,21 @@
             </table>
 
 
-            <div class="th"
-                style=" width: 800px;text-align: center;font-weight: bold;font-size: 20px;">
+            <div class="th" style=" width: 800px;text-align: center;font-weight: bold;font-size: 20px;">
                 高速公路路产赔偿缴费登记表
             </div>
 
-            <div class="text" style="display: flex;justify-content: space-between; width: 800px;margin: 0 auto;padding: 0 25px;">
+            <div class="text"
+                style="display: flex;justify-content: space-between; align-items: center; width: 800px;margin: 0 auto;padding: 0 25px;">
+
+                <p style="display: flex;align-items: center;">
+                    <span class="under-line">{{ data && data.jfzd }}</span>（支队）
+                    <span class="under-line">{{ data && data.jfdd }}</span>（大队）
+                </p>
 
                 <p>
-                    <span class="under-line">{{ data && data.jfzd }}</span>支队
-                    <span class="under-line">{{ data && data.jfdd }}</span>大队
-                </p>
-                 
-                <p>
-                    编号：{{ data && data.tzsNumber }}
+                   
+                    <span class="under-line">{{ data && data.tzsNumber }}</span> 号
                 </p>
 
             </div>
@@ -256,7 +259,7 @@
                         路产赔偿金额（元）
                     </td>
                     <td colspan="2">
-                        <p v-for="(t,i) in data.inners" :key="i">{{ t.amount }}</p>
+                        <p v-for="(t, i) in data.inners" :key="i">{{ t.amount }}</p>
 
                     </td>
                 </tr>
@@ -275,7 +278,7 @@
                         车型车牌
                     </td>
                     <td colspan="2">
-                        <p v-for="(t,i) in data.inners" :key="i">{{ t.car }}</p>
+                        <p v-for="(t, i) in data.inners" :key="i">{{ t.car }}</p>
 
                     </td>
                 </tr>
@@ -330,7 +333,7 @@
                     <td colspan="8" rowspan="2">
                         {{ data && data.handlingUnit }}
 
-                        
+
 
                     </td>
                 </tr>
@@ -576,7 +579,7 @@ export default {
         height: 297mm;
         /* A4 纸张高度 */
         margin: 0 auto;
-        transform: scale(1) translate(4%,8%);
+        transform: scale(1) translate(4%, 8%);
 
         flex-wrap: wrap;
 
@@ -601,6 +604,7 @@ export default {
             justify-content: end;
 
         }
+
         .right {
             // float: right;
             display: flex;
