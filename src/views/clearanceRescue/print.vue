@@ -4,7 +4,7 @@
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
-    <!-- <h2 style="margin-bottom:20px">清障命令</h2>
+      <!-- <h2 style="margin-bottom:20px">清障命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
         <div>{{ info.singDate }}</div>
@@ -64,7 +64,7 @@
         <div class="th1">
           <span>被清车辆</span>
         </div>
-      <!-- <div class="th1">
+        <!-- <div class="th1">
           <span class="left">车号</span>
           <span>{{ info.rescueVehicleList.map(t => t.rescuedWreckerNumber).join(',') }}</span>
           <span class="left">方向</span>
@@ -111,7 +111,7 @@
           <span class="left" style="flex:4">清障注意事项</span>
           <span style="flex:12">{{ info.record }}</span>
         </div>
-      <!-- <div class="th1">
+        <!-- <div class="th1">
           <span class="left">清障由来</span>
           <span>{{ info.sourceValue }}</span>
           <span class="left">清障车号</span>
@@ -142,11 +142,11 @@
           <div class="left">清障记事</div>
           <div style="display: block;">
             <div v-for="(item, index) in info.clearanceRecordList" :key="index" style="text-align: left; display: block;">
-              {{ item.processTime }}：{{ item.systemMsg }} </div>
+              {{ item.systemMsg }} </div>
           </div>
         </div>
 
-      <!-- <div class="th1 th4" style="min-height: 121px;">
+        <!-- <div class="th1 th4" style="min-height: 121px;">
         <div class="text" style="height: auto;min-height: 121px;">
           清障记事
         </div>
@@ -184,7 +184,7 @@
           </div>
         </div>
         <div class="line">
-        <!-- <div class="xuxian"></div>
+          <!-- <div class="xuxian"></div>
         <div class="text">装</div>
         <div class="dxian"></div>
         <div class="text">订</div>
@@ -247,7 +247,7 @@
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span>基价</span>
                     <span v-if="info.rescueCostList && info.rescueCostList.length > 0">
-                    <!-- {{
+                      <!-- {{
                         info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
                           info.rescueCostList)].basePrice : ''
                                                                 }} -->
@@ -311,46 +311,87 @@
               </div>
             </div>
           </div>
-          <div class="th1">
-            <span style="flex:8">到达照片</span>
-            <span style="flex:8.5">现场作业照片</span>
-          </div>
-          <div class="th1 th10">
-
-            <div class="imgx" style="flex:8">
-              <img
-                :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', height: info.ddimg.length > 1 ? '150px' : '150px' }"
-                :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-            <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-                                                                              <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
+          <div>
+            <div v-if=" (info.ddimg && info.ddimg.length > 1) || (info.xcimg && info.xcimg.length > 1) || (info.jsimg && info.jsimg.length) > 1 || (item.picList &&item.picList.length > 1)">
+            <div class="border_r " style="min-height: 121px;">
+              <div class="left">到达照片</div>
+              <div style="display: block; text-align: left;">
+                <img
+                    :style="{ width:'25%', height: '120px' }"
+                    :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
+              <div class="border_r " style="min-height: 121px;">
+              <div class="left">现场作业照片</div>
+              <div style="display: block; text-align: left;">
+                <img
+                    :style="{ width:'25%', height: '120px' }"
+                    :key="img.id" v-for="img in info.xcimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
+              <div class="border_r " style="min-height: 121px;">
+              <div class="left">被清车辆拖至目的地照片</div>
+              <div style="display: block; text-align: left;">
+                <img
+                    :style="{ width:'25%', height: '120px' }"
+                    :key="img.id" v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
+              <div class="border_r " style="min-height: 121px;border-bottom: 1px solid #000;" >
+              <div class="left">收费凭证照片</div>
+              <div style="display: block; text-align: left;">
+                <img
+                    :style="{ width:'25%', height: '120px' }"
+                    :key="img.id" v-for="img in item.picList" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
             </div>
+            <div v-else>
+              <div class="th1">
+                <span style="flex:8">到达照片</span>
+                <span style="flex:8.5">现场作业照片</span>
+              </div>
+              <div class="th1 th10">
+                <div class="imgx" style="flex:8">
+                  <img
+                    :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', height: info.ddimg.length > 1 ? '150px' : '150px' }"
+                    :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
+                  <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
+                                                                    <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
+                </div>
 
-            <div class="imgx" style="flex:8.5">
-              <img
-                :style="{ width: info.xcimg.length > 1 ? '49%' : '80%', height: info.xcimg.length > 1 ? '150px' : '150px' }"
-                v-for="img in info.xcimg" :src="imgUrl + img.fileUrl" alt="">
+                <div class="imgx" style="flex:8.5">
+                  <img
+                    :style="{ width: info.xcimg.length > 1 ? '49%' : '80%', height: info.xcimg.length > 1 ? '150px' : '150px' }"
+                    v-for="img in info.xcimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+
+              </div>
+              <div class="th1">
+                <span style="flex:8">被清车辆拖至目的地照片</span>
+                <span style="flex:8.5">收费凭证照片</span>
+              </div>
+              <div class="th1 th10" style="border-bottom: 1px solid #000;">
+                <div class="imgx" style="flex:8">
+                  <!-- <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
+                                                                            alt=""> -->
+                  <img
+                    :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', height: info.jsimg.length > 1 ? '150px' : '150px' }"
+                    v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+                <div class="imgx" style="flex:8.5">
+                  <!-- <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
+                                                                            alt=""> -->
+
+                  <img
+                    :style="{ width: item.picList.length > 1 ? '49%' : '80%', height: item.picList.length > 1 ? '150px' : '150px' }"
+                    v-for="img in item.picList" :src="imgUrl + img.fileUrl" alt="">
+                </div>
+              </div>
             </div>
-
-          </div>
-          <div class="th1">
-            <span style="flex:8">被清车辆拖至目的地照片</span>
-            <span style="flex:8.5">收费凭证照片</span>
-          </div>
-          <div class="th1 th10" style="border-bottom: 1px solid #000;">
-            <div class="imgx" style="flex:8">
-            <!-- <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                                                                      alt=""> -->
-              <img
-                :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', height: info.jsimg.length > 1 ? '150px' : '150px' }"
-                v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
             </div>
-            <div class="imgx" style="flex:8.5">
-            <!-- <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                                                                      alt=""> -->
-
-              <img
-                :style="{ width: item.picList.length > 1 ? '49%' : '80%', height: item.picList.length > 1 ? '150px' : '150px' }"
-                v-for="img in item.picList" :src="imgUrl + img.fileUrl" alt="">
+          </div>
+            </div>
             </div>
           </div>
           <!-- <div style="height:100px"></div> -->
