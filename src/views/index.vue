@@ -98,8 +98,9 @@
                     :double-click-zoom="false" center="太原">
                     <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#0036FF" fillColor="#D9E5FB"
                         :fillOpacity="0.5"></bm-boundary>
-                    <bm-marker v-for="(item, index) in pList" :position="item" :key="index"
+                    <bm-marker :show="item.status == 1" v-for="(item, index) in pList" :position="item" :key="index"
                         @click="handlePoint(item)"></bm-marker>
+
                     <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="show">
                         <div class="overlay_xx">
                             <div
@@ -298,8 +299,8 @@ export default {
             let arr = []
             res.data.forEach(e => {
                 if (e.inWorkVehicleList?.length > 0) {
-                    e.lat = e.inWorkVehicleList[0].latitude
-                    e.lng = e.inWorkVehicleList[0].longitude
+                    e.lat = e.inWorkVehicleList[0].
+                        e.lng = e.inWorkVehicleList[0].longitude
                     e.vehicleIndexCode = e.inWorkVehicleList[0].vehicleIndexCode
                 }
                 const obj = {
@@ -329,8 +330,8 @@ export default {
             let vehicleIndexCode = ''
             let lat = ''
             let lng = ''
-            this.pList.map(t=>{
-                if (t.id==data.id) {
+            this.pList.map(t => {
+                if (t.id == data.id) {
                     vehicleIndexCode = t.inWorkVehicleList[0].vehicleIndexCode
                     lat = t.lat
                     lng = t.lng

@@ -45,7 +45,7 @@ export default {
       imgDialogVisible: false, // 图片预览弹出框禁用
       actionUrl:process.env.VUE_APP_BASE_API+"/roadProducts/standardization/upload/",
       headersToken:{
-        Authorization:getToken(),
+        Authorization:'Bearer ' +getToken(),
       },
       assemblePreviewImageUrl: "", // 组装预览图片请求
       atmData: {

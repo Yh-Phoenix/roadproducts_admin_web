@@ -53,7 +53,7 @@
         <div class="dxian"></div>
         <div class="text">线</div>
         <div class="xuxian"></div>
-                                                                                                                      </div> -->
+                                                                                                                                </div> -->
       <div v-for="(item, index) in info.clearanceRescueInvoice.childList" :key="index">
         <h2 style="margin-top: 60px;margin-bottom: 40px;">清障命令</h2>
         <div class="title">
@@ -71,7 +71,7 @@
           <span>{{ info.direction }}</span>
           <span class="left">车型</span>
           <span>{{ info.rescueVehicleList.map(t => t.vehicleTypeName).join(',') }}</span>
-          </div> -->
+                    </div> -->
 
 
         <div class="border_r ">
@@ -98,7 +98,7 @@
         <div class="border_r ">
           <div class="left" style="flex: 2.5;">收车时间</div>
           <div>{{ info.collectionDate }}</div>
-          <div class="left">收车里程指数</div>
+          <div class="left" style="flex: 2.5;">收车里程指数</div>
           <div>{{ info.collectionMileage }}</div>
           <div>{{ info.departureDelayTimeDesc }}</div>
         </div>
@@ -118,7 +118,7 @@
           <span>{{ info.wreckerNumber }}</span>
           <span class="left">司机</span>
           <span>{{ info.driver }}</span>
-          </div> -->
+                    </div> -->
 
 
         <div class="border_r ">
@@ -141,7 +141,8 @@
         <div class="border_r " style="min-height: 121px;">
           <div class="left">清障记事</div>
           <div style="display: block;">
-            <div v-for="(item, index) in info.clearanceRecordList" :key="index" style="text-align: left; display: block;">{{ item.processTime }}：{{ item.systemMsg }} </div>
+            <div v-for="(item, index) in info.clearanceRecordList" :key="index" style="text-align: left; display: block;">
+              {{ item.processTime }}：{{ item.systemMsg }} </div>
           </div>
         </div>
 
@@ -153,7 +154,7 @@
           清障记事
           <div v-for="(item, index) in info.jsArr" :key="index">{{ item.title }}：{{ item.content }} </div>
         </div>
-                                                                        </div> -->
+                                                                                  </div> -->
         <div class="th1">
           <span class="left">清障人员签名</span>
           <span style="flex:14;"></span>
@@ -189,7 +190,7 @@
         <div class="text">订</div>
         <div class="dxian"></div>
         <div class="text">线</div>
-                                                                                                            <div class="xuxian"></div> -->
+                                                                                                                      <div class="xuxian"></div> -->
         </div>
 
         <div class="box">
@@ -249,7 +250,7 @@
                     <!-- {{
                         info.rescueCostList.length > 0 ? info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
                           info.rescueCostList)].basePrice : ''
-                                                      }} -->
+                                                                }} -->
 
                       {{
                         info.rescueCostList.length > 0 ? (info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
@@ -283,7 +284,9 @@
                       v-if="info.rescueCostList && info.rescueCostList[0] && info.rescueCostList[0].weatherTypeName">{{
                         info.rescueCostList[0].weatherTypeName }}</span>
                     <span>清障用时</span>
-                    <span>{{ info.sumConsumeTime }}</span>
+                    <!-- <span>{{ info.sumConsumeTime }}</span> -->
+                    <span>{{ totalTime }}</span>
+                    
                   </div>
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span>接警时间</span>
@@ -319,7 +322,7 @@
                 :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', height: info.ddimg.length > 1 ? '150px' : '150px' }"
                 :key="img.id" v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
             <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-                                                                    <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
+                                                                              <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
             </div>
 
             <div class="imgx" style="flex:8.5">
@@ -336,14 +339,14 @@
           <div class="th1 th10" style="border-bottom: 1px solid #000;">
             <div class="imgx" style="flex:8">
             <!-- <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                                                            alt=""> -->
+                                                                                      alt=""> -->
               <img
                 :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', height: info.jsimg.length > 1 ? '150px' : '150px' }"
                 v-for="img in info.jsimg" :src="imgUrl + img.fileUrl" alt="">
             </div>
             <div class="imgx" style="flex:8.5">
             <!-- <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                                                            alt=""> -->
+                                                                                      alt=""> -->
 
               <img
                 :style="{ width: item.picList.length > 1 ? '49%' : '80%', height: item.picList.length > 1 ? '150px' : '150px' }"
@@ -401,12 +404,18 @@ export default {
 
       // 清障用时的时间戳 转成秒
       let totalTimeStamp = (new Date(this.info.collectionDate).getTime() - new Date(this.info.departureDate).getTime()) / 1000
+      // let totalTimeStamp = (new Date('2023-12-23 12:30').getTime() - new Date('2023-12-21 16:28').getTime()) / 1000
 
-      let h = parseInt(totalTimeStamp / (60 * 60)) > 10 ? parseInt(totalTimeStamp / (60 * 60)) : '0' + parseInt(totalTimeStamp / (60 * 60))
-      let m = parseInt(totalTimeStamp / 60 % 60) > 10 ? parseInt(totalTimeStamp / 60 % 60) : '0' + parseInt(totalTimeStamp / 60 % 60)
-      let s = parseInt(totalTimeStamp % 60) > 10 ? parseInt(totalTimeStamp % 60) : '0' + parseInt(totalTimeStamp % 60)
 
-      return h + ':' + m + ':' + s;
+      let d = parseInt(totalTimeStamp / (60 * 60) / 24)
+
+      let h = parseInt((totalTimeStamp / (60 * 60)) % 24) >= 10 ? parseInt(totalTimeStamp / (60 * 60) % 24) : '0' + parseInt(totalTimeStamp / (60 * 60) % 24)
+
+      let m = parseInt(totalTimeStamp / 60 % 60) >= 10 ? parseInt(totalTimeStamp / 60 % 60) : '0' + parseInt(totalTimeStamp / 60 % 60)
+      let s = parseInt(totalTimeStamp % 60) >= 10 ? parseInt(totalTimeStamp % 60) : '0' + parseInt(totalTimeStamp % 60)
+      
+      let strDate = d > 0 ? d + '天' + h + ':' + m + ':' + s : h + ':' + m + ':' + s
+      return strDate;
     },
 
   },
@@ -437,7 +446,7 @@ export default {
       // this.info.ddimg.push(this.info.ddimg[0])
 
       // console.log(this.info.ddimg);
-      console.log(this.totalTime);
+      // console.log(this.totalTime);
 
 
       this.check = this.info.rescueVehicleList.map(e => e.qzLx)

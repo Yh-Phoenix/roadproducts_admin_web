@@ -28,7 +28,7 @@ export default {
       isShowBtn: false,
       actionUrl: process.env.VUE_APP_BASE_API + "/roadProducts/attach/upload/",
       headersToken: {
-        Authorization: getToken(),
+        Authorization: 'Bearer ' + getToken(),
       },
       atmData: {
         // 附件上传额外参数
