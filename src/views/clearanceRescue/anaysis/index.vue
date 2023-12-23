@@ -468,7 +468,7 @@ export default {
       ls3s = this.setChartData(ls3, 'totalAmount', 'orgTypeValue')
       ls4s = this.setChartData(ls4, 'totalAmount', 'date')
       ls5s = this.setChartData(ls5, 'totalMileage', 'company')
-      ls6s = this.setChartData(ls6, 'companyRatio', 'company')
+      ls6s = this.setChartData(ls6, 'totalCount', 'company')
       let ls7s = this.setChartData(ls6, 'totalCount', 'company')
 
 

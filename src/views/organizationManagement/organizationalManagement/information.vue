@@ -40,7 +40,7 @@
                     <el-table-column prop="deptName" label="部门名称" />
                     <el-table-column prop="deptFunctions" label="部门职能">
                         <template slot-scope="scope">
-                          {{ scope.row.deptFunctions=='巡查、巡查、清障'?'巡查、清障':scope.row.deptFunctions }}
+                            {{ scope.row.deptFunctions == '巡查、巡查、清障' ? '巡查、清障' : scope.row.deptFunctions }}
                         </template>
                     </el-table-column>
                     <el-table-column prop="deptAddress" label="办公驻地">
@@ -207,8 +207,17 @@
                         </template>
                     </el-table-column>
 
-                    <el-table-column prop="deptPersonCount" label="人员数量" />
-                    <el-table-column prop="deptVehicleCount" label="车辆数量" />
+                    <el-table-column prop="deptPersonCount" label="人员数量">
+                        <!-- <template slot-scope="scope">
+                            <p @click="goPersonnel(scope.row)" style="color: #1890ff;cursor: pointer;">{{
+                                scope.row.deptPersonCount }}</p>
+                        </template> -->
+                    </el-table-column>
+                    <el-table-column prop="deptVehicleCount" label="车辆数量">
+                        <!-- <template slot-scope="scope">
+                            <p style="color: #1890ff;cursor: pointer;">{{ scope.row.deptVehicleCount }}</p>
+                        </template> -->
+                    </el-table-column>
 
                     <el-table-column prop="remark" label="备注">
                         <template slot-scope="scope">
@@ -335,7 +344,7 @@
 
                     <el-table-column prop="" label="匝道、连接线里程(km)">
                         <template slot-scope="scope">
-                            <p  v-for="t in scope.row.roadList" :key="t.id">
+                            <p v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.rampLineDistance }}
                             </p>
                         </template>
@@ -349,7 +358,7 @@
                             <p v-show="!editStatus3">
                                 {{ scope.row.remark }}
                             </p>
-                            <el-input v-show="editStatus3"  
+                            <el-input v-show="editStatus3"
                                 @change='setFocus(scope.row, { identificationId: "orgId", label: "remark", tableLabel: "clearanceList" })'
                                 v-model="scope.row.remark" />
                         </template>
@@ -408,6 +417,17 @@ export default {
         this.initData();
     },
     methods: {
+
+        // 点击表格调整人员列表和车辆列表
+        goPersonnel(data) {
+            // this.$router.push({
+            //     path: '/organizationManagement/personnel/information',
+            //     qurey: {
+            //         orgId: data.orgId,
+            //         companyId: this.formInline.companyId
+            //     }
+            // })
+        },
 
         async submit(i) {
 
@@ -538,4 +558,5 @@ export default {
             }
         }
     }
-}</style>
+}
+</style>

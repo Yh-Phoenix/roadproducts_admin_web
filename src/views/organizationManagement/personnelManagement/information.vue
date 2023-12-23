@@ -35,6 +35,7 @@ export default {
     },
 
     created() {
+        console.log(this.$route.query);
         this.curretnCompanyId = this.$store.getters.userInfo.companyId;
         this.initData();
     },
