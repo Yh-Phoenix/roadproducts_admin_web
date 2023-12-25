@@ -115,9 +115,7 @@ export default {
     },
     /** 清理指定名称缓存 */
     handleClearCacheName(row) {
-
-      //  clearCacheName
-      clearCacheKey({ cacheName: row.cacheName, cacheKey: row.cacheKey }).then(response => {
+      clearCacheName(row.cacheName).then(response => {
         this.$modal.msgSuccess("清理缓存名称[" + row.cacheName + "]成功");
         this.getCacheKeys();
       });
@@ -142,8 +140,11 @@ export default {
     },
     /** 清理指定键名缓存 */
     handleClearCacheKey(row) {
-      clearCacheKey({ cacheName: row.cacheName, cacheKey: row.cacheKey }).then(response => {
-        this.$modal.msgSuccess("清理缓存键名[" + row.cacheKey + "]成功");
+      // console.log(row);
+      // console.log(this.nowCacheName);
+
+      clearCacheKey({ cacheName: this.nowCacheName, cacheKey: row }).then(response => {
+        this.$modal.msgSuccess("清理缓存键名[" + row + "]成功");
         this.getCacheKeys();
       });
     },

@@ -22,11 +22,11 @@ export function workOrderFallback(data) {
 
 
 // 获取所有部门的人员和车辆 不需要过滤  不同公司的账号也可以获取(联级数据)
-export function noFilterPersonnelVehicles(id,data) {
+export function noFilterPersonnelVehicles(id, data) {
   return request({
     url: `/system/dept/getDeptDetails/${id}`,
     method: 'get',
-    params:data
+    params: data
   })
 }
 
@@ -59,7 +59,7 @@ export function getPostList() {
 }
 
 // 获取部门树
-export function getDepartmentTree({ ancestors='', typeStr = '' }) {
+export function getDepartmentTree({ ancestors = '', typeStr = '' }) {
   return request({
     url: `/system/dept/getOrgTree?ancestors=${ancestors}&typeStr=${typeStr}`,
     method: 'get',
@@ -127,8 +127,9 @@ export function getDeptListByUser() {
 export function getDeptListByOurSelf(data) {
   return request({
     // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
-    url: `/system/dept/listDept?deptId=${data.deptId}`,
+    url: `/system/dept/listDept`,
     method: 'get',
+    params: data
   })
 }
 // 获取人员列表(根据角色roleKey或者公司deptId)
@@ -138,7 +139,7 @@ export function getUserList(data) {
 
     // url: `/system/user/list?pageNum=${data.pageNum}&pageSize=500&roleKeyStr=${data.roleKeyStr ? data.roleKeyStr : ''}&roleKey=${data.roleKey ? data.roleKey : ''}&deptId=${data.deptId ? data.deptId : ''}&isFilter=${data.isFilter ? data.isFilter : ''}`,
     method: 'get',
-    params:data
+    params: data
   })
 }
 // 获取字典表数据(根据字典)

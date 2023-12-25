@@ -1049,7 +1049,7 @@ export default {
         res.data.rate = Number(res.data.rate)
       }
       this.detailInfo = res.data;
-      // console.log(res.data);
+      console.log(res.data);
       // 清障记事
       res.data.clearanceRecordList.map((item)=>{
         res.data.nodeList.map((item1)=>{
