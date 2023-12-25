@@ -10,7 +10,7 @@
         <!--            :value="item.deptId"-->
         <!--          ></el-option>-->
         <!--        </el-select>-->
-        <el-cascader :key="cascaderKey" popper-class="cascader" ref="cascader" :options="DWList" @change="handleChange"
+        <el-cascader v-model="formInline.orgId" :key="cascaderKey" popper-class="cascader" ref="cascader" :options="DWList" @change="handleChange"
           :props="{ value: 'id', checkStrictly: true }" clearable expand-trigger="hover"></el-cascader>
       </el-form-item>
 
@@ -39,6 +39,7 @@
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
         <el-button @click="resetForm('ruleForm')">重置</el-button>
+        <el-button @click="$router.go(-1)">返回</el-button>
       </el-form-item>
     </el-form>
     <br />
@@ -108,10 +109,18 @@ export default {
   watch: {
     currentData: {
       handler(newName, oldName) {
+        console.log(newName);
         this.crow = newName;
         this.formInline.companyId = newName.deptId;
+        // this.formInline.orgId = null;
         this.isFilter = false
-        this.cascaderKey++
+        this.cascaderKey = 0
+
+        // 如果是通过机构信息点击进来 就用传过来的部门id
+        if (this.$route.query.orgId) {
+          this.formInline.orgId = Number(this.$route.query.orgId)
+          this.formInline.vehicleClass = this.$route.query.vehicleClass
+        }
 
         this.initData();
         this.getData();
@@ -297,10 +306,9 @@ export default {
       this.getData();
     },
     async initData() {
-      this.formInline.orgId = null;
-      this.cascaderKey = 0
       // const res1 = await getDeptList({ parentId: this.crow.deptId, status: 0 });
       const res1 = await TreeDept(this.crow.deptId)
+      this.cascaderKey++
       res1.data = res1.data.map((item) => {
         item.value = item.id
         // console.log(item.children);
@@ -331,7 +339,7 @@ export default {
     // 级联选择器
     handleChange(id) {
 
-      this.formInline.orgId = id[id.length - 1]
+      // this.formInline.orgId = id[id.length - 1]
 
       id.length > 0 ? this.formInline.isFilter = true : this.formInline.isFilter = false
 
@@ -353,7 +361,7 @@ export default {
       // if (param.postIds) {
       //   param.isFilter = true
       // }
-      console.log(param.isFilter);
+      // console.log(param.isFilter);
       const res = await reqTVehicleInfoList(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;

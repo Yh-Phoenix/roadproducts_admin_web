@@ -327,12 +327,18 @@ export default {
             this.isVideoPreview = true
         },
         toLaneRouteMap(data) {
+            if (!data) {
+                this.$router.push({
+                    path: "/roadSecurity/laneRouteMap",
+                })
+                return
+            }
             let vehicleIndexCode = ''
             let lat = ''
             let lng = ''
             this.pList.map(t => {
                 if (t.id == data.id) {
-                    vehicleIndexCode = t.inWorkVehicleList[0].vehicleIndexCode
+                    vehicleIndexCode = t.inWorkVehicleList?.[0].vehicleIndexCode
                     lat = t.lat
                     lng = t.lng
                 }

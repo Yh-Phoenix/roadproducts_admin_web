@@ -37,6 +37,8 @@
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
         <el-button @click="resetForm('ruleForm')">重置</el-button>
+        <el-button v-if="$route.query.orgId"  @click="$router.go(-1)">返回</el-button>
+
       </el-form-item>
     </el-form>
     <br />
@@ -123,11 +125,18 @@ export default {
       handler(newName, oldName) {
         this.crow = newName;
         this.formInline.deptId = newName.deptId;
+        // 如果当前账号不是admin或者集团领导就不让选公司
         if (!this.isChoice) {
           this.formInline.deptId = newName.deptId;
-        } else {
+        } else {    
           this.formInline.deptId = this.$store.getters.userInfo.dept.deptId
         }
+
+        // 如果是通过机构信息点击进来 就用传过来的部门id
+        if (this.$route.query.orgId) {
+          this.formInline.deptId = Number(this.$route.query.orgId)
+        }
+
         this.isFilter = false
         this.cascaderKey = 0
         // console.log(this.formInline.deptId);

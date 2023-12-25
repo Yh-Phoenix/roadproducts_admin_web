@@ -12,9 +12,6 @@
           </el-select>
         </el-form-item>
 
-
-
-
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -25,9 +22,8 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
-
+      <vxe-grid highlight-hover-row stripe auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
+                :loading="table.loading" :columns="columns" :data="table.datas">
 
         <template #rescuedWreckerNumber="{ row }">
           {{ row.rescueVehicleList ? row.rescueVehicleList.map(t => t.rescuedWreckerNumber).join('') : '' }}
@@ -43,7 +39,7 @@
           <el-button @click="toDel(row)" v-if="row.status == 0" type="text">取消</el-button> -->
 
           <div class="btn-group">
-            <el-button  style="width: 61px; padding: 7px;" type="primary" @click="toDel(row)">取消</el-button>
+            <el-button style="width: 61px; padding: 7px;" type="primary" @click="toDel(row)">取消</el-button>
             <el-button style="width: 61px; padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
             <el-button icon="el-icon-edit" style="width: 61px; padding: 7px;" @click="toEdit(row)" type="success">
               修改</el-button>
@@ -58,17 +54,21 @@
 </template>
 
 <script>
-import { getClearanceRescueList, delClearanceRescueList, cancelClearanceRescueList, getClearanceRescueQuery } from '@/api/clearanceRescue/index.js'
+import {
+  getClearanceRescueList,
+  delClearanceRescueList,
+  cancelClearanceRescueList,
+  getClearanceRescueQuery,
+} from '@/api/clearanceRescue/index.js'
 import { getDeptList, getDictList, getDeptListByUser } from '@/api/common.js'
 import { getInfo } from '@/api/login.js'
 import { mapState } from 'vuex'
 export default {
   data() {
     return {
-
       formInline: {
         companyId: '',
-        wreckerNumber: ''
+        wreckerNumber: '',
       },
       depList: [],
       stateList: [],
@@ -81,80 +81,87 @@ export default {
           pageSize: 10,
           align: 'left',
           pageSizes: [10, 20, 50],
-          layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
-            'Total'],
-          perfect: true
+          layouts: [
+            'Sizes',
+            'PrevJump',
+            'PrevPage',
+            'Number',
+            'NextPage',
+            'NextJump',
+            'FullJump',
+            'Total',
+          ],
+          perfect: true,
         },
-        datas: []
+        datas: [],
       },
       columns: [
         {
-          title: "公司名称",
-          field: "company",
-          align: "center"
+          title: '公司名称',
+          field: 'company',
+          align: 'center',
         },
         {
-          title: "清障车号",
-          field: "wreckerNumber",
-          align: "center"
+          title: '清障车号',
+          field: 'wreckerNumber',
+          align: 'center',
         },
         {
-          title: "司机",
-          field: "driver",
-          align: "center"
+          title: '司机',
+          field: 'driver',
+          align: 'center',
         },
         {
-          title: "清障人员",
-          field: "personnel",
-          align: "center"
+          title: '清障人员',
+          field: 'personnel',
+          align: 'center',
         },
         {
-          title: "清障路段",
-          field: "section",
-          align: "center"
+          title: '清障路段',
+          field: 'section',
+          align: 'center',
         },
         {
-          title: "被清理车辆",
+          title: '被清理车辆',
           slots: { default: 'rescuedWreckerNumber' },
           // field: "rescuedWreckerNumber",
-          align: "center"
+          align: 'center',
         },
         {
-          title: "清障出车时间",
-          field: "departureDate",
-          align: "center"
+          title: '清障出车时间',
+          field: 'departureDate',
+          align: 'center',
         },
         {
-          title: "清障服务费",
+          title: '清障服务费',
           // slots: { default: 'totalCost' },
-          field: "qzfwf",
-          align: "center"
+          field: 'qzfwf',
+          align: 'center',
         },
         {
-          title: "状态",
-          field: "statusName",
-          align: "center"
+          title: '状态',
+          field: 'statusName',
+          align: 'center',
         },
         {
-          title: "操作",
+          title: '操作',
           slots: { default: 'option' },
-          align: "center",
-          width: '200px'
-        }
+          align: 'center',
+          width: '200px',
+        },
       ],
     }
   },
 
   computed: {
-
     ...mapState({
-      userInfo: state => state.user.userInfo
+      userInfo: (state) => state.user.userInfo,
     }),
 
     // 判断是否是中队长或者admin  如果是就显示取消按钮
     roleKey() {
       let flag = false
-      this.userInfo.roles.map(t => {
+      this.userInfo.roles.map((t) => {
         if (t.roleKey == 'zdz' || t.admin) {
           flag = true
           return
@@ -162,15 +169,13 @@ export default {
       })
 
       return flag
-    }
-
+    },
   },
 
   mounted() {
     this.getDptData()
     this.getData()
     this.getstateList()
-
   },
   methods: {
     async getDptData() {
@@ -185,16 +190,15 @@ export default {
       this.$router.push({
         path: '/clearanceRescue/clearanceDetails',
         query: {
-          id: data.id
-        }
+          id: data.id,
+        },
       })
     },
     toDel(row) {
-
-      this.$confirm(`此操作将取消${row.workNumber}该工单, 是否继续?`, "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
+      this.$confirm(`此操作将取消${row.workNumber}该工单, 是否继续?`, '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
       })
         .then(() => {
           this.$prompt(`请填写取消原因?`, '提示', {
@@ -204,43 +208,37 @@ export default {
               if (!value) {
                 return '取消原因不能为空'
               }
-            }
-          }).then(({ value }) => {
-
-            this.setDel(row, value);
-
-
-          }).catch(() => {
-
-          });
-
-
+            },
+          })
+            .then(({ value }) => {
+              this.setDel(row, value)
+            })
+            .catch(() => {})
         })
-        .catch(() => { });
-
+        .catch(() => {})
     },
     async setDel(row, cancelReason) {
       // let res = await delClearanceRescueList(row.id);
       let res = await cancelClearanceRescueList({ id: row.id, cancelReason })
-      console.log(res);
+      console.log(res)
       if (res.code == 200) {
         this.$message({
-          type: "success",
-          message: "已取消!",
-        });
-        this.getData();
+          type: 'success',
+          message: '已取消!',
+        })
+        this.getData()
       }
     },
     toEdit(data) {
       this.$router.push({
         path: '/clearanceRescue/clearanceReport',
         query: {
-          id: data.id
-        }
+          id: data.id,
+        },
       })
     },
     resetForm(formName) {
-      this.$refs[formName].resetFields();
+      this.$refs[formName].resetFields()
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage
@@ -249,25 +247,27 @@ export default {
     },
     async getData() {
       this.table.loading = true
-      const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+      }
       const res = await getClearanceRescueList(param)
       this.table.datas = res.rows
       // console.log(res.rows);
       this.table.page.total = res.total
       this.table.loading = false
-    }
-  }
+    },
+  },
 }
 </script>
 
 <style lang="scss" scoped>
 .app-container {
-
   .btn-group {
     display: flex;
     justify-content: space-between;
     flex-wrap: nowrap;
   }
-
 }
 </style>

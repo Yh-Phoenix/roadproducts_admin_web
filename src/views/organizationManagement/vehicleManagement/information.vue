@@ -2,7 +2,8 @@
     <div class="information" style="padding: 25px 0;">
         <el-form :inline="true" ref="ruleForm" :model="formInline" class="demo-form-inline">
             <el-form-item label="公司名称：" prop="companyId" label-width="140px">
-                <el-select :disabled="isChoice" v-model="formInline.companyId" clearable @change="changeCompany" placeholder="请选择">
+                <el-select :disabled="isChoice" v-model="formInline.companyId" clearable @change="changeCompany"
+                    placeholder="请选择">
                     <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                         :value="item.deptId"></el-option>
                 </el-select>
@@ -38,6 +39,13 @@ export default {
         async initData() {
             const res2 = await getDeptListByUser();
             this.depList = res2.data;
+            // 如果是通过机构信息点击进来 就用传过来的公司id
+            if (this.$route.query.companyId) {
+                let companyId = Number(this.$route.query.companyId)
+                this.changeCompany(companyId)
+                this.formInline.companyId = companyId
+                return
+            }
             this.depList.map(t => {
                 if (t.deptId == this.curretnCompanyId) {
                     this.changeCompany(t.deptId)

@@ -18,14 +18,14 @@
       </el-form-item>
       <el-form-item label="部门名称" prop="orgDesc">
         <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input>
-                                                                                                                          </el-form-item> -->
+                                                                                                                            </el-form-item> -->
         <el-row>
         <!-- 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
               <el-input v-model="ruleForm.singLssue" :maxlength="11" placeholder="请输入签发人" clearable />
             </el-form-item>
-                                                                                                                              </el-col> -->
+                                                                                                                                </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="签发人" prop="singLssue">
@@ -50,7 +50,7 @@
         <el-select v-model="ruleForm.companyId" clearable placeholder="请选择运营公司">
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
         </el-select>
-                                                                                                                          </el-form-item> -->
+                                                                                                                            </el-form-item> -->
           <el-col :span="6">
             <el-form-item label="信息来源" prop="sourceId" :rules="{
               required: true,
@@ -140,7 +140,7 @@
                   </el-input>
                 </div>
               </el-form-item>
-                                                                                                                                </el-col> -->
+                                                                                                                                  </el-col> -->
 
           <el-col :span="6">
             <el-form-item label="桩号位置">
@@ -188,7 +188,7 @@
               </div>
 
             </el-form-item>
-                                                                                                                              </el-col> -->
+                                                                                                                                </el-col> -->
 
 
         </el-row>
@@ -204,32 +204,33 @@
 
           <el-col :span="6">
             <el-form-item label="客户姓名">
-              <!-- <el-input v-model="ruleForm.rescuedName" placeholder="请输入客户姓名" clearable /> -->
               <el-input v-model="t.rescuedName" placeholder="请输入客户姓名" clearable />
 
             </el-form-item>
+            <el-form-item label="客户电话">
+              <el-input v-model="t.rescuedPhone" placeholder="请输入客户姓名" clearable />
+            </el-form-item>
           </el-col>
+
+
+
 
           <el-col :span="6">
             <el-form-item label="车牌号码">
-              <!-- <el-input v-model="ruleForm.clearingVehicle" placeholder="请输入车牌号" clearable /> -->
               <el-input v-model="t.rescuedWreckerNumber" :maxlength="11" placeholder="请输入车牌号" clearable />
-
             </el-form-item>
           </el-col>
           <el-col :span="6">
             <el-form-item label="车辆类型">
-            <!-- <el-input
-          v-model="ruleForm.vehicleModelid"
-          placeholder="请输入"
-          clearable
-                                                                                                                            /> -->
               <!-- 没改 -->
               <el-select v-model="t.vehicleType" clearable placeholder="请选择车型">
                 <el-option v-for="item in cxList" :key="item.dictValue" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
+
+
+
           </el-col>
 
           <!-- 没改 -->
@@ -316,7 +317,7 @@
             :value="item.userId"
           ></el-option>
         </el-select>
-                                                                                                                          </el-form-item> -->
+                                                                                                                            </el-form-item> -->
       </el-form>
 
 
@@ -458,13 +459,13 @@
 
                     <el-col :span="12">
                     <!-- <el-input class="w_w change-input-w2" v-model="item.orgDesc" :disabled="index == 0"
-                                                                                                                                            v-if="index == 0"></el-input> -->
+                                                                                                                                              v-if="index == 0"></el-input> -->
 
                     <!-- <el-select class="change-input-w2" @focus="setRescueListI($event, index)"
                         @change="setItemOrg($event, index)" v-else v-model="item.orgId" clearable placeholder="请选择">
                         <el-option v-for="item in item.orgList" :key="item.deptId" :label="item.deptName"
                           :value="item.deptId"></el-option>
-                                                                                                                                          </el-select> -->
+                                                                                                                                            </el-select> -->
 
                       <div class="change-input-w2">
                         <el-cascader :show-all-levels="false" @focus="setRescueListI($event, index)"
@@ -490,7 +491,7 @@
                       :value="item.deptId"></el-option>
                   </el-select>
                 </el-form-item>
-                                                                                                                                  </el-col> -->
+                                                                                                                                    </el-col> -->
 
               <el-col :span="6">
                 <el-form-item label="清障车牌号" :prop="'rescueList.' + index + '.wreckerNumberId'" :rules="{
@@ -572,7 +573,7 @@
                   </el-row>
                 <!-- <el-button v-if="ruleForm.coordinate == 1" type="primary" @click.prevent="addDomain(index)">添加</el-button>
                 <el-button v-if="ruleForm.coordinate == 1 && index != 0" type="danger"
-                                                                                                                                      @click.prevent="removeDomain(item)">删除</el-button> -->
+                                                                                                                                        @click.prevent="removeDomain(item)">删除</el-button> -->
                 </el-form-item>
               </el-col>
             </el-row>
@@ -584,7 +585,7 @@
                 <!-- <el-select @change="setCoordinate" v-model="ruleForm.coordinate" placeholder="请选择">
                     <el-option v-for="item in coordinateLs" :key="item.value" :label="item.label" :value="item.value">
                     </el-option>
-                                                                                                                                      </el-select> -->
+                                                                                                                                        </el-select> -->
 
                   <div class="cooperate-div" :class="{ 'active': isCooperate }" @click="setCoordinate()">
                     是否需要其他单位出车配合
@@ -633,7 +634,7 @@
 
       <!-- <el-form-item label="被救援人" prop="rescuedName">
         <el-input v-model="ruleForm.rescuedName" placeholder="请输入清障车牌号" clearable />
-                                                                                                                          </el-form-item>-->
+                                                                                                                            </el-form-item>-->
 
 
 
@@ -735,6 +736,7 @@ export default {
         rescueVehicleList: [
           {
             rescuedName: "",
+            rescuedPhone:'',
             qzLx: "",
             vehicleType: "",
             rescuedWreckerNumber: "",
@@ -868,9 +870,9 @@ export default {
       let newData = []
       // 把选中的id筛选出来 
       e.map(item => {
-        newData.push(this.qzryList.find(t => item==t.userId))
+        newData.push(this.qzryList.find(t => item == t.userId))
       })
-     this.ruleForm.personnel =  newData.map(t=>t.nickName).join(',')
+      this.ruleForm.personnel = newData.map(t => t.nickName).join(',')
     },
 
     directionFocus() {
@@ -984,7 +986,7 @@ export default {
       // console.log(param.orgDesc);
 
       // const res1 = await reqRoadProductsList({ orgId: e, isFilter: 2 });
-      const res2 = await noFilterPersonnelVehicles(e,{vehicleClass:2});
+      const res2 = await noFilterPersonnelVehicles(e, { vehicleClass: 2 });
       // console.log(res1);
       this.ruleForm.rescueList[this.rescueList_i].cllist = res2?.data.vehicles.filter(t => t.vehicleNo);
       this.ruleForm.rescueList[this.rescueList_i].qzsjList = res2?.data.users.filter(t => t.nickName);
@@ -1040,6 +1042,7 @@ export default {
       this.rescueVehicleList_i = this.ruleForm.rescueVehicleList.length;
       this.ruleForm.rescueVehicleList.push({
         rescuedName: "",
+        rescuedPhone:'',
         qzLx: "",
         vehicleType: "",
         rescuedWreckerNumber: "",
@@ -1337,9 +1340,9 @@ export default {
           if (this.$route.query.id) {
             param.personnelIds = param.personnelIds.join(',')
             param.isThirdPartyVehicle = 0
-              if (param.wreckerNumberId == "third") {
-                param.isThirdPartyVehicle = 1
-              }
+            if (param.wreckerNumberId == "third") {
+              param.isThirdPartyVehicle = 1
+            }
             url = "edit";
           }
           // param.personnelIds = String(param.personnelIds[0])

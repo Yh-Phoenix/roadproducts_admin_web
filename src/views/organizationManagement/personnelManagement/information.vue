@@ -11,7 +11,8 @@
             </el-form-item>
         </el-form>
 
-        <personnenfo v-if="depList.length > 0" :isChoice="isChoice" @changeCompanyName="changeCompany"  :currentData="currentData"></personnenfo>
+        <personnenfo v-if="depList.length > 0" :isChoice="isChoice" @changeCompanyName="changeCompany"
+            :currentData="currentData"></personnenfo>
     </div>
 </template>
 
@@ -34,8 +35,15 @@ export default {
         };
     },
 
+    mounted() {
+        // this.$nextTick(function () {
+        //     if (this.$route.query.companyId) {
+        //         this.formInline.companyId = Number(this.$route.query.companyId)
+        //     }
+        // });
+    },
+
     created() {
-        console.log(this.$route.query);
         this.curretnCompanyId = this.$store.getters.userInfo.companyId;
         this.initData();
     },
@@ -43,6 +51,15 @@ export default {
         async initData() {
             const res2 = await getDeptListByUser();
             this.depList = res2.data;
+
+            // 如果是通过机构信息点击进来 就用传过来的公司id
+            if (this.$route.query.companyId) {
+                let companyId = Number(this.$route.query.companyId)
+                this.changeCompany(companyId)
+                this.formInline.companyId = companyId
+                return
+            }
+
             this.depList.map(t => {
                 if (t.deptId == this.curretnCompanyId) {
                     this.changeCompany(t.deptId)

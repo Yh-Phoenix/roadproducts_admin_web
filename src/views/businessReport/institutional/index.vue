@@ -30,7 +30,7 @@
         <!-- 表格数据 -->
         <div>
             <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-            <vxe-grid border :span-method="colspanMethod" resizable auto-resize max-height="600"
+            <vxe-grid border  resizable auto-resize max-height="800"
                 @page-change="handlePageChange" :columns="columns" :data="table.datas">
             </vxe-grid>
         </div>
@@ -38,7 +38,7 @@
 </template>
     
 <script>
-import { reqAllRoadInfo } from "@/api/organizationManagement";
+import { getDeptReport } from "@/api/businessReport";
 import { getDeptList, } from "@/api/common.js";
 export default {
     data() {
@@ -84,27 +84,27 @@ export default {
                 },
                 {
                     title: "部门/大队数量",
-                    field: "total",
+                    field: "ddCnt",
                     align: "center",
                 },
                 {
                     title: "路网运行保障队数量",
-                    field: "midRoadCount",
+                    field: "xcCnt",
                     align: "center",
                 },
                 {
                     title: "清障服务站点数量",
-                    field: "midWreckerCount",
+                    field: "qzCnt",
                     align: "center",
                 },
                 // {
                 //     title: "巡查清障队伍数量",
-                //     field: "roadAndWreckerCount",
+                //     field: "roadAndWreckerCoun   t",
                 //     align: "center",
                 // },
                 {
                     title: "队伍总数",
-                    field: "total",
+                    field: "totalCnt",
                     align: "center",
                 },
             ],
@@ -191,7 +191,7 @@ export default {
                 // pageSize: this.table.page.pageSize,
                 // companyType: this.companyType
             };
-            this.download('/roadProducts/businessReport/exportStatPerson', {
+            this.download('/roadProducts/businessReport/exportStatDept', {
                 ...param
             }, `机构报表_${new Date().getTime()}.xlsx`)
             this.table.loading = false;
@@ -223,16 +223,16 @@ export default {
                 // pageNum: this.table.page.currentPage,
                 // pageSize: this.table.page.pageSize,
             };
-            const res = await reqAllRoadInfo(param);
+            const res = await getDeptReport(param);
 
             this.table.datas = res.data;
 
-            this.table.datas = this.table.datas.filter((t) => {
-                if (t.companyType == '总计') {
-                    t.companyDesc = '总计'
-                }
-                return t.companyDesc;
-            });
+            // this.table.datas = this.table.datas.filter((t) => {
+            //     if (t.companyType == '总计') {
+            //         t.companyDesc = '总计'
+            //     }
+            //     return t.companyDesc;
+            // });
 
             this.table.loading = false;
 

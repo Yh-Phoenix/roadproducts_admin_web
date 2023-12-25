@@ -208,15 +208,16 @@
                     </el-table-column>
 
                     <el-table-column prop="deptPersonCount" label="人员数量">
-                        <!-- <template slot-scope="scope">
+                        <template slot-scope="scope">
                             <p @click="goPersonnel(scope.row)" style="color: #1890ff;cursor: pointer;">{{
                                 scope.row.deptPersonCount }}</p>
-                        </template> -->
+                        </template>
                     </el-table-column>
                     <el-table-column prop="deptVehicleCount" label="车辆数量">
-                        <!-- <template slot-scope="scope">
-                            <p style="color: #1890ff;cursor: pointer;">{{ scope.row.deptVehicleCount }}</p>
-                        </template> -->
+                        <template slot-scope="scope">
+                            <p @click="goVehicle(scope.row, 1)" style="color: #1890ff;cursor: pointer;">{{
+                                scope.row.deptVehicleCount }}</p>
+                        </template>
                     </el-table-column>
 
                     <el-table-column prop="remark" label="备注">
@@ -350,8 +351,19 @@
                         </template>
                     </el-table-column>
 
-                    <el-table-column prop="deptPersonCount" label="人员数量" />
-                    <el-table-column prop="deptVehicleCount" label="车辆数量" />
+                    <el-table-column prop="deptPersonCount" label="人员数量">
+                        <template slot-scope="scope">
+                            <p @click="goPersonnel(scope.row)" style="color: #1890ff;cursor: pointer;">{{
+                                scope.row.deptPersonCount }}</p>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="deptVehicleCount" label="车辆数量">
+                        <template slot-scope="scope">
+                            <p @click="goVehicle(scope.row, 2)" style="color: #1890ff;cursor: pointer;">{{
+                                scope.row.deptVehicleCount }}</p>
+                        </template>
+                    </el-table-column>
+
 
                     <el-table-column prop="remark" label="备注">
                         <template slot-scope="scope">
@@ -418,15 +430,27 @@ export default {
     },
     methods: {
 
-        // 点击表格调整人员列表和车辆列表
+        // 点击表格跳转人员列表
         goPersonnel(data) {
-            // this.$router.push({
-            //     path: '/organizationManagement/personnel/information',
-            //     qurey: {
-            //         orgId: data.orgId,
-            //         companyId: this.formInline.companyId
-            //     }
-            // })
+            // console.log(data);
+            this.$router.push({
+                path: '/organizationManagement/personnel/information',
+                query: {
+                    orgId: data.orgId,
+                    companyId: this.formInline.companyId
+                }
+            })
+        },
+        // 点击表格跳转车辆列表
+        goVehicle(data,vehicleClass) {
+            this.$router.push({
+                path: '/organizationManagement/vehicle/information',
+                query: {
+                    orgId: data.orgId,
+                    companyId: this.formInline.companyId,
+                    vehicleClass
+                }
+            })
         },
 
         async submit(i) {

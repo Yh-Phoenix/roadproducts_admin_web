@@ -1,6 +1,5 @@
 // 业务报表
 import request from '@/utils/request'
-import { re } from 'mathjs'
 // 路网巡查报表
 export function getlistLWXCReport(data) {
   return request({
@@ -65,6 +64,16 @@ export function gerPersonReport(data){
     data
   })
 }
+
+// 机构报表
+export function getDeptReport(data){
+  return request({
+    url:'/roadProducts/businessReport/statDept',
+    method:'post',
+    data
+  })
+}
+
 // 路产赔偿详情情况统计表
 export function getlistPBCXQReport(data) {
   return request({
