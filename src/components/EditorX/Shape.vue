@@ -284,19 +284,19 @@ export default {
             this.$store.commit('setClickComponentStatus', true)
             e.stopPropagation()
             e.preventDefault()
-            let fontSize = null
-            if(this.defaultStyle.height<50){
-                fontSize=18
-            }else if(this.defaultStyle.height<100){
-                fontSize=30
-            }else if(this.defaultStyle.height<200){
-                fontSize=32
-            }else if(this.defaultStyle.height<350){
-                fontSize=40
-            }else{
-                fontSize=60
-            }
-            const style = { ...this.defaultStyle,fontSize:fontSize}
+            // let fontSize = null
+            // if(this.defaultStyle.height<50){
+            //     fontSize=18
+            // }else if(this.defaultStyle.height<100){
+            //     fontSize=30
+            // }else if(this.defaultStyle.height<200){
+            //     fontSize=32
+            // }else if(this.defaultStyle.height<350){
+            //     fontSize=40
+            // }else{
+            //     fontSize=60
+            // }
+            const style = { ...this.defaultStyle}
             // 组件宽高比
             const proportion = style.width / style.height
             // 组件中心点
