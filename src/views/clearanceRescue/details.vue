@@ -295,7 +295,9 @@
           <table class="el-table">
             <thead>
               <tr>
-                <th >出车里程</th>
+                <th>出车里程</th>
+                <th>到达里程</th>
+                <th>结束里程</th>
                 <th>收车里程</th>
                 <th>行驶里程</th>
                 <th>拖行里程</th>
@@ -308,6 +310,8 @@
             <tbody v-if="detailInfo.id">
               <tr>
                 <td class='center'>{{detailInfo.departureMileage || '-'}}</td>
+                <td class='center'>{{detailInfo.arrivedMileage || '-'}}</td>
+                <td class='center'>{{detailInfo.endMileage || '-'}}</td>
                 <td class='center'>{{  detailInfo.collectionMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.totalMileage || '-' }}</td>
                 <td class='center'>{{ (detailInfo.rescueCostList[0] && detailInfo.rescueCostList[0].trailerMileage) || '-' }}</td>
