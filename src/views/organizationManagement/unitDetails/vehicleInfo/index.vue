@@ -11,7 +11,7 @@
         <!--          ></el-option>-->
         <!--        </el-select>-->
         <el-cascader v-model="formInline.orgId" :key="cascaderKey" popper-class="cascader" ref="cascader" :options="DWList" @change="handleChange"
-          :props="{ value: 'id', checkStrictly: true }" clearable expand-trigger="hover"></el-cascader>
+          :props="{ value: 'id', checkStrictly: true ,emitPath: false}" clearable expand-trigger="hover"></el-cascader>
       </el-form-item>
 
       <el-form-item label="车辆分类：" prop="vehicleClass">
@@ -39,7 +39,7 @@
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
         <el-button @click="resetForm('ruleForm')">重置</el-button>
-        <el-button @click="$router.go(-1)">返回</el-button>
+        <el-button v-if="$route.query.orgId" @click="$router.go(-1)">返回</el-button>
       </el-form-item>
     </el-form>
     <br />

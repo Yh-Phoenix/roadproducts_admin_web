@@ -31,13 +31,13 @@
           <el-form-item label="记录人" prop="reporter">
             <el-input class="w_w" v-model="ruleForm.reporter" disabled></el-input>
           </el-form-item>
-          <!-- <el-form-item label="记录时间">
+        <!-- <el-form-item label="记录时间">
           <el-form-item prop="reportTime">
             <el-date-picker class="w_w" v-model="ruleForm.reportTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
               placeholder="选择日期时间">
             </el-date-picker>
           </el-form-item>
-        </el-form-item> -->
+            </el-form-item> -->
           <el-form-item label="业务编号" prop="businessId">
             <el-input class="w_w" v-model="ruleForm.businessId" placeholder="系统自动生成" disabled></el-input>
           </el-form-item>
@@ -47,7 +47,7 @@
           <div class="title">事故情况</div>
           <el-form-item label="事故类型" prop="accidentType">
             <el-select class="w_w" v-model="ruleForm.accidentType" placeholder="请选择">
-              <el-option  v-for="(item, index) in accidentTypeList" :key="index" :label="item.dictLabel"
+              <el-option v-for="(item, index) in accidentTypeList" :key="index" :label="item.dictLabel"
                 :value="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
@@ -187,43 +187,43 @@
               </el-select>
             </el-form-item>
 
-            <el-form-item :label-width="isMainLoad?'50px':'100px'" label="单价" :prop="'lossesList.' + index + '.unitPrice'" :rules="{
-              required: true,
-              message: '不能为空',
-              trigger: 'blur',
-            }">
-              <el-input-number  style="width:192px" class="w_w" :precision="2" v-model="domain.unitPrice" :min="0"
+            <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="单价"
+              :prop="'lossesList.' + index + '.unitPrice'" :rules="{
+                required: true,
+                message: '不能为空',
+                trigger: 'blur',
+              }">
+              <el-input-number style="width:192px" class="w_w" :precision="2" v-model="domain.unitPrice" :min="0"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
-            
-            <el-form-item :label-width="isMainLoad?'50px':'100px'" label="单位" :prop="'lossesList.' + index + '.unit'" :rules="{
-            required: true,
-            message: '不能为空',
-            trigger: 'blur',
-          }">
-            <el-input class="w_w" :min="0" v-model="domain.unit" disabled></el-input>
-          </el-form-item>
 
-            <el-form-item :label-width="isMainLoad?'50px':'100px'"  label="数量" :prop="'lossesList.' + index + '.count'" :rules="{
-              required: true,
-              message: '不能为空',
-              trigger: 'blur',
-            }">
+            <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="单位" :prop="'lossesList.' + index + '.unit'"
+              :rules="{
+                required: true,
+                message: '不能为空',
+                trigger: 'blur',
+              }">
+              <el-input class="w_w" :min="0" v-model="domain.unit" disabled></el-input>
+            </el-form-item>
+
+            <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="数量" :prop="'lossesList.' + index + '.count'"
+              :rules="{
+                required: true,
+                message: '不能为空',
+                trigger: 'blur',
+              }">
               <el-input-number style="width:192px" class="w_w" :min="0" v-model="domain.count"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
-            <el-form-item label-width="50px" label="位置" :prop="'lossesList.' + index + '.no'" v-if="ruleForm.accidentLocationType == 1">
-            <!-- <el-input class="w_w" :min="0" v-model="domain.no"></el-input> -->
-            <el-select v-model="domain.no" placeholder="请选择" class="w_w">
-              <el-option
-                v-for="item in options"
-                :key="item.value"
-                :label="item.value"
-                :value="item.value">
-              </el-option>
-            </el-select>
-          </el-form-item>
-            <el-form-item :label-width="isMainLoad?'50px':'100px'" label="小计">
+            <el-form-item label-width="50px" label="位置" :prop="'lossesList.' + index + '.no'"
+              v-if="ruleForm.accidentLocationType == 1">
+              <!-- <el-input class="w_w" :min="0" v-model="domain.no"></el-input> -->
+              <el-select v-model="domain.no" placeholder="请选择" class="w_w">
+                <el-option v-for="item in options" :key="item.value" :label="item.value" :value="item.value">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="小计">
               <el-input style="width:192px" class="w_w" v-model="domain.subtotal" disabled></el-input>
             </el-form-item>
 
@@ -232,13 +232,13 @@
                 icon="el-icon-delete">删除</el-button>
             </el-form-item>
           </div>
-          <div style="display: flex;justify-content: end;" :class="isMainLoad? 'isMianRoad' :'isNoMainRoad'">
-            <el-form-item label-width="100px"  label="应收金额合计">
+          <div style="display: flex;justify-content: end;" :class="isMainLoad ? 'isMianRoad' : 'isNoMainRoad'">
+            <el-form-item label-width="100px" label="应收金额合计">
               <el-input style="width:192px" class="w_w" v-model="ruleForm.claimAmount" disabled></el-input>
             </el-form-item>
           </div>
         </div>
-        <!-- <div class="title">赔补偿记录</div>
+      <!-- <div class="title">赔补偿记录</div>
         <el-divider></el-divider>
         <el-form-item label="赔补偿类型" prop="claimType">
           <el-select class="w_w" v-model="ruleForm.claimType" placeholder="请选择">
@@ -260,7 +260,7 @@
         </el-form-item>
         <el-form-item label="未收金额" prop="unreceivedAmount">
           <el-input class="w_w" v-model="ruleForm.unreceivedAmount" disabled></el-input>
-        </el-form-item> -->
+            </el-form-item> -->
         <div class="photo">
           <div class="title">路产损坏照片上传</div>
           <el-form-item label="照片" prop="region">
@@ -295,7 +295,7 @@ export default {
   data() {
     return {
       // 判断是否为主线路段
-      isMainLoad:false,
+      isMainLoad: false,
       edit: false,
       isShowUp: false,
       ruleForm: {
@@ -332,14 +332,14 @@ export default {
             count: "",
             subtotal: 0,
             unit: '',
-            no:''
+            no: ''
           },
         ],
         attachDocList: [],
         accidentDir: "",
         rampCode: "",
         accidentLocationKm: "",
-        accidentLocationM:'',
+        accidentLocationM: '',
         // accidentLoactionM:'',
         interflowDesc: "",
         linkDesc: "",
@@ -399,17 +399,17 @@ export default {
         { value: 1, label: "已结办" },
         { value: 2, label: "未办结" },
       ],
-      options:[{
-        value:'1线'
+      options: [{
+        value: '1线'
       },
       {
-        value:'2线'
+        value: '2线'
       },
       {
-        value:'3线'
+        value: '3线'
       },
       {
-        value:'4线'
+        value: '4线'
       },]
     };
   },
@@ -426,7 +426,7 @@ export default {
     // }, 10)
   },
   methods: {
-    testFn(e){
+    testFn(e) {
       console.log(e);
     },
     // 计算价格
@@ -477,9 +477,9 @@ export default {
     },
     // 选择事故位置类型
     changesgwzlx(value) {
-      if(value == 1){
+      if (value == 1) {
         this.isMainLoad = true
-      }else{
+      } else {
         this.isMainLoad = false
       }
       this.getlistRoadInfoByTypeData(value)
@@ -502,38 +502,28 @@ export default {
     },
     async getMainRoadInfoData() {
       const user = this.$store.getters.userInfo;
-      if (user.companyId==99) {
-        const res = await getMainRoadInfoList({ orgId: '' })
-        res.rows.forEach(e => {
-          e.ldfxList = [
-            {
-              key: e.startDirection,
-              value: e.startDirection
-            },
-            {
-              key: e.endDirection,
-              value: e.endDirection
-            },
-          ]
-        })
-        this.sgldList = res.rows
-      } else {
-        const res = await getMainRoadInfoList({ orgId: user.dept.deptId })
-        res.rows.forEach(e => {
-
-          e.ldfxList = [
-            {
-              key: e.startDirection,
-              value: e.startDirection
-            },
-            {
-              key: e.endDirection,
-              value: e.endDirection
-            },
-          ]
-        })
-        this.sgldList = res.rows
+      let orgId = user.dept.deptId
+      if (user.companyId == 99) {
+        orgId = ''
       }
+
+      const res = await getMainRoadInfoList({ orgId })
+      res.rows.forEach(e => {
+
+        e.ldfxList = [
+          {
+            key: e.startDirection,
+            value: e.startDirection
+          },
+          {
+            key: e.endDirection,
+            value: e.endDirection
+          },
+        ]
+      })
+      this.sgldList = res.rows
+
+
       setTimeout(() => {
         if (this.$route.query.type) this.getEditData();
         else this.setInitForm();
@@ -606,6 +596,7 @@ export default {
         this.ruleForm.handler = Number(this.ruleForm.handler)
         this.ruleForm.isEdit = true
         this.ruleForm.accidentRoad = this.sgldList.filter(e => e.roadDesc == this.ruleForm.accidentRoad)[0]?.id
+
         this.ldfx = this.sgldList.filter(e => e.id == this.ruleForm.accidentRoad)[0]?.ldfxList
         this.getlistRoadInfoByTypeData(res.data.accidentLocationType)
       })
@@ -655,7 +646,7 @@ export default {
         count: "",
         subtotal: 0,
         unit: '',
-        no:''
+        no: ''
       });
     },
     submitForm(formName) {
@@ -730,8 +721,8 @@ export default {
       }
       this.ruleForm.rampDesc = this.rampList.filter(e => e.rampCode == this.ruleForm.rampCode)[0]?.rampDesc
       this.ruleForm.accidentRoad = this.sgldList.filter(e => e.id == this.ruleForm.accidentRoad)[0]?.roadDesc
-    //  console.log(this.ruleForm);
-    //  return
+      //  console.log(this.ruleForm);
+      //  return
       addTReportClaimInfo(this.ruleForm, url)
         .then((res) => {
           let { code } = res;
@@ -911,10 +902,11 @@ export default {
   width: 260px;
 }
 
-.isMianRoad{
+.isMianRoad {
   padding-right: 110px;
 }
-.isNoMainRoad{
+
+.isNoMainRoad {
   padding-right: 160px;
 }
 </style>

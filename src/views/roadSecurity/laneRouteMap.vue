@@ -68,14 +68,23 @@
     <!--      <div id="rightBox" class="rightBox"></div>-->
     <!--    </el-row>-->
 
-    <!--  -->
+
     <div class="tree_wrap" v-if="isShow">
       <div class="t_title1">进行中工单列表</div>
-      <!-- <div class="t_title2">路网巡查任务</div> -->
-      <el-tree :data="data" :props="defaultProps" default-expand-all node-key="id" ref="tree" class="xxx_tree"
-        highlight-current @node-click="nodeClick">
+
+      <el-tree v-loading="treeLoading" node-key="id" :data="treeData" :props="defaultProps" default-expand-all ref="tree"
+        class="xxx_tree" highlight-current @node-click="nodeClick">
+        <div class="custom-tree-node" slot-scope="{ node, data }">
+          <p style="display: flex; align-items: center;font-size: 15px;">
+            <i v-if="!data.vehicleNo" class="el-icon-folder" ></i>
+            <i v-else class="el-icon-truck" :style="{ opacity: data.status == 1 ? 1 : 0.4 }"></i>
+
+            <span style="margin-left: 3px; font-size: 14px;">{{ data.label }}</span>
+
+            <span v-if="!data.vehicleNo">({{ data.vehicleTotalCnt }}/{{ data.vehicleOnlineCnt }})</span>
+          </p>
+        </div>
       </el-tree>
-      <!-- <div class="t_title2">清障救援任务</div> -->
     </div>
 
     <div v-if="isVideoPreview" class="right_video"
@@ -118,7 +127,7 @@
             '巡查' :
             '清障' }}开始时间：{{ info.startTime }}
           </div>
- 
+
         </div>
       </div>
 
@@ -140,6 +149,8 @@ import {
   reqFindVehicleInfo,
   reqListLatestInfos,
   reqTRoadProductsGpsLs,
+  getVehicleTreeSelect,
+  getVehicleInfoList
 } from "@/api/roadSecurity/index.js";
 import { getInfo } from "@/api/clearanceRescue/index.js";
 import { getFindLatestGps, searchStory, searchNow } from "@/api/home.js";
@@ -218,7 +229,10 @@ export default {
         children: "children",
         label: "label",
       },
-      data: [],
+      // 左边部门树数据
+      treeData: [],
+      treeLoading: false,
+      // localTreeData: [],
       index_i: 0,
 
 
@@ -451,24 +465,58 @@ export default {
       }
       return angle;
     },
+
+
+    // 获取左边列表树
     async getInWorkOrder() {
-      let { data } = await reqInWorkOrder();
-      this.data = data;
+      // let { data } = await reqInWorkOrder();
+      this.treeLoading = true
+      let { data } = await getVehicleTreeSelect()
       const id = this.$route.query.id;
       const type = this.$route.query.type;
+
+      this.treeData = type == 1 ? data.xcTree : data.qzTree
+      this.treeLoading = false
+
+
       if (id) {
         const ids = this.$route.query.id;
         if (!ids) {
           this.setCheckedKeys([id]);
         }
-        // this.nodeClick({id, type}, {}, {});
       }
     },
+
+    async getcamera(id) {
+      this.treeLoading = true
+
+      let { rows } = await getVehicleInfoList({ deptId: id, vehicleClass: this.$route.query.type })
+
+      rows.map(t => {
+        t.label = t.vehicleNo
+      })
+      // console.log(res);
+      this.$nextTick(() => {
+        this.$refs["tree"].updateKeyChildren(id, rows);
+        //id 是对应要添加到那个节点的id
+        //rows 是添加的新数据
+
+        this.treeLoading = false
+
+      });
+    },
+
+
     // 设置选中节点
     setCheckedKeys(ls = []) {
       this.$refs.tree.setCheckedKeys(ls);
     },
     nodeClick(e, n, v) {
+ 
+      // 如果是点车牌先不做操作
+      if (e.vehicleNo) {
+        return
+      }
 
       this.setCheckedKeys([]);
       // this.baiduMap.path = [];
@@ -478,6 +526,11 @@ export default {
       //   v: v,
       // });
       let id = e?.id;
+      // 101-巡查队、102-清障队、103-巡查清障队  只有这三个中队才往数据里加车牌
+      if (['101', '102', '103'].indexOf(e.deptType) != -1) {
+        this.getcamera(id)
+      }
+
       if (e.type == 1) {
         this.getRwData(id)
       }

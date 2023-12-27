@@ -98,7 +98,7 @@
                     :double-click-zoom="false" center="太原">
                     <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#0036FF" fillColor="#D9E5FB"
                         :fillOpacity="0.5"></bm-boundary>
-                    <bm-marker :show="item.status == 1" v-for="(item, index) in pList" :position="item" :key="index"
+                    <bm-marker v-for="(item, index) in pList" :position="item" :key="index"
                         @click="handlePoint(item)"></bm-marker>
 
                     <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="show">
@@ -299,8 +299,8 @@ export default {
             let arr = []
             res.data.forEach(e => {
                 if (e.inWorkVehicleList?.length > 0) {
-                    e.lat = e.inWorkVehicleList[0].
-                        e.lng = e.inWorkVehicleList[0].longitude
+                    e.lat = e.inWorkVehicleList[0].latitude
+                    e.lng = e.inWorkVehicleList[0].longitude
                     e.vehicleIndexCode = e.inWorkVehicleList[0].vehicleIndexCode
                 }
                 const obj = {
@@ -314,8 +314,7 @@ export default {
                 }
                 arr.push(obj)
             })
-            this.pList = res.data
-            console.log(this.pList);
+            this.pList = res.data.filter(t => t.status == 1)
             // this.setGpsListData(arr)
         },
         // async setGpsListData(data) {
@@ -361,6 +360,7 @@ export default {
 
         },
         async handlePoint(data) {
+            console.log(data.status);
             this.show = false
             let res = ''
             let info = {}

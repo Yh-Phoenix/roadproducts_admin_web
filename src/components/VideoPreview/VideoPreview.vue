@@ -12,8 +12,9 @@
 </template>
 
 <script>
-// import * from "./js/jsencrypt.min.js";
-// import * from "./js/web-control_1.2.5.min.js";
+// import "./js/jsencrypt.min.js";
+// import "./js/jquery-3.7.1.min.js"
+// import "./js/web-control_1.2.5.min.js";
 //声明公用变量
 var oWebControl;
 var initCount = 0;
@@ -78,25 +79,28 @@ export default {
   },
   created() { },
   mounted() {
-    video_w = this.width
-    video_h = this.height
-    let that = this;
-    that.getData();
-    setTimeout(() => {
-      $(window).resize(function () {
-        if (oWebControl != null) {
-          oWebControl.JS_Resize(video_w, video_h);
-          that.setWndCover();
-        }
-      });
-      $(window).scroll(function () {
-        if (oWebControl != null) {
-          oWebControl.JS_Resize(video_w, video_h);
-          that.setWndCover();
-        }
-      });
-      console.log(this.indexCodeList)
-    }, 800);
+    this.$nextTick(function () {
+      video_w = this.width
+      video_h = this.height
+      let that = this;
+      that.getData();
+      setTimeout(() => {
+        $(window).resize(function () {
+          if (oWebControl != null) {
+            oWebControl.JS_Resize(video_w, video_h);
+            that.setWndCover();
+          }
+        });
+        $(window).scroll(function () {
+          if (oWebControl != null) {
+            oWebControl.JS_Resize(video_w, video_h);
+            that.setWndCover();
+          }
+        });
+        console.log(this.indexCodeList)
+      }, 800);
+    });
+
   },
   methods: {
     async getData() {

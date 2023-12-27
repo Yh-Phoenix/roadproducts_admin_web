@@ -9,13 +9,31 @@ export function getGsCountList(data) {
   })
 }
 
+// 获取车辆列表树
+export function getVehicleTreeSelect(data = {}) {
+  return request({
+    url: '/index/count/vehicleTreeSelect',
+    method: 'post',
+    data: data
+  })
+}
+// 获取车辆信息
+export function getVehicleInfoList(data = {}) {
+  return request({
+    url: '/roadProducts/tVehicleInfo/list',
+    method: 'post',
+    data: data
+  })
+}
+
+
 // 取消
 export function cancelTReportRoadInfoRemove(data) {
   return request({
     url: `/roadProducts/tReportRoadInfo/cancel/${data.id}`,
     method: 'PATCH',
-    data:{
-      cancelReason:data.cancelReason
+    data: {
+      cancelReason: data.cancelReason
     }
   })
 }
@@ -94,7 +112,7 @@ export function reqListLatestInfos(data) {
   return request({
     url: `/roadProducts/gps/listLatestInfos`,
     method: 'post',
-    data:data
+    data: data
   })
 }
 // 监控点信息
@@ -102,7 +120,7 @@ export function reqFindCameraPage(data) {
   return request({
     url: `/roadProducts/gps/findCameraPage`,
     method: 'post',
-    data:data
+    data: data
   })
 }
 
@@ -111,7 +129,7 @@ export function getFindVehicleInfo(data) {
   return request({
     url: `/roadProducts/gps/findVehicleInfo`,
     method: 'post',
-    data:data
+    data: data
   })
 }
 
@@ -136,7 +154,7 @@ export function getFindVehicleByIndexCode(indexCode) {
 // 删除工单
 export function reqTReportRoadInfoRemove(data) {
   return request({
-    url: '/roadProducts/tReportRoadInfo/remove?ids='+data,
+    url: '/roadProducts/tReportRoadInfo/remove?ids=' + data,
     method: 'DELETE',
   })
 }
