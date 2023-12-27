@@ -1037,6 +1037,11 @@
                     <el-input class="w_w" v-model="ruleForm.tzs.address" placeholder="请输入"></el-input>
                   </el-form-item>
                 </el-col>
+                <el-col :span="8">
+                  <el-form-item label="交纳路产赔补偿地址" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.tzs.jnCostAddress" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
               </el-row>
               <!--              <el-form-item label="赔补偿决定" prop="kyjcbl.weather">-->
               <!--                <el-input class="w_w" type="textarea" v-model="ruleForm.tzs.ext1" placeholder="请输入"></el-input>-->
@@ -1437,6 +1442,11 @@
                   </el-form-item>
                 </el-col>
               </el-row>
+              <el-col :span="20">
+                  <el-form-item  label-width="140px" label="交纳路产赔补偿地址" prop="kyjcbl.weather">
+                    <el-input class="w_w" v-model="ruleForm.tzs_cg.jnCostAddress" placeholder="请输入"></el-input>
+                  </el-form-item>
+                </el-col>
             </div>
           </div>
           <span slot="footer" class="dialog-footer">
@@ -2336,6 +2346,7 @@ export default {
           ext1: "",
           zxr: "",
           remake: "",
+          jnCostAddress:'',
           inners: [
             {
               record: "",
@@ -2355,6 +2366,7 @@ export default {
         },
         // 公路赔偿通知书_存根
         tzs_cg: {
+          jnCostAddress:'',
           caseNumber: null,
           date: null,
           address: null,
