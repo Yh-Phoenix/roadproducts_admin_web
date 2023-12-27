@@ -1,4 +1,5 @@
 /* eslint-disable no-lonely-if */
+import { log } from 'mathjs'
 import { calculateRotatedPointCoordinate, getCenterPoint } from './translate'
 
 const funcs = {
@@ -13,6 +14,20 @@ const funcs = {
 }
 
 function calculateLeftTop(style, curPositon, proportion, needLockProportion, pointInfo) {
+    let fontSize = null
+    if(style.height<50 || style.width<50){
+        fontSize=18
+    }else if(style.height<100 || style.width<100){
+        fontSize=30
+    }else if(style.height<150 || style.width<150){
+        fontSize=32
+    }else if(style.height<200 || style.width<200){
+        fontSize=40
+    }else if(style.height<250 || style.width<250){
+        fontSize=60
+    }else{
+        fontSize=80
+    }
     const { symmetricPoint } = pointInfo
     let newCenterPoint = getCenterPoint(curPositon, symmetricPoint)
     let newTopLeftPoint = calculateRotatedPointCoordinate(curPositon, newCenterPoint, -style.rotate)
@@ -47,10 +62,25 @@ function calculateLeftTop(style, curPositon, proportion, needLockProportion, poi
         style.height = Math.round(newHeight)
         style.left = Math.round(newTopLeftPoint.x)
         style.top = Math.round(newTopLeftPoint.y)
+        style.fontSize = fontSize
     }
 }
 
 function calculateRightTop(style, curPositon, proportion, needLockProportion, pointInfo) {
+    let fontSize = null
+    if(style.height<50 || style.width<50){
+        fontSize=18
+    }else if(style.height<100 || style.width<100){
+        fontSize=30
+    }else if(style.height<150 || style.width<150){
+        fontSize=32
+    }else if(style.height<200 || style.width<200){
+        fontSize=40
+    }else if(style.height<250 || style.width<250){
+        fontSize=60
+    }else{
+        fontSize=80
+    }
     const { symmetricPoint } = pointInfo
     let newCenterPoint = getCenterPoint(curPositon, symmetricPoint)
     let newTopRightPoint = calculateRotatedPointCoordinate(curPositon, newCenterPoint, -style.rotate)
@@ -82,10 +112,25 @@ function calculateRightTop(style, curPositon, proportion, needLockProportion, po
         style.height = Math.round(newHeight)
         style.left = Math.round(newBottomLeftPoint.x)
         style.top = Math.round(newTopRightPoint.y)
+        style.fontSize = fontSize
     }
 }
   
 function calculateRightBottom(style, curPositon, proportion, needLockProportion, pointInfo) {
+    let fontSize = null
+    if(style.height<50 || style.width<50){
+        fontSize=18
+    }else if(style.height<100 || style.width<100){
+        fontSize=30
+    }else if(style.height<150 || style.width<150){
+        fontSize=32
+    }else if(style.height<200 || style.width<200){
+        fontSize=40
+    }else if(style.height<250 || style.width<250){
+        fontSize=60
+    }else{
+        fontSize=80
+    }
     const { symmetricPoint } = pointInfo
     let newCenterPoint = getCenterPoint(curPositon, symmetricPoint)
     let newTopLeftPoint = calculateRotatedPointCoordinate(symmetricPoint, newCenterPoint, -style.rotate)
@@ -117,10 +162,25 @@ function calculateRightBottom(style, curPositon, proportion, needLockProportion,
         style.height = Math.round(newHeight)
         style.left = Math.round(newTopLeftPoint.x)
         style.top = Math.round(newTopLeftPoint.y)
+        style.fontSize = fontSize
     }
 }
   
 function calculateLeftBottom(style, curPositon, proportion, needLockProportion, pointInfo) {
+    let fontSize = null
+    if(style.height<50 || style.width<50){
+        fontSize=18
+    }else if(style.height<100 || style.width<100){
+        fontSize=30
+    }else if(style.height<150 || style.width<150){
+        fontSize=32
+    }else if(style.height<200 || style.width<200){
+        fontSize=40
+    }else if(style.height<250 || style.width<250){
+        fontSize=60
+    }else{
+        fontSize=80
+    }
     const { symmetricPoint } = pointInfo
     let newCenterPoint = getCenterPoint(curPositon, symmetricPoint)
     let newTopRightPoint = calculateRotatedPointCoordinate(symmetricPoint, newCenterPoint, -style.rotate)
@@ -152,10 +212,25 @@ function calculateLeftBottom(style, curPositon, proportion, needLockProportion, 
         style.height = Math.round(newHeight)
         style.left = Math.round(newBottomLeftPoint.x)
         style.top = Math.round(newTopRightPoint.y)
+        style.fontSize = fontSize
     }
 }
 
 function calculateTop(style, curPositon, proportion, needLockProportion, pointInfo) {
+    let fontSize = null
+    if(style.height<50 || style.width<50){
+        fontSize=18
+    }else if(style.height<100 || style.width<100){
+        fontSize=30
+    }else if(style.height<150 || style.width<150){
+        fontSize=32
+    }else if(style.height<200 || style.width<200){
+        fontSize=40
+    }else if(style.height<250 || style.width<250){
+        fontSize=60
+    }else{
+        fontSize=80
+    }
     const { symmetricPoint, curPoint } = pointInfo
     // 由于用户拉伸时是以任意角度拉伸的，所以在求得旋转前的坐标时，只取 y 坐标（这里的 x 坐标可能是任意值），x 坐标用 curPoint 的。
     // 这个中心点（第二个参数）用 curPoint, center, symmetricPoint 都可以，只要他们在一条直线上就行
@@ -185,9 +260,24 @@ function calculateTop(style, curPositon, proportion, needLockProportion, pointIn
     style.height = Math.round(newHeight)
     style.top = Math.round(newCenter.y - (newHeight / 2))
     style.left = Math.round(newCenter.x - (style.width / 2))
+    style.fontSize = fontSize
 }
   
 function calculateRight(style, curPositon, proportion, needLockProportion, pointInfo) {
+    let fontSize = null
+    if(style.height<50 || style.width<50){
+        fontSize=18
+    }else if(style.height<100 || style.width<100){
+        fontSize=30
+    }else if(style.height<150 || style.width<150){
+        fontSize=32
+    }else if(style.height<200 || style.width<200){
+        fontSize=40
+    }else if(style.height<250 || style.width<250){
+        fontSize=60
+    }else{
+        fontSize=80
+    }
     const { symmetricPoint, curPoint } = pointInfo
     const rotatedcurPositon = calculateRotatedPointCoordinate(curPositon, curPoint, -style.rotate)
     const rotatedRightMiddlePoint = calculateRotatedPointCoordinate({
@@ -212,9 +302,24 @@ function calculateRight(style, curPositon, proportion, needLockProportion, point
     style.width = Math.round(newWidth)
     style.top = Math.round(newCenter.y - (style.height / 2))
     style.left = Math.round(newCenter.x - (newWidth / 2))
+    style.fontSize = fontSize
 }
   
 function calculateBottom(style, curPositon, proportion, needLockProportion, pointInfo) {
+    let fontSize = null
+    if(style.height<50 || style.width<50){
+        fontSize=18
+    }else if(style.height<100 || style.width<100){
+        fontSize=30
+    }else if(style.height<150 || style.width<150){
+        fontSize=32
+    }else if(style.height<200 || style.width<200){
+        fontSize=40
+    }else if(style.height<250 || style.width<250){
+        fontSize=60
+    }else{
+        fontSize=80
+    }
     const { symmetricPoint, curPoint } = pointInfo
     const rotatedcurPositon = calculateRotatedPointCoordinate(curPositon, curPoint, -style.rotate)
     const rotatedBottomMiddlePoint = calculateRotatedPointCoordinate({
@@ -239,9 +344,24 @@ function calculateBottom(style, curPositon, proportion, needLockProportion, poin
     style.height = Math.round(newHeight)
     style.top = Math.round(newCenter.y - (newHeight / 2))
     style.left = Math.round(newCenter.x - (style.width / 2))
+    style.fontSize = fontSize
 }
   
 function calculateLeft(style, curPositon, proportion, needLockProportion, pointInfo) {
+    let fontSize = null
+    if(style.height<50 || style.width<50){
+        fontSize=18
+    }else if(style.height<100 || style.width<100){
+        fontSize=30
+    }else if(style.height<150 || style.width<150){
+        fontSize=32
+    }else if(style.height<200 || style.width<200){
+        fontSize=40
+    }else if(style.height<250 || style.width<250){
+        fontSize=60
+    }else{
+        fontSize=80
+    }
     const { symmetricPoint, curPoint } = pointInfo
     const rotatedcurPositon = calculateRotatedPointCoordinate(curPositon, curPoint, -style.rotate)
     const rotatedLeftMiddlePoint = calculateRotatedPointCoordinate({
@@ -265,6 +385,7 @@ function calculateLeft(style, curPositon, proportion, needLockProportion, pointI
     style.width = Math.round(newWidth)
     style.top = Math.round(newCenter.y - (style.height / 2))
     style.left = Math.round(newCenter.x - (newWidth / 2))
+    style.fontSize = fontSize
 }
 
 export default function calculateComponentPositonAndSize(name, style, curPositon, proportion, needLockProportion, pointInfo) {
