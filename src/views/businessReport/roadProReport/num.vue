@@ -22,7 +22,7 @@
       <!-- 表格数据 -->
       <div>
         <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-        <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="650" @page-change="handlePageChange"
+        <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="730" @page-change="handlePageChange"
            :loading="table.loading" :columns="columns" :data="table.datas">
         </vxe-grid>
         <!-- <vxe-pager

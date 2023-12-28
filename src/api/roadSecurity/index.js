@@ -154,8 +154,9 @@ export function getFindVehicleByIndexCode(indexCode) {
 // 删除工单
 export function reqTReportRoadInfoRemove(data) {
   return request({
-    url: '/roadProducts/tReportRoadInfo/remove?ids=' + data,
+    url: '/roadProducts/tReportRoadInfo/remove',
     method: 'DELETE',
+    data:data
   })
 }
 // 删除工单

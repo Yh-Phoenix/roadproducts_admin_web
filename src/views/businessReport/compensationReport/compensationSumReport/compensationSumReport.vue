@@ -73,7 +73,7 @@
         stripe
         resizable
         auto-resize
-        max-height="600"
+        max-height="730"
         @page-change="handlePageChange"
         :loading="table.loading"
         :columns="columns"

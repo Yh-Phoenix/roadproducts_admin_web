@@ -11,7 +11,7 @@
         <el-select v-model="ruleForm.companyId" clearable placeholder="请选择">
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
         </el-select>
-                                                          </el-form-item> -->
+                                                                                              </el-form-item> -->
         <el-row>
           <el-col :span="6">
             <el-form-item label-width="100px" label="单位名称" prop="companyDesc">
@@ -21,7 +21,10 @@
 
           <el-col :span="6">
             <el-form-item label-width="100px" label="部门名称" prop="orgDesc">
-              <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input>
+              <!-- <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input> -->
+              <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
+                :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                expand-trigger="hover"></el-cascader>
             </el-form-item>
           </el-col>
 
@@ -55,14 +58,14 @@
       <!-- <el-form-item label="任务日期" prop="patrolDate">
         <el-date-picker v-model="ruleForm.patrolDate" :picker-options="setDisabled" value-format="yyyy-MM-dd" type="date"  placeholder="选择日期时间">
         </el-date-picker>
-                                                          </el-form-item> -->
+                                                                                              </el-form-item> -->
 
 
       <!-- <el-form-item label="任务时间" prop="date">
         <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
           end-placeholder="结束日期">
         </el-date-picker>
-                                                          </el-form-item> -->
+                                                                                              </el-form-item> -->
         <!-- v-for="(item, index) in ruleForm.roadList" :key="index" -->
         <el-row>
           <el-col :span="6">
@@ -83,7 +86,7 @@
             <el-select @focus='setIndex(index)' @change="setLXMC" v-model="item.roadType" clearable placeholder="请选择">
               <el-option v-for="item in deptList" :key="item.id" :label="item.label" :value="item.id"></el-option>
             </el-select>
-                                                              </el-form-item> -->
+                                                                                                  </el-form-item> -->
           <!-- <el-form-item label="路线名称" :prop="'roadList.' + index + '.roadId'" :rules="{
             required: true,
             message: '不能为空',
@@ -93,7 +96,7 @@
               <el-option v-for="item in item.lxmcList" :key="item.roadId" :label="item.roadDesc"
                 :value="item.roadId"></el-option>
             </el-select>
-                                                              </el-form-item> -->
+                                                                                                  </el-form-item> -->
           <!-- <el-form-item v-if="item.roadType == 105" label="开始方向" :prop="'roadList.' + index + '.startDirection'"
             :rules="{
               required: true,
@@ -135,10 +138,10 @@
             type="primary"
             icon="el-icon-minus"
             circle
-                                                              ></el-button> -->
+                                                                                                  ></el-button> -->
           </el-col>
         <!-- <el-col :span="4"> 
-                                                            </el-col> -->
+                                                                                                </el-col> -->
 
           <el-col :span="6">
             <el-form-item label-width="100px" label="巡查人员" prop="patrolUserId">
@@ -155,7 +158,7 @@
                 <el-option v-for="item in cllist" :key="item.id" :label="item.vehicleNo" :value="item.id"></el-option>
               </el-select>
             <!-- <el-input placeholder="请输入" clearable v-model="ruleForm.patrolNubId">
-                                                            </el-input> -->
+                                                                                                </el-input> -->
             </el-form-item>
           </el-col>
         </el-row>
@@ -165,13 +168,13 @@
         <el-select v-model="ruleForm.leaderId" multiple clearable placeholder="请选择">
           <el-option v-for="item in xcbzList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
         </el-select>
-                                                          </el-form-item> -->
+                                                                                              </el-form-item> -->
 
       <!-- <el-form-item label="巡查司机" prop="driverId">
         <el-select v-model="ruleForm.driverId" multiple clearable placeholder="请选择">
           <el-option v-for="item in xcsjList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
         </el-select>
-                                                          </el-form-item> -->
+                                                                                              </el-form-item> -->
         <el-row>
           <el-col :span="6">
             <el-form-item label-width="100px" label="签发次数" prop="signNum">
@@ -198,7 +201,7 @@
         <el-select v-model="ruleForm.patrolTimes" placeholder="请选择">
           <el-option v-for="item in tcList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
         </el-select>
-                                                          </el-form-item> -->
+                                                                                              </el-form-item> -->
 
         <el-row>
           <el-col :span="6">
@@ -250,6 +253,7 @@ import {
   getUserList,
   gettVehicleInfo,
   getMainRoadInfoList,
+  getDepartmentTree
 } from "@/api/common.js";
 import {
   addReportInfo,
@@ -269,6 +273,9 @@ export default {
       lxList: [],
       cllist: [],
       depList: [],
+      // 部门列表
+      DWList: [],
+      cascaderKey: 0,
       qfldList: [],
       xcbzList: [],
       xcsjList: [],
@@ -381,21 +388,49 @@ export default {
     };
   },
   created() {
-    this.getDptData();
-    this.getqfldData();
-    this.getxcbzData();
-    this.getxcsjData();
+
+    // 巡查司机获取
+    // this.getxcsjData();
     this.getList();
-    this.gettVehicleInfoList();
-    this.getMainRoadInfoData();
     this.getPatrolTimesNameList();
     // this.getRoadListData()
     if (this.$route.query?.id) {
       this.edit = true;
       this.getEditData(this.$route.query?.id);
+      return
     }
+    this.getMainRoadInfoData();
+    this.gettVehicleInfoList();
+    this.getqfldData();
+    this.getxcbzData();
+    // 获取公司和部门
+    this.getDptData();
+
   },
   methods: {
+
+    //部门 级联选择器
+    handleChange(id) {
+      if (this.$refs.cascader) {
+        this.ruleForm.orgDesc = this.$refs.cascader.getCheckedNodes()[0]?.label
+        this.$refs.cascader.dropDownVisible = false
+
+        this.ruleForm.signerId = ''
+        this.ruleForm.roadType = ''
+        this.ruleForm.patrolUserId = ''
+        this.ruleForm.patrolNubId = ''
+
+        // 巡查路线
+        this.getMainRoadInfoData(id)
+        // 巡查车号
+        this.gettVehicleInfoList(id)
+        // 签发人列表
+        this.getqfldData(id)
+        // 巡查人员列表
+        this.getxcbzData(id)
+      }
+    },
+
 
     dateChange(e) {
       if (e && !this.$route.query.id) {
@@ -492,16 +527,18 @@ export default {
       const ls = data || [];
       this.setQfcsNameList(ls);
     },
-    async getMainRoadInfoData() {
+    // 巡查路线
+    async getMainRoadInfoData(id ) {
       const user = this.$store.getters.userInfo;
       // const res = await getMainRoadInfoList({ orgId: user.dept.deptId });
-      const res = await getMainRoadInfoList({ orgId: '' })
+      const res = await getMainRoadInfoList({ orgId: id || user.dept.deptId })
       this.lxList = res.rows;
     },
-    async gettVehicleInfoList() {
+    // 巡查车号
+    async gettVehicleInfoList(orgId) {
       const user = this.$store.getters.userInfo;
       // const res = await gettVehicleInfo({ orgId: user.dept.deptId });
-      const res = await gettVehicleInfo({ vehicleClass: "1" })
+      const res = await gettVehicleInfo({ vehicleClass: "1", orgId: orgId || user.dept.deptId  })
       this.cllist = res.rows;
     },
     async getRoadListData() {
@@ -564,6 +601,18 @@ export default {
     async getEditData(id) {
       this.isModify = true
       const res = await gettReportRoadInfo(id);
+
+      // 巡查路线
+      this.getMainRoadInfoData(res.data.orgId)
+      // 巡查车号
+      this.gettVehicleInfoList(res.data.orgId)
+      // 签发人列表
+      this.getqfldData(res.data.orgId)
+      // 巡查人员列表
+      this.getxcbzData(res.data.orgId)
+      // 获取公司和部门
+      this.getDptData(res.data.companyId);
+
       // console.log(res.data);
       // const ls = res.data.info.roadList;
       // for (let i = 0; i < ls.length; i++) {
@@ -604,15 +653,28 @@ export default {
       }
       setTimeout(() => {
         this.ruleForm = { ...res.data };
-        this.ruleForm.roadType = this.ruleForm.roadList.map((e) => e.roadDesc);
+        console.log(this.ruleForm.roadList);
+        this.ruleForm.roadType = this.ruleForm.roadList.map((e) => e.roadId);
         // this.ruleForm.date = [res.data.info.rwksTime, res.data.info.rwjsTime];
         this.ruleForm.signerId = Number(this.ruleForm.signerId);
       }, 500);
     },
-    async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 });
-      this.depList = res.data;
+    async getDptData(id) {
       const user = this.$store.getters.userInfo;
+
+      // 获取公司列表
+      // const res = await getDeptList({ parentId: 100, status: 0 });
+      // this.depList = res.data;
+      // 获取部门列表
+      const res1 = await getDepartmentTree({ ancestors: id || user.companyId, isFilter: true })
+      this.cascaderKey++
+      this.DWList = res1.data;
+
+      // 通过修改进来的就不取当前账号的默认公司和部门
+      if (this.$route.query.id) {
+        return
+      }
+
       this.ruleForm.companyId = user.companyId;
       this.ruleForm.companyDesc = user.companyName;
       // this.ruleForm.companyDesc = res.data.filter(
@@ -621,33 +683,36 @@ export default {
       this.ruleForm.orgId = user.dept.deptId;
       this.ruleForm.orgDesc = user.dept.deptName;
     },
-    async getqfldData() {
+
+    // 签发人列表
+    async getqfldData(id) {
       const res = await getUserList({
         pageNum: 1,
         pageSize: 100,
-        secondDeptId: this.$store.getters.userInfo.dept.deptId,
+        secondDeptId: id || this.$store.getters.userInfo.dept.deptId,
         isFilter: false
 
         // roleKey: "qfld",
       });
       this.qfldList = res.rows;
     },
-    async getxcbzData() {
+    // 巡查人员列表
+    async getxcbzData(id) {
       const user = this.$store.getters.userInfo;
       const res = await getUserList({
         pageNum: 1,
         pageSize: 100,
         // roleKey: "lwxc",
         roleKeyStr: "lwxc,xcbz",
-        deptId: user.dept.deptId,
+        deptId: id || user.dept.deptId,
       });
       this.xcbzList = res.rows;
     },
+    // 巡查司机列表
     async getxcsjData() {
       const res = await getUserList({
         pageNum: 1,
         pageSize: 100,
-        // roleKey: "xcsj",
       });
       this.xcsjList = res.rows;
     },
@@ -746,6 +811,27 @@ export default {
   },
 };
 </script>
+
+
+
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
 
 
 

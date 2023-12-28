@@ -49,7 +49,7 @@
       <!-- 表格数据 -->
       <div>
         <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-        <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="600"
+        <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="700"
           @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas"
           @cell-click="cellClickEvent">
         </vxe-grid>
@@ -96,9 +96,9 @@
         </el-row>
       </div>
       <div>
-        <vxe-grid border  :span-method="colspanMethod" resizable auto-resize max-height="600"
+        <vxe-grid border  :span-method="colspanMethod" resizable auto-resize max-height="700"
           @page-change="handlePageChange" :loading="table1.loading" :columns="column1s" :data="table1.datas"
-          @cell-click="cellClickEvent">
+          @cell-click="cellClickEvent"> 
         </vxe-grid>
       </div>
     </div>

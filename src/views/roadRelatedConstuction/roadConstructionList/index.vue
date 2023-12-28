@@ -54,6 +54,7 @@ import { getRoadConstructList } from "@/api/roadRelatedConstuction/index.js";
 import { getDeptList, workOrderFallback } from "@/api/common.js";
 
 export default {
+  name:'RoadConstructionList',
   data() {
     return {
 

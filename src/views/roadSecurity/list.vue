@@ -4,66 +4,34 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="巡查车牌号" prop="patrolNub">
-          <el-select
-            v-model="formInline.patrolNub"
-            clearable
-            placeholder="请选择"
-          >
-            <el-option
-              v-for="item in cllist"
-              :key="item.id"
-              :label="item.vehicleNo"
-              :value="item.vehicleNo"
-            ></el-option>
+          <el-select v-model="formInline.patrolNub" clearable placeholder="请选择">
+            <el-option v-for="item in cllist" :key="item.id" :label="item.vehicleNo" :value="item.vehicleNo"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="所属公司" prop="companyId">
-          <el-select
-            v-model="formInline.companyId"
-            clearable
-            placeholder="请选择运营公司"
-          >
-            <el-option
-              v-for="item in depList"
-              :key="item.deptId"
-              :label="item.deptName"
-              :value="item.deptId"
-            ></el-option>
+          <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="getData" icon="el-icon-search"
-            >查询</el-button
-          >
+          <el-button type="primary" @click="getData" icon="el-icon-search">查询</el-button>
         </el-form-item>
         <el-form-item>
-          <el-button @click="resetForm('ruleForm')" icon="el-icon-refresh"
-            >重置</el-button
-          >
+          <el-button @click="resetForm('ruleForm')" icon="el-icon-refresh">重置</el-button>
         </el-form-item>
       </el-form>
     </div>
     <!-- 表格数据 -->
     <div class="my-vxe-grid">
-      <vxe-grid
-        :cell-style="setStatusColor"
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="columns"
-        :data="table.datas"
-      >
+      <vxe-grid :cell-style="setStatusColor" highlight-hover-row stripe resizable auto-resize max-height="600"
+        @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading" :columns="columns"
+        :data="table.datas">
         <template #optionPatrolRoad="{ row }">
           {{ renPatrolRoad(row) }}
         </template>
-        <!-- <template #patrolNubId="{ row }">
+      <!-- <template #patrolNubId="{ row }">
           {{ cllist.filter(e => e.id == row.patrolNubId)[0] && cllist.filter(e => e.id == row.patrolNubId)[0].vehicleNo }}
-        </template> -->
+          </template> -->
         <template #rwjsTime="{ row }">
           {{ row.rwksTime + "~" + row.rwjsTime }}
           <!-- {{ row.patrolDate }} -->
@@ -71,32 +39,12 @@
 
         <template #option="{ row }">
           <div class="btn-group">
-            <el-button
-              style="width: 61px; padding: 7px"
-              type="primary"
-              @click="handleDelete(row)"
-              >删除</el-button
-            >
-            <el-button
-              v-if="row.is_del"
-              style="width: 61px; padding: 7px"
-              type="warning"
-              @click="handleDel(row)"
-              >取消</el-button
-            >
-            <el-button
-              style="width: 61px; padding: 7px"
-              type="primary"
-              @click="handleDetail(row)"
-              >详情</el-button
-            >
-            <el-button
-              style="width: 61px; padding: 7px"
-              type="success"
-              @click="handleEdit(row)"
-              v-if="row.is_del"
-              >修改</el-button
-            >
+            <el-button style="width: 61px; padding: 7px" type="primary" @click="handleDelete(row)">删除</el-button>
+            <el-button v-if="row.is_del" style="width: 61px; padding: 7px" type="warning"
+              @click="handleDel(row)">取消</el-button>
+            <el-button style="width: 61px; padding: 7px" type="primary" @click="handleDetail(row)">详情</el-button>
+            <el-button style="width: 61px; padding: 7px" type="success" @click="handleEdit(row)"
+              v-if="row.is_del">修改</el-button>
           </div>
         </template>
       </vxe-grid>
@@ -116,6 +64,7 @@ import {
   getDeptListByUser,
 } from "@/api/common.js";
 export default {
+  name:'RoadSecurityList',
   data() {
     return {
       formInline: {
@@ -247,25 +196,62 @@ export default {
                 }
               });
             })
-            .catch(() => {});
+            .catch(() => { });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
 
-    handleDelete(data) {
-      this.$confirm(`此操作将删除${data.businessId}该工单, 是否继续?`, "提示", {
+    handleDelete(row) {
+      // this.$confirm(`此操作将删除${data.businessId}该工单, 是否继续?`, "提示", {
+      //   confirmButtonText: "确定",
+      //   cancelButtonText: "取消",
+      //   type: "warning",
+      // }).then((res) => {
+      //   reqTReportRoadInfoRemove(data.id).then((res) => {
+      //     this.$message({
+      //       type: "success",
+      //       message: "已删除!",
+      //     });
+      //     this.getData();
+      //   });
+      // });
+
+
+      this.$confirm(`此操作将删除${row.businessId}该工单, 是否继续?`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      }).then((res) => {
-        reqTReportRoadInfoRemove(data.id).then((res) => {
-          this.$message({
-            type: "success",
-            message: "已删除!",
-          });
-          this.getData();
-        });
-      });
+      })
+        .then(() => {
+          this.$prompt(`请填写删除原因?`, "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            inputValidator: (value) => {
+              if (!value) {
+                return "删除原因不能为空";
+              }
+            },
+          })
+            .then(({ value }) => {
+              reqTReportRoadInfoRemove({
+                id: row.businessId,
+                reason: value,
+              }).then((res) => {
+
+                if (res.code == 200) {
+                  this.$message({
+                    type: "success",
+                    message: "已删除!",
+                  });
+                  this.getData();
+                }
+              });
+            })
+            .catch(() => { });
+        })
+        .catch(() => { });
+
+
     },
 
     // 删除工单
@@ -286,7 +272,7 @@ export default {
     },
     async gettVehicleInfoList() {
       const user = this.$store.getters.userInfo;
-      const res = await gettVehicleInfo({ orgId: user.deptId == 99 ? '' : user.deptId});
+      const res = await gettVehicleInfo({ orgId: user.deptId == 99 ? '' : user.deptId });
       this.cllist = res.rows;
     },
     async getDptData() {

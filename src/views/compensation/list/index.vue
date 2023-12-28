@@ -65,6 +65,7 @@
 import { getReportClaimList, removeWorkOrder } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser } from '@/api/common.js'
 export default {
+  name:'List',
   data() {
     return {
       formInline: {

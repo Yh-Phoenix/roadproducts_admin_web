@@ -39,7 +39,7 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="730" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
     </div>
