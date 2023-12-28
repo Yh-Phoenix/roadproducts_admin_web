@@ -25,7 +25,7 @@
                     </div>
 
                     <div class="text-item">
-                        <span> <b style="color: #007AEB; font-size: 20px;">{{ rightTopNum }} </b>
+                        <span> <b style="color: #007AEB; font-size: 20px;">{{ rightTopNum |formatNum }} </b>
                             {{ type && type == 1 ? '元' : 'km' }}</span>
 
                         <span>{{ itemTitle ? itemTitle[1] : '作业总里程' }} </span>
@@ -42,7 +42,7 @@
                     </div>
 
                     <div class="text-item">
-                        <span> <b style="color: #FA766B; font-size: 20px;">{{ rightBottomNum }} </b> {{ itemTitle &&
+                        <span> <b style="color: #FA766B; font-size: 20px;">{{ rightBottomNum|formatNum }} </b> {{ itemTitle &&
                             itemTitle[3] || '元' }}</span>
 
                         <span>{{ itemTitle ? itemTitle[2] : '收入总金额' }} </span>

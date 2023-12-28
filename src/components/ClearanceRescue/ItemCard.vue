@@ -6,9 +6,9 @@
             <span class="line" :style="{ backgroundColor: list.lineColor }"></span>
         </div>
 
-        <span class="num" :style="{ color: list.color }">{{ list.num }}</span>
+        <span class="num" :style="{ color: list.color }">{{ list.num|formatNum }}</span>
 
-        <div class="hb-num" v-if="hbNum">环比上月： <span>{{ list.hbNum }}</span></div>
+        <div class="hb-num" v-if="hbNum">环比上月： <span>{{ list.hbNum |formatNum }}</span></div>
     </div>
 </template>
 

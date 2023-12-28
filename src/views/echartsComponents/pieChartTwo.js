@@ -11,24 +11,24 @@ export default {
       {
         type: 'pie',
         radius: ['45%', '70%'],
-        center: ['24%', '50%'],
+        center: ['30%', '50%'],
         avoidLabelOverlap: false,
         // itemStyle: {
         //   borderWidth: 1,
         //   borderColor: '#fff'
         // },
-        label: {
-          show: false,
-        },
+        // label: {
+        //   show: false,
+        // },
         emphasis: {
           label: {
             show: true,
             fontSize: 12
           }
         },
-        labelLine: {
-          show: false
-        },
+        // labelLine: {
+        //   show: false
+        // },
         itemStyle: {
           borderWidth: 3,
           borderColor: '#fff'
@@ -92,7 +92,7 @@ export default {
         color: '#333'
       },
       textAlign: 'center',
-      left: '23%',
+      left: '28%',
       top: '38%'
     }
     curOption.title = title

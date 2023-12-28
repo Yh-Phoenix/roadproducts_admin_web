@@ -58,7 +58,7 @@
       <div class="icon_item" v-for="(item, idx) in iconlist" :key="idx">
         <div class="ball" :style="{ backgroundColor: item.color }"></div>
         <div class="text">{{ roles == 'admin' ? item.title : item.title2 }}</div>
-        <div class="number" :style="{ color: item.color }">{{ item.number }}</div>
+        <div class="number" :style="{ color: item.color }">{{ item.number|formatNum }}</div>
         <div class="img-div" :style="{ 'backgroundImage': `url(${item.bg})` }"></div>
       </div>
     </div>

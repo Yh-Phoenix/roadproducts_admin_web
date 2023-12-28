@@ -86,7 +86,18 @@ DictData.install()
 Vue.use(Element, {
   size: Cookies.get('size') || 'medium' // set element-ui default size
 })
-
+// 千分符公共方法
+Vue.filter('formatNum', function(value) {
+  if(!value) return ''
+  let num = value.toString().split('.')  //如果有小数点就进行分割
+  let numFormat = ''
+  if(num[1]){   //有小数点部分
+    numFormat = num[0].replace(/(?!^)(?=(\d{3})+$)/g, ',') + '.'+ num[1]
+  }else { //无小数点部分
+    numFormat = num[0].replace(/(?!^)(?=(\d{3})+$)/g, ',')
+  }
+  return numFormat
+})
 Vue.config.productionTip = false
 Vue.use(BaiduMap, {
   // ak 是在百度地图开发者平台申请的密钥 详见 http://lbsyun.baidu.com/apiconsole/key */

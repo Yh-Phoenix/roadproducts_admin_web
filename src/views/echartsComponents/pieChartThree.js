@@ -20,6 +20,7 @@ export default {
       }
     },
     legend: {
+      type:'scroll',
       orient: 'vertical',  //垂直显示
       y: 'center',    //延Y轴居中
       x: 'right', //居右显示

@@ -48,7 +48,7 @@
           <div class="title">路赔事件次数{{ this.queryType }}</div>
           <div class="num">
             <span>{{
-              statClaimSummary.claimCnt ? statClaimSummary.claimCnt : 0
+              statClaimSummary.claimCnt ? statClaimSummary.claimCnt : 0 |formatNum
             }}</span>
           </div>
           <div class="mileageCompleted">
@@ -88,7 +88,7 @@
           <div class="title">路赔补偿总金额{{ this.queryType }}</div>
           <div class="num">
             <span>{{
-              statClaimSummary.claimAmount ? statClaimSummary.claimAmount : 0
+              statClaimSummary.claimAmount ? statClaimSummary.claimAmount : 0 |formatNum
             }}</span>
           </div>
           <div class="money_c">
@@ -98,7 +98,7 @@
                 <span>{{
                   statClaimSummary.receivedAmount
                   ? statClaimSummary.receivedAmount
-                  : 0
+                  : 0 |formatNum
                 }}</span>元
               </div>
             </div>
@@ -108,7 +108,7 @@
                 <span>{{
                   statClaimSummary.unreceivedAmount
                   ? statClaimSummary.unreceivedAmount
-                  : 0
+                  : 0 |formatNum
                 }}</span>元
               </div>
             </div>

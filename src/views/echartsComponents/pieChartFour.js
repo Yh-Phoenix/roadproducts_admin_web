@@ -4,7 +4,7 @@ export default {
   lineOption: {
     color: ['#0090ff', '#06d3c4', '#ffbc32', '#2ccc44', '#ff3976', '#6173d6', '#914ce5', '#ff7708'],
     tooltip: {
-      trigger: 'item'
+      trigger: 'item',
     },
     title: {
       text: '总收入',
@@ -18,38 +18,39 @@ export default {
         color: '#333'
       },
       textAlign: 'center',
-      left: '22%',
+      left: '28%',
       top: '40%'
     },
     series: [
       {
         type: 'pie',
         radius: ['50%', '70%'],
-        center: ['20%', '50%'],
+        center: ['30%', '50%'],
         avoidLabelOverlap: false,
         // itemStyle: {
         //   borderWidth: 1,
         //   borderColor: '#fff'
         // },
-        label: {
-          show: false,
-        },
+        // label: {
+        //   show: false,
+        // },
         emphasis: {
           label: {
             show: true,
             fontSize: 12
           }
         },
-        labelLine: {
-          show: false
-        },
+        // labelLine: {
+        //   show: false
+        // },
         itemStyle: {
           borderWidth: 3,
           borderColor: '#fff'
         },
         data: []
       }
-    ]
+    ],
+    
   },
   init(el) {
     this.$el = el

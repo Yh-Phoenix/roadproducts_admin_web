@@ -378,10 +378,26 @@ export default {
           align: "center",
         },
         {
+          title: "出车里程",
+          field: "startMileage",
+          align: "center",
+        },
+        {
+          title: "收车里程",
+          field: "endMileage",
+          align: "center",
+        },
+        {
+          title: "趟次名称",
+          field: "patrolTimesName",
+          align: "center",
+        },
+        {
           title: "巡查时间",
           field: "rwksTime",
           slots: { default: "rwksTime" },
           align: "center",
+          sortable: true,
         },
       ],
     };

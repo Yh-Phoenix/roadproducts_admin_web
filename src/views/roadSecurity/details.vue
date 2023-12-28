@@ -97,6 +97,14 @@
               </div>
             </div>
           </el-col>
+          <el-col :span="4">
+            <div class="tb_item">
+              <div class="left">创建人员:</div>
+              <div class="right" :title="detailInfo.creatorName">
+                {{ detailInfo.creatorName }}
+              </div>
+            </div>
+          </el-col>
         </el-row>
 
       <!-- <div class="tb_list">

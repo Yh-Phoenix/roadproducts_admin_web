@@ -293,6 +293,7 @@ export default {
       this.title = "添加部门";
       listDept().then((response) => {
         this.deptOptions = this.handleTree(response.data, "deptId");
+        console.log(this.deptOptions);
       });
     },
     /** 展开/折叠操作 */
@@ -328,8 +329,10 @@ export default {
           this.open = true;
         });
         this.title = "修改部门";
+        console.log(row);
         // getDeptListByOurSelf({ deptId: row.parentId })
-        getSystemDeptList({}).then((response) => {
+        getDeptListByOurSelf({deptIdAndBelow:row.parentId,isFilter:false}).then((response) => {
+          console.log(response);
           response.data.deptId = response.data.deptId ? String(response.data.deptId) : ''
           this.deptOptions = this.handleTree(response.data, "deptId");
           if (this.deptOptions.length == 0) {

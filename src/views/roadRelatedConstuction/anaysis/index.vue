@@ -49,7 +49,7 @@
         <div class="t_right">
           <div class="title">涉路施工次数{{ queryType }}</div>
           <div class="num">
-            <span>{{ info.statSummary && info.statSummary.totalCount }}</span>次
+            <span>{{ info.statSummary && info.statSummary.totalCount | formatNum }}</span>次
           </div>
           <div class="mileageCompleted">
             <!-- <span>已办结：{{  info.statSummary&&info.statSummary.totalCount }}%</span>
@@ -78,7 +78,7 @@
         <div class="t_right">
           <div class="title">涉路施工赔偿总金额{{ queryType }}</div>
           <div class="num">
-            <span>{{ info.statSummary && info.statSummary.totalAmount }}</span>元
+            <span>{{ info.statSummary && info.statSummary.totalAmount |formatNum}}</span>元
           </div>
           <!-- <div class="money_c">
             <div class="money_item">
