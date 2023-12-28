@@ -360,7 +360,7 @@ export default {
 
         },
         async handlePoint(data) {
-            console.log(data.status);
+            console.log(data);
             this.show = false
             let res = ''
             let info = {}

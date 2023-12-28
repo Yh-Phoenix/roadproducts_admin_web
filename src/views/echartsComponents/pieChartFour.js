@@ -25,7 +25,7 @@ export default {
       {
         type: 'pie',
         radius: ['50%', '70%'],
-        center: ['24%', '50%'],
+        center: ['20%', '50%'],
         avoidLabelOverlap: false,
         // itemStyle: {
         //   borderWidth: 1,
@@ -60,7 +60,7 @@ export default {
     let legend = {
       type: 'scroll',
       orient: 'vertical',
-      right: '10%',
+      right: '3%',
       top: 'center',
       // itemGap: 30,
       // selectedMode: false,

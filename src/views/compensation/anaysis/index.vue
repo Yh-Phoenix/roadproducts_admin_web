@@ -464,7 +464,7 @@ export default {
       this.orgCountRankList = res.data.orgCountRankList
       this.claimQuantityRankList = res.data.claimQuantityRankList;
       this.activeName = "1";
-      this.processTimeList = res.data.processTimeList
+      this.processTimeList = res.data.processTime
 
       let timeChart = echarts.init(document.getElementById('timeChart'));
       let echartData = [
@@ -473,7 +473,7 @@ export default {
         { value: this.processTimeList?.within48To72Hours, name: '48-72小时' },
         { value: this.processTimeList?.above72Hours, name: '72小时以上' },
       ]
-      // console.log(echartData);
+      console.log(echartData);
       timeChart.setOption({
         tooltip: {
           trigger: 'item'

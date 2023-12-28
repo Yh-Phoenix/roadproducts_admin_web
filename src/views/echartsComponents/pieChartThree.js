@@ -31,7 +31,7 @@ export default {
       {
         name: '标题',
         type: 'pie',
-        center: ['40%', '50%'],
+        center: ['33%', '50%'],
         radius: '65%',
         clockwise: true, //饼图的扇区是否是顺时针排布
         avoidLabelOverlap: false,

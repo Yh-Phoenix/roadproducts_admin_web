@@ -149,7 +149,7 @@
           <div class="t_item header">
             <div class="item">排名</div>
             <div class="item">月份</div>
-            <div class="item">次数</div>
+            <div class="item">金额</div>
           </div>
           <div class="t_item" v-for="(item, index) in info.statTimeList" :key="index">
             <div class="item">
@@ -157,13 +157,13 @@
               }}</div>
             </div>
             <div class="item">{{ item.time }}月</div>
-            <div class="item">{{ item.totalCount }}</div>
+            <div class="item">{{ item.totalAmount }}</div>
           </div>
         </div>
 
       </ChartCard>
 
-      <ChartCard :title="'涉路施工赔补偿数量占比' + queryType">
+      <ChartCard :title="'涉路施工项目类型占比' + queryType">
         <div ref="pbcChart" style="width:100%;height:235px"></div>
       </ChartCard>
 

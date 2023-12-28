@@ -31,6 +31,7 @@ const user = {
     },
     SET_AVATAR: (state, avatar) => {
       state.avatar = avatar
+      console.log(avatar);
     },
     SET_ROLES: (state, roles) => {
       state.roles = roles

@@ -647,9 +647,9 @@ export default {
           if (this.imgsList.length != 0) this.form.avatar = this.imgsList[0].fileUrl;
 
           // 如果没有上传头像就用默认的
-          if (!this.form.avatar) {
-            this.form.avatar = '/profile/avatar/2023/09/18/blob_20230918115925A002.png'
-          }
+          // if (!this.form.avatar) {
+          //   this.form.avatar = '/profile/avatar/2023/09/18/blob_20230918115925A002.png'
+          // }
 
           getPublicKey().then(res => {
             const encryptor = new JSEncrypt();

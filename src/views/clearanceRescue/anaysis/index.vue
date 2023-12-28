@@ -70,7 +70,7 @@
 
       <ChartCard :title="'各公司清障救援工单占比统计' + queryType">
 
-        <div ref="pbcChart-gd" style="width: 86%; height: 235px; margin: 0 auto;"></div>
+        <div ref="pbcChart-gd" style="width: 92%; height: 235px; margin: 0 auto;"></div>
 
 
 
@@ -131,7 +131,7 @@
 
 
       <ChartCard :title="'各公司清障救援收入占比统计' + queryType">
-        <div ref="pbcChart" style="width: 70%; height: 235px; margin: 0 auto;"></div>
+        <div ref="pbcChart" style="width: 80%; height: 235px; margin: 0 auto;"></div>
 
       </ChartCard>
 
@@ -471,7 +471,7 @@ export default {
       ls6s = this.setChartData(ls6, 'totalCount', 'company')
       let ls7s = this.setChartData(ls6, 'totalCount', 'company')
 
-
+      // ls1s = [...ls1s,...ls2s,...ls3s,...ls4s,...ls6s,...ls5s]
 
       // 各公司清障救援收入占比统计
       czllChartOption.init(this.$refs["pbcChart"]);
