@@ -220,6 +220,7 @@ const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import DeptTree from "@/components/DeptTree/index.vue";
 export default {
   components: { VideoPreview, DeptTree },
+  name:'RoadSecurityQuery',
   data() {
     return {
       //工单是否回退筛选条件

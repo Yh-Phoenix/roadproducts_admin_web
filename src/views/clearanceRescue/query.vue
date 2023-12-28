@@ -127,6 +127,7 @@ import {
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
+  name:'Query',
   data() {
     return {
       //工单是否回退筛选条件

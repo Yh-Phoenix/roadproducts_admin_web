@@ -55,6 +55,7 @@
 import { getRoadConstructList,removeWorkOrder } from '@/api/roadRelatedConstuction/index.js'
 import { getDeptList } from "@/api/common.js";
 export default {
+  name:'ProjectMaterialReportingList',
   data() {
     return {
       formInline: {

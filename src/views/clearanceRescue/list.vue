@@ -64,6 +64,7 @@ import { getDeptList, getDictList, getDeptListByUser } from '@/api/common.js'
 import { getInfo } from '@/api/login.js'
 import { mapState } from 'vuex'
 export default {
+  name: "ClearanceList",
   data() {
     return {
       formInline: {

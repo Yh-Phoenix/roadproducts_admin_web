@@ -52,6 +52,7 @@
 import { getReportClaimQueryList, exporttReportClaimInfo, getclaimQueryList } from '@/api/compensation/anaysis.js'
 import { getDeptListByUser, workOrderFallback } from '@/api/common.js'
 export default {
+  name:'CompensationQuery',
   data() {
     return {
 

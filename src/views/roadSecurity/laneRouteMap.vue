@@ -91,9 +91,10 @@
       <el-tree :default-expand-all="isLaunch" v-loading="treeLoading" node-key="id" :data="treeData.xcTree"
         :props="defaultProps" ref="tree" class="xxx_tree" highlight-current @node-click="nodeClick">
         <div class="custom-tree-node" slot-scope="{ node, data }">
-          <p style="display: flex; align-items: center;font-size: 15px;">
+          <p :style="{ opacity: data.status == 1 || !data.vehicleNo ? 1 : 0.4 }"
+            style="display: flex; align-items: center;font-size: 15px;">
             <i v-if="!data.vehicleNo" class="el-icon-folder"></i>
-            <i v-else class="el-icon-truck" :style="{ opacity: data.status == 1 ? 1 : 0.4 }"></i>
+            <i v-else class="el-icon-truck"></i>
 
             <span style="margin-left: 3px; font-size: 14px;">{{ data.label }}</span>
 
@@ -106,9 +107,10 @@
       <el-tree :default-expand-all="isLaunch" v-loading="treeLoading" node-key="id" :data="treeData.qzTree"
         :props="defaultProps" ref="tree2" class="xxx_tree" highlight-current @node-click="nodeClick2">
         <div class="custom-tree-node" slot-scope="{ node, data }">
-          <p style="display: flex; align-items: center;font-size: 15px;">
+          <p :style="{ opacity: data.status == 1 || !data.vehicleNo ? 1 : 0.4 }"
+            style="display: flex; align-items: center;font-size: 15px;">
             <i v-if="!data.vehicleNo" class="el-icon-folder"></i>
-            <i v-else class="el-icon-truck" :style="{ opacity: data.status == 1 ? 1 : 0.4 }"></i>
+            <i v-else class="el-icon-truck"></i>
 
             <span style="margin-left: 3px; font-size: 14px;">{{ data.label }}</span>
 
@@ -287,10 +289,10 @@ export default {
       this.isShow = true
     }
     if (this.$route.query.id && this.$route.query.type == 1) {
-      this.getRwData(this.$route.query.id)
+      this.getRwData(this.$route.query.id, {})
     }
     if (this.$route.query.id && this.$route.query.type == 2) {
-      this.getQzData(this.$route.query.id)
+      this.getQzData(this.$route.query.id, {})
     }
   },
   methods: {
@@ -313,11 +315,12 @@ export default {
 
 
     // 获取路网巡查详情
-    async getRwData(data,indexCode) {
+    async getRwData(data, { indexCode = undefined, lng, lat }) {
       this.isShowTooltip = false
       await gettReportRoadInfo(data).then(
         res => {
           this.carData = res.data
+          // console.log(this.carData);
           this.startPosition = { lng: Number(res.data.childList[0]?.lng), lat: Number(res.data.childList[0]?.lat) }
           if (res.data.childList[0]?.endLng) {
             this.endPosition = { lng: Number(res.data.childList[0]?.endLng), lat: Number(res.data.childList[0]?.endLat) }
@@ -335,11 +338,11 @@ export default {
           info.location = res.data?.patrolRoadName
           info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
 
-          getFindLatestGps(this.$route.query.vehicleIndexCode||indexCode).then(res2 => {
+          getFindLatestGps(indexCode || this.$route.query.vehicleIndexCode).then(res2 => {
             info.id = data.id
             info.speed = res2.data[0]?.speed
             setTimeout(() => {
-              this.positionx = { lat: this.$route.query.lat, lng: this.$route.query.lng }
+              this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
               this.show = true
             }, 0)
           })
@@ -359,7 +362,7 @@ export default {
 
     },
     //   获取清障详情
-    async getQzData(data, indexCode = '') {
+    async getQzData(data, { indexCode = undefined, lng, lat }) {
       this.isShowTooltip = false
 
       await getInfo(data).then(
@@ -389,11 +392,11 @@ export default {
           info.location = res.data?.nodeList[0]?.locationName
           info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
 
-          getFindLatestGps(this.$route.query.vehicleIndexCode || indexCode).then(res2 => {
+          getFindLatestGps(indexCode || this.$route.query.vehicleIndexCode).then(res2 => {
             info.id = data.id
             info.speed = res2.data[0]?.speed
             setTimeout(() => {
-              this.positionx = { lat: this.$route.query.lat, lng: this.$route.query.lng }
+              this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
               this.show = true
             }, 0)
           })
@@ -449,8 +452,10 @@ export default {
       this.polylinePath = []
       let arr = []
       arr.push(this.startPosition)
+
       await searchNow(data).then(
         res => {
+          console.log(res.data);
           res.data.map((item) => {
             if (item.latitude && item.longitude)
               arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
@@ -472,6 +477,7 @@ export default {
               this.mapCar1 = this.mapCar
             }
             this.carPosition = this.polylinePath[this.polylinePath.length - 1]
+            // console.log(this.carPosition);
             let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
               scale: 0.6, // 图标缩放大小
               strokeColor: "#fff", // 设置矢量图标的线填充颜色
@@ -504,7 +510,7 @@ export default {
     },
 
     changeSwitch(e) {
-      this.getInWorkOrder(e)
+      this.getInWorkOrder()
       this.isLaunch = e
     },
 
@@ -514,10 +520,10 @@ export default {
     },
 
     // 获取左边列表树
-    async getInWorkOrder(optOnlineVehicle = false) {
+    async getInWorkOrder() {
       // let { data } = await reqInWorkOrder();
       this.treeLoading = true
-      let { data } = await getVehicleTreeSelect({ optOnlineVehicle, licensePlate: this.licensePlate })
+      let { data } = await getVehicleTreeSelect({ optOnlineVehicle:this.onlyShowOnlineVehicles, licensePlate: this.licensePlate })
       const id = this.$route.query.id;
       const type = this.$route.query.type;
 
@@ -535,6 +541,13 @@ export default {
 
     // 点击中队时往里面子节点加获取到的车牌 类似懒加载效果
     async getcamera(id, treeName, vehicleClass) {
+
+      // 只显示在线车辆状态下就不用加车牌列表
+      if (this.onlyShowOnlineVehicles) {
+        return
+      }
+
+
       this.treeLoading = true
 
       let { rows } = await getVehicleInfoList({ orgId: id, vehicleClass })
@@ -567,15 +580,19 @@ export default {
 
         // 先获取全部监控点列表
         getInWorkVehicleList({}).then(({ data }) => {
-          // console.log(data);
+          console.log(data);
           // 再通过点击的车牌去找出对应的对象 查询巡查或者清障信息需要用到该对象的id
           let obj = data.find(t => t.vehicleNum == e.vehicleNo)
           console.log(obj);
 
           if (!obj) {
+            this.$message.warning("当前工单不在线！")
             return
           }
-          type == 1 ? this.getRwData(obj.id, obj.indexCode) : type == 2 ? this.getQzData(obj.id, obj.indexCode) : ''
+          let lat = obj.inWorkVehicleList?.[0].latitude
+          let lng = obj.inWorkVehicleList?.[0].longitude
+          let indexCode = obj.indexCode
+          type == 1 ? this.getRwData(obj.id, { indexCode, lat, lng }) : type == 2 ? this.getQzData(obj.id, { indexCode, lat, lng }) : ''
 
         })
 
@@ -596,12 +613,12 @@ export default {
         this.getcamera(id, 'tree', 1)
       }
 
-      if (e.type == 1) {
-        this.getRwData(id)
-      }
-      if (e.type == 2) {
-        this.getQzData(id)
-      }
+      // if (e.type == 1) {
+      //   this.getRwData(id)
+      // }
+      // if (e.type == 2) {
+      //   this.getQzData(id)
+      // }
     },
 
     // 点击节点
@@ -642,12 +659,12 @@ export default {
         this.getcamera(id, 'tree2', 2)
       }
 
-      if (e.type == 1) {
-        this.getRwData(id)
-      }
-      if (e.type == 2) {
-        this.getQzData(id)
-      }
+      // if (e.type == 1) {
+      //   this.getRwData(id)
+      // }
+      // if (e.type == 2) {
+      //   this.getQzData(id)
+      // }
     },
   },
   beforeDestroy() {

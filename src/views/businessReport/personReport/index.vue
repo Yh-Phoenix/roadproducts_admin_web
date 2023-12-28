@@ -13,7 +13,7 @@
         </el-form-item>
         <el-form-item label="公司名称" prop="companyId" v-show="isShow">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择" :disabled="isShow"
-            @change="value => depTypeChange(value, 'other')">
+            @change="value => depTypeChange(value, 'other')"> 
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
@@ -37,7 +37,7 @@
     <!-- 表格数据 -->
     <div>
       <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-      <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="600"
+      <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="740"
         @page-change="handlePageChange" @cell-click="cellClickEvent"  :columns="columns"
         :data="table.datas">
       </vxe-grid>

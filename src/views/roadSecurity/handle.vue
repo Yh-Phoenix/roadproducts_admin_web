@@ -17,7 +17,7 @@
           <el-select v-model="formInline.status" clearable placeholder="请选择">
             <el-option v-for="item in statusList" :key="item.type" :label="item.name" :value="item.type"></el-option>
           </el-select>
-          </el-form-item> -->
+              </el-form-item> -->
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -204,7 +204,7 @@ export default {
     // 当前选择
     checkboxChange() {
       this.checkedRows = this.$refs.table.getCheckboxRecords()
-      console.log(this.checkedRows)
+      // console.log(this.checkedRows)
     },
     // 全选
     selectAllCheckboxChange(checked) {
@@ -228,17 +228,28 @@ export default {
         cancelButtonText: "取消",
         type: "warning",
       }).then(res => {
-        let ids = this.checkedRows.map(t => t.id).join(',')
 
+        this.$prompt(`请填写删除原因?`, "提示", {
+          confirmButtonText: "确定",
+          cancelButtonText: "取消",
+          inputValidator: (value) => {
+            if (!value) {
+              return "删除原因不能为空";
+            }
+          },
+        }).then(({ value }) => {
+          let ids = this.checkedRows.map(t => t.id)
 
-        reqTReportRoadInfoRemove(ids).then(res => {
-          this.$message({
-            message: '删除成功',
-            type: 'success'
-          });
-          this.getData()
-          this.changeTabDelState()
+          reqTReportRoadInfoRemove({ ids, reason: value, }).then(res => {
+            this.$message({
+              message: '删除成功',
+              type: 'success'
+            });
+            this.getData()
+            this.changeTabDelState()
+          })
         })
+
 
       })
 

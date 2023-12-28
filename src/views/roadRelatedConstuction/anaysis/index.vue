@@ -78,7 +78,7 @@
         <div class="t_right">
           <div class="title">涉路施工赔偿总金额{{ queryType }}</div>
           <div class="num">
-            <span>{{ info.statSummary && info.statSummary.totalAmount }}</span>元
+            <span>{{ info.statSummary && info.statSummary.totalAmount }}</span>万元
           </div>
           <!-- <div class="money_c">
             <div class="money_item">
