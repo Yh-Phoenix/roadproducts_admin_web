@@ -7,13 +7,12 @@
         <el-form-item label="公司类型" prop="companyId" v-show="!isShow">
           <el-select v-model="companyType" clearable placeholder="请选择" :disabled="isShow"
             @change="value => depTypeChange(value, 'type')">
-            <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName"
-              :value="item.deptId"></el-option>
+            <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="公司名称" prop="companyId" v-show="isShow">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择" :disabled="isShow"
-            @change="value => depTypeChange(value, 'other')"> 
+            @change="value => depTypeChange(value, 'other')">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
@@ -38,8 +37,7 @@
     <div>
       <!-- :pager-config="table.page" 分页功能(暂时不要) -->
       <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="740"
-        @page-change="handlePageChange" @cell-click="cellClickEvent"  :columns="columns"
-        :data="table.datas">
+        @page-change="handlePageChange" @cell-click="cellClickEvent" :columns="columns" :data="table.datas">
       </vxe-grid>
     </div>
   </div>
@@ -59,15 +57,15 @@ export default {
         companyId: null,
         deptId: null,
       },
-      companyType:null,
+      companyType: null,
       depType: [],
       depList: [],
       departList: [],
       // 表格配置
       table: {
         loading: false,
-          page: {
-            total: 0,
+        page: {
+          total: 0,
           currentPage: 1,
           pageSize: 10,
           align: "left",
@@ -134,16 +132,7 @@ export default {
             { field: 'women', title: '女', align: "center", },
           ]
         },
-        // {
-        //   title: "年龄阶段分布",
-        //   align: "center",
-        //   children: [
-        //     { field: 'under25YearsOld', title: '25以下', align: "center", },
-        //     { field: 'between25To35YearsOld', title: '25-35', align: "center", },
-        //     { field: 'between36To45YearsOld', title: '36-45', align: "center", },
-        //     { field: 'over45YearsOld', title: '45-55', align: "center", },
-        //   ]
-        // },
+
       ],
     };
   },
@@ -162,15 +151,15 @@ export default {
   },
   methods: {
     async cellClickEvent(value) {
-      if (value.$columnIndex == 0 && !this.isShow&&value.row.companyDesc != '总计') {
+      if (value.$columnIndex == 0 && !this.isShow && value.row.companyDesc != '总计') {
         this.table.loading = true;
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
         this.companyType = res.data[0].parentId
-        if(this.companyType == 10137){
-            this.formInline.companyType = 2
-          }else{
-            this.formInline.companyType = 1
-          } 
+        if (this.companyType == 10137) {
+          this.formInline.companyType = 2
+        } else {
+          this.formInline.companyType = 1
+        }
         this.formInline.companyId = Number(value.row.companyId)
         const res1 = await getDeptList({ parentId: this.companyType, status: 0 });
         this.depList = res1.data;
@@ -183,51 +172,62 @@ export default {
         //   align: "center",
         // })
         this.columns = [
-        {
-          title: "公司名称",
-          field: "companyDesc",
-          align: "center",
-        },
-        {
-          title: "单位名称",
-          field: "deptDesc",
-          align: "center",
-        },
-        {
-          title: "总数量",
-          field: "totalPersonCount",
-          align: "center",
-        },
-        {
-          title: "清障人员数量",
-          field: "qzPersonCount",
-          align: "center",
-        },
-        {
-          title: "巡查人员数量",
-          field: "xcPersonCount",
-          align: "center",
-        },
-        {
-          title: "性别分布",
-          align: "center",
-          children: [
-            { field: 'man', title: '男', align: "center", },
-            { field: 'women', title: '女', align: "center", },
-          ]
-        },
-        {
-          title: "年龄阶段分布",
-          align: "center",
-          children: [
-            { field: 'under25YearsOld', title: '25以下', align: "center", },
-            { field: 'between25To35YearsOld', title: '25-35', align: "center", },
-            { field: 'between36To45YearsOld', title: '36-45', align: "center", },
-            { field: 'over45YearsOld', title: '45-55', align: "center", },
-          ]
-        },
-      ],
-        this.getData()
+
+          {
+            title: "公司名称",
+            field: "companyDesc",
+            align: "center",
+          },
+          {
+            title: "单位名称",
+            field: "deptDesc",
+            align: "center",
+          },
+          {
+            title: "人员总数",
+            field: "totalPersonCount",
+            align: "center",
+          },
+          {
+            title: "清障人员数量",
+            field: "qzPersonCount",
+            align: "center",
+          },
+          {
+            title: "巡查人员数量",
+            field: "xcPersonCount",
+            align: "center",
+          },
+
+          {
+            title: "队长人员信息",
+            align: "center",
+            children: [
+              { field: 'ddCnt', title: '大队长人数', align: "center", },
+              { field: 'fddCnt', title: '副大队长人数', align: "center", },
+              { field: 'zdCnt', title: '中队长人数', align: "center", },
+              { field: 'fzdCnt', title: '副中队长人数', align: "center", },
+            ]
+          },
+          {
+            title: "内勤人员信息",
+            align: "center",
+            children: [
+              { field: 'ddnqCnt', title: '大队内勤人员人数', align: "center", },
+              { field: 'zdnqCnt', title: '中队内勤人员人数', align: "center", },
+            ]
+          },
+          {
+            title: "性别分布",
+            align: "center",
+            children: [
+              { field: 'man', title: '男', align: "center", },
+              { field: 'women', title: '女', align: "center", },
+            ]
+          },
+
+        ],
+          this.getData()
       }
     },
     returnData() {
@@ -269,9 +269,9 @@ export default {
     tableCellStyle({ row, column, rowIndex, columnIndex }) {
       let rowStyle = {}
 
-      if (columnIndex == 0 && column.field == "companyDesc" && !this.isShow&& row.companyDesc != '总计') {
+      if (columnIndex == 0 && column.field == "companyDesc" && !this.isShow && row.companyDesc != '总计') {
         rowStyle.color = '#1890ff'
-        rowStyle.cursor= 'pointer'
+        rowStyle.cursor = 'pointer'
 
       }
       return rowStyle
@@ -283,9 +283,9 @@ export default {
         this.formInline.companyId = null
         this.formInline.deptId = null
         if (typeof (value) == 'number') {
-          if(value == 102){
+          if (value == 102) {
             this.formInline.companyType = 2
-          }else{
+          } else {
             this.formInline.companyType = 1
           }
           const res = await getDeptList({ parentId: value, status: 0 });
@@ -313,7 +313,7 @@ export default {
         ...this.formInline,
         // pageNum: this.table.page.currentPage,
         // pageSize: this.table.page.pageSize,
-        companyType:this.companyType
+        companyType: this.companyType
       };
       this.download('/roadProducts/businessReport/exportStatPerson', {
         ...param

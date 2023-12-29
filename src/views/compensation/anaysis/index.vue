@@ -19,7 +19,7 @@
           </el-form-item>
         </el-col>
 
-        <!-- <el-form-item label="">
+      <!-- <el-form-item label="">
           <el-radio v-model="radio" label="1">按年</el-radio>
           <el-radio v-model="radio" label="2">按月</el-radio>
         </el-form-item>
@@ -36,7 +36,7 @@
 
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
-        </el-form-item> -->
+          </el-form-item> -->
       </el-form>
     </div>
     <div class="t_list">
@@ -48,7 +48,7 @@
           <div class="title">路赔事件次数{{ this.queryType }}</div>
           <div class="num">
             <span>{{
-              statClaimSummary.claimCnt ? statClaimSummary.claimCnt : 0 |formatNum
+              statClaimSummary.claimCnt ? statClaimSummary.claimCnt : 0 | formatNum
             }}</span>
           </div>
           <div class="mileageCompleted">
@@ -88,7 +88,7 @@
           <div class="title">路赔补偿总金额{{ this.queryType }}</div>
           <div class="num">
             <span>{{
-              statClaimSummary.claimAmount ? statClaimSummary.claimAmount : 0 |formatNum
+              statClaimSummary.claimAmount ? statClaimSummary.claimAmount : 0 | formatNum
             }}</span>
           </div>
           <div class="money_c">
@@ -98,7 +98,7 @@
                 <span>{{
                   statClaimSummary.receivedAmount
                   ? statClaimSummary.receivedAmount
-                  : 0 |formatNum
+                  : 0 | formatNum
                 }}</span>元
               </div>
             </div>
@@ -108,7 +108,7 @@
                 <span>{{
                   statClaimSummary.unreceivedAmount
                   ? statClaimSummary.unreceivedAmount
-                  : 0 |formatNum
+                  : 0 | formatNum
                 }}</span>元
               </div>
             </div>
@@ -150,7 +150,7 @@
         </div>
         <div class="position">
           <p>赔补偿的事故类型占比{{ this.queryType }}</p>
-          <div ref="cChart" style="width: 90%; height: 235px"></div>
+          <div ref="cChart" style="width: 94%; height: 235px;transform: translateX(15px);"></div>
         </div>
         <div class="acident">
           <p>各月路赔发生情况</p>
@@ -526,12 +526,18 @@ export default {
           value: (e.claimAmount / 10000).toFixed(2),
         };
       });
+
+ 
+
       const arr3 = res.data.accidentTypeList.map((e) => {
         return {
           name: e.name,
           value: e.data,
         };
       });
+
+
+
       const arr5 = this.claimTimeList.map((e) => {
         return {
           name: e.time + "月",
@@ -633,8 +639,8 @@ export default {
         pChartOption.show(arr);
         pChartOption2.show(arr2);
       }
-      pChartOption3.init(this.$refs["cChart"]);
-      pChartOption3.show(arr3);
+      pChartOption.init(this.$refs["cChart"]);
+      pChartOption.show(arr3);
     },
   },
 };
