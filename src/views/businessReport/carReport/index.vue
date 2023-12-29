@@ -10,8 +10,7 @@
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-form-item label="公司类型" prop="companyId" v-show="typeShow">
-            <el-select v-model="companyType" clearable placeholder="请选择"
-              @change="value => companyChange(value, 'type')">
+            <el-select v-model="companyType" clearable placeholder="请选择" @change="value => companyChange(value, 'type')">
               <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                 :value="item.deptId"></el-option>
             </el-select>
@@ -96,9 +95,9 @@
         </el-row>
       </div>
       <div>
-        <vxe-grid border  :span-method="colspanMethod" resizable auto-resize max-height="700"
+        <vxe-grid border :span-method="colspanMethod" resizable auto-resize max-height="700"
           @page-change="handlePageChange" :loading="table1.loading" :columns="column1s" :data="table1.datas"
-          @cell-click="cellClickEvent"> 
+          @cell-click="cellClickEvent">
         </vxe-grid>
       </div>
     </div>
@@ -122,7 +121,7 @@ export default {
         deptId: null,
         energyType: null,
       },
-      companyType:null,
+      companyType: null,
       depList: [],
       departList: [],
       departmentList: [],
@@ -361,7 +360,10 @@ export default {
             },
           ]
         },
-      ]
+      ],
+
+      // 判断是否是公司
+      isCompany: true
     };
   },
   watch: {
@@ -375,6 +377,9 @@ export default {
   },
   mounted() {
 
+    let type = this.$store.getters.userInfo.dept.type
+    // 如果能找到 那就是中队部门 
+    this.isCompany = [101, 102, 103].find(t => t == type) ? false : true
 
     this.getDptData();
     this.getData()
@@ -394,8 +399,13 @@ export default {
 
     // 列表单元格样式
     tableCellStyle({ row, column, rowIndex, columnIndex }) {
+
+      if (!this.isCompany) {
+        return
+      }
+
       let rowStyle = {}
-      if (columnIndex == 0 && column.field == "companyDesc" && this.typeShow&& row.companyDesc != '总计') {
+      if (columnIndex == 0 && column.field == "companyDesc" && this.typeShow && row.companyDesc != '总计') {
         rowStyle.color = '#1890ff'
         rowStyle.cursor = 'pointer'
       }
@@ -412,14 +422,19 @@ export default {
       }
     },
     async cellClickEvent(value) {
-      if (value.$columnIndex == 0 && this.typeShow && this.activeName == 'first'&& value.row.companyDesc != '总计') {
+
+      if (!this.isCompany) {
+        return
+      }
+
+      if (value.$columnIndex == 0 && this.typeShow && this.activeName == 'first' && value.row.companyDesc != '总计') {
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
         this.companyType = res.data[0].parentId
-        if(this.companyType == 10137){
-            this.formInline.companyType = 2
-          }else{
-            this.formInline.companyType = 1
-          }
+        if (this.companyType == 10137) {
+          this.formInline.companyType = 2
+        } else {
+          this.formInline.companyType = 1
+        }
         this.formInline.companyId = value.row.companyId
         const res1 = await getDeptList({ parentId: this.companyType, status: 0 });
         this.departList = res1.data;
@@ -432,62 +447,62 @@ export default {
         //   align: "center",
         // })
         this.columns = [
-        {
-          title: "所属公司",
-          field: "companyDesc",
-          align: "center",
-        },
-        {
-          title: "单位名称",
-          field: "deptDesc",
-          align: "center",
-        },
-        {
-          title: "巡查车辆情况",
-          align: "center",
-          children: [{
-            title: "车辆数量(辆)",
+          {
+            title: "所属公司",
+            field: "companyDesc",
             align: "center",
-            children: [
-              { field: 'xcInUseCount', title: '在用', align: "center", },
-              { field: 'xcMaintainCount', title: '维修维保', align: "center", },
-              { field: 'xcTotalCount', title: '合计', align: "center", },
-            ]
           },
           {
-            title: "车辆类型(辆)",
+            title: "单位名称",
+            field: "deptDesc",
             align: "center",
-            children: [
-              { field: 'xcJCCount', title: '轿车', align: "center", },
-              { field: 'xcPKCCount', title: '皮卡车', align: "center", },
-              { field: 'xcQTCount', title: '合计', align: "center", },
-            ]
-          }]
-        },
-        {
-          title: "清障车辆情况",
-          align: "center",
-          children: [{
-            title: "车辆数量(辆)",
-            align: "center",
-            children: [
-              { field: 'qzInUseCount', title: '在用', align: "center", },
-              { field: 'qzMaintainCount', title: '维修维保', align: "center", },
-              { field: 'qzTotalCount', title: '合计', align: "center", },
-            ]
           },
           {
-            title: "车辆类型(辆)",
+            title: "巡查车辆情况",
             align: "center",
-            children: [
-              { field: 'qzPBCCount', title: '平板车', align: "center", },
-              { field: 'qzTDCCount', title: '拖吊车', align: "center", },
-              { field: 'qzDCCount', title: '旋转型（吊车）', align: "center", },
-              { field: 'qzQTCount', title: '其它', align: "center", },
-            ]
-          }]
-        }
-      ]
+            children: [{
+              title: "车辆数量(辆)",
+              align: "center",
+              children: [
+                { field: 'xcInUseCount', title: '在用', align: "center", },
+                { field: 'xcMaintainCount', title: '维修维保', align: "center", },
+                { field: 'xcTotalCount', title: '合计', align: "center", },
+              ]
+            },
+            {
+              title: "车辆类型(辆)",
+              align: "center",
+              children: [
+                { field: 'xcJCCount', title: '轿车', align: "center", },
+                { field: 'xcPKCCount', title: '皮卡车', align: "center", },
+                { field: 'xcQTCount', title: '合计', align: "center", },
+              ]
+            }]
+          },
+          {
+            title: "清障车辆情况",
+            align: "center",
+            children: [{
+              title: "车辆数量(辆)",
+              align: "center",
+              children: [
+                { field: 'qzInUseCount', title: '在用', align: "center", },
+                { field: 'qzMaintainCount', title: '维修维保', align: "center", },
+                { field: 'qzTotalCount', title: '合计', align: "center", },
+              ]
+            },
+            {
+              title: "车辆类型(辆)",
+              align: "center",
+              children: [
+                { field: 'qzPBCCount', title: '平板车', align: "center", },
+                { field: 'qzTDCCount', title: '拖吊车', align: "center", },
+                { field: 'qzDCCount', title: '旋转型（吊车）', align: "center", },
+                { field: 'qzQTCount', title: '其它', align: "center", },
+              ]
+            }]
+          }
+        ]
         const res2 = await getSystemDeptListsByAncest({ ancestors: this.formInline.companyId, status: 0 });
         this.departmentList = res2.data
         this.getData()
@@ -495,11 +510,11 @@ export default {
       if (value.$columnIndex == 0 && this.mileageShow && this.activeName == 'second') {
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
         this.companyType = res.data[0].parentId
-        if(this.companyType == 10137){
-            this.formInline.companyType = 2
-          }else{
-            this.formInline.companyType = 1
-          }
+        if (this.companyType == 10137) {
+          this.formInline.companyType = 2
+        } else {
+          this.formInline.companyType = 1
+        }
         this.formInline.companyId = value.row.companyId
         const res1 = await getDeptList({ parentId: this.companyType, status: 0 });
         this.departList = res1.data;
@@ -511,133 +526,133 @@ export default {
         //   align: "center",
         // })
         this.column1s = [
-        {
-          title: "所属公司",
-          field: "companyDesc",
-          align: "center",
-        },
-        {
-          title: "单位名称",
-          field: "deptDesc",
-          align: "center",
-        },
-        {
-          title: "巡查车辆情况",
-          align: "center",
-          children: [
-            {
-              title: "使用年限",
-              align: "center",
-              children: [
-                {
-                  title: "3年以内",
-                  field: "xcVehicleLifeWithin3Years",
-                  align: "center",
-                },
-                {
-                  title: "3-5年",
-                  field: "xcVehicleLife3To5Years",
-                  align: "center",
-                },
-                {
-                  title: "6-10年",
-                  field: "xcVehicleLife6To10Years",
-                  align: "center",
-                },
-                {
-                  title: "10年以上",
-                  field: "xcVehicleLifeMoreThan10Years",
-                  align: "center",
-                },
-              ]
-            },
-            {
-              title: "行驶里程数",
-              align: "center",
-              children: [
-                {
-                  title: "10万以内",
-                  field: "xcVehicleMileageWithin10",
-                  align: "center",
-                },
-                {
-                  title: "10-20万",
-                  field: "xcVehicleMileage10To20",
-                  align: "center",
-                },
-                {
-                  title: "20-30万",
-                  field: "xcVehicleMileage20To30",
-                  align: "center",
-                },
-                {
-                  title: "30万以上",
-                  field: "xcVehicleMileageThan30",
-                  align: "center",
-                },
-              ]
-            },
-          ]
-        },
-        {
-          title: "清障车辆情况",
-          align: "center",
-          children: [
-            {
-              title: "使用年限",
-              align: "center",
-              children: [
-                {
-                  title: "3年以内",
-                  field: "qzVehicleLifeWithin3Years",
-                  align: "center",
-                },
-                {
-                  title: "3-5年",
-                  field: "qzVehicleLife3To5Years",
-                  align: "center",
-                },
-                {
-                  title: "6-10年",
-                  field: "qzVehicleLife6To10Years",
-                  align: "center",
-                },
-                {
-                  title: "10年以上",
-                  field: "qzVehicleLifeMoreThan10Years",
-                  align: "center",
-                },
-              ]
-            },
-            {
-              title: "行驶里程数",
-              align: "center",
-              children: [
-                {
-                  title: "10万以内",
-                  field: "qzVehicleMileageWithin10",
-                  align: "center",
-                },
-                {
-                  title: "10-20万",
-                  field: "qzVehicleMileage10To20",
-                  align: "center",
-                },
-                {
-                  title: "20-30万",
-                  field: "qzVehicleMileage20To30",
-                  align: "center",
-                },
-                {
-                  title: "30万以上",
-                  field: "qzVehicleMileageThan30",
-                  align: "center",
-                },
-              ]
-            },
-          ]
-        },
-      ]
+          {
+            title: "所属公司",
+            field: "companyDesc",
+            align: "center",
+          },
+          {
+            title: "单位名称",
+            field: "deptDesc",
+            align: "center",
+          },
+          {
+            title: "巡查车辆情况",
+            align: "center",
+            children: [
+              {
+                title: "使用年限",
+                align: "center",
+                children: [
+                  {
+                    title: "3年以内",
+                    field: "xcVehicleLifeWithin3Years",
+                    align: "center",
+                  },
+                  {
+                    title: "3-5年",
+                    field: "xcVehicleLife3To5Years",
+                    align: "center",
+                  },
+                  {
+                    title: "6-10年",
+                    field: "xcVehicleLife6To10Years",
+                    align: "center",
+                  },
+                  {
+                    title: "10年以上",
+                    field: "xcVehicleLifeMoreThan10Years",
+                    align: "center",
+                  },
+                ]
+              },
+              {
+                title: "行驶里程数",
+                align: "center",
+                children: [
+                  {
+                    title: "10万以内",
+                    field: "xcVehicleMileageWithin10",
+                    align: "center",
+                  },
+                  {
+                    title: "10-20万",
+                    field: "xcVehicleMileage10To20",
+                    align: "center",
+                  },
+                  {
+                    title: "20-30万",
+                    field: "xcVehicleMileage20To30",
+                    align: "center",
+                  },
+                  {
+                    title: "30万以上",
+                    field: "xcVehicleMileageThan30",
+                    align: "center",
+                  },
+                ]
+              },
+            ]
+          },
+          {
+            title: "清障车辆情况",
+            align: "center",
+            children: [
+              {
+                title: "使用年限",
+                align: "center",
+                children: [
+                  {
+                    title: "3年以内",
+                    field: "qzVehicleLifeWithin3Years",
+                    align: "center",
+                  },
+                  {
+                    title: "3-5年",
+                    field: "qzVehicleLife3To5Years",
+                    align: "center",
+                  },
+                  {
+                    title: "6-10年",
+                    field: "qzVehicleLife6To10Years",
+                    align: "center",
+                  },
+                  {
+                    title: "10年以上",
+                    field: "qzVehicleLifeMoreThan10Years",
+                    align: "center",
+                  },
+                ]
+              },
+              {
+                title: "行驶里程数",
+                align: "center",
+                children: [
+                  {
+                    title: "10万以内",
+                    field: "qzVehicleMileageWithin10",
+                    align: "center",
+                  },
+                  {
+                    title: "10-20万",
+                    field: "qzVehicleMileage10To20",
+                    align: "center",
+                  },
+                  {
+                    title: "20-30万",
+                    field: "qzVehicleMileage20To30",
+                    align: "center",
+                  },
+                  {
+                    title: "30万以上",
+                    field: "qzVehicleMileageThan30",
+                    align: "center",
+                  },
+                ]
+              },
+            ]
+          },
+        ]
         this.getData1()
       }
     },
@@ -665,9 +680,9 @@ export default {
     async companyChange(value, type) {
       if (type == 'type') {
         if (typeof (value) == 'number') {
-          if(value == 102){
+          if (value == 102) {
             this.formInline.companyType = 2
-          }else{
+          } else {
             this.formInline.companyType = 1
           }
           const res = await getDeptList({ parentId: value, status: 0 });
@@ -699,7 +714,7 @@ export default {
         ...this.formInline,
         // pageNum: this.table.page.currentPage,
         // pageSize: this.table.page.pageSize,
-        companyType:this.companyType
+        companyType: this.companyType
       };
       if (value == 'num') {
         this.download('/roadProducts/businessReport/exportStatVehicleCount', {

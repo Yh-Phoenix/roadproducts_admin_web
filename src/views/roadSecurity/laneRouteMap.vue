@@ -455,7 +455,7 @@ export default {
 
       await searchNow(data).then(
         res => {
-          console.log(res.data);
+          // console.log(res.data);
           res.data.map((item) => {
             if (item.latitude && item.longitude)
               arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
@@ -580,7 +580,7 @@ export default {
 
         // 先获取全部监控点列表
         getInWorkVehicleList({}).then(({ data }) => {
-          console.log(data);
+          // console.log(data);
           // 再通过点击的车牌去找出对应的对象 查询巡查或者清障信息需要用到该对象的id
           let obj = data.find(t => t.vehicleNum == e.vehicleNo)
           console.log(obj);
@@ -592,6 +592,7 @@ export default {
           let lat = obj.inWorkVehicleList?.[0].latitude
           let lng = obj.inWorkVehicleList?.[0].longitude
           let indexCode = obj.indexCode
+          this.isShow = true
           type == 1 ? this.getRwData(obj.id, { indexCode, lat, lng }) : type == 2 ? this.getQzData(obj.id, { indexCode, lat, lng }) : ''
 
         })

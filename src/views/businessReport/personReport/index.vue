@@ -134,6 +134,9 @@ export default {
         },
 
       ],
+
+      // 判断是否是公司
+      isCompany: true
     };
   },
   watch: {
@@ -148,9 +151,18 @@ export default {
   mounted() {
     this.getDptData();
     this.getData()
+
+    let type = this.$store.getters.userInfo.dept.type
+    // 如果能找到 那就是中队部门 
+    this.isCompany = [101, 102, 103].find(t => t == type) ? false : true
   },
   methods: {
     async cellClickEvent(value) {
+
+      if (!this.isCompany) {
+        return
+      }
+
       if (value.$columnIndex == 0 && !this.isShow && value.row.companyDesc != '总计') {
         this.table.loading = true;
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
@@ -267,6 +279,11 @@ export default {
 
     // 列表单元格样式
     tableCellStyle({ row, column, rowIndex, columnIndex }) {
+
+      if (!this.isCompany) {
+        return
+      }
+
       let rowStyle = {}
 
       if (columnIndex == 0 && column.field == "companyDesc" && !this.isShow && row.companyDesc != '总计') {
