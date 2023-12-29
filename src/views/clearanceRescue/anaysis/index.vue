@@ -30,7 +30,7 @@
             </el-form-item>
           </el-col>
 
-          <!-- <el-col :span="4">
+        <!-- <el-col :span="4">
             <el-form-item label="统计时间">
               <el-radio v-model="radio" label="1" style="margin-bottom: 5px;">按年</el-radio>
               <el-radio v-model="radio" label="2">按月</el-radio>
@@ -53,7 +53,7 @@
 
           <el-form-item>
             <el-button type="primary" @click="onSubmit">查询</el-button>
-          </el-form-item> -->
+              </el-form-item> -->
 
         </el-row>
       </el-form>
@@ -159,7 +159,7 @@
         </div>
       </ChartCard>
 
-      <!-- <ChartCard :title="'被清车辆类型统计'">
+    <!-- <ChartCard :title="'被清车辆类型统计'">
 
 
       </ChartCard>
@@ -174,7 +174,7 @@
       <ChartCard :title="'清障救援收入（万元）趋势'">
 
 
-      </ChartCard> -->
+          </ChartCard> -->
 
       <ChartCard :title="'清障救援类型占比' + queryType">
 
@@ -198,7 +198,7 @@ import moment from 'moment'
 import tChartOption from "../../echartsComponents/barChartOne";
 import pChartOption from "../../echartsComponents/pieChartThree";
 import czllChartOption from "../../echartsComponents/pieChartFour";
-import { getDeptList,getDeptListByUser } from "@/api/common.js";
+import { getDeptList, getDeptListByUser } from "@/api/common.js";
 import { reqGetCount } from '@/api/clearanceRescue/index.js'
 import ItemCard from '@/components/ClearanceRescue/ItemCard.vue'
 import ChartCard from '@/components/ChartCard'
@@ -207,7 +207,7 @@ import ParamsCard from '@/components/ParamsCard';
 export default {
   data() {
     return {
-      isPower:false,
+      isPower: false,
       // 作业里程总计
       totalMileage: 0,
       // 作业里程总计环比上个月
@@ -269,7 +269,7 @@ export default {
         },
         {
           title: '作业里程总计(km)',
-          num: this.totalMileage>0?this.totalMileage:0,
+          num: this.totalMileage > 0 ? this.totalMileage : 0,
           hbNum: this.hbMileage,
           lineColor: '#DCBDEE',
           color: '#B17ECE'
@@ -320,18 +320,18 @@ export default {
   mounted() {
     this.getDptData();
     this.getData();
-    this.$store.getters.userInfo.roles.map((item) =>{
-            if(item.roleKey == 'jtld' || item.admin){
-                this.isPower = true
-            }
-        })
-        if(!this.isPower){
-            getDeptListByUser().then(
-                res=>{
-                    this.depList = res.data
-                }
-            )
+    this.$store.getters.userInfo.roles.map((item) => {
+      if (item.roleKey == 'jtld' || item.admin) {
+        this.isPower = true
+      }
+    })
+    if (!this.isPower) {
+      getDeptListByUser().then(
+        res => {
+          this.depList = res.data
         }
+      )
+    }
   },
 
   methods: {
@@ -529,6 +529,15 @@ export default {
     margin-top: 20px;
     flex-wrap: wrap;
 
+    .card {
+      width: 32.5%;
+      margin-right: 20px;
+
+      &:nth-child(3n) {
+        margin-right: 0;
+      }
+    }
+
     .b_table {
       height: 314px;
       background: #FFFFFF;
@@ -611,6 +620,17 @@ export default {
       }
     }
 
+  }
+
+  .item-card-list {
+    .item-card {
+      flex: 1;
+      margin-right: 20px;
+
+      &:last-child {
+        margin-right: 0;
+      }
+    }
   }
 
   .chart-card-list {

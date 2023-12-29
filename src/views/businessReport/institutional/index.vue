@@ -102,11 +102,11 @@ export default {
                 //     field: "roadAndWreckerCoun   t",
                 //     align: "center",
                 // },
-                {
-                    title: "队伍总数",
-                    field: "totalCnt",
-                    align: "center",
-                },
+                // {
+                //     title: "队伍总数",
+                //     field: "totalCnt",
+                //     align: "center",
+                // },
             ],
         };
     },

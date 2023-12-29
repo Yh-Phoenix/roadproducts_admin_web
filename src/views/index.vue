@@ -265,7 +265,6 @@ export default {
         // this.timer = setInterval(() => {
         //   this.getinWorkOrderData()
         // }, 10000)
-        this.initQzjy()
         this.initPbc({ timeType: 'MONTH' })
     },
     destroyed() {
@@ -498,9 +497,12 @@ export default {
             }, 0);
             // qzjyChartOption.init(this.$refs["qzjyChart"]);
             // qzjyChartOption.show(arr, 2, total);
+            this.initQzjy()
         },
         //   初始化清障救援echarts图
         async initQzjy() {
+            console.log(this.qzinfo.qzStatTimePeriod);
+            let data = this.qzinfo.qzStatTimePeriod.map(t => { return {value: t.data, name: t.name} })
             // const res = await reqGetCount(obj)
             this.qzjyEcharts = echarts.init(document.getElementById('qzjyEcharts'));
             this.qzjyEcharts.setOption({
@@ -518,7 +520,7 @@ export default {
                 series: [
                     {
                         type: 'pie',
-                        center:['58%', '55%'],
+                        center: ['58%', '55%'],
                         radius: ['40%', '55%'],
                         avoidLabelOverlap: false,
                         left: '-55%',
@@ -536,12 +538,7 @@ export default {
                         // labelLine: {
                         //     show: false
                         // },
-                        data: [
-                            { value: 42, name: '24小时内' },
-                            { value: 28, name: '24-48小时' },
-                            { value: 25, name: '48-72小时' },
-                            { value: 15, name: '72小时以上' },
-                        ]
+                        data: data
                     }
                 ]
             })
@@ -662,11 +659,11 @@ export default {
                         return `{one|${name}}{two|${value}}`
                     }
                 },
-                color: ['#00A2FF', '#32C5E9', '#FFDB5C', '#FF9F7F', '#00A2FF','#3ECD5A','#09BAF8','#19E7C5','#D4F00F','#F0850F','#04F587','#2883CA'],
+                color: ['#00A2FF', '#32C5E9', '#FFDB5C', '#FF9F7F', '#00A2FF', '#3ECD5A', '#09BAF8', '#19E7C5', '#D4F00F', '#F0850F', '#04F587', '#2883CA'],
                 series: [
                     {
                         type: 'pie',
-                        center:['58%','55%'],
+                        center: ['58%', '55%'],
                         radius: ['40%', '55%'],
                         avoidLabelOverlap: false,
                         left: '-59%',

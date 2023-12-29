@@ -455,8 +455,12 @@ export default {
     justify-content: space-between;
 
     .card {
-      width: 32.6%;
+      width: 32.5%;
       min-height: 363px;
+      margin-right: 20px;
+      &:nth-child(3n) {
+        margin-right: 0;
+      }
     }
 
 
@@ -552,20 +556,22 @@ export default {
   .t_list {
     width: 100%;
     display: flex;
-    margin: 15px 0;
+    margin: 20px 0;
     // justify-content: space-between;
 
     .t_item {
       display: flex;
       justify-content: space-between;
-      width: 33%;
+      width: 32.5%;
+      // flex: 1;
       height: 180px;
       background: #fff;
       border: 1px solid #E0E0E0;
       border-radius: 3px;
-      margin-right: 22px;
+      margin-right: 20px;
       padding: 0 19px 15px;
       overflow-x: hidden;
+      box-sizing: border-box;
 
       .title {
         position: relative;
@@ -615,7 +621,8 @@ export default {
         color: #222222;
         display: flex;
         flex-direction: column;
-        justify-content: space-around;
+        justify-content: space-between;
+        padding: 20px 0 ;
 
 
 
