@@ -508,7 +508,7 @@ export default {
                     trigger: 'item'
                 },
                 legend: {
-                    right: '120px',
+                    right: '20px',
                     top: '70px',
                     // left: 'center'
                     orient: 'vertical',
@@ -518,13 +518,14 @@ export default {
                 series: [
                     {
                         type: 'pie',
+                        center:['58%', '55%'],
                         radius: ['40%', '55%'],
                         avoidLabelOverlap: false,
                         left: '-55%',
-                        label: {
-                            show: false,
-                            position: 'center'
-                        },
+                        // label: {
+                        //     show: false,
+                        //     position: 'center'
+                        // },
                         emphasis: {
                             label: {
                                 show: true,
@@ -532,9 +533,9 @@ export default {
                                 fontWeight: 'bold'
                             }
                         },
-                        labelLine: {
-                            show: false
-                        },
+                        // labelLine: {
+                        //     show: false
+                        // },
                         data: [
                             { value: 42, name: '24小时内' },
                             { value: 28, name: '24-48小时' },
@@ -557,6 +558,70 @@ export default {
                 right = '-38px'
             }
             let res1 = []
+            // let res1 = [
+            //     {
+            //         name:"测试公司14",
+            //         value:50000
+            //     },
+            //     {
+            //         name:"测试公司13",
+            //         value:50000
+            //     },
+
+            //     {
+            //         name:"测试公司12",
+            //         value:50000
+            //     },
+            //     {
+            //         name:"测试公司11",
+            //         value:50000
+            //     },
+            //     {
+            //         name:"测试公司10",
+            //         value:50000
+            //     },
+
+            //     {
+            //         name:"测试公司9",
+            //         value:50000
+            //     },
+            //     {
+            //         name:"测试公司8",
+            //         value:50000
+            //     },
+            //     {
+            //         name:"测试公司7",
+            //         value:50000
+            //     },
+            //     {
+            //         name:"测试公司6",
+            //         value:50000
+            //     },
+
+            //     {
+            //         name:"测试公司5",
+            //         value:50000
+            //     },
+            //     {
+            //         name:"测试公司4",
+            //         value:50000
+            //     },
+
+            //          {
+            //         name:"测试公司3",
+            //         value:50000
+            //     },
+            //     {
+            //         name:"测试公司2",
+            //         value:50000
+            //     },
+            //     {
+            //         name:"测试公司1",
+            //         value:50000
+            //     },
+
+
+            // ]
             res.data.statOrgList.map((item) => {
                 res1.push({
                     name: item.orgDesc,
@@ -570,7 +635,7 @@ export default {
                 },
                 legend: {
                     type: 'scroll',
-                    right: right,
+                    right: '20px',
                     top: '70px',
                     // left: 'center'
                     orient: 'vertical',
@@ -578,9 +643,9 @@ export default {
                     textStyle: {
                         rich: {
                             one: {
-                                width: 60,
+                                width: 70,
                                 color: '#444444',
-                                fontWeight: 'bolder'
+                                // fontWeight: 'bolder'
                             },
                             two: {
                                 width: 20,
@@ -601,13 +666,14 @@ export default {
                 series: [
                     {
                         type: 'pie',
+                        center:['58%','55%'],
                         radius: ['40%', '55%'],
                         avoidLabelOverlap: false,
                         left: '-59%',
-                        label: {
-                            show: false,
-                            position: 'center'
-                        },
+                        // label: {
+                        //     show: false,
+                        //     position: 'center'
+                        // },
                         emphasis: {
                             label: {
                                 show: true,
@@ -615,9 +681,9 @@ export default {
                                 fontWeight: 'bold'
                             }
                         },
-                        labelLine: {
-                            show: false
-                        },
+                        // labelLine: {
+                        //     show: false
+                        // },
                         data: res1
                     }
                 ]
@@ -704,7 +770,7 @@ export default {
                 font-size: 14px;
                 color: #333333;
                 font-weight: 600;
-                padding-right: 25px;
+                // padding-right: 25px;
                 box-sizing: border-box;
 
 
