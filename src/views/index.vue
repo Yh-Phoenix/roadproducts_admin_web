@@ -569,6 +569,7 @@ export default {
                     trigger: 'item'
                 },
                 legend: {
+                    type: 'scroll',
                     right: right,
                     top: '70px',
                     // left: 'center'
@@ -596,7 +597,7 @@ export default {
                         return `{one|${name}}{two|${value}}`
                     }
                 },
-                color: ['#00A2FF', '#32C5E9', '#FFDB5C', '#FF9F7F', '#00A2FF'],
+                color: ['#00A2FF', '#32C5E9', '#FFDB5C', '#FF9F7F', '#00A2FF','#3ECD5A','#09BAF8','#19E7C5','#D4F00F','#F0850F','#04F587','#2883CA'],
                 series: [
                     {
                         type: 'pie',

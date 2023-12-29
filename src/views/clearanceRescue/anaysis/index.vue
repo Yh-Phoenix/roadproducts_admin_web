@@ -131,7 +131,7 @@
 
 
       <ChartCard :title="'各公司清障救援收入占比统计' + queryType">
-        <div ref="pbcChart" style="width: 90%; height: 235px; margin: 0 auto;"></div>
+        <div ref="pbcChart" style="width: 100%; height: 235px; margin: 0 auto;"></div>
 
       </ChartCard>
 
@@ -178,7 +178,7 @@
 
       <ChartCard :title="'清障救援类型占比' + queryType">
 
-        <div ref="sChart" style="width: 70%; height: 235px; margin: 0 auto;"></div>
+        <div ref="sChart" style="width: 100%; height: 235px; margin: 0 auto;"></div>
 
       </ChartCard>
 
