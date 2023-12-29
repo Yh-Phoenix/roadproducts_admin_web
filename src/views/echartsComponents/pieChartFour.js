@@ -18,14 +18,14 @@ export default {
         color: '#333'
       },
       textAlign: 'center',
-      left: '28%',
+      left: '31%',
       top: '40%'
     },
     series: [
       {
         type: 'pie',
         radius: ['50%', '70%'],
-        center: ['30%', '50%'],
+        center: ['33%', '50%'],
         avoidLabelOverlap: false,
         // itemStyle: {
         //   borderWidth: 1,

@@ -151,7 +151,7 @@
             <div class="item">月份</div>
             <div class="item">金额</div>
           </div>
-          <div class="t_item" v-for="(item, index) in info.statTimeList" :key="index">
+          <div class="t_item" v-for="(item, index) in statTimeincomeList" :key="index">
             <div class="item">
               <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index + 1
               }}</div>
@@ -279,6 +279,7 @@ import ParamsCard from '@/components/ParamsCard';
 export default {
   data() {
     return {
+      statTimeincomeList:[],
       depList: [],
       activeName: 1,
       formInline: {
@@ -369,7 +370,13 @@ export default {
 
       const res = await getRoadConstruct(param)
       this.info = res.data
-      // console.log(this.info);
+      // 涉路施工赔偿数量占比按从大到小排序
+      this.info.statOrgList.sort((a,b)=>b.totalCountRatio - a.totalCountRatio)
+      this.statTimeincomeList = this.info.statTimeList
+      // 各月涉路施工数量情况按从大到小排序
+      this.info.statTimeList.sort((a,b)=>b.totalCount - a.totalCount)
+      // 各月涉路施工赔补偿收入情况按从大到小排序
+      this.statTimeincomeList.sort((a,b)=>b.totalAmount -a.totalAmount)
       let arr = res.data.orgTypeList.map(e => {
         return {
           name: e.orgType,

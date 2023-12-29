@@ -268,7 +268,7 @@ export default {
           color: '#CD9439'
         },
         {
-          title: '作业里程总计',
+          title: '作业里程总计(km)',
           num: this.totalMileage>0?this.totalMileage:0,
           hbNum: this.hbMileage,
           lineColor: '#DCBDEE',
@@ -276,26 +276,26 @@ export default {
 
         },
         {
-          title: '10分钟出发率',
+          title: '10分钟出发率(%)',
           num: this.departureRate,
           // hbNum: '-1.1%',
-          lineColor: '#DCBDEE',
+          lineColor: '#57C81F',
           color: '#57C81F'
 
         },
         {
-          title: '30~40分钟到达率',
+          title: '30~40分钟到达率(%)',
           num: this.arrivalRate,
           // hbNum: '+2.6%',
-          lineColor: '#D4CDF8',
+          lineColor: '#8167F1',
           color: '#8167F1'
 
         },
         {
-          title: '2小时完成作业率',
+          title: '2小时完成作业率(%)',
           num: this.completionRate,
           // hbNum: '+1.5%',
-          lineColor: '#C7EBF2',
+          lineColor: '#21C7E5',
           color: '#21C7E5'
 
         },

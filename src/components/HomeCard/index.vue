@@ -120,8 +120,8 @@ export default {
         }
 
         .right-items {
-            margin-right: 100px;
-            width: 170px;
+            margin-right: 40px;
+            width: 230px;
             .item {
 
                 display: flex;

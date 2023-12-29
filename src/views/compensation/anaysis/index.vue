@@ -135,7 +135,7 @@
         <div class="t_right">
           <div class="title">各公司赔补偿金额占比{{ this.queryType }}</div>
           <div class="i_list">
-            <div class="i_item" v-for="(item, idx) in claimOrgList" :key="idx">
+            <div class="i_item" v-for="(item, idx) in claimOrgListAmount" :key="idx">
               {{ item.orgDesc }}：<span>{{ item.claimAmountRatio }}%</span>
             </div>
           </div>
@@ -303,7 +303,7 @@
               <div class="item">月份</div>
               <div class="item">收入</div>
             </div>
-            <div class="t_item" v-for="(item, index) in claimTimeList" :key="index">
+            <div class="t_item" v-for="(item, index) in claimTimeincomeList" :key="index">
               <div class="item">
                 <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index +
                   1
@@ -359,6 +359,8 @@ export default {
     return {
       t1Chart: null,
       gly: true,
+      claimTimeincomeList:[],
+      claimOrgListAmount:[],
       statClaimSummary: {},
       orgCountRankList: [],
       claimOrgList: [],
@@ -460,7 +462,17 @@ export default {
       console.log(res.data);
       this.statClaimSummary = res.data.statClaimSummary;
       this.claimOrgList = res.data.claimOrgList;
+      this.claimOrgListAmount = res.data.claimOrgList
+      // 各公司赔补偿数量占比从大到小排序
+      this.claimOrgList.sort((a,b)=>b.claimCntRatio - a.claimCntRatio)
+      // 各公司赔补偿金额占比从大到小排序
+      this.claimOrgListAmount.sort((a,b)=>b.claimAmountRatio - a.claimAmountRatio)
       this.claimTimeList = res.data.claimTimeList;
+      this.claimTimeincomeList = res.data.claimTimeList
+      // 月路赔发生情况按从大到小排序
+      this.claimTimeList.sort((a,b)=>b.claimCnt - a.claimCnt)
+      // 各月路赔收入情况按从大到小排序
+      this.claimTimeincomeList.sort((a,b) =>b.claimAmount - a.claimAmount)
       this.orgCountRankList = res.data.orgCountRankList
       this.claimQuantityRankList = res.data.claimQuantityRankList;
       this.activeName = "1";
