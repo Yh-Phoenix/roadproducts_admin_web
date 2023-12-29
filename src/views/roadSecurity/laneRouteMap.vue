@@ -9,7 +9,7 @@
       <bm-marker :top="true" v-if="carPosition" :position="carPosition" :icon="{
         url: newCar,
         size: { width: 40, height: 50 },
-      }" :offset="{ width: 2, height: -18 }" @click="handlePoint(carPosition)"></bm-marker>
+      }" :offset="{ width: 2, height: -18 }"></bm-marker> 
 
       <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="carPosition && isShowTooltip">
         <div class="overlay_xx">
@@ -53,7 +53,7 @@
         size: { width: 64, height: 64 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker>
 
-      <bm-marker :top="true" @click="handlePoint(carPosition)" :position="startPosition" :icon="{
+      <bm-marker :top="true"  :position="startPosition" :icon="{
         url: mapStart,
         size: { width: 36, height: 44 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker>
