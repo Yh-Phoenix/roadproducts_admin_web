@@ -264,11 +264,11 @@ export default {
     // },
 
     // 回退方法
-    handleFallback(data) {
-      fallback(data.id).then((res) => {
-        this.getData()
-      })
-    },
+    // handleFallback(data) {
+    //   fallback(data.id).then((res) => {
+    //     this.getData()
+    //   })
+    // },
 
     renPatrolRoad(row) {
       let arr = row.roadList.map(e => e.roadDesc)
