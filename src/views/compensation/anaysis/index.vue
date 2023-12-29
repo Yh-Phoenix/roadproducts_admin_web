@@ -146,11 +146,11 @@
       <div class="b_left" style="display:flex;">
         <div class="time">
           <p>事件处理时间{{ this.queryType }}</p>
-          <div id="timeChart" style="height: 240px; width: 80%"></div>
+          <div id="timeChart" style="height: 240px; width: 100%"></div>
         </div>
         <div class="position">
           <p>赔补偿的事故类型占比{{ this.queryType }}</p>
-          <div ref="cChart" style="width: 94%; height: 235px;transform: translateX(15px);"></div>
+          <div ref="cChart" style="width: 100%; height: 235px;transform: translateX(15px);"></div>
         </div>
         <div class="acident">
           <p>各月路赔发生情况</p>
@@ -479,7 +479,7 @@ export default {
           trigger: 'item'
         },
         legend: {
-          right: 'right',
+          right: '20px',
           top: '70px',
           // left: 'center'
           orient: 'vertical',
@@ -488,12 +488,13 @@ export default {
         series: [
           {
             type: 'pie',
+            center:['34%','55%'],
             radius: ['40%', '55%'],
             avoidLabelOverlap: false,
-            label: {
-              show: false,
-              position: 'center'
-            },
+            // label: {
+            //   show: false,
+            //   position: 'center'
+            // },
             emphasis: {
               label: {
                 show: true,
@@ -501,9 +502,9 @@ export default {
                 fontWeight: 'bold'
               }
             },
-            labelLine: {
-              show: false
-            },
+            // labelLine: {
+            //   show: false
+            // },
             data: echartData
           }
         ]

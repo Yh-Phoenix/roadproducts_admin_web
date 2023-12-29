@@ -11,7 +11,7 @@ export default {
       {
         type: 'pie',
         radius: ['45%', '70%'],
-        center: ['30%', '50%'],
+        center: ['33%', '50%'],
         avoidLabelOverlap: false,
         // itemStyle: {
         //   borderWidth: 1,
@@ -46,7 +46,7 @@ export default {
     let legend = {
       type: 'scroll',
       orient: 'vertical',
-      right: '10%',
+      right: '20px',
       top: 'center',
       // itemGap: 30,
       // selectedMode: false,
@@ -92,7 +92,7 @@ export default {
         color: '#333'
       },
       textAlign: 'center',
-      left: '28%',
+      left: '32%',
       top: '38%'
     }
     curOption.title = title

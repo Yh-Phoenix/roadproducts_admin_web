@@ -22,8 +22,10 @@ export default {
     legend: {
       type:'scroll',
       orient: 'vertical',  //垂直显示
-      y: 'center',    //延Y轴居中
-      x: 'right', //居右显示
+      // y: 'center',    //延Y轴居中
+      // x: 'right', //居右显示
+      right: '20px',
+      top: '70px',
       textStyle: {
         color: '#505050'
       },
@@ -32,7 +34,7 @@ export default {
       {
         name: '标题',
         type: 'pie',
-        center: ['33%', '50%'],
+        center: ['29%', '50%'],
         radius: '65%',
         clockwise: true, //饼图的扇区是否是顺时针排布
         avoidLabelOverlap: false,
