@@ -10,7 +10,7 @@
         <!--            :value="item.deptId"-->
         <!--          ></el-option>-->
         <!--        </el-select>-->
-        <el-cascader v-model="formInline.orgId" :key="cascaderKey" popper-class="cascader" ref="cascader" :options="DWList" @change="handleChange"
+        <el-cascader v-model="formInline.orgId" :key="cascaderKey" popper-class="cascader" ref="orgCascader" :options="DWList" @change="handleChange"
           :props="{ value: 'id', checkStrictly: true ,emitPath: false}" clearable expand-trigger="hover"></el-cascader>
       </el-form-item>
 
@@ -328,8 +328,9 @@ export default {
       this.SYZTList = res2.rows;
     },
     resetForm(formName) {
-      this.$refs.cascader.checkedValue = []
       this.$refs[formName].resetFields();
+      this.$refs.orgCascader.$refs.panel.clearCheckedNodes()
+
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage;
@@ -343,8 +344,8 @@ export default {
 
       id.length > 0 ? this.formInline.isFilter = true : this.formInline.isFilter = false
 
-      if (this.$refs.cascader) {
-        this.$refs.cascader.dropDownVisible = false
+      if (this.$refs.orgCascader) {
+        this.$refs.orgCascader.dropDownVisible = false
       }
     },
     setFD(row) {
@@ -358,6 +359,7 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      delete param.isFilter
       // if (param.postIds) {
       //   param.isFilter = true
       // }

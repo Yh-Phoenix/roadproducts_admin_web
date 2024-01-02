@@ -31,7 +31,7 @@
       <el-form-item label="是否为用户" prop="status">
         <el-select v-model="formInline.status" clearable placeholder="请选择">
           <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
-        </el-select>
+        </el-select> 
       </el-form-item>
 
       <el-form-item>

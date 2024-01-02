@@ -234,7 +234,7 @@ export default {
           })
             .then(({ value }) => {
               reqTReportRoadInfoRemove({
-                id: row.businessId,
+                id: row.id ,
                 reason: value,
               }).then((res) => {
 

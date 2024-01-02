@@ -1,586 +1,887 @@
 <template>
     <div class="information" style="padding: 25px">
-        <el-form :inline="true" ref="ruleForm" :model="formInline" class="demo-form-inline">
-            <el-form-item label="公司名称：" prop="companyId" label-width="100px">
-                <el-select :disabled="isChoice" v-model="formInline.companyId" clearable @change="changeCompany"
-                    placeholder="请选择">
-                    <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                        :value="item.deptId"></el-option>
-                </el-select>
-            </el-form-item>
-        </el-form>
 
-        <!-- <companyInfo :currentData="currentData"></companyInfo> -->
+        <el-row style="margin:15px 0 ;">
+            <el-select @change="changeCompany" v-model="companyId" clearable placeholder="请选择公司">
+                <el-option v-for="item in selectData" :key="item.gsName" :label="item.gsName"
+                    :value="item.gsName"></el-option>
+            </el-select>
+        </el-row>
 
-        <div class="card-box" id="first">
-            <div class="card-title-box">
-                <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
-                <div class="card-title-text">路网运行保障部信息</div>
-
-                <div class="card-title-button" @click="swichButton('first')">
-                    <el-button type="primary" icon="el-icon-caret-top" text v-show="showCont.first">
-                        收起
-                    </el-button>
-                    <el-button type="primary" icon="el-icon-caret-bottom" text v-show="!showCont.first">
-                        展开
-                    </el-button>
-                </div>
-            </div>
-            <div class="card-cont" v-show="showCont.first">
-
-                <el-button style="margin-bottom: 15px;" type="primary" size="small" v-show="!editStatus" icon="el-icon-edit"
-                    @click="editStatus = !editStatus">编辑</el-button>
-
-                <el-button style="margin-bottom: 15px;" type="primary" size="small" v-show="editStatus" @click="submit(1)">
-                    保存
-                </el-button>
-
-                <el-table :data="tableData.companyDeptList" border :loading="loading" row-key="companyId"
-                    :header-cell-style="{ background: '#eef6fa' }">
-                    <el-table-column prop="deptName" label="部门名称" />
-                    <el-table-column prop="deptFunctions" label="部门职能">
-                        <template slot-scope="scope">
-                            {{ scope.row.deptFunctions == '巡查、巡查、清障' ? '巡查、清障' : scope.row.deptFunctions }}
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="deptAddress" label="办公驻地">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus">
-                                {{ scope.row.deptAddress }}
-                            </p>
-                            <el-input v-show="editStatus"
-                                @change='setFocus(scope.row, { identificationId: "deptId", label: "deptAddress", tableLabel: "companyDeptList" })'
-                                v-model="scope.row.deptAddress" />
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="principal" label="负责人">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus">
-                                {{ scope.row.principal }}
-                            </p>
-                            <el-input v-show="editStatus"
-                                @change='setFocus(scope.row, { identificationId: "deptId", label: "principal", tableLabel: "companyDeptList" })'
-                                v-model="scope.row.principal" />
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="contactInformation" label="联系方式">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus">
-                                {{ scope.row.contactInformation }}
-                            </p>
-                            <el-input v-show="editStatus"
-                                @change='setFocus(scope.row, { identificationId: "deptId", label: "contactInformation", tableLabel: "companyDeptList" })'
-                                v-model="scope.row.contactInformation" />
-                        </template>
-
-                    </el-table-column>
-                    <el-table-column prop="deptPersonCount" label="部门/大队人数" />
-                    <el-table-column prop="subDeptCount" label="所辖机构数" />
-                    <el-table-column prop="subDeptPersonCount" label="所辖机构人数" />
-                    <el-table-column prop="remark" label="备注">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus">
-                                {{ scope.row.remark }}
-                            </p>
-                            <el-input v-show="editStatus"
-                                @change='setFocus(scope.row, { identificationId: "deptId", label: "remark", tableLabel: "companyDeptList" })'
-                                v-model="scope.row.remark" />
-                        </template>
-                    </el-table-column>
-                </el-table>
-            </div>
-
-        </div>
-
-        <div class="card-box" id="second">
-            <div class="card-title-box">
-                <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
-                <div class="card-title-text">路网运行保障队信息</div>
-
-                <div class="card-title-button" @click="swichButton('second')">
-                    <el-button type="primary" icon="el-icon-caret-top" text v-show="showCont.second">
-                        收起
-                    </el-button>
-                    <el-button type="primary" icon="el-icon-caret-bottom" text v-show="!showCont.second">
-                        展开
-                    </el-button>
-                </div>
-            </div>
-
-            <div class="card-cont" v-show="showCont.second">
-                <el-button style="margin-bottom: 15px;" type="primary" size="small" v-show="!editStatus2"
-                    icon="el-icon-edit" @click="editStatus2 = !editStatus2">编辑</el-button>
-
-                <el-button style="margin-bottom: 15px;" type="primary" size="small" v-show="editStatus2" @click="submit(2)">
-                    保存
-                </el-button>
-                <el-table :data="tableData.patrolList" border :loading="loading" row-key="companyId"
-                    :header-cell-style="{ background: '#eef6fa' }">
-                    <el-table-column prop="companyDesc" label="部门名称" />
-                    <el-table-column prop="orgDesc" label="所辖机构" />
-                    <!-- <el-table-column prop="deptFunctions" label="机构职能" /> -->
-                    <el-table-column prop="location" label="办公驻地">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus2">
-                                {{ scope.row.location }}
-                            </p>
-                            <el-input v-show="editStatus2"
-                                @change='setFocus(scope.row, { identificationId: "orgId", label: "location", tableLabel: "patrolList" })'
-                                v-model="scope.row.location" />
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="midUserName" label="中队长">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus2">
-                                {{ scope.row.midUserName }}
-                            </p>
-                            <el-input v-show="editStatus2"
-                                @change='setFocus(scope.row, { identificationId: "orgId", label: "midUserName", tableLabel: "patrolList" })'
-                                v-model="scope.row.midUserName" />
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="phone" label="联系方式">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus2">
-                                {{ scope.row.phone }}
-                            </p>
-                            <el-input v-show="editStatus2"
-                                @change='setFocus(scope.row, { identificationId: "orgId", label: "phone", tableLabel: "patrolList" })'
-                                v-model="scope.row.phone" />
-                        </template>
-
-                    </el-table-column>
-                    <el-table-column prop="deptPersonCount" width="220" label="管辖路线编号及名称">
-                        <template slot-scope="scope">
-                            <p style="min-height: 36px;word-wrap: break-word;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.roadCode }} {{ t.roadDesc }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="startLocationDesc" label="管辖起点名称">
-                        <template slot-scope="scope">
-                            <p style="min-height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.startLocationDesc }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="管辖起点桩号">
-                        <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.startLineKmLevel }} + {{ t.startLineMLevel }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="管辖终点桩号">
-                        <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.endLineKmLevel }} + {{ t.endLineMLevel }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="管辖总里程(km)">
-                        <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.sumManagerRoadDistance }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="主线里程(km)">
-                        <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.mainRoadDistance }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="匝道、连接线里程(km)">
-                        <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.rampLineDistance }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="deptPersonCount" label="人员数量">
-                        <template slot-scope="scope">
-                            <p @click="goPersonnel(scope.row)" style="color: #1890ff;cursor: pointer;">{{
-                                scope.row.deptPersonCount }}</p>
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="deptVehicleCount" label="车辆数量">
-                        <template slot-scope="scope">
-                            <p @click="goVehicle(scope.row, 1)" style="color: #1890ff;cursor: pointer;">{{
-                                scope.row.deptVehicleCount }}</p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="remark" label="备注">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus2">
-                                {{ scope.row.remark }}
-                            </p>
-                            <el-input v-show="editStatus2"
-                                @change='setFocus(scope.row, { identificationId: "orgId", label: "remark", tableLabel: "patrolList" })'
-                                v-model="scope.row.remark" />
-                        </template>
-                    </el-table-column>
-                </el-table>
-            </div>
-
-        </div>
-
-
-        <div class="card-box" id="thirda">
-            <div class="card-title-box">
-                <img src="@/assets/images/title-icon.png" alt="" class="title-icon" />
-                <div class="card-title-text">清障服务站点信息</div>
-
-                <div class="card-title-button" @click="swichButton('thirda')">
-                    <el-button type="primary" icon="el-icon-caret-top" text v-show="showCont.thirda">
-                        收起
-                    </el-button>
-                    <el-button type="primary" icon="el-icon-caret-bottom" text v-show="!showCont.thirda">
-                        展开
-                    </el-button>
-                </div>
-            </div>
-
-            <div class="card-cont" v-show="showCont.thirda">
-                <el-button style="margin-bottom: 15px;" type="primary" size="small" v-show="!editStatus3"
-                    icon="el-icon-edit" @click="editStatus3 = !editStatus3">编辑</el-button>
-
-                <el-button style="margin-bottom: 15px;" type="primary" size="small" v-show="editStatus3" @click="submit(3)">
-                    保存
-                </el-button>
-                <el-table :data="tableData.clearanceList" border :loading="loading" row-key="companyId"
-                    :header-cell-style="{ background: '#eef6fa' }">
-                    <el-table-column prop="companyDesc" label="部门名称" />
-                    <el-table-column prop="orgDesc" label="所辖机构" />
-                    <!-- <el-table-column prop="deptFunctions" label="机构职能" /> -->
-                    <el-table-column prop="location" label="办公驻地">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus3">
-                                {{ scope.row.location }}
-                            </p>
-                            <el-input v-show="editStatus3"
-                                @change='setFocus(scope.row, { identificationId: "orgId", label: "location", tableLabel: "clearanceList" })'
-                                v-model="scope.row.location" />
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="midUserName" label="中队长">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus3">
-                                {{ scope.row.midUserName }}
-                            </p>
-                            <el-input v-show="editStatus3"
-                                @change='setFocus(scope.row, { identificationId: "orgId", label: "midUserName", tableLabel: "clearanceList" })'
-                                v-model="scope.row.midUserName" />
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="phone" label="联系方式">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus3">
-                                {{ scope.row.phone }}
-                            </p>
-                            <el-input v-show="editStatus3"
-                                @change='setFocus(scope.row, { identificationId: "orgId", label: "phone", tableLabel: "clearanceList" })'
-                                v-model="scope.row.phone" />
-                        </template>
-
-                    </el-table-column>
-                    <el-table-column width="220" prop="" label="管辖路线编号及名称">
-                        <template slot-scope="scope">
-                            <p style="min-height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.roadCode }} {{ t.roadDesc }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="startLocationDesc" label="管辖起点名称">
-                        <template slot-scope="scope">
-                            <p style="min-height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.startLocationDesc }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="管辖起点桩号">
-                        <template slot-scope="scope">
-                            <p style="min-height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.startLineKmLevel }} + {{ t.startLineMLevel }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="管辖终点桩号">
-                        <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.endLineKmLevel }} + {{ t.endLineMLevel }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="管辖总里程(km)">
-                        <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.sumManagerRoadDistance }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="主线里程(km)">
-                        <template slot-scope="scope">
-                            <p style="height: 36px;" v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.mainRoadDistance }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="" label="匝道、连接线里程(km)">
-                        <template slot-scope="scope">
-                            <p v-for="t in scope.row.roadList" :key="t.id">
-                                {{ t.rampLineDistance }}
-                            </p>
-                        </template>
-                    </el-table-column>
-
-                    <el-table-column prop="deptPersonCount" label="人员数量">
-                        <template slot-scope="scope">
-                            <p @click="goPersonnel(scope.row)" style="color: #1890ff;cursor: pointer;">{{
-                                scope.row.deptPersonCount }}</p>
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="deptVehicleCount" label="车辆数量">
-                        <template slot-scope="scope">
-                            <p @click="goVehicle(scope.row, 2)" style="color: #1890ff;cursor: pointer;">{{
-                                scope.row.deptVehicleCount }}</p>
-                        </template>
-                    </el-table-column>
-
-
-                    <el-table-column prop="remark" label="备注">
-                        <template slot-scope="scope">
-                            <p v-show="!editStatus3">
-                                {{ scope.row.remark }}
-                            </p>
-                            <el-input v-show="editStatus3"
-                                @change='setFocus(scope.row, { identificationId: "orgId", label: "remark", tableLabel: "clearanceList" })'
-                                v-model="scope.row.remark" />
-                        </template>
-                    </el-table-column>
-                </el-table>
-            </div>
-
-        </div>
+        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="800" :columns="columns" :data="table.datas">
+        </vxe-grid>
     </div>
 </template>
 
 
 <script>
-import { getDeptListByUser } from "@/api/common.js";
-import companyInfo from '../unitDetails/common/companyInfo.vue'
-import {
-    getStatDept,
-    updateDept
-} from "@/api/organizationManagement";
 export default {
-    components: { companyInfo },
     data() {
         return {
-            // 是否编辑
-            editStatus: false,
-            editStatus2: false,
-            editStatus3: false,
-            showCont: {
-                first: true,
-                second: true,
-                thirda: true,
-            },
-            formInline: {
-                companyId: ''
-            },
-            // 公司列表
-            depList: [],
-            currentData: {},
-            // 当前账号的公司数据
-            curretnCompany: '',
+            companyId: '',
+            columns: [
+                {
+                    title: "序号",
+                    field: "seq",
+                    align: "center",
+                },
+                {
+                    title: "公司名称",
+                    field: "gsName",
+                    align: "center",
+                },
+                {
+                    title: "路网运行保障大队数",
+                    field: "ddNum",
+                    align: "center",
+                },
+                {
+                    title: "路保大队/部在编人员",
+                    field: "lbNum",
+                    align: "center",
+                },
+                {
+                    title: "路网运行保障中队数",
+                    field: "zdNum",
+                    align: "center",
+                },
+                {
+                    title: "中队在编人员",
+                    field: "zdzbNum",
+                    align: "center",
+                },
+                {
+                    title: "在编清障人员",
+                    field: "qzNum",
+                    align: "center",
+                },
+            ],
 
-            // 三个表格的数据
-            tableData: {
-                clearanceList: [],
-                companyDeptList: [],
-                patrolList: [],
+            table: {
+                datas: [
+                    {
+                        seq: 1,
+                        gsName: '大同公司',
+                        ddNum: 1,
+                        lbNum: 21,
+                        zdNum: 13,
+                        zdzbNum: 191,
+                        qzNum: 79,
+                    },
+                    {
+                        seq: 2,
+                        gsName: '朔州公司',
+                        ddNum: 1,
+                        lbNum: 7,
+                        zdNum: 7,
+                        zdzbNum: 120,
+                        qzNum: 25,
+                    },
+                    {
+                        seq: 3,
+                        gsName: '忻州公司',
+                        ddNum: 1,
+                        lbNum: 4,
+                        zdNum: 10,
+                        zdzbNum: 216,
+                        qzNum: 49,
+                    },
+                    {
+                        seq: 4,
+                        gsName: '吕梁北公司',
+                        ddNum: 1,
+                        lbNum: 7,
+                        zdNum: 6,
+                        zdzbNum: 85,
+                        qzNum: 10,
+                    },
+                    {
+                        seq: 5,
+                        gsName: '吕梁南公司',
+                        ddNum: 1,
+                        lbNum: 7,
+                        zdNum: 3,
+                        zdzbNum: 71,
+                        qzNum: 9,
+                    },
+                    {
+                        seq: 6,
+                        gsName: '中部公司',
+                        ddNum: 1,
+                        lbNum: 25,
+                        zdNum: 11,
+                        zdzbNum: 155,
+                        qzNum: 22,
+                    },
+                    {
+                        seq: 7,
+                        gsName: '太旧公司',
+                        ddNum: 1,
+                        lbNum: 8,
+                        zdNum: 7,
+                        zdzbNum: 138,
+                        qzNum: 0,
+                    },
+                    {
+                        seq: 8,
+                        gsName: '临汾北公司',
+                        ddNum: 1,
+                        lbNum: 10,
+                        zdNum: 5,
+                        zdzbNum: 57,
+                        qzNum: 6,
+                    },
+                    {
+                        seq: 9,
+                        gsName: '临汾南公司',
+                        ddNum: 1,
+                        lbNum: 6,
+                        zdNum: 5,
+                        zdzbNum: 62,
+                        qzNum: 20,
+                    },
+                    {
+                        seq: 10,
+                        gsName: '长治公司',
+                        ddNum: 1,
+                        lbNum: 5,
+                        zdNum: 5,
+                        zdzbNum: 84,
+                        qzNum: 15,
+                    },
+                    {
+                        seq: 11,
+                        gsName: '晋城公司',
+                        ddNum: 1,
+                        lbNum: 6,
+                        zdNum: 6,
+                        zdzbNum: 81,
+                        qzNum: 19,
+                    },
+                    {
+                        seq: 12,
+                        gsName: '运城公司',
+                        ddNum: 1,
+                        lbNum: 6,
+                        zdNum: 13,
+                        zdzbNum: 244,
+                        qzNum: 40,
+                    },
+                    {
+                        gsName: '小计',
+                        ddNum: 12,
+                        lbNum: 112,
+                        zdNum: 91,
+                        zdzbNum: 1505,
+                        qzNum: 294,
+                        type: 2
+                    },
+
+                    {
+                        seq: 1,
+                        gsName: '路桥股份榆和公司',
+                        ddNum: 1,
+                        lbNum: 1,
+                        zdNum: 2,
+                        zdzbNum: 26,
+                        qzNum: 0,
+                    },
+                    {
+                        seq: 2,
+                        gsName: '路桥股份平榆公司',
+                        ddNum: 1,
+                        lbNum: 18,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 4,
+                    },
+                    {
+                        seq: 3,
+                        gsName: '路桥集团太佳东公司',
+                        ddNum: 1,
+                        lbNum: 5,
+                        zdNum: 2,
+                        zdzbNum: 31,
+                        qzNum: 9,
+                    },
+                    {
+                        seq: 4,
+                        gsName: '路桥集团运营公司',
+                        ddNum: 1,
+                        lbNum: 11,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 3,
+                    },
+                    {
+                        seq: 5,
+                        gsName: '路桥集团阳蟒公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 1,
+                        zdzbNum: 8,
+                        qzNum: 11,
+                    },
+                    {
+                        seq: 6,
+                        gsName: '路桥隰吉公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 2,
+                        zdzbNum: 19,
+                        qzNum: 7,
+                    },
+                    {
+                        seq: 7,
+                        gsName: '交投集团晋焦公司',
+                        ddNum: 1,
+                        lbNum: 22,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 17,
+                    },
+                    {
+                        seq: 8,
+                        gsName: '交投集团忻阜公司',
+                        ddNum: 1,
+                        lbNum: 9,
+                        zdNum: 3,
+                        zdzbNum: 56,
+                        qzNum: 7,
+                    },
+                    {
+                        seq: 9,
+                        gsName: '交投集团长晋公司',
+                        ddNum: 1,
+                        lbNum: 14,
+                        zdNum: 2,
+                        zdzbNum: 24,
+                        qzNum: 19,
+                    },
+                    {
+                        seq: 10,
+                        gsName: '交投集团高新公司',
+                        ddNum: 1,
+                        lbNum: 13,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 10,
+                    },
+                    {
+                        seq: 11,
+                        gsName: '交投集团太长公司',
+                        ddNum: 1,
+                        lbNum: 9,
+                        zdNum: 3,
+                        zdzbNum: 59,
+                        qzNum: 21,
+                    },
+                    {
+                        seq: 12,
+                        gsName: '高速集团吕梁环城公司',
+                        ddNum: 1,
+                        lbNum: 12,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 0,
+                    },
+                    {
+                        seq: 13,
+                        gsName: '高速集团朔神公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 1,
+                        zdzbNum: 8,
+                        qzNum: 8,
+                    },
+                    {
+                        seq: 14,
+                        gsName: '高速集团大成公司',
+                        ddNum: 1,
+                        lbNum: 11,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 4,
+                    },
+                    {
+                        gsName: '小计',
+                        ddNum: 1,
+                        lbNum: 125,
+                        zdNum: 16,
+                        zdzbNum: 231,
+                        qzNum: 120,
+                        type: 2
+
+                    },
+                    {
+                        gsName: '合计',
+                        ddNum: 23,
+                        lbNum: 237,
+                        zdNum: 107,
+                        zdzbNum: 1736,
+                        qzNum: 414,
+                        type: 2
+
+                    },
+                ],
+
+
             },
-            loading: true,
-            // 公司名称下拉框是否可选
-            isChoice: false
+
+            selectData: [],
+
+            datas2: []
+
         };
     },
 
-    created() {
-        this.curretnCompany = this.$store.getters.userInfo;
-        this.initData();
+    mounted() {
+        this.selectData = this.table.datas.filter(t => t.type != 2)
+        this.datas2 = [
+            {
+                seq: 1,
+                gsName: '大同公司',
+                ddNum: 1,
+                lbNum: 21,
+                zdNum: 13,
+                zdzbNum: 191,
+                qzNum: 79,
+            },
+            {
+                seq: 2,
+                gsName: '朔州公司',
+                ddNum: 1,
+                lbNum: 7,
+                zdNum: 7,
+                zdzbNum: 120,
+                qzNum: 25,
+            },
+            {
+                seq: 3,
+                gsName: '忻州公司',
+                ddNum: 1,
+                lbNum: 4,
+                zdNum: 10,
+                zdzbNum: 216,
+                qzNum: 49,
+            },
+            {
+                seq: 4,
+                gsName: '吕梁北公司',
+                ddNum: 1,
+                lbNum: 7,
+                zdNum: 6,
+                zdzbNum: 85,
+                qzNum: 10,
+            },
+            {
+                seq: 5,
+                gsName: '吕梁南公司',
+                ddNum: 1,
+                lbNum: 7,
+                zdNum: 3,
+                zdzbNum: 71,
+                qzNum: 9,
+            },
+            {
+                seq: 6,
+                gsName: '中部公司',
+                ddNum: 1,
+                lbNum: 25,
+                zdNum: 11,
+                zdzbNum: 155,
+                qzNum: 22,
+            },
+            {
+                seq: 7,
+                gsName: '太旧公司',
+                ddNum: 1,
+                lbNum: 8,
+                zdNum: 7,
+                zdzbNum: 138,
+                qzNum: 0,
+            },
+            {
+                seq: 8,
+                gsName: '临汾北公司',
+                ddNum: 1,
+                lbNum: 10,
+                zdNum: 5,
+                zdzbNum: 57,
+                qzNum: 6,
+            },
+            {
+                seq: 9,
+                gsName: '临汾南公司',
+                ddNum: 1,
+                lbNum: 6,
+                zdNum: 5,
+                zdzbNum: 62,
+                qzNum: 20,
+            },
+            {
+                seq: 10,
+                gsName: '长治公司',
+                ddNum: 1,
+                lbNum: 5,
+                zdNum: 5,
+                zdzbNum: 84,
+                qzNum: 15,
+            },
+            {
+                seq: 11,
+                gsName: '晋城公司',
+                ddNum: 1,
+                lbNum: 6,
+                zdNum: 6,
+                zdzbNum: 81,
+                qzNum: 19,
+            },
+            {
+                seq: 12,
+                gsName: '运城公司',
+                ddNum: 1,
+                lbNum: 6,
+                zdNum: 13,
+                zdzbNum: 244,
+                qzNum: 40,
+            },
+            {
+                gsName: '小计',
+                ddNum: 12,
+                lbNum: 112,
+                zdNum: 91,
+                zdzbNum: 1505,
+                qzNum: 294,
+                type: 2
+            },
+
+            {
+                seq: 1,
+                gsName: '路桥股份榆和公司',
+                ddNum: 1,
+                lbNum: 1,
+                zdNum: 2,
+                zdzbNum: 26,
+                qzNum: 0,
+            },
+            {
+                seq: 2,
+                gsName: '路桥股份平榆公司',
+                ddNum: 1,
+                lbNum: 18,
+                zdNum: 0,
+                zdzbNum: 0,
+                qzNum: 4,
+            },
+            {
+                seq: 3,
+                gsName: '路桥集团太佳东公司',
+                ddNum: 1,
+                lbNum: 5,
+                zdNum: 2,
+                zdzbNum: 31,
+                qzNum: 9,
+            },
+            {
+                seq: 4,
+                gsName: '路桥集团运营公司',
+                ddNum: 1,
+                lbNum: 11,
+                zdNum: 0,
+                zdzbNum: 0,
+                qzNum: 3,
+            },
+            {
+                seq: 5,
+                gsName: '路桥集团阳蟒公司',
+                ddNum: 0,
+                lbNum: 0,
+                zdNum: 1,
+                zdzbNum: 8,
+                qzNum: 11,
+            },
+            {
+                seq: 6,
+                gsName: '路桥隰吉公司',
+                ddNum: 0,
+                lbNum: 0,
+                zdNum: 2,
+                zdzbNum: 19,
+                qzNum: 7,
+            },
+            {
+                seq: 7,
+                gsName: '交投集团晋焦公司',
+                ddNum: 1,
+                lbNum: 22,
+                zdNum: 0,
+                zdzbNum: 0,
+                qzNum: 17,
+            },
+            {
+                seq: 8,
+                gsName: '交投集团忻阜公司',
+                ddNum: 1,
+                lbNum: 9,
+                zdNum: 3,
+                zdzbNum: 56,
+                qzNum: 7,
+            },
+            {
+                seq: 9,
+                gsName: '交投集团长晋公司',
+                ddNum: 1,
+                lbNum: 14,
+                zdNum: 2,
+                zdzbNum: 24,
+                qzNum: 19,
+            },
+            {
+                seq: 10,
+                gsName: '交投集团高新公司',
+                ddNum: 1,
+                lbNum: 13,
+                zdNum: 0,
+                zdzbNum: 0,
+                qzNum: 10,
+            },
+            {
+                seq: 11,
+                gsName: '交投集团太长公司',
+                ddNum: 1,
+                lbNum: 9,
+                zdNum: 3,
+                zdzbNum: 59,
+                qzNum: 21,
+            },
+            {
+                seq: 12,
+                gsName: '高速集团吕梁环城公司',
+                ddNum: 1,
+                lbNum: 12,
+                zdNum: 0,
+                zdzbNum: 0,
+                qzNum: 0,
+            },
+            {
+                seq: 13,
+                gsName: '高速集团朔神公司',
+                ddNum: 0,
+                lbNum: 0,
+                zdNum: 1,
+                zdzbNum: 8,
+                qzNum: 8,
+            },
+            {
+                seq: 14,
+                gsName: '高速集团大成公司',
+                ddNum: 1,
+                lbNum: 11,
+                zdNum: 0,
+                zdzbNum: 0,
+                qzNum: 4,
+            },
+            {
+                gsName: '小计',
+                ddNum: 1,
+                lbNum: 125,
+                zdNum: 16,
+                zdzbNum: 231,
+                qzNum: 120,
+                type: 2
+
+            },
+            {
+                gsName: '合计',
+                ddNum: 23,
+                lbNum: 237,
+                zdNum: 107,
+                zdzbNum: 1736,
+                qzNum: 414,
+                type: 2
+
+            },
+        ]
     },
+
     methods: {
+        changeCompany(e) {
 
-        // 点击表格跳转人员列表
-        goPersonnel(data) {
-            // console.log(data);
-            this.$router.push({
-                path: '/organizationManagement/personnel/information',
-                query: {
-                    orgId: data.orgId,
-                    companyId: this.formInline.companyId
-                }
-            })
-        },
-        // 点击表格跳转车辆列表
-        goVehicle(data,vehicleClass) {
-            this.$router.push({
-                path: '/organizationManagement/vehicle/information',
-                query: {
-                    orgId: data.orgId,
-                    companyId: this.formInline.companyId,
-                    vehicleClass
-                }
-            })
-        },
+            if (!e) {
+                this.table.datas = [
+                    {
+                        seq: 1,
+                        gsName: '大同公司',
+                        ddNum: 1,
+                        lbNum: 21,
+                        zdNum: 13,
+                        zdzbNum: 191,
+                        qzNum: 79,
+                    },
+                    {
+                        seq: 2,
+                        gsName: '朔州公司',
+                        ddNum: 1,
+                        lbNum: 7,
+                        zdNum: 7,
+                        zdzbNum: 120,
+                        qzNum: 25,
+                    },
+                    {
+                        seq: 3,
+                        gsName: '忻州公司',
+                        ddNum: 1,
+                        lbNum: 4,
+                        zdNum: 10,
+                        zdzbNum: 216,
+                        qzNum: 49,
+                    },
+                    {
+                        seq: 4,
+                        gsName: '吕梁北公司',
+                        ddNum: 1,
+                        lbNum: 7,
+                        zdNum: 6,
+                        zdzbNum: 85,
+                        qzNum: 10,
+                    },
+                    {
+                        seq: 5,
+                        gsName: '吕梁南公司',
+                        ddNum: 1,
+                        lbNum: 7,
+                        zdNum: 3,
+                        zdzbNum: 71,
+                        qzNum: 9,
+                    },
+                    {
+                        seq: 6,
+                        gsName: '中部公司',
+                        ddNum: 1,
+                        lbNum: 25,
+                        zdNum: 11,
+                        zdzbNum: 155,
+                        qzNum: 22,
+                    },
+                    {
+                        seq: 7,
+                        gsName: '太旧公司',
+                        ddNum: 1,
+                        lbNum: 8,
+                        zdNum: 7,
+                        zdzbNum: 138,
+                        qzNum: 0,
+                    },
+                    {
+                        seq: 8,
+                        gsName: '临汾北公司',
+                        ddNum: 1,
+                        lbNum: 10,
+                        zdNum: 5,
+                        zdzbNum: 57,
+                        qzNum: 6,
+                    },
+                    {
+                        seq: 9,
+                        gsName: '临汾南公司',
+                        ddNum: 1,
+                        lbNum: 6,
+                        zdNum: 5,
+                        zdzbNum: 62,
+                        qzNum: 20,
+                    },
+                    {
+                        seq: 10,
+                        gsName: '长治公司',
+                        ddNum: 1,
+                        lbNum: 5,
+                        zdNum: 5,
+                        zdzbNum: 84,
+                        qzNum: 15,
+                    },
+                    {
+                        seq: 11,
+                        gsName: '晋城公司',
+                        ddNum: 1,
+                        lbNum: 6,
+                        zdNum: 6,
+                        zdzbNum: 81,
+                        qzNum: 19,
+                    },
+                    {
+                        seq: 12,
+                        gsName: '运城公司',
+                        ddNum: 1,
+                        lbNum: 6,
+                        zdNum: 13,
+                        zdzbNum: 244,
+                        qzNum: 40,
+                    },
+                    {
+                        gsName: '小计',
+                        ddNum: 12,
+                        lbNum: 112,
+                        zdNum: 91,
+                        zdzbNum: 1505,
+                        qzNum: 294,
+                        type: 2
+                    },
 
-        async submit(i) {
+                    {
+                        seq: 1,
+                        gsName: '路桥股份榆和公司',
+                        ddNum: 1,
+                        lbNum: 1,
+                        zdNum: 2,
+                        zdzbNum: 26,
+                        qzNum: 0,
+                    },
+                    {
+                        seq: 2,
+                        gsName: '路桥股份平榆公司',
+                        ddNum: 1,
+                        lbNum: 18,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 4,
+                    },
+                    {
+                        seq: 3,
+                        gsName: '路桥集团太佳东公司',
+                        ddNum: 1,
+                        lbNum: 5,
+                        zdNum: 2,
+                        zdzbNum: 31,
+                        qzNum: 9,
+                    },
+                    {
+                        seq: 4,
+                        gsName: '路桥集团运营公司',
+                        ddNum: 1,
+                        lbNum: 11,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 3,
+                    },
+                    {
+                        seq: 5,
+                        gsName: '路桥集团阳蟒公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 1,
+                        zdzbNum: 8,
+                        qzNum: 11,
+                    },
+                    {
+                        seq: 6,
+                        gsName: '路桥隰吉公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 2,
+                        zdzbNum: 19,
+                        qzNum: 7,
+                    },
+                    {
+                        seq: 7,
+                        gsName: '交投集团晋焦公司',
+                        ddNum: 1,
+                        lbNum: 22,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 17,
+                    },
+                    {
+                        seq: 8,
+                        gsName: '交投集团忻阜公司',
+                        ddNum: 1,
+                        lbNum: 9,
+                        zdNum: 3,
+                        zdzbNum: 56,
+                        qzNum: 7,
+                    },
+                    {
+                        seq: 9,
+                        gsName: '交投集团长晋公司',
+                        ddNum: 1,
+                        lbNum: 14,
+                        zdNum: 2,
+                        zdzbNum: 24,
+                        qzNum: 19,
+                    },
+                    {
+                        seq: 10,
+                        gsName: '交投集团高新公司',
+                        ddNum: 1,
+                        lbNum: 13,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 10,
+                    },
+                    {
+                        seq: 11,
+                        gsName: '交投集团太长公司',
+                        ddNum: 1,
+                        lbNum: 9,
+                        zdNum: 3,
+                        zdzbNum: 59,
+                        qzNum: 21,
+                    },
+                    {
+                        seq: 12,
+                        gsName: '高速集团吕梁环城公司',
+                        ddNum: 1,
+                        lbNum: 12,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 0,
+                    },
+                    {
+                        seq: 13,
+                        gsName: '高速集团朔神公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 1,
+                        zdzbNum: 8,
+                        qzNum: 8,
+                    },
+                    {
+                        seq: 14,
+                        gsName: '高速集团大成公司',
+                        ddNum: 1,
+                        lbNum: 11,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 4,
+                    },
+                    {
+                        gsName: '小计',
+                        ddNum: 1,
+                        lbNum: 125,
+                        zdNum: 16,
+                        zdzbNum: 231,
+                        qzNum: 120,
+                        type: 2
 
-            i == 1 ? this.editStatus = !this.editStatus : i == 2 ? this.editStatus2 = !this.editStatus2 : this.editStatus3 = !this.editStatus3
+                    },
+                    {
+                        gsName: '合计',
+                        ddNum: 23,
+                        lbNum: 237,
+                        zdNum: 107,
+                        zdzbNum: 1736,
+                        qzNum: 414,
+                        type: 2
 
-            if (!this.formInline.companyId) {
+                    },
+                ]
                 return
             }
-
-            let res = await updateDept(this.tableData)
-            if (res.code == 200) {
-                this.$message.success('保存成功')
-                this.changeCompany(this.formInline.companyId)
-
-            }
-        },
-
-        // identificationId:标识id  label:要修改的字段 tableLabel:表格数据中的哪个
-        setFocus(row, { identificationId = '', label = '', tableLabel = '' }) {
-            this.tableData[tableLabel].map(t => {
-                if (t[identificationId] == row[identificationId]) {
-                    t[label] = row[label]
-                }
-            })
-
-
-            // 为了避免同一中队两个都有  比如一中队的机构职能是:巡查、清障   这样一个修改了 另一个也需修改 不然另一个会覆盖掉你所修改的
-            if (tableLabel == 'patrolList') {
-                this.tableData.clearanceList.map(t => {
-                    if (t.orgId == row.orgId) {
-                        t[label] = row[label]
-                    }
-                })
-            } else if (tableLabel == 'clearanceList') {
-                this.tableData.patrolList.map(t => {
-                    if (t.orgId == row.orgId) {
-                        t[label] = row[label]
-                    }
-                })
-            }
-
-        },
-
-        // 收起展开按钮操作
-        swichButton(tag) {
-            this.showCont[tag] = !this.showCont[tag];
-        },
-
-        async initData() {
-
-            const res2 = await getDeptListByUser();
-            this.depList = res2.data;
-
-            // console.log(this.curretnCompany);
-            this.depList.map(t => {
-                if (t.deptId == this.curretnCompany.companyId) {
-                    this.formInline.companyId = t.deptId
-                    this.changeCompany(this.curretnCompany.companyId)
-                    this.isChoice = true
-                }
-            })
-
-
-        },
-
-        // 公司名称下拉框事件
-        async changeCompany(e) {
-            this.loading = true
-            let arr = this.depList.filter((item) => {
-                return item.deptId == e;
-            });
-            this.currentData = arr[0]
-
-            let { data } = await getStatDept(this.formInline)
-            // console.log(data);
-
-            for (const key in this.tableData) {
-                this.tableData[key] = data[key]
-            }
-            this.loading = false
-
-            // console.log( this.tableData);
-
-
-            // console.log(this.currentData);
-        },
+            this.table.datas = this.datas2.filter(t => t.gsName == e)
+            this.table.datas[0].seq = 1
+        }
     },
-}
+};
 </script>
 
-<style lang="scss" scoped>
-.information {
-    .card-box {
-        background-color: #fff;
-        margin-bottom: 10px;
-
-        .card-title-box {
-            padding: 0 20px;
-            height: 52px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            border-bottom: 1px solid #eee;
-
-            .title-icon {
-                width: 4px;
-                height: 25px;
-                position: absolute;
-                left: 0;
-                top: 50%;
-                transform: translateY(-50%);
-            }
-
-            .card-title-text {
-                font-size: 16px;
-                font-weight: 500;
-                color: #000000;
-                line-height: 52px;
-            }
-        }
-
-        .card-cont {
-            padding: 22px 20px;
-
-            .table-box {
-                margin-bottom: 10px;
-            }
-        }
-    }
-}
-</style>
+<style lang="scss" scoped></style>

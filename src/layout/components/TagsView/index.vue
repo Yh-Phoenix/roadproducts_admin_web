@@ -124,7 +124,7 @@ export default {
       const affixTags = this.affixTags = this.filterAffixTags(this.routes)
       for (const tag of affixTags) {
         // Must have tag name
-        console.log(tag);
+        // console.log(tag);
 
         if (tag.name) {
           this.$store.dispatch('tagsView/addVisitedView', tag)

@@ -412,7 +412,7 @@ export default {
 
             const res = await getClaim(obj);
             this.pbcData = res.data;
-            console.log(this.pbcData);
+            // console.log(this.pbcData);
             let arr = res.data.statOrgList.map((e) => {
                 return {
                     value: e.claimCnt,
@@ -501,7 +501,7 @@ export default {
         },
         //   初始化清障救援echarts图
         async initQzjy() {
-            console.log(this.qzinfo.qzStatTimePeriod);
+            // console.log(this.qzinfo.qzStatTimePeriod);
             let data = this.qzinfo.qzStatTimePeriod.map(t => { return {value: t.data, name: t.name} })
             // const res = await reqGetCount(obj)
             this.qzjyEcharts = echarts.init(document.getElementById('qzjyEcharts'));
@@ -550,7 +550,7 @@ export default {
             // const res = await getClaimTotalInfo({ timeType: 'MONTH' })
             let right = '40px'
             const res = await getClaim(data)
-            console.log(res);
+            // console.log(res);
             if (res.data.statOrgList.length > 9) {
                 right = '-38px'
             }

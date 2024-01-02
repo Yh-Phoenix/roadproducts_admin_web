@@ -30,8 +30,15 @@
         <!-- 表格数据 -->
         <div>
             <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-            <vxe-grid border  resizable auto-resize max-height="800"
-                @page-change="handlePageChange" :columns="columns" :data="table.datas">
+            <vxe-grid border resizable auto-resize max-height="800" @page-change="handlePageChange" :columns="columns"
+                :data="table.datas">
+
+                <template #option="{ row }">
+
+                    <span @click="detailsView(row)" style="cursor: pointer;color: #189dfe;">详情</span>
+
+                </template>
+
             </vxe-grid>
         </div>
     </div>
@@ -107,6 +114,13 @@ export default {
                 //     field: "totalCnt",
                 //     align: "center",
                 // },
+
+                {
+                    title: "操作",
+                    slots: { default: 'option' },
+                    align: "center",
+                    width: '150'
+                },
             ],
         };
     },
@@ -124,6 +138,17 @@ export default {
         this.getData()
     },
     methods: {
+
+        // 跳转机构信息
+        detailsView(data) {
+            // console.log(data);
+            this.$router.push({
+                path: '/organizationManagement/organizational/information',
+                query: {
+                    companyDesc: data.companyDesc
+                }
+            })
+        },
 
         async depTypeChange(e) {
             if (!e) {
