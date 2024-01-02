@@ -136,7 +136,7 @@
       </ChartCard>
 
 
-      <ChartCard :title="'各公司清障救援收入（万元）统计' + queryType">
+      <ChartCard :title="'各公司清障救援收入（元）统计' + queryType">
 
         <!-- <div ref="tChart-sr" style="width: 70%; height: 235px; margin: 0 auto;"></div> -->
 
@@ -256,21 +256,21 @@ export default {
         {
           title: '清障救援数（次）',
           num: this.rescueNum,
-          hbNum: this.hbRescueNum,
+          hbNum: this.hbRescueNum+'%',
           lineColor: '#C7DBF0',
           color: '#4097EE'
         },
         {
           title: '清障救援总金额（元）',
           num: this.totalAmount,
-          hbNum: this.hbTotalAmount,
+          hbNum: this.hbTotalAmount+'%',
           lineColor: '#E7D5BA',
           color: '#CD9439'
         },
         {
           title: '作业里程总计(km)',
           num: this.totalMileage > 0 ? this.totalMileage : 0,
-          hbNum: this.hbMileage,
+          hbNum: this.hbMileage?this.hbMileage+'%':'0',
           lineColor: '#DCBDEE',
           color: '#B17ECE'
 
@@ -415,12 +415,13 @@ export default {
       this.hbMileage = res.data.hbMileage
       // 各公司清障救援收入（万元）统计
       this.companyGsSrRatioList = res.data.companyGsSrRatioList
+      this.companyGsSrRatioList.sort((a,b)=>b.totalAmount - a.totalAmount)
       // 公司工单比例
       this.companyGsGdRatioList = res.data.companyGsGdRatioList || [];
+      this.companyGsGdRatioList.sort((a,b)=>b.totalCount - a.totalCount)
       // 里程统计
       this.companyMileagelist = res.data.companyMileageList || []
-
-
+      this.companyMileagelist.sort((a,b)=>b.totalMileage - a.totalMileage)
       // 公司收入
       let ls1 = res.data.companyGsSrRatioList || [], ls1s = [];
       console.log(ls1);

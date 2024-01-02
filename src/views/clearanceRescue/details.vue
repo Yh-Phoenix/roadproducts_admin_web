@@ -8,7 +8,7 @@
           <div class="btn-right">
             <!-- <el-button slot="reference" type="primary" class="btn1" icon="el-icon-video-camera-solid"
                             @click="toLaneVideoMap(detailInfo)">视频回放</el-button> -->
-            <el-button type="warning" icon="el-icon-map-location" v-if="homeObj.locationName" class="btn1"
+            <el-button type="warning" icon="el-icon-map-location" v-if="homeObj.id" class="btn1"
               @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
           </div>
           <div style="padding:16px 0 16px 44px">
@@ -1053,7 +1053,6 @@ export default {
         res.data.rate = Number(res.data.rate)
       }
       this.detailInfo = res.data;
-      console.log(res.data);
       // 清障记事
       res.data.clearanceRecordList.map((item)=>{
         res.data.nodeList.map((item1)=>{
@@ -1063,7 +1062,6 @@ export default {
         })
         this.clearRecord.push(item)
       })
-      // console.log(this.clearRecord);
 
       const res2 = await getIddnfoByParentId(this.detailInfo.parentId)
       this.cooperateInformation = res2.data.filter(t => t.id != this.$route.query.id)
@@ -1085,7 +1083,6 @@ export default {
         } else if (item.rStatus == 5) {
           this.homeObj = item
         }
-
         // 处理空驶
         if (item.optNotDrive == 1) {
           this.optNotDrive = item.rStatus

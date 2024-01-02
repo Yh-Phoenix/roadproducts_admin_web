@@ -141,8 +141,8 @@
         <div class="border_r " style="min-height: 121px;">
           <div class="left">清障记事</div>
           <div style="display: block;">
-            <div v-for="(item, index) in info.clearanceRecordList" :key="index" style="text-align: left; display: block;">
-              {{ item.systemMsg }} </div>
+            <div v-for="(item, index) in clearRecord" :key="index" style="text-align: left; display: block;">
+              {{ item.systemMsg }} <span v-if="item.userName && item.userName.remark && item.userName.remark!='无'"> 备注：{{ item.userName.remark }}</span></div>
           </div>
         </div>
 
@@ -243,12 +243,12 @@
                             info.rescueCostList)].baseCost : '') : ''
                                 }}</span> -->
                     <span>吊车(元)</span>
-                    <span>{{ info.rescueCostList[index].jycType == 2 ? info.rescueCostList[index].totalCost : 0 }}</span>
+                    <span>{{ info.rescueCostList[index] && info.rescueCostList[index].jycType == 2 ? info.rescueCostList[index].totalCost : 0 }}</span>
                   </div>
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span>基价</span>
                     <!-- <span v-if="info.rescueCostList && info.rescueCostList.length > 0"> -->
-                    <span>
+                    <span v-if="info.rescueCostList[index]">
                       {{ info.rescueCostList[index].basePrice }}
                     <!-- {{
                         info.rescueCostList.length > 0 ? (info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
@@ -404,6 +404,8 @@ import { messageNoticeInfo } from "@/api/common.js";
 export default {
   data() {
     return {
+      // 清障记事
+      clearRecord:[],
       check: [],
       checkfy: [],
       imgUrl: process.env.VUE_APP_BASE_API,
@@ -473,7 +475,15 @@ export default {
       // this.info.ddimg = this.info.nodeList.filter(e => e.rStatus == 2)[0]?.fileList[0]?.fileUrl
       // this.info.xcimg = this.info.nodeList.filter(e => e.rStatus == 3)[0]?.fileList[0]?.fileUrl
       // this.info.jsimg = this.info.nodeList.filter(e => e.rStatus == 4)[0]?.fileList[0]?.fileUrl
-
+      // 清障记事与节点内容关联到一个对象中
+      res.data.clearanceRecordList.map((item)=>{
+        res.data.nodeList.map((item1)=>{
+          if(item.processStatus == item1.rStatus){
+            item.userName = item1
+          }
+        })
+        this.clearRecord.push(item)
+      })
       this.info.ddimg = this.info.nodeList.filter(e => e.rStatus == 2)[0]?.fileList
       this.info.xcimg = this.info.nodeList.filter(e => e.rStatus == 3)[0]?.fileList
       this.info.jsimg = this.info.nodeList.filter(e => e.rStatus == 4)[0]?.fileList
