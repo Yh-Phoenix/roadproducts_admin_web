@@ -468,7 +468,8 @@ export default {
       // 各公司赔补偿金额占比从大到小排序
       this.claimOrgListAmount.sort((a,b)=>b.claimAmountRatio - a.claimAmountRatio)
       this.claimTimeList = res.data.claimTimeList;
-      this.claimTimeincomeList = res.data.claimTimeList
+      // 深拷贝一份数据 防止排序时覆盖原有排序
+      this.claimTimeincomeList = JSON.parse(JSON.stringify(res.data.claimTimeList))
       // 月路赔发生情况按从大到小排序
       this.claimTimeList.sort((a,b)=>b.claimCnt - a.claimCnt)
       // 各月路赔收入情况按从大到小排序

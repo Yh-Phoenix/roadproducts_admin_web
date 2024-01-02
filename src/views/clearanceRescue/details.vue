@@ -1053,7 +1053,6 @@ export default {
         res.data.rate = Number(res.data.rate)
       }
       this.detailInfo = res.data;
-      console.log(res.data);
       // 清障记事
       res.data.clearanceRecordList.map((item)=>{
         res.data.nodeList.map((item1)=>{
@@ -1063,7 +1062,6 @@ export default {
         })
         this.clearRecord.push(item)
       })
-      // console.log(this.clearRecord);
 
       const res2 = await getIddnfoByParentId(this.detailInfo.parentId)
       this.cooperateInformation = res2.data.filter(t => t.id != this.$route.query.id)
