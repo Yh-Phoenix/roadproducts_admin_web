@@ -91,6 +91,10 @@
 
 
             <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
+                <div class="car-tip">
+                    <div style="color:red; margin-bottom: 10px;">在线清障车辆：{{clearNum||0}}</div>
+                    <div style="color:green;">在线巡查车辆：{{ roadNum||0 }}</div>
+                </div>
                 <div class="btn_x" @click="toLaneRouteMap()">
                     查看进行中工单
                 </div>
@@ -240,6 +244,10 @@ export default {
     components: { VideoPreview, MyOverlay, HomeCard, ParamsCard },
     data() {
         return {
+            // 清障车辆数量
+            clearNum:0,
+            // 路网车辆数量
+            roadNum:0,
             info: {},
             isVideoPreview: false,
             timer: null,
@@ -295,8 +303,15 @@ export default {
             }
 
             const res = await getInWorkVehicleList(obj)
+            this.clearNum =0
+            this.roadNum = 0
             let arr = []
             res.data.forEach(e => {
+                if(e.type=='1'){
+                    this.roadNum ++
+                }else if(e.type =='2'){
+                    this.clearNum ++
+                }
                 if (e.inWorkVehicleList?.length > 0) {
                     e.lat = e.inWorkVehicleList[0].latitude
                     e.lng = e.inWorkVehicleList[0].longitude
@@ -822,8 +837,14 @@ export default {
     }
 
     .home {
-        .btn_x {
+         .car-tip{
             z-index: 999;
+            left: 20px;
+            top: 20px;
+            position: absolute;
+            font-weight: 900;
+        }
+        .btn_x {
             position: absolute;
             right: 20px;
             bottom: 20px;
