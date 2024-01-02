@@ -307,9 +307,9 @@ export default {
             this.roadNum = 0
             let arr = []
             res.data.forEach(e => {
-                if(e.type=='1'){
+                if(e.type=='1' && e.status =='1'){
                     this.roadNum ++
-                }else if(e.type =='2'){
+                }else if(e.type =='2' && e.status =='1'){
                     this.clearNum ++
                 }
                 if (e.inWorkVehicleList?.length > 0) {
