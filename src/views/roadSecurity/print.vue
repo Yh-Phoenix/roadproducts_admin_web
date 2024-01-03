@@ -4,7 +4,7 @@
     <el-button v-print="print" type="primary">打印</el-button>
     <el-button @click="goback">返回</el-button>
     <div id="printWrap">
-    <!-- <h2>巡查行车命令</h2>
+      <!-- <h2>巡查行车命令</h2>
       <div class="title">
         <div>签发人:{{ info.signer }}</div>
         <div>{{ info.qfrqTime }}</div>
@@ -51,12 +51,20 @@
         <div>{{ info.qfrqTime }}</div>
         <div>No:{{ info.businessId }}</div>
       </div>
+
+      <div class="th1">
+        <span class="left">创建人员</span>
+        <span style="flex: 7">{{ info.creatorName }}</span>
+        <span class="left">创建时间</span>
+        <span style="flex: 4.5">{{ info.createTime }}</span>
+      </div>
+
       <div class="th1">
         <span class="left">巡查车号</span>
         <span style="flex: 7">{{ info.patrolNub }}</span>
         <span class="left">巡查人员</span>
         <span style="flex: 4.5">{{ info.patrolUserName }}</span>
-      <!-- <span class="left">驾驶员</span>
+        <!-- <span class="left">驾驶员</span>
                       <span>{{ info.patrolUserName }}</span> -->
       </div>
       <!-- <div class="th1">
@@ -84,7 +92,7 @@
         <span class="left">收车里程指数</span>
         <span>{{ info.endMileage }}</span>
       </div>
-    <!-- <div class="th1 th3">
+      <!-- <div class="th1 th3">
         <span>巡查注意事项</span>
         <span>
           {{ info.inspectionPrecautions }}巡查注意事项巡查注意事项巡查注意事项巡查注意事项巡查注意事项巡查注意事项
@@ -128,7 +136,7 @@
           <div>记</div>
           <div>事</div>
         </div>
-      <!-- <div class="text2">
+        <!-- <div class="text2">
           <div class="js_xz">
             <div>天气：{{ info.weatherName }}</div>
             <div>路况：{{ info.roadConditions }}</div>
@@ -143,7 +151,7 @@
                       </div> -->
 
         <div class="inspection-record-right">
-        <!-- <div class="items">
+          <!-- <div class="items">
             路况信息:{{ info.roadConditions }}
           </div>
           <div class="items">
@@ -227,13 +235,20 @@
         <span class="name">巡查人员签名</span>
         <span class="text">{{ info.patrolUserName }}</span>
       </div>
-      <div class="th1 th7">
+      <div class="th1 ">
         <span class="name">备注</span>
         <span> {{ info.remark }} </span>
       </div>
+      
+      <div class="th1 th7">
+        <span class="left">审核人</span>
+        <span style="flex: 7">{{ info.creatorName }}</span>
+        <span class="left">审核时间</span>
+        <span style="flex: 4.5">{{ info.createTime }}</span>
+      </div>
 
       <div class="line" style="margin: 150px 0">
-      <!-- <div class="xuxian"></div>
+        <!-- <div class="xuxian"></div>
         <div class="text">装</div>
         <div class="dxian"></div>
         <div class="text">订</div>
@@ -251,7 +266,7 @@
         <div class="continued-title">巡查记事栏（续）</div>
 
         <ul class="head-lis">
-        <!-- <li>时间：{{ info.qfrqTime }}</li>
+          <!-- <li>时间：{{ info.qfrqTime }}</li>
           <li>内容：{{ info.childList[0].roadConstruction }}</li>
           <li>桩号：</li>
           <li>方向：{{ info.patrolRoadName }}</li>

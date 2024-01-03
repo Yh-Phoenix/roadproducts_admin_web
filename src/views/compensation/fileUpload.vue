@@ -3240,10 +3240,7 @@ export default {
           detailDoc(this.$route.query.id, this.dataKey).then((res) => {
             const { tzs } = res.data;
             if (tzs) this.ruleForm.tzs = tzs;
-            if (
-              !this.ruleForm.tzs.inners ||
-              this.ruleForm.tzs.inners.length == 0
-            ) {
+            if ( !this.ruleForm.tzs.inners || this.ruleForm.tzs.inners.length == 0 ) {
               this.ruleForm.tzs.inners = [
                 {
                   record: "",
@@ -3282,6 +3279,7 @@ export default {
               }
               return item;
             });
+            // console.log(this.ruleForm.tzs);
             this.dsrList = res.data.dsrList;
           });
           break;

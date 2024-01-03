@@ -367,6 +367,7 @@ export default {
 
       await getInfo(data).then(
         res => {
+          this.carData = res.data
           res.data.nodeList?.map((item) => {
             if (item.rStatus == 1) {
               this.startPosition.lng = Number(item.lng)
@@ -405,7 +406,7 @@ export default {
           if (!this.isShow) {
             this.getPoition({ relationId: data, pageSize: 5000 })
           } else {
-            this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
+            this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000 })
           }
 
           this.isShowTooltip = true

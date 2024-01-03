@@ -9,24 +9,25 @@
             </el-option>
           </el-select>
         </el-form-item>
-<!-- 
+
         <el-form-item label="部门名称" prop="companyDesc">
           <el-cascader v-model="formInline.orgId" clearable popper-class="cascader" ref="cascader" :key="cascaderKey"
             :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
             expand-trigger="hover"></el-cascader>
         </el-form-item>
 
-        <el-form-item label="事件类型" prop="claimType">
-          <el-select v-model="formInline.claimType" clearable placeholder="请选择">
+        <el-form-item label="事件类型" prop="accidentType">
+          <el-select v-model="formInline.accidentType" clearable placeholder="请选择">
             <el-option v-for="item in accidentTypeList" :key="item.dictValue" :label="item.dictLabel"
               :value="item.dictValue"></el-option>
           </el-select>
         </el-form-item>
 
         <el-form-item label="事件时间" prop="date">
-          <el-date-picker v-model="formInline.date" type="date" placeholder="选择日期">
+          <el-date-picker value-format="yyyy-MM-dd" v-model="formInline.date" type="daterange" range-separator="至"
+            start-placeholder="开始日期" end-placeholder="结束日期">
           </el-date-picker>
-        </el-form-item> -->
+        </el-form-item>
 
 
 
@@ -90,9 +91,10 @@ export default {
 
       formInline: {
         companyId: null,
-        orgId:null,
+        orgId: null,
         optReturn: null,
-        claimType:null
+        accidentType: null,
+        date: null
       },
       deplist: [],
       // 表格配置
@@ -186,7 +188,8 @@ export default {
     // 公司选择
     async companyChange(e) {
       if (!e) {
-        this.formInline.orgId = ''
+        this.formInline.companyId = undefined
+        this.formInline.orgId = undefined
         this.DWList = []
         return
       }
@@ -197,6 +200,9 @@ export default {
 
     // 部门级联选择器
     handleChange(id) {
+      if (!id) {
+        this.formInline.orgId = undefined
+      }
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
       }
@@ -251,9 +257,16 @@ export default {
         }
       })
     },
-   async resetForm(formName) {
+    async resetForm(formName) {
       // this.formInline.companyId = null
-     await this.$refs[formName].resetFields()
+      await this.$refs[formName].resetFields()
+      this.formInline = {
+        companyId: null,
+        orgId: null,
+        optReturn: null,
+        accidentType: null,
+        date: null
+      }
       this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -264,6 +277,12 @@ export default {
     async getData() {
       this.table.loading = true
       const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
+
+      if (param.date && param.date[0] && param.date[1]) {
+        param.beginTime = param.date[0] + ' 00:00'
+        param.endTime = param.date[1] + ' 00:00'
+      }
+      delete param.date
       // const res = await getReportClaimQueryList(param)
       const res = await getclaimQueryList(param)
       this.table.datas = res.rows
