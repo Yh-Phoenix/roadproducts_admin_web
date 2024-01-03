@@ -43,11 +43,12 @@
 
                     <div class="text-item">
                         <span> <b style="color: #FA766B; font-size: 20px;">
-                                <span v-if="itemTitle&&itemTitle.length>2&&itemTitle[3] == '%'">
+                                <span v-if="itemTitle && itemTitle.length > 2 && itemTitle[3] == '%'">
                                     <i class="el-icon-caret-top" v-if="rightBottomNum > 0" style="color: #FA766B;"></i>
                                     <i class="el-icon-caret-bottom" v-if="rightBottomNum < 0" style="color: #FA766B;"></i>
                                 </span>
-                                {{ rightBottomNum | formatNum }} </b> {{ itemTitle
+                                {{ (rightBottomNum >= 0 ? rightBottomNum : rightBottomNum.slice(1)) | formatNum }} </b> {{
+                                    itemTitle
                                     &&
                                     itemTitle[3] || '元' }}</span>
 
