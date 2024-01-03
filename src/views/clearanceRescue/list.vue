@@ -28,6 +28,14 @@
         <template #rescuedWreckerNumber="{ row }">
           {{ row.rescueVehicleList ? row.rescueVehicleList.map(t => t.rescuedWreckerNumber).join('') : '' }}
         </template>
+        <template #statusName="{ row }">
+         <div v-if="row.statusName =='已结束'">
+          作业结束
+         </div>
+         <div v-else>
+          {{ row.statusName }}
+         </div>
+        </template>
 
         <!-- <template #totalCost="{ row }">
           {{ row.rescueCostList ? row.rescueCostList.map(t => t.totalCost).join(',') : '' }}
@@ -141,7 +149,8 @@ export default {
         },
         {
           title: '状态',
-          field: 'statusName',
+          // field: 'statusName',
+          slots: { default: 'statusName' },
           align: 'center',
         },
         {

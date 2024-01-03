@@ -208,7 +208,7 @@
 
             </el-form-item>
             <el-form-item label="客户电话">
-              <el-input v-model="t.rescuedPhone" placeholder="请输入客户姓名" clearable />
+              <el-input v-model="t.rescuedPhone" placeholder="请输入客户电话" clearable />
             </el-form-item>
           </el-col>
 
@@ -422,7 +422,28 @@
 
       </el-form>
 
+    <!-- 是否收取费用 -->
+    <el-form v-if="$route.query.id" :model="ruleForm" ref="queryForm" :rules="rules" :inline="true" label-width="140px"
+        style="background-color: #fff; margin-bottom: 15px;">
+        <div class="header">是否收取费用</div>
 
+        <el-row>
+          <el-col :span="6">
+            <el-form-item label="收取状态">
+              <el-select  v-model="ruleForm.isChargeFees" :placeholder="'请选择是否收取费用'">
+                <el-option v-for="(item, index) in handleMoney" :key="index" :label="item.label"
+                  :value="item.value"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="6" v-if="ruleForm.isChargeFees ==2">
+            <el-form-item label="未收取费用原因">
+              <el-input v-model="ruleForm.notChargeFeesReason" placeholder="请输入未收取费用原因" clearable />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        
+      </el-form>
 
 
 
@@ -673,6 +694,17 @@ import { addClearanceRescue, getInfo, addInvoice, getCompanyList, getDepartmentA
 export default {
   data() {
     return {
+      // 是否收取费用
+      handleMoney:[
+        {
+          value:1,
+          label:'是'
+        },
+        {
+          value:2,
+          label:'否'
+        }
+      ],
       rescueVehicleList_i: 0,
       rescueList_i: 0,
       cllist: [],
@@ -1316,10 +1348,30 @@ export default {
             this.$message.warning('请选择所属路段')
             return
           }
-
-
-
-
+          // 增加时相同车牌号和名字时不能新增
+          let num = 0
+          const result = this.ruleForm.rescueVehicleList.reduce((acc, curr) => {
+            if (acc[curr.rescuedName]) {
+              acc[curr.rescuedName]++;
+            } else {
+              acc[curr.rescuedName] = 1;
+            }
+            if (acc[curr.rescuedWreckerNumber]) {
+              acc[curr.rescuedWreckerNumber]++;
+            } else {
+              acc[curr.rescuedWreckerNumber] = 1;
+            }
+            return acc;
+          }, {});
+          for (const key in result) {
+            if (result[key] > 1) {
+              num+=result[key]
+            }
+          }
+          if(num>=4){
+            this.$message.warning('被救援车辆信息已添加！')
+            return
+          }
 
           const param = { ...this.ruleForm };
 
@@ -1329,7 +1381,7 @@ export default {
 
 
           param.incomingCallDate = moment(param.incomingCallDate).format(
-            "YYYY-MM-DD hh:mm:ss"
+            "YYYY-MM-DD HH:mm:ss"
           );
 
           param.section = this.lxList.filter(

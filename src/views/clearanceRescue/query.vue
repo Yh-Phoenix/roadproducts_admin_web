@@ -96,6 +96,14 @@
         <template #status="{ row }">
           {{ row.status == 8 ? "已取消" : "已完结" }}
         </template>
+        <!-- 清障车信息 -->
+        <template #wreckerNumber="{ row }">
+         {{ row.wreckerNumber }} - {{ row.driver }}
+        </template>
+        <!-- 是否收取费用 -->
+        <template #free="{ row }">
+         {{ row.isChargeFees == 1? '是' :row.isChargeFees == 2? '否' : '-' }}
+        </template>
       </vxe-grid>
     </div>
     <!--  -->
@@ -200,27 +208,33 @@ export default {
           slots: { default: "option" },
           align: "center",
         },
-        {
-          title: "业务编号",
-          field: "workNumber",
-          align: "center",
-          width: '180'
-        },
+        // {
+        //   title: "业务编号",
+        //   field: "workNumber",
+        //   align: "center",
+        //   width: '180'
+        // },
         {
           title: "公司名称",
           field: "company",
           align: "center",
         },
         {
-          title: "清障车号",
-          field: "wreckerNumber",
+          title: "单位名称",
+          field: "orgDesc",
           align: "center",
         },
         {
-          title: "司机",
-          field: "driver",
+          title: "清障车信息",
+          // field: "wreckerNumber",
+          slots: { default: 'wreckerNumber' },
           align: "center",
         },
+        // {
+        //   title: "司机",
+        //   field: "driver",
+        //   align: "center",
+        // },
         {
           title: "清障人员",
           field: "personnel",
@@ -245,6 +259,21 @@ export default {
         {
           title: "清障服务费",
           field: "qzfwf",
+          align: "center",
+        },
+        {
+          title: "清障用时",
+          field: "sumConsumeTime",
+          align: "center",
+        },
+        {
+          title: "是否空驶",
+          field: "optNotDriveName",
+          align: "center",
+        },
+        {
+          title: "是否收取费用",
+          slots: { default: "free" },
           align: "center",
         },
         {
@@ -430,7 +459,19 @@ export default {
         param.status = this.status;
       }
       const res = await getClearanceRescueQuery(param);
+      res.rows.forEach((item)=>{
+        item.nodeList.map((item1)=>{
+          if(item1.rStatus ==1 && item1.optNotDrive){
+            item.optNotDriveName = '是(出发空驶)'
+          }else if(item1.rStatus ==2 && item1.optNotDrive){
+            item.optNotDriveName = '是(到达空驶)'
+          }else{
+            item.optNotDriveName = '否'
+          }
+        })
+      })
       this.table.datas = res.rows;
+
       this.table.datas.map((d) => {
         d?.nodeList?.map((t) => {
           if ((t.optNotDrive == 1) & (t.rStatus == 1)) {
