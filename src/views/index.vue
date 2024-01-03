@@ -855,7 +855,8 @@
                 left: 20px;
                 top: 20px;
                 position: absolute;
-                font-size: 12px;
+                font-size: 20px;
+                font-weight: 900;
             }
 
             .btn_x {
