@@ -42,9 +42,14 @@
                     </div>
 
                     <div class="text-item">
-                        <span> <b style="color: #FA766B; font-size: 20px;">{{ rightBottomNum | formatNum }} </b> {{ itemTitle
-                            &&
-                            itemTitle[3] || '元' }}</span>
+                        <span> <b style="color: #FA766B; font-size: 20px;">
+                                <span v-if="itemTitle&&itemTitle.length>2&&itemTitle[3] == '%'">
+                                    <i class="el-icon-caret-top" v-if="rightBottomNum > 0" style="color: #FA766B;"></i>
+                                    <i class="el-icon-caret-bottom" v-if="rightBottomNum < 0" style="color: #FA766B;"></i>
+                                </span>
+                                {{ rightBottomNum | formatNum }} </b> {{ itemTitle
+                                    &&
+                                    itemTitle[3] || '元' }}</span>
 
                         <span>{{ itemTitle ? itemTitle[2] : '收入总金额' }} </span>
                     </div>
@@ -122,6 +127,7 @@ export default {
         .right-items {
             margin-right: 40px;
             width: 230px;
+
             .item {
 
                 display: flex;
