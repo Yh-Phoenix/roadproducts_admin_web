@@ -9,6 +9,12 @@
         </el-row>
 
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="800" :columns="columns" :data="table.datas">
+
+            <template #option="{ row }">
+
+                <span @click="detailsView(row)" style="cursor: pointer;color: #189dfe;">详情</span>
+
+            </template>
         </vxe-grid>
     </div>
 </template>
@@ -16,8 +22,10 @@
 
 <script>
 export default {
+
     data() {
         return {
+            isShowDetails: false,
             companyId: '',
             columns: [
                 {
@@ -54,6 +62,12 @@ export default {
                     title: "在编清障人员",
                     field: "qzNum",
                     align: "center",
+                },
+                {
+                    title: "详情",
+                    slots: { default: 'option' },
+                    align: "center",
+                    width: '150'
                 },
             ],
 
@@ -305,7 +319,7 @@ export default {
                     },
                     {
                         gsName: '小计',
-                        ddNum: 1,
+                        ddNum: 11,
                         lbNum: 125,
                         zdNum: 16,
                         zdzbNum: 231,
@@ -584,7 +598,7 @@ export default {
             },
             {
                 gsName: '小计',
-                ddNum: 1,
+                ddNum: 11,
                 lbNum: 125,
                 zdNum: 16,
                 zdzbNum: 231,
@@ -606,6 +620,16 @@ export default {
     },
 
     methods: {
+
+        detailsView(row) {
+            this.$router.push({
+                path: '/organizationManagement/organizational/informationDetails',
+                query: {
+                    companyDesc: row.gsName
+                }
+            })
+        },
+
         changeCompany(e) {
 
             if (!e) {
@@ -856,7 +880,7 @@ export default {
                     },
                     {
                         gsName: '小计',
-                        ddNum: 1,
+                        ddNum: 11,
                         lbNum: 125,
                         zdNum: 16,
                         zdzbNum: 231,

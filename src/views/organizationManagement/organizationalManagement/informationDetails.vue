@@ -392,6 +392,7 @@ import {
 } from "@/api/organizationManagement";
 export default {
     components: { companyInfo },
+    name:'Details',
     data() {
         return {
             // 是否编辑
