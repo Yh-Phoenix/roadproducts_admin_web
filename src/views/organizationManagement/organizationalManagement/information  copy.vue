@@ -434,7 +434,7 @@ export default {
         goPersonnel(data) {
             // console.log(data);
             this.$router.push({
-                path: '/organizationManagement/personnel/information',
+                path: '/organizationManagement/information',
                 query: {
                     orgId: data.orgId,
                     companyId: this.formInline.companyId
@@ -444,7 +444,7 @@ export default {
         // 点击表格跳转车辆列表
         goVehicle(data, vehicleClass) {
             this.$router.push({
-                path: '/organizationManagement/vehicle/information',
+                path: '/organizationManagement/vehicleManagement',
                 query: {
                     orgId: data.orgId,
                     companyId: this.formInline.companyId,
