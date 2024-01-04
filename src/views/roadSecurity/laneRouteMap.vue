@@ -1,9 +1,9 @@
 <!-- 8/1换完新地图 -->
 <template>
   <div class="app_container" v-loading="loading">
-    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="startPosition.lng ? 12 : 8" :scroll-wheel-zoom="true"
+    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="zoom" @zoomend="onZoomEnd" :scroll-wheel-zoom="true"
       :double-click-zoom="false" :center="startPosition.lng ? startPosition : baiduMap.center" @ready="ready">
-      <newPolyline :path="polylinePath" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4" :icons="icons">
+      <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4" :icons="icons" v-if="polylinePath.length>0">
       </newPolyline>
       <!-- 行驶中车辆图标 -->
       <bm-marker :top="true" v-if="carPosition" :position="carPosition" :icon="{
@@ -62,6 +62,34 @@
         url: mapEnd,
         size: { width: 36, height: 44 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker>
+      <bm-info-window :offset="{ width: 0, height: -28 }" :position="endPosition" :show="Boolean(endPosition.lng)">
+        <div class="overlay_xx">
+          <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
+            【{{
+              info.title }}】{{ info.vehcli }}
+          </div>
+          <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
+            info.typeName }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
+          }}
+          </div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
+            info.location || info.patrolRoadName
+          }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
+            info.statusName }}
+          </div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
+            1 ?
+            '巡查' :
+            '清障' }}人员：{{ info.usrName }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
+            1 ?
+            '巡查' :
+            '清障' }}开始时间：{{ info.startTime }}
+          </div>
+        </div>
+      </bm-info-window>
     </baidu-map>
 
     <!--    <el-row type="flex" class="mapBox" justify="center" :gutter="20">-->
@@ -196,6 +224,7 @@ export default {
   components: { VideoPreview, newPolyline },
   data() {
     return {
+      zoom:12,
       // 搜索用的车牌号码
       licensePlate: '',
       //是否展开
@@ -229,14 +258,7 @@ export default {
       startPosition: { lng: null, lat: null },
       endPosition: { lng: null, lat: null },
       loading: false,
-      // endPosition: {lng: 116.423493, lat: 39.907445},
-      polylinePath: [
-        // {lng: 116.404, lat: 39.915},
-        // {lng: 116.405, lat: 39.920},
-        // {lng: 116.423493, lat: 39.907445},
-        // {lng: 116.923493, lat: 39.407445},
-        // {lng: 116.423493, lat: 39.907445},
-      ],
+      polylinePath: [],
       isShow: false,
       isShowLoading: false,
 
@@ -299,7 +321,10 @@ export default {
     ready({ BMap, map }) {
       this.BMap = BMap
     },
-
+    onZoomEnd(map) {
+      console.log(map,'@@');
+      // TODO: 重新绘制轨迹
+    },
     // 关闭视频页面
     closeVideoView() {
       this.isVideoPreview = false
@@ -321,11 +346,10 @@ export default {
         res => {
           this.carData = res.data
           // console.log(this.carData);
-          this.startPosition = { lng: Number(res.data.childList[0]?.lng), lat: Number(res.data.childList[0]?.lat) }
-          if (res.data.childList[0]?.endLng) {
-            this.endPosition = { lng: Number(res.data.childList[0]?.endLng), lat: Number(res.data.childList[0]?.endLat) }
-          }
-
+          // this.startPosition = { lng: Number(res.data.childList[0]?.lng), lat: Number(res.data.childList[0]?.lat) }
+          // if (res.data.childList[0]?.endLng) {
+          //   this.endPosition = { lng: Number(res.data.childList[0]?.endLng), lat: Number(res.data.childList[0]?.endLat) }
+          // }
           let info = {}
           info.title = res.data.companyDesc + res.data.orgDesc
           info.vehcli = res.data.patrolNub
@@ -337,7 +361,6 @@ export default {
           info.startTime = res.data.yksTime
           info.location = res.data?.patrolRoadName
           info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
-
           getFindLatestGps(indexCode || this.$route.query.vehicleIndexCode).then(res2 => {
             info.id = data.id
             info.speed = res2.data[0]?.speed
@@ -369,19 +392,10 @@ export default {
         res => {
           this.carData = res.data
           res.data.nodeList?.map((item) => {
-            if (item.rStatus == 1) {
-              this.startPosition.lng = Number(item.lng)
-              this.startPosition.lat = Number(item.lat)
-            }
             if (item.rStatus == 2) {
               this.savePositon = { lng: Number(item.lng), lat: Number(item.lat) }
             }
-            if (item.rStatus == 5 && item.lng && item.lat) {
-              this.endPosition.lng = Number(item.lng)
-              this.endPosition.lat = Number(item.lat)
-            }
           })
-
           let info = {}
           info.title = res.data.company + res.data.orgDesc
           info.vehcli = res.data.wreckerNumber
@@ -390,9 +404,12 @@ export default {
           info.statusName = res.data.statusName
           info.usrName = res.data.personnel
           info.startTime = res.data.yksTime
-          info.location = res.data?.nodeList[0]?.locationName
-          info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
-
+          info.location = res.data.section
+          if(this.endPosition.lng){
+            info.time = res.data.yjsTime
+          }else{
+            info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+          }
           getFindLatestGps(indexCode || this.$route.query.vehicleIndexCode).then(res2 => {
             info.id = data.id
             info.speed = res2.data[0]?.speed
@@ -416,23 +433,25 @@ export default {
     },
     //   获取历史轨迹坐标点
     async getPoition(data) {
-      console.log(data);
       this.loading = true
       this.polylinePath = []
       let arr = []
-      arr.push(this.startPosition)
       await searchStory(data).then(
         res => {
+          if(res.rows.length>0){
+            this.startPosition  ={lng: Number(res.rows[0].longitude), lat: Number(res.rows[0].latitude)}
+            this.endPosition = {lng: Number(res.rows[res.rows.length-1].longitude), lat: Number(res.rows[res.rows.length-1].latitude)}
+          }
           res.rows.map((item) => {
             if (item.latitude && item.longitude)
               arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
           })
-          if (arr.length == 1) {
+          if (arr.length == 0) {
             this.$message.warning("当前工单没有历史轨迹！")
-            this.endPosition = { lng: null, lat: null }
+            // this.endPosition = { lng: null, lat: null }
           } else {
             this.polylinePath = arr
-            if (this.polylinePath.length != 1) {
+            if (this.polylinePath.length != 0) {
               let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
                 scale: 0.6, // 图标缩放大小
                 strokeColor: "#fff", // 设置矢量图标的线填充颜色
@@ -441,7 +460,6 @@ export default {
               let icons = new BMap.IconSequence(sy, "10%", "3%");
               this.icons.push(icons)
             }
-            if (this.endPosition.lng) this.polylinePath.push(this.endPosition)
           }
           this.loading = false
         },
@@ -452,33 +470,35 @@ export default {
       this.loading = true
       this.polylinePath = []
       let arr = []
-      arr.push(this.startPosition)
+      // arr.push(this.startPosition)
 
       await searchNow(data).then(
         res => {
-          // console.log(res.data);
+          if(res.data.length>0){
+            this.startPosition  ={lng: Number(res.data[0].longitude), lat: Number(res.data[0].latitude)}
+            // this.endPosition = {lng: Number(res.data[res.data.length-1].longitude), lat: Number(res.data[res.data.length-1].latitude)}
+          }
           res.data.map((item) => {
             if (item.latitude && item.longitude)
               arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
           })
           this.polylinePath = arr
           if (this.polylinePath.length > 1) {
-            this.carRotation = this.getAngle(this.polylinePath[this.polylinePath.length - 2], this.polylinePath[this.polylinePath.length - 1])
-            if (this.carRotation > 90 && this.carRotation < 180) {
-              this.mapCar1 = this.mapCarLeft
-              this.carRotation = this.carRotation - 90
-            } else if (this.carRotation > 180 && this.carRotation < 270) {
-              this.mapCar1 = this.mapCarLeft
-              this.carRotation = this.carRotation - 180
-            } else if (this.carRotation > 270) {
-              this.mapCar1 = this.mapCar
-              this.carRotation = this.carRotation - 270
-            }
-            else {
-              this.mapCar1 = this.mapCar
-            }
-            this.carPosition = this.polylinePath[this.polylinePath.length - 1]
-            // console.log(this.carPosition);
+            // this.carRotation = this.getAngle(this.polylinePath[this.polylinePath.length - 2], this.polylinePath[this.polylinePath.length - 1])
+            // if (this.carRotation > 90 && this.carRotation < 180) {
+            //   this.mapCar1 = this.mapCarLeft
+            //   this.carRotation = this.carRotation - 90
+            // } else if (this.carRotation > 180 && this.carRotation < 270) {
+            //   this.mapCar1 = this.mapCarLeft
+            //   this.carRotation = this.carRotation - 180
+            // } else if (this.carRotation > 270) {
+            //   this.mapCar1 = this.mapCar
+            //   this.carRotation = this.carRotation - 270
+            // }
+            // else {
+            //   this.mapCar1 = this.mapCar
+            // }
+            // this.carPosition = this.polylinePath[this.polylinePath.length - 1]
             let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
               scale: 0.6, // 图标缩放大小
               strokeColor: "#fff", // 设置矢量图标的线填充颜色
@@ -491,24 +511,24 @@ export default {
         }
       )
     },
-    // 计算车辆位置的角度
-    getAngle(startPoint, endPoint) {
-      const PI = Math.PI;
-      const x = Math.abs(endPoint.lng - startPoint.lng);
-      const y = Math.abs(endPoint.lat - startPoint.lat);
-      const z = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
-      let angle = (Math.asin(y / z) / PI) * 180;
-      if (endPoint.lng >= startPoint.lng && endPoint.lat >= startPoint.lat) {
-        angle = angle + 0;
-      } else if (endPoint.lng < startPoint.lng && endPoint.lat >= startPoint.lat) {
-        angle = 180 - angle;
-      } else if (endPoint.lng < startPoint.lng && endPoint.lat < startPoint.lat) {
-        angle = 180 + angle;
-      } else if (endPoint.lng >= startPoint.lng && endPoint.lat < startPoint.lat) {
-        angle = 360 - angle;
-      }
-      return angle;
-    },
+    // // 计算车辆位置的角度
+    // getAngle(startPoint, endPoint) {
+    //   const PI = Math.PI;
+    //   const x = Math.abs(endPoint.lng - startPoint.lng);
+    //   const y = Math.abs(endPoint.lat - startPoint.lat);
+    //   const z = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
+    //   let angle = (Math.asin(y / z) / PI) * 180;
+    //   if (endPoint.lng >= startPoint.lng && endPoint.lat >= startPoint.lat) {
+    //     angle = angle + 0;
+    //   } else if (endPoint.lng < startPoint.lng && endPoint.lat >= startPoint.lat) {
+    //     angle = 180 - angle;
+    //   } else if (endPoint.lng < startPoint.lng && endPoint.lat < startPoint.lat) {
+    //     angle = 180 + angle;
+    //   } else if (endPoint.lng >= startPoint.lng && endPoint.lat < startPoint.lat) {
+    //     angle = 360 - angle;
+    //   }
+    //   return angle;
+    // },
 
     changeSwitch(e) {
       this.getInWorkOrder()
