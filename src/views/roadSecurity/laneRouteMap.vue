@@ -1,9 +1,9 @@
 <!-- 8/1换完新地图 -->
 <template>
   <div class="app_container" v-loading="loading">
-    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="zoom" @zoomend="onZoomEnd" :scroll-wheel-zoom="true"
+    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="zoom"  :scroll-wheel-zoom="true"
       :double-click-zoom="false" :center="startPosition.lng ? startPosition : baiduMap.center" @ready="ready" ref="BdMap">
-      <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4" :icons="icons" v-if="polylinePath.length>0 && showPolylinePath" ref="BdPolyline">
+      <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4" :icons="icons" v-if="polylinePath.length>0">
       </newPolyline>
       <!-- 行驶中车辆图标 -->
       <bm-marker :top="true" v-if="carPosition" :position="carPosition" :icon="{
@@ -11,7 +11,7 @@
         size: { width: 40, height: 50 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker> 
 
-      <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="carPosition && isShowTooltip">
+      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition" :show="carPosition && isShowTooltip">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
@@ -22,7 +22,7 @@
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
           }}
           </div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed || 0
           }}km/h</div>
           <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
@@ -73,6 +73,8 @@
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
           }}
           </div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
+          }}km/h</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
             info.location || info.patrolRoadName
           }}</div>
@@ -224,7 +226,6 @@ export default {
   components: { VideoPreview, newPolyline },
   data() {
     return {
-      showPolylinePath:false,
       zoom:12,
       // 搜索用的车牌号码
       licensePlate: '',
@@ -321,14 +322,7 @@ export default {
   methods: {
     ready({ BMap, map }) {
       this.BMap = BMap
-    },
-    onZoomEnd(map) {
-      this.showPolylinePath = false
-      setTimeout(()=>{
-        this.showPolylinePath = true
-      },500)
-      console.log(map,'@@');
-      // TODO: 重新绘制轨迹
+      console.log(this.BMap);
     },
     // 关闭视频页面
     closeVideoView() {
@@ -410,11 +404,7 @@ export default {
           info.usrName = res.data.personnel
           info.startTime = res.data.yksTime
           info.location = res.data.section
-          if(this.endPosition.lng){
-            info.time = res.data.yjsTime
-          }else{
-            info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
-          }
+          info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
           getFindLatestGps(indexCode || this.$route.query.vehicleIndexCode).then(res2 => {
             info.id = data.id
             info.speed = res2.data[0]?.speed
@@ -441,6 +431,7 @@ export default {
       this.loading = true
       this.polylinePath = []
       let arr = []
+      this.info.time = this.carData.yjsTime
       await searchStory(data).then(
         res => {
           if(res.rows.length>0){
@@ -456,15 +447,15 @@ export default {
             // this.endPosition = { lng: null, lat: null }
           } else {
             this.polylinePath = arr
-            if (this.polylinePath.length != 0) {
+            if (this.polylinePath.length > 1) {
+              console.log(this.BMap);
               let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
                 scale: 0.6, // 图标缩放大小
                 strokeColor: "#fff", // 设置矢量图标的线填充颜色
                 strokeWeight: "2" // 设置线宽
               });
-              let icons = new BMap.IconSequence(sy, "10%", "3%");
+              let icons = new this.BMap.IconSequence(sy,'100', '100');
               this.icons.push(icons)
-              this.showPolylinePath = true
             }
           }
           this.loading = false
@@ -504,13 +495,13 @@ export default {
             // else {
             //   this.mapCar1 = this.mapCar
             // }
-            // this.carPosition = this.polylinePath[this.polylinePath.length - 1]
+            this.carPosition = this.polylinePath[this.polylinePath.length - 1]
             let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
               scale: 0.6, // 图标缩放大小
               strokeColor: "#fff", // 设置矢量图标的线填充颜色
               strokeWeight: "2" // 设置线宽
             });
-            let icons = new BMap.IconSequence(sy, "10%", "3%");
+            let icons = new BMap.IconSequence(sy, "100", "100");
             this.icons.push(icons)
           }
           this.loading = false
@@ -696,7 +687,6 @@ export default {
     },
   },
   beforeDestroy() {
-    this.$refs.BdMap.$destroy()
   },
 };
 </script>
