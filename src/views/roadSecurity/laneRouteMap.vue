@@ -2,8 +2,8 @@
 <template>
   <div class="app_container" v-loading="loading">
     <baidu-map class="map" style="width: 100%; height: 860px" :zoom="zoom" @zoomend="onZoomEnd" :scroll-wheel-zoom="true"
-      :double-click-zoom="false" :center="startPosition.lng ? startPosition : baiduMap.center" @ready="ready">
-      <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4" :icons="icons" v-if="polylinePath.length>0">
+      :double-click-zoom="false" :center="startPosition.lng ? startPosition : baiduMap.center" @ready="ready" ref="BdMap">
+      <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4" :icons="icons" v-if="polylinePath.length>0 && showPolylinePath" ref="BdPolyline">
       </newPolyline>
       <!-- 行驶中车辆图标 -->
       <bm-marker :top="true" v-if="carPosition" :position="carPosition" :icon="{
@@ -224,6 +224,7 @@ export default {
   components: { VideoPreview, newPolyline },
   data() {
     return {
+      showPolylinePath:false,
       zoom:12,
       // 搜索用的车牌号码
       licensePlate: '',
@@ -322,6 +323,10 @@ export default {
       this.BMap = BMap
     },
     onZoomEnd(map) {
+      this.showPolylinePath = false
+      setTimeout(()=>{
+        this.showPolylinePath = true
+      },500)
       console.log(map,'@@');
       // TODO: 重新绘制轨迹
     },
@@ -459,6 +464,7 @@ export default {
               });
               let icons = new BMap.IconSequence(sy, "10%", "3%");
               this.icons.push(icons)
+              this.showPolylinePath = true
             }
           }
           this.loading = false
@@ -690,6 +696,7 @@ export default {
     },
   },
   beforeDestroy() {
+    this.$refs.BdMap.$destroy()
   },
 };
 </script>
