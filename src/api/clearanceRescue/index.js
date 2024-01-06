@@ -100,6 +100,14 @@ export function getInvoiceList(data) {
     data: data
   })
 }
+// 修改清障工单status状态
+export function updateStatus(data) {
+  return request({
+    url: `roadProducts/clearanceRescue/updateStatus`,
+    method: 'post',
+    data: data
+  })
+}
 
 // 新增 修改 删除开票三合一
 export function changeInvoice(data,type) {

@@ -423,7 +423,7 @@
       </el-form>
 
     <!-- 是否收取费用 -->
-    <el-form v-if="$route.query.id" :model="ruleForm" ref="queryForm" :rules="rules" :inline="true" label-width="140px"
+    <el-form v-if="$route.query.id && ruleForm.status==9" :model="ruleForm" ref="queryForm" :rules="rules" :inline="true" label-width="140px"
         style="background-color: #fff; margin-bottom: 15px;">
         <div class="header">是否收取费用</div>
 
@@ -690,7 +690,7 @@ import {
   getlistRoadInfoByType,
 } from "@/api/roadProducts/tReportAccidentInfo";
 
-import { addClearanceRescue, getInfo, addInvoice, getCompanyList, getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
+import { addClearanceRescue,updateStatus, getInfo, addInvoice, getCompanyList, getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
 export default {
   data() {
     return {
@@ -1318,7 +1318,7 @@ export default {
 
 
     },
-    submitForm(formName) {
+   async submitForm(formName) {
 
       this.$refs[formName].validate(async (valid) => {
 
@@ -1419,6 +1419,12 @@ export default {
           // console.log(param);
           // return
           const res = await addClearanceRescue(param, url);
+          if(url =='edit' && param.status == 9 && param.isChargeFees ==1){
+              await updateStatus({
+                id:param.id,
+                status:5
+              })
+            }
           if (res.code == 200) {
             this.$message.success("清障服务上报成功!");
             this.$router.push("/clearanceRescue/clearanceList");

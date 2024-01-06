@@ -8,17 +8,29 @@
       <!--部门数据-->
       <el-col :span="4" :xs="24">
         <div class="head-container">
-          <el-input
+          <!-- <el-form
+          :model="queryParams"
+          ref="queryForm"
+          size="small"
+          :inline="true"
+          label-width="68px"
+        > -->
+        <!-- <el-form-item label="归属部门" prop="title"> -->
+            <el-input
             v-model="deptName"
-            placeholder="请输入部门名称"
+            placeholder="请选择归属部门"
             clearable
             size="small"
             prefix-icon="el-icon-search"
-            style="margin-bottom: 20px"
+            :suffix-icon="isClickInput?'el-icon-caret-bottom':'el-icon-caret-left'"
+            @focus="changeInput"
           />
+        <!-- </el-form-item> -->
+          <!-- </el-form> -->
         </div>
         <div class="head-container">
           <el-tree
+            v-show="isClickInput"
             :data="deptOptions"
             :props="defaultProps"
             :expand-on-click-node="false"
@@ -180,6 +192,8 @@ export default {
   components: { ItemCard, Details },
   data() {
     return {
+      // 是否点击部门输入框
+      isClickInput:false,
       // 顶部统计数据
       listItem: [],
       // 遮罩层
@@ -249,7 +263,9 @@ export default {
         this.$refs.details.getList();
       });
     },
-
+    changeInput(){
+      this.isClickInput = true
+    },
     // 获取数据
     async getList() {
       this.loading = true;
@@ -301,6 +317,8 @@ export default {
     },
     // 节点单击事件
     handleNodeClick(data) {
+      this.deptName = data.label
+      this.isClickInput = false
       if (this.showDetails) {
         this.$refs.details.queryParams.deptId = data.id;
         this.$refs.details.getList();

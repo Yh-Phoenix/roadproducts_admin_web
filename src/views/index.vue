@@ -336,10 +336,10 @@ export default {
             this.pList = res.data.filter(t => t.status == 1)
             this.pList.forEach(e => {
                 if (e.type == 1) {
-                    e.imgUrl = require('@/assets/green.png');
+                    e.imgUrl = require('@/assets/roadCar.png');
                 }
                 if (e.type == 2) {
-                    e.imgUrl = require('@/assets/red.png');
+                    e.imgUrl = require('@/assets/clearCar.png');
                 }
             })
             // this.setGpsListData(arr)

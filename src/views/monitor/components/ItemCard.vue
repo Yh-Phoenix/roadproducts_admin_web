@@ -2,98 +2,22 @@
   <div class="item-card">
     <div class="card" v-for="(t, i) in list" :key="i">
       <div class="left-icon">
-        <svg
-          v-if="i == 0"
-          t="1698732764759"
-          class="icon"
-          viewBox="0 0 1024 1024"
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          p-id="6166"
-          width="60"
-          height="60"
-        >
-          <path
-            d="M0 512a512 512 0 1 0 1024 0A512 512 0 1 0 0 512z"
-            fill="#1DA1FF"
-            p-id="6167"
-          ></path>
-          <path
-            d="M362.837 546.603a89.6 89.6 0 0 0 83.2-55.318 89.963 89.963 0 0 0-19.37-98.005 89.963 89.963 0 0 0-151.872 80.96 89.813 89.813 0 0 0 88.085 72.405l-0.043-0.042z m420.352 65.493a157.163 157.163 0 0 0-63.637-45.568 315.883 315.883 0 0 0-117.867-19.883 308.757 308.757 0 0 0-117.866 19.883 157.163 157.163 0 0 0-63.659 45.547 119.253 119.253 0 0 0-27.52 69.269c0 24.747 20.117 44.821 44.885 44.821h328.342a44.8 44.8 0 0 0 44.8-44.778 116.885 116.885 0 0 0-27.478-69.291z m-181.333-95.275a119.53 119.53 0 0 0 110.848-73.749 119.424 119.424 0 0 0-25.856-130.539 119.424 119.424 0 0 0-130.539-26.026 119.53 119.53 0 0 0-73.941 110.634 119.765 119.765 0 0 0 119.467 119.68z m-189.099 72.32c6.699-13.93-5.973-15.36-14.101-15.722-5.077-0.363-113.536-6.187-165.461 54.229a82.987 82.987 0 0 0-19.862 53.824c0 24.768 20.054 44.843 44.8 44.843h101.462c14.634 0 17.898-7.254 14.997-14.998-23.275-61.482 37.61-120.789 38.187-122.24v0.064z"
-            fill="#FFFFFF"
-            p-id="6168"
-          ></path>
-        </svg>
-        <svg
-          v-else-if="i == 1"
-          t="1698732745468"
-          class="icon"
-          viewBox="0 0 1024 1024"
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          p-id="6017"
-          width="60"
-          height="60"
-        >
-          <path
-            d="M512 1024C229.2 1024 0 794.8 0 512S229.2 0 512 0s512 229.2 512 512-229.2 512-512 512z m-63.5-732.2c-19.7 0.2-35.6 16.1-35.8 35.8v239.6c-0.2 39.3 31.4 71.4 70.8 71.7H670c19.8 1.8 37.3-12.8 39-32.6 1.8-19.8-12.8-37.3-32.6-39h-192V327.7c-0.3-19.7-16.2-35.6-35.9-35.9z"
-            fill="#28CE58"
-            p-id="6018"
-          ></path>
-        </svg>
-        <svg
-          v-else-if="i == 2"
-          t="1698732794962"
-          class="icon"
-          viewBox="0 0 1024 1024"
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          p-id="6467"
-          width="60"
-          height="60"
-        >
-          <path
-            d="M3 513.5a510.5 510.5 0 1 0 1021 0 510.5 510.5 0 1 0-1021 0z"
-            fill="#00D194"
-            p-id="6468"
-          ></path>
-          <path
-            d="M836.776 400.516L485.338 747.68a56.534 56.534 0 0 1-15.583 11.299c-22.075 16.154-52.926 14.094-72.745-6.206l-150.917-154.61c-22.075-22.608-22.075-59.252 0-81.851 22.056-22.607 57.829-22.607 79.894 0l113.307 116.072 317.587-313.723c22.065-22.603 57.839-22.603 79.895 0 22.066 22.603 22.066 59.252 0 81.855z"
-            fill="#FFFFFF"
-            p-id="6469"
-          ></path>
-        </svg>
-        <svg
-          v-else-if="i == 3"
-          t="1698732780219"
-          class="icon"
-          viewBox="0 0 1024 1024"
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          p-id="6316"
-          width="60"
-          height="60"
-        >
-          <path
-            d="M64.3 512.3a448 448 0 1 0 896 0 448 448 0 1 0-896 0z"
-            fill="#D81E06"
-            p-id="6317"
-          ></path>
-          <path
-            d="M680.3 726.1c-11.5 0-23-4.4-31.8-13.1L308.2 373.3c-17.6-17.6-17.6-46-0.1-63.6 17.6-17.6 46-17.6 63.6-0.1L712 649.3c17.6 17.6 17.6 46 0.1 63.6-8.8 8.8-20.3 13.2-31.8 13.2z"
-            fill="#FFFFFF"
-            p-id="6318"
-          ></path>
-          <path
-            d="M341.7 726.1c-11.5 0-23.1-4.4-31.9-13.2-17.6-17.6-17.5-46.1 0.1-63.6l340.3-339.7c17.6-17.6 46.1-17.5 63.6 0.1 17.6 17.6 17.5 46.1-0.1 63.6L373.5 712.9c-8.8 8.8-20.3 13.2-31.8 13.2z"
-            fill="#FFFFFF"
-            p-id="6319"
-          ></path>
-        </svg>
+      <div class="icon-img" v-if="i==0">
+        <img src="@/assets/opera1.png" alt="" >
+      </div>
+      <div class="icon-img icon-img1" v-if="i==1">
+        <img src="@/assets/opera2.png" alt="" >
+      </div>
+      <div class="icon-img icon-img2" v-if="i==2">
+        <img src="@/assets/opera3.png" alt="" >
+      </div>
+      <div class="icon-img icon-img3" v-if="i==3">
+        <img src="@/assets/opera4.png" alt="" >
+      </div>
       </div>
 
       <div class="right-item">
-        <span>{{ t.val || 0 }}</span>
+        <span :style="{color:i==0?'#498CFF':i==1?'#F7902F':i==2?'#21B762':'#FE5D5B'}">{{ t.val || 0 }}</span>
         <span>{{ t.label }}</span>
       </div>
     </div>
@@ -124,7 +48,7 @@ export default {
   padding: 15px 0;
 
   .card {
-    width: 20%;
+    width: 24%;
     background-color: #fff;
     box-sizing: border-box;
     padding: 30px;
@@ -134,6 +58,28 @@ export default {
 
     .left-icon {
       margin-right: 25px;
+      .icon-img{
+        width: 80px;
+        height: 80px;
+        border-radius: 4px;
+        background: #E3F2FF;
+        box-shadow: 0px 4px 6px 0px rgba(74,141,255,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .icon-img1{
+        background: #FFF3EF;
+box-shadow: 0px 4px 6px 0px rgba(208,105,8,0.3);
+      }
+      .icon-img2{
+        background: #E2F8E8;
+box-shadow: 0px 4px 6px 0px rgba(36,184,96,0.3);
+      }
+      .icon-img3{
+        background: #FEEFEE;
+box-shadow: 0px 4px 6px 0px rgba(254,87,85,0.3);
+      }
     }
 
     .right-item {
@@ -143,7 +89,7 @@ export default {
         line-height: 28px;
 
         &:nth-child(1) {
-          font-size: 30px;
+          font-size: 48px;
           font-weight: bold;
         }
       }
