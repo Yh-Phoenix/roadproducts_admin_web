@@ -8,7 +8,7 @@
         <div id="print-tzs-cg" class="clearfix">
 
             <div class="right" style="width: 800px;margin: 0 auto;">
-                编号（{{ currentYear }}）年（{{ data.caseNumber }}）号
+                编号（{{ data.caseYear }}）年（{{ data.caseNumber }}）号
             </div>
 
 
@@ -246,10 +246,10 @@ export default {
     },
 
     computed: {
-        currentYear() {
-            let date = this.data.date ? this.data.date.slice(0, 4) : ''
-            return date;
-        },
+        // currentYear() {
+        //     let date = this.data.date ? this.data.date.slice(0, 4) : ''
+        //     return date;
+        // },
 
     },
 

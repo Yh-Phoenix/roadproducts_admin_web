@@ -508,7 +508,7 @@ export default {
 
             this.depList.map(t => {
 
-                if (this.$route.query.companyDesc && t.deptName == this.$route.query.companyDesc) {
+                if (this.$route.query.companyId && t.deptId == this.$route.query.companyId) {
                    this.formInline.companyId = t.deptId
                    this.changeCompany(this.formInline.companyId)
                    return

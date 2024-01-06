@@ -13,8 +13,9 @@
       </el-form-item> -->
 
       <el-form-item label="所属部门：" prop="deptId">
-        <el-cascader v-model="formInline.deptId" popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList" @change="handleChange"
-          :props="{ value: 'id', checkStrictly: true ,emitPath: false}" expand-trigger="hover"></el-cascader>
+        <el-cascader v-model="formInline.deptId" popper-class="cascader" ref="cascader" :key="cascaderKey"
+          :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+          expand-trigger="hover"></el-cascader>
       </el-form-item>
 
       <!-- <el-form-item label="岗位" prop="postIds">
@@ -31,13 +32,13 @@
       <el-form-item label="是否为用户" prop="status">
         <el-select v-model="formInline.status" clearable placeholder="请选择">
           <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
-        </el-select> 
+        </el-select>
       </el-form-item>
 
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
         <el-button @click="resetForm('ruleForm')">重置</el-button>
-        <el-button v-if="$route.query.orgId"  @click="$router.go(-1)">返回</el-button>
+        <el-button v-if="$route.query.orgId" @click="$router.go(-1)">返回</el-button>
 
       </el-form-item>
     </el-form>
@@ -69,15 +70,14 @@
           <el-button type="text" @click="handleEdit(row)">修改</el-button>
           <el-button type="text" @click="handleDel(row)" style=" margin-right: 5px;">删除</el-button>
 
-          <el-dropdown @command="(command) => handleCommand(command, row)" v-hasPermi="['system:user:resetPwd']">
+          <!-- <el-dropdown @command="(command) => handleCommand(command, row)" v-hasPermi="['system:user:resetPwd']">
             <el-button type="text">更多</el-button>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item command="handleResetPwd" icon="el-icon-key"
                 v-hasPermi="['system:user:resetPwd']">重置密码</el-dropdown-item>
-              <!-- <el-dropdown-item command="handleAuthRole" icon="el-icon-circle-check"
-                v-hasPermi="['system:user:edit']">分配角色</el-dropdown-item> -->
+              
             </el-dropdown-menu>
-          </el-dropdown>
+          </el-dropdown> -->
         </template>
       </vxe-grid>
     </div>
@@ -90,8 +90,8 @@
   </div>
 </template>
 <script >
-import { getDeptList, getDictList, getPostList ,getDepartmentTree} from "@/api/common.js";
-import { reqUserDel } from "@/api/organizationManagement.js";
+import { getDeptList, getDictList, getPostList, getDepartmentTree } from "@/api/common.js";
+import { reqUserDel, geteMployeePage,delEmployee } from "@/api/organizationManagement.js";
 import { listUser, resetUserPwd, changeUserStatus } from "@/api/system/user.js";
 import { TreeDept } from "@/api/system/dept";
 
@@ -124,12 +124,13 @@ export default {
     currentData: {
       handler(newName, oldName) {
         this.crow = newName;
-        this.formInline.deptId = newName.deptId;
+        this.formInline.companyId = newName.deptId;
+        // console.log(this.$store.getters.userInfo);
         // 如果当前账号不是admin或者集团领导就不让选公司
         if (!this.isChoice) {
-          this.formInline.deptId = newName.deptId;
-        } else {    
-          this.formInline.deptId = this.$store.getters.userInfo.dept.deptId
+          this.formInline.companyId = newName.deptId;
+        } else {
+          this.formInline.companyId = this.$store.getters.userInfo.dept.deptId
         }
 
         // 如果是通过机构信息点击进来 就用传过来的部门id
@@ -165,11 +166,12 @@ export default {
       isShowAdd: false,
       isShowUser: false,
       formInline: {
+        companyId: '',
         deptId: "",
         // phonenumber: "",
         nickName: "",
-        postDesc: "",
-        postIds: '',
+        // postDesc: "",
+        // postIds: '',
         isFilter: false
       },
       form: {
@@ -364,7 +366,6 @@ export default {
       // console.log(id[id.length - 1]);
       // this.formInline.deptId = id[id.length - 1]
       this.formInline.isFilter = true
-
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
       }
@@ -377,7 +378,7 @@ export default {
         type: "warning",
       })
         .then(() => {
-          reqUserDel(row.userId)
+          delEmployee(row.id)
             .then((res) => {
               // console.log({
               //   res: res,
@@ -406,7 +407,7 @@ export default {
     },
 
     handleEdit(row) {
-      this.$refs.details.getInfo(row.userId);
+      this.$refs.details.getInfo(row.id);
       this.$refs.details.setUrl("edit");
     },
     submitForm() {
@@ -447,12 +448,13 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      // console.log(param);
 
-      if (param.postIds) {
-        param.isFilter = true
-      }
+      // if (param.postIds) {
+      //   param.isFilter = true
+      // }
 
-      const res = await listUser(param);
+      const res = await geteMployeePage(param);
       this.table.datas = res.rows;
       // console.log(this.table.datas);
       // this.table.datas.map((item, i) => {

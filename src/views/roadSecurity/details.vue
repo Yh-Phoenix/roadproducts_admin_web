@@ -142,6 +142,16 @@
 
           <el-col :span="4">
             <div class="tb_item">
+              <div class="left">总里程:</div>
+              <div class="right" :title="detailInfo.roadTotalMileage+'KM'">
+                {{ detailInfo.roadTotalMileage  }}KM
+              </div>
+            </div>
+          </el-col>
+
+
+          <el-col :span="4">
+            <div class="tb_item">
               <div class="left">巡查车辆:</div>
               <div class="right" :title="detailInfo.patrolNub">
                 {{ detailInfo.patrolNub }}

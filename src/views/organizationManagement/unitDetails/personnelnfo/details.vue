@@ -25,7 +25,7 @@
             </el-form-item>
           </el-col> -->
         </el-row>
-        <el-row v-if="reqUrl == 'add'">
+        <!-- <el-row v-if="reqUrl == 'add'">
           <el-col :span="9">
             <el-form-item label="用户账号：" prop="userName">
               <el-input v-model="ruleForm.userName" maxlength="30" placeholder="请输入"></el-input>
@@ -38,7 +38,7 @@
             </el-form-item>
           </el-col>
 
-        </el-row>
+        </el-row> -->
         <el-row>
           <el-col :span="18">
             <el-form-item label="身份证号：" prop="idCard">
@@ -73,13 +73,14 @@
         <el-row>
           <el-col :span="9">
             <el-form-item label="所属部门：" prop="orgId">
-              <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" @input="change($event)">
-                <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
-                  :value="item.deptId"></el-option>
-              </el-select> -->
-              <el-cascader expand-trigger="hover" ref="cascader" :key="cascaderKey" popper-class='org_cascader' clearable
+
+              <!-- <el-cascader expand-trigger="hover" ref="cascader" :key="cascaderKey" popper-class='org_cascader' clearable
                 :options="DWList" @change="handleChange" :placeholder="pleasett"
-                :props="{ value: 'id', checkStrictly: true }"></el-cascader>
+                :props="{ value: 'id', checkStrictly: true }"></el-cascader> -->
+
+              <el-cascader clearable v-model="ruleForm.orgId" popper-class="org_cascader" ref="cascader" :key="cascaderKey"
+                :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                expand-trigger="hover"></el-cascader>
 
             </el-form-item>
 
@@ -91,6 +92,7 @@
                 <el-option v-for="item in optionsJobStatus" :key="item.value" :label="item.label" :value="item.value">
                 </el-option>
               </el-select> </el-form-item></el-col>
+
           <!-- <el-col :span="9">
             <el-form-item label="岗位：" prop="postIds">
               <el-select v-model="ruleForm.postIds" multiple placeholder="请选择岗位">
@@ -99,16 +101,14 @@
               </el-select> </el-form-item></el-col> -->
         </el-row>
         <el-row>
-          <el-col :span="9">
+          <!-- <el-col :span="9">
             <el-form-item label="角色" prop="roleIds">
               <el-select v-model="ruleForm.roleIds" multiple placeholder="请选择角色">
                 <el-option v-for="item in roleOptions" :key="item.roleId" :label="item.roleName"
                   :value="item.roleId"></el-option>
-              </el-select> </el-form-item></el-col>
+              </el-select> </el-form-item></el-col> -->
 
-          <el-col :span="9">
-            <el-form-item label="政治面貌：" prop="politicalStatus">
-              <el-input v-model="ruleForm.politicalStatus" placeholder="请输入" /></el-form-item></el-col>
+
 
         </el-row>
         <el-row>
@@ -125,8 +125,10 @@
             <el-form-item label="参加工作时间：" prop="startWorkTime">
               <el-date-picker v-model="ruleForm.startWorkTime" type="datetime" placeholder="请选择"
                 value-format="yyyy-MM-dd HH:mm" /></el-form-item></el-col>
-
           <el-col :span="9">
+            <el-form-item label="政治面貌：" prop="politicalStatus">
+              <el-input v-model="ruleForm.politicalStatus" placeholder="请输入" /></el-form-item></el-col>
+          <!-- <el-col :span="9">
             <el-form-item label="其他所属部门：" prop="secondDeptId">
 
               <el-cascader v-model="ruleForm.secondDeptId" popper-class="org_cascader" ref="otherCascader"
@@ -134,9 +136,33 @@
                 :props="{ value: 'id', checkStrictly: true, emitPath: false, multiple: true }"
                 expand-trigger="hover"></el-cascader>
             </el-form-item>
+          </el-col> -->
+
+        </el-row>
+
+
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="岗位:" prop="postIds">
+              <el-select v-model="ruleForm.postIds" multiple placeholder="请选择岗位">
+                <el-option v-for="item in postOptions" :key="item.postId" :label="item.postName" :value="item.postId"
+                  :disabled="item.status == 1"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="9">
+            <el-form-item label="合同：" prop="personContract">
+              <el-select v-model="ruleForm.personContract" placeholder="请选择">
+                <el-option v-for="item in  dict.type.person_contract" :key="item.value" :label="item.label"
+                  :value="item.value">
+                </el-option>
+              </el-select>
+            </el-form-item>
           </el-col>
 
         </el-row>
+
         <el-row>
           <el-form-item label="照片：" prop="">
             <upload :filesList="filesList" :objParams="{ atmLimit: 1 }" @returnRes="_returnRes"
@@ -195,7 +221,7 @@
 <script>
 import { TreeDept } from "@/api/system/dept";
 import { getDeptList, getSystemDeptList, getDictList, getSystemDeptLists, getPostList, noFilterDepartmentList } from "@/api/common.js";
-import { listUserAdd, listUserInfo } from "@/api/organizationManagement.js";
+import { listUserAdd, listUserInfo, addEmployee, geteMployeeInfo } from "@/api/organizationManagement.js";
 import upload from "@/components/upload/upload";
 import { getPublicKey } from "@/api/login";
 import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
@@ -235,6 +261,7 @@ const validatePhone = (rule, value, callback) => {
 
 export default {
   components: { upload },
+  dicts: ['person_contract'],
   props: {
     show: {
       type: Boolean,
@@ -322,6 +349,7 @@ export default {
         roadDesc: "",
         technicalLevel: "",
         remark: "",
+        personContract: ''
       },
       // -------------
       postList: [],
@@ -387,6 +415,7 @@ export default {
   },
   created() {
     // this.getData();
+    // console.log(this.dict.type.person_contract);
   },
   methods: {
 
@@ -397,7 +426,6 @@ export default {
 
     // 所属部门级联选择器
     handleChange(id) {
-      this.ruleForm.orgId = id[id.length - 1]
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
       }
@@ -406,7 +434,7 @@ export default {
 
     // 其他所属部门级联选择器
     otherHandleChange(id) {
-      console.log(this.ruleForm);
+      // console.log(this.ruleForm);
       // if (this.$refs.otherCascader) {
       //   this.$refs.otherCascader.dropDownVisible = false
       // }
@@ -484,6 +512,7 @@ export default {
       const res1 = await TreeDept(crow.deptId)
 
       // console.log(res1);
+      this.cascaderKey++
 
       // const res1 = await getDeptList({ parentId: crow.deptId, status: 0 });
       this.DWList = res1.data;
@@ -539,7 +568,7 @@ export default {
             encryptor.setPublicKey(res.data); // 设置公钥
             param.password = encryptor.encrypt(param.password);//加密
 
-            listUserAdd(param, mod).then((res) => {
+            addEmployee(param, mod).then((res) => {
               if (res.code == 200) {
                 this.$message({
                   message: "成功!",
@@ -571,8 +600,8 @@ export default {
       this.pleasett = '请选择'
       this.filesList = [];
       this.imgsList = [];
+      this.$refs.cascader.checkedValue = []
       this.$refs[formName].resetFields();
-      this.$refs.cascader.checkedValue = ''
 
       for (const key in this.ruleForm) {
         this.ruleForm[key] = undefined
@@ -597,23 +626,24 @@ export default {
     },
     async getInfo(id) {
       this.isShow = true;
-      const res = await listUserInfo(id);
+   
+      const res = await geteMployeeInfo({ id });
       this.ruleForm = res.data;
       this.ruleForm.orgId = res.data.deptId;
       this.ruleForm.postIds = res.postIds;
       this.ruleForm.roleIds = res.roleIds;
       this.ruleForm.sex = res.data.sex == 1 || res.data.sex == 0 ? String(res.data.sex) : '';
-      this.pleasett = this.ruleForm.dept.deptName
+      // this.pleasett = this.ruleForm.dept.deptName
       this.ruleForm.secondDeptId = res.data.secondDeptId ? String(res.data.secondDeptId).split(',').map(t => Number(t)) : []
 
       // console.log(this.ruleForm.secondDeptId);
 
-      this.$refs.cascader.checkedValue = [this.ruleForm.orgId]
+      // this.$refs.cascader.checkedValue = [this.ruleForm.orgId]
 
       // console.log(res);
 
       const { rows } = await getPostList()
-      this.postOptions = res.posts.length > 0 ? res.posts : rows;
+      this.postOptions = res?.posts?.length > 0 ? res.posts : rows;
       // console.log(this.postOptions);
 
       this.roleOptions = res.roles;
@@ -645,8 +675,8 @@ export default {
   },
 };
 </script>
+
 <style>
-.org_cascader .el-cascader-panel .el-checkbox,
 .org_cascader .el-cascader-panel .el-radio {
   width: 100%;
   height: 100%;
@@ -656,9 +686,6 @@ export default {
   right: 10px;
 }
 
-
-
-.org_cascader .el-cascader-panel .el-checkbox__input,
 .org_cascader .el-cascader-panel .el-radio__input {
   visibility: hidden;
 }
@@ -666,33 +693,26 @@ export default {
 .org_cascader .el-cascader-panel .el-cascader-node__postfix {
   top: 10px;
 }
-
-.password_error .el-form-item__error {
-  z-index: 1;
-}
-
-
 </style>
 
+
 <style scoped lang="scss">
+// ::v-deep.org_cascader ::v-deep.el-radio__inner {
+//   top: -18px;
+//   left: -19px;
+//   border-radius: 0;
+//   border: 0;
+//   width: 170px;
+//   height: 34px;
+//   background-color: transparent;
+//   cursor: pointer;
+//   box-sizing: border-box;
+//   position: absolute;
+// }
 
-
-::v-deep.org_cascader ::v-deep.el-radio__inner {
-  top: -18px;
-  left: -19px;
-  border-radius: 0;
-  border: 0;
-  width: 170px;
-  height: 34px;
-  background-color: transparent;
-  cursor: pointer;
-  box-sizing: border-box;
-  position: absolute;
-}
-
-::v-deep.org_cascader ::v-deep.el-radio__input.is-checked .el-radio__inner {
-  background: transparent;
-}
+// ::v-deep.org_cascader ::v-deep.el-radio__input.is-checked .el-radio__inner {
+//   background: transparent;
+// }
 
 
 .demo-ruleForm {

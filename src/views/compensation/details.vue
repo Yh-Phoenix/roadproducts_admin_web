@@ -32,7 +32,7 @@
             </div>
           </div>
           <!--          </div>-->
-        <!-- <div class="tb_list">
+          <!-- <div class="tb_list">
 
             <div class="tb_item">
               <div class="left">记录时间:</div>
@@ -61,11 +61,11 @@
         <div class="title">事故情况</div>
         <div class="container">
           <!--        <div class="tb_list">-->
-        <!-- <div class="tb_item">
+          <!-- <div class="tb_item">
             <div class="left">关联事件:</div>
             <div class="right">{{ detailInfo.accidentId }}</div>
                                 </div> -->
-        <!-- <div class="tb_item">
+          <!-- <div class="tb_item">
             <div class="left">事故类型:</div>
             <div class="right">{{ sglx.filter(e => e.dictValue == detailInfo.accidentType)[0] && sglx.filter(e =>
               e.dictValue
@@ -76,14 +76,13 @@
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">事故类型:</div>
-                <div class="right" :title="
-                  sglx.filter(
-                    (e) => e.dictValue == detailInfo.accidentType
-                  )[0] &&
+                <div class="right" :title="sglx.filter(
+                  (e) => e.dictValue == detailInfo.accidentType
+                )[0] &&
                   sglx.filter(
                     (e) => e.dictValue == detailInfo.accidentType
                   )[0].dictLabel
-                ">
+                  ">
                   {{
                     sglx.filter(
                       (e) => e.dictValue == detailInfo.accidentType
@@ -158,14 +157,13 @@
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">位置类型:</div>
-                <div class="right" :title="
-                  sgwz.filter(
-                    (e) => e.dictValue == detailInfo.accidentLocationType
-                  )[0] &&
+                <div class="right" :title="sgwz.filter(
+                  (e) => e.dictValue == detailInfo.accidentLocationType
+                )[0] &&
                   sgwz.filter(
                     (e) => e.dictValue == detailInfo.accidentLocationType
                   )[0].dictLabel
-                ">
+                  ">
                   {{
                     sgwz.filter(
                       (e) => e.dictValue == detailInfo.accidentLocationType
@@ -238,7 +236,7 @@
                 <div class="left">处理人:</div>
                 <div class="right">
                   {{ detailInfo.handlerDesc }}
-                <!-- {{
+                  <!-- {{
                     handlerList.filter((e) => e.userId == detailInfo.handler)[0] &&
                     handlerList.filter((e) => e.userId == detailInfo.handler)[0]
                       .nickName
@@ -303,7 +301,7 @@
 
 
 
-        <!-- <div class="tb_list" v-for="(item, index) in detailInfo.lossesInfoList" :key="index">
+          <!-- <div class="tb_list" v-for="(item, index) in detailInfo.lossesInfoList" :key="index">
           <div class="tb_item">
             <div style="margin-right:10px">{{ item.name }}:</div>
             <div class="right">{{ item.subtotal }}元</div>
@@ -331,7 +329,7 @@
       <div class="record">
         <div class="title">赔补偿记录</div>
         <div style="display: flex; margin-top: 35px">
-        <!-- <div class="tb_item item1">
+          <!-- <div class="tb_item item1">
             <div class="left">赔补偿类型:</div>
             <div class="right">
               {{
@@ -347,13 +345,13 @@
             <div class="left">开始处理时间:</div>
             <div class="right">{{ detailInfo.date }}</div>
           </div>
-        <!-- <div class="tb_item">
+          <!-- <div class="tb_item">
             <div class="left">办结情况:</div>
             <div class="right">
               {{ detailInfo.isHandle == 1 ? "办结" : "未办结" }}
             </div>
                                 </div> -->
-        <!-- <div class="tb_item">
+          <!-- <div class="tb_item">
             <div class="left">处理时间:</div>
             <div class="right">{{ detailInfo.time }}</div>
                                 </div> -->
@@ -363,11 +361,12 @@
           </div>
           <div class="tb_item">
             <div class="left">实收金额:</div>
-            <div class="right">{{ detailInfo.receivedAmount }}元</div>
+            <div class="right">{{ detailInfo.completionStatus == 0 ? 0 : detailInfo.receivedAmount }}元</div>
           </div>
           <div class="tb_item">
             <div class="left">未收金额:</div>
-            <div class="right">{{ detailInfo.unreceivedAmount }}元</div>
+            <div class="right">{{ detailInfo.completionStatus == 0 ? detailInfo.claimAmount : detailInfo.unreceivedAmount
+            }}元</div>
           </div>
         </div>
 
@@ -396,7 +395,7 @@
       <div v-if="!detailInfo.remark" class="document-list record">
         <div class="title">赔补偿文书</div>
 
-      <!-- <div class="document-title" style="margin: 15px auto ;width: 80%;">
+        <!-- <div class="document-title" style="margin: 15px auto ;width: 80%;">
           <el-button style="margin-left: 40px;" @click="lookUpBook(0)" type="primary">查看文书填报</el-button>
                               </div> -->
 
@@ -428,7 +427,7 @@
             </template>
           </vxe-grid>
         </div>
-      <!-- <div class="list-table" v-if="documentList.length > 0">
+        <!-- <div class="list-table" v-if="documentList.length > 0">
           <ul v-for="(d, i) in documentList" :key="i">
             <li>
               <div class="th">文书标题</div>
@@ -556,7 +555,7 @@
           <el-form-item label="审批结果" v-if="isApprove">
             <el-button @click="setBtnStatus(4)" :type="ruleForm.status == 4 ? 'warning' : ''">通过</el-button>
             <el-button @click="setBtnStatus(1)" :type="ruleForm.status == 1 ? 'warning' : ''">不通过</el-button>
-          <!-- <el-button @click="setBtnStatus(5)" :type="ruleForm.status == 5 ? 'primary' : ''">终止</el-button>
+            <!-- <el-button @click="setBtnStatus(5)" :type="ruleForm.status == 5 ? 'primary' : ''">终止</el-button>
                                 <el-button @click="setBtnStatus(7)" :type="ruleForm.status == 7 ? 'primary' : ''">忽略</el-button> -->
           </el-form-item>
           <el-form-item label="审批结果" v-else>
@@ -786,19 +785,19 @@ export default {
 
       this.status = res.data.status;
 
-      this.detailInfo.processInfoList.map((t, i) => {
-        if (t.status == 0) {
-          if (
-            (t.processId =
-              this.detailInfo.processInfoList[i + 1].processId &&
-              this.detailInfo.processInfoList[i + 1] &&
-              this.detailInfo.processInfoList[i + 1].status == 1)
-          ) {
-            this.detailInfo.processInfoList[i + 1].processType =
-              this.detailInfo.processInfoList[i + 1].processType + "（退回）";
-          }
-        }
-      });
+      // this.detailInfo.processInfoList.map((t, i) => {
+      //   if (t.status == 0) {
+      //     if (
+      //       (t.processId =
+      //         this.detailInfo.processInfoList[i + 1].processId &&
+      //         this.detailInfo.processInfoList[i + 1] &&
+      //         this.detailInfo.processInfoList[i + 1].status == 1)
+      //     ) {
+      //       this.detailInfo.processInfoList[i + 1].processType =
+      //         this.detailInfo.processInfoList[i + 1].processType + "（退回）";
+      //     }
+      //   }
+      // });
 
       // 文书上传的数据
       if (res.data.doc) {

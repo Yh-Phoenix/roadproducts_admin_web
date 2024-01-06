@@ -147,13 +147,13 @@
         </el-row>
 
 
-        <el-row>
+        <!-- <el-row>
           <el-col :span="24">
             <el-form-item label="身份证号" prop="idCard">
               <el-input v-model="form.idCard" placeholder="请输入身份证号码" />
             </el-form-item>
           </el-col>
-        </el-row>
+        </el-row> -->
 
 
         <el-row>
@@ -164,33 +164,51 @@
             </el-form-item>
           </el-col>
 
+          
+          <el-col :span="12">
+            <el-form-item label="其他所属部门：" prop="secondDeptId">
+
+              <treeselect v-model="form.secondDeptId" :options="deptOptions" :show-count="true" placeholder="请选择其他所属部门" />
+
+            </el-form-item>
+          </el-col>
+
         </el-row>
 
-        <el-row>
+        <!-- <el-row>
           <el-col :span="12">
             <el-form-item label="籍贯" prop="nativePlace">
               <el-input v-model="form.nativePlace" placeholder="请输入" /></el-form-item></el-col>
           <el-col :span="12">
             <el-form-item label="政治面貌" prop="politicalStatus">
               <el-input v-model="form.politicalStatus" placeholder="请输入" /></el-form-item></el-col>
-        </el-row>
+        </el-row> -->
 
 
         <el-row>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="性别">
               <el-select v-model="form.sex" placeholder="请选择性别" @change="sexChange">
                 <el-option v-for="dict in dict.type.sys_user_sex" :key="dict.value" :label="dict.label"
                   :value="dict.value"></el-option>
               </el-select>
             </el-form-item>
-          </el-col>
+          </el-col> -->
 
           <el-col :span="12">
             <el-form-item label="手机号码" prop="phonenumber">
               <el-input v-model="form.phonenumber" placeholder="请输入手机号码" maxlength="11" />
             </el-form-item>
           </el-col>
+
+          <el-col :span="12">
+          <el-form-item label="角色">
+            <el-select v-model="form.roleIds" multiple placeholder="请选择角色">
+              <el-option v-for="item in roleOptions" :key="item.roleId" :label="item.roleName" :value="item.roleId"
+                :disabled="item.status == 1"></el-option>
+            </el-select>
+          </el-form-item>
+        </el-col>
 
         </el-row>
 
@@ -211,23 +229,16 @@
 
 
         <el-row>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <el-form-item label="岗位">
               <el-select v-model="form.postIds" multiple placeholder="请选择岗位">
                 <el-option v-for="item in postOptions" :key="item.postId" :label="item.postName" :value="item.postId"
                   :disabled="item.status == 1"></el-option>
               </el-select>
             </el-form-item>
-          </el-col>
+          </el-col> -->
 
-          <el-col :span="12">
-            <el-form-item label="角色">
-              <el-select v-model="form.roleIds" multiple placeholder="请选择角色">
-                <el-option v-for="item in roleOptions" :key="item.roleId" :label="item.roleName" :value="item.roleId"
-                  :disabled="item.status == 1"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
+
 
           <!-- <el-col :span="12">
             <el-form-item label="状态">
@@ -242,7 +253,7 @@
         </el-row>
 
 
-        <el-row>
+        <!-- <el-row>
           <el-col :span="12">
             <el-form-item label="参加工作时间" prop="startWorkTime">
               <el-date-picker v-model="form.startWorkTime" type="datetime" placeholder="请选择"
@@ -251,7 +262,7 @@
             <el-form-item label="进入本企时间" prop="joinUsTime">
               <el-date-picker v-model="form.joinUsTime" type="datetime" placeholder="请选择"
                 value-format="yyyy-MM-dd HH:mm" /></el-form-item></el-col>
-        </el-row>
+        </el-row> -->
 
         <el-row>
           <el-form-item label="照片" prop="avatar">
@@ -305,6 +316,7 @@ import { getToken } from "@/utils/auth";
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 import upload from "@/components/upload/upload";
+import {  noFilterDepartmentList } from "@/api/common.js";
 
 import { getPublicKey } from "@/api/login";
 import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
@@ -441,7 +453,7 @@ export default {
     this.getList();
     this.getDeptTree();
     this.getConfigKey("sys.user.initPassword").then(response => {
-      this.initPassword = response.msg;
+      // this.initPassword = response.msg;
     });
   },
   methods: {

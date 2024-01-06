@@ -68,18 +68,44 @@ export const constantRoutes = [
     component: () => import('@/views/error/401'),
     hidden: true
   },
-//   {
-//   path: '/allMessage',
-//   component: Layout,
-//   redirect: 'allMessage',
-//   children: [
-//     {
-//       path: '/allMessage',
-//       component: () => import('@/views/allMessage'),
-//     },
-//   ]
-// },
- 
+  // 人员信息表格详情页
+  {
+    path: '/organizationManagement/information/details',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/organizationManagement/information/details',
+        component: () => import('@/views/organizationManagement/personnelManagement/information'),
+      },
+    ]
+  },
+  // 车辆信息表格详情页
+  {
+    path: '/organizationManagement/information/vehicleDetails',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/organizationManagement/information/vehicleDetails',
+        component: () => import('@/views/organizationManagement/vehicleManagement/information'),
+      },
+    ]
+  },
+
+
+  //   {
+  //   path: '/allMessage',
+  //   component: Layout,
+  //   redirect: 'allMessage',
+  //   children: [
+  //     {
+  //       path: '/allMessage',
+  //       component: () => import('@/views/allMessage'),
+  //     },
+  //   ]
+  // },
+
   {
     path: '',
     component: Layout,
@@ -111,7 +137,7 @@ export const constantRoutes = [
 
 // 动态路由，基于用户权限动态去加载
 export const dynamicRoutes = [
-  
+
   {
     path: '/system/user-auth',
     component: Layout,

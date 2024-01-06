@@ -622,26 +622,33 @@
             </div>
           </el-row>
 
-          <el-col :span="5">
+          <el-col :span="4">
+            <div class="tb_item">
+              <div class="left">基价:</div>
+              <div class="right" :title="r.basePrice">{{ r.basePrice }}</div>
+            </div>
+          </el-col>
+
+          <el-col :span="4">
             <div class="tb_item">
               <div class="left">基本救援费用:</div>
               <div class="right" :title="r.baseCost">{{ r.baseCost }}</div>
             </div>
           </el-col>
-          <el-col :span="5">
+          <el-col :span="4">
             <div class="tb_item">
               <div class="left">其他救援服务:</div>
               <div class="right" :title="r.otherService">{{ r.otherService }}
               </div>
             </div>
           </el-col>
-          <el-col :span="5">
+          <el-col :span="4">
             <div class="tb_item">
               <div class="left">其它救援费用:</div>
               <div class="right" :title="r.otherCost">{{ r.otherCost }}</div>
             </div>
           </el-col>
-          <el-col :span="5">
+          <el-col :span="4">
             <div class="tb_item">
               <div class="left">总计:</div>
               <div class="right" :title="r.totalCost">{{ r.totalCost }}</div>

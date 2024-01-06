@@ -138,7 +138,8 @@
             <el-row>
               <el-col :span="9">
                 <el-form-item label="所属互通：" prop="interFlowId">
-                  <el-select v-model="ruleForm.interFlowId" placeholder="请选择" @change="changeInterFlowDesc">
+                  <el-select v-model="ruleForm.interFlowId" placeholder="请选择" @focus="showrampDesc2"
+                    @change="changeInterFlowDesc">
                     <el-option :label="item.interFlowDesc" :value="item.id" v-for="item in interFlowDescList"
                       :key="item.id"></el-option>
                   </el-select>
@@ -146,9 +147,9 @@
               </el-col>
 
               <el-col :span="9">
-                <el-form-item label="匝道名称（方向）：" prop="rampDir">
-                  <el-select v-model="ruleForm.rampDir" placeholder="请选择" @change="changeRampDesc" @focus="showrampDesc">
-                    <el-option :label="item.rampDesc" :value="item.rampId" v-for="item in rampDescList"
+                <el-form-item label="匝道名称（方向）：" prop="rampId">
+                  <el-select v-model="ruleForm.rampId" placeholder="请选择" @change="changeRampDesc" @focus="showrampDesc">
+                    <el-option :label="item.rampCode + item.rampDesc" :value="item.rampId" v-for="item in rampDescList"
                       :key="item.rampId"></el-option>
                   </el-select>
                 </el-form-item>
@@ -226,8 +227,8 @@
             </el-row>
             <el-row>
               <el-col :span="9">
-                <el-form-item label="拍摄时间：" prop="picPickTime">
-                  <el-date-picker v-model="ruleForm.picPickTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                <el-form-item label="拍摄时间：" prop="picTime">
+                  <el-date-picker v-model="ruleForm.picTime" type="date" value-format="yyyy-MM-dd"
                     placeholder="选择日期时间">
                   </el-date-picker>
                 </el-form-item>
@@ -327,7 +328,7 @@ export default {
         culvertLength: "",
         culvertSpan: "",
         culvertHeight: "",
-        picPickTime: "",
+        picTime: "",
         pic: '',
         bridgeDesc: "",
         bridgeCode: "",
@@ -523,7 +524,8 @@ export default {
       this.rampDescList.forEach((ele) => {
         if (ele.rampId == val) {
           this.ruleForm.rampName = ele.rampName;
-          // this.ruleForm.rampCode = ele.rampCode;
+          this.ruleForm.rampCode = ele.rampCode || '';
+          this.ruleForm.rampDesc = ele.rampDesc
         }
       });
     },
@@ -539,8 +541,20 @@ export default {
       // console.log(res);
       this.rampDescList = res.rows;
     },
+
+    // 所属互通下拉
+    showrampDesc2(val) {
+      if (!this.ruleForm.roadDesc) {
+        this.$message({
+          message: "请选择路线名称",
+          type: "warning",
+        });
+      }
+    },
+
     // 出现匝道方向下拉
     showrampDesc(val) {
+
       if (!this.ruleForm.interFlowId) {
         this.$message({
           message: "请选择所属互通",
@@ -578,15 +592,15 @@ export default {
       this.WZLXList = res14.rows;
       const res16 = await getDictList({ dictType: "culvert_corss_type" });
       this.crossTypeList = res16.rows;
-      const res15 = await reqMainLineRampDownList({ relationId: '111' });
-      this.interFlowDescList = res15;
-      // console.log(res15)
+
     },
-    setInitPage(e) {
+    async setInitPage(e) {
+      // console.log(e);
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.roadList[i].id == e) {
+          // console.log(this.roadList[i]);
           this.ruleForm.roadCode = this.roadList[i].roadCode;
-
+          this.ruleForm.roadId = this.roadList[i].id;
           this.ruleForm.technicalLevel = this.roadList[i].technicalLevel;
           // this.setZDID(this.ruleForm.companyId);
           // this.ruleForm.orgId = this.roadList[i].orgId;
@@ -596,6 +610,11 @@ export default {
           break;
         }
       }
+
+      const res15 = await reqMainLineRampDownList({ relationId: '111', roadId: e });
+      this.interFlowDescList = res15;
+      // console.log(res15)
+
     },
     async getData() {
       const user = this.$store.getters.userInfo;
@@ -729,12 +748,18 @@ export default {
       this.imgsList = [];
       this.filesList = [];
       const res = await reqRoadCulvertInfoInfo(id);
+      const res15 = await reqMainLineRampDownList({ relationId: '111', roadId: res.data.roadId });
+      this.interFlowDescList = res15;
       // this.setZDID(res.data.companyId);
-      this.getrampDesc(res.data.rampId);
+      this.getrampDesc(res.data.interFlowId);
       this.ruleForm = res.data;
+
+
+
       // 将值转成字符串 因为下拉框的value是字符串
       this.ruleForm.culvertTypeId = this.ruleForm.culvertTypeId ? String(this.ruleForm.culvertTypeId) : ''
       this.ruleForm.locationTypeId = this.ruleForm.locationTypeId ? String(this.ruleForm.locationTypeId) : ''
+      this.ruleForm.rampId = this.ruleForm.rampId ? String(this.ruleForm.rampId) : ''
       // this.ruleForm.rampDir = this.ruleForm.rampDir? String(this.ruleForm.rampDir):''
       this.ruleForm.crossTypeId = this.ruleForm.crossTypeId ? String(this.ruleForm.crossTypeId) : ''
       // console.log(res);

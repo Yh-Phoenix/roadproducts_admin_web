@@ -3981,27 +3981,27 @@ export default {
     },
     // 文书下载
     downloadDoc(item, name) {
-      downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
-        name + ".docx")
+      // downloadGet(`/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
+      //   name + ".docx")
       // if(this.editNum ==14) {
       //   this.$message.error('请先编辑文书！')
       // }else{
-      // axios({
-      //   method: "get",
-      //   headers: { Authorization: "Bearer " + getToken() },
-      //   url:
-      //     process.env.VUE_APP_BASE_API +
-      //     `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
-      // }).then((res) => {
-      //   console.log(res);
-      //     let arr = res.headers["content-disposition"].split(".")[1];
-      //     let arr1 = arr.split(";")[0];
-      //     downloadGet(
-      //       `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
-      //       name + "." + arr1
-      //     );
+      axios({
+        method: "get",
+        headers: { Authorization: "Bearer " + getToken() },
+        url:
+          process.env.VUE_APP_BASE_API +
+          `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
+      }).then((res) => {
+        console.log(res);
+          let arr = res.headers["content-disposition"].split(".")[1];
+          let arr1 = arr.split(";")[0];
+          downloadGet(
+            `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
+            name + "." + arr1
+          );
 
-      // });
+      });
       // }
     },
     //   全部文书下载

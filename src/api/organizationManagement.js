@@ -16,6 +16,66 @@ export function departmentDetails(companyId) {
   })
 }
 
+// <员工管理(人员信息 01-05 新换接口)
+// 查询员工列表
+export function geteMployeePage(data) {
+  let { pageNum = 1, pageSize = 10 } = data
+  delete data.pageNum
+  delete data.pageSize
+  return request({
+    url: `/roadProducts/employee/page?pageSize=${pageSize}&pageNum=${pageNum}`,
+    method: 'post',
+    data: data
+  })
+}
+
+// 查询员工列表
+// export function geteMployeeList(data) {
+//   return request({
+//     url: `/roadProducts/employee/list`,
+//     method: 'post',
+//     data: data
+//   })
+// }
+
+// 获取员工详细信息
+export function geteMployeeInfo(data) {
+  return request({
+    url: `/roadProducts/employee/${data.id}`,
+    method: 'get',
+    params: data
+  })
+}
+
+// 新增员工信息 新增和编辑用同一接口 需要传请求类型 Post：新增 Put：修改
+export function addEmployee(data,mod) {
+  return request({
+    url: `/roadProducts/employee`,
+    method: mod,
+    data: data
+  })
+}
+
+// 编辑员工信息
+// export function editEmployee(data) {
+//   return request({
+//     url: `/roadProducts/employee`,
+//     method: 'PUT',
+//     data: data
+//   })
+// }
+
+// 删除员工信息
+export function delEmployee(ids) {
+  return request({
+    url: `/roadProducts/employee/${ids}`,
+    method: 'DELETE',
+  })
+}
+
+
+// 员工管理>
+
 // 路线名称列表
 export function reqMainRoadInfoList(data) {
   return request({
@@ -115,7 +175,7 @@ export function reqAllRoadInfo(data) {
   return request({
     url: `/orgManager/count/getAllRoadInfo`,
     method: 'get',
-    params:data
+    params: data
   })
 }
 // 路产概况-路产概况

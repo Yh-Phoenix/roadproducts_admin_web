@@ -14,7 +14,7 @@
 
             <el-row>
                 <el-col :span="20" style="display: flex;justify-content: end;padding: 15px 25px; margin: 0 auto; ">
-                    编号 （ {{ currentYear }} ） 年（{{ data.caseNumber }}）号
+                    编号 （ {{ data.caseYear }} ） 年（{{ data.caseNumber }}）号
                 </el-col>
             </el-row>
 
@@ -150,10 +150,10 @@ export default {
     },
 
     computed: {
-        currentYear() {
-            let date = (this.data.inners && this.data.inners.length > 0) ? this.data.inners[0].sdrq.slice(0, 4) : ''
-            return date;
-        },
+        // currentYear() {
+        //     let date = (this.data.inners && this.data.inners.length > 0) ? this.data.inners[0].sdrq.slice(0, 4) : ''
+        //     return date;
+        // },
 
     },
 

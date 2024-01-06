@@ -52,7 +52,7 @@
         <div>No:{{ info.businessId }}</div>
       </div>
 
-      <div class="th1">
+      <div class="th1" v-if="info.companyDesc == '榆和公司'">
         <span class="left">创建人员</span>
         <span style="flex: 7">{{ info.creatorName }}</span>
         <span class="left">创建时间</span>
@@ -235,16 +235,16 @@
         <span class="name">巡查人员签名</span>
         <span class="text">{{ info.patrolUserName }}</span>
       </div>
-      <div class="th1 ">
+      <div class="th1 " :class="{ 'th7': info.companyDesc != '榆和公司' }">
         <span class="name">备注</span>
         <span> {{ info.remark }} </span>
       </div>
-      
-      <div class="th1 th7">
+
+      <div class="th1 th7" v-if="info.companyDesc == '榆和公司'">
         <span class="left">审核人</span>
-        <span style="flex: 7">{{ info.creatorName }}</span>
+        <span style="flex: 7">{{ processInfo.userName }}</span>
         <span class="left">审核时间</span>
-        <span style="flex: 4.5">{{ info.createTime }}</span>
+        <span style="flex: 4.5">{{ processInfo.processTime }}</span>
       </div>
 
       <div class="line" style="margin: 150px 0">
@@ -398,6 +398,10 @@ export default {
       },
       info: {},
       patrolTypeDescList: [],
+      processInfo: {
+        userName: '',
+        processTime: ''
+      }
     };
   },
   mounted() {
@@ -428,6 +432,12 @@ export default {
           this.patrolTypeDescList[t.patrolType] = t.patrolTypeDesc;
         });
 
+        this.info.processList.map(t => {
+          if (t.processStatus == '审核通过') {
+             this.processInfo.userName = t.userName
+             this.processInfo.processTime = t.processTime
+          }
+        })
         // console.log(this.patrolTypeDescList);
       }
     },

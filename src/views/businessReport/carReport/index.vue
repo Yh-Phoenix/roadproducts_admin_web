@@ -51,6 +51,9 @@
         <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="700"
           @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas"
           @cell-click="cellClickEvent">
+          <template #operation="{ row }">
+            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)" style="cursor: pointer;color: #1890ff;">详情</span>
+          </template>
         </vxe-grid>
       </div>
     </div>
@@ -98,6 +101,10 @@
         <vxe-grid border :span-method="colspanMethod" resizable auto-resize max-height="700"
           @page-change="handlePageChange" :loading="table1.loading" :columns="column1s" :data="table1.datas"
           @cell-click="cellClickEvent">
+
+          <template #operation="{ row }">
+            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)" style="cursor: pointer;color: #1890ff;">详情</span>
+          </template>
         </vxe-grid>
       </div>
     </div>
@@ -231,7 +238,12 @@ export default {
               { field: 'qzQTCount', title: '其它', align: "center", },
             ]
           }]
-        }
+        },
+        {
+          title: "操作",
+          slots: { default: 'operation' },
+          align: "center",
+        },
       ],
       column1s: [
         {
@@ -360,6 +372,11 @@ export default {
             },
           ]
         },
+        {
+          title: "操作",
+          slots: { default: 'operation' },
+          align: "center",
+        },
       ],
 
       // 判断是否是公司
@@ -396,6 +413,17 @@ export default {
   },
 
   methods: {
+
+    goDetails(data) {
+      console.log(data);
+      this.$router.push({
+        path: '/organizationManagement/information/vehicleDetails',
+        query: {
+          companyId: data.companyId,
+          orgId: data.deptId || ''
+        }
+      })
+    },
 
     // 列表单元格样式
     tableCellStyle({ row, column, rowIndex, columnIndex }) {
@@ -501,7 +529,12 @@ export default {
                 { field: 'qzQTCount', title: '其它', align: "center", },
               ]
             }]
-          }
+          },
+          {
+            title: "操作",
+            slots: { default: 'operation' },
+            align: "center",
+          },
         ]
         const res2 = await getSystemDeptListsByAncest({ ancestors: this.formInline.companyId, status: 0 });
         this.departmentList = res2.data
@@ -651,6 +684,11 @@ export default {
                 ]
               },
             ]
+          },
+          {
+            title: "操作",
+            slots: { default: 'operation' },
+            align: "center",
           },
         ]
         this.getData1()

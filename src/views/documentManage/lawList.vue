@@ -47,12 +47,12 @@
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="归属" prop="model" v-if="form.attchType == '2'">
+          <!-- <el-form-item label="归属" prop="model" v-if="form.attchType == '2'">
             <el-select v-model="form.model" placeholder="请选择">
               <el-option v-for="item in modelList" :key="item.value" :label="item.label" :value="item.value">
               </el-option>
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
           <!-- <el-form-item label="模块名" prop="modelName">
             <el-select v-model="form.modelName" placeholder="请选择">
               <el-option v-for="item in attchModelNameList" :key="item.dictValue" :label="item.dictLabel"
@@ -182,6 +182,10 @@ export default {
     this.getTypeList()
   },
   methods: {
+
+
+    
+
     submitForm(formName) {
       this.$refs[formName].validate(async (valid) => {
         if (valid) {

@@ -81,6 +81,7 @@ export default {
                         zdNum: 13,
                         zdzbNum: 191,
                         qzNum: 79,
+                        id: 10030
                     },
                     {
                         seq: 2,
@@ -90,6 +91,8 @@ export default {
                         zdNum: 7,
                         zdzbNum: 120,
                         qzNum: 25,
+                        id: 10031
+
                     },
                     {
                         seq: 3,
@@ -99,6 +102,7 @@ export default {
                         zdNum: 10,
                         zdzbNum: 216,
                         qzNum: 49,
+                        id: 10008
                     },
                     {
                         seq: 4,
@@ -108,6 +112,7 @@ export default {
                         zdNum: 6,
                         zdzbNum: 85,
                         qzNum: 10,
+                        id: 10032
                     },
                     {
                         seq: 5,
@@ -117,6 +122,7 @@ export default {
                         zdNum: 3,
                         zdzbNum: 71,
                         qzNum: 9,
+                        id: 10033
                     },
                     {
                         seq: 6,
@@ -126,6 +132,7 @@ export default {
                         zdNum: 11,
                         zdzbNum: 155,
                         qzNum: 22,
+                        id: 10002
                     },
                     {
                         seq: 7,
@@ -135,6 +142,7 @@ export default {
                         zdNum: 7,
                         zdzbNum: 138,
                         qzNum: 0,
+                        id: 10034
                     },
                     {
                         seq: 8,
@@ -144,6 +152,7 @@ export default {
                         zdNum: 5,
                         zdzbNum: 57,
                         qzNum: 6,
+                        id: 10035
                     },
                     {
                         seq: 9,
@@ -153,6 +162,7 @@ export default {
                         zdNum: 5,
                         zdzbNum: 62,
                         qzNum: 20,
+                        id: 10036
                     },
                     {
                         seq: 10,
@@ -162,6 +172,7 @@ export default {
                         zdNum: 5,
                         zdzbNum: 84,
                         qzNum: 15,
+                        id: 203
                     },
                     {
                         seq: 11,
@@ -171,6 +182,7 @@ export default {
                         zdNum: 6,
                         zdzbNum: 81,
                         qzNum: 19,
+                        id: 10038
                     },
                     {
                         seq: 12,
@@ -180,6 +192,7 @@ export default {
                         zdNum: 13,
                         zdzbNum: 244,
                         qzNum: 40,
+                        id: 10040
                     },
                     {
                         gsName: '小计',
@@ -199,6 +212,7 @@ export default {
                         zdNum: 2,
                         zdzbNum: 26,
                         qzNum: 0,
+                        id: 10191
                     },
                     {
                         seq: 2,
@@ -208,6 +222,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 4,
+                        id: 10216
                     },
                     {
                         seq: 3,
@@ -217,6 +232,7 @@ export default {
                         zdNum: 2,
                         zdzbNum: 31,
                         qzNum: 9,
+                        id: 10193
                     },
                     {
                         seq: 4,
@@ -226,6 +242,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 3,
+                        id: 10202
                     },
                     {
                         seq: 5,
@@ -235,6 +252,7 @@ export default {
                         zdNum: 1,
                         zdzbNum: 8,
                         qzNum: 11,
+                        id: 10200
                     },
                     {
                         seq: 6,
@@ -244,6 +262,7 @@ export default {
                         zdNum: 2,
                         zdzbNum: 19,
                         qzNum: 7,
+                        id: 10197
                     },
                     {
                         seq: 7,
@@ -253,6 +272,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 17,
+                        id: 10207
                     },
                     {
                         seq: 8,
@@ -262,6 +282,7 @@ export default {
                         zdNum: 3,
                         zdzbNum: 56,
                         qzNum: 7,
+                        id: 10209
                     },
                     {
                         seq: 9,
@@ -271,6 +292,7 @@ export default {
                         zdNum: 2,
                         zdzbNum: 24,
                         qzNum: 19,
+                        id: 10205
                     },
                     {
                         seq: 10,
@@ -280,6 +302,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 10,
+                        id: 10214
                     },
                     {
                         seq: 11,
@@ -289,6 +312,7 @@ export default {
                         zdNum: 3,
                         zdzbNum: 59,
                         qzNum: 21,
+                        id: 10149
                     },
                     {
                         seq: 12,
@@ -298,6 +322,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 0,
+                        id: 10248
                     },
                     {
                         seq: 13,
@@ -307,6 +332,7 @@ export default {
                         zdNum: 1,
                         zdzbNum: 8,
                         qzNum: 8,
+                        id: 10247
                     },
                     {
                         seq: 14,
@@ -316,6 +342,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 4,
+                        id: 10189
                     },
                     {
                         gsName: '小计',
@@ -360,6 +387,7 @@ export default {
                 zdNum: 13,
                 zdzbNum: 191,
                 qzNum: 79,
+                id: 10030
             },
             {
                 seq: 2,
@@ -369,6 +397,8 @@ export default {
                 zdNum: 7,
                 zdzbNum: 120,
                 qzNum: 25,
+                id: 10031
+
             },
             {
                 seq: 3,
@@ -378,6 +408,7 @@ export default {
                 zdNum: 10,
                 zdzbNum: 216,
                 qzNum: 49,
+                id: 10008
             },
             {
                 seq: 4,
@@ -387,6 +418,7 @@ export default {
                 zdNum: 6,
                 zdzbNum: 85,
                 qzNum: 10,
+                id: 10032
             },
             {
                 seq: 5,
@@ -396,6 +428,7 @@ export default {
                 zdNum: 3,
                 zdzbNum: 71,
                 qzNum: 9,
+                id: 10033
             },
             {
                 seq: 6,
@@ -405,6 +438,7 @@ export default {
                 zdNum: 11,
                 zdzbNum: 155,
                 qzNum: 22,
+                id: 10002
             },
             {
                 seq: 7,
@@ -414,6 +448,7 @@ export default {
                 zdNum: 7,
                 zdzbNum: 138,
                 qzNum: 0,
+                id: 10034
             },
             {
                 seq: 8,
@@ -423,6 +458,7 @@ export default {
                 zdNum: 5,
                 zdzbNum: 57,
                 qzNum: 6,
+                id: 10035
             },
             {
                 seq: 9,
@@ -432,6 +468,7 @@ export default {
                 zdNum: 5,
                 zdzbNum: 62,
                 qzNum: 20,
+                id: 10036
             },
             {
                 seq: 10,
@@ -441,6 +478,7 @@ export default {
                 zdNum: 5,
                 zdzbNum: 84,
                 qzNum: 15,
+                id: 203
             },
             {
                 seq: 11,
@@ -450,6 +488,7 @@ export default {
                 zdNum: 6,
                 zdzbNum: 81,
                 qzNum: 19,
+                id: 10038
             },
             {
                 seq: 12,
@@ -459,6 +498,7 @@ export default {
                 zdNum: 13,
                 zdzbNum: 244,
                 qzNum: 40,
+                id: 10040
             },
             {
                 gsName: '小计',
@@ -478,6 +518,7 @@ export default {
                 zdNum: 2,
                 zdzbNum: 26,
                 qzNum: 0,
+                id: 10191
             },
             {
                 seq: 2,
@@ -487,6 +528,7 @@ export default {
                 zdNum: 0,
                 zdzbNum: 0,
                 qzNum: 4,
+                id: 10216
             },
             {
                 seq: 3,
@@ -496,6 +538,7 @@ export default {
                 zdNum: 2,
                 zdzbNum: 31,
                 qzNum: 9,
+                id: 10193
             },
             {
                 seq: 4,
@@ -505,6 +548,7 @@ export default {
                 zdNum: 0,
                 zdzbNum: 0,
                 qzNum: 3,
+                id: 10202
             },
             {
                 seq: 5,
@@ -514,6 +558,7 @@ export default {
                 zdNum: 1,
                 zdzbNum: 8,
                 qzNum: 11,
+                id: 10200
             },
             {
                 seq: 6,
@@ -523,6 +568,7 @@ export default {
                 zdNum: 2,
                 zdzbNum: 19,
                 qzNum: 7,
+                id: 10197
             },
             {
                 seq: 7,
@@ -532,6 +578,7 @@ export default {
                 zdNum: 0,
                 zdzbNum: 0,
                 qzNum: 17,
+                id: 10207
             },
             {
                 seq: 8,
@@ -541,6 +588,7 @@ export default {
                 zdNum: 3,
                 zdzbNum: 56,
                 qzNum: 7,
+                id: 10209
             },
             {
                 seq: 9,
@@ -550,6 +598,7 @@ export default {
                 zdNum: 2,
                 zdzbNum: 24,
                 qzNum: 19,
+                id: 10205
             },
             {
                 seq: 10,
@@ -559,6 +608,7 @@ export default {
                 zdNum: 0,
                 zdzbNum: 0,
                 qzNum: 10,
+                id: 10214
             },
             {
                 seq: 11,
@@ -568,6 +618,7 @@ export default {
                 zdNum: 3,
                 zdzbNum: 59,
                 qzNum: 21,
+                id: 10149
             },
             {
                 seq: 12,
@@ -577,6 +628,7 @@ export default {
                 zdNum: 0,
                 zdzbNum: 0,
                 qzNum: 0,
+                id: 10248
             },
             {
                 seq: 13,
@@ -586,6 +638,7 @@ export default {
                 zdNum: 1,
                 zdzbNum: 8,
                 qzNum: 8,
+                id: 10247
             },
             {
                 seq: 14,
@@ -595,6 +648,7 @@ export default {
                 zdNum: 0,
                 zdzbNum: 0,
                 qzNum: 4,
+                id: 10189
             },
             {
                 gsName: '小计',
@@ -622,10 +676,12 @@ export default {
     methods: {
 
         detailsView(row) {
+            // let companyDesc = row.gsName.split('集团')[row.gsName.split('集团').length-1]
+            // console.log(row.gsName.split('集团'));
             this.$router.push({
                 path: '/organizationManagement/organizational/informationDetails',
                 query: {
-                    companyDesc: row.gsName
+                    companyId:row.id
                 }
             })
         },
@@ -642,6 +698,7 @@ export default {
                         zdNum: 13,
                         zdzbNum: 191,
                         qzNum: 79,
+                        id: 10030
                     },
                     {
                         seq: 2,
@@ -651,6 +708,8 @@ export default {
                         zdNum: 7,
                         zdzbNum: 120,
                         qzNum: 25,
+                        id: 10031
+
                     },
                     {
                         seq: 3,
@@ -660,6 +719,7 @@ export default {
                         zdNum: 10,
                         zdzbNum: 216,
                         qzNum: 49,
+                        id: 10008
                     },
                     {
                         seq: 4,
@@ -669,6 +729,7 @@ export default {
                         zdNum: 6,
                         zdzbNum: 85,
                         qzNum: 10,
+                        id: 10032
                     },
                     {
                         seq: 5,
@@ -678,6 +739,7 @@ export default {
                         zdNum: 3,
                         zdzbNum: 71,
                         qzNum: 9,
+                        id: 10033
                     },
                     {
                         seq: 6,
@@ -687,6 +749,7 @@ export default {
                         zdNum: 11,
                         zdzbNum: 155,
                         qzNum: 22,
+                        id: 10002
                     },
                     {
                         seq: 7,
@@ -696,6 +759,7 @@ export default {
                         zdNum: 7,
                         zdzbNum: 138,
                         qzNum: 0,
+                        id: 10034
                     },
                     {
                         seq: 8,
@@ -705,6 +769,7 @@ export default {
                         zdNum: 5,
                         zdzbNum: 57,
                         qzNum: 6,
+                        id: 10035
                     },
                     {
                         seq: 9,
@@ -714,6 +779,7 @@ export default {
                         zdNum: 5,
                         zdzbNum: 62,
                         qzNum: 20,
+                        id: 10036
                     },
                     {
                         seq: 10,
@@ -723,6 +789,7 @@ export default {
                         zdNum: 5,
                         zdzbNum: 84,
                         qzNum: 15,
+                        id: 203
                     },
                     {
                         seq: 11,
@@ -732,6 +799,7 @@ export default {
                         zdNum: 6,
                         zdzbNum: 81,
                         qzNum: 19,
+                        id: 10038
                     },
                     {
                         seq: 12,
@@ -741,6 +809,7 @@ export default {
                         zdNum: 13,
                         zdzbNum: 244,
                         qzNum: 40,
+                        id: 10040
                     },
                     {
                         gsName: '小计',
@@ -760,6 +829,7 @@ export default {
                         zdNum: 2,
                         zdzbNum: 26,
                         qzNum: 0,
+                        id: 10191
                     },
                     {
                         seq: 2,
@@ -769,6 +839,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 4,
+                        id: 10216
                     },
                     {
                         seq: 3,
@@ -778,6 +849,7 @@ export default {
                         zdNum: 2,
                         zdzbNum: 31,
                         qzNum: 9,
+                        id: 10193
                     },
                     {
                         seq: 4,
@@ -787,6 +859,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 3,
+                        id: 10202
                     },
                     {
                         seq: 5,
@@ -796,6 +869,7 @@ export default {
                         zdNum: 1,
                         zdzbNum: 8,
                         qzNum: 11,
+                        id: 10200
                     },
                     {
                         seq: 6,
@@ -805,6 +879,7 @@ export default {
                         zdNum: 2,
                         zdzbNum: 19,
                         qzNum: 7,
+                        id: 10197
                     },
                     {
                         seq: 7,
@@ -814,6 +889,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 17,
+                        id: 10207
                     },
                     {
                         seq: 8,
@@ -823,6 +899,7 @@ export default {
                         zdNum: 3,
                         zdzbNum: 56,
                         qzNum: 7,
+                        id: 10209
                     },
                     {
                         seq: 9,
@@ -832,6 +909,7 @@ export default {
                         zdNum: 2,
                         zdzbNum: 24,
                         qzNum: 19,
+                        id: 10205
                     },
                     {
                         seq: 10,
@@ -841,6 +919,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 10,
+                        id: 10214
                     },
                     {
                         seq: 11,
@@ -850,6 +929,7 @@ export default {
                         zdNum: 3,
                         zdzbNum: 59,
                         qzNum: 21,
+                        id: 10149
                     },
                     {
                         seq: 12,
@@ -859,6 +939,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 0,
+                        id: 10248
                     },
                     {
                         seq: 13,
@@ -868,6 +949,7 @@ export default {
                         zdNum: 1,
                         zdzbNum: 8,
                         qzNum: 8,
+                        id: 10247
                     },
                     {
                         seq: 14,
@@ -877,6 +959,7 @@ export default {
                         zdNum: 0,
                         zdzbNum: 0,
                         qzNum: 4,
+                        id: 10189
                     },
                     {
                         gsName: '小计',

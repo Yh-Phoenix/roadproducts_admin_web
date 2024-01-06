@@ -221,7 +221,6 @@ export default {
 
     // 监听起点和终点桩号计算值的变换
     mainRoadDistance(n, o) {
-
       this.ruleForm.mainRoadDistance = n ? n.toFixed(3) : ''
     }
 
@@ -234,7 +233,7 @@ export default {
         num = (this.ruleForm.endLineKmLevel * 1 + this.ruleForm.endLineMLevel / 1000) - (this.ruleForm.startLineKmLevel * 1 + this.ruleForm.startLineMLevel / 1000)
       }
 
-      return num;
+      return Math.abs(num);
     },
 
   },

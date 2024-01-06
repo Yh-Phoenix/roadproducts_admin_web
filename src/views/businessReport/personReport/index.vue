@@ -29,15 +29,18 @@
           <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
       </el-form>
-      <el-row>
+      <!-- <el-row>
         <el-button type="primary" @click="exportReport()">导出报表<i class="el-icon-arrow-right"></i></el-button>
-      </el-row>
+      </el-row> -->
     </div>
     <!-- 表格数据 -->
     <div>
       <!-- :pager-config="table.page" 分页功能(暂时不要) -->
       <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="800"
         @page-change="handlePageChange" @cell-click="cellClickEvent" :columns="columns" :data="table.datas">
+        <template #operation="{ row }">
+          <span @click="goInformationView(row)" style="cursor: pointer;color: #1890ff;">详情</span>
+        </template>
       </vxe-grid>
     </div>
   </div>
@@ -133,6 +136,12 @@ export default {
           ]
         },
 
+        {
+          title: "操作",
+          slots: { default: "operation" },
+          align: "center",
+        },
+
       ],
 
       // 判断是否是公司
@@ -153,10 +162,22 @@ export default {
     this.getData()
 
     let type = this.$store.getters.userInfo.dept.type
-    // 如果能找到 那就是中队部门 
+    // 如果能找到 那就是q中队部门 
     this.isCompany = [101, 102, 103].find(t => t == type) ? false : true
   },
   methods: {
+
+    goInformationView(data) {
+      // return;
+      this.$router.push({
+        path: '/organizationManagement/information/details',
+        query: {
+          companyId: data.companyId,
+          orgId:data.deptId || ''
+        }
+      })
+    },
+
     async cellClickEvent(value) {
 
       if (!this.isCompany) {
@@ -237,7 +258,11 @@ export default {
               { field: 'women', title: '女', align: "center", },
             ]
           },
-
+          {
+            title: "操作",
+            slots: { default: "operation" },
+            align: "center",
+          },
         ],
           this.getData()
       }
