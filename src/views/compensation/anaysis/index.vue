@@ -5,28 +5,38 @@
       <el-form :inline="true" :model="formInline">
 
         <el-col :span="5">
-          <el-form-item label="公司类型">
-            <el-select @change="changCompanyType" v-model="formInline.companyType" clearable placeholder="请选择公司类型">
-              <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
-                :value="item.deptId"></el-option>
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="5">
-          <el-form-item label="所属公司">
-            <el-select v-model="formInline.companyId" clearable placeholder="请选择所属公司">
+          <el-form-item label="所属公司" v-if="gly">
+            <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司">
               <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                 :value="item.deptId"></el-option>
             </el-select>
           </el-form-item>
         </el-col>
         <!-- 筛选组件 -->
-        <el-col :span="14">
+        <el-col :span="19">
           <el-form-item label="">
             <ParamsCard @parentQueryFn="getData"></ParamsCard>
           </el-form-item>
         </el-col>
 
+      <!-- <el-form-item label="">
+          <el-radio v-model="radio" label="1">按年</el-radio>
+          <el-radio v-model="radio" label="2">按月</el-radio>
+        </el-form-item>
+
+        <el-form-item label="年" v-show="radio == 1">
+          <el-date-picker v-model="formInline.year" value-format="yyyy" type="year" placeholder="选择年">
+          </el-date-picker>
+        </el-form-item>
+
+        <el-form-item label="月" v-show="radio == 2">
+          <el-date-picker v-model="formInline.month" value-format="MM" type="month" placeholder="选择月">
+          </el-date-picker>
+        </el-form-item>
+
+        <el-form-item>
+          <el-button type="primary" @click="getData">查询</el-button>
+          </el-form-item> -->
       </el-form>
     </div>
     <div class="t_list">
@@ -105,26 +115,31 @@
           </div>
         </div>
       </div>
-      <div class="acident">
-        <p>各月路赔发生情况</p>
-
-        <div class="b_table">
-          <div class="t_items header">
-            <div class="item">排名</div>
-            <div class="item">月份</div>
-            <div class="item">次数</div>
-          </div>
-          <div class="t_items" v-for="(item, index) in claimTimeList" :key="index">
-            <div class="item">
-              <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index +
-                1
-              }}</div>
+      <div class="t_item t_item3">
+        <div class="icon">
+          <img src="@/assets/icons/003.png" alt="" />
+        </div>
+        <div class="t_right">
+          <div class="title">各公司赔补偿数量占比{{ this.queryType }}</div>
+          <div class="i_list">
+            <div class="i_item" v-for="(item, idx) in claimOrgList" :key="idx">
+              {{ item.orgDesc }}：<span>{{ item.claimCntRatio }}%</span>
             </div>
-            <div class="item">{{ item.time }}月</div>
-            <div class="item">{{ item.claimCnt }}</div>
           </div>
         </div>
-
+      </div>
+      <div class="t_item t_item4">
+        <div class="icon">
+          <img src="@/assets/icons/006.png" alt="" />
+        </div>
+        <div class="t_right">
+          <div class="title">各公司赔补偿金额占比{{ this.queryType }}</div>
+          <div class="i_list">
+            <div class="i_item" v-for="(item, idx) in claimOrgListAmount" :key="idx">
+              {{ item.orgDesc }}：<span>{{ item.claimAmountRatio }}%</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="b_list">
@@ -137,11 +152,12 @@
           <p>赔补偿的事故类型占比{{ this.queryType }}</p>
           <div ref="cChart" style="width: 100%; height: 235px;transform: translateX(15px);"></div>
         </div>
-
-
         <div class="acident">
           <p>各月路赔发生情况</p>
 
+          <!-- <div ref="tChart" style="height: 235px; width: 100%"></div> -->
+
+          <!-- 数据多时转换成表格 -->
           <div class="b_table">
             <div class="t_item header">
               <div class="item">排名</div>
@@ -160,10 +176,167 @@
           </div>
 
         </div>
+        <!--        <el-tabs v-model="activeName">-->
+        <!--          <el-tab-pane label="各月路赔发生情况" name="1"></el-tab-pane>-->
+        <!--          <el-tab-pane label="各月路赔收入情况" name="2"></el-tab-pane>-->
+        <!--        </el-tabs>-->
+        <!--        <div class="b_left_chart">-->
+        <!--          <div ref="tChart" style="height: 314px; width: 100%"></div>-->
+        <!--        </div>-->
       </div>
+      <div class="bottom" style="display: flex">
+        <div class="b_right">
+          <div class="pc">
+            <p>赔补偿数量月排名{{ this.queryType }}</p>
+            <div class="b_table">
+              <div class="t_item header">
+                <div class="item">排名</div>
+                <div class="item">月份</div>
+                <div class="item">次数</div>
+              </div>
+              <div class="t_item" v-for="(item, index) in claimQuantityRankList.slice(0, 6)" :key="index">
+                <div class="item">
+                  <div :class="[
+                    index + 1 == 1
+                      ? 'one'
+                      : index + 1 == 2
+                        ? 'two'
+                        : index + 1 == 3
+                          ? 'three'
+                          : '',
+                  ]">
+                    {{ index + 1 }}
+                  </div>
+                </div>
+                <div class="item">{{ item.name }}月</div>
+                <div class="item">{{ item.data }}</div>
+              </div>
+            </div>
+          </div>
+          <!--        <div class="title">赔补偿数量月排名</div>-->
+          <!--        <div class="b_table">-->
+          <!--          <div class="t_item header">-->
+          <!--            <div class="item">排名</div>-->
+          <!--            <div class="item">月份</div>-->
+          <!--            <div class="item">次数</div>-->
+          <!--          </div>-->
+          <!--          <div class="t_item" v-for="(item, index) in claimQuantityRankList.slice(0, 6)" :key="index">-->
+          <!--            <div class="item">-->
+          <!--              <div :class="[-->
+          <!--                index + 1 == 1-->
+          <!--                  ? 'one'-->
+          <!--                  : index + 1 == 2-->
+          <!--                    ? 'two'-->
+          <!--                    : index + 1 == 3-->
+          <!--                      ? 'three'-->
+          <!--                      : '',-->
+          <!--              ]">-->
+          <!--                {{ index + 1 }}-->
+          <!--              </div>-->
+          <!--            </div>-->
+          <!--            <div class="item">{{ item.name }}月</div>-->
+          <!--            <div class="item">{{ item.data }}</div>-->
+          <!--          </div>-->
+          <!--        </div>-->
+        </div>
+        <div class="b_right">
+          <div class="pm">
+            <p>公司赔补偿数量排名{{ this.queryType }}</p>
+            <div class="b_table">
+              <div class="t_item header">
+                <div class="item">排名</div>
+                <div class="item">公司</div>
+                <div class="item">次数</div>
+              </div>
+              <div class="t_item" v-for="(item, index) in orgCountRankList" :key="index">
+                <div class="item">
+                  <div :class="[
+                    index + 1 == 1
+                      ? 'one'
+                      : index + 1 == 2
+                        ? 'two'
+                        : index + 1 == 3
+                          ? 'three'
+                          : '',
+                  ]">
+                    {{ index + 1 }}
+                  </div>
+                </div>
+                <div class="item">{{ item.name }}</div>
+                <div class="item">{{ item.data }}</div>
+              </div>
+            </div>
+          </div>
+          <!--        <div class="title">公司赔补偿数量排名</div>-->
+          <!--        <div class="b_table">-->
+          <!--          <div class="t_item header">-->
+          <!--            <div class="item">排名</div>-->
+          <!--            <div class="item">公司</div>-->
+          <!--            <div class="item">次数</div>-->
+          <!--          </div>-->
+          <!--          <div class="t_item" v-for="(item, index) in orgCountRankList" :key="index">-->
+          <!--            <div class="item">-->
+          <!--              <div :class="[-->
+          <!--                index + 1 == 1-->
+          <!--                  ? 'one'-->
+          <!--                  : index + 1 == 2-->
+          <!--                    ? 'two'-->
+          <!--                    : index + 1 == 3-->
+          <!--                      ? 'three'-->
+          <!--                      : '',-->
+          <!--              ]">-->
+          <!--                {{ index + 1 }}-->
+          <!--              </div>-->
+          <!--            </div>-->
+          <!--            <div class="item">{{ item.name }}</div>-->
+          <!--            <div class="item">{{ item.data }}</div>-->
+          <!--          </div>-->
+          <!--        </div>-->
+        </div>
+        <div class="income">
+          <p>各月路赔收入情况</p>
+          <!-- <div id="t1Chart" style="height: 235px; width: 100%"></div> -->
+          <!-- 数据多时转换成表格 -->
+          <div class="b_table">
+            <div class="t_item header">
+              <div class="item">排名</div>
+              <div class="item">月份</div>
+              <div class="item">收入</div>
+            </div>
+            <div class="t_item" v-for="(item, index) in claimTimeincomeList" :key="index">
+              <div class="item">
+                <div :class="[index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">{{ index +
+                  1
+                }}</div>
+              </div>
+              <div class="item">{{ item.time }}月</div>
+              <div class="item">{{ item.claimAmount }}</div>
+            </div>
+          </div>
 
+        </div>
+      </div>
     </div>
-
+    <div class="charts_list">
+      <div class="c_item" v-if="gly">
+        <div class="title">2023年集团公司路赔事件数量占比{{ this.queryType }}</div>
+        <div class="chart">
+          <div ref="pChart" style="width: 100%; height: 235px"></div>
+        </div>
+      </div>
+      <div class="c_item" v-if="gly">
+        <div class="title">2023年集团公司路赔收入占比（万元）{{ this.queryType }}</div>
+        <div class="chart">
+          <div ref="sChart" style="width: 100%; height: 235px"></div>
+        </div>
+      </div>
+      <!--      <div class="c_item">-->
+      <!--        <div class="title">赔补偿的事故类型占比</div>-->
+      <!--        <div class="chart">-->
+      <!--          <div ref="cChart" style="width: 100%; height: 235px"></div>-->
+      <!--        </div>-->
+      <!--      </div>-->
+    </div>
   </div>
 </template>
 
@@ -186,8 +359,8 @@ export default {
     return {
       t1Chart: null,
       gly: true,
-      claimTimeincomeList: [],
-      claimOrgListAmount: [],
+      claimTimeincomeList:[],
+      claimOrgListAmount:[],
       statClaimSummary: {},
       orgCountRankList: [],
       claimOrgList: [],
@@ -196,13 +369,9 @@ export default {
       activeName: "",
       // 事件处理时间
       processTimeList: [],
-      // 公司类型列表
-      companyTypeList: [],
-      // 公司列表
       depList: [],
       formInline: {
-        companyId: '',
-        companyType: "",
+        companyId: "",
         timeType: 'MONTH'
         // year: moment(new Date()).format("YYYY"),
         // month: moment(new Date()).format('MM')
@@ -255,6 +424,8 @@ export default {
     },
   },
   mounted() {
+    const user = this.$store.getters.userInfo;
+    this.gly = user.gly
     this.getDptData();
     this.getData();
 
@@ -266,19 +437,10 @@ export default {
     // ascendingorderFn(arr, att) {
     //   return arr.sort((a, b) => a[att] > b[att] ? -1 : a[att] > b[att] ? 1 : 0)
     // },
-    async changCompanyType(e) {
-      this.formInline.companyId = ''
-      if (!e) {
-        return
-      }
-      let { data } = await getDeptList({ parentId: e, status: 0 })
-      this.depList = data
-      console.log(data);
-    },
 
     async getDptData() {
       const res = await getDeptList({ parentId: 100, status: 0 });
-      this.companyTypeList = res.data;
+      this.depList = res.data;
     },
     async getData(propsObj) {
       const param = { ...this.formInline };
@@ -302,16 +464,16 @@ export default {
       this.claimOrgList = res.data.claimOrgList;
       this.claimOrgListAmount = res.data.claimOrgList
       // 各公司赔补偿数量占比从大到小排序
-      this.claimOrgList.sort((a, b) => b.claimCntRatio - a.claimCntRatio)
+      this.claimOrgList.sort((a,b)=>b.claimCntRatio - a.claimCntRatio)
       // 各公司赔补偿金额占比从大到小排序
-      this.claimOrgListAmount.sort((a, b) => b.claimAmountRatio - a.claimAmountRatio)
+      this.claimOrgListAmount.sort((a,b)=>b.claimAmountRatio - a.claimAmountRatio)
       this.claimTimeList = res.data.claimTimeList;
       // 深拷贝一份数据 防止排序时覆盖原有排序
       this.claimTimeincomeList = JSON.parse(JSON.stringify(res.data.claimTimeList))
       // 月路赔发生情况按从大到小排序
-      this.claimTimeList.sort((a, b) => b.claimCnt - a.claimCnt)
+      this.claimTimeList.sort((a,b)=>b.claimCnt - a.claimCnt)
       // 各月路赔收入情况按从大到小排序
-      this.claimTimeincomeList.sort((a, b) => b.claimAmount - a.claimAmount)
+      this.claimTimeincomeList.sort((a,b) =>b.claimAmount - a.claimAmount)
       this.orgCountRankList = res.data.orgCountRankList
       this.claimQuantityRankList = res.data.claimQuantityRankList;
       this.activeName = "1";
@@ -339,7 +501,7 @@ export default {
         series: [
           {
             type: 'pie',
-            center: ['34%', '55%'],
+            center:['34%','55%'],
             radius: ['40%', '55%'],
             avoidLabelOverlap: false,
             // label: {
@@ -379,7 +541,7 @@ export default {
         };
       });
 
-
+ 
 
       const arr3 = res.data.accidentTypeList.map((e) => {
         return {
@@ -485,12 +647,12 @@ export default {
       //   }
       // )
 
-      // if (this.gly) {
-      //   pChartOption.init(this.$refs["pChart"]);
-      //   pChartOption2.init(this.$refs["sChart"]);
-      //   pChartOption.show(arr);
-      //   pChartOption2.show(arr2);
-      // }  
+      if (this.gly) {
+        pChartOption.init(this.$refs["pChart"]);
+        pChartOption2.init(this.$refs["sChart"]);
+        pChartOption.show(arr);
+        pChartOption2.show(arr2);
+      }
       pChartOption.init(this.$refs["cChart"]);
       pChartOption.show(arr3);
     },
@@ -515,115 +677,18 @@ export default {
   display: flex;
   // justify-content: space-between;
 
-  .acident {
-    flex: 1;
-    // width: 547px;
-    height: 200px;
-    background: #FFFFFF;
-    box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
-    border-radius: 4px;
-
-    p {
-      padding: 17px 0 0 16px;
-      margin: 0
-    }
-
-    .b_table {
-      height: 75%;
-      background: #FFFFFF;
-      // border: 1px solid #E0E0E0;
-      padding: 0 12px 12px;
-      margin-top: 12px;
-      box-sizing: border-box;
-      overflow-x: hidden;
-      overflow-y: auto;
-      position: relative;
-
-      &::-webkit-scrollbar {
-        display: none
-      }
-
-
-      .t_items {
-        width: 100%;
-        height: 40px;
-        display: flex;
-        justify-content: space-between;
-
-        .item {
-          flex: 1;
-          font-size: 14px;
-          color: #999999;
-          border-bottom: 1px solid #EAEAEA;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-
-        .one {
-          width: 22px;
-          height: 22px;
-          background: #FF0202;
-          border-radius: 50%;
-          color: #fff;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-
-        }
-
-        .two {
-          width: 22px;
-          height: 22px;
-          background: #FF7302;
-          color: #fff;
-          border-radius: 50%;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-
-        .three {
-          width: 22px;
-          height: 22px;
-          background: #FFAF02;
-          border-radius: 50%;
-          color: #fff;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-      }
-
-      .header {
-        background: #F1F6FF;
-        position: sticky;
-        left: 0;
-        top: 0;
-        z-index: 1;
-
-        .item {
-          border: none;
-        }
-      }
-    }
-  }
-
-
   .t_item {
     position: relative;
-    // width: 33%;
-    flex: 1;
+    width: 25%;
     display: flex;
     // width: 570px;
-    height: 200px;
+    height: 180px;
     background: #FFFFFF;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border: 1px solid #e0e0e0;
     border-radius: 3px;
-    // margin-right: 20px;
-    padding: 15px 0;
-    box-sizing: border-box;
+    margin-right: 22px;
+    padding: 15px 8px 15px 14px;
 
     &:last-child {
       margin-right: 0;
@@ -651,7 +716,7 @@ export default {
     }
 
     .t_right {
-      margin-left: 30px;
+      margin-left: 14px;
       font-size: 16px;
       color: #222222;
 
@@ -683,7 +748,6 @@ export default {
   .t_item2 {
     background: #FFFFFF;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
-    margin: 0 20px;
 
     .icon {
       background: #ebb882;
@@ -774,8 +838,6 @@ export default {
   }
 }
 
-
-
 .b_list {
   margin: 20px 0;
 
@@ -794,9 +856,7 @@ export default {
   }
 
   .time {
-    flex: 1;
-
-    // width: 547px;
+    width: 547px;
     height: 288px;
     background: #FFFFFF;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
@@ -810,9 +870,7 @@ export default {
 
   .position {
     margin: 0 20px;
-    // width: 547px;
-    flex: 1;
-
+    width: 547px;
     height: 288px;
     background: #FFFFFF;
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
@@ -826,19 +884,6 @@ export default {
 
   .income,
   .acident {
-
-    flex: 1;
-    // width: 547px;
-    height: 288px;
-    background: #FFFFFF;
-    box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
-    border-radius: 4px;
-
-    p {
-      padding: 17px 0 0 16px;
-      margin: 0
-    }
-
     .b_table {
       height: 80%;
       background: #FFFFFF;
@@ -920,7 +965,21 @@ export default {
     }
   }
 
+  .acident {
+    width: 547px;
+    height: 288px;
+    background: #FFFFFF;
+    box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
 
+    p {
+      padding: 17px 0 0 16px;
+      margin: 0
+    }
+
+
+
+  }
 
   .pc {
     width: 543px;

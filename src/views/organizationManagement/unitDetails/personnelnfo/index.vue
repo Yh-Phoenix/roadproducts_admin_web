@@ -50,7 +50,7 @@
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
 
 
-        <template #status="{ row }">
+        <!-- <template #status="{ row }">
 
 
           <span v-if="!isSwitch">{{ row.status == 0 ? '是' : row.status == 1 ? '否' : '-' }}</span>
@@ -59,13 +59,16 @@
             @change="handleStatusChange(row)"></el-switch>
 
 
-        </template>
+        </template> -->
         <template #sex="{ row }">
           {{ row.sex == 0 ? '男' : row.sex == 1 ? '女' : '-' }}
         </template>
         <template #jobStatus="{ row }">
           {{ row.jobStatus == 1 ? '在职' : row.jobStatus == 2 ? '离职' : '-' }}
         </template>
+
+        
+
         <template #option="{ row }">
           <el-button type="text" @click="handleEdit(row)">修改</el-button>
           <el-button type="text" @click="handleDel(row)" style=" margin-right: 5px;">删除</el-button>
@@ -85,7 +88,6 @@
     <details-dialog ref="details" :search="crow" @notice="_notice" :show.sync="isShowAdd"></details-dialog>
 
     <user-dialog :search="crow" @notice="_notice" :show.sync="isShowUser"></user-dialog>
-    <!--  -->
 
   </div>
 </template>
@@ -224,8 +226,8 @@ export default {
           align: "center",
         },
         {
-          title: "用户账号",
-          field: "userName",
+          title: "手机号码",
+          field: "phonenumber",
           align: "center",
         },
         {
@@ -236,16 +238,17 @@ export default {
         },
 
         {
-          title: "手机号码",
-          field: "phonenumber",
+          title: "合同性质",
+          field: "personContractDesc",
           align: "center",
         },
-        {
-          title: "是否为用户",
-          field: "status",
-          slots: { default: "status" },
-          align: "center",
-        },
+
+        // {
+        //   title: "是否为用户",
+        //   field: "status",
+        //   slots: { default: "status" },
+        //   align: "center",
+        // },
         // {
         //   title: "籍贯",
         //   field: "nativePlace",

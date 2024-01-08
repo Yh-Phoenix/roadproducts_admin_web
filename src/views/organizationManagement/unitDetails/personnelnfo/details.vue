@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div class="">
     <el-dialog title="人员信息" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
       :close-on-click-modal="false" :close-on-press-escape="false">
       <div class="radio-group-box" style="text-align: center; margin-bottom: 40px">

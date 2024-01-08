@@ -309,60 +309,47 @@
             </thead>
             <tbody v-if="detailInfo.id">
               <tr>
-                <td class='center'>{{detailInfo.departureMileage || '-'}}</td>
-                <td class='center'>{{detailInfo.arrivedMileage || '-'}}</td>
-                <td class='center'>{{detailInfo.endMileage || '-'}}</td>
-                <td class='center'>{{  detailInfo.collectionMileage || '-' }}</td>
+                <td class='center'>{{ detailInfo.departureMileage || '-' }}</td>
+                <td class='center'>{{ detailInfo.arrivedMileage || '-' }}</td>
+                <td class='center'>{{ detailInfo.endMileage || '-' }}</td>
+                <td class='center'>{{ detailInfo.collectionMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.totalMileage || '-' }}</td>
-                <td class='center'>{{ (detailInfo.rescueCostList[0] && detailInfo.rescueCostList[0].trailerMileage) || '-' }}</td>
-                <td class='center'>{{ (detailInfo.rescueCostList[0] && detailInfo.rescueCostList[0].exceedingKm) || '-' }}</td>
-                <td class='center'>{{ (detailInfo.rescueCostList[0] && detailInfo.rescueCostList[0].weatherTypeName) || '-' }}</td>
-                <td class='center'> {{ detailInfo.isRefuel=='1'?"是":'否' }}</td>
-                <td class='center'>{{ detailInfo.isRefuel=='1'?detailInfo.refuel+'升':'-' }}</td>
+                <td class='center'>{{ (detailInfo.rescueCostList[0] && detailInfo.rescueCostList[0].trailerMileage) || '-'
+                }}</td>
+                <td class='center'>{{ (detailInfo.rescueCostList[0] && detailInfo.rescueCostList[0].exceedingKm) || '-' }}
+                </td>
+                <td class='center'>{{ (detailInfo.rescueCostList[0] && detailInfo.rescueCostList[0].weatherTypeName) ||
+                  '-' }}</td>
+                <td class='center'> {{ detailInfo.isRefuel == '1' ? "是" : '否' }}</td>
+                <td class='center'>{{ detailInfo.isRefuel == '1' ? detailInfo.refuel + '升' : '-' }}</td>
               </tr>
-              
+
             </tbody>
           </table>
         </div>
         <!-- 清障记事 -->
         <div style="padding: 0 20px 20px 20px;">
           <div class="table-title">清障记事</div>
-          <el-table
-            :data="clearRecord"
-            stripe
-            style="width: 100%;">
-            <el-table-column
-              prop="processTime"
-              align="center"
-              label="时间"
-              width="180">
+          <el-table :data="clearRecord" stripe style="width: 100%;">
+            <el-table-column prop="processTime" align="center" label="时间" width="180">
             </el-table-column>
-            <el-table-column
-              prop="systemMsg"
-              align="center"
-              label="工作内容"
-              >
+            <el-table-column prop="systemMsg" align="center" label="工作内容">
             </el-table-column>
-            <el-table-column
-              align="center"
-              label="照片">
+            <el-table-column align="center" label="照片">
               <template slot-scope="scope">
                 <div v-if="scope.row.userName">
-                  <el-image 
-                    style="width: 100px; height: 100px;margin-left: 10px;"
-                    v-for="(item,index) in scope.row.userName.fileList" :key="index" :src="imgUrl+item.fileUrl"
-                    :preview-src-list="[imgUrl+item.fileUrl]">
+                  <el-image style="width: 100px; height: 100px;margin-left: 10px;"
+                    v-for="(item, index) in scope.row.userName.fileList" :key="index" :src="imgUrl + item.fileUrl"
+                    :preview-src-list="[imgUrl + item.fileUrl]">
                   </el-image>
                 </div>
                 <div v-else></div>
               </template>
             </el-table-column>
-            <el-table-column
-              align="center"
-              label="备注">
+            <el-table-column align="center" label="备注">
               <template slot-scope="scope">
                 <div v-if="scope.row.userName">
-                  {{scope.row.userName.remark}}
+                  {{ scope.row.userName.remark }}
                 </div>
                 <div v-else></div>
               </template>
@@ -651,7 +638,9 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">总计:</div>
-              <div class="right" :title="r.totalCost">{{ r.totalCost }}</div>
+              <div class="right" :title="r.totalCost + '(基价:' + r.basePrice + ')'">{{ r.totalCost }} (基价:{{ r.basePrice
+              }})
+              </div>
             </div>
           </el-col>
 
@@ -663,7 +652,16 @@
           </el-col>
 
         </el-row>
+
         <el-row style="padding: 25px 35px 15px;">
+
+          <el-col :span="5">
+            <div class="tb_item">
+              <div class="left">总价:</div>
+              <div class="right">{{ rescueCostListTotal }}</div>
+            </div>
+          </el-col>
+
           <el-col :span="5">
             <div class="tb_item">
               <div class="left">是否收取费用:</div>
@@ -836,7 +834,7 @@ export default {
   data() {
     return {
       // 清障记事信息
-      clearRecord:[],
+      clearRecord: [],
       // 配合信息
       cooperateInformation: [],
       // 当前哪个流程空驶
@@ -929,6 +927,15 @@ export default {
   },
 
   computed: {
+
+    rescueCostListTotal() {
+      let num = 0
+      this.detailInfo.rescueCostList.map(t => {
+        num += t.totalCost ? Number(t.totalCost) : 0
+      })
+      return num + '.00'
+    },
+
     isEmpty() {
       let str = ''
       if (this.optNotDrive == 2) {
@@ -1061,9 +1068,9 @@ export default {
       }
       this.detailInfo = res.data;
       // 清障记事
-      res.data.clearanceRecordList.map((item)=>{
-        res.data.nodeList.map((item1)=>{
-          if(item.processStatus == item1.rStatus){
+      res.data.clearanceRecordList.map((item) => {
+        res.data.nodeList.map((item1) => {
+          if (item.processStatus == item1.rStatus) {
             item.userName = item1
           }
         })
@@ -1202,6 +1209,7 @@ export default {
 .center {
   text-align: center;
 }
+
 /* 表头样式 */
 .el-table th {
   padding: 10px;

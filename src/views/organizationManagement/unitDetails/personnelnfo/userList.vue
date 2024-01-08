@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div class="">
     <el-dialog
       title="关联用户"
       :visible.sync="isShow"

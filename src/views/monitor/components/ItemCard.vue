@@ -91,6 +91,7 @@ box-shadow: 0px 4px 6px 0px rgba(254,87,85,0.3);
         &:nth-child(1) {
           font-size: 48px;
           font-weight: bold;
+          margin-bottom: 10px;
         }
       }
     }

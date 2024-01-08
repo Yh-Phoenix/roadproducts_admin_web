@@ -23,7 +23,7 @@
             row.attchType)[0].dictLabel : '' }}</span>
         </template> -->
         <template #modelName="{ row }">
-          {{ row.model=='lwxc'?'路产赔补偿':row.modelName }}
+          {{ row.model == 'lwxc' ? '路产赔补偿' : row.modelName }}
         </template>
 
 
@@ -78,6 +78,7 @@
 import { getStandardizationList, removeStandardization, addStandardization, downLoadDocument } from '@/api/documentManage/index.js'
 import { getDictList } from '@/api/common.js'
 import uploadFile from "@/components/upload/uploadFile";
+import Cookies from "js-cookie";
 export default {
   components: { uploadFile },
   data() {
@@ -180,11 +181,19 @@ export default {
   mounted() {
     this.getData()
     this.getTypeList()
+    // this.weFn()
   },
   methods: {
 
 
-    
+    weFn() {
+      let token = Cookies.get('Admin-Token')
+      console.log(token);
+
+      var Socket = new WebSocket(`wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`);
+      // var Socket = new WebSocket('ws://localhost:9901/ws-connect');
+      console.log(Socket);
+    },
 
     submitForm(formName) {
       this.$refs[formName].validate(async (valid) => {

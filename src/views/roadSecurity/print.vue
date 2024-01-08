@@ -247,7 +247,7 @@
         <span style="flex: 4.5">{{ processInfo.processTime }}</span>
       </div>
 
-      <div class="line" style="margin: 150px 0">
+      <div class="line" style="margin: 180px 0">
         <!-- <div class="xuxian"></div>
         <div class="text">装</div>
         <div class="dxian"></div>
@@ -428,11 +428,11 @@ export default {
       if (res.code == 200) {
         this.info = { ...res.data, ...res.data.childList[0] };
 
-        this.info.nodeList.map((t) => {
+        this.info?.nodeList?.map((t) => {
           this.patrolTypeDescList[t.patrolType] = t.patrolTypeDesc;
         });
 
-        this.info.processList.map(t => {
+        this.info?.processList?.map(t => {
           if (t.processStatus == '审核通过') {
              this.processInfo.userName = t.userName
              this.processInfo.processTime = t.processTime

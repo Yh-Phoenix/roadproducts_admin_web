@@ -410,6 +410,9 @@ export default {
         nickName: [
           { required: true, message: "用户昵称不能为空", trigger: "blur" }
         ],
+        deptId: [
+          { required: true, message: "请选择归属部门", trigger: "change" }
+        ],
         password: [
           { required: true, message: "用户密码不能为空", trigger: "blur" },
 

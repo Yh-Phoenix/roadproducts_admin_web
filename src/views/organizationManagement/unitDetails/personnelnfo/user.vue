@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div >
     <el-dialog
       title="人员信息"
       :visible.sync="isShow"
@@ -118,7 +118,6 @@ export default {
       this.isShowUser = true;
     },
     submitForm(formName) {
-      return;
       let mod = this.reqUrl == "add" ? "post" : "put";
 
       this.$refs[formName].validate((valid) => {
