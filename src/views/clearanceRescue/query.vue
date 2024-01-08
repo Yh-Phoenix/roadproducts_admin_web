@@ -35,7 +35,7 @@
     </div>
     <!-- 表格数据 -->
     <div>
-    <!-- <el-row v-show="table.datas.length > 0" style="padding-bottom: 15px;">
+      <!-- <el-row v-show="table.datas.length > 0" style="padding-bottom: 15px;">
         <el-col :span="2">
           <el-button :type="isDel ? 'primary' : ''" @click="changeTabDelState">编辑</el-button>
         </el-col>
@@ -54,7 +54,7 @@
           }}
         </template>
         <template #option="{ row }">
-        <!-- <el-popover placement="right" trigger="click">
+          <!-- <el-popover placement="right" trigger="click">
             <el-row > 
               <div style="font-weight: bold;">请选择回放日期</div>
             </el-row>
@@ -78,16 +78,16 @@
             </el-popover> -->
           <!-- <el-button type="text" @click="toLaneRouteMap(row)">查看轨迹</el-button> -->
           <el-row>
-            <el-col :span="row.status == 8 ? 12 : 8">
+            <el-col :span="row.status == 8 ? 8 : 6">
               <el-button type="text" @click="handleDetail(row)">详情</el-button>
             </el-col>
-            <el-col :span="row.status == 8 ? 12 : 8">
+            <el-col :span="row.status == 8 ? 8 : 6">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-          <!-- <el-col :span="6">
-              <el-button type="text" @click="handleDelete(row)">删除</el-button>
-              </el-col> -->
-            <el-col :span="8" v-if="row.status != 8">
+            <el-col :span="row.status == 8 ? 8 : 6">
+              <!-- <el-button type="text" @click="handleInvoicing(row)">开票</el-button> -->
+            </el-col>
+            <el-col :span="6" v-if="row.status != 8">
               <el-button type="text" @click="handleFallback(row)">回退</el-button>
             </el-col>
           </el-row>
@@ -98,13 +98,64 @@
         </template>
         <!-- 清障车信息 -->
         <template #wreckerNumber="{ row }">
-         {{ row.wreckerNumber }} - {{ row.driver }}
+          {{ row.wreckerNumber }} - {{ row.driver }}
         </template>
         <!-- 是否收取费用 -->
         <template #free="{ row }">
-         {{ row.isChargeFees == 1? '是' :row.isChargeFees == 2? '否' : '-' }}
+          {{ row.isChargeFees == 1 ? '是' : row.isChargeFees == 2 ? '否' : '-' }}
         </template>
       </vxe-grid>
+
+      <!-- 发票弹窗 -->
+      <!-- <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
+
+        <el-form style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;" :model="form"
+          label-width="120px">
+
+          <el-form-item label="被清障车牌号" prop="bRescueLicensePlate" :rules="rules.bRescueLicensePlate">
+            <el-select v-model="form.bRescueLicensePlate" placeholder="请选择车牌号">
+              <el-option v-for="item in options" :key="item.value" :label="item.value" :value="item.value">
+              </el-option>
+            </el-select>
+          </el-form-item>
+
+          <el-form-item label="发票号" prop="invoiceNum" :rules="rules.invoiceNum">
+            <el-input v-model="form.invoiceNum" placeholder="请输入发票号"></el-input>
+          </el-form-item>
+          <el-form-item label="开票时间" prop="invoiceTime" :rules="rules.invoiceTime">
+            <el-date-picker v-model="form.invoiceTime" type="datetime" placeholder="请选择开票时间"
+              value-format="yyyy-MM-dd HH:mm" />
+          </el-form-item>
+          <el-form-item label="发票金额" prop="invoiceAmount" :rules="rules.invoiceAmount">
+            <el-input v-model="form.invoiceAmount" placeholder="请输入金额"></el-input>
+          </el-form-item>
+
+          <el-form-item label="状态" prop="status">
+            <el-radio :disabled="form.disabledRadio" v-model="form.status" label="0">未开票</el-radio>
+            <el-radio :disabled="form.disabledRadio" v-model="form.status" label="1">已开票</el-radio>
+          </el-form-item>
+
+          <el-form-item label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
+            <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes($event)"
+              @returnResDel="_returnResDel($event)" />
+          </el-form-item>
+
+
+          <el-form-item label="备注：" prop="remark">
+            <el-input v-model="form.remark" type="textarea" placeholder="请输入" />
+          </el-form-item>
+
+
+        </el-form>
+
+
+        <div slot="footer" class="dialog-footer">
+          <el-button @click="dialogFormVisible = false">取 消</el-button>
+          <el-button type="primary" @click="handleSave">确 定</el-button>
+        </div>
+      </el-dialog> -->
+
+
     </div>
     <!--  -->
     <template v-if="isVideoPreview">
@@ -117,6 +168,8 @@
         <el-button @click="changeTabDelState">取消</el-button>
       </div>
     </el-row>
+
+
   </div>
 </template>
 
@@ -135,9 +188,38 @@ import {
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
-  name:'Query',
+  name: 'Query',
   data() {
     return {
+
+    //<发票操作>
+
+      // 是否展示窗口
+      dialogFormVisible: false,
+      // 发票数据
+      from: {
+        status: "0",
+        bRescueLicensePlate: '',
+        invoiceNum: '',
+        invoiceTime: '',
+        invoiceAmount: '',
+        remark: '',
+        // 单选框是否禁用
+        disabledRadio: false,
+      },
+
+      filesList:[],
+
+      rules: {
+        bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
+        invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
+        invoiceTime: [{ required: true, message: "请选择开票时间", trigger: "blur" }],
+        invoiceAmount: [{ required: true, message: "请输入金额", trigger: "blur" }],
+        status: [{ required: true, message: "请选择状态", trigger: "blur" }],
+      },
+
+    //<发票操作/>
+
       //工单是否回退筛选条件
       optReturnList: [
         {
@@ -207,6 +289,7 @@ export default {
           title: "操作",
           slots: { default: "option" },
           align: "center",
+          width: '172'
         },
         // {
         //   title: "业务编号",
@@ -293,6 +376,11 @@ export default {
     this.getstateList();
   },
   methods: {
+
+    handleInvoicing(data) {
+      console.log(data);
+    },
+
     // 《表单编辑事件
     // 当前选择
     checkboxChange() {
@@ -459,13 +547,13 @@ export default {
         param.status = this.status;
       }
       const res = await getClearanceRescueQuery(param);
-      res.rows.forEach((item)=>{
-        item.nodeList.map((item1)=>{
-          if(item1.rStatus ==1 && item1.optNotDrive){
+      res.rows.forEach((item) => {
+        item.nodeList.map((item1) => {
+          if (item1.rStatus == 1 && item1.optNotDrive) {
             item.optNotDriveName = '是(出发空驶)'
-          }else if(item1.rStatus ==2 && item1.optNotDrive){
+          } else if (item1.rStatus == 2 && item1.optNotDrive) {
             item.optNotDriveName = '是(到达空驶)'
-          }else{
+          } else {
             item.optNotDriveName = '否'
           }
         })
