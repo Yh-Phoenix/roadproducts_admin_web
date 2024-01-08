@@ -8,15 +8,15 @@
       <!--部门数据-->
       <el-col :span="4" :xs="24">
         <div class="head-container">
-          <!-- <el-form
-          :model="queryParams"
-          ref="queryForm"
-          size="small"
-          :inline="true"
-          label-width="68px"
-        > -->
-        <!-- <el-form-item label="归属部门" prop="title"> -->
-            <el-input
+          <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" label-width="68px">
+            <el-form-item label="归属部门" prop="title">
+              <el-select v-model="deptName" placeholder="请选择归属部门" style="width: 180px;">
+                <el-option :label="deptName" :value="deptId">
+                  <el-tree :data="deptOptions" :props="defaultProps" :expand-on-click-node="false" ref="tree"
+                    node-key="id" highlight-current @node-click="handleNodeClick" />
+                </el-option>
+              </el-select>
+              <!-- <el-input
             v-model="deptName"
             placeholder="请选择归属部门"
             clearable
@@ -24,11 +24,12 @@
             prefix-icon="el-icon-search"
             :suffix-icon="isClickInput?'el-icon-caret-bottom':'el-icon-caret-left'"
             @focus="changeInput"
-          />
-        <!-- </el-form-item> -->
-          <!-- </el-form> -->
+            @blur="closeInput"
+          /> -->
+            </el-form-item>
+          </el-form>
         </div>
-        <div class="head-container">
+        <!-- <div class="head-container">
           <el-tree
             v-show="isClickInput"
             :data="deptOptions"
@@ -38,133 +39,59 @@
             ref="tree"
             node-key="id"
             highlight-current
+            @node-expand="openInput"
             @node-click="handleNodeClick"
           />
-        </div>
+        </div> -->
       </el-col>
       <!--用户数据-->
       <el-col v-if="!showDetails" :span="20" :xs="24">
-        <el-form
-          :model="queryParams"
-          ref="queryForm"
-          size="small"
-          :inline="true"
-          label-width="68px"
-        >
+        <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" label-width="68px">
           <el-form-item label="系统模块" prop="title">
-            <el-input
-              v-model="queryParams.title"
-              placeholder="请输入系统模块"
-              clearable
-              style="width: 160px"
-              @keyup.enter.native="handleQuery"
-            />
+            <el-input v-model="queryParams.title" placeholder="请输入系统模块" clearable style="width: 160px"
+              @keyup.enter.native="handleQuery" />
           </el-form-item>
           <el-form-item label="操作人员" prop="operName">
-            <el-input
-              v-model="queryParams.operName"
-              placeholder="请输入操作人员"
-              clearable
-              style="width: 160px"
-              @keyup.enter.native="handleQuery"
-            />
+            <el-input v-model="queryParams.operName" placeholder="请输入操作人员" clearable style="width: 160px"
+              @keyup.enter.native="handleQuery" />
           </el-form-item>
           <el-form-item label="类型" prop="businessType">
-            <el-select
-              v-model="queryParams.businessType"
-              placeholder="操作类型"
-              clearable
-              style="width: 140px"
-            >
-              <el-option
-                v-for="dict in dict.type.sys_oper_type"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
+            <el-select v-model="queryParams.businessType" placeholder="操作类型" clearable style="width: 140px">
+              <el-option v-for="dict in dict.type.sys_oper_type" :key="dict.value" :label="dict.label"
+                :value="dict.value" />
             </el-select>
           </el-form-item>
           <el-form-item label="状态" prop="status">
-            <el-select
-              v-model="queryParams.status"
-              placeholder="操作状态"
-              clearable
-              style="width: 160px"
-            >
-              <el-option
-                v-for="dict in dict.type.sys_common_status"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
+            <el-select v-model="queryParams.status" placeholder="操作状态" clearable style="width: 160px">
+              <el-option v-for="dict in dict.type.sys_common_status" :key="dict.value" :label="dict.label"
+                :value="dict.value" />
             </el-select>
           </el-form-item>
           <el-form-item label="操作时间">
-            <el-date-picker
-              v-model="dateRange"
-              style="width: 200px"
-              value-format="yyyy-MM-dd HH:mm:ss"
-              type="daterange"
-              range-separator="-"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-              :default-time="['00:00:00', '23:59:59']"
-            ></el-date-picker>
+            <el-date-picker v-model="dateRange" style="width: 200px" value-format="yyyy-MM-dd HH:mm:ss" type="daterange"
+              range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"
+              :default-time="['00:00:00', '23:59:59']"></el-date-picker>
           </el-form-item>
           <el-form-item>
-            <el-button
-              type="primary"
-              icon="el-icon-search"
-              size="mini"
-              @click="handleQuery"
-              >搜索</el-button
-            >
-            <el-button icon="el-icon-refresh" size="mini" @click="resetQuery"
-              >重置</el-button
-            >
+            <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
+            <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
           </el-form-item>
         </el-form>
 
         <el-table v-loading="loading" :data="ListData">
           <el-table-column label="操作人员" align="center" prop="nickname" />
-          <el-table-column
-            label="操作总次数"
-            align="center"
-            prop="operTotal"
-            :show-overflow-tooltip="true"
-          />
-          <el-table-column
-            label="最后操作时间"
-            align="center"
-            prop="lastOperTime"
-            :show-overflow-tooltip="true"
-          />
-          <el-table-column
-            label="操作最多的模块"
-            align="center"
-            prop="mostFrequentModule"
-            :show-overflow-tooltip="true"
-          />
+          <el-table-column label="操作总次数" align="center" prop="operTotal" :show-overflow-tooltip="true" />
+          <el-table-column label="最后操作时间" align="center" prop="lastOperTime" :show-overflow-tooltip="true" />
+          <el-table-column label="操作最多的模块" align="center" prop="mostFrequentModule" :show-overflow-tooltip="true" />
           <el-table-column label="操作" align="center" width="160">
             <template slot-scope="scope">
-              <el-button
-                size="mini"
-                type="primary"
-                icon="el-icon-view"
-                @click="handleDetails(scope.row)"
-                >详情</el-button
-              >
+              <el-button size="mini" type="primary" icon="el-icon-view" @click="handleDetails(scope.row)">详情</el-button>
             </template>
           </el-table-column>
         </el-table>
 
-        <pagination
-          v-show="total > 0"
-          :total="total"
-          :page.sync="queryParams.pageNum"
-          :limit.sync="queryParams.pageSize"
-          @pagination="getList"
-        />
+        <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize"
+          @pagination="getList" />
       </el-col>
 
       <el-col v-else :span="20" :xs="24">
@@ -174,7 +101,7 @@
   </div>
 </template>
 
-  <script>
+<script>
 import { deptTreeSelect } from "@/api/system/user";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 import { optList, getStat } from "@/api/monitor/operlog";
@@ -193,7 +120,7 @@ export default {
   data() {
     return {
       // 是否点击部门输入框
-      isClickInput:false,
+      isClickInput: false,
       // 顶部统计数据
       listItem: [],
       // 遮罩层
@@ -204,7 +131,8 @@ export default {
       showDetails: false,
       // 部门名称筛选
       deptName: undefined,
-
+      // 部门名称id
+      deptId: null,
       // 总条数
       total: 0,
       // 列表数据
@@ -263,7 +191,7 @@ export default {
         this.$refs.details.getList();
       });
     },
-    changeInput(){
+    changeInput() {
       this.isClickInput = true
     },
     // 获取数据
@@ -318,7 +246,8 @@ export default {
     // 节点单击事件
     handleNodeClick(data) {
       this.deptName = data.label
-      this.isClickInput = false
+      this.deptId = data.id
+      // this.isClickInput = false
       if (this.showDetails) {
         this.$refs.details.queryParams.deptId = data.id;
         this.$refs.details.getList();
@@ -389,7 +318,7 @@ export default {
 </script>
 
 
-  <style lang="scss" scoped>
+<style lang="scss" scoped>
 ::v-deep.pagination-container {
   height: 50px;
 }
@@ -398,5 +327,36 @@ export default {
   top: 50%;
   margin: 0 10px;
   transform: translateY(-50%);
+}
+
+.el-scrollbar .el-scrollbar__view .el-select-dropdown__item {
+  height: auto;
+  max-height: 274px;
+  padding: 0;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+.el-select-dropdown__item.selected {
+  font-weight: normal;
+}
+
+ul li>>>.el-tree .el-tree-node__content {
+  height: auto;
+  padding: 0 20px;
+}
+
+.el-tree-node__label {
+  font-weight: normal;
+}
+
+.el-tree>>>.is-current .el-tree-node__label {
+  color: #409EFF;
+  font-weight: 700;
+}
+
+.el-tree>>>.is-current .el-tree-node__children .el-tree-node__label {
+  color: #606266;
+  font-weight: normal;
 }
 </style>
