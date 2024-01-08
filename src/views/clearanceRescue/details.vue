@@ -609,12 +609,12 @@
             </div>
           </el-row>
 
-          <el-col :span="4">
+          <!-- <el-col :span="4">
             <div class="tb_item">
               <div class="left">基价:</div>
               <div class="right" :title="r.basePrice">{{ r.basePrice }}</div>
             </div>
-          </el-col>
+          </el-col> -->
 
           <el-col :span="4">
             <div class="tb_item">
@@ -656,7 +656,7 @@
         <el-row style="padding: 25px 35px 15px;">
 
           <el-col :span="5">
-            <div class="tb_item">
+            <div class="tb_item" style="font-weight: bold;">
               <div class="left">总价:</div>
               <div class="right">{{ rescueCostListTotal }}</div>
             </div>
