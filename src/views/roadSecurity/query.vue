@@ -132,6 +132,8 @@
         :loading="table.loading"
         :columns="columns"
         :data="table.datas"
+        @sort-change="sortChange"
+        :sort-config="{remote:true}"
       >
         <template #patrolNubId="{ row }">
           {{
@@ -274,6 +276,7 @@ export default {
         businessId: "",
         uploader: "",
         optReturn: "",
+        isAsc:null
       },
       businessTypeList: [],
       depList: [],
@@ -417,6 +420,11 @@ export default {
     this.getMainRoadInfoData();
   },
   methods: {
+    // 排序
+    sortChange(e){
+      this.formInline.isAsc = e.order
+      this.getData()
+    },
     // 部门级联选择器
     handleChange(ids) {
       // console.log(ids);

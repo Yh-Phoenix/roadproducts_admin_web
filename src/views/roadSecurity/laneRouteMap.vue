@@ -253,8 +253,10 @@ export default {
       mapCar1: null,
       mapCar: require('@/assets/images/car.png'),
       mapCarLeft: require('@/assets/images/car1.png'),
-      mapStart: require('@/assets/images/laneRouteStart.png'),
-      mapEnd: require('@/assets/images/laneRouteEnd.png'),
+      // mapStart: require('@/assets/images/laneRouteStart.png'),
+      mapStart: require('@/assets/images/start.png'),
+      // mapEnd: require('@/assets/images/laneRouteEnd.png'),
+      mapEnd: require('@/assets/images/end.png'),
       mapSave: require('@/assets/images/救援服务.png'),
       icons: [],
       startPosition: { lng: null, lat: null },
@@ -452,9 +454,9 @@ export default {
               let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
                 scale: 0.6, // 图标缩放大小
                 strokeColor: "#fff", // 设置矢量图标的线填充颜色
-                strokeWeight: "2" // 设置线宽
+                strokeWeight: "3" // 设置线宽
               });
-              let icons = new this.BMap.IconSequence(sy,'100', '100');
+              let icons = new this.BMap.IconSequence(sy,'5px', '100px',false);
               this.icons.push(icons)
             }
           }
@@ -496,12 +498,12 @@ export default {
             //   this.mapCar1 = this.mapCar
             // }
             this.carPosition = this.polylinePath[this.polylinePath.length - 1]
-            let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
+            let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_CLOSED_ARROW, {
               scale: 0.6, // 图标缩放大小
               strokeColor: "#fff", // 设置矢量图标的线填充颜色
-              strokeWeight: "2" // 设置线宽
+              strokeWeight: "3" // 设置线宽
             });
-            let icons = new BMap.IconSequence(sy, "100", "100");
+            let icons = new this.BMap.IconSequence(sy,'5px', '100px',false);
             this.icons.push(icons)
           }
           this.loading = false
