@@ -538,7 +538,8 @@
                 <el-col :span="6">
 
                   <el-form-item label="日期" prop="kcpmt.recordDate">
-                    <el-date-picker v-model="ruleForm.kcpmt.recordDate" type="date" placeholder="选择日期">
+                    <el-date-picker v-model="ruleForm.kcpmt.recordDate" type="date" placeholder="选择日期" value-format="yyyy-MM-dd"
+                      format="yyyy-MM-dd">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
