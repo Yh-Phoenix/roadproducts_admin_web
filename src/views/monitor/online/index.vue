@@ -1,36 +1,36 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" label-width="68px">
+    <el-form :model="LoginqueryParams" ref="queryForm" size="small" :inline="true" label-width="68px">
       <el-form-item label="登录地址" prop="ipaddr">
         <el-input
-          v-model="queryParams.ipaddr"
+          v-model="LoginqueryParams.ipaddr"
           placeholder="请输入登录地址"
           clearable
-          @keyup.enter.native="handleQuery"
+          @keyup.enter.native="handleLoginQuery"
         />
       </el-form-item>
       <el-form-item label="用户账号" prop="userName">
         <el-input
-          v-model="queryParams.userName"
+          v-model="LoginqueryParams.userName"
           placeholder="请输入用户账号"
           clearable
-          @keyup.enter.native="handleQuery"
+          @keyup.enter.native="handleLoginQuery"
         />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
+        <el-button type="primary" icon="el-icon-search" size="mini" @click="handleLoginQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
       </el-form-item>
 
     </el-form>
     <el-table
-      v-loading="loading"
-      :data="list.slice((pageNum-1)*pageSize,pageNum*pageSize)"
+      v-loading="LoginLoading"
+      :data="list.slice((LoginpageNum-1)*LoginpageSize,LoginpageNum*LoginpageSize)"
       style="width: 100%;"
     >
       <el-table-column label="序号" type="index" align="center">
         <template slot-scope="scope">
-          <span>{{(pageNum - 1) * pageSize + scope.$index + 1}}</span>
+          <span>{{(LoginpageNum - 1) * LoginpageSize + scope.$index + 1}}</span>
         </template>
       </el-table-column>
       <el-table-column label="会话编号" align="center" prop="tokenId" :show-overflow-tooltip="true" />
@@ -58,7 +58,7 @@
       </el-table-column>
     </el-table>
 
-    <pagination v-show="total>0" :total="total" :page.sync="pageNum" :limit.sync="pageSize" />
+    <pagination v-show="Logintotal>0" :total="Logintotal" :page.sync="LoginpageNum" :limit.sync="LoginpageSize" />
   </div>
 </template>
 
@@ -70,49 +70,49 @@ export default {
   data() {
     return {
       // 遮罩层
-      loading: true,
+      LoginLoading: true,
       // 总条数
-      total: 0,
+      Logintotal: 0,
       // 表格数据
       list: [],
-      pageNum: 1,
-      pageSize: 10,
+      LoginpageNum: 1,
+      LoginpageSize: 10,
       // 查询参数
-      queryParams: {
+      LoginqueryParams: {
         ipaddr: undefined,
         userName: undefined
       }
     };
   },
   created() {
-    this.getList();
+    this.getLoginList();
   },
   methods: {
     /** 查询登录日志列表 */
-    getList() {
-      this.loading = true;
-      list(this.queryParams).then(response => {
+    getLoginList() {
+      this.LoginLoading = true;
+      list(this.LoginqueryParams).then(response => {
         this.list = response.rows;
-        this.total = response.total;
-        this.loading = false;
+        this.Logintotal = response.total;
+        this.LoginLoading = false;
       });
     },
     /** 搜索按钮操作 */
-    handleQuery() {
-      this.pageNum = 1;
-      this.getList();
+    handleLoginQuery() {
+      this.LoginpageNum = 1;
+      this.getLoginList();
     },
     /** 重置按钮操作 */
     resetQuery() {
       this.resetForm("queryForm");
-      this.handleQuery();
+      this.handleLoginQuery();
     },
     /** 强退按钮操作 */
     handleForceLogout(row) {
       this.$modal.confirm('是否确认强退名称为"' + row.userName + '"的用户？').then(function() {
         return forceLogout(row.tokenId);
       }).then(() => {
-        this.getList();
+        this.getLoginList();
         this.$modal.msgSuccess("强退成功");
       }).catch(() => {});
     }

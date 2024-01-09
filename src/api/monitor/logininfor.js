@@ -50,3 +50,11 @@ export function cleanLogininfor() {
     method: 'delete'
   })
 }
+// 统计当天登录人数、访问次数
+export function getTodayLogin(){
+  return request({
+    url:'/monitor/logininfor/dayStat',
+    method:'get'
+  })
+}
+
