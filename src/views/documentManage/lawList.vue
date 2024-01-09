@@ -24,7 +24,7 @@
         </template> -->
         <template #modelName="{ row }">
           {{ row.model == 'lwxc' ? '路产赔补偿' : row.modelName }}
-        </template>
+        </template>   
 
 
 
