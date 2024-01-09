@@ -9,7 +9,7 @@
                 </el-select>
             </el-form-item>
         </el-form>
-        <vehicleInfo :currentData="currentData"></vehicleInfo>
+        <vehicleInfo @changeCompanyName="changeCompany" :currentData="currentData"></vehicleInfo>
     </div>
 </template>
 
@@ -59,6 +59,11 @@ export default {
         },
 
         changeCompany(e) {
+            if (!e) {
+                this.formInline.companyId = ''
+                this.currentData = {}
+                return
+            }
             let arr = this.depList.filter((item) => {
                 return item.deptId == e;
             });

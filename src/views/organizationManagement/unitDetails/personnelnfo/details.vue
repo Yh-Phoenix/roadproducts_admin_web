@@ -630,8 +630,8 @@ export default {
       const res = await geteMployeeInfo({ id });
       this.ruleForm = res.data;
       this.ruleForm.orgId = res.data.deptId;
-      this.ruleForm.postIds = res.postIds;
-      this.ruleForm.roleIds = res.roleIds;
+      this.ruleForm.postIds = res.data.postIds;
+      this.ruleForm.roleIds = res.data.roleIds;
       this.ruleForm.sex = res.data.sex == 1 || res.data.sex == 0 ? String(res.data.sex) : '';
       // this.pleasett = this.ruleForm.dept.deptName
       this.ruleForm.secondDeptId = res.data.secondDeptId ? String(res.data.secondDeptId).split(',').map(t => Number(t)) : []

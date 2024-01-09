@@ -10,8 +10,9 @@
         <!--            :value="item.deptId"-->
         <!--          ></el-option>-->
         <!--        </el-select>-->
-        <el-cascader v-model="formInline.orgId" :key="cascaderKey" popper-class="cascader" ref="orgCascader" :options="DWList" @change="handleChange"
-          :props="{ value: 'id', checkStrictly: true ,emitPath: false}" clearable expand-trigger="hover"></el-cascader>
+        <el-cascader v-model="formInline.orgId" :key="cascaderKey" popper-class="cascader" ref="orgCascader"
+          :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }" clearable
+          expand-trigger="hover"></el-cascader>
       </el-form-item>
 
       <el-form-item label="车辆分类：" prop="vehicleClass">
@@ -104,6 +105,9 @@ export default {
       default: () => {
         return {};
       },
+    },
+    changeCompanyName: {
+      type: Function,
     },
   },
   watch: {
@@ -330,7 +334,7 @@ export default {
     resetForm(formName) {
       this.$refs[formName].resetFields();
       this.$refs.orgCascader.$refs.panel.clearCheckedNodes()
-
+      this.$emit('changeCompanyName')
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage;
@@ -342,7 +346,7 @@ export default {
 
       // this.formInline.orgId = id[id.length - 1]
 
-      id.length > 0 ? this.formInline.isFilter = true : this.formInline.isFilter = false
+      id && id.length > 0 ? this.formInline.isFilter = true : this.formInline.isFilter = false
 
       if (this.$refs.orgCascader) {
         this.$refs.orgCascader.dropDownVisible = false

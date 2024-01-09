@@ -70,12 +70,12 @@
                   :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="跨境类型：" prop="spanLengthTypeId" v-if="formInline.roadTypeCode == '桥梁'">
+            <!-- <el-form-item label="跨境类型：" prop="spanLengthTypeId" v-if="formInline.roadTypeCode == '桥梁'">
               <el-select v-model="formInline.spanLengthTypeId" clearable placeholder="请选择">
                 <el-option v-for="item in KJLXList" :key="item.dictValue" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
               </el-select>
-            </el-form-item>
+            </el-form-item> -->
             <el-form-item label="匝道方向：" prop="rampDir" v-if="formInline.roadTypeCode == '非主线路段'">
               <el-select @focus="setRoadTypeIsNull" v-model="formInline.rampDir" clearable placeholder="请选择">
                 <el-option v-for="item in dirList" :key="item.roadCode" :label="item.roadDesc"
@@ -353,8 +353,8 @@ export default {
       if (this.formInline.roadTypeCode == "桥梁") {
         const res3 = await getDictList({ dictType: "tunnel_direction" });
         this.upAndDownList = res3.rows;
-        const res = await getDictList({ dictType: "bridge_lenght_type" });
-        this.KJLXList = res.rows;
+        // const res = await getDictList({ dictType: "bridge_lenght_type" });
+        // this.KJLXList = res.rows;
         this.$refs.bridge.getData({
           orgId: this.formInline.orgId,
           companyId: this.formInline.companyId,

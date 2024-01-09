@@ -3,7 +3,7 @@
   <div>
     <!-- 表格数据 -->
     <div >
-      <div style="margin: 0 60px 15px">{{ formInline.roadTypeCode }}：</div>
+      <!-- <div style="margin: 0 60px 15px">{{ formInline.roadTypeCode }}：</div> -->
 
       <slot></slot>
 

@@ -79,6 +79,8 @@ import { getStandardizationList, removeStandardization, addStandardization, down
 import { getDictList } from '@/api/common.js'
 import uploadFile from "@/components/upload/uploadFile";
 import Cookies from "js-cookie";
+import axios from 'axios'
+
 export default {
   components: { uploadFile },
   data() {
@@ -188,11 +190,26 @@ export default {
 
     weFn() {
       let token = Cookies.get('Admin-Token')
-      console.log(token);
+      // axios({
+      //   url: process.env.VUE_APP_BASE_API + '/ws/publishAll',
+      //   method: 'post',
+      //   headers: { 'Authorization': 'Bearer ' + token },
+      //   data:{
+      //     message:'测试'
+      //   }
+      // }).then(res => {
+      //   console.log(res);
+      // })
 
       var Socket = new WebSocket(`wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`);
-      // var Socket = new WebSocket('ws://localhost:9901/ws-connect');
       console.log(Socket);
+
+      if (Socket.onmessage) {
+        Socket.onmessage(evt => {
+          console.log(evt);
+        })
+      }
+
     },
 
     submitForm(formName) {

@@ -3,30 +3,18 @@
   <div>
     <!-- 表格数据 -->
     <div style="margin-top: 0px">
-      <div style="margin: 0 30px 15px">{{ formInline.roadTypeCode }}：
-      <el-radio-group fill="#fdab35" @input="setInput" v-model="roadTypeName">
+      <div style="margin: 0 30px 15px" v-if="typeList.length > 0">{{ formInline.roadTypeCode }}：
+        <el-radio-group fill="#fdab35" @input="setInput" v-model="roadTypeName">
           <el-radio-button v-for="item in typeList" :key="item.value" :label="item.label"></el-radio-button>
         </el-radio-group>
       </div>
 
       <slot></slot>
 
-      <el-button style="margin-top: 50px;" @click="setAdd" icon="el-icon-plus" type="primary"
-        >新增</el-button
-      >
+      <el-button style="margin-top: 50px;" @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
       <el-divider></el-divider>
-      <vxe-grid
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="columns"
-        :data="table.datas"
-      >
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
@@ -35,17 +23,12 @@
       </vxe-grid>
     </div>
     <!--  -->
-    <details-dialog
-      ref="details"
-      :search="search"
-      @notice="_notice"
-      :show.sync="isShowAdd"
-    ></details-dialog>
+    <details-dialog ref="details" :search="search" @notice="_notice" :show.sync="isShowAdd"></details-dialog>
   </div>
 </template>
 
 <script>
-import { reqRoadTypeList ,reqMainRoadInfoDel} from "@/api/propertyInfo";
+import { reqRoadTypeList, reqMainRoadInfoDel } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
@@ -56,8 +39,8 @@ export default {
         return {};
       },
     },
-    list:{
-      
+    list: {
+
     }
   },
   watch: {
@@ -142,7 +125,7 @@ export default {
           align: "center",
         },
       ],
-      typeList:[]
+      typeList: []
     };
   },
 
@@ -160,7 +143,7 @@ export default {
     _notice() {
       this.getData();
     },
-        setInput(e) {
+    setInput(e) {
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
           this.formInline.relationId = this.typeList[i].id;
@@ -210,7 +193,7 @@ export default {
               console.log(err);
             });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage;
@@ -235,10 +218,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 ::v-deep.app-container {
   background-color: #fff;
   min-height: 0;
 }
-
 </style>

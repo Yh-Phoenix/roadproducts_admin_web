@@ -97,8 +97,8 @@
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">事故日期:</div>
-                <div class="right" :title="detailInfo.accidentTime">
-                  {{ detailInfo.accidentTime }}
+                <div class="right" :title="detailInfo.accidentDate">
+                  {{ detailInfo.accidentDate }}
                 </div>
               </div>
             </el-col>
