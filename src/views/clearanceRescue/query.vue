@@ -84,9 +84,9 @@
             <el-col :span="row.status == 8 ? 8 : 6">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <!-- <el-col :span="row.status == 8 ? 8 : 6">
+            <el-col :span="row.status == 8 ? 8 : 6">
               <el-button type="text" @click="handleInvoicing(row)">开票</el-button>
-            </el-col> -->
+            </el-col>
             <el-col :span="6" v-if="row.status != 8">
               <el-button type="text" @click="handleFallback(row)">回退</el-button>
             </el-col>
@@ -107,7 +107,7 @@
       </vxe-grid>
 
       <!-- 发票弹窗 -->
-      <!-- <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
+      <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
 
         <el-form style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;" :model="form"
           label-width="120px">
@@ -153,7 +153,7 @@
           <el-button @click="dialogFormVisible = false">取 消</el-button>
           <el-button type="primary" @click="handleSave">确 定</el-button>
         </div>
-      </el-dialog> -->
+      </el-dialog>
 
 
     </div>
@@ -210,7 +210,7 @@ export default {
         remark: '',
         // 单选框是否禁用
         disabledRadio: false,
-        id:''
+        rId:''
       },
       imgsList: [],
       filesList: [],
@@ -423,7 +423,7 @@ export default {
 
     // 点击开票 打开开票弹窗
     handleInvoicing(data) {
-      this.form.id = data.id
+      this.form.rId = data.id
       this.dialogFormVisible = true
       this.bRescueLicensePlateList = data?.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
     },
