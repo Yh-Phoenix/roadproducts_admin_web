@@ -70,11 +70,11 @@
           </div>
           <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
             info.typeName }}</div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
+          <div style="padding:0 12px;text-align:left;" v-if="info.time"><i class='el-icon-caret-right'></i>时间：{{ info.time
           }}
           </div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
-          }}km/h</div>
+          <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
+          }}km/h</div> -->
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
             info.location || info.patrolRoadName
           }}</div>

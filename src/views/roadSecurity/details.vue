@@ -142,7 +142,7 @@
 
           <el-col :span="4">
             <div class="tb_item">
-              <div class="left">总里程:</div>
+              <div class="left">路段总里程:</div>
               <div class="right" :title="detailInfo.roadTotalMileage+'KM'">
                 {{ detailInfo.roadTotalMileage  }}KM
               </div>
