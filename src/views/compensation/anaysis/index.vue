@@ -444,7 +444,7 @@ export default {
     },
     async getData(propsObj) {
       const param = { ...this.formInline };
-      console.log(propsObj);
+      // console.log(propsObj);
       if (propsObj && propsObj.timeType == 'CUSTOM') {
         param.timeType = propsObj.timeType
         param.startTime = propsObj.startTime
