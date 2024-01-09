@@ -13,7 +13,7 @@
       </el-form-item> -->
 
       <el-form-item label="所属部门：" prop="deptId">
-        <el-cascader v-model="formInline.deptId" popper-class="cascader" ref="cascader" :key="cascaderKey"
+        <el-cascader clearable v-model="formInline.deptId" popper-class="cascader" ref="cascader" :key="cascaderKey"
           :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
           expand-trigger="hover"></el-cascader>
       </el-form-item>
@@ -67,7 +67,7 @@
           {{ row.jobStatus == 1 ? '在职' : row.jobStatus == 2 ? '离职' : '-' }}
         </template>
 
-        
+
 
         <template #option="{ row }">
           <el-button type="text" @click="handleEdit(row)">修改</el-button>
@@ -93,7 +93,7 @@
 </template>
 <script >
 import { getDeptList, getDictList, getPostList, getDepartmentTree } from "@/api/common.js";
-import { reqUserDel, geteMployeePage,delEmployee } from "@/api/organizationManagement.js";
+import { reqUserDel, geteMployeePage, delEmployee } from "@/api/organizationManagement.js";
 import { listUser, resetUserPwd, changeUserStatus } from "@/api/system/user.js";
 import { TreeDept } from "@/api/system/dept";
 
@@ -127,12 +127,15 @@ export default {
       handler(newName, oldName) {
         this.crow = newName;
         this.formInline.companyId = newName.deptId;
+        // console.log(newName);
         // console.log(this.$store.getters.userInfo);
         // 如果当前账号不是admin或者集团领导就不让选公司
         if (!this.isChoice) {
+          // 公司id
           this.formInline.companyId = newName.deptId;
         } else {
-          this.formInline.companyId = this.$store.getters.userInfo.dept.deptId
+          this.formInline.deptId = this.$store.getters.userInfo.dept.deptId
+          this.formInline.companyId = this.$store.getters.userInfo.companyId
         }
 
         // 如果是通过机构信息点击进来 就用传过来的部门id
@@ -366,6 +369,10 @@ export default {
     },
     // 级联选择器
     handleChange(id) {
+      if (!id) {
+        this.formInline.deptId = ''
+        return
+      }
       // console.log(id[id.length - 1]);
       // this.formInline.deptId = id[id.length - 1]
       this.formInline.isFilter = true
@@ -425,20 +432,15 @@ export default {
       const res1 = await getDepartmentTree({ ancestors: this.crow.deptId, isFilter: true })
       this.cascaderKey++
       this.DWList = res1.data;
-      // console.log(this.DWList);
-      // this.DWList.label = 
 
-      // const { rows } = await getPostList()
-      // this.postList = rows
-      // console.log(rows);
     },
     resetForm(formName) {
-      this.formInline.deptId = '';
-      this.formInline.companyId = null;
-      this.DWList = []
-      this.$emit('changeCompanyName');
-      console.log(this.$refs.cascader);
-      this.$refs.cascader.checkedValue = []
+      this.formInline.deptId = undefined;
+      if (!this.isChoice) {
+        this.formInline.companyId = undefined;
+        this.$emit('changeCompanyName');
+      }
+      this.$refs.cascader.checkedValue = ''
       this.$refs[formName].resetFields();
     },
     handlePageChange({ currentPage, pageSize }) {

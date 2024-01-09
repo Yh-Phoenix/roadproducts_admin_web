@@ -14,11 +14,19 @@
       </el-col>
       <!--用户数据-->
       <el-col :span="20" :xs="24">
+
         <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+
           <el-form-item label="用户账号" prop="userName">
             <el-input v-model="queryParams.userName" placeholder="请输入用户账号" clearable style="width: 240px"
               @keyup.enter.native="handleQuery" />
           </el-form-item>
+
+          <el-form-item label="用户姓名" prop="nickName">
+            <el-input v-model="queryParams.nickName" placeholder="请输入用户姓名" clearable style="width: 240px"
+              @keyup.enter.native="handleQuery" />
+          </el-form-item>
+
           <el-form-item label="手机号码" prop="phonenumber">
             <el-input v-model="queryParams.phonenumber" placeholder="请输入手机号码" clearable style="width: 240px"
               @keyup.enter.native="handleQuery" />
@@ -387,6 +395,7 @@ export default {
         pageNum: 1,
         pageSize: 10,
         userName: undefined,
+        nickName:undefined,
         phonenumber: undefined,
         status: undefined,
         deptId: undefined
