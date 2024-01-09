@@ -29,11 +29,11 @@
       </el-form-item>
 
 
-      <el-form-item label="是否为用户" prop="status">
+      <!-- <el-form-item label="是否为用户" prop="status">
         <el-select v-model="formInline.status" clearable placeholder="请选择">
           <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
 
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
@@ -433,8 +433,11 @@ export default {
       // console.log(rows);
     },
     resetForm(formName) {
-      this.form.deptId = null;
+      this.formInline.deptId = '';
+      this.formInline.companyId = null;
+      this.DWList = []
       this.$emit('changeCompanyName');
+      console.log(this.$refs.cascader);
       this.$refs.cascader.checkedValue = []
       this.$refs[formName].resetFields();
     },
