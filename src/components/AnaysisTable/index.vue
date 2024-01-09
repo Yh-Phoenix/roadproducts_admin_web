@@ -5,15 +5,7 @@
         </div>
         <div class="t_item" v-for="(item, index) in tableData" :key="index">
             <div class="item">
-                <div :class="[
-                    index + 1 == 1
-                        ? 'one'
-                        : index + 1 == 2
-                            ? 'two'
-                            : index + 1 == 3
-                                ? 'three'
-                                : '',
-                ]">
+                <div :class="['number_s', index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">
                     {{ index + 1 }}
                 </div>
             </div>
@@ -63,37 +55,26 @@ export default {
             align-items: center;
         }
 
-        .one {
+        .number_s {
             width: 22px;
             height: 22px;
-            background: #ff0202;
             border-radius: 50%;
             color: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
+        }
+
+        .one {
+            background: #ff0202;
         }
 
         .two {
-            width: 22px;
-            height: 22px;
             background: #ff7302;
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
         .three {
-            width: 22px;
-            height: 22px;
             background: #ffaf02;
-            border-radius: 50%;
-            color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
     }
 
