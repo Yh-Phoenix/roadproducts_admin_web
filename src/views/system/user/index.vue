@@ -164,7 +164,7 @@
             </el-form-item>
           </el-col>
 
-          
+
           <el-col :span="12">
             <el-form-item label="其他所属部门：" prop="secondDeptId">
 
@@ -202,13 +202,13 @@
           </el-col>
 
           <el-col :span="12">
-          <el-form-item label="角色">
-            <el-select v-model="form.roleIds" multiple placeholder="请选择角色">
-              <el-option v-for="item in roleOptions" :key="item.roleId" :label="item.roleName" :value="item.roleId"
-                :disabled="item.status == 1"></el-option>
-            </el-select>
-          </el-form-item>
-        </el-col>
+            <el-form-item label="角色">
+              <el-select v-model="form.roleIds" multiple placeholder="请选择角色">
+                <el-option v-for="item in roleOptions" :key="item.roleId" :label="item.roleName" :value="item.roleId"
+                  :disabled="item.status == 1"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
 
         </el-row>
 
@@ -316,7 +316,7 @@ import { getToken } from "@/utils/auth";
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 import upload from "@/components/upload/upload";
-import {  noFilterDepartmentList } from "@/api/common.js";
+import { noFilterDepartmentList } from "@/api/common.js";
 
 import { getPublicKey } from "@/api/login";
 import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
@@ -613,8 +613,13 @@ export default {
       this.reset();
       const userId = row.userId || this.ids;
       getUser(userId).then(response => {
-        console.log(response.data);
+        // console.log(response.data);
         this.form = response.data;
+
+        // 如果为空字符串的话 其他所属部门树就会显示unknown  所以需要转成undefined
+        if (!this.form.secondDeptId) {
+          this.form.secondDeptId = undefined
+        }
         // this.postOptions = response.posts;
         this.roleOptions = response.roles;
         this.$set(this.form, "postIds", response.postIds);
@@ -665,6 +670,11 @@ export default {
           // if (!this.form.avatar) {
           //   this.form.avatar = '/profile/avatar/2023/09/18/blob_20230918115925A002.png'
           // }
+
+        // 其他所属部门树如果选了值然后再清空的话值就为undefined 所以需要转成字符串去传值 否则就不会传该值
+          if (!this.form.secondDeptId) {
+            this.form.secondDeptId = ''
+          }
 
           getPublicKey().then(res => {
             const encryptor = new JSEncrypt();
