@@ -10,44 +10,81 @@
 
 
             <div class="home home_left">
-            <div class="left-top">
-                <div class="card-list">
-            <div class="item-card">
-              <p class="t_nums">
-                <!-- <span v-for="(item, index) in roadXcData.totalCnt" :key="index">{{ item }}</span> -->
-                <span>1</span>
-              </p>
-              <p class="t_count">签发任务总次数</p>
-              <!-- <div class="text-item"><span class="t_text">已完成</span> <b class="t_num">{{ roadXcData.completedCnt }}</b>次 -->
-                <div class="text-item"><span class="t_text">已完成</span> <b class="t_num">2</b>次
-              </div>
-              <el-progress style="width: 150px" :text-inside="true" :stroke-width="14"
-                :percentage="50" :show-text="false" :color="'#D46502'"
-                :define-back-color="'#5365a3'"></el-progress>
-            </div>
+                <div class="card">
+                    <HomeCard :title="'清障救援情况统计'" :imgIndex="1" :leftNum="qzinfo.rescueNum"
+                        :rightTopNum="qzinfo.totalMileage > 0 ? qzinfo.totalMileage : 0"
+                        :rightBottomNum="qzinfo.totalAmount" :iconBgColor="['#8FDC86', '#D7F9D3', '#FA766B', '#FAC1BC']">
+                    </HomeCard>
 
-            <div class="item-card">
-              <p class="t_nums">
-                <!-- <span v-for="(item, index) in roadXcData.completedMile" :key="index">{{ item }}</span> -->
-                <span>10</span>
-              </p>
-              <p class="t_count">完成总里程(公里)</p>
-              <!-- <div class="text-item"><span class="t_text">完成率</span> <b class="t_num">{{ roadXcData.completedRate }}</b>% -->
-                <div class="text-item"><span class="t_text">完成率</span> <b class="t_num">50</b>%
-              </div>
-              <el-progress style="width: 150px" :text-inside="true" :stroke-width="14"
-                :percentage="60" :show-text="false" :color="'#32bb42'"
-                :define-back-color="'#5365a3'"></el-progress>
-            </div>
-          </div>
+                    <div class="ranking" style="margin-top: 10px">
+                        <div id="qzjyEcharts" style="height: 240px; width: 100%"></div>
+                        <!-- <ul>
+                        <li class="title">
+                            公司排名
+                        </li>
+                        <li>中部公司 <span>+2</span></li>
+                        <li>太原公司 <span>+1</span></li>
+                        <li>太旧高速 <span>+2</span></li>
+                        <li>大同公司 <span>+1</span></li>
+                        <li>运城公司 <span>+1</span></li>
 
-          <div class="chart-titel">巡查情况</div>
-          <div class="chart" :style="{ width: '100%', height: '260px' }">
-            <!-- <Echarts ref="charts" :option="option" /> -->
-          </div>
-        </div>
+                    </ul>
 
+                    <ul>
+                        <li class="title">
+                            路段排名
+                        </li>
+                        <li>京昆高速 <span>+2</span></li>
+                        <li>青银高速 <span>+1</span></li>
+                        <li>京昆高速 <span>+2</span></li>
+                        <li>青银高速 <span>+2</span></li>
+                        <li>京昆高速 <span>+2</span></li>
 
+                    </ul>
+
+                    <ul>
+                        <li class="title">
+                            时间段排名
+                        </li>
+                        <li>7:00 <span>+2</span></li>
+                        <li>8:00 <span>+1</span></li>
+                        <li>17:00 <span>+1</span></li>
+                    </ul> -->
+
+                    </div>
+                </div>
+
+                <div class="card">
+                    <HomeCard :iconBgColor="['#94BCE5', '#D6EAFE', '#CCA4A4', '#FFE0E0']"
+                        :itemTitle="['完成次数', '已完成里程数', '环比', '%']" :title="'路网巡查情况统计'" :imgIndex="3"
+                        :leftNum="qzinfo.patrolNum || '0'" :rightTopNum="qzinfo.ywcXcLcNum > 0 ? qzinfo.ywcXcLcNum : '0'"
+                        :rightBottomNum="qzinfo.hbXcLcNum || '0'">
+                    </HomeCard>
+
+                    <div class="progress-bars">
+                        <div class="current-bar">
+                            <el-progress :color="'#8BD9CC'" :width="89" :stroke-width="10" type="circle"
+                                v-if="qzinfo.ywcRwNum" :percentage="qzinfo.ywcRwNum * 1"> 100 ? 100
+                                :qzinfo.ywcRwNum*1"></el-progress>
+                            <p>已完成任务数</p>
+
+                        </div>
+                        <div class="current-bar">
+                            <el-progress :width="89" :stroke-width="10" type="circle" v-if="qzinfo.ywcXjLdNum"
+                                :percentage="qzinfo.ywcXjLdNum * 1 > 100 ? 100 : qzinfo.ywcXjLdNum * 1"></el-progress>
+                            <p>已完成路段数</p>
+
+                        </div>
+                        <div class="current-bar" v-show="qzinfo.ywcXjRwGsNum">
+                            <el-progress :color="'#CFA2CF'" :width="89" :stroke-width="10" type="circle"
+                                v-if="qzinfo.ywcXjLdNum"
+                                :percentage="qzinfo.ywcXjRwGsNum * 1 > 100 ? 100 : qzinfo.ywcXjRwGsNum * 1"></el-progress>
+                            <p>已完成公司数</p>
+
+                        </div>
+                    </div>
+
+                </div>
 
 
             </div>
@@ -299,10 +336,10 @@ export default {
             this.pList = res.data.filter(t => t.status == 1)
             this.pList.forEach(e => {
                 if (e.type == 1) {
-                    e.imgUrl = require('@/assets/green.png');
+                    e.imgUrl = require('@/assets/roadCar.png');
                 }
                 if (e.type == 2) {
-                    e.imgUrl = require('@/assets/red.png');
+                    e.imgUrl = require('@/assets/clearCar.png');
                 }
             })
             // this.setGpsListData(arr)
@@ -720,118 +757,90 @@ export default {
         flex-direction: column;
         justify-content: space-between;
         flex-shrink: 0;
-        
 
-        .left-top{
+        .card {
+            width: 100%;
             background-color: #fff;
-        .card-list {
-          margin-top: 15px;
-          display: flex;
-          justify-content: space-around;
-
-          .item-card {
-            width: 246px;
-            height: 175px;
-            // border: 2px solid #0a5bbb;
-            // background: linear-gradient(0deg, #071d67 8%, #092b7e 92%, #071d67 100%);
-            border-radius: 4px;
-            border-top: transparent;
-            border-bottom: transparent;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            padding-top: 10px;
-            box-sizing: border-box;
 
-            .t_nums {
-              width: 174px;
-              height: 40px;
-              font-size: 24px;
-              font-family: Microsoft YaHei;
-              font-weight: 400;
-              color: #ffffff;
-              line-height: 40px;
-              display: flex;
-              justify-content: center;
-
-              span {
-                width: 28px;
-                height: 25px;
-                line-height: 25px;
-                text-align: center;
-                margin: 0 1px;
-                border-color: #ccc;
-                border-top: transparent;
-                border-bottom: transparent;
-                background-image: url('/assets/images/numBg.png');
-                background-size: 100% 100%;
-                background-repeat: no-repeat;
-              }
-            }
-
-            .text-item {
-              color: #bfc8dd;
-              font-size: 14px;
-            }
-
-            .t_text {
-              width: 42px;
-              height: 40px;
-              font-size: 14px;
-              font-family: Microsoft YaHei;
-              font-weight: 400;
-              color: #ffffff;
-              line-height: 40px;
-              opacity: 0.5;
-              // display: inline-block;
-            }
-
-            .t_num {
-              // width: 118px;
-              height: 50px;
-              font-size: 24px;
-              font-family: Microsoft YaHei;
-              font-weight: 400;
-              color: #ffffff;
-              line-height: 50px;
-              display: inline-block;
-              text-align: center;
-              padding: 0 5px 0 10px;
-
-
+            &:first-child {
+                //height: 500px;
             }
 
             &:nth-child(2) {
-              width: 246px;
+                margin-top: 10px;
 
-              .t_nums {
-                width: 205px;
-                height: 40px;
-                font-size: 24px;
-                font-family: Microsoft YaHei;
-                font-weight: 400;
-                color: #ffffff;
-                line-height: 40px;
-                display: flex;
+                .progress-bars {
+                    display: flex;
+                    padding: 15px;
+                    justify-content: space-between;
+                    padding: 20px;
 
 
-              }
+                    .current-bar {
+                        width: 30%;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        font-size: 12px;
+                    }
+                }
             }
-          }
+
+
+            .ranking {
+                display: flex;
+                width: 100%;
+                font-size: 14px;
+                color: #333333;
+                font-weight: 600;
+                // padding-right: 25px;
+                box-sizing: border-box;
+
+
+                ul {
+                    width: 30%;
+                    display: flex;
+                    flex-direction: column;
+                    margin-right: 10px;
+
+                    .title {
+                        margin: 10px 0;
+                        color: #666666;
+                        position: relative;
+
+                        &::after {
+                            width: 85px;
+                            height: 12px;
+                            background: #C7E4FF;
+                            display: block;
+                            content: '';
+                            position: absolute;
+                            bottom: 0;
+                            left: -8px;
+                            opacity: .4;
+                        }
+                    }
+
+                    li {
+                        list-style: none;
+                        display: flex;
+                        white-space: nowrap;
+                        line-height: 28px;
+
+                        span {
+                            margin-left: 5px;
+                            color: #FF8A00;
+                        }
+                    }
+                }
+            }
+
+
+
         }
 
-        .chart-titel {
-          width: 56px;
-          height: 13px;
-          font-size: 14px;
-          font-family: Microsoft YaHei;
-          font-weight: bold;
-          color: #ffffff;
-          line-height: 40px;
-          margin: 15px 0 0 25px;
-          text-shadow: 0 0 10px rgb(8, 64, 247), 0 0 10px rgb(8, 64, 247), 0 0 10px rgb(8, 64, 247), 0 0 10px rgb(8, 64, 247);
-        }
-        }
 
     }
 

@@ -10,7 +10,7 @@
                 </div>
             </div>
             <div class="item">{{ item.name }}</div>
-            <div class="item">{{ item.value }}</div>
+            <div class="item">{{ item.value | formatNum}}</div>
         </div>
     </div>
 </template>
@@ -59,7 +59,7 @@ export default {
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            color: #fff;
+            color:#222222;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -67,21 +67,24 @@ export default {
 
         .one {
             background: #ff0202;
+            color: #fff;
         }
 
         .two {
             background: #ff7302;
+            color: #fff;
         }
+
 
         .three {
             background: #ffaf02;
+            color: #fff;
         }
     }
 
     .header {
         background: #F2F3F5;
         font-weight: 700;
-
         .item {
             border: none;
         }
