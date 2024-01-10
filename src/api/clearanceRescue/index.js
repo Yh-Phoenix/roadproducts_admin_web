@@ -181,13 +181,18 @@ export function fallback(data) {
     data: data
   })
 }
-
-
-
 // 回退信息 
 export function fallbackInformation(data) {
   return request({
     url: `/roadProducts/workOrderReturn/list`,
+    method: 'post',
+    data: data
+  })
+}
+// 清障救援-统计分析
+export function statAnalysis(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/statAnalysis`,
     method: 'post',
     data: data
   })
