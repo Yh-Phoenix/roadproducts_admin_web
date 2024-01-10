@@ -8,10 +8,10 @@
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
 
     <div class="login-person" v-if="olineNumber">
-      <p class="people-p">登录人数:{{ olineNumber }}</p>
+      <p class="people-p">登录人数:{{ olineNumber | formatNum }}</p>
       <P class="people-p num-p">
         <img src="@/assets/text.png" style="margin-right:10px;">
-        总登录次数: {{ loginNumber }}</P>
+        总登录次数: {{ loginNumber | formatNum }}</P>
     </div>
 
     <div class="right-menu">

@@ -340,8 +340,8 @@ export default {
         };
     },
     mounted() {
-        this.getData();
-        this.getCountData();
+        // this.getData();
+        // this.getCountData();
         this.getinWorkOrderData()
         this.getRoadPie()
         this.getClearPie()
@@ -528,8 +528,8 @@ export default {
                 propsObj.endTime = propsObj.endTime+' 00:00:00'
             }
             this.params = propsObj
-            this.getData(propsObj);
-            this.getCountData(propsObj);
+            // this.getData(propsObj);
+            // this.getCountData(propsObj);
             this.getRoadPie(propsObj)
             this.getClearPie(propsObj)
             this.getRoadconstructionPie(propsObj)
