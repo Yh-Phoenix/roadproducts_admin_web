@@ -12,8 +12,8 @@
             </el-form-item>
 
             <el-form-item>
-                <el-date-picker :disabled="radio == 'CUSTOM' ? false : true" v-model="formInline.date"
-                    type="daterange" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
+                <el-date-picker :disabled="radio == 'CUSTOM' ? false : true" v-model="formInline.date" type="daterange"
+                    range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
                 </el-date-picker>
             </el-form-item>
 
@@ -42,7 +42,7 @@ export default {
             formInline: {
                 year: moment(new Date()).format("YYYY"),
                 month: moment(new Date()).format("MM"),
-                date:''
+                date: ''
             },
 
             radio: 'MONTH'
@@ -53,14 +53,14 @@ export default {
         queryFn() {
             // console.log(this.formInline.date);
             // console.log(moment(this.formInline.date[0]).format('YYYY-MM-DD'));
-            if (this.radio=='CUSTOM') {
-                this.$emit('parentQueryFn',{
-                    timeType:'CUSTOM',
-                    startTime:moment(this.formInline.date[0]).format('YYYY-MM-DD'),
-                    endTime:moment(this.formInline.date[1]).format('YYYY-MM-DD')
+            if (this.radio == 'CUSTOM') {
+                this.$emit('parentQueryFn', {
+                    timeType: 'CUSTOM',
+                    startTime: this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') : '',
+                    endTime: this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') : ''
                 })
-            }else {
-                this.$emit('parentQueryFn',{timeType:this.radio})
+            } else {
+                this.$emit('parentQueryFn', { timeType: this.radio })
             }
             // this.radio == 1 ? this.$emit('parentQueryFn', radio == 1 ? this.formInline.year : this.formInline.month) : this.$emit('parentQueryFn', this.formInline.month)
         },
@@ -81,5 +81,4 @@ export default {
 .params-card ::v-deep .el-form-item {
     margin-bottom: 0;
 }
-
 </style>

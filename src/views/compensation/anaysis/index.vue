@@ -97,7 +97,7 @@
             <div class="left_top_content">
 
               <div class="chart">
-                <div ref="type_proportion" id="type_proportion" style="width: 100%; height: 255px;"></div>
+                <div ref="type_proportion" id="type_proportion" style="width: 100%; height: 330px;"></div>
               </div>
 
               <div class="chart_data">
@@ -120,7 +120,8 @@
           <div class="left_bottom">
             <HeaderTitle :title="'各公司路产赔偿情况统计'"></HeaderTitle>
             <div class="chart">
-              <div ref="situation_statistics" id="situation_statistics" style="width: 100%; height: 255px;"></div>
+              <div v-loading="loading" ref="situation_statistics" id="situation_statistics"
+                style="width: 100%; height: 330px;"></div>
             </div>
           </div>
 
@@ -157,6 +158,8 @@ import * as echarts from 'echarts';
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
 import AnaysisTable from '@/components/AnaysisTable'
+import lineBarChart from "../../echartsComponents/lineBarChart";
+
 export default {
   components: {
     ParamsCard,
@@ -166,12 +169,26 @@ export default {
   watch: {
     activeTab(n, o) {
       if (n != o) {
-        this.tableHeader = ['排名', '公司', this.tabsList[n].label]
+        this.tableHeader = ['排名', '公司', this.tabsList[n-1].label]
+        getCompensationEventHandlingRanking({ ...this.param, type: n }).then(res => {
+          this.tableData = []
+          res.data.map(t => {
+            this.tableData.push({
+              name: t.orgDesc,
+              value: t.rate
+            })
+          })
+
+        })
+
       }
     },
   },
   data() {
     return {
+      param: {},
+
+      loading: true,
       topCardData: [
         {
           id: 0,
@@ -254,25 +271,25 @@ export default {
       tableHeader: ['排名', '公司', '办结率'],
       // 表格数据
       tableData: [
-        {
-          name: '太长公司',
-          value: '33.12%'
-        },
-        {
-          name: '长治公司',
-          value: '33.12%'
-        },
+        // {
+        //   name: '太长公司',
+        //   value: '33.12%'
+        // },
+        // {
+        //   name: '长治公司',
+        //   value: '33.12%'
+        // },
       ],
 
-      activeTab: 0,
+      activeTab: 1,
       tabsList: [
         {
           label: '办结率',
-          id: 0
+          id: 1
         },
         {
           label: '赔付率',
-          id: 1
+          id: 2
         },
       ],
 
@@ -377,72 +394,20 @@ export default {
 
     // 各公司路产赔偿情况统计
     situationStatisticsFn(data) {
-      let xAxisData = []
-      let claimCnt = []
-      let claimAmount = []
-      data.map(t => {
-        xAxisData.push(t.orgDesc)
-        claimCnt.push(t.claimCnt)
-        claimAmount.push(t.claimAmount)
-      })
-      let situationStatistics = echarts.init(document.getElementById('situation_statistics'));
-      // 指定图表的配置项和数据
-      let option = {
-        tooltip: {
-          trigger: 'axis',
-          formatter: '{b0}({a0}): {c0}<br />{b1}({a1}): {c1}%'
-        },
-        legend: {
-          data: ['工单数', '总金额']
-        },
-        xAxis: {
-          data: xAxisData
-        },
-        yAxis: [{
-          type: 'value',
-          name: '个',
-          show: true,
-          interval: 10,
-          axisLine: {
-            lineStyle: {
-              color: '#5e859e',
-              width: 2
-            }
-          }
-        }, {
-          type: 'value',
-          name: '元',
-          min: 0,
-          max: 100,
-          interval: 10,
-          axisLabel: {
-            formatter: '{value}'
-          },
-          axisLine: {
-            lineStyle: {
-              color: '#5e859e',//纵坐标轴和字体颜色
-              width: 2
-            }
-          }
-        }],
-        series: [
-          {
-            name: '工单数',
-            type: 'bar',
-            barWidth: '50%',
-            data: claimCnt
-          },
-          {
-            name: '总金额',
-            type: 'line',
-            smooth: true,
-            data: claimAmount
-          }
-        ]
-      };
 
-      // 使用刚指定的配置项和数据显示图表。
-      situationStatistics.setOption(option);
+      let dataArr = []
+      data.map(t => {
+        dataArr.push({
+          name: t.orgDesc,
+          ext1: t.claimCnt,
+          ext2: t.claimAmount,
+        })
+      })
+
+
+      lineBarChart.init(document.getElementById('situation_statistics'))
+      lineBarChart.show(dataArr)
+
     },
 
     // 公司类型选择
@@ -464,13 +429,13 @@ export default {
     },
 
     async getData(propsObj) {
+      this.loading = true
       const param = {
         ...this.formInline,
-        endTime: "2024-02-29",
-        startTime: "2023-01-01",
-        timeType: 'CUSTOM'
+        // endTime: "2024-02-29",
+        // startTime: "2023-01-01",
+        // timeType: 'CUSTOM'
       };
-      console.log(propsObj);
       if (propsObj && propsObj.timeType == 'CUSTOM') {
         param.timeType = propsObj.timeType
         param.startTime = propsObj.startTime
@@ -480,9 +445,11 @@ export default {
       }
 
       this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
+      //  用来做表格切换的请求参数
+      this.param = param
 
       const res = await getClaimTotalInfo(param);
-      console.log(res.data);
+      // console.log(res.data);
       let statClaimSummary = res.data.statClaimSummary
       // 总次数
       this.topCardData[0].leftText[0].num = statClaimSummary.claimCnt
@@ -516,11 +483,19 @@ export default {
 
 
       const res2 = await getCompensationStatistics(param)
-      console.log(res2);
+      // console.log(res2);
       this.situationStatisticsFn(res2.data)
 
-      const res3 = await getCompensationEventHandlingRanking({ ...param, type: 1 })
-      console.log(res3);
+      const res3 = await getCompensationEventHandlingRanking({ ...param, type: this.activeTab })
+      this.tableData = []
+      res3.data.map(t => {
+        this.tableData.push({
+          name: t.orgDesc,
+          value: t.rate
+        })
+      })
+      // console.log(res3);
+      this.loading = false
 
     },
   },
@@ -788,7 +763,10 @@ export default {
       }
 
       .anaysis_table_div {
+        flex: 1;
         margin-top: 25px;
+        height: auto;
+        overflow-y: auto;
       }
     }
   }
