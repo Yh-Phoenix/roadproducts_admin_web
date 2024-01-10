@@ -38,8 +38,8 @@ module.exports = {
       // detail: https://cli.vuejs.org/config/#devserver-proxy
       [process.env.VUE_APP_BASE_API]: {
 
-        // target: `https://sxlc.yicheyilu.com:1181/prod-api`,
-        target: `http://192.168.188.199:9901`,
+        target: `https://sxlc.yicheyilu.com:1181/prod-api`,
+        // target: `http://192.168.188.199:9901`,
         // target: `http://127.0.0.1:1082/prod-api`,
         // 业主正式环境
         // target: `https://luchanxcx.sxjkszjt.com:9090/prod-api`,

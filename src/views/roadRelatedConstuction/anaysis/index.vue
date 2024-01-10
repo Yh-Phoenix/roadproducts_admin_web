@@ -7,8 +7,8 @@
         <el-row>
 
           <el-col :span="5">
-            <el-form-item label-width="100px" label="公司类型" prop="orgType">
-              <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
+            <el-form-item label-width="100px" label="公司类型" prop="companyType">
+              <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="选择公司">
                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select>
@@ -286,7 +286,7 @@ export default {
         companyId: "",
         timeType: 'MONTH',
         // 公司类型
-        orgType: '',
+        companyType: '',
         // year: moment(new Date()).format('YYYY'),
         // month: moment(new Date()).format('MM')
 
@@ -367,6 +367,7 @@ export default {
         param.timeType = propsObj.timeType || 'MONTH'
       }
       this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
+      param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
 
       const res = await getRoadConstruct(param)
       this.info = res.data

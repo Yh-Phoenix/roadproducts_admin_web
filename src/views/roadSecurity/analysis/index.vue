@@ -8,8 +8,8 @@
         <el-row>
 
           <el-col :span="5">
-            <el-form-item label-width="100px" label="公司类型" prop="orgType" v-if="isPower">
-              <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
+            <el-form-item label-width="100px" label="公司类型" prop="companyType" >
+              <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="选择公司">
                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select>
@@ -17,8 +17,7 @@
           </el-col>
 
           <el-col :span="5">
-            <!-- <el-form-item :label="roles == 'admin' ? '所属公司' : '所属中队'"> -->
-              <el-form-item label="所属公司" >
+            <el-form-item label="所属公司">
               <el-select v-model="formInline.companyId" clearable placeholder="请选择">
                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
@@ -31,42 +30,70 @@
             <ParamsCard @parentQueryFn="getData"></ParamsCard>
           </el-col>
 
-          <!-- <el-form-item label="">
-              <el-radio v-model="radio" label="1">按年</el-radio>
-              <el-radio v-model="radio" label="2">按月</el-radio>
-            </el-form-item>
-
-            <el-form-item label="年" v-show="radio == 1">
-              <el-date-picker v-model="formInline.year" value-format="yyyy" type="year" placeholder="选择年">
-              </el-date-picker>
-            </el-form-item>
-
-            <el-form-item label="月" v-show="radio == 2">
-              <el-date-picker v-model="formInline.month" value-format="MM" type="month" placeholder="选择月">
-              </el-date-picker>
-            </el-form-item>
-
-          <el-form-item>
-            <el-button type="primary" @click="getData">查询</el-button>
-          </el-form-item> -->
-
         </el-row>
       </el-form>
     </div>
 
-    <div class="icon_list">
-      <div class="icon_item" v-for="(item, idx) in iconlist" :key="idx">
-        <div class="ball" :style="{ backgroundColor: item.color }"></div>
-        <div class="text">{{ roles == 'admin' ? item.title : item.title2 }}</div>
-        <div class="number" :style="{ color: item.color }">{{ item.number|formatNum }}</div>
-        <div class="img-div" :style="{ 'backgroundImage': `url(${item.bg})` }"></div>
+    <div class="top">
+
+      <div class="top_cards">
+
+        <div class="card" v-for="t in topCardData" :key="t.id">
+          <HeaderTitle :title="t.title"></HeaderTitle>
+
+          <div class="card_content">
+            <div class="left_text">
+              <div class="text" v-for="(l, i) in t.leftText" :key="i">
+                <p>{{ l.num }} <span>{{ l.unit }}</span></p>
+                <p>{{ l.label }}</p>
+              </div>
+            </div>
+
+            <div class="right_annular">
+
+              <div class="progress_div">
+
+
+                <el-progress :color="t.progressColor" :stroke-width="10" :width="112" type="circle"
+                  :percentage="t.progressVal" :show-text="false">
+                </el-progress>
+                <div class="progress_text">
+                  <span>{{ t.progressVal }}%</span>
+                  <span>{{ t.progressLabel }}</span>
+                </div>
+              </div>
+
+              <!-- <div class="proportion">
+        <p class="y_proportion">
+          年同比:{{ t.yearTb }}%
+          <svg style="transform: rotate(-90deg);" t="1704794263757" class="icon" viewBox="0 0 1025 1024"
+            version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12760" width="12" height="12">
+            <path
+              d="M516.22268 160.461856l418.045361 347.315464-418.045361 348.371134zM89.731959 376.874227h426.490721V633.402062H89.731959z"
+              fill="#FF2E2E" p-id="12761"></path>
+          </svg>
+        </p>
+        <p class="m_proportion">
+          月环比:{{ t.monthHb }}%
+          <svg style="transform: rotate(90deg);" t="1704794263757" class="icon" viewBox="0 0 1025 1024"
+            version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12760" width="12" height="12">
+            <path
+              d="M516.22268 160.461856l418.045361 347.315464-418.045361 348.371134zM89.731959 376.874227h426.490721V633.402062H89.731959z"
+              fill="#1AB74A" p-id="12761"></path>
+          </svg>
+        </p>
+      </div> -->
+
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
-
     <!-- 表格数据 -->
     <div class="my-vxe-grid">
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-         :loading="table.loading" :columns="columns" :data="table.datas">
+      <vxe-grid @sort-change="handleTableChange" highlight-hover-row stripe resizable auto-resize max-height="720"
+        @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
     </div>
   </div>
@@ -74,18 +101,19 @@
 
 <script>
 import moment from 'moment';
-import { getDeptList,getDeptListByUser } from '@/api/common.js'
-import { getGsCountList, getIconlist } from '@/api/roadSecurity/index.js'
+import { getDeptList, getDeptListByUser } from '@/api/common.js'
+import { getStatTotal, getStatList } from '@/api/roadSecurity/index.js'
 import ParamsCard from '@/components/ParamsCard';
+import HeaderTitle from '@/components/HeaderTitle';
 
 export default {
-  components: { ParamsCard },
+  components: { ParamsCard, HeaderTitle, },
   data() {
     return {
-      isPower:false,
+      isPower: false,
       roles: '', //admin公司角色 
       formInline: {
-        orgType: '',//公司类型id
+        companyType: '',//公司类型id
         timeType: 'MONTH',
         companyId: '', //公司id
         orgId: '', //中队id
@@ -96,43 +124,6 @@ export default {
       companyTypeList: null,
       // 单选框绑定数据
       radio: '1',
-      iconlist: [
-        {
-          bg: require('../../../assets/icons/analysis1.png'),
-          title: '本月总巡查任务数',
-          title2: '本月总巡查任务数',
-          number: 0,
-          color: '#8B7ACB'
-        },
-        {
-          bg: require('../../../assets/icons/analysis2.png'),
-          title: '本月已完成任务数',
-          title2: '本月已完成任务数',
-          number: 0,
-          color: '#FF473E'
-        },
-        {
-          bg: require('../../../assets/icons/analysis3.png'),
-          title: '本月已完成巡查里程数',
-          title2: '本月已完成巡查里程数',
-          number: 0,
-          color: '#1EC6B9'
-        },
-        {
-          bg: require('../../../assets/icons/analysis4.png'),
-          title: '本月未完成巡检任务路段数',
-          title2: '本月未完成巡检任务路段数',
-          number: 0,
-          color: '#6399F3'
-        },
-        {
-          bg: require('../../../assets/icons/analysis5.png'),
-          title: '本月未完成巡检任务公司数',
-          title2: '本月未完成巡检任务中队数',
-          number: 0,
-          color: '#B47D92'
-        },
-      ],
       // 表格配置
       table: {
         loading: false,
@@ -150,58 +141,105 @@ export default {
       },
       columns: [
         {
-          title: "巡查公司",
+          title: "公司名称",
           field: "companyDesc",
           align: "center"
         },
+
         {
-          title: "巡查中队",
-          field: "orgDesc",
-          align: "center"
+          title: "任务数",
+          align: "center",
+          children: [
+            { field: 'zxcRwNum', title: '总任务数', align: "center", sortable: true },
+            { field: 'ywcRwNum', title: '已完成任务数', align: "center", sortable: true },
+            { field: 'wwcRwNum', title: '未完成任务数', align: "center", sortable: true },
+            { field: 'completionCntRate', title: '完成率', align: "center", sortable: true },
+          ]
         },
+
         {
-          title: "路段名称",
-          field: "patrolRoadName",
-          align: "center"
+          title: "巡查里程数",
+          align: "center",
+          children: [
+            { field: 'zxcLcNum', title: '总巡查里程数', align: "center", sortable: true },
+            { field: 'ywcXcLcNum', title: '已完成巡查里程数', align: "center", sortable: true },
+            { field: 'wwcXcLcNum', title: '未完成巡查里程数', align: "center", sortable: true },
+            { field: 'completionMileRate', title: '完成率', align: "center", sortable: true },
+          ]
         },
-        {
-          title: "巡查任务数",
-          field: "xxRwNum",
-          align: "center"
-        },
-        {
-          title: "已完成",
-          field: "ywcNum",
-          align: "center"
-        },
-        {
-          title: "巡查完成里程",
-          field: "ywcXcLcNum",
-          align: "center"
-        }
+
       ],
       depList: [],
-      analysisData: {}
+      analysisData: {},
+
+      topCardData: [
+        {
+          id: 0,
+          title: '巡查任务数',
+          progressVal: 60,
+          progressLabel: '完成率',
+          progressColor: '#165dff',
+          yearTb: 93.21,
+          monthHb: 93.21,
+          leftText: [
+            {
+              num: '6,000',
+              unit: '次',
+              label: '总巡查任务数'
+            },
+            {
+              num: '6,000',
+              unit: '次',
+              label: '已完成任务数'
+            },
+            {
+              num: '5,800',
+              unit: '次',
+              label: '未完成任务数'
+            },
+          ]
+
+        },
+
+        {
+          id: 1,
+          title: '巡查里程数',
+          progressVal: 0,
+          progressLabel: '完成率',
+          progressColor: '#fa9466',
+          yearTb: 93.21,
+          monthHb: 93.21,
+          leftText: [
+            {
+              num: '30,000.00',
+              unit: 'km',
+              label: '总巡查里程数'
+            },
+            {
+              num: '5,461.12',
+              unit: 'km',
+              label: '已完成巡查里程数'
+            },
+            {
+              num: '35,461.12',
+              unit: 'km',
+              label: '未完成巡查里程数'
+            },
+          ]
+
+        },
+
+      ],
     }
   },
   created() {
-    this.roles = this.$store.getters.roles[0]
+    // this.roles = this.$store.getters.roles[0]
   },
   mounted() {
     this.getDptData()
     this.getData()
-    this.$store.getters.userInfo.roles.map((item) =>{
-            if(item.roleKey == 'jtld' || item.admin){
-                this.isPower = true
-            }
-        })
-        if(!this.isPower){
-            getDeptListByUser().then(
-                res=>{
-                    this.depList = res.data
-                }
-            )
-        }
+
+
   },
   computed: {
 
@@ -216,6 +254,13 @@ export default {
   },
 
   methods: {
+
+    //筛选排序设置
+    handleTableChange({ field, order }) {
+      // console.log(field);
+      // console.log(order);
+    },
+
     // 公司类型选择方法
     async selectOrgType(v) {
       this.formInline.companyId = null
@@ -243,25 +288,40 @@ export default {
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
         param.timeType = propsObj.timeType
       }
+      param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
+      
       this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
 
-      if (this.roles != 'admin') {
-        param.orgId = param.companyId
-        delete param.companyId
-      }
-      const res = await getGsCountList(param)
-      let { data } = await getIconlist(param)
-      // console.log(data);
-      // console.log(res);
-      // this.table.datas = res.tableDataInfo?.rows
-      this.table.datas = res.data
-      this.table.page.total = res.total
-      this.$set(this.iconlist[0], 'number', data.zxcRwNum)
-      this.$set(this.iconlist[1], 'number', data.ywcRwNum)
-      this.$set(this.iconlist[2], 'number', data.ywcXcLcNum>0 ? data.ywcXcLcNum: 0)
-      this.$set(this.iconlist[3], 'number', data.wwcXjLdNum)
-      this.$set(this.iconlist[4], 'number', data.wwcXjRwGsNum)
-      // console.log(this.iconlist);
+      // 统计
+      let res = await getStatTotal(param)
+      let statClaimSummary = res.data
+
+      // 总次数
+      this.topCardData[0].leftText[0].num = statClaimSummary.zxcRwNum
+      // 已完成任务数
+      this.topCardData[0].leftText[1].num = statClaimSummary.ywcRwNum
+      // 未完成任务数
+      this.topCardData[0].leftText[2].num = statClaimSummary.wwcRwNum
+
+      // 次数完成率
+      this.topCardData[0].progressVal = statClaimSummary.completionCntRate ? Number(statClaimSummary.completionCntRate) : ''
+
+
+      // 总巡查里程数
+      this.topCardData[1].leftText[0].num = statClaimSummary.zxcLcNum
+      // 已完成巡查里程数
+      this.topCardData[1].leftText[1].num = statClaimSummary.ywcXcLcNum
+      // 未完成巡查里程数
+      this.topCardData[1].leftText[2].num = statClaimSummary.wwcXcLcNum
+      // 里程完成率
+      this.topCardData[1].progressVal = statClaimSummary.completionMileRate ? Number(statClaimSummary.completionMileRate) : ''
+
+
+      // 列表查询
+      let res2 = await getStatList(param)
+      this.table.datas = res2.data
+      // console.log(res2);
+
       this.table.loading = false
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -276,69 +336,152 @@ export default {
 <style lang="scss" scoped>
 .app-container {
   background-color: #eef2f6;
+  min-height: 100vh;
 
   .my-vxe-grid {
     padding: 15px;
     background-color: #fff;
   }
-}
 
-.icon_list {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  font-family: Microsoft YaHei;
-  color: #666666;
-  margin-top: 25px;
-
-  .icon_item {
-    width: 323px;
-    height: 128px;
-    border-radius: 3px;
-    // background-image: url('../../../assets/icons/icbg_01.png');
-    background-color: #fff;
-
-    padding: 16px;
+  .top {
+    width: 100%;
+    padding: 5px 0 15px;
     box-sizing: border-box;
-    margin-right: 20px;
-    position: relative;
     overflow: hidden;
+    font-size: 16px;
+    color: #000;
 
-    &:last-child {
-      margin-right: 0;
+    .top_cards {
+      display: flex;
+
+      .card {
+        flex: 1;
+        // height: 178px;
+        background-color: #fff;
+        border-radius: 0px 0px 0px 0px;
+
+        &:first-child {
+          margin-right: 15px;
+        }
+
+        .card_content {
+          display: flex;
+          margin: 15px 0;
+          align-items: center;
+
+          .left_text {
+            flex: 0 0 65%;
+            display: flex;
+            height: 112px;
+
+
+            .text {
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+
+              p {
+                font-size: 22px;
+                font-family: Source Han Sans, Source Han Sans;
+                font-weight: 700;
+                color: #222222;
+                line-height: 22px;
+                -webkit-background-clip: text;
+                text-align: center;
+                margin: 3px 0 8px;
+
+
+                span {
+                  // width: 16px;
+                  // height: 23px;
+                  font-size: 16px;
+                  font-family: Source Han Sans, Source Han Sans;
+                  font-weight: 400;
+                  color: #B5B5B5;
+                  line-height: 16px;
+                  -webkit-background-clip: text;
+                }
+
+                &:last-child {
+                  font-size: 16px;
+                  margin: 0px;
+
+                }
+              }
+            }
+          }
+
+          .right_annular {
+            flex: 0 0 35%;
+            display: flex;
+
+            .progress_div {
+              position: relative;
+              width: 112px;
+              height: 112px;
+
+              .progress_text {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                span {
+                  font-weight: bold;
+
+                  &:first-child {
+                    font-size: 20px;
+                  }
+                }
+              }
+            }
+
+            .proportion {
+
+              margin: 0 8px;
+
+              .m_proportion,
+              .y_proportion {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                height: 28px;
+                border-radius: 255px 255px 255px 255px;
+                opacity: 1;
+                font-size: 12px;
+                padding: 3px 8px;
+                box-sizing: border-box;
+
+                svg {
+                  margin-left: 3px;
+                }
+              }
+
+              .y_proportion {
+                color: #FF2E2E;
+                background: #FFF6F6;
+              }
+
+              .m_proportion {
+                color: #1AB74A;
+                background: #F7FFF9;
+
+              }
+
+            }
+
+          }
+        }
+      }
     }
-
-    .img-div {
-      width: 98px;
-      height: 128px;
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-      position: absolute;
-      right: 0;
-      top: 0;
-    }
-
-    .ball {
-      width: 18px;
-      height: 18px;
-      position: absolute;
-      left: 0;
-      top: 13%;
-      border-radius: 50%;
-      transform: translateX(-50%);
-    }
-
-    .text {
-      font-size: 16px;
-    }
-
-    .number {
-      margin-top: 16px;
-      font-size: 34px;
-    }
-
-
   }
+
+
 }
 
 .params {

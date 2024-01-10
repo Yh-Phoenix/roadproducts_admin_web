@@ -174,7 +174,7 @@
                         </div>
                         <div class="pbcTop_one pbcTop_three">
                             <span class="pbcTop_span">实收总金额(元)</span>
-                            <p class="pbcTop_p">{{ newPbcData.receivableAmount| formatNum }}</p>
+                            <p class="pbcTop_p">{{ newPbcData.receivedAmount| formatNum }}</p>
                             <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
                                     class="el-icon-bottom"></i></div> -->
                             <div class="pbcTop-div"></div>

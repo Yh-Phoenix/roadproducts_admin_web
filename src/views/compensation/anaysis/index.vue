@@ -59,7 +59,7 @@
                 </div>
               </div>
 
-              <div class="proportion">
+              <!-- <div class="proportion">
                 <p class="y_proportion">
                   年同比:{{ t.yearTb }}%
                   <svg style="transform: rotate(-90deg);" t="1704794263757" class="icon" viewBox="0 0 1025 1024"
@@ -78,7 +78,7 @@
                       fill="#1AB74A" p-id="12761"></path>
                   </svg>
                 </p>
-              </div>
+              </div> -->
 
             </div>
           </div>
@@ -93,7 +93,7 @@
         <div class="left">
 
           <div class="left_top">
-            <HeaderTitle :title="'赔补偿事故类型占比'"></HeaderTitle>
+            <HeaderTitle :title="'赔补偿事故类型占比（TOP5）'"></HeaderTitle>
             <div class="left_top_content">
 
               <div class="chart">
@@ -169,7 +169,7 @@ export default {
   watch: {
     activeTab(n, o) {
       if (n != o) {
-        this.tableHeader = ['排名', '公司', this.tabsList[n-1].label]
+        this.tableHeader = ['排名', '公司', this.tabsList[n - 1].label]
         getCompensationEventHandlingRanking({ ...this.param, type: n }).then(res => {
           this.tableData = []
           res.data.map(t => {
@@ -216,7 +216,7 @@ export default {
         {
           id: 1,
           title: '路赔补偿金额',
-          progressVal: 60,
+          progressVal: 0,
           progressLabel: '赔付率',
           progressColor: '#fa9466',
           yearTb: 93.21,
@@ -443,6 +443,7 @@ export default {
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
         param.timeType = propsObj.timeType || 'MONTH'
       }
+      param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
 
       this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
       //  用来做表格切换的请求参数
@@ -456,7 +457,7 @@ export default {
       // 已办结次数
       this.topCardData[0].leftText[1].num = statClaimSummary.endHandleCnt
       // 办结率
-      this.topCardData[0].progressVal = statClaimSummary.completedRatio
+      this.topCardData[0].progressVal = statClaimSummary.completedRatio ? Number(statClaimSummary.completedRatio) : ''
       // 年同比
       this.topCardData[0].yearTb = statClaimSummary.claimYearRatio
       // 月环比
@@ -466,9 +467,12 @@ export default {
       this.topCardData[1].leftText[0].num = statClaimSummary.claimAmount
       // 已收金额
       this.topCardData[1].leftText[1].num = statClaimSummary.receivedAmount
+       // 赔付率
+       this.topCardData[1].progressVal = statClaimSummary.claimRatio ? Number(statClaimSummary.claimRatio) : ''
       // 未收金额
       this.topCardData[1].leftText[2].num = statClaimSummary.unreceivedAmount
-
+      
+      this.pieData = []
       res.data.accidentTypeList.map((t, i) => {
         this.pieData.push({
           value: t.data,
@@ -478,7 +482,7 @@ export default {
         })
       })
 
-      console.log(this.pieData);
+      // console.log(this.pieData);
       this.typeProportionFn(this.pieData)
 
 
@@ -765,7 +769,7 @@ export default {
       .anaysis_table_div {
         flex: 1;
         margin-top: 25px;
-        height: auto;
+        max-height: 717px;
         overflow-y: auto;
       }
     }

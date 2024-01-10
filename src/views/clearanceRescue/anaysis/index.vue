@@ -5,8 +5,8 @@
       <el-form :inline="true" :model="formInline">
         <el-row>
           <el-col :span="5">
-            <el-form-item label-width="100px" label="公司类型" prop="orgType" v-if="isPower">
-              <el-select @change="selectOrgType" v-model="formInline.orgType" clearable placeholder="选择公司">
+            <el-form-item label-width="100px" label="公司类型" prop="companyType" v-if="isPower">
+              <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="选择公司">
                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
               </el-select>
@@ -57,7 +57,7 @@ export default {
       info: {},
       isPower: false,
       formInline: {
-        orgType: '',// 公司类型:
+        companyType: '',// 公司类型:
         companyId: "",
         date: moment(new Date()).format('YYYY'),
         month: moment(new Date()).format('MM'),
@@ -104,7 +104,8 @@ export default {
     async getData(propsObj) {
       let obj = {};
       obj.companyId = this.formInline.companyId;
-      obj.orgType = this.formInline.orgType;
+      // 还贷-2 经营-1
+      obj.companyType = this.formInline.companyType == 102 ? 2 : this.formInline.companyType == 101 ? 1 : '';
       // 时间类型(默认查月)
       obj.timeType = 'MONTH'
 

@@ -186,3 +186,22 @@ export function getIconlist(data) {
     data: data
   })
 }
+
+// 路网巡查-统计分析-统计总数
+export function getStatTotal(data) {
+  return request({
+    url: `/roadProducts/tReportRoadInfo/statTotal`,
+    method: 'post',
+    data: data
+  })
+}
+
+// 路网巡查-统计分析-列表查询
+export function getStatList(data) {
+  return request({
+    url: `/roadProducts/tReportRoadInfo/statList`,
+    method: 'post',
+    data: data
+  })
+}
+
