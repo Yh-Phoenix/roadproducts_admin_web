@@ -30,7 +30,7 @@
       </el-form>
     </div>
     <div class="topItem_list">
-      <TopItem :info="info" />
+      <TopItem :info="info" :formInline="formInline"  />
     </div>
     <div class="content">
       <CenterContent :info="info" />
@@ -114,6 +114,8 @@ export default {
         obj.timeType = propsObj.timeType
         obj.startTime = propsObj.startTime
         obj.endTime = propsObj.endTime
+        this.formInline.startTime = propsObj.startTime
+        this.formInline.endTime = propsObj.endTime
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
         obj.timeType = propsObj.timeType
       }

@@ -24,7 +24,9 @@
               :value="item.value"></el-option>
           </el-select>
         </el-form-item>
-
+        <!-- <el-form-item label="">
+          <ParamsCard @parentQueryFn="getData"></ParamsCard>
+        </el-form-item> -->
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -188,9 +190,9 @@ import {
 } from "@/api/common.js";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
-
+import ParamsCard from '@/components/ParamsCard';
 export default {
-  components: { VideoPreview, upload },
+  components: { VideoPreview, upload,ParamsCard },
   name: 'Query',
   data() {
     return {
@@ -583,7 +585,7 @@ export default {
       this.table.page.pageSize = pageSize;
       this.getData();
     },
-    async getData() {
+    async getData(propsObj) {
       this.table.loading = true;
       const param = {
         ...this.formInline,
