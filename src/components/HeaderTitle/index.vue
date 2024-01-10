@@ -1,6 +1,7 @@
 <template>
     <div class="l_header">
         {{ title }}
+        <slot></slot>
     </div>
 </template>
 <script>

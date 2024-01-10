@@ -8,6 +8,26 @@ export function getClaimTotalInfo(data) {
     data: data
   })
 }
+
+// 各公司赔偿情况统计
+export function getCompensationStatistics(data) {
+  return request({
+    url: '/roadProducts/tReportClaimInfo/compensationStatistics',
+    method: 'post',
+    data: data
+  })
+}
+
+// 各公司赔偿事件办理情况排名
+export function getCompensationEventHandlingRanking(data) {
+  return request({
+    url: `/roadProducts/tReportClaimInfo/compensationEventHandlingRanking/${data.type}`,
+    method: 'post',
+    data: data
+  })
+}
+
+
 // 赔补偿列表
 export function getReportClaimList(data) {
   return request({
@@ -59,3 +79,4 @@ export function editOnlyOffice(id) {
     method: 'get'
   })
 }
+

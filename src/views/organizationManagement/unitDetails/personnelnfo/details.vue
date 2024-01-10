@@ -426,6 +426,10 @@ export default {
 
     // 所属部门级联选择器
     handleChange(id) {
+      if (!id) {
+        this.ruleForm.orgId = ''
+        return
+      }
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
       }
