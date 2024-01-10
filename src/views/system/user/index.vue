@@ -120,7 +120,7 @@
     </el-row>
 
     <!-- 添加或修改用户配置对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="800px" append-to-body>
+    <el-dialog :title="title" :visible.sync="open" width="1200px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="100px">
         <el-row>
           <el-col :span="12">
@@ -176,7 +176,8 @@
           <el-col :span="12">
             <el-form-item label="其他所属部门：" prop="secondDeptId">
 
-              <treeselect v-model="form.secondDeptId" :options="deptOptions" :show-count="true" placeholder="请选择其他所属部门" />
+              <treeselect :multiple="true" v-model="form.secondDeptId" :options="deptOptions2" :show-count="true"
+                placeholder="请选择其他所属部门" />
 
             </el-form-item>
           </el-col>
@@ -357,6 +358,8 @@ export default {
       title: "",
       // 部门树选项
       deptOptions: undefined,
+      // 其他所属部门树
+      deptOptions2: undefined,
       // 是否显示弹出层
       open: false,
       // 部门名称
@@ -395,7 +398,7 @@ export default {
         pageNum: 1,
         pageSize: 10,
         userName: undefined,
-        nickName:undefined,
+        nickName: undefined,
         phonenumber: undefined,
         status: undefined,
         deptId: undefined
@@ -515,6 +518,12 @@ export default {
         this.deptOptions = response.data;
         console.log(response.data);
       });
+
+      // 其他所属部门
+      noFilterDepartmentList(this.$store.getters.userInfo.companyId).then(res => {
+        this.deptOptions2 = res.data;
+
+      })
     },
     // 筛选节点
     filterNode(value, data) {
@@ -626,9 +635,11 @@ export default {
         this.form = response.data;
 
         // 如果为空字符串的话 其他所属部门树就会显示unknown  所以需要转成undefined
-        if (!this.form.secondDeptId) {
-          this.form.secondDeptId = undefined
-        }
+        // if (!this.form.secondDeptId || this.form.secondDeptId.length == 0) {
+        //   this.form.secondDeptId = undefined
+        // }
+        this.form.secondDeptId =this.form.secondDeptId ? this.form.secondDeptId.split(',') : undefined
+
         // this.postOptions = response.posts;
         this.roleOptions = response.roles;
         this.$set(this.form, "postIds", response.postIds);
@@ -680,10 +691,12 @@ export default {
           //   this.form.avatar = '/profile/avatar/2023/09/18/blob_20230918115925A002.png'
           // }
 
-        // 其他所属部门树如果选了值然后再清空的话值就为undefined 所以需要转成字符串去传值 否则就不会传该值
-          if (!this.form.secondDeptId) {
-            this.form.secondDeptId = ''
-          }
+          // 其他所属部门树如果选了值然后再清空的话值就为undefined 所以需要转成字符串去传值 否则就不会传该值
+          // if (!this.form.secondDeptId||this.form.secondDeptId) {
+          //   this.form.secondDeptId = ''
+          // } else {
+          // }
+          this.form.secondDeptId = this.form.secondDeptId.length > 0 ? this.form.secondDeptId.map(t => t).join(',') : ''
 
           getPublicKey().then(res => {
             const encryptor = new JSEncrypt();
