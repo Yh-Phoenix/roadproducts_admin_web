@@ -30,7 +30,7 @@
       </el-form>
     </div>
     <div class="topItem_list">
-      <TopItem :info="info" :formInline="formInline"  />
+      <TopItem :info="info" :formInline="formInline" />
     </div>
     <div class="content">
       <CenterContent :info="info" />
@@ -72,25 +72,31 @@ export default {
   mounted() {
     this.getDptData();
     this.getData();
-    this.$store.getters.userInfo.roles.map((item) => {
-      if (item.roleKey == 'jtld' || item.admin) {
-        this.isPower = true
-      }
-    })
-    if (!this.isPower) {
-      getDeptListByUser().then(
-        res => {
-          this.depList = res.data
-        }
-      )
+
+    // this.$store.getters.userInfo.roles.map((item) => {
+    //   if (item.roleKey == 'jtld' || item.admin) {
+    //     this.isPower = true
+    //   }
+    // })
+    let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
+    if (flag == -1) {
+      this.isPower = true
+      return
     }
+
+    getDeptListByUser().then(
+      res => {
+        this.depList = res.data
+      }
+    )
+
   },
 
   methods: {
     // 公司类型选择方法
     async selectOrgType(v) {
       this.formInline.companyId = null
-      const { data } = await getDeptList({ parentId: v, status: 0 });
+      const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
       this.depList = data;
     },
     async getDptData() {

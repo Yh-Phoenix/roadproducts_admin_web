@@ -4,7 +4,7 @@
     <div class="params">
       <el-form :inline="true" :model="formInline">
 
-        <el-col :span="5">
+        <el-col :span="5" v-if="isPower">
           <el-form-item label="公司类型">
             <el-select @change="changCompanyType" v-model="formInline.companyType" clearable placeholder="请选择公司类型">
               <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
@@ -153,7 +153,7 @@ import pChartOption from "../../echartsComponents/pieChartThree";
 import pChartOption2 from "../../echartsComponents/pieChartFive";
 import pChartOption3 from "../../echartsComponents/pieChartSix";
 import { getClaimTotalInfo, getCompensationStatistics, getCompensationEventHandlingRanking } from "@/api//compensation/anaysis.js";
-import { getDeptList } from "@/api/common.js";
+import { getDeptList, getDeptListByUser } from "@/api/common.js";
 import * as echarts from 'echarts';
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
@@ -187,7 +187,8 @@ export default {
   data() {
     return {
       param: {},
-
+      // 是否显示公司类型
+      isPower: false,
       loading: true,
       topCardData: [
         {
@@ -331,6 +332,19 @@ export default {
     this.getDptData();
     this.getData();
 
+    // console.log(this.$store.getters.userInfo.dept);
+
+    let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
+    if (flag == -1) {
+      this.isPower = true
+      return
+    }
+    getDeptListByUser().then(
+      res => {
+        this.depList = res.data
+      }
+    )
+
   },
   methods: {
 
@@ -417,7 +431,7 @@ export default {
         return
       }
       // 公司列表获取
-      let { data } = await getDeptList({ parentId: e, status: 0 })
+      let { data } = await getDeptList({ ancestors: e, status: 0, type: 1 })
       this.depList = data
       console.log(data);
     },
@@ -467,11 +481,11 @@ export default {
       this.topCardData[1].leftText[0].num = statClaimSummary.claimAmount
       // 已收金额
       this.topCardData[1].leftText[1].num = statClaimSummary.receivedAmount
-       // 赔付率
-       this.topCardData[1].progressVal = statClaimSummary.claimRatio ? Number(statClaimSummary.claimRatio) : ''
+      // 赔付率
+      this.topCardData[1].progressVal = statClaimSummary.claimRatio ? Number(statClaimSummary.claimRatio) : ''
       // 未收金额
       this.topCardData[1].leftText[2].num = statClaimSummary.unreceivedAmount
-      
+
       this.pieData = []
       res.data.accidentTypeList.map((t, i) => {
         this.pieData.push({
@@ -479,6 +493,7 @@ export default {
           name: t.name,
           color: this.pieDataColor[i % this.pieDataColor.length].color,
           bgColor: this.pieDataColor[i % this.pieDataColor.length].bgColor,
+          percent: t.ext1
         })
       })
 

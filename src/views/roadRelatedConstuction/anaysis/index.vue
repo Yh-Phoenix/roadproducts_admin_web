@@ -6,7 +6,7 @@
 
         <el-row>
 
-          <el-col :span="5">
+          <el-col :span="5" v-if="isPower">
             <el-form-item label-width="100px" label="公司类型" prop="companyType">
               <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="选择公司">
                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
@@ -78,7 +78,7 @@
         <div class="t_right">
           <div class="title">涉路施工赔偿总金额{{ queryType }}</div>
           <div class="num">
-            <span>{{ info.statSummary && info.statSummary.totalAmount |formatNum}}</span>万元
+            <span>{{ info.statSummary && info.statSummary.totalAmount | formatNum }}</span>万元
           </div>
           <!-- <div class="money_c">
             <div class="money_item">
@@ -271,7 +271,7 @@ import moment from 'moment'
 import tChartOption from "../../echartsComponents/barChartOne";
 import pChartOption from "../../echartsComponents/pieChartThree";
 import czllChartOption from "../../echartsComponents/pieChartTwo";
-import { getDeptList } from "@/api/common.js";
+import { getDeptList, getDeptListByUser } from "@/api/common.js";
 import { getRoadConstruct } from '@/api/roadRelatedConstuction/index.js'
 import ChartCard from '@/components/ChartCard'
 import ParamsCard from '@/components/ParamsCard';
@@ -279,7 +279,9 @@ import ParamsCard from '@/components/ParamsCard';
 export default {
   data() {
     return {
-      statTimeincomeList:[],
+      // 是否显示公司类型
+      isPower: false,
+      statTimeincomeList: [],
       depList: [],
       activeName: 1,
       formInline: {
@@ -329,6 +331,17 @@ export default {
 
     this.getDptData();
     this.getData();
+
+    let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
+    if (flag == -1) {
+      this.isPower = true
+      return
+    }
+    getDeptListByUser().then(
+      res => {
+        this.depList = res.data
+      }
+    )
   },
 
   computed: {
@@ -347,7 +360,7 @@ export default {
     // 公司类型选择方法
     async selectOrgType(v) {
       this.formInline.companyId = null
-      const { data } = await getDeptList({ parentId: v, status: 0 });
+      const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
       this.depList = data;
     },
 
@@ -372,12 +385,12 @@ export default {
       const res = await getRoadConstruct(param)
       this.info = res.data
       // 涉路施工赔偿数量占比按从大到小排序
-      this.info.statOrgList.sort((a,b)=>b.totalCountRatio - a.totalCountRatio)
+      this.info.statOrgList.sort((a, b) => b.totalCountRatio - a.totalCountRatio)
       this.statTimeincomeList = this.info.statTimeList
       // 各月涉路施工数量情况按从大到小排序
-      this.info.statTimeList.sort((a,b)=>b.totalCount - a.totalCount)
+      this.info.statTimeList.sort((a, b) => b.totalCount - a.totalCount)
       // 各月涉路施工赔补偿收入情况按从大到小排序
-      this.statTimeincomeList.sort((a,b)=>b.totalAmount -a.totalAmount)
+      this.statTimeincomeList.sort((a, b) => b.totalAmount - a.totalAmount)
       let arr = res.data.orgTypeList.map(e => {
         return {
           name: e.orgType,
@@ -459,6 +472,7 @@ export default {
       width: 32.5%;
       min-height: 363px;
       margin-right: 20px;
+
       &:nth-child(3n) {
         margin-right: 0;
       }
@@ -623,7 +637,7 @@ export default {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 20px 0 ;
+        padding: 20px 0;
 
 
 

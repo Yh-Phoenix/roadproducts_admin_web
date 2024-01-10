@@ -7,7 +7,7 @@
       <el-form :inline="true" :model="formInline">
         <el-row>
 
-          <el-col :span="5">
+          <el-col :span="5" v-if="isPower">
             <el-form-item label-width="100px" label="公司类型" prop="companyType" >
               <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="选择公司">
                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
@@ -239,7 +239,16 @@ export default {
     this.getDptData()
     this.getData()
 
-
+    let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
+    if (flag == -1) {
+      this.isPower = true
+      return
+    }
+    getDeptListByUser().then(
+      res => {
+        this.depList = res.data
+      }
+    )
   },
   computed: {
 
@@ -264,7 +273,7 @@ export default {
     // 公司类型选择方法
     async selectOrgType(v) {
       this.formInline.companyId = null
-      const { data } = await getDeptList({ parentId: v, status: 0 });
+      const { data } = await getDeptList({ ancestors: v, status: 0 ,type:1});
       this.depList = data;
     },
 

@@ -72,7 +72,7 @@
                                     color="#165DFF" :stroke-width="7" :width="60"></el-progress>
                             </div>
                             <div class="rate-div">
-                                <p class="rate-p">40分钟出发率</p>
+                                <p class="rate-p">40分钟到达率</p>
                                 <el-progress type="circle"
                                     :percentage="qzData.within30To40MinutesReach ? qzData.within30To40MinutesReach * 1 : 0"
                                     color="#14C9C9" :stroke-width="7" :width="60"></el-progress>
@@ -226,7 +226,7 @@
                                     <div class="total-div"></div>
                                 </div>
                                 <div class="total_one total_two">
-                                    <span class="total_span">应收总金额(元)</span>
+                                    <span class="total_span">应收总金额(万元)</span>
                                     <p class="total_p">{{ slsgData.totalAmt | formatNum}}</p>
                                     <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="total-div">同比：{{slsgData.amtYoy}}% <i
                                             class="el-icon-bottom"></i></div> -->
