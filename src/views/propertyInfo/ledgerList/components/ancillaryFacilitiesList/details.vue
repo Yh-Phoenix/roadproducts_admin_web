@@ -733,6 +733,9 @@ export default {
 
         // }
 
+      }else {
+        this.ruleForm.pic = ''
+
       }
 
       if (this.imgsList1.length != 0) this.ruleForm.nearPic = this.imgsList1[0].fileUrl;

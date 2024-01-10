@@ -103,3 +103,57 @@ export function searchNow(data){
     data
   })
 }
+
+// 首页路网巡查
+export function xcTotal(data){
+  return request({
+    url:'/statistics/index/xcTotal',
+    method:'post',
+    data
+  })
+}
+
+// 首页清障救援
+export function qzTotal(data){
+  return request({
+    url:'/statistics/index/qzTotal',
+    method:'post',
+    data
+  })
+}
+
+// 首页赔补偿数据
+export function lpTotal(data){
+  return request({
+    url:'/statistics/index/lpTotal',
+    method:'post',
+    data
+  })
+}
+
+// 首页赔补偿列表数据
+export function pbTotal(data){
+  return request({
+    url:'/statistics/index/pbTotal',
+    method:'post',
+    data
+  })
+}
+
+// 首页涉路施工数据
+export function slTotal(data){
+  return request({
+    url:'/statistics/index/slTotal',
+    method:'post',
+    data
+  })
+}
+
+
+// 获取在线人数和总登录次数
+export function onlineAndLoginNumber(){
+  return request({
+    url:'/monitor/online/onlineAndLoginNumber',
+    method:'get',
+  })
+}
