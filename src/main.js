@@ -88,7 +88,7 @@ Vue.use(Element, {
 })
 // 千分符公共方法
 Vue.filter('formatNum', function(value) {
-  if(!value) return ''
+  if(!value) return 0
   let num = value.toString().split('.')  //如果有小数点就进行分割
   let numFormat = ''
   if(num[1]){   //有小数点部分

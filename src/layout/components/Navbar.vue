@@ -1,10 +1,18 @@
 <template>
   <div class="navbar">
+    
     <hamburger id="hamburger-container" :is-active="sidebar.opened" class="hamburger-container"
       @toggleClick="toggleSideBar" />
 
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!topNav" />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
+
+    <div class="login-person" v-if="olineNumber">
+      <p class="people-p">登录人数:{{ olineNumber }}</p>
+      <P class="people-p num-p">
+        <img src="@/assets/text.png" style="margin-right:10px;">
+        总登录次数: {{ loginNumber }}</P>
+    </div>
 
     <div class="right-menu">
 
@@ -64,12 +72,15 @@ import Search from "@/components/HeaderSearch";
 import RuoYiGit from "@/components/RuoYi/Git";
 import RuoYiDoc from "@/components/RuoYi/Doc";
 import { getMessageNoticeNum } from "@/api/common.js";
+import {onlineAndLoginNumber} from '@/api/home.js'
 
 export default {
   data() {
     return {
       // messageNoticeNum: '',
-      timer: null
+      timer: null,
+      olineNumber:null,
+      loginNumber:null
     };
   },
   components: {
@@ -108,6 +119,10 @@ export default {
     this.pollingGetNum()
     getMessageNoticeNum().then(({ data }) => {
       this.modifyMessageNoticeNum(data)
+    })
+    onlineAndLoginNumber().then(res=>{
+      this.olineNumber = res.data.olineNumber
+      this.loginNumber = res.data.loginNumber
     })
   },
 
@@ -187,6 +202,8 @@ export default {
 }
 
 .navbar {
+  // display:flex;
+  // justify-content:space-between;
   height: 50px;
   overflow: hidden;
   position: relative;
@@ -195,7 +212,33 @@ export default {
   background-image: url('../../../src/assets/images/headbg2.jpg');
   background-size: 100% 100%;
   background-repeat: no-repeat;
-
+  .login-person{
+    display:flex;
+    position:absolute;
+    top:28%;
+    left:70%;
+    .people-p{
+      margin:0 52px 0 0;
+      font-size: 14px;
+      font-weight: 400;
+      color: #FFFFFF;
+      &::before {
+                    content: "";
+                    width: 8px;
+                    height: 8px;
+                    background: #1AB74A;
+                    opacity: 1;
+                    position: absolute;
+                    left: -20px;
+                    top: 24%;
+                    border-radius: 50%;
+                }
+    }
+    .num-p{
+      display:flex;
+      align-items:center;
+    }
+  }
   .hamburger-container {
     line-height: 46px;
     height: 100%;
