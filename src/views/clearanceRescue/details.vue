@@ -677,10 +677,30 @@
         </el-row>
       </div>
 
+      <div class="card"
+        v-if="$route.query.id && (detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList.length > 0)">
+        <div class="title">发票信息</div>
+
+
+        <vxe-grid style="padding: 15px;" ref="table" highlight-hover-row stripe resizable auto-resize max-height="600"
+          :columns="columns" :data="detailInfo.clearanceRescueInvoice.childList.filter(t => t.status == 1)">
+          <template #invoicePic="{ row }">
+            <el-image style="width: 100px; height: 100px;margin-left: 10px;" v-for="(item, index) in row.picList"
+              :key="index" :src="imgUrl + item.fileUrl" :preview-src-list="[imgUrl + item.fileUrl]">
+            </el-image>
+          </template>
+          <template #operation="{ row }">
+            <el-button type="text" @click="editInvoice(row)">编辑</el-button>
+            <el-button type="text">删除</el-button>
+          </template>
+        </vxe-grid>
+
+      </div>
+
 
       <div class="title_wrap" style="margin-top: 25px;" v-if="fallbackInfoData.length > 0">
         <div class="title">回退操作记录</div>
-        <div style="padding:16px 0 0 44px;" v-for="f in fallbackInfoData" :key="f.id + Date.now()">
+        <div style="padding:16px 0 0 44px;" v-for=" f  in  fallbackInfoData " :key="f.id + Date.now()">
           <el-row>
             <el-col :span="4">
               <div class="tb_list" style="margin-top: 0">
@@ -722,7 +742,7 @@
       <div class="title_wrap" style="margin-top: 25px;"
         v-if="detailInfo.processList && detailInfo.processList.length > 0">
         <div class="title">审核记录</div>
-        <div style="padding:0 0 0 44px;" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
+        <div style="padding:0 0 0 44px;" v-for=" p  in  detailInfo.processList " :key="p.id + Date.now()">
           <el-row>
             <el-col :span="4">
               <div class="tb_list" style="margin-top: 0">
@@ -768,7 +788,7 @@
           <div v-if="edit">
             审批结果：
             <template>
-              <el-button style="margin-left:20px" size="small" v-for="(item, index) in statusList" :key="index"
+              <el-button style="margin-left:20px" size="small" v-for="( item, index ) in  statusList " :key="index"
                 @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title
                 }}</el-button>
             </template>
@@ -833,6 +853,41 @@ export default {
   components: { VideoPreview },
   data() {
     return {
+      columns: [
+
+        {
+          title: "被清障车牌号",
+          field: "bRescueLicensePlate",
+          align: "center",
+        },
+        {
+          title: "发票号",
+          field: "invoiceNum",
+          align: "center",
+        },
+        {
+          title: "发票金额",
+          field: "invoiceAmount",
+          align: "center",
+        },
+        {
+          title: "照片",
+          slots: { default: 'invoicePic' },
+          align: "center",
+        },
+
+        {
+          title: "备注",
+          field: "remark",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: 'operation' },
+          align: "center",
+        },
+
+      ],
       // 清障记事信息
       clearRecord: [],
       // 配合信息
@@ -959,6 +1014,11 @@ export default {
     this.getCdList()
   },
   methods: {
+
+    editInvoice(){
+      
+    },
+
     setShowStatus() {
       for (let i = 0; i < this.statusList.length; i++) {
         if (this.statusList[i].type == this.param.status) {

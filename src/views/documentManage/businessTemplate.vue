@@ -10,7 +10,7 @@
                     <el-button type="primary" @click="getData">查询</el-button>
                 </el-form-item>
                 <el-form-item>
-                    <el-button  type="primary" @click="dialogVisible = true">新增</el-button>
+                    <el-button  type="primary" @click="dialogVisible = true" v-hasPermi="['documentManage:add']">新增</el-button>
                 </el-form-item>
             </el-form>
         </div>
@@ -23,7 +23,7 @@
               row.attchType)[0].dictLabel : '' }}</span>
           </template> -->
                 <template #option="{ row }">
-                    <el-button type="primary" @click="handleDel(row.id)">删除</el-button>
+                    <el-button type="primary" @click="handleDel(row.id)" v-hasPermi="['documentManage:del']">删除</el-button>
                     <el-button type="primary" @click="handleDownLoad(row)">
                         下载
                     </el-button>

@@ -42,14 +42,14 @@
           <HeaderTitle :title="t.title"></HeaderTitle>
 
           <div class="card_content">
-            <div class="left_text">
-              <div class="text" v-for="(l, i) in t.leftText" :key="i">
+            <div class="left_text" :style="{ flex: t.title == '巡查里程数'?'1':'0 0 65%' }">
+              <div class="text" v-for="(l, i) in t.leftText" :key="i" v-show="i == 1 || t.title != '巡查里程数'">
                 <p>{{ Number(l.num) && Number(l.num) < 0 ? 0 : l.num }} <span>{{ l.unit }}</span></p>
                 <p>{{ l.label }}</p>
               </div>
             </div>
 
-            <div class="right_annular">
+            <div class="right_annular" v-if="t.title != '巡查里程数'">
 
               <div class="progress_div">
 
@@ -161,10 +161,10 @@ export default {
           title: "巡查里程数",
           align: "center",
           children: [
-            { field: 'zxcLcNum', title: '总巡查里程数', align: "center", sortable: true },
-            { field: 'ywcXcLcNum', title: '已完成巡查里程数', align: "center", sortable: true },
-            { field: 'wwcXcLcNum', title: '未完成巡查里程数', align: "center", sortable: true },
-            { field: 'completionMileRate', title: '完成率', align: "center", sortable: true },
+            // { field: 'zxcLcNum', title: '总巡查里程数', align: "center", sortable: true },
+            { field: 'ywcXcLcNum', title: '总巡查里程数', align: "center", sortable: true },
+            // { field: 'wwcXcLcNum', title: '未完成巡查里程数', align: "center", sortable: true },
+            // { field: 'completionMileRate', title: '完成率', align: "center", sortable: true },
           ]
         },
 
@@ -218,7 +218,7 @@ export default {
             {
               num: '0',
               unit: 'km',
-              label: '已完成巡查里程数'
+              label: '总巡查里程数'
             },
             {
               num: '0',

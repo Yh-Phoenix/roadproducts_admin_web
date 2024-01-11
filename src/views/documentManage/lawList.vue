@@ -10,7 +10,8 @@
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="dialogVisible = true">新增</el-button>
+          <el-button type="primary" v-hasPermi="['roadProducts:attchManager:add']"
+            @click="dialogVisible = true">新增</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -22,14 +23,14 @@
           <span>{{ typeList.filter(e => e.dictValue == row.attchType).length > 0 ? typeList.filter(e => e.dictValue ==
             row.attchType)[0].dictLabel : '' }}</span>
         </template> -->
-        <template #modelName="{ row }">
+        <!-- <template #modelName="{ row }">
           {{ row.model == 'lwxc' ? '路产赔补偿' : row.modelName }}
-        </template>   
+        </template> -->
 
 
 
         <template #option="{ row }">
-          <el-button type="primary" @click="handleDel(row.id)">删除</el-button>
+          <el-button type="primary" @click="handleDel(row.id)" v-hasPermi="['roadProducts:attchManager:del']">删除</el-button>
           <el-button type="primary" @click="handleDownLoad(row)">
             下载
           </el-button>
@@ -148,12 +149,11 @@ export default {
           field: "attchTypeName",
           align: "center",
         },
-        {
-          title: "归属业务",
-          slots: { default: 'modelName' },
-          // field: "modelName",
-          align: "center",
-        },
+        // {
+        //   title: "归属业务",
+        //   slots: { default: 'modelName' },
+        //   align: "center",
+        // },
         {
           title: "创建时间",
           field: "createTime",
