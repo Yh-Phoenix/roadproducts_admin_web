@@ -9,9 +9,9 @@
 
     <div class="login-person" v-if="olineNumber">
       <p class="people-p">在线人数:{{ olineNumber | formatNum }}</p>
-      <P class="people-p num-p">
+      <!-- <P class="people-p num-p">
         <img src="@/assets/text.png" style="margin-right:10px;">
-        总登录次数: {{ loginNumber | formatNum }}</P>
+        总登录次数: {{ loginNumber | formatNum }}</P> -->
     </div>
 
     <div class="right-menu">
@@ -215,7 +215,7 @@ export default {
     display:flex;
     position:absolute;
     top:28%;
-    left:70%;
+    left:80%;
     .people-p{
       margin:0 52px 0 0;
       font-size: 14px;

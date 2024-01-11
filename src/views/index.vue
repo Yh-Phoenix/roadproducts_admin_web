@@ -89,7 +89,7 @@
                         </div>
                         <div class="clearTop_one clearTop_three">
                             <span class="clearTop_span">平均完成时间</span>
-                            <p class="clearTop_p">{{ qzData.avgCompletionTime }}</p>
+                            <p class="clearTop_p">{{ qzData.avgCompletionTime }}分钟</p>
                             <div class="clearTop-div"></div>
                         </div>
                     </div>
@@ -212,7 +212,9 @@
                         </div>
                     </div>
                     <div class="pbc-bottom">
-                        <div class="pbcBottom-left">
+                        <div class="pbc-echarts" id="pbc-echarts" style="width: 100%; height: 100%;"></div>
+                        <!-- <div class="pbcBottom-left">
+                            
                             <div class="pbc_most">
                                 <p class="pbc_p">{{ newPbcData.maxCntCompany||'-' }}</p>
                                 <span class="pbc_span">路赔事件最多的公司</span>
@@ -231,7 +233,7 @@
                                 <p class="pbc_p">{{ newPbcData.maxAmountCompany||'-' }}</p>
                                 <span class="pbc_span">路赔总金额最大的公司</span>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
                 <div class="right-middle" v-loading="pbcTableLoading">
@@ -250,21 +252,22 @@
                         <div class="roadconstruction_left">
                             <div class="roadconstruction_total">
                                 <div class="total_one">
-                                    <span class="total_span">处理总次数(次)</span>
+                                    <span class="total_span">总次数(次)</span>
                                     <p class="total_p">{{ slsgData.totalCnt | formatNum}}</p>
                                     <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="total-div">同比：{{slsgData.cntYoy}}% <i
                                             class="el-icon-top"></i></div> -->
-                                    <div class="total-div"></div>
                                 </div>
-                                <div class="total_one total_two">
+                                <!-- <div class="total_one total_two">
                                     <span class="total_span">应收总金额(万元)</span>
                                     <p class="total_p">{{ slsgData.totalAmt | formatNum}}</p>
-                                    <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="total-div">同比：{{slsgData.amtYoy}}% <i
-                                            class="el-icon-bottom"></i></div> -->
+                                    <div style="background-color: #F7FFF9;color: #1AB74A;" class="total-div">同比：{{slsgData.amtYoy}}% <i
+                                            class="el-icon-bottom"></i></div>
                                     <div class="total-div"></div>
-                                </div>
+                                </div> -->
                             </div>
-                            <div class="roadconstruction_total roadconstruction_most">
+                            <p class="roadRight_p">项目类型占比</p>
+                            <div class='roadRight_left_echarts' id="roadRight_left_echarts"></div>
+                            <!-- <div class="roadconstruction_total roadconstruction_most">
                                 <div class="total_one">
                                     <span class="total_span">项目类型最多</span>
                                     <p class="total_p">{{ slsgData.maxTypeName }}</p>
@@ -275,9 +278,15 @@
                                     <p class="total_p">{{ slsgData.maxCntCompany }}</p>
                                     <p class="total_p" style="margin:0">{{ slsgData.maxCnt||0 }}起</p>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                         <div class="roadconstruction_right">
+                            <div class="total_one total_two">
+                                    <span class="total_span">应收总金额(万元)</span>
+                                    <p class="total_p">{{ slsgData.totalAmt | formatNum}}</p>
+                                    <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="total-div">同比：{{slsgData.amtYoy}}% <i
+                                            class="el-icon-bottom"></i></div> -->
+                                </div>
                             <p class="roadRight_p">许可办理情况</p>
                             <div class='roadRight_echarts' id="roadRight_echarts"></div>
                         </div>
@@ -377,6 +386,7 @@ export default {
             roadEcharts: null,
             qzjyEcharts: null,
             slsgEcharts: null,
+            slsgLeftEcharts:null,
             pbcEcharts: null,
             // 筛选类型
             // timeType: ''
@@ -440,7 +450,7 @@ export default {
                 legend: {
                     orient: 'vertical',
                     top: '10%',
-                    right: '10%',
+                    right: '4%',
                     selectedMode: false,
                     icon: 'circle',
                     formatter: (data) => {
@@ -507,7 +517,41 @@ export default {
         async getPbcData(data = {}) {
             this.pbcLoading = true
             const res = await lpTotal(data)
+            let pieData = res.data.typeRatioList
+            if(pieData.length>0){
+                pieData.forEach((item)=>{
+                item.value = item.data
+            })
+            }
             this.newPbcData = res.data
+            this.pbcEcharts = echarts.init(document.getElementById('pbc-echarts'));
+            this.pbcEcharts.setOption({
+                color: ['#2F7EF5', '#FAC858','#14C9C9','#FAC858','#FA9466','#FF6C76'],
+                legend: {
+                    // type: 'scroll', // 设置图例类型为滚动
+                    orient: 'vertical',
+                    top: '10%',
+                    right: '0',
+                    icon: 'circle',
+                    selectedMode: false,
+                    formatter: (data) => {
+                        let res1 = pieData.filter((v) => v.name == data);
+                        let p = res1[0] || {}
+                        return `${data}  ${p.data}次 (${p.ratio}%)`
+                    },
+                },
+                series: [
+                    {
+                        type: 'pie',
+                        center: ['20%', '50%'],
+                        radius: '80%',
+                        data: pieData,
+                        label: {
+                            show: false,
+                        },
+                    }
+                ]
+            })
             this.pbcLoading = false
         },
         // 赔补偿列表数据
@@ -543,12 +587,18 @@ export default {
                             { value: this.slsgData.processedCnt, name: '已办理' },
                             { value: this.slsgData.processingCnt, name: '办理中' },
                         ]
+            let pieleftData = res.data.typeRatioList
+            if(pieleftData.length>0){
+                pieleftData.forEach((item)=>{
+                item.value = item.data
+            })
+            }
             this.slsgEcharts = echarts.init(document.getElementById('roadRight_echarts'));
             this.slsgEcharts.setOption({
                 color: ['#2F7EF5', '#FAC858'],
                 legend: {
                     orient: 'vertical',
-                    bottom: '0',
+                    bottom: '4%',
                     right: '20%',
                     selectedMode: false,
                     formatter: (data) => {
@@ -561,8 +611,8 @@ export default {
                 series: [
                     {
                         type: 'pie',
-                        center: ['70%', '35%'],
-                        radius: ['40%', '55%'],
+                        center: ['70%', '30%'],
+                        radius: ['40%', '50%'],
                         avoidLabelOverlap: false,
                         left: '-55%',
                         emphasis: {
@@ -576,6 +626,40 @@ export default {
                             show: false,
                         },
                         data: pieData
+                    }
+                ]
+            })
+            this.slsgLeftEcharts = echarts.init(document.getElementById('roadRight_left_echarts'));
+            this.slsgLeftEcharts.setOption({
+                color: ['#2F7EF5', '#FAC858','#14C9C9','#FAC858','#FA9466','#FF6C76'],
+                legend: {
+                    // orient: 'vertical',
+                    bottom: '4%',
+                    right: '20%',
+                    selectedMode: false,
+                    formatter: (data) => {
+                        return data
+                    },
+                    
+                },
+                series: [
+                    {
+                        type: 'pie',
+                        center: ['70%', '30%'],
+                        radius: ['40%', '50%'],
+                        avoidLabelOverlap: false,
+                        left: '-55%',
+                        emphasis: {
+                            label: {
+                                show: false,
+                                fontSize: 16,
+                                fontWeight: 'bold'
+                            }
+                        },
+                        label: {
+                            show: false,
+                        },
+                        data: pieleftData
                     }
                 ]
             })
@@ -918,7 +1002,7 @@ export default {
                 padding: 0 40px;
 
                 .first-p {
-                    margin: 0 28px 0 16px;
+                    margin: 0 14px;
                     font-weight: 400;
                     color: #666666;
                     font-size: 16px;
@@ -1302,7 +1386,7 @@ export default {
             }
 
             .pbc-bottom {
-                width: 92%;
+                width: 100%;
                 display: flex;
                 height: 45%;
                 margin: 0 auto;
@@ -1334,7 +1418,7 @@ export default {
 
         .right-middle {
             position: relative;
-            height: 33%;
+            height: 25%;
             background-color: #fff;
 
             .pbc_Statistics {
@@ -1368,7 +1452,7 @@ export default {
         }
 
         .right-bottom {
-            height: 32%;
+            height: 40%;
             background-color: #fff;
 
             .road_construction {
@@ -1379,15 +1463,16 @@ export default {
                 display: flex;
 
                 .roadconstruction_left {
-                    width: 60%;
+                    width: 50%;
                     height: 100%;
 
                     .roadconstruction_total {
                         display: flex;
-                        justify-content: space-between;
+                        justify-content:center;
+                align-items:center;
 
                         .total_one {
-                            width: 45%;
+                            // width: 45%;
                             display: flex;
                             flex-direction: column;
                             align-items: center;
@@ -1417,16 +1502,55 @@ export default {
                             }
                         }
                     }
+                    
+                    .roadRight_left_echarts {
+                        height: 80%;
+                    }
 
                     .roadconstruction_most {
                         margin-top: 28px;
                     }
+                    .roadRight_p {
+                        margin: 0;
+                        text-align: center;
+                        font-size: 14px;
+                        font-weight: 700;
+                        color: #222222;
+                    }
                 }
 
                 .roadconstruction_right {
-                    width: 40%;
+                    width: 50%;
                     height: 100%;
+                    .total_one {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
 
+                            .total_p {
+                                font-size: 16px;
+                                font-weight: 700;
+                                color: #222222;
+                                margin: 6px 0;
+                            }
+
+                            .total_span {
+                                font-weight: 400;
+                                color: #666666;
+                                font-size: 16px;
+                            }
+
+                            .total-div {
+                                border-radius: 255px 255px 255px 255px;
+                                opacity: 1;
+                                width: 104px;
+                                height: 28px;
+                                font-size: 12px;
+                                font-weight: 400;
+                                text-align: center;
+                                line-height: 28px;
+                            }
+                        }
                     .roadRight_p {
                         margin: 0;
                         text-align: center;
@@ -1436,7 +1560,7 @@ export default {
                     }
 
                     .roadRight_echarts {
-                        height: 90%;
+                        height: 80%;
                     }
                 }
             }
