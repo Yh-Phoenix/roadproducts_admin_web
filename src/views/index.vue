@@ -2,8 +2,39 @@
     <div class="homepage">
 
         <div class="params">
+            <el-form :inline="true" :model="formInline">
+            <el-row>
+
+          <el-col :span="5" v-if="isPower">
+            <el-form-item label-width="100px" label="公司类型" prop="companyType" >
+              <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="选择公司">
+                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="5">
+            <el-form-item label="所属公司">
+              <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="14">
 
             <ParamsCard @parentQueryFn="filterQueryFn"></ParamsCard>
+          </el-col>
+
+        </el-row>
+      </el-form>
+
+
+
+
+            
         </div>
 
         <div class="content">
@@ -102,7 +133,7 @@
                     <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#0036FF" fillColor="#D9E5FB"
                         :fillOpacity="0.5"></bm-boundary>
                     <bm-marker v-for="(item, index) in pList" :position="item"
-                        :icon="{ url: item.imgUrl, size: { width: 27, height: 28 } }" :key="index"
+                        :icon="{ url: item.imgUrl, size: { width: 50, height: 40 } }" :key="index"
                         @click="handlePoint(item)"></bm-marker>
 
                     <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="show">
@@ -115,7 +146,7 @@
                             <div style="padding:0 12px;text-align:left;margin-top:4px"><i
                                     class='el-icon-caret-right'></i>任务类型：{{
                                         info.typeName }}</div>
-                            <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{
+                            <div style="padding:0 12px;text-align:left;" v-if="info.type==1"><i class='el-icon-caret-right'></i>时间：{{
                                 info.time
                             }}
                             </div>
@@ -183,21 +214,21 @@
                     <div class="pbc-bottom">
                         <div class="pbcBottom-left">
                             <div class="pbc_most">
-                                <p class="pbc_p">{{ newPbcData.maxCntCompany }}</p>
+                                <p class="pbc_p">{{ newPbcData.maxCntCompany||'-' }}</p>
                                 <span class="pbc_span">路赔事件最多的公司</span>
                             </div>
-                            <div class="pbc_money">
-                                <p class="pbc_p">{{ newPbcData.maxCntRoad }}</p>
-                                <span class="pbc_span">路赔事件最多的路段</span>
+                            <div class="pbc_roadMost">
+                                <p class="pbc_p">{{ newPbcData.maxAmount ||0}}(元)</p>
+                                <span class="pbc_span">最大路赔金额</span>
                             </div>
                         </div>
                         <div class="pbcBottom-right">
-                            <div class="pbc_roadMost">
-                                <p class="pbc_p">{{ newPbcData.maxAmount }}</p>
-                                <span class="pbc_span">最大路赔金额</span>
+                            <div class="pbc_money">
+                                <p class="pbc_p">{{ newPbcData.maxCntRoad||'-' }}</p>
+                                <span class="pbc_span">路赔事件最多的路段</span>
                             </div>
                             <div class="pbc_mostMoney">
-                                <p class="pbc_p">{{ newPbcData.maxAmountCompany }}</p>
+                                <p class="pbc_p">{{ newPbcData.maxAmountCompany||'-' }}</p>
                                 <span class="pbc_span">路赔总金额最大的公司</span>
                             </div>
                         </div>
@@ -237,12 +268,12 @@
                                 <div class="total_one">
                                     <span class="total_span">项目类型最多</span>
                                     <p class="total_p">{{ slsgData.maxTypeName }}</p>
-                                    <p class="total_p" style="margin:0">{{ slsgData.maxTypeCnt }}起</p>
+                                    <p class="total_p" style="margin:0">{{ slsgData.maxTypeCnt||0 }}起</p>
                                 </div>
                                 <div class="total_one total_two">
                                     <span class="total_span">涉路施工最多</span>
                                     <p class="total_p">{{ slsgData.maxCntCompany }}</p>
-                                    <p class="total_p" style="margin:0">{{ slsgData.maxCnt }}起</p>
+                                    <p class="total_p" style="margin:0">{{ slsgData.maxCnt||0 }}起</p>
                                 </div>
                             </div>
                         </div>
@@ -285,6 +316,7 @@ import {
     pbTotal,
     slTotal,
 } from "@/api/home.js";
+import { getDeptList, getDeptListByUser } from '@/api/common.js'
 import { getInfo, reqGetCount } from '@/api/clearanceRescue/index.js'
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 import moment from "moment";
@@ -294,6 +326,17 @@ export default {
     components: { VideoPreview, MyOverlay, HomeCard, ParamsCard, HeaderTitle, AnaysisTable },
     data() {
         return {
+            isPower: false,
+            formInline: {
+                companyType: '',//公司类型id
+                timeType: 'MONTH',
+                companyId: '', //公司id
+                orgId: '', //中队id
+            },
+            //公司类型数据 
+            companyTypeList: null,
+            // 部门列表
+            depList: [],
             // 查询参数
             params: {},
             clearLoading: false,
@@ -348,11 +391,28 @@ export default {
         this.getRoadconstructionPie()
         this.getPbcData()
         this.getPbcTableData()
+        // 获取公司类型
+        this.getDptData()
+
+        let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
+            if (flag == -1) {
+            this.isPower = true
+            return
+            }
+            getDeptListByUser().then(
+            res => {
+                this.depList = res.data
+            }
+            )
     },
     destroyed() {
         clearInterval(this.timer)
     },
     methods: {
+        async getDptData() {
+        const res = await getDeptList({ parentId: 100, status: 0 })
+        this.companyTypeList = res.data
+        },
         // 赔补偿表格改变
         changePbcTable(e) {
             if (e == 'num') {
@@ -376,11 +436,11 @@ export default {
             })
             this.qzjyEcharts = echarts.init(document.getElementById('bottom-echarts'));
             this.qzjyEcharts.setOption({
-                color: ['#2F7EF5', '#FAC858', '#FA9466'],
+                color: ['#2F7EF5', '#FAC858', '#FA9466','#14C9C9'],
                 legend: {
                     orient: 'vertical',
                     top: '10%',
-                    right: '16%',
+                    right: '10%',
                     selectedMode: false,
                     icon: 'circle',
                     formatter: (data) => {
@@ -415,12 +475,12 @@ export default {
                     {
                         type: 'pie',
                         center: ['70%', '50%'],
-                        radius: ['40%', '55%'],
+                        radius: ['38%', '52%'],
                         avoidLabelOverlap: false,
                         left: '-55%',
                         emphasis: {
                             label: {
-                                show: false,
+                                show: true,
                                 fontSize: 16,
                                 fontWeight: 'bold'
                             }
@@ -435,8 +495,8 @@ export default {
                             }
                         },
                         data: [
-                            { value: this.roadData.normalCnt, name: '正常情况次数' },
-                            { value: this.roadData.abnormalCnt, name: '异常情况次数' },
+                            { value: this.roadData.normalCnt, name: '未发现问题巡查次数' },
+                            { value: this.roadData.abnormalCnt, name: '发现问题巡查次数' },
                         ]
                     }
                 ]
@@ -527,6 +587,8 @@ export default {
                 propsObj.beginTime = propsObj.startTime+' 00:00:00'
                 propsObj.endTime = propsObj.endTime+' 00:00:00'
             }
+            propsObj.companyType = this.formInline.companyType == 102 ? 2 : this.formInline.companyType == 101 ? 1 : '';
+            propsObj = {...this.formInline,...propsObj}
             this.params = propsObj
             // this.getData(propsObj);
             // this.getCountData(propsObj);
@@ -535,6 +597,12 @@ export default {
             this.getRoadconstructionPie(propsObj)
             this.getPbcData(propsObj)
             this.getPbcTableData(propsObj)
+        },
+        // 公司类型选择方法
+        async selectOrgType(v) {
+        this.formInline.companyId = null
+        const { data } = await getDeptList({ ancestors: v, status: 0 ,type:1});
+        this.depList = data;
         },
         async getinWorkOrderData(propsObj) {
             // 自定义就都传
@@ -818,7 +886,7 @@ export default {
 
             .road-middle {
                 width: 86%;
-                height: 40%;
+                height: 41%;
                 background: #F9F9F9;
                 box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.1);
                 border-radius: 6px 6px 6px 6px;
@@ -1378,5 +1446,8 @@ export default {
      font-size: 10px !important;
      font-weight: bold !important;
      color: #1D2129 !important;
+     }
+     ::v-deep .el-form-item{
+        margin-bottom:0;
      }
 }</style>
