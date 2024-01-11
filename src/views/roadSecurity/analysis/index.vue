@@ -8,7 +8,7 @@
         <el-row>
 
           <el-col :span="5" v-if="isPower">
-            <el-form-item label-width="100px" label="公司类型" prop="companyType" >
+            <el-form-item label-width="100px" label="公司类型" prop="companyType">
               <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="选择公司">
                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
@@ -38,13 +38,13 @@
 
       <div class="top_cards">
 
-        <div class="card" v-for="t in topCardData" :key="t.id">
+        <div class="card" v-for="t in  topCardData " :key="t.id">
           <HeaderTitle :title="t.title"></HeaderTitle>
 
           <div class="card_content">
             <div class="left_text">
               <div class="text" v-for="(l, i) in t.leftText" :key="i">
-                <p>{{ l.num }} <span>{{ l.unit }}</span></p>
+                <p>{{ Number(l.num) && Number(l.num) < 0 ? 0 : l.num }} <span>{{ l.unit }}</span></p>
                 <p>{{ l.label }}</p>
               </div>
             </div>
@@ -55,11 +55,11 @@
 
 
                 <el-progress :color="t.progressColor" :stroke-width="10" :width="112" type="circle"
-                  :percentage="t.progressVal" :show-text="false">
+                  :percentage="t.progressVal >= 0 ? (t.progressVal < 100 ? t.progressVal : 100) : 0" :show-text="false">
                 </el-progress>
                 <div class="progress_text">
-                  <span>{{ t.progressVal }}%</span>
-                  <span>{{ t.progressLabel }}</span>
+                  <span>{{ t.progressVal >= 0 ? (t.progressVal < 100 ? t.progressVal : 100) : 0 }}%</span>
+                      <span>{{ t.progressLabel }}</span>
                 </div>
               </div>
 
@@ -176,24 +176,24 @@ export default {
         {
           id: 0,
           title: '巡查任务数',
-          progressVal: 60,
+          progressVal: 0,
           progressLabel: '完成率',
           progressColor: '#165dff',
-          yearTb: 93.21,
-          monthHb: 93.21,
+          yearTb: 0,
+          monthHb: 0,
           leftText: [
             {
-              num: '6,000',
+              num: '0',
               unit: '次',
               label: '总巡查任务数'
             },
             {
-              num: '6,000',
+              num: '0',
               unit: '次',
               label: '已完成任务数'
             },
             {
-              num: '5,800',
+              num: '0',
               unit: '次',
               label: '未完成任务数'
             },
@@ -207,21 +207,21 @@ export default {
           progressVal: 0,
           progressLabel: '完成率',
           progressColor: '#fa9466',
-          yearTb: 93.21,
-          monthHb: 93.21,
+          yearTb: 0,
+          monthHb: 0,
           leftText: [
             {
-              num: '30,000.00',
+              num: '0',
               unit: 'km',
               label: '总巡查里程数'
             },
             {
-              num: '5,461.12',
+              num: '0',
               unit: 'km',
               label: '已完成巡查里程数'
             },
             {
-              num: '35,461.12',
+              num: '0',
               unit: 'km',
               label: '未完成巡查里程数'
             },
@@ -273,7 +273,7 @@ export default {
     // 公司类型选择方法
     async selectOrgType(v) {
       this.formInline.companyId = null
-      const { data } = await getDeptList({ ancestors: v, status: 0 ,type:1});
+      const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
       this.depList = data;
     },
 
@@ -298,7 +298,7 @@ export default {
         param.timeType = propsObj.timeType
       }
       param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
-      
+
       this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
 
       // 统计
@@ -314,7 +314,6 @@ export default {
 
       // 次数完成率
       this.topCardData[0].progressVal = statClaimSummary.completionCntRate ? Number(statClaimSummary.completionCntRate) : ''
-
 
       // 总巡查里程数
       this.topCardData[1].leftText[0].num = statClaimSummary.zxcLcNum
