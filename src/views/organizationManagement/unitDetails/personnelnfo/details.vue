@@ -365,6 +365,9 @@ export default {
         { label: "离职", value: "2" },
       ],
       rules: {
+        postIds: [{ required: true, message: "请选择", trigger: "change" }],
+        personContract: [{ required: true, message: "请选择", trigger: "change" }],
+
         orgId: [{ required: true, message: "请选择", trigger: "change" }],
         roleIds: [{ required: true, message: "请选择", trigger: "change" }],
         nickName: [{ required: true, message: "请输入", trigger: "blur" }],

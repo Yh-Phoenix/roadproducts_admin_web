@@ -638,7 +638,7 @@ export default {
         // if (!this.form.secondDeptId || this.form.secondDeptId.length == 0) {
         //   this.form.secondDeptId = undefined
         // }
-        this.form.secondDeptId =this.form.secondDeptId ? this.form.secondDeptId.split(',') : undefined
+        this.form.secondDeptId = this.form.secondDeptId ? this.form.secondDeptId.split(',') : undefined
 
         // this.postOptions = response.posts;
         this.roleOptions = response.roles;
@@ -696,7 +696,7 @@ export default {
           //   this.form.secondDeptId = ''
           // } else {
           // }
-          this.form.secondDeptId = this.form.secondDeptId.length > 0 ? this.form.secondDeptId.map(t => t).join(',') : ''
+          this.form.secondDeptId = this.form.secondDeptId && this.form.secondDeptId.length > 0 ? this.form.secondDeptId.map(t => t).join(',') : ''
 
           getPublicKey().then(res => {
             const encryptor = new JSEncrypt();
