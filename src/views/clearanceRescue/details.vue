@@ -678,7 +678,7 @@
       </div>
 
       <div class="card"
-        v-if="false && $route.query.id && (detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList.length > 0)">
+        v-if="$route.query.id && (detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList.length > 0)">
         <div class="title">发票信息</div>
 
 
@@ -690,8 +690,8 @@
             </el-image>
           </template>
           <template #operation="{ row }">
-            <el-button type="text" @click="editInvoice(row)">编辑</el-button>
-            <el-button type="text">删除</el-button>
+            <el-button type="text" @click="handleInvoice(row)">编辑</el-button>
+            <el-button type="text" @click="removeInvoice(row)">删除</el-button>
           </template>
         </vxe-grid>
 
@@ -726,8 +726,8 @@
             </el-form-item>
 
             <el-form-item label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
-              <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes($event)"
-                @returnResDel="_returnResDel($event)" />
+              <upload v-model="form.invoicePic" :imgsList="imgsList" :filesList="filesList" @returnRes="_returnRes"
+                @returnResDel="_returnResDel" />
             </el-form-item>
 
 
@@ -898,10 +898,12 @@
 <script>
 import moment from "moment";
 import { getDictList } from '@/api/common.js'
-import { getInfo, addClearanceRescue, editHF, fallbackInformation, getIddnfoByParentId,invoiceInfo } from '@/api/clearanceRescue/index.js'
+import { getInfo, addClearanceRescue, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
+import upload from "@/components/upload/upload";
+
 export default {
-  components: { VideoPreview },
+  components: { VideoPreview, upload },
   data() {
     return {
 
@@ -924,7 +926,7 @@ export default {
       imgsList: [],
       filesList: [],
       // 用来存储详情
-      param: {},
+      invoiceParam: {},
 
       rules: {
         bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
@@ -1099,6 +1101,27 @@ export default {
   },
   methods: {
 
+    _returnRes(row) {
+      const obj = {
+        name: row.fileName,
+        attachId: row.id,
+        fileUrl: row.fileUrl,
+      };
+      this.imgsList.push(obj);
+    },
+    _returnResDel(items) {
+      this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
+    },
+
+    // 删除发票
+   async removeInvoice(row) {
+      this.invoiceParam.childList = this.invoiceParam.childList.filter(t => t.id != row.id)
+      let res = await editInvoice(this.invoiceParam)
+      if (res.code == 200) {
+        this.$message.success('删除成功！')
+      }
+    },
+
     // 添加发票
     async handleSave() {
       let param = { ...this.form }
@@ -1116,11 +1139,17 @@ export default {
 
       }
 
-      this.param.childList = this.param.childList || []
-      this.param.childList.push(param)
 
 
-      let res = await addInvoice(this.param)
+      this.invoiceParam.childList.map((t, i) => {
+        if (t.id == param.id) {
+          this.invoiceParam.childList[i] = param
+        }
+      })
+      // console.log(param);
+      // console.log(this.invoiceParam.childList);
+
+      let res = await editInvoice(this.invoiceParam)
       if (res.code == 200) {
         this.$message.success('操作成功！')
         this.dialogFormVisible = false
@@ -1133,10 +1162,59 @@ export default {
     resetForm(formName) {
       this.$refs[formName].resetFields();
     },
-    async editInvoice(row) {
-      this.bRescueLicensePlateList = row?.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
-      // let { data } = await invoiceInfo(this.detailInfo.clearanceRescueInvoice.id)
-      this.param = this.detailInfo.clearanceRescueInvoice
+    // 处理发票数据
+    async handleInvoice(row) {
+      this.dialogFormVisible = true
+      this.invoiceParam.childList.map(f => {
+        if (row.id == f.id) {
+          f.status = f.status == 0 || f.status == 1 ? String(f.status) : ''
+          f.disabledRadio = f.status == 1 ? true : false
+
+          // 图片数据设置
+          if (f.picList) {
+            this.imgsList = f.picList
+            f.picList.map((t, j) => {
+
+              let obj = {
+                response: {
+                  data: {},
+                },
+              }
+              // let row = {}
+
+              obj.name = t.fileName;
+              obj.fileName = t.fileName;
+              obj.id = t.id;
+              obj.fileUrl = t.fileUrl;
+              obj.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+              obj.response.data.name = t.fileName;
+              obj.response.data.fileName = t.fileName;
+              obj.response.data.id = t.id;
+              obj.response.data.fileUrl = t.fileUrl;
+              obj.response.data.url = process.env.VUE_APP_BASE_API + (t.fileUrl);
+
+
+              this.imgsList[j].name = t.fileName;
+              this.imgsList[j].attachId = t.id;
+              this.imgsList[j].fileUrl = t.fileUrl;
+
+              this.filesList.push(obj);
+            })
+
+
+
+
+          } else {
+            this.filesList = []
+            this.imgsList = []
+          }
+
+          this.form = f
+
+
+        }
+      })
 
     },
 
@@ -1249,7 +1327,18 @@ export default {
       if (res.data.rate) {
         res.data.rate = Number(res.data.rate)
       }
+
+      // 手动给发票子项加id
+      res.data.clearanceRescueInvoice.childList.map(t => {
+        t.id = Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10
+      })
+
       this.detailInfo = res.data;
+      // 用来存储发票信息 方便修改发票信息
+      this.invoiceParam = this.detailInfo.clearanceRescueInvoice
+      // 被清车牌号集合
+      this.bRescueLicensePlateList = this.detailInfo.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
+
       // 清障记事
       res.data.clearanceRecordList.map((item) => {
         res.data.nodeList.map((item1) => {

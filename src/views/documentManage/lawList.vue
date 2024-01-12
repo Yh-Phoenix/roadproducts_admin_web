@@ -30,7 +30,8 @@
 
 
         <template #option="{ row }">
-          <el-button type="primary" @click="handleDel(row.id)" v-hasPermi="['roadProducts:attchManager:del']">删除</el-button>
+          <el-button type="primary" @click="handleDel(row.id)"
+            v-hasPermi="['roadProducts:attchManager:del']">删除</el-button>
           <el-button type="primary" @click="handleDownLoad(row)">
             下载
           </el-button>
@@ -79,13 +80,13 @@
 import { getStandardizationList, removeStandardization, addStandardization, downLoadDocument } from '@/api/documentManage/index.js'
 import { getDictList } from '@/api/common.js'
 import uploadFile from "@/components/upload/uploadFile";
-import Cookies from "js-cookie";
 import axios from 'axios'
 
 export default {
   components: { uploadFile },
   data() {
     return {
+      url: process.env.VUE_APP_BASE_API,
       form: {
         attchType: '',
         modelName: 'bzwd',
@@ -183,34 +184,11 @@ export default {
   mounted() {
     this.getData()
     this.getTypeList()
-    // this.weFn()
   },
   methods: {
 
 
-    weFn() {
-      let token = Cookies.get('Admin-Token')
-      // axios({
-      //   url: process.env.VUE_APP_BASE_API + '/ws/publishAll',
-      //   method: 'post',
-      //   headers: { 'Authorization': 'Bearer ' + token },
-      //   data:{
-      //     message:'测试'
-      //   }
-      // }).then(res => {
-      //   console.log(res);
-      // })
 
-      var Socket = new WebSocket(`wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`);
-      console.log(Socket);
-
-      if (Socket.onmessage) {
-        Socket.onmessage(evt => {
-          console.log(evt);
-        })
-      }
-
-    },
 
     submitForm(formName) {
       this.$refs[formName].validate(async (valid) => {
