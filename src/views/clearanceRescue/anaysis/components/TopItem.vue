@@ -121,7 +121,7 @@ export default {
                 let arr = [
                     {
                         type: 1,
-                        title: '清账救援次数',
+                        title: '清障救援次数',
                         unit: '次',
                         name: '次数',
                         topNum: news.totalCnt || 0,
