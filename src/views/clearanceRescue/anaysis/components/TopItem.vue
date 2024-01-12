@@ -49,8 +49,9 @@
                     <span class="totitle">
                         10分钟出发率
                     </span>
-                    <el-progress type="circle" style="margin: 4px 0;" :width="64" :stroke-width="8"
-                        :percentage="item.within10MinSetOut" color="#165DFF"></el-progress>
+                    <el-progress type="circle" style="margin: 4px 0;" :width="74" :stroke-width="8"
+                        :percentage="item.within10MinSetOut ? Number(item.within10MinSetOut) : 0"
+                        color="#165DFF"></el-progress>
                     <!-- <span class="btn" @click="handleGoTo(1)">
                         查看详情
                     </span> -->
@@ -59,8 +60,8 @@
                     <span class="totitle">
                         40分钟到达率
                     </span>
-                    <el-progress type="circle" style="margin: 4px 0;" :width="64" :stroke-width="8"
-                        :percentage="item.within40MinReach" color="#14C9C9"></el-progress>
+                    <el-progress type="circle" style="margin: 4px 0;" :width="74" :stroke-width="8"
+                        :percentage="item.within40MinReach ? Number(item.within40MinReach) : 0" color="#14C9C9"></el-progress>
                     <!-- <span class="btn" @click="handleGoTo(2)">
                         查看详情
                     </span> -->
@@ -69,9 +70,18 @@
                     <span class="totitle">
                         平均完成时间
                     </span>
-                    <span class="wctime">
+                    <!-- <span class="wctime">
                         {{ item.avgCompletionTime }}
-                    </span>
+                    </span> -->
+                    <div class="circle_progress"
+                        style="position: relative;margin: 4px 0;font-size: 14px;font-weight: bold;">
+                        <el-progress :show-text="false" type="circle" :width="74" :stroke-width="8" :percentage="100"
+                            color="#fac858"></el-progress>
+                        <span style="width: 100%;text-align: center; position: absolute;left: 50%;top: 50%;transform: translate(-50%,-50%);">{{
+                            item.avgCompletionTime }}分钟</span>
+
+                    </div>
+
                     <!-- <span class="btn" style="color: #fff;">
                         1
                     </span> -->
@@ -81,212 +91,212 @@
     </div>
 </template>
 <script>
-    import HeaderTitle from '@/components/HeaderTitle'
-    export default {
-        props: {
-            info: {
-                type: Object,
-                default: () => {
-                    return {}
-                }
-            },
-            formInline: {
-                type: Object,
-                default: () => {
-                    return {}
-                }
+import HeaderTitle from '@/components/HeaderTitle'
+export default {
+    props: {
+        info: {
+            type: Object,
+            default: () => {
+                return {}
             }
         },
-        components: {
-            HeaderTitle
-        },
-        data() {
-            return {
-                list: []
-            }
-        },
-        watch: {
-            info: {
-                handler(news) {
-                    let arr = [
-                        {
-                            type: 1,
-                            title: '清账救援次数',
-                            unit: '次',
-                            name: '次数',
-                            topNum: news.totalCnt || 0,
-                            middleNum: news.normalCnt || 0,
-                            bottomNum: news.abnormalCnt || 0,
-                            topHB: news.totalCntMOM || 0,
-                            middleHB: news.normalCntMOM || 0,
-                            bottomHB: news.abnormalCntMOM || 0,
-                        },
-                        {
-                            type: 1,
-                            title: '清障救援金额',
-                            unit: '元',
-                            name: '金额',
-                            topNum: news.totalAmt || 0,
-                            middleNum: news.normalAmt || 0,
-                            bottomNum: news.abnormalAmt || 0,
-                            topHB: news.totalAmtMOM || 0,
-                            middleHB: news.normalAmtMOM || 0,
-                            bottomHB: news.abnormalAmtMOM || 0,
-                        },
-                        {
-                            type: 1,
-                            title: '清障救援作业里程',
-                            unit: 'km',
-                            name: '里程',
-                            topNum: news.totalMile || 0,
-                            middleNum: news.normalMile || 0,
-                            bottomNum: news.abnormalMile || 0,
-                            topHB: news.totalMileMOM || 0,
-                            middleHB: news.normalMileMOM || 0,
-                            bottomHB: news.abnormalMileMOM || 0,
-                        },
-                        {
-                            type: 2,
-                            title: '清障救援服务效率概览',
-                            within10MinSetOut: news.within10MinSetOut || 0,
-                            within40MinReach: news.within40MinReach || 0,
-                            avgCompletionTime: news.avgCompletionTime || 0,
-                        }
-                    ]
-                    this.list = arr
-                },
-                deep: true
-            }
-        },
-        methods: {
-            handleGoTo(type) {
-                console.log(this.formInline)
-                this.$router.push({
-                    path: '/clearanceRescue/query',
-                    query: {
-                        startTime:this.formInline.startTime,
-                        endTime:this.formInline.endTime,
-                        timeType:this.formInline.timeType,
-                        type
-                    }
-                })
+        formInline: {
+            type: Object,
+            default: () => {
+                return {}
             }
         }
-
+    },
+    components: {
+        HeaderTitle
+    },
+    data() {
+        return {
+            list: []
+        }
+    },
+    watch: {
+        info: {
+            handler(news) {
+                let arr = [
+                    {
+                        type: 1,
+                        title: '清账救援次数',
+                        unit: '次',
+                        name: '次数',
+                        topNum: news.totalCnt || 0,
+                        middleNum: news.normalCnt || 0,
+                        bottomNum: news.abnormalCnt || 0,
+                        topHB: news.totalCntMOM || 0,
+                        middleHB: news.normalCntMOM || 0,
+                        bottomHB: news.abnormalCntMOM || 0,
+                    },
+                    {
+                        type: 1,
+                        title: '清障救援金额',
+                        unit: '元',
+                        name: '金额',
+                        topNum: news.totalAmt || 0,
+                        middleNum: news.normalAmt || 0,
+                        bottomNum: news.abnormalAmt || 0,
+                        topHB: news.totalAmtMOM || 0,
+                        middleHB: news.normalAmtMOM || 0,
+                        bottomHB: news.abnormalAmtMOM || 0,
+                    },
+                    {
+                        type: 1,
+                        title: '清障救援作业里程',
+                        unit: 'km',
+                        name: '里程',
+                        topNum: news.totalMile || 0,
+                        middleNum: news.normalMile || 0,
+                        bottomNum: news.abnormalMile || 0,
+                        topHB: news.totalMileMOM || 0,
+                        middleHB: news.normalMileMOM || 0,
+                        bottomHB: news.abnormalMileMOM || 0,
+                    },
+                    {
+                        type: 2,
+                        title: '清障救援服务效率概览',
+                        within10MinSetOut: news.within10MinSetOut || 0,
+                        within40MinReach: news.within40MinReach || 0,
+                        avgCompletionTime: news.avgCompletionTime || 0,
+                    }
+                ]
+                this.list = arr
+            },
+            deep: true
+        }
+    },
+    methods: {
+        handleGoTo(type) {
+            console.log(this.formInline)
+            this.$router.push({
+                path: '/clearanceRescue/query',
+                query: {
+                    startTime: this.formInline.startTime,
+                    endTime: this.formInline.endTime,
+                    timeType: this.formInline.timeType,
+                    type
+                }
+            })
+        }
     }
+
+}
 </script>
 <style lang="scss" scoped>
-    .list {
-        font-family: Source Han Sans, Source Han Sans;
-        font-weight: 400;
-        display: flex;
-        align-items: center;
+.list {
+    font-family: Source Han Sans, Source Han Sans;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
 
-        .l_item {
-            flex: 1;
-            height: 178px;
-            background: #FFFFFF;
-            margin-right: 16px;
+    .l_item {
+        flex: 1;
+        height: 178px;
+        background: #FFFFFF;
+        margin-right: 16px;
 
-            &:last-child {
-                margin-right: 0;
-            }
+        &:last-child {
+            margin-right: 0;
+        }
 
-            .l_content {
-                padding: 16px;
+        .l_content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            .lc_item {
                 display: flex;
-                flex-direction: column;
-                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 10px;
 
-                .lc_item {
-                    display: flex;
-                    align-items: center;
-                    margin-bottom: 10px;
+                .cs {
+                    flex: 1;
+                    font-size: 16px;
+                    font-weight: 400;
+                    color: #222222;
+                    text-align: right;
+                    text-align: right;
+                }
 
-                    .cs {
-                        flex: 1;
-                        font-size: 16px;
-                        font-weight: 400;
-                        color: #222222;
-                        text-align: right;
-                        text-align: right;
+                .hb {
+                    flex: 1;
+                    text-align: left;
+                    font-size: 12px;
+
+                    .red {
+                        display: block;
+                        width: 104px;
+                        height: 24px;
+                        line-height: 24px;
+                        background: #FFF6F6;
+                        text-align: center;
+                        border-radius: 255px 255px 255px 255px;
+                        color: #FF2E2E;
                     }
 
-                    .hb {
-                        flex: 1;
-                        text-align: left;
-                        font-size: 12px;
-
-                        .red {
-                            display: block;
-                            width: 104px;
-                            height: 24px;
-                            line-height: 24px;
-                            background: #FFF6F6;
-                            text-align: center;
-                            border-radius: 255px 255px 255px 255px;
-                            color: #FF2E2E;
-                        }
-
-                        .green {
-                            display: block;
-                            width: 104px;
-                            height: 24px;
-                            line-height: 24px;
-                            text-align: center;
-                            background: #F7FFF9;
-                            color: #1AB74A;
-                        }
-                    }
-
-                    .number {
-                        flex: 2;
-                        text-align: right;
-                        font-size: 22px;
-                        font-weight: 700;
-                        color: #222222;
-                        margin: 0 10px;
-
-                        span {
-                            font-size: 16px;
-                            color: #B5B5B5;
-                        }
+                    .green {
+                        display: block;
+                        width: 104px;
+                        height: 24px;
+                        line-height: 24px;
+                        text-align: center;
+                        background: #F7FFF9;
+                        color: #1AB74A;
                     }
                 }
 
+                .number {
+                    flex: 2;
+                    text-align: right;
+                    font-size: 22px;
+                    font-weight: 700;
+                    color: #222222;
+                    margin: 0 10px;
 
+                    span {
+                        font-size: 16px;
+                        color: #B5B5B5;
+                    }
+                }
             }
 
-            .gl_content {
-                flex-direction: row;
 
-                .gl_item {
-                    ::v-deep .el-progress__text {
-                        font-size: 14px !important;
-                        font-weight: bold !important;
-                        color: #1D2129 !important;
-                    }
+        }
 
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: center;
-                    align-items: center;
-                    font-size: 16px;
-                    color: #1D2129;
+        .gl_content {
+            flex-direction: row;
 
-                    .btn {
-                        cursor: pointer;
-                        color: #2F7EF5;
-                    }
+            .gl_item {
+                ::v-deep .el-progress__text {
+                    font-size: 14px !important;
+                    font-weight: bold !important;
+                    color: #1D2129 !important;
+                }
 
-                    .wctime {
-                        height: 72px;
-                        line-height: 72px;
-                        font-size: 22px;
-                        color: #222222;
-                    }
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                font-size: 16px;
+                color: #1D2129;
+
+                .btn {
+                    cursor: pointer;
+                    color: #2F7EF5;
+                }
+
+                .wctime {
+                    height: 72px;
+                    line-height: 72px;
+                    font-size: 22px;
+                    color: #222222;
                 }
             }
         }
     }
+}
 </style>

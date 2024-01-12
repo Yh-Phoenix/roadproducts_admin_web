@@ -86,9 +86,9 @@
             <el-col :span="row.status == 8 ? 8 : 6">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <!-- <el-col :span="row.status == 8 ? 8 : 6">
+            <el-col :span="row.status == 8 ? 8 : 6">
               <el-button type="text" @click="handleInvoicing(row)">开票</el-button>
-            </el-col> -->
+            </el-col>
             <el-col :span="6" v-if="row.status != 8">
               <el-button type="text" @click="handleFallback(row)">回退</el-button>
             </el-col>
@@ -109,9 +109,9 @@
       </vxe-grid>
 
       <!-- 发票弹窗 -->
-      <!-- <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
+      <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
 
-        <el-form style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;" :model="form"
+        <el-form ref="form" style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;" :model="form"
           label-width="120px">
 
           <el-form-item label="被清障车牌号" prop="bRescueLicensePlate" :rules="rules.bRescueLicensePlate">
@@ -155,7 +155,7 @@
           <el-button @click="dialogFormVisible = false">取 消</el-button>
           <el-button type="primary" @click="handleSave">确 定</el-button>
         </div>
-      </el-dialog> -->
+      </el-dialog>
 
 
     </div>
@@ -179,8 +179,8 @@
 import {
   getClearanceRescueQuery,
   delClearanceRescueList,
-  fallback,
-  addInvoice
+  addInvoice,
+  invoiceInfo
 } from "@/api/clearanceRescue/index.js";
 import {
   getDeptList,
@@ -192,7 +192,7 @@ const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
 export default {
-  components: { VideoPreview, upload,ParamsCard },
+  components: { VideoPreview, upload, ParamsCard },
   name: 'Query',
   data() {
     return {
@@ -212,10 +212,11 @@ export default {
         remark: '',
         // 单选框是否禁用
         disabledRadio: false,
-        rId:''
       },
       imgsList: [],
       filesList: [],
+      // 用来存储详情
+      param: {},
 
       rules: {
         bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
@@ -399,6 +400,10 @@ export default {
     // 添加发票
     async handleSave() {
       let param = { ...this.form }
+      // let { data } = await invoiceInfo(param.id)
+      // console.log(data);
+      // return
+
 
       // 处理图片和图片id
       if (this.imgsList.length > 0) {
@@ -413,19 +418,25 @@ export default {
 
       }
 
+      this.param.childList = this.param.childList || []
+      this.param.childList.push(param)
 
 
-      let res = await addInvoice(param)
+      let res = await addInvoice(this.param)
       if (res.code == 200) {
         this.$message.success('操作成功！')
         this.dialogFormVisible = false
+        this.resetForm('form')
+        this.imgsList = []
+        this.filesList = []
         this.getData()
       }
     },
 
     // 点击开票 打开开票弹窗
     handleInvoicing(data) {
-      this.form.rId = data.id
+      // 存储开票详情
+      this.param = data.clearanceRescueInvoice
       this.dialogFormVisible = true
       this.bRescueLicensePlateList = data?.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
     },

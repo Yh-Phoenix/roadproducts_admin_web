@@ -77,7 +77,7 @@
 </template>
 
 <script>
-import { reqTReportRoadInfoRemove, getclList, fallback } from '@/api/roadSecurity/index.js'
+import { reqTReportRoadInfoRemove, getclList } from '@/api/roadSecurity/index.js'
 import { getDeptList, gettVehicleInfo, getDeptListByUser } from '@/api/common.js'
 export default {
   data() {
