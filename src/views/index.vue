@@ -430,10 +430,7 @@ export default {
             // let url = `${process.env.VUE_APP_BASE_API}/ws-connect?Authorization=Bearer ${token}`
             let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
 
-            console.log(url);
-
             let ws = new WebSocket(url);
-            console.log(ws);
             ws.onmessage = (evt => {
                 if (evt.data) {
                     console.log(evt);

@@ -211,27 +211,7 @@ export default {
       this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
       this.perviewFile = true
     },
-    weFn() {
-      let token = Cookies.get('Admin-Token')
-      // axios({
-      //   url: process.env.VUE_APP_BASE_API + '/ws/publishAll',
-      //   method: 'post',
-      //   headers: { 'Authorization': 'Bearer ' + token },
-      //   data:{
-      //     message:'测试'
-      //   }
-      // }).then(res => {
-      //   console.log(res);
-      // })
 
-      var Socket = new WebSocket(`wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`);
-      console.log(Socket);
-
-      if (Socket.onmessage) {
-        Socket.onmessage(evt => {
-          console.log(evt);
-        })
-      }
 
 
     submitForm(formName) {
