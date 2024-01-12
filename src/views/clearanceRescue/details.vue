@@ -683,7 +683,7 @@
 
 
         <vxe-grid style="padding: 15px;" ref="table" highlight-hover-row stripe resizable auto-resize max-height="600"
-          :columns="columns" :data="detailInfo.clearanceRescueInvoice.childList.filter(t => t.status == 1)">
+          :columns="columns" :data="tableData">
           <template #invoicePic="{ row }">
             <el-image style="width: 100px; height: 100px;margin-left: 10px;" v-for="(item, index) in row.picList"
               :key="index" :src="imgUrl + item.fileUrl" :preview-src-list="[imgUrl + item.fileUrl]">
@@ -970,7 +970,7 @@ export default {
         },
 
       ],
-
+      tableData: [],
       //<发票操作/>
 
 
@@ -1114,12 +1114,23 @@ export default {
     },
 
     // 删除发票
-   async removeInvoice(row) {
-      this.invoiceParam.childList = this.invoiceParam.childList.filter(t => t.id != row.id)
-      let res = await editInvoice(this.invoiceParam)
-      if (res.code == 200) {
-        this.$message.success('删除成功！')
-      }
+    async removeInvoice(row) {
+
+      this.$confirm(`是否确认删除发票号为 ${row.invoiceNum || ''} 的数据项?`, '系统提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(async () => {
+        // 手动把表格中的发票删除掉 这样就不需要调 getData
+        this.invoiceParam.childList = this.invoiceParam.childList.filter(t => t.id != row.id)
+        this.tableData = this.tableData.filter(t => t.id != row.id)
+        let res = await editInvoice(this.invoiceParam)
+        if (res.code == 200) {
+          this.$message.success('删除成功！')
+        }
+
+      })
+
     },
 
     // 添加发票
@@ -1137,6 +1148,9 @@ export default {
           return t
         })
 
+      } else {
+        param.invoicePic = ''
+        param.picList = []
       }
 
 
@@ -1161,6 +1175,8 @@ export default {
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();
+      this.imgList = []
+      this.fileList = []
     },
     // 处理发票数据
     async handleInvoice(row) {
@@ -1169,15 +1185,16 @@ export default {
         if (row.id == f.id) {
           f.status = f.status == 0 || f.status == 1 ? String(f.status) : ''
           f.disabledRadio = f.status == 1 ? true : false
-
+          this.filesList = []
+          this.imgsList = []
           // 图片数据设置
           if (f.picList) {
-            this.imgsList = f.picList
+            this.imgsList = [...f.picList]
             f.picList.map((t, j) => {
 
               let obj = {
                 response: {
-                  data: {},
+                  data: {}, 
                 },
               }
               // let row = {}
@@ -1205,9 +1222,6 @@ export default {
 
 
 
-          } else {
-            this.filesList = []
-            this.imgsList = []
           }
 
           this.form = f
@@ -1335,9 +1349,11 @@ export default {
 
       this.detailInfo = res.data;
       // 用来存储发票信息 方便修改发票信息
-      this.invoiceParam = this.detailInfo.clearanceRescueInvoice
+      this.invoiceParam = { ...this.detailInfo.clearanceRescueInvoice }
       // 被清车牌号集合
       this.bRescueLicensePlateList = this.detailInfo.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
+
+      this.tableData = this.detailInfo.clearanceRescueInvoice.childList.filter(t => t.status == 1)
 
       // 清障记事
       res.data.clearanceRecordList.map((item) => {

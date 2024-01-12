@@ -408,6 +408,16 @@ export default {
       this.DWList = [];
       this.ruleForm.deptIds = [];
       this.ruleForm.orgDesc = undefined;
+
+      if (!e) {
+        return
+      }
+
+      this.depList.map(t => {
+        if (t.deptId == e) {
+          this.ruleForm.companyDesc = t.deptName
+        }
+      })
       // const res1 = await getDeptList({ parentId: e, status: 0 });
       // this.DWList = res1.data;
       this.cascaderKey = 0
