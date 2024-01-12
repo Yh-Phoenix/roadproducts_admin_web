@@ -213,6 +213,11 @@ export default {
           type: "seq",
           align: "center",
         },
+        {
+          title: "公司名称",
+          field: "companyName",
+          align: "center",
+        },
         // {
         //   title: "用户编号",
         //   field: "userId",

@@ -118,8 +118,8 @@ export default {
       // 自定义就都传
       if (propsObj && propsObj.timeType == 'CUSTOM') {
         obj.timeType = propsObj.timeType
-        obj.startTime = propsObj.startTime
-        obj.endTime = propsObj.endTime
+        obj.startTime = propsObj.startTime+' 00:00:00'
+        obj.endTime = propsObj.endTime+' 23:59:59'
         this.formInline.startTime = propsObj.startTime
         this.formInline.endTime = propsObj.endTime
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {

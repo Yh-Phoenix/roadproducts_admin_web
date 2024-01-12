@@ -1,58 +1,72 @@
 {
-  "id": "4180268",
-  "name": "山西路产_menu",
+  "id": "",
+  "name": "",
   "font_family": "iconfont",
   "css_prefix_text": "icon-",
   "description": "",
   "glyphs": [
     {
-      "icon_id": "4412474",
-      "name": "道路巡查",
-      "font_class": "daoluxuncha",
-      "unicode": "e615",
-      "unicode_decimal": 58901
+      "icon_id": "128811964",
+      "name": "清障救援管理",
+      "font_class": "qingzhangjiuyuanguanli",
+      "unicode": "e69f",
+      "unicode_decimal": 59039
     },
     {
-      "icon_id": "7269319",
-      "name": "文档-默认",
-      "font_class": "wendang-moren",
-      "unicode": "e61d",
-      "unicode_decimal": 58909
+      "icon_id": "128811963",
+      "name": "路网巡查管理",
+      "font_class": "luwangxunchaguanli",
+      "unicode": "e69e",
+      "unicode_decimal": 59038
     },
     {
-      "icon_id": "10120006",
-      "name": "住房补贴明细",
-      "font_class": "zhufangbutiemingxi",
-      "unicode": "e60c",
-      "unicode_decimal": 58892
+      "icon_id": "128811962",
+      "name": "统计报表",
+      "font_class": "tongjibaobiao",
+      "unicode": "e69d",
+      "unicode_decimal": 59037
     },
     {
-      "icon_id": "10447253",
-      "name": "施工点",
-      "font_class": "shigongdian",
-      "unicode": "e608",
-      "unicode_decimal": 58888
+      "icon_id": "128811960",
+      "name": "文档管理",
+      "font_class": "wendangguanli",
+      "unicode": "e69b",
+      "unicode_decimal": 59035
     },
     {
-      "icon_id": "10465937",
-      "name": "数据分析",
-      "font_class": "shujufenxi",
-      "unicode": "e7b9",
-      "unicode_decimal": 59321
+      "icon_id": "128811961",
+      "name": "系统消息",
+      "font_class": "xitongxiaoxi",
+      "unicode": "e69c",
+      "unicode_decimal": 59036
     },
     {
-      "icon_id": "29868792",
-      "name": "吊车？拖车",
-      "font_class": "a-CrancTruck",
-      "unicode": "e735",
-      "unicode_decimal": 59189
+      "icon_id": "128811959",
+      "name": "涉路施工管理",
+      "font_class": "shelushigongguanli",
+      "unicode": "e69a",
+      "unicode_decimal": 59034
     },
     {
-      "icon_id": "33019525",
-      "name": "道路",
-      "font_class": "a-road",
-      "unicode": "e609",
-      "unicode_decimal": 58889
+      "icon_id": "128811957",
+      "name": "组织机构管理",
+      "font_class": "zuzhijigouguanli",
+      "unicode": "e698",
+      "unicode_decimal": 59032
+    },
+    {
+      "icon_id": "128811956",
+      "name": "路产赔补偿管理",
+      "font_class": "luchanpeibuchangguanli",
+      "unicode": "e697",
+      "unicode_decimal": 59031
+    },
+    {
+      "icon_id": "128811955",
+      "name": "路产台账",
+      "font_class": "luchantaizhang",
+      "unicode": "e696",
+      "unicode_decimal": 59030
     },
     {
       "icon_id": "1137788",
@@ -60,20 +74,6 @@
       "font_class": "xitong",
       "unicode": "e67c",
       "unicode_decimal": 59004
-    },
-    {
-      "icon_id": "1435243",
-      "name": "首页",
-      "font_class": "shouye",
-      "unicode": "e635",
-      "unicode_decimal": 58933
-    },
-    {
-      "icon_id": "2678666",
-      "name": "组织机构",
-      "font_class": "zuzhijigou",
-      "unicode": "e66e",
-      "unicode_decimal": 58990
     }
   ]
 }
