@@ -10,7 +10,8 @@
                     <el-button type="primary" @click="getData">查询</el-button>
                 </el-form-item>
                 <el-form-item>
-                    <el-button  type="primary" @click="dialogVisible = true" v-hasPermi="['documentManage:add']">新增</el-button>
+                    <el-button type="primary" @click="dialogVisible = true"
+                        v-hasPermi="['documentManage:add']">新增</el-button>
                 </el-form-item>
             </el-form>
         </div>
@@ -27,7 +28,10 @@
                     <el-button type="primary" @click="handleDownLoad(row)">
                         下载
                     </el-button>
-
+                    <el-button v-if="['docx', 'doc', 'pdf', 'xlsx'].includes(row.fileUrl && row.fileUrl.split('.')[1])"
+                        type="primary" @click="handlePreview(row)">
+                        查看
+                    </el-button>
                 </template>
             </vxe-grid>
         </div>
@@ -67,6 +71,14 @@
                 <el-button type="primary" @click="submitForm('form')">确 定</el-button>
             </span>
         </el-dialog>
+        <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
+            <div>
+                <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
+                    style="height: 80vh;" />
+                <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
+                <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+            </div>
+        </el-dialog>
     </div>
 </template>
   
@@ -74,10 +86,21 @@
 import { getStandardizationList, removeStandardization, addStandardization, downLoadDocument } from '@/api/documentManage/index.js'
 import { getDictList } from '@/api/common.js'
 import uploadFile from "@/components/upload/uploadFile";
+//引入VueOfficeDocx组件
+import VueOfficeDocx from '@vue-office/docx'
+//引入相关样式
+import '@vue-office/docx/lib/index.css'
+//引入VueOfficeExcel组件
+import VueOfficeExcel from '@vue-office/excel'
+//引入相关样式
+import '@vue-office/excel/lib/index.css'
+import VueOfficePdf from '@vue-office/pdf'
 export default {
-    components: { uploadFile },
+    components: { uploadFile, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
     data() {
         return {
+            perviewFile: false,
+            fileUrl: '',
             form: {
                 attchType: '',
                 modelName: '',
@@ -176,7 +199,10 @@ export default {
         this.getTypeList()
     },
     methods: {
-
+        handlePreview(data) {
+            this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
+            this.perviewFile = true
+        },
         changeMode(v) {
             this.typeList.map(t => {
                 if (t.dictValue == v) {

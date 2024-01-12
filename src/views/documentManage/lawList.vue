@@ -77,10 +77,10 @@
     </el-dialog>
     <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
       <div>
-        <vue-office-docx v-if="['docx', 'doc'].includes(this.fileUrl.split('.')[1])" :src="fileUrl"
+        <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
           style="height: 80vh;" />
-        <vue-office-excel v-if="this.fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
-        <vue-office-pdf v-if="this.fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+        <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
+        <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
       </div>
     </el-dialog>
 
