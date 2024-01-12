@@ -678,7 +678,7 @@
       </div>
 
       <div class="card"
-        v-if="$route.query.id && (detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList.length > 0)">
+        v-if="false && $route.query.id && (detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList.length > 0)">
         <div class="title">发票信息</div>
 
 
@@ -694,6 +694,57 @@
             <el-button type="text">删除</el-button>
           </template>
         </vxe-grid>
+
+
+        <!-- 发票弹窗 -->
+        <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
+
+          <el-form ref="form" style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;"
+            :model="form" label-width="120px">
+
+            <el-form-item label="被清障车牌号" prop="bRescueLicensePlate" :rules="rules.bRescueLicensePlate">
+              <el-select v-model="form.bRescueLicensePlate" placeholder="请选择车牌号">
+                <el-option v-for="item in bRescueLicensePlateList" :key="item" :label="item" :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
+
+            <el-form-item label="发票号" prop="invoiceNum" :rules="rules.invoiceNum">
+              <el-input v-model="form.invoiceNum" placeholder="请输入发票号"></el-input>
+            </el-form-item>
+            <el-form-item label="开票时间" prop="invoiceTime" :rules="rules.invoiceTime">
+              <el-date-picker v-model="form.invoiceTime" type="datetime" placeholder="请选择开票时间"
+                value-format="yyyy-MM-dd HH:mm" />
+            </el-form-item>
+            <el-form-item label="发票金额" prop="invoiceAmount" :rules="rules.invoiceAmount">
+              <el-input v-model="form.invoiceAmount" placeholder="请输入金额"></el-input>
+            </el-form-item>
+
+            <el-form-item label="状态" prop="status">
+              <el-radio :disabled="form.disabledRadio" v-model="form.status" label="0">未开票</el-radio>
+              <el-radio :disabled="form.disabledRadio" v-model="form.status" label="1">已开票</el-radio>
+            </el-form-item>
+
+            <el-form-item label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
+              <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes($event)"
+                @returnResDel="_returnResDel($event)" />
+            </el-form-item>
+
+
+            <el-form-item label="备注：" prop="remark">
+              <el-input v-model="form.remark" type="textarea" placeholder="请输入" />
+            </el-form-item>
+
+
+          </el-form>
+
+
+          <div slot="footer" class="dialog-footer">
+            <el-button @click="dialogFormVisible = false">取 消</el-button>
+            <el-button type="primary" @click="handleSave">确 定</el-button>
+          </div>
+        </el-dialog>
+
 
       </div>
 
@@ -847,14 +898,43 @@
 <script>
 import moment from "moment";
 import { getDictList } from '@/api/common.js'
-import { getInfo, addClearanceRescue, editHF, fallbackInformation, getIddnfoByParentId } from '@/api/clearanceRescue/index.js'
+import { getInfo, addClearanceRescue, editHF, fallbackInformation, getIddnfoByParentId,invoiceInfo } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
   data() {
     return {
-      columns: [
 
+      //<发票操作>
+      // 车牌列表
+      bRescueLicensePlateList: [],
+      // 是否展示窗口
+      dialogFormVisible: false,
+      // 发票数据
+      form: {
+        status: "0",
+        bRescueLicensePlate: '',
+        invoiceNum: '',
+        invoiceTime: '',
+        invoiceAmount: '',
+        remark: '',
+        // 单选框是否禁用
+        disabledRadio: false,
+      },
+      imgsList: [],
+      filesList: [],
+      // 用来存储详情
+      param: {},
+
+      rules: {
+        bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
+        invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
+        invoiceTime: [{ required: true, message: "请选择开票时间", trigger: "blur" }],
+        invoiceAmount: [{ required: true, message: "请输入金额", trigger: "blur" }],
+        status: [{ required: true, message: "请选择状态", trigger: "blur" }],
+      },
+
+      columns: [
         {
           title: "被清障车牌号",
           field: "bRescueLicensePlate",
@@ -888,6 +968,10 @@ export default {
         },
 
       ],
+
+      //<发票操作/>
+
+
       // 清障记事信息
       clearRecord: [],
       // 配合信息
@@ -1015,9 +1099,48 @@ export default {
   },
   methods: {
 
-    editInvoice(){
-      
+    // 添加发票
+    async handleSave() {
+      let param = { ...this.form }
+
+      // 处理图片和图片id
+      if (this.imgsList.length > 0) {
+        param.invoicePic = this.imgsList.map(t => t.attachId).join(',')
+        // 由于传id后端不处理了 所以也得传图片列表
+        param.picList = this.imgsList.map(t => {
+          t.fileName = t.name
+          t.id = t.attachId
+          t.fileUrl = t.fileUrl
+          return t
+        })
+
+      }
+
+      this.param.childList = this.param.childList || []
+      this.param.childList.push(param)
+
+
+      let res = await addInvoice(this.param)
+      if (res.code == 200) {
+        this.$message.success('操作成功！')
+        this.dialogFormVisible = false
+        this.resetForm('form')
+        this.imgsList = []
+        this.filesList = []
+        this.getData()
+      }
     },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    },
+    async editInvoice(row) {
+      this.bRescueLicensePlateList = row?.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
+      // let { data } = await invoiceInfo(this.detailInfo.clearanceRescueInvoice.id)
+      this.param = this.detailInfo.clearanceRescueInvoice
+
+    },
+
+
 
     setShowStatus() {
       for (let i = 0; i < this.statusList.length; i++) {
