@@ -19,22 +19,22 @@
           </div>
           <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
             info.typeName }}</div>
-          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2"><i class='el-icon-caret-right'></i>清障类型：{{
+          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2 && !isShow"><i class='el-icon-caret-right'></i>清障类型：{{
             info.saveType
           }}</div>
-          <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
+          <div style="padding:0 12px;text-align:left;"  v-if="isShow"><i class='el-icon-caret-right'></i>时间：{{ info.time
           }}
           </div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed || 0
-          }}km/h</div> -->
+          <div style="padding:0 12px;text-align:left;"  v-if="isShow"><i class='el-icon-caret-right'></i>速度：{{ info.speed || 0
+          }}km/h</div>
           <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
             info.location || info.patrolRoadName
           }}</div>
-          <div style="padding:0 12px;text-align:left;" v-if="info.type == 1"><i class='el-icon-caret-right'></i>巡查里程：{{
+          <div style="padding:0 12px;text-align:left;" v-if="info.type == 1 && !isShow"><i class='el-icon-caret-right'></i>巡查里程：{{
             info.driveMileage || 0
           }}</div>
-          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2"><i class='el-icon-caret-right'></i>行驶里程：{{
+          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2 && !isShow"><i class='el-icon-caret-right'></i>行驶里程：{{
             info.totalMileage || 0
           }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
@@ -49,7 +49,7 @@
             '巡查' :
             '清障' }}开始时间：{{ info.startTime }}
           </div>
-          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2"><i class='el-icon-caret-right'></i>被救援车号：{{
+          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2 && !isShow"><i class='el-icon-caret-right'></i>被救援车号：{{
             info.bsaveCar || '-'
           }}</div>
           <div style="padding:0 12px 4px;text-align:left;" v-if="carPosition && carPosition.lng">
@@ -161,7 +161,7 @@
     </div>
 
     <div v-if="isVideoPreview" class="right_video"
-      style="position: absolute;right: 20px;top: 25px;width: 450px;height: 750px;background-color: #fff;padding:  15px;box-sizing: border-box;display: flex;flex-direction: column;justify-content: space-around;">
+      style="position: absolute;right: 20px;top: 40px;width: 450px;height: 750px;background-color: #fff;padding:  15px;box-sizing: border-box;display: flex;flex-direction: column;justify-content: space-around;">
 
       <div class="video_view" style="height: 300px;">
         <template v-if="isVideoPreview">
@@ -210,7 +210,7 @@
       </div>
     </div>
     <div class="back">
-        <el-button type="primary" @click="routerBack">返回</el-button>
+        <el-button type="primary" size="small" @click="routerBack">返回</el-button>
       </div>
   </div>
 </template>
@@ -327,6 +327,7 @@ export default {
     if (this.$route.query.status) {
       this.isShow = true
     }
+    console.log(this.isShow);
     if (this.$route.query.id && this.$route.query.type == 1) {
       this.getRwData(this.$route.query.id, {})
     }
@@ -428,7 +429,11 @@ export default {
           info.statusName = res.data.statusName
           info.usrName = res.data.personnel
           info.startTime = res.data.yksTime
-          info.location = res.data.section +'-'+ res.data.roadSectionTypeDesc+'-'+res.data.direction+'-K'+res.data.locationKm+'+'+res.data.locationM
+          if(this.isShow){
+            info.location = res.data.section
+          }else{
+            info.location = res.data.section +'-'+ res.data.roadSectionTypeDesc+'-'+res.data.direction+'-K'+res.data.locationKm+'+'+res.data.locationM
+          }
           info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
           getFindLatestGps(indexCode || this.$route.query.vehicleIndexCode).then(res2 => {
             info.id = data.id
