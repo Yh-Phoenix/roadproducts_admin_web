@@ -3,38 +3,39 @@
 
         <div class="params">
             <el-form :inline="true" :model="formInline">
-            <el-row>
+                <el-row>
 
-          <el-col :span="5" v-if="isPower">
-            <el-form-item label-width="100px" label="公司类型" prop="companyType" >
-              <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="选择公司">
-                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
-                  :value="item.deptId"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
+                    <el-col :span="5" v-if="isPower">
+                        <el-form-item label-width="100px" label="公司类型" prop="companyType">
+                            <el-select @change="selectOrgType" v-model="formInline.companyType" clearable
+                                placeholder="选择公司">
+                                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
 
-          <el-col :span="5">
-            <el-form-item label="所属公司">
-              <el-select v-model="formInline.companyId" clearable placeholder="请选择">
-                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                  :value="item.deptId"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
+                    <el-col :span="5">
+                        <el-form-item label="所属公司">
+                            <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
 
-          <el-col :span="14">
+                    <el-col :span="14">
 
-            <ParamsCard @parentQueryFn="filterQueryFn"></ParamsCard>
-          </el-col>
+                        <ParamsCard @parentQueryFn="filterQueryFn"></ParamsCard>
+                    </el-col>
 
-        </el-row>
-      </el-form>
-
-
+                </el-row>
+            </el-form>
 
 
-            
+
+
+
         </div>
 
         <div class="content">
@@ -45,11 +46,11 @@
                     <HeaderTitle title="路网巡查" />
                     <div class="road-top">
                         <div class="roadTop_one">
-                            <p class="roadTop_p">{{ roadData.totalCnt | formatNum}}</p>
+                            <p class="roadTop_p">{{ roadData.totalCnt | formatNum }}</p>
                             <span class="roadTop_span">签发任务总次数</span>
                         </div>
                         <div class="roadTop_one roadTop_two">
-                            <p class="roadTop_p">{{ roadData.completedCnt| formatNum }}</p>
+                            <p class="roadTop_p">{{ roadData.completedCnt | formatNum }}</p>
                             <span class="roadTop_span">已完成次数</span>
                         </div>
                         <div class="roadTop_three">
@@ -66,7 +67,7 @@
                     <div class="road-bottom">
                         <img src="@/assets/alarm.png" alt="">
                         <p class="first-p">完成总里程</p>
-                        <p class="second-p">{{ roadData.completedMile | formatNum}}</p>
+                        <p class="second-p">{{ roadData.completedMile | formatNum }}</p>
                         <p class="first-p">公里</p>
                     </div>
                 </div>
@@ -75,14 +76,14 @@
                     <div class="clear-top">
                         <div class="clearTop_one">
                             <span class="clearTop_span">总次数(次)</span>
-                            <p class="clearTop_p">{{ qzData.totalCnt| formatNum }}</p>
+                            <p class="clearTop_p">{{ qzData.totalCnt | formatNum }}</p>
                             <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{ qzData.cntYoy }}% <i
                                     class="el-icon-top"></i></div> -->
                             <div class="clearTop-div"></div>
                         </div>
                         <div class="clearTop_one clearTop_two">
                             <span class="clearTop_span">总金额(元)</span>
-                            <p class="clearTop_p">{{ qzData.totalAmt| formatNum }}</p>
+                            <p class="clearTop_p">{{ qzData.totalAmt | formatNum }}</p>
                             <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="clearTop-div">同比：{{qzData.amtYoy}}% <i
                                     class="el-icon-bottom"></i></div> -->
                             <div class="clearTop-div"></div>
@@ -146,9 +147,10 @@
                             <div style="padding:0 12px;text-align:left;margin-top:4px"><i
                                     class='el-icon-caret-right'></i>任务类型：{{
                                         info.typeName }}</div>
-                            <div style="padding:0 12px;text-align:left;" v-if="info.type==1"><i class='el-icon-caret-right'></i>时间：{{
-                                info.time
-                            }}
+                            <div style="padding:0 12px;text-align:left;" v-if="info.type == 1"><i
+                                    class='el-icon-caret-right'></i>时间：{{
+                                        info.time
+                                    }}
                             </div>
                             <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{
                                 info.speed
@@ -191,21 +193,21 @@
                     <div class="pbc-top">
                         <div class="pbcTop_one">
                             <span class="pbcTop_span">处理总次数(次)</span>
-                            <p class="pbcTop_p">{{ newPbcData.totalCnt | formatNum}}</p>
+                            <p class="pbcTop_p">{{ newPbcData.totalCnt | formatNum }}</p>
                             <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="pbcTop-div">同比：{{newPbcData.cntYoy}}% <i
                                     class="el-icon-top"></i></div> -->
                             <div class="pbcTop-div"></div>
                         </div>
                         <div class="pbcTop_one pbcTop_two">
                             <span class="pbcTop_span">应收总金额(元)</span>
-                            <p class="pbcTop_p">{{ newPbcData.totalAmt| formatNum }}</p>
+                            <p class="pbcTop_p">{{ newPbcData.totalAmt | formatNum }}</p>
                             <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
                                     class="el-icon-bottom"></i></div> -->
                             <div class="pbcTop-div"></div>
                         </div>
                         <div class="pbcTop_one pbcTop_three">
                             <span class="pbcTop_span">实收总金额(元)</span>
-                            <p class="pbcTop_p">{{ newPbcData.receivedAmount| formatNum }}</p>
+                            <p class="pbcTop_p">{{ newPbcData.receivedAmount | formatNum }}</p>
                             <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
                                     class="el-icon-bottom"></i></div> -->
                             <div class="pbcTop-div"></div>
@@ -253,7 +255,7 @@
                             <div class="roadconstruction_total">
                                 <div class="total_one">
                                     <span class="total_span">总次数(次)</span>
-                                    <p class="total_p">{{ slsgData.totalCnt | formatNum}}</p>
+                                    <p class="total_p">{{ slsgData.totalCnt | formatNum }}</p>
                                     <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="total-div">同比：{{slsgData.cntYoy}}% <i
                                             class="el-icon-top"></i></div> -->
                                 </div>
@@ -282,11 +284,11 @@
                         </div>
                         <div class="roadconstruction_right">
                             <div class="total_one total_two">
-                                    <span class="total_span">应收总金额(万元)</span>
-                                    <p class="total_p">{{ slsgData.totalAmt | formatNum}}</p>
-                                    <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="total-div">同比：{{slsgData.amtYoy}}% <i
+                                <span class="total_span">应收总金额(万元)</span>
+                                <p class="total_p">{{ slsgData.totalAmt | formatNum }}</p>
+                                <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="total-div">同比：{{slsgData.amtYoy}}% <i
                                             class="el-icon-bottom"></i></div> -->
-                                </div>
+                            </div>
                             <p class="roadRight_p">许可办理情况</p>
                             <div class='roadRight_echarts' id="roadRight_echarts"></div>
                         </div>
@@ -329,6 +331,7 @@ import { getDeptList, getDeptListByUser } from '@/api/common.js'
 import { getInfo, reqGetCount } from '@/api/clearanceRescue/index.js'
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 import moment from "moment";
+import Cookies from "js-cookie";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import AnaysisTable from '@/components/AnaysisTable'
 export default {
@@ -386,7 +389,7 @@ export default {
             roadEcharts: null,
             qzjyEcharts: null,
             slsgEcharts: null,
-            slsgLeftEcharts:null,
+            slsgLeftEcharts: null,
             pbcEcharts: null,
             // 筛选类型
             // timeType: ''
@@ -404,24 +407,46 @@ export default {
         // 获取公司类型
         this.getDptData()
 
+        // this.webSocketFn()
+
         let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
-            if (flag == -1) {
+        if (flag == -1) {
             this.isPower = true
             return
-            }
-            getDeptListByUser().then(
+        }
+        getDeptListByUser().then(
             res => {
                 this.depList = res.data
             }
-            )
+        )
     },
     destroyed() {
         clearInterval(this.timer)
     },
     methods: {
+
+        webSocketFn() {
+            let token = Cookies.get('Admin-Token')
+            // let url = `${process.env.VUE_APP_BASE_API}/ws-connect?Authorization=Bearer ${token}`
+            let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
+
+            console.log(url);
+
+            let ws = new WebSocket(url);
+            console.log(ws);
+            ws.onmessage = (evt => {
+                if (evt.data) {
+                    console.log(evt);
+                    console.log(JSON.parse(evt.data));
+                }
+            })
+
+
+        },
+
         async getDptData() {
-        const res = await getDeptList({ parentId: 100, status: 0 })
-        this.companyTypeList = res.data
+            const res = await getDeptList({ parentId: 100, status: 0 })
+            this.companyTypeList = res.data
         },
         // 赔补偿表格改变
         changePbcTable(e) {
@@ -446,7 +471,7 @@ export default {
             })
             this.qzjyEcharts = echarts.init(document.getElementById('bottom-echarts'));
             this.qzjyEcharts.setOption({
-                color: ['#2F7EF5', '#FAC858', '#FA9466','#14C9C9'],
+                color: ['#2F7EF5', '#FAC858', '#FA9466', '#14C9C9'],
                 legend: {
                     orient: 'vertical',
                     top: '10%',
@@ -518,15 +543,15 @@ export default {
             this.pbcLoading = true
             const res = await lpTotal(data)
             let pieData = res.data.typeRatioList
-            if(pieData.length>0){
-                pieData.forEach((item)=>{
-                item.value = item.data
-            })
+            if (pieData.length > 0) {
+                pieData.forEach((item) => {
+                    item.value = item.data
+                })
             }
             this.newPbcData = res.data
             this.pbcEcharts = echarts.init(document.getElementById('pbc-echarts'));
             this.pbcEcharts.setOption({
-                color: ['#2F7EF5', '#FAC858','#14C9C9','#FAC858','#FA9466','#FF6C76'],
+                color: ['#2F7EF5', '#FAC858', '#14C9C9', '#FAC858', '#FA9466', '#FF6C76'],
                 legend: {
                     // type: 'scroll', // 设置图例类型为滚动
                     orient: 'vertical',
@@ -584,14 +609,14 @@ export default {
             const res = await slTotal(data)
             this.slsgData = res.data
             let pieData = [
-                            { value: this.slsgData.processedCnt, name: '已办理' },
-                            { value: this.slsgData.processingCnt, name: '办理中' },
-                        ]
+                { value: this.slsgData.processedCnt, name: '已办理' },
+                { value: this.slsgData.processingCnt, name: '办理中' },
+            ]
             let pieleftData = res.data.typeRatioList
-            if(pieleftData.length>0){
-                pieleftData.forEach((item)=>{
-                item.value = item.data
-            })
+            if (pieleftData.length > 0) {
+                pieleftData.forEach((item) => {
+                    item.value = item.data
+                })
             }
             this.slsgEcharts = echarts.init(document.getElementById('roadRight_echarts'));
             this.slsgEcharts.setOption({
@@ -602,11 +627,11 @@ export default {
                     right: '20%',
                     selectedMode: false,
                     formatter: (data) => {
-                    let res1 = pieData.filter((v) => v.name == data);
-                    let p = res1[0] || {}
-                    return `${data}   ${p.value}次`
-                },
-                    
+                        let res1 = pieData.filter((v) => v.name == data);
+                        let p = res1[0] || {}
+                        return `${data}   ${p.value}次`
+                    },
+
                 },
                 series: [
                     {
@@ -631,7 +656,7 @@ export default {
             })
             this.slsgLeftEcharts = echarts.init(document.getElementById('roadRight_left_echarts'));
             this.slsgLeftEcharts.setOption({
-                color: ['#2F7EF5', '#FAC858','#14C9C9','#FAC858','#FA9466','#FF6C76'],
+                color: ['#2F7EF5', '#FAC858', '#14C9C9', '#FAC858', '#FA9466', '#FF6C76'],
                 legend: {
                     // orient: 'vertical',
                     bottom: '4%',
@@ -640,7 +665,7 @@ export default {
                     formatter: (data) => {
                         return data
                     },
-                    
+
                 },
                 series: [
                     {
@@ -672,7 +697,7 @@ export default {
                 propsObj.endTime = propsObj.endTime+' 23:59:59'
             }
             propsObj.companyType = this.formInline.companyType == 102 ? 2 : this.formInline.companyType == 101 ? 1 : '';
-            propsObj = {...this.formInline,...propsObj}
+            propsObj = { ...this.formInline, ...propsObj }
             this.params = propsObj
             // this.getData(propsObj);
             // this.getCountData(propsObj);
@@ -684,9 +709,9 @@ export default {
         },
         // 公司类型选择方法
         async selectOrgType(v) {
-        this.formInline.companyId = null
-        const { data } = await getDeptList({ ancestors: v, status: 0 ,type:1});
-        this.depList = data;
+            this.formInline.companyId = null
+            const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
+            this.depList = data;
         },
         async getinWorkOrderData(propsObj) {
             // 自定义就都传
@@ -1468,8 +1493,8 @@ export default {
 
                     .roadconstruction_total {
                         display: flex;
-                        justify-content:center;
-                align-items:center;
+                        justify-content: center;
+                        align-items: center;
 
                         .total_one {
                             // width: 45%;
@@ -1502,7 +1527,7 @@ export default {
                             }
                         }
                     }
-                    
+
                     .roadRight_left_echarts {
                         height: 80%;
                     }
@@ -1510,6 +1535,7 @@ export default {
                     .roadconstruction_most {
                         margin-top: 28px;
                     }
+
                     .roadRight_p {
                         margin: 0;
                         text-align: center;
@@ -1522,35 +1548,37 @@ export default {
                 .roadconstruction_right {
                     width: 50%;
                     height: 100%;
+
                     .total_one {
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
 
-                            .total_p {
-                                font-size: 16px;
-                                font-weight: 700;
-                                color: #222222;
-                                margin: 6px 0;
-                            }
-
-                            .total_span {
-                                font-weight: 400;
-                                color: #666666;
-                                font-size: 16px;
-                            }
-
-                            .total-div {
-                                border-radius: 255px 255px 255px 255px;
-                                opacity: 1;
-                                width: 104px;
-                                height: 28px;
-                                font-size: 12px;
-                                font-weight: 400;
-                                text-align: center;
-                                line-height: 28px;
-                            }
+                        .total_p {
+                            font-size: 16px;
+                            font-weight: 700;
+                            color: #222222;
+                            margin: 6px 0;
                         }
+
+                        .total_span {
+                            font-weight: 400;
+                            color: #666666;
+                            font-size: 16px;
+                        }
+
+                        .total-div {
+                            border-radius: 255px 255px 255px 255px;
+                            opacity: 1;
+                            width: 104px;
+                            height: 28px;
+                            font-size: 12px;
+                            font-weight: 400;
+                            text-align: center;
+                            line-height: 28px;
+                        }
+                    }
+
                     .roadRight_p {
                         margin: 0;
                         text-align: center;
@@ -1566,12 +1594,15 @@ export default {
             }
         }
     }
+
     ::v-deep .el-progress__text {
-     font-size: 10px !important;
-     font-weight: bold !important;
-     color: #1D2129 !important;
-     }
-     ::v-deep .el-form-item{
-        margin-bottom:0;
-     }
-}</style>
+        font-size: 10px !important;
+        font-weight: bold !important;
+        color: #1D2129 !important;
+    }
+
+    ::v-deep .el-form-item {
+        margin-bottom: 0;
+    }
+}
+</style>
