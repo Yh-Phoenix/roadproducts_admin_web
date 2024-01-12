@@ -39,7 +39,7 @@
 
           <el-col :span="6">
             <el-form-item label-width="100px" label="签发时间" prop="qfrqTime">
-              <el-date-picker @change="dateChange" v-model="ruleForm.qfrqTime" type="datetime"
+              <el-date-picker  v-model="ruleForm.qfrqTime" type="datetime"
                 value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
@@ -159,6 +159,13 @@
               </el-select>
             <!-- <el-input placeholder="请输入" clearable v-model="ruleForm.patrolNubId">
                                                                                                 </el-input> -->
+            </el-form-item>
+          </el-col>
+          <el-col :span="6">
+            <!-- :picker-options="setDisabled"：禁止选择之前时间 -->
+            <el-form-item label-width="100px" label="巡查日期" prop="patrolDate">
+              <el-date-picker :disabled="isModify" v-model="ruleForm.patrolDate" @change="dateChange" value-format="yyyy-MM-dd" type="date" placeholder="选择巡查日期">
+              </el-date-picker>
             </el-form-item>
           </el-col>
         </el-row>
@@ -337,6 +344,7 @@ export default {
         patrolDate: null,
         rwjsTime: null,
         rwksTime: null,
+        patrolDate:null,
         date: [],
         signerId: null,
         driverId: [],
@@ -369,7 +377,6 @@ export default {
         rwksTime: [{ required: true, message: "请选择", trigger: "change" }],
         rwjsTime: [{ required: true, message: "请选择", trigger: "change" }],
         qfrqTime: [{ required: true, message: "请选择", trigger: "change" }],
-
         patrolDate: [{ required: true, message: "请选择", trigger: "change" }],
         date: [{ required: true, message: "请选择日期", trigger: "blur" }],
         signerId: [{ required: true, message: "请选择", trigger: "change" }],

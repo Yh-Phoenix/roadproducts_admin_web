@@ -1,8 +1,6 @@
 @font-face {
-  font-family: "iconfont"; /* Project id 4180268 */
-  src: url('iconfont.woff2?t=1690168787185') format('woff2'),
-       url('iconfont.woff?t=1690168787185') format('woff'),
-       url('iconfont.ttf?t=1690168787185') format('truetype');
+  font-family: "iconfont"; /* Project id  */
+  src: url('iconfont.ttf?t=1705031115307') format('truetype');
 }
 
 .iconfont {
@@ -13,43 +11,39 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.icon-daoluxuncha:before {
-  content: "\e615";
+.icon-qingzhangjiuyuanguanli:before {
+  content: "\e69f";
 }
 
-.icon-wendang-moren:before {
-  content: "\e61d";
+.icon-luwangxunchaguanli:before {
+  content: "\e69e";
 }
 
-.icon-zhufangbutiemingxi:before {
-  content: "\e60c";
+.icon-tongjibaobiao:before {
+  content: "\e69d";
 }
 
-.icon-shigongdian:before {
-  content: "\e608";
+.icon-wendangguanli:before {
+  content: "\e69b";
 }
 
-.icon-shujufenxi:before {
-  content: "\e7b9";
+.icon-xitongxiaoxi:before {
+  content: "\e69c";
 }
 
-.icon-a-CrancTruck:before {
-  content: "\e735";
+.icon-shelushigongguanli:before {
+  content: "\e69a";
 }
 
-.icon-a-road:before {
-  content: "\e609";
+.icon-zuzhijigouguanli:before {
+  content: "\e698";
 }
 
-.icon-xitong:before {
-  content: "\e67c";
+.icon-luchanpeibuchangguanli:before {
+  content: "\e697";
 }
 
-.icon-shouye:before {
-  content: "\e635";
-}
-
-.icon-zuzhijigou:before {
-  content: "\e66e";
+.icon-luchantaizhang:before {
+  content: "\e696";
 }
 

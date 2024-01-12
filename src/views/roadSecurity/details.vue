@@ -204,6 +204,16 @@
             <!-- <div class="left" style="color:#409eff">{{ detailInfo.patrolTimesName }}</div> -->
           </div>
         </el-col>
+        <el-col :span="4">
+          <div class="tb_item">
+            <!-- <div class="left" style="color:#409eff">巡查第{{ index + 1 }}次</div> -->
+            <div class="left">巡查日期:</div>
+            <div class="right" :title="detailInfo.patrolDate">
+              {{ detailInfo.patrolDate }}
+            </div>
+            <!-- <div class="left" style="color:#409eff">{{ detailInfo.patrolTimesName }}</div> -->
+          </div>
+        </el-col>
       </el-row>
 
       <div v-for="item in detailInfo.childList" :key="item.id">

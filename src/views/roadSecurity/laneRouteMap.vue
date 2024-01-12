@@ -11,7 +11,7 @@
         size: { width: 40, height: 50 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker> 
 
-      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition" :show="carPosition && isShowTooltip">
+      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition" :show="(carPosition || Boolean(endPosition.lng)) && isShowTooltip">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
@@ -19,14 +19,23 @@
           </div>
           <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
             info.typeName }}</div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
+          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2"><i class='el-icon-caret-right'></i>清障类型：{{
+            info.saveType
+          }}</div>
+          <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
           }}
           </div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed || 0
-          }}km/h</div>
+          }}km/h</div> -->
           <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
             info.location || info.patrolRoadName
+          }}</div>
+          <div style="padding:0 12px;text-align:left;" v-if="info.type == 1"><i class='el-icon-caret-right'></i>巡查里程：{{
+            info.driveMileage || 0
+          }}</div>
+          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2"><i class='el-icon-caret-right'></i>行驶里程：{{
+            info.totalMileage || 0
           }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
             info.statusName }}
@@ -40,7 +49,10 @@
             '巡查' :
             '清障' }}开始时间：{{ info.startTime }}
           </div>
-          <div style="padding:0 12px 4px;text-align:left;">
+          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2"><i class='el-icon-caret-right'></i>被救援车号：{{
+            info.bsaveCar || '-'
+          }}</div>
+          <div style="padding:0 12px 4px;text-align:left;" v-if="carPosition && carPosition.lng">
             <img src="@/assets/shipin.png" @click="openVideoView(info)"
               style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
           </div>
@@ -56,13 +68,13 @@
       <bm-marker :top="true"  :position="startPosition" :icon="{
         url: mapStart,
         size: { width: 36, height: 44 },
-      }" :offset="{ width: 2, height: -18 }"></bm-marker>
+      }" :offset="{ width: 2, height: -18 }" @click="startClick"></bm-marker>
       <!-- 图标点·结束 -->
       <bm-marker :top="true" :position="endPosition" v-if="endPosition.lng && endPosition.lat" :icon="{
         url: mapEnd,
         size: { width: 36, height: 44 },
-      }" :offset="{ width: 2, height: -18 }"></bm-marker>
-      <bm-info-window :offset="{ width: 0, height: -28 }" :position="endPosition" :show="Boolean(endPosition.lng)">
+      }" :offset="{ width: 2, height: -18 }" @click="startClick"></bm-marker>
+      <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="endPosition" :show="Boolean(endPosition.lng)">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
@@ -70,12 +82,10 @@
           </div>
           <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
             info.typeName }}</div>
-          <div style="padding:0 12px;text-align:left;" v-if="info.time"><i class='el-icon-caret-right'></i>时间：{{ info.time
-          }}
-          </div>
-          <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
-          }}km/h</div> -->
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
+            info.location || info.patrolRoadName
+          }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>行驶里程：{{
             info.location || info.patrolRoadName
           }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
@@ -91,7 +101,7 @@
             '清障' }}开始时间：{{ info.startTime }}
           </div>
         </div>
-      </bm-info-window>
+      </bm-info-window> -->
     </baidu-map>
 
     <!--    <el-row type="flex" class="mapBox" justify="center" :gutter="20">-->
@@ -199,6 +209,9 @@
         <i class="el-icon-close"></i>
       </div>
     </div>
+    <div class="back">
+        <el-button type="primary" @click="routerBack">返回</el-button>
+      </div>
   </div>
 </template>
 
@@ -356,6 +369,9 @@ export default {
           info.vehcli = res.data.patrolNub
           info.typeName = '路网巡查'
           info.type = 1
+          if (!res.data.endMileage) res.data.endMileage = 0;
+          if (!res.data.startMileage) res.data.startMileage = 0;
+          info.driveMileage = Number(res.data.endMileage) - Number(res.data.startMileage)
           info.statusName = res.data.statusName
           info.usrName = res.data.patrolUserName
           info.startTime = res.data.yksTime
@@ -401,11 +417,18 @@ export default {
           info.title = res.data.company + res.data.orgDesc
           info.vehcli = res.data.wreckerNumber
           info.typeName = '清障救援'
+          info.saveType = res.data.rescueVehicleList[0].qzLxName
+          info.bsaveCar = []
+          res.data.rescueVehicleList.map((item)=>{
+            info.bsaveCar.push(item.rescuedWreckerNumber)
+          })
+          info.bsaveCar = info.bsaveCar.join(',')
+          info.totalMileage = res.data.totalMileage
           info.type = 2
           info.statusName = res.data.statusName
           info.usrName = res.data.personnel
           info.startTime = res.data.yksTime
-          info.location = res.data.section
+          info.location = res.data.section +'-'+ res.data.roadSectionTypeDesc+'-'+res.data.direction+'-K'+res.data.locationKm+'+'+res.data.locationM
           info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
           getFindLatestGps(indexCode || this.$route.query.vehicleIndexCode).then(res2 => {
             info.id = data.id
@@ -427,6 +450,12 @@ export default {
 
         }
       )
+    },
+    startClick(){
+      this.isShowTooltip = false
+      setTimeout(() => {
+        this.isShowTooltip = true
+      }, 0);
     },
     //   获取历史轨迹坐标点
     async getPoition(data) {
@@ -510,25 +539,6 @@ export default {
         }
       )
     },
-    // // 计算车辆位置的角度
-    // getAngle(startPoint, endPoint) {
-    //   const PI = Math.PI;
-    //   const x = Math.abs(endPoint.lng - startPoint.lng);
-    //   const y = Math.abs(endPoint.lat - startPoint.lat);
-    //   const z = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
-    //   let angle = (Math.asin(y / z) / PI) * 180;
-    //   if (endPoint.lng >= startPoint.lng && endPoint.lat >= startPoint.lat) {
-    //     angle = angle + 0;
-    //   } else if (endPoint.lng < startPoint.lng && endPoint.lat >= startPoint.lat) {
-    //     angle = 180 - angle;
-    //   } else if (endPoint.lng < startPoint.lng && endPoint.lat < startPoint.lat) {
-    //     angle = 180 + angle;
-    //   } else if (endPoint.lng >= startPoint.lng && endPoint.lat < startPoint.lat) {
-    //     angle = 360 - angle;
-    //   }
-    //   return angle;
-    // },
-
     changeSwitch(e) {
       this.getInWorkOrder()
       this.isLaunch = e
@@ -687,6 +697,9 @@ export default {
       //   this.getQzData(id)
       // }
     },
+    routerBack(){
+      this.$router.back()
+    }
   },
   beforeDestroy() {
   },
@@ -745,6 +758,12 @@ export default {
       margin: 20px 0;
       font-size: 14px;
     }
+  }
+  .back{
+    position: absolute;
+    top:0;
+    right:0;
+    z-index: 9999;
   }
 }
 

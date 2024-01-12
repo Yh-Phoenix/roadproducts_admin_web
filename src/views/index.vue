@@ -134,7 +134,7 @@
                     <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#0036FF" fillColor="#D9E5FB"
                         :fillOpacity="0.5"></bm-boundary>
                     <bm-marker v-for="(item, index) in pList" :position="item"
-                        :icon="{ url: item.imgUrl, size: { width: 50, height: 40 } }" :key="index"
+                        :icon="{ url: item.imgUrl, size: { width: 60, height: 40 } }" :key="index"
                         @click="handlePoint(item)"></bm-marker>
 
                     <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="show">
@@ -489,7 +489,7 @@ export default {
                         type: 'pie',
                         center: ['30%', '50%'],
                         radius: '80%',
-                        data: pieData,
+                        data: pieData,      
                         label: {
                             show: false,
                         },
@@ -583,7 +583,7 @@ export default {
         async getPbcTableData(data = {}, type) {
             this.pbcTableLoading = true
             if (type == 'money') {
-                const res = await pbTotal({ ...data, sortField: 'totalMoney' })
+                const res = await pbTotal({ ...data, orderByColumn: 'totalMoney' })
                 if (res.data.length > 0) {
                     res.data.forEach((item) => {
                         item.name = item.orgName
@@ -592,7 +592,7 @@ export default {
                     this.tableData = res.data
                 }
             } else {
-                const res = await pbTotal({ ...data, sortField: 'totalNumber' })
+                const res = await pbTotal({ ...data, orderByColumn: 'totalNumber' })
                 if (res.data.length > 0) {
                     res.data.forEach((item) => {
                         item.name = item.orgName
@@ -692,9 +692,9 @@ export default {
         },
         // 条件筛选查询
         filterQueryFn(propsObj) {
-            if (propsObj.startTime) {
-                propsObj.beginTime = propsObj.startTime + ' 00:00:00'
-                propsObj.endTime = propsObj.endTime + ' 00:00:00'
+            if(propsObj.startTime){
+                propsObj.beginTime = propsObj.startTime+' 00:00:00'
+                propsObj.endTime = propsObj.endTime+' 23:59:59'
             }
             propsObj.companyType = this.formInline.companyType == 102 ? 2 : this.formInline.companyType == 101 ? 1 : '';
             propsObj = { ...this.formInline, ...propsObj }
