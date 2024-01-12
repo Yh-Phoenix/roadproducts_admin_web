@@ -77,7 +77,7 @@
                         style="position: relative;margin: 4px 0;font-size: 14px;font-weight: bold;">
                         <el-progress :show-text="false" type="circle" :width="74" :stroke-width="8" :percentage="100"
                             color="#fac858"></el-progress>
-                        <span style="position: absolute;left: 50%;top: 50%;transform: translate(-50%,-50%);">{{
+                        <span style="width: 100%;text-align: center; position: absolute;left: 50%;top: 50%;transform: translate(-50%,-50%);">{{
                             item.avgCompletionTime }}分钟</span>
 
                     </div>
