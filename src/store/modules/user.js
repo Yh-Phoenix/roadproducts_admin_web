@@ -10,14 +10,31 @@ const user = {
     roles: [],
     permissions: [],
     // 未读消息
-    messageNoticeNum:0,
+    messageNoticeNum: 0,
+    // 文档新增消息推送 
+    pushMessage: undefined,
+    // 是否显示新增弹窗
+    isPushMessage: false,
+    // 轮询发消息 避免断开连接
+    sendTimer: null
   },
 
   mutations: {
+    setSendTimer(state, pload) {
+      state.sendTimer = pload
+    },
 
-    setMessageNoticeNum(state,num){
+    setIsPushMessage(state, flag) {
+      state.isPushMessage = flag
+    },
+
+    setPushMessage(state, obj) {
+      state.pushMessage = obj
+    },
+
+    setMessageNoticeNum(state, num) {
       state.messageNoticeNum = num
-      console.log(num);
+      // console.log(num);
     },
 
     SET_USERINFO: (state, user) => {
@@ -65,7 +82,7 @@ const user = {
         getInfo().then(res => {
           const user = res.user
           const avatar = (user.avatar == "" || user.avatar == null) ? require("@/assets/images/avatar.png") : process.env.VUE_APP_BASE_API + user.avatar;
-          commit('SET_USERINFO',user)
+          commit('SET_USERINFO', user)
           if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
             commit('SET_ROLES', res.roles)
             commit('SET_PERMISSIONS', res.permissions)
