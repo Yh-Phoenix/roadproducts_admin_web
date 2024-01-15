@@ -55,6 +55,15 @@ import VueMeta from 'vue-meta'
 import DictData from '@/components/DictData'
 // 打印
 import Print from 'vue-print-nb'
+
+// 封装消息推送的websocket
+import {connectSocket} from '@/utils/webSocket/pushMessage'
+// 全局绑定
+Vue.prototype.$connectSocket= connectSocket;
+
+
+
+
 Vue.use(Print)
 
 // 全局方法挂载
