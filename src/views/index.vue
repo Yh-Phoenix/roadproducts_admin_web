@@ -89,8 +89,8 @@
                             <div class="clearTop-div"></div>
                         </div>
                         <div class="clearTop_one clearTop_three">
-                            <span class="clearTop_span">平均完成时间</span>
-                            <p class="clearTop_p">{{ qzData.avgCompletionTime }}分钟</p>
+                            <span class="clearTop_span">平均作业时间</span>
+                            <p class="clearTop_p">{{ qzData.avgJobTime }}分钟</p>
                             <div class="clearTop-div"></div>
                         </div>
                     </div>

@@ -68,7 +68,7 @@
                 </div>
                 <div class="gl_item">
                     <span class="totitle">
-                        平均完成时间
+                        平均作业时间
                     </span>
                     <!-- <span class="wctime">
                         {{ item.avgCompletionTime }}
@@ -78,7 +78,7 @@
                         <el-progress :show-text="false" type="circle" :width="74" :stroke-width="8" :percentage="100"
                             color="#fac858"></el-progress>
                         <span style="width: 100%;text-align: center; position: absolute;left: 50%;top: 50%;transform: translate(-50%,-50%);">{{
-                            item.avgCompletionTime }}分钟</span>
+                            item.avgJobTime }}分钟</span>
 
                     </div>
 
@@ -160,7 +160,7 @@ export default {
                         title: '清障救援服务效率概览',
                         within10MinSetOut: news.within10MinSetOut || 0,
                         within40MinReach: news.within40MinReach || 0,
-                        avgCompletionTime: news.avgCompletionTime || 0,
+                        avgJobTime: news.avgJobTime || 0,
                     }
                 ]
                 this.list = arr
