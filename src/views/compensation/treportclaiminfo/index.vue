@@ -116,10 +116,10 @@
             </el-form-item>
             <el-form-item label="事故位置" prop="accidentLocationKm">
               <div style="display: flex;">
-                <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 120px;">
+                <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px;">
                   <template slot="prepend">{{ ruleForm.rampCode }}K</template>
                 </el-input>
-                <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 100px;">
+                <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px;">
                   <template slot="prepend">+</template>
                 </el-input>
               </div>
@@ -140,10 +140,10 @@
 
           <el-form-item label="事故位置" prop="accidentLocationKm" v-if="ruleForm.accidentLocationType != 2">
             <div style="display: flex;">
-              <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 150px;">
+              <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px;">
                 <template slot="prepend">K</template>
               </el-input>
-              <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 95px;">
+              <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px;">
                 <template slot="prepend">+</template>
               </el-input>
             </div>
