@@ -11,8 +11,8 @@
         <!--          ></el-option>-->
         <!--        </el-select>-->
         <el-cascader v-model="formInline.orgId" :key="cascaderKey" popper-class="cascader" ref="orgCascader"
-          :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }" clearable
-          expand-trigger="hover"></el-cascader>
+          :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+          clearable expand-trigger="hover"></el-cascader>
       </el-form-item>
 
       <el-form-item label="车辆分类：" prop="vehicleClass">
@@ -40,7 +40,7 @@
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
         <el-button @click="resetForm('ruleForm')">重置</el-button>
-        <el-button v-if="$route.query.orgId" @click="$router.go(-1)">返回</el-button>
+        <el-button v-if="$route.query.orgId || $route.query.companyId" @click="$router.go(-1)">返回</el-button>
       </el-form-item>
     </el-form>
     <br />
@@ -114,16 +114,33 @@ export default {
     currentData: {
       handler(newName, oldName) {
         console.log(newName);
+
+        // 如果没有传公司id过来 就需要把部门以及其他查询条件干掉 调重置方法
+        if (!newName.deptId) {
+          this.formInline = {
+            companyId: "",
+            orgId: "",
+            vehicleClass: "",
+            useType: "",
+            vehicleNo: "",
+            vehicleNumber: "",
+            purchaseDate: "",
+            isFilter: true
+          }
+          this.getData();
+          return
+        }
+
         this.crow = newName;
         this.formInline.companyId = newName.deptId;
         // this.formInline.orgId = null;
-        this.isFilter = false
         this.cascaderKey = 0
 
         // 如果是通过机构信息点击进来 就用传过来的部门id
         if (this.$route.query.orgId) {
           this.formInline.orgId = Number(this.$route.query.orgId)
           this.formInline.vehicleClass = this.$route.query.vehicleClass
+          this.isFilter = false
         }
 
         this.initData();
@@ -151,6 +168,7 @@ export default {
         vehicleNo: "",
         vehicleNumber: "",
         purchaseDate: "",
+        isFilter: true
       },
       crow: {},
       DWList: [],
@@ -334,6 +352,7 @@ export default {
     resetForm(formName) {
       this.$refs[formName].resetFields();
       this.$refs.orgCascader.$refs.panel.clearCheckedNodes()
+      this.isFilter = true
       this.$emit('changeCompanyName')
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -346,8 +365,9 @@ export default {
 
       // this.formInline.orgId = id[id.length - 1]
 
-      id && id.length > 0 ? this.formInline.isFilter = true : this.formInline.isFilter = false
-
+      // id && id.length > 0 ? this.formInline.isFilter = true : this.formInline.isFilter = false
+      // 如果是通过下拉选择就需要过滤 也就是显示本级就行
+      this.formInline.isFilter = true
       if (this.$refs.orgCascader) {
         this.$refs.orgCascader.dropDownVisible = false
       }
@@ -363,6 +383,13 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+
+      // 如果是从统计表进来就不需要过滤 显示本级及以下
+      if (!param.isFilter) {
+        param.deptIdAndBelow = param.orgId
+        delete param.orgId
+      }
+
       delete param.isFilter
       // if (param.postIds) {
       //   param.isFilter = true

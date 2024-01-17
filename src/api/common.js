@@ -243,7 +243,7 @@ export function messageNoticeInfo(id) {
   })
 }
 
-// 修改消息状态
+// 修改消息状态（消息已读）
 export function setMessageNoticeState(id) {
   return request({
     url: `/roadProducts/messageNotice/read/${id}`,
@@ -260,9 +260,11 @@ export function deleteMessageNotice(id) {
 }
 
 // 获取消息条数
-export function getMessageNoticeNum() {
+export function getMessageNoticeNum(data = '') {
   return request({
     url: `/roadProducts/messageNotice/getUnreadNumber`,
     method: 'get',
+    params: data
   })
 }
+

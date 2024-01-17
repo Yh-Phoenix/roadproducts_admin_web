@@ -11,26 +11,32 @@ const user = {
     permissions: [],
     // 未读消息
     messageNoticeNum: 0,
-    // 文档新增消息推送 
-    pushMessage: undefined,
-    // 是否显示新增弹窗
-    isPushMessage: false,
+
+    //<弹窗数据
+    // 显示或隐藏的弹窗对象
+    isPushMessage: {},
+    // 当前弹窗的数据
+    currentPushMessageData: null,
     // 轮询发消息 避免断开连接
     sendTimer: null
+    // />
   },
 
   mutations: {
+    //  当前通知的数据
+    setCurrentData(state, data) {
+      state.currentPushMessageData = data
+    },
+    // 轮询的标识符修改
     setSendTimer(state, pload) {
       state.sendTimer = pload
     },
-
-    setIsPushMessage(state, flag) {
-      state.isPushMessage = flag
+    // 展示或者隐藏弹窗 data:{ id:需要展示或者隐藏的id(currentPushMessageData里拿的businessId),isShow:true | false }
+    setIsPushMessage(state, data) {
+      state.isPushMessage = data
     },
 
-    setPushMessage(state, obj) {
-      state.pushMessage = obj
-    },
+
 
     setMessageNoticeNum(state, num) {
       state.messageNoticeNum = num
@@ -48,7 +54,6 @@ const user = {
     },
     SET_AVATAR: (state, avatar) => {
       state.avatar = avatar
-      console.log(avatar);
     },
     SET_ROLES: (state, roles) => {
       state.roles = roles

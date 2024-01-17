@@ -4,57 +4,93 @@ import { Notification } from 'element-ui';
 import vue from 'vue'
 
 //创建websocket连接
-export const connectSocket = (host = '') => {
-    let token = Cookies.get('Admin-Token')
-    let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
-    window.webSocket = new WebSocket(host || url);
+export const connectSocket = () => {
+
     /*建立连接*/
-    webSocket.onopen = evt => {
+    pushMessageWebSocket.onopen = evt => {
         // console.log("webSocket连接成功");
 
-        let data = { message: '连接中' }
-        let json = JSON.stringify({});
+
+        let json = JSON.stringify({ type: 'ping' });
 
         // 清除上一次的定时器
         if (store.state.user.sendTimer) {
             clearInterval(store.state.user.sendTimer)
-            store.commit('setPushMessage', null)
+            // 清除完重置vuex存储的定时器标识
+            store.commit('setSendTimer', null)
         }
 
-        store.commit('setPushMessage', setInterval(() => {
-            webSocket.send(json)
+        // 定时给服务器发送消息 避免断开
+        store.commit('setSendTimer', setInterval(() => {
+            pushMessageWebSocket.send(json)
         }, 15000))
 
     };
+
     /*连接关闭*/
-    webSocket.onclose = evt => {
+    pushMessageWebSocket.onclose = evt => {
         clearInterval(store.state.user.sendTimer)
-        store.commit('setPushMessage', null)
-        console.log("webSocket连接关闭");
+        store.commit('setSendTimer', null)
+        if (evt && evt.code != 1000) {
+            // console.log("webSocket连接异常关闭,evt=>", evt);
+            reconnection()
+            return
+        }
+        // console.log("webSocket连接关闭,evt=>", evt);
 
     };
+
     /*接收服务器推送消息*/
-    webSocket.onmessage = evt => {
+    pushMessageWebSocket.onmessage = evt => {
         // let data = typeof evt.data == 'string' ? data = evt.data : data = JSON.parse(evt.data);
-        console.log(evt);
+        // console.log(evt);
 
         let data = JSON.parse(evt.data) || evt.data
-        // console.log(data)
 
         if (data.type == 1) {
-            store.commit('setPushMessage', data)
-            store.commit('setIsPushMessage', true)
-            // console.log(store.state.user.pushMessage);
-      
+            // data.id = Date.now()
+            store.commit('setIsPushMessage', { id: data.data.businessId, isShow: true })
+            store.commit('setCurrentData', data)
+
         }
 
 
     };
     /*连接发生错误时*/
-    webSocket.onerror = (evt, e) => {
-        console.log('连接发生错误时=>', evt);
+    pushMessageWebSocket.onerror = (evt, e) => {
+        // console.log('连接发生错误时=>', evt);
     }
 
 
 
+}
+
+// 初始化
+export const initWebSocket = (host = '') => {
+    let token = Cookies.get('Admin-Token')
+    let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
+
+    // 清空定时器
+    store.commit('setSendTimer', null)
+
+    window.pushMessageWebSocket = new WebSocket(host || url,);
+    connectSocket()
+}
+
+
+// 异常断开连接方法
+const reconnection = () => {
+
+    if (window.pushMessageWebSocket) {
+        pushMessageWebSocket.onclose()
+        window.pushMessageWebSocket == undefined
+    }
+    // console.log('webSocket重连中');
+
+    let timeout = 5000
+    let timeoutObj = null
+    timeoutObj = setTimeout(function () {
+        initWebSocket() //这里重新创建 websocket 对象并赋值
+        timeoutObj = null
+    }, timeout)
 }

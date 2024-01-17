@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "116676579",
+      "name": "系统",
+      "font_class": "xitong",
+      "unicode": "e67c",
+      "unicode_decimal": 59004
+    },
+    {
       "icon_id": "128811964",
       "name": "清障救援管理",
       "font_class": "qingzhangjiuyuanguanli",
@@ -69,11 +76,18 @@
       "unicode_decimal": 59030
     },
     {
-      "icon_id": "1137788",
-      "name": "系统",
-      "font_class": "xitong",
-      "unicode": "e67c",
-      "unicode_decimal": 59004
+      "icon_id": "8718255",
+      "name": "房子",
+      "font_class": "fangzi",
+      "unicode": "e604",
+      "unicode_decimal": 58884
+    },
+    {
+      "icon_id": "35700899",
+      "name": "工作台 (4)",
+      "font_class": "a-gongzuotai4",
+      "unicode": "eb71",
+      "unicode_decimal": 60273
     }
   ]
 }

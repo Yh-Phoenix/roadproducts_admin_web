@@ -445,7 +445,8 @@ export default {
         // 点击表格跳转车辆列表
         goVehicle(data, vehicleClass) {
             this.$router.push({
-                path: '/organizationManagement/vehicleManagement',
+                // path: '/organizationManagement/vehicleManagement',
+                path: '/organizationManagement/information/vehicleDetails',
                 query: {
                     orgId: data.orgId,
                     companyId: this.formInline.companyId,

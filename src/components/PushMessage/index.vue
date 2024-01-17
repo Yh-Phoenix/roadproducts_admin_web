@@ -1,5 +1,5 @@
 <template>
-    <div  class="push-message">
+    <div class="push-message">
         <div class="top">
             <div class="top_left">
                 <svg style="transform: rotate(-30deg);margin-right: 5px;" t="1705312120959" class="icon"
@@ -10,7 +10,7 @@
                         p-id="7331" data-spm-anchor-id="a313x.search_index.0.i6.61dc3a81NEpDnd" class="selected"
                         fill="#ffffff"></path>
                 </svg>
-                <span>消息提醒（1）</span>
+                <span>消息提醒（{{ messageNum }}）</span>
             </div>
             <div class="top_right" @click="close">
                 一
@@ -29,10 +29,10 @@
                             p-id="7331" data-spm-anchor-id="a313x.search_index.0.i6.61dc3a81NEpDnd" class="selected"
                             fill="#2e74ee"></path>
                     </svg>
-                    <span>您有一个新的文件，请及时查看！ </span>
+                    <span>{{ pushMessageData.data.message }} </span>
                 </div>
 
-                <div class="right_iocn" @click="close">
+                <div class="right_iocn" @click="close(1)">
                     <svg t="1705312756261" class="icon" viewBox="0 0 1024 1024" version="1.1"
                         xmlns="http://www.w3.org/2000/svg" p-id="9320" width="14" height="14">
                         <path
@@ -43,7 +43,7 @@
             </div>
 
             <div class="bottom_bottom">
-                系统提醒 2024-01-15
+                系统提醒{{ pushMessageData.data.sendTime }}
             </div>
 
         </div>
@@ -54,27 +54,49 @@
 <script>
 import store from "@/store";
 import router from "@/router";
+import { mapState } from "vuex";
+import { getMessageNoticeNum, setMessageNoticeState } from '@/api/common'
 
 export default {
+    props: ['pushMessage'],
     data() {
         return {
-
+            messageNum: 0
         };
     },
 
-    mounted() {
+    computed: {
+
+        pushMessageData() {
+            return this.pushMessage
+        }
 
     },
 
+    mounted() {
+        this.getMessageNum()
+    },
+
     methods: {
-        close() {
-            store.commit('setIsPushMessage', false)
+
+        async getMessageNum() {
+            let { data } = await getMessageNoticeNum({ businessType: 'NEW_FILE' })
+            this.messageNum = data
+        },
+
+        close(type = 0) {
+            if (type == 1) {
+                setMessageNoticeState(this.pushMessageData.data.businessId)
+            }
+            store.commit('setIsPushMessage', { id: this.pushMessageData.data.businessId, isShow: false })
 
 
         },
-        goDetails(){
+        goDetails() {
             router.push('/documentManage/lawList')
-            store.commit('setIsPushMessage', false)
+            // store.commit('removePushMessage', this.pushMessageData)
+            store.commit('setIsPushMessage', { id: this.pushMessageData.data.businessId, isShow: false })
+
         },
     },
 };
