@@ -1,76 +1,172 @@
 <!-- 赔补偿列表 -->
 <template>
   <div class="app-container">
-    <div class="params">
-      <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="单位名称" prop="companyDesc">
-          <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
-          <el-select v-model="formInline.companyId" placeholder="请选择单位名称">
-            <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
-            </el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handleQuery">查询</el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item>
-      </el-form>
-      <div style="margin-bottom: 20px">
-        <el-button @click="toPages({}, null)" type="primary">新增业务</el-button>
+    <el-tabs v-model="activeName" @tab-click="handleClick">
+      <el-tab-pane label="路赔信息" name="lpxx"></el-tab-pane>
+      <el-tab-pane label="路赔月报" name="lpyb"></el-tab-pane>
+    </el-tabs>
+    <!-- 路赔信息展示 -->
+    <div v-show="activeName == 'lpxx'">
+      <div class="params">
+        <el-form :inline="true" ref="ruleForm" :model="formInline">
+          <el-row style="width: 72%;">
+            <el-col :span="6">
+              <el-form-item label="单位名称" prop="companyDesc">
+                <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
+                <el-select v-model="formInline.companyId" placeholder="请选择单位名称" @change="companyChange">
+                  <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="部门名称" prop="companyDesc">
+                <el-cascader v-model="formInline.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
+                  :options="DWList" @change="deptChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                  expand-trigger="hover"></el-cascader>
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="路线名称" prop="companyDesc">
+                <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
+                  <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="审核状态" prop="companyDesc">
+                <el-select v-model="formInline.reviewStatus" placeholder="请选择">
+                  <el-option v-for="item in auditList" :key="item.id" :label="item.label" :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-form-item label="办结情况" prop="companyDesc">
+              <el-select v-model="formInline.completeStatus" placeholder="请选择">
+                <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="年份" prop="companyDesc">
+              <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择">
+              </el-date-picker>
+            </el-form-item>
+            <el-form-item label="月份" prop="companyDesc">
+              <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择">
+              </el-date-picker>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="handleQuery">查询</el-button>
+            </el-form-item>
+            <el-form-item>
+              <el-button @click="resetForm('ruleForm')">重置</el-button>
+            </el-form-item>
+          </el-row>
+        </el-form>
+        <div style="margin-bottom: 20px">
+          <el-button @click="toPages({}, null)" type="primary">添加</el-button>
+          <el-button @click="handleDelete(deleteList)" type="primary">删除</el-button>
+          <el-button @click="exportList" type="primary">导出</el-button>
+        </div>
+      </div>
+      <!-- 表格数据 -->
+      <div style="width: 100%;">
+        <vxe-grid highlight-hover-row stripe :auto-resize="true" max-height="600" @page-change="handlePageChange"
+          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter :footerMethod="footerMethod"
+          @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange">
+          <template #option="{ row }">
+            <el-row>
+              <!-- <el-col :span="6">
+                <el-button size="mini" style=" padding: 7px 2px;" icon="el-icon-delete" type="danger"
+                  @click="handleDelete(row)" v-hasPermi="['compensation:delete']">删除</el-button>
+              </el-col>
+
+              <el-col :span="6">
+                <el-button size="mini" style=" padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
+              </el-col>
+
+              <el-col :span="6">
+                <el-button size="mini" style=" padding: 7px 2px;"
+                  v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toPages(row, true)"
+                  type="success"><i class="el-icon-edit"></i> 修改</el-button>
+              </el-col>
+
+              <el-col :span="6">
+                <el-button size="mini" style=" padding: 7px 2px;"
+                  v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toFileUpPages(row)"
+                  type="warning"><i class="el-icon-folder-opened"></i>文书</el-button>
+              </el-col> -->
+              <el-col :span="8">
+                <span @click="handleDetail(row)" class="click-sapn">查看</span>
+              </el-col>
+              <el-col :span="8" v-if="row.businessStatus == '待完善'">
+                <span @click="toPages(row, true)" class="click-sapn">修改</span>
+              </el-col>
+              <el-col :span="8" v-if="row.businessStatus == '待完善'">
+                <span @click="toFileUpPages(row)" class="click-sapn">文书</span>
+              </el-col>
+              <el-col :span="8" v-if="row.businessStatus == '待审核'">
+                <span class="click-sapn" @click="handleAuditDetail(row, true)">审核</span>
+              </el-col>
+              <el-col :span="8" v-if="row.businessStatus == '已完结'">
+                <span class="click-sapn" @click="handleFallback(row)">回退</span>
+              </el-col>
+            </el-row>
+          </template>
+          <template #mark="{ row }">
+            <div>K{{ row.accidentLocationKm }}+{{ row.accidentLocationM }}</div>
+          </template>
+          <template #status="{ row }">
+            <div :style="{ color: row.completeStatus == '已办结' ? 'green' : 'red' }">{{ row.completeStatus }}</div>
+          </template>
+        </vxe-grid>
+      </div>
+      <!-- 下方填报说明 -->
+      <div class="write-tip">
+        <div class="tip-div">填报说明:</div>
+        <p class="tip-p">1、各单位对于发生的路赔事件，应实时录入系统</p>
+        <p class="tip-p">2、各单位按照路产发生事件，按次录入信息，录入完成后需及时审核上报</p>
+        <P class="tip-p">3、如果当下“进入办结”，在办结后，及时点击[进入办结]后，进行办结信息录入；</P>
+        <P class="tip-p">4、办结后，数据不可修改，如需修改，需联系上级单位进行处理；</P>
+        <P class="tip-p">5、系统会按月生成月报，各单位需及时审核确认月报信息。</P>
       </div>
     </div>
-    <!-- 表格数据 -->
-    <div style="width: 100%;">
-      <vxe-grid highlight-hover-row stripe :auto-resize="true" max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
-        <template #option="{ row }">
-        <!-- <el-button type="text" @click="handleDetail(row)">详情</el-button>
-          <el-button v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'"
-            @click="toPages(row, true)" type="text">修改</el-button>
-          <el-button v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'"
-                        @click="toFileUpPages(row)" type="text">文书信息填报</el-button> -->
-
-          <el-row>
-            <el-col :span="6">
-              <el-button size="mini" style=" padding: 7px 2px;" icon="el-icon-delete" type="danger"
-                @click="handleDelete(row)" v-hasPermi="['compensation:delete']">删除</el-button>
-            </el-col>
-
-            <el-col :span="6">
-              <el-button size="mini" style=" padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
-            </el-col>
-
-            <el-col :span="6">
-              <el-button size="mini" style=" padding: 7px 2px;"
-                v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toPages(row, true)"
-                type="success"><i class="el-icon-edit"></i> 修改</el-button>
-            </el-col>
-
-            <el-col :span="6">
-              <el-button size="mini" style=" padding: 7px 2px;"
-                v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toFileUpPages(row)"
-                type="warning"><i class="el-icon-folder-opened"></i>文书</el-button>
-            </el-col>
-          </el-row>
-
-        </template>
-      </vxe-grid>
+    <!-- 路赔月报展示 -->
+    <div v-show="activeName == 'lpyb'">
+      <MonthReport></MonthReport>
     </div>
   </div>
 </template>
 
 <script>
-import { getReportClaimList, removeWorkOrder } from "@/api/compensation/anaysis.js";
-import { getDeptListByUser } from '@/api/common.js'
+import { getReportClaimList, removeWorkOrder, getRoadClaimInfo, exportRoadClaimInfo } from "@/api/compensation/anaysis.js";
+import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
+import MonthReport from './MonthReport.vue'
 export default {
-  name:'List',
+  name: 'List',
   data() {
     return {
+      // 存放复选框选中数据的id
+      deleteList: [],
+      // 导航栏
+      activeName: 'lpxx',
+      footerData: [
+                ['', '合计','数量','','','','','','','','万元']
+              ],
       formInline: {
         companyId: null,
+        orgId: null,
+        accidentRoadId: null,
+        reviewStatus: null,
+        completeStatus: null,
+        timeType: null,
+        statDateStr: null
       },
+      // 月份
+      month: null,
+      // 年份
+      year: null,
       // 表格配置
       table: {
         loading: false,
@@ -95,48 +191,107 @@ export default {
         datas: [],
       },
       columns: [
-        {
-          title: "业务编号",
-          field: "businessId",
-          align: "center",
-        },
-        {
-          title: "业务状态",
-          field: "businessStatus",
-          align: "center",
-        },
+        { type: 'checkbox', width: 40 },
+        { type: 'seq', width: 50, title: "序号", align: "center", },
         {
           title: "单位名称",
           field: "companyDesc",
           align: "center",
+          width: 100,
         },
         {
-          title: "部门名称",
-          field: "orgDesc",
-          align: "center",
-        },
-        {
-          title: "事件路段",
+          title: "路线名称",
           field: "accidentRoad",
           align: "center",
+          width: 120,
         },
         {
-          title: "事件时间",
+          title: "发生时间",
           field: "accidentTime",
           align: "center",
+          width: 140,
         },
         {
-          title: "上报人",
-          field: "reporter",
+          title: "桩号",
+          slots: { default: "mark" },
           align: "center",
+          width: 80,
         },
+        {
+          title: "事件描述",
+          field: "accidentDesc",
+          align: "center",
+          width: 380
+        },
+        {
+          title: "应收金额(元)",
+          field: "claimAmount",
+          align: "center",
+          width: 100,
+        },
+        {
+          title: "实收金额(元)",
+          field: "receivedAmount",
+          align: "center",
+          width: 100,
+        },
+        {
+          title: "未收金额(元)",
+          field: "unreceivedAmount",
+          align: "center",
+          width: 100,
+        },
+        {
+          title: "办结状态",
+          slots: { default: "status" },
+          align: "center",
+          width: 80,
+        },
+        {
+          title: "未办结原因",
+          field: "notCompleteReason",
+          align: "center",
+          width: 100,
+        },
+        {
+          title: "审核时间",
+          field: "reviewDate",
+          align: "center",
+          width: 120
+        },
+
         {
           title: "操作",
           slots: { default: "option" },
           align: "center",
+          width: 160
         },
       ],
-      deplist: []
+      deplist: [],
+      // 部门列表
+      DWList: [],
+      cascaderKey: 0,
+      // 审核列表
+      auditList: [{
+        id: 0,
+        label: '未审核'
+      },
+      {
+        id: 1,
+        label: '已审核'
+      }
+      ],
+      // 办结列表
+      concludeList: [{
+        id: 0,
+        label: '未办结'
+      },
+      {
+        id: 1,
+        label: '已办结'
+      }],
+      // 路段列表
+      roadList: []
     };
   },
   mounted() {
@@ -148,10 +303,35 @@ export default {
     )
   },
   methods: {
-
-    //dd删除按钮操作
+    footerMethod () {
+          // 接收二维数组
+          return this.footerData
+        },
+    // 跳转审核页面
+    handleAuditDetail(data, approve) {
+      this.$router.push({
+        path: "compensationDetails",
+        query: {
+          id: data.businessId,
+          approve,
+          isApproveInfo: true
+        },
+      });
+    },
+    // 导航栏改变
+    handleClick(tab, e) {
+      this.activeName = tab.name
+    },
+    //删除按钮操作
     handleDelete(data) {
-      this.$confirm(`此操作将删除${data.businessId}该工单, 是否继续?`, "提示", {
+      if (data.length == 0) {
+        this.$message({
+          message: '未选中要删除的数据',
+          type: 'warning'
+        });
+        return
+      }
+      this.$confirm(`此操作将删除工单, 是否继续?`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -168,7 +348,7 @@ export default {
           })
             .then(({ value }) => {
 
-              removeWorkOrder({ id: data.businessId, reason: value, }).then((res) => {
+              removeWorkOrder({ ids: data, reason: value, }).then((res) => {
                 this.getData();
                 this.$message({
                   message: "已删除",
@@ -178,10 +358,52 @@ export default {
             })
         })
     },
-
+    // 公司选择
+    async companyChange(e) {
+      if (!e) {
+        this.formInline.companyId = undefined
+        this.formInline.orgId = undefined
+        this.DWList = []
+        return
+      }
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+      this.cascaderKey++
+      this.DWList = res1.data;
+    },
+    // 部门改变
+    deptChange(e) {
+      getMainRoadInfoList({ orgId: e }).then(res => {
+        this.roadList = res.rows
+      })
+    },
     handleQuery() {
       this.table.page.currentPage = 1
+      if (this.month) {
+        this.formInline.timeType = 'MONTH'
+        this.formInline.statDateStr = this.month
+      } else if (this.year) {
+        this.formInline.timeType = 'YEAR'
+        this.formInline.statDateStr = this.year
+      }
       this.getData()
+    },
+    // 导出列表数据
+    exportList() {
+      if (this.month) {
+        this.formInline.timeType = 'MONTH'
+        this.formInline.statDateStr = this.month
+      } else if (this.year) {
+        this.formInline.timeType = 'YEAR'
+        this.formInline.statDateStr = this.year
+      }
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+      };
+      this.download('/roadProducts/tReportClaimInfo/queryExport', {
+          ...param
+        }, `路产赔偿信息.xlsx`)
     },
     toPages(data = {}, type) {
       this.$router.push({
@@ -209,7 +431,17 @@ export default {
       });
     },
     resetForm(formName) {
-      this.formInline.companyId = null
+      this.formInline = {
+        companyId: null,
+        orgId: null,
+        accidentRoadId: null,
+        reviewStatus: null,
+        completeStatus: null,
+        timeType: null,
+        statDateStr: null
+      },
+        this.year = null,
+        this.mongth = null
       this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -224,18 +456,102 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
-      const res = await getReportClaimList(param);
+      const res = await getRoadClaimInfo(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
+      // 合计
+      this.footerData[0][3] = res.total
+      // 应收
+      let shouldReceive = 0
+      // 实收
+      let trueReceive = 0
+      // 未收
+      let noReceive = 0
+      res.rows.map((item)=>{
+        shouldReceive += Number(item.claimAmount)
+        trueReceive += Number(item.receivedAmount)
+        noReceive += Number(item.unreceivedAmount)
+      })
+      shouldReceive = (shouldReceive/10000).toFixed(3)
+      trueReceive = (trueReceive/10000).toFixed(3)
+      noReceive = (noReceive/10000).toFixed(3)
+      this.footerData[0][7] = shouldReceive
+      this.footerData[0][8] = trueReceive
+      this.footerData[0][9] = noReceive
       this.table.loading = false;
     },
+    // 回退方法
+    handleFallback(data) {
+
+      this.$confirm(`此操作将回退${data.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.$prompt(`请填写回退原因?`, '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            inputValidator: (value) => {
+              if (!value) {
+                return '回退原因不能为空'
+              }
+            }
+          }).then(({ value }) => {
+            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'LP', rId: data.id }).then((res) => {
+              this.getData()
+              this.$message({
+                message: '已回退',
+                type: 'success'
+              });
+            })
+
+          }).catch(() => {
+
+          });
+
+
+        })
+        .catch(() => { });
+
+
+    },
+    // 复选框选中方法
+    checkboxChange(e) {
+      if (e.checked) {
+        this.deleteList.push(e.row.id)
+      } else {
+        this.deleteList = this.deleteList.filter(item => item != e.row.id)
+      }
+      console.log(this.deleteList);
+    },
+    // 复选框全选方法
+    selectAllCheckboxChange(e) {
+      if (e.checked) {
+        this.deleteList = []
+        e.records.map((item) => {
+          this.deleteList.push(item.id)
+        })
+      } else {
+        this.deleteList = []
+      }
+    }
   },
+  components: {
+    MonthReport
+  }
 };
 </script>
 
 
 <style lang="scss" scoped>
 .app-container {
+  background-color: #fff;
+
+  .click-sapn {
+    color: #3783F5;
+    cursor: pointer;
+  }
 
   .btn-group {
     display: flex;
@@ -243,5 +559,35 @@ export default {
     flex-wrap: nowrap;
   }
 
+  .write-tip {
+    width: 100%;
+    padding: 10px;
+    background-color: #FFF1F0;
+    margin-top: 20px;
+    color: #e01313;
+    font-weight: 700;
+
+    .tip-p {
+      margin: 3px 10px;
+    }
+  }
+}
+</style>
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
 }
 </style>

@@ -80,3 +80,11 @@ export function editOnlyOffice(id) {
   })
 }
 
+// 路赔查询
+export function getRoadClaimInfo(data) {
+  return request({
+    url: `/roadProducts/tReportClaimInfo/query`,
+    method: 'post',
+    data
+  })
+}
