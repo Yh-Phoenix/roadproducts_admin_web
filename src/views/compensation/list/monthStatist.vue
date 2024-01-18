@@ -1,11 +1,12 @@
 <!-- 月统计表 -->
 <template>
     <div class="container">
+        <el-button @click="$router.go(-1)">返回</el-button>
         <h1 style="text-align: center;">集团辖区高速公路路产赔偿情况统计表</h1>
-        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;大同公司</div>
+        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{ CompanyName }}</div>
         <el-form :inline="true" :model="formInline" class="demo-form-inline">
             <el-form-item label="单位名称" prop="companyDesc">
-                <el-select v-model="formInline.companyId" placeholder="请选择单位名称">
+                <el-select v-model="formInline.companyId" placeholder="请选择单位名称" disabled>
                     <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
                     </el-option>
                 </el-select>
@@ -20,21 +21,21 @@
                 </el-date-picker>
             </el-form-item>
             <el-form-item>
-                <el-button type="primary">查询</el-button>
+                <el-button type="primary" @click="getData">查询</el-button>
             </el-form-item>
             <el-form-item>
-                <el-button type="primary">导出</el-button>
+                <el-button type="primary" >导出</el-button>
             </el-form-item>
         </el-form>
         <!-- 表格数据 -->
         <div style="width: 100%;">
             <vxe-grid highlight-hover-row border stripe :auto-resize="true" max-height="600" :loading="table.loading"
-                :columns="columns" :data="table.datas" showFooter :footerMethod="footerMethod">
+                :columns="columns"  :data="table.datas" :row-class-name="rowClassName">
             </vxe-grid>
         </div>
         <!-- 下面的文字叙述 -->
         <div style="width:100%">
-
+            <p v-for="(item,index) in docNarrative" :key="index+new Date()" style="font-size: 14px; font-weight: 700;">{{ item }}</p>
         </div>
     </div>
 </template>
@@ -46,6 +47,10 @@ export default {
     data() {
         let that = this
         return {
+            // 文字叙述
+            docNarrative:null,
+            // 单位名称
+            CompanyName:'',
             // 部门列表
             deplist:[],
             formInline: {
@@ -130,17 +135,28 @@ export default {
         }
     },
     mounted() {
-        this.getData()
         getDeptListByUser().then(res=>{
             this.deplist = res.data
         })
-        const {companyId,date} = this.$route.query
+        const {companyId,date,companyName} = this.$route.query
         this.formInline.companyId = Number(companyId)
         this.year = date.split('-')[0]
         this.month = date
+        this.CompanyName = companyName
+        this.getData()
     },
     methods: {
+        // 行样式
+        rowClassName({row}){
+            console.log(row);
+            if(row.companyDesc =='[合计]'){
+                return 'row-green'; // 返回样式类名
+            }else{
+                return ''
+            }
+        },
         async getData() {
+            this.table.loading = true
             if (this.month) {
                 this.formInline.timeType = 'MONTH'
                 this.formInline.statDateStr = this.month
@@ -153,17 +169,61 @@ export default {
             }
             const param = { ...this.formInline }
             const res = await getmonthTotalStat(param)
+            const obj ={
+                companyDesc:'[合计]',
+                thisClaimCnt:0,
+                thisHandleCnt:0,
+                thisUnHandleCnt:0,
+                thisHandleRate:0,
+                thisTotalAmount:0,
+                thisReceivedAmount:0,
+                thisUnReceivedAmount:0,
+                sumClaimCnt:0,
+                sumHandleCnt:0,
+                sumUnHandleCnt:0,
+                sumHandleRate:0,
+                sumTotalAmount:0,
+                sumReceivedAmount:0,
+                sumUnReceivedAmount:0,
+                sumRate:0
+            }
+            res.data.list.map((item)=>{
+                obj.thisClaimCnt+=item.thisClaimCnt
+                obj.thisHandleCnt+=item.thisHandleCnt
+                obj.thisUnHandleCnt+=item.thisUnHandleCnt
+                obj.thisHandleRate+=item.thisHandleRate
+                obj.thisTotalAmount+=item.thisTotalAmount
+                obj.thisReceivedAmount+=item.thisReceivedAmount
+                obj.thisUnReceivedAmount+=item.thisUnReceivedAmount
+                obj.sumClaimCnt+=item.sumClaimCnt
+                obj.sumHandleCnt+=item.sumHandleCnt
+                obj.sumUnHandleCnt+=item.sumUnHandleCnt
+                obj.sumHandleRate+=item.sumHandleRate
+                obj.sumTotalAmount+=item.sumTotalAmount
+                obj.sumReceivedAmount+=item.sumReceivedAmount
+                obj.sumUnReceivedAmount+=item.sumUnReceivedAmount
+                obj.sumRate+=item.sumRate
+            })
+            res.data.list.push(obj)
             this.table.datas = res.data.list
+            this.docNarrative = res.data.content.split('\n')
+            this.table.loading = false
         },
         // 年份改变
         yearChange() {
             this.month = null
         },
-    },
+        
+
+        }
 }
 </script>
 <style scoped lang="scss">
 .container {
     padding: 20px;
+}
+::v-deep .row-green {
+//   background-color: #187;
+  color: red;
 }
 </style>

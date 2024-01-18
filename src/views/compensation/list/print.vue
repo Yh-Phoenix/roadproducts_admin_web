@@ -191,8 +191,8 @@ html {
 .compensation_print {
     min-height: 100vh;
     padding: 15px;
-    background-color: #ecf0f4;
-
+    // background-color: #ecf0f4;
+    background-color: #fff;
     .title {
         margin-bottom: 8px;
 
