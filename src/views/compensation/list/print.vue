@@ -1,17 +1,17 @@
 <template>
     <div class="compensation_print">
-        <el-button v-print="print" type="primary">打印</el-button>
+        <el-button v-print="print" type="primary" v-if="status == 1">打印</el-button>
         <el-button @click="$router.go(-1)">返回</el-button>
 
         <div id="printWrap">
 
             <div class="title">
                 <h3 style="text-align: center;">集团辖区高速公路路产赔偿情况统计表</h3>
-                <span>单位名称：山西交通控股集团有限公司</span>
+                <span>单位名称：{{ parmas.companyName }}</span>
             </div>
 
 
-            <table border="1" cellspacing="0px" align="center">
+            <table v-loading="loadding" border="1" cellspacing="0px" align="center">
 
                 <tr>
                     <td>序号</td>
@@ -27,18 +27,22 @@
                     <td>备注</td>
                 </tr>
 
-                <tr v-for="(t, i) in table.datas" :key="i">
+                <tr v-for="(t, i) in tableData" :key="i">
                     <td>{{ i + 1 }}</td>
-                    <td>{{ t.time }}</td>
-                    <td>{{ t.ld }}</td>
-                    <td>{{ t.zh }}</td>
-                    <td>{{ t.sjms }}</td>
-                    <td>{{ t.ysje }}</td>
-                    <td>{{ t.ssje }}</td>
-                    <td>{{ t.wsje }}</td>
-                    <td>{{ t.wbjyy }}</td>
-                    <td>{{ t.bjqk }}</td>
-                    <td>{{ t.bz }}</td>
+                    <td>{{ t.accidentTime }}</td>
+                    <td>{{ t.accidentRoad }}</td>
+                    <td>K{{ t.accidentLocationKm }}+{{ t.accidentLocationM }}</td>
+                    <td>{{ t.accidentDesc }}</td>
+                    <td>{{ t.claimAmount }}</td>
+                    <td>{{ t.receivedAmount }}</td>
+                    <td>{{ t.unreceivedAmount }}</td>
+                    <td>{{ t.notCompleteReason }}</td>
+                    <td>{{ t.completeStatus }}</td>
+                    <td>{{ t.remark }}</td>
+                </tr>
+
+                <tr v-if="tableData.length < 1">
+                    <td colspan="11">暂无数据</td>
                 </tr>
 
 
@@ -50,6 +54,7 @@
 </template>
 
 <script>
+import { getRoadClaimInfo } from '@/api/compensation/anaysis'
 export default {
 
     data() {
@@ -73,118 +78,46 @@ export default {
                 extraCss: "",
             },
 
-            // 表格配置
-            table: {
-                loading: false,
-                page: {
-                    total: 0,
-                    currentPage: 1,
-                    pageSize: 10,
-                    align: 'left',
-                    pageSizes: [10, 20, 50],
-                    layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
-                        'Total'],
-                    perfect: true
-                },
-                datas: [
-                    {
-                        time: '2024-01-18',
-                        ld: 's45天黎高速同源段',
-                        zh: 'K118+300',
-                        sjms: '2023年在s45天黎高速同源段发生车祸',
-                        ysje: 2380,
-                        ssje: 2380,
-                        wsje: 0,
-                        wbjyy: '执法局休假',
-                        bjqk: '办结',
-                        bz: '备注'
-                    },
-                    {
-                        time: '2024-01-18',
-                        ld: 's45天黎高速同源段',
-                        zh: 'K118+300',
-                        sjms: '2023年在s45天黎高速同源段发生车祸',
-                        ysje: 2380,
-                        ssje: 2380,
-                        wsje: 0,
-                        wbjyy: '执法局休假',
-                        bjqk: '办结',
-                        bz: '备注'
-                    }
-                ]
+
+            loadding: true,
+            parmas: {
+                timeType: 'MONTH',
+                isReport: true,
+                statDateStr: '',
+                companyId: '',
+                companyName: ''
             },
 
-            columns: [
-                {
-                    type: 'seq',
-                    title: "序号",
-                    align: "center",
-                    width: '50'
-                },
-                {
-                    title: "发生时间",
-                    field: "time",
-                    align: "center",
-                },
-                {
-                    title: "路段",
-                    field: "ld",
-                    align: "center",
-                },
-                {
-                    title: "桩号位置",
-                    field: "zh",
-                    align: "center",
-                },
-                {
-                    title: "事件描述",
-                    field: "sjms",
-                    align: "center",
-                    width: '200'
-
-                },
-                {
-                    title: "应收金额",
-                    field: "ysje",
-                    align: "center",
-                    width: '70'
-
-                },
-                {
-                    title: "未收金额",
-                    field: "wsje",
-                    align: "center",
-                    width: '70'
-
-                },
-                {
-                    title: "未办结具体原因",
-                    field: "wbjyy",
-                    align: "center",
-                },
-                {
-                    title: "办结情况",
-                    field: "bjqk",
-                    align: "center",
-                },
-                {
-                    title: "备注",
-                    field: "bz",
-                    align: "center",
-                },
-            ],
-
+            tableData: [],
+            status: 0
 
 
         };
     },
 
     mounted() {
+        this.$nextTick(() => {
 
+            if (this.$route.query.companyId) {
+                this.parmas.companyId = this.$route.query.companyId
+                this.parmas.companyName = this.$route.query.companyName
+                this.parmas.statDateStr = this.$route.query.date
+                this.status = this.$route.query.status
+            }
+
+            this.getData()
+        });
     },
 
     methods: {
+        async getData() {
+            this.loadding = true
+            let { rows } = await getRoadClaimInfo(this.parmas)
+            // console.log(rows);
+            this.tableData = rows
+            this.loadding = false
 
+        }
     },
 };
 </script>
@@ -193,12 +126,16 @@ export default {
 <style lang="scss" scoped>
 @media print {
     #printWrap {
+
         // width: 290mm;
         /* A4 纸张宽度 */
         // height: 297mm;
         /* A4 纸张高度 */
         // margin: 0 auto;
         // transform: scale(1) translateY(3%);
+        .noprint {
+            display: none;
+        }
 
         table {
             width: 1060px;
