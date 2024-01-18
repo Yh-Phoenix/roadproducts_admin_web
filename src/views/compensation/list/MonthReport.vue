@@ -1,5 +1,6 @@
 <!-- 路赔月报 -->
 <template>
+    <div>
     <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="单位名称" prop="companyDesc">
             <el-select v-model="formInline.companyId" placeholder="请选择单位名称">
@@ -7,44 +8,113 @@
                 </el-option>
             </el-select>
         </el-form-item>
-        <el-form-item label="审核状态" prop="companyDesc">
-            <el-select v-model="formInline.companyId" placeholder="请选择">
-                <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
-                </el-option>
-            </el-select>
+        <!-- <el-form-item label="年份" prop="companyDesc">
+            <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择" @change="yearChange">
+            </el-date-picker>
+        </el-form-item> -->
+        <el-form-item label="月份" prop="companyDesc">
+            <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择">
+            </el-date-picker>
         </el-form-item>
-        <el-form-item label="年份" prop="companyDesc">
-              <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择">
-              </el-date-picker>
-            </el-form-item>
-            <el-form-item label="月份" prop="companyDesc">
-              <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择">
-              </el-date-picker>
-            </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="handleQuery">查询</el-button>
-            </el-form-item>
-            <el-form-item>
-              <el-button @click="resetForm('ruleForm')">重置</el-button>
-            </el-form-item>
+        <el-form-item>
+            <el-button type="primary" @click="handleQuery">查询</el-button>
+        </el-form-item>
+        <!-- <el-form-item>
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item> -->
     </el-form>
+    <!-- 表格数据 -->
+    <div style="width: 100%;">
+    <vxe-grid highlight-hover-row border stripe :auto-resize="true" max-height="600" :loading="table.loading"
+        :columns="columns" :data="table.datas" showFooter :footerMethod="footerMethod">
+        <template #option="{row}">
+            <el-row>
+                <el-col :span="8">
+                <span @click="handleDetail(row)" class="click-sapn">查看</span>
+              </el-col>
+              <el-col :span="8">
+                <span @click="toPages(row, true)" class="click-sapn">打印</span>
+              </el-col>
+              <el-col :span="8">
+                <span @click="toFileUpPages(row)" class="click-sapn">导出</span>
+              </el-col>
+            </el-row>
+        </template>
+        <template #statistical="{row}">
+            <span class="click-sapn">查看</span>
+        </template>
+    </vxe-grid>
+    </div>
+</div>
 </template>
 <script>
 import { getDeptListByUser } from '@/api/common.js'
-import {getRoadClaimInfo,getRoadClaimTotal } from "@/api/compensation/anaysis.js";
+import moment from 'moment'
 export default {
     data() {
+        const that = this
         return {
             // 查询条件
             formInline: {
                 companyId: null,
-                timeType:null,
-                statDateStr:null
+                timeType: null,
+                statDateStr: null
             },
             // 单位列表
             deplist: [],
-            year:null,
-            month:null
+                       // 表格配置
+                       table: {
+                loading: false,
+                page: {
+                    total: 0,
+                    currentPage: 1,
+                    pageSize: 10,
+                    align: "left",
+                    pageSizes: [10, 20, 50],
+                    layouts: [
+                        "Sizes",
+                        "PrevJump",
+                        "PrevPage",
+                        "Number",
+                        "NextPage",
+                        "NextJump",
+                        "FullJump",
+                        "Total",
+                    ],
+                    perfect: true,
+                },
+                datas: [],
+            },
+            columns: [
+                { type: 'seq', width:100,title: "序号", align: "center", },
+                { field: "deptName", title: "单位名称", align: "center", width:250 },
+                { field: "date", title: "日期", align: "center", width:250 },
+                { field: "title", title: "标题", align: "center" },
+                {
+                title: "月统计表",
+                slots: { default: "statistical" },
+                align: "center",
+                width:250
+                },
+                {
+                title: "操作",
+                slots: { default: "option" },
+                align: "center",
+                width:250
+                },
+            ],
+            year: moment(new Date().getTime() - (30 * 24 * 60 * 60 * 1000)).format('yyyy'),
+            month: moment(new Date().getTime() - (30 * 24 * 60 * 60 * 1000)).format('yyyy-MM'),
+            // // 限制月份选择器
+            // pickerOptions: {
+            //     disabledDate(time) {
+            //         if (that.year) {
+            //             const currentYear = new Date(that.year).getFullYear();
+            //             const selectedYear = time.getFullYear();
+            //             return selectedYear !== currentYear; // 只能选择当前年份的月份
+            //         }
+            //     }
+            // },
         }
     },
     mounted() {
@@ -56,19 +126,33 @@ export default {
         )
     },
     methods: {
-       async getData(){
-        if (this.month) {
-        this.formInline.timeType = 'MONTH'
-        this.formInline.statDateStr = this.month
-      } else if (this.year) {
-        this.formInline.timeType = 'YEAR'
-        this.formInline.statDateStr = this.year
-      }
-        const param = {...formInline}
-            const res = await getRoadClaimInfo(param)
-
+        async getData() {
+            this.table.loading =true
+           await getDeptListByUser().then(
+            res => {
+               const arr =  this.month.split('-')
+                res.data.forEach((item)=>{
+                    item.date = this.month
+                    item.title = arr[0]+'年'+arr[1]+'月路产赔偿情况月报表'
+                })
+                this.table.datas = res.data
+                this.table.loading =false
+            }
+        )
+        },
+        handleQuery(){
+            this.getData()
         }
+        // // 年份改变
+        // yearChange() {
+        //     this.month = null
+        // },
     },
 }
 </script>
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+  .click-sapn {
+    color: #3783F5;
+    cursor: pointer;
+  }
+</style>

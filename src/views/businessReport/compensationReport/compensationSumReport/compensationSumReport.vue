@@ -162,7 +162,7 @@ export default {
               title: "未收金额",
               align: "center",
             },
-            { field: "sumRate", title: "赔付率", align: "center" },
+            // { field: "sumRate", title: "赔付率", align: "center" },
           ],
         },
       ],
