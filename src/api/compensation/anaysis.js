@@ -80,3 +80,21 @@ export function editOnlyOffice(id) {
   })
 }
 
+// 路赔查询
+export function getRoadClaimInfo(data) {
+  return request({
+    url: `/roadProducts/tReportClaimInfo/query`,
+    method: 'post',
+    data
+  })
+}
+
+
+// 路赔列表总计统计
+export function getRoadClaimTotal(data) {
+  return request({
+    url: `/roadProducts/tReportClaimInfo/queryTotal`,
+    method: 'post',
+    data
+  })
+}

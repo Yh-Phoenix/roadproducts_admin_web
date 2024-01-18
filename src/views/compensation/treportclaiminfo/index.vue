@@ -320,6 +320,7 @@ export default {
         accidentDesc: "",
         accidentLocationType: "",
         accidentRoad: "",
+        accidentRoadId:null,
         claimType: "",
         accidentType: "",
         date: moment(new Date()).format("YYYY-MM-DD"),
@@ -461,6 +462,7 @@ export default {
     changesgld(value) {
       this.ldfx = this.sgldList.filter(e => e.id == value)[0]?.ldfxList
       this.ruleForm.accidentLocationType = ''
+      this.ruleForm.accidentRoadId = value
     },
     // 选择所属互通
     changessht() {
