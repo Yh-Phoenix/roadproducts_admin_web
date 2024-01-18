@@ -145,11 +145,16 @@ export default {
         },
         // 操作查看
         handleDetail(e){
-            console.log(e);
             this.$router.push({
-                path:`/compensationManagement/print?companyId=${e.deptId}&date=${e.date}`
+                path:`/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=0`
             })
-        }
+        },
+        // 操作打印
+        toPages(e){
+            this.$router.push({
+                path:`/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=1`
+            })
+        },
         // // 年份改变
         // yearChange() {
         //     this.month = null
