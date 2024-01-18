@@ -105,7 +105,18 @@ export const constantRoutes = [
       },
     ]
   },
-
+  // 赔补偿月报表页
+  {
+    path: '/compensationManagement/monthStatist',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/monthStatist',
+        component: () => import('@/views/compensation/list/monthStatist'),
+      },
+    ]
+  },
 
 
 

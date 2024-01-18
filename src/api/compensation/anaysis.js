@@ -98,3 +98,12 @@ export function getRoadClaimTotal(data) {
     data
   })
 }
+
+// 月报表
+export function getmonthTotalStat(data) {
+  return request({
+    url: `/roadProducts/tReportClaimInfo/monthTotalStat`,
+    method: 'post',
+    data
+  })
+}

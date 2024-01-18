@@ -13,7 +13,7 @@
             </el-date-picker>
         </el-form-item> -->
         <el-form-item label="月份" prop="companyDesc">
-            <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" >
+            <el-date-picker v-model="formInline.statDateStr" type="month" value-format="yyyy-MM" placeholder="请选择" >
             </el-date-picker>
         </el-form-item>
         <el-form-item>
@@ -33,15 +33,15 @@
                 <span @click="handleDetail(row)" class="click-sapn">查看</span>
               </el-col>
               <el-col :span="8">
-                <span @click="toPages(row, true)" class="click-sapn">打印</span>
+                <span @click="toPages(row)" class="click-sapn">打印</span>
               </el-col>
               <el-col :span="8">
-                <span @click="toFileUpPages(row)" class="click-sapn">导出</span>
+                <span @click="downloadDoc(row)" class="click-sapn">导出</span>
               </el-col>
             </el-row>
         </template>
         <template #statistical="{row}">
-            <span class="click-sapn">查看</span>
+            <span class="click-sapn" @click="lookUp(row)">查看</span>
         </template>
     </vxe-grid>
     </div>
@@ -57,8 +57,9 @@ export default {
             // 查询条件
             formInline: {
                 companyId: null,
-                timeType: null,
-                statDateStr: null
+                timeType: 'MONTH',
+                statDateStr: moment(new Date().getTime() - (30 * 24 * 60 * 60 * 1000)).format('yyyy-MM'),
+                isReport:true
             },
             // 单位列表
             deplist: [],
@@ -67,10 +68,7 @@ export default {
                 loading: false,
                 page: {
                     total: 0,
-                    currentPage: 1,
-                    pageSize: 10,
                     align: "left",
-                    pageSizes: [10, 20, 50],
                     layouts: [
                         "Sizes",
                         "PrevJump",
@@ -103,8 +101,8 @@ export default {
                 width:250
                 },
             ],
-            year: moment(new Date().getTime() - (30 * 24 * 60 * 60 * 1000)).format('yyyy'),
-            month: moment(new Date().getTime() - (30 * 24 * 60 * 60 * 1000)).format('yyyy-MM'),
+            // year: moment(new Date().getTime() - (30 * 24 * 60 * 60 * 1000)).format('yyyy'),
+            // month: moment(new Date().getTime() - (30 * 24 * 60 * 60 * 1000)).format('yyyy-MM'),
             // // 限制月份选择器
             // pickerOptions: {
             //     disabledDate(time) {
@@ -130,9 +128,9 @@ export default {
             this.table.loading =true
            await getDeptListByUser().then(
             res => {
-               const arr =  this.month.split('-')
+               const arr =  this.formInline.statDateStr.split('-')
                 res.data.forEach((item)=>{
-                    item.date = this.month
+                    item.date = this.formInline.statDateStr
                     item.title = arr[0]+'年'+arr[1]+'月路产赔偿情况月报表'
                 })
                 this.table.datas = res.data
@@ -146,19 +144,31 @@ export default {
         // 操作查看
         handleDetail(e){
             this.$router.push({
-                path:`/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=0`
+                path:`/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=0&companyName=${e.deptName}`
             })
         },
         // 操作打印
         toPages(e){
             this.$router.push({
-                path:`/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=1`
+                path:`/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=1&companyName=${e.deptName}`
             })
         },
-        // // 年份改变
-        // yearChange() {
-        //     this.month = null
-        // },
+        // 操作导出
+        downloadDoc(e){
+            const param = {
+                ...this.formInline,
+                companyId:e.deptId
+            };
+        this.download('/roadProducts/tReportClaimInfo/queryExport', {
+            ...param
+            }, `路产赔偿信息.xlsx`)
+     },
+        // 操作月统计表查看
+        lookUp(e){
+            this.$router.push({
+                path:`/compensationManagement/monthStatist?companyId=${e.deptId}&date=${e.date}`
+            })
+        }
     },
 }
 </script>

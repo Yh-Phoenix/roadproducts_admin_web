@@ -39,14 +39,17 @@
     </div>
 </template>
 <script>
-import { getRoadClaimInfo, getRoadClaimTotal } from "@/api/compensation/anaysis.js";
+import { getRoadClaimInfo,getmonthTotalStat } from "@/api/compensation/anaysis.js";
+import { getDeptListByUser } from '@/api/common.js'
 import moment from "moment";
 export default {
     data() {
         let that = this
         return {
-
+            // 部门列表
+            deplist:[],
             formInline: {
+                companyId:null,
                 "isReport": true,
                 timeType: null,
                 statDateStr: null
@@ -78,7 +81,6 @@ export default {
             },
             columns: [
                 { field: "companyDesc", title: "单位名称", align: "center" },
-                { field: "deptDesc", title: "部门名称", align: "center" },
                 {
                     title: "当月路赔情况(万元)",
                     align: "center",
@@ -129,6 +131,13 @@ export default {
     },
     mounted() {
         this.getData()
+        getDeptListByUser().then(res=>{
+            this.deplist = res.data
+        })
+        const {companyId,date} = this.$route.query
+        this.formInline.companyId = Number(companyId)
+        this.year = date.split('-')[0]
+        this.month = date
     },
     methods: {
         async getData() {
@@ -143,8 +152,8 @@ export default {
                 this.formInline.statDateStr = null
             }
             const param = { ...this.formInline }
-            const res = await getRoadClaimInfo(param)
-            this.table.datas = res.rows
+            const res = await getmonthTotalStat(param)
+            this.table.datas = res.data.list
         },
         // 年份改变
         yearChange() {
