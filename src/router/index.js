@@ -123,19 +123,19 @@ export const constantRoutes = [
     ]
   },
   // 我的工作菜单
-  {
-    path: '/myWorkbench',
-    component: Layout,
-    redirect: 'myWorkbench',
-    children: [
-      {
-        path: '/myWorkbench',
-        name: 'MyWorkbench',
-        component: () => import('@/views/myWorkbench'),
-        meta: { title: '我的工作', icon: 'a-gongzuotai4', affix: true }
-      },
-    ]
-  },
+  // {
+  //   path: '/myWorkbench',
+  //   component: Layout,
+  //   redirect: 'myWorkbench',
+  //   children: [
+  //     {
+  //       path: '/myWorkbench',
+  //       name: 'MyWorkbench',
+  //       component: () => import('@/views/myWorkbench'),
+  //       meta: { title: '我的工作', icon: 'a-gongzuotai4', affix: true }
+  //     },
+  //   ]
+  // },
   {
     path: '/user',
     component: Layout,
