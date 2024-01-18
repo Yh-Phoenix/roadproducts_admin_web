@@ -93,6 +93,19 @@ export const constantRoutes = [
     ]
   },
 
+  // 赔补偿打印页
+  {
+    path: '/compensationManagement/print',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/print',
+        component: () => import('@/views/compensation/list/print'),
+      },
+    ]
+  },
+
 
 
 
