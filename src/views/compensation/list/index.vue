@@ -49,11 +49,11 @@
               </el-select>
             </el-form-item>
             <el-form-item label="年份" prop="companyDesc">
-              <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择">
+              <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择" @change="yearChange">
               </el-date-picker>
             </el-form-item>
             <el-form-item label="月份" prop="companyDesc">
-              <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择">
+              <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" :picker-options="pickerOptions">
               </el-date-picker>
             </el-form-item>
             <el-form-item>
@@ -133,19 +133,20 @@
       </div>
     </div>
     <!-- 路赔月报展示 -->
-    <div v-show="activeName == 'lpyb'">
+    <div v-if="activeName == 'lpyb'">
       <MonthReport></MonthReport>
     </div>
   </div>
 </template>
 
 <script>
-import { getReportClaimList, removeWorkOrder, getRoadClaimInfo, exportRoadClaimInfo } from "@/api/compensation/anaysis.js";
+import { getReportClaimList, removeWorkOrder, getRoadClaimInfo,getRoadClaimTotal } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
 import MonthReport from './MonthReport.vue'
 export default {
   name: 'List',
   data() {
+    const that = this
     return {
       // 存放复选框选中数据的id
       deleteList: [],
@@ -167,6 +168,16 @@ export default {
       month: null,
       // 年份
       year: null,
+      // 限制月份选择器
+      pickerOptions: {
+        disabledDate(time) {
+          if(that.year){
+            const currentYear = new Date(that.year).getFullYear();
+            const selectedYear = time.getFullYear();
+            return selectedYear !== currentYear; // 只能选择当前年份的月份
+          }
+        }
+      },
       // 表格配置
       table: {
         loading: false,
@@ -303,6 +314,9 @@ export default {
     )
   },
   methods: {
+    yearChange(){
+      this.month = null
+    },
     footerMethod () {
           // 接收二维数组
           return this.footerData
@@ -384,6 +398,9 @@ export default {
       } else if (this.year) {
         this.formInline.timeType = 'YEAR'
         this.formInline.statDateStr = this.year
+      }else{
+        this.formInline.timeType = null
+        this.formInline.statDateStr = null
       }
       this.getData()
     },
@@ -395,6 +412,9 @@ export default {
       } else if (this.year) {
         this.formInline.timeType = 'YEAR'
         this.formInline.statDateStr = this.year
+      }else{
+        this.formInline.timeType = null
+        this.formInline.statDateStr = null
       }
       const param = {
         ...this.formInline,
@@ -460,24 +480,12 @@ export default {
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       // 合计
-      this.footerData[0][3] = res.total
-      // 应收
-      let shouldReceive = 0
-      // 实收
-      let trueReceive = 0
-      // 未收
-      let noReceive = 0
-      res.rows.map((item)=>{
-        shouldReceive += Number(item.claimAmount)
-        trueReceive += Number(item.receivedAmount)
-        noReceive += Number(item.unreceivedAmount)
-      })
-      shouldReceive = (shouldReceive/10000).toFixed(3)
-      trueReceive = (trueReceive/10000).toFixed(3)
-      noReceive = (noReceive/10000).toFixed(3)
-      this.footerData[0][7] = shouldReceive
-      this.footerData[0][8] = trueReceive
-      this.footerData[0][9] = noReceive
+      const sum = await getRoadClaimTotal(param)
+      console.log(sum);
+      this.footerData[0][3] = sum.data.totalCnt+'起事件'
+      this.footerData[0][7] = sum.data.ysTotalAmt
+      this.footerData[0][8] = sum.data.ssTotalAmt
+      this.footerData[0][9] = sum.data.wsTotalAmt
       this.table.loading = false;
     },
     // 回退方法
@@ -539,6 +547,8 @@ export default {
   },
   components: {
     MonthReport
+  },
+  computed:{
   }
 };
 </script>

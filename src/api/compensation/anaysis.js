@@ -88,3 +88,13 @@ export function getRoadClaimInfo(data) {
     data
   })
 }
+
+
+// 路赔列表总计统计
+export function getRoadClaimTotal(data) {
+  return request({
+    url: `/roadProducts/tReportClaimInfo/queryTotal`,
+    method: 'post',
+    data
+  })
+}

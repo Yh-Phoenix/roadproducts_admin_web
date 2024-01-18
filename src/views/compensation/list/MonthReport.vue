@@ -31,12 +31,15 @@
 </template>
 <script>
 import { getDeptListByUser } from '@/api/common.js'
+import {getRoadClaimInfo,getRoadClaimTotal } from "@/api/compensation/anaysis.js";
 export default {
     data() {
         return {
             // 查询条件
             formInline: {
-                companyId: null
+                companyId: null,
+                timeType:null,
+                statDateStr:null
             },
             // 单位列表
             deplist: [],
@@ -45,11 +48,26 @@ export default {
         }
     },
     mounted() {
+        this.getData()
         getDeptListByUser().then(
             res => {
                 this.deplist = res.data
             }
         )
+    },
+    methods: {
+       async getData(){
+        if (this.month) {
+        this.formInline.timeType = 'MONTH'
+        this.formInline.statDateStr = this.month
+      } else if (this.year) {
+        this.formInline.timeType = 'YEAR'
+        this.formInline.statDateStr = this.year
+      }
+        const param = {...formInline}
+            const res = await getRoadClaimInfo(param)
+
+        }
     },
 }
 </script>
