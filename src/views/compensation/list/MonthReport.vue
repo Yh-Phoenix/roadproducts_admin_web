@@ -13,7 +13,7 @@
             </el-date-picker>
         </el-form-item> -->
         <el-form-item label="月份" prop="companyDesc">
-            <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择">
+            <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" >
             </el-date-picker>
         </el-form-item>
         <el-form-item>
@@ -26,7 +26,7 @@
     <!-- 表格数据 -->
     <div style="width: 100%;">
     <vxe-grid highlight-hover-row border stripe :auto-resize="true" max-height="600" :loading="table.loading"
-        :columns="columns" :data="table.datas" showFooter :footerMethod="footerMethod">
+        :columns="columns" :data="table.datas">
         <template #option="{row}">
             <el-row>
                 <el-col :span="8">
@@ -142,6 +142,13 @@ export default {
         },
         handleQuery(){
             this.getData()
+        },
+        // 操作查看
+        handleDetail(e){
+            console.log(e);
+            this.$router.push({
+                path:`/compensationManagement/print?companyId=${e.deptId}&date=${e.date}`
+            })
         }
         // // 年份改变
         // yearChange() {
