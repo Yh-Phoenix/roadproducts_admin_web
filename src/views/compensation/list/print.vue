@@ -123,6 +123,14 @@ export default {
 </script>
 
 
+<style media="print">
+html {
+    background-color: #ffffff;
+    height: auto;
+    margin: 0px;
+}
+</style>
+
 <style lang="scss" scoped>
 @media print {
     #printWrap {
@@ -168,13 +176,16 @@ export default {
 
 
         @page {
-
-            size: auto;
+            size: auto A4 landscape;
             /* auto is the initial value */
             margin: 3mm;
             /* this affects the margin in the printer settings */
         }
+
+
     }
+
+
 }
 
 .compensation_print {
