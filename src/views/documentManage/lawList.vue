@@ -8,6 +8,15 @@
           <el-input v-model="formInline.fileName" placeholder="请输入" clearable />
         </el-form-item>
         <el-form-item>
+
+          <el-form-item label="分类" prop="attchType">
+            <el-select clearable v-model="formInline.attchType" placeholder="请选择">
+              <el-option v-show="item.dictValue != 3" v-for="item in typeList" :key="item.dictValue"
+                :label="item.dictLabel" :value="item.dictValue">
+              </el-option>
+            </el-select>
+          </el-form-item>
+
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
         <el-form-item>
@@ -29,15 +38,28 @@
         </template> -->
 
         <template #option="{ row }">
-          <el-button type="primary" @click="handleDel(row.id)"
-            v-hasPermi="['roadProducts:attchManager:del']">删除</el-button>
-          <el-button type="primary" @click="handleDownLoad(row)">
-            下载
-          </el-button>
-          <el-button v-if="['docx', 'doc', 'pdf', 'xlsx'].includes(row.fileUrl&&row.fileUrl.split('.')[1])" type="primary"
-            @click="handlePreview(row)">
-            查看
-          </el-button>
+          <el-row>
+
+            <el-col :span="8">
+              <el-button v-if="['docx', 'doc', 'pdf', 'xlsx'].includes(row.fileUrl && row.fileUrl.split('.')[1])"
+                type="primary" @click="handlePreview(row)">
+                查看
+              </el-button>
+            </el-col>
+
+            <el-col :span="8">
+              <el-button type="primary" @click="handleDownLoad(row)">
+                下载
+              </el-button>
+            </el-col>
+
+            <el-col :span="8">
+              <el-button type="primary" @click="handleDel(row.id)"
+                v-hasPermi="['roadProducts:attchManager:del']">删除</el-button>
+            </el-col>
+
+          </el-row>
+
         </template>
       </vxe-grid>
     </div>
@@ -77,8 +99,7 @@
     </el-dialog>
     <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
       <div>
-        <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
-          style="height: 80vh;" />
+        <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: 80vh;" />
         <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
         <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
       </div>
@@ -184,7 +205,8 @@ export default {
         {
           title: "操作",
           slots: { default: 'option' },
-          align: "center"
+          align: "center",
+          width:'250'
         }
       ],
 
