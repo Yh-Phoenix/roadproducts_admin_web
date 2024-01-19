@@ -100,16 +100,16 @@
               <el-col :span="8">
                 <span @click="handleDetail(row)" class="click-sapn">查看</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == '待完善'">
+              <el-col :span="8" v-if="row.businessStatus == 0 || row.businessStatus == 1">
                 <span @click="toPages(row, true)" class="click-sapn">修改</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == '待完善'">
+              <el-col :span="8" v-if="row.businessStatus == 0 || row.businessStatus == 1">
                 <span @click="toFileUpPages(row)" class="click-sapn">文书</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == '待审核'">
+              <el-col :span="8" v-if="row.businessStatus == 3">
                 <span class="click-sapn" @click="handleAuditDetail(row, true)">审核</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == '已完结'">
+              <el-col :span="8" v-if="row.businessStatus == 4">
                 <span class="click-sapn" @click="handleFallback(row)">回退</span>
               </el-col>
             </el-row>
@@ -143,6 +143,7 @@
 import { getReportClaimList, removeWorkOrder, getRoadClaimInfo,getRoadClaimTotal } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
 import MonthReport from './MonthReport.vue'
+import moment from 'moment'
 export default {
   name: 'List',
   data() {
@@ -155,19 +156,19 @@ export default {
       footerData: [
                 ['', '合计','数量','','','','','','','','万元']
               ],
-      formInline: {
-        companyId: null,
-        orgId: null,
-        accidentRoadId: null,
-        reviewStatus: null,
-        completeStatus: null,
-        timeType: null,
-        statDateStr: null
+        formInline: {
+          companyId: null,
+          orgId: null,
+          accidentRoadId: null,
+          reviewStatus: null,
+          completeStatus: null,
+          timeType: null,
+          statDateStr: null
       },
       // 月份
       month: null,
       // 年份
-      year: null,
+      year: moment(new Date()).format('yyyy'),
       // 限制月份选择器
       pickerOptions: {
         disabledDate(time) {
@@ -392,16 +393,6 @@ export default {
     },
     handleQuery() {
       this.table.page.currentPage = 1
-      if (this.month) {
-        this.formInline.timeType = 'MONTH'
-        this.formInline.statDateStr = this.month
-      } else if (this.year) {
-        this.formInline.timeType = 'YEAR'
-        this.formInline.statDateStr = this.year
-      }else{
-        this.formInline.timeType = null
-        this.formInline.statDateStr = null
-      }
       this.getData()
     },
     // 导出列表数据
@@ -471,6 +462,16 @@ export default {
     },
     async getData() {
       this.table.loading = true;
+      if (this.month) {
+        this.formInline.timeType = 'MONTH'
+        this.formInline.statDateStr = this.month
+      } else if (this.year) {
+        this.formInline.timeType = 'YEAR'
+        this.formInline.statDateStr = this.year
+      }else{
+        this.formInline.timeType = null
+        this.formInline.statDateStr = null
+      }
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
