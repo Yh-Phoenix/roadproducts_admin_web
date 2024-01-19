@@ -24,7 +24,7 @@
                 <el-button type="primary" @click="getData">查询</el-button>
             </el-form-item>
             <el-form-item>
-                <el-button type="primary" >导出</el-button>
+                <el-button type="primary" @click="exportData">导出</el-button>
             </el-form-item>
         </el-form>
         <!-- 表格数据 -->
@@ -213,8 +213,12 @@ export default {
         yearChange() {
             this.month = null
         },
-        
-
+        // 导出数据
+        exportData(){
+            this.download('/roadProducts/tReportClaimInfo/queryExport', {
+            ...this.formInline
+            }, `路产赔偿情况统计表.xlsx`)
+        }
         }
 }
 </script>

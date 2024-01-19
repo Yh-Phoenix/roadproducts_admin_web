@@ -12,8 +12,8 @@
             <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择" @change="yearChange">
             </el-date-picker>
         </el-form-item> -->
-        <el-form-item label="月份" prop="companyDesc">
-            <el-date-picker v-model="formInline.statDateStr" type="month" value-format="yyyy-MM" placeholder="请选择" >
+        <el-form-item label="日期" prop="companyDesc">
+            <el-date-picker v-model="formInline.statDateStr" type="month" value-format="yyyy-MM" placeholder="请选择" :picker-options="pickerOptions">
             </el-date-picker>
         </el-form-item>
         <el-form-item>
@@ -54,6 +54,13 @@ export default {
     data() {
     const that = this
     return {
+        // 获取日期选择 只能选择当前日期之前的数据
+        pickerOptions: {
+            disabledDate(date) {
+            const currentDate = new Date(); // 获取当前日期
+            return date.getTime() > currentDate.getTime(); // 返回是否禁用该日期
+            }
+        },
         // 查询条件
         formInline: {
             companyId: null,
