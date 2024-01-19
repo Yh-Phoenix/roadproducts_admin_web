@@ -51,6 +51,7 @@ export const connectSocket = () => {
             // data.id = Date.now()
             store.commit('setIsPushMessage', { id: data.data.businessId, isShow: true })
             store.commit('setCurrentData', data)
+            store.commit('addPushMessageList', data)
 
         }
 
@@ -65,7 +66,7 @@ export const connectSocket = () => {
     // Listen for possible errors
     // 监听可能发生的错误
     pushMessageWebSocket.addEventListener("error", function (event) {
-        console.log("WebSocket error: ", event);
+        // console.log("WebSocket error: ", event);
     });
 
 
@@ -73,9 +74,15 @@ export const connectSocket = () => {
 
 // 初始化
 export const initWebSocket = (host = '') => {
-    let token = Cookies.get('Admin-Token')
-    let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
 
+    let currentOrigin = location.origin == 'http://localhost:8088' || location.origin == 'https://sxlc.yicheyilu.com:1181' ? 'wss://sxlc.yicheyilu.com:1181' : 'wss://luchanxcx.sxjkszjt.com:9090'
+    let token = Cookies.get('Admin-Token')
+    let url = `${currentOrigin}/prod-api/ws-connect?Authorization=Bearer ${token}`
+
+    // const env = process.env.NODE_ENV
+    // const wsUrl = env === 'development' ? process.env.VUE_APP_BASE_API_WEBSOCKET : `ws://${window.document.location.host}`
+
+    // console.log(url);
     // 清空定时器
     store.commit('setSendTimer', null)
 

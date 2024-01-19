@@ -75,6 +75,7 @@
                             </div>
 
                         </div>
+
                         <div class="message_content">
 
                             <div class="message_content_left">
@@ -196,7 +197,9 @@
                                 <div class="top_message">
                                     <i class="message_icon"></i>
                                     <span
-                                        class="message_text">消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容</span>
+                                        class="message_text">消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容
+                                        <i class="message_label">法律法规</i>   
+                                    </span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：张三</span>
@@ -216,7 +219,7 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <i class="message_icon"></i>
-                                    <span class="message_text">消息内容消息内容</span>
+                                    <span class="message_text">消息内容消息内容 <i class="message_label">法律法规</i> </span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：张三</span>
@@ -235,7 +238,10 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <i class="message_icon"></i>
-                                    <span class="message_text">消息内容消息内容</span>
+                                    <span class="message_text">
+                                        消息内容消息内容
+                                        <i class="message_label">法律法规</i>
+                                    </span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：张三</span>
@@ -253,7 +259,9 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <i class="message_icon"></i>
-                                    <span class="message_text">消息内容消息内容</span>
+                                    <span class="message_text">消息内容消息内容
+                                        <i class="message_label">法律法规</i>
+                                    </span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：张三</span>
@@ -271,7 +279,9 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <i class="message_icon"></i>
-                                    <span class="message_text">消息内容消息内容</span>
+                                    <span class="message_text">消息内容消息内容
+                                        <i class="message_label">法律法规</i>
+                                    </span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：张三</span>
@@ -426,6 +436,21 @@ export default {
                                     overflow: hidden;
                                     white-space: nowrap;
                                     text-overflow: ellipsis;
+                                    position: relative;
+                                    padding-right: 70px;
+
+                                    .message_label {
+                                        font-style: normal;
+                                        position: absolute;
+                                        z-index: 1;
+                                        right: 0px;
+                                        top: 1px;
+                                        font-size: 12px;
+                                        padding: 2px 4px;
+                                        background-color: #f5f6ff;
+                                        color: #018ff0;
+
+                                    }
                                 }
                             }
 

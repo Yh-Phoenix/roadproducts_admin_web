@@ -9,6 +9,7 @@
 import ThemePicker from "@/components/ThemePicker";
 import Cookies from "js-cookie";
 import pushMessage from '@/components/PushMessage'
+import pushMessageList from '@/components/PushMessage/list'
 import { mapMutations } from "vuex";
 export default {
   metaInfo() {
@@ -20,17 +21,18 @@ export default {
     }
   },
   name: "App",
-  components: { ThemePicker, pushMessage },
+  components: { ThemePicker, pushMessage, pushMessageList },
   data() {
     return {
-      notifyInstance: []
+      notifyInstance: [],
+      listNotifyInstance: null
     }
   },
   watch: {
 
     isShowPushMessage: {
       handler(n, o) {
-        // 如果为true 就显示弹窗
+        // 如果n.isShow：true 就显示弹窗
         if (n && n.isShow) {
           this.notificationFn()
         } else if (n && !n.isShow) {
@@ -42,6 +44,27 @@ export default {
 
     },
 
+    // changePushMessageList: {
+    //   handler(n) {
+
+    //     if (n.length == 0) {
+
+    //       this.listNotifyInstance && this.listNotifyInstance.close()
+    //       return
+    //     }
+
+    //     this.showPushMessage()
+
+    //     console.log(n.length);
+
+
+    //   },
+    //   immediate: true,  //刷新加载 立马触发一次handler
+    //   deep: true  // 可以深度检测到 obj 对象的属性值的变化
+    // }
+
+
+
 
 
   },
@@ -51,11 +74,34 @@ export default {
       return this.$store.state.user.isPushMessage
     },
 
-
+    changePushMessageList() {
+      return this.$store.state.user.pushMessageList
+    },
 
   },
   methods: {
     ...mapMutations(['setIsPushMessage']),
+
+    showPushMessage() {
+      const h = this.$createElement
+      this.listNotifyInstance = this.$notify({
+        title: '',
+        duration: 0,
+        position: 'bottom-right',
+        dangerouslyUseHTMLString: true,
+        showClose: true,
+        customClass: 'push_message_notify',
+        message: h('pushMessageList', { // 使用自定义组件
+          ref: 'pushMessageList',
+          props: {
+            pushMessage: this.$store.state.user.pushMessageList
+          },
+        }),
+      })
+
+
+    },
+
     // 展示新增文件消息组件  会重复加 没有清掉上一次
     notificationFn() {
       const h = this.$createElement
@@ -69,15 +115,12 @@ export default {
         message: h('pushMessage', { // 使用自定义组件
           ref: 'pushMessage',
           props: {
-            // progress: this.progress,
-            // ...this.hiveData,
             pushMessage: this.$store.state.user.currentPushMessageData
           },
         }),
       })
 
       notifyObj.messageId = this.$store.state.user.currentPushMessageData.data.businessId
-      // console.log(notifyObj);
       this.notifyInstance.push(notifyObj)
 
 

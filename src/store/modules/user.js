@@ -13,6 +13,8 @@ const user = {
     messageNoticeNum: 0,
 
     //<弹窗数据
+    // 当前弹窗列表
+    pushMessageList: [],
     // 显示或隐藏的弹窗对象
     isPushMessage: {},
     // 当前弹窗的数据
@@ -23,6 +25,12 @@ const user = {
   },
 
   mutations: {
+
+    // 添加弹窗列表
+    addPushMessageList(state, data) {
+      state.pushMessageList.push(data)
+    },
+
     //  当前通知的数据
     setCurrentData(state, data) {
       state.currentPushMessageData = data

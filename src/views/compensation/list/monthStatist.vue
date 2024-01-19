@@ -3,14 +3,16 @@
     <div class="container">
         <el-button @click="$router.go(-1)">返回</el-button>
         <h1 style="text-align: center;">集团辖区高速公路路产赔偿情况统计表</h1>
-        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{ CompanyName }}</div>
+        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{ formInline.companyId != 10030? CompanyName:'大同高速公路管理有限公司'
+        }}</div>
         <el-form :inline="true" :model="formInline" class="demo-form-inline">
-            <el-form-item label="单位名称" prop="companyDesc">
-                <el-select v-model="formInline.companyId" placeholder="请选择单位名称" disabled>
+            <!-- <el-form-item label="单位名称" prop="companyDesc">
+                <el-select v-if="formInline.companyId!=0" v-model="formInline.companyId" placeholder="请选择单位名称" disabled>
                     <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
                     </el-option>
                 </el-select>
-            </el-form-item>
+                <el-input v-else  v-model="CompanyName" disabled></el-input>
+            </el-form-item> -->
             <el-form-item label="年份" prop="companyDesc">
                 <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择" @change="yearChange">
                 </el-date-picker>
@@ -30,17 +32,18 @@
         <!-- 表格数据 -->
         <div style="width: 100%;">
             <vxe-grid highlight-hover-row border stripe :auto-resize="true" max-height="600" :loading="table.loading"
-                :columns="columns"  :data="table.datas" :row-class-name="rowClassName">
+                :columns="columns" :data="table.datas" :row-class-name="rowClassName">
             </vxe-grid>
         </div>
         <!-- 下面的文字叙述 -->
         <div style="width:100%">
-            <p v-for="(item,index) in docNarrative" :key="index+new Date()" style="font-size: 14px; font-weight: 700;">{{ item }}</p>
+            <p v-for="(item, index) in docNarrative" :key="index + new Date()" style="font-size: 14px; font-weight: 700;">{{
+                item }}</p>
         </div>
     </div>
 </template>
 <script>
-import { getRoadClaimInfo,getmonthTotalStat } from "@/api/compensation/anaysis.js";
+import { getRoadClaimInfo, getmonthTotalStat } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser } from '@/api/common.js'
 import moment from "moment";
 export default {
@@ -48,13 +51,13 @@ export default {
         let that = this
         return {
             // 文字叙述
-            docNarrative:null,
+            docNarrative: null,
             // 单位名称
-            CompanyName:'',
+            CompanyName: '',
             // 部门列表
-            deplist:[],
+            deplist: [],
             formInline: {
-                companyId:null,
+                companyId: null,
                 "isReport": true,
                 timeType: null,
                 statDateStr: null
@@ -135,10 +138,10 @@ export default {
         }
     },
     mounted() {
-        getDeptListByUser().then(res=>{
+        getDeptListByUser().then(res => {
             this.deplist = res.data
         })
-        const {companyId,date,companyName} = this.$route.query
+        const { companyId, date, companyName } = this.$route.query
         this.formInline.companyId = Number(companyId)
         this.year = date.split('-')[0]
         this.month = date
@@ -147,11 +150,11 @@ export default {
     },
     methods: {
         // 行样式
-        rowClassName({row}){
+        rowClassName({ row }) {
             console.log(row);
-            if(row.companyDesc =='[合计]'){
+            if (row.companyDesc == '[合计]') {
                 return 'row-green'; // 返回样式类名
-            }else{
+            } else {
                 return ''
             }
         },
@@ -169,40 +172,40 @@ export default {
             }
             const param = { ...this.formInline }
             const res = await getmonthTotalStat(param)
-            const obj ={
-                companyDesc:'[合计]',
-                thisClaimCnt:0,
-                thisHandleCnt:0,
-                thisUnHandleCnt:0,
-                thisHandleRate:0,
-                thisTotalAmount:0,
-                thisReceivedAmount:0,
-                thisUnReceivedAmount:0,
-                sumClaimCnt:0,
-                sumHandleCnt:0,
-                sumUnHandleCnt:0,
-                sumHandleRate:0,
-                sumTotalAmount:0,
-                sumReceivedAmount:0,
-                sumUnReceivedAmount:0,
-                sumRate:0
+            const obj = {
+                companyDesc: '[合计]',
+                thisClaimCnt: 0,
+                thisHandleCnt: 0,
+                thisUnHandleCnt: 0,
+                thisHandleRate: 0,
+                thisTotalAmount: 0,
+                thisReceivedAmount: 0,
+                thisUnReceivedAmount: 0,
+                sumClaimCnt: 0,
+                sumHandleCnt: 0,
+                sumUnHandleCnt: 0,
+                sumHandleRate: 0,
+                sumTotalAmount: 0,
+                sumReceivedAmount: 0,
+                sumUnReceivedAmount: 0,
+                sumRate: 0
             }
-            res.data.list.map((item)=>{
-                obj.thisClaimCnt+=item.thisClaimCnt
-                obj.thisHandleCnt+=item.thisHandleCnt
-                obj.thisUnHandleCnt+=item.thisUnHandleCnt
-                obj.thisHandleRate+=item.thisHandleRate
-                obj.thisTotalAmount+=item.thisTotalAmount
-                obj.thisReceivedAmount+=item.thisReceivedAmount
-                obj.thisUnReceivedAmount+=item.thisUnReceivedAmount
-                obj.sumClaimCnt+=item.sumClaimCnt
-                obj.sumHandleCnt+=item.sumHandleCnt
-                obj.sumUnHandleCnt+=item.sumUnHandleCnt
-                obj.sumHandleRate+=item.sumHandleRate
-                obj.sumTotalAmount+=item.sumTotalAmount
-                obj.sumReceivedAmount+=item.sumReceivedAmount
-                obj.sumUnReceivedAmount+=item.sumUnReceivedAmount
-                obj.sumRate+=item.sumRate
+            res.data.list.map((item) => {
+                obj.thisClaimCnt += item.thisClaimCnt
+                obj.thisHandleCnt += item.thisHandleCnt
+                obj.thisUnHandleCnt += item.thisUnHandleCnt
+                obj.thisHandleRate += item.thisHandleRate
+                obj.thisTotalAmount += item.thisTotalAmount
+                obj.thisReceivedAmount += item.thisReceivedAmount
+                obj.thisUnReceivedAmount += item.thisUnReceivedAmount
+                obj.sumClaimCnt += item.sumClaimCnt
+                obj.sumHandleCnt += item.sumHandleCnt
+                obj.sumUnHandleCnt += item.sumUnHandleCnt
+                obj.sumHandleRate += item.sumHandleRate
+                obj.sumTotalAmount += item.sumTotalAmount
+                obj.sumReceivedAmount += item.sumReceivedAmount
+                obj.sumUnReceivedAmount += item.sumUnReceivedAmount
+                obj.sumRate += item.sumRate
             })
             res.data.list.push(obj)
             this.table.datas = res.data.list
@@ -214,20 +217,20 @@ export default {
             this.month = null
         },
         // 导出数据
-        exportData(){
+        exportData() {
             this.download('/roadProducts/tReportClaimInfo/queryExport', {
-            ...this.formInline
+                ...this.formInline
             }, `路产赔偿情况统计表.xlsx`)
         }
-        }
+    }
 }
 </script>
 <style scoped lang="scss">
 .container {
     padding: 20px;
 }
+
 ::v-deep .row-green {
-//   background-color: #187;
-  color: red;
-}
-</style>
+    //   background-color: #187;
+    color: red;
+}</style>
