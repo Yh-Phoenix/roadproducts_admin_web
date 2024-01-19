@@ -454,6 +454,7 @@ export default {
           break;
         }
       }
+      this.levelLabel = ''
       this.getData();
     },
     _notice() {
@@ -504,7 +505,7 @@ export default {
         return
       }
 
-      if (!this.levelLabel) {
+      if (!this.levelLabel && this.typeList[this.levelIndex].children && this.typeList[this.levelIndex].children.length > 0) {
 
         this.$message({
           message: '请先选择' + this.roadTypeName,
