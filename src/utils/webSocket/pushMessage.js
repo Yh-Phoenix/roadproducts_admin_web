@@ -62,6 +62,12 @@ export const connectSocket = () => {
     }
 
 
+    // Listen for possible errors
+    // 监听可能发生的错误
+    pushMessageWebSocket.addEventListener("error", function (event) {
+        console.log("WebSocket error: ", event);
+    });
+
 
 }
 
