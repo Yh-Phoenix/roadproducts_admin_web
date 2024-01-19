@@ -116,11 +116,12 @@ export function getDeptList({ parentId = '', status = '', ancestors = '', typeSt
   })
 }
 // 查询公司，默认获取当前用户公司
-export function getDeptListByUser() {
+export function getDeptListByUser(data) {
   return request({
     // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
     url: `/system/dept/listCompany`,
     method: 'get',
+    params:data
   })
 }
 // 获取公司列表(自己的那个数据)
@@ -243,7 +244,7 @@ export function messageNoticeInfo(id) {
   })
 }
 
-// 修改消息状态
+// 修改消息状态（消息已读）
 export function setMessageNoticeState(id) {
   return request({
     url: `/roadProducts/messageNotice/read/${id}`,
@@ -260,9 +261,11 @@ export function deleteMessageNotice(id) {
 }
 
 // 获取消息条数
-export function getMessageNoticeNum() {
+export function getMessageNoticeNum(data = '') {
   return request({
     url: `/roadProducts/messageNotice/getUnreadNumber`,
     method: 'get',
+    params: data
   })
 }
+

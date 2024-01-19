@@ -26,7 +26,7 @@
 
 <script>
 // 新图标库数据
-import { glyphs } from '../../assets/font_4180268_h626eyyou36/iconfont.json'
+import { glyphs } from '../../assets/font_qgqk7w4xu8/iconfont.json'
 export default {
   name: 'IconSelect',
   props: {

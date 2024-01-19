@@ -10,14 +10,37 @@ const user = {
     roles: [],
     permissions: [],
     // 未读消息
-    messageNoticeNum:0,
+    messageNoticeNum: 0,
+
+    //<弹窗数据
+    // 显示或隐藏的弹窗对象
+    isPushMessage: {},
+    // 当前弹窗的数据
+    currentPushMessageData: null,
+    // 轮询发消息 避免断开连接
+    sendTimer: null
+    // />
   },
 
   mutations: {
+    //  当前通知的数据
+    setCurrentData(state, data) {
+      state.currentPushMessageData = data
+    },
+    // 轮询的标识符修改
+    setSendTimer(state, pload) {
+      state.sendTimer = pload
+    },
+    // 展示或者隐藏弹窗 data:{ id:需要展示或者隐藏的id(currentPushMessageData里拿的businessId),isShow:true | false }
+    setIsPushMessage(state, data) {
+      state.isPushMessage = data
+    },
 
-    setMessageNoticeNum(state,num){
+
+
+    setMessageNoticeNum(state, num) {
       state.messageNoticeNum = num
-      console.log(num);
+      // console.log(num);
     },
 
     SET_USERINFO: (state, user) => {
@@ -31,7 +54,6 @@ const user = {
     },
     SET_AVATAR: (state, avatar) => {
       state.avatar = avatar
-      console.log(avatar);
     },
     SET_ROLES: (state, roles) => {
       state.roles = roles
@@ -65,7 +87,7 @@ const user = {
         getInfo().then(res => {
           const user = res.user
           const avatar = (user.avatar == "" || user.avatar == null) ? require("@/assets/images/avatar.png") : process.env.VUE_APP_BASE_API + user.avatar;
-          commit('SET_USERINFO',user)
+          commit('SET_USERINFO', user)
           if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
             commit('SET_ROLES', res.roles)
             commit('SET_PERMISSIONS', res.permissions)

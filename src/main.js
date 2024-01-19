@@ -8,7 +8,7 @@ import '@/custom-component' // 注册自定义组件
 // 图标库
 import '@/assets/iconfont/iconfont.css'
 import '@/assets/icon_fonts/iconfont.css'
-import '@/assets/font_4180268_h626eyyou36/iconfont.css'
+import '@/assets/font_qgqk7w4xu8/iconfont.css'
 
 
 import '@/styles/animate.scss'
@@ -55,6 +55,15 @@ import VueMeta from 'vue-meta'
 import DictData from '@/components/DictData'
 // 打印
 import Print from 'vue-print-nb'
+
+// 封装消息推送的websocket
+import { initWebSocket } from '@/utils/webSocket/pushMessage'
+// 全局绑定
+Vue.prototype.$connectSocket = initWebSocket;
+
+
+
+
 Vue.use(Print)
 
 // 全局方法挂载
@@ -87,13 +96,13 @@ Vue.use(Element, {
   size: Cookies.get('size') || 'medium' // set element-ui default size
 })
 // 千分符公共方法
-Vue.filter('formatNum', function(value) {
-  if(!value) return 0
+Vue.filter('formatNum', function (value) {
+  if (!value) return 0
   let num = value.toString().split('.')  //如果有小数点就进行分割
   let numFormat = ''
-  if(num[1]){   //有小数点部分
-    numFormat = num[0].replace(/(?!^)(?=(\d{3})+$)/g, ',') + '.'+ num[1]
-  }else { //无小数点部分
+  if (num[1]) {   //有小数点部分
+    numFormat = num[0].replace(/(?!^)(?=(\d{3})+$)/g, ',') + '.' + num[1]
+  } else { //无小数点部分
     numFormat = num[0].replace(/(?!^)(?=(\d{3})+$)/g, ',')
   }
   return numFormat

@@ -22,7 +22,7 @@ import Layout from '@/layout'
  * meta : {
     noCache: true                   // 如果设置为true，则不会被 <keep-alive> 缓存(默认 false)
     title: 'title'                  // 设置该路由在侧边栏和面包屑中展示的名字
-    icon: 'svg-name'                // 设置该路由的图标，对应路径src/assets/icons/svg
+    icon: 'svg-name'                // 设置该路由的图标，对应路径src/assets/icons/svg           //2024-01-17 已修改为图标库的类名
     breadcrumb: false               // 如果设置为false，则不会在breadcrumb面包屑中显示
     activeMenu: '/system/user'      // 当路由设置了该属性，则会高亮相对应的侧边栏。
   }
@@ -93,6 +93,32 @@ export const constantRoutes = [
     ]
   },
 
+  // 赔补偿打印页
+  {
+    path: '/compensationManagement/print',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/print',
+        component: () => import('@/views/compensation/list/print'),
+      },
+    ]
+  },
+  // 赔补偿月报表页
+  {
+    path: '/compensationManagement/monthStatist',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/monthStatist',
+        component: () => import('@/views/compensation/list/monthStatist'),
+      },
+    ]
+  },
+
+
   // 车辆轨迹地图详情页
   {
     path: '/interface/laneRouteMap',
@@ -119,6 +145,7 @@ export const constantRoutes = [
   //   ]
   // },
 
+
   {
     path: '',
     component: Layout,
@@ -128,10 +155,24 @@ export const constantRoutes = [
         path: 'index',
         component: () => import('@/views/index'),
         name: 'Index',
-        meta: { title: '首页', icon: 'dashboard', affix: true }
+        meta: { title: '首页', icon: 'fangzi', affix: true }
       }
     ]
   },
+  // 我的工作菜单
+  // {
+  //   path: '/myWorkbench',
+  //   component: Layout,
+  //   redirect: 'myWorkbench',
+  //   children: [
+  //     {
+  //       path: '/myWorkbench',
+  //       name: 'MyWorkbench',
+  //       component: () => import('@/views/myWorkbench'),
+  //       meta: { title: '我的工作', icon: 'a-gongzuotai4', affix: true }
+  //     },
+  //   ]
+  // },
   {
     path: '/user',
     component: Layout,

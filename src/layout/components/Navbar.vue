@@ -1,6 +1,6 @@
 <template>
   <div class="navbar">
-    
+
     <hamburger id="hamburger-container" :is-active="sidebar.opened" class="hamburger-container"
       @toggleClick="toggleSideBar" />
 
@@ -71,16 +71,24 @@ import Search from "@/components/HeaderSearch";
 import RuoYiGit from "@/components/RuoYi/Git";
 import RuoYiDoc from "@/components/RuoYi/Doc";
 import { getMessageNoticeNum } from "@/api/common.js";
-import {onlineAndLoginNumber} from '@/api/home.js'
+import { onlineAndLoginNumber } from '@/api/home.js'
 
 export default {
   data() {
     return {
       // messageNoticeNum: '',
       timer: null,
-      olineNumber:null,
-      loginNumber:null
+      olineNumber: null,
+      loginNumber: null
     };
+  },
+  watch: {
+    isPushMessage(n) {
+      console.log(n);
+      if (n) {
+        this.notificationFn()
+      }
+    }
   },
   components: {
     Breadcrumb,
@@ -94,7 +102,7 @@ export default {
   },
   computed: {
     ...mapGetters(["sidebar", "avatar", "device"]),
-    ...mapState(['messageNoticeNum']),
+    ...mapState(['messageNoticeNum', 'isPushMessage']),
     setting: {
       get() {
         return this.$store.state.settings.showSettings;
@@ -119,7 +127,7 @@ export default {
     getMessageNoticeNum().then(({ data }) => {
       this.modifyMessageNoticeNum(data)
     })
-    onlineAndLoginNumber().then(res=>{
+    onlineAndLoginNumber().then(res => {
       this.olineNumber = res.data.olineNumber
       this.loginNumber = res.data.loginNumber
     })
@@ -128,6 +136,23 @@ export default {
 
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
+
+
+    notificationFn() {
+      const h = this.$createElement
+      this.notifyInstance = this.$notify({
+        title: '数据处理进度',
+        duration: 0,
+        dangerouslyUseHTMLString: true,
+        message: h('pushMessage', { // 使用自定义组件
+          ref: 'pushMessage',
+          props: {
+            // progress: this.progress,
+            // ...this.hiveData,
+          },
+        }),
+      })
+    },
 
     // 轮询获取未读消息
     pollingGetNum() {
@@ -157,6 +182,8 @@ export default {
         type: "warning",
       })
         .then(() => {
+          window.pushMessageWebSocket.onclose()
+          window.pushMessageWebSocket = undefined
           this.$store.dispatch("LogOut").then(() => {
             location.href = "/index";
           });
@@ -211,33 +238,38 @@ export default {
   background-image: url('../../../src/assets/images/headbg2.jpg');
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  .login-person{
-    display:flex;
-    position:absolute;
-    top:28%;
-    left:80%;
-    .people-p{
-      margin:0 52px 0 0;
+
+  .login-person {
+    display: flex;
+    position: absolute;
+    top: 28%;
+    left: 80%;
+
+    .people-p {
+      margin: 0 52px 0 0;
       font-size: 14px;
       font-weight: 400;
       color: #FFFFFF;
+
       &::before {
-                    content: "";
-                    width: 8px;
-                    height: 8px;
-                    background: #1AB74A;
-                    opacity: 1;
-                    position: absolute;
-                    left: -20px;
-                    top: 24%;
-                    border-radius: 50%;
-                }
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: #1AB74A;
+        opacity: 1;
+        position: absolute;
+        left: -20px;
+        top: 24%;
+        border-radius: 50%;
+      }
     }
-    .num-p{
-      display:flex;
-      align-items:center;
+
+    .num-p {
+      display: flex;
+      align-items: center;
     }
   }
+
   .hamburger-container {
     line-height: 46px;
     height: 100%;

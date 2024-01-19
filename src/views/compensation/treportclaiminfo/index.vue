@@ -116,10 +116,12 @@
             </el-form-item>
             <el-form-item label="事故位置" prop="accidentLocationKm">
               <div style="display: flex;">
-                <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 120px;">
+                <div class="accident-position">
+                <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px;">
                   <template slot="prepend">{{ ruleForm.rampCode }}K</template>
                 </el-input>
-                <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 100px;">
+                </div>
+                <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px;">
                   <template slot="prepend">+</template>
                 </el-input>
               </div>
@@ -140,10 +142,12 @@
 
           <el-form-item label="事故位置" prop="accidentLocationKm" v-if="ruleForm.accidentLocationType != 2">
             <div style="display: flex;">
-              <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 150px;">
+              <div class="accident-position">
+              <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px;">
                 <template slot="prepend">K</template>
               </el-input>
-              <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 95px;">
+              </div>
+              <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px;">
                 <template slot="prepend">+</template>
               </el-input>
             </div>
@@ -316,6 +320,7 @@ export default {
         accidentDesc: "",
         accidentLocationType: "",
         accidentRoad: "",
+        accidentRoadId:null,
         claimType: "",
         accidentType: "",
         date: moment(new Date()).format("YYYY-MM-DD"),
@@ -457,6 +462,7 @@ export default {
     changesgld(value) {
       this.ldfx = this.sgldList.filter(e => e.id == value)[0]?.ldfxList
       this.ruleForm.accidentLocationType = ''
+      this.ruleForm.accidentRoadId = value
     },
     // 选择所属互通
     changessht() {
@@ -833,6 +839,12 @@ export default {
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   margin-top: 23px;
+}
+.accident-position{
+  ::v-deep .el-input__inner{
+    border-top-right-radius:0;
+    border-bottom-right-radius: 0;
+  }
 }
 
 .list {

@@ -89,8 +89,8 @@
                             <div class="clearTop-div"></div>
                         </div>
                         <div class="clearTop_one clearTop_three">
-                            <span class="clearTop_span">平均完成时间</span>
-                            <p class="clearTop_p">{{ qzData.avgCompletionTime }}分钟</p>
+                            <span class="clearTop_span">平均作业时间</span>
+                            <p class="clearTop_p">{{ qzData.avgJobTime }}分钟</p>
                             <div class="clearTop-div"></div>
                         </div>
                     </div>
@@ -331,7 +331,6 @@ import { getDeptList, getDeptListByUser } from '@/api/common.js'
 import { getInfo, reqGetCount } from '@/api/clearanceRescue/index.js'
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 import moment from "moment";
-import Cookies from "js-cookie";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import AnaysisTable from '@/components/AnaysisTable'
 export default {
@@ -407,7 +406,7 @@ export default {
         // 获取公司类型
         this.getDptData()
 
-        // this.webSocketFn()
+        this.webSocketFn()
 
         let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
         if (flag == -1) {
@@ -426,17 +425,11 @@ export default {
     methods: {
 
         webSocketFn() {
-            let token = Cookies.get('Admin-Token')
-            // let url = `${process.env.VUE_APP_BASE_API}/ws-connect?Authorization=Bearer ${token}`
-            let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
 
-            let ws = new WebSocket(url);
-            ws.onmessage = (evt => {
-                if (evt.data) {
-                    console.log(evt);
-                    console.log(JSON.parse(evt.data));
-                }
-            })
+
+            if (!window.webSocket) {
+                this.$connectSocket();
+            }
 
 
         },
@@ -486,7 +479,7 @@ export default {
                         type: 'pie',
                         center: ['30%', '50%'],
                         radius: '80%',
-                        data: pieData,      
+                        data: pieData,
                         label: {
                             show: false,
                         },
@@ -689,9 +682,9 @@ export default {
         },
         // 条件筛选查询
         filterQueryFn(propsObj) {
-            if(propsObj.startTime){
-                propsObj.beginTime = propsObj.startTime+' 00:00:00'
-                propsObj.endTime = propsObj.endTime+' 23:59:59'
+            if (propsObj.startTime) {
+                propsObj.beginTime = propsObj.startTime + ' 00:00:00'
+                propsObj.endTime = propsObj.endTime + ' 23:59:59'
             }
             propsObj.companyType = this.formInline.companyType == 102 ? 2 : this.formInline.companyType == 101 ? 1 : '';
             propsObj = { ...this.formInline, ...propsObj }
