@@ -767,7 +767,7 @@ export default {
             // 点击查看进行中工单按钮进去的
             if (!data) {
                 this.$router.push({
-                    path: "/roadSecurity/laneRouteMap",
+                    path: "/interface/laneRouteMap",
                 })
                 return
             }
@@ -783,7 +783,7 @@ export default {
             })
 
             this.$router.push({
-                path: "/roadSecurity/laneRouteMap",
+                path: "/interface/laneRouteMap",
                 query: {
                     type: this.info.type,
                     id: this.info.id,

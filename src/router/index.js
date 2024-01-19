@@ -93,6 +93,19 @@ export const constantRoutes = [
     ]
   },
 
+  // 车辆轨迹地图详情页
+  {
+    path: '/interface/laneRouteMap',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/interface/laneRouteMap',
+        component: () => import('@/views/roadSecurity/laneRouteMap.vue'),
+      },
+    ]
+  },
+
 
   //   {
   //   path: '/allMessage',

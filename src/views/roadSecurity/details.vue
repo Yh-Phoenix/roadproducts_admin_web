@@ -830,7 +830,7 @@ export default {
     toLaneRouteMap(row) {
       // console.log(row);
       this.$router.push({
-        path: "/roadSecurity/laneRouteMap",
+        path: "/interface/laneRouteMap",
         query: {
           type: 1,
           id: row.id,

@@ -196,12 +196,12 @@
               <el-table-column fixed prop="date" label="路面长度(m)" width="100">
                 <template slot-scope="scope">
                   <el-input v-model="scope.row.highWayLength" @blur='setNums()'
-                    oninput="value=value.replace(/[^0-9]/g,'')"></el-input>
+                    oninput="value=value.replace(/[^0-9]\./g,'')"></el-input>
                 </template>
               </el-table-column>
               <el-table-column fixed prop="date" label="路面宽度(m)" width="100">
                 <template slot-scope="scope">
-                  <el-input v-model="scope.row.highWayWidth" oninput="value=value.replace(/[^0-9]/g,'')"></el-input>
+                  <el-input v-model="scope.row.highWayWidth" oninput="value=value.replace(/[^0-9]\./g,'')"></el-input>
                 </template>
               </el-table-column>
               <el-table-column v-if="isBtn" fixed="right" label="操作" width="90">
