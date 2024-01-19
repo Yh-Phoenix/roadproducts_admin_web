@@ -62,7 +62,7 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <i class="message_icon"></i>
-                                    消息内容
+                                    <span class="message_text">消息内容消息内容</span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：张三</span>
@@ -98,7 +98,7 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <i class="message_icon"></i>
-                                    消息内容
+                                    <span class="message_text">消息内容消息内容</span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：张三</span>
@@ -118,11 +118,175 @@
                 </div>
                 <div class="card">
 
+                    <div class="card_item">
+                        <HeaderTitle :title="'待审核（132）'">
+                        </HeaderTitle>
+
+                        <div class="item_content">
+
+                            <div class="item_list">
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card_item">
+                        <HeaderTitle :title="'待审核（132）'">
+                        </HeaderTitle>
+
+                        <div class="item_content">
+
+                            <div class="item_list">
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
             </div>
 
             <div class="row_content">
                 <div class="card">
+
+                    <div class="card_title">
+                        <HeaderTitle :title="'系统公告'">
+                        </HeaderTitle>
+                        <span class="more_text">更多>>></span>
+                    </div>
+
+                    <div class="message_list">
+
+                        <div class="message_content">
+
+                            <div class="message_content_left">
+                                <div class="top_message">
+                                    <i class="message_icon"></i>
+                                    <span
+                                        class="message_text">消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容</span>
+                                </div>
+                                <div class="bottom_message_information">
+                                    <span>发送人：张三</span>
+                                    <span>发送时间：2024-02-09</span>
+                                </div>
+                            </div>
+
+                            <div class="message_content_right">
+                                查看
+                            </div>
+
+                        </div>
+
+
+                        <div class="message_content">
+
+                            <div class="message_content_left">
+                                <div class="top_message">
+                                    <i class="message_icon"></i>
+                                    <span class="message_text">消息内容消息内容</span>
+                                </div>
+                                <div class="bottom_message_information">
+                                    <span>发送人：张三</span>
+                                    <span>发送时间：2024-02-09</span>
+                                </div>
+                            </div>
+
+                            <div class="message_content_right">
+                                查看
+                            </div>
+
+                        </div>
+
+                        <div class="message_content">
+
+                            <div class="message_content_left">
+                                <div class="top_message">
+                                    <i class="message_icon"></i>
+                                    <span class="message_text">消息内容消息内容</span>
+                                </div>
+                                <div class="bottom_message_information">
+                                    <span>发送人：张三</span>
+                                    <span>发送时间：2024-02-09</span>
+                                </div>
+                            </div>
+
+                            <div class="message_content_right">
+                                查看
+                            </div>
+
+                        </div>
+                        <div class="message_content">
+
+                            <div class="message_content_left">
+                                <div class="top_message">
+                                    <i class="message_icon"></i>
+                                    <span class="message_text">消息内容消息内容</span>
+                                </div>
+                                <div class="bottom_message_information">
+                                    <span>发送人：张三</span>
+                                    <span>发送时间：2024-02-09</span>
+                                </div>
+                            </div>
+
+                            <div class="message_content_right">
+                                查看
+                            </div>
+
+                        </div>
+                        <div class="message_content">
+
+                            <div class="message_content_left">
+                                <div class="top_message">
+                                    <i class="message_icon"></i>
+                                    <span class="message_text">消息内容消息内容</span>
+                                </div>
+                                <div class="bottom_message_information">
+                                    <span>发送人：张三</span>
+                                    <span>发送时间：2024-02-09</span>
+                                </div>
+                            </div>
+
+                            <div class="message_content_right">
+                                查看
+                            </div>
+
+                        </div>
+
+                    </div>
+
 
                 </div>
                 <div class="card">
@@ -194,6 +358,10 @@ export default {
 
                 &:nth-child(2n) {
                     margin-left: 15px;
+                    background-color: #ecf0f4;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
                 }
 
 
@@ -282,6 +450,45 @@ export default {
                         }
                     }
                 }
+
+
+
+                .card_item {
+                    // height: 210px;
+                    flex: 1;
+                    background-color: #fff;
+
+                    &:last-child {
+                        margin-top: 15px;
+                    }
+
+                    .item_content {
+                        height: calc(80% - 28px);
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+
+                        .item_list {
+                            display: flex;
+                            align-items: center;
+                            width: 100%;
+                            text-align: center;
+
+                            .item {
+                                flex: 1;
+
+                                p {
+                                    font-size: 22px;
+                                    color: #ff7d00;
+                                    font-weight: bold;
+                                    cursor: pointer;
+                                }
+                            }
+                        }
+
+                    }
+                }
+
             }
         }
 
