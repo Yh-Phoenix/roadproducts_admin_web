@@ -3,7 +3,7 @@
   <div class="app-container">
     <el-tabs v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="路赔信息" name="lpxx"></el-tab-pane>
-      <el-tab-pane label="路赔月报" name="lpyb"></el-tab-pane>
+      <el-tab-pane label="路赔月报" v-if="isShowMonthReport" name="lpyb"></el-tab-pane>
     </el-tabs>
     <!-- 路赔信息展示 -->
     <div v-show="activeName == 'lpxx'">
@@ -13,7 +13,7 @@
             <el-col :span="6">
               <el-form-item label="单位名称" prop="companyDesc">
                 <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
-                <el-select v-model="formInline.companyId" placeholder="请选择单位名称" @change="companyChange">
+                <el-select clearable v-model="formInline.companyId" placeholder="请选择单位名称" @change="companyChange">
                   <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
                   </el-option>
                 </el-select>
@@ -36,14 +36,22 @@
             </el-col>
             <el-col :span="6">
               <el-form-item label="审核状态" prop="companyDesc">
-                <el-select v-model="formInline.reviewStatus" placeholder="请选择">
+                <el-select v-model="formInline.reviewStatus" placeholder="请选择" clearable>
                   <el-option v-for="item in auditList" :key="item.id" :label="item.label" :value="item.id">
                   </el-option>
                 </el-select>
               </el-form-item>
             </el-col>
+            <el-col :span="6">
+              <el-form-item label="工单状态" prop="statusList">
+                <el-select v-model="formInline.statusList" placeholder="请选择" clearable>
+                  <el-option v-for="item in dict.type.lp_status" :key="item.value" :label="item.label" :value="item.value">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
             <el-form-item label="办结情况" prop="companyDesc">
-              <el-select v-model="formInline.completeStatus" placeholder="请选择">
+              <el-select v-model="formInline.completeStatus" placeholder="请选择" clearable>
                 <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
                 </el-option>
               </el-select>
@@ -53,8 +61,12 @@
               </el-date-picker>
             </el-form-item>
             <el-form-item label="月份" prop="companyDesc">
-              <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" :picker-options="pickerOptions">
-              </el-date-picker>
+              <el-select v-model="month" placeholder="请选择">
+                <el-option v-for="item in monthList" :key="item.id" :label="item.month" :value="item.id">
+                </el-option>
+              </el-select>
+              <!-- <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" :picker-options="pickerOptions">
+              </el-date-picker> -->
             </el-form-item>
             <el-form-item>
               <el-button type="primary" @click="handleQuery">查询</el-button>
@@ -73,8 +85,8 @@
       <!-- 表格数据 -->
       <div style="width: 100%;">
         <vxe-grid highlight-hover-row stripe :auto-resize="true" max-height="600" @page-change="handlePageChange"
-          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter :footerMethod="footerMethod"
-          @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange">
+          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
+          :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange">
           <template #option="{ row }">
             <el-row>
               <!-- <el-col :span="6">
@@ -106,10 +118,10 @@
               <el-col :span="8" v-if="row.businessStatus == 0 || row.businessStatus == 1">
                 <span @click="toFileUpPages(row)" class="click-sapn">文书</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == 3">
+              <el-col :span="8" v-if="row.businessStatus == 3" v-hasPermi="['compensation:list:auditing']">
                 <span class="click-sapn" @click="handleAuditDetail(row, true)">审核</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == 4">
+              <el-col :span="8" v-if="row.businessStatus == 4" v-hasPermi="['compensation:list:fallback']">
                 <span class="click-sapn" @click="handleFallback(row)">回退</span>
               </el-col>
             </el-row>
@@ -140,30 +152,108 @@
 </template>
 
 <script>
-import { getReportClaimList, removeWorkOrder, getRoadClaimInfo,getRoadClaimTotal } from "@/api/compensation/anaysis.js";
+import { getReportClaimList, removeWorkOrder, getRoadClaimInfo, getRoadClaimTotal } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
 import MonthReport from './MonthReport.vue'
 import moment from 'moment'
 export default {
+  dicts: ['lp_status'],
   name: 'List',
   data() {
     const that = this
     return {
+      isShowMonthReport: false,
+
+      monthList: [
+        {
+          month: '一月',
+          id: '01'
+        },
+        {
+          month: '二月',
+          id: '02'
+        },
+        {
+          month: '三月',
+          id: '03'
+        },
+        {
+          month: '四月',
+          id: '04'
+        },
+        {
+          month: '五月',
+          id: '05'
+        },
+        {
+          month: '六月',
+          id: '06'
+        },
+        {
+          month: '七月',
+          id: '07'
+        },
+        {
+          month: '八月',
+          id: '08'
+        },
+        {
+          month: '九月',
+          id: '09'
+        },
+        {
+          month: '十月',
+          id: '10'
+        },
+        {
+          month: '十一月',
+          id: '11'
+        },
+        {
+          month: '十二月',
+          id: '12'
+        },
+      ],
+
+      workStatusList: [
+        {
+          label: '待完善',
+          code: 0,
+        },
+        {
+          label: '待改正',
+          code: 1,
+        },
+        {
+          label: '待审核',
+          code: 3,
+        },
+        {
+          label: '已完结',
+          code: 4,
+        },
+        {
+          label: '未完结',
+          code: 2,
+        },
+      ],
+
       // 存放复选框选中数据的id
       deleteList: [],
       // 导航栏
       activeName: 'lpxx',
       footerData: [
-                ['', '合计','数量','','','','','','','','万元']
-              ],
-        formInline: {
-          companyId: null,
-          orgId: null,
-          accidentRoadId: null,
-          reviewStatus: null,
-          completeStatus: null,
-          timeType: null,
-          statDateStr: null
+        ['', '合计', '数量', '', '', '', '', '', '', '', '万元']
+      ],
+      formInline: {
+        companyId: null,
+        orgId: null,
+        accidentRoadId: null,
+        reviewStatus: null,
+        completeStatus: null,
+        timeType: null,
+        statDateStr: null,
+        statusList: null
       },
       // 月份
       month: null,
@@ -172,7 +262,7 @@ export default {
       // 限制月份选择器
       pickerOptions: {
         disabledDate(time) {
-          if(that.year){
+          if (that.year) {
             const currentYear = new Date(that.year).getFullYear();
             const selectedYear = time.getFullYear();
             return selectedYear !== currentYear; // 只能选择当前年份的月份
@@ -233,7 +323,7 @@ export default {
           title: "事件描述",
           field: "accidentDesc",
           align: "center",
-          width: 380
+          width: 340
         },
         {
           title: "应收金额(元)",
@@ -245,13 +335,19 @@ export default {
           title: "实收金额(元)",
           field: "receivedAmount",
           align: "center",
-          width: 100,
+          width: 80,
         },
         {
           title: "未收金额(元)",
           field: "unreceivedAmount",
           align: "center",
-          width: 100,
+          width: 80,
+        },
+        {
+          title: "工单状态",
+          field: "businessStatusDesc",
+          align: "center",
+          width: 80,
         },
         {
           title: "办结状态",
@@ -307,6 +403,13 @@ export default {
     };
   },
   mounted() {
+    this.isShowMonthReport = false
+
+    this.$store.getters.permissions.map(t => {
+      if (t == 'compensation:list:monthReport'||t=='*') {
+        this.isShowMonthReport = true
+      }
+    })
     this.getData();
     getDeptListByUser().then(
       res => {
@@ -315,13 +418,13 @@ export default {
     )
   },
   methods: {
-    yearChange(){
+    yearChange() {
       this.month = null
     },
-    footerMethod () {
-          // 接收二维数组
-          return this.footerData
-        },
+    footerMethod() {
+      // 接收二维数组
+      return this.footerData
+    },
     // 跳转审核页面
     handleAuditDetail(data, approve) {
       this.$router.push({
@@ -399,11 +502,11 @@ export default {
     exportList() {
       if (this.month) {
         this.formInline.timeType = 'MONTH'
-        this.formInline.statDateStr = this.month
+        this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
       } else if (this.year) {
         this.formInline.timeType = 'YEAR'
         this.formInline.statDateStr = this.year
-      }else{
+      } else {
         this.formInline.timeType = null
         this.formInline.statDateStr = null
       }
@@ -411,10 +514,12 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
+        statusList: this.formInline.statusList || this.formInline.statusList == 0 ? [this.formInline.statusList] : null
+
       };
       this.download('/roadProducts/tReportClaimInfo/queryExport', {
-          ...param
-        }, `路产赔偿信息.xlsx`)
+        ...param
+      }, `路产赔偿信息.xlsx`)
     },
     toPages(data = {}, type) {
       this.$router.push({
@@ -449,7 +554,9 @@ export default {
         reviewStatus: null,
         completeStatus: null,
         timeType: null,
-        statDateStr: null
+        statDateStr: null,
+        statusList: null,
+
       },
         this.year = null,
         this.mongth = null
@@ -464,11 +571,11 @@ export default {
       this.table.loading = true;
       if (this.month) {
         this.formInline.timeType = 'MONTH'
-        this.formInline.statDateStr = this.month
+        this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
       } else if (this.year) {
         this.formInline.timeType = 'YEAR'
         this.formInline.statDateStr = this.year
-      }else{
+      } else {
         this.formInline.timeType = null
         this.formInline.statDateStr = null
       }
@@ -476,14 +583,16 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
+        statusList: this.formInline.statusList || this.formInline.statusList == 0 ? [this.formInline.statusList] : null
       };
+      console.log(param);
       const res = await getRoadClaimInfo(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       // 合计
       const sum = await getRoadClaimTotal(param)
       console.log(sum);
-      this.footerData[0][3] = sum.data.totalCnt+'起事件'
+      this.footerData[0][3] = sum.data.totalCnt + '起事件'
       this.footerData[0][7] = sum.data.ysTotalAmt
       this.footerData[0][8] = sum.data.ssTotalAmt
       this.footerData[0][9] = sum.data.wsTotalAmt
@@ -549,7 +658,7 @@ export default {
   components: {
     MonthReport
   },
-  computed:{
+  computed: {
   }
 };
 </script>

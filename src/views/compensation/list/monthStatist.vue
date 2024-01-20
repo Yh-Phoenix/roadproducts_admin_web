@@ -3,7 +3,8 @@
     <div class="container">
         <el-button @click="$router.go(-1)">返回</el-button>
         <h1 style="text-align: center;">集团辖区高速公路路产赔偿情况统计表</h1>
-        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{ formInline.companyId != 10030? CompanyName:'大同高速公路管理有限公司'
+        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{ formInline.companyId != 10030 ?
+            CompanyName : '大同高速公路管理有限公司'
         }}</div>
         <el-form :inline="true" :model="formInline" class="demo-form-inline">
             <!-- <el-form-item label="单位名称" prop="companyDesc">
@@ -191,22 +192,39 @@ export default {
                 sumRate: 0
             }
             res.data.list.map((item) => {
-                obj.thisClaimCnt += item.thisClaimCnt
-                obj.thisHandleCnt += item.thisHandleCnt
-                obj.thisUnHandleCnt += item.thisUnHandleCnt
-                obj.thisHandleRate += item.thisHandleRate
-                obj.thisTotalAmount += item.thisTotalAmount
-                obj.thisReceivedAmount += item.thisReceivedAmount
-                obj.thisUnReceivedAmount += item.thisUnReceivedAmount
-                obj.sumClaimCnt += item.sumClaimCnt
-                obj.sumHandleCnt += item.sumHandleCnt
-                obj.sumUnHandleCnt += item.sumUnHandleCnt
-                obj.sumHandleRate += item.sumHandleRate
-                obj.sumTotalAmount += item.sumTotalAmount
-                obj.sumReceivedAmount += item.sumReceivedAmount
-                obj.sumUnReceivedAmount += item.sumUnReceivedAmount
-                obj.sumRate += item.sumRate
+                obj.thisClaimCnt += Number(item.thisClaimCnt)
+                obj.thisHandleCnt += Number(item.thisHandleCnt)
+                obj.thisUnHandleCnt += Number(item.thisUnHandleCnt)
+                obj.thisHandleRate += Number(item.thisHandleRate)
+                obj.thisTotalAmount += Number(item.thisTotalAmount)
+                obj.thisReceivedAmount += Number(item.thisReceivedAmount)
+                obj.thisUnReceivedAmount += Number(item.thisUnReceivedAmount)
+                obj.sumClaimCnt += Number(item.sumClaimCnt)
+                obj.sumHandleCnt += Number(item.sumHandleCnt)
+                obj.sumUnHandleCnt += Number(item.sumUnHandleCnt)
+                obj.sumHandleRate += Number(item.sumHandleRate)
+                obj.sumTotalAmount += Number(item.sumTotalAmount)
+                obj.sumReceivedAmount += Number(item.sumReceivedAmount)
+                obj.sumUnReceivedAmount += Number(item.sumUnReceivedAmount)
+                obj.sumRate += Number(item.sumRate)
+
             })
+
+            let arr = ['thisClaimCnt',
+                'thisHandleCnt',
+                'thisUnHandleCnt',
+                'sumClaimCnt',
+                'sumHandleCnt',
+                'sumUnHandleCnt',
+                'companyDesc']
+
+            for (const key in obj) {
+                if (arr.indexOf(key) == -1) {
+                    obj[key] = obj[key].toFixed(2)
+
+                }
+            }
+
             res.data.list.push(obj)
             this.table.datas = res.data.list
             this.docNarrative = res.data.content.split('\n')
@@ -218,7 +236,7 @@ export default {
         },
         // 导出数据
         exportData() {
-            this.download('/roadProducts/tReportClaimInfo/queryExport', {
+            this.download('/statistics/lp/monthTotalStatExport', {
                 ...this.formInline
             }, `路产赔偿情况统计表.xlsx`)
         }
@@ -233,4 +251,5 @@ export default {
 ::v-deep .row-green {
     //   background-color: #187;
     color: red;
-}</style>
+}
+</style>
