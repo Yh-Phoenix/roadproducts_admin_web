@@ -211,7 +211,7 @@ export default {
             children: [
               { field: 'xcJCCount', title: '轿车', align: "center", },
               { field: 'xcPKCCount', title: '皮卡车', align: "center", },
-              { field: 'xcQTCount', title: '合计', align: "center", },
+              { field: 'xcQTCount', title: '其他', align: "center", },
             ]
           }]
         },
