@@ -221,12 +221,12 @@ export default {
         },
         {
           title: "连接线长度",
-          field: "linkWidth",
+          field: "linkLength",
           align: "center",
         },
         {
           title: "连接线宽度",
-          field: "linkLength",
+          field: "linkWidth",
           align: "center",
         },
         {
