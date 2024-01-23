@@ -27,15 +27,16 @@
       </div>
 
       <slot></slot>
-
-      <el-button
+      <el-row style="padding: 40px 0 20px;">
+        </el-row>
+      <!-- <el-button
         style="margin-top: 40px"
         @click="setAdd"
         icon="el-icon-plus"
         type="primary"
         >新增</el-button
       >
-      <el-divider></el-divider>
+      <el-divider></el-divider> -->
       <vxe-grid
         highlight-hover-row
         stripe
@@ -56,8 +57,8 @@
 
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
-          <el-button type="text" @click="handleEdit(row)">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)">删除</el-button>
+          <!-- <el-button type="text" @click="handleEdit(row)">编辑</el-button>
+          <el-button type="text" @click="handleDel(row)">删除</el-button> -->
         </template>
       </vxe-grid>
     </div>
