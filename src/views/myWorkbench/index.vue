@@ -544,7 +544,7 @@ export default {
             this.createData[3].cntInProgress = data.inProgress.slCnt
             this.createData[3].toBeReviewed = data.toBeReviewed.slCnt
 
-            console.log(data);
+            // console.log(data);
         },
 
         getData() {
