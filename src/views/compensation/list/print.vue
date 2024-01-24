@@ -100,7 +100,7 @@ export default {
 
             if (this.$route.query.companyId) {
                 this.parmas.companyId = this.$route.query.companyId
-                this.parmas.companyName = this.$route.query.companyName
+                this.parmas.companyName = this.$route.query.companyFullName || this.$route.query.companyName
                 this.parmas.statDateStr = this.$route.query.date
                 this.status = this.$route.query.status
             }
@@ -193,6 +193,7 @@ html {
     padding: 15px;
     // background-color: #ecf0f4;
     background-color: #fff;
+
     .title {
         margin-bottom: 8px;
 

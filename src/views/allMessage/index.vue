@@ -12,15 +12,13 @@
           <vxe-grid @page-change="handlePageChange" :pager-config="tableData.page" ref="laneMonitorXTable"
             highlight-hover-row border show-overflow show-header-overflow sync-resize auto-resize
             class="vxe-table-element" :max-height="800" :loading="tableData.loading" :columns="tableData.tableColumns"
-            :data="announcementMessageList" @checkbox-all="
-              ({ selection }) => {
+            :data="announcementMessageList" @checkbox-all="({ selection }) => {
                 selections = selection;
               }
-            " @checkbox-change="
-  ({ selection }) => {
-    selections = selection;
-  }
-">
+              " @checkbox-change="({ selection }) => {
+      selections = selection;
+    }
+    ">
             <template #attachName="{ row }">
               <span @click="download(row.attachId, i, a)" style="color: #1890ff; cursor: pointer; margin-right: 5px"
                 v-for="(a, i) in row.attachName" :key="a">{{ a }}</span>
@@ -57,15 +55,13 @@
           <vxe-grid @page-change="handlePageChange2" :pager-config="tableData2.page" ref="laneMonitorXTable"
             highlight-hover-row border show-overflow show-header-overflow sync-resize auto-resize
             class="vxe-table-element" :max-height="800" :loading="tableData2.loading" :columns="tableData2.tableColumns"
-            :data="businessMessages" @checkbox-all="
-              ({ selection }) => {
+            :data="businessMessages" @checkbox-all="({ selection }) => {
                 selections = selection;
               }
-            " @checkbox-change="
-  ({ selection }) => {
-    selections = selection;
-  }
-">
+              " @checkbox-change="({ selection }) => {
+      selections = selection;
+    }
+    ">
             <template #attachName="{ row }">
               <span @click="download(row.attachId, i, a)" style="color: #1890ff; cursor: pointer; margin-right: 5px"
                 v-for="(a, i) in row.attachName" :key="a">{{ a }}</span>
@@ -218,7 +214,7 @@
 </template>
 
 <script>
-import {mapMutations } from "vuex";
+import { mapMutations } from "vuex";
 
 import uploadFile from "@/components/upload/uploadFile";
 import {

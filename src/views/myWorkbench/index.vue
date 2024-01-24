@@ -17,101 +17,27 @@
 
                     <div class="message_list">
 
-                        <div class="message_content">
+                        <div class="message_content" v-for="t in announcementMessageList" :key="t.id">
 
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <i class="message_icon"></i>
-                                    <span
-                                        class="message_text">消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容</span>
+                                    <span class="message_text">{{ t.content }}</span>
                                 </div>
                                 <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
+                                    <span>发送人：{{ t.senderName }}</span>
+                                    <span>发送时间：{{ t.updateTime }}</span>
                                 </div>
                             </div>
 
-                            <div class="message_content_right">
+                            <div class="message_content_right" @click="messageDetails(t)">
                                 查看
                             </div>
 
                         </div>
 
 
-                        <div class="message_content">
 
-                            <div class="message_content_left">
-                                <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    消息内容
-                                </div>
-                                <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
-                                </div>
-                            </div>
-
-                            <div class="message_content_right">
-                                查看
-                            </div>
-
-                        </div>
-
-                        <div class="message_content">
-
-                            <div class="message_content_left">
-                                <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    <span class="message_text">消息内容消息内容</span>
-                                </div>
-                                <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
-                                </div>
-                            </div>
-
-                            <div class="message_content_right">
-                                查看
-                            </div>
-
-                        </div>
-
-                        <div class="message_content">
-
-                            <div class="message_content_left">
-                                <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    消息内容
-                                </div>
-                                <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
-                                </div>
-                            </div>
-
-                            <div class="message_content_right">
-                                查看
-                            </div>
-
-                        </div>
-                        <div class="message_content">
-
-                            <div class="message_content_left">
-                                <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    <span class="message_text">消息内容消息内容</span>
-                                </div>
-                                <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
-                                </div>
-                            </div>
-
-                            <div class="message_content_right">
-                                查看
-                            </div>
-
-                        </div>
 
                     </div>
 
@@ -126,22 +52,11 @@
                         <div class="item_content">
 
                             <div class="item_list">
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
+                                <div class="item" v-for="(t, i) in createData" :key="i + Date.now()">
+                                    <p>{{ t.toBeReviewed }}</p>
+                                    <span>{{ t.title }}</span>
                                 </div>
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
-                                </div>
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
-                                </div>
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
-                                </div>
+
                             </div>
 
                         </div>
@@ -149,28 +64,17 @@
                     </div>
 
                     <div class="card_item">
-                        <HeaderTitle :title="'待审核（132）'">
+                        <HeaderTitle :title="'执行中（132）'">
                         </HeaderTitle>
 
                         <div class="item_content">
 
                             <div class="item_list">
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
+                                <div class="item" v-for="(t, i) in createData" :key="i + Date.now() * 10">
+                                    <p style="color: #25a275;">{{ t.cntInProgress }}</p>
+                                    <span>{{ t.title }}</span>
                                 </div>
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
-                                </div>
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
-                                </div>
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
-                                </div>
+
                             </div>
 
                         </div>
@@ -180,7 +84,50 @@
                 </div>
             </div>
 
+            <el-dialog class="message_dialog" :visible.sync="isShowMessageDetails" width="40%" :before-close="handleClose">
+                <span slot="title" class="dialog-title">
+                    消息详情
+                </span>
+                <div class="message_details">
+
+                    <div class="message_details_conten">
+                        <div class="content_left">发送人:</div>
+                        <div class="content_right">系统</div>
+                    </div>
+
+                    <div class="message_details_conten">
+                        <div class="content_left">发送人:</div>
+                        <div class="content_right">系统</div>
+                    </div>
+
+                    <div class="message_details_conten">
+                        <div class="content_left">发送人:</div>
+                        <div class="content_right">系统</div>
+                    </div>
+
+                    <div class="message_details_conten">
+                        <div class="content_left">发送人:</div>
+                        <div class="content_right">系统</div>
+                    </div>
+
+                    <div class="message_details_conten">
+                        <div class="content_left">发送人:</div>
+                        <div class="content_right">系统</div>
+                    </div>
+
+                    <div class="message_details_conten">
+                        <div class="content_left">发送人:</div>
+                        <div class="content_right">系统</div>
+                    </div>
+                    
+                </div>
+                <span slot="footer" class="dialog-footer">
+                    <el-button @click="isShowMessageDetails = false">关 闭</el-button>
+                </span>
+            </el-dialog>
+
             <div class="row_content">
+
                 <div class="card">
 
                     <div class="card_title">
@@ -191,19 +138,18 @@
 
                     <div class="message_list">
 
-                        <div class="message_content">
+                        <div class="message_content" v-for="d in documentList" :key="d.id">
 
                             <div class="message_content_left">
                                 <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    <span
-                                        class="message_text">消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容消息内容
-                                        <i class="message_label">法律法规</i>   
+                                    <svg-icon class-name="doc-icon" :icon-class="`myWorkbench_${d.fileType}`" />
+                                    <span class="message_text">{{ d.fileName }}
+                                        <i class="message_label" :class="'message_label_' + d.attchType">{{ d.attchTypeName
+                                        }}</i>
                                     </span>
                                 </div>
                                 <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
+                                    <span>发布时间：{{ d.createTime }}</span>
                                 </div>
                             </div>
 
@@ -214,93 +160,58 @@
                         </div>
 
 
-                        <div class="message_content">
 
-                            <div class="message_content_left">
-                                <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    <span class="message_text">消息内容消息内容 <i class="message_label">法律法规</i> </span>
+
+                    </div>
+
+
+                </div>
+
+                <div class="card">
+                    <div class="card_item">
+                        <HeaderTitle :title="'已创建（132）'">
+                        </HeaderTitle>
+
+                        <div class="item_content item_content_created">
+
+                            <div class="item_list">
+                                <div class="item item_created" v-for="(c, i) in createData" :key="i">
+                                    <div class="item_title">{{ c.title }}</div>
+                                    <div class="t_label"> <span>全部创建</span> <span class="t_text1">{{ c.totalCnt }}</span>
+                                    </div>
+                                    <div class="t_label"> <span>已完结</span> <span class="t_text2">{{ c.completedCnt }}</span>
+                                    </div>
                                 </div>
-                                <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
-                                </div>
-                            </div>
-
-                            <div class="message_content_right">
-                                查看
-                            </div>
-
-                        </div>
-
-                        <div class="message_content">
-
-                            <div class="message_content_left">
-                                <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    <span class="message_text">
-                                        消息内容消息内容
-                                        <i class="message_label">法律法规</i>
-                                    </span>
-                                </div>
-                                <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
-                                </div>
-                            </div>
-
-                            <div class="message_content_right">
-                                查看
-                            </div>
-
-                        </div>
-                        <div class="message_content">
-
-                            <div class="message_content_left">
-                                <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    <span class="message_text">消息内容消息内容
-                                        <i class="message_label">法律法规</i>
-                                    </span>
-                                </div>
-                                <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
-                                </div>
-                            </div>
-
-                            <div class="message_content_right">
-                                查看
-                            </div>
-
-                        </div>
-                        <div class="message_content">
-
-                            <div class="message_content_left">
-                                <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    <span class="message_text">消息内容消息内容
-                                        <i class="message_label">法律法规</i>
-                                    </span>
-                                </div>
-                                <div class="bottom_message_information">
-                                    <span>发送人：张三</span>
-                                    <span>发送时间：2024-02-09</span>
-                                </div>
-                            </div>
-
-                            <div class="message_content_right">
-                                查看
                             </div>
 
                         </div>
 
                     </div>
 
+                    <div class="card_item">
+                        <HeaderTitle :title="'已回退（87）'">
+                        </HeaderTitle>
 
-                </div>
-                <div class="card">
+                        <div class="item_content">
 
+                            <div class="item_list">
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                                <div class="item">
+                                    <p>12</p>
+                                    <span>路网巡查</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
                 </div>
             </div>
 
@@ -311,21 +222,177 @@
 <script>
 import HeaderTitle from '@/components/HeaderTitle';
 import ParamsCard from '@/components/ParamsCard';
+import { reqMessageNoticeList } from "@/api/common.js";
+import { getStandardizationList } from '@/api/documentManage/index.js'
+import { businessToDo } from '@/api/myWorkbench/index.js'
+
 export default {
     name: 'MyWorkbench',
     components: { ParamsCard, HeaderTitle },
 
     data() {
         return {
+            // 消息详情弹窗是否显示
+            isShowMessageDetails: false,
+            // 用户信息
+            user: null,
+            // 消息数据
+            announcementMessageList: [],
+            // 文档数据
+            documentList: [],
 
+            queryData: {
+                timeType: 'MONTH',
+                beginTime: '2024-01-01 00:00:00',
+                endTime: '2024-01-01 00:00:31'
+            },
+            createData: [
+                {
+                    title: '路网巡查',
+                    totalCnt: 0,
+                    completedCnt: 0,
+                    cntInProgress: 0,
+                    toBeReviewed: 0,
+                },
+                {
+                    title: '清障救援',
+                    totalCnt: 0,
+                    completedCnt: 0,
+                    cntInProgress: 0,
+                    toBeReviewed: 0,
+
+                },
+                {
+                    title: '路产赔补偿',
+                    totalCnt: 0,
+                    completedCnt: 0,
+                    cntInProgress: 0,
+                    toBeReviewed: 0,
+
+                },
+                {
+                    title: '涉路施工',
+                    totalCnt: 0,
+                    completedCnt: 0,
+                    cntInProgress: 0,
+                    toBeReviewed: 0,
+
+                },
+            ]
         };
     },
 
     mounted() {
-
+        this.user = this.$store.getters.userInfo;
+        this.getMessageList()
+        this.getDocumentList()
+        this.getBusinessToDo()
     },
 
     methods: {
+
+        handleClose(done) {
+            this.$confirm('确认关闭？')
+                .then(_ => {
+                    done();
+                })
+                .catch(_ => { });
+        },
+        // 消息详情
+        messageDetails() {
+            this.isShowMessageDetails = true
+        },
+
+        // 获取消息列表
+        async getMessageList() {
+            const res = await reqMessageNoticeList({
+                queryType: 1,
+                receiverId: this.user.userId,
+                senderId: this.user.userId,
+                pageNum: 1,
+                pageSize: 100,
+            });
+            // this.tableData.loading = false;
+            // this.tableData.page.total = res.total;
+
+            // console.log(res);
+
+            res.rows.map((t) => {
+                t.attachName = t.attachName ? t.attachName.split(",") : "";
+                // if (t.createBy == this.user.userName) {
+                //   t.isRead = 1
+                // }
+            });
+
+            this.announcementMessageList = res.rows;
+        },
+
+        // 获取文档列表
+        async getDocumentList() {
+            let { rows } = await getStandardizationList({ modelName: 'bzwd' })
+
+            // let modelNameList = ['lwxc', 'qzjy', 'lcpbc', 'slsg']
+            // 过滤出文档列表
+            // this.documentList = rows.filter(t => modelNameList.indexOf(t.model) == -1 || t.attchType)
+
+            this.documentList = rows
+            this.documentList.map(t => {
+                t.fileType = t.fileName.split('.')[1]
+                if (!t.attchTypeName) {
+                    t.attchTypeName = '业务模板'
+                }
+                if (['zip', '7zip', 'rar', 'doc', 'docx', 'xlsx', 'xls', 'pdf',].indexOf(t.fileType) == -1) {
+                    t.fileType = 'qt'
+                    return
+                }
+
+                // 压缩文件都换成zip格式
+                if (['zip', '7zip', 'rar'].indexOf(t.fileType) != -1) {
+                    t.fileType = 'zip'
+                }
+
+                // 文档都换成doc格式
+                if (['doc', 'docx'].indexOf(t.fileType) != -1) {
+                    t.fileType = 'doc'
+                }
+
+                // 表格都换成xls格式
+                if (['xlsx', 'xls'].indexOf(t.fileType) != -1) {
+                    t.fileType = 'xls'
+                }
+
+
+
+            })
+
+        },
+
+        async getBusinessToDo() {
+            let { data } = await businessToDo(this.queryData)
+
+            this.createData[0].totalCnt = data.create.xcTotalCnt
+            this.createData[0].completedCnt = data.create.xcCompletedCnt
+            this.createData[0].cntInProgress = data.inProgress.xcCnt
+            this.createData[0].toBeReviewed = data.toBeReviewed.xcCnt
+
+            this.createData[1].totalCnt = data.create.qzTotalCnt
+            this.createData[1].completedCnt = data.create.qzCompletedCnt
+            this.createData[1].cntInProgress = data.inProgress.qzCnt
+            this.createData[1].toBeReviewed = data.toBeReviewed.qzCnt
+
+            this.createData[2].totalCnt = data.create.lpTotalCnt
+            this.createData[2].completedCnt = data.create.lpCompletedCnt
+            this.createData[2].cntInProgress = data.inProgress.lpCnt
+            this.createData[2].toBeReviewed = data.toBeReviewed.lpCnt
+
+            this.createData[3].totalCnt = data.create.slTotalCnt
+            this.createData[3].completedCnt = data.create.slCompletedCnt
+            this.createData[3].cntInProgress = data.inProgress.slCnt
+            this.createData[3].toBeReviewed = data.toBeReviewed.slCnt
+
+            console.log(data);
+        },
+
         getData() {
 
         }
@@ -334,12 +401,24 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+
+.message_dialog ::v-deep.el-dialog .el-dialog__header {
+    border-bottom: 1px solid #ccc;
+}
+
 .my_workbench {
     // width: 100vw;
     min-height: 100vh;
     padding: 15px;
     box-sizing: border-box;
     background-color: #ecf0f4;
+
+    .message_dialog {
+    .message_details{
+        
+    }
+        
+    }
 
     .params {
         background-color: #fff;
@@ -362,9 +441,9 @@ export default {
             .card {
                 flex: 1;
                 // width: 49.5%;
-                height: 420px;
                 background-color: #fff;
                 margin-top: 15px;
+                height: 420px;
 
                 &:nth-child(2n) {
                     margin-left: 15px;
@@ -380,11 +459,25 @@ export default {
                     justify-content: space-between;
                     align-items: center;
                     padding-right: 15px;
+                    box-sizing: border-box;
+
+                    .more_text {
+                        color: #017aeb;
+                        font-size: 14px;
+                        cursor: pointer;
+                    }
                 }
 
 
                 .message_list {
                     padding: 15px 25px;
+                    max-height: 380px;
+                    overflow-y: auto;
+
+                    &::-webkit-scrollbar {
+                        width: 1px;
+                        height: 1px;
+                    }
 
                     .message_content {
                         display: flex;
@@ -447,8 +540,33 @@ export default {
                                         top: 1px;
                                         font-size: 12px;
                                         padding: 2px 4px;
-                                        background-color: #f5f6ff;
-                                        color: #018ff0;
+                                        color: #c793f6;
+                                        background-color: #f5ebfe;
+
+                                        // 默认是业务模板 2-标准化文档  1-法律法规    4-操作规范 6-其他
+                                        &.message_label_1 {
+                                            color: #4fb488;
+                                            background-color: #e3f9e9;
+
+                                        }
+
+                                        &.message_label_2 {
+                                            color: #018ff0;
+                                            background-color: #f5f6ff;
+
+                                        }
+
+                                        &.message_label_4 {
+                                            color: #faa369;
+                                            background-color: #fff1e9;
+
+                                        }
+
+                                        &.message_label_6 {
+                                            color: #fb8e80;
+                                            background-color: #feeae6;
+
+                                        }
 
                                     }
                                 }
@@ -459,7 +577,7 @@ export default {
                                 margin: 8px 16px;
 
                                 span {
-                                    width: 150px;
+                                    min-width: 150px;
                                     color: #aaa;
                                     font-size: 14px;
                                 }
@@ -493,11 +611,16 @@ export default {
                         justify-content: center;
                         align-items: center;
 
+                        &.item_content_created {
+                            height: calc(100% - 36px);
+                        }
+
                         .item_list {
                             display: flex;
                             align-items: center;
                             width: 100%;
                             text-align: center;
+                            // padding: 0 15px 20px 15px;
 
                             .item {
                                 flex: 1;
@@ -508,6 +631,47 @@ export default {
                                     font-weight: bold;
                                     cursor: pointer;
                                 }
+
+                                &.item_created {
+                                    border-radius: 3px;
+                                    background-color: #f2f3f5;
+                                    padding: 10px 15px 15px;
+                                    height: 130px;
+                                    margin: 15px;
+                                    display: flex;
+                                    flex-direction: column;
+                                    justify-content: space-between;
+
+                                    .item_title {
+                                        font-weight: bold;
+                                        text-align: left;
+                                    }
+
+                                    .t_label {
+                                        display: flex;
+                                        align-items: center;
+                                        font-size: 14px;
+                                        justify-content: space-between;
+                                        text-align: right;
+
+
+                                        .t_text1,
+                                        .t_text2 {
+                                            font-size: 18px;
+                                        }
+
+                                        .t_text1 {
+                                            color: #4d8ff5;
+                                        }
+
+                                        .t_text2 {
+                                            color: #149a6b;
+                                        }
+                                    }
+
+                                }
+
+
                             }
                         }
 

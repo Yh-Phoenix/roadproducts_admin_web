@@ -13,11 +13,13 @@ const user = {
     messageNoticeNum: 0,
 
     //<弹窗数据
+    // 消息列表是否展示
+    isShowMessageList:false,
     // 当前弹窗列表
     pushMessageList: [],
-    // 显示或隐藏的弹窗对象
+    // 显示或隐藏的弹窗对象（弃用）
     isPushMessage: {},
-    // 当前弹窗的数据
+    // 当前弹窗的数据（弃用）
     currentPushMessageData: null,
     // 轮询发消息 避免断开连接
     sendTimer: null
@@ -26,9 +28,23 @@ const user = {
 
   mutations: {
 
+    changeIsShowMessageList(state,flag){
+      state.isShowMessageList = flag
+    },
+
+    // 刚登录时获取全部未读列表 
+    setPushMessageList(state, data) {
+      state.pushMessageList = data
+    },
+
     // 添加弹窗列表
     addPushMessageList(state, data) {
-      state.pushMessageList.push(data)
+      state.pushMessageList.unshift(data)
+    },
+
+    // 删除列表中的某一条
+    delPushMessageList(state, id) {
+      state.pushMessageList = state.pushMessageList.filter(t => t.id != id)
     },
 
     //  当前通知的数据

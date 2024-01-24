@@ -46,13 +46,15 @@ export const connectSocket = () => {
         // console.log(evt);
 
         let data = JSON.parse(evt.data) || evt.data
-
         if (data.type == 1) {
+            data.data.isShow = true
+            data.data.id = data.data.businessId
+
             // data.id = Date.now()
             store.commit('setIsPushMessage', { id: data.data.businessId, isShow: true })
             store.commit('setCurrentData', data)
-            store.commit('addPushMessageList', data)
-
+            store.commit('addPushMessageList', data.data)
+            
         }
 
 

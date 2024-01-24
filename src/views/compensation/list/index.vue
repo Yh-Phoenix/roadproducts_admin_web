@@ -77,8 +77,8 @@
           </el-row>
         </el-form>
         <div style="margin-bottom: 20px">
-          <el-button @click="toPages({}, null)" type="primary">添加</el-button>
-          <el-button @click="handleDelete(deleteList)" type="primary">删除</el-button>
+          <el-button @click="toPages({}, null)" type="primary" v-hasPermi="['compensation:tReportClaimInfo']">添加</el-button>
+          <el-button @click="handleDelete(deleteList)" type="primary" v-hasPermi="['compensation:delete']">删除</el-button>
           <el-button @click="exportList" type="primary">导出</el-button>
         </div>
       </div>
@@ -113,10 +113,10 @@
                 <span @click="handleDetail(row)" class="click-sapn">查看</span>
               </el-col>
               <el-col :span="8" v-if="row.businessStatus == 0 || row.businessStatus == 1">
-                <span @click="toPages(row, true)" class="click-sapn">修改</span>
+                <span @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">修改</span>
               </el-col>
               <el-col :span="8" v-if="row.businessStatus == 0 || row.businessStatus == 1">
-                <span @click="toFileUpPages(row)" class="click-sapn">文书</span>
+                <span @click="toFileUpPages(row)" class="click-sapn" v-hasPermi="['compensation:fileUpload']">文书</span>
               </el-col>
               <el-col :span="8" v-if="row.businessStatus == 3" v-hasPermi="['compensation:list:auditing']">
                 <span class="click-sapn" @click="handleAuditDetail(row, true)">审核</span>
@@ -585,13 +585,11 @@ export default {
         pageSize: this.table.page.pageSize,
         statusList: this.formInline.statusList || this.formInline.statusList == 0 ? [this.formInline.statusList] : null
       };
-      console.log(param);
       const res = await getRoadClaimInfo(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       // 合计
       const sum = await getRoadClaimTotal(param)
-      console.log(sum);
       this.footerData[0][3] = sum.data.totalCnt + '起事件'
       this.footerData[0][7] = sum.data.ysTotalAmt
       this.footerData[0][8] = sum.data.ssTotalAmt

@@ -124,10 +124,6 @@ export default {
         }
     },
     mounted() {
-        console.log(this.$store.getters.userInfo);
-        // if (this.$store.getters.userInfo.dept.type == 0) {
-        //     this.formInline.companyId = this.$store.getters.userInfo.dept.deptId
-        // }
         getDeptListByUser().then(
             res => {
                 this.deplist = res.data
@@ -147,10 +143,12 @@ export default {
                     let dept = {
                         ...res.data[0],
                         deptName: '山西交通控股集团有限公司',
-                        deptId: 0
+                        deptId: 0,
+                        companyFullName:'山西交通控股集团有限公司'
                     }
                     res.data.unshift(dept)
                 }
+
 
                 res.data.forEach((item) => {
                     item.date = this.formInline.statDateStr
@@ -167,13 +165,13 @@ export default {
         // 操作查看
         handleDetail(e) {
             this.$router.push({
-                path: `/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=0&companyName=${e.deptName}`
+                path: `/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=0&companyName=${e.deptName}&companyFullName=${e.companyFullName || ''}`
             })
         },
         // 操作打印
         toPages(e) {
             this.$router.push({
-                path: `/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=1&companyName=${e.deptName}`
+                path: `/compensationManagement/print?companyId=${e.deptId}&date=${e.date}&status=1&companyName=${e.deptName}&companyFullName=${e.companyFullName || ''}`
             })
         },
         // 操作导出
@@ -189,7 +187,7 @@ export default {
         // 操作月统计表查看
         lookUp(e) {
             this.$router.push({
-                path: `/compensationManagement/monthStatist?companyId=${e.deptId}&date=${e.date}&companyName=${e.deptName}`
+                path: `/compensationManagement/monthStatist?companyId=${e.deptId}&date=${e.date}&companyName=${e.deptName}&companyFullName=${e.companyFullName || ''}`
             })
         }
     },

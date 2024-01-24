@@ -251,6 +251,13 @@ export function setMessageNoticeState(id) {
     method: 'get',
   })
 }
+// 消息全部已读
+export function setMessageAllRead() {
+  return request({
+    url: `/roadProducts/messageNotice/allRead`,
+    method: 'get',
+  })
+}
 
 // 删除消息状态
 export function deleteMessageNotice(id) {

@@ -6,69 +6,31 @@
       </div>
       <div class="title">
         <span class="top">高速公路路产保护管理系统</span>
-        <span class="bottom"
-          >Shanxi Expressway Production Protection System</span
-        >
+        <span class="bottom">Shanxi Expressway Production Protection System</span>
       </div>
     </div>
-    <el-form
-      ref="loginForm"
-      :model="loginForm"
-      :rules="loginRules"
-      class="login-form"
-    >
+    <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form">
       <h3 class="title1">用户登录</h3>
       <el-form-item prop="username">
-        <el-input
-          v-model="loginForm.username"
-          type="text"
-          auto-complete="off"
-          placeholder="账号"
-        >
-          <svg-icon
-            slot="prefix"
-            icon-class="user"
-            class="el-input__icon input-icon"
-          />
+        <el-input v-model="loginForm.username" type="text" auto-complete="off" placeholder="账号">
+          <svg-icon slot="prefix" icon-class="user" class="el-input__icon input-icon" />
         </el-input>
       </el-form-item>
       <el-form-item prop="password">
-        <el-input
-          v-model="loginForm.password"
-          type="password"
-          auto-complete="off"
-          placeholder="密码"
-          @keyup.enter.native="handleLogin"
-          show-password
-        >
-          <svg-icon
-            slot="prefix"
-            icon-class="password"
-            class="el-input__icon input-icon"
-          />
+        <el-input v-model="loginForm.password" type="password" auto-complete="off" placeholder="密码"
+          @keyup.enter.native="handleLogin" show-password>
+          <svg-icon slot="prefix" icon-class="password" class="el-input__icon input-icon" />
         </el-input>
       </el-form-item>
-      <el-checkbox
-        v-model="loginForm.rememberMe"
-        style="margin: 0px 0px 25px 0px"
-        >记住密码</el-checkbox
-      >
+      <el-checkbox v-model="loginForm.rememberMe" style="margin: 0px 0px 25px 0px">记住密码</el-checkbox>
       <el-form-item style="width: 100%">
-        <el-button
-          :loading="loading"
-          @keyup.enter="handleLogin"
-          size="medium"
-          type="primary"
-          style="width: 100%"
-          @click.native.prevent="handleLogin"
-        >
+        <el-button :loading="loading" @keyup.enter="handleLogin" size="medium" type="primary" style="width: 100%"
+          @click.native.prevent="handleLogin">
           <span v-if="!loading">登 录</span>
           <span v-else>登 录 中...</span>
         </el-button>
         <div style="float: right" v-if="register">
-          <router-link class="link-type" :to="'/register'"
-            >立即注册</router-link
-          >
+          <router-link class="link-type" :to="'/register'">立即注册</router-link>
         </div>
       </el-form-item>
     </el-form>
@@ -84,6 +46,8 @@ import { getCodeImg, getPublicKey } from "@/api/login";
 import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
 import Cookies from "js-cookie";
 import { encrypt, decrypt } from "@/utils/jsencrypt";
+import { mapMutations } from "vuex";
+import { reqMessageNoticeList } from '@/api/common'
 
 export default {
   name: "Login",
@@ -127,6 +91,22 @@ export default {
     this.getCookie();
   },
   methods: {
+    ...mapMutations(['setPushMessageList']),
+
+    // 获取当前未读消息 
+    async getUnreadMessages() {
+      let data = await reqMessageNoticeList({
+        pageNum: 1,
+        pageSize: 1000,
+        isRead: 0,
+        businessType: 'NEW_FILE'
+      })
+
+      // console.log(data.rows);
+
+      this.setPushMessageList(data.rows)
+    },
+
     getCode() {
       getCodeImg().then((res) => {
         this.captchaEnabled =
@@ -172,7 +152,7 @@ export default {
           console.log(encryptPwd)
           console.log(decrypt(encryptPwd))
           this.$store
-            .dispatch("Login", {...this.loginForm,password: encryptPwd})
+            .dispatch("Login", { ...this.loginForm, password: encryptPwd })
             .then(() => {
               let reg =
                 /^(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F])[\da-zA-Z\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F]{8,}$/;
@@ -190,7 +170,8 @@ export default {
                 return;
               }
 
-              this.$router.push({ path: this.redirect || "/" }).catch(() => {});
+              this.$router.push({ path: this.redirect || "/" }).catch(() => { });
+              this.getUnreadMessages()
             })
             .catch(() => {
               this.loading = false;

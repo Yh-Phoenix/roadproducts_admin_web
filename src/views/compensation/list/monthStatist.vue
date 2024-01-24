@@ -3,9 +3,7 @@
     <div class="container">
         <el-button @click="$router.go(-1)">返回</el-button>
         <h1 style="text-align: center;">集团辖区高速公路路产赔偿情况统计表</h1>
-        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{ formInline.companyId != 10030 ?
-            CompanyName : '大同高速公路管理有限公司'
-        }}</div>
+        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{  CompanyName }}</div>
         <el-form :inline="true" :model="formInline" class="demo-form-inline">
             <!-- <el-form-item label="单位名称" prop="companyDesc">
                 <el-select v-if="formInline.companyId!=0" v-model="formInline.companyId" placeholder="请选择单位名称" disabled>
@@ -142,11 +140,11 @@ export default {
         getDeptListByUser().then(res => {
             this.deplist = res.data
         })
-        const { companyId, date, companyName } = this.$route.query
+        const { companyId, date, companyName, companyFullName = '' } = this.$route.query
         this.formInline.companyId = Number(companyId)
         this.year = date.split('-')[0]
         this.month = date
-        this.CompanyName = companyName
+        this.CompanyName = companyFullName || companyName
         this.getData()
     },
     methods: {
