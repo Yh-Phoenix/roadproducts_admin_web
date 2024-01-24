@@ -84,46 +84,63 @@
                 </div>
             </div>
 
-            <el-dialog class="message_dialog" :visible.sync="isShowMessageDetails" width="40%" :before-close="handleClose">
+            <el-dialog class="message_dialog" :visible.sync="isShowMessageDetails" width="35%" :before-close="handleClose">
                 <span slot="title" class="dialog-title">
                     消息详情
                 </span>
                 <div class="message_details">
 
                     <div class="message_details_conten">
-                        <div class="content_left">发送人:</div>
-                        <div class="content_right">系统</div>
+                        <div class="content_left">发 送 人:</div>
+                        <div class="content_right">{{ currentDetailsData.senderName }}</div>
                     </div>
 
                     <div class="message_details_conten">
-                        <div class="content_left">发送人:</div>
-                        <div class="content_right">系统</div>
+                        <div class="content_left">接 收 人:</div>
+                        <div class="content_right">{{ currentDetailsData.senderName }}</div>
                     </div>
 
                     <div class="message_details_conten">
-                        <div class="content_left">发送人:</div>
-                        <div class="content_right">系统</div>
+                        <div class="content_left">消息类型:</div>
+                        <div class="content_right">公告消息</div>
                     </div>
 
                     <div class="message_details_conten">
-                        <div class="content_left">发送人:</div>
-                        <div class="content_right">系统</div>
+                        <div class="content_left">发送时间:</div>
+                        <div class="content_right">{{ currentDetailsData.createTime }}</div>
                     </div>
 
                     <div class="message_details_conten">
-                        <div class="content_left">发送人:</div>
-                        <div class="content_right">系统</div>
+                        <div class="content_left" style="word-spacing: 24px;">内 容:</div>
+                        <div class="content_right">
+                            {{ currentDetailsData.content }}
+                        </div>
                     </div>
 
                     <div class="message_details_conten">
-                        <div class="content_left">发送人:</div>
-                        <div class="content_right">系统</div>
+                        <div class="content_left" style="word-spacing: 24px;">附 件:</div>
+                        <div class="content_right" v-if="currentDetailsData && currentDetailsData.attachList">
+                            <span @click="handlePreview(t)" style="cursor: pointer;color: #017aeb;margin-right: 10px;"
+                                v-for="(t, i) in currentDetailsData.attachList" :key="i">{{ t.fileName }}</span>
+                        </div>
                     </div>
-                    
+
                 </div>
                 <span slot="footer" class="dialog-footer">
-                    <el-button @click="isShowMessageDetails = false">关 闭</el-button>
+                    <el-button @click="isShowMessageDetails = false" style="">关 闭</el-button>
                 </span>
+
+
+                <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
+                    <div>
+                        <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
+                            style="height: 80vh;" />
+                        <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
+                        <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+                    </div>
+                </el-dialog>
+
+
             </el-dialog>
 
             <div class="row_content">
@@ -226,12 +243,28 @@ import { reqMessageNoticeList } from "@/api/common.js";
 import { getStandardizationList } from '@/api/documentManage/index.js'
 import { businessToDo } from '@/api/myWorkbench/index.js'
 
+
+//引入VueOfficeDocx组件
+import VueOfficeDocx from '@vue-office/docx'
+//引入相关样式
+import '@vue-office/docx/lib/index.css'
+//引入VueOfficeExcel组件
+import VueOfficeExcel from '@vue-office/excel'
+//引入相关样式
+import '@vue-office/excel/lib/index.css'
+import VueOfficePdf from '@vue-office/pdf'
+
 export default {
     name: 'MyWorkbench',
-    components: { ParamsCard, HeaderTitle },
+    components: { ParamsCard, HeaderTitle, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
 
     data() {
         return {
+
+            // 在线预览弹窗
+            perviewFile:false,
+            fileUrl:'',
+
             // 消息详情弹窗是否显示
             isShowMessageDetails: false,
             // 用户信息
@@ -278,7 +311,10 @@ export default {
                     toBeReviewed: 0,
 
                 },
-            ]
+            ],
+
+            // 当前详情页的数据
+            currentDetailsData: {},
         };
     },
 
@@ -292,15 +328,21 @@ export default {
     methods: {
 
         handleClose(done) {
-            this.$confirm('确认关闭？')
-                .then(_ => {
-                    done();
-                })
-                .catch(_ => { });
+            done();
+
         },
+
+        // 在线预览
+        handlePreview(data) {
+            this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
+            this.perviewFile = true
+        },
+
         // 消息详情
-        messageDetails() {
+        messageDetails(item) {
             this.isShowMessageDetails = true
+            this.currentDetailsData = item
+            console.log(this.currentDetailsData);
         },
 
         // 获取消息列表
@@ -401,7 +443,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 .message_dialog ::v-deep.el-dialog .el-dialog__header {
     border-bottom: 1px solid #ccc;
 }
@@ -414,10 +455,28 @@ export default {
     background-color: #ecf0f4;
 
     .message_dialog {
-    .message_details{
-        
-    }
-        
+        .message_details {
+            padding: 0 20px 15px;
+            box-sizing: border-box;
+
+            .message_details_conten {
+                display: flex;
+                height: 50px;
+
+                .content_left {
+                    width: 60px;
+                    margin-right: 20px;
+                    word-spacing: 3px;
+                    white-space: nowrap;
+                    color: #aaa;
+                }
+
+                .content_right {
+                    font-weight: bold;
+                }
+            }
+        }
+
     }
 
     .params {
