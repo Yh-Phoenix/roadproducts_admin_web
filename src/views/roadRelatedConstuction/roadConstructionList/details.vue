@@ -167,6 +167,7 @@
           <template #option="{ row }">
             <!-- <el-button type="primary" @click="handlePreview(row)">预览 </el-button> -->
             <el-button type="success" @click="handleDown(row)">下载 </el-button>
+            <el-button type="primary" @click="handlePreviewDoc(row)" v-if="['docx', 'doc', 'pdf', 'xlsx'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览 </el-button>
           </template>
         </vxe-grid>
       </div>
@@ -187,6 +188,7 @@
           <template #option="{ row }">
             <!-- <el-button type="primary" @click="handlePreview(row)">预览 </el-button> -->
             <el-button type="success" @click="handleDown(row)">下载 </el-button>
+            <el-button type="primary" @click="handlePreviewDoc(row)" v-if="['docx', 'doc', 'pdf', 'xlsx'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览 </el-button>
           </template>
         </vxe-grid>
       </div>
@@ -296,18 +298,39 @@
         <el-button @click="goBack">返回</el-button>
       </div>
     </div>
+
+
+    <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
+      <div>
+        <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: 80vh;" />
+        <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
+        <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+      </div>
+    </el-dialog>
   </div>
 </template>
 
 <script>
 import { getRoadInfo, updateStatus } from '@/api/roadRelatedConstuction/index.js'
 import { fallbackInformation } from '@/api/clearanceRescue/index.js'
-
+//引入VueOfficeDocx组件
+import VueOfficeDocx from '@vue-office/docx'
+//引入相关样式
+import '@vue-office/docx/lib/index.css'
+//引入VueOfficeExcel组件
+import VueOfficeExcel from '@vue-office/excel'
+//引入相关样式
+import '@vue-office/excel/lib/index.css'
+import VueOfficePdf from '@vue-office/pdf'
 import { downloadFile, viewFile, getDictList, downloadZip } from '@/api/common.js'
 import axios from 'axios';
 export default {
   data() {
     return {
+      // 在线预览路径
+      fileUrl:'',
+      // 是否展示在线预览
+      perviewFile:false,
       // 回退信息
       fallbackInfoData: [],
       attachDocList: [],
@@ -498,6 +521,12 @@ export default {
     this.getData()
   },
   methods: {
+    // 在线预览
+    handlePreviewDoc(e){
+      console.log(e);
+      this.fileUrl = process.env.VUE_APP_BASE_API + e.fileUrl
+      this.perviewFile = true
+    },
     async getData() {
       this.attachDocList = []
       const id = this.$route.query.id;
@@ -670,6 +699,7 @@ export default {
       this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, ids, '相关材料.zip')
     }
   },
+  components: {VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
 };
 </script>
 
