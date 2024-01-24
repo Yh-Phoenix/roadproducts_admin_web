@@ -301,7 +301,7 @@
         </el-row>
 
         <el-row>
-          <el-col :span="4">
+          <el-col :span="24">
             <div class="tb_item">
               <div class="left">备注:</div>
               <div class="right">{{ item.remark }}</div>
