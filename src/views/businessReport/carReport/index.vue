@@ -211,7 +211,7 @@ export default {
             children: [
               { field: 'xcJCCount', title: '轿车', align: "center", },
               { field: 'xcPKCCount', title: '皮卡车', align: "center", },
-              { field: 'xcQTCount', title: '合计', align: "center", },
+              { field: 'xcQTCount', title: '其他', align: "center", },
             ]
           }]
         },
@@ -235,7 +235,7 @@ export default {
               { field: 'qzPBCCount', title: '平板车', align: "center", },
               { field: 'qzTDCCount', title: '拖吊车', align: "center", },
               { field: 'qzDCCount', title: '旋转型（吊车）', align: "center", },
-              { field: 'qzQTCount', title: '其它', align: "center", },
+              { field: 'qzQTCount', title: '其他', align: "center", },
             ]
           }]
         },

@@ -75,15 +75,15 @@
 
 
       <el-row style="margin: 40px 0 20px;">
-        <el-button @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
+        <!-- <el-button @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button> -->
       </el-row>
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
-          <el-button type="text" @click="handleEdit(row)">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)">删除</el-button>
+          <!-- <el-button type="text" @click="handleEdit(row)">编辑</el-button>
+          <el-button type="text" @click="handleDel(row)">删除</el-button> -->
         </template>
       </vxe-grid>
     </div>

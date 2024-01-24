@@ -34,7 +34,7 @@
               </el-select>
             </el-form-item>
 
-            <el-form-item label="路产保护中队："  prop="orgId"
+            <el-form-item label="路产保护中队"  prop="orgId"
               v-if="formInline.roadTypeCode != '附属设施'">
               <el-cascader v-model="formInline.orgId" ref="cascader" popper-class="cascader" :key="cascaderKey" :disabled="!DWList" :options="DWList" @change="handleChange"
                 :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>

@@ -7,7 +7,7 @@
 
         <div id="print">
             <div class="top-img-list">
-                <div class="img-div" v-if="data.kcpmt.path" style=" margin: 15px 0; width:150px; height:150px">
+                <div class="img-div" v-if="data.kcpmt.path" style=" margin: 15px 0; width:700px; height:350px;object-fit: cover;" >
                     <el-image style="width: 100%; height: 100%" :src="imgPath + data.kcpmt.path"
                         :preview-src-list="[imgPath + data.kcpmt.path]">
                     </el-image>
