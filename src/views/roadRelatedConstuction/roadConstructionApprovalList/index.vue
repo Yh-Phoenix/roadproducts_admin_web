@@ -113,7 +113,7 @@ export default {
         // },
         {
           title: "状态",
-          field: "status",
+          field: "statusDesc",
           align: "center",
         },
         {
