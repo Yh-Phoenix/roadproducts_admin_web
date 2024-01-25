@@ -17,22 +17,11 @@
               :value="item.deptId"
             ></el-option>
           </el-select>
-          <!-- <DeptTree @changeFn="deptTreeChange"></DeptTree> -->
         </el-form-item>
         <el-form-item label="部门名称" prop="orgId">
-          <!-- <el-select v-model="formInline.orgId" clearable placeholder="请选择">
-            <el-option
-              v-for="item in depList"
-              :key="item.deptId"
-              :label="item.deptName"
-              :value="item.deptId"
-            ></el-option>
-          </el-select> -->
-
           <el-cascader
             :show-all-levels="false"
             :key="cascaderKey"
-            :disabled="!formInline.companyId"
             :options="orgList"
             @change="handleChange"
             :props="{ value: 'id' }"
@@ -56,67 +45,48 @@
         </el-form-item>
         <el-form-item label="巡查时间" prop="xcdate">
           <el-date-picker
-            v-model="formInline.xcdate"
-            type="daterange"
+            v-model="xcdate"
+            type="datetimerange"
             range-separator="至"
             start-placeholder="开始日期"
             end-placeholder="结束日期"
+            @change="dateChange"
           >
           </el-date-picker>
-          <!-- <el-date-picker v-model="formInline.patrolDate"  value-format="yyyy-MM-dd" type="date"  placeholder="选择日期时间">
-        </el-date-picker> -->
         </el-form-item>
-
+        <el-form-item label="巡查车号" prop="optReturn">
+          <el-input v-model="formInline.patrolNub"></el-input>
+        </el-form-item>
         <el-form-item label="任务状态" prop="status">
-          <el-select v-model="status" clearable placeholder="请选择">
+          <el-select v-model="formInline.status" clearable placeholder="请选择">
             <el-option
               v-for="item in statusOpt"
-              :key="item.id"
-              :label="item.label"
-              :value="item.val"
+              :key="item.dictValue"
+              :label="item.dictLabel"
+              :value="item.dictValue"
             ></el-option>
           </el-select>
         </el-form-item>
 
-        <!-- <el-form-item label="业务编号" prop="businessId">
-          <el-input v-model="formInline.businessId" clearable placeholder="请输入"></el-input>
-        </el-form-item>
-        <el-form-item label="业务状态" prop="status">
-          <el-select v-model="formInline.status" clearable placeholder="请选择">
-            <el-option v-for="item in statusList" :key="item.type" :label="item.name" :value="item.type"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="记录人" prop="reporter">
-          <el-input v-model="formInline.reporter" clearable placeholder="请输入"></el-input>
-        </el-form-item>
-        <el-form-item label="记录时间" prop="date">
-          <el-date-picker v-model="formInline.date" type="daterange" range-separator="至" start-placeholder="开始日期"
-            end-placeholder="结束日期">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="上报人" prop="uploader">
-          <el-input v-model="formInline.uploader" clearable placeholder="请输入"></el-input>
-        </el-form-item> -->
-
-        <el-form-item label="工单是否回退" prop="optReturn">
-          <el-select
-            v-model="formInline.optReturn"
-            clearable
-            placeholder="请选择"
-          >
-            <el-option
-              v-for="item in optReturnList"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            ></el-option>
-          </el-select>
-        </el-form-item>
-
-        <el-form-item>
-          <el-button type="primary" @click="getData">查询</el-button>
-          <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item>
+          <el-row style="width: 50%;margin-bottom: 10px;">
+            <el-col :span="3">
+              <el-button type="primary" @click="getData">查询</el-button>
+            </el-col>
+            <el-col :span="3">
+              <el-button @click="resetForm('ruleForm')">重置</el-button>
+            </el-col>
+        </el-row>
+          <el-row style="width: 50%;margin-bottom: 10px;">
+            <el-col :span="3">
+              <el-button type="primary" @click="addNew">添加</el-button>
+            </el-col>
+            <el-col :span="3">
+              <el-button type="primary" @click="handleDelete(deleteList)" 	v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
+            </el-col>
+            <el-col :span="3">
+              <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
+            </el-col>
+          </el-row>
       </el-form>
     </div>
     <!-- 表格数据 -->
@@ -134,6 +104,8 @@
         :data="table.datas"
         @sort-change="sortChange"
         :sort-config="{remote:true}"
+        @checkbox-change="checkboxChange" 
+        @checkbox-all="selectAllCheckboxChange"
       >
         <template #patrolNubId="{ row }">
           {{
@@ -142,47 +114,24 @@
           }}
         </template>
         <template #option="{ row }">
-          <!-- <el-popover placement="right" trigger="manual" v-model="visible">
-            <el-row > 
-              <div style="font-weight: bold;">请选择回放日期</div>
-            </el-row>
-            <br />
-            <el-row>
-              <el-date-picker
-                v-model="videoDate"
-                type="datetimerange"
-                range-separator="至"
-                start-placeholder="请选择回放开始日期"
-                end-placeholder="请选择回放结束日期"
-                value-format="timestamp"
-              >
-              </el-date-picker>
-            </el-row>
-            <br />
-            <el-row style="text-align: center;">
-               <el-button @click="toLaneVideoMap(row)" type="primary">确定</el-button>
-            </el-row>
-            <el-button slot="reference" @click="visible = !visible" type="text">查看回放</el-button>
-          </el-popover>
-
-          <el-button type="text" @click="toLaneRouteMap(row)"
-            >查看轨迹</el-button
-          > -->
           <el-row>
-            <el-col :span="6">
-              <el-button type="text" @click="handleDetail(row)">查看</el-button>
+            <el-col :span="8">
+              <el-button type="text" @click="handleDetail(row,'info')">查看</el-button>
             </el-col>
-            <el-col :span="6">
+            <el-col :span="8" v-if="row.status =='4'">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-
-            <!-- <el-col :span="6">
-              <el-button type="text" @click="handleDelete(row)">删除</el-button>
-            </el-col> -->
-
-            <el-col :span="6" v-hasPermi="['system:workOrderReturn:workOrderReturn']">
-              <el-button type="text" @click="handleFallback(row)"
-                >回退</el-button
+            <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']" v-if="row.status =='4'">
+              <el-button type="text" @click="handleFallback(row)" v-hasPermi="['roadSecurity:query:return']">回退</el-button>
+            </el-col>
+            <el-col :span="8" v-if="row.status =='0'||row.status =='1'||row.status =='2'">
+              <el-button type="text" @click="handleEdit(row)">修改</el-button>
+            </el-col>
+            <el-col :span="8" v-if="row.status =='0'||row.status =='1'||row.status =='2'">
+              <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
+            </el-col>
+            <el-col :span="8" v-if="row.status =='3'">
+              <el-button type="text" @click="handleDetail(row, 'edit')">审批</el-button
               >
             </el-col>
           </el-row>
@@ -206,8 +155,9 @@
 <script>
 import moment from "moment";
 import {
-  getcxList,
+  getQueryList,
   reqTReportRoadInfoRemove,
+  cancelTReportRoadInfoRemove,
 } from "@/api/roadSecurity/index.js";
 import {
   getDeptList,
@@ -217,6 +167,7 @@ import {
   workOrderFallback,
   getDepartmentList,
 } from "@/api/common.js";
+import {getDicts} from '@/api/system/dict/data'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import DeptTree from "@/components/DeptTree/index.vue";
 export default {
@@ -224,6 +175,8 @@ export default {
   name:'RoadSecurityQuery',
   data() {
     return {
+      // 存放复选框选中数据的id
+      deleteList: [],
       //工单是否回退筛选条件
       optReturnList: [
         {
@@ -242,18 +195,7 @@ export default {
       status: "",
       fallbackAuthority: "",
       //  状态下拉框数据
-      statusOpt: [
-        {
-          id: 0,
-          val: 3,
-          label: "已完结",
-        },
-        {
-          id: 1,
-          val: 6,
-          label: "已取消",
-        },
-      ],
+      statusOpt: [],
       visible: false,
       isVideoPreview: false,
       videoDate: [],
@@ -263,20 +205,12 @@ export default {
         companyId: "",
         orgId: "",
         status: "",
-        date: [],
-        xcdate: [],
         patrolRoadId: "",
-        patrolDate: "",
-        reporter: "",
-        startTime: "",
-        endTime: "",
-        beginReportTime: "",
-        endReportTime: "",
-        businessId: "",
-        uploader: "",
-        optReturn: "",
-        isAsc:null
+        beginCreateTime: "",
+        endCreateTime: "",
+        patrolNub:""
       },
+      xcdate: [],
       businessTypeList: [],
       depList: [],
       orgList: [],
@@ -335,31 +269,8 @@ export default {
         datas: [],
       },
       columns: [
-        {
-          title: "操作",
-          slots: { default: "option" },
-          align: "center",
-        },
-        {
-          title: "业务状态",
-          field: "statusName",
-          align: "center",
-        },
-        {
-          title: "业务编号",
-          field: "businessId",
-          align: "center",
-        },
-        // {
-        //   title: "业务类别",
-        //   field: "businessType",
-        //   align: "center"
-        // },
-        // {
-        //   title: "上报人",
-        //   field: "uploader",
-        //   align: "center"
-        // },
+        { type: 'checkbox', width: 40 },
+        { type: 'seq', width: 50, title: "序号", align: "center", },
         {
           title: "单位名称",
           field: "companyDesc",
@@ -371,13 +282,23 @@ export default {
           align: "center",
         },
         {
+          title: "巡查路段",
+          field: "patrolRoadName",
+          align: "center",
+        },
+        {
           title: "巡查车号",
           field: "patrolNub",
           align: "center",
         },
         {
-          title: "巡查路段",
-          field: "patrolRoadName",
+          title: "签发领导",
+          field: "signer",
+          align: "center",
+        },
+        {
+          title: "趟次名称",
+          field: "patrolTimesName",
           align: "center",
         },
         {
@@ -391,34 +312,101 @@ export default {
           align: "center",
         },
         {
-          title: "趟次名称",
-          field: "patrolTimesName",
-          align: "center",
-        },
-        {
           title: "巡查时间",
           field: "rwksTime",
           slots: { default: "rwksTime" },
           align: "center",
           sortable: true,
         },
+        {
+          title: "状态",
+          field: "statusName",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
       ],
     };
   },
   mounted() {
-    // admin或者大队长显示回退按钮
-    this.$store.state.user.roles.map((t) => {
-      if (t == "admin" || t == "ddz") {
-        this.fallbackAuthority = true;
-      }
-    });
-
     this.getDptData();
     this.getData();
     this.gettVehicleInfoList();
-    this.getMainRoadInfoData();
+    // this.getMainRoadInfoData();
+    getDicts('report_road_info_status').then(res=>{
+      this.statusOpt =res.data
+    })
   },
   methods: {
+    // 出车时间改变
+    dateChange(e){
+      this.formInline.beginCreateTime = moment(e[0]).format('yyyy-MM-DD HH:mm:ss')
+      this.formInline.endCreateTime = moment(e[1]).format('yyyy-MM-DD HH:mm:ss')
+    },
+    // 导出列表数据
+    exportDoc(){
+    const param = {
+      ...this.formInline,
+      pageNum: this.table.page.currentPage,
+      pageSize: this.table.page.pageSize,
+    };
+    this.download('/roadProducts/tReportRoadInfo/export', {
+      ...param
+    }, `路网巡查信息.xlsx`)
+    },
+    // 修改
+    handleEdit(data) {
+      this.$router.push({
+        path: "roadSecurityReport",
+        query: {
+          id: data.id,
+        },
+      });
+    },
+    // 取消
+    handleDel(row) {
+      this.$confirm(`此操作将取消${row.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.$prompt(`请填写取消原因?`, "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            inputValidator: (value) => {
+              if (!value) {
+                return "取消原因不能为空";
+              }
+            },
+          })
+            .then(({ value }) => {
+              cancelTReportRoadInfoRemove({
+                id: row.id,
+                cancelReason: value,
+              }).then((res) => {
+                console.log(res);
+                if (res.code == 200) {
+                  this.$message({
+                    type: "success",
+                    message: "已取消!",
+                  });
+                  this.getData();
+                }
+              });
+            })
+            .catch(() => { });
+        })
+        .catch(() => { });
+    },
+    // 新增按钮跳转
+    addNew(){
+      console.log(11);
+      this.$router.push('/roadSecurity/roadSecurityReport')
+    },
     // 排序
     sortChange(e){
       this.formInline.isAsc = e.order
@@ -469,9 +457,7 @@ export default {
       });
     },
     async getMainRoadInfoData(orgId) {
-      // const user = this.$store.getters.userInfo;
       const res = await getMainRoadInfoList({ orgId });
-
       this.lxList = res.rows;
     },
     async gettVehicleInfoList() {
@@ -503,9 +489,30 @@ export default {
     },
     // 删除方法
     handleDelete(data) {
-      reqTReportRoadInfoRemove(data.id).then((res) => {
-        this.getData();
-      });
+      if (data.length == 0) {
+        this.$message({
+          message: '未选中要删除的数据',
+          type: 'warning'
+        });
+        return
+      }
+      this.$confirm(`此操作将删除工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(({ value }) => {
+        reqTReportRoadInfoRemove({ids:this.deleteList}).then((res) => {
+                this.getData();
+                this.$message({
+                  message: "已删除",
+                  type: "success",
+                });
+                this.deleteList = []
+              });
+            })
+      // reqTReportRoadInfoRemove({ids:this.deleteList}).then((res) => {
+      //   this.getData();
+      // });
     },
     // 回退方法
     handleFallback(data) {
@@ -545,9 +552,19 @@ export default {
         .catch(() => {});
     },
     resetForm(formName) {
-      this.$refs[formName].resetFields();
+      this.formInline ={
+        companyId: "",
+        orgId: "",
+        status: "",
+        patrolRoadId: "",
+        beginCreateTime: "",
+        endCreateTime: "",
+        patrolNub:""
+      }
+      // this.$refs[formName].resetFields();
       this.cascaderKey = 0;
       this.$refs.cascader.checkedValue = [];
+      this.xcdate = []
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage;
@@ -572,12 +589,31 @@ export default {
         param.beginReportTime = moment(param.date[0]).format("YYYY-MM-DD");
         param.beginReportTime = moment(param.date[1]).format("YYYY-MM-DD");
       }
-      const res = await getcxList(param);
+      const res = await getQueryList(param);
       this.table.datas = res.rows;
       // this.table.datas = [1];
       this.table.page.total = res.total;
       this.table.loading = false;
     },
+    // 复选框选中方法
+    checkboxChange(e) {
+      if (e.checked) {
+        this.deleteList.push(e.row.id)
+      } else {
+        this.deleteList = this.deleteList.filter(item => item != e.row.id)
+      }
+    },
+    // 复选框全选方法
+    selectAllCheckboxChange(e) {
+      if (e.checked) {
+        this.deleteList = []
+        e.records.map((item) => {
+          this.deleteList.push(item.id)
+        })
+      } else {
+        this.deleteList = []
+      }
+    }
   },
 };
 </script>

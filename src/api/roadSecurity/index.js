@@ -205,3 +205,11 @@ export function getStatList(data) {
   })
 }
 
+// 路网巡查查询列表接口
+export function getQueryList(data) {
+  return request({
+    url: `/roadProducts/tReportRoadInfo/query`,
+    method: 'post',
+    data: data
+  })
+}
