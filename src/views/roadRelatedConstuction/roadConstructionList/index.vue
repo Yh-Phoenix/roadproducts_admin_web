@@ -3,45 +3,113 @@
   <div class="app-container">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="项目名称：" prop="projectName">
-          <el-input v-model="formInline.projectName" clearable placeholder="请输入"></el-input>
-        </el-form-item>
-        <el-form-item label="所属公司：" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+
+
+        <el-form-item label="单位名称：" prop="companyId">
+          <el-select @change="companyChange" v-model="formInline.companyId" clearable placeholder="请选择单位名称">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
 
-        <el-form-item label="工单是否回退" prop="optReturn">
-          <el-select v-model="formInline.optReturn" clearable placeholder="请选择">
-            <el-option v-for="item in optReturnList" :key="item.value" :label="item.label"
+        <el-form-item label="监管中队" prop="regulatoryDeptId">
+          <el-cascader placeholder="请选择监管中队" v-model="formInline.regulatoryDeptId" popper-class="cascader" ref="cascader"
+            :key="cascaderKey" :options="DWList" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+            expand-trigger="hover"></el-cascader>
+        </el-form-item>
+
+        <el-form-item label="项目名称：" prop="projectName">
+          <el-input v-model="formInline.projectName" clearable placeholder="请输入项目名称"></el-input>
+        </el-form-item>
+
+
+
+        <el-form-item label="项目类型：" prop="type">
+          <el-select v-model="formInline.type" clearable placeholder="请选择项目类型">
+            <el-option v-for="item in dict.type.road_construct_type" :key="item.value" :label="item.label"
               :value="item.value"></el-option>
           </el-select>
         </el-form-item>
 
-        <el-form-item>
-          <el-button type="primary" @click="getData">查询</el-button>
+        <el-form-item label="工单状态：" prop="statusList">
+          <el-select v-model="formInline.statusList" placeholder="请选择工单状态" clearable>
+            <el-option v-for="item in dict.type.road_construct_status" :key="item.value" :label="item.label"
+              :value="item.value">
+            </el-option>
+          </el-select>
         </el-form-item>
-        <el-form-item>
-          <el-button @click="resetForm('ruleForm')">重置</el-button>
+
+
+        <el-form-item label="创建时间：" prop="establishDate">
+          <el-date-picker value-format="yyyy-MM-dd" format="yyyy-MM-dd" v-model="formInline.establishDate"
+            type="daterange" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
+          </el-date-picker>
         </el-form-item>
+
+
+
+
+        <el-row>
+          <el-form-item>
+            <el-button type="primary" @click="getData">查询</el-button>
+          </el-form-item>
+          <el-form-item>
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
+          </el-form-item>
+        </el-row>
+
+        <el-row>
+          <el-form-item>
+            <el-button v-hasPermi="['roadRelatedConstuction:report']" type="primary"
+              @click="$router.push('/roadRelatedConstuction/roadRelatedConstuctionReport')">添加</el-button>
+          </el-form-item>
+          <el-form-item>	
+            <el-button v-hasPermi="['roadRelatedConstuction:delete']" type="primary" @click="handleDelete(deleteList)">删除</el-button>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="getData">导出</el-button>
+          </el-form-item>
+        </el-row>
+
       </el-form>
     </div>
     <!-- 表格数据 -->
     <div>
       <!-- <el-row style="margin-bottom: 20px"><el-button @click="toAdd()" type="primary">新增</el-button></el-row> -->
-      <vxe-grid :cell-style="cellStyle" highlight-hover-row stripe resizable auto-resize max-height="600"
-        @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading" :columns="columns"
-        :data="table.datas">
+      <vxe-grid @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" :cell-style="cellStyle"
+        highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
 
         <template #date="{ row }">
           {{ row.constructStartTime }}-{{ row.constructEndTime }}
         </template>
+
         <template #option="{ row }">
-          <el-button @click="handleDetail(row)" type="primary">查看 </el-button>
-          <!-- v-if="fallbackAuthority" -->
-          <el-button v-hasPermi="['roadRelatedConstuction:jtld']" @click="handleFallback(row)" type="warning">回退
-          </el-button>
+
+            <el-col :span="6">
+              <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']" @click="handleDetail(row)" class="click-sapn">查看</span>
+            </el-col>
+
+            <el-col :span="6" v-if="row.status == 0||row.status == 1">
+              <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
+            </el-col>
+
+            
+            <el-col :span="6" v-if="row.status == 3">
+              <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']" @click="handleDetail(row,'edit')" class="click-sapn">审核</span>
+            </el-col>
+
+
+            <el-col :span="6"  v-if="row.status == 4">
+              <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)" class="click-sapn">回退</span>
+            </el-col>
+
+            <el-col :span="12" v-if="row.status == 0||row.status == 1">
+              <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']" @click="toMaterialUploadDetails(row)" class="click-sapn">材料上传</span>
+            </el-col>
+            <el-col :span="12" v-if="row.status == 6">
+              <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']" @click="toLicenseUploadDetails(row)" class="click-sapn">许可上传</span>
+            </el-col>
+
 
         </template>
       </vxe-grid>
@@ -50,13 +118,20 @@
 </template>
 
 <script>
-import { getRoadConstructList } from "@/api/roadRelatedConstuction/index.js";
-import { getDeptList, workOrderFallback } from "@/api/common.js";
+import { getRoadConstructList, removeWorkOrder } from "@/api/roadRelatedConstuction/index.js";
+import { getDeptList, workOrderFallback, getDepartmentTree } from "@/api/common.js";
 
 export default {
-  name:'RoadConstructionList',
+  name: 'RoadConstructionList',
+  dicts: ['road_construct_status', 'road_construct_type'],
   data() {
     return {
+
+      // 当前复选框选中数据的id
+      deleteList: [],
+      // 部门列表
+      DWList: [],
+      cascaderKey: 0,
 
       //工单是否回退筛选条件
       optReturnList: [
@@ -70,11 +145,41 @@ export default {
         },
       ],
 
+      // 项目类型集合
+      projectTypeList: [
+        {
+          label: '立交枢纽',
+          value: 1
+        },
+        {
+          label: '电力上跨',
+          value: 2
+        },
+        {
+          label: '桥梁上跨',
+          value: 3
+        },
+        {
+          label: '道路下穿',
+          value: 4
+        },
+        {
+          label: '管道穿越',
+          value: 5
+        },
+      ],
+
       formInline: {
-        companyId: "",
-        businessType: "",
-        statusList: [4],
-        optReturn: '',
+        companyId: undefined,
+        // 监管中队
+        regulatoryDeptId: undefined,
+        businessType: undefined,
+        statusList: undefined,
+        optReturn: undefined,
+        // 创建日期
+        establishDate: undefined,
+        // 项目类型
+        type: undefined,
 
       },
       businessTypeList: [],
@@ -104,6 +209,23 @@ export default {
         datas: [{ businessId: "1" }],
       },
       columns: [
+        { type: 'checkbox', width: 40 },
+        { type: 'seq', width: 50, title: "序号", align: "center", },
+        {
+          title: "单位名称",
+          field: "companyName",
+          align: "center",
+        },
+        {
+          title: "监管中队",
+          field: "regulatoryDeptName",
+          align: "center",
+        },
+        {
+          title: "项目类型",
+          field: "typeValue",
+          align: "center",
+        },
         {
           title: "项目名称",
           field: "projectName",
@@ -119,32 +241,19 @@ export default {
           field: "constructOrgName",
           align: "center",
         },
-        {
-          title: "施工地点",
-          field: "place",
-          align: "center",
-        },
-        {
-          title: "公司名称",
-          field: "companyName",
-          align: "center",
-        },
-        {
-          title: "项目类型",
-          field: "typeValue",
-          align: "center",
-        },
+        // {
+        //   title: "施工地点",
+        //   field: "place",
+        //   align: "center",
+        // },
+
+
         {
           title: "施工日期",
           // field: "constructStartTime",
           slots: { default: "date" },
           align: "center",
         },
-        // {
-        //   title: "验收日期",
-        //   field: "acceptanceTime",
-        //   align: "center",
-        // },
         {
           title: "状态",
           field: "statusDesc",
@@ -154,6 +263,7 @@ export default {
           title: "操作",
           slots: { default: "option" },
           align: "center",
+          width: 200,
         },
       ],
 
@@ -179,6 +289,112 @@ export default {
       // console.log(col); 
     },
 
+
+    // 材料上传
+    toMaterialUploadDetails(data) {
+      this.$router.push({
+        path: "materialUploadDetails",
+        query: {
+          id: data.businessId,
+        },
+      });
+    },
+    // 许可上传按钮
+    toLicenseUploadDetails(data) {
+      this.$router.push({
+        path: "licenseUploadDetails",
+        query: {
+          id: data.businessId,
+        },
+      });
+    },
+
+
+    // 修改按钮操作
+    toEdit(data) {
+      localStorage.setItem('project', JSON.stringify(data))
+      this.$router.push({
+        path: "roadRelatedConstuctionReport",
+        query: {
+          businessId: data.businessId,
+          type: true
+        },
+      });
+    },
+
+    // 复选框选中方法
+    checkboxChange(e) {
+      if (e.checked) {
+        this.deleteList.push(e.row.id)
+      } else {
+        this.deleteList = this.deleteList.filter(item => item != e.row.id)
+      }
+      // console.log(this.deleteList);
+    },
+    // 复选框全选方法
+    selectAllCheckboxChange(e) {
+      if (e.checked) {
+        this.deleteList = []
+        e.records.map((item) => {
+          this.deleteList.push(item.id)
+        })
+      } else {
+        this.deleteList = []
+      }
+    },
+
+    //删除按钮操作
+    handleDelete(ids) {
+      if (ids.length == 0) {
+        this.$message({
+          message: '未选中要删除的数据',
+          type: 'warning'
+        });
+        return
+      }
+
+      //  ids = ids.map(t=>t).join(',')
+      this.$confirm(`此操作将删除工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.$prompt(`请填写删除原因?`, "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            inputValidator: (value) => {
+              if (!value) {
+                return "删除原因不能为空";
+              }
+            },
+          })
+            .then(({ value }) => {
+
+              removeWorkOrder({ ids: ids, reason: value, }).then((res) => {
+                this.getData();
+                this.$message({
+                  message: "已删除",
+                  type: "success",
+                });
+              });
+            })
+        })
+    },
+
+    // 公司选择
+    async companyChange(e) {
+      if (!e) {
+        this.formInline.companyId = undefined
+        this.formInline.orgId = undefined
+        this.DWList = []
+        return
+      }
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+      this.cascaderKey++
+      this.DWList = res1.data;
+    },
+
     // 回退方法
     handleFallback(data) {
 
@@ -197,7 +413,7 @@ export default {
               }
             }
           }).then(({ value }) => {
-            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'SL' ,rId:data.id}).then((res) => {
+            workOrderFallback({ businessId: data.businessId, returnReason: value, businessType: 'SL', rId: data.id }).then((res) => {
               this.getData()
               this.$message({
                 message: '已回退',
@@ -220,11 +436,12 @@ export default {
       const res = await getDeptList({ parentId: '', status: 0, type: 1 });
       this.depList = res.data;
     },
-    handleDetail(data) {
+    handleDetail(data,type) {
       this.$router.push({
         path: 'roadConstructionDetails',
         query: {
-          id: data.businessId
+          id: data.businessId,
+          type
         }
       })
     },
@@ -242,7 +459,14 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
+        timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
+        startTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
+        endTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
+        statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
+      // console.log(param.statusList);
+      delete param.establishDate
+
       const res = await getRoadConstructList(param);
       this.table.page.total = res.total;
       this.table.loading = false;
@@ -251,5 +475,31 @@ export default {
   },
 };
 </script>
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
 
-<style></style>
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
+<style lang="scss" scoped>
+.app-container {
+  background-color: #fff;
+
+  .click-sapn {
+    color: #3783F5;
+    cursor: pointer;
+  }
+}
+</style>

@@ -12,7 +12,7 @@
                     <div class="card_title">
                         <HeaderTitle :title="'系统公告'">
                         </HeaderTitle>
-                        <span class="more_text">更多>>></span>
+                        <span class="more_text" @click="goMessageView">更多>>></span>
                     </div>
 
                     <div class="message_list">
@@ -53,7 +53,7 @@
 
                             <div class="item_list">
                                 <div class="item" v-for="(t, i) in createData" :key="i + Date.now()">
-                                    <p>{{ t.toBeReviewed }}</p>
+                                    <p @click="pendingReviewTopage(t)">{{ t.toBeReviewed }}</p>
                                     <span>{{ t.title }}</span>
                                 </div>
 
@@ -71,7 +71,7 @@
 
                             <div class="item_list">
                                 <div class="item" v-for="(t, i) in createData" :key="i + Date.now() * 10">
-                                    <p style="color: #25a275;">{{ t.cntInProgress }}</p>
+                                    <p @click="inProgressTopage(t)" style="color: #25a275;">{{ t.cntInProgress }}</p>
                                     <span>{{ t.title }}</span>
                                 </div>
 
@@ -84,7 +84,8 @@
                 </div>
             </div>
 
-            <el-dialog class="message_dialog" :visible.sync="isShowMessageDetails" width="35%" :before-close="handleClose">
+            <!-- 消息详情弹窗 -->
+            <el-dialog class="message_dialog" :visible.sync="isShowMessageDetails" width="35%">
                 <span slot="title" class="dialog-title">
                     消息详情
                 </span>
@@ -131,12 +132,18 @@
                 </span>
 
 
-                <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
+                <el-dialog append-to-body title="预览文件" :visible.sync="perviewFile" width="80vw">
                     <div>
                         <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
                             style="height: 80vh;" />
                         <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
                         <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+                        <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
+                            style="display: flex;justify-content: center;align-items: center;">
+                            <el-image style="width: 200px; height: 200px;" :src="fileUrl" :preview-src-list="[fileUrl]">
+                            </el-image>
+                        </div>
+
                     </div>
                 </el-dialog>
 
@@ -148,9 +155,9 @@
                 <div class="card">
 
                     <div class="card_title">
-                        <HeaderTitle :title="'系统公告'">
+                        <HeaderTitle :title="'文档管理'">
                         </HeaderTitle>
-                        <span class="more_text">更多>>></span>
+                        <span class="more_text" @click="goDocumentManageView">更多>>></span>
                     </div>
 
                     <div class="message_list">
@@ -170,7 +177,7 @@
                                 </div>
                             </div>
 
-                            <div class="message_content_right">
+                            <div class="message_content_right" @click="documentPreview(d)">
                                 查看
                             </div>
 
@@ -232,6 +239,25 @@
                 </div>
             </div>
 
+            <!-- 文档在线预览弹窗 -->
+            <el-dialog title="预览文件" :visible.sync="documentManageDialog" width="80vw">
+                <div>
+                    <vue-office-docx v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
+                        style="height: 80vh;" />
+                    <vue-office-excel v-if="documentFileUrl.split('.')[1] == 'xlsx'" :src="documentFileUrl"
+                        style="height: 80vh;" />
+                    <vue-office-pdf v-if="documentFileUrl.split('.')[1] == 'pdf'" style="height: 80vh;"
+                        :src="documentFileUrl" />
+                    <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileUrl.split('.')[1])"
+                        style="display: flex;justify-content: center;align-items: center;">
+                        <el-image style="width: 200px; height: 200px;" :src="documentFileUrl"
+                            :preview-src-list="[documentFileUrl]">
+                        </el-image>
+                    </div>
+
+                </div>
+            </el-dialog>
+
         </div>
     </div>
 </template>
@@ -261,9 +287,9 @@ export default {
     data() {
         return {
 
-            // 在线预览弹窗
-            perviewFile:false,
-            fileUrl:'',
+            // 消息文件在线预览弹窗
+            perviewFile: false,
+            fileUrl: '',
 
             // 消息详情弹窗是否显示
             isShowMessageDetails: false,
@@ -315,6 +341,10 @@ export default {
 
             // 当前详情页的数据
             currentDetailsData: {},
+
+            documentManageDialog: false,
+            documentFileUrl: '',
+
         };
     },
 
@@ -327,13 +357,95 @@ export default {
 
     methods: {
 
-        handleClose(done) {
-            done();
 
+        // 待审核业务跳转
+        pendingReviewTopage(item) {
+            // console.log(item);
+            if (item.title == '路网巡查') {
+                this.$router.push('/roadSecurity/roadSecurityHandle')
+            }
+
+            if (item.title == '清障救援') {
+                this.$router.push('/clearanceRescue/clearanceApproval')
+            }
+            if (item.title == '路产赔补偿') {
+                this.$router.push({
+                    path: '/compensationManagement/list',
+                    query: {
+                        statusList: 3
+                    }
+                })
+            }
+
+            if (item.title == '涉路施工') {
+                this.$router.push('/roadRelatedConstuction/roadConstructionApprovalList')
+            }
         },
 
-        // 在线预览
+
+        // 执行中业务跳转
+        inProgressTopage(item) {
+            // console.log(item);
+            if (item.title == '路网巡查') {
+                this.$router.push('/roadSecurity/roadSecurityList')
+            }
+
+            if (item.title == '清障救援') {
+                this.$router.push('/clearanceRescue/clearanceList')
+            }
+            if (item.title == '路产赔补偿') {
+                this.$router.push({
+                    path: '/compensationManagement/list',
+                    query: {
+                        statusList: 0
+                    }
+                })
+            }
+
+            if (item.title == '涉路施工') {
+                this.$router.push('/roadRelatedConstuction/projectMaterialReportingList')
+            }
+        },
+
+
+        goDocumentManageView() {
+            this.$router.push('/documentManage/lawList')
+        },
+        goMessageView() {
+            this.$router.push('/allMessage/allMessage')
+        },
+
+        // 文档在线预览
+        documentPreview(data) {
+            let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1])
+
+            // 除去以上几种文件格式 其他的点击就下载
+            if (!flag) {
+                this.downloadGet(
+                    `/roadProducts/attach/download/${data.id}`,
+                    data.fileName.split('.')[0]
+                );
+                return
+            }
+
+            this.documentFileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
+            this.documentManageDialog = true
+        },
+
+        // 消息在线预览
         handlePreview(data) {
+
+            let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1])
+
+            // 除去以上几种文件格式 其他的点击就下载
+            if (!flag) {
+                this.downloadGet(
+                    `/roadProducts/attach/download/${data.id}`,
+                    data.fileName.split('.')[0]
+                );
+                return
+            }
+
             this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
             this.perviewFile = true
         },
@@ -342,7 +454,7 @@ export default {
         messageDetails(item) {
             this.isShowMessageDetails = true
             this.currentDetailsData = item
-            console.log(this.currentDetailsData);
+            // console.log(this.currentDetailsData);
         },
 
         // 获取消息列表
@@ -432,7 +544,7 @@ export default {
             this.createData[3].cntInProgress = data.inProgress.slCnt
             this.createData[3].toBeReviewed = data.toBeReviewed.slCnt
 
-            console.log(data);
+            // console.log(data);
         },
 
         getData() {

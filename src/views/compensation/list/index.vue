@@ -45,7 +45,8 @@
             <el-col :span="6">
               <el-form-item label="工单状态" prop="statusList">
                 <el-select v-model="formInline.statusList" placeholder="请选择" clearable>
-                  <el-option v-for="item in dict.type.lp_status" :key="item.value" :label="item.label" :value="item.value">
+                  <el-option v-for="item in dict.type.lp_status" :key="item.value" :label="item.label"
+                    :value="item.value">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -77,7 +78,8 @@
           </el-row>
         </el-form>
         <div style="margin-bottom: 20px">
-          <el-button @click="toPages({}, null)" type="primary" v-hasPermi="['compensation:tReportClaimInfo']">添加</el-button>
+          <el-button @click="toPages({}, null)" type="primary"
+            v-hasPermi="['compensation:tReportClaimInfo']">添加</el-button>
           <el-button @click="handleDelete(deleteList)" type="primary" v-hasPermi="['compensation:delete']">删除</el-button>
           <el-button @click="exportList" type="primary">导出</el-button>
         </div>
@@ -406,10 +408,16 @@ export default {
     this.isShowMonthReport = false
 
     this.$store.getters.permissions.map(t => {
-      if (t == 'compensation:list:monthReport'||t=='*') {
+      if (t == 'compensation:list:monthReport' || t == '*') {
         this.isShowMonthReport = true
       }
     })
+
+    // 从 我的工作 待审核 跳转过来
+    if (this.$route.query.statusList) {
+      this.formInline.statusList = this.$route.query.statusList
+    }
+
     this.getData();
     getDeptListByUser().then(
       res => {
