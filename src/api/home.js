@@ -157,3 +157,12 @@ export function onlineAndLoginNumber(){
     method:'get',
   })
 }
+
+// 登录人数列表
+export function getOnlinePerson(data){
+  return request({
+    url:'/monitor/logininfor/statDeptLoginCnt',
+    method:'post',
+    data
+  })
+}

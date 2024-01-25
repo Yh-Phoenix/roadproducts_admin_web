@@ -4,7 +4,6 @@
         <div class="params">
             <el-form :inline="true" :model="formInline">
                 <el-row>
-
                     <el-col :span="5" v-if="isPower">
                         <el-form-item label-width="100px" label="公司类型" prop="companyType">
                             <el-select @change="selectOrgType" v-model="formInline.companyType" clearable

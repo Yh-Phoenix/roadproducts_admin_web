@@ -27,11 +27,12 @@
         </el-form-item>
         <el-form-item label="清障出车时间" prop="xcdate">
           <el-date-picker
-            v-model="formInline.qzdate"
-            type="daterange"
+            v-model="qzdate"
+            type="datetimerange"
             range-separator="至"
             start-placeholder="开始日期"
             end-placeholder="结束日期"
+            @change="dateChange"
           >
           </el-date-picker>
         </el-form-item>
@@ -94,20 +95,20 @@
             <el-col :span="8" v-if="row.status =='6'">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='6'"  v-hasPermi="['clearanceRescue:query:return']">
-              <el-button type="text" @click="handleFallback(row)">回退</el-button>
+            <el-col :span="8" v-if="row.status =='6'">
+              <el-button type="text" @click="handleFallback(row)" v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
             </el-col>
             <el-col :span="8"  v-if="row.status =='0'||row.status =='1'||row.status =='2'||row.status =='3'||row.status =='4'">
               <el-button type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
-            <el-col :span="8"  v-if="row.status =='0'||row.status =='1'||row.status =='2'||row.status =='3'||row.status =='4'" v-hasPermi="['clearanceRescue:query:cancel']">
-              <el-button type="text" @click="toDel(row)">取消</el-button>
+            <el-col :span="8"  v-if="row.status =='0'||row.status =='1'||row.status =='2'||row.status =='3'||row.status =='4'">
+              <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status =='5'">
               <el-button type="text"  @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='6'||row.status =='5'"  v-hasPermi="['clearanceRescue:query:payment']">
-              <el-button type="text" @click="handleInvoicing(row)">开票</el-button>
+            <el-col :span="8" v-if="row.status =='6'||row.status =='5'">
+              <el-button type="text" @click="handleInvoicing(row)"  v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
             </el-col>
             <el-col :span="8" v-if="row.hfStatus != 1 && row.status =='6'">
               <el-button @click="toEdit(row)" type="text">回访</el-button>
@@ -216,11 +217,13 @@ import {getDicts} from '@/api/system/dict/data'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
+import moment from 'moment'
 export default {
   components: { VideoPreview, upload, ParamsCard },
   name: 'Query',
   data() {
     return {
+      qzdate:null,
       // 路段列表
       roadList: [],
       // 部门列表
@@ -272,6 +275,8 @@ export default {
         status:"",
         isEmptyDriving:"",
         isChargeFees:"",
+        departureBeginTime:"",
+        departureEndTime:""
       },
       // 是否空驶选择列表
       isEmptyList:[
@@ -415,6 +420,11 @@ export default {
     })
   },
   methods: {
+    // 出车时间改变
+    dateChange(e){
+      this.formInline.departureBeginTime = moment(e[0]).format('yyyy-MM-DD HH:mm:ss')
+      this.formInline.departureEndTime = moment(e[1]).format('yyyy-MM-DD HH:mm:ss')
+    },
     // 新增按钮跳转
     addNew(){
       this.$router.push('/clearanceRescue/clearanceReport')
@@ -734,7 +744,9 @@ export default {
       });
     },
     resetForm(formName) {
+      this.qzdate = null
       this.$refs[formName].resetFields();
+      this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage;
