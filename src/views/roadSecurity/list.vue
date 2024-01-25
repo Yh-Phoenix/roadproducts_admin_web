@@ -79,10 +79,10 @@
         </el-row>
           <el-row style="width: 50%;margin-bottom: 10px;">
             <el-col :span="3">
-              <el-button type="primary">添加</el-button>
+              <el-button type="primary" @click="addNew">添加</el-button>
             </el-col>
             <el-col :span="3">
-              <el-button type="primary" @click="handleDelete">删除</el-button>
+              <el-button type="primary" @click="handleDelete(deleteList)">删除</el-button>
             </el-col>
             <el-col :span="3">
               <el-button type="primary">导出</el-button>
@@ -117,7 +117,7 @@
         <template #option="{ row }">
           <el-row>
             <el-col :span="8">
-              <el-button type="text" @click="handleDetail(row)">查看</el-button>
+              <el-button type="text" @click="handleDetail(row,'info')">查看</el-button>
             </el-col>
             <el-col :span="8">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
@@ -130,13 +130,13 @@
           </el-row>
           <el-row>
             <el-col :span="8">
-              <el-button type="text">修改</el-button>
+              <el-button type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
             <el-col :span="8">
-              <el-button type="text">取消</el-button>
+              <el-button type="text" @click="handleDel(row)">取消</el-button>
             </el-col>
             <el-col :span="8">
-              <el-button type="text">审批</el-button
+              <el-button type="text" @click="handleDetail(row, 'edit')">审批</el-button
               >
             </el-col>
           </el-row>
@@ -162,6 +162,7 @@ import moment from "moment";
 import {
   getcxList,
   reqTReportRoadInfoRemove,
+  cancelTReportRoadInfoRemove,
 } from "@/api/roadSecurity/index.js";
 import {
   getDeptList,
@@ -367,6 +368,56 @@ export default {
     this.getMainRoadInfoData();
   },
   methods: {
+    // 修改
+    handleEdit(data) {
+      this.$router.push({
+        path: "roadSecurityReport",
+        query: {
+          id: data.id,
+        },
+      });
+    },
+    // 取消
+    handleDel(row) {
+      this.$confirm(`此操作将取消${row.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.$prompt(`请填写取消原因?`, "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            inputValidator: (value) => {
+              if (!value) {
+                return "取消原因不能为空";
+              }
+            },
+          })
+            .then(({ value }) => {
+              cancelTReportRoadInfoRemove({
+                id: row.id,
+                cancelReason: value,
+              }).then((res) => {
+                console.log(res);
+                if (res.code == 200) {
+                  this.$message({
+                    type: "success",
+                    message: "已取消!",
+                  });
+                  this.getData();
+                }
+              });
+            })
+            .catch(() => { });
+        })
+        .catch(() => { });
+    },
+    // 新增按钮跳转
+    addNew(){
+      console.log(11);
+      this.$router.push('/roadSecurity/roadSecurityReport')
+    },
     // 排序
     sortChange(e){
       this.formInline.isAsc = e.order
@@ -450,10 +501,31 @@ export default {
       });
     },
     // 删除方法
-    handleDelete() {
-      reqTReportRoadInfoRemove(this.deleteList).then((res) => {
-        this.getData();
-      });
+    handleDelete(data) {
+      if (data.length == 0) {
+        this.$message({
+          message: '未选中要删除的数据',
+          type: 'warning'
+        });
+        return
+      }
+      this.$confirm(`此操作将删除工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(({ value }) => {
+        reqTReportRoadInfoRemove({ids:this.deleteList}).then((res) => {
+                this.getData();
+                this.$message({
+                  message: "已删除",
+                  type: "success",
+                });
+                this.deleteList = []
+              });
+            })
+      // reqTReportRoadInfoRemove({ids:this.deleteList}).then((res) => {
+      //   this.getData();
+      // });
     },
     // 回退方法
     handleFallback(data) {
@@ -526,8 +598,8 @@ export default {
       this.table.page.total = res.total;
       this.table.loading = false;
     },
-        // 复选框选中方法
-      checkboxChange(e) {
+    // 复选框选中方法
+    checkboxChange(e) {
       if (e.checked) {
         this.deleteList.push(e.row.id)
       } else {

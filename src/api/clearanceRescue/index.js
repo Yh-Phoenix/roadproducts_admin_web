@@ -36,6 +36,14 @@ export function delClearanceRescueList(data) {
     method: 'DELETE',
   })
 }
+// 删除列表数据
+export function delClearanceRescueList1(data) {
+  return request({
+    url: '/roadProducts/clearanceRescue/remove',
+    method: 'DELETE',
+    data
+  })
+}
 // 清障救援列表
 export function getClearanceRescueList(data) {
   return request({
