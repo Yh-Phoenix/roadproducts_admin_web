@@ -62,11 +62,12 @@
             <el-button v-hasPermi="['roadRelatedConstuction:report']" type="primary"
               @click="$router.push('/roadRelatedConstuction/roadRelatedConstuctionReport')">添加</el-button>
           </el-form-item>
-          <el-form-item>	
-            <el-button v-hasPermi="['roadRelatedConstuction:delete']" type="primary" @click="handleDelete(deleteList)">删除</el-button>
+          <el-form-item>
+            <el-button v-hasPermi="['roadRelatedConstuction:delete']" type="primary"
+              @click="handleDelete(deleteList)">删除</el-button>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="getData">导出</el-button>
+            <el-button type="primary" @click="handleExport">导出</el-button>
           </el-form-item>
         </el-row>
 
@@ -85,33 +86,39 @@
 
         <template #option="{ row }">
 
-            <el-col :span="6">
-              <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']" @click="handleDetail(row)" class="click-sapn">查看</span>
-            </el-col>
+          <el-col :span="6">
+            <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']" @click="handleDetail(row)"
+              class="click-sapn">查看</span>
+          </el-col>
 
-            <el-col :span="6" v-if="row.status == 0||row.status == 1">
-              <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
-            </el-col>
-
-            
-            <el-col :span="6" v-if="row.status == 3">
-              <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']" @click="handleDetail(row,'edit')" class="click-sapn">审核</span>
-            </el-col>
+          <el-col :span="6" v-if="row.status == 0 || row.status == 1">
+            <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
+          </el-col>
 
 
-            <el-col :span="6"  v-if="row.status == 4">
-              <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)" class="click-sapn">回退</span>
-            </el-col>
+          <el-col :span="6" v-if="row.status == 3">
+            <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']" @click="handleDetail(row, 'edit')"
+              class="click-sapn">审核</span>
+          </el-col>
 
-            <el-col :span="12" v-if="row.status == 0||row.status == 1">
-              <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']" @click="toMaterialUploadDetails(row)" class="click-sapn">材料上传</span>
-            </el-col>
-            <el-col :span="12" v-if="row.status == 6">
-              <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']" @click="toLicenseUploadDetails(row)" class="click-sapn">许可上传</span>
-            </el-col>
+
+          <el-col :span="6" v-if="row.status == 4">
+            <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
+              class="click-sapn">回退</span>
+          </el-col>
+
+          <el-col :span="12" v-if="row.status == 0 || row.status == 1">
+            <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
+              @click="toMaterialUploadDetails(row)" class="click-sapn">材料上传</span>
+          </el-col>
+          <el-col :span="12" v-if="row.status == 6">
+            <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
+              @click="toLicenseUploadDetails(row)" class="click-sapn">许可上传</span>
+          </el-col>
 
 
         </template>
+
       </vxe-grid>
     </div>
   </div>
@@ -289,6 +296,24 @@ export default {
       // console.log(col); 
     },
 
+    // 导出按钮
+    handleExport() {
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+        timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
+        startTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
+        endTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
+        statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
+      };
+      delete param.establishDate
+
+      this.download('/roadProducts/roadConstruct/export', {
+        ...param
+      }, `涉路施工信息.xlsx`)
+
+    },
 
     // 材料上传
     toMaterialUploadDetails(data) {
@@ -436,7 +461,7 @@ export default {
       const res = await getDeptList({ parentId: '', status: 0, type: 1 });
       this.depList = res.data;
     },
-    handleDetail(data,type) {
+    handleDetail(data, type) {
       this.$router.push({
         path: 'roadConstructionDetails',
         query: {
@@ -501,5 +526,4 @@ export default {
     color: #3783F5;
     cursor: pointer;
   }
-}
-</style>
+}</style>
