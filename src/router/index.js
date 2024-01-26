@@ -187,18 +187,18 @@ export const constantRoutes = [
       }
     ]
   },
-  // 在线用户查看各公司登录人数页面
-  {
-    path: '/system',
-    component: Layout,
-    redirect: 'details',
-    children: [
-      {
-        path: 'online',
-        component: () => import('@/views/monitor/logininfor/online'),
-      },
-    ]
-  },
+  // // 在线用户查看各公司登录人数页面
+  // {
+  //   path: '/system',
+  //   component: Layout,
+  //   redirect: 'details',
+  //   children: [
+  //     {
+  //       path: 'online',
+  //       component: () => import('@/views/monitor/logininfor/online'),
+  //     },
+  //   ]
+  // },
 ]
 
 // 动态路由，基于用户权限动态去加载

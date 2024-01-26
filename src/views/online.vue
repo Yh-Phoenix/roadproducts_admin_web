@@ -19,35 +19,47 @@
           <div id="right-echarts" style="width: 65%;height: 200px;"></div>
         </div>
       </div>
-      <!-- 主人数页 -->
       <div style="margin-top: 16px;">
         <div class="form-container">             
             <el-form :inline="true" :model="formInline">
                 <el-row>
-                    <el-col :span="5" v-if="isPower">
+                    <el-col :span="5" v-if="isPower && homePage">
                         <el-form-item label-width="100px" label="公司类型" prop="companyType">
                             <el-select @change="selectOrgType" v-model="formInline.companyType" clearable
-                                placeholder="选择公司">
+                                placeholder="选择公司类型">
                                 <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
                             </el-select>
                         </el-form-item>
                     </el-col>
-
-                    <el-col :span="5">
+                    <el-col :span="5" v-if="homePage">
                         <el-form-item label="所属公司">
-                            <el-select v-model="formInline.companyId" clearable placeholder="请选择">
-                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                            <el-select v-model="formInline.companyId" clearable placeholder="请选择" @change="companyChange">
+                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" 
                                     :value="item.deptId"></el-option>
                             </el-select>
                         </el-form-item>
                     </el-col>
+                    <el-col :span="5" v-if="!homePage">
+                        <el-form-item label="归属部门">
+                            <!-- <el-select v-model="formInline.deptId" clearable placeholder="请选择">
+                                <el-option v-for="item in deptMentList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select> -->
+                            <el-cascader v-model="formInline.deptId" popper-class="cascader" ref="cascader" :key="cascaderKey"
+                            :options="DWList"  :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                            expand-trigger="hover"></el-cascader>
+                        </el-form-item>
+                    </el-col>
                     <el-col :span="12">
-                        <ParamsCard @parentQueryFn="filterQueryFn"></ParamsCard>
+                        <ParamsCard @parentQueryFn="filterQueryFn" :Datetimerange="true"></ParamsCard>
                     </el-col>
                 </el-row>
             </el-form>
-            <el-button  class='export-btn' type="primary" @click="exportDoc">导出</el-button>
+            <div class='export-btn'>
+                <el-button  v-if="!homePage" @click="returnHome">返回</el-button>
+                <el-button type="primary" @click="exportDoc">导出</el-button>
+            </div>
         </div>
         <vxe-grid
         highlight-hover-row
@@ -60,13 +72,9 @@
         :data="table.datas"
       >
       <template #option="{ row }">
-        <span style="color:#1980FF;cursor: pointer;">详情</span>
+        <span style="color:#1980FF;cursor: pointer;" @click="getDetail(row)">详情</span>
     </template>
     </vxe-grid>
-      </div>
-      <!-- 详情人数页 -->
-      <div>
-
       </div>
     </div>
   </template>
@@ -74,7 +82,7 @@
   <script>
   import { deptTreeSelect } from "@/api/system/user";
   import { listStat, getStat,getTodayLogin } from "@/api/monitor/logininfor";
-  import { getDeptList, getDeptListByUser } from '@/api/common.js'
+  import { getDeptList, getDeptListByUser,getDepartmentTree } from '@/api/common.js'
   import {getOnlinePerson} from '@/api/home'
   import ParamsCard from '@/components/ParamsCard';
   import * as echarts from 'echarts';
@@ -85,6 +93,8 @@
     watch: {},
     data() {
       return {
+        DWList:[],
+        homePage:true,
         isPower:false,
         //公司类型数据 
         companyTypeList: null,
@@ -98,13 +108,18 @@
         activeName: 'first',
         // 顶部统计数据
         listItem: [],
+        cascaderKey: 0,
         // 搜索参数
         formInline: {
-          pageNum: 1,
-          pageSize: 10,
           companyType:null,
-          companyId:null
+          companyId:null,
+          deptId:null,
+          timeType:'MONTH',
+          startTime:null,
+          endTime:null,
+          ancestors:null
         },
+        deptMentList:[],
         // 表格配置
         table: {
         loading: false,
@@ -150,9 +165,84 @@
     },
   
     methods: {
+    // 公司选择
+    async companyChange(e) {
+      if (!e) {
+        this.formInline.companyId = undefined
+        this.formInline.deptId = undefined
+        return
+      }
+    },
+        // 返回
+        returnHome(){
+            this.homePage = true
+            this.columns = [
+      { type: 'seq', width: 50, title: "序号", align: "center", },
+        {
+          title: "公司名称",
+          field: "companyName",
+          align: "center",
+        },
+        {
+          title: "公司账号人数",
+          field: "totalPerson",
+          align: "center",
+        },
+        {
+          title: "登录账号人数",
+          field: "loginPerson",
+          align: "center",
+          sortable: true
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+            ]
+            // this.formInline.deptId =null
+            this.formInline.companyId = null
+            this.formInline.ancestors = null
+            this.formInline.deptId = null
+            this.getOnlinePerson()
+        },
+        async getDetail(row){
+            this.homePage = false
+            this.formInline.companyType = null
+            this.formInline.companyId = row.companyId
+            this.formInline.ancestors = row.companyId
+            const res1 = await getDepartmentTree({ ancestors: row.companyId, isFilter: true })
+            this.cascaderKey++
+            this.DWList = res1.data;
+            this.columns = [{ type: 'seq', width: 50, title: "序号", align: "center", },
+            {
+                title: "公司名称",
+                field: "companyName",
+                align: "center",
+            },
+            {
+                title: "部门名称",
+                field: "deptName",
+                align: "center",
+            },
+            {
+                title: "用户姓名",
+                field: "userName",
+                align: "center",
+            },
+            {
+                title: "最后登录时间",
+                field: "lastLoginTime",
+                align: "center",
+            },
+        ]
+            this.getOnlinePerson()
+        },
         // 导出
         exportDoc(){
-            console.log(111);
+        this.download('/monitor/logininfor/statDeptLoginCntExport', {
+        ...this.formInline
+        }, `统计部门登录次数.xlsx`)
         },
         // 获取列表数据
         async getOnlinePerson(){
@@ -173,13 +263,11 @@
         },
         // 条件筛选查询
         filterQueryFn(propsObj) {
-        if (propsObj.startTime) {
-            propsObj.beginTime = propsObj.startTime + ' 00:00:00'
-            propsObj.endTime = propsObj.endTime + ' 23:59:59'
-        }
-        propsObj.companyType = this.formInline.companyType == 102 ? 2 : this.formInline.companyType == 101 ? 1 : '';
-        propsObj = { ...this.formInline, ...propsObj }
-        this.params = propsObj
+          console.log(propsObj);
+            this.formInline.timeType = propsObj.timeType
+            this.formInline.startTime = propsObj.startTime
+            this.formInline.endTime = propsObj.endTime
+            this.getOnlinePerson()
         },
       // 获取折线图数据
      async getLineData(){
@@ -469,5 +557,23 @@
     right: 14px;
     top:-2px;
    }
+  }
+  </style>
+  <style>
+  .cascader .el-cascader-panel .el-radio {
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  
+  .cascader .el-cascader-panel .el-radio__input {
+    visibility: hidden;
+  }
+  
+  .cascader .el-cascader-panel .el-cascader-node__postfix {
+    top: 10px;
   }
   </style>

@@ -416,7 +416,11 @@
             </template>
 
             <template #fileList="{ row }">
-              <p style="color: #1890ff; cursor: pointer" @click="downloadFn(p.id, p.fileName)" v-for="p in row.fileList"
+              <!-- <p style="color: #1890ff; cursor: pointer" @click="downloadFn(p.id, p.fileName)" v-for="p in row.fileList"
+                :key="p.id">
+                {{ p.fileName }}
+              </p> -->
+              <p style="color: #1890ff; cursor: pointer" @click="handlePreviewDoc(p.id,p.fileUrl,p.fileName)" v-for="p in row.fileList"
                 :key="p.id">
                 {{ p.fileName }}
               </p>
@@ -576,6 +580,16 @@
         <!-- <el-button @click="lookUpBook" type="primary" v-if="status=='待审核'">查看文书填报</el-button> -->
       </div>
     </div>
+    <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
+      <div style="width: 100%;display: flex;justify-content: flex-end;margin-bottom: 10px;">
+        <el-button type="primary" @click="downloadFn">下载</el-button>
+      </div>
+      <div>
+        <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: 80vh;" />
+        <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
+        <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -585,11 +599,28 @@ import { getDetails } from "@/api/compensation/anaysis";
 import { getDictList, getUserList, viewFile } from "@/api/common.js";
 import { download } from "../../utils/request";
 import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
-import { fallbackInformation } from '@/api/clearanceRescue/index.js'
+import { fallbackInformation } from '@/api/clearanceRescue/index.js';
+//引入VueOfficeDocx组件
+import VueOfficeDocx from '@vue-office/docx'
+//引入相关样式
+import '@vue-office/docx/lib/index.css'
+//引入VueOfficeExcel组件
+import VueOfficeExcel from '@vue-office/excel'
+//引入相关样式
+import '@vue-office/excel/lib/index.css'
+import VueOfficePdf from '@vue-office/pdf'
 
 export default {
+  components: { VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
   data() {
     return {
+      // 下载文件对象
+      fileObj:{
+        id:null,
+        name:null
+      },
+      fileUrl:'',
+      perviewFile: false,
       // 回退信息
       fallbackInfoData: [],
       // 业务状态
@@ -748,6 +779,12 @@ export default {
     this.getData();
   },
   methods: {
+    handlePreviewDoc(id,url,name) {
+      this.fileObj.id = id
+      this.fileObj.name = name
+      this.fileUrl = process.env.VUE_APP_BASE_API + url
+      this.perviewFile = true
+    },
     //   全部文书下载
     allDocDownLoad() {
       download(
@@ -758,8 +795,8 @@ export default {
     },
 
     // 附件下载
-    downloadFn(id, name) {
-      this.downloadGet(`/roadProducts/attach/download/count/${id}`, name);
+    downloadFn() {
+      this.downloadGet(`/roadProducts/attach/download/count/${this.fileObj.id}`, this.fileObj.name);
     },
 
     async getHandleUser() {
