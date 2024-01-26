@@ -18,7 +18,7 @@
         <!-- 表格数据 -->
         <div>
             <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="760" @page-change="handlePageChange"
-                :loading="table.loading" :columns="columns" :data="table.datas">
+                :loading="table.loading" :columns="columns" :data="table.datas" :pager-config="table.page">
                 <!-- <template #attchType="{ row }">
             <span>{{ typeList.filter(e => e.dictValue == row.attchType).length > 0 ? typeList.filter(e => e.dictValue ==
               row.attchType)[0].dictLabel : '' }}</span>
@@ -145,7 +145,7 @@ export default {
                     total: 0,
                     currentPage: 1,
                     pageSize: 10,
-                    align: 'left',
+                    align: 'right',
                     pageSizes: [10, 20, 50],
                     layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
                         'Total'],

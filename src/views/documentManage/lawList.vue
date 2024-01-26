@@ -173,7 +173,7 @@ export default {
           total: 0,
           currentPage: 1,
           pageSize: 10,
-          align: 'left',
+          align: 'right',
           pageSizes: [10, 20, 50],
           layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
             'Total'],
