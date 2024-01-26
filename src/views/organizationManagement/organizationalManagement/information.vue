@@ -1,11 +1,12 @@
 <template>
-    <div class="information" style="padding: 25px">
+    <div class="information" style="padding: 25px" v-loading="loading">
 
         <el-row style="margin:15px 0 ;">
             <el-select @change="changeCompany" v-model="companyId" clearable placeholder="请选择公司">
                 <el-option v-for="item in selectData" :key="item.gsName" :label="item.gsName"
                     :value="item.gsName"></el-option>
             </el-select>
+            <el-button style="float: right;" type="primary" @click="handleExcel()">导出</el-button>
         </el-row>
 
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="800" :columns="columns" :data="table.datas">
@@ -25,6 +26,7 @@ export default {
 
     data() {
         return {
+            loading: false,
             isShowDetails: false,
             companyId: '',
             columns: [
@@ -714,7 +716,41 @@ export default {
     },
 
     methods: {
-
+        handleExcel() {
+            this.loading = true
+            // 表头对应关系（因为数据中的key是英文，想要导出的表头是中文的话，需要将中文和英文做对应）
+            const headers = {
+                序号: "seq",
+                公司名称: "gsName",
+                路网运行保障大队数: "ddNum",
+                '路保大队/部在编人员': "lbNum",
+                路网运行保障中队数: "zdNum",
+                中队在编人员: "zdzbNum",
+                在编清障人员: "qzNum",
+            };
+            // 懒加载
+            let name = this.companyId ? this.companyId : '全部公司'
+            import("@/vendor/Export2Excel").then((excel) => {
+                const data = this.formatJson(headers, this.table.datas);
+                excel.export_json_to_excel({
+                    header: Object.keys(headers),
+                    data,
+                    filename: name + "机构信息",
+                });
+            });
+            this.loading = false
+        },
+        // 该方法负责将数组转化成二维数组
+        formatJson(headers, rows) {
+            //首先遍历数组
+            return rows.map((item) => {
+                // item是对象  => 转化成只有值的数组 => 数组值的顺序依赖headers  {username: '张三'  }
+                // Object.keys(headers)  => ["姓名", "手机号",...]
+                return Object.keys(headers).map((key) => {
+                    return item[headers[key]]; // 得到 ['张三'，’129‘，’dd‘,'dd']
+                });
+            });
+        },
         detailsView(row) {
             // let companyDesc = row.gsName.split('集团')[row.gsName.split('集团').length-1]
             // console.log(row.gsName.split('集团'));

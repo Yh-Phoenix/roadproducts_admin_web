@@ -10,7 +10,7 @@ const user = {
     roles: [],
     permissions: [],
     // 未读消息
-    messageNoticeNum: 0,
+    // messageNoticeNum: 0,
 
     //<弹窗数据
     // 消息列表是否展示
@@ -61,11 +61,10 @@ const user = {
     },
 
 
-
-    setMessageNoticeNum(state, num) {
-      state.messageNoticeNum = num
-      // console.log(num);
-    },
+    // 修改未读消息
+    // setMessageNoticeNum(state, num) {
+    //   state.messageNoticeNum = num
+    // },
 
     SET_USERINFO: (state, user) => {
       state.userInfo = user

@@ -2,6 +2,7 @@ import Cookies from "js-cookie";
 import store from "@/store";
 import { Notification } from 'element-ui';
 import vue from 'vue'
+import { getMessageNoticeNum } from '@/api/common'
 
 //创建websocket连接
 export const connectSocket = () => {
@@ -46,15 +47,23 @@ export const connectSocket = () => {
         // console.log(evt);
 
         let data = JSON.parse(evt.data) || evt.data
-        if (data.type == 1) {
+        // 1:文档新增  2:消息新增
+        if (data.type == 1 || data.type == 2) {
             data.data.isShow = true
             data.data.id = data.data.businessId
+            data.data.type = data.type
 
             // data.id = Date.now()
             store.commit('setIsPushMessage', { id: data.data.businessId, isShow: true })
             store.commit('setCurrentData', data)
             store.commit('addPushMessageList', data.data)
-            
+
+            // 获取消息条数 
+            getMessageNoticeNum().then(res => {
+                // 更新右上角小铃铛未读消息
+                store.commit('modifyMessageNoticeNum', res.data)
+            })
+
         }
 
 

@@ -21,7 +21,7 @@
             <div class="bottom_content" v-for="t in list" :key="t.id">
 
                 <div class="bottom_top">
-                    <div class="left_content" @click="goDetails(t.id)">
+                    <div class="left_content" @click="goDetails(t)">
                         <svg style="transform: rotate(-30deg);margin-right: 3px;" t="1705312120959" class="icon"
                             viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7330" width="22"
                             height="18">
@@ -113,6 +113,13 @@ export default {
                 // 重置未读消息
                 // this.getMessageNum()
 
+
+                // 获取消息条数 
+                getMessageNoticeNum().then(res => {
+                    // 更新右上角小铃铛未读消息
+                    store.commit('modifyMessageNoticeNum', res.data)
+                })
+
                 // 删除某个
                 store.commit('delPushMessageList', id)
 
@@ -124,13 +131,26 @@ export default {
             store.commit('changeIsShowMessageList', false)
 
         },
-        goDetails(id) {
-            router.push('/documentManage/lawList')
+        goDetails(data) {
+
+            // console.log(data);
+
+            // 文档文件新增
+            if (data.type == 1) {
+                router.push('/documentManage/lawList')
+                // 重置未读消息
+                // this.getMessageNum()
+            }
+
+            // 消息新增
+            if (data.type == 2) {
+                router.push(`/allMessage/allMessage?id=${data.id}`)
+            }
             // 消息已读
-            setMessageNoticeState(id)
-            // 重置未读消息
-            // this.getMessageNum()
-            store.commit('delPushMessageList', id)
+            setMessageNoticeState(data.id)
+
+            // 读完消息后去掉
+            store.commit('delPushMessageList', data.id)
 
 
         },

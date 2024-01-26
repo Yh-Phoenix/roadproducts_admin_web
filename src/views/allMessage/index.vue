@@ -7,24 +7,33 @@
         <div class="content">
           <el-row style="margin: 10px 0" v-hasPermi="['add:btn']">
             <el-button size="mini" type="primary" @click="addFn(0)">新增</el-button>
+            <el-button size="mini" type="warning" @click="allRead">一键已读</el-button>
           </el-row>
 
           <vxe-grid @page-change="handlePageChange" :pager-config="tableData.page" ref="laneMonitorXTable"
             highlight-hover-row border show-overflow show-header-overflow sync-resize auto-resize
             class="vxe-table-element" :max-height="800" :loading="tableData.loading" :columns="tableData.tableColumns"
             :data="announcementMessageList" @checkbox-all="({ selection }) => {
-                selections = selection;
-              }
+              selections = selection;
+            }
               " @checkbox-change="({ selection }) => {
-      selections = selection;
-    }
+    selections = selection;
+  }
     ">
             <template #attachName="{ row }">
-              <span @click="download(row.attachId, i, a)" style="color: #1890ff; cursor: pointer; margin-right: 5px"
-                v-for="(a, i) in row.attachName" :key="a">{{ a }}</span>
+              <div style="display: flex;flex-wrap: wrap;justify-content: center;">
+                <span @click="documentPreview(a)" style="color: #1890ff; cursor: pointer; margin-right: 10px"
+                  v-for="(a, i) in row.attachList" :key="a.id">{{ a.fileName }}</span>
+              </div>
+
             </template>
             <template #status="{ row }">
-              <span>{{ row.isRead == 1 ? "已读" : "未读" }}</span>
+              <!-- <span>{{ row.isRead == 1 ? "已读" : "未读" }}</span> -->
+
+              <span v-if="row.isReadFlag">已读</span>
+              <el-switch v-else @change="switchChange($event, row)" v-model="row.isReadFlag" inactive-color="#ff4949">
+              </el-switch>
+
             </template>
 
             <template #optionChargeSituationTime="{ row }">
@@ -33,18 +42,28 @@
 
             <template #operation="{ row }">
               <el-row>
-                <el-button size="mini" type="primary" @click="getInfo(row.id)">详情</el-button>
-                <el-button size="mini" v-if="row.createBy == user.userName" icon="el-icon-edit" type="success"
-                  @click="editFn(row)">编辑</el-button>
-                <el-button @click="delFn(row.id)" size="mini" v-if="row.createBy == user.userName" icon="el-icon-delete"
-                  type="warning">删除</el-button>
+                <!-- <el-col :span="8">
+                  <span style="color: #1890ff;cursor: pointer;" v-if="row.attachList && row.attachList.length > 0"
+                    @click="getInfo(row.id)">预览附件</span>
+                </el-col> -->
+                <el-col :span="8">
+                  <span style="color: #1890ff;cursor: pointer;" @click="getInfo(row.id)">查看</span>
+                </el-col>
+
+                <!-- <el-button size="mini" v-if="row.senderId == user.userId" icon="el-icon-edit" type="success"
+                  @click="editFn(row)">编辑</el-button> -->
+                <el-col :span="8">
+                  <span style="color: #1890ff;cursor: pointer;" @click="delFn(row.id)"
+                    v-if="row.senderId == user.userId">删除</span>
+                </el-col>
+
               </el-row>
             </template>
           </vxe-grid>
         </div>
       </div>
 
-      <div class="card">
+      <!-- <div class="card">
         <div class="title">业务消息</div>
 
         <div class="content">
@@ -86,12 +105,12 @@
             </template>
           </vxe-grid>
         </div>
-      </div>
+      </div> -->
 
       <!-- 弹出层 -->
-      <el-dialog :title="edit ? '编辑消息' : '添加消息'" width="500px" :visible.sync="dialogFormVisible">
+      <el-dialog :title="edit ? '编辑消息' : '新增消息'" width="500px" :visible.sync="dialogFormVisible">
         <el-form style="padding-bottom: 40px" :rules="rules" :inline="true" ref="formInline" :model="formInline">
-          <el-row>
+          <!-- <el-row>
             <el-form-item label="消息类型" prop="businessType">
               <el-select v-model="formInline.businessType" clearable placeholder="请选择">
                 <el-option v-for="item in businessTypeList" :key="item.id" :label="item.lable" :value="item.id"
@@ -116,6 +135,15 @@
                   :value="item.deptId"></el-option>
               </el-select>
             </el-form-item>
+          </el-row> -->
+
+
+          <el-row>
+            <el-col :span="24">
+              <el-form-item label="内容" prop="content">
+                <el-input style="width: 180%" :rows="5" v-model="formInline.content" type="textarea" placeholder="请输入" />
+              </el-form-item>
+            </el-col>
           </el-row>
 
           <el-row>
@@ -123,13 +151,6 @@
               <uploadFile :filesList="filesList" :objParams="{ atmLimit: 1 }" @returnRes="_returnRes"
                 @returnResDel="_returnResDel" />
             </el-form-item>
-          </el-row>
-          <el-row>
-            <el-col :span="24">
-              <el-form-item label="内容" prop="content">
-                <el-input style="width: 180%" :rows="5" v-model="formInline.content" type="textarea" placeholder="请输入" />
-              </el-form-item>
-            </el-col>
           </el-row>
 
           <div class="btns" style="
@@ -155,44 +176,56 @@
                 {{ form.senderOrgDesc }}
               </el-form-item>
             </el-col>
-
-            <el-col :span="12">
-              <el-form-item label="接收人：" prop="">
-                {{ form.senderOrgDesc }}
-              </el-form-item>
-            </el-col>
-          </el-row>
-
-          <el-row>
-            <el-col :span="12">
-              <el-form-item label="消息类型：" prop="">
-                {{ form.businessType == "XT" ? "公告消息" : "业务消息" }}
-              </el-form-item>
-            </el-col>
-
             <el-col :span="12">
               <el-form-item label="发送时间：" prop="">
                 {{ form.createTime }}
               </el-form-item>
             </el-col>
+
+
           </el-row>
+
+          <!-- <el-row>
+            <el-col :span="12">
+              <el-form-item label="消息类型：" prop="">
+                {{ form.businessType == "XT" ? "公告消息" : "业务消息" }}
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="接收人：" prop="">
+                {{ form.senderOrgDesc }}
+              </el-form-item>
+            </el-col>
+
+          </el-row> -->
 
           <el-row>
             <el-col :span="24">
-              <el-form-item label="内容：" prop="">
+              <div class="business_title">
+                内容：
+              </div>
+              <div class="business_content" style="text-indent: 2em;margin-top: 8px;">
                 {{ form.content }}
-              </el-form-item>
+              </div>
+
             </el-col>
           </el-row>
 
           <el-row v-if="form.attachName">
             <el-col :span="24">
-              <el-form-item label="附件：" prop="">
-                <p style="color: #1890ff; cursor: pointer" @click="download(form.attachId, i, t)"
-                  v-for="(t, i) in form.attachName" :key="t">
-                  {{ t }}
-                </p>
-              </el-form-item>
+              <div class="attachName" style="display: flex;align-items: flex-start;margin-top: 20px;">
+                <div class="left" style="margin-right: 8px;white-space: nowrap;">
+                  附件：
+                </div>
+                <div class="right">
+                  <span style="color: #1890ff; cursor: pointer" @click="download(form.attachId, i, t)"
+                    v-for="(t, i) in form.attachName" :key="t">
+                    {{ t }}
+                  </span>
+                </div>
+
+              </div>
+
             </el-col>
           </el-row>
 
@@ -209,13 +242,44 @@
           </div>
         </el-form>
       </el-dialog>
+
+      <!-- 文档在线预览弹窗 -->
+      <el-dialog title="预览文件" :visible.sync="documentManageDialog" width="80vw">
+        <div>
+          <el-button type="primary" @click="downLoadDocument">下载</el-button>
+          <vue-office-docx v-if="['docx', 'doc'].includes(documentFileData.documentFileUrl.split('.')[1])"
+            :src="documentFileData.documentFileUrl" style="height: 80vh;" />
+          <vue-office-excel v-if="documentFileData.documentFileUrl.split('.')[1] == 'xlsx'"
+            :src="documentFileData.documentFileUrl" style="height: 80vh;" />
+          <vue-office-pdf v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'" style="height: 80vh;"
+            :src="documentFileData.documentFileUrl" />
+          <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileData.documentFileUrl.split('.')[1])"
+            style="display: flex;justify-content: center;align-items: center;">
+            <el-image style="width: 200px; height: 200px;" :src="documentFileData.documentFileUrl"
+              :preview-src-list="[documentFileData.documentFileUrl]">
+            </el-image>
+          </div>
+
+        </div>
+      </el-dialog>
+
     </div>
   </div>
 </template>
 
 <script>
-import { mapMutations } from "vuex";
 
+//引入VueOfficeDocx组件
+import VueOfficeDocx from '@vue-office/docx'
+//引入相关样式
+import '@vue-office/docx/lib/index.css'
+//引入VueOfficeExcel组件
+import VueOfficeExcel from '@vue-office/excel'
+//引入相关样式
+import '@vue-office/excel/lib/index.css'
+import VueOfficePdf from '@vue-office/pdf'
+
+import { mapMutations } from "vuex";
 import uploadFile from "@/components/upload/uploadFile";
 import {
   getDeptList,
@@ -228,9 +292,10 @@ import {
   addMessageNotice,
   messageNoticeInfo,
   editMessageNotice,
+  setMessageAllRead,
 } from "@/api/common.js";
 export default {
-  components: { uploadFile },
+  components: { uploadFile, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
   data() {
     return {
       // 用户信息
@@ -243,10 +308,11 @@ export default {
         loading: false,
         columnsDataList: [],
         tableColumns: [
-          { type: "seq", title: "序号", align: "center" },
+
+          { type: "seq", title: "序号", align: "center", width: 100 },
           {
             title: "发送人",
-            field: "updateBy",
+            field: "senderName",
             align: "center",
           },
           {
@@ -278,6 +344,8 @@ export default {
             title: "操作",
             align: "center",
             slots: { default: "operation" },
+            width: 200
+
           },
         ],
         page: {
@@ -375,7 +443,7 @@ export default {
       // 弹出层表单数据
       formInline: {
         // 消息类型
-        businessType: "",
+        businessType: "XT",
         // 接收人类型
         recipientType: "1",
         // 接收人id
@@ -451,6 +519,15 @@ export default {
 
       // 新增的类型  0是公告消息模块新增  1是业务消息模块
       addType: 0,
+
+      // documentFileUrl: '',
+      // 预览窗口
+      documentManageDialog: false,
+      // 当前预览文件的数据
+      documentFileData: {
+        // 预览地址
+        documentFileUrl: ''
+      }
     };
   },
   watch: {
@@ -502,10 +579,29 @@ export default {
       });
 
       this.getData();
+
+      if (this.$route.query.id) {
+        this.getInfo(this.$route.query.id, true)
+      }
     });
   },
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
+
+    // 一键已读
+    async allRead() {
+      let data = await setMessageAllRead()
+      if (data.code == 200) {
+        this.$message.success("修改成功");
+        this.getData();
+      }
+    },
+
+    // 状态开关改变
+    switchChange(e, data) {
+
+      this.readFn(data.id)
+    },
 
     handlePageChange({ currentPage, pageSize }) {
       this.tableData.page.currentPage = currentPage;
@@ -534,13 +630,18 @@ export default {
       });
     },
 
-    // 已读方法
-    readFn() {
-      setMessageNoticeState(this.form.id).then((res) => {
+    // 已读方法  id是 switch状态开关传过来的  或者是从ws的弹窗跳转过来的
+    readFn(id = undefined) {
+      setMessageNoticeState(id || this.form.id).then((res) => {
         if (res.code == 200) {
           getMessageNoticeNum().then(({ data }) => {
             this.modifyMessageNoticeNum(data)
           });
+
+          // 如果是通过 switch开关修改的状态 就不刷新页面
+          if (id) {
+            return
+          }
           this.$message.success("修改成功");
           this.showDetails = false;
           this.getData();
@@ -549,7 +650,7 @@ export default {
       });
     },
 
-    // 下载方法
+    // 下载方法(从消息详情下载)
     download(ids, i, fileName) {
       let id = ids.split(",")[i];
       this.downloadGet(
@@ -557,6 +658,29 @@ export default {
         fileName
       );
     },
+    // 预览里下载
+    downLoadDocument() {
+      this.downloadGet(`/roadProducts/attach/download/${this.documentFileData.id}`, this.documentFileData.fileName);
+    },
+
+    // 文档在线预览
+    documentPreview(data) {
+      let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1])
+
+      // 除去以上几种文件格式 其他的点击就下载
+      if (!flag) {
+        this.downloadGet(
+          `/roadProducts/attach/download/${data.id}`,
+          data.fileName.split('.')[0]
+        );
+        return
+      }
+
+      this.documentFileData = { ...data }
+      this.documentFileData.documentFileUrl = process.env.VUE_APP_BASE_API + this.documentFileData.fileUrl
+      this.documentManageDialog = true
+    },
+
 
     _returnRes(row) {
       const obj = {
@@ -585,7 +709,7 @@ export default {
     },
 
     // 获取详情
-    getInfo(id) {
+    getInfo(id, fromMessageNotification = false) {
       messageNoticeInfo(id).then(({ data }) => {
         this.showDetails = true;
         this.form = data;
@@ -593,6 +717,13 @@ export default {
           ? this.form.attachName.split(",")
           : "";
       });
+
+      // 如果是点下面弹窗进来的 需要将消息状态改成已读
+      if (fromMessageNotification) {
+        this.readFn(id)
+      }
+
+
     },
 
     // 新增按钮
@@ -606,7 +737,7 @@ export default {
 
       this.formInline = {
         // 消息类型
-        businessType: "",
+        businessType: "XT",
         // 接收人类型
         recipientType: "1",
         // 接收人id
@@ -710,9 +841,19 @@ export default {
       // 由于接收人类型和接收人id在详情接口里没有字段 所以暂用备注字段存储
       this.formInline.remark = this.recipientType + "," + this.formInline.orgId;
 
+      let param = {
+        ...this.formInline
+      }
+      for (const key in param) {
+        if (!param[key]) {
+          param[key] = undefined
+        }
+      }
+      delete param.orgId
+
       // console.log(this.formInline);
       if (this.edit) {
-        editMessageNotice(this.formInline).then((res) => {
+        editMessageNotice(param).then((res) => {
           if (res.code == 200) {
             this.$message.success("修改成功");
             this.dialogFormVisible = false;
@@ -723,10 +864,9 @@ export default {
       }
 
       // console.log(this.formInline);
-
-      addMessageNotice(this.formInline).then((res) => {
+      addMessageNotice(param).then((res) => {
         if (res.code == 200) {
-          setMessageNoticeState(this.formInline.id);
+          // setMessageNoticeState(this.formInline.id);
           this.$message.success("添加成功");
           this.dialogFormVisible = false;
           this.getData();
@@ -764,6 +904,8 @@ export default {
 
       res.rows.map((t) => {
         t.attachName = t.attachName ? t.attachName.split(",") : "";
+        // 添加一个状态 用于列表状态
+        t.isReadFlag = t.isRead == 1 ? true : false
         // if (t.createBy == this.user.userName) {
         //   t.isRead = 1
         // }
@@ -771,23 +913,20 @@ export default {
 
       this.announcementMessageList = res.rows;
 
-      const res2 = await reqMessageNoticeList({
-        queryType: 2,
-        receiverId: this.user.userId,
-        senderId: this.user.userId,
-        pageNum: this.tableData2.page.currentPage,
-        pageSize: this.tableData2.page.pageSize,
-      });
-      this.tableData2.loading = false;
-      this.tableData2.page.total = res2.total;
+      // const res2 = await reqMessageNoticeList({
+      //   queryType: 2,
+      //   receiverId: this.user.userId,
+      //   senderId: this.user.userId,
+      //   pageNum: this.tableData2.page.currentPage,
+      //   pageSize: this.tableData2.page.pageSize,
+      // });
+      // this.tableData2.loading = false;
+      // this.tableData2.page.total = res2.total;
 
-      res2.rows.map((t) => {
-        t.attachName = t.attachName ? t.attachName.split(",") : "";
-        // if (t.createBy == this.user.userName) {
-        //   t.isRead = 1
-        // }
-      });
-      this.businessMessages = res2.rows;
+      // res2.rows.map((t) => {
+      //   t.attachName = t.attachName ? t.attachName.split(",") : "";
+      // });
+      // this.businessMessages = res2.rows;
 
       // this.tableData.columnsDataList = res.rows;
     },
