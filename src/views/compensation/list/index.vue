@@ -161,6 +161,24 @@ import moment from 'moment'
 export default {
   dicts: ['lp_status'],
   name: 'List',
+  watch: {
+    '$route.query': {
+      handler(n) {
+        if ((!n.statusList && !n.createBy) || this.$route.name != 'List') {
+          return
+        }
+        this.formInline.statusList = n.statusList || undefined
+        this.formInline.createBy = n.createBy || undefined
+        this.formInline.optReturn = n.optReturn || undefined
+
+        // 如果已经发送请求了 就不需要再发一次
+        !this.table.loading && this.getData()
+
+      },
+      immediate: true
+    }
+
+  },
   data() {
     const that = this
     return {
@@ -255,7 +273,9 @@ export default {
         completeStatus: null,
         timeType: null,
         statDateStr: null,
-        statusList: null
+        statusList: null,
+        createBy: undefined,
+        optReturn: undefined
       },
       // 月份
       month: null,
@@ -273,7 +293,7 @@ export default {
       },
       // 表格配置
       table: {
-        loading: false,
+        loading: true,
         page: {
           total: 0,
           currentPage: 1,
@@ -413,10 +433,11 @@ export default {
       }
     })
 
-    // 从 我的工作 待审核 跳转过来
-    if (this.$route.query.statusList) {
-      this.formInline.statusList = this.$route.query.statusList
-    }
+
+    // 从 我的工作  跳转过来
+    // if (this.$route.query.statusList) {
+    //   this.formInline.statusList = this.$route.query.statusList
+    // }
 
     this.getData();
     getDeptListByUser().then(

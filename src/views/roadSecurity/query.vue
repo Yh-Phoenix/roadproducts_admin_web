@@ -4,54 +4,23 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="单位名称" prop="companyId">
-          <el-select
-            v-model="formInline.companyId"
-            clearable
-            placeholder="请选择"
-            @change="deptTreeChange"
-          >
-            <el-option
-              v-for="item in depList"
-              :key="item.deptId"
-              :label="item.deptName"
-              :value="item.deptId"
-            ></el-option>
+          <el-select v-model="formInline.companyId" clearable placeholder="请选择" @change="deptTreeChange">
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="部门名称" prop="orgId">
-          <el-cascader
-            :show-all-levels="false"
-            :key="cascaderKey"
-            :options="orgList"
-            @change="handleChange"
-            :props="{ value: 'id' }"
-            ref="cascader"
-          ></el-cascader>
+          <el-cascader :show-all-levels="false" :key="cascaderKey" :options="orgList" @change="handleChange"
+            :props="{ value: 'id' }" ref="cascader"></el-cascader>
         </el-form-item>
 
         <el-form-item label="巡查路段" prop="patrolRoadId">
-          <el-select
-            v-model="formInline.patrolRoadId"
-            clearable
-            placeholder="请选择"
-          >
-            <el-option
-              v-for="item in lxList"
-              :key="item.id"
-              :label="item.roadDesc"
-              :value="item.id"
-            ></el-option>
+          <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择">
+            <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="巡查时间" prop="xcdate">
-          <el-date-picker
-            v-model="xcdate"
-            type="datetimerange"
-            range-separator="至"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            @change="dateChange"
-          >
+          <el-date-picker v-model="xcdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
+            end-placeholder="结束日期" @change="dateChange">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="巡查车号" prop="optReturn">
@@ -59,54 +28,39 @@
         </el-form-item>
         <el-form-item label="任务状态" prop="status">
           <el-select v-model="formInline.status" clearable placeholder="请选择">
-            <el-option
-              v-for="item in statusOpt"
-              :key="item.dictValue"
-              :label="item.dictLabel"
-              :value="item.dictValue"
-            ></el-option>
+            <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
+              :value="item.dictValue"></el-option>
           </el-select>
         </el-form-item>
 
-          <el-row style="width: 50%;margin-bottom: 10px;">
-            <el-col :span="3">
-              <el-button type="primary" @click="getData">查询</el-button>
-            </el-col>
-            <el-col :span="3">
-              <el-button @click="resetForm('ruleForm')">重置</el-button>
-            </el-col>
+        <el-row style="width: 50%;margin-bottom: 10px;">
+          <el-col :span="3">
+            <el-button type="primary" @click="getData">查询</el-button>
+          </el-col>
+          <el-col :span="3">
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
+          </el-col>
         </el-row>
-          <el-row style="width: 50%;margin-bottom: 10px;">
-            <el-col :span="3">
-              <el-button type="primary" @click="addNew">添加</el-button>
-            </el-col>
-            <el-col :span="3">
-              <el-button type="primary" @click="handleDelete(deleteList)" 	v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
-            </el-col>
-            <el-col :span="3">
-              <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
-            </el-col>
-          </el-row>
+        <el-row style="width: 50%;margin-bottom: 10px;">
+          <el-col :span="3">
+            <el-button type="primary" @click="addNew">添加</el-button>
+          </el-col>
+          <el-col :span="3">
+            <el-button type="primary" @click="handleDelete(deleteList)"
+              v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
+          </el-col>
+          <el-col :span="3">
+            <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
+          </el-col>
+        </el-row>
       </el-form>
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid
-        highlight-hover-row
-        stripe
-        resizable
-        auto-resize
-        max-height="600"
-        @page-change="handlePageChange"
-        :pager-config="table.page"
-        :loading="table.loading"
-        :columns="columns"
-        :data="table.datas"
-        @sort-change="sortChange"
-        :sort-config="{remote:true}"
-        @checkbox-change="checkboxChange" 
-        @checkbox-all="selectAllCheckboxChange"
-      >
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
+        @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
+        @checkbox-all="selectAllCheckboxChange">
         <template #patrolNubId="{ row }">
           {{
             cllist.filter((e) => e.id == row.patrolNubId)[0] &&
@@ -116,23 +70,23 @@
         <template #option="{ row }">
           <el-row>
             <el-col :span="8">
-              <el-button type="text" @click="handleDetail(row,'info')">查看</el-button>
+              <el-button type="text" @click="handleDetail(row, 'info')">查看</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='4'">
+            <el-col :span="8" v-if="row.status == '4'">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']" v-if="row.status =='4'">
-              <el-button type="text" @click="handleFallback(row)" v-hasPermi="['roadSecurity:query:return']">回退</el-button>
+            <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']" v-if="row.status == '4'">
+              <el-button type="text" @click="handleFallback(row)"
+                v-hasPermi="['roadSecurity:query:return']">回退</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='0'||row.status =='1'||row.status =='2'">
+            <el-col :span="8" v-if="row.status == '0' || row.status == '1' || row.status == '2'">
               <el-button type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='0'||row.status =='1'||row.status =='2'">
+            <el-col :span="8" v-if="row.status == '0' || row.status == '1' || row.status == '2'">
               <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='3'">
-              <el-button type="text" @click="handleDetail(row, 'edit')">审批</el-button
-              >
+            <el-col :span="8" v-if="row.status == '3'">
+              <el-button type="text" @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
           </el-row>
         </template>
@@ -144,10 +98,7 @@
     </div>
     <!--  -->
     <template v-if="isVideoPreview">
-      <video-preview
-        :show.sync="isVideoPreview"
-        :videoMap="videoMap"
-      ></video-preview>
+      <video-preview :show.sync="isVideoPreview" :videoMap="videoMap"></video-preview>
     </template>
   </div>
 </template>
@@ -167,12 +118,30 @@ import {
   workOrderFallback,
   getDepartmentList,
 } from "@/api/common.js";
-import {getDicts} from '@/api/system/dict/data'
+import { getDicts } from '@/api/system/dict/data'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import DeptTree from "@/components/DeptTree/index.vue";
 export default {
   components: { VideoPreview, DeptTree },
-  name:'RoadSecurityQuery',
+  name: 'RoadSecurityQuery',
+  watch: {
+    '$route.query': {
+      handler(n, oldName) {
+        if ((!n.statusList && !n.createBy) || this.$route.name != 'RoadSecurityQuery') {
+          return
+        }
+        this.formInline.status = n.statusList || undefined
+        this.formInline.createBy = n.createBy || undefined
+        this.formInline.optReturn = n.optReturn || undefined
+        
+        // 如果已经发送请求了 就不需要再发一次
+        !this.table.loading && this.getData()
+
+      },
+      immediate: true
+    }
+
+  },
   data() {
     return {
       // 存放复选框选中数据的id
@@ -208,7 +177,9 @@ export default {
         patrolRoadId: "",
         beginCreateTime: "",
         endCreateTime: "",
-        patrolNub:""
+        patrolNub: "",
+        createBy:undefined,
+        optReturn:undefined
       },
       xcdate: [],
       businessTypeList: [],
@@ -247,7 +218,7 @@ export default {
       ],
       // 表格配置
       table: {
-        loading: false,
+        loading: true,
         page: {
           total: 0,
           currentPage: 1,
@@ -336,26 +307,26 @@ export default {
     this.getData();
     this.gettVehicleInfoList();
     // this.getMainRoadInfoData();
-    getDicts('report_road_info_status').then(res=>{
-      this.statusOpt =res.data
+    getDicts('report_road_info_status').then(res => {
+      this.statusOpt = res.data
     })
   },
   methods: {
     // 出车时间改变
-    dateChange(e){
+    dateChange(e) {
       this.formInline.beginCreateTime = moment(e[0]).format('yyyy-MM-DD HH:mm:ss')
       this.formInline.endCreateTime = moment(e[1]).format('yyyy-MM-DD HH:mm:ss')
     },
     // 导出列表数据
-    exportDoc(){
-    const param = {
-      ...this.formInline,
-      pageNum: this.table.page.currentPage,
-      pageSize: this.table.page.pageSize,
-    };
-    this.download('/roadProducts/tReportRoadInfo/export', {
-      ...param
-    }, `路网巡查信息.xlsx`)
+    exportDoc() {
+      const param = {
+        ...this.formInline,
+        pageNum: this.table.page.currentPage,
+        pageSize: this.table.page.pageSize,
+      };
+      this.download('/roadProducts/tReportRoadInfo/export', {
+        ...param
+      }, `路网巡查信息.xlsx`)
     },
     // 修改
     handleEdit(data) {
@@ -403,12 +374,12 @@ export default {
         .catch(() => { });
     },
     // 新增按钮跳转
-    addNew(){
+    addNew() {
       console.log(11);
       this.$router.push('/roadSecurity/roadSecurityReport')
     },
     // 排序
-    sortChange(e){
+    sortChange(e) {
       this.formInline.isAsc = e.order
       this.getData()
     },
@@ -501,22 +472,22 @@ export default {
         cancelButtonText: "取消",
         type: "warning",
       }).then(({ value }) => {
-        reqTReportRoadInfoRemove({ids:this.deleteList}).then((res) => {
-                this.getData();
-                this.$message({
-                  message: "已删除",
-                  type: "success",
-                });
-                this.deleteList = []
-              });
-            })
+        reqTReportRoadInfoRemove({ ids: this.deleteList }).then((res) => {
+          this.getData();
+          this.$message({
+            message: "已删除",
+            type: "success",
+          });
+          this.deleteList = []
+        });
+      })
       // reqTReportRoadInfoRemove({ids:this.deleteList}).then((res) => {
       //   this.getData();
       // });
     },
     // 回退方法
     handleFallback(data) {
-    
+
 
       this.$confirm(`此操作将回退${data.businessId}该工单, 是否继续?`, "提示", {
         confirmButtonText: "确定",
@@ -538,7 +509,7 @@ export default {
                 businessId: data.businessId,
                 returnReason: value,
                 businessType: "XC",
-                rId:data.id
+                rId: data.id
               }).then((res) => {
                 this.getData();
                 this.$message({
@@ -547,19 +518,19 @@ export default {
                 });
               });
             })
-            .catch(() => {});
+            .catch(() => { });
         })
-        .catch(() => {});
+        .catch(() => { });
     },
     resetForm(formName) {
-      this.formInline ={
+      this.formInline = {
         companyId: "",
         orgId: "",
         status: "",
         patrolRoadId: "",
         beginCreateTime: "",
         endCreateTime: "",
-        patrolNub:""
+        patrolNub: ""
       }
       // this.$refs[formName].resetFields();
       this.cascaderKey = 0;

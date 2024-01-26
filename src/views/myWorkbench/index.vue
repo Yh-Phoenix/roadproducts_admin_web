@@ -1,13 +1,13 @@
 <template>
     <div class="my_workbench">
         <div class="params">
-            <ParamsCard @parentQueryFn="getData"></ParamsCard>
+            <ParamsCard @parentQueryFn="getBusinessToDo"></ParamsCard>
         </div>
 
         <div class="content">
 
             <div class="row_content">
-                <div class="card">
+                <div class="card" v-loading="messageLoading">
 
                     <div class="card_title">
                         <HeaderTitle :title="'系统公告'">
@@ -46,14 +46,14 @@
                 <div class="card">
 
                     <div class="card_item">
-                        <HeaderTitle :title="'待审核（132）'">
+                        <HeaderTitle :title="`待审核（${pendingReviewTotal}）`">
                         </HeaderTitle>
 
                         <div class="item_content">
 
                             <div class="item_list">
                                 <div class="item" v-for="(t, i) in createData" :key="i + Date.now()">
-                                    <p @click="pendingReviewTopage(t)">{{ t.toBeReviewed }}</p>
+                                    <p @click="pendingReviewTopage(t)">{{ t.toBeReviewed || 0 }}</p>
                                     <span>{{ t.title }}</span>
                                 </div>
 
@@ -64,14 +64,14 @@
                     </div>
 
                     <div class="card_item">
-                        <HeaderTitle :title="'执行中（132）'">
+                        <HeaderTitle :title="`执行中（${inProgressTotal}）`">
                         </HeaderTitle>
 
                         <div class="item_content">
 
                             <div class="item_list">
                                 <div class="item" v-for="(t, i) in createData" :key="i + Date.now() * 10">
-                                    <p @click="inProgressTopage(t)" style="color: #25a275;">{{ t.cntInProgress }}</p>
+                                    <p @click="inProgressTopage(t)" style="color: #25a275;">{{ t.cntInProgress || 0 }}</p>
                                     <span>{{ t.title }}</span>
                                 </div>
 
@@ -152,7 +152,7 @@
 
             <div class="row_content">
 
-                <div class="card">
+                <div class="card" v-loading="documentManageLoading">
 
                     <div class="card_title">
                         <HeaderTitle :title="'文档管理'">
@@ -193,7 +193,7 @@
 
                 <div class="card">
                     <div class="card_item">
-                        <HeaderTitle :title="'已创建（132）'">
+                        <HeaderTitle :title="`已创建（${createdTotal}）`">
                         </HeaderTitle>
 
                         <div class="item_content item_content_created">
@@ -201,9 +201,12 @@
                             <div class="item_list">
                                 <div class="item item_created" v-for="(c, i) in createData" :key="i">
                                     <div class="item_title">{{ c.title }}</div>
-                                    <div class="t_label"> <span>全部创建</span> <span class="t_text1">{{ c.totalCnt }}</span>
+                                    <div class="t_label"> <span>全部创建</span> <span class="t_text1" @click="createAll(c)">{{
+                                        c.totalCnt || 0 }}</span>
                                     </div>
-                                    <div class="t_label"> <span>已完结</span> <span class="t_text2">{{ c.completedCnt }}</span>
+                                    <div class="t_label"> <span>已完结</span> <span class="t_text2" @click="completedAll(c)">{{
+                                        c.completedCnt || 0
+                                    }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -213,27 +216,47 @@
                     </div>
 
                     <div class="card_item">
-                        <HeaderTitle :title="'已回退（87）'">
+                        <HeaderTitle :title="`已回退（${fallbackTotal}）`">
                         </HeaderTitle>
 
-                        <div class="item_content">
+                        <!-- <div class="item_content">
 
                             <div class="item_list">
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
+
+                                <div class="item" v-for="f in fallbackData" :key="f.color">
+                                    <p :style="{ color: f.color }">{{ f.data }}</p>
+                                    <span>{{ f.title }}</span>
                                 </div>
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
-                                </div>
-                                <div class="item">
-                                    <p>12</p>
-                                    <span>路网巡查</span>
+
+                            </div>
+
+                        </div> -->
+
+                        <div class="item_content item_content_created">
+
+                            <div class="item_list">
+                                <div class="item item_created" v-for="(f, i) in fallbackData" :key="i">
+                                    <div class="item_title">{{ f.title }}</div>
+                                    <div class="t_label">
+                                        <span>回退在办</span>
+                                        <span class="t_text1" @click="fallbackToView(f, 1)">{{ f.data.inProgress || 0
+                                        }}</span>
+                                    </div>
+                                    <div class="t_label">
+                                        <span>回退待审</span>
+                                        <span class="t_text2" @click="fallbackToView(f, 2)">{{ f.data.toBeReviewed || 0
+                                        }}</span>
+                                    </div>
+                                    <div class="t_label">
+                                        <span>回退办结</span>
+                                        <span class="t_text2" @click="fallbackToView(f, 3)">{{ f.data.completed || 0
+                                        }}</span>
+                                    </div>
                                 </div>
                             </div>
 
                         </div>
+
 
                     </div>
                 </div>
@@ -302,15 +325,20 @@ export default {
 
             queryData: {
                 timeType: 'MONTH',
-                beginTime: '2024-01-01 00:00:00',
-                endTime: '2024-01-01 00:00:31'
+                beginTime: undefined,
+                endTime: undefined
             },
+            // 右边业务数据
             createData: [
                 {
                     title: '路网巡查',
+                    // 全部创建
                     totalCnt: 0,
+                    // 已完结
                     completedCnt: 0,
+                    // 执行中
                     cntInProgress: 0,
+                    // 待审核
                     toBeReviewed: 0,
                 },
                 {
@@ -339,78 +367,289 @@ export default {
                 },
             ],
 
+            // 已回退数据
+            fallbackData: [
+                {
+
+                    title: '路网巡查',
+                    color: '#e22f2f',
+                    data: {},
+                    total: 0
+                },
+                {
+                    title: '清障救援',
+                    color: '#ff8108',
+                    data: {},
+                    total: 0
+
+                },
+                {
+                    title: '路产赔补偿',
+                    color: '#109968',
+                    data: {},
+                    total: 0
+                },
+                {
+                    title: '涉路施工',
+                    color: '#109968',
+                    data: {},
+                    total: 0
+                },
+            ],
             // 当前详情页的数据
             currentDetailsData: {},
 
+            // 文档预览窗口
             documentManageDialog: false,
             documentFileUrl: '',
+
+            // 消息列表 loading
+            messageLoading: true,
+            // 文档列表 loading
+            documentManageLoading: true,
 
         };
     },
 
+    computed: {
+        // 待审核总数
+        pendingReviewTotal() {
+            return this.calculateTotal(this.createData, 'toBeReviewed')
+        },
+
+        // 执行中总数
+        inProgressTotal() {
+            return this.calculateTotal(this.createData, 'cntInProgress')
+        },
+
+        // 已创建总数
+        createdTotal() {
+            return this.calculateTotal(this.createData, 'totalCnt')
+        },
+        // 已回退总数
+        fallbackTotal() {
+            return this.calculateTotal(this.fallbackData, 'total')
+        }
+
+    },
+
     mounted() {
         this.user = this.$store.getters.userInfo;
-        this.getMessageList()
-        this.getDocumentList()
-        this.getBusinessToDo()
+
+        this.getData()
     },
 
     methods: {
 
+        // 计算总数方法
+        calculateTotal(arr, key) {
+            let num = 0
+            arr.map(t => {
+                if (Number(t[key]) >= 0) {
+                    num += t[key]
+                }
+            })
 
-        // 待审核业务跳转
-        pendingReviewTopage(item) {
+            return num
+        },
+
+        // 待审核业务跳转  isFallback:用来判断是否是 已回退业务点击
+        pendingReviewTopage(item, isFallback = false) {
             // console.log(item);
             if (item.title == '路网巡查') {
-                this.$router.push('/roadSecurity/roadSecurityHandle')
+                this.$router.push({
+                    path: '/roadSecurity/roadSecurityQuery',
+                    query: {
+                        statusList: 3,
+                        optReturn: isFallback ? 1 : undefined
+                    }
+                })
             }
 
             if (item.title == '清障救援') {
-                this.$router.push('/clearanceRescue/clearanceApproval')
+                this.$router.push({
+                    path: '/clearanceRescue/query',
+                    query: {
+                        statusList: 5,
+                        optReturn: isFallback ? 1 : undefined
+                    }
+                })
             }
             if (item.title == '路产赔补偿') {
                 this.$router.push({
                     path: '/compensationManagement/list',
                     query: {
-                        statusList: 3
+                        statusList: 3,
+                        optReturn: isFallback ? 1 : undefined
                     }
                 })
             }
 
             if (item.title == '涉路施工') {
-                this.$router.push('/roadRelatedConstuction/roadConstructionApprovalList')
+                this.$router.push({
+                    path: '/roadRelatedConstuction/roadConstructionList',
+                    query: {
+                        statusList: 3,
+                        optReturn: isFallback ? 1 : undefined
+                    }
+                })
             }
         },
 
 
-        // 执行中业务跳转
-        inProgressTopage(item) {
+        // 执行中 业务跳转
+        inProgressTopage(item, isFallback = false) {
             // console.log(item);
             if (item.title == '路网巡查') {
-                this.$router.push('/roadSecurity/roadSecurityList')
+                this.$router.push({
+                    path: '/roadSecurity/roadSecurityQuery',
+                    query: {
+                        statusList: 2,
+                        optReturn: isFallback ? 1 : undefined
+                    }
+                })
             }
 
             if (item.title == '清障救援') {
-                this.$router.push('/clearanceRescue/clearanceList')
+                this.$router.push({
+                    path: `/clearanceRescue/query`,
+                    query: {
+                        statusList: 3,
+                        optReturn: isFallback ? 1 : undefined
+
+                    }
+                })
             }
             if (item.title == '路产赔补偿') {
                 this.$router.push({
-                    path: '/compensationManagement/list',
+                    path: `/compensationManagement/list`,
                     query: {
-                        statusList: 0
+                        statusList: 0,
+                        optReturn: isFallback ? 1 : undefined
                     }
                 })
             }
 
             if (item.title == '涉路施工') {
-                this.$router.push('/roadRelatedConstuction/projectMaterialReportingList')
+                this.$router.push({
+                    path: '/roadRelatedConstuction/roadConstructionList',
+                    query: {
+                        statusList: 0,
+                        optReturn: isFallback ? 1 : undefined
+                    }
+                })
             }
         },
 
+        // 已创建-全部创建业务跳转
+        createAll(item) {
+            let createBy = this.user.userId
+            if (item.title == '路网巡查') {
+                this.$router.push({
+                    path: '/roadSecurity/roadSecurityQuery',
+                    query: {
+                        createBy
+                    }
+                })
+            }
 
+            if (item.title == '清障救援') {
+                this.$router.push({
+                    path: `/clearanceRescue/query`,
+                    query: {
+                        createBy
+                    }
+                })
+            }
+            if (item.title == '路产赔补偿') {
+                this.$router.push({
+                    path: `/compensationManagement/list`,
+                    query: {
+                        createBy
+                    }
+                })
+            }
+
+            if (item.title == '涉路施工') {
+                this.$router.push({
+                    path: '/roadRelatedConstuction/roadConstructionList',
+                    query: {
+                        createBy
+                    }
+                })
+            }
+        },
+
+        // 已创建-已完结业务跳转
+        completedAll(item, isFallback = false) {
+            let createBy = this.user.userId
+            if (item.title == '路网巡查') {
+                this.$router.push({
+                    path: '/roadSecurity/roadSecurityQuery',
+                    query: {
+                        createBy: !isFallback ? createBy : undefined,
+                        optReturn: isFallback ? 1 : undefined,
+                        statusList: 4,
+                    }
+                })
+            }
+
+            if (item.title == '清障救援') {
+                this.$router.push({
+                    path: `/clearanceRescue/query`,
+                    query: {
+                        createBy: !isFallback ? createBy : undefined,
+                        optReturn: isFallback ? 1 : undefined,
+                        statusList: 6
+                    }
+                })
+            }
+            if (item.title == '路产赔补偿') {
+                this.$router.push({
+                    path: `/compensationManagement/list`,
+                    query: {
+                        createBy: !isFallback ? createBy : undefined,
+                        optReturn: isFallback ? 1 : undefined,
+                        statusList: 4
+                    }
+                })
+            }
+
+            if (item.title == '涉路施工') {
+                this.$router.push({
+                    path: '/roadRelatedConstuction/roadConstructionList',
+                    query: {
+                        createBy: !isFallback ? createBy : undefined,
+                        optReturn: isFallback ? 1 : undefined,
+                        statusList: 4
+                    }
+                })
+            }
+        },
+
+        // 已回退业务跳转
+        fallbackToView(item, i) {
+            switch (i) {
+                case 1:
+                    this.inProgressTopage(item, true)
+                    break;
+                case 2:
+                    this.pendingReviewTopage(item, true)
+                    break;
+                case 3:
+                    this.completedAll(item, true)
+                    break;
+                default:
+                    break;
+            }
+
+        },
+
+        // 跳转文档页
         goDocumentManageView() {
             this.$router.push('/documentManage/lawList')
         },
+        // 跳转消息页
         goMessageView() {
             this.$router.push('/allMessage/allMessage')
         },
@@ -459,6 +698,7 @@ export default {
 
         // 获取消息列表
         async getMessageList() {
+            this.messageLoading = true
             const res = await reqMessageNoticeList({
                 queryType: 1,
                 receiverId: this.user.userId,
@@ -479,10 +719,14 @@ export default {
             });
 
             this.announcementMessageList = res.rows;
+            this.messageLoading = false
+
         },
 
         // 获取文档列表
         async getDocumentList() {
+            this.documentManageLoading = true
+
             let { rows } = await getStandardizationList({ modelName: 'bzwd' })
 
             // let modelNameList = ['lwxc', 'qzjy', 'lcpbc', 'slsg']
@@ -518,11 +762,23 @@ export default {
 
 
             })
+            this.documentManageLoading = false
 
         },
 
-        async getBusinessToDo() {
-            let { data } = await businessToDo(this.queryData)
+        // 获取右边业务数据
+        async getBusinessToDo(propsObj) {
+            let param = { ...this.queryData }
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                param.timeType = propsObj.timeType
+                param.beginTime = propsObj.startTime + ' 00:00:00'
+                param.endTime = propsObj.endTime + ' 00:00:00'
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                param.timeType = propsObj.timeType || 'MONTH'
+            }
+            param.timeType = propsObj?.timeType || this.queryData.timeType
+
+            let { data } = await businessToDo(param)
 
             this.createData[0].totalCnt = data.create.xcTotalCnt
             this.createData[0].completedCnt = data.create.xcCompletedCnt
@@ -544,11 +800,35 @@ export default {
             this.createData[3].cntInProgress = data.inProgress.slCnt
             this.createData[3].toBeReviewed = data.toBeReviewed.slCnt
 
+            this.fallbackData[0].data = data.xcFallback
+            this.fallbackData[1].data = data.qzFallback
+            this.fallbackData[2].data = data.lpFallback
+            this.fallbackData[3].data = data.slFallback
+
+            // this.fallbackData[0].total = data.xcFallback
+
+
+
+            // 处理一下 已回退数 方便计算属性统一调用方法
+            this.fallbackData.map(t => {
+
+                for (const key in t.data) {
+                    if (Number(t.data[key])) {
+                        t.total += t.data[key]
+                    }
+
+                }
+
+            })
+
+
             // console.log(data);
         },
 
         getData() {
-
+            this.getMessageList()
+            this.getDocumentList()
+            this.getBusinessToDo()
         }
     },
 };
@@ -806,7 +1086,7 @@ export default {
                                 &.item_created {
                                     border-radius: 3px;
                                     background-color: #f2f3f5;
-                                    padding: 10px 15px 15px;
+                                    padding: 10px 8px 15px;
                                     height: 130px;
                                     margin: 15px;
                                     display: flex;
@@ -824,11 +1104,18 @@ export default {
                                         font-size: 14px;
                                         justify-content: space-between;
                                         text-align: right;
+                                        padding-left: 15px;
+                                        padding-right: 8px;
+
+                                        span {
+                                            white-space: nowrap;
+                                        }
 
 
                                         .t_text1,
                                         .t_text2 {
                                             font-size: 18px;
+                                            cursor: pointer;
                                         }
 
                                         .t_text1 {

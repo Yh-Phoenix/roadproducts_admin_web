@@ -237,7 +237,7 @@
                         display: flex;
                         justify-content: center;
                       ">
-            <el-button type="primary" @click="readFn" v-if="form.isRead == 0">已 读</el-button>
+            <!-- <el-button type="primary" @click="readFn" v-if="form.isRead == 0">已 读</el-button> -->
             <el-button @click="showDetails = false">关 闭</el-button>
           </div>
         </el-form>

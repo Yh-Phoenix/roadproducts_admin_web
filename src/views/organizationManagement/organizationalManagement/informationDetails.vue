@@ -8,6 +8,10 @@
                         :value="item.deptId"></el-option>
                 </el-select>
             </el-form-item>
+
+            <div class="btn_export" style="float: right;margin-right: 35px;">
+                <el-button type="primary" @click="exportFn">导出</el-button>
+            </div>
         </el-form>
 
         <!-- <companyInfo :currentData="currentData"></companyInfo> -->
@@ -388,11 +392,11 @@ import { getDeptListByUser } from "@/api/common.js";
 import companyInfo from '../unitDetails/common/companyInfo.vue'
 import {
     getStatDept,
-    updateDept
+    updateDept,
 } from "@/api/organizationManagement";
 export default {
     components: { companyInfo },
-    name:'Details',
+    name: 'Details',
     data() {
         return {
             // 是否编辑
@@ -430,6 +434,20 @@ export default {
         this.initData();
     },
     methods: {
+
+        // 导出方法
+        exportFn() {
+
+            let deptName = ''
+            this.depList.map(t => {
+                if (t.deptId == this.formInline.companyId) {
+                    deptName = t.deptName
+                }
+            })
+            this.download('/orgManager/count/statDeptExport', {
+                ...this.formInline
+            }, `${deptName}部门信息_${new Date().getTime()}.xlsx`)
+        },
 
         // 点击表格跳转人员列表
         goPersonnel(data) {
@@ -510,9 +528,9 @@ export default {
             this.depList.map(t => {
 
                 if (this.$route.query.companyId && t.deptId == this.$route.query.companyId) {
-                   this.formInline.companyId = t.deptId
-                   this.changeCompany(this.formInline.companyId)
-                   return
+                    this.formInline.companyId = t.deptId
+                    this.changeCompany(this.formInline.companyId)
+                    return
 
                 }
 
@@ -522,7 +540,7 @@ export default {
                     this.isChoice = true
                 }
 
-          
+
 
             })
 
