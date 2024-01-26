@@ -28,7 +28,7 @@
     <!-- 表格数据 -->
     <div>
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="760" @page-change="handlePageChange"
-        :loading="table.loading" :columns="columns" :data="table.datas">
+        :loading="table.loading" :columns="columns" :data="table.datas" :pager-config="table.page">
         <!-- <template #attchType="{ row }">
           <span>{{ typeList.filter(e => e.dictValue == row.attchType).length > 0 ? typeList.filter(e => e.dictValue ==
             row.attchType)[0].dictLabel : '' }}</span>
@@ -211,7 +211,6 @@ export default {
       ],
 
       modelNameList: ['lwxc', 'qzjy', 'lcpbc', 'slsg'],
-
     }
   },
   watch: {
@@ -344,10 +343,11 @@ export default {
     async getData() {
       this.table.loading = true
       // const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
-      const param = { ...this.formInline, pageSize: 100 }
+      const param = { ...this.formInline, pageNum:this.table.page.currentPage,pageSize: this.table.page.pageSize,attchType:'1,2,4,6' }
       const res = await getStandardizationList(param)
-      this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) == -1 || t.attchType)
-      this.table.page.total = this.table.datas.length
+      // this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) == -1 || t.attchType)
+      this.table.datas = res.rows
+      this.table.page.total = res.total
 
 
       this.table.loading = false

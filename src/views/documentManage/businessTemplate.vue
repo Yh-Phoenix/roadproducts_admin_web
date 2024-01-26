@@ -219,7 +219,7 @@ export default {
                         relationId: this.form.files[0].id,
                         fileName: this.form.files[0].fileName,
                         fileUrl: this.form.files[0].fileUrl,
-                        attchType: this.form.attchType,
+                        attchType: 3,
                         model: this.form.model,
                         modelName: this.form.modelName,
                     }
@@ -328,9 +328,10 @@ export default {
         async getData() {
             this.table.loading = true
             // const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
-            const param = { ...this.formInline, pageSize: 100 }
+            const param = { ...this.formInline, pageSize: 100,attchType:3 }
             const res = await getStandardizationList(param)
-            this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) != -1 && !t.attchType)
+            // this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) != -1 && !t.attchType)
+            this.table.datas = res.rows
             this.table.page.total = this.table.datas.length
             // console.log(this.table.datas);
             // console.log(this.table.page.total);

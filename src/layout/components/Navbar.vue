@@ -7,7 +7,7 @@
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!topNav" />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
 
-    <div class="login-person" v-if="olineNumber">
+    <div class="login-person" v-if="olineNumber" @click="toOnline" style="cursor: pointer;">
       <p class="people-p">在线人数:{{ olineNumber | formatNum }}</p>
       <!-- <P class="people-p num-p">
         <img src="@/assets/text.png" style="margin-right:10px;">
@@ -137,7 +137,21 @@ export default {
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
 
-
+    toOnline(){
+      let isEnter = false
+      this.$store.state.permission.routes.map((item)=>{
+        if(item.children && item.children.length>0){
+          item.children.map((item1)=>{
+            if(item1.path == '/online')  isEnter = true
+          })
+        }
+      })
+      if(!isEnter){
+        return
+      }else{
+        this.$router.push('/online')
+      }
+    },
     notificationFn() {
       const h = this.$createElement
       this.notifyInstance = this.$notify({

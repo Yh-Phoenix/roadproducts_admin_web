@@ -48,7 +48,7 @@ module.exports = {
 
         // target: `http://192.168.43.18:111`,
 
-        
+
         changeOrigin: true,
         pathRewrite: {
           ['^' + process.env.VUE_APP_BASE_API]: ''
@@ -83,6 +83,7 @@ module.exports = {
     ],
   },
   chainWebpack(config) {
+    config.externals({ './cptable': 'var cptable' })
     config.optimization.minimizer('terser').tap((args) => {
       args[0].terserOptions.compress.drop_console = true
       return args
