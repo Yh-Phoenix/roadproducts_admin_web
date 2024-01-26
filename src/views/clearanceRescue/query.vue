@@ -26,20 +26,14 @@
           <el-input v-model="formInline.wreckerNumber" placeholder="请输入" clearable />
         </el-form-item>
         <el-form-item label="清障出车时间" prop="xcdate">
-          <el-date-picker
-            v-model="qzdate"
-            type="datetimerange"
-            range-separator="至"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            @change="dateChange"
-          >
+          <el-date-picker v-model="qzdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
+            end-placeholder="结束日期" @change="dateChange">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="工单状态" prop="status">
           <el-select v-model="formInline.status" clearable placeholder="请选择">
             <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
-"></el-option>
+              "></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="是否空驶" prop="status">
@@ -52,30 +46,31 @@
             <el-option v-for="item in isChargeFeesList" :key="item.id" :label="item.label" :value="item.val"></el-option>
           </el-select>
         </el-form-item>
-          <el-row style="width: 50%;margin-bottom: 10px;">
-            <el-col :span="3">
-              <el-button type="primary" @click="getData">查询</el-button>
-            </el-col>
-            <el-col :span="3">
-              <el-button @click="resetForm('ruleForm')">重置</el-button>
-            </el-col>
+        <el-row style="width: 50%;margin-bottom: 10px;">
+          <el-col :span="3">
+            <el-button type="primary" @click="getData">查询</el-button>
+          </el-col>
+          <el-col :span="3">
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
+          </el-col>
         </el-row>
-          <el-row style="width: 50%;margin-bottom: 10px;">
-            <el-col :span="3">
-              <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
-            </el-col>
-            <el-col :span="3">
-              <el-button type="primary" @click="handleDelete(deleteList)" v-hasPermi="['clearanceRescue:query:remove']">删除</el-button>
-            </el-col>
-            <el-col :span="3">
-              <el-button type="primary" @click="exportDoc" v-hasPermi="['clearanceRescue:query:export']">导出</el-button>
-            </el-col>
-          </el-row>
+        <el-row style="width: 50%;margin-bottom: 10px;">
+          <el-col :span="3">
+            <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
+          </el-col>
+          <el-col :span="3">
+            <el-button type="primary" @click="handleDelete(deleteList)"
+              v-hasPermi="['clearanceRescue:query:remove']">删除</el-button>
+          </el-col>
+          <el-col :span="3">
+            <el-button type="primary" @click="exportDoc" v-hasPermi="['clearanceRescue:query:export']">导出</el-button>
+          </el-col>
+        </el-row>
       </el-form>
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid ref="table"   @checkbox-change="checkboxChange"  @checkbox-all="selectAllCheckboxChange" highlight-hover-row
+      <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
         stripe resizable auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
         :loading="table.loading" :columns="columns" :data="table.datas">
         <template #rescuedWreckerNumber="{ row }">
@@ -92,25 +87,28 @@
             <el-col :span="8">
               <el-button type="text" @click="handleDetail(row)">查看</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='6'">
+            <el-col :span="8" v-if="row.status == '6'">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='6'">
-              <el-button type="text" @click="handleFallback(row)" v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
+            <el-col :span="8" v-if="row.status == '6'">
+              <el-button type="text" @click="handleFallback(row)"
+                v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
             </el-col>
             <el-col :span="8"  v-if="row.status =='0'||row.status =='1'||row.status =='2'||row.status =='3'||row.status =='4'||row.status =='9'">
               <el-button type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
-            <el-col :span="8"  v-if="row.status =='0'||row.status =='1'||row.status =='2'||row.status =='3'||row.status =='4'">
+            <el-col :span="8"
+              v-if="row.status == '0' || row.status == '1' || row.status == '2' || row.status == '3' || row.status == '4'">
               <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='5'">
-              <el-button type="text"  @click="handleDetail(row, 'edit')">审批</el-button>
+            <el-col :span="8" v-if="row.status == '5'">
+              <el-button type="text" @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status =='6'||row.status =='5'">
-              <el-button type="text" @click="handleInvoicing(row)"  v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
+            <el-col :span="8" v-if="row.status == '6' || row.status == '5'">
+              <el-button type="text" @click="handleInvoicing(row)"
+                v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.hfStatus != 1 && row.status =='6'">
+            <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
               <el-button @click="toEdit(row)" type="text">回访</el-button>
             </el-col>
           </el-row>
@@ -132,8 +130,8 @@
       <!-- 发票弹窗 -->
       <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
 
-        <el-form ref="form" style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;" :model="form"
-          label-width="120px">
+        <el-form ref="form" style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;"
+          :model="form" label-width="120px">
 
           <el-form-item label="被清障车牌号" prop="bRescueLicensePlate" :rules="rules.bRescueLicensePlate">
             <el-select v-model="form.bRescueLicensePlate" placeholder="请选择车牌号">
@@ -213,7 +211,7 @@ import {
   getDepartmentTree,
   getMainRoadInfoList
 } from "@/api/common.js";
-import {getDicts} from '@/api/system/dict/data'
+import { getDicts } from '@/api/system/dict/data'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
@@ -221,15 +219,33 @@ import moment from 'moment'
 export default {
   components: { VideoPreview, upload, ParamsCard },
   name: 'Query',
+  watch: {
+    '$route.query': {
+      handler(n, oldName) {
+        if ((!n.statusList && !n.createBy) || this.$route.name != 'Query') {
+          return
+        }
+        // 监听从 我的工作 跳过来
+        this.formInline.status = n.statusList || undefined
+        this.formInline.createBy = n.createBy || undefined
+        this.formInline.optReturn = n.optReturn || undefined
+        // 如果已经发送请求了 就不需要再发一次
+        !this.table.loading && this.getData()
+
+      },
+      immediate: true
+    }
+
+  },
   data() {
     return {
-      qzdate:null,
+      qzdate: null,
       // 路段列表
       roadList: [],
       // 部门列表
       DWList: [],
       // 删除的id数组
-      deleteList:[],
+      deleteList: [],
       cascaderKey: 0,
       //<发票操作>
       // 车牌列表
@@ -267,41 +283,43 @@ export default {
       videoMap: {},
       formInline: {
         companyId: "",
-        orgId:"",
-        accidentRoadId:"",
+        orgId: "",
+        accidentRoadId: "",
         wreckerNumber: "",
-        clearingVehicle:"",
-        qzdate:"",
-        status:"",
-        isEmptyDriving:"",
-        isChargeFees:"",
-        departureBeginTime:"",
-        departureEndTime:""
+        clearingVehicle: "",
+        qzdate: "",
+        status: "",
+        isEmptyDriving: "",
+        isChargeFees: "",
+        departureBeginTime: "",
+        departureEndTime: "",
+        createBy: undefined,
+        optReturn: undefined
       },
       // 是否空驶选择列表
-      isEmptyList:[
+      isEmptyList: [
         {
-          id:0,
-          label:'否',
-          val:false
+          id: 0,
+          label: '否',
+          val: false
         },
         {
-          id:1,
-          label:'是',
-          val:true
+          id: 1,
+          label: '是',
+          val: true
         },
       ],
       // 是否收取费用
-      isChargeFeesList:[
+      isChargeFeesList: [
         {
-          id:0,
-          label:'否',
-          val:false
+          id: 0,
+          label: '否',
+          val: false
         },
         {
-          id:1,
-          label:'是',
-          val:true
+          id: 1,
+          label: '是',
+          val: true
         },
       ],
       // 状态
@@ -312,7 +330,7 @@ export default {
       stateList: [],
       // 表格配置
       table: {
-        loading: false,
+        loading: true,
         page: {
           total: 0,
           currentPage: 1,
@@ -334,7 +352,7 @@ export default {
         datas: [],
       },
       columns: [
-      { type: 'checkbox', width: 40 },
+        { type: 'checkbox', width: 40 },
         { type: 'seq', width: 50, title: "序号", align: "center", },
         {
           title: "单位名称",
@@ -411,38 +429,42 @@ export default {
     };
   },
   mounted() {
+    // 从 我的工作  跳转过来
+    // if (this.$route.query.statusList) {
+    //   this.formInline.status = this.$route.query.statusList
+    // }
     this.getDptData();
     this.getData();
     this.getstateList();
-    getDicts('qzjy_status').then(res=>{
+    getDicts('qzjy_status').then(res => {
       console.log(res);
-      this.statusList =res.data
+      this.statusList = res.data
     })
   },
   methods: {
     // 出车时间改变
-    dateChange(e){
+    dateChange(e) {
       this.formInline.departureBeginTime = moment(e[0]).format('yyyy-MM-DD HH:mm:ss')
       this.formInline.departureEndTime = moment(e[1]).format('yyyy-MM-DD HH:mm:ss')
     },
     // 新增按钮跳转
-    addNew(){
+    addNew() {
       this.$router.push('/clearanceRescue/clearanceReport')
     },
     // 公司选择
-      async companyChange(e) {
-    if (!e) {
-      this.formInline.companyId = undefined
-      this.formInline.orgId = undefined
-      this.DWList = []
-      return
-    }
-    const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
-    this.cascaderKey++
-    this.DWList = res1.data;
+    async companyChange(e) {
+      if (!e) {
+        this.formInline.companyId = undefined
+        this.formInline.orgId = undefined
+        this.DWList = []
+        return
+      }
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+      this.cascaderKey++
+      this.DWList = res1.data;
     },
     // 部门改变
-      deptChange(e) {
+    deptChange(e) {
       getMainRoadInfoList({ orgId: e }).then(res => {
         this.roadList = res.rows
       })
@@ -478,9 +500,9 @@ export default {
             .then(({ value }) => {
               this.setDel(row, value)
             })
-            .catch(() => {})
+            .catch(() => { })
         })
-        .catch(() => {})
+        .catch(() => { })
     },
     async setDel(row, cancelReason) {
       // let res = await delClearanceRescueList(row.id);
@@ -545,7 +567,7 @@ export default {
       this.bRescueLicensePlateList = data?.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
     },
     // 导出列表数据
-    exportDoc(){
+    exportDoc() {
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -685,15 +707,15 @@ export default {
         cancelButtonText: "取消",
         type: "warning",
       }).then(({ value }) => {
-        delClearanceRescueList1({ids:data}).then((res) => {
-                this.getData();
-                this.$message({
-                  message: "已删除",
-                  type: "success",
-                });
-                this.deleteList = []
-              });
-            })
+        delClearanceRescueList1({ ids: data }).then((res) => {
+          this.getData();
+          this.$message({
+            message: "已删除",
+            type: "success",
+          });
+          this.deleteList = []
+        });
+      })
       // delClearanceRescueList({ids:data}).then((res) => {
       //   this.getData();
       // });
@@ -765,17 +787,17 @@ export default {
       }
       const res = await getClearanceRescueQuery(param);
       res.rows.forEach((item) => {
-        if(item.nodeList && item.nodeList.length>0){
+        if (item.nodeList && item.nodeList.length > 0) {
           item.nodeList.map((item1) => {
-          if (item1.rStatus == 1 && item1.optNotDrive) {
-            item.optNotDriveName = '是(出发空驶)'
-          } else if (item1.rStatus == 2 && item1.optNotDrive) {
-            item.optNotDriveName = '是(到达空驶)'
-          } else if(!item.optNotDriveName){
-            item.optNotDriveName = '否'
-          }
-        })
-        }else{
+            if (item1.rStatus == 1 && item1.optNotDrive) {
+              item.optNotDriveName = '是(出发空驶)'
+            } else if (item1.rStatus == 2 && item1.optNotDrive) {
+              item.optNotDriveName = '是(到达空驶)'
+            } else if (!item.optNotDriveName) {
+              item.optNotDriveName = '否'
+            }
+          })
+        } else {
           item.optNotDriveName = ''
         }
       })

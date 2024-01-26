@@ -203,6 +203,22 @@ export const constantRoutes = [
 
 // 动态路由，基于用户权限动态去加载
 export const dynamicRoutes = [
+  // 赔补偿查询设置动态路由
+  // {
+  //   path: '/compensationManagement/list',
+  //   component: Layout,
+  //   // hidden: true,
+  //   permissions: ['compensation:list'],
+  //   children: [
+  //     {
+  //       path: '/compensationManagement/list/:id',
+  //       component: () => import('@/views/compensation/list'),
+  //       name: 'List',
+  //       meta: { title: '路产赔补偿查询' }
+
+  //     }
+  //   ]
+  // },
 
   {
     path: '/system/user-auth',
