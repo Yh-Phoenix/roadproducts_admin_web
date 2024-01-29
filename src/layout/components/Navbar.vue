@@ -38,7 +38,7 @@
           <size-select id="size-select" class="right-menu-item hover-effect" />
         </el-tooltip> -->
       </template>
-
+      <span class="right-name">{{ userInfo.nickName }}</span>
       <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
         <div class="avatar-wrapper">
           <img :src="avatar" class="user-avatar" />
@@ -101,7 +101,7 @@ export default {
     RuoYiDoc,
   },
   computed: {
-    ...mapGetters(["sidebar", "avatar", "device"]),
+    ...mapGetters(["sidebar", "avatar", "device","userInfo"]),
     ...mapState(['messageNoticeNum', 'isPushMessage']),
     setting: {
       get() {
@@ -337,10 +337,16 @@ export default {
         }
       }
     }
-
+    .right-name{
+      display: inline-block;
+      height: 100%;
+      vertical-align:text-bottom;
+      color:#fff;
+      font-size: 14px;
+    }
     .avatar-container {
       margin-right: 30px;
-
+      position: relative;
       .avatar-wrapper {
         margin-top: 5px;
         position: relative;
