@@ -36,7 +36,7 @@
           {{ renText(row.midLineKmLevel, row.midLineMLevel) }}
         </template>
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)">详情</el-button>
+          <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
           <el-button type="text" @click="handleDel(row)" v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
         </template>

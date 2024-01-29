@@ -588,6 +588,12 @@
         <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: 80vh;" />
         <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
         <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+        <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
+            style="display: flex;justify-content: center;align-items: center;">
+            <el-image style="width: 400px; height: 400px;" :src="fileUrl"
+                :preview-src-list="[fileUrl]">
+            </el-image>
+        </div>
       </div>
     </el-dialog>
   </div>

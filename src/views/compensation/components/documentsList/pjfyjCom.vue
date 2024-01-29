@@ -32,10 +32,18 @@
 
                 </el-row>
 
-                <el-row v-if="data.inners[i - 1] && data.inners[i - 1].images.length > 0">
+                <el-row v-if="data.inners[i - 1] && data.inners[i - 1].images.length > 0 && data.inners[i - 1].images.length<=2">
                     <el-col class="tb-border" :span="24" style="height: 300px;">
                         <el-image v-for="img in data.inners[i - 1].images" :key="img.id"
-                            style="width: 100px; height: 100px;margin: 35px;" :src="imgPath + img.path"
+                            style="width: 300px; height: 250px;margin: 20px;object-fit: contain" :src="imgPath + img.path"
+                            :preview-src-list="[imgPath + img.path]">
+                        </el-image>
+                    </el-col>
+                </el-row>
+                <el-row v-else-if="data.inners[i - 1] && data.inners[i - 1].images.length > 0 && data.inners[i - 1].images.length>2">
+                    <el-col class="tb-border" :span="24" style="height: 300px;">
+                        <el-image v-for="img in data.inners[i - 1].images" :key="img.id"
+                            style="width: 100px; height: 100px;margin: 20px;object-fit: contain" :src="imgPath + img.path"
                             :preview-src-list="[imgPath + img.path]">
                         </el-image>
                     </el-col>
