@@ -124,7 +124,7 @@ export default {
   mounted() {
 
     this.pollingGetNum()
-    getMessageNoticeNum().then(({ data }) => {
+    getMessageNoticeNum({businessType:'XT'}).then(({ data }) => {
       this.modifyMessageNoticeNum(data)
     })
     onlineAndLoginNumber().then(res => {
@@ -172,7 +172,7 @@ export default {
     pollingGetNum() {
       if (!this.timer) {
         this.timer = setInterval(() => {
-          getMessageNoticeNum().then(({ data }) => {
+          getMessageNoticeNum({businessType:'XT'}).then(({ data }) => {
             // this.messageNoticeNum = data
             this.modifyMessageNoticeNum(data)
 

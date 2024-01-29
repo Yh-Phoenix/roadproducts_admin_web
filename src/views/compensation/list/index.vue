@@ -11,7 +11,7 @@
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-row style="width: 72%;">
             <el-col :span="6">
-              <el-form-item label="单位名称" prop="companyDesc">
+              <el-form-item label="单位名称" prop="companyId">
                 <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
                 <el-select clearable v-model="formInline.companyId" placeholder="请选择单位名称" @change="companyChange">
                   <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
@@ -20,14 +20,14 @@
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="部门名称" prop="companyDesc">
+              <el-form-item label="部门名称" prop="orgId">
                 <el-cascader v-model="formInline.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
                   :options="DWList" @change="deptChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                   expand-trigger="hover"></el-cascader>
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="路线名称" prop="companyDesc">
+              <el-form-item label="路线名称" prop="accidentRoadId">
                 <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
                   <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
                   </el-option>
@@ -35,7 +35,7 @@
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="审核状态" prop="companyDesc">
+              <el-form-item label="审核状态" prop="reviewStatus">
                 <el-select v-model="formInline.reviewStatus" placeholder="请选择" clearable>
                   <el-option v-for="item in auditList" :key="item.id" :label="item.label" :value="item.id">
                   </el-option>
@@ -43,15 +43,15 @@
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="工单状态" prop="statusList">
-                <el-select v-model="formInline.statusList" placeholder="请选择" clearable>
+              <el-form-item label="工单状态" prop="status">
+                <el-select v-model="formInline.status" placeholder="请选择" clearable>
                   <el-option v-for="item in dict.type.lp_status" :key="item.value" :label="item.label"
                     :value="item.value">
                   </el-option>
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-form-item label="办结情况" prop="companyDesc">
+            <el-form-item label="办结情况" prop="completeStatus">
               <el-select v-model="formInline.completeStatus" placeholder="请选择" clearable>
                 <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
                 </el-option>
@@ -164,12 +164,16 @@ export default {
   watch: {
     '$route.query': {
       handler(n) {
-        if ((!n.statusList && !n.createBy) || this.$route.name != 'List') {
+        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'List') {
           return
         }
-        this.formInline.statusList = n.statusList || undefined
+        this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
         this.formInline.createBy = n.createBy || undefined
         this.formInline.optReturn = n.optReturn || undefined
+        this.formInline.beginTime = n.startTime || undefined
+        this.formInline.endTime = n.endTime || undefined
+
+        this.isMyView = true
 
         // 如果已经发送请求了 就不需要再发一次
         !this.table.loading && this.getData()
@@ -182,6 +186,8 @@ export default {
   data() {
     const that = this
     return {
+      // 判断是否是 我的工作 跳过来调查询方法
+      isMyView: false,
       isShowMonthReport: false,
 
       monthList: [
@@ -275,7 +281,9 @@ export default {
         statDateStr: null,
         statusList: null,
         createBy: undefined,
-        optReturn: undefined
+        optReturn: undefined,
+        beginTime: undefined,
+        endTime: undefined
       },
       // 月份
       month: null,
@@ -543,7 +551,7 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
-        statusList: this.formInline.statusList || this.formInline.statusList == 0 ? [this.formInline.statusList] : null
+        // statusList: this.formInline.statusList || this.formInline.statusList == 0 ? [this.formInline.statusList] : null
 
       };
       this.download('/roadProducts/tReportClaimInfo/queryExport', {
@@ -584,7 +592,8 @@ export default {
         completeStatus: null,
         timeType: null,
         statDateStr: null,
-        statusList: null,
+        // statusList: null,
+        status:null
 
       },
         this.year = null,
@@ -598,6 +607,15 @@ export default {
     },
     async getData() {
       this.table.loading = true;
+      // 如果不是从 我的工作-回退业务 进来的(请求完第一次之后就不需要用从 我的工作页面带过来的数据)
+      if (!this.isMyView) {
+        this.formInline.timeType = null
+        this.formInline.statDateStr = null
+        this.formInline.beginTime = undefined
+        this.formInline.endTime = undefined
+        this.formInline.statusList = undefined
+      }
+
       if (this.month) {
         this.formInline.timeType = 'MONTH'
         this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
@@ -608,11 +626,19 @@ export default {
         this.formInline.timeType = null
         this.formInline.statDateStr = null
       }
+
+      // 如果是从 我的工作-回退业务 进来的
+      if (this.formInline.beginTime) {
+        // 就把时间类型改成自定义的
+        this.formInline.timeType = 'CUSTOM'
+        this.formInline.statDateStr = undefined
+      }
+
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
-        statusList: this.formInline.statusList || this.formInline.statusList == 0 ? [this.formInline.statusList] : null
+        // statusList: this.formInline.statusList || this.formInline.statusList == 0 ? [this.formInline.statusList] : null
       };
       const res = await getRoadClaimInfo(param);
       this.table.datas = res.rows;
@@ -624,6 +650,10 @@ export default {
       this.footerData[0][8] = sum.data.ssTotalAmt
       this.footerData[0][9] = sum.data.wsTotalAmt
       this.table.loading = false;
+
+      this.isMyView = false
+
+
     },
     // 回退方法
     handleFallback(data) {
