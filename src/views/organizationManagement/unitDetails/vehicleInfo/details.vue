@@ -184,13 +184,35 @@
             </el-form-item></el-col>
         </el-row>
         
+
+        <el-row>
+          <el-col :span="9">
+            <el-form-item label="是否安装设备：" prop="energy_type">
+              <el-select v-model="ruleForm.isInstallDevice" clearable placeholder="请选择">
+                <el-option v-for="item in DeviceSelect" :key="item.id" :label="item.label"
+                  :value="item.id"></el-option> 
+                </el-select>
+              </el-form-item>
+          </el-col>
+          <el-col :span="9">
+            <el-form-item label="是否安装云台：" prop="energy_type">
+              <el-select v-model="ruleForm.isInstallCamera" clearable placeholder="请选择">
+                <el-option v-for="item in DeviceSelect" :key="item.id" :label="item.label"
+                  :value="item.id"></el-option> 
+                </el-select>
+              </el-form-item>
+          </el-col>
+        </el-row>
+
+
         <el-row>
           <el-col :span="9">
             <el-form-item label="现有里程：" prop="publishedMileage">
               <el-input v-model="ruleForm.publishedMileage">
                 <template slot="append">KM</template>
               </el-input>
-            </el-form-item></el-col>
+            </el-form-item>
+          </el-col>
         </el-row>
 
         <el-row>
@@ -273,6 +295,8 @@ export default {
       nylxList: [],
       crow: {},
       ruleForm: {
+        isInstallDevice:"2",
+        isInstallCamera:"2",
         companyId: "",
         orgId: "",
         orgDesc: "",
@@ -305,7 +329,17 @@ export default {
         vehicleParkingArea: '',
       },
       // -------------
-
+      // 设备和云台选择器
+      DeviceSelect:[
+      {
+          label:'否',
+          id:"2"
+        },
+        {
+          label:'是',
+          id:"1"
+        },
+      ],
       filesList: [],
       imgsList: [],
 

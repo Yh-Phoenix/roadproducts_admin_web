@@ -51,6 +51,12 @@
         <template #optionImg="{ row }">
           <img v-if="row.vehiclePic" @click="setFD(row)" :src="setImgUrl(row)" class="img_w" alt="">
         </template>
+        <template #isInstallDevice="{ row }">
+          <div>{{ row.isInstallDevice == "1"?"是":"否" }}</div>
+        </template>
+        <template #isInstallCamera="{ row }">
+          <div>{{ row.isInstallCamera == "1"?"是":"否" }}</div>
+        </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleEdit(row)">修改</el-button>
           <el-button type="text" @click="handleDel(row)">删除</el-button>
@@ -241,6 +247,16 @@ export default {
           title: "车辆照片",
           field: "vehiclePic",
           slots: { default: "optionImg" },
+          align: "center",
+        },
+        {
+          title: "安装定位设备",
+          slots: { default: "isInstallDevice" },
+          align: "center",
+        },
+        {
+          title: "安装云台",
+          slots: { default: "isInstallCamera" },
           align: "center",
         },
         {
