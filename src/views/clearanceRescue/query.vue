@@ -94,7 +94,7 @@
               <el-button type="text" @click="handleFallback(row)"
                 v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
             </el-col>
-            <el-col :span="8"  v-if="row.status =='0'||row.status =='1'||row.status =='2'||row.status =='3'||row.status =='4'||row.status =='9'">
+            <el-col :span="8"  v-if="row.status =='0'||row.status =='1'||row.status =='2'||row.status =='3'||row.status =='4'||row.status =='9'||row.status =='7'">
               <el-button type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
             <el-col :span="8"
