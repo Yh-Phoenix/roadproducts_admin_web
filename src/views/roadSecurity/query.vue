@@ -86,7 +86,7 @@
               <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status == '3'">
-              <el-button type="text" @click="handleDetail(row, 'edit')">审批</el-button>
+              <el-button v-hasPermi="['roadSecurity:query:approval']" type="text" @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
           </el-row>
         </template>
@@ -127,13 +127,16 @@ export default {
   watch: {
     '$route.query': {
       handler(n, oldName) {
-        if ((!n.statusList && !n.createBy) || this.$route.name != 'RoadSecurityQuery') {
+        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadSecurityQuery') {
           return
         }
-        this.formInline.status = n.statusList || undefined
+        this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
         this.formInline.createBy = n.createBy || undefined
         this.formInline.optReturn = n.optReturn || undefined
-        
+        this.formInline.createBeginTime = n.startTime || undefined
+        this.formInline.createEndTime = n.endTime || undefined
+        this.isMyView = true
+
         // 如果已经发送请求了 就不需要再发一次
         !this.table.loading && this.getData()
 
@@ -144,6 +147,8 @@ export default {
   },
   data() {
     return {
+      // 判断是否是 我的工作 跳过来调查询方法
+      isMyView: false,
       // 存放复选框选中数据的id
       deleteList: [],
       //工单是否回退筛选条件
@@ -175,11 +180,18 @@ export default {
         orgId: "",
         status: "",
         patrolRoadId: "",
-        beginCreateTime: "",
-        endCreateTime: "",
+        beginCreateTime: undefined,
+        endCreateTime: undefined,
+        // 巡查日期-开始
+        patrolBeginTime: undefined,
+        // 巡查日期-结束
+        patrolEndTime: undefined,
         patrolNub: "",
-        createBy:undefined,
-        optReturn:undefined
+        createBy: undefined,
+        optReturn: undefined,
+        createBeginTime: undefined,
+        createEndTime: undefined,
+        statusList:undefined
       },
       xcdate: [],
       businessTypeList: [],
@@ -314,8 +326,8 @@ export default {
   methods: {
     // 出车时间改变
     dateChange(e) {
-      this.formInline.beginCreateTime = moment(e[0]).format('yyyy-MM-DD HH:mm:ss')
-      this.formInline.endCreateTime = moment(e[1]).format('yyyy-MM-DD HH:mm:ss')
+      this.formInline.patrolBeginTime = moment(e[0]).format('yyyy-MM-DD HH:mm:ss')
+      this.formInline.patrolEndTime = moment(e[1]).format('yyyy-MM-DD HH:mm:ss')
     },
     // 导出列表数据
     exportDoc() {
@@ -528,9 +540,17 @@ export default {
         orgId: "",
         status: "",
         patrolRoadId: "",
-        beginCreateTime: "",
-        endCreateTime: "",
-        patrolNub: ""
+        beginCreateTime: undefined,
+        endCreateTime: undefined,
+        // 巡查日期-开始
+        patrolBeginTime: undefined,
+        // 巡查日期-结束
+        patrolEndTime: undefined,
+        patrolNub: "",
+        createBy: undefined,
+        optReturn: undefined,
+        createBeginTime: undefined,
+        createEndTime: undefined
       }
       // this.$refs[formName].resetFields();
       this.cascaderKey = 0;
@@ -544,6 +564,14 @@ export default {
     },
     async getData() {
       this.table.loading = true;
+
+      // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空
+      if (!this.isMyView) {
+        this.formInline.createBeginTime = undefined
+        this.formInline.createEndTime = undefined
+        this.formInline.statusList = undefined
+      }
+
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -565,6 +593,9 @@ export default {
       // this.table.datas = [1];
       this.table.page.total = res.total;
       this.table.loading = false;
+      this.isMyView = false
+
+
     },
     // 复选框选中方法
     checkboxChange(e) {

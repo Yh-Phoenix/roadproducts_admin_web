@@ -291,6 +291,7 @@ import ParamsCard from '@/components/ParamsCard';
 import { reqMessageNoticeList } from "@/api/common.js";
 import { getStandardizationList } from '@/api/documentManage/index.js'
 import { businessToDo } from '@/api/myWorkbench/index.js'
+import moment from 'moment';
 
 
 //引入VueOfficeDocx组件
@@ -310,6 +311,8 @@ export default {
     data() {
         return {
 
+            // 权限集合
+            permissionslist: ['路网巡查', '清障救援', '路产赔补偿'],
             // 消息文件在线预览弹窗
             perviewFile: false,
             fileUrl: '',
@@ -326,7 +329,7 @@ export default {
             queryData: {
                 timeType: 'MONTH',
                 beginTime: undefined,
-                endTime: undefined
+                endTime: undefined,
             },
             // 右边业务数据
             createData: [
@@ -435,11 +438,62 @@ export default {
 
     mounted() {
         this.user = this.$store.getters.userInfo;
-
+        // console.log(this.$store.getters.permissions);
         this.getData()
+        // 权限判断
+        this.$store.getters.permissions.map(t => {
+            if (t == '*') {
+                this.permissionslist = ['路网巡查', '清障救援', '路产赔补偿', '涉路施工']
+                return
+            }
+            if (t == 'myWorkbench:roadConstructionList') {
+                this.permissionslist.push('涉路施工')
+            }
+        })
     },
 
     methods: {
+
+        ermissionJudgment() {
+            this.createData = this.createData.filter(t => this.permissionslist.indexOf(t.title) != -1)
+            this.fallbackData = this.fallbackData.filter(t => this.permissionslist.indexOf(t.title) != -1)
+
+        },
+
+        // 获取一个月有多少天 返回的就是最后一天
+        getMonthDay(year, month) {
+            // console.log(new Date(year, month , 0));
+            let days = new Date(year, month, 0).getDate()
+            return days
+        },
+
+        // 计算开始时间和结束时间 用于跳转页面
+        getBusinessTime() {
+            let startTime = undefined
+            let endTime = undefined
+            let Y = moment(new Date).format('yyyy')
+            let M = moment(new Date).format('MM')
+
+            // 判断本月、本年、自定义时间
+            switch (this.queryData.timeType) {
+                case 'MONTH':
+                    startTime = `${Y}-${M}-01 00:00:00`
+                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+                    break;
+                case 'YEAR':
+                    startTime = `${Y}-01-01 00:00:00`
+                    endTime = `${Y}-12-31 00:00:00`
+                    break;
+                case 'CUSTOM':
+                    startTime = this.queryData.beginTime
+                    endTime = this.queryData.endTime
+                    break;
+                default:
+                    break;
+            }
+            return { startTime, endTime }
+        },
+
 
         // 计算总数方法
         calculateTotal(arr, key) {
@@ -456,12 +510,15 @@ export default {
         // 待审核业务跳转  isFallback:用来判断是否是 已回退业务点击
         pendingReviewTopage(item, isFallback = false) {
             // console.log(item);
+            let { startTime, endTime } = this.getBusinessTime()
             if (item.title == '路网巡查') {
                 this.$router.push({
                     path: '/roadSecurity/roadSecurityQuery',
                     query: {
                         statusList: 3,
-                        optReturn: isFallback ? 1 : undefined
+                        optReturn: isFallback ? 1 : undefined,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -471,7 +528,9 @@ export default {
                     path: '/clearanceRescue/query',
                     query: {
                         statusList: 5,
-                        optReturn: isFallback ? 1 : undefined
+                        optReturn: isFallback ? 1 : undefined,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -480,7 +539,9 @@ export default {
                     path: '/compensationManagement/list',
                     query: {
                         statusList: 3,
-                        optReturn: isFallback ? 1 : undefined
+                        optReturn: isFallback ? 1 : undefined,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -490,7 +551,9 @@ export default {
                     path: '/roadRelatedConstuction/roadConstructionList',
                     query: {
                         statusList: 3,
-                        optReturn: isFallback ? 1 : undefined
+                        optReturn: isFallback ? 1 : undefined,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -500,12 +563,16 @@ export default {
         // 执行中 业务跳转
         inProgressTopage(item, isFallback = false) {
             // console.log(item);
+            let createBy = this.user.userId
+            let { startTime, endTime } = this.getBusinessTime()
             if (item.title == '路网巡查') {
                 this.$router.push({
                     path: '/roadSecurity/roadSecurityQuery',
                     query: {
-                        statusList: 2,
-                        optReturn: isFallback ? 1 : undefined
+                        statusList: isFallback ? '5' : '0,1,2',
+                        optReturn: isFallback ? 1 : undefined,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -514,8 +581,10 @@ export default {
                 this.$router.push({
                     path: `/clearanceRescue/query`,
                     query: {
-                        statusList: 3,
-                        optReturn: isFallback ? 1 : undefined
+                        statusList: isFallback ? '7' : '0,1,2,3,4',
+                        optReturn: isFallback ? 1 : undefined,
+                        startTime,
+                        endTime,
 
                     }
                 })
@@ -524,8 +593,10 @@ export default {
                 this.$router.push({
                     path: `/compensationManagement/list`,
                     query: {
-                        statusList: 0,
-                        optReturn: isFallback ? 1 : undefined
+                        statusList: isFallback ? '1' : '0,2',
+                        optReturn: isFallback ? 1 : undefined,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -534,8 +605,10 @@ export default {
                 this.$router.push({
                     path: '/roadRelatedConstuction/roadConstructionList',
                     query: {
-                        statusList: 0,
-                        optReturn: isFallback ? 1 : undefined
+                        statusList: isFallback ? '1' : '0',
+                        optReturn: isFallback ? 1 : undefined,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -544,11 +617,16 @@ export default {
         // 已创建-全部创建业务跳转
         createAll(item) {
             let createBy = this.user.userId
+            let { startTime, endTime } = this.getBusinessTime()
+
             if (item.title == '路网巡查') {
                 this.$router.push({
                     path: '/roadSecurity/roadSecurityQuery',
                     query: {
-                        createBy
+                        createBy,
+                        startTime,
+                        endTime,
+                        statusList: '0,1,2,3,4,5',
                     }
                 })
             }
@@ -557,7 +635,10 @@ export default {
                 this.$router.push({
                     path: `/clearanceRescue/query`,
                     query: {
-                        createBy
+                        createBy,
+                        startTime,
+                        endTime,
+                        statusList: '0,1,2,3,4,5,6,7,9',
                     }
                 })
             }
@@ -565,7 +646,11 @@ export default {
                 this.$router.push({
                     path: `/compensationManagement/list`,
                     query: {
-                        createBy
+                        createBy,
+                        startTime,
+                        endTime,
+                        statusList: '0,1,2,3,4,5',
+
                     }
                 })
             }
@@ -574,7 +659,11 @@ export default {
                 this.$router.push({
                     path: '/roadRelatedConstuction/roadConstructionList',
                     query: {
-                        createBy
+                        createBy,
+                        startTime,
+                        endTime,
+                        statusList: '0,1,3,4,6,8',
+
                     }
                 })
             }
@@ -583,13 +672,21 @@ export default {
         // 已创建-已完结业务跳转
         completedAll(item, isFallback = false) {
             let createBy = this.user.userId
+
+
+            let { startTime, endTime } = this.getBusinessTime()
+
+            // console.log(this.getMonthDay('2024','02'));
             if (item.title == '路网巡查') {
                 this.$router.push({
                     path: '/roadSecurity/roadSecurityQuery',
                     query: {
+                        // 如果是已回退业务跳的就不用传创建人
                         createBy: !isFallback ? createBy : undefined,
                         optReturn: isFallback ? 1 : undefined,
                         statusList: 4,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -600,7 +697,9 @@ export default {
                     query: {
                         createBy: !isFallback ? createBy : undefined,
                         optReturn: isFallback ? 1 : undefined,
-                        statusList: 6
+                        statusList: 6,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -610,7 +709,9 @@ export default {
                     query: {
                         createBy: !isFallback ? createBy : undefined,
                         optReturn: isFallback ? 1 : undefined,
-                        statusList: 4
+                        statusList: 4,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -621,7 +722,9 @@ export default {
                     query: {
                         createBy: !isFallback ? createBy : undefined,
                         optReturn: isFallback ? 1 : undefined,
-                        statusList: 4
+                        statusList: 4,
+                        startTime,
+                        endTime,
                     }
                 })
             }
@@ -768,15 +871,25 @@ export default {
 
         // 获取右边业务数据
         async getBusinessToDo(propsObj) {
-            let param = { ...this.queryData }
             if (propsObj && propsObj.timeType == 'CUSTOM') {
-                param.timeType = propsObj.timeType
-                param.beginTime = propsObj.startTime + ' 00:00:00'
-                param.endTime = propsObj.endTime + ' 00:00:00'
+                // 是否是自定义时间
+                this.queryData.timeType = propsObj.timeType
+                // 判断是否是 勾选了自定义时间 但是没有选时间
+                if (!propsObj.startTime || !propsObj.endTime) {
+                    this.$message({
+                        message: '请选择时间',
+                        type: 'warning'
+                    });
+                    return
+                }
+                this.queryData.beginTime = propsObj.startTime + ' 00:00:00'
+                this.queryData.endTime = propsObj.endTime + ' 00:00:00'
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
-                param.timeType = propsObj.timeType || 'MONTH'
+                // 是否是按 本年 或者 本月查询
+                this.queryData.timeType = propsObj.timeType || 'MONTH'
             }
-            param.timeType = propsObj?.timeType || this.queryData.timeType
+            // this.queryData.timeType = propsObj?.timeType || this.queryData.timeType
+            let param = { ...this.queryData }
 
             let { data } = await businessToDo(param)
 
@@ -821,7 +934,7 @@ export default {
 
             })
 
-
+            this.ermissionJudgment()
             // console.log(data);
         },
 
@@ -829,6 +942,8 @@ export default {
             this.getMessageList()
             this.getDocumentList()
             this.getBusinessToDo()
+
+
         }
     },
 };

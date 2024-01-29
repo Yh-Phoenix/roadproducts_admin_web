@@ -30,8 +30,8 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item label="工单状态：" prop="statusList">
-          <el-select v-model="formInline.statusList" placeholder="请选择工单状态" clearable>
+        <el-form-item label="工单状态：" prop="status">
+          <el-select v-model="formInline.status" placeholder="请选择工单状态" clearable>
             <el-option v-for="item in dict.type.road_construct_status" :key="item.value" :label="item.label"
               :value="item.value">
             </el-option>
@@ -127,6 +127,7 @@
 <script>
 import { getRoadConstructList, removeWorkOrder } from "@/api/roadRelatedConstuction/index.js";
 import { getDeptList, workOrderFallback, getDepartmentTree } from "@/api/common.js";
+import moment from 'moment';
 
 export default {
   name: 'RoadConstructionList',
@@ -134,13 +135,14 @@ export default {
   watch: {
     '$route.query': {
       handler(n) {
-        if ((!n.statusList && !n.createBy) || this.$route.name != 'RoadConstructionList') {
+        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadConstructionList') {
           return
         }
-        this.formInline.statusList = n.statusList || undefined
+        this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
         this.formInline.createBy = n.createBy || undefined
         this.formInline.optReturn = n.optReturn || undefined
-        
+        this.formInline.establishDate = [moment(n.startTime).format('yyyy-MM-DD'), moment(n.endTime).format('yyyy-MM-DD')]
+        this.isMyView = true
         // 如果已经发送请求了 就不需要再发一次
         !this.table.loading && this.getData()
 
@@ -150,7 +152,8 @@ export default {
   },
   data() {
     return {
-
+      // 判断是否是 我的工作 跳过来调查询方法
+      isMyView: false,
       // 当前复选框选中数据的id
       deleteList: [],
       // 部门列表
@@ -199,13 +202,14 @@ export default {
         regulatoryDeptId: undefined,
         businessType: undefined,
         statusList: undefined,
+        status: undefined,
         optReturn: undefined,
         // 创建日期
         establishDate: undefined,
         // 项目类型
         type: undefined,
-        createBy:undefined,
-        optReturn:undefined
+        createBy: undefined,
+        optReturn: undefined
 
       },
       businessTypeList: [],
@@ -306,9 +310,9 @@ export default {
     })
 
     // 从 我的工作  跳转过来
-    if (this.$route.query.statusList) {
-      this.formInline.statusList = this.$route.query.statusList
-    }
+    // if (this.$route.query.statusList) {
+    //   this.formInline.statusList = this.$route.query.statusList
+    // }
 
     this.getDptData();
     this.getData();
@@ -330,7 +334,7 @@ export default {
         timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
         startTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
         endTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
-        statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
+        // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
       delete param.establishDate
 
@@ -505,6 +509,9 @@ export default {
     },
     async getData() {
       this.table.loading = true;
+      if (!this.isMyView) {
+        this.formInline.statusList = undefined
+      }
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -512,7 +519,7 @@ export default {
         timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
         startTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
         endTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
-        statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
+        // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
       // console.log(param.statusList);
       delete param.establishDate
@@ -521,6 +528,7 @@ export default {
       this.table.page.total = res.total;
       this.table.loading = false;
       this.table.datas = res.rows
+      this.isMyView = false
     },
   },
 };

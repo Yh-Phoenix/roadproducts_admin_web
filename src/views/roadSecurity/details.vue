@@ -5,7 +5,7 @@
       <div class="title_wrap">
         <div class="title">基本信息</div>
         <div>
-        <!-- <el-popover placement="right" trigger="manual" v-model="visible">
+          <!-- <el-popover placement="right" trigger="manual" v-model="visible">
             <el-row>
               <div style="font-weight: bold">请选择回放日期</div>
             </el-row>
@@ -36,7 +36,7 @@
               >查看回放</el-button
             >
               </el-popover> -->
-        <!-- <el-button
+          <!-- <el-button
             style="margin-right: 10px"
             size="mini"
             type="primary"
@@ -107,7 +107,7 @@
           </el-col>
         </el-row>
 
-      <!-- <div class="tb_list">
+        <!-- <div class="tb_list">
             <div class="tb_item">
               <div class="left">巡查班长:</div>
               <div class="right">{{ detailInfo.leader }}</div>
@@ -143,8 +143,8 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">路段总里程:</div>
-              <div class="right" :title="detailInfo.roadTotalMileage+'KM'">
-                {{ detailInfo.roadTotalMileage  }}KM
+              <div class="right" :title="detailInfo.roadTotalMileage + 'KM'">
+                {{ detailInfo.roadTotalMileage }}KM
               </div>
             </div>
           </el-col>
@@ -333,7 +333,7 @@
     <div class="card">
       <div class="title">巡查记事</div>
 
-    <!-- <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
+      <!-- <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
         <div>({{ idx + 1 }}) {{ item.patrolDesc }}</div>
       </div>
 
@@ -524,7 +524,7 @@
             <el-table-column prop="roadDesc" label="路段" align="center">
             </el-table-column>
             <el-table-column prop="roadDirectionDesc" label="路段方向" align="center">
-            <!-- <template slot-scope="scope">
+              <!-- <template slot-scope="scope">
               <div v-if="scope.row.roadDirectionDesc.includes(',')">
                 <div>
                   {{scope.row.roadDirectionDesc.split(',')[0]}}方向
@@ -885,7 +885,7 @@ export default {
       const id = this.$route.query.id;
 
       const res = await gettReportRoadInfo(id);
-      console.log(res);
+      // console.log(res);
       res.data.childList?.forEach((item) => {
         item.name = "状态";
       });
@@ -897,6 +897,58 @@ export default {
         }
       });
       this.detailInfo = res.data;
+
+      // <存在的问题:工单回退了重新跑 有时候nodelist里面的数据没有清空 所以需要根据childList外层字段判断有没有该类型
+      let typeArr = []
+      if (this.detailInfo.childList && this.detailInfo.childList[0] && this.detailInfo.childList[0].nodeList) {
+        let arr = ['无', "正常"]
+
+        // 判断是否有该类型 路况
+        if (arr.indexOf(this.detailInfo.childList[0].roadConditions) == -1) {
+          typeArr.push(1)
+        }
+
+        //  桥梁
+        if (arr.indexOf(this.detailInfo.childList[0].bridgesTunnels) == -1) {
+          typeArr.push(7)
+        }
+        // 建筑控制区
+        if (arr.indexOf(this.detailInfo.childList[0].controlArea) == -1) {
+          typeArr.push(4)
+        }
+        // 路产设施
+        if (arr.indexOf(this.detailInfo.childList[0].roadFacilities) == -1) {
+          typeArr.push(6)
+        }
+
+        // 施工情况
+        if (arr.indexOf(this.detailInfo.childList[0].roadConstruction) == -1) {
+          typeArr.push(2)
+        }
+
+        // （事故）
+        if (arr.indexOf(this.detailInfo.childList[0].accident) == -1) {
+          typeArr.push(5)
+        }
+
+        // 故障车情况
+        if (arr.indexOf(this.detailInfo.childList[0].troubleCarHandling) == -1) {
+          typeArr.push(3)
+        }
+
+        // 其他
+        // if (arr.indexOf(this.detailInfo.childList[0].troubleCarHandling) == -1) {
+        //   typeArr.push('3')
+        // }
+
+        // console.log(typeArr);
+        // 把没有的过滤掉
+        this.detailInfo.childList[0].nodeList = this.detailInfo.childList[0].nodeList.filter(t => typeArr.indexOf(t.patrolType) != -1)
+
+      }
+      // />
+
+
 
       // 回退操作记录请求
       let { data } = await fallbackInformation({ businessId: this.detailInfo.businessId, businessType: 'XC' })

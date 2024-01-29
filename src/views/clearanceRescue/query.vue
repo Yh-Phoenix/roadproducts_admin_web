@@ -8,18 +8,18 @@
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="部门名称" prop="companyDesc">
+        <el-form-item label="部门名称" prop="orgId">
           <el-cascader v-model="formInline.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
             :options="DWList" @change="deptChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
             expand-trigger="hover"></el-cascader>
         </el-form-item>
-        <el-form-item label="路线名称" prop="companyDesc">
+        <el-form-item label="路线名称" prop="accidentRoadId">
           <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
             <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="清障车牌号" prop="wreckerNumber">
+        <el-form-item label="清障车牌号" prop="clearingVehicle">
           <el-input v-model="formInline.clearingVehicle" placeholder="请输入" clearable />
         </el-form-item>
         <el-form-item label="被清车号" prop="wreckerNumber">
@@ -36,12 +36,12 @@
               "></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="是否空驶" prop="status">
+        <el-form-item label="是否空驶" prop="isEmptyDriving">
           <el-select v-model="formInline.isEmptyDriving" clearable placeholder="请选择">
             <el-option v-for="item in isEmptyList" :key="item.id" :label="item.label" :value="item.val"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="是否收取费用" prop="status">
+        <el-form-item label="是否收取费用" prop="isChargeFees">
           <el-select v-model="formInline.isChargeFees" clearable placeholder="请选择">
             <el-option v-for="item in isChargeFeesList" :key="item.id" :label="item.label" :value="item.val"></el-option>
           </el-select>
@@ -94,7 +94,8 @@
               <el-button type="text" @click="handleFallback(row)"
                 v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
             </el-col>
-            <el-col :span="8"  v-if="row.status =='0'||row.status =='1'||row.status =='2'||row.status =='3'||row.status =='4'||row.status =='9'">
+            <el-col :span="8"
+              v-if="row.status == '0' || row.status == '1' || row.status == '2' || row.status == '3' || row.status == '4' || row.status == '9'">
               <el-button type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
             <el-col :span="8"
@@ -102,7 +103,7 @@
               <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status == '5'">
-              <el-button type="text" @click="handleDetail(row, 'edit')">审批</el-button>
+              <el-button  v-hasPermi="['clearanceRescue:query:approval']" type="text" @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status == '6' || row.status == '5'">
               <el-button type="text" @click="handleInvoicing(row)"
@@ -222,13 +223,20 @@ export default {
   watch: {
     '$route.query': {
       handler(n, oldName) {
-        if ((!n.statusList && !n.createBy) || this.$route.name != 'Query') {
+        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query') {
           return
         }
         // 监听从 我的工作 跳过来
-        this.formInline.status = n.statusList || undefined
+        this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
         this.formInline.createBy = n.createBy || undefined
         this.formInline.optReturn = n.optReturn || undefined
+        this.formInline.createBeginTime = n.startTime || undefined
+        this.formInline.createEndTime = n.endTime || undefined
+        this.isMyView = true
+
+        // if (n.startTime) {
+        //   this.qzdate = [n.startTime, n.endTime]
+        // }
         // 如果已经发送请求了 就不需要再发一次
         !this.table.loading && this.getData()
 
@@ -239,6 +247,8 @@ export default {
   },
   data() {
     return {
+      // 判断是否是 我的工作 跳过来调查询方法
+      isMyView: false,
       qzdate: null,
       // 路段列表
       roadList: [],
@@ -294,7 +304,10 @@ export default {
         departureBeginTime: "",
         departureEndTime: "",
         createBy: undefined,
-        optReturn: undefined
+        optReturn: undefined,
+        createBeginTime: undefined,
+        createEndTime: undefined,
+        statusList:[]
       },
       // 是否空驶选择列表
       isEmptyList: [
@@ -437,7 +450,7 @@ export default {
     this.getData();
     this.getstateList();
     getDicts('qzjy_status').then(res => {
-      console.log(res);
+      // console.log(res);
       this.statusList = res.data
     })
   },
@@ -768,6 +781,23 @@ export default {
     resetForm(formName) {
       this.qzdate = null
       this.$refs[formName].resetFields();
+      this.formInline = {
+        companyId: "",
+        orgId: "",
+        accidentRoadId: "",
+        wreckerNumber: "",
+        clearingVehicle: "",
+        qzdate: "",
+        status: "",
+        isEmptyDriving: "",
+        isChargeFees: "",
+        departureBeginTime: "",
+        departureEndTime: "",
+        createBy: undefined,
+        optReturn: undefined,
+        createBeginTime: undefined,
+        createEndTime: undefined
+      }
       this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -777,6 +807,14 @@ export default {
     },
     async getData(propsObj) {
       this.table.loading = true;
+
+      // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空
+      if (!this.isMyView) {
+        this.formInline.createBeginTime = undefined
+        this.formInline.createEndTime = undefined
+        this.formInline.statusList = undefined
+      }
+
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -813,6 +851,10 @@ export default {
       // console.log(this.table.datas);
       this.table.page.total = res.total;
       this.table.loading = false;
+      this.isMyView = false
+
+
+
     },
   },
 };

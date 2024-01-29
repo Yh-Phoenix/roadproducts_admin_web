@@ -426,6 +426,60 @@ export default {
       // res.data.patrolDesc = res.data?.childList[0]?.patrolDesc
       // res.data.refuelDesc = res.data?.childList[0]?.refuelDesc
       if (res.code == 200) {
+
+
+        // <存在的问题:工单回退了重新跑 有时候nodelist里面的数据没有清空 所以需要根据childList外层字段判断有没有该类型
+        //  把有数据的类型加里面
+        let typeArr = []
+        if (res.data.childList && res.data.childList[0] && res.data.childList[0].nodeList) {
+          let arr = ['无', "正常"]
+
+          // 判断是否有该类型 路况
+          if (arr.indexOf(res.data.childList[0].roadConditions) == -1) {
+            typeArr.push(1)
+          }
+
+          //  桥梁
+          if (arr.indexOf(res.data.childList[0].bridgesTunnels) == -1) {
+            typeArr.push(7)
+          }
+          // 建筑控制区
+          if (arr.indexOf(res.data.childList[0].controlArea) == -1) {
+            typeArr.push(4)
+          }
+          // 路产设施
+          if (arr.indexOf(res.data.childList[0].roadFacilities) == -1) {
+            typeArr.push(6)
+          }
+
+          // 施工情况
+          if (arr.indexOf(res.data.childList[0].roadConstruction) == -1) {
+            typeArr.push(2)
+          }
+
+          // （事故）
+          if (arr.indexOf(res.data.childList[0].accident) == -1) {
+            typeArr.push(5)
+          }
+
+          // 故障车情况
+          if (arr.indexOf(res.data.childList[0].troubleCarHandling) == -1) {
+            typeArr.push(3)
+          }
+
+          // 其他
+          // if (arr.indexOf(res.data.childList[0].troubleCarHandling) == -1) {
+          //   typeArr.push('3')
+          // }
+
+          // console.log(typeArr);
+
+          // 把没有的过滤掉
+          res.data.childList[0].nodeList = res.data.childList[0].nodeList.filter(t => typeArr.indexOf(t.patrolType) != -1)
+
+        }
+        // />
+
         this.info = { ...res.data, ...res.data.childList[0] };
 
         this.info?.nodeList?.map((t) => {
@@ -434,11 +488,12 @@ export default {
 
         this.info?.processList?.map(t => {
           if (t.processStatus == '审核通过') {
-             this.processInfo.userName = t.userName
-             this.processInfo.processTime = t.processTime
+            this.processInfo.userName = t.userName
+            this.processInfo.processTime = t.processTime
           }
         })
         // console.log(this.patrolTypeDescList);
+
       }
     },
   },
