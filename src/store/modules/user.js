@@ -30,6 +30,7 @@ const user = {
 
     changeIsShowMessageList(state,flag){
       state.isShowMessageList = flag
+      // console.log(state.isShowMessageList);
     },
 
     // 刚登录时获取全部未读列表 

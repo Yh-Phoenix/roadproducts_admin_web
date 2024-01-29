@@ -115,7 +115,7 @@ export default {
 
 
                 // 获取消息条数 
-                getMessageNoticeNum().then(res => {
+                getMessageNoticeNum({ businessTypeList: 'NEW_FILE,XT' }).then(res => {
                     // 更新右上角小铃铛未读消息
                     store.commit('modifyMessageNoticeNum', res.data)
                 })
@@ -129,12 +129,14 @@ export default {
 
             // 关闭列表弹窗
             store.commit('changeIsShowMessageList', false)
+            // console.log(store.state.user.isShowMessageList);
 
         },
         goDetails(data) {
 
             // console.log(data);
 
+            // console.log(this.list);
             // 文档文件新增
             if (data.type == 1) {
                 router.push('/documentManage/lawList')
@@ -146,11 +148,25 @@ export default {
             if (data.type == 2) {
                 router.push(`/allMessage/allMessage?id=${data.id}`)
             }
-            // 消息已读
-            setMessageNoticeState(data.id)
 
             // 读完消息后去掉
             store.commit('delPushMessageList', data.id)
+
+            // 关闭列表弹窗
+            store.commit('changeIsShowMessageList', false)
+
+            // 消息已读
+            setMessageNoticeState(data.id).then(res => {
+                if (res.code == 200) {
+                    // 获取消息条数 
+                    getMessageNoticeNum({ businessTypeList: 'NEW_FILE,XT' }).then(res => {
+                        // 更新右上角小铃铛未读消息
+                        store.commit('modifyMessageNoticeNum', res.data)
+                    })
+                }
+            })
+
+
 
 
         },

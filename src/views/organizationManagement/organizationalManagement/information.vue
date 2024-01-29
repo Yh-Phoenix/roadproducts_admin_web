@@ -2,7 +2,7 @@
     <div class="information" style="padding: 25px" v-loading="loading">
 
         <el-row style="margin:15px 0 ;">
-            <el-select @change="changeCompany" v-model="companyId" clearable placeholder="请选择公司">
+            <el-select @change="changeCompany" v-model="companyName" clearable placeholder="请选择公司">
                 <el-option v-for="item in selectData" :key="item.gsName" :label="item.gsName"
                     :value="item.gsName"></el-option>
             </el-select>
@@ -28,7 +28,7 @@ export default {
         return {
             loading: false,
             isShowDetails: false,
-            companyId: '',
+            companyName: '',
             columns: [
                 {
                     title: "序号",
@@ -399,6 +399,7 @@ export default {
     },
 
     mounted() {
+
         this.selectData = this.table.datas.filter(t => t.type != 2)
         this.datas2 = [
             {
@@ -713,6 +714,16 @@ export default {
 
             },
         ]
+        // console.log(this.$store.getters.userInfo);
+        // 判断登录账号的公司
+        this.selectData.map(t => {
+            if (t.id == this.$store.getters.userInfo.companyId) {
+                this.companyName = t.gsName
+                this.changeCompany(this.companyName)
+            }
+        })
+
+
     },
 
     methods: {
@@ -729,7 +740,7 @@ export default {
                 在编清障人员: "qzNum",
             };
             // 懒加载
-            let name = this.companyId ? this.companyId : '全部公司'
+            let name = this.companyName ? this.companyName : '全部公司'
             import("@/vendor/Export2Excel").then((excel) => {
                 const data = this.formatJson(headers, this.table.datas);
                 excel.export_json_to_excel({
@@ -763,6 +774,7 @@ export default {
         },
 
         changeCompany(e) {
+            // console.log(e);
 
             if (!e) {
                 this.table.datas = [
@@ -1080,6 +1092,7 @@ export default {
                 ]
                 return
             }
+            // console.log(this.datas2);
             this.table.datas = this.datas2.filter(t => t.gsName == e)
             this.table.datas[0].seq = 1
         }

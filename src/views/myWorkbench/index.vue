@@ -150,6 +150,21 @@
 
             </el-dialog>
 
+            <el-dialog title="预览文件" :visible.sync="perviewFile2" width="80vw">
+                <div>
+                    <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
+                        style="height: 80vh;" />
+                    <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
+                    <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+                    <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
+                        style="display: flex;justify-content: center;align-items: center;">
+                        <el-image style="width: 200px; height: 200px;" :src="fileUrl" :preview-src-list="[fileUrl]">
+                        </el-image>
+                    </div>
+
+                </div>
+            </el-dialog>
+
             <div class="row_content">
 
                 <div class="card" v-loading="documentManageLoading">
@@ -315,6 +330,7 @@ export default {
             permissionslist: ['路网巡查', '清障救援', '路产赔补偿'],
             // 消息文件在线预览弹窗
             perviewFile: false,
+            perviewFile2: false,
             fileUrl: '',
 
             // 消息详情弹窗是否显示
@@ -454,6 +470,7 @@ export default {
 
     methods: {
 
+        // 权限处理 如果没有权限就过滤掉
         ermissionJudgment() {
             this.createData = this.createData.filter(t => this.permissionslist.indexOf(t.title) != -1)
             this.fallbackData = this.fallbackData.filter(t => this.permissionslist.indexOf(t.title) != -1)
@@ -775,8 +792,7 @@ export default {
         },
 
         // 消息在线预览
-        handlePreview(data) {
-
+        handlePreview(data, type = undefined) {
             let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1])
 
             // 除去以上几种文件格式 其他的点击就下载
@@ -789,11 +805,28 @@ export default {
             }
 
             this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
-            this.perviewFile = true
+            // 判断是直接点查看打开的 还是在消息详情窗口点文件名打开的
+            type ? this.perviewFile2 = true : this.perviewFile = true
+
         },
 
         // 消息详情
         messageDetails(item) {
+            // console.log(item);
+            // 如果是文档新增文件的消息 就直接预览 不需要打开详情
+            if (item.businessType == "NEW_FILE") {
+                // 如果没有文件 或者文件被删除了 就提示一下
+                if (!item.attachList || item.attachList.length <= 0) {
+                    this.$message({
+                        message: '文件为空',
+                        type: 'warning'
+                    })
+                    return
+                }
+                // 调用预览
+                this.handlePreview(item.attachList[0],true)
+                return
+            }
             this.isShowMessageDetails = true
             this.currentDetailsData = item
             // console.log(this.currentDetailsData);

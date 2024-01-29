@@ -52,14 +52,20 @@ export const connectSocket = () => {
             data.data.isShow = true
             data.data.id = data.data.businessId
             data.data.type = data.type
+            // console.log(data);
 
             // data.id = Date.now()
             store.commit('setIsPushMessage', { id: data.data.businessId, isShow: true })
             store.commit('setCurrentData', data)
+            // 加到列表中
             store.commit('addPushMessageList', data.data)
+            // 打开弹窗
+            store.commit('changeIsShowMessageList', true)
+
+            
 
             // 获取消息条数 
-            getMessageNoticeNum().then(res => {
+            getMessageNoticeNum({ businessTypeList: 'NEW_FILE,XT' }).then(res => {
                 // 更新右上角小铃铛未读消息
                 store.commit('modifyMessageNoticeNum', res.data)
             })

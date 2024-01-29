@@ -44,7 +44,7 @@
             </el-col>
             <el-col :span="6">
               <el-form-item label="工单状态" prop="status">
-                <el-select v-model="formInline.status" placeholder="请选择" clearable>
+                <el-select @change="changeStatus" v-model="workOrderStatus" placeholder="请选择" clearable>
                   <el-option v-for="item in dict.type.lp_status" :key="item.value" :label="item.label"
                     :value="item.value">
                   </el-option>
@@ -188,6 +188,8 @@ export default {
     return {
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
+      // 本页面用的工单状态
+      workOrderStatus: null,
       isShowMonthReport: false,
 
       monthList: [
@@ -455,6 +457,16 @@ export default {
     )
   },
   methods: {
+    // 工单状态改变
+    changeStatus(v) {
+      if (!v) {
+        this.formInline.statusList = undefined
+        return
+      }
+
+      this.formInline.statusList = [v]
+
+    },
     yearChange() {
       this.month = null
     },
@@ -593,11 +605,12 @@ export default {
         timeType: null,
         statDateStr: null,
         // statusList: null,
-        status:null
+        // status:null
 
-      },
-        this.year = null,
-        this.mongth = null
+      }
+      this.workOrderStatus = null
+      this.year = null
+      this.mongth = null
       this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -608,7 +621,7 @@ export default {
     async getData() {
       this.table.loading = true;
       // 如果不是从 我的工作-回退业务 进来的(请求完第一次之后就不需要用从 我的工作页面带过来的数据)
-      if (!this.isMyView) {
+      if (!this.isMyView && this.$route.query.beginTime) {
         this.formInline.timeType = null
         this.formInline.statDateStr = null
         this.formInline.beginTime = undefined

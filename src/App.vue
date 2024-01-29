@@ -53,7 +53,7 @@ export default {
           this.changeIsShowMessageList(false)
           return
         }
-        this.changeIsShowMessageList(true)
+        // this.changeIsShowMessageList(true)
         this.showPushMessage()
 
         // console.log(n.length);
@@ -68,6 +68,7 @@ export default {
     // 弹窗列表 所有弹窗都在一个列表内
     isShoList: {
       handler(n) {
+        // console.log(n);
         if (!n) {
           // 关闭弹窗
           this.listNotifyInstance && this.listNotifyInstance.close()
@@ -107,6 +108,8 @@ export default {
 
     // 获取当前未读消息 
     async getUnreadMessages() {
+      this.setPushMessageList([])
+
       let data = await reqMessageNoticeList({
         pageNum: 1,
         pageSize: 1000,
@@ -114,9 +117,19 @@ export default {
         businessType: 'NEW_FILE'
       })
 
-      // console.log(data.rows);
+
+      data.rows.map(t => {
+        t.type = 1
+      })
+
 
       this.setPushMessageList(data.rows)
+
+      // 有数据就打开弹窗
+      if (data.rows.length > 0) {
+        this.changeIsShowMessageList(true)
+      }
+
     },
 
     // 展示消息列表的父组件

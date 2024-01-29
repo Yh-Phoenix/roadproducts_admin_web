@@ -91,7 +91,7 @@ export default {
     this.getCookie();
   },
   methods: {
-    ...mapMutations(['setPushMessageList']),
+    ...mapMutations(['setPushMessageList','changeIsShowMessageList']),
 
     // 获取当前未读消息 
     async getUnreadMessages() {
@@ -105,6 +105,10 @@ export default {
       // console.log(data.rows);
 
       this.setPushMessageList(data.rows)
+      // 有数据就打开弹窗
+      if (data.rows.length > 0) {
+        this.changeIsShowMessageList(true)
+      }
     },
 
     getCode() {
