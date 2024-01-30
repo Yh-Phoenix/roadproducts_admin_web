@@ -22,7 +22,7 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <i class="message_icon"></i>
-                                    <span class="message_text">{{ t.content }}</span>
+                                    <span class="message_text" :title="t.content">{{ t.content }}</span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：{{ t.senderName }}</span>
@@ -182,7 +182,7 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <svg-icon class-name="doc-icon" :icon-class="`myWorkbench_${d.fileType}`" />
-                                    <span class="message_text">{{ d.fileName }}
+                                    <span class="message_text" :title="d.fileName">{{ d.fileName }}
                                         <i class="message_label" :class="'message_label_' + d.attchType">{{ d.attchTypeName
                                         }}</i>
                                     </span>

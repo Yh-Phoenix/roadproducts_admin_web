@@ -79,14 +79,15 @@
               <el-button type="text" @click="handleFallback(row)"
                 v-hasPermi="['roadSecurity:query:return']">回退</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status == '0' || row.status == '1' || row.status == '2'">
-              <el-button type="text" @click="handleEdit(row)">修改</el-button>
+            <el-col :span="8" v-if="row.status == '0' || row.status == '1' || row.status == '2' || row.status == '5'">
+              <el-button v-hasPermi="['roadSecurity:query:edit']" type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status == '0' || row.status == '1' || row.status == '2'">
               <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status == '3'">
-              <el-button v-hasPermi="['roadSecurity:query:approval']" type="text" @click="handleDetail(row, 'edit')">审批</el-button>
+              <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
+                @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
           </el-row>
         </template>
@@ -191,7 +192,7 @@ export default {
         optReturn: undefined,
         createBeginTime: undefined,
         createEndTime: undefined,
-        statusList:undefined
+        statusList: undefined
       },
       xcdate: [],
       businessTypeList: [],

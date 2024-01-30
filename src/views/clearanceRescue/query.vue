@@ -19,11 +19,11 @@
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="清障车牌号" prop="clearingVehicle">
-          <el-input v-model="formInline.clearingVehicle" placeholder="请输入" clearable />
-        </el-form-item>
-        <el-form-item label="被清车号" prop="wreckerNumber">
+        <el-form-item label="清障车牌号" prop="wreckerNumber">
           <el-input v-model="formInline.wreckerNumber" placeholder="请输入" clearable />
+        </el-form-item>
+        <el-form-item label="被清车号" prop="clearingVehicle">
+          <el-input v-model="formInline.clearingVehicle" placeholder="请输入" clearable />
         </el-form-item>
         <el-form-item label="清障出车时间" prop="xcdate">
           <el-date-picker v-model="qzdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
