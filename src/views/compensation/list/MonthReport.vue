@@ -247,7 +247,7 @@ export default {
             let endStr = e.title.slice(5,7)
             date = startStr + '-' + endStr
         }else{
-            e = e.date
+            date = e.date
         }
         this.$router.push({
             path: `/compensationManagement/print?companyId=${e.deptId}&date=${date}&status=0&companyName=${e.deptName}`
@@ -261,7 +261,7 @@ export default {
             let endStr = e.title.slice(5,7)
             date = startStr + '-' + endStr
         }else{
-            e = e.date
+            date = e.date
         }
         this.$router.push({
             path: `/compensationManagement/print?companyId=${e.deptId}&date=${date}&status=1&companyName=${e.deptName}`
@@ -292,7 +292,7 @@ export default {
             let endStr = e.title.slice(5,7)
             date = startStr + '-' + endStr
         }else{
-            e = e.date
+            date = e.date
         }
         this.$router.push({
             path: `/compensationManagement/monthStatist?companyId=${e.deptId}&date=${date}&companyName=${e.deptName}`
