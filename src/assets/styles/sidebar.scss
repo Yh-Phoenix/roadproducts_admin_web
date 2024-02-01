@@ -15,7 +15,7 @@
     -webkit-transition: width .28s;
     transition: width 0.28s;
     width: $base-sidebar-width !important;
-    background-color: $base-menu-background;
+    background-color: #fff;
     height: 100%;
     position: fixed;
     font-size: 0px;
@@ -80,14 +80,18 @@
     .submenu-title-noDropdown,
     // 一级菜单鼠标悬停背景颜色修改
     .el-submenu__title {
+      // 一级菜单默认底色
+      background-color: $base-menu-background;
       &:hover {
         background-color: #78c2ff !important;
         color: #fff !important;
       }
     }
 
+    // 菜单下拉展开的颜色
     & .theme-dark .is-active > .el-submenu__title {
       color: $base-menu-color-active !important;
+      background-color: #2c98fd;
     }
 
     & .nest-menu .el-submenu>.el-submenu__title,
@@ -99,6 +103,7 @@
       }
     }
 
+    // 二级菜单默认底色
     & .theme-dark .nest-menu .el-submenu>.el-submenu__title,
     & .theme-dark .el-submenu .el-menu-item {
       background-color: $base-sub-menu-background ;

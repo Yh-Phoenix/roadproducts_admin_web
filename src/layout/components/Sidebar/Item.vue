@@ -46,7 +46,7 @@ export default {
       // flag ? vnodes.push(<div ref="myIcon" class={'icon-box'} style={"margin:10px 10px ;width:33px;height:33px; display:inline-block; position: relative;  border-radius: 50%; "}  ><i style=" position: absolute; left: 50%;top: 50% ;transform: translate(-42%,-140%); width:20px;height:20px; color:#fff;" class={'icon iconfont ' + (newIcon || icon)} /></div>) : icon == 'dashboard'||'myworkbench' ? vnodes.push(<span ref="myIcon" style="margin:10px 10px;width:33px;height:33px; display:inline-block; position: relative;  border-radius: 50%; background-color:#fc0;"  ><i style=" position: absolute; left: 50%;top: 50% ;transform: translate(-42%,-140%); width:20px;height:20px; color:#fff;" class={'icon iconfont icon-shouye'} /></span>) : ''
      
       //  已修改统一换成图标库的
-      flag ? vnodes.push(<div ref="myIcon" class={'icon-box'} style={"margin:10px 10px ;width:33px;height:33px; display:inline-block; position: relative;  border-radius: 50%; "}  ><i style=" position: absolute; left: 50%;top: 50% ;transform: translate(-42%,-140%); width:20px;height:20px; color:#fff;" class={'icon iconfont ' + (newIcon || icon)} /></div>) : ''
+      flag ? vnodes.push(<div ref="myIcon" class={'icon-box'} style={"margin:10px 4px 10px 10px ;width:33px;height:33px; display:inline-block; position: relative;  border-radius: 50%; "}  ><i style=" position: absolute; left: 50%;top: 50% ;transform: translate(-42%,-140%); width:20px;height:20px; color:#fff;" class={'icon iconfont ' + (newIcon || icon)} /></div>) : ''
 
     }
 

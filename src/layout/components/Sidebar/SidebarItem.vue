@@ -52,18 +52,18 @@ export default {
   data() {
     this.onlyOneChild = null
     return {
-      iconColors: ['#ffaca5', '#54aeff', '#71c3ae', '#d8bc37', '#339af0', '#c798aa', '#9f8ee0', '#75c05f', '#fbb05e', '#69ceed', '#668ed2', '#9f8ee0', '#8fdc86', '#fea23f', '#fa766b', '#a3a3c0', '#71c3ae', '#c798aa', '#cdcc65', '#94bce5', '#ffaca5', '#54aeff', '#71c3ae', '#d8bc37', '#339af0', '#c798aa', '#9f8ee0', '#75c05f', '#fbb05e', '#69ceed', '#668ed2', '#9f8ee0', '#8fdc86', '#fea23f', '#fa766b', '#a3a3c0', '#71c3ae', '#c798aa', '#cdcc65', '#94bce5'],
+      // iconColors: ['#ffaca5', '#54aeff', '#71c3ae', '#d8bc37', '#339af0', '#c798aa', '#9f8ee0', '#75c05f', '#fbb05e', '#69ceed', '#668ed2', '#9f8ee0', '#8fdc86', '#fea23f', '#fa766b', '#a3a3c0', '#71c3ae', '#c798aa', '#cdcc65', '#94bce5', '#ffaca5', '#54aeff', '#71c3ae', '#d8bc37', '#339af0', '#c798aa', '#9f8ee0', '#75c05f', '#fbb05e', '#69ceed', '#668ed2', '#9f8ee0', '#8fdc86', '#fea23f', '#fa766b', '#a3a3c0', '#71c3ae', '#c798aa', '#cdcc65', '#94bce5'],
 
     }
   },
   mounted() {
 
-if (this.$refs.myIcon?.className == 'icon-box') {
-  this.$refs.myIcon.style.backgroundColor = this.iconColors[this.colorIndex]
-}
+    // if (this.$refs.myIcon?.className == 'icon-box') {
+    //   this.$refs.myIcon.style.backgroundColor = this.iconColors[this.colorIndex]
+    // }
 
 
-},
+  },
   methods: {
     hasOneShowingChild(children = [], parent) {
       if (!children) {
@@ -110,19 +110,46 @@ if (this.$refs.myIcon?.className == 'icon-box') {
 </script>
 
 <style lang="scss" scoped>
+::v-deep .el-submenu__title i {
+  color: #fff;
+}
+
+
+::v-deep .el-submenu__title {
+  .el-icon-arrow-down {
+    -webkit-transform: rotate(-90deg);
+  }
+}
+
 // 一级列表选中颜色
 .el-menu-item.is-active {
-  background-color: #1F93FF !important;
+  background-color: #2c98fd !important;
   color: #fff;
 
   span {
-    color: #fff !important;
+    color: #fff;
   }
 
 }
 
 // 二级列表选中的颜色
 .nest-menu ::v-deep .router-link-exact-active .el-menu-item.is-active {
-  background-color: #1F93FF !important;
+  background-color: rgba(255, 255, 255, .70) !important;
+
+  span {
+    color: #017aeb;
+  }
+}
+
+.nest-menu ::v-deep .el-submenu .el-submenu__title {
+  span {
+    padding-left: 40px;
+  }
+}
+
+.nest-menu ::v-deep a .el-menu-item {
+  span {
+    padding-left: 40px;
+  }
 }
 </style>

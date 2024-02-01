@@ -22,6 +22,18 @@
           <svg-icon slot="prefix" icon-class="password" class="el-input__icon input-icon" />
         </el-input>
       </el-form-item>
+
+      <el-form-item prop="code" v-if="captchaEnabled">
+        <el-input v-model="loginForm.code" auto-complete="off" placeholder="验证码" style="width: 63%"
+          @keyup.enter.native="handleLogin">
+          <svg-icon slot="prefix" icon-class="validCode" class="el-input__icon input-icon" />
+        </el-input>
+        <div class="login-code">
+          <img :src="codeUrl" @click="getCode" class="login-code-img" />
+        </div>
+      </el-form-item>
+
+
       <el-checkbox v-model="loginForm.rememberMe" style="margin: 0px 0px 25px 0px">记住密码</el-checkbox>
       <el-form-item style="width: 100%">
         <el-button :loading="loading" @keyup.enter="handleLogin" size="medium" type="primary" style="width: 100%"
@@ -91,10 +103,13 @@ export default {
     this.getCookie();
   },
   methods: {
-    ...mapMutations(['setPushMessageList','changeIsShowMessageList']),
+    ...mapMutations(['setPushMessageList', 'changeIsShowMessageList']),
 
     // 获取当前未读消息 
     async getUnreadMessages() {
+      // 先清空
+      this.setPushMessageList([])
+
       let data = await reqMessageNoticeList({
         pageNum: 1,
         pageSize: 1000,
@@ -103,6 +118,9 @@ export default {
       })
 
       // console.log(data.rows);
+      data.rows.map(t => {
+        t.type = 1
+      })
 
       this.setPushMessageList(data.rows)
       // 有数据就打开弹窗
@@ -113,11 +131,10 @@ export default {
 
     getCode() {
       getCodeImg().then((res) => {
-        this.captchaEnabled =
-          res.captchaEnabled === undefined ? true : res.captchaEnabled;
+        this.captchaEnabled = res.captchaEnabled === undefined ? true : res.data.captchaEnabled;
         if (this.captchaEnabled) {
-          this.codeUrl = "data:image/gif;base64," + res.img;
-          this.loginForm.uuid = res.uuid;
+          this.codeUrl = "data:image/gif;base64," + res.data.img;
+          this.loginForm.uuid = res.data.uuid;
         }
       });
     },
@@ -125,6 +142,9 @@ export default {
       const username = Cookies.get("username");
       const password = Cookies.get("password");
       const rememberMe = Cookies.get("rememberMe");
+      console.log(rememberMe);
+      console.log(password);
+      console.log(decrypt(password));
       this.loginForm = {
         username: username === undefined ? this.loginForm.username : username,
         password:
