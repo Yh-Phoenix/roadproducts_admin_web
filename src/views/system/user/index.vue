@@ -689,9 +689,9 @@ export default {
           if (this.imgsList.length != 0) this.form.avatar = this.imgsList[0].fileUrl;
 
           // 如果没有上传头像就用默认的
-          // if (!this.form.avatar) {
-          //   this.form.avatar = '/profile/avatar/2023/09/18/blob_20230918115925A002.png'
-          // }
+          if (!this.form.avatar) {
+            this.form.avatar = '/profile/20240201/8d12fe9a631f46f79d6027c2706a60f8.png'
+          }
 
           // 其他所属部门树如果选了值然后再清空的话值就为undefined 所以需要转成字符串去传值 否则就不会传该值
           // if (!this.form.secondDeptId||this.form.secondDeptId) {
