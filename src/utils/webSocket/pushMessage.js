@@ -62,7 +62,7 @@ export const connectSocket = () => {
             // 打开弹窗
             store.commit('changeIsShowMessageList', true)
 
-            
+
 
             // 获取消息条数 
             getMessageNoticeNum({ businessTypeList: 'NEW_FILE,XT' }).then(res => {
@@ -92,7 +92,8 @@ export const connectSocket = () => {
 // 初始化
 export const initWebSocket = (host = '') => {
 
-    let currentOrigin = location.origin == 'http://localhost:8088' || location.origin == 'https://sxlc.yicheyilu.com:1181' ? 'wss://sxlc.yicheyilu.com:1181' : 'wss://luchanxcx.sxjkszjt.com:9090'
+    // let currentOrigin = location.origin == 'http://localhost:8088' || location.origin == 'https://sxlc.yicheyilu.com:1181' ? 'wss://sxlc.yicheyilu.com:1181' : 'wss://luchanxcx.sxjkszjt.com:9090'
+    let currentOrigin = location.origin == 'https://luchanxcx.sxjkszjt.com:9090' ? 'wss://luchanxcx.sxjkszjt.com:9090' : 'wss://sxlc.yicheyilu.com:1181'
     let token = Cookies.get('Admin-Token')
     let url = `${currentOrigin}/prod-api/ws-connect?Authorization=Bearer ${token}`
 

@@ -541,14 +541,14 @@
             <el-table-column label="桩号" align="center">
               <template slot-scope="scope">
                 <div v-if="!scope.row.endLocationKm || !scope.row.endLocationM">
-                  {{ scope.row.rampCode || '' }}{{ scope.row.startZh }}
+                  {{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}
                 </div>
                 <div v-else>
                   <div>
-                    起点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.startZh }}</span>
+                    起点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}</span>
                   </div>
                   <div>
-                    终点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.endZh }}</span>
+                    终点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.endZh || '' }}</span>
                   </div>
                 </div>
               </template>
@@ -891,7 +891,9 @@ export default {
       });
       res.data.childList?.[0].nodeList?.forEach((item, index) => {
         item.index = index + 1;
-        item.startZh = "K" + item.locationKm + "+" + item.locationM;
+        if (item.locationKm || item.locationM) {
+          item.startZh = "K" + item.locationKm + "+" + item.locationM;
+        }
         if (item.endLocationKm || item.endLocationM) {
           item.endZh = "K" + item.endLocationKm + "+" + item.endLocationM;
         }
@@ -899,11 +901,12 @@ export default {
       this.detailInfo = res.data;
 
       // <存在的问题:工单回退了重新跑 有时候nodelist里面的数据没有清空 所以需要根据childList外层字段判断有没有该类型
+      // 要展示的数据集合
       let typeArr = []
       if (this.detailInfo.childList && this.detailInfo.childList[0] && this.detailInfo.childList[0].nodeList) {
         let arr = ['无', "正常"]
 
-        // 判断是否有该类型 路况
+        // 判断是否有该类型 如果没有 即是有异常 记事列表要展示出来 路况
         if (arr.indexOf(this.detailInfo.childList[0].roadConditions) == -1) {
           typeArr.push(1)
         }
@@ -940,11 +943,13 @@ export default {
         // if (arr.indexOf(this.detailInfo.childList[0].troubleCarHandling) == -1) {
         //   typeArr.push('3')
         // }
+        // 加上其他
+        typeArr.push(8)
 
         // console.log(typeArr);
         // 把没有的过滤掉
         this.detailInfo.childList[0].nodeList = this.detailInfo.childList[0].nodeList.filter(t => typeArr.indexOf(t.patrolType) != -1)
-
+        // console.log(this.detailInfo.childList[0].nodeList);
       }
       // />
 
