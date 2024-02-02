@@ -78,7 +78,7 @@ export default {
       height: 32px;
       vertical-align: top;
       // vertical-align: middle;
-      margin-right: 12px;
+      margin: 0 12px 0 20px;
     }
 
     & .sidebar-title {
@@ -94,12 +94,14 @@ export default {
       // vertical-align: top; 
       font-family: Avenir, Helvetica Neue, Arial, Helvetica, sans-serif;
       // vertical-align: middle;
+      text-align: center;
     }
   }
 
+  // 收起来logo的样式
   &.collapse {
     .sidebar-logo {
-      margin-right: 0px;
+      margin: 0px !important;
     }
   }
 }

@@ -115,9 +115,19 @@ export default {
 }
 
 
-::v-deep .el-submenu__title {
-  .el-icon-arrow-down {
-    -webkit-transform: rotate(-90deg);
+// 下拉列表的下拉箭头
+::v-deep .el-submenu {
+
+  // 当列表收起
+  .el-submenu__title {
+    .el-icon-arrow-down {
+      -webkit-transform: rotate(-90deg);
+    }
+  }
+  // 当列表展开
+  &.is-opened>.el-submenu__title>.el-icon-arrow-down {
+
+    -webkit-transform: rotate(0deg);
   }
 }
 

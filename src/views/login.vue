@@ -142,13 +142,12 @@ export default {
       const username = Cookies.get("username");
       const password = Cookies.get("password");
       const rememberMe = Cookies.get("rememberMe");
-      console.log(rememberMe);
-      console.log(password);
-      console.log(decrypt(password));
+      const rememberPassword = Cookies.get("rememberPassword");
+
       this.loginForm = {
         username: username === undefined ? this.loginForm.username : username,
         password:
-          password === undefined ? this.loginForm.password : decrypt(password),
+          password === undefined ? this.loginForm.password : rememberPassword,
         rememberMe: rememberMe === undefined ? false : Boolean(rememberMe),
       };
     },
@@ -158,9 +157,9 @@ export default {
           this.loading = true;
           if (this.loginForm.rememberMe) {
             Cookies.set("username", this.loginForm.username, { expires: 120 });
-            Cookies.set("password", encrypt(this.loginForm.password), {
-              expires: 120,
-            });
+            // 点记住密码存储 密码
+            Cookies.set("rememberPassword", this.loginForm.password, { expires: 120, });
+            Cookies.set("password", encrypt(this.loginForm.password), {expires: 120});
             Cookies.set("rememberMe", this.loginForm.rememberMe, {
               expires: 120,
             });
@@ -168,13 +167,14 @@ export default {
             Cookies.remove("username");
             Cookies.remove("password");
             Cookies.remove("rememberMe");
+            Cookies.remove("rememberPassword");
           }
           const res = await getPublicKey();
           const encryptor = new JSEncrypt();
           encryptor.setPublicKey(res.data); // 设置公钥
           let encryptPwd = encryptor.encrypt(this.loginForm.password);
-          console.log(encryptPwd)
-          console.log(decrypt(encryptPwd))
+          // console.log(encryptPwd)
+          // console.log(decrypt(encryptPwd))
           this.$store
             .dispatch("Login", { ...this.loginForm, password: encryptPwd })
             .then(() => {
