@@ -473,6 +473,7 @@ export default {
           // }
 
           // console.log(typeArr);
+          typeArr.push(8)
 
           // 把没有的过滤掉
           res.data.childList[0].nodeList = res.data.childList[0].nodeList.filter(t => typeArr.indexOf(t.patrolType) != -1)
