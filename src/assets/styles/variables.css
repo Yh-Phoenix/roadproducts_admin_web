@@ -12,12 +12,12 @@ $base-sub-menu-background:#000c17;
 $base-sub-menu-hover:#001528;
 */
 :export {
-  menuColor: rgba(0, 0, 0, 0.7);
+  menuColor: white;
   menuLightColor: rgba(0, 0, 0, 0.7);
-  menuColorActive: rgba(0, 0, 0, 0.7);
-  menuBackground: #fff;
+  menuColorActive: white;
+  menuBackground: #017aeb;
   menuLightBackground: #ffffff;
-  subMenuBackground: #fff;
+  subMenuBackground: #017aeb;
   subMenuHover: #78c2ff;
   sideBarWidth: 200px;
   logoTitleColor: #ffffff;

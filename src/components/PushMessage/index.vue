@@ -134,7 +134,7 @@ export default {
         },
         goDetails(data) {
 
-            // console.log(data);
+            console.log(data);
 
             // console.log(this.list);
             // 文档文件新增

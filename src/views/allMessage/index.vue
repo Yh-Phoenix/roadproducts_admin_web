@@ -46,13 +46,13 @@
                   <span style="color: #1890ff;cursor: pointer;" v-if="row.attachList && row.attachList.length > 0"
                     @click="getInfo(row.id)">预览附件</span>
                 </el-col> -->
-                <el-col :span="8">
+                <el-col :span="12">
                   <span style="color: #1890ff;cursor: pointer;" @click="getInfo(row.id)">查看</span>
                 </el-col>
 
                 <!-- <el-button size="mini" v-if="row.senderId == user.userId" icon="el-icon-edit" type="success"
                   @click="editFn(row)">编辑</el-button> -->
-                <el-col :span="8">
+                <el-col :span="12">
                   <span style="color: #1890ff;cursor: pointer;" @click="delFn(row.id)"
                     v-if="row.senderId == user.userId">删除</span>
                 </el-col>
@@ -167,7 +167,7 @@
         </el-form>
       </el-dialog>
 
-      <!-- 详情弹出层 -->
+      <!-- 详情弹出层(弃用) -->
       <el-dialog :title="'信息详情'" width="500px" :visible.sync="showDetails">
         <el-form style="padding-bottom: 40px" :rules="rules" :inline="true" ref="form" :model="form">
           <el-row>
@@ -243,6 +243,54 @@
         </el-form>
       </el-dialog>
 
+      <!-- 消息详情弹窗 -->
+      <el-dialog class="message_dialog" :visible.sync="showDetails" width="35%">
+        <span slot="title" class="dialog-title">
+          消息详情
+        </span>
+        <div class="message_details">
+
+          <div class="message_details_conten">
+            <div class="content_left">发 送 人:</div>
+            <div class="content_right">{{ form.senderName }}</div>
+          </div>
+
+          <div class="message_details_conten">
+            <div class="content_left">接 收 人:</div>
+            <div class="content_right">{{ form.senderName }}</div>
+          </div>
+
+          <div class="message_details_conten">
+            <div class="content_left">消息类型:</div>
+            <div class="content_right">公告消息</div>
+          </div>
+
+          <div class="message_details_conten">
+            <div class="content_left">发送时间:</div>
+            <div class="content_right">{{ form.createTime }}</div>
+          </div>
+
+          <div class="message_details_conten">
+            <div class="content_left" style="word-spacing: 24px;">内 容:</div>
+            <div class="content_right">
+              {{ form.content }}
+            </div>
+          </div>
+
+          <div class="message_details_conten">
+            <div class="content_left" style="word-spacing: 24px;">附 件:</div>
+            <div class="content_right" v-if="form && form.attachList">
+              <span @click="download(form.attachId, i, t)" style="cursor: pointer;color: #017aeb;margin-right: 10px;"
+                v-for="(t, i) in form.attachList" :key="i">{{ t.fileName }}</span>
+            </div>
+          </div>
+
+        </div>
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="showDetails = false" style="">关 闭</el-button>
+        </span>
+      </el-dialog>
+
       <!-- 文档在线预览弹窗 -->
       <el-dialog title="预览文件" :visible.sync="documentManageDialog" width="80vw">
         <div>
@@ -314,6 +362,7 @@ export default {
             title: "发送人",
             field: "senderName",
             align: "center",
+            width: 100
           },
           {
             title: "内容",
@@ -325,6 +374,7 @@ export default {
             field: "createTime",
             slots: { default: "optionChargeSituationTime" },
             align: "center",
+            width: 150
           },
 
           {
@@ -336,15 +386,16 @@ export default {
           {
             title: "状态",
             slots: { default: "status" },
-
             align: "center",
+            width: 100
+
           },
 
           {
             title: "操作",
             align: "center",
             slots: { default: "operation" },
-            width: 200
+            width: 150
 
           },
         ],
@@ -954,6 +1005,38 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.message_dialog ::v-deep.el-dialog .el-dialog__header {
+  border-bottom: 1px solid #ccc;
+}
+
+// 消息详情弹窗
+.message_dialog {
+  .message_details {
+    padding: 0 20px 15px;
+    box-sizing: border-box;
+
+    .message_details_conten {
+      display: flex;
+      height: 50px;
+      align-items: center;
+      line-height: 20px;
+      .content_left {
+        width: 60px;
+        margin-right: 20px;
+        word-spacing: 3px;
+        white-space: nowrap;
+        color: #aaa;
+      }
+
+      .content_right {
+        font-weight: bold;
+      }
+    }
+  }
+
+}
+
+
 .card {
   background-color: #fff;
   width: 100%;

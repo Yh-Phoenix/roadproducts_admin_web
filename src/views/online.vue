@@ -42,10 +42,6 @@
                     </el-col>
                     <el-col :span="5" v-if="!homePage">
                         <el-form-item label="归属部门">
-                            <!-- <el-select v-model="formInline.deptId" clearable placeholder="请选择">
-                                <el-option v-for="item in deptMentList" :key="item.deptId" :label="item.deptName"
-                                    :value="item.deptId"></el-option>
-                            </el-select> -->
                             <el-cascader v-model="formInline.deptId" popper-class="cascader" ref="cascader" :key="cascaderKey"
                             :options="DWList"  :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                             expand-trigger="hover"></el-cascader>
@@ -138,7 +134,7 @@
           align: "center",
         },
         {
-          title: "登录账号人数",
+          title: "当前在线人数",
           field: "loginPerson",
           align: "center",
           sortable: true

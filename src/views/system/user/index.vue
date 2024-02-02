@@ -8,8 +8,9 @@
             style="margin-bottom: 20px" />
         </div>
         <div class="head-container">
-          <el-tree :data="deptOptions" :props="defaultProps" :expand-on-click-node="false"
-            :filter-node-method="filterNode" ref="tree" node-key="id" highlight-current @node-click="handleNodeClick" />
+          <el-tree :default-expanded-keys="[102, 101]" :data="deptOptions" :props="defaultProps"
+            :expand-on-click-node="false" :filter-node-method="filterNode" ref="tree" node-key="id" highlight-current
+            @node-click="handleNodeClick" />
         </div>
       </el-col>
       <!--用户数据-->
@@ -38,10 +39,21 @@
             </el-select>
           </el-form-item>
 
-          <el-form-item label="创建时间">
+          <!-- <el-form-item label="创建时间">
             <el-date-picker v-model="dateRange" style="width: 240px" value-format="yyyy-MM-dd" type="daterange"
               range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
+          </el-form-item> -->
+
+          <el-form-item label="创建时间">
+            <el-date-picker v-model="startTime" value-format="yyyy-MM-dd" type="date" placeholder="开始日期">
+            </el-date-picker>
+            <el-date-picker v-model="endTime" value-format="yyyy-MM-dd" type="date" placeholder="结束日期">
+            </el-date-picker>
           </el-form-item>
+
+
+
+
           <el-form-item>
             <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
             <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
@@ -79,8 +91,7 @@
             :show-overflow-tooltip="true" />
           <el-table-column label="用户姓名" align="center" key="nickName" prop="nickName" v-if="columns[2].visible"
             :show-overflow-tooltip="true" />
-            <el-table-column label="公司" align="center" key="companyName" prop="companyName" 
-            :show-overflow-tooltip="true" />
+          <el-table-column label="公司" align="center" key="companyName" prop="companyName" :show-overflow-tooltip="true" />
           <el-table-column label="部门" align="center" key="deptName" prop="dept.deptName" v-if="columns[3].visible"
             :show-overflow-tooltip="true" />
           <el-table-column label="手机号码" align="center" key="phonenumber" prop="phonenumber" v-if="columns[4].visible"
@@ -370,6 +381,8 @@ export default {
       initPassword: undefined,
       // 日期范围
       dateRange: [],
+      startTime: '',
+      endTime: '',
       // 岗位选项
       postOptions: [],
       // 角色选项
@@ -507,6 +520,10 @@ export default {
     /** 查询用户列表 */
     getList() {
       this.loading = true;
+
+      this.dateRange = [this.startTime, this.endTime]
+      // console.log(this.dateRange);
+
       listUser(this.addDateRange(this.queryParams, this.dateRange)).then(response => {
         this.userList = response.rows;
         this.total = response.total;
@@ -585,12 +602,22 @@ export default {
     },
     /** 搜索按钮操作 */
     handleQuery() {
+      if (!this.startTime && this.endTime) {
+        this.$message.warning('请选择开始时间')
+        return
+      }
+      if (this.startTime && !this.endTime) {
+        this.$message.warning('请选择结束时间')
+        return
+      }
       this.queryParams.pageNum = 1;
       this.getList();
     },
     /** 重置按钮操作 */
     resetQuery() {
       this.dateRange = [];
+      this.startTime = ''
+      this.endTime = ''
       this.resetForm("queryForm");
       this.queryParams.deptId = undefined;
       this.$refs.tree.setCurrentKey(null);
@@ -689,9 +716,9 @@ export default {
           if (this.imgsList.length != 0) this.form.avatar = this.imgsList[0].fileUrl;
 
           // 如果没有上传头像就用默认的
-          // if (!this.form.avatar) {
-          //   this.form.avatar = '/profile/avatar/2023/09/18/blob_20230918115925A002.png'
-          // }
+          if (!this.form.avatar) {
+            this.form.avatar = '/profile/20240201/8d12fe9a631f46f79d6027c2706a60f8.png'
+          }
 
           // 其他所属部门树如果选了值然后再清空的话值就为undefined 所以需要转成字符串去传值 否则就不会传该值
           // if (!this.form.secondDeptId||this.form.secondDeptId) {

@@ -729,6 +729,8 @@ export default {
       this.ruleForm.tunnelLengthTypeId = this.ruleForm.tunnelLengthTypeId ? String(this.ruleForm.tunnelLengthTypeId) : ''
       this.ruleForm.isSeparateTunnelId = this.ruleForm.isSeparateTunnelId ? String(this.ruleForm.isSeparateTunnelId) : ''
       this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId ? String(this.ruleForm.upAndDownDirectionId) : ''
+      this.ruleForm.roadUpTypeId = this.ruleForm.roadUpTypeId ? String(this.ruleForm.roadUpTypeId) : ''
+      
 
       console.log(res);
       // this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId?String(this.ruleForm.upAndDownDirectionId):''

@@ -38,10 +38,11 @@
           <size-select id="size-select" class="right-menu-item hover-effect" />
         </el-tooltip> -->
       </template>
-      <span class="right-name">{{ userInfo.nickName }}</span>
+      
       <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
         <div class="avatar-wrapper">
-          <img :src="avatar" class="user-avatar" />
+          <!-- <img :src="avatar" class="user-avatar" /> -->
+          <span class="right-name">{{ userInfo.nickName }}</span>
           <i style="color:#fff" class="el-icon-caret-bottom" />
         </div>
         <el-dropdown-menu slot="dropdown">
@@ -339,7 +340,7 @@ export default {
     }
     .right-name{
       display: inline-block;
-      height: 100%;
+      // height: 100%;
       vertical-align:text-bottom;
       color:#fff;
       font-size: 14px;
@@ -348,7 +349,7 @@ export default {
       margin-right: 30px;
       position: relative;
       .avatar-wrapper {
-        margin-top: 5px;
+        // margin-top: 5px;
         position: relative;
 
         .user-avatar {

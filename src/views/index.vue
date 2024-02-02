@@ -714,13 +714,18 @@ export default {
             }
 
             const res = await getInWorkVehicleList(obj)
+            // 清障车牌 如果一辆车执行多个工单时 坐标会相同 但地图上只会显示一个图标 会导致数量对不上 需要去重
+            let clearVehicleNum = []
+            let roadVehicleNum = []
             this.clearNum = 0
             this.roadNum = 0
             let arr = []
             res.data.forEach(e => {
-                if (e.type == '1' && e.status == '1') {
+                if (e.type == '1' && e.status == '1' && roadVehicleNum.indexOf(e.vehicleNum) == -1) {
+                    roadVehicleNum.push(e.vehicleNum)
                     this.roadNum++
-                } else if (e.type == '2' && e.status == '1') {
+                } else if (e.type == '2' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                    clearVehicleNum.push(e.vehicleNum)
                     this.clearNum++
                 }
                 if (e.inWorkVehicleList?.length > 0) {

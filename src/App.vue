@@ -108,6 +108,7 @@ export default {
 
     // 获取当前未读消息 
     async getUnreadMessages() {
+      // 先清空
       this.setPushMessageList([])
 
       let data = await reqMessageNoticeList({
