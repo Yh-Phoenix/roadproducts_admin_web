@@ -1,7 +1,6 @@
 <!-- 法律法规 -->
 <template>
   <div class="app-container">
-
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="文档标题" prop="fileName">
@@ -97,11 +96,38 @@
         <el-button type="primary" @click="submitForm('form')">确 定</el-button>
       </span>
     </el-dialog>
-    <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
-      <div>
-        <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: 80vh;" />
-        <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
-        <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+    <el-dialog :title="fileName" :visible.sync="perviewFile" width="50vw">
+      <div style="text-align: center;margin-bottom: 10px;">
+        <el-button type="primary" @click="handleDownLoad({ relationId, fileName })">
+          下载
+        </el-button>
+        <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+          打印
+        </el-button>
+        <el-button type="primary" v-else v-print="print">
+          打印
+        </el-button>
+        <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+          v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
+        <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
+            class="el-icon-arrow-right el-icon--right"></i></el-button>
+        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'"> 顺时针</el-button>
+        <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+          逆时针</el-button>
+        <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
+        <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+        <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
+          pageTotalNum }}
+        </div>
+      </div>
+      <div :style="{ height: '70vh', overflow: 'auto' }">
+        <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
+          :src="fileUrl" style="height: auto;" />
+        <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 100%;" />
+        <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
+          @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
+          :style="{ transform: `scale(${pdfscale})` }">
+        </pdf>
       </div>
     </el-dialog>
 
@@ -112,7 +138,6 @@
 import { getStandardizationList, removeStandardization, addStandardization, downLoadDocument } from '@/api/documentManage/index.js'
 import { getDictList } from '@/api/common.js'
 import uploadFile from "@/components/upload/uploadFile";
-import Cookies from "js-cookie";
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
 //引入相关样式
@@ -121,13 +146,22 @@ import '@vue-office/docx/lib/index.css'
 import VueOfficeExcel from '@vue-office/excel'
 //引入相关样式
 import '@vue-office/excel/lib/index.css'
-import VueOfficePdf from '@vue-office/pdf'
+import pdf from 'vue-pdf'
 
 export default {
-  components: { uploadFile, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
+  components: { uploadFile, VueOfficeDocx, VueOfficeExcel, pdf },
   data() {
     return {
+      print: {
+        id: 'print-hz'
+      },
+      pdfscale: 1,
+      pageNum: 1,
+      pageTotalNum: 1,
+      pageRotate: 0,
       perviewFile: false,
+      relationId: '',
+      fileName: '',
       fileUrl: '',
       form: {
         attchType: '',
@@ -206,7 +240,7 @@ export default {
           title: "操作",
           slots: { default: 'option' },
           align: "center",
-          width:'250'
+          width: '250'
         }
       ],
 
@@ -228,13 +262,52 @@ export default {
     this.getTypeList()
   },
   methods: {
-    handlePreview(data) {
-      this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
-      this.perviewFile = true
+    // 打印
+    pdfPrintAll() {
+      if (this.fileUrl.split('.')[1] == 'pdf') {
+        this.$nextTick(() => {
+          this.$refs.pdf.print()
+        })
+      }
+    },
+    // 放大
+    zoomIn() {
+      if (this.pdfscale > 1.7) return
+      this.pdfscale += 0.1
+    },
+    // 缩小
+    zoomOut() {
+      if (this.pdfscale < 0.7) return
+      this.pdfscale -= 0.1
+    },
+    // 页面顺时针翻转90度。
+    clock() {
+      this.pageRotate += 90
+    },
+    // 页面逆时针翻转90度。
+    counterClock() {
+      this.pageRotate -= 90
+    },
+    // 上一页
+    prePage() {
+      let page = this.pageNum
+      page = page > 1 ? page - 1 : this.pageTotalNum
+      this.pageNum = page
     },
 
-
-
+    // 下一页
+    nextPage() {
+      let page = this.pageNum
+      page = page < this.pageTotalNum ? page + 1 : 1
+      this.pageNum = page
+    },
+    handlePreview(data) {
+      this.pdfscale = 1
+      this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
+      this.perviewFile = true
+      this.fileName = data.fileName
+      this.relationId = data.relationId
+    },
     submitForm(formName) {
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
@@ -343,7 +416,7 @@ export default {
     async getData() {
       this.table.loading = true
       // const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize }
-      const param = { ...this.formInline, pageNum:this.table.page.currentPage,pageSize: this.table.page.pageSize,attchType:'1,2,4,6' }
+      const param = { ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize, attchType: '1,2,4,6' }
       const res = await getStandardizationList(param)
       // this.table.datas = res.rows.filter(t => this.modelNameList.indexOf(t.model) == -1 || t.attchType)
       this.table.datas = res.rows
@@ -368,5 +441,22 @@ export default {
   .el-upload-list__item-name {
     white-space: wrap;
   }
+}
+
+::v-deep .el-dialog__header {
+  background-color: #46a6ff;
+
+  .el-dialog__title {
+    color: #fff !important;
+    padding: 10px;
+  }
+
+  .el-dialog__headerbtn .el-dialog__close {
+    color: #000;
+  }
+}
+
+::v-deep .el-dialog__body {
+  padding-top: 10px !important;
 }
 </style>

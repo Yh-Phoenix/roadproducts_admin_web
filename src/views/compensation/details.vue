@@ -420,8 +420,8 @@
                 :key="p.id">
                 {{ p.fileName }}
               </p> -->
-              <p style="color: #1890ff; cursor: pointer" @click="handlePreviewDoc(p.id,p.fileUrl,p.fileName)" v-for="p in row.fileList"
-                :key="p.id">
+              <p style="color: #1890ff; cursor: pointer" @click="handlePreviewDoc(p.id, p.fileUrl, p.fileName)"
+                v-for="p in row.fileList" :key="p.id">
                 {{ p.fileName }}
               </p>
             </template>
@@ -580,7 +580,46 @@
         <!-- <el-button @click="lookUpBook" type="primary" v-if="status=='待审核'">查看文书填报</el-button> -->
       </div>
     </div>
-    <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
+    <el-dialog :title="fileObj.name" :visible.sync="perviewFile" width="50vw">
+      <div style="text-align: center;margin-bottom: 10px;">
+        <el-button type="primary" @click="downloadFn">
+          下载
+        </el-button>
+        <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+          打印
+        </el-button>
+        <el-button type="primary" v-else v-print="print">
+          打印
+        </el-button>
+        <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+          v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
+        <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
+            class="el-icon-arrow-right el-icon--right"></i></el-button>
+        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'"> 顺时针</el-button>
+        <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+          逆时针</el-button>
+        <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
+        <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+        <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
+          pageTotalNum }}
+        </div>
+      </div>
+      <div :style="{ height: '70vh', overflow: 'auto' }">
+        <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
+          :src="fileUrl" style="height: auto;" />
+        <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 100%;" />
+        <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
+          @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
+          :style="{ transform: `scale(${pdfscale})` }">
+        </pdf>
+        <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
+          style="display: flex;justify-content: center;align-items: center;">
+          <el-image style="width: 400px; height: 400px;" :src="fileUrl" :preview-src-list="[fileUrl]">
+          </el-image>
+        </div>
+      </div>
+    </el-dialog>
+    <!-- <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
       <div style="width: 100%;display: flex;justify-content: flex-end;margin-bottom: 10px;">
         <el-button type="primary" @click="downloadFn">下载</el-button>
       </div>
@@ -595,7 +634,7 @@
             </el-image>
         </div>
       </div>
-    </el-dialog>
+    </el-dialog> -->
   </div>
 </template>
 
@@ -614,18 +653,25 @@ import '@vue-office/docx/lib/index.css'
 import VueOfficeExcel from '@vue-office/excel'
 //引入相关样式
 import '@vue-office/excel/lib/index.css'
-import VueOfficePdf from '@vue-office/pdf'
+import pdf from 'vue-pdf'
 
 export default {
-  components: { VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
+  components: { VueOfficeDocx, VueOfficeExcel, pdf },
   data() {
     return {
       // 下载文件对象
-      fileObj:{
-        id:null,
-        name:null
+      fileObj: {
+        id: null,
+        name: null
       },
-      fileUrl:'',
+      fileUrl: '',
+      print: {
+        id: 'print-hz'
+      },
+      pdfscale: 1,
+      pageNum: 1,
+      pageTotalNum: 1,
+      pageRotate: 0,
       perviewFile: false,
       // 回退信息
       fallbackInfoData: [],
@@ -785,10 +831,50 @@ export default {
     this.getData();
   },
   methods: {
-    handlePreviewDoc(id,url,name) {
+    // 打印
+    pdfPrintAll() {
+      if (this.fileUrl.split('.')[1] == 'pdf') {
+        this.$nextTick(() => {
+          this.$refs.pdf.print()
+        })
+      }
+    },
+    // 放大
+    zoomIn() {
+      if (this.pdfscale > 1.7) return
+      this.pdfscale += 0.1
+    },
+    // 缩小
+    zoomOut() {
+      if (this.pdfscale < 0.7) return
+      this.pdfscale -= 0.1
+    },
+    // 页面顺时针翻转90度。
+    clock() {
+      this.pageRotate += 90
+    },
+    // 页面逆时针翻转90度。
+    counterClock() {
+      this.pageRotate -= 90
+    },
+    // 上一页
+    prePage() {
+      let page = this.pageNum
+      page = page > 1 ? page - 1 : this.pageTotalNum
+      this.pageNum = page
+    },
+
+    // 下一页
+    nextPage() {
+      let page = this.pageNum
+      page = page < this.pageTotalNum ? page + 1 : 1
+      this.pageNum = page
+    },
+    handlePreviewDoc(id, url, name) {
       this.fileObj.id = id
       this.fileObj.name = name
       this.fileUrl = process.env.VUE_APP_BASE_API + url
+      this.pdfscale = 1
       this.perviewFile = true
     },
     //   全部文书下载
@@ -982,6 +1068,23 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+::v-deep .el-dialog__header {
+  background-color: #46a6ff;
+
+  .el-dialog__title {
+    color: #fff !important;
+    padding: 10px;
+  }
+
+  .el-dialog__headerbtn .el-dialog__close {
+    color: #000;
+  }
+}
+
+::v-deep .el-dialog__body {
+  padding-top: 10px !important;
+}
+
 .old-system-import {
   ul {
     border: 1px solid #eee;

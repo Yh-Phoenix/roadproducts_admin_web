@@ -132,8 +132,49 @@
                 </span>
 
 
-                <el-dialog append-to-body title="预览文件" :visible.sync="perviewFile" width="80vw">
-                    <div>
+                <el-dialog append-to-body :title="fileName" :visible.sync="perviewFile" width="80vw">
+                    <div style="text-align: center;margin-bottom: 10px;">
+                        <el-button type="primary" @click="handleDownLoad({ relationId, fileName })">
+                            下载
+                        </el-button>
+                        <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+                            打印
+                        </el-button>
+                        <el-button type="primary" v-else v-print="print">
+                            打印
+                        </el-button>
+                        <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+                            v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
+                        <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
+                                class="el-icon-arrow-right el-icon--right"></i></el-button>
+                        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+                            顺时针</el-button>
+                        <el-button type="primary" @click.stop="counterClock" class="mr10"
+                            v-if="fileUrl.split('.')[1] == 'pdf'">
+                            逆时针</el-button>
+                        <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
+                        <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+                        <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} /
+                            {{
+                                pageTotalNum }}
+                        </div>
+                    </div>
+                    <div :style="{ height: '70vh', overflow: 'auto' }">
+                        <vue-office-docx id="print-hz" ref="wordContent"
+                            v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
+                        <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
+                            style="height: 100%;" />
+                        <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
+                            @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
+                            :style="{ transform: `scale(${pdfscale})` }">
+                        </pdf>
+                        <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
+                            style="display: flex;justify-content: center;align-items: center;">
+                            <el-image style="width: 200px; height: 200px;" :src="fileUrl" :preview-src-list="[fileUrl]">
+                            </el-image>
+                        </div>
+                    </div>
+                    <!-- <div>
                         <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
                             style="height: 80vh;" />
                         <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
@@ -144,13 +185,54 @@
                             </el-image>
                         </div>
 
-                    </div>
+                    </div> -->
                 </el-dialog>
 
 
             </el-dialog>
+            <el-dialog :title="fileName" :visible.sync="perviewFile2" width="50vw">
+                <div style="text-align: center;margin-bottom: 10px;">
+                    <el-button type="primary" @click="handleDownLoad({ relationId, fileName })">
+                        下载
+                    </el-button>
+                    <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+                        打印
+                    </el-button>
+                    <el-button type="primary" v-else v-print="print">
+                        打印
+                    </el-button>
+                    <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+                        v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
+                    <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
+                            class="el-icon-arrow-right el-icon--right"></i></el-button>
+                    <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+                        顺时针</el-button>
+                    <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+                        逆时针</el-button>
+                    <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
+                    <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+                    <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
+                        pageTotalNum }}
+                    </div>
+                </div>
+                <div :style="{ height: '70vh', overflow: 'auto' }">
+                    <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
+                        :src="fileUrl" style="height: auto;" />
+                    <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
+                        style="height: 100%;" />
+                    <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
+                        @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
+                        :style="{ transform: `scale(${pdfscale})` }">
+                    </pdf>
+                    <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
+                        style="display: flex;justify-content: center;align-items: center;">
+                        <el-image style="width: 200px; height: 200px;" :src="fileUrl" :preview-src-list="[fileUrl]">
+                        </el-image>
+                    </div>
+                </div>
+            </el-dialog>
 
-            <el-dialog title="预览文件" :visible.sync="perviewFile2" width="80vw">
+            <!-- <el-dialog title="预览文件" :visible.sync="perviewFile2" width="80vw">
                 <div>
                     <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
                         style="height: 80vh;" />
@@ -163,7 +245,7 @@
                     </div>
 
                 </div>
-            </el-dialog>
+            </el-dialog> -->
 
             <div class="row_content">
 
@@ -278,7 +360,7 @@
             </div>
 
             <!-- 文档在线预览弹窗 -->
-            <el-dialog title="预览文件" :visible.sync="documentManageDialog" width="80vw">
+            <!-- <el-dialog title="预览文件" :visible.sync="documentManageDialog" width="80vw">
                 <div>
                     <vue-office-docx v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
                         style="height: 80vh;" />
@@ -294,8 +376,54 @@
                     </div>
 
                 </div>
+            </el-dialog> -->
+            <el-dialog :title="fileName" :visible.sync="documentManageDialog" width="50vw">
+                <div style="text-align: center;margin-bottom: 10px;">
+                    <el-button type="primary" @click="handleDownLoad({ relationId, fileName })">
+                        下载
+                    </el-button>
+                    <el-button type="primary" v-if="documentFileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+                        打印
+                    </el-button>
+                    <el-button type="primary" v-else v-print="print">
+                        打印
+                    </el-button>
+                    <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">上一页</el-button>
+                    <el-button type="primary" size="mini" @click="nextPage"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">下一页<i
+                            class="el-icon-arrow-right el-icon--right"></i></el-button>
+                    <el-button type="primary" @click.stop="clock" class="mr10"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">
+                        顺时针</el-button>
+                    <el-button type="primary" @click.stop="counterClock" class="mr10"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">
+                        逆时针</el-button>
+                    <el-button type="primary" @click="zoomIn" v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
+                    <el-button type="primary" @click="zoomOut" v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+                    <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
+                    }} / {{
+    pageTotalNum }}
+                    </div>
+                </div>
+                <div :style="{ height: '70vh', overflow: 'auto' }">
+                    <vue-office-docx id="print-hz" ref="wordContent"
+                        v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
+                        style="height: auto;" />
+                    <vue-office-excel id="print-hz" v-if="documentFileUrl.split('.')[1] == 'xlsx'" :src="documentFileUrl"
+                        style="height: 100%;" />
+                    <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'" :page="pageNum"
+                        @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="documentFileUrl"
+                        :style="{ transform: `scale(${pdfscale})` }">
+                    </pdf>
+                    <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileUrl.split('.')[1])"
+                        style="display: flex;justify-content: center;align-items: center;">
+                        <el-image style="width: 200px; height: 200px;" :src="documentFileUrl"
+                            :preview-src-list="[documentFileUrl]">
+                        </el-image>
+                    </div>
+                </div>
             </el-dialog>
-
         </div>
     </div>
 </template>
@@ -318,10 +446,10 @@ import VueOfficeExcel from '@vue-office/excel'
 //引入相关样式
 import '@vue-office/excel/lib/index.css'
 import VueOfficePdf from '@vue-office/pdf'
-
+import pdf from 'vue-pdf'
 export default {
     name: 'MyWorkbench',
-    components: { ParamsCard, HeaderTitle, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
+    components: { ParamsCard, HeaderTitle, VueOfficeDocx, VueOfficeExcel, VueOfficePdf, pdf },
 
     data() {
         return {
@@ -426,7 +554,15 @@ export default {
             messageLoading: true,
             // 文档列表 loading
             documentManageLoading: true,
-
+            print: {
+                id: 'print-hz'
+            },
+            pdfscale: 1,
+            pageNum: 1,
+            pageTotalNum: 1,
+            pageRotate: 0,
+            relationId: '',
+            fileName: '',
         };
     },
 
@@ -469,7 +605,62 @@ export default {
     },
 
     methods: {
+        // 打印
+        pdfPrintAll() {
+            if (this.fileUrl.split('.')[1] == 'pdf') {
+                this.$nextTick(() => {
+                    this.$refs.pdf.print()
+                })
+            }
+        },
+        // 放大
+        zoomIn() {
+            if (this.pdfscale > 1.7) return
+            this.pdfscale += 0.1
+        },
+        // 缩小
+        zoomOut() {
+            if (this.pdfscale < 0.7) return
+            this.pdfscale -= 0.1
+        },
+        // 页面顺时针翻转90度。
+        clock() {
+            this.pageRotate += 90
+        },
+        // 页面逆时针翻转90度。
+        counterClock() {
+            this.pageRotate -= 90
+        },
+        // 上一页
+        prePage() {
+            let page = this.pageNum
+            page = page > 1 ? page - 1 : this.pageTotalNum
+            this.pageNum = page
+        },
 
+        // 下一页
+        nextPage() {
+            let page = this.pageNum
+            page = page < this.pageTotalNum ? page + 1 : 1
+            this.pageNum = page
+        },
+
+        handleDownLoad(data) {
+            this.$confirm('是否下载文件?', '提示', {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+            }).then(async () => {
+                // await downLoadDocument({ id })
+                await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
+
+            }).catch(() => {
+                // this.$message({
+                //   type: 'info',
+                //   message: '已取消删除'
+                // });
+            });
+        },
         // 权限处理 如果没有权限就过滤掉
         ermissionJudgment() {
             this.createData = this.createData.filter(t => this.permissionslist.indexOf(t.title) != -1)
@@ -786,7 +977,9 @@ export default {
                 );
                 return
             }
-
+            this.fileName = data.fileName
+            this.relationId = data.relationId
+            this.pdfscale = 1
             this.documentFileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
             this.documentManageDialog = true
         },
@@ -803,7 +996,8 @@ export default {
                 );
                 return
             }
-
+            this.fileName = data.fileName
+            this.relationId = data.id
             this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
             // 判断是直接点查看打开的 还是在消息详情窗口点文件名打开的
             type ? this.perviewFile2 = true : this.perviewFile = true
@@ -812,7 +1006,7 @@ export default {
 
         // 消息详情
         messageDetails(item) {
-            // console.log(item);
+            console.log(item);
             // 如果是文档新增文件的消息 就直接预览 不需要打开详情
             if (item.businessType == "NEW_FILE") {
                 // 如果没有文件 或者文件被删除了 就提示一下
@@ -823,8 +1017,10 @@ export default {
                     })
                     return
                 }
+                this.fileName = item.attachList[0].fileName
+                this.relationId = item.attachList[0].id
                 // 调用预览
-                this.handlePreview(item.attachList[0],true)
+                this.handlePreview(item.attachList[0], true)
                 return
             }
             this.isShowMessageDetails = true
@@ -985,6 +1181,23 @@ export default {
 <style lang="scss" scoped>
 .message_dialog ::v-deep.el-dialog .el-dialog__header {
     border-bottom: 1px solid #ccc;
+}
+
+::v-deep .el-dialog__header {
+    background-color: #46a6ff;
+
+    .el-dialog__title {
+        color: #fff !important;
+        padding: 10px;
+    }
+
+    .el-dialog__headerbtn .el-dialog__close {
+        color: #000;
+    }
+}
+
+::v-deep .el-dialog__body {
+    padding-top: 10px !important;
 }
 
 .my_workbench {
@@ -1289,5 +1502,4 @@ export default {
 
 
     }
-}
-</style>
+}</style>
