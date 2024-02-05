@@ -81,6 +81,9 @@ export default {
                     return
                 }
                 this.formInline.date = [this.startTime, this.endTime]
+            }else {
+                this.startTime = ''
+                this.endTime = ''
             }
             // console.log(this.startTime);
             // console.log(this.formInline.date);

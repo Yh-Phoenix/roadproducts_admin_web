@@ -273,7 +273,8 @@
         </div>
         <el-divider></el-divider>
         <div class="btn">
-          <el-button v-if="edit" @click="goBack('ruleForm', true)">返回</el-button>
+          <!-- <el-button v-if="edit" @click="goBack('ruleForm', true)">返回</el-button> -->
+          <el-button  @click="goBack('ruleForm', true)">返回</el-button>
           <el-button @click="goBack('ruleForm')">重置</el-button>
           <el-button type="primary" @click="submitForm('ruleForm')">保存</el-button>
         </div>

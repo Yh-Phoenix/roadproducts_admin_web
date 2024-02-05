@@ -701,7 +701,7 @@
               <el-row>
                 <el-col :span="8">
                   <el-form-item label="时间" prop="sjspb.saTime">
-                    <el-date-picker v-model="ruleForm.zp.date" type="date" value-format="yyyy年MM月dd" placeholder="选择日期">
+                    <el-date-picker v-model="ruleForm.zp.date" type="date" value-format="yyyy年MM月dd日" placeholder="选择日期">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
@@ -1991,7 +1991,16 @@
                 " v-show="ruleForm.completionStatus == 0" label="未办结原因" prop="notCompletionReason">
                 <el-input class="w_w" v-model="ruleForm.notCompletionReason" style="width: 164px"></el-input>
               </el-form-item>
+
+
             </div>
+
+            <div class="record-item">
+              <el-form-item label="备注" prop="remark">
+                <el-input class="w_w" v-model="ruleForm.remark" placeholder="请输入"></el-input>
+              </el-form-item>
+            </div>
+
           </div>
         </el-row>
         <!--        <el-divider></el-divider>-->
@@ -2117,6 +2126,7 @@ export default {
         },
       ],
       ruleForm: {
+        remark:'',
         businessId: this.$route.query.id,
         status: "",
         handlerDesc: null,
@@ -2788,6 +2798,7 @@ export default {
       this.ruleForm.completionDate = res.data.completionDate;
       this.ruleForm.completionStatus = res.data.completionStatus;
       this.ruleForm.notCompletionReason = res.data.notCompletionReason;
+      this.ruleForm.remark = res.data.remark
       for (let key in doc) {
         if (doc[key].length >= 1) this.setFiles(doc[key], key);
       }
@@ -2899,7 +2910,7 @@ export default {
           this.dataKey = "kybg";
           await detailDoc(this.$route.query.id, this.dataKey).then((res) => {
             const { kybg } = res.data;
-// 
+            // 
             // if(kybg.dsrList.length>0){
             //   kybg.dsrList.forEach((item)=>{
             //     item.lossesInfoList.forEach((item1)=>{
@@ -2907,7 +2918,7 @@ export default {
             //     })
             //   })
             // }
-// 
+            // 
 
             if (kybg) this.ruleForm.kybg = kybg;
             if (!this.ruleForm.kybg.bhPersonList) {
@@ -2950,7 +2961,7 @@ export default {
                   occupation: "",
                   lossesInfoList: [
                     {
-                      name1:'',
+                      name1: '',
                       name: "",
                       unitPrice: "",
                       count: "",
@@ -3563,8 +3574,8 @@ export default {
     // 选择路产改变
     roadProChange(e, index, index1) {
       let arr = []
-      arr = this.ruleForm.lossesInfoList.filter(item=>item.name==e)
-      this.$set(this.ruleForm.kybg.dsrList[index].lossesInfoList,index1,{...arr[0]})
+      arr = this.ruleForm.lossesInfoList.filter(item => item.name == e)
+      this.$set(this.ruleForm.kybg.dsrList[index].lossesInfoList, index1, { ...arr[0] })
       // this.$set(this.ruleForm.lossesInfoList,index,obj)
       // this.ruleForm.lossesInfoList.splice(i,1,obj)
       // this.ruleForm.kybg.dsrList[index].lossesInfoList[index1] = {...arr[0],name1:arr[0].name}

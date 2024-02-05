@@ -100,8 +100,8 @@
     </div>
 
     <div class="btn-group">
-      <el-button @click="goBack('ruleForm')" v-if="edit">返回</el-button>
-      <el-button @click="goBack('ruleForm')" v-else>重置</el-button>
+      <!-- <el-button @click="goBack('ruleForm')" v-if="edit">返回</el-button> -->
+      <el-button @click="goBack('ruleForm')">返回</el-button>
       <el-button type="primary" @click="submitForm('ruleForm')">保存</el-button>
     </div>
   </div>
@@ -288,9 +288,9 @@ export default {
     },
     goBack(formName) {
       this.$refs[formName].resetFields();
-      if (this.edit) {
+      // if (this.edit) {
         this.$router.go(-1);
-      }
+      // }
     },
   },
 };

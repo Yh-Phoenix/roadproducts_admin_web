@@ -1437,9 +1437,9 @@ export default {
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();
-      if (this.$route.query.id) {
+      // if (this.$route.query.id) {
         this.$router.go(-1);
-      }
+      // }
     },
   },
 };

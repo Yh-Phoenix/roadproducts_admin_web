@@ -389,7 +389,18 @@
             <div class="left">未办结原因:</div>
             <div class="right">{{ detailInfo.notCompletionReason }}</div>
           </div>
+
         </div>
+
+        <div style="display: flex; padding-bottom:15px;">
+          <div class="tb_item item1">
+            <div class="left">备注:</div>
+            <div class="right">
+              {{ detailInfo.remark || '' }}
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <div v-if="!detailInfo.remark" class="document-list record">

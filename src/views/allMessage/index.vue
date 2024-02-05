@@ -255,10 +255,10 @@
             <div class="content_right">{{ form.senderName }}</div>
           </div>
 
-          <div class="message_details_conten">
+          <!-- <div class="message_details_conten">
             <div class="content_left">接 收 人:</div>
             <div class="content_right">{{ form.senderName }}</div>
-          </div>
+          </div> -->
 
           <div class="message_details_conten">
             <div class="content_left">消息类型:</div>
@@ -277,10 +277,10 @@
             </div>
           </div>
 
-          <div class="message_details_conten">
+          <div class="message_details_conten" v-if="form && form.attachList && form.attachList.length > 0">
             <div class="content_left" style="word-spacing: 24px;">附 件:</div>
-            <div class="content_right" v-if="form && form.attachList">
-              <span @click="download(form.attachId, i, t)" style="cursor: pointer;color: #017aeb;margin-right: 10px;"
+            <div class="content_right">
+              <span @click="documentPreview(t)" style="cursor: pointer;color: #017aeb;margin-right: 10px;"
                 v-for="(t, i) in form.attachList" :key="i">{{ t.fileName }}</span>
             </div>
           </div>
@@ -291,7 +291,7 @@
         </span>
       </el-dialog>
 
-      <!-- 文档在线预览弹窗 -->
+      <!-- 文档在线预览弹窗 弃用-->
       <el-dialog title="预览文件" :visible.sync="documentManageDialog" width="80vw">
         <div>
           <el-button type="primary" @click="downLoadDocument">下载</el-button>
@@ -310,6 +310,61 @@
 
         </div>
       </el-dialog>
+
+      <!-- 文档在线预览弹窗 -->
+      <el-dialog :title="fileName" :visible.sync="documentManageDialog" width="80vw">
+        <div style="text-align: center;margin-bottom: 10px;">
+          <el-button type="primary" @click="downLoadDocument">
+            下载
+          </el-button>
+          <el-button type="primary" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+            打印
+          </el-button>
+          <el-button type="primary" v-else v-print="print">
+            打印
+          </el-button>
+          <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+            v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">上一页</el-button>
+          <el-button type="primary" size="mini" @click="nextPage"
+            v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">下一页<i
+              class="el-icon-arrow-right el-icon--right"></i></el-button>
+          <el-button type="primary" @click.stop="clock" class="mr10"
+            v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">
+            顺时针</el-button>
+          <el-button type="primary" @click.stop="counterClock" class="mr10"
+            v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">
+            逆时针</el-button>
+          <el-button type="primary" @click="zoomIn"
+            v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
+          <el-button type="primary" @click="zoomOut"
+            v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+          <div style="margin-top: 10px; color: #409EFF" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">{{
+            pageNum }} /
+            {{
+              pageTotalNum }}
+          </div>
+        </div>
+        <div :style="{ height: '70vh', overflow: 'auto' }">
+          <vue-office-docx id="print-hz" ref="wordContent"
+            v-if="['docx', 'doc'].includes(documentFileData.documentFileUrl.split('.')[1])"
+            :src="documentFileData.documentFileUrl" style="height: auto;" />
+          <vue-office-excel id="print-hz" v-if="documentFileData.documentFileUrl.split('.')[1] == 'xlsx'"
+            :src="documentFileData.documentFileUrl" style="height: 100%;" />
+
+          <pdf ref="pdf" id="print-hz" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'" :page="pageNum"
+            @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="documentFileData.documentFileUrl"
+            :style="{ transform: `scale(${pdfscale})` }">
+          </pdf>
+
+          <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileData.documentFileUrl.split('.')[1])"
+            style="display: flex;justify-content: center;align-items: center;">
+            <el-image style="width: 200px; height: 200px;" :src="documentFileData.documentFileUrl"
+              :preview-src-list="[documentFileData.documentFileUrl]">
+            </el-image>
+          </div>
+        </div>
+      </el-dialog>
+
 
     </div>
   </div>
@@ -342,8 +397,10 @@ import {
   editMessageNotice,
   setMessageAllRead,
 } from "@/api/common.js";
+import pdf from 'vue-pdf'
+
 export default {
-  components: { uploadFile, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
+  components: { pdf,uploadFile, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
   data() {
     return {
       // 用户信息
@@ -578,7 +635,17 @@ export default {
       documentFileData: {
         // 预览地址
         documentFileUrl: ''
-      }
+      },
+
+      print: {
+        id: 'print-hz'
+      },
+      pdfscale: 1,
+      pageNum: 1,
+      pageTotalNum: 1,
+      pageRotate: 0,
+      relationId: '',
+      fileName: '',
     };
   },
   watch: {
@@ -638,6 +705,48 @@ export default {
   },
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
+
+    // 打印
+    pdfPrintAll() {
+      if (this.documentFileData.documentFileUrl.split('.')[1] == 'pdf') {
+        this.$nextTick(() => {
+          this.$refs.pdf.print()
+        })
+      }
+    },
+    // 放大
+    zoomIn() {
+      if (this.pdfscale > 1.7) return
+      this.pdfscale += 0.1
+    },
+    // 缩小
+    zoomOut() {
+      if (this.pdfscale < 0.7) return
+      this.pdfscale -= 0.1
+    },
+    // 页面顺时针翻转90度。
+    clock() {
+      this.pageRotate += 90
+    },
+    // 页面逆时针翻转90度。
+    counterClock() {
+      this.pageRotate -= 90
+    },
+    // 上一页
+    prePage() {
+      let page = this.pageNum
+      page = page > 1 ? page - 1 : this.pageTotalNum
+      this.pageNum = page
+    },
+
+    // 下一页
+    nextPage() {
+      let page = this.pageNum
+      page = page < this.pageTotalNum ? page + 1 : 1
+      this.pageNum = page
+    },
+
+
 
     // 一键已读
     async allRead() {
@@ -727,6 +836,8 @@ export default {
         return
       }
 
+      this.fileName = data.fileName
+      this.pdfscale = 1
       this.documentFileData = { ...data }
       this.documentFileData.documentFileUrl = process.env.VUE_APP_BASE_API + this.documentFileData.fileUrl
       this.documentManageDialog = true
@@ -1020,6 +1131,7 @@ export default {
       height: 50px;
       align-items: center;
       line-height: 20px;
+
       .content_left {
         width: 60px;
         margin-right: 20px;
