@@ -2,19 +2,33 @@
 <template>
   <div class="app-container">
     <div class="params">
-      <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="所属公司" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="项目类型" prop="type">
-          <el-select v-model="formInline.type" clearable placeholder="请选择">
-            <el-option v-for="item in roadList" :key="item.dictValue" :label="item.dictLabel"
-              :value="item.dictValue"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="统计时间">
+      <el-form :inline="true" style="width: 100%;" ref="ruleForm" :model="formInline">
+
+        <el-row>
+          <el-col :span="5">
+            <el-form-item label="所属公司" prop="companyId">
+              <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="5">
+            <el-form-item label="项目类型" prop="type">
+              <el-select v-model="formInline.type" clearable placeholder="请选择">
+                <el-option v-for="item in roadList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="14">
+            <ParamsCard @parentQueryFn="getData"></ParamsCard>
+          </el-col>
+
+        </el-row>
+        <!-- <el-form-item label="统计时间">
           <el-radio-group v-model="formInline.resource" @change="changeTJSJ">
             <el-radio :label="1">本月</el-radio>
             <el-radio :label="2">本年</el-radio>
@@ -25,13 +39,13 @@
           <el-date-picker :disabled="formInline.resource == 3 ? false : true" v-model="formInline.date" type="daterange"
             range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
           </el-date-picker>
-        </el-form-item>
-        <el-form-item>
+        </el-form-item> -->
+        <!-- <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
         <el-form-item>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item>
+        </el-form-item> -->
       </el-form>
       <el-row>
         <el-button type="primary" @click="exportReport()">导出报表<i class="el-icon-arrow-right"></i></el-button>
@@ -50,7 +64,10 @@
 import moment from 'moment'
 import { getlistSLSGReport } from '@/api/businessReport/index.js'
 import { getDeptList, getDictList } from "@/api/common.js";
+import ParamsCard from '@/components/ParamsCard';
+
 export default {
+  components: { ParamsCard },
   data() {
     return {
       formInline: {
@@ -186,19 +203,19 @@ export default {
   methods: {
     exportReport() {
       this.table.loading = true;
-      switch (this.formInline.resource) {
-        case 1:
-          this.formInline.timeType = 'MONTH';
-          break;
-        case 2:
-          this.formInline.timeType = 'YEAR';
-          break;
-        case 3:
-          this.formInline.timeType = 'CUSTOM';
-          this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          break;
-      }
+      // switch (this.formInline.resource) {
+      //   case 1:
+      //     this.formInline.timeType = 'MONTH';
+      //     break;
+      //   case 2:
+      //     this.formInline.timeType = 'YEAR';
+      //     break;
+      //   case 3:
+      //     this.formInline.timeType = 'CUSTOM';
+      //     this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+      //     this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+      //     break;
+      // }
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -230,21 +247,28 @@ export default {
       this.table.page.pageSize = pageSize;
       this.getData();
     },
-    async getData() {
+    async getData(propsObj) {
       this.table.loading = true;
-      switch (this.formInline.resource) {
-        case 1:
-          this.formInline.timeType = 'MONTH';
-          break;
-        case 2:
-          this.formInline.timeType = 'YEAR';
-          break;
-        case 3:
-          this.formInline.timeType = 'CUSTOM';
-          this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          break;
+      if (propsObj && propsObj.timeType == 'CUSTOM') {
+        this.formInline.timeType = propsObj.timeType
+        this.formInline.startTime = propsObj.startTime+' 00:00:00'
+        this.formInline.endTime = propsObj.endTime+' 00:00:00'
+      } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+        this.formInline.timeType = propsObj.timeType || 'MONTH'
       }
+      // switch (this.formInline.resource) {
+      //   case 1:
+      //     this.formInline.timeType = 'MONTH';
+      //     break;
+      //   case 2:
+      //     this.formInline.timeType = 'YEAR';
+      //     break;
+      //   case 3:
+      //     this.formInline.timeType = 'CUSTOM';
+      //     this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+      //     this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+      //     break;
+      // }
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,

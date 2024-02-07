@@ -128,7 +128,7 @@
                 <div class="btn_x" @click="toLaneRouteMap()">
                     查看进行中工单
                 </div>
-                <baidu-map class="map" style="width: 100%; height: 93%" :zoom="8" :min-zoom='7.5' :scroll-wheel-zoom="true"
+                <baidu-map class="map" style="width: 100%; height: 93%" :zoom="8" :min-zoom='7' :scroll-wheel-zoom="true"
                     :double-click-zoom="false" center="太原">
                     <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#0036FF" fillColor="#D9E5FB"
                         :fillOpacity="0.5"></bm-boundary>
@@ -191,7 +191,7 @@
                     <HeaderTitle title="路产赔补偿" />
                     <div class="pbc-top">
                         <div class="pbcTop_one">
-                            <span class="pbcTop_span">处理总次数(次)</span>
+                            <span class="pbcTop_span">事件总数(起)</span>
                             <p class="pbcTop_p">{{ newPbcData.totalCnt | formatNum }}</p>
                             <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="pbcTop-div">同比：{{newPbcData.cntYoy}}% <i
                                     class="el-icon-top"></i></div> -->
@@ -241,7 +241,7 @@
                     <HeaderTitle title="路产赔补偿统计排行" />
                     <AnaysisTable :tableHeader="tableHeader" :tableData="tableData" style="margin-top:10px;height:80%" />
                     <div class="pbc_Statistics">
-                        <div class="statistics_num" :class="{ 'ispbcNum': isNum }" @click="changePbcTable('num')">总次数</div>
+                        <div class="statistics_num" :class="{ 'ispbcNum': isNum }" @click="changePbcTable('num')">事件总数</div>
                         <div class="statistics_num statistics_money" :class="{ 'ispbcNum': !isNum }"
                             @click="changePbcTable()">
                             总金额</div>
@@ -253,7 +253,7 @@
                         <div class="roadconstruction_left">
                             <div class="roadconstruction_total">
                                 <div class="total_one">
-                                    <span class="total_span">总次数(次)</span>
+                                    <span class="total_span">涉路施工项目数(起)</span>
                                     <p class="total_p">{{ slsgData.totalCnt | formatNum }}</p>
                                     <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="total-div">同比：{{slsgData.cntYoy}}% <i
                                             class="el-icon-top"></i></div> -->
@@ -283,7 +283,7 @@
                         </div>
                         <div class="roadconstruction_right">
                             <div class="total_one total_two">
-                                <span class="total_span">应收总金额(万元)</span>
+                                <span class="total_span">涉路施工赔(补)偿收入(万元)</span>
                                 <p class="total_p">{{ slsgData.totalAmt | formatNum }}</p>
                                 <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="total-div">同比：{{slsgData.amtYoy}}% <i
                                             class="el-icon-bottom"></i></div> -->
@@ -357,7 +357,7 @@ export default {
             // 赔补偿统计是否是总次数
             isNum: true,
             // 赔补偿统计表头
-            tableHeader: ['排名', '公司', '总次数(次)'],
+            tableHeader: ['排名', '公司', '事件总数(起)'],
             // 赔补偿统计数据
             tableData: [],
             // 清障车辆数量
@@ -1444,7 +1444,7 @@ export default {
                 position: absolute;
                 top: 5px;
                 right: 12px;
-                width: 124px;
+                width: 152px;
                 height: 30px;
                 background: #F2F3F8;
                 opacity: 1;

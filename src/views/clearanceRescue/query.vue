@@ -25,10 +25,21 @@
         <el-form-item label="被清车号" prop="clearingVehicle">
           <el-input v-model="formInline.clearingVehicle" placeholder="请输入" clearable />
         </el-form-item>
-        <el-form-item label="清障出车时间" prop="xcdate">
-          <el-date-picker v-model="qzdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
+        <el-form-item label="清障出车时间" prop="">
+
+          <!-- <el-date-picker v-model="qzdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
             end-placeholder="结束日期" @change="dateChange">
+          </el-date-picker> -->
+
+          <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+            style="width: 150px;margin-right: 8px;" v-model="formInline.departureBeginTime" type="datetime"
+            placeholder="开始日期">
           </el-date-picker>
+          <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+            style="width: 150px;margin-right: 8px;" v-model="formInline.departureEndTime" type="datetime"
+            placeholder="结束日期">
+          </el-date-picker>
+
         </el-form-item>
         <el-form-item label="工单状态" prop="status">
           <el-select v-model="formInline.status" clearable placeholder="请选择">
@@ -94,7 +105,8 @@
               <el-button type="text" @click="handleFallback(row)"
                 v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
             </el-col>
-            <el-col :span="8"  v-if="row.status =='0'||row.status =='1'||row.status =='2'||row.status =='3'||row.status =='4'||row.status =='9'||row.status =='7'">
+            <el-col :span="8"
+              v-if="row.status == '0' || row.status == '1' || row.status == '2' || row.status == '3' || row.status == '4' || row.status == '9' || row.status == '7'">
               <el-button type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
             <el-col :span="8"
@@ -102,7 +114,8 @@
               <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status == '5'">
-              <el-button  v-hasPermi="['clearanceRescue:query:approval']" type="text" @click="handleDetail(row, 'edit')">审批</el-button>
+              <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status == '6' || row.status == '5'">
               <el-button type="text" @click="handleInvoicing(row)"
@@ -300,13 +313,13 @@ export default {
         status: "",
         isEmptyDriving: "",
         isChargeFees: "",
-        departureBeginTime: "",
-        departureEndTime: "",
+        departureBeginTime: null,
+        departureEndTime: null,
         createBy: undefined,
         optReturn: undefined,
         createBeginTime: undefined,
         createEndTime: undefined,
-        statusList:[]
+        statusList: []
       },
       // 是否空驶选择列表
       isEmptyList: [
@@ -805,6 +818,14 @@ export default {
       this.getData();
     },
     async getData(propsObj) {
+      if (this.formInline.departureEndTime && !this.formInline.departureBeginTime) {
+        this.$message.warning('请选择开始时间')
+        return
+      }
+      if (this.formInline.departureBeginTime && !this.formInline.departureEndTime) {
+        this.$message.warning('请选择结束时间')
+        return
+      }
       this.table.loading = true;
 
       // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空

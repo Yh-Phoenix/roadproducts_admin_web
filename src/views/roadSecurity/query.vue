@@ -19,9 +19,16 @@
           </el-select>
         </el-form-item>
         <el-form-item label="巡查时间" prop="xcdate">
-          <el-date-picker v-model="xcdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
+
+          <!-- <el-date-picker v-model="xcdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
             end-placeholder="结束日期" @change="dateChange">
+          </el-date-picker> -->
+
+          <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="date" placeholder="开始日期">
           </el-date-picker>
+          <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="date" placeholder="结束日期">
+          </el-date-picker>
+
         </el-form-item>
         <el-form-item label="巡查车号" prop="optReturn">
           <el-input v-model="formInline.patrolNub"></el-input>
@@ -61,6 +68,12 @@
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
         @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
         @checkbox-all="selectAllCheckboxChange">
+
+
+        <template #endMileage="{ row }">
+          {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
+        </template>
+
         <template #patrolNubId="{ row }">
           {{
             cllist.filter((e) => e.id == row.patrolNubId)[0] &&
@@ -292,7 +305,8 @@ export default {
         },
         {
           title: "收车里程",
-          field: "endMileage",
+          // field: "endMileage",
+          slots: { default: "endMileage" },
           align: "center",
         },
         {
@@ -564,6 +578,17 @@ export default {
       this.getData();
     },
     async getData() {
+
+      if (this.xcdate.length > 0 && this.xcdate[1] && !this.xcdate[0]) {
+        this.$message.warning('请选择开始时间')
+        return
+      }
+
+      if (this.xcdate.length > 0 && this.xcdate[0] && !this.xcdate[1]) {
+        this.$message.warning('请选择结束时间')
+        return
+      }
+
       this.table.loading = true;
 
       // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空
@@ -577,18 +602,24 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
+        xcdate: this.xcdate
       };
       if (this.status == 6) {
         param.status = this.status;
       }
       if (param.xcdate?.length > 0) {
-        param.startTime = moment(param.xcdate[0]).format("YYYY-MM-DD");
-        param.endTime = moment(param.xcdate[1]).format("YYYY-MM-DD");
+
+
+        param.startTime = param.xcdate[0] ? moment(param.xcdate[0]).format("YYYY-MM-DD") : undefined;
+        param.endTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD") : undefined;
       }
       if (param.date?.length > 0) {
         param.beginReportTime = moment(param.date[0]).format("YYYY-MM-DD");
         param.beginReportTime = moment(param.date[1]).format("YYYY-MM-DD");
       }
+
+      delete param.xcdate
+
       const res = await getQueryList(param);
       this.table.datas = res.rows;
       // this.table.datas = [1];

@@ -2,12 +2,21 @@
 <template>
   <div class="app-container">
     <div class="params">
-      <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="所属公司" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
-        </el-form-item>
+      <el-form style="width: 100%;" :inline="true" ref="ruleForm" :model="formInline">
+        <el-row>
+          <el-col :span="5">
+            <el-form-item label="所属公司" prop="companyId">
+              <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                  :value="item.deptId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="14">
+            <ParamsCard @parentQueryFn="getData"></ParamsCard>
+          </el-col>
+        </el-row>
         <!-- <el-form-item label="所属部门" prop="companyId">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
@@ -18,7 +27,7 @@
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item> -->
-        <div>
+        <!-- <div>
           <el-form-item label="统计时间">
           <el-radio-group v-model="formInline.resource" @change="changeTJSJ">
             <el-radio :label="1">本月</el-radio>
@@ -39,7 +48,7 @@
         <el-form-item>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
-        </div>
+        </div> -->
       </el-form>
       <el-row>
         <el-button type="primary" @click="exportReport()">导出报表<i class="el-icon-arrow-right"></i></el-button>
@@ -47,18 +56,13 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid border   resizable auto-resize max-height="600" @page-change="handlePageChange"
-         :loading="table.loading" :columns="columns" :data="table.datas">
+      <vxe-grid border resizable auto-resize max-height="600" @page-change="handlePageChange" :loading="table.loading"
+        :columns="columns" :data="table.datas">
       </vxe-grid>
-      <vxe-pager
-          background
-          size="small"
-          :current-page="table.page.currentPage"
-          :page-size="table.page.pageSize"
-          :total="table.page.total"
-          :layouts="['PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Sizes', 'Total']"
-          @page-change="handlePageChange1">
-        </vxe-pager>
+      <vxe-pager background size="small" :current-page="table.page.currentPage" :page-size="table.page.pageSize"
+        :total="table.page.total" :layouts="['PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Sizes', 'Total']"
+        @page-change="handlePageChange1">
+      </vxe-pager>
     </div>
   </div>
 </template>
@@ -67,12 +71,15 @@
 import moment from 'moment'
 import { getlistQZJYReport } from '@/api/businessReport/index.js'
 import { getDeptList } from "@/api/common.js";
+import ParamsCard from '@/components/ParamsCard';
+
 export default {
+  components: { ParamsCard },
   data() {
     return {
       formInline: {
         companyId: "",
-        deptId:null,
+        deptId: null,
         resource: 1,
         timeType: 'MONTH',
         date: []
@@ -146,30 +153,30 @@ export default {
           title: "清障类型",
           align: "center",
           children: [
-            { field: 'sgTotal', title: '事故',align: "center", },
-            { field: 'gzTotal', title: '故障',align: "center", },
-            { field: 'qtTotal', title: '其它',align: "center", },
+            { field: 'sgTotal', title: '事故', align: "center", },
+            { field: 'gzTotal', title: '故障', align: "center", },
+            { field: 'qtTotal', title: '其它', align: "center", },
           ]
         },
         {
           title: "信息来源",
           align: "center",
           children: [
-            { field: 'xxzxTotal', title: '信息中心',align: "center", },
-            { field: 'xcTotal', title: '巡查',align: "center", },
-            { field: 'sjTotal', title: '司机',align: "center", },
+            { field: 'xxzxTotal', title: '信息中心', align: "center", },
+            { field: 'xcTotal', title: '巡查', align: "center", },
+            { field: 'sjTotal', title: '司机', align: "center", },
           ]
         },
         {
           title: "清障车辆类型数量",
           align: "center",
           children: [
-            { field: 'vehicleClass1', title: '1类',align: "center", },
-            { field: 'vehicleClass2', title: '2类',align: "center", },
-            { field: 'vehicleClass3', title: '3类',align: "center", },
-            { field: 'vehicleClass4', title: '4类',align: "center", },
-            { field: 'vehicleClass5', title: '5类',align: "center", },
-            { field: 'vehicleClass6', title: '6类',align: "center", },
+            { field: 'vehicleClass1', title: '1类', align: "center", },
+            { field: 'vehicleClass2', title: '2类', align: "center", },
+            { field: 'vehicleClass3', title: '3类', align: "center", },
+            { field: 'vehicleClass4', title: '4类', align: "center", },
+            { field: 'vehicleClass5', title: '5类', align: "center", },
+            { field: 'vehicleClass6', title: '6类', align: "center", },
 
           ]
         },
@@ -212,26 +219,26 @@ export default {
     //     }
     //   }
     // },
-    handlePageChange1 ({ currentPage, pageSize }) {
+    handlePageChange1({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage
       this.table.page.pageSize = pageSize
       this.getData()
-            },
+    },
     exportReport() {
       this.table.loading = true;
-      switch (this.formInline.resource) {
-        case 1:
-          this.formInline.timeType = 'MONTH';
-          break;
-        case 2:
-          this.formInline.timeType = 'YEAR';
-          break;
-        case 3:
-          this.formInline.timeType = 'CUSTOM';
-          this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          break;
-      }
+      // switch (this.formInline.resource) {
+      //   case 1:
+      //     this.formInline.timeType = 'MONTH';
+      //     break;
+      //   case 2:
+      //     this.formInline.timeType = 'YEAR';
+      //     break;
+      //   case 3:
+      //     this.formInline.timeType = 'CUSTOM';
+      //     this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+      //     this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+      //     break;
+      // }
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -259,21 +266,30 @@ export default {
       this.table.page.pageSize = pageSize;
       this.getData();
     },
-    async getData() {
-      this.table.loading = true;
-      switch (this.formInline.resource) {
-        case 1:
-          this.formInline.timeType = 'MONTH';
-          break;
-        case 2:
-          this.formInline.timeType = 'YEAR';
-          break;
-        case 3:
-          this.formInline.timeType = 'CUSTOM';
-          this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
-          break;
+    async getData(propsObj) {
+
+      if (propsObj && propsObj.timeType == 'CUSTOM') {
+        this.formInline.timeType = propsObj.timeType
+        this.formInline.startTime = propsObj.startTime + ' 00:00:00'
+        this.formInline.endTime = propsObj.endTime + ' 00:00:00'
+      } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+        this.formInline.timeType = propsObj.timeType || 'MONTH'
       }
+      this.table.loading = true;
+
+      // switch (this.formInline.resource) {
+      //   case 1:
+      //     this.formInline.timeType = 'MONTH';
+      //     break;
+      //   case 2:
+      //     this.formInline.timeType = 'YEAR';
+      //     break;
+      //   case 3:
+      //     this.formInline.timeType = 'CUSTOM';
+      //     this.formInline.startTime = this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+      //     this.formInline.endTime = this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') + ' 00:00:00' : ''
+      //     break;
+      // }
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,

@@ -701,7 +701,8 @@
               <el-row>
                 <el-col :span="8">
                   <el-form-item label="时间" prop="sjspb.saTime">
-                    <el-date-picker v-model="ruleForm.zp.date" type="date" value-format="yyyy年MM月dd日" placeholder="选择日期">
+                    <el-date-picker v-model="ruleForm.zp.date" type="date" format="yyyy-MM-dd" value-format="yyyy年MM月dd日"
+                      placeholder="选择日期">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
@@ -2126,7 +2127,7 @@ export default {
         },
       ],
       ruleForm: {
-        remark:'',
+        remark: '',
         businessId: this.$route.query.id,
         status: "",
         handlerDesc: null,
@@ -3104,6 +3105,12 @@ export default {
             if (zp) {
               this.ruleForm.zp = zp;
             }
+
+            if (zp.date) {
+              zp.date =  zp.date.indexOf('日') == -1 ? zp.date+'日':zp.date
+            }
+
+
             if (
               !this.ruleForm.zp.inners ||
               this.ruleForm.zp.inners.length == 0

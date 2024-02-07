@@ -266,7 +266,10 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">巡查里程:</div>
-              <div class="right" :title="renXcli(item)">
+              <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
+                -
+              </div>
+              <div v-else class="right" :title="renXcli(item)">
                 {{ renXcli(item) }}
               </div>
             </div>
@@ -275,7 +278,10 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">收车里程指数:</div>
-              <div class="right" :title="item.endMileage">
+              <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
+                -
+              </div>
+              <div v-else class="right" :title="item.endMileage">
                 {{ item.endMileage }}
               </div>
             </div>

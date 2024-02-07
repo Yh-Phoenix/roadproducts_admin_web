@@ -40,8 +40,15 @@
 
 
         <el-form-item label="创建时间：" prop="establishDate">
-          <el-date-picker value-format="yyyy-MM-dd" format="yyyy-MM-dd" v-model="formInline.establishDate"
+          <!-- <el-date-picker value-format="yyyy-MM-dd" format="yyyy-MM-dd" v-model="formInline.establishDate"
             type="daterange" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
+          </el-date-picker> -->
+
+          <el-date-picker value-format="yyyy-MM-dd" format="yyyy-MM-dd" style="width: 150px;margin-right: 8px;"
+            v-model="formInline.establishDate[0]" type="date" placeholder="开始日期">
+          </el-date-picker>
+          <el-date-picker value-format="yyyy-MM-dd" format="yyyy-MM-dd" style="width: 150px;margin-right: 8px;"
+            v-model="formInline.establishDate[1]" type="date" placeholder="结束日期">
           </el-date-picker>
         </el-form-item>
 
@@ -205,7 +212,7 @@ export default {
         status: undefined,
         optReturn: undefined,
         // 创建日期
-        establishDate: undefined,
+        establishDate: [],
         // 项目类型
         type: undefined,
         createBy: undefined,
@@ -327,13 +334,22 @@ export default {
 
     // 导出按钮
     handleExport() {
+      if (this.formInline.establishDate[1] && !this.formInline.establishDate[0]) {
+        this.$message.warning('请选择开始时间')
+        return
+      }
+      if (this.formInline.establishDate[0] && !this.formInline.establishDate[1]) {
+        this.$message.warning('请选择结束时间')
+        return
+      }
+      
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
         timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
-        startTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
-        endTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
+        startTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
+        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
       delete param.establishDate
@@ -508,22 +524,33 @@ export default {
       this.getData();
     },
     async getData() {
-      this.table.loading = true;
       if (!this.isMyView) {
         this.formInline.statusList = undefined
       }
+
+      if (this.formInline.establishDate[1] && !this.formInline.establishDate[0]) {
+        this.$message.warning('请选择开始时间')
+        return
+      }
+      if (this.formInline.establishDate[0] && !this.formInline.establishDate[1]) {
+        this.$message.warning('请选择结束时间')
+        return
+      }
+
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
         timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
-        startTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
-        endTime: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
+        startTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
+        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
-      // console.log(param.statusList);
+
+
       delete param.establishDate
 
+      this.table.loading = true;
       const res = await getRoadConstructList(param);
       this.table.page.total = res.total;
       this.table.loading = false;
