@@ -120,8 +120,8 @@
                 </el-button>
                 <el-table :data="tableData.patrolList" border :loading="loading" row-key="companyId"
                     :header-cell-style="{ background: '#eef6fa' }">
-                    <el-table-column prop="companyDesc" label="部门名称" />
-                    <el-table-column prop="orgDesc" label="所辖机构" />
+     -->
+                    <el-table-column prop="orgDesc" label="机构名称" />
                     <!-- <el-table-column prop="deptFunctions" label="机构职能" /> -->
                     <el-table-column prop="location" label="办公驻地">
                         <template slot-scope="scope">
@@ -264,8 +264,7 @@
                 </el-button>
                 <el-table :data="tableData.clearanceList" border :loading="loading" row-key="companyId"
                     :header-cell-style="{ background: '#eef6fa' }">
-                    <el-table-column prop="companyDesc" label="部门名称" />
-                    <el-table-column prop="orgDesc" label="所辖机构" />
+                    <el-table-column prop="orgDesc" label="机构名称" />
                     <!-- <el-table-column prop="deptFunctions" label="机构职能" /> -->
                     <el-table-column prop="location" label="办公驻地">
                         <template slot-scope="scope">
@@ -368,7 +367,7 @@
                         </template>
                     </el-table-column>
 
-
+                    <el-table-column prop="companyDesc" label="部门名称" />
                     <el-table-column prop="remark" label="备注">
                         <template slot-scope="scope">
                             <p v-show="!editStatus3">
