@@ -167,7 +167,7 @@
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                      <el-input class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
                         v-model="scope.row.startLineMLevel">
                         <template slot="prepend">+</template>
                       </el-input>
@@ -185,7 +185,7 @@
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                      <el-input class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
                         v-model="scope.row.endLineMLevel">
                         <template slot="prepend">+</template>
                       </el-input>
