@@ -111,19 +111,19 @@
                   v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toFileUpPages(row)"
                   type="warning"><i class="el-icon-folder-opened"></i>文书</el-button>
               </el-col> -->
-              <el-col :span="8">
+              <el-col :span="7">
                 <span @click="handleDetail(row)" class="click-sapn">查看</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == 0 || row.businessStatus == 1">
+              <el-col :span="7" v-if="row.businessStatus == 0 || row.businessStatus == 1">
                 <span @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">修改</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == 0 || row.businessStatus == 1">
-                <span @click="toFileUpPages(row)" class="click-sapn" v-hasPermi="['compensation:fileUpload']">文书</span>
+              <el-col :span="10" v-if="row.businessStatus == 0 || row.businessStatus == 1">
+                <span @click="toFileUpPages(row)" class="click-sapn" v-hasPermi="['compensation:fileUpload']">进入办结</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == 3" v-hasPermi="['compensation:list:auditing']">
+              <el-col :span="7" v-if="row.businessStatus == 3" v-hasPermi="['compensation:list:auditing']">
                 <span class="click-sapn" @click="handleAuditDetail(row, true)">审核</span>
               </el-col>
-              <el-col :span="8" v-if="row.businessStatus == 4" v-hasPermi="['compensation:list:fallback']">
+              <el-col :span="7" v-if="row.businessStatus == 4" v-hasPermi="['compensation:list:fallback']">
                 <span class="click-sapn" @click="handleFallback(row)">回退</span>
               </el-col>
             </el-row>
