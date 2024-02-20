@@ -117,7 +117,7 @@
               <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
                 @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status == '6' || row.status == '5'">
+            <el-col :span="8" v-if="(row.status == '6' || row.status == '5')&&row.clearanceRescueInvoice.status==0">
               <el-button type="text" @click="handleInvoicing(row)"
                 v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
             </el-col>
