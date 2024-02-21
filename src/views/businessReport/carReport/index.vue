@@ -50,7 +50,7 @@
         <!-- :pager-config="table.page" 分页功能(暂时不要) -->
         <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="700"
           @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas"
-          @cell-click="cellClickEvent">
+          :row-config="{ isHover: true }" @cell-click="cellClickEvent">
           <template #operation="{ row }">
             <span v-if="row.companyDesc != '总计'" @click="goDetails(row)" style="cursor: pointer;color: #1890ff;">详情</span>
           </template>

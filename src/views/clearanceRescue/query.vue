@@ -82,8 +82,8 @@
     <!-- 表格数据 -->
     <div>
       <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
-        stripe resizable auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
-        :loading="table.loading" :columns="columns" :data="table.datas">
+        stripe border max-height="600" @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading"
+        :columns="columns" :data="table.datas">
         <template #rescuedWreckerNumber="{ row }">
           {{
             row.rescueVehicleList
@@ -105,19 +105,17 @@
               <el-button type="text" @click="handleFallback(row)"
                 v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
             </el-col>
-            <el-col :span="8"
-              v-if="row.status == '0' || row.status == '1' || row.status == '2' || row.status == '3' || row.status == '4' || row.status == '9' || row.status == '7'">
+            <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7,].includes(Number(row.status))">
               <el-button type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
-            <el-col :span="8"
-              v-if="row.status == '0' || row.status == '1' || row.status == '2' || row.status == '3' || row.status == '4'">
+            <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7].includes(Number(row.status))">
               <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status == '5'">
               <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
                 @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
-            <el-col :span="8" v-if="(row.status == '6' || row.status == '5')&&row.clearanceRescueInvoice.status==0">
+            <el-col :span="8" v-if="row.status == '6' && row.clearanceRescueInvoice.status == 0">
               <el-button type="text" @click="handleInvoicing(row)"
                 v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
             </el-col>
@@ -127,9 +125,9 @@
           </el-row>
         </template>
 
-        <!-- <template #status="{ row }">
-          {{ row.status == 8 ? "已取消" : "已完结" }}
-        </template> -->
+        <template #status="{ row }">
+          <el-tag type="" color="#ccc">{{ row.statusName }}</el-tag>
+        </template>
         <!-- 清障车信息 -->
         <template #wreckerNumber="{ row }">
           {{ row.wreckerNumber }} - {{ row.driver }}
@@ -214,10 +212,8 @@ import {
   delClearanceRescueList1,
   addInvoice,
   cancelClearanceRescueList,
-  invoiceInfo
 } from "@/api/clearanceRescue/index.js";
 import {
-  getDeptList,
   getDictList,
   getDeptListByUser,
   workOrderFallback,
@@ -289,7 +285,6 @@ export default {
       filesList: [],
       // 用来存储详情
       param: {},
-
       rules: {
         bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
         invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
@@ -377,76 +372,92 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 40 },
-        { type: 'seq', width: 50, title: "序号", align: "center", },
+        { type: 'checkbox', width: 80, align: "center", fixed: "left", },
+        { type: 'seq', width: 80, title: "序号", align: "center", fixed: "left", },
         {
           title: "单位名称",
           field: "company",
           align: "center",
+          fixed: "left",
+          width: 150,
         },
         {
           title: "部门名称",
           field: "orgDesc",
           align: "center",
+          fixed: "left",
+          width: 120,
         },
         {
           title: "清障路段",
           field: "section",
           align: "center",
+          width: 200,
         },
         {
           title: "清障车信息",
           // field: "wreckerNumber",
           slots: { default: 'wreckerNumber' },
           align: "center",
+          width: 250,
         },
         {
           title: "清障人员",
           field: "personnel",
           align: "center",
+          width: 250,
         },
         {
           title: "被清理车辆",
           slots: { default: "rescuedWreckerNumber" },
           // field: "rescuedWreckerNumber",
           align: "center",
+          width: 200,
         },
         {
           title: "清障出车时间",
           field: "yksTime",
           align: "center",
+          width: 200,
         },
         {
           title: "清障服务费",
           field: "qzfwf",
           align: "center",
+          width: 200,
         },
         {
           title: "清障用时",
           field: "sumConsumeTime",
           align: "center",
+          width: 120,
         },
         {
           title: "是否空驶",
           field: "optNotDriveName",
           align: "center",
+          width: 120,
         },
         {
           title: "是否收取费用",
           slots: { default: "free" },
           align: "center",
+          width: 120,
         },
         {
           title: "状态",
           field: "statusName",
-          // slots: { default: "status" },
+          slots: { default: "status" },
           align: "center",
+          fixed: "right",
+          width: 120,
         },
         {
           title: "操作",
           slots: { default: "option" },
           align: "center",
-          width: '172'
+          fixed: "right",
+          width: 200
         },
       ],
 
@@ -465,6 +476,9 @@ export default {
       // console.log(res);
       this.statusList = res.data
     })
+  },
+  activated() {
+    this.getData();
   },
   methods: {
     // 出车时间改变
@@ -571,7 +585,9 @@ export default {
         this.resetForm('form')
         this.imgsList = []
         this.filesList = []
-        this.getData()
+        setTimeout(() => {
+          this.getData()
+        }, 1000)
       }
     },
     // 回访
