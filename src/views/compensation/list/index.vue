@@ -11,7 +11,7 @@
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-row style="width: 72%;">
             <el-col :span="6">
-              <el-form-item label="单位名称" prop="companyId">
+              <el-form-item label="" prop="companyId">
                 <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
                 <el-select clearable v-model="formInline.companyId" placeholder="请选择单位名称" @change="companyChange">
                   <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
@@ -20,14 +20,14 @@
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="部门名称" prop="orgId">
-                <el-cascader v-model="formInline.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
-                  :options="DWList" @change="deptChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                  expand-trigger="hover"></el-cascader>
+              <el-form-item label="" prop="orgId">
+                <el-cascader v-model="formInline.orgId" placeholder="请选择部门名称" popper-class="cascader" ref="cascader"
+                  :key="cascaderKey" :options="DWList" @change="deptChange"
+                  :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="路线名称" prop="accidentRoadId">
+              <el-form-item label="" prop="accidentRoadId">
                 <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
                   <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
                   </el-option>
@@ -35,58 +35,60 @@
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="审核状态" prop="reviewStatus">
-                <el-select v-model="formInline.reviewStatus" placeholder="请选择" clearable>
+              <el-form-item label="" prop="reviewStatus">
+                <el-select v-model="formInline.reviewStatus" placeholder="请选择审核状态" clearable>
                   <el-option v-for="item in auditList" :key="item.id" :label="item.label" :value="item.id">
                   </el-option>
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="工单状态" prop="status">
-                <el-select @change="changeStatus" v-model="workOrderStatus" placeholder="请选择" clearable>
+              <el-form-item label="" prop="status">
+                <el-select @change="changeStatus" v-model="workOrderStatus" placeholder="请选择工单状态" clearable>
                   <el-option v-for="item in dict.type.lp_status" :key="item.value" :label="item.label"
                     :value="item.value">
                   </el-option>
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-form-item label="办结情况" prop="completeStatus">
-              <el-select v-model="formInline.completeStatus" placeholder="请选择" clearable>
+            <el-form-item label="" prop="completeStatus">
+              <el-select v-model="formInline.completeStatus" placeholder="请选择办结情况" clearable>
                 <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
                 </el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="年份" prop="companyDesc">
-              <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择" @change="yearChange">
+            <el-form-item label="" prop="companyDesc">
+              <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择年份" @change="yearChange">
               </el-date-picker>
             </el-form-item>
-            <el-form-item label="月份" prop="companyDesc">
-              <el-select v-model="month" placeholder="请选择">
+            <el-form-item label="" prop="companyDesc">
+              <el-select v-model="month" placeholder="请选择月份">
                 <el-option v-for="item in monthList" :key="item.id" :label="item.month" :value="item.id">
                 </el-option>
               </el-select>
               <!-- <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" :picker-options="pickerOptions">
               </el-date-picker> -->
             </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="handleQuery">查询</el-button>
-            </el-form-item>
-            <el-form-item>
-              <el-button @click="resetForm('ruleForm')">重置</el-button>
-            </el-form-item>
           </el-row>
         </el-form>
-        <div style="margin-bottom: 20px">
-          <el-button @click="toPages({}, null)" type="primary"
-            v-hasPermi="['compensation:tReportClaimInfo']">添加</el-button>
-          <el-button @click="handleDelete(deleteList)" type="primary" v-hasPermi="['compensation:delete']">删除</el-button>
-          <el-button @click="exportList" type="primary">导出</el-button>
-        </div>
+        <!-- 查询 -->
+        <el-form :inline="true">
+          <el-form-item>
+            <el-button type="primary" @click="handleQuery">查询</el-button>
+          </el-form-item>
+          <el-form-item>
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+      <div style="margin-bottom: 20px">
+        <el-button @click="toPages({}, null)" type="primary" v-hasPermi="['compensation:tReportClaimInfo']">添加</el-button>
+        <el-button @click="handleDelete(deleteList)" type="primary" v-hasPermi="['compensation:delete']">删除</el-button>
+        <el-button @click="exportList" type="primary">导出</el-button>
       </div>
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid highlight-hover-row stripe :auto-resize="true" max-height="600" @page-change="handlePageChange"
+        <vxe-grid highlight-hover-row stripe border max-height="600" @page-change="handlePageChange"
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange">
           <template #option="{ row }">
@@ -128,6 +130,10 @@
               </el-col>
             </el-row>
           </template>
+          <template #businessStatusDesc="{ row }">
+            <el-tag :color="statusColorArr[row.businessStatus]" style="border: none;" effect="dark">{{
+              row.businessStatusDesc }}</el-tag>
+          </template>
           <template #mark="{ row }">
             <div>K{{ row.accidentLocationKm }}+{{ row.accidentLocationM }}</div>
           </template>
@@ -154,7 +160,7 @@
 </template>
 
 <script>
-import { getReportClaimList, removeWorkOrder, getRoadClaimInfo, getRoadClaimTotal } from "@/api/compensation/anaysis.js";
+import { removeWorkOrder, getRoadClaimInfo, getRoadClaimTotal } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
 import MonthReport from './MonthReport.vue'
 import moment from 'moment'
@@ -186,6 +192,7 @@ export default {
   data() {
     const that = this
     return {
+      statusColorArr: ['#FFC656', '#EE2626', '', '#E78911', '#33B388'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       // 本页面用的工单状态
@@ -271,7 +278,7 @@ export default {
       // 导航栏
       activeName: 'lpxx',
       footerData: [
-        ['', '合计', '数量', '', '', '', '', '', '', '', '万元']
+        ['', '合计', '数量', '', '', '', '', '', '', '', '', '万元']
       ],
       formInline: {
         companyId: null,
@@ -325,13 +332,21 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 40 },
-        { type: 'seq', width: 50, title: "序号", align: "center", },
+        { type: 'checkbox', width: 80, align: "center", fixed: "left" },
+        { type: 'seq', width: 80, title: "序号", align: "center", fixed: "left" },
         {
           title: "单位名称",
           field: "companyDesc",
           align: "center",
-          width: 100,
+          width: 150,
+          fixed: "left",
+        },
+        {
+          title: "部门名称",
+          field: "orgDesc",
+          align: "center",
+          fixed: "left",
+          width: 120,
         },
         {
           title: "路线名称",
@@ -361,37 +376,32 @@ export default {
           title: "应收金额(元)",
           field: "claimAmount",
           align: "center",
-          width: 100,
+          width: 150,
         },
         {
           title: "实收金额(元)",
           field: "receivedAmount",
           align: "center",
-          width: 80,
+          width: 150,
         },
         {
           title: "未收金额(元)",
           field: "unreceivedAmount",
           align: "center",
-          width: 80,
+          width: 150,
         },
-        {
-          title: "工单状态",
-          field: "businessStatusDesc",
-          align: "center",
-          width: 80,
-        },
+
         {
           title: "办结状态",
           slots: { default: "status" },
           align: "center",
-          width: 80,
+          width: 120,
         },
         {
           title: "未办结原因",
           field: "notCompleteReason",
           align: "center",
-          width: 100,
+          width: 150,
         },
         {
           title: "审核时间",
@@ -399,12 +409,20 @@ export default {
           align: "center",
           width: 120
         },
-
+        {
+          title: "工单状态",
+          field: "businessStatusDesc",
+          slots: { default: "businessStatusDesc" },
+          align: "center",
+          fixed: "right",
+          width: 120,
+        },
         {
           title: "操作",
           slots: { default: "option" },
           align: "center",
-          width: 160
+          fixed: "right",
+          width: 200
         },
       ],
       deplist: [],
@@ -659,9 +677,9 @@ export default {
       // 合计
       const sum = await getRoadClaimTotal(param)
       this.footerData[0][3] = sum.data.totalCnt + '起事件'
-      this.footerData[0][7] = sum.data.ysTotalAmt
-      this.footerData[0][8] = sum.data.ssTotalAmt
-      this.footerData[0][9] = sum.data.wsTotalAmt
+      this.footerData[0][8] = sum.data.ysTotalAmt
+      this.footerData[0][9] = sum.data.ssTotalAmt
+      this.footerData[0][10] = sum.data.wsTotalAmt
       this.table.loading = false;
 
       this.isMyView = false
@@ -735,6 +753,10 @@ export default {
 
 
 <style lang="scss" scoped>
+.params {
+  display: flex;
+}
+
 .app-container {
   background-color: #fff;
 

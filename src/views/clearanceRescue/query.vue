@@ -9,9 +9,9 @@
           </el-select>
         </el-form-item>
         <el-form-item label="" prop="orgId">
-          <el-cascader placeholder="请选择部门名称"  v-model="formInline.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
-            :options="DWList" @change="deptChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-            expand-trigger="hover"></el-cascader>
+          <el-cascader placeholder="请选择部门名称" v-model="formInline.orgId" popper-class="cascader" ref="cascader"
+            :key="cascaderKey" :options="DWList" @change="deptChange"
+            :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
         </el-form-item>
         <el-form-item label="" prop="accidentRoadId">
           <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
@@ -541,7 +541,9 @@ export default {
     })
   },
   activated() {
-    this.getData();
+    setTimeout(() => {
+      this.getData();
+    }, 600)
   },
   methods: {
     // 取消修改清障救援费用
@@ -994,10 +996,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.params{
+.params {
   display: flex;
-
 }
+
 .B_R_title {
   position: relative;
   font-weight: 900;
