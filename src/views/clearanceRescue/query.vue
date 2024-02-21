@@ -3,27 +3,43 @@
   <div class="app-container">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="所属公司" prop="companyId">
+        <el-form-item label="" prop="companyId">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司" @change="companyChange">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="部门名称" prop="orgId">
-          <el-cascader v-model="formInline.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
+        <el-form-item label="" prop="orgId">
+          <el-cascader placeholder="请选择部门名称"  v-model="formInline.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
             :options="DWList" @change="deptChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
             expand-trigger="hover"></el-cascader>
         </el-form-item>
-        <el-form-item label="路线名称" prop="accidentRoadId">
+        <el-form-item label="" prop="accidentRoadId">
           <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
             <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="清障车牌号" prop="wreckerNumber">
-          <el-input v-model="formInline.wreckerNumber" placeholder="请输入" clearable />
+        <el-form-item label="" prop="status">
+          <el-select v-model="formInline.status" clearable placeholder="请选择工单状态">
+            <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
+              "></el-option>
+          </el-select>
         </el-form-item>
-        <el-form-item label="被清车号" prop="clearingVehicle">
-          <el-input v-model="formInline.clearingVehicle" placeholder="请输入" clearable />
+        <el-form-item label="" prop="isEmptyDriving">
+          <el-select v-model="formInline.isEmptyDriving" clearable placeholder="是否空驶">
+            <el-option v-for="item in isEmptyList" :key="item.id" :label="item.label" :value="item.val"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="" prop="isChargeFees">
+          <el-select v-model="formInline.isChargeFees" clearable placeholder="是否收取费用">
+            <el-option v-for="item in isChargeFeesList" :key="item.id" :label="item.label" :value="item.val"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="" prop="wreckerNumber">
+          <el-input v-model="formInline.wreckerNumber" placeholder="请输入清障车牌号" clearable />
+        </el-form-item>
+        <el-form-item label="" prop="clearingVehicle">
+          <el-input v-model="formInline.clearingVehicle" placeholder="请输入被清车号" clearable />
         </el-form-item>
         <el-form-item label="清障出车时间" prop="">
 
@@ -41,30 +57,6 @@
           </el-date-picker>
 
         </el-form-item>
-        <el-form-item label="工单状态" prop="status">
-          <el-select v-model="formInline.status" clearable placeholder="请选择">
-            <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
-              "></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="是否空驶" prop="isEmptyDriving">
-          <el-select v-model="formInline.isEmptyDriving" clearable placeholder="请选择">
-            <el-option v-for="item in isEmptyList" :key="item.id" :label="item.label" :value="item.val"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="是否收取费用" prop="isChargeFees">
-          <el-select v-model="formInline.isChargeFees" clearable placeholder="请选择">
-            <el-option v-for="item in isChargeFeesList" :key="item.id" :label="item.label" :value="item.val"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-row style="width: 50%;margin-bottom: 10px;">
-          <el-col :span="3">
-            <el-button type="primary" @click="getData">查询</el-button>
-          </el-col>
-          <el-col :span="3">
-            <el-button @click="resetForm('ruleForm')">重置</el-button>
-          </el-col>
-        </el-row>
         <el-row style="width: 50%;margin-bottom: 10px;">
           <el-col :span="3">
             <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
@@ -77,6 +69,15 @@
             <el-button type="primary" @click="exportDoc" v-hasPermi="['clearanceRescue:query:export']">导出</el-button>
           </el-col>
         </el-row>
+      </el-form>
+      <!-- 查询 -->
+      <el-form :inline="true">
+        <el-form-item>
+          <el-button type="primary" @click="getData">查询</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
       </el-form>
     </div>
     <!-- 表格数据 -->
@@ -129,7 +130,7 @@
         </template>
 
         <template #status="{ row }">
-          <el-tag type="" color="#ccc">{{ row.statusName }}</el-tag>
+          <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
         </template>
         <!-- 清障车信息 -->
         <template #wreckerNumber="{ row }">
@@ -198,28 +199,32 @@
             <el-radio v-model="FreeArr.isChargeFees" :label="Number(1)">是</el-radio>
             <el-radio v-model="FreeArr.isChargeFees" :label="Number(2)">否</el-radio>
           </el-form-item>
-          <el-form-item label="未收取费用原因："  prop="freeReason"  v-if="FreeArr.isChargeFees ==2">
+          <el-form-item label="未收取费用原因：" prop="freeReason" v-if="FreeArr.isChargeFees == 2">
             <el-input v-model="FreeArr.notChargeFeesReason" type="textarea" placeholder="请输入" />
           </el-form-item>
-          <div v-for="(item,index) in FreeArr.rescueCostList" :key="index">
+          <div v-for="(item, index) in FreeArr.rescueCostList" :key="index">
             <div class="B_R_title">被救援车辆 | {{ item.carOwnerPlate }}</div>
-            <el-form-item label="清障救援费用" prop="baseCost" >
-              <el-input style="width: 450px;" v-model="item.baseCost" @input="clearFreeChange(index)"><i slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>
+            <el-form-item label="清障救援费用" prop="baseCost">
+              <el-input style="width: 450px;" v-model="item.baseCost" @input="clearFreeChange(index)"><i slot="suffix"
+                  style="font-style:normal;margin-right: 10px;">元</i></el-input>
             </el-form-item>
             <el-form-item label="修改金额原因" prop="changefree" v-if="changeFreeReason">
               <el-input style="width: 450px;" v-model="item.remark" placeholder="请输入修改金额原因"></el-input>
             </el-form-item>
             <el-form-item label="其他救援费用">
-              <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>
+              <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i slot="suffix"
+                  style="font-style:normal;margin-right: 10px;">元</i></el-input>
             </el-form-item>
             <el-form-item label="当前车辆总计">
-              <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>  (实收金额)
+              <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i slot="suffix"
+                  style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
             </el-form-item>
           </div>
           <div>
             <div class="B_R_title" style="width: 40px;">合计</div>
             <el-form-item label="总计(实收金额)">
-              <el-input style="width: 450px;" v-model="FreeArr.qzfwf" placeholder="自动计算无需填写" disabled><i slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>  (实收金额)
+              <el-input style="width: 450px;" v-model="FreeArr.qzfwf" placeholder="自动计算无需填写" disabled><i slot="suffix"
+                  style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
             </el-form-item>
           </div>
         </el-form>
@@ -298,17 +303,18 @@ export default {
   },
   data() {
     return {
+      statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
       // 修改金额原因是否展示
-      changeFreeReason:false,
+      changeFreeReason: false,
       // 修改费用对象
-      FreeArr:{
-        isChargeFees:null,
-        notChargeFeesReason:null,
-        rescueCostList:null,
-        qzfwf:null
+      FreeArr: {
+        isChargeFees: null,
+        notChargeFeesReason: null,
+        rescueCostList: null,
+        qzfwf: null
       },
       // 修改费用弹窗
-      dialogFreeVisible:false,
+      dialogFreeVisible: false,
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       qzdate: null,
@@ -539,28 +545,28 @@ export default {
   },
   methods: {
     // 取消修改清障救援费用
-    cancelChangeFree(){
-      this.changeFreeReason  = false
+    cancelChangeFree() {
+      this.changeFreeReason = false
       this.dialogFreeVisible = false
     },
     // 确定修改清障救援费用
-    cofirmChangeFree(formName){
-      this.$refs[formName].validate((valid)=>{
+    cofirmChangeFree(formName) {
+      this.$refs[formName].validate((valid) => {
         console.log(valid);
       })
     },
     // 清障费用修改
-    clearFreeChange(index){
+    clearFreeChange(index) {
       console.log(index);
       this.changeFreeReason = true
       this.FreeArr.rescueCostList[index].totalCost = Number(this.FreeArr.rescueCostList[index].baseCost) + Number(this.FreeArr.rescueCostList[index].otherCost)
       this.getTotalFwf()
     },
     // 清障服务费总计
-    getTotalFwf(){
+    getTotalFwf() {
       let num = 0
-      this.FreeArr.rescueCostList.map((item)=>{
-        num+= item.totalCost
+      this.FreeArr.rescueCostList.map((item) => {
+        num += item.totalCost
       })
       this.FreeArr.qzfwf = num
     },
@@ -988,20 +994,25 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.B_R_title{
+.params{
+  display: flex;
+
+}
+.B_R_title {
   position: relative;
   font-weight: 900;
   width: 170px;
   height: 32px;
   line-height: 32px;
   text-align: center;
-  &::before{
+
+  &::before {
     position: absolute;
     content: '';
     width: 3px;
     height: 14px;
     left: 0;
-    top:30%;
+    top: 30%;
     display: block;
     background-color: #349DFF;
     border-radius: 1px;
