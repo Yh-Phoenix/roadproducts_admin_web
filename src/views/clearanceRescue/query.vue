@@ -121,6 +121,9 @@
               <el-button type="text" @click="handleInvoicing(row)"
                 v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
             </el-col>
+            <el-col :span="8" v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2">
+              <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
+            </el-col>
             <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
               <el-button @click="toEdit(row)" type="text">回访</el-button>
             </el-col>
@@ -188,7 +191,47 @@
           <el-button type="primary" @click="handleSave">确 定</el-button>
         </div>
       </el-dialog>
+      <!-- 修改费用弹窗 -->
+      <el-dialog :title="'修改清障救援费用'" width="750px" :visible.sync="dialogFreeVisible">
 
+        <el-form ref="FreeArr" :model="FreeArr" label-width="140px" :rules="rules">
+
+          <el-form-item label="是否收取费用">
+            <el-radio v-model="FreeArr.isChargeFees" :label="Number(1)">是</el-radio>
+            <el-radio v-model="FreeArr.isChargeFees" :label="Number(2)">否</el-radio>
+          </el-form-item>
+          <el-form-item label="未收取费用原因："  prop="freeReason"  v-if="FreeArr.isChargeFees ==2">
+            <el-input v-model="FreeArr.notChargeFeesReason" type="textarea" placeholder="请输入" />
+          </el-form-item>
+          <div v-for="(item,index) in FreeArr.rescueCostList" :key="index">
+            <div class="B_R_title">被救援车辆 | {{ item.carOwnerPlate }}</div>
+            <el-form-item label="清障救援费用" prop="baseCost" >
+              <el-input style="width: 450px;" v-model="item.baseCost" @input="clearFreeChange(index)"><i slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>
+            </el-form-item>
+            <el-form-item label="修改金额原因" prop="changefree" v-if="changeFreeReason">
+              <el-input style="width: 450px;" v-model="item.remark" placeholder="请输入修改金额原因"></el-input>
+            </el-form-item>
+            <el-form-item label="其他救援费用">
+              <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>
+            </el-form-item>
+            <el-form-item label="当前车辆总计">
+              <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>  (实收金额)
+            </el-form-item>
+          </div>
+          <div>
+            <div class="B_R_title" style="width: 40px;">合计</div>
+            <el-form-item label="总计(实收金额)">
+              <el-input style="width: 450px;" v-model="FreeArr.qzfwf" placeholder="自动计算无需填写" disabled><i slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>  (实收金额)
+            </el-form-item>
+          </div>
+        </el-form>
+
+
+        <div slot="footer" class="dialog-footer">
+          <el-button @click="cancelChangeFree">取 消</el-button>
+          <el-button type="primary" @click="cofirmChangeFree('FreeArr')">确 定</el-button>
+        </div>
+      </el-dialog>
 
     </div>
     <!--  -->
@@ -259,6 +302,17 @@ export default {
   },
   data() {
     return {
+      // 修改金额原因是否展示
+      changeFreeReason:false,
+      // 修改费用对象
+      FreeArr:{
+        isChargeFees:null,
+        notChargeFeesReason:null,
+        rescueCostList:null,
+        qzfwf:null
+      },
+      // 修改费用弹窗
+      dialogFreeVisible:false,
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       qzdate: null,
@@ -291,6 +345,9 @@ export default {
       param: {},
 
       rules: {
+        freeReason: [{ required: true, message: "请输入未收取费用原因", trigger: "blur" }],
+        baseCost: [{ required: true, message: "请输入清障救援费用", trigger: "blur" }],
+        changefree: [{ required: true, message: "请输入修改金额原因", trigger: "blur" }],
         bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
         invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
         invoiceTime: [{ required: true, message: "请选择开票时间", trigger: "blur" }],
@@ -467,6 +524,40 @@ export default {
     })
   },
   methods: {
+    // 取消修改清障救援费用
+    cancelChangeFree(){
+      this.changeFreeReason  = false
+      this.dialogFreeVisible = false
+    },
+    // 确定修改清障救援费用
+    cofirmChangeFree(formName){
+      this.$refs[formName].validate((valid)=>{
+        console.log(valid);
+      })
+    },
+    // 清障费用修改
+    clearFreeChange(index){
+      console.log(index);
+      this.changeFreeReason = true
+      this.FreeArr.rescueCostList[index].totalCost = Number(this.FreeArr.rescueCostList[index].baseCost) + Number(this.FreeArr.rescueCostList[index].otherCost)
+      this.getTotalFwf()
+    },
+    // 清障服务费总计
+    getTotalFwf(){
+      let num = 0
+      this.FreeArr.rescueCostList.map((item)=>{
+        num+= item.totalCost
+      })
+      this.FreeArr.qzfwf = num
+    },
+    // 更新费用按钮点击事件
+    handleUpdateFree(row) {
+      this.FreeArr.isChargeFees = row.isChargeFees
+      this.FreeArr.notChargeFeesReason = row.notChargeFeesReason
+      this.FreeArr.rescueCostList = row.rescueCostList
+      this.FreeArr.qzfwf = row.qzfwf
+      this.dialogFreeVisible = true
+    },
     // 出车时间改变
     dateChange(e) {
       this.formInline.departureBeginTime = moment(e[0]).format('yyyy-MM-DD HH:mm:ss')
@@ -880,7 +971,27 @@ export default {
 };
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+.B_R_title{
+  position: relative;
+  font-weight: 900;
+  width: 170px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  &::before{
+    position: absolute;
+    content: '';
+    width: 3px;
+    height: 14px;
+    left: 0;
+    top:30%;
+    display: block;
+    background-color: #349DFF;
+    border-radius: 1px;
+  }
+}
+</style>
 <style>
 .cascader .el-cascader-panel .el-radio {
   width: 100%;
