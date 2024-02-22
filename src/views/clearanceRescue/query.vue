@@ -307,6 +307,7 @@ export default {
   },
   data() {
     return {
+      flag:false,
       statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
       // 修改费用对象
       FreeArr: {
@@ -535,6 +536,7 @@ export default {
     // if (this.$route.query.statusList) {
     //   this.formInline.status = this.$route.query.statusList
     // }
+    this.flag = true
     this.getDptData();
     this.getData();
     this.getstateList();
@@ -544,9 +546,10 @@ export default {
     })
   },
   activated() {
-    setTimeout(() => {
+    console.log(this.flag)
+    if(!this.flag){
       this.getData();
-    }, 600)
+    }
   },
   methods: {
     // 取消修改清障救援费用
@@ -1054,9 +1057,7 @@ export default {
       this.table.page.total = res.total;
       this.table.loading = false;
       this.isMyView = false
-
-
-
+      this.flag = false
     },
   },
   computed:{
