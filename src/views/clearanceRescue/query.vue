@@ -193,22 +193,22 @@
       <!-- 修改费用弹窗 -->
       <el-dialog :title="'修改清障救援费用'" width="750px" :visible.sync="dialogFreeVisible">
 
-        <el-form ref="FreeArr" :model="FreeArr" label-width="140px" :rules="rules">
+        <el-form ref="FreeArr" :model="FreeArr" label-width="140px">
 
           <el-form-item label="是否收取费用">
             <el-radio v-model="FreeArr.isChargeFees" :label="Number(1)">是</el-radio>
             <el-radio v-model="FreeArr.isChargeFees" :label="Number(2)">否</el-radio>
           </el-form-item>
-          <el-form-item label="未收取费用原因：" prop="freeReason" v-if="FreeArr.isChargeFees == 2">
+          <el-form-item label="未收取费用原因：" prop="notChargeFeesReason" :rules="{ required: true, message: '请输入未收取费用原因', trigger: 'blur' }" v-if="FreeArr.isChargeFees == 2" key="notChargeFeesReason">
             <el-input v-model="FreeArr.notChargeFeesReason" type="textarea" placeholder="请输入" />
           </el-form-item>
           <div v-for="(item, index) in FreeArr.rescueCostList" :key="index">
             <div class="B_R_title">被救援车辆 | {{ item.carOwnerPlate }}</div>
-            <el-form-item label="清障救援费用" prop="baseCost">
+            <el-form-item label="清障救援费用" :prop="'rescueCostList['+index+'].baseCost'" :rules="{ required: true, message: '请输入清障救援费用', trigger: 'blur' }">
               <el-input style="width: 450px;" v-model="item.baseCost" @input="clearFreeChange(index)"><i slot="suffix"
                   style="font-style:normal;margin-right: 10px;">元</i></el-input>
             </el-form-item>
-            <el-form-item label="修改金额原因" prop="changefree" v-if="changeFreeReason">
+            <el-form-item label="修改金额原因"  v-if="item.changeFreeReason" :prop="'rescueCostList['+index+'].remark'" :rules="{ required: true, message: '请输入修改金额原因', trigger: 'blur' }" :key="'rescueCostList['+index+'].remark'">
               <el-input style="width: 450px;" v-model="item.remark" placeholder="请输入修改金额原因"></el-input>
             </el-form-item>
             <el-form-item label="其他救援费用">
@@ -221,7 +221,7 @@
             </el-form-item>
           </div>
           <div>
-            <div class="B_R_title" style="width: 40px;">合计</div>
+            <div class="B_R_title" style="width: 44px;">合计</div>
             <el-form-item label="总计(实收金额)">
               <el-input style="width: 450px;" v-model="FreeArr.qzfwf" placeholder="自动计算无需填写" disabled><i slot="suffix"
                   style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
@@ -231,7 +231,7 @@
 
 
         <div slot="footer" class="dialog-footer">
-          <el-button @click="cancelChangeFree">取 消</el-button>
+          <el-button @click="cancelChangeFree">返回</el-button>
           <el-button type="primary" @click="cofirmChangeFree('FreeArr')">确 定</el-button>
         </div>
       </el-dialog>
@@ -260,7 +260,11 @@ import {
   delClearanceRescueList1,
   addInvoice,
   cancelClearanceRescueList,
+  editHF,
+  getInfo,
+  changeReCord
 } from "@/api/clearanceRescue/index.js";
+import {mapGetters} from 'vuex';
 import {
   getDictList,
   getDeptListByUser,
@@ -304,15 +308,17 @@ export default {
   data() {
     return {
       statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
-      // 修改金额原因是否展示
-      changeFreeReason: false,
       // 修改费用对象
       FreeArr: {
+        workNumber:null,
         isChargeFees: null,
         notChargeFeesReason: null,
         rescueCostList: null,
-        qzfwf: null
+        qzfwf: null,
+        id:null
       },
+      // 费用判断数组
+      ComfirmfreeArr:[],
       // 修改费用弹窗
       dialogFreeVisible: false,
       // 判断是否是 我的工作 跳过来调查询方法
@@ -346,9 +352,6 @@ export default {
       // 用来存储详情
       param: {},
       rules: {
-        freeReason: [{ required: true, message: "请输入未收取费用原因", trigger: "blur" }],
-        baseCost: [{ required: true, message: "请输入清障救援费用", trigger: "blur" }],
-        changefree: [{ required: true, message: "请输入修改金额原因", trigger: "blur" }],
         bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
         invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
         invoiceTime: [{ required: true, message: "请选择开票时间", trigger: "blur" }],
@@ -548,19 +551,78 @@ export default {
   methods: {
     // 取消修改清障救援费用
     cancelChangeFree() {
-      this.changeFreeReason = false
       this.dialogFreeVisible = false
+      this.FreeArr = {
+        workNumber:null,
+        isChargeFees: null,
+        notChargeFeesReason: null,
+        rescueCostList: null,
+        qzfwf: null,
+        id:null
+      }
+      this.ComfirmfreeArr = []
     },
     // 确定修改清障救援费用
-    cofirmChangeFree(formName) {
-      this.$refs[formName].validate((valid) => {
-        console.log(valid);
+     cofirmChangeFree(formName) {
+      this.$refs[formName].validate( async (valid) => {
+        if(valid){
+          // 判断是否选择了收取费用
+          if(this.FreeArr.isChargeFees == 1){
+            // 获取详情里面的清障记事数据
+            const res = await getInfo(this.FreeArr.id)
+            let clearanceRecordList = res.data.clearanceRecordList
+            let nowTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
+            let node = {
+            businessId: this.FreeArr.workNumber,
+            businessType: "QZ_JS",
+            hasNext: "0",
+            id: null,
+            processId: 7,
+            processStatus: null,
+            processTime: null,
+            processType: "其他",
+            rId: this.FreeArr.id,
+            status: null,
+            systemMsg: null,
+            userId: null,
+            userName: null,
+            }
+            // 判断是1辆救援车还是多辆救援车
+            if(this.FreeArr.rescueCostList.length ==1){
+              node.systemMsg = `${nowTime}由${this.userInfo.nickName}收回被救援车辆${this.FreeArr.rescueCostList[0].carOwnerPlate}剩余应收${this.FreeArr.qzfwf}元`
+            }else if(this.FreeArr.rescueCostList.length >1){
+              let msg = ''
+              this.FreeArr.rescueCostList.map((item)=>{
+                msg = msg + '被救援车辆'+item.carOwnerPlate+'剩余应收'+item.totalCost+'元,'
+              })
+              node.systemMsg = `${nowTime}由${this.userInfo.nickName}收回${msg}应收总计${this.FreeArr.qzfwf}元`
+            }
+            clearanceRecordList.push(node)
+            await changeReCord(clearanceRecordList)
+          }
+         await editHF(this.FreeArr).then(res=>{
+          if(res.code == 200){
+            this.$message.success('操作成功！')
+            this.cancelChangeFree()
+            this.getData()
+          }
+         })
+
+        }
       })
     },
     // 清障费用修改
     clearFreeChange(index) {
-      console.log(index);
-      this.changeFreeReason = true
+      if(Number(this.FreeArr.rescueCostList[index].baseCost)!= this.ComfirmfreeArr[index]){
+        this.FreeArr.rescueCostList[index].changeFreeReason = true
+      }else{
+        this.FreeArr.rescueCostList[index].changeFreeReason = false
+      }
+      this.FreeArr.rescueCostList[index].totalCost = Number(this.FreeArr.rescueCostList[index].baseCost) + Number(this.FreeArr.rescueCostList[index].otherCost)
+      this.getTotalFwf()
+    },
+    //其他费用修改
+    otherCostChange(index){
       this.FreeArr.rescueCostList[index].totalCost = Number(this.FreeArr.rescueCostList[index].baseCost) + Number(this.FreeArr.rescueCostList[index].otherCost)
       this.getTotalFwf()
     },
@@ -568,15 +630,20 @@ export default {
     getTotalFwf() {
       let num = 0
       this.FreeArr.rescueCostList.map((item) => {
-        num += item.totalCost
+        num += Number(item.totalCost)
       })
       this.FreeArr.qzfwf = num
     },
     // 更新费用按钮点击事件
     handleUpdateFree(row) {
+      this.FreeArr.workNumber = row.workNumber
+      this.FreeArr.id = row.id
       this.FreeArr.isChargeFees = row.isChargeFees
       this.FreeArr.notChargeFeesReason = row.notChargeFeesReason
-      this.FreeArr.rescueCostList = row.rescueCostList
+      this.FreeArr.rescueCostList = JSON.parse(JSON.stringify(row.rescueCostList))
+      this.FreeArr.rescueCostList.map((item)=>{
+        this.ComfirmfreeArr.push(Number(item.baseCost))
+      })
       this.FreeArr.qzfwf = row.qzfwf
       this.dialogFreeVisible = true
     },
@@ -992,6 +1059,9 @@ export default {
 
     },
   },
+  computed:{
+    ...mapGetters(["userInfo"]),
+  }
 };
 </script>
 
@@ -1007,7 +1077,8 @@ export default {
   height: 32px;
   line-height: 32px;
   text-align: center;
-
+  color:#333333;
+  margin-left: 12px;
   &::before {
     position: absolute;
     content: '';
