@@ -1,5 +1,5 @@
 <template>
-  <div id="tags-view-container" class="tags-view-container">
+  <div :style="{ backgroundColor:  variables.menuBackground  }" id="tags-view-container" class="tags-view-container">
     <scroll-pane ref="scrollPane" class="tags-view-wrapper" @scroll="handleScroll">
       <router-link
         v-for="tag in visitedViews"
@@ -31,6 +31,7 @@
 <script>
 import ScrollPane from './ScrollPane'
 import path from 'path'
+import variables from '@/assets/styles/variables.scss'
 
 export default {
   components: { ScrollPane },
@@ -44,6 +45,9 @@ export default {
     }
   },
   computed: {
+    variables() {
+      return variables;
+    },
     visitedViews() {
       return this.$store.state.tagsView.visitedViews
     },
@@ -78,8 +82,9 @@ export default {
     activeStyle(tag) {
       if (!this.isActive(tag)) return {};
       return {
-        "background-color": this.theme,
-        "border-color": this.theme
+        // 选中的样式
+        // "background-color": this.theme,
+        // "border-color": this.theme
       };
     },
     isAffix(tag) {
@@ -246,6 +251,7 @@ export default {
   background: #fff;
   border-bottom: 1px solid #d8dce5;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .12), 0 0 3px 0 rgba(0, 0, 0, .04);
+  box-sizing: border-box;
   .tags-view-wrapper {
     .tags-view-item {
       display: inline-block;
@@ -253,9 +259,9 @@ export default {
       cursor: pointer;
       height: 26px;
       line-height: 26px;
-      border: 1px solid #d8dce5;
-      color: #495060;
-      background: #fff;
+      border: 1px solid rgba(130, 180, 255, .4);
+      color: rgba(130, 180, 255, .4);
+      background: #042047;
       padding: 0 8px;
       font-size: 12px;
       margin-left: 5px;
@@ -266,10 +272,11 @@ export default {
       &:last-of-type {
         margin-right: 15px;
       }
+      // 选中的样式
       &.active {
-        background-color: #42b983;
-        color: #fff;
-        border-color: #42b983;
+        // background-color: #42b983;
+        color: rgba(130, 180, 255, 1);
+        border-color: rgba(130, 180, 255, 1);
         &::before {
           content: '';
           background: #fff;

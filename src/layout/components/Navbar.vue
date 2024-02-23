@@ -250,7 +250,7 @@ export default {
   position: relative;
   background: #fff;
   box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
-  background-image: url('../../../src/assets/images/headbg2.jpg');
+  background-image: url('../../../src/assets/images/headbg3.png');
   background-size: 100% 100%;
   background-repeat: no-repeat;
 

@@ -60,10 +60,10 @@
       </bm-info-window>
 
       <!-- 清障救援事件发生点 -->
-      <bm-marker :top="true" v-if="savePositon" :position="savePositon" :icon="{
+      <!-- <bm-marker :top="true" v-if="savePositon" :position="savePositon" :icon="{
         url: mapSave,
         size: { width: 64, height: 64 },
-      }" :offset="{ width: 2, height: -18 }"></bm-marker>
+      }" :offset="{ width: 2, height: -18 }"></bm-marker> -->
 
       <bm-marker :top="true"  :position="startPosition" :icon="{
         url: mapStart,
