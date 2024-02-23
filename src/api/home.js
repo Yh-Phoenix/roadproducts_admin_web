@@ -1,4 +1,15 @@
 import request from '@/utils/request'
+
+
+// 车辆维保提醒
+export function vehicleMaintenanceRemind(data) {
+  return request({
+    url: `/index/count/vehicleMaintenanceRemind`,
+    method: 'POST',
+    data: data
+  })
+}
+
 // 赔补偿统计
 export function getClaim(data) {
   return request({

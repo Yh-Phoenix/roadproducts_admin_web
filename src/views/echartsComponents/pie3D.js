@@ -181,7 +181,7 @@ function getPie3D(pieData, internalDiameterRatio) {
 
             },
             lineHeight: 22,
-            padding: [0, -150],
+            padding: [0, -10],
             rich: {
                 name: {
                     fontSize: 14,
