@@ -72,7 +72,7 @@
           </el-row>
         </el-form>
         <!-- 查询 -->
-        <el-form :inline="true">
+        <el-form :inline="true" style="width: 200px;text-align: center;">
           <el-form-item>
             <el-button type="primary" @click="handleQuery">查询</el-button>
           </el-form-item>
@@ -332,8 +332,8 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 80, align: "center", fixed: "left" },
-        { type: 'seq', width: 80, title: "序号", align: "center", fixed: "left" },
+        { type: 'checkbox', width: 50, align: "center", fixed: "left" },
+        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left" },
         {
           title: "单位名称",
           field: "companyDesc",
@@ -376,19 +376,19 @@ export default {
           title: "应收金额(元)",
           field: "claimAmount",
           align: "center",
-          width: 150,
+          width: 120,
         },
         {
           title: "实收金额(元)",
           field: "receivedAmount",
           align: "center",
-          width: 150,
+          width: 120,
         },
         {
           title: "未收金额(元)",
           field: "unreceivedAmount",
           align: "center",
-          width: 150,
+          width: 120,
         },
 
         {

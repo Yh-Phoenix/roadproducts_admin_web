@@ -1,7 +1,7 @@
 <!-- 路网巡查查询 -->
 <template>
   <div class="app-container">
-    <div class="params">
+    <div class="params" style="display: flex;justify-content: space-between;margin-bottom: 10px;">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="" prop="companyId">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称" @change="deptTreeChange">
@@ -35,13 +35,6 @@
           </el-date-picker>
           <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="date" placeholder="结束日期">
           </el-date-picker>
-
-        </el-form-item>
-        <el-form-item label="">
-          <el-button type="primary" @click="getData">查询</el-button>
-        </el-form-item>
-        <el-form-item label="">
-          <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
         <el-row style="width: 50%;margin-bottom: 10px;">
           <el-col :span="3">
@@ -55,6 +48,14 @@
             <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
           </el-col>
         </el-row>
+      </el-form>
+      <el-form :inline="true" style="width: 200px;text-align: center;">
+        <el-form-item>
+          <el-button type="primary" @click="getData">查询</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
       </el-form>
     </div>
     <!-- 表格数据 -->
@@ -91,7 +92,7 @@
               <el-button type="text" @click="handleFallback(row)"
                 v-hasPermi="['roadSecurity:query:return']">回退</el-button>
             </el-col>
-          
+
             <el-col :span="8" v-if="row.status == '3'">
               <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
                 @click="handleDetail(row, 'edit')">审批</el-button>
@@ -263,8 +264,8 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 80, align: "center", fixed: "left", },
-        { type: 'seq', width: 80, title: "序号", align: "center", fixed: "left", },
+        { type: 'checkbox', width: 50, align: "center", fixed: "left", },
+        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
         {
           title: "单位名称",
           field: "companyDesc",
@@ -283,25 +284,25 @@ export default {
           title: "巡查路段",
           field: "patrolRoadName",
           align: "center",
-          width: 200,
+          width: 240,
         },
         {
           title: "巡查车号",
           field: "patrolNub",
           align: "center",
-          width: 200,
+          width: 100,
         },
         {
           title: "签发领导",
           field: "signer",
           align: "center",
-          width: 120,
+          width: 80,
         },
         {
           title: "趟次名称",
           field: "patrolTimesName",
           align: "center",
-          width: 120,
+          width: 100,
         },
         {
           title: "出车里程",
@@ -321,7 +322,7 @@ export default {
           field: "rwksTime",
           slots: { default: "rwksTime" },
           align: "center",
-          width: 250,
+          width: 200,
           sortable: true,
         },
         {
@@ -336,7 +337,7 @@ export default {
           title: "操作",
           slots: { default: "option" },
           align: "center",
-          width: 200,
+          // width: 180,
           fixed: "right"
         },
       ],
@@ -667,6 +668,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.app-container{
+  background-color: #fff;
+}
 ::v-deep .el-input--medium .el-input__inner {
   width: 155px;
 }

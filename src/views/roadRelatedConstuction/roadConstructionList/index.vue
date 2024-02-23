@@ -65,7 +65,7 @@
 
       </el-form>
       <!-- 查询 -->
-      <el-form :inline="true">
+      <el-form :inline="true" style="width: 200px;text-align: center;">
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -78,7 +78,7 @@
     <div>
       <!-- <el-row style="margin-bottom: 20px"><el-button @click="toAdd()" type="primary">新增</el-button></el-row> -->
       <vxe-grid @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" :cell-style="cellStyle"
-        highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+        highlight-hover-row stripe border max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #status="{ row }">
           <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc }}</el-tag>
@@ -235,8 +235,8 @@ export default {
         datas: [{ businessId: "1" }],
       },
       columns: [
-        { type: 'checkbox', width: 80, align: "center", fixed: "left", },
-        { type: 'seq', width: 80, title: "序号", align: "center", fixed: "left", }, ,
+        { type: 'checkbox', width: 50, align: "center", fixed: "left", },
+        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", }, ,
         {
           title: "单位名称",
           field: "companyName",
@@ -249,7 +249,7 @@ export default {
           field: "regulatoryDeptName",
           align: "center",
           fixed: "left",
-          width: 120,
+          width: 150,
         },
         {
           title: "项目类型",
@@ -261,7 +261,7 @@ export default {
           title: "项目名称",
           field: "projectName",
           align: "center",
-          width: 200,
+          width: 220,
         },
         {
           title: "建设单位",
@@ -285,7 +285,7 @@ export default {
           // field: "constructStartTime",
           slots: { default: "date" },
           align: "center",
-          width: 150,
+          width: 180,
         },
         {
           title: "状态",
@@ -300,7 +300,7 @@ export default {
           slots: { default: "option" },
           align: "center",
           fixed: "right",
-          width: 200
+          // width: 200
         },
       ],
 
