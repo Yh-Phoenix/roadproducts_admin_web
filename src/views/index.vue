@@ -443,6 +443,57 @@
             <template v-if="isVideoPreview">
                 <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
             </template>
+
+            <!-- 发送弹窗 -->
+            <div class="send_Dialog">
+                <el-dialog :modal-append-to-body="false" :show-close="false" :visible.sync="sendDialogVisible" width="30%"
+                    :before-close="handleCloseSendDialogVisible">
+
+                    <div class="el_body_content">
+
+                        <div class="dialog_title">
+                            <div class="left">
+                                <img src="@/assets/images/v1.6_home/头.png" alt=""
+                                    style="width: 11px;height: 11px;margin-right: 5px;">
+                                <span>车辆维护详情</span>
+                            </div>
+                            <div class="right">
+                                <i style="cursor: pointer;" @click="sendDialogVisible = false" class="el-icon-close"></i>
+                            </div>
+                        </div>
+
+                        <div class="item_list">
+                            <div class="item_left">
+                                车辆信息:
+                            </div>
+                            <div class="item_right">
+                                {{ info.typeName }}-{{ info.vehcli }}
+                            </div>
+                        </div>
+
+                        <div class="item_list">
+                            <div class="item_left">
+                                维护类型:
+                            </div>
+                            <div class="item_right">
+                                <el-select v-model="maintenanceType" placeholder="请选择维护类型" clearable>
+                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
+                                        :value="dict.label" />
+                                </el-select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div slot="footer" class="dialog-footer">
+                        <div class="black_btn dialog-footer_btn" @click="sendDialogVisible = false">
+                            返 回
+                        </div>
+                        <div class="send_btn dialog-footer_btn" @click="sendVehicleMaintenanceRemind">发 送</div>
+                    </div>
+                </el-dialog>
+            </div>
+
         </div>
 
     </div>
@@ -480,12 +531,16 @@ import moment from "moment";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import AnaysisTable from '@/components/AnaysisTable/index2.vue'
 import chinaJSON from '@/utils/sx.json'
+import { vehicleMaintenanceRemind } from "@/api/home";
 
 
 export default {
+    dicts: ['vehicle_clean'],
     components: { VideoPreview, MyOverlay, HomeCard, ParamsCard, HeaderTitle, AnaysisTable },
     data() {
         return {
+            maintenanceType: undefined,
+            sendDialogVisible: false,
             isPower: false,
             formInline: {
                 companyType: '',//公司类型id
@@ -545,11 +600,36 @@ export default {
             // 地图配置项
             mapOption: undefined,
             // 地图对象
-            mapChart: null
+            mapChart: null,
+            series: {}
 
         };
     },
     mounted() {
+
+        // 图标的点击事件
+        window.icon_click = function (type) {
+            // console.log(type);
+            switch (type) {
+                case 'video':
+                    this.handleSP(this.info)
+
+                    break;
+
+                case 'trajectory':
+                    this.toLaneRouteMap(this.info)
+
+                    break;
+                case 'send':
+                    this.sendDialogVisible = true
+                    // console.log(this.sendDialogVisible);
+                    break;
+                default:
+                    break;
+            }
+            // this.handleSP(data)
+        }.bind(this)
+
         // this.getData();
         // this.getCountData();
         this.getinWorkOrderData()
@@ -578,6 +658,30 @@ export default {
         clearInterval(this.timer)
     },
     methods: {
+        sendVehicleMaintenanceRemind() {
+            let user = this.$store.getters.userInfo
+            console.log(user);
+
+            if (!this.maintenanceType) {
+                this.$message.warning('请选择维护类型')
+                return
+            }
+
+            let param = {
+                licensePlate: this.info.vehcli,
+                id:this.info.id,
+                vehicleType:this.info.type==1?'XC':'QZ',
+                userIds:String(user.userId),
+                userNames:String(user.userName),
+                project:this.maintenanceType
+            }
+            vehicleMaintenanceRemind(param).then(res=>{
+                if (res.data==200) {
+                    this.$message.success('发送成功')
+                    this.maintenanceType = ''
+                }
+            })
+        },
 
         webSocketFn() {
 
@@ -587,6 +691,11 @@ export default {
             }
 
 
+        },
+
+        handleCloseSendDialogVisible() {
+            // 发送弹窗关闭
+            this.sendDialogVisible = false
         },
 
         async getDptData() {
@@ -671,39 +780,8 @@ export default {
             ]
             pie3D.init(document.getElementById('road-middle'))
             pie3D.show(pie3DData)
-            // this.roadEcharts = echarts.init(document.getElementById('road-middle'));
-            // this.roadEcharts.setOption({
-            //     color: ['#2F7EF5', '#FA9466'],
-            //     series: [
-            //         {
-            //             type: 'pie',
-            //             center: ['70%', '50%'],
-            //             radius: ['38%', '52%'],
-            //             avoidLabelOverlap: false,
-            //             left: '-55%',
-            //             emphasis: {
-            //                 label: {
-            //                     show: true,
-            //                     fontSize: 16,
-            //                     fontWeight: 'bold'
-            //                 }
-            //             },
-            //             label: {
-            //                 formatter: '{time|{b}}\n\n{time|{c} 次} {time|{d}%}',
-            //                 rich: {
-            //                     time: {
-            //                         fontSize: 14,
-            //                         color: '#1D2129',
-            //                     }
-            //                 }
-            //             },
-            //             data: [
-            //                 { value: this.roadData.normalCnt, name: '未发现问题巡查次数' },
-            //                 { value: this.roadData.abnormalCnt, name: '发现问题巡查次数' },
-            //             ]
-            //         }
-            //     ]
-            // })
+
+
             this.roadLoading = false
         },
 
@@ -1278,7 +1356,7 @@ export default {
             this.initMap()
         },
         handleSP(v) {
-            console.log(v);
+            // console.log(v);
             this.videoMap = v;
             this.isVideoPreview = true
         },
@@ -1325,7 +1403,7 @@ export default {
             let info = {}
             if (data.type == 1) {
                 res = await gettReportRoadInfo(data.id)
-                info.title = res.data.companyDesc + res.data.orgDesc
+                info.title = '[' + res.data.companyDesc + res.data.orgDesc + ']' + ' ' + res.data.patrolNub
                 info.vehcli = res.data.patrolNub
                 info.typeName = '路网巡查'
                 info.type = data.type
@@ -1338,7 +1416,7 @@ export default {
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
             } else {
                 res = await getInfo(data.id)
-                info.title = res.data.company + res.data.orgDesc
+                info.title = '[' + res.data.company + res.data.orgDesc + ']' + ' ' + res.data.wreckerNumber
                 info.vehcli = res.data.wreckerNumber
                 info.typeName = '清障救援'
                 info.type = data.type
@@ -1373,11 +1451,11 @@ export default {
                                 <div class="info_right">${info.speed}</div>
                             </li>
                             <li>
-                                <div class="info_left">${info.type==1?'巡查人员':'清障人员'}:</div>
+                                <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
                                 <div class="info_right">${info.usrName}</div>
                             </li>
                             <li>
-                                <div class="info_left">${info.type==1?'巡查开始时间':'清障开始时间'}:</div>
+                                <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
                                 <div class="info_right">${info.startTime}</div>
                             </li>
                         </ul>
@@ -1385,21 +1463,81 @@ export default {
 
                 </div>
                     `
-
                 return str
             }
 
+
             this.mapOption.tooltip.show = true
+
+
+
+            this.pList.map((t, i) => {
+                if (t.id == data.id) {
+                    this.series[i].tooltip.formatter = function () {
+                        let str = `
+                <div class="map_tooltip">
+                    <div class="tooltip_title">${info.title}</div>
+                    <div class="tooltip_location">
+                     <span class="tooltip_title_item">${info.location}</span> 
+                     <span class="tooltip_start">${info.statusName}</span>    
+                    </div>
+
+                    <div class="tooltip_info">
+                        <ul>
+                            <li>
+                                <div class="info_left">任务类型:</div>
+                                <div class="info_right">${info.typeName}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">速度:</div>
+                                <div class="info_right">${info.speed}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
+                                <div class="info_right">${info.usrName}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
+                                <div class="info_right">${info.startTime}</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="icon-list">
+                         <div class="icon video" onClick="icon_click('video')"></div>
+                         <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
+                         <div class="icon send" onClick="icon_click('send')"></div>
+                      </div>
+
+                </div>
+                    `
+
+                        return str
+                    }
+                    this.series[i].tooltip.show = true
+                    // console.log(this.series[i]);
+
+
+                }
+            })
+
+            this.mapOption.series = this.series
+
+
+
             this.mapChart.setOption(this.mapOption);
 
-            // setTimeout(() => {
-            //     this.positionx = { lat: data.lat, lng: data.lng }
-            //     this.show = true
 
 
 
 
-            // }, 0)
+            setTimeout(() => {
+                this.positionx = { lat: data.lat, lng: data.lng }
+                this.show = true
+
+
+
+            }, 0)
         },
         // 传的值是筛选数据 只做筛选
         async getData(propsObj) {
@@ -1450,13 +1588,13 @@ export default {
                 return t + c.value;
             }, 0);
         },
+
         // 地图
         initMap() {
             // 初始化统计图对象
             this.mapChart = echarts.init(document.getElementById('map_div'));
             // 注册地图(数据放在axios返回对象的data中)
             echarts.registerMap("SHANXI", chinaJSON);
-            let series = []
             // this.pList = [
             //     { value: [113.36374, 36.178141], compony: '长治公司', type: 1 },
             //     { value: [113.849611, 40.005919], compony: '晋城公司', type: 1 },
@@ -1464,7 +1602,7 @@ export default {
             //     { value: [112.046445, 37.439448], compony: '测试公司', type: 2 },
             //     { value: [112.65043, 39.710017], compony: '吕梁南公司', type: 1 },
             // ]
-            series = this.pList.map(t => {
+            this.series = this.pList.map(t => {
                 return {
                     type: 'scatter',
                     coordinateSystem: 'geo',
@@ -1520,12 +1658,31 @@ export default {
                         },
                     },
                     zlevel: 1,
+                    tooltip: {
+                        show: false, //是否显示提示框组件，包括提示框浮层和 axisPointer。
+                        trigger: "item", //触发类型。item,axis,none
+                        enterable: true, //鼠标是否可进入提示框浮层中，默认为false，
+                        showContent: true, //是否显示提示框浮层
+                        triggerOn: "click", //提示框触发的条件(mousemove|click|none)
+                        // showDelay: 0, //浮层显示的延迟，单位为 ms，默认没有延迟，也不建议设置。在 triggerOn 为 'mousemove' 时有效。
+                        padding: [0, 0],
+                        position: 'bottom',
+                        hideDelay: 10, //浮层隐藏的延迟
+                        className: 'custom-tooltip-box',
+                        backgroundColor: "rgba(0,0,0,0)", //提示框浮层的背景颜色。
+                        borderColor: "rgba(0,0,0,0)",  //图形的描边颜色
+                        confine: true,//
+                        // alwaysShowContent: true,
+
+
+                    },
+
                 }
             })
 
 
             // 设置图标
-            series.map((t, i) => {
+            this.series.map((t, i) => {
                 if (this.pList[i].type == 1) {
                     t.symbol = 'image://' + require('@/assets/images/v1.6_home/xc_car.png')
                 } else {
@@ -1537,7 +1694,7 @@ export default {
 
             this.mapOption = {
                 tooltip: {
-                    // show: true, //是否显示提示框组件，包括提示框浮层和 axisPointer。
+                    show: false, //是否显示提示框组件，包括提示框浮层和 axisPointer。
                     trigger: "item", //触发类型。item,axis,none
                     enterable: true, //鼠标是否可进入提示框浮层中，默认为false，
                     showContent: true, //是否显示提示框浮层
@@ -1550,271 +1707,8 @@ export default {
                     backgroundColor: "rgba(0,0,0,0)", //提示框浮层的背景颜色。
                     borderColor: "rgba(0,0,0,0)",  //图形的描边颜色
                     confine: true,//
-                    alwaysShowContent: true,
-                    formatter: (o) => {
-                        return o.type == '2'
-                            ? `<div class="custom-tooltip-style" style ="">
-                    <div class="xctitle" style=''>
-                    ${o.data.compony}</div>
-                      <div style='margin:10px 0 0 30px;'>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>任务类型：</span>
-                          <span class='item_content'>路网巡查</span>
-                          </div>
-                        </div>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>时间：</span>
-                          <span class='item_content'>${o.data.time}</span>
-                          </div>
-                        </div>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
+                    // alwaysShowContent: true,
 
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>速度：</span>
-                          <span class='item_content'>${o.data.speed || 0}</span>
-                          </div>
-                        </div>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>位置：</span>
-                          <span class='item_content'>${o.data.location}</span>
-                          </div>
-                        </div>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>流程节点：</span>
-                          <span class='item_content'>${o.data.processNode || '-'}</span>
-                          </div>
-                        </div>
-
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>巡查人员：</span>
-                          <span class='item_content'>${o.data.persons}</span>
-                          </div>
-                        </div>
-
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>巡查开始时间：</span>
-                          <span class='item_content'>${o.data.startTime}</span>
-                          </div>
-                        </div>
-                      </div>
-                       <div class="icon-list">
-                         <div class="icon" data-id='${o.data.compony}'></div>
-                         <div class="icon" data-id='${o.data.compony}'></div>
-                        </div>
-                      </div>`
-                            : `<div class="custom-tooltip-style" style ="">
-                    <div class="xctitle" style=''>
-                    ${o.data.compony}</div>
-
-                      <div style='margin:10px 0 0 30px;'>
-
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>任务类型：</span>
-                          <span class='item_content'>清障救援</span>
-                          </div>
-                        </div>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>时间：</span>
-                          <span class='item_content'>2023-10-19 15:03</span>
-                          </div>
-                        </div>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>速度：</span>
-                          <span class='item_content'>43km/h</span>
-                          </div>
-                        </div>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>位置：</span>
-                          <span class='item_content'>山西省长治市屯留区青兰高速</span>
-                          </div>
-                        </div>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>流程节点：</span>
-                          <span class='item_content'>已开始</span>
-                          </div>
-                        </div>
-
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>救援人员：</span>
-                          <span class='item_content'>宋笑天</span>
-                          </div>
-                        </div>
-                        <div class='custom_tooltip_item' style='display:flex;align-items:center;'>
-                          <div class='custom_tooltip_icon' style='width: 0;  
-                          margin-right:8px;
-                          height: 0;  
-                          border-top: 4px solid transparent;  
-                          border-left: 8px solid rgba(239, 136, 3, 1);  
-                          border-bottom: 4px solid transparent;'></div>
-
-                          <div class='custom_tooltip_content' style='
-                          font-size: 14px;
-                          font-weight: 400;
-                          color: #FFFFFF;
-                          line-height: 35px;'>
-                          <span class='item_title'>救援开始时间：</span>
-                          <span class='item_content'>2023-10-19 15:03</span>
-                          </div>
-                        </div>
-                      </div>
-                       <div class="icon-list">
-                         <div class="icon video" data-id='${o.data.compony}'></div>
-                         <div class="icon trajectory" data-id='${o.data.compony}'></div>
-                        </div>
-                      </div>`
-                    }
 
                 },
                 //地理坐标系组件。地理坐标系组件用于地图的绘制，支持在地理坐标系上绘制散点图，线集。
@@ -1869,8 +1763,10 @@ export default {
                     },
 
 
+
+
                 },
-                series: series,
+                series: this.series,
             };
 
             // 给地图上绑定点击事件
@@ -1895,95 +1791,204 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+// 发送弹窗
+.send_Dialog ::v-deep .el-dialog__wrapper {
+    background-color: rgba(255, 255, 255, 0.1);
+
+    .el-dialog {
+        background-color: rgba(255, 255, 255, 0.1);
+        background-image: url('../assets/images/v1.6_home/矩形\ 6.png');
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+
+        .el-dialog__header {
+            height: 0;
+            padding: 0;
+        }
+
+        .el-dialog__body {
+            padding: 20px;
+            color: #a8c0e1;
+
+            .el_body_content {
+                .dialog_title {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 16px;
+                    border-bottom: 1px solid rgba(255, 255, 255, .2);
+                    padding-bottom: 8px;
+
+
+                }
+
+                .item_list {
+                    display: flex;
+                    align-items: center;
+                    padding: 15px;
+                    font-size: 15px;
+
+                    .item_right {
+                        flex: 1;
+                        margin-left: 8px;
+                        color: #d3d6da;
+                        font-weight: 500;
+                    }
+                }
+            }
+
+            .el-input__inner {
+                background-color: #0d336a;
+                color: #fff;
+                border-color: rgba(47, 126, 245, 1);
+
+                &::placeholder {
+                    color: #fff;
+                }
+            }
+        }
+
+        .el-dialog__footer {
+            display: flex;
+            justify-content: center;
+
+            .dialog-footer {
+                display: flex;
+
+                .dialog-footer_btn {
+                    color: #fff;
+                    border-radius: 999px;
+                    padding: 3px 15px;
+                    border: 3px solid #1c53a2;
+                    cursor: pointer;
+                }
+
+                .black_btn {
+                    margin-right: 8px;
+                }
+            }
+
+        }
+    }
+
+}
+
+
 // 地图的tooltip
 ::v-deep .custom-tooltip-box {
     padding: 0;
     background-color: transparent !important;
 
     // 给子盒子自定义样式
-    .custom-tooltip-style {
+    .map_tooltip {
         background-image: url('../assets/images/v1.6_home/tooltip_kuang.png');
         background-size: 100% 100%;
         background-repeat: no-repeat;
         color: #fff;
         width: 365px;
-        padding: 0 10px 15px;
+        padding: 20px;
+        padding-top: 25px;
         box-sizing: border-box;
         position: relative;
 
 
 
-        .custom-tooltip-title {
-            width: 90%;
-            margin: 0 auto;
-            padding: 11px 0 10px 18px;
-            background-color: rgba(7, 50, 200, 1);
-            color: #fff;
-            line-height: 20px;
-            border-top-left-radius: 15px;
-            font-size: 20px;
+        .tooltip_title {
+            color: #B6CEEF;
+            line-height: 18px;
+            font-size: 16px;
             font-weight: 900;
             box-sizing: border-box;
             z-index: 2;
+
+
         }
 
-        .custom_tooltip_item {
+        .tooltip_location {
 
-            align-items: start !important;
+            display: flex;
+            align-items: center;
+            margin: 10px 5px;
 
+            .tooltip_title_item {
+                background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                -webkit-background-clip: text;
+                color: transparent;
+                font-size: 16px;
+                line-height: 16px;
+                margin-right: 8px;
+                padding-left: 8px;
+                position: relative;
+                box-sizing: border-box;
 
-            .custom_tooltip_icon {
-                margin-top: 12px;
+                &::before {
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-40%);
+                    display: block;
+                    content: '';
+                    width: 2px;
+                    height: 12px;
+                    background-color: #2F7EF5;
+                }
             }
 
-            .custom_tooltip_content {
-                display: flex;
-                padding-right: 8px;
-
-                .item_title {
-                    line-height: 35px !important;
-                }
-
-                .item_content {
-                    text-wrap: wrap;
-                    line-height: 35px !important;
-                }
+            .tooltip_start {
+                border-radius: 999px;
+                padding: 0px 9px;
+                color: rgba(255, 255, 255, .8);
+                background-color: #fabf49;
             }
 
 
         }
 
-        .xctitle {
-            font-size: 20px;
-            font-family: Microsoft YaHei;
-            font-weight: bold;
-            color: #FFFFFF;
-            margin-left: 30px;
+
+        .tooltip_info {
+            padding: 0 15px;
+
+            ul {
+                padding: 0;
+
+                li {
+                    list-style: none;
+                    display: flex;
+                    align-items: center;
+                    width: 100%;
+                    line-height: 30px;
+                    color: rgba(255, 255, 255, .8);
+
+                    .info_left {
+                        margin-right: 5px;
+                    }
+                }
+            }
         }
+
 
         .icon-list {
             display: flex;
-            justify-content: flex-end;
-            padding: 15px;
+            justify-content: flex-start;
+            padding: 0px 15px 10px;
             box-sizing: border-box;
 
             .icon {
-                width: 35px;
-                height: 35px;
+                width: 25px;
+                height: 25px;
                 background: rgba(4, 39, 138, 0.8);
                 border: 1px solid rgba(255, 255, 255, .2);
                 border-radius: 2px;
                 box-sizing: border-box;
-                margin: 0 4px;
                 cursor: pointer;
                 position: relative;
+                margin-right: 8px;
 
                 &::after {
                     display: block;
                     content: '';
                     width: 21px;
                     height: 19px;
-                    //   background-image: url('../assets/image/iconVideo.png');
+                    background-image: url('../assets/images/v1.6_home/视频\ \(1\).png');
                     background-size: 100% 100%;
                     background-repeat: no-repeat;
                     position: absolute;
@@ -1994,7 +1999,13 @@ export default {
 
                 &:nth-child(2) {
                     &::after {
-                        // background-image: url('../assets/image/iconLocation.png');
+                        background-image: url('../assets/images/v1.6_home/轨迹-01.png');
+                    }
+                }
+
+                &:nth-child(3) {
+                    &::after {
+                        background-image: url('../assets/images/v1.6_home/发送.png');
                     }
                 }
             }

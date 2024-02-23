@@ -13,8 +13,8 @@
             :key="cascaderKey" :options="DWList" @change="deptChange"
             :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
         </el-form-item>
-        <el-form-item label="" prop="accidentRoadId">
-          <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
+        <el-form-item label="" prop="roadId">
+          <el-select v-model="formInline.roadId" placeholder="请选择路线名称">
             <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
             </el-option>
           </el-select>
@@ -375,7 +375,7 @@ export default {
       formInline: {
         companyId: "",
         orgId: "",
-        accidentRoadId: "",
+        roadId: "",
         wreckerNumber: "",
         clearingVehicle: "",
         qzdate: "",
@@ -988,7 +988,7 @@ export default {
       this.formInline = {
         companyId: "",
         orgId: "",
-        accidentRoadId: "",
+        roadId: "",
         wreckerNumber: "",
         clearingVehicle: "",
         qzdate: "",
