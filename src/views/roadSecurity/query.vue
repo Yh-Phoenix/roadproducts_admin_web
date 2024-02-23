@@ -318,6 +318,18 @@ export default {
           width: 120,
         },
         {
+          title: "是否有异常情况",
+          field: "hasAbnormal",
+          align: "center",
+          width: 120,
+        },
+        {
+          title: "巡查人员",
+          field: "patrolUserName",
+          align: "center",
+          width: 180,
+        },
+        {
           title: "巡查时间",
           field: "rwksTime",
           slots: { default: "rwksTime" },
@@ -337,7 +349,7 @@ export default {
           title: "操作",
           slots: { default: "option" },
           align: "center",
-          // width: 180,
+          width: 200,
           fixed: "right"
         },
       ],
