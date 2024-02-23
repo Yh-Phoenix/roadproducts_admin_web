@@ -669,14 +669,14 @@ export default {
 
             let param = {
                 licensePlate: this.info.vehcli,
-                id:this.info.id,
-                vehicleType:this.info.type==1?'XC':'QZ',
-                userIds:String(user.userId),
-                userNames:String(user.userName),
-                project:this.maintenanceType
+                id: this.info.id,
+                vehicleType: this.info.type == 1 ? 'XC' : 'QZ',
+                userIds: String(user.userId),
+                userNames: String(user.userName),
+                project: this.maintenanceType
             }
-            vehicleMaintenanceRemind(param).then(res=>{
-                if (res.data==200) {
+            vehicleMaintenanceRemind(param).then(res => {
+                if (res.data == 200) {
                     this.$message.success('发送成功')
                     this.maintenanceType = ''
                 }
@@ -1595,6 +1595,7 @@ export default {
             this.mapChart = echarts.init(document.getElementById('map_div'));
             // 注册地图(数据放在axios返回对象的data中)
             echarts.registerMap("SHANXI", chinaJSON);
+            let series = []
             // this.pList = [
             //     { value: [113.36374, 36.178141], compony: '长治公司', type: 1 },
             //     { value: [113.849611, 40.005919], compony: '晋城公司', type: 1 },
@@ -1602,7 +1603,7 @@ export default {
             //     { value: [112.046445, 37.439448], compony: '测试公司', type: 2 },
             //     { value: [112.65043, 39.710017], compony: '吕梁南公司', type: 1 },
             // ]
-            this.series = this.pList.map(t => {
+            series = this.pList.map(t => {
                 return {
                     type: 'scatter',
                     coordinateSystem: 'geo',
@@ -1658,31 +1659,12 @@ export default {
                         },
                     },
                     zlevel: 1,
-                    tooltip: {
-                        show: false, //是否显示提示框组件，包括提示框浮层和 axisPointer。
-                        trigger: "item", //触发类型。item,axis,none
-                        enterable: true, //鼠标是否可进入提示框浮层中，默认为false，
-                        showContent: true, //是否显示提示框浮层
-                        triggerOn: "click", //提示框触发的条件(mousemove|click|none)
-                        // showDelay: 0, //浮层显示的延迟，单位为 ms，默认没有延迟，也不建议设置。在 triggerOn 为 'mousemove' 时有效。
-                        padding: [0, 0],
-                        position: 'bottom',
-                        hideDelay: 10, //浮层隐藏的延迟
-                        className: 'custom-tooltip-box',
-                        backgroundColor: "rgba(0,0,0,0)", //提示框浮层的背景颜色。
-                        borderColor: "rgba(0,0,0,0)",  //图形的描边颜色
-                        confine: true,//
-                        // alwaysShowContent: true,
-
-
-                    },
-
                 }
             })
 
 
             // 设置图标
-            this.series.map((t, i) => {
+            series.map((t, i) => {
                 if (this.pList[i].type == 1) {
                     t.symbol = 'image://' + require('@/assets/images/v1.6_home/xc_car.png')
                 } else {
@@ -1694,7 +1676,7 @@ export default {
 
             this.mapOption = {
                 tooltip: {
-                    show: false, //是否显示提示框组件，包括提示框浮层和 axisPointer。
+                    // show: true, //是否显示提示框组件，包括提示框浮层和 axisPointer。
                     trigger: "item", //触发类型。item,axis,none
                     enterable: true, //鼠标是否可进入提示框浮层中，默认为false，
                     showContent: true, //是否显示提示框浮层
@@ -1708,7 +1690,85 @@ export default {
                     borderColor: "rgba(0,0,0,0)",  //图形的描边颜色
                     confine: true,//
                     // alwaysShowContent: true,
+                    formatter: (o, ticket, callback) => {
+                        let data = o.data
+                        let str = ''
+                        let info = {}
+                        if (data.type == 1) {
+                            gettReportRoadInfo(data.id).then(res => {
+                                info.title = res.data.companyDesc + res.data.orgDesc
+                                info.vehcli = res.data.patrolNub
+                                info.typeName = '路网巡查'
+                                info.type = data.type
+                                info.statusName = res.data.statusName
+                                info.usrName = res.data.patrolUserName
+                                info.startTime = res.data.yksTime
+                                info.startTime = res.data.yksTime
+                                // console.log(res.data.childList[0]);
+                                info.location = res.data?.patrolRoadName
+                                info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
+                            })
 
+                        } else {
+                            getInfo(data.id).then(res => {
+                                info.title = res.data.company + res.data.orgDesc
+                                info.vehcli = res.data.wreckerNumber
+                                info.typeName = '清障救援'
+                                info.type = data.type
+                                info.statusName = res.data.statusName
+                                info.usrName = res.data.personnel
+                                info.startTime = res.data.yksTime
+                                info.location = res.data?.nodeList[0]?.locationName
+                                info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+                            })
+
+                        }
+                        getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode).then(res2 => {
+                            info.id = data.id
+                            info.speed = res2.data[0]?.speed
+                            this.info = info
+                            str = `
+                            <div class="map_tooltip">
+                    <div class="tooltip_title">${info.title}</div>
+                    <div class="tooltip_location">
+                     <span class="tooltip_title_item">${info.location}</span> 
+                     <span class="tooltip_start">${info.statusName}</span>    
+                    </div>
+
+                    <div class="tooltip_info">
+                        <ul>
+                            <li>
+                                <div class="info_left">任务类型:</div>
+                                <div class="info_right">${info.typeName}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">速度:</div>
+                                <div class="info_right">${info.speed}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
+                                <div class="info_right">${info.usrName}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
+                                <div class="info_right">${info.startTime}</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="icon-list">
+                         <div class="icon video" onClick="icon_click('video')"></div>
+                         <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
+                         <div class="icon send" onClick="icon_click('send')"></div>
+                      </div>
+
+                </div>
+
+                                `
+                            callback(ticket, str);
+                        })
+                        return '.'
+                    }
 
                 },
                 //地理坐标系组件。地理坐标系组件用于地图的绘制，支持在地理坐标系上绘制散点图，线集。
@@ -1763,20 +1823,18 @@ export default {
                     },
 
 
-
-
                 },
-                series: this.series,
+                series: series,
             };
 
             // 给地图上绑定点击事件
-            this.mapChart.on('click', function (params) {
-                // 判断是否点击的是地图上的车辆图标
-                if (params.componentSubType == "scatter") {
-                    // 把当前点的数据传过去 通过下面方法获取弹窗数据
-                    this.handlePoint(params.data)
-                }
-            }.bind(this))
+            // this.mapChart.on('click', function (params) {
+            //     // 判断是否点击的是地图上的车辆图标
+            //     if (params.componentSubType == "scatter") {
+            //         // 把当前点的数据传过去 通过下面方法获取弹窗数据
+            //         this.handlePoint(params.data)
+            //     }
+            // }.bind(this))
 
             this.mapChart.setOption(this.mapOption);
 
