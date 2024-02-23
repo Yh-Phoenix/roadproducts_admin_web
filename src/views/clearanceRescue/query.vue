@@ -862,11 +862,33 @@ export default {
       this.table.datas = res.rows;
 
       this.table.datas.map((d) => {
+
         d?.nodeList?.map((t) => {
           if ((t.optNotDrive == 1) & (t.rStatus == 1)) {
             d.qzfwf = 0;
           }
         });
+
+        // 如果没有清障用时就不需要执行下面判断了
+        if (!d.sumConsumeTime) {
+          d.sumConsumeTime = '-'
+          return
+        }
+
+        let flag = true
+        // 处理清障用时为NaN:NaN:NaN
+        d.sumConsumeTime.split(':').map(t => {
+          // 但凡有一个是NaN就不显示
+          if (t == 'NaN') {
+            flag = false
+          }
+        })
+
+        // 替换成 -
+        if (!flag) {
+          d.sumConsumeTime = '-'
+        }
+
       });
       // console.log(this.table.datas);
       this.table.page.total = res.total;

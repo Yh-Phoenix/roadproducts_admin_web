@@ -71,7 +71,7 @@ export default {
     margin: 0 auto;
     display: flex;
     align-items: center;
-    background-color: #017aeb;
+    // background-color: #017aeb;
 
     & .sidebar-logo {
       width: 32px;
