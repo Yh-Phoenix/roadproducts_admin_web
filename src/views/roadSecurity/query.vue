@@ -3,51 +3,46 @@
   <div class="app-container">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="单位名称" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择" @change="deptTreeChange">
+        <el-form-item label="" prop="companyId">
+          <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称" @change="deptTreeChange">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="部门名称" prop="orgId">
-          <el-cascader :show-all-levels="false" :key="cascaderKey" :options="orgList" @change="handleChange"
-            :props="{ value: 'id' }" ref="cascader"></el-cascader>
+        <el-form-item label="" prop="orgId">
+          <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
+            @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
         </el-form-item>
 
-        <el-form-item label="巡查路段" prop="patrolRoadId">
-          <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择">
+        <el-form-item label="" prop="patrolRoadId">
+          <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择巡查路段">
             <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="" prop="optReturn">
+          <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
+        </el-form-item>
+        <el-form-item label="" prop="status">
+          <el-select v-model="formInline.status" clearable placeholder="请选择任务状态">
+            <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
+              :value="item.dictValue"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="巡查时间" prop="xcdate">
-
           <!-- <el-date-picker v-model="xcdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
             end-placeholder="结束日期" @change="dateChange">
           </el-date-picker> -->
-
           <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="date" placeholder="开始日期">
           </el-date-picker>
           <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="date" placeholder="结束日期">
           </el-date-picker>
 
         </el-form-item>
-        <el-form-item label="巡查车号" prop="optReturn">
-          <el-input v-model="formInline.patrolNub"></el-input>
+        <el-form-item label="">
+          <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
-        <el-form-item label="任务状态" prop="status">
-          <el-select v-model="formInline.status" clearable placeholder="请选择">
-            <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
-              :value="item.dictValue"></el-option>
-          </el-select>
+        <el-form-item label="">
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item>
-
-        <el-row style="width: 50%;margin-bottom: 10px;">
-          <el-col :span="3">
-            <el-button type="primary" @click="getData">查询</el-button>
-          </el-col>
-          <el-col :span="3">
-            <el-button @click="resetForm('ruleForm')">重置</el-button>
-          </el-col>
-        </el-row>
         <el-row style="width: 50%;margin-bottom: 10px;">
           <el-col :span="3">
             <el-button type="primary" @click="addNew">添加</el-button>
@@ -64,12 +59,10 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
+      <vxe-grid highlight-hover-row stripe border max-height="650" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
         @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
         @checkbox-all="selectAllCheckboxChange">
-
-
         <template #endMileage="{ row }">
           {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
         </template>
@@ -85,6 +78,12 @@
             <el-col :span="8">
               <el-button type="text" @click="handleDetail(row, 'info')">查看</el-button>
             </el-col>
+            <el-col :span="8" v-if="[0, 1, 2, 5].includes(Number(row.status))">
+              <el-button v-hasPermi="['roadSecurity:query:edit']" type="text" @click="handleEdit(row)">修改</el-button>
+            </el-col>
+            <el-col :span="8" v-if="[0, 1, 2, 5].includes(Number(row.status))">
+              <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
+            </el-col>
             <el-col :span="8" v-if="row.status == '4'">
               <el-button type="text" @click="handlePrint(row)">打印</el-button>
             </el-col>
@@ -92,17 +91,15 @@
               <el-button type="text" @click="handleFallback(row)"
                 v-hasPermi="['roadSecurity:query:return']">回退</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status == '0' || row.status == '1' || row.status == '2' || row.status == '5'">
-              <el-button v-hasPermi="['roadSecurity:query:edit']" type="text" @click="handleEdit(row)">修改</el-button>
-            </el-col>
-            <el-col :span="8" v-if="row.status == '0' || row.status == '1' || row.status == '2'">
-              <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
-            </el-col>
+          
             <el-col :span="8" v-if="row.status == '3'">
               <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
                 @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
           </el-row>
+        </template>
+        <template #status="{ row }">
+          <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
         </template>
         <template #rwksTime="{ row }">
           {{ row.rwksTime + "~" + row.rwjsTime }}
@@ -125,7 +122,6 @@ import {
   cancelTReportRoadInfoRemove,
 } from "@/api/roadSecurity/index.js";
 import {
-  getDeptList,
   gettVehicleInfo,
   getMainRoadInfoList,
   getDeptListByUser,
@@ -161,6 +157,7 @@ export default {
   },
   data() {
     return {
+      statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       // 存放复选框选中数据的id
@@ -266,65 +263,81 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 40 },
-        { type: 'seq', width: 50, title: "序号", align: "center", },
+        { type: 'checkbox', width: 80, align: "center", fixed: "left", },
+        { type: 'seq', width: 80, title: "序号", align: "center", fixed: "left", },
         {
           title: "单位名称",
           field: "companyDesc",
           align: "center",
+          width: 150,
+          fixed: "left"
         },
         {
           title: "部门名称",
           field: "orgDesc",
           align: "center",
+          fixed: "left",
+          width: 120,
         },
         {
           title: "巡查路段",
           field: "patrolRoadName",
           align: "center",
+          width: 200,
         },
         {
           title: "巡查车号",
           field: "patrolNub",
           align: "center",
+          width: 200,
         },
         {
           title: "签发领导",
           field: "signer",
           align: "center",
+          width: 120,
         },
         {
           title: "趟次名称",
           field: "patrolTimesName",
           align: "center",
+          width: 120,
         },
         {
           title: "出车里程",
           field: "startMileage",
           align: "center",
+          width: 120,
         },
         {
           title: "收车里程",
           // field: "endMileage",
           slots: { default: "endMileage" },
           align: "center",
+          width: 120,
         },
         {
           title: "巡查时间",
           field: "rwksTime",
           slots: { default: "rwksTime" },
           align: "center",
+          width: 250,
           sortable: true,
         },
         {
           title: "状态",
           field: "statusName",
+          slots: { default: "status" },
           align: "center",
+          width: 120,
+          fixed: "right"
         },
         {
           title: "操作",
           slots: { default: "option" },
           align: "center",
+          width: 200,
+          fixed: "right"
         },
       ],
     };
@@ -571,6 +584,7 @@ export default {
       this.cascaderKey = 0;
       this.$refs.cascader.checkedValue = [];
       this.xcdate = []
+      this.getData();
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage;

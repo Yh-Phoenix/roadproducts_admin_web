@@ -21,8 +21,8 @@
 
                             <div class="message_content_left">
                                 <div class="top_message">
-                                    <i class="message_icon"></i>
-                                    <span class="message_text" :title="t.content">{{ t.content }}</span>
+                                    <i :class="{ message_icon:t.isRead,message_iconred:!t.isRead}"></i>
+                                    <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：{{ t.senderName }}</span>
@@ -1337,7 +1337,28 @@ export default {
                                         border-radius: 50%;
                                     }
                                 }
+                                .message_iconred {
+                                    display: inline-block;
+                                    width: 14px;
+                                    height: 14px;
+                                    border-radius: 50%;
+                                    background-color: #f87570;
+                                    position: relative;
+                                    margin-right: 5px;
 
+                                    &::before {
+                                        width: 7px;
+                                        height: 7px;
+                                        display: inline-block;
+                                        content: '';
+                                        position: absolute;
+                                        left: 50%;
+                                        top: 50%;
+                                        transform: translate(-50%, -50%);
+                                        background-color: #f10909;
+                                        border-radius: 50%;
+                                    }
+                                }
                                 .message_text {
                                     max-width: 700px;
                                     overflow: hidden;

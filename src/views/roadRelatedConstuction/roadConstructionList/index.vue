@@ -3,34 +3,32 @@
   <div class="app-container">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-
-
-        <el-form-item label="单位名称：" prop="companyId">
+        <el-form-item label="" prop="companyId">
           <el-select @change="companyChange" v-model="formInline.companyId" clearable placeholder="请选择单位名称">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
 
-        <el-form-item label="监管中队" prop="regulatoryDeptId">
+        <el-form-item label="" prop="regulatoryDeptId">
           <el-cascader placeholder="请选择监管中队" v-model="formInline.regulatoryDeptId" popper-class="cascader" ref="cascader"
             :key="cascaderKey" :options="DWList" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
             expand-trigger="hover"></el-cascader>
         </el-form-item>
 
-        <el-form-item label="项目名称：" prop="projectName">
+        <el-form-item label="" prop="projectName">
           <el-input v-model="formInline.projectName" clearable placeholder="请输入项目名称"></el-input>
         </el-form-item>
 
 
 
-        <el-form-item label="项目类型：" prop="type">
+        <el-form-item label="" prop="type">
           <el-select v-model="formInline.type" clearable placeholder="请选择项目类型">
             <el-option v-for="item in dict.type.road_construct_type" :key="item.value" :label="item.label"
               :value="item.value"></el-option>
           </el-select>
         </el-form-item>
 
-        <el-form-item label="工单状态：" prop="status">
+        <el-form-item label="" prop="status">
           <el-select v-model="formInline.status" placeholder="请选择工单状态" clearable>
             <el-option v-for="item in dict.type.road_construct_status" :key="item.value" :label="item.label"
               :value="item.value">
@@ -51,19 +49,6 @@
             v-model="formInline.establishDate[1]" type="date" placeholder="结束日期">
           </el-date-picker>
         </el-form-item>
-
-
-
-
-        <el-row>
-          <el-form-item>
-            <el-button type="primary" @click="getData">查询</el-button>
-          </el-form-item>
-          <el-form-item>
-            <el-button @click="resetForm('ruleForm')">重置</el-button>
-          </el-form-item>
-        </el-row>
-
         <el-row>
           <el-form-item>
             <el-button v-hasPermi="['roadRelatedConstuction:report']" type="primary"
@@ -79,6 +64,15 @@
         </el-row>
 
       </el-form>
+      <!-- 查询 -->
+      <el-form :inline="true">
+        <el-form-item>
+          <el-button type="primary" @click="getData">查询</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
+      </el-form>
     </div>
     <!-- 表格数据 -->
     <div>
@@ -86,44 +80,38 @@
       <vxe-grid @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" :cell-style="cellStyle"
         highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
-
+        <template #status="{ row }">
+          <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc }}</el-tag>
+        </template>
         <template #date="{ row }">
           {{ row.constructStartTime }}-{{ row.constructEndTime }}
         </template>
-
         <template #option="{ row }">
-
           <el-col :span="6">
             <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']" @click="handleDetail(row)"
               class="click-sapn">查看</span>
           </el-col>
-
           <el-col :span="6" v-if="row.status == 0 || row.status == 1">
             <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
           </el-col>
-
+          <el-col :span="12" v-if="row.status == 0 || row.status == 1">
+            <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
+              @click="toMaterialUploadDetails(row)" class="click-sapn">材料上传</span>
+          </el-col>
 
           <el-col :span="6" v-if="row.status == 3">
             <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']" @click="handleDetail(row, 'edit')"
               class="click-sapn">审核</span>
           </el-col>
 
-
           <el-col :span="6" v-if="row.status == 4">
             <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
               class="click-sapn">回退</span>
-          </el-col>
-
-          <el-col :span="12" v-if="row.status == 0 || row.status == 1">
-            <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
-              @click="toMaterialUploadDetails(row)" class="click-sapn">材料上传</span>
           </el-col>
           <el-col :span="12" v-if="row.status == 6">
             <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
               @click="toLicenseUploadDetails(row)" class="click-sapn">许可上传</span>
           </el-col>
-
-
         </template>
 
       </vxe-grid>
@@ -159,6 +147,7 @@ export default {
   },
   data() {
     return {
+      statusColorArr: ['#FFC656', '#EE2626', '', '#E78911', '#33B388', '', '', '', '#E78911'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       // 当前复选框选中数据的id
@@ -246,61 +235,72 @@ export default {
         datas: [{ businessId: "1" }],
       },
       columns: [
-        { type: 'checkbox', width: 40 },
-        { type: 'seq', width: 50, title: "序号", align: "center", },
+        { type: 'checkbox', width: 80, align: "center", fixed: "left", },
+        { type: 'seq', width: 80, title: "序号", align: "center", fixed: "left", }, ,
         {
           title: "单位名称",
           field: "companyName",
           align: "center",
+          fixed: "left",
+          width: 150,
         },
         {
           title: "监管中队",
           field: "regulatoryDeptName",
           align: "center",
+          fixed: "left",
+          width: 120,
         },
         {
           title: "项目类型",
           field: "typeValue",
           align: "center",
+          width: 120,
         },
         {
           title: "项目名称",
           field: "projectName",
           align: "center",
+          width: 200,
         },
         {
           title: "建设单位",
           field: "buildOrgName",
           align: "center",
+          width: 200,
         },
         {
           title: "施工单位",
           field: "constructOrgName",
           align: "center",
+          width: 200,
         },
         // {
         //   title: "施工地点",
         //   field: "place",
         //   align: "center",
         // },
-
-
         {
           title: "施工日期",
           // field: "constructStartTime",
           slots: { default: "date" },
           align: "center",
+          width: 150,
         },
         {
           title: "状态",
           field: "statusDesc",
+          slots: { default: "status" },
           align: "center",
+          fixed: "right",
+          width: 120,
         },
         {
           title: "操作",
           slots: { default: "option" },
           align: "center",
-          width: 200,
+          fixed: "right",
+          width: 200
         },
       ],
 
@@ -342,7 +342,7 @@ export default {
         this.$message.warning('请选择结束时间')
         return
       }
-      
+
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -517,6 +517,9 @@ export default {
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();
+      this.table.page.currentPage = 1;
+      this.table.page.pageSize = 10;
+      this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage;
@@ -527,7 +530,9 @@ export default {
       if (!this.isMyView) {
         this.formInline.statusList = undefined
       }
-
+      if (this.formInline.status || this.formInline.status == '0') {
+        this.formInline.statusList = [this.formInline.status]
+      }
       if (this.formInline.establishDate[1] && !this.formInline.establishDate[0]) {
         this.$message.warning('请选择开始时间')
         return
@@ -536,7 +541,6 @@ export default {
         this.$message.warning('请选择结束时间')
         return
       }
-
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -579,6 +583,10 @@ export default {
 }
 </style>
 <style lang="scss" scoped>
+.params {
+  display: flex;
+}
+
 .app-container {
   background-color: #fff;
 

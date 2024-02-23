@@ -84,6 +84,14 @@ export function getInfo(id) {
     method: 'get',
   })
 }
+// 修改清障记事
+export function changeReCord(data){
+  return  request({
+    url:'/roadProducts/clearanceRescue/saveClearanceRecord',
+    data,
+    method:"post"
+  })
+}
 // 清障救援管理新增
 export function addClearanceRescue(data, url) {
   return request({
@@ -172,7 +180,7 @@ export function getgdList(data) {
     data: data
   })
 }
-// 回访提交
+// 回访提交(详情编辑)
 export function editHF(data) {
   return request({
     url: `/roadProducts/clearanceRescue/edit`,

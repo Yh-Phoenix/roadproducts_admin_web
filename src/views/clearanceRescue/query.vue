@@ -3,27 +3,43 @@
   <div class="app-container">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="所属公司" prop="companyId">
+        <el-form-item label="" prop="companyId">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司" @change="companyChange">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="部门名称" prop="orgId">
-          <el-cascader v-model="formInline.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey"
-            :options="DWList" @change="deptChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-            expand-trigger="hover"></el-cascader>
+        <el-form-item label="" prop="orgId">
+          <el-cascader placeholder="请选择部门名称" v-model="formInline.orgId" popper-class="cascader" ref="cascader"
+            :key="cascaderKey" :options="DWList" @change="deptChange"
+            :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
         </el-form-item>
-        <el-form-item label="路线名称" prop="accidentRoadId">
+        <el-form-item label="" prop="accidentRoadId">
           <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
             <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="清障车牌号" prop="wreckerNumber">
-          <el-input v-model="formInline.wreckerNumber" placeholder="请输入" clearable />
+        <el-form-item label="" prop="status">
+          <el-select v-model="formInline.status" clearable placeholder="请选择工单状态">
+            <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
+              "></el-option>
+          </el-select>
         </el-form-item>
-        <el-form-item label="被清车号" prop="clearingVehicle">
-          <el-input v-model="formInline.clearingVehicle" placeholder="请输入" clearable />
+        <el-form-item label="" prop="isEmptyDriving">
+          <el-select v-model="formInline.isEmptyDriving" clearable placeholder="是否空驶">
+            <el-option v-for="item in isEmptyList" :key="item.id" :label="item.label" :value="item.val"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="" prop="isChargeFees">
+          <el-select v-model="formInline.isChargeFees" clearable placeholder="是否收取费用">
+            <el-option v-for="item in isChargeFeesList" :key="item.id" :label="item.label" :value="item.val"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="" prop="wreckerNumber">
+          <el-input v-model="formInline.wreckerNumber" placeholder="请输入清障车牌号" clearable />
+        </el-form-item>
+        <el-form-item label="" prop="clearingVehicle">
+          <el-input v-model="formInline.clearingVehicle" placeholder="请输入被清车号" clearable />
         </el-form-item>
         <el-form-item label="清障出车时间" prop="">
 
@@ -41,30 +57,6 @@
           </el-date-picker>
 
         </el-form-item>
-        <el-form-item label="工单状态" prop="status">
-          <el-select v-model="formInline.status" clearable placeholder="请选择">
-            <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
-              "></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="是否空驶" prop="isEmptyDriving">
-          <el-select v-model="formInline.isEmptyDriving" clearable placeholder="请选择">
-            <el-option v-for="item in isEmptyList" :key="item.id" :label="item.label" :value="item.val"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="是否收取费用" prop="isChargeFees">
-          <el-select v-model="formInline.isChargeFees" clearable placeholder="请选择">
-            <el-option v-for="item in isChargeFeesList" :key="item.id" :label="item.label" :value="item.val"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-row style="width: 50%;margin-bottom: 10px;">
-          <el-col :span="3">
-            <el-button type="primary" @click="getData">查询</el-button>
-          </el-col>
-          <el-col :span="3">
-            <el-button @click="resetForm('ruleForm')">重置</el-button>
-          </el-col>
-        </el-row>
         <el-row style="width: 50%;margin-bottom: 10px;">
           <el-col :span="3">
             <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
@@ -78,12 +70,21 @@
           </el-col>
         </el-row>
       </el-form>
+      <!-- 查询 -->
+      <el-form :inline="true">
+        <el-form-item>
+          <el-button type="primary" @click="getData">查询</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="resetForm('ruleForm')">重置</el-button>
+        </el-form-item>
+      </el-form>
     </div>
     <!-- 表格数据 -->
     <div>
       <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
-        stripe resizable auto-resize max-height="600" @page-change="handlePageChange" :pager-config="table.page"
-        :loading="table.loading" :columns="columns" :data="table.datas">
+        stripe border max-height="600" @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading"
+        :columns="columns" :data="table.datas">
         <template #rescuedWreckerNumber="{ row }">
           {{
             row.rescueVehicleList
@@ -105,21 +106,22 @@
               <el-button type="text" @click="handleFallback(row)"
                 v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
             </el-col>
-            <el-col :span="8"
-              v-if="row.status == '0' || row.status == '1' || row.status == '2' || row.status == '3' || row.status == '4' || row.status == '9' || row.status == '7'">
+            <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7,].includes(Number(row.status))">
               <el-button type="text" @click="handleEdit(row)">修改</el-button>
             </el-col>
-            <el-col :span="8"
-              v-if="row.status == '0' || row.status == '1' || row.status == '2' || row.status == '3' || row.status == '4'">
+            <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7].includes(Number(row.status))">
               <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
             </el-col>
             <el-col :span="8" v-if="row.status == '5'">
               <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
                 @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status == '6' || row.status == '5'">
+            <el-col :span="8" v-if="row.status == '6' && row.clearanceRescueInvoice.status == 0">
               <el-button type="text" @click="handleInvoicing(row)"
                 v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
+            </el-col>
+            <el-col :span="8" v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2">
+              <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
             </el-col>
             <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
               <el-button @click="toEdit(row)" type="text">回访</el-button>
@@ -127,9 +129,9 @@
           </el-row>
         </template>
 
-        <!-- <template #status="{ row }">
-          {{ row.status == 8 ? "已取消" : "已完结" }}
-        </template> -->
+        <template #status="{ row }">
+          <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
+        </template>
         <!-- 清障车信息 -->
         <template #wreckerNumber="{ row }">
           {{ row.wreckerNumber }} - {{ row.driver }}
@@ -188,7 +190,51 @@
           <el-button type="primary" @click="handleSave">确 定</el-button>
         </div>
       </el-dialog>
+      <!-- 修改费用弹窗 -->
+      <el-dialog :title="'修改清障救援费用'" width="750px" :visible.sync="dialogFreeVisible">
 
+        <el-form ref="FreeArr" :model="FreeArr" label-width="140px">
+
+          <el-form-item label="是否收取费用">
+            <el-radio v-model="FreeArr.isChargeFees" :label="Number(1)">是</el-radio>
+            <el-radio v-model="FreeArr.isChargeFees" :label="Number(2)">否</el-radio>
+          </el-form-item>
+          <el-form-item label="未收取费用原因：" prop="notChargeFeesReason" :rules="{ required: true, message: '请输入未收取费用原因', trigger: 'blur' }" v-if="FreeArr.isChargeFees == 2" key="notChargeFeesReason">
+            <el-input v-model="FreeArr.notChargeFeesReason" type="textarea" placeholder="请输入" />
+          </el-form-item>
+          <div v-for="(item, index) in FreeArr.rescueCostList" :key="index">
+            <div class="B_R_title">被救援车辆 | {{ item.carOwnerPlate }}</div>
+            <el-form-item label="清障救援费用" :prop="'rescueCostList['+index+'].baseCost'" :rules="{ required: true, message: '请输入清障救援费用', trigger: 'blur' }">
+              <el-input style="width: 450px;" v-model="item.baseCost" @input="clearFreeChange(index)"><i slot="suffix"
+                  style="font-style:normal;margin-right: 10px;">元</i></el-input>
+            </el-form-item>
+            <el-form-item label="修改金额原因"  v-if="item.changeFreeReason" :prop="'rescueCostList['+index+'].remark'" :rules="{ required: true, message: '请输入修改金额原因', trigger: 'blur' }" :key="'rescueCostList['+index+'].remark'">
+              <el-input style="width: 450px;" v-model="item.remark" placeholder="请输入修改金额原因"></el-input>
+            </el-form-item>
+            <el-form-item label="其他救援费用">
+              <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i slot="suffix"
+                  style="font-style:normal;margin-right: 10px;">元</i></el-input>
+            </el-form-item>
+            <el-form-item label="当前车辆总计">
+              <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i slot="suffix"
+                  style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
+            </el-form-item>
+          </div>
+          <div>
+            <div class="B_R_title" style="width: 44px;">合计</div>
+            <el-form-item label="总计(实收金额)">
+              <el-input style="width: 450px;" v-model="FreeArr.qzfwf" placeholder="自动计算无需填写" disabled><i slot="suffix"
+                  style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
+            </el-form-item>
+          </div>
+        </el-form>
+
+
+        <div slot="footer" class="dialog-footer">
+          <el-button @click="cancelChangeFree">返回</el-button>
+          <el-button type="primary" @click="cofirmChangeFree('FreeArr')">确 定</el-button>
+        </div>
+      </el-dialog>
 
     </div>
     <!--  -->
@@ -214,10 +260,12 @@ import {
   delClearanceRescueList1,
   addInvoice,
   cancelClearanceRescueList,
-  invoiceInfo
+  editHF,
+  getInfo,
+  changeReCord
 } from "@/api/clearanceRescue/index.js";
+import {mapGetters} from 'vuex';
 import {
-  getDeptList,
   getDictList,
   getDeptListByUser,
   workOrderFallback,
@@ -259,6 +307,21 @@ export default {
   },
   data() {
     return {
+      flag:false,
+      statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
+      // 修改费用对象
+      FreeArr: {
+        workNumber:null,
+        isChargeFees: null,
+        notChargeFeesReason: null,
+        rescueCostList: null,
+        qzfwf: null,
+        id:null
+      },
+      // 费用判断数组
+      ComfirmfreeArr:[],
+      // 修改费用弹窗
+      dialogFreeVisible: false,
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       qzdate: null,
@@ -289,7 +352,6 @@ export default {
       filesList: [],
       // 用来存储详情
       param: {},
-
       rules: {
         bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
         invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
@@ -377,76 +439,92 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 40 },
-        { type: 'seq', width: 50, title: "序号", align: "center", },
+        { type: 'checkbox', width: 80, align: "center", fixed: "left", },
+        { type: 'seq', width: 80, title: "序号", align: "center", fixed: "left", },
         {
           title: "单位名称",
           field: "company",
           align: "center",
+          fixed: "left",
+          width: 150,
         },
         {
           title: "部门名称",
           field: "orgDesc",
           align: "center",
+          fixed: "left",
+          width: 120,
         },
         {
           title: "清障路段",
           field: "section",
           align: "center",
+          width: 200,
         },
         {
           title: "清障车信息",
           // field: "wreckerNumber",
           slots: { default: 'wreckerNumber' },
           align: "center",
+          width: 250,
         },
         {
           title: "清障人员",
           field: "personnel",
           align: "center",
+          width: 250,
         },
         {
           title: "被清理车辆",
           slots: { default: "rescuedWreckerNumber" },
           // field: "rescuedWreckerNumber",
           align: "center",
+          width: 200,
         },
         {
           title: "清障出车时间",
           field: "yksTime",
           align: "center",
+          width: 200,
         },
         {
           title: "清障服务费",
           field: "qzfwf",
           align: "center",
+          width: 200,
         },
         {
           title: "清障用时",
           field: "sumConsumeTime",
           align: "center",
+          width: 120,
         },
         {
           title: "是否空驶",
           field: "optNotDriveName",
           align: "center",
+          width: 120,
         },
         {
           title: "是否收取费用",
           slots: { default: "free" },
           align: "center",
+          width: 120,
         },
         {
           title: "状态",
           field: "statusName",
-          // slots: { default: "status" },
+          slots: { default: "status" },
           align: "center",
+          fixed: "right",
+          width: 120,
         },
         {
           title: "操作",
           slots: { default: "option" },
           align: "center",
-          width: '172'
+          fixed: "right",
+          width: 200
         },
       ],
 
@@ -458,6 +536,7 @@ export default {
     // if (this.$route.query.statusList) {
     //   this.formInline.status = this.$route.query.statusList
     // }
+    this.flag = true
     this.getDptData();
     this.getData();
     this.getstateList();
@@ -466,7 +545,111 @@ export default {
       this.statusList = res.data
     })
   },
+  activated() {
+    console.log(this.flag)
+    if(!this.flag){
+      this.getData();
+    }
+  },
   methods: {
+    // 取消修改清障救援费用
+    cancelChangeFree() {
+      this.dialogFreeVisible = false
+      this.FreeArr = {
+        workNumber:null,
+        isChargeFees: null,
+        notChargeFeesReason: null,
+        rescueCostList: null,
+        qzfwf: null,
+        id:null
+      }
+      this.ComfirmfreeArr = []
+    },
+    // 确定修改清障救援费用
+     cofirmChangeFree(formName) {
+      this.$refs[formName].validate( async (valid) => {
+        if(valid){
+          // 判断是否选择了收取费用
+          if(this.FreeArr.isChargeFees == 1){
+            // 获取详情里面的清障记事数据
+            const res = await getInfo(this.FreeArr.id)
+            let clearanceRecordList = res.data.clearanceRecordList
+            let nowTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
+            let node = {
+            businessId: this.FreeArr.workNumber,
+            businessType: "QZ_JS",
+            hasNext: "0",
+            id: null,
+            processId: 7,
+            processStatus: null,
+            processTime: null,
+            processType: "其他",
+            rId: this.FreeArr.id,
+            status: null,
+            systemMsg: null,
+            userId: null,
+            userName: null,
+            }
+            // 判断是1辆救援车还是多辆救援车
+            if(this.FreeArr.rescueCostList.length ==1){
+              node.systemMsg = `${nowTime}由${this.userInfo.nickName}收回被救援车辆${this.FreeArr.rescueCostList[0].carOwnerPlate}剩余应收${this.FreeArr.qzfwf}元`
+            }else if(this.FreeArr.rescueCostList.length >1){
+              let msg = ''
+              this.FreeArr.rescueCostList.map((item)=>{
+                msg = msg + '被救援车辆'+item.carOwnerPlate+'剩余应收'+item.totalCost+'元,'
+              })
+              node.systemMsg = `${nowTime}由${this.userInfo.nickName}收回${msg}应收总计${this.FreeArr.qzfwf}元`
+            }
+            clearanceRecordList.push(node)
+            await changeReCord(clearanceRecordList)
+          }
+         await editHF(this.FreeArr).then(res=>{
+          if(res.code == 200){
+            this.$message.success('操作成功！')
+            this.cancelChangeFree()
+            this.getData()
+          }
+         })
+
+        }
+      })
+    },
+    // 清障费用修改
+    clearFreeChange(index) {
+      if(Number(this.FreeArr.rescueCostList[index].baseCost)!= this.ComfirmfreeArr[index]){
+        this.FreeArr.rescueCostList[index].changeFreeReason = true
+      }else{
+        this.FreeArr.rescueCostList[index].changeFreeReason = false
+      }
+      this.FreeArr.rescueCostList[index].totalCost = Number(this.FreeArr.rescueCostList[index].baseCost) + Number(this.FreeArr.rescueCostList[index].otherCost)
+      this.getTotalFwf()
+    },
+    //其他费用修改
+    otherCostChange(index){
+      this.FreeArr.rescueCostList[index].totalCost = Number(this.FreeArr.rescueCostList[index].baseCost) + Number(this.FreeArr.rescueCostList[index].otherCost)
+      this.getTotalFwf()
+    },
+    // 清障服务费总计
+    getTotalFwf() {
+      let num = 0
+      this.FreeArr.rescueCostList.map((item) => {
+        num += Number(item.totalCost)
+      })
+      this.FreeArr.qzfwf = num
+    },
+    // 更新费用按钮点击事件
+    handleUpdateFree(row) {
+      this.FreeArr.workNumber = row.workNumber
+      this.FreeArr.id = row.id
+      this.FreeArr.isChargeFees = row.isChargeFees
+      this.FreeArr.notChargeFeesReason = row.notChargeFeesReason
+      this.FreeArr.rescueCostList = JSON.parse(JSON.stringify(row.rescueCostList))
+      this.FreeArr.rescueCostList.map((item)=>{
+        this.ComfirmfreeArr.push(Number(item.baseCost))
+      })
+      this.FreeArr.qzfwf = row.qzfwf
+      this.dialogFreeVisible = true
+    },
     // 出车时间改变
     dateChange(e) {
       this.formInline.departureBeginTime = moment(e[0]).format('yyyy-MM-DD HH:mm:ss')
@@ -571,7 +754,9 @@ export default {
         this.resetForm('form')
         this.imgsList = []
         this.filesList = []
-        this.getData()
+        setTimeout(() => {
+          this.getData()
+        }, 1000)
       }
     },
     // 回访
@@ -894,15 +1079,42 @@ export default {
       this.table.page.total = res.total;
       this.table.loading = false;
       this.isMyView = false
-
-
-
+      this.flag = false
     },
   },
+  computed:{
+    ...mapGetters(["userInfo"]),
+  }
 };
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+.params {
+  display: flex;
+}
+
+.B_R_title {
+  position: relative;
+  font-weight: 900;
+  width: 170px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  color:#333333;
+  margin-left: 12px;
+  &::before {
+    position: absolute;
+    content: '';
+    width: 3px;
+    height: 14px;
+    left: 0;
+    top: 30%;
+    display: block;
+    background-color: #349DFF;
+    border-radius: 1px;
+  }
+}
+</style>
 <style>
 .cascader .el-cascader-panel .el-radio {
   width: 100%;
