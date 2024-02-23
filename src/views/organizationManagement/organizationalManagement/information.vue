@@ -370,7 +370,7 @@ export default {
                         gsName: '小计',
                         ddNum: 11,
                         lbNum: 125,
-                        zdNum: 16,
+                        zdNum: 20,
                         zdzbNum: 231,
                         qzNum: 120,
                         type: 2
@@ -380,11 +380,10 @@ export default {
                         gsName: '合计',
                         ddNum: 23,
                         lbNum: 237,
-                        zdNum: 107,
+                        zdNum: 111,
                         zdzbNum: 1736,
                         qzNum: 414,
                         type: 2
-
                     },
                 ],
 
@@ -697,7 +696,7 @@ export default {
                 gsName: '小计',
                 ddNum: 11,
                 lbNum: 125,
-                zdNum: 16,
+                zdNum: 20,
                 zdzbNum: 231,
                 qzNum: 120,
                 type: 2
@@ -707,7 +706,7 @@ export default {
                 gsName: '合计',
                 ddNum: 23,
                 lbNum: 237,
-                zdNum: 107,
+                zdNum: 111,
                 zdzbNum: 1736,
                 qzNum: 414,
                 type: 2
@@ -1073,7 +1072,7 @@ export default {
                         gsName: '小计',
                         ddNum: 11,
                         lbNum: 125,
-                        zdNum: 16,
+                        zdNum: 20,
                         zdzbNum: 231,
                         qzNum: 120,
                         type: 2
@@ -1083,7 +1082,7 @@ export default {
                         gsName: '合计',
                         ddNum: 23,
                         lbNum: 237,
-                        zdNum: 107,
+                        zdNum: 111,
                         zdzbNum: 1736,
                         qzNum: 414,
                         type: 2
