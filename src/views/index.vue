@@ -3,8 +3,10 @@
 
         <div class="params">
             <el-form :inline="true" :model="formInline">
+
+
                 <el-row>
-                    <el-col :span="5" v-if="isPower">
+                    <!-- <el-col :span="5" v-if="isPower">
                         <el-form-item label-width="100px" label="公司类型" prop="companyType">
                             <el-select @change="selectOrgType" v-model="formInline.companyType" clearable
                                 placeholder="选择公司">
@@ -20,6 +22,15 @@
                                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
                             </el-select>
+                        </el-form-item>
+                    </el-col> -->
+
+                    <el-col :span="5">
+                        <el-form-item label="公司名称：" prop="companyId">
+                            <el-cascader clearable v-model="formInline.companyId" popper-class="cascader" ref="cascader"
+                                :key="cascaderKey" :options="DWList" @change="handleChange"
+                                :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                                expand-trigger="hover"></el-cascader>
                         </el-form-item>
                     </el-col>
 
@@ -48,7 +59,7 @@
                             <div class="roadTop_one">
                                 <span class="roadTop_span">签发任务总次数</span>
                                 <p class="roadTop_p">{{ roadData.totalCnt | formatNum }}</p>
-                                <div class="roadTop_div">
+                                <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
                                     </span>
@@ -58,12 +69,12 @@
                                     <span class="up_arrow">
 
                                     </span>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="roadTop_one roadTop_two">
                                 <span class="roadTop_span">已完成次数</span>
                                 <p class="roadTop_p">{{ roadData.completedCnt | formatNum }}</p>
-                                <div class="roadTop_div">
+                                <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
                                     </span>
@@ -73,7 +84,7 @@
                                     <span class="down_arrow">
 
                                     </span>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="roadTop_one roadTop_three">
                                 <div class="roadTop_three_div">
@@ -88,7 +99,7 @@
                                 </p>
 
 
-                                <div class="roadTop_div">
+                                <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
                                     </span>
@@ -98,7 +109,7 @@
                                     <span class="down_arrow">
 
                                     </span>
-                                </div>
+                                </div> -->
 
                             </div>
                         </div>
@@ -106,7 +117,7 @@
 
                         </div>
                         <div class="road-bottom">
-                            <img src="@/assets/images/v1.6_home/里程图标.png" alt="">
+                            <img src="../assets/images/v1.6_home/mileage.png" alt="">
                             <div class="p_list">
                                 <p class="first-p">完成总里程（公里）</p>
                                 <p class="second-p">{{ roadData.completedMile | formatNum }} <span class="first-p">公里</span>
@@ -124,7 +135,9 @@
                                 <p class="clearTop_p">{{ qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
-                                <div class="roadTop_div">
+
+
+                                <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
                                     </span>
@@ -134,12 +147,12 @@
                                     <span class="up_arrow">
 
                                     </span>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="clearTop_one clearTop_two">
                                 <span class="clearTop_span">总金额(元)</span>
                                 <p class="clearTop_p">{{ qzData.totalAmt | formatNum }}</p>
-                                <div class="roadTop_div">
+                                <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
                                     </span>
@@ -149,12 +162,12 @@
                                     <span class="down_arrow">
 
                                     </span>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="clearTop_one clearTop_three">
                                 <span class="clearTop_span">平均作业时间</span>
                                 <p class="clearTop_p">{{ qzData.avgJobTime }}分钟</p>
-                                <div class="clearTop-div"></div>
+                                <!-- <div class="clearTop-div"></div> -->
                             </div>
                         </div>
                         <div class="clear-middle">
@@ -283,7 +296,7 @@
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="pbcTop-div">同比：{{newPbcData.cntYoy}}% <i
                                     class="el-icon-top"></i></div> -->
 
-                                <div class="roadTop_div">
+                                <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
                                     </span>
@@ -293,7 +306,7 @@
                                     <span class="up_arrow">
 
                                     </span>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="pbcTop_one pbcTop_two">
                                 <span class="pbcTop_span">应收总金额(元)</span>
@@ -301,7 +314,7 @@
                                 <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
                                     class="el-icon-bottom"></i></div> -->
 
-                                <div class="roadTop_div">
+                                <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
                                     </span>
@@ -311,14 +324,14 @@
                                     <span class="down_arrow">
 
                                     </span>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="pbcTop_one pbcTop_three">
                                 <span class="pbcTop_span">实收总金额(元)</span>
                                 <p class="pbcTop_p">{{ newPbcData.receivedAmount | formatNum }}</p>
                                 <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
                                     class="el-icon-bottom"></i></div> -->
-                                <div class="roadTop_div">
+                                <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
                                     </span>
@@ -328,7 +341,7 @@
                                     <span class="down_arrow">
 
                                     </span>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                         <div class="pbc-bottom">
@@ -366,7 +379,7 @@
                                     <span class="pbcTop_span">项目总数</span>
                                     <p class="pbcTop_p">{{ slsgData.totalCnt | formatNum }}</p>
 
-                                    <div class="roadTop_div">
+                                    <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
                                             同比：
                                         </span>
@@ -376,13 +389,13 @@
                                         <span class="up_arrow">
 
                                         </span>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">办理中项目</span>
                                     <p class="pbcTop_p">{{ slsgData.processingCnt | formatNum }}</p>
 
-                                    <div class="roadTop_div">
+                                    <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
                                             同比：
                                         </span>
@@ -392,14 +405,14 @@
                                         <span class="up_arrow">
 
                                         </span>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class="pbcTop_one pbcTop_two">
                                     <span class="pbcTop_span">已办理项目</span>
                                     <p class="pbcTop_p">{{ slsgData.processedCnt | formatNum }}</p>
 
 
-                                    <div class="roadTop_div">
+                                    <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
                                             同比：
                                         </span>
@@ -409,13 +422,13 @@
                                         <span class="down_arrow">
 
                                         </span>
-                                    </div>
-                                </div>
-                                <div class="pbcTop_one pbcTop_three">
-                                    <span class="pbcTop_span">赔(补)偿总收入</span>
-                                    <p class="pbcTop_p">{{ slsgData.totalAmt | formatNum }}</p>
+                                </div> -->
+                            </div>
+                            <div class="pbcTop_one pbcTop_three">
+                                <span class="pbcTop_span">赔(补)偿总收入</span>
+                                <p class="pbcTop_p">{{ slsgData.totalAmt | formatNum }}</p>
 
-                                    <div class="roadTop_div">
+                                <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
                                             同比：
                                         </span>
@@ -425,79 +438,77 @@
                                         <span class="down_arrow">
 
                                         </span>
-                                    </div>
-                                </div>
+                                    </div> -->
                             </div>
-
-                            <div class="bottom_echart">
-                                <div class="roadRight_echarts" id="roadRight_echarts">
-
-                                </div>
-                            </div>
-
                         </div>
+
+                        <div class="bottom_echart">
+                            <div class="roadRight_echarts" id="roadRight_echarts">
+
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
+        </div>
 
-            <template v-if="isVideoPreview">
-                <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
-            </template>
+        <template v-if="isVideoPreview">
+            <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
+        </template>
 
-            <!-- 发送弹窗 -->
-            <div class="send_Dialog">
-                <el-dialog :modal-append-to-body="false" :show-close="false" :visible.sync="sendDialogVisible" width="30%"
-                    :before-close="handleCloseSendDialogVisible">
+        <!-- 发送弹窗 -->
+        <div class="send_Dialog">
+            <el-dialog :modal-append-to-body="false" :show-close="false" :visible.sync="sendDialogVisible" width="30%"
+                :before-close="handleCloseSendDialogVisible">
 
-                    <div class="el_body_content">
+                <div class="el_body_content">
 
-                        <div class="dialog_title">
-                            <div class="left">
-                                <img src="@/assets/images/v1.6_home/头.png" alt=""
-                                    style="width: 11px;height: 11px;margin-right: 5px;">
-                                <span>车辆维护详情</span>
-                            </div>
-                            <div class="right">
-                                <i style="cursor: pointer;" @click="sendDialogVisible = false" class="el-icon-close"></i>
-                            </div>
+                    <div class="dialog_title">
+                        <div class="left">
+                            <img src="@/assets/images/v1.6_home/头.png" alt=""
+                                style="width: 11px;height: 11px;margin-right: 5px;">
+                            <span>车辆维护详情</span>
                         </div>
-
-                        <div class="item_list">
-                            <div class="item_left">
-                                车辆信息:
-                            </div>
-                            <div class="item_right">
-                                {{ info.typeName }}-{{ info.vehcli }}
-                            </div>
+                        <div class="right">
+                            <i style="cursor: pointer;" @click="sendDialogVisible = false" class="el-icon-close"></i>
                         </div>
-
-                        <div class="item_list">
-                            <div class="item_left">
-                                维护类型:
-                            </div>
-                            <div class="item_right">
-                                <el-select v-model="maintenanceType" placeholder="请选择维护类型" clearable>
-                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
-                                        :value="dict.label" />
-                                </el-select>
-                            </div>
-                        </div>
-
                     </div>
 
-                    <div slot="footer" class="dialog-footer">
-                        <div class="black_btn dialog-footer_btn" @click="sendDialogVisible = false">
-                            返 回
+                    <div class="item_list">
+                        <div class="item_left">
+                            车辆信息:
                         </div>
-                        <div class="send_btn dialog-footer_btn" @click="sendVehicleMaintenanceRemind">发 送</div>
+                        <div class="item_right">
+                            {{ info.typeName }}-{{ info.vehcli }}
+                        </div>
                     </div>
-                </el-dialog>
-            </div>
 
+                    <div class="item_list">
+                        <div class="item_left">
+                            维护类型:
+                        </div>
+                        <div class="item_right">
+                            <el-select v-model="maintenanceType" placeholder="请选择维护类型" clearable>
+                                <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
+                                    :value="dict.label" />
+                            </el-select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div slot="footer" class="dialog-footer">
+                    <div class="black_btn dialog-footer_btn" @click="sendDialogVisible = false">
+                        返 回
+                    </div>
+                    <div class="send_btn dialog-footer_btn" @click="sendVehicleMaintenanceRemind">发 送</div>
+                </div>
+            </el-dialog>
         </div>
 
     </div>
-</template>
+</div></template>
 <script>
 import 'echarts-gl';
 import pie3D from "./echartsComponents/pie3D.js";
@@ -524,7 +535,7 @@ import {
     pbTotal,
     slTotal,
 } from "@/api/home.js";
-import { getDeptList, getDeptListByUser } from '@/api/common.js'
+import { getDeptList, getDeptListByUser, getDepartmentList2 } from '@/api/common.js'
 import { getInfo, reqGetCount } from '@/api/clearanceRescue/index.js'
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 import moment from "moment";
@@ -539,6 +550,8 @@ export default {
     components: { VideoPreview, MyOverlay, HomeCard, ParamsCard, HeaderTitle, AnaysisTable },
     data() {
         return {
+            cascaderKey: 0,
+            DWList: [],
             maintenanceType: undefined,
             sendDialogVisible: false,
             isPower: false,
@@ -643,6 +656,15 @@ export default {
 
         this.webSocketFn()
 
+        console.log(this.$store.getters.userInfo);
+
+        getDepartmentList2({ parentid: this.$store.getters.userInfo.companyId }).then(res => {
+            // console.log(res);
+            this.cascaderKey = 0
+            this.DWList = res.data
+
+        })
+
         let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
         if (flag == -1) {
             this.isPower = true
@@ -660,7 +682,7 @@ export default {
     methods: {
         sendVehicleMaintenanceRemind() {
             let user = this.$store.getters.userInfo
-            console.log(user);
+            // console.log(user);
 
             if (!this.maintenanceType) {
                 this.$message.warning('请选择维护类型')
@@ -676,11 +698,25 @@ export default {
                 project: this.maintenanceType
             }
             vehicleMaintenanceRemind(param).then(res => {
-                if (res.data == 200) {
+                if (res.code == 200) {
                     this.$message.success('发送成功')
                     this.maintenanceType = ''
                 }
             })
+        },
+
+        // 级联选择器
+        handleChange(id) {
+            if (!id) {
+                this.formInline.companyId = ''
+                return
+            }
+            // console.log(id[id.length - 1]);
+            // this.formInline.deptId = id[id.length - 1]
+            if (this.$refs.cascader) {
+                this.$refs.cascader.dropDownVisible = false
+            }
+
         },
 
         webSocketFn() {
@@ -765,7 +801,7 @@ export default {
                     value: this.roadData.normalCnt,
                     name: '未发现问题巡查次数',
                     itemStyle: {
-                        // opacity: 1,
+                        opacity: 1,
                         color: '#00B9FF'
                     }
                 },
@@ -773,7 +809,7 @@ export default {
                     value: this.roadData.abnormalCnt,
                     name: '发现问题巡查次数',
                     itemStyle: {
-                        // opacity: 1,
+                        opacity: 1,
                         color: '#fc0'
                     }
                 },
@@ -1848,6 +1884,26 @@ export default {
     },
 };
 </script>
+
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+</style>
+
 <style lang="scss" scoped>
 // 发送弹窗
 .send_Dialog ::v-deep .el-dialog__wrapper {
@@ -2171,7 +2227,7 @@ export default {
 
     // height: 90%;
     overflow: auto;
-    background-color: #001737;
+    background-color: rgba(8, 41, 88, 1);
 
     .params {
         background-color: #042047;

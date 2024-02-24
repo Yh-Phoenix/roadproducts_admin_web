@@ -169,27 +169,19 @@ function getPie3D(pieData, internalDiameterRatio) {
         name: 'pie2d',
         type: 'pie',
         label: {
-            normal: {
-                formatter: function (val) {
-                    // console.log(val);
-                    return (
-                        '{name|' + val.name + '}\n{value|' +
-                        val.value + '次' + '}'
-                    );
-
-                },
-
+            formatter: function (val) {
+                return '{name|' + val.data.name + '}' + '\n' + '{value|' + val.data.value + '次 '+val.percent+'%}'
             },
             lineHeight: 22,
             padding: [0, -10],
             rich: {
                 name: {
                     fontSize: 14,
-                    color: 'red',
+                    color: '#2f7ef5',
                 },
                 value: {
                     fontSize: 10,
-                    color: '#9ab0d0',
+                    color: '#b1c9e9',
                 },
                 icon: {
                     fontSize: 10,
@@ -206,10 +198,10 @@ function getPie3D(pieData, internalDiameterRatio) {
                 }
             }
         },
-        startAngle: 20, //起始角度，支持范围[0, 360]。
+        startAngle: -10, //起始角度，支持范围[0, 360]。
         clockwise: false, //饼图的扇区是否是顺时针排布。上述这两项配置主要是为了对齐3d的样式
         radius: ['50%', '50%'],
-        center: ['50%', '50%'],
+        center: ['50%', '51.7%'],
         data: pieData,
         itemStyle: {
             opacity: 0,
@@ -248,14 +240,14 @@ function getPie3D(pieData, internalDiameterRatio) {
             bottom: "50%",
             viewControl: {
                 //3d效果可以放大、旋转等，请自己去查看官方配置
-                alpha: 20,
+                // alpha: 20,
                 // 饼块开始得角度
                 beta: -10,
-                rotateSensitivity: 1,
+                // rotateSensitivity: 1,
                 zoomSensitivity: 0,
                 panSensitivity: 0,
                 autoRotate: false,
-                distance: 400,
+                distance: 500,
                 //   autoRotateSpeed: 5,
                 //   autoRotateAfterStill: 10
             },

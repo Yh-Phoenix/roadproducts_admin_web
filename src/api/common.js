@@ -76,6 +76,16 @@ export function getDepartmentList(ancestors) {
   })
 }
 
+// 获取部门信息
+export function getDepartmentList2(data) {
+  // 传公司id
+  return request({
+    url: `/system/user/deptTree`,
+    method: 'get',
+    params:data
+  })
+}
+
 
 
 // 获取公司列表
