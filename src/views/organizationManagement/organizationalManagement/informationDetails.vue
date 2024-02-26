@@ -134,7 +134,7 @@
                         </template>
                     </el-table-column>
 
-                    <el-table-column prop="midUserName" label="中队长" width="120" align="center">
+                    <el-table-column prop="midUserName" label="中队长" width="80" align="center">
                         <template slot-scope="scope">
                             <div v-show="!editStatus2">
                                 {{ scope.row.midUserName }}
@@ -144,7 +144,7 @@
                                 v-model="scope.row.midUserName" />
                         </template>
                     </el-table-column>
-                    <el-table-column prop="phone" label="联系方式" width="160" align="center">
+                    <el-table-column prop="phone" label="联系方式" width="110" align="center">
                         <template slot-scope="scope">
                             <div v-show="!editStatus2">
                                 {{ scope.row.phone }}
@@ -171,7 +171,7 @@
                         </template> -->
                     </el-table-column>
 
-                    <el-table-column prop="startLineDesc" label="管辖起点桩号" width="180" align="center">
+                    <el-table-column prop="startLineDesc" label="管辖起点桩号" width="130" align="center">
                         <!-- <template slot-scope="scope">
                             <div  v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.startLineKmLevel }} + {{ t.startLineMLevel }}
@@ -179,7 +179,7 @@
                         </template> -->
                     </el-table-column>
 
-                    <el-table-column prop="endLineDesc" label="管辖终点桩号" width="180" align="center">
+                    <el-table-column prop="endLineDesc" label="管辖终点桩号" width="130" align="center">
                         <!-- <template slot-scope="scope">
                             <div  v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.endLineKmLevel }} + {{ t.endLineMLevel }}
@@ -195,7 +195,7 @@
                         </template>
                     </el-table-column> -->
 
-                    <el-table-column prop="mainRoadMileage" label="管辖主线里程(公里)" width="180" align="center">
+                    <el-table-column prop="mainRoadMileage" label="管辖主线里程(公里)" width="100" align="center">
                         <!-- <template slot-scope="scope">
                             <div  v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.mainRoadDistance }}
@@ -203,7 +203,7 @@
                         </template> -->
                     </el-table-column>
 
-                    <el-table-column prop="" label="连接线、枢纽、匝道里程(公里)" width="220" align="center">
+                    <el-table-column prop="" label="连接线、枢纽、匝道里程(公里)" width="170" align="center">
                         <!-- <template slot-scope="scope">
                             <div  v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.rampLineDistance }}
@@ -213,18 +213,18 @@
                             <div style="white-space: pre-line;">{{ scope.row.nonMainRoadMileage }}</div>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="lawEnforcementAgency" label="辖区对应执法机构" width="260" align="center">
+                    <el-table-column prop="lawEnforcementAgency" label="辖区对应执法机构" width="180" align="center">
                     </el-table-column>
-                    <el-table-column prop="trafficControlAgency" label="辖区对应高速交警机构" width="260" align="center">
+                    <el-table-column prop="trafficControlAgency" label="辖区对应高速交警机构" width="170" align="center">
                     </el-table-column>
 
-                    <el-table-column prop="" label="人员数量" align="center">
+                    <el-table-column prop="" label="人员数量" align="center" width="75">
                         <template slot-scope="scope">
                             <div @click="goPersonnel(scope.row)" style="color: #1890ff;cursor: pointer;">{{
                                 scope.row.personTotal }}</div>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="" label="车辆数量" align="center">
+                    <el-table-column prop="" label="车辆数量" align="center" width="75">
                         <template slot-scope="scope">
                             <div @click="goVehicle(scope.row, 1)" style="color: #1890ff;cursor: pointer;">{{
                                 scope.row.vehicleTotal }}</div>
@@ -284,7 +284,7 @@
                         </template>
                     </el-table-column>
 
-                    <el-table-column prop="midUserName" label="中队长" align="center" width="120" >
+                    <el-table-column prop="midUserName" label="中队长" align="center" width="80" >
                         <template slot-scope="scope">
                             <div v-show="!editStatus3">
                                 {{ scope.row.midUserName }}
@@ -294,7 +294,7 @@
                                 v-model="scope.row.midUserName" />
                         </template>
                     </el-table-column>
-                    <el-table-column prop="phone" label="联系方式" align="center" width="160">
+                    <el-table-column prop="phone" label="联系方式" align="center" width="110">
                         <template slot-scope="scope">
                             <div v-show="!editStatus3">
                                 {{ scope.row.phone }}
@@ -321,7 +321,7 @@
                         </template> -->
                     </el-table-column>
 
-                    <el-table-column prop="startLineDesc" label="管辖起点桩号" width="180" align="center">
+                    <el-table-column prop="startLineDesc" label="管辖起点桩号" width="130" align="center">
                         <!-- <template slot-scope="scope">
                             <div v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.startLineKmLevel }} + {{ t.startLineMLevel }}
@@ -329,7 +329,7 @@
                         </template> -->
                     </el-table-column>
 
-                    <el-table-column prop="endLineDesc" label="管辖终点桩号"  width="180" align="center">
+                    <el-table-column prop="endLineDesc" label="管辖终点桩号"  width="130" align="center">
                         <!-- <template slot-scope="scope">
                             <div v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.endLineKmLevel }} + {{ t.endLineMLevel }}
@@ -345,7 +345,7 @@
                         </template>
                     </el-table-column> -->
 
-                    <el-table-column prop="mainRoadMileage" label="管辖主线里程(公里)" width="180" align="center">
+                    <el-table-column prop="mainRoadMileage" label="管辖主线里程(公里)" width="100" align="center">
                         <!-- <template slot-scope="scope">
                             <div v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.mainRoadDistance }}
@@ -353,7 +353,7 @@
                         </template> -->
                     </el-table-column>
 
-                    <el-table-column prop="" label="连接线、枢纽、匝道里程(公里)" width="220" align="center">
+                    <el-table-column prop="" label="连接线、枢纽、匝道里程(公里)" width="170" align="center">
                         <!-- <template slot-scope="scope">
                             <div v-for="t in scope.row.roadList" :key="t.id">
                                 {{ t.rampLineDistance }}
@@ -363,17 +363,17 @@
                             <div style="white-space: pre-line;">{{ scope.row.nonMainRoadMileage }}</div>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="lawEnforcementAgency" label="辖区对应执法机构" width="260" align="center">
+                    <el-table-column prop="lawEnforcementAgency" label="辖区对应执法机构" width="180" align="center">
                     </el-table-column>
-                    <el-table-column prop="trafficControlAgency" label="辖区对应高速交警机构" width="260" align="center">
+                    <el-table-column prop="trafficControlAgency" label="辖区对应高速交警机构" width="170" align="center">
                     </el-table-column>
-                    <el-table-column prop="" label="人员数量" align="center">
+                    <el-table-column prop="" label="人员数量" align="center" width="75">
                         <template slot-scope="scope">
                             <div @click="goPersonnel(scope.row)" style="color: #1890ff;cursor: pointer;">{{
                                 scope.row.personTotal }}</div>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="" label="车辆数量" align="center">
+                    <el-table-column prop="" label="车辆数量" align="center" width="75">
                         <template slot-scope="scope">
                             <div @click="goVehicle(scope.row, 2)" style="color: #1890ff;cursor: pointer;">{{
                                 scope.row.vehicleTotal }}</div>
