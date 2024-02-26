@@ -373,6 +373,7 @@ export default {
       videoDate: [],
       videoMap: {},
       formInline: {
+        // qzlxType:null,
         companyId: "",
         orgId: "",
         roadId: "",
@@ -502,7 +503,7 @@ export default {
         },
         {
           title: "清障用时",
-          field: "sumConsumeTime",
+          // field: "sumConsumeTime",
           slots: { default: "sumConsumeTime" },
           align: "center",
           width: 80,
@@ -543,6 +544,9 @@ export default {
     // 从 我的工作  跳转过来
     // if (this.$route.query.statusList) {
     //   this.formInline.status = this.$route.query.statusList
+    // }
+    // if(this.$route.query.qzlxType){
+    //   this.formInline.qzlxType = this.$route.query.qzlxType
     // }
     this.flag = true
     this.getDptData();
@@ -1093,9 +1097,9 @@ export default {
     ...mapGetters(["userInfo"]),
     timeToMinutes() {
       return function (data) {
-        if (!data) return ''
-        let hours = data.slice(0, 2)
-        let minutes = data.slice(3, 5)
+        if (data =='-') return '-'
+        let hours = data.split(':')[0]
+        let minutes = data.split(':')[1]
         return (hours ? Number(hours) * 60 + Number(minutes) : Number(minutes)) + '分钟'
       };
 
