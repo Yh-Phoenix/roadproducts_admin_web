@@ -591,6 +591,8 @@ export default {
         // 列表数据(为合并单元格做数据准备)
         getSpanArr(data,type) {
             if(type=='road'){
+                this.spanArr = []
+                this.pos = 0
                 for (let i = 0; i < data.length; i++) {
                 // 如果是第一个数据，就将列表spanArr添加一个1，表示暂时只有一个名字相同的、且将索引pos赋值为0
                 if (i === 0) {
@@ -614,6 +616,8 @@ export default {
             }
             }
             if(type=='clear'){
+                this.clearSpanArr = []
+                this.clearPos = 0
                 for (let i = 0; i < data.length; i++) {
                 // 如果是第一个数据，就将列表spanArr添加一个1，表示暂时只有一个名字相同的、且将索引pos赋值为0
                 if (i === 0) {
