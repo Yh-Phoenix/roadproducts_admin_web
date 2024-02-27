@@ -1,5 +1,7 @@
 import * as echarts from 'echarts';
 
+console.log(echarts);
+
 export default {
     init(el) {
         this.$el = el
@@ -7,7 +9,53 @@ export default {
     show: function (dataArr) {
         const option = getPie3D(dataArr, 0);// 可做为调整内环大小 0为实心圆饼图，大于0 小于1 为圆环
         echarts.init(this.$el).clear()
+
+        option.series.push({
+            name: 'pie2d',
+            type: 'pie',
+            silent: true,
+            backgroundColor: 'transparent',
+            label: {
+                formatter: function (val) {
+                    return '{name|' + val.data.name + '}' + '\n' + '{value|' + val.data.value + '次 '+val.percent+'%}'
+                },
+                lineHeight: 22,
+                padding: [0, -10],
+                rich: {
+                    name: {
+                        fontSize: 14,
+                        color: '#fff',
+                    },
+                    value: {
+                        fontSize: 10,
+                        color: '#b1c9e9',
+                    },
+                    icon: {
+                        fontSize: 10,
+                    },
+                },
+    
+            },
+            labelLine: {
+                normal: {
+                    length: 30,
+                    length2: 30,
+                    lineStyle: {
+                        // color: '#e6e6e6'
+                    }
+                }
+            },
+            startAngle: -10, //起始角度，支持范围[0, 360]。
+            clockwise: false, //饼图的扇区是否是顺时针排布。上述这两项配置主要是为了对齐3d的样式
+            radius: ['50%', '50%'],
+            center: ['50%', '51.7%'],
+            data: dataArr,
+            itemStyle: {
+                opacity: 0,
+            },
+        });
         echarts.init(this.$el).setOption(option);
+
     },
 
 
@@ -165,48 +213,7 @@ function getPie3D(pieData, internalDiameterRatio) {
 
 
 
-    series.push({
-        name: 'pie2d',
-        type: 'pie',
-        label: {
-            formatter: function (val) {
-                return '{name|' + val.data.name + '}' + '\n' + '{value|' + val.data.value + '次 '+val.percent+'%}'
-            },
-            lineHeight: 22,
-            padding: [0, -10],
-            rich: {
-                name: {
-                    fontSize: 14,
-                    color: '#2f7ef5',
-                },
-                value: {
-                    fontSize: 10,
-                    color: '#b1c9e9',
-                },
-                icon: {
-                    fontSize: 10,
-                },
-            },
 
-        },
-        labelLine: {
-            normal: {
-                length: 30,
-                length2: 30,
-                lineStyle: {
-                    // color: '#e6e6e6'
-                }
-            }
-        },
-        startAngle: -10, //起始角度，支持范围[0, 360]。
-        clockwise: false, //饼图的扇区是否是顺时针排布。上述这两项配置主要是为了对齐3d的样式
-        radius: ['50%', '50%'],
-        center: ['50%', '51.7%'],
-        data: pieData,
-        itemStyle: {
-            opacity: 0,
-        },
-    });
 
 
     // 准备待返回的配置项，把准备好的 legendData、series 传入。
@@ -226,7 +233,7 @@ function getPie3D(pieData, internalDiameterRatio) {
         },
         labelLine: {
             lineStyle: {
-                color: '#7BC0CB',
+                color: '#fff',
             },
         },
         label: {

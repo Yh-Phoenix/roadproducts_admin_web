@@ -93,7 +93,7 @@
         <template #sumConsumeTime="{ row }">
           <span>
             {{ timeToMinutes(row.sumConsumeTime) }}
-            <!-- {{ row.sumConsumeTime ? row.sumConsumeTime + '分钟' : '' }} -->
+            <!-- {{ row.sumConsumeTime ? row.sumConsumeTime  : '0' }} -->
           </span>
         </template>
         <template #option="{ row }">
@@ -1060,26 +1060,6 @@ export default {
             d.qzfwf = 0;
           }
         });
-
-        // 如果没有清障用时就不需要执行下面判断了
-        if (!d.sumConsumeTime) {
-          d.sumConsumeTime = '-'
-          return
-        }
-
-        let flag = true
-        // 处理清障用时为NaN:NaN:NaN
-        d.sumConsumeTime.split(':').map(t => {
-          // 但凡有一个是NaN就不显示
-          if (t == 'NaN') {
-            flag = false
-          }
-        })
-
-        // 替换成 -
-        if (!flag) {
-          d.sumConsumeTime = '-'
-        }
 
       });
       // console.log(this.table.datas);

@@ -5,12 +5,12 @@
         </div>
         <div class="t_item" v-for="(item, index) in tableData" :key="index">
             <div class="item">
-                <div :class="['number_s', index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">
+                <div id="home_num_font" :class="['number_s', index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">
                     {{ index + 1 >= 10 ? index + 1 : '0' + (index + 1) }}
                 </div>
             </div>
             <div class="item">{{ item.name }}</div>
-            <div class="item"> <span class="item_num">{{ item.value | formatNum }}</span> </div>
+            <div class="item"> <span class="item_num" id="home_num_font">{{ item.value | formatNum }}</span> </div>
         </div>
     </div>
 </template>
@@ -42,6 +42,11 @@ export default {
     font-size: 14px;
     box-sizing: border-box;
     color: #fff;
+
+    #home_num_font {
+        font-family: 'home_num_font'; //引入字体
+    }
+
 
     .t_item {
         height: 40px;
@@ -110,13 +115,12 @@ export default {
 
     .t_item.header {
         // background: #F2F3F5;
-        font-weight: 700;
-        color: #a9b0b9;
-        border: 1px solid #033c6c;
-        background-color: rgba(1, 28, 60, .6);
+        color: #fff;
+        border: 1px solid #1371d6;
+        background-color: #023dab;
 
         .item {
-            color: #a9b0b9;
+            color: #fff;
             border: none;
         }
     }

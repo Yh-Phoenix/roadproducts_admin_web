@@ -1,7 +1,33 @@
 <template>
   <div class="container">
-    <el-dialog v-if="routeName == 'index'" title="视频预览" :visible.sync="isShow" :isShow="show" @close="setCloseDialog"
-      top="30vh" class="xVideoDia" append-to-body :close-on-click-modal="false" :close-on-press-escape="false">
+    <el-dialog v-if="routeName == 'index'" :show-close="false" :visible.sync="isShow" :isShow="show"
+      @close="setCloseDialog" top="10vh" class="xVideoDia" append-to-body :close-on-click-modal="false"
+      :close-on-press-escape="false">
+
+
+
+      <!-- 自定义title -->
+      <div slot="title" class="header-title">
+        <span class="title-text">视频预览 </span>
+        <span class="title-close" @click="setCloseDialog">x</span>
+      </div>
+
+      <div class="title_info">
+
+        <div class="left">
+
+          <span>
+            [{{ rowMap.title }}] {{ rowMap.vehcli }}
+          </span>
+          <img @click="clickSend" src="../../assets/images/v1.6_home/send.png" alt="" style="width: 8;height: 8;margin-left: 10px;cursor: pointer;">
+        </div>
+
+        <div class="right">
+          {{ rowMap.typeName }}
+        </div>
+
+      </div>
+
       <div id="playWnd" class="playWnd"></div>
     </el-dialog>
 
@@ -97,12 +123,20 @@ export default {
             that.setWndCover();
           }
         });
-        console.log(this.indexCodeList)
+        // console.log(this.indexCodeList)
       }, 800);
     });
 
   },
   methods: {
+
+    clickSend(){
+      // 先关闭视频弹窗
+      this.setCloseDialog()
+      // 然后再掉发送弹窗
+      window.icon_click('send')
+    },
+
     async getData() {
       console.log(this.rowMap);
       let obj = {
@@ -449,11 +483,138 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.playWnd {
-  margin: 0;
-  // width: 900px;
-  // height: 600px;
+.xVideoDia::v-deep.el-dialog__wrapper {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+
+  .el-dialog {
+    background-color: rgba(255, 255, 255, 0);
+    background-image: url('../../assets/images/v1.6_home/video_kuang.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    .el-dialog__header {
+      // height: 0;
+      // padding: 0;
+      padding-top: 30px;
+      padding-bottom: 0;
+
+      .header-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .title-text {
+          font-size: 16px;
+          color: #FFFFFF;
+          font-weight: bold;
+        }
+
+        .title-close {
+          border-radius: 50%;
+          border: 1px solid #2F7EF5;
+          color: #2F7EF5;
+          padding: 0 5px;
+          text-align: center;
+          cursor: pointer;
+        }
+      }
 
 
+    }
+
+    .el-dialog__body {
+      padding: 10px 20px;
+      color: #a8c0e1;
+
+      .title_info {
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+
+        .left {
+          display: flex;
+          align-items: center;
+        }
+
+        .right {
+          border-radius: 999px;
+          background-image: url('../../assets/images/v1.6_home/type_name.png');
+          background-size: 100% 100%;
+          background-repeat: no-repeat;
+          padding: 4px 12px;
+          font-size: 12px;
+        }
+      }
+
+      .el_body_content {
+        .dialog_title {
+          display: flex;
+          justify-content: space-between;
+          font-size: 16px;
+          border-bottom: 1px solid rgba(255, 255, 255, .2);
+          padding-bottom: 8px;
+
+
+        }
+
+        .item_list {
+          display: flex;
+          align-items: center;
+          padding: 15px;
+          font-size: 15px;
+
+          .item_right {
+            flex: 1;
+            margin-left: 8px;
+            color: #d3d6da;
+            font-weight: 500;
+          }
+        }
+      }
+
+      .el-input__inner {
+        background-color: #0d336a;
+        color: #fff;
+        border-color: rgba(47, 126, 245, 1);
+
+        &::placeholder {
+          color: #fff;
+        }
+      }
+    }
+
+    .el-dialog__footer {
+      display: flex;
+      justify-content: center;
+
+      .dialog-footer {
+        display: flex;
+
+        .dialog-footer_btn {
+          color: #fff;
+          border-radius: 999px;
+          padding: 3px 15px;
+          border: 3px solid #1c53a2;
+          cursor: pointer;
+        }
+
+        .black_btn {
+          margin-right: 8px;
+        }
+      }
+
+    }
+  }
+
+}
+
+.container {
+
+  .playWnd {
+    margin: 0;
+    // width: 900px;
+    // height: 600px;
+
+  }
 }
 </style>

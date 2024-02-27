@@ -259,9 +259,9 @@ export default {
       cursor: pointer;
       height: 26px;
       line-height: 26px;
-      border: 1px solid rgba(130, 180, 255, .4);
-      color: rgba(130, 180, 255, .4);
-      background: #042047;
+      border: 1px solid rgba(203, 255, 255,.4);
+      color: rgba(203, 255, 255, .4);
+      // background: #042047;
       padding: 0 8px;
       font-size: 12px;
       margin-left: 5px;
@@ -275,8 +275,8 @@ export default {
       // 选中的样式
       &.active {
         // background-color: #42b983;
-        color: rgba(130, 180, 255, 1);
-        border-color: rgba(130, 180, 255, 1);
+        color: rgba(203, 255, 255, 1);
+        border-color: rgba(203, 255, 255, 1);
         &::before {
           content: '';
           background: #fff;
