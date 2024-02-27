@@ -498,7 +498,7 @@
 
                         <div class="dialog_title">
                             <div class="left">
-                                <img src="@/assets/images/v1.6_home/头.png" alt=""
+                                <img src="@/assets/images/v1.6_home/heard.png" alt=""
                                     style="width: 11px;height: 11px;margin-right: 5px;">
                                 <span>车辆维护详情</span>
                             </div>
@@ -1996,7 +1996,7 @@ export default {
 
     .el-dialog {
         background-color: rgba(255, 255, 255, 0.1);
-        background-image: url('../assets/images/v1.6_home/矩形\ 6.png');
+        background-image: url('../assets/images/v1.6_home/juxing.png');
         background-size: 100% 100%;
         background-repeat: no-repeat;
 
@@ -2508,7 +2508,7 @@ export default {
                 opacity: 1;
                 margin: 20px auto;
                 position: relative;
-                background-image: url('../assets/images/v1.6_home/底座.png');
+                background-image: url('../assets/images/v1.6_home/base.png');
                 background-size: 40% 50%;
                 background-repeat: no-repeat;
                 background-position: 50% 80%;

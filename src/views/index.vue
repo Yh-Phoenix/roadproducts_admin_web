@@ -498,7 +498,7 @@
 
                         <div class="dialog_title">
                             <div class="left">
-                                <img src="@/assets/images/v1.6_home/头.png" alt=""
+                                <img src="@/assets/images/v1.6_home/heard.png" alt=""
                                     style="width: 11px;height: 11px;margin-right: 5px;">
                                 <span>车辆维护详情</span>
                             </div>
@@ -729,7 +729,7 @@ export default {
         // 是admin才可以选公司
         if (this.$store.getters.userInfo.admin) {
             this.isPower = true
-            getDepartmentList2({ parentid: this.$store.getters.userInfo.companyId }).then(res => {
+            getDepartmentList2({ ancestors: 100 }).then(res => {
                 this.cascaderKey = 0
                 this.DWList = res.data
 
@@ -784,6 +784,7 @@ export default {
                 if (res.code == 200) {
                     this.$message.success('发送成功')
                     this.maintenanceType = ''
+                    this.sendDialogVisible = false
                 }
             })
         },
@@ -1808,7 +1809,7 @@ export default {
                             </li>
                             <li>
                                 <div class="info_left">速度:</div>
-                                <div class="info_right">${info.speed}</div>
+                                <div class="info_right">${info.speed || 0}km/h</div>
                             </li>
                             <li>
                                 <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
@@ -1868,7 +1869,7 @@ export default {
                             </li>
                             <li>
                                 <div class="info_left">速度:</div>
-                                <div class="info_right">${info.speed}</div>
+                                <div class="info_right">${info.speed || 0}km/h</div>
                             </li>
                             <li>
                                 <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
@@ -1884,7 +1885,6 @@ export default {
                     <div class="icon-list">
                          <div class="icon video" onClick="icon_click('video')"></div>
                          <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
-                         <div class="icon trajectory" onClick="icon_click('send')"></div>
                       </div>
 
                 </div>
@@ -1988,6 +1988,25 @@ export default {
     right: 10px;
 }
 
+/* 选择框背景 */
+.cascader .el-cascader-panel .el-cascader-menu {
+    background-color: #013baa;
+    border-color: #013baa;
+}
+
+.cascader .el-cascader-panel .el-cascader-menu .el-cascader-node {
+    color: #fff;
+}
+
+/* 鼠标悬停颜色 */
+.cascader .el-cascader-menu .el-cascader-node:not(.is-disabled):hover {
+    background-color: #74c0ff;
+}
+
+
+
+
+
 .cascader .el-cascader-panel .el-radio__input {
     visibility: hidden;
 }
@@ -2004,7 +2023,7 @@ export default {
 
     .el-dialog {
         background-color: rgba(255, 255, 255, 0);
-        background-image: url('../assets/images/v1.6_home/矩形\ 6.png');
+        background-image: url('../assets/images/v1.6_home/juxing.png');
         background-size: 100% 100%;
         background-repeat: no-repeat;
         margin-left: 45vw;
@@ -2101,7 +2120,7 @@ export default {
 
     // 给子盒子自定义样式
     .map_tooltip {
-        background-image: url('../assets/images/v1.6_home/tooltip_kuang.png');
+        background-image: url('../assets/images/v1.6_home/tooltip_kuang2.png');
         background-size: 100% 100%;
         background-repeat: no-repeat;
         color: #fff;
@@ -2222,7 +2241,7 @@ export default {
                     content: '';
                     width: 21px;
                     height: 19px;
-                    background-image: url('../assets/images/v1.6_home/视频\ \(1\).png');
+                    background-image: url('../assets/images/v1.6_home/video.png');
                     background-size: 100% 100%;
                     background-repeat: no-repeat;
                     position: absolute;
@@ -2233,7 +2252,7 @@ export default {
 
                 &:nth-child(2) {
                     &::after {
-                        background-image: url('../assets/images/v1.6_home/轨迹-01.png');
+                        background-image: url('../assets/images/v1.6_home/trajectory.png');
                     }
                 }
 
@@ -2277,7 +2296,7 @@ export default {
             .el-radio__inner {
                 background-color: #003391;
                 border-color: #022f5b;
-                
+
             }
 
             .el-radio__label {
@@ -2546,7 +2565,7 @@ export default {
                 opacity: 1;
                 margin: 20px auto;
                 position: relative;
-                background-image: url('../assets/images/v1.6_home/底座.png');
+                background-image: url('../assets/images/v1.6_home/base.png');
                 background-size: 40% 50%;
                 background-repeat: no-repeat;
                 background-position: 50% 80%;

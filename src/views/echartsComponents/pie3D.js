@@ -1,6 +1,5 @@
 import * as echarts from 'echarts';
 
-console.log(echarts);
 
 export default {
     init(el) {
@@ -9,51 +8,100 @@ export default {
     show: function (dataArr) {
         const option = getPie3D(dataArr, 0);// 可做为调整内环大小 0为实心圆饼图，大于0 小于1 为圆环
         echarts.init(this.$el).clear()
+        // 是否显示 Label和labelLine
+        let showLabel = false
+        dataArr.map(t => {
+            // 但凡有一个数据大于0 就显示
+            if (t.value > 0) {
+                showLabel = true
+                return 
+            }
+        })
 
-        option.series.push({
-            name: 'pie2d',
-            type: 'pie',
-            silent: true,
-            backgroundColor: 'transparent',
-            label: {
-                formatter: function (val) {
-                    return '{name|' + val.data.name + '}' + '\n' + '{value|' + val.data.value + '次 '+val.percent+'%}'
-                },
-                lineHeight: 22,
-                padding: [0, -10],
-                rich: {
-                    name: {
-                        fontSize: 14,
-                        color: '#fff',
+        if (showLabel) {
+            option.series.push({
+                name: 'pie2d',
+                type: 'pie',
+                silent: true,
+                backgroundColor: 'transparent',
+                label: {
+                    show: showLabel,
+                    formatter: function (val) {
+                        return '{name|' + val.data.name + '}' + '\n' + '{value|' + val.data.value + '次 ' + val.percent + '%}'
                     },
-                    value: {
-                        fontSize: 10,
-                        color: '#b1c9e9',
+                    lineHeight: 22,
+                    padding: [0, -18],
+                    rich: {
+                        name: {
+                            fontSize: 14,
+                            color: '#fff',
+                        },
+                        value: {
+                            fontSize: 10,
+                            color: '#b1c9e9',
+                        },
+                        icon: {
+                            fontSize: 10,
+                        },
                     },
-                    icon: {
-                        fontSize: 10,
-                    },
-                },
     
-            },
-            labelLine: {
-                normal: {
-                    length: 30,
-                    length2: 30,
-                    lineStyle: {
-                        // color: '#e6e6e6'
+                },
+                labelLine: {
+                    normal: {
+                        length: 30,
+                        length2: 30,
+                        lineStyle: {
+                            // color: '#e6e6e6'
+                        }
                     }
-                }
+                },
+                startAngle: -10, //起始角度，支持范围[0, 360]。
+                clockwise: false, //饼图的扇区是否是顺时针排布。上述这两项配置主要是为了对齐3d的样式
+                radius: ['50%', '50%'],
+                center: ['50%', '51.7%'],
+                data: dataArr,
+                itemStyle: {
+                    opacity: 0,
+                },
+            });
+        }
+
+
+        // // 补充一个透明的圆环，用于支撑高亮功能的近似实现。
+        option.series.push({
+            name: 'mouseoutSeries',
+            type: 'surface',
+            parametric: true,
+            wireframe: {
+                show: false,
             },
-            startAngle: -10, //起始角度，支持范围[0, 360]。
-            clockwise: false, //饼图的扇区是否是顺时针排布。上述这两项配置主要是为了对齐3d的样式
-            radius: ['50%', '50%'],
-            center: ['50%', '51.7%'],
-            data: dataArr,
             itemStyle: {
-                opacity: 0,
+                opacity: 0.1,
+                color: 'rgba(101, 153, 164, 0.24)',
+            },
+            parametricEquation: {
+                u: {
+                    min: 0,
+                    max: Math.PI * 2,
+                    step: Math.PI / 20,
+                },
+                v: {
+                    min: 0,
+                    max: Math.PI,
+                    step: Math.PI / 20,
+                },
+                x: function (u, v) {
+                    return ((Math.sin(v) * Math.sin(u) + Math.sin(u)) / Math.PI) * 2;
+                },
+                y: function (u, v) {
+                    return ((Math.sin(v) * Math.cos(u) + Math.cos(u)) / Math.PI) * 2;
+                },
+                z: function (u, v) {
+                    return Math.cos(v) > 0 ? -5 : -7;
+                },
             },
         });
+  
         echarts.init(this.$el).setOption(option);
 
     },

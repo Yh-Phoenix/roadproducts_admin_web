@@ -147,21 +147,21 @@ export default {
       };
 
       // 根据车牌号获取车辆编号
-      let res2 = await getFindVehicleInfo(obj);
+      // let res2 = await getFindVehicleInfo(obj);
 
       // 根据车辆编号获取设备状态
-      let { data } = await getFindVehicleByIndexCode(res2.data?.indexCode);
-      console.log(data.status);
+      // let { data } = await getFindVehicleByIndexCode(res2.data?.indexCode);
+      // console.log(data.status);
 
       // 获取监控点的indexCode
       let res = await reqFindCameraPage(obj);
-      console.log(res);
+      // console.log(res);
       // let ls = res?.data?.list;
       this.indexCodeList = res?.data?.list;
 
       // 根据设备编号获取流
-      let res3 = await getFindUrl(this.indexCodeList[0].indexCode)
-      console.log(res3);
+      // let res3 = await getFindUrl(this.indexCodeList[0].indexCode)
+      // console.log(res3);
       this.initPlugin(() => this.setOpenVideo(this.indexCodeList));
       // this.initPlugin(()=>this.setOpenVideo([{indexCode:'dcf38a43648d405fbe48bc314a680c51'}]));
 
