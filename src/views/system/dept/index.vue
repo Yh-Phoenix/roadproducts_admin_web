@@ -125,7 +125,18 @@
             </el-form-item>
           </el-col>
         </el-row>
-
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="辖区对应执法机构" class="more_item">
+              <el-input v-model="form.trafficControlAgency" placeholder="请输入地址" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="辖区对应高速交警机构"  class="more_item">
+              <el-input v-model="form.lawEnforcementAgency" placeholder="请输入地址" />
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-row>
           <el-form-item label="收款二维码：" prop="payCode">
             <upload :filesList="filesList" :objParams="{ atmLimit: 1 }" @returnRes="_returnRes"
@@ -390,6 +401,8 @@ export default {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-
+}
+::v-deep.more_item .el-form-item__label{
+  line-height: 18px;
 }
 </style>
