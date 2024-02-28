@@ -27,7 +27,7 @@
 
                     <el-col :span="5" v-if="isPower">
                         <el-form-item label="公司名称：" prop="ancestors">
-                            <el-cascader clearable v-model="formInline.ancestors" popper-class="cascader" ref="cascader"
+                            <el-cascader clearable v-model="formInline.ancestors" popper-class="home_cascader" ref="cascader"
                                 :key="cascaderKey" :options="DWList" @change="handleChange"
                                 :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                                 expand-trigger="hover"></el-cascader>
@@ -2011,7 +2011,7 @@ export default {
 </script>
 
 <style>
-.cascader .el-cascader-panel .el-radio {
+.home_cascader .el-cascader-panel .el-radio {
     width: 100%;
     height: 100%;
     z-index: 10;
@@ -2021,17 +2021,17 @@ export default {
 }
 
 /* 选择框背景 */
-.cascader .el-cascader-panel .el-cascader-menu {
+.home_cascader .el-cascader-panel .el-cascader-menu {
     background-color: #013baa;
     border-color: #013baa;
 }
 
-.cascader .el-cascader-panel .el-cascader-menu .el-cascader-node {
+.home_cascader .el-cascader-panel .el-cascader-menu .el-cascader-node {
     color: #fff;
 }
 
 /* 鼠标悬停颜色 */
-.cascader .el-cascader-menu .el-cascader-node:not(.is-disabled):hover {
+.home_cascader .el-cascader-menu .el-cascader-node:not(.is-disabled):hover {
     background-color: #74c0ff;
 }
 
@@ -2039,11 +2039,11 @@ export default {
 
 
 
-.cascader .el-cascader-panel .el-radio__input {
+.home_cascader .el-cascader-panel .el-radio__input {
     visibility: hidden;
 }
 
-.cascader .el-cascader-panel .el-cascader-node__postfix {
+.home_cascader .el-cascader-panel .el-cascader-node__postfix {
     top: 10px;
 }
 
