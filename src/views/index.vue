@@ -26,8 +26,8 @@
                     </el-col> -->
 
                     <el-col :span="5" v-if="isPower">
-                        <el-form-item label="公司名称：" prop="companyId">
-                            <el-cascader clearable v-model="formInline.companyId" popper-class="cascader" ref="cascader"
+                        <el-form-item label="公司名称：" prop="ancestors">
+                            <el-cascader clearable v-model="formInline.ancestors" popper-class="cascader" ref="cascader"
                                 :key="cascaderKey" :options="DWList" @change="handleChange"
                                 :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                                 expand-trigger="hover"></el-cascader>
@@ -55,7 +55,8 @@
                                         :disabled="paramsRadio == 'CUSTOM' ? false : true" v-model="paramsStartTime"
                                         type="date" placeholder="开始日期">
                                     </el-date-picker>
-                                    <el-date-picker popper-class="home_picker" @change="changeTime" style="width: 150px;margin-right: 8px;"
+                                    <el-date-picker popper-class="home_picker" @change="changeTime"
+                                        style="width: 150px;margin-right: 8px;"
                                         :disabled="paramsRadio == 'CUSTOM' ? false : true" v-model="paramsEndTime"
                                         type="date" placeholder="结束日期">
                                     </el-date-picker>
@@ -627,7 +628,7 @@ export default {
             formInline: {
                 companyType: '',//公司类型id
                 timeType: 'MONTH',
-                companyId: '', //公司id
+                ancestors: '', //公司id
                 orgId: '', //中队id
             },
             //公司类型数据 
@@ -794,7 +795,7 @@ export default {
         handleChange(id) {
 
             if (!id) {
-                this.formInline.companyId = ''
+                this.formInline.ancestors = ''
 
             }
 
@@ -843,6 +844,36 @@ export default {
             this.clearLoading = true
             const res = await qzTotal(data)
             this.qzData = res.data
+            // res.data.typeList = [
+            //     {
+            //         "name": "故障",
+            //         "data": 705,
+            //         "ext1": "66.83",
+            //         "ext2": null,
+            //         "orderNum": null
+            //     },
+            //     {
+            //         "name": "事故",
+            //         "data": 289,
+            //         "ext1": "27.39",
+            //         "ext2": null,
+            //         "orderNum": null
+            //     },
+            //     {
+            //         "name": "未选择类型",
+            //         "data": 52,
+            //         "ext1": "4.93",
+            //         "ext2": null,
+            //         "orderNum": null
+            //     },
+            //     {
+            //         "name": "其它",
+            //         "data": 9,
+            //         "ext1": "0.85",
+            //         "ext2": null,
+            //         "orderNum": null
+            //     }
+            // ]
             let pieData = res.data.typeList.map((item) => {
                 item.value = item.data
                 return item
@@ -1373,7 +1404,7 @@ export default {
         },
         // 公司类型选择方法
         async selectOrgType(v) {
-            this.formInline.companyId = null
+            this.formInline.ancestors = null
             const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
             this.depList = data;
         },
