@@ -1055,6 +1055,7 @@ export default {
           item.optNotDriveName = ''
         }
       })
+      this.table.datas = []
       this.table.datas = res.rows;
 
       this.table.datas.map((d) => {
@@ -1077,7 +1078,7 @@ export default {
     ...mapGetters(["userInfo"]),
     timeToMinutes() {
       return function (data) {
-        if (data =='-') return '-'
+        if (!data) return '-'
         let hours = data.split(':')[0]
         let minutes = data.split(':')[1]
         return (hours ? Number(hours) * 60 + Number(minutes) : Number(minutes)) + '分钟'
