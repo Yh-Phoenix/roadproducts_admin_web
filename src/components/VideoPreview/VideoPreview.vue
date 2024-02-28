@@ -133,7 +133,7 @@ export default {
     clickSend(){
       // 先关闭视频弹窗
       this.setCloseDialog()
-      // 然后再掉发送弹窗
+      // 然后再发送弹窗
       window.icon_click('send')
     },
 

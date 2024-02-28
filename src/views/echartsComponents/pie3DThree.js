@@ -293,7 +293,7 @@ function getPie3D(pieData, internalDiameterRatio) {
 
                 }
             }),
-            right: '2%',
+            right: '0%',
             top: '20%',
             itemGap: 30,
             itemWidth: 12,
@@ -363,7 +363,7 @@ function getPie3D(pieData, internalDiameterRatio) {
                 distance:120,
                 autoRotate: false, // 自动旋转
             },
-            left: '4%',
+            left: '0%',
             width: '40%',
             show: false,
             boxHeight: 20,
