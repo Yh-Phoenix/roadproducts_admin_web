@@ -37,7 +37,7 @@
     <div>
       <!-- :pager-config="table.page" 分页功能(暂时不要) -->
       <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="800"
-        @page-change="handlePageChange" @cell-click="cellClickEvent" :columns="columns" :data="table.datas">
+        @page-change="handlePageChange" @cell-click="cellClickEvent" :columns="columns" :data="table.datas" class="mytable-scrollbar">
         <template #operation="{ row }">
           <span @click="goInformationView(row)" style="cursor: pointer;color: #1890ff;">详情</span>
         </template>

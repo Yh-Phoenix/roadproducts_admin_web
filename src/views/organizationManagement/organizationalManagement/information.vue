@@ -9,8 +9,8 @@
             <el-button style="float: right;" type="primary" @click="handleExcel()">导出</el-button>
             <el-button style="float: right;margin-right: 20px;" type="primary" @click="handleOrgExcel">导出机构信息</el-button>
         </el-row>
-
-        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="800" :columns="columns" :data="table.datas">
+        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="800" :columns="columns"  class="mytable-scrollbar"
+         :data="table.datas">
 
             <template #option="{ row }">
 
@@ -1103,4 +1103,6 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+
+</style>

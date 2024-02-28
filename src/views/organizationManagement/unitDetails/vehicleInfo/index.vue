@@ -47,7 +47,7 @@
     <el-button @click="setAdd" type="primary">新增</el-button>
     <div style="margin-top: 40px">
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
         <template #optionImg="{ row }">
           <img v-if="row.vehiclePic" @click="setFD(row)" :src="setImgUrl(row)" class="img_w" alt="">
         </template>
@@ -451,4 +451,5 @@ export default {
     height: 50px;
   }
 }
+
 </style>

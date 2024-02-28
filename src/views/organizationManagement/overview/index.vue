@@ -40,7 +40,7 @@
         <div class="card-cont" v-show="showCont.first">
           <div class="total-company">
             <vxe-grid border :header-cell-style="{ background: '#eef6fa', color: '#000' }" highlight-hover-row auto-resize
-              max-height="600" :loading="table.loading" :columns="columns" :data="table.datas">
+              max-height="600" :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
             </vxe-grid>
 
             <!-- <el-table
@@ -117,7 +117,7 @@
         <div class="card-cont" v-show="showCont.second">
           <div class="total-company">
             <vxe-grid border :header-cell-style="{ background: '#eef6fa', color: '#000' }" highlight-hover-row auto-resize
-              max-height="600" :loading="table.loading" :columns="columns2" :data="table.datas2">
+              max-height="600" :loading="table.loading" :columns="columns2" :data="table.datas2" class="mytable-scrollbar">
             </vxe-grid>
           </div>
 
@@ -694,4 +694,5 @@ export default {
     }
   }
 }
+
 </style>

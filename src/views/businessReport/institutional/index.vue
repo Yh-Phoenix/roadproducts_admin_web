@@ -31,7 +31,7 @@
         <div>
             <!-- :pager-config="table.page" 分页功能(暂时不要) -->
             <vxe-grid border resizable auto-resize max-height="800" @page-change="handlePageChange" :columns="columns"
-                :data="table.datas">
+                :data="table.datas" class="mytable-scrollbar">
 
                 <template #option="{ row }">
 

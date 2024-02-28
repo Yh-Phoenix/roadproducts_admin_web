@@ -84,7 +84,7 @@
     <div>
       <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
         stripe border max-height="600" @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading"
-        :columns="columns" :data="table.datas">
+        :columns="columns" :data="table.datas" class="mytable-scrollbar">
         <template #rescuedWreckerNumber="{ row }">
           <div v-for="(item, index) in  row.rescueVehicleList" :key="index">
             {{ item.rescuedWreckerNumber }}
@@ -92,7 +92,7 @@
         </template>
         <template #sumConsumeTime="{ row }">
           <span>
-            {{ timeToMinutes(row.sumConsumeTime) }}
+            {{ timeToMinutes(row.yjsTime,row.incomingCallDate) }}
             <!-- {{ row.sumConsumeTime ? row.sumConsumeTime  : '0' }} -->
           </span>
         </template>
@@ -1077,11 +1077,14 @@ export default {
   computed: {
     ...mapGetters(["userInfo"]),
     timeToMinutes() {
-      return function (data) {
-        if (!data || data=='NaN:NaN:NaN') return '-'
-        let hours = data.split(':')[0]
-        let minutes = data.split(':')[1]
-        return (hours ? Number(hours) * 60 + Number(minutes) : Number(minutes)) + '分钟'
+      return function (yjs,incomingCallDate) {
+        if (!yjs||!incomingCallDate) return '-'
+        let incomingCallDateStamp = new Date(incomingCallDate).getTime()
+        let yjsStamp = new Date(yjs).getTime()
+        return Math.floor((yjsStamp-incomingCallDateStamp) / 60/1000) > 0 ? Math.floor((yjsStamp-incomingCallDateStamp) / 60/1000)+'分钟':'-'
+        // let hours = data.split(':')[0]
+        // let minutes = data.split(':')[1]
+        // return (hours ? Number(hours) * 60 + Number(minutes) : Number(minutes)) + '分钟'
       };
 
     }

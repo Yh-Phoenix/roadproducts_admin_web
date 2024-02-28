@@ -78,6 +78,7 @@
         :loading="table.loading"
         :columns="columns"
         :data="table.datas"
+        class="mytable-scrollbar"
       >
       </vxe-grid>
     </div>

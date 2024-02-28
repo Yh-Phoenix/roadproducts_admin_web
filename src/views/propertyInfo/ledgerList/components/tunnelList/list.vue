@@ -12,7 +12,7 @@
       <!-- <el-divider></el-divider> -->
 
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
         <template #optionMidLineKmLevel="{ row }">
           {{ renText(row.lineKmLevel, row.lineMLevel) }}
         </template>

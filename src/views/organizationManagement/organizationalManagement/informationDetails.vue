@@ -41,7 +41,7 @@
                 </el-button>
 
                 <el-table :data="tableData.companyDeptList" border :loading="loading" row-key="roadId"
-                    :header-cell-style="{ background: '#eef6fa' }">
+                    :header-cell-style="{ background: '#eef6fa' }" class='mytable-scrollbar'>
                     <el-table-column prop="deptName" label="部门名称" align="center" />
                     <el-table-column prop="deptFunctions" label="部门职能" align="center">
                         <template slot-scope="scope">
@@ -120,7 +120,7 @@
                     保存
                 </el-button>
                 <el-table :data="tableData.patrolList" border :loading="loading" row-key="roadId"
-                    :header-cell-style="{ background: '#eef6fa' }" :span-method="arraySpanMethod">
+                    :header-cell-style="{ background: '#eef6fa' }" :span-method="arraySpanMethod" class='mytable-scrollbar'>
                     <el-table-column prop="orgDesc" label="所辖路保队" width="160" align="center" />
                     <!-- <el-table-column prop="deptFunctions" label="机构职能" /> -->
                     <el-table-column prop="location" label="办公驻地" width="120" align="center">
@@ -153,7 +153,6 @@
                                 @change='setFocus(scope.row, { identificationId: "orgId", label: "phone", tableLabel: "patrolList" })'
                                 v-model="scope.row.phone" />
                         </template>
-
                     </el-table-column>
                     <el-table-column prop="roadDesc" width="220" align="center" label="管辖路线编号及名称">
                         <!-- <template slot-scope="scope">
@@ -214,8 +213,24 @@
                         </template>
                     </el-table-column>
                     <el-table-column prop="lawEnforcementAgency" label="辖区对应执法机构" width="180" align="center">
+                        <template slot-scope="scope">
+                            <div v-show="!editStatus2">
+                                {{ scope.row.lawEnforcementAgency }}
+                            </div>
+                            <el-input v-show="editStatus2"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "lawEnforcementAgency", tableLabel: "patrolList" })'
+                                v-model="scope.row.lawEnforcementAgency" />
+                        </template>
                     </el-table-column>
                     <el-table-column prop="trafficControlAgency" label="辖区对应高速交警机构" width="170" align="center">
+                        <template slot-scope="scope">
+                            <div v-show="!editStatus2">
+                                {{ scope.row.trafficControlAgency }}
+                            </div>
+                            <el-input v-show="editStatus2"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "trafficControlAgency", tableLabel: "patrolList" })'
+                                v-model="scope.row.trafficControlAgency" />
+                        </template>
                     </el-table-column>
 
                     <el-table-column prop="" label="人员数量" align="center" width="75">
@@ -270,7 +285,7 @@
                     保存
                 </el-button>
                 <el-table :data="tableData.clearanceList" border :loading="loading" row-key="roadId"
-                    :header-cell-style="{ background: '#eef6fa' }" :span-method="arrayClaerSpanMethod">
+                    :header-cell-style="{ background: '#eef6fa' }" :span-method="arrayClaerSpanMethod" class='mytable-scrollbar'>
                     <el-table-column prop="orgDesc" label="机构名称" align="center" width="160"/>
                     <!-- <el-table-column prop="deptFunctions" label="机构职能" /> -->
                     <el-table-column prop="location" label="办公驻地" align="center" width="120">
@@ -364,8 +379,24 @@
                         </template>
                     </el-table-column>
                     <el-table-column prop="lawEnforcementAgency" label="辖区对应执法机构" width="180" align="center">
+                        <template slot-scope="scope">
+                            <div v-show="!editStatus3">
+                                {{ scope.row.lawEnforcementAgency }}
+                            </div>
+                            <el-input v-show="editStatus3"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "lawEnforcementAgency", tableLabel: "clearanceList" })'
+                                v-model="scope.row.lawEnforcementAgency" />
+                        </template>
                     </el-table-column>
                     <el-table-column prop="trafficControlAgency" label="辖区对应高速交警机构" width="170" align="center">
+                        <template slot-scope="scope">
+                            <div v-show="!editStatus3">
+                                {{ scope.row.trafficControlAgency }}
+                            </div>
+                            <el-input v-show="editStatus3"
+                                @change='setFocus(scope.row, { identificationId: "orgId", label: "trafficControlAgency", tableLabel: "clearanceList" })'
+                                v-model="scope.row.trafficControlAgency" />
+                        </template>
                     </el-table-column>
                     <el-table-column prop="" label="人员数量" align="center" width="75">
                         <template slot-scope="scope">
@@ -708,4 +739,5 @@ export default {
         }
     }
 }
+
 </style>
