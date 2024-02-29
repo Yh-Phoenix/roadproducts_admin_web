@@ -78,7 +78,7 @@
     <div>
       <!-- <el-row style="margin-bottom: 20px"><el-button @click="toAdd()" type="primary">新增</el-button></el-row> -->
       <vxe-grid @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" :cell-style="cellStyle"
-        highlight-hover-row stripe border max-height="600" @page-change="handlePageChange"
+        highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
         <template #status="{ row }">
           <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc }}</el-tag>

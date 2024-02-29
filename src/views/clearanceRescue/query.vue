@@ -83,7 +83,7 @@
     <!-- 表格数据 -->
     <div>
       <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
-        stripe border max-height="600" @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading"
+        stripe border max-height="800" @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading"
         :columns="columns" :data="table.datas" class="mytable-scrollbar">
         <template #rescuedWreckerNumber="{ row }">
           <div v-for="(item, index) in  row.rescueVehicleList" :key="index">

@@ -60,7 +60,7 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe border max-height="650" @page-change="handlePageChange"
+      <vxe-grid highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
         @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
         @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
