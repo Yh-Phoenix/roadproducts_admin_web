@@ -441,19 +441,18 @@ export default {
     totalTime() {
 
       // 清障用时的时间戳 转成秒
-      let totalTimeStamp = (new Date(this.info.collectionDate).getTime() - new Date(this.info.departureDate).getTime()) / 1000
-      // let totalTimeStamp = (new Date('2023-12-23 12:30').getTime() - new Date('2023-12-21 16:28').getTime()) / 1000
+      let totalTimeStamp = (new Date(this.info.yjsTime).getTime() - new Date(this.info.incomingCallDate).getTime()) / 1000
 
 
-      let d = parseInt(totalTimeStamp / (60 * 60) / 24)
+      // let d = parseInt(totalTimeStamp / (60 * 60) / 24)
 
-      let h = parseInt((totalTimeStamp / (60 * 60)) % 24) >= 10 ? parseInt(totalTimeStamp / (60 * 60) % 24) : '0' + parseInt(totalTimeStamp / (60 * 60) % 24)
+      // let h = parseInt((totalTimeStamp / (60 * 60)) % 24) >= 10 ? parseInt(totalTimeStamp / (60 * 60) % 24) : '0' + parseInt(totalTimeStamp / (60 * 60) % 24)
 
-      let m = parseInt(totalTimeStamp / 60 % 60) >= 10 ? parseInt(totalTimeStamp / 60 % 60) : '0' + parseInt(totalTimeStamp / 60 % 60)
-      let s = parseInt(totalTimeStamp % 60) >= 10 ? parseInt(totalTimeStamp % 60) : '0' + parseInt(totalTimeStamp % 60)
+      // let m = parseInt(totalTimeStamp / 60 % 60) >= 10 ? parseInt(totalTimeStamp / 60 % 60) : '0' + parseInt(totalTimeStamp / 60 % 60)
+      // let s = parseInt(totalTimeStamp % 60) >= 10 ? parseInt(totalTimeStamp % 60) : '0' + parseInt(totalTimeStamp % 60)
 
-      let strDate = d > 0 ? d + '天' + h + ':' + m + ':' + s : h + ':' + m + ':' + s
-      return strDate;
+      // let strDate = d > 0 ? d + '天' + h + ':' + m + ':' + s : h + ':' + m + ':' + s
+      return Math.floor(totalTimeStamp / 60) > 0 ? Math.floor(totalTimeStamp / 60)+'分钟':'-'
     },
 
   },

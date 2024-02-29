@@ -44,7 +44,8 @@
                 </div>
 
                 <div class="bottom_bottom">
-                    系统提醒{{ t.sendTime || t.updateTime }}
+                    <div>发送人:{{ t.content?t.senderName:t.fromUser.nickname}}</div>
+                    <div>系统提醒:{{ t.sendTime || t.updateTime }}</div>
                 </div>
 
             </div>
@@ -134,9 +135,6 @@ export default {
         },
         goDetails(data) {
 
-            console.log(data);
-
-            // console.log(this.list);
             // 文档文件新增
             if (data.type == 1) {
                 router.push('/documentManage/lawList')
@@ -290,8 +288,9 @@ export default {
         }
 
         .bottom_bottom {
+            padding-left: 20px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
             margin-top: 3px;
         }
     }

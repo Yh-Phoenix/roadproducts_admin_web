@@ -90,7 +90,7 @@
       <div style="width: 100%;">
         <vxe-grid highlight-hover-row stripe border max-height="600" @page-change="handlePageChange"
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
-          :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange">
+          :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
           <template #option="{ row }">
             <el-row>
               <!-- <el-col :span="6">
@@ -289,6 +289,7 @@ export default {
         timeType: null,
         statDateStr: null,
         statusList: null,
+        accidentType:null,
         createBy: undefined,
         optReturn: undefined,
         beginTime: undefined,
@@ -460,7 +461,14 @@ export default {
         this.isShowMonthReport = true
       }
     })
-
+    // 赔补偿事故类型参数
+    if(this.$route.query.accidentType){
+      this.formInline.accidentType = this.$route.query.accidentType
+    }
+    // 已办结参数
+    if(this.$route.query.completeStatus){
+      this.formInline.completeStatus = Number(this.$route.query.completeStatus)
+    }
 
     // 从 我的工作  跳转过来
     // if (this.$route.query.statusList) {

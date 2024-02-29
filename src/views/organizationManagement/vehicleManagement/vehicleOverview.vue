@@ -8,7 +8,7 @@
                     <div class="table-card">
 
                         <el-table :data="table.datas" border :loading="table.loading" row-key="companyId"
-                            :header-cell-style="{ background: '#eef6fa', color: '#000' }">
+                            :header-cell-style="{ background: '#eef6fa', color: '#000' }" class="mytable-scrollbar">
                             <el-table-column prop="companyType" label="公司类型" align="center" />
                             <el-table-column label="巡查车辆情况" align="center">
                                 <el-table-column prop="onLinePatrolVehiclesCnt" label="在用数量(辆)" align="center" />
@@ -33,7 +33,7 @@
 
                         <el-button style="margin: 15px" type="primary" @click="onSubmit()">查询</el-button>
                         <el-table :data="tableData" border :loading="loading" row-key="companyId"
-                            :header-cell-style="{ background: '#eef6fa', color: '#000' }">
+                            :header-cell-style="{ background: '#eef6fa', color: '#000' }" class="mytable-scrollbar">
                             <el-table-column prop="companyDesc" label="公司名称" />
                             <el-table-column label="巡查车辆情况" align="center">
                                 <el-table-column prop="onLinePatrolVehiclesCnt" label="在用数量(辆)" />
@@ -173,4 +173,5 @@ export default {
 
 
 }
+
 </style>

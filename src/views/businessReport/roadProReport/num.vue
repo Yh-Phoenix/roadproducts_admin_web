@@ -23,7 +23,7 @@
       <div>
         <!-- :pager-config="table.page" 分页功能(暂时不要) -->
         <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="730" @page-change="handlePageChange"
-           :loading="table.loading" :columns="columns" :data="table.datas">
+           :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
         </vxe-grid>
         <!-- <vxe-pager
       background
@@ -77,7 +77,7 @@
         },
         columns: [
           {
-            title: "路产里程情况",
+            title: "路产数量情况",
             align: "center",
             children: [
               { field: 'companyDesc', title: '所属公司',align: "center", },

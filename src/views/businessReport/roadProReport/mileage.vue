@@ -23,7 +23,7 @@
       <div>
         <!-- :pager-config="table.page" 分页功能(暂时不要) -->
         <vxe-grid border :span-method="colspanMethod"  resizable auto-resize max-height="730" @page-change="handlePageChange"
-           :loading="table.loading" :columns="columns" :data="table.datas">
+           :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
         </vxe-grid>
       </div>
     </div>

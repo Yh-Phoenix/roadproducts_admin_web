@@ -159,7 +159,7 @@
                                 pageTotalNum }}
                         </div>
                     </div>
-                    <div :style="{ height: '70vh', overflow: 'auto' }">
+                    <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll" ref="scrollDiaContainer">
                         <vue-office-docx id="print-hz" ref="wordContent"
                             v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
                         <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
@@ -215,7 +215,7 @@
                         pageTotalNum }}
                     </div>
                 </div>
-                <div :style="{ height: '70vh', overflow: 'auto' }">
+                <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
                     <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
                         :src="fileUrl" style="height: auto;" />
                     <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
@@ -406,7 +406,7 @@
     pageTotalNum }}
                     </div>
                 </div>
-                <div :style="{ height: '70vh', overflow: 'auto' }">
+                <div :style="{ height: '70vh', overflow: 'auto' }"  @scroll="handleBottomScroll" ref="scrollBootmContainer">
                     <vue-office-docx id="print-hz" ref="wordContent"
                         v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
                         style="height: auto;" />
@@ -605,6 +605,69 @@ export default {
     },
 
     methods: {
+    // 上方滚动翻页
+    handleScroll(e){
+      if(this.fileUrl.split('.')[1] != 'pdf') return
+      const scrollContainer = this.$refs.scrollContainer;
+      if(e.target.scrollTop === 0 && this.pageNum>1){
+        this.pageNum = this.pageNum-1
+        scrollContainer.scrollTo({
+          top: 50,
+          behavior: 'smooth' // 使用平滑滚动效果
+        });
+      }
+      if(this.pageNum>= this.pageTotalNum) return
+      const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
+      if(bottomOfContainer){
+        this.pageNum = this.pageNum+1
+        scrollContainer.scrollTo({
+          top: 50,
+          behavior: 'smooth' // 使用平滑滚动效果
+        });
+      }
+    },
+    // 下方滚动翻页
+    handleBottomScroll(e){
+      if(this.documentFileUrl.split('.')[1] != 'pdf') return
+      const scrollContainer = this.$refs.scrollBootmContainer;
+      if(e.target.scrollTop === 0 && this.pageNum>1){
+        this.pageNum = this.pageNum-1
+        scrollContainer.scrollTo({
+          top: 50,
+          behavior: 'smooth' // 使用平滑滚动效果
+        });
+      }
+      if(this.pageNum>= this.pageTotalNum) return
+      const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
+      if(bottomOfContainer){
+        this.pageNum = this.pageNum+1
+        scrollContainer.scrollTo({
+          top: 50,
+          behavior: 'smooth' // 使用平滑滚动效果
+        });
+      }
+    },
+    // 弹窗滚动翻页
+    handleDiaScroll(e){
+      if(this.fileUrl.split('.')[1] != 'pdf') return
+      const scrollContainer = this.$refs.scrollDiaContainer;
+      if(e.target.scrollTop === 0 && this.pageNum>1){
+        this.pageNum = this.pageNum-1
+        scrollContainer.scrollTo({
+          top: 50,
+          behavior: 'smooth' // 使用平滑滚动效果
+        });
+      }
+      if(this.pageNum>= this.pageTotalNum) return
+      const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
+      if(bottomOfContainer){
+        this.pageNum = this.pageNum+1
+        scrollContainer.scrollTo({
+          top: 50,
+          behavior: 'smooth' // 使用平滑滚动效果
+        });
+      }
+    },
         // 打印
         pdfPrintAll() {
             if (this.fileUrl.split('.')[1] == 'pdf') {

@@ -63,7 +63,7 @@
       <vxe-grid highlight-hover-row stripe border max-height="650" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
         @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
-        @checkbox-all="selectAllCheckboxChange">
+        @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
         <template #endMileage="{ row }">
           {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
         </template>
@@ -357,6 +357,9 @@ export default {
   },
   mounted() {
     this.getDptData();
+    if(this.$route.query.status){
+      this.formInline.status = this.$route.query.status
+    }
     this.getData();
     this.gettVehicleInfoList();
     // this.getMainRoadInfoData();

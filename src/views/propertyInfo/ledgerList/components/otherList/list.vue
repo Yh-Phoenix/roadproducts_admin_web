@@ -48,6 +48,7 @@
         :loading="table.loading"
         :columns="colTitle[roadTypeName]"
         :data="table.datas"
+        class="mytable-scrollbar"
       >
         <template #status="{ row }"> 
           <span v-if="row.status==1">在用</span>

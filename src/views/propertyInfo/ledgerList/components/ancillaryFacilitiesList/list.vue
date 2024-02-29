@@ -79,7 +79,7 @@
       </el-row>
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas">
+        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas" class="mytable-scrollbar">
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
@@ -755,4 +755,5 @@ export default {
 .r_page {
   padding: 20px;
 }
+
 </style>

@@ -17,7 +17,7 @@
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="roadTypeName == '互通' ? columns : columns2"
-        :data="table.datas">
+        :data="table.datas" class="mytable-scrollbar">
         <template #optionStartLineKmLevel="{ row }">
           {{ renText(row.startLineKmLevel, row.endLineMLevel) }}
         </template>
@@ -366,4 +366,5 @@ export default {
   background-color: #fff;
   min-height: 0;
 }
+
 </style>

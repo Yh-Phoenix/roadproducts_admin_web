@@ -47,7 +47,7 @@
     <div style="margin-top:40px">
 
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
 
 
         <!-- <template #status="{ row }">
@@ -526,4 +526,5 @@ export default {
 .r_pages {
   padding: 20px;
 }
+
 </style>
