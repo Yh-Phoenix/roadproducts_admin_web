@@ -679,11 +679,13 @@
                 <el-form-item label="当事人姓名" prop="kyjcbl.jlrOccupation">
                   <el-input class="w_w" v-model="item.dsr.name" placeholder="请输入"></el-input>
                 </el-form-item>
+
                 <div style="margin: 10px 0 0 73px">
                   <span>行驶证：</span>
                   <upload style="float: none" @returnRes="UploadImg" @returnResDel="removeImg" :filesList="item.xszList"
                     :different="1" :Index="index" :isChange="true"></upload>
                 </div>
+
                 <div style="margin: 10px 0 0 73px">
                   <span>驾驶证：</span>
                   <upload style="float: none" @returnRes="UploadImg" @returnResDel="removeImg" :filesList="item.jszList"
@@ -3952,8 +3954,7 @@ export default {
         // })
         // this.ruleForm.zfyj.inners.filter(t => t)
       } else if (data.different == 2) {
-        this.ruleForm.zfyj.inners[data.Index].jszList =
-          this.ruleForm.zfyj.inners[data.Index].xszList.filter((item) => {
+        this.ruleForm.zfyj.inners[data.Index].jszList =  this.ruleForm.zfyj.inners[data.Index].jszList.filter((item) => {
             if (item.id != data.id) {
               return item;
             }
