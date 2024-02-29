@@ -711,20 +711,16 @@ export default {
       if (e.target.scrollTop === 0 && this.pageNum > 1) {
         this.pageNum = this.pageNum - 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo({
-          top: 50,
-          behavior: 'smooth' // 使用平滑滚动效果
-        });
+        scrollContainer.scrollTo(0,50);
+
       }
       if (this.pageNum >= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
       if (bottomOfContainer) {
         this.pageNum = this.pageNum + 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo({
-          top: 50,
-          behavior: 'smooth' // 使用平滑滚动效果
-        });
+        scrollContainer.scrollTo(0,50);
+
       }
     },
     // 打印

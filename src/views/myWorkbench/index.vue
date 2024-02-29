@@ -611,19 +611,15 @@ export default {
       const scrollContainer = this.$refs.scrollContainer;
       if(e.target.scrollTop === 0 && this.pageNum>1){
         this.pageNum = this.pageNum-1
-        scrollContainer.scrollTo({
-          top: 50,
-          behavior: 'smooth' // 使用平滑滚动效果
-        });
+        scrollContainer.scrollTo(0,50);
+
       }
       if(this.pageNum>= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
       if(bottomOfContainer){
         this.pageNum = this.pageNum+1
-        scrollContainer.scrollTo({
-          top: 50,
-          behavior: 'smooth' // 使用平滑滚动效果
-        });
+        scrollContainer.scrollTo(0,50);
+
       }
     },
     // 下方滚动翻页
@@ -632,19 +628,15 @@ export default {
       const scrollContainer = this.$refs.scrollBootmContainer;
       if(e.target.scrollTop === 0 && this.pageNum>1){
         this.pageNum = this.pageNum-1
-        scrollContainer.scrollTo({
-          top: 50,
-          behavior: 'smooth' // 使用平滑滚动效果
-        });
+        scrollContainer.scrollTo(0,50);
+
       }
       if(this.pageNum>= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
       if(bottomOfContainer){
         this.pageNum = this.pageNum+1
-        scrollContainer.scrollTo({
-          top: 50,
-          behavior: 'smooth' // 使用平滑滚动效果
-        });
+        scrollContainer.scrollTo(0,50);
+
       }
     },
     // 弹窗滚动翻页
@@ -653,19 +645,14 @@ export default {
       const scrollContainer = this.$refs.scrollDiaContainer;
       if(e.target.scrollTop === 0 && this.pageNum>1){
         this.pageNum = this.pageNum-1
-        scrollContainer.scrollTo({
-          top: 50,
-          behavior: 'smooth' // 使用平滑滚动效果
-        });
+        scrollContainer.scrollTo(0,50);
       }
       if(this.pageNum>= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
       if(bottomOfContainer){
         this.pageNum = this.pageNum+1
-        scrollContainer.scrollTo({
-          top: 50,
-          behavior: 'smooth' // 使用平滑滚动效果
-        });
+        scrollContainer.scrollTo(0,50);
+
       }
     },
         // 打印
