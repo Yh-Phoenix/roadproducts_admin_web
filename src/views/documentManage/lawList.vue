@@ -265,13 +265,21 @@ export default {
     // 滚动翻页
     handleScroll(e){
       if(this.fileUrl.split('.')[1] != 'pdf') return
+      if(e.target.scrollTop === 0 && this.pageNum>1){
+        this.pageNum = this.pageNum-1
+        const scrollContainer = this.$refs.scrollContainer;
+        scrollContainer.scrollTo({
+          top: 50,
+          behavior: 'smooth' // 使用平滑滚动效果
+        });
+      }
       if(this.pageNum>= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
       if(bottomOfContainer){
         this.pageNum = this.pageNum+1
         const scrollContainer = this.$refs.scrollContainer;
         scrollContainer.scrollTo({
-          top: 0,
+          top: 50,
           behavior: 'smooth' // 使用平滑滚动效果
         });
       }
