@@ -262,7 +262,7 @@
                 <!-- <div ref="chinaMap" id="map_div" style="height:93%;width: 100%;">
                 </div> -->
                 <baidu-map id="map_div" class="map" style="width: 100%; height: 94%" :zoom="8" :min-zoom='7'
-                    :scroll-wheel-zoom="true" :double-click-zoom="false" center="太原" @ready="handlerMap">
+                    :scroll-wheel-zoom="false" :double-click-zoom="false" center="太原" @ready="handlerMap">
 
 
 
@@ -2087,10 +2087,11 @@ export default {
 
 
             });
-            this.$nextTick(function () {
-                this.getRegion();
 
-            });
+            setTimeout(() => {
+                this.getRegion();
+            }, 200);
+
 
         },
 

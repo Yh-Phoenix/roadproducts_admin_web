@@ -24,7 +24,7 @@ export default {
 
 }
 
-const colorList = ['rgba(69, 244, 245,  0.9)', 'rgba(7, 166, 255,  0.9)', 'rgba(255, 208, 118,  0.9)', 'rgba(109, 148, 198, 0.9)', 'rgba(255, 255, 255,  0.9)']
+const colorList = ["#FE7C2F","#FEDB4B","#00EDFE",'#2A71FF','rgba(69, 244, 245,  0.9)', 'rgba(7, 166, 255,  0.9)', 'rgba(255, 208, 118,  0.9)', 'rgba(109, 148, 198, 0.9)', 'rgba(255, 255, 255,  0.9)']
 // 生成扇形的曲面参数方程，用于 series-surface.parametricEquation
 function getParametricEquation(startRatio, endRatio, isSelected, isHovered, k, h) {
     // 计算
@@ -280,13 +280,19 @@ function getPie3D(pieData, internalDiameterRatio) {
                     textStyle: {
                         rich: {
                             iconName: {
-                                width: 4,
+                                width: 6,
                                 height: 16,
                                 borderRadius: 5,
                                 backgroundColor: colorList[dIndex],
                             },
                             percent: {
                                 color: colorList[dIndex],
+                            },
+                            value: {
+                                color: colorList[dIndex],
+                                fontFamily: 'PangMenZhengDao',
+                                // fontSize: 28,
+                                padding: [0, 3, 0, 3]
                             },
                         }
                     },
@@ -315,7 +321,6 @@ function getPie3D(pieData, internalDiameterRatio) {
                         padding: [0, 0, 0, 3],
                     },
                     value: {
-                        color: '#2BDFD4',
                         fontFamily: 'PangMenZhengDao',
                         // fontSize: 28,
                         padding: [0, 3, 0, 3]
