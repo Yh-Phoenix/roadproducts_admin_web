@@ -344,7 +344,7 @@
               pageTotalNum }}
           </div>
         </div>
-        <div :style="{ height: '70vh', overflow: 'auto' }">
+        <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
           <vue-office-docx id="print-hz" ref="wordContent"
             v-if="['docx', 'doc'].includes(documentFileData.documentFileUrl.split('.')[1])"
             :src="documentFileData.documentFileUrl" style="height: auto;" />
@@ -705,7 +705,28 @@ export default {
   },
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
-
+        // 滚动翻页
+        handleScroll(e){
+      if(this.documentFileData.documentFileUrl.split('.')[1] != 'pdf') return
+      if(e.target.scrollTop === 0 && this.pageNum>1){
+        this.pageNum = this.pageNum-1
+        const scrollContainer = this.$refs.scrollContainer;
+        scrollContainer.scrollTo({
+          top: 50,
+          behavior: 'smooth' // 使用平滑滚动效果
+        });
+      }
+      if(this.pageNum>= this.pageTotalNum) return
+      const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
+      if(bottomOfContainer){
+        this.pageNum = this.pageNum+1
+        const scrollContainer = this.$refs.scrollContainer;
+        scrollContainer.scrollTo({
+          top: 50,
+          behavior: 'smooth' // 使用平滑滚动效果
+        });
+      }
+    },
     // 打印
     pdfPrintAll() {
       if (this.documentFileData.documentFileUrl.split('.')[1] == 'pdf') {

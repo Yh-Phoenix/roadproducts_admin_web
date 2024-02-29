@@ -134,7 +134,7 @@
                         </template>
                     </el-table-column>
 
-                    <el-table-column prop="midUserName" label="中队长" width="80" align="center">
+                    <el-table-column prop="midUserName" label="队长" width="80" align="center">
                         <template slot-scope="scope">
                             <div v-show="!editStatus2">
                                 {{ scope.row.midUserName }}
@@ -299,7 +299,7 @@
                         </template>
                     </el-table-column>
 
-                    <el-table-column prop="midUserName" label="中队长" align="center" width="80" >
+                    <el-table-column prop="midUserName" label="队长" align="center" width="80" >
                         <template slot-scope="scope">
                             <div v-show="!editStatus3">
                                 {{ scope.row.midUserName }}
