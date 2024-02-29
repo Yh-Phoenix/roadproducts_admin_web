@@ -314,7 +314,7 @@
             <el-row>
               <el-col :span="9">
                 <el-form-item label="拍摄时间：" prop="picTime">
-                  <el-date-picker v-model="ruleForm.picTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                  <el-date-picker v-model="ruleForm.picTime" type="date" value-format="yyyy-MM-dd"
                     placeholder="选择日期时间">
                   </el-date-picker>
                 </el-form-item>
@@ -548,6 +548,20 @@ export default {
   methods: {
     // 级联选择器
     handleChange(id) {
+
+     this.ruleForm.roadDesc = undefined
+     this.ruleForm.roadCode = undefined
+
+      const param = {
+        orgId:id,
+        pageNum: 1,
+        pageSize: 99,
+      };
+    reqRoadTypeList(param).then(res=>{
+          
+        this.roadList = res.rows;
+      });
+
       if (this.$refs.bridgeCascader) {
         this.ruleForm.orgDesc = this.$refs.bridgeCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
         this.$refs.bridgeCascader.dropDownVisible = false
@@ -912,10 +926,22 @@ export default {
       this.DWList = [];
       this.ruleForm.orgId = undefined;
       this.ruleForm.orgDesc = undefined;
+     this.ruleForm.roadDesc = undefined
+     this.ruleForm.roadCode = undefined
+     
       this.ruleForm.companyDesc = this.depList.filter(t => t.deptId == e)[0].deptName
       this.cascaderKey = 0
       const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       this.DWList = res1.data;
+
+      const param = {
+        companyId:e,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      const res = await reqRoadTypeList(param);
+      this.roadList = res.rows;
+
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });

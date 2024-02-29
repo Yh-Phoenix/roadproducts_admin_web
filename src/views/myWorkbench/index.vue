@@ -1071,7 +1071,7 @@ export default {
 
         // 消息详情
         messageDetails(item) {
-            console.log(item);
+            // console.log(item);
             // 如果是文档新增文件的消息 就直接预览 不需要打开详情
             if (item.businessType == "NEW_FILE") {
                 // 如果没有文件 或者文件被删除了 就提示一下

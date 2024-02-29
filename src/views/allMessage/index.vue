@@ -292,7 +292,7 @@
       </el-dialog>
 
       <!-- 文档在线预览弹窗 弃用-->
-      <el-dialog title="预览文件" :visible.sync="documentManageDialog" width="80vw">
+      <!-- <el-dialog title="预览文件" :visible.sync="documentManageDialog" width="80vw">
         <div>
           <el-button type="primary" @click="downLoadDocument">下载</el-button>
           <vue-office-docx v-if="['docx', 'doc'].includes(documentFileData.documentFileUrl.split('.')[1])"
@@ -309,10 +309,10 @@
           </div>
 
         </div>
-      </el-dialog>
+      </el-dialog> -->
 
       <!-- 文档在线预览弹窗 -->
-      <el-dialog :title="fileName" :visible.sync="documentManageDialog" width="80vw">
+      <el-dialog class="document_manage_dialog" :title="fileName" :visible.sync="documentManageDialog" width="80vw">
         <div style="text-align: center;margin-bottom: 10px;">
           <el-button type="primary" @click="downLoadDocument">
             下载
@@ -400,7 +400,7 @@ import {
 import pdf from 'vue-pdf'
 
 export default {
-  components: { pdf,uploadFile, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
+  components: { pdf, uploadFile, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
   data() {
     return {
       // 用户信息
@@ -705,21 +705,21 @@ export default {
   },
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
-        // 滚动翻页
-        handleScroll(e){
-      if(this.documentFileData.documentFileUrl.split('.')[1] != 'pdf') return
-      if(e.target.scrollTop === 0 && this.pageNum>1){
-        this.pageNum = this.pageNum-1
+    // 滚动翻页
+    handleScroll(e) {
+      if (this.documentFileData.documentFileUrl.split('.')[1] != 'pdf') return
+      if (e.target.scrollTop === 0 && this.pageNum > 1) {
+        this.pageNum = this.pageNum - 1
         const scrollContainer = this.$refs.scrollContainer;
         scrollContainer.scrollTo({
           top: 50,
           behavior: 'smooth' // 使用平滑滚动效果
         });
       }
-      if(this.pageNum>= this.pageTotalNum) return
+      if (this.pageNum >= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
-      if(bottomOfContainer){
-        this.pageNum = this.pageNum+1
+      if (bottomOfContainer) {
+        this.pageNum = this.pageNum + 1
         const scrollContainer = this.$refs.scrollContainer;
         scrollContainer.scrollTo({
           top: 50,
@@ -893,6 +893,30 @@ export default {
 
     // 获取详情
     getInfo(id, fromMessageNotification = false) {
+      this.readFn(id)
+
+      // 找到当前对象
+      let item = this.announcementMessageList.find(t => t.id == id)
+      // console.log(item);
+
+      // 如果是文档新增文件的消息 就直接预览 不需要打开详情
+      if (item.businessType == 'NEW_FILE') {
+        // 如果没有文件 或者文件被删除了 就提示一下
+        if (!item.attachList || item.attachList.length <= 0) {
+          this.$message({
+            message: '文件为空',
+            type: 'warning'
+          })
+          return
+        }
+
+        this.documentPreview(item.attachList[0])
+
+        return
+      }
+
+
+
       messageNoticeInfo(id).then(({ data }) => {
         this.showDetails = true;
         this.form = data;
@@ -902,10 +926,12 @@ export default {
       });
 
       // 如果是点下面弹窗进来的 需要将消息状态改成已读
-      if (fromMessageNotification) {
-        this.readFn(id)
-      }
+      // if (fromMessageNotification) {
+      // this.readFn(id)
 
+      // }
+
+      // console.log(this.announcementMessageList);
 
     },
 
@@ -1139,6 +1165,20 @@ export default {
 <style lang="scss" scoped>
 .message_dialog ::v-deep.el-dialog .el-dialog__header {
   border-bottom: 1px solid #ccc;
+
+}
+
+.document_manage_dialog ::v-deep .el-dialog__header {
+  background-color: #46a6ff;
+
+  .el-dialog__title {
+    color: #fff !important;
+    padding: 10px;
+  }
+
+  .el-dialog__headerbtn .el-dialog__close {
+    color: #000;
+  }
 }
 
 // 消息详情弹窗
