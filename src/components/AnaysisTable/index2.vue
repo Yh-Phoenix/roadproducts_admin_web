@@ -58,16 +58,12 @@ export default {
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #a9b0b9;
+            color: #fff;
 
-            &:nth-child(1) {
-                color: #fff;
-            }
 
             .item_num {
                 font-size: 18px;
                 margin-right: 3px;
-                color: #fff;
                 font-weight: bold;
 
             }
@@ -99,7 +95,6 @@ export default {
 
         .two {
             // background: #ff7302;
-            color: #fff;
             background-image: url('../../assets/images/v1.6_home/02.png');
 
         }
@@ -107,7 +102,6 @@ export default {
 
         .three {
             // background: #ffaf02;
-            color: #fff;
             background-image: url('../../assets/images/v1.6_home/03.png');
 
         }
@@ -115,12 +109,10 @@ export default {
 
     .t_item.header {
         // background: #F2F3F5;
-        color: #fff;
         border: 1px solid #1371d6;
         background-color: #023dab;
 
         .item {
-            color: #fff;
             border: none;
         }
     }

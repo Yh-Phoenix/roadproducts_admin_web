@@ -27,8 +27,8 @@
 
                     <el-col :span="5" v-if="isPower">
                         <el-form-item label="公司名称：" prop="ancestors">
-                            <el-cascader clearable v-model="formInline.ancestors" popper-class="home_cascader" ref="cascader"
-                                :key="cascaderKey" :options="DWList" @change="handleChange"
+                            <el-cascader clearable v-model="formInline.ancestors" popper-class="home_cascader"
+                                ref="cascader" :key="cascaderKey" :options="DWList" @change="handleChange"
                                 :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                                 expand-trigger="hover"></el-cascader>
                         </el-form-item>
@@ -212,7 +212,7 @@
                                     <p class="rate-p">10分钟出发率</p>
                                     <el-progress class="circle2" type="circle"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
-                                        color="#165DFF" :stroke-width="4" :width="40"></el-progress>
+                                        color="#4ffaf8" :stroke-width="4" :width="40"></el-progress>
 
 
 
@@ -233,7 +233,7 @@
                                     <p class="rate-p">40分钟到达率</p>
                                     <el-progress class="circle2" type="circle"
                                         :percentage="qzData.within30To40MinutesReach ? qzData.within30To40MinutesReach * 1 : 0"
-                                        color="#14C9C9" :stroke-width="4" :width="40"></el-progress>
+                                        color="#f4c157" :stroke-width="4" :width="40"></el-progress>
 
 
                                 </div>
@@ -259,61 +259,61 @@
                 <div class="btn_x" @click="toLaneRouteMap()">
                     查看进行中工单
                 </div>
-                <div ref="chinaMap" id="map_div" style="height:93%;width: 100%;">
-                </div>
-                <!-- <baidu-map class="map" style="width: 100%; height: 93%" :zoom="8" :min-zoom='7' :scroll-wheel-zoom="true"
-                    :double-click-zoom="false" center="太原">
-                    <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#0036FF" fillColor="#D9E5FB"
-                        :fillOpacity="0.5"></bm-boundary>
+                <!-- <div ref="chinaMap" id="map_div" style="height:93%;width: 100%;">
+                </div> -->
+                <baidu-map id="map_div" class="map" style="width: 100%; height: 94%" :zoom="8" :min-zoom='7'
+                    :scroll-wheel-zoom="false" :double-click-zoom="false" center="太原" @ready="handlerMap">
+
+
+
+                    <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#93effa" fillColor="#2070ed"
+                        :fillOpacity="1"></bm-boundary>
+
                     <bm-marker v-for="(item, index) in pList" :position="item"
-                        :icon="{ url: item.imgUrl, size: { width: 60, height: 40 } }" :key="index"
+                        :icon="{ url: item.imgUrl, size: { width: 40, height: 40 } }" :key="index"
                         @click="handlePoint(item)"></bm-marker>
 
                     <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="show">
-                        <div class="overlay_xx">
-                            <div
-                                style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
-                                【{{
-                                    info.title }}】{{ info.vehcli }}
+                        <div class="map_tooltip">
+                            <div class="tooltip_title">
+                                <div class="tooltip_title_name" :title="info.title">{{ info.title }}</div>
+                                <div class="tooltip_title_vehcli">{{ info.vehcli }}</div>
                             </div>
-                            <div style="padding:0 12px;text-align:left;margin-top:4px"><i
-                                    class='el-icon-caret-right'></i>任务类型：{{
-                                        info.typeName }}</div>
-                            <div style="padding:0 12px;text-align:left;" v-if="info.type == 1"><i
-                                    class='el-icon-caret-right'></i>时间：{{
-                                        info.time
-                                    }}
+                            <div class="tooltip_location">
+                                <span class="tooltip_title_item" :title="info.location">{{ info.location }}</span>
+                                <span class="tooltip_start">{{ info.statusName }}</span>
                             </div>
-                            <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{
-                                info.speed
-                            }}km/h</div>
-                            <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
-                                info.location || info.patrolRoadName
-                            }}</div>
-                            <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
-                                info.statusName }}
+
+                            <div class="tooltip_info">
+                                <ul>
+                                    <li>
+                                        <div class="info_left">任务类型:</div>
+                                        <div class="info_right">{{ info.typeName }}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">速度:</div>
+                                        <div class="info_right">{{ info.speed || 0 }}km/h</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">{{ info.type == 1 ? '巡查人员' : '清障人员' }}:</div>
+                                        <div class="info_right">{{ info.usrName }}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">{{ info.type == 1 ? '巡查开始时间' : '清障开始时间' }}:</div>
+                                        <div class="info_right">{{ info.startTime }}</div>
+                                    </li>
+                                </ul>
                             </div>
-                            <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type
-                                ==
-                                1 ?
-                                '巡查' :
-                                '清障' }}人员：{{ info.usrName }}</div>
-                            <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type
-                                ==
-                                1 ?
-                                '巡查' :
-                                '清障' }}开始时间：{{ info.startTime }}
+
+                            <div class="icon-list">
+                                <div class="icon video" onClick="icon_click('video')"></div>
+                                <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
                             </div>
-                            <div style="padding:0 12px 4px;text-align:left;">
-                                <img src="@/assets/shipin.png" @click="handleSP(info)"
-                                    style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
-                                <img @click="toLaneRouteMap(info)" src="@/assets/guiji.png"
-                                    style="width:20px;height:20px;cursor: pointer;" alt="">
-                            </div>
+
                         </div>
                     </bm-info-window>
 
-                </baidu-map> -->
+                </baidu-map>
             </div>
 
 
@@ -584,6 +584,7 @@ import chinaJSON from '@/utils/sx.json'
 import { vehicleMaintenanceRemind } from "@/api/home";
 
 
+
 export default {
     dicts: ['vehicle_clean'],
     components: { VideoPreview, MyOverlay, HomeCard, ParamsCard, HeaderTitle, AnaysisTable },
@@ -611,6 +612,12 @@ export default {
     },
     data() {
         return {
+            polygonPath: [
+                { lng: 112.58, lat: 37.81 },
+                { lng: -112.58, lat: 37.81 },
+                { lng: -112.58, lat: -37.81 },
+                { lng: 112.58, lat: -37.81 }
+            ],
             // 时间筛选
             paramsRadio: 'MONTH',
             paramsStartTime: '',
@@ -684,6 +691,10 @@ export default {
             mapOption: undefined,
             // 地图对象
             mapChart: null,
+
+            map: null,
+            BMap: null,
+
             series: {}
 
         };
@@ -1205,7 +1216,7 @@ export default {
                         type: 'line' // 默认为直线，可选为：'line' | 'shadow'
                     },
                     formatter: function (params) {
-                        console.log(params);
+                        // console.log(params);
                         let htmlStr = `<div style="background-color:#000;color:#fff;"><p>已办理: ${params[1].data}</p><p>办理中: ${params[0].data}</p></div>`
 
                         return htmlStr
@@ -1237,7 +1248,7 @@ export default {
                     }
                 },
                 grid: {
-                    left: '3%',
+                    left: '7%',
                     right: '5%',
                     bottom: '3%',
                     containLabel: true
@@ -1270,9 +1281,10 @@ export default {
                 ],
                 yAxis: [
                     {
-                        minInterval: 0,
+                        minInterval: 1,
                         type: 'value',
-                        name: '',
+                        name: '数量(起)',
+
                         textStyle: {
                             color: '#fff',
                             fontSize: 14
@@ -1288,7 +1300,7 @@ export default {
                             // 坐标轴轴线相关设置。数学上的y轴
                             show: false,
                             lineStyle: {
-                                color: '#188994'
+                                color: '#fff'
                             }
                         },
                         axisLabel: {
@@ -1304,7 +1316,8 @@ export default {
                             show: true,
                             textStyle: {
                                 color: '#b9c6db',
-                                fontSize: 14
+                                fontSize: 14,
+
                             }
                         },
                         axisTick: {
@@ -1332,11 +1345,11 @@ export default {
                                 colorStops: [
                                     {
                                         offset: 0,
-                                        color: 'rgba(44, 191, 184, 1)',
+                                        color: 'rgba(223, 162, 77, 1)',
                                     },
                                     {
                                         offset: 1,
-                                        color: 'rgba(44, 191, 184, 0.4)',
+                                        color: 'rgba(223, 162, 77, 0.4)',
                                     },
                                 ],
                             },
@@ -1361,11 +1374,11 @@ export default {
                                 colorStops: [
                                     {
                                         offset: 0,
-                                        color: 'rgba(35, 193, 247, 1)',
+                                        color: 'rgba(74, 242, 237, 1)',
                                     },
                                     {
                                         offset: 1,
-                                        color: 'rgba(35, 193, 247, 0.4)',
+                                        color: 'rgba(74, 242, 237, 0.4)',
                                     },
                                 ],
                             },
@@ -1454,16 +1467,16 @@ export default {
             this.pList = res.data.filter(t => t.status == 1)
             this.pList.forEach(e => {
                 if (e.type == 1) {
-                    e.imgUrl = require('@/assets/roadCar.png');
+                    e.imgUrl = require('@/assets/images/v1.6_home/xc_car2.png');
                 }
                 if (e.type == 2) {
-                    e.imgUrl = require('@/assets/clearCar.png');
+                    e.imgUrl = require('@/assets/images/v1.6_home/qz_car2.png');
                 }
 
                 e.value = [e.inWorkVehicleList[0]?.longitude, e.inWorkVehicleList[0]?.latitude]
             })
             // this.setGpsListData(arr)
-            this.initMap()
+            // this.initMap()
         },
         handleSP(v) {
             // console.log(v);
@@ -1513,7 +1526,7 @@ export default {
             let info = {}
             if (data.type == 1) {
                 res = await gettReportRoadInfo(data.id)
-                info.title = '[' + res.data.companyDesc + res.data.orgDesc + ']' + ' ' + res.data.patrolNub
+                info.title = '[' + res.data.companyDesc + res.data.orgDesc + ']' 
                 info.vehcli = res.data.patrolNub
                 info.typeName = '路网巡查'
                 info.type = data.type
@@ -1526,7 +1539,7 @@ export default {
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
             } else {
                 res = await getInfo(data.id)
-                info.title = '[' + res.data.company + res.data.orgDesc + ']' + ' ' + res.data.wreckerNumber
+                info.title = '[' + res.data.company + res.data.orgDesc + ']' 
                 info.vehcli = res.data.wreckerNumber
                 info.typeName = '清障救援'
                 info.type = data.type
@@ -1700,7 +1713,7 @@ export default {
         },
 
         // 地图
-        initMap() {
+        initMap2() {
             // 初始化统计图对象
             this.mapChart = echarts.init(document.getElementById('map_div'));
             // 注册地图(数据放在axios返回对象的data中)
@@ -2005,7 +2018,218 @@ export default {
                 seriesIndex: 0,
                 dataIndex: 0,
             });
+        },
+
+
+
+        getBoundary(city) {
+            const { BMap, map } = this;
+            const bdary = new BMap.Boundary();
+            bdary.get(city, function (rs) {//获取行政区域
+
+
+
+                // console.log('rs.boundaries', rs.boundaries)
+                const count = rs.boundaries.length;
+                if (count === 0) {
+                    return;
+                }
+                map.clearOverlays();        //清除地图覆盖物
+                let locPoints = rs.boundaries[0];
+
+
+
+                //!!!这个主要解决有些区域遮罩层不全问题
+                rs.boundaries.forEach((item) => {
+                    if (item.split(";").length > locPoints.length) {
+                        locPoints = item;
+                    }
+                })
+                //多边形的坐标点数组
+                let plyPoints = [];
+                locPoints.split(';').map(item => {
+                    item = item.split(',');
+                    plyPoints.push(new BMap.Point(item[0], item[1]));
+                })
+
+
+
+
+                //!!!!是画边界线的
+                const polygon = new BMap.Polygon(plyPoints, { strokeColor: '#069DED', strokeWeight: 4, strokeOpacity: 0, fillColor: '', fillOpacity: 0 })
+                polygon.disableMassClear()
+                map.addOverlay(polygon);
+                const EN_JW = new BMap.Point(180, 90) // 东北角
+                const NW_JW = new BMap.Point(-180, 90) // 西北角
+                const WS_JW = new BMap.Point(-180, -90) // 西南角
+                const SE_JW = new BMap.Point(180, -90) // 东南角
+                // 添加环形遮罩层
+                if (plyPoints.length > 0) {
+                    plyPoints.push(plyPoints[0])
+                }
+                plyPoints.push(EN_JW)
+                plyPoints.push(SE_JW)
+                plyPoints.push(WS_JW)
+                plyPoints.push(NW_JW)
+                plyPoints.push(EN_JW)
+                // console.log('plyPoints', plyPoints)
+                // 遮罩层配置
+                const mask = new BMap.Polygon(plyPoints, {
+                    strokeColor: 'none',
+                    fillColor: '#013aa6',
+                    strokeOpacity: 1,
+                    fillOpacity: 1
+                })
+                mask.disableMassClear()
+                map.addOverlay(mask);
+
+
+
+
+            });
+            this.$nextTick(function () {
+                this.getRegion();
+
+            });
+
+        },
+
+        // 绘制市的轮廓
+        getRegion() {
+            var regionNum = 0;
+            var dataArr = [
+                {
+                    "name": '太原市',
+                    "cp": [112.209248, 37.957014]
+                },
+                {
+                    "name": "大同市",
+                    "cp": [113.295259, 40.09031]
+                },
+                {
+                    "name": "阳泉市",
+                    "cp": [113.583285, 37.961188]
+                },
+                {
+                    "name": "长治市",
+                    "cp": [113.013556, 36.491112]
+                },
+                {
+                    "name": "晋城市",
+                    "cp": [112.851274, 35.497553]
+                },
+                {
+                    "name": "朔州市",
+                    "cp": [112.633387, 39.531261]
+                },
+                {
+                    "name": "晋中市",
+                    "cp": [113.106465, 37.396495]
+                },
+                {
+                    "name": "运城市",
+                    "cp": [111.003957, 35.022778]
+                },
+                {
+                    "name": "忻州市",
+                    "cp": [112.333538, 38.71769]
+                },
+                {
+                    "name": "临汾市",
+                    "cp": [111.517973, 36.08415]
+                },
+                {
+                    "name": "吕梁市",
+                    "cp": [111.134335, 37.524366]
+                },
+            ];
+
+            dataArr.forEach(element => {
+                regionNum++;
+                var bdary = new BMap.Boundary();
+                bdary.get(element['name'], rs => {
+                    var count = rs.boundaries.length;
+                    for (let i = 0; i < count; i++) {
+                        var ply = new BMap.Polygon(rs.boundaries[i], {
+                            strokeWeight: 1, strokeColor: '#93effa', fillOpacity: 1, fillColor: '#2070ed'
+                        });
+                        this.map.addOverlay(ply);
+                    }
+                    this.citySetLabel(new BMap.Point(element['cp'][0], element['cp'][1]), element['name']);
+                    regionNum--;
+                });
+            });
+        },
+
+        citySetLabel(cityCenter, cityName) {
+            var label = new BMap.Label(cityName, {
+                offset: new BMap.Size(-20, -10),
+                position: cityCenter
+            });
+            label.setStyle({
+                border: 'none',
+                background: 'transparent',
+                'font-size': '14px',
+                color: '#fff',
+            });
+            this.map.addOverlay(label);
+        },
+
+
+
+
+        handlerMap({ BMap, map }) {
+            //	!!!这里解决BMap报undefined
+            this.BMap = BMap;
+            this.map = map
+            this.getBoundary('山西省')
+        },
+
+
+
+
+
+        initMap() {
+
+
+            // var map = new BMap.Map("map_div");
+            // var cityName = '山西省';
+            // map.centerAndZoom(cityName, 8);                     // 初始化地图,设置中心点坐标和地图级别。    map.addControl(new BMap.ScaleControl());                    // 添加比例尺控件
+            // map.enableScrollWheelZoom();
+            // var bdary = new BMap.Boundary();
+            // bdary.get(cityName, function (rs) {       //获取行政区域
+            //     map.clearOverlays();        //清除地图覆盖物
+            //     //网上查了下，东西经南北纬的范围
+            //     var EN_JW = "112.58, 37.81;";         //东北角
+            //     var NW_JW = "-112.58,  37.81;";       //西北角
+            //     var WS_JW = "-112.58, -37.81;";       //西南角
+            //     var SE_JW = "112.58, -37.81;";        //东南角
+            //     //4.添加环形遮罩层
+            //     var ply1 = new BMap.Polygon(rs.boundaries[0] + SE_JW + SE_JW + WS_JW + NW_JW + EN_JW + SE_JW, {
+            //         strokeColor: "none",
+            //         fillColor: "#2F3D54",//修改不想显示的地图颜色
+            //         fillOpacity: 1,
+            //         strokeOpacity: 0.5
+            //     }); //建立多边形覆盖物
+
+            //     map.addOverlay(ply1);
+            //     //5. 给目标行政区划添加边框，其实就是给目标行政区划添加一个没有填充物的遮罩层
+            //     var ply = new BMap.Polygon(rs.boundaries[0], {
+            //         strokeWeight: 2,
+            //         strokeColor: "#00f",
+            //         fillColor: "#104da7",//显示的地图区域颜色设置
+            //         fillOpacity: 1,
+            //     });
+            //     map.addOverlay(ply);
+            //     //map.setViewport(ply.getPath());    //调整视野
+            // });
+
+
+
         }
+
+
+
     },
 };
 </script>
@@ -2164,29 +2388,49 @@ export default {
 }
 
 
+// 去掉百度地图logo
+::v-deep {
+    .BMap_cpyCtrl {
+        display: none;
+    }
+
+    .anchorBL {
+        display: none;
+    }
+}
+
 // 地图的tooltip
-::v-deep .custom-tooltip-box {
+
+
+::v-deep .BMap_pop {
     padding: 0;
     background-color: transparent !important;
+
+
 
     // 给子盒子自定义样式
     .map_tooltip {
         background-image: url('../assets/images/v1.6_home/tooltip_kuang2.png');
+        
         background-size: 100% 100%;
         background-repeat: no-repeat;
         color: #fff;
-        width: 365px;
+        width: 100%;
+        height: 100%;
         padding: 20px;
         padding-top: 25px;
         box-sizing: border-box;
         position: relative;
+        left: 0;
+        top: 0;
+        font-size:12px;
 
 
 
         .tooltip_title {
             color: #B6CEEF;
             line-height: 18px;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 900;
             box-sizing: border-box;
             z-index: 2;
@@ -2315,6 +2559,94 @@ export default {
             }
         }
     }
+
+    .BMap_bubble_title {
+        color: #fff;
+        font-size: 18px;
+        /*font-weight: bold;*/
+        text-align: left;
+        background: transparent !important;
+    }
+
+
+    .BMap_top {
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    .BMap_center {
+        width: 251px !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    .BMap_bottom {
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    div:nth-child(3) {
+        background: transparent !important;
+    }
+
+    div:nth-child(3) div {
+        border-radius: 7px;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    &>div:nth-child(1) {
+        border-radius: 7px 0 0 0;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    &>div:nth-child(1)>div {
+        border-radius: 7px 0 0 0;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+
+    div:nth-child(5) {
+        border-radius: 0 0 0 7px;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    div:nth-child(5)>div {
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    div:nth-child(5) div {
+        border-radius: 7px;
+        background: transparent !important;
+    }
+
+    div:nth-child(7) {
+        background: transparent !important;
+
+    }
+    
+    div:nth-child(7)>div {
+        background: transparent !important;
+        border: 0 !important;
+
+    }
+
+    div:nth-child(7) div {
+        border-radius: 7px;
+        background: transparent !important;
+    }
+
+    div:nth-child(8) div {
+        /*border-radius:7px;*/
+        background: transparent !important;
+    }
+
+
+
 }
 
 
@@ -2401,9 +2733,9 @@ export default {
 }
 
 // 把清障的圆形进度条的svg换成 #write 的
-.circle2 ::v-deep svg>path:nth-child(2) {
-    stroke: url(#write);
-}
+// .circle2 ::v-deep svg>path:nth-child(2) {
+//     stroke: url(#write);
+// }
 
 // 设置背景图
 #kuang {
@@ -2789,7 +3121,7 @@ export default {
                         // border-radius: 4px 4px 4px 4px;
                         opacity: 1;
                         padding: 5px 35px 5px 15px;
-                        color: #B6CEEF;
+                        color: #fff;
                         font-size: 12px;
                         box-sizing: border-box;
 

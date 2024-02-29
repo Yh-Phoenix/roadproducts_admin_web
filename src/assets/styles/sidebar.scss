@@ -218,6 +218,8 @@
   >.el-menu--popup {
     max-height: 100vh;
     overflow-y: auto;
+    background-color: #303133 !important;
+    
 
     &::-webkit-scrollbar-track-piece {
       background: #d3dce6;

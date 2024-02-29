@@ -84,7 +84,7 @@
             <!-- 清障路段 -->
             <el-form-item label="所属路段" prop="sectionId">
               <el-select v-model="ruleForm.sectionId" @change="changesgld" placeholder="请选择">
-                <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
+                <el-option v-for="(item,i) in lxList" :key="item.id+'-'+i" :label="item.roadDesc" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -92,7 +92,7 @@
           <el-col :span="6">
             <el-form-item label="位置类型" prop="roadSectionType">
               <el-select class="w_w" v-model="ruleForm.roadSectionType" placeholder="请选择" @change="roadSectionTypeChange">
-                <el-option v-for="(item, index) in accidentLocationTypeList" :key="index" :label="item.dictLabel"
+                <el-option v-for="(item, index) in accidentLocationTypeList" :key="(index+4)*40" :label="item.dictLabel"
                   :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item>
@@ -102,7 +102,7 @@
           <el-col :span="6">
             <el-form-item v-show="ruleForm.roadSectionType == 1" label="路线方向" prop="direction">
               <el-select @focus="directionFocus" v-model="ruleForm.direction" placeholder="请选择">
-                <el-option v-for="(item, index) in ldfx" :key="index" :label="item.value" :value="item.key"></el-option>
+                <el-option v-for="(item, index) in ldfx" :key="item.key" :label="item.value" :value="item.key"></el-option>
               </el-select>
               <!-- <el-input v-model="ruleForm.direction" placeholder="请输入路线方向" clearable /> -->
             </el-form-item>
@@ -112,7 +112,7 @@
           <el-col :span="6">
             <el-form-item label="所属互通" prop="interflowDesc" v-show="ruleForm.roadSectionType == 2">
               <el-select class="w_w" v-model="ruleForm.interflowDesc" placeholder="请选择" @change="changessht">
-                <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.interflowDesc"
+                <el-option v-for="(item, index) in roadTypeList" :key="(index+3)*30" :label="item.interflowDesc"
                   :value="item.interflowDesc"></el-option>
               </el-select>
             </el-form-item>
@@ -122,7 +122,7 @@
             <el-form-item label="匝道名称(方向)" prop="direction">
               <div style="display: flex;">
                 <el-select class="w_w" v-model="ruleForm.direction" placeholder="请选择">
-                  <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
+                  <el-option v-for="(item, index) in rampList" :key="(index+2)*20" :label="item.rampDesc"
                     :value="item.rampCode"></el-option>
                 </el-select>
               </div>
@@ -456,7 +456,7 @@
 
 
 
-          <div v-for="(item, index) in ruleForm.rescueList" :key="index" class="r__wrap">
+          <div v-for="(item, index) in ruleForm.rescueList" :key="(index+1)*10" class="r__wrap">
 
             <el-row>
               <el-col :span="6">
@@ -1376,7 +1376,7 @@ export default {
           const param = { ...this.ruleForm };
 
           if (param.roadSectionType == 2) {
-            param.direction = this.rampList.filter(e => e.rampCode == param.direction)[0].rampDesc
+            param.direction = this.rampList.filter(e => e.rampCode == param.direction)[0] ? this.rampList.filter(e => e.rampCode == param.direction)[0].rampDesc : param.direction
           }
 
 
