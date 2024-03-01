@@ -25,7 +25,14 @@ export function addNotice(data) {
     data: data
   })
 }
-
+// 修改公告置顶
+export function changeTop(data) {
+  return request({
+    url: '/roadProducts/messageNotice/updateNoticeTop',
+    method: 'put',
+    data: data
+  })
+}
 // 修改公告
 export function updateNotice(data) {
   return request({

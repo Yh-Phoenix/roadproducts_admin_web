@@ -403,7 +403,7 @@
 
       </div>
 
-      <div v-if="!detailInfo.remark" class="document-list record">
+      <div  class="document-list record">
         <div class="title">赔补偿文书</div>
 
         <!-- <div class="document-title" style="margin: 15px auto ;width: 80%;">

@@ -89,17 +89,17 @@
         <template #option="{ row }">
           <el-col :span="6">
             <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']" @click="handleDetail(row)"
-              class="click-sapn">查看</span>
+              class="click-sapn">详情</span>
           </el-col>
           <el-col :span="6" v-if="row.status == 0 || row.status == 1">
             <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
           </el-col>
           <el-col :span="12" v-if="row.status == 0 || row.status == 1">
             <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
-              @click="toMaterialUploadDetails(row)" class="click-sapn">材料上传</span>
+              @click="toMaterialUploadDetails(row)" class="click-sapn">待材料上传</span>
           </el-col>
 
-          <el-col :span="6" v-if="row.status == 3">
+          <el-col :span="6" v-if="row.status == 3 || row.status == 8">
             <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']" @click="handleDetail(row, 'edit')"
               class="click-sapn">审核</span>
           </el-col>
@@ -110,7 +110,7 @@
           </el-col>
           <el-col :span="12" v-if="row.status == 6">
             <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
-              @click="toLicenseUploadDetails(row)" class="click-sapn">许可上传</span>
+              @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
           </el-col>
         </template>
 
@@ -242,38 +242,44 @@ export default {
           field: "companyName",
           align: "center",
           fixed: "left",
-          width: 150,
+          width: 200,
         },
         {
           title: "监管中队",
           field: "regulatoryDeptName",
           align: "center",
           fixed: "left",
-          width: 150,
+          width: 200,
         },
         {
           title: "项目类型",
           field: "typeValue",
           align: "center",
-          width: 120,
+          width: 150,
         },
         {
           title: "项目名称",
           field: "projectName",
           align: "center",
-          width: 220,
+          width: 240,
         },
         {
           title: "建设单位",
           field: "buildOrgName",
           align: "center",
-          width: 200,
+          width: 220,
         },
         {
           title: "施工单位",
           field: "constructOrgName",
           align: "center",
-          width: 200,
+          width: 220,
+        },
+        {
+          title: "赔(补)偿收入（万元）",
+          field: "totalCost",
+          align: "center",
+          width: 160,
         },
         // {
         //   title: "施工地点",
@@ -285,7 +291,7 @@ export default {
           // field: "constructStartTime",
           slots: { default: "date" },
           align: "center",
-          width: 180,
+          width: 220,
         },
         {
           title: "状态",
@@ -300,7 +306,7 @@ export default {
           slots: { default: "option" },
           align: "center",
           fixed: "right",
-          // width: 200
+          width: 200
         },
       ],
 
