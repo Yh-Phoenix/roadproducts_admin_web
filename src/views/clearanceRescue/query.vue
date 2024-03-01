@@ -173,7 +173,7 @@
             <el-radio :disabled="form.disabledRadio" v-model="form.status" label="1">已开票</el-radio>
           </el-form-item>
 
-          <el-form-item label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
+          <el-form-item v-show="form.status==1" label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
             <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes($event)"
               @returnResDel="_returnResDel($event)" />
           </el-form-item>
@@ -346,7 +346,7 @@ export default {
       dialogFormVisible: false,
       // 发票数据
       form: {
-        status: "0",
+        status: "1",
         bRescueLicensePlate: '',
         invoiceNum: '',
         invoiceTime: '',

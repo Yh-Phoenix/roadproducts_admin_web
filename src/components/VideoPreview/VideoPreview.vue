@@ -19,7 +19,14 @@
           <span>
             [{{ rowMap.title }}] {{ rowMap.vehcli }}
           </span>
-          <img @click="clickSend" src="../../assets/images/v1.6_home/send.png" alt="" style="width: 8;height: 8;margin-left: 10px;cursor: pointer;">
+
+          <!-- <el-select  :popper-append-to-body="false" @focus="focusFn" v-model="maintenanceType" placeholder="请选择维护类型" filterable clearable>
+            <el-option v-for="dict in typeList" :key="dict.value" :label="dict.label"
+              :value="dict.label" />
+          </el-select> -->
+
+          <img @click="clickSend" src="../../assets/images/v1.6_home/send.png" alt=""
+            style="width: 8;height: 8;margin-left: 10px;cursor: pointer;">
         </div>
 
         <div class="right">
@@ -28,7 +35,7 @@
 
       </div>
 
-      <div id="playWnd" class="playWnd"></div>
+      <div id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
     </el-dialog>
 
     <div v-else id="playWnd" class="playWnd ">
@@ -55,6 +62,7 @@ import {
 } from "@/api/roadSecurity/index.js";
 import { number } from "echarts";
 export default {
+  dicts: ['vehicle_clean'],
   props: {
     show: {
       type: Boolean,
@@ -97,10 +105,39 @@ export default {
   components: {},
   data() {
     return {
+      // 输入框内容
+      maintenanceType:undefined,
       isShowLoading: false,
       isShow: this.show,
       rowMap: this.videoMap,
-      indexCodeList: []
+      indexCodeList: [],
+
+      typeList:[
+        {
+          value:'1',
+          label:'类型1'
+        },
+        {
+          value:'2',
+          label:'类型2'
+        },
+        {
+          value:'3',
+          label:'类型3'
+        },
+        {
+          value:'4',
+          label:'类型4'
+        },
+        {
+          value:'3',
+          label:'类型3'
+        },
+        {
+          value:'4',
+          label:'类型4'
+        },
+      ]
     };
   },
   created() { },
@@ -130,7 +167,11 @@ export default {
   },
   methods: {
 
-    clickSend(){
+    focusFn(){
+      // oWebControl.JS_HideWnd()
+    },
+
+    clickSend() {
       // 先关闭视频弹窗
       this.setCloseDialog()
       // 然后再发送弹窗
@@ -138,7 +179,7 @@ export default {
     },
 
     async getData() {
-      console.log(this.rowMap);
+      // console.log(this.rowMap);
       let obj = {
         patrolNub: this.rowMap?.vehcli,
         // patrolNub: "晋A12345",
@@ -483,6 +524,16 @@ export default {
 </script>
 
 <style scoped lang="scss">
+
+::v-deep .el-select-dropdown {
+  top: 10px !important;
+
+  .popper__arrow {
+    top: 83px !important;
+    transform: rotate(180deg);
+  }
+}
+
 .xVideoDia::v-deep.el-dialog__wrapper {
   background-color: rgba(255, 255, 255, 0.1) !important;
 

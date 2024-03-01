@@ -213,7 +213,16 @@ export default {
               { field: 'xcPKCCount', title: '皮卡车', align: "center", },
               { field: 'xcQTCount', title: '其他', align: "center", },
             ]
-          }]
+          },
+          {
+            title: "车辆设备安装情况",
+            align: "center",
+            children: [
+              { field: 'xcDWDeviceCnt', title: '定位设备个数', align: "center", },
+              { field: 'xcYTDeviceCnt', title: '云台个数', align: "center", },
+            ]
+          }
+        ]
         },
         {
           title: "清障车辆情况",
@@ -237,7 +246,16 @@ export default {
               { field: 'qzDCCount', title: '旋转型（吊车）', align: "center", },
               { field: 'qzQTCount', title: '其他', align: "center", },
             ]
-          }]
+          },
+          {
+            title: "车辆设备安装情况",
+            align: "center",
+            children: [
+              { field: 'qzDWDeviceCnt', title: '定位设备个数', align: "center", },
+              { field: 'qzYTDeviceCnt', title: '云台个数', align: "center", },
+            ]
+          }
+        ]
         },
         {
           title: "操作",

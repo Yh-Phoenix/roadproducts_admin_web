@@ -250,7 +250,8 @@
 
             <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
                 <div class="car-tip">
-                    <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum || 0 }}</p>辆
+                    <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum
+                        || 0 }}</p>辆
                     </div>
                     <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum || 0
                     }}</p>辆
@@ -269,9 +270,9 @@
                     <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#93effa" fillColor="#2070ed"
                         :fillOpacity="1"></bm-boundary>
 
-                    <bm-marker v-for="(item, index) in pList" :position="item"
+                    <!-- <bm-marker v-for="(item, index) in pList" :position="item"
                         :icon="{ url: item.imgUrl, size: { width: 40, height: 40 } }" :key="index"
-                        @click="handlePoint(item)"></bm-marker>
+                        @click="handlePoint(item)"></bm-marker> -->
 
                     <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="show">
                         <div class="map_tooltip">
@@ -723,10 +724,9 @@ export default {
             }
             // this.handleSP(data)
         }.bind(this)
-
+        // this.getinWorkOrderData()
         // this.getData();
         // this.getCountData();
-        this.getinWorkOrderData()
         this.getRoadPie()
         this.getClearPie()
         this.getRoadconstructionPie()
@@ -795,10 +795,14 @@ export default {
             }
             vehicleMaintenanceRemind(param).then(res => {
                 if (res.code == 200) {
+                    // this.$message.success(res.msg)
                     this.$message.success('发送成功')
                     this.maintenanceType = ''
                     this.sendDialogVisible = false
                 }
+                // }else if (res.code==500) {
+                //     this.$message.error(res.msg)
+                // }
             })
         },
 
@@ -1465,7 +1469,9 @@ export default {
                 arr.push(obj)
             })
             this.pList = res.data.filter(t => t.status == 1)
-            this.pList.forEach(e => {
+
+            const { BMap, map } = this;
+            this.pList.map(e => {
                 if (e.type == 1) {
                     e.imgUrl = require('@/assets/images/v1.6_home/xc_car2.png');
                 }
@@ -1473,8 +1479,27 @@ export default {
                     e.imgUrl = require('@/assets/images/v1.6_home/qz_car2.png');
                 }
 
+
+
                 e.value = [e.inWorkVehicleList[0]?.longitude, e.inWorkVehicleList[0]?.latitude]
+
+                // 添加坐标点
+                const icon = new BMap.Icon(e.imgUrl, new BMap.Size(40, 37));
+                const point = new BMap.Point(e.inWorkVehicleList[0]?.longitude, e.inWorkVehicleList[0]?.latitude);
+                const marker = new BMap.Marker(point, { icon: icon });
+
+                marker.addEventListener("click", function () {
+                    this.handlePoint(e)
+                }.bind(this));
+
+                map.addOverlay(marker);
             })
+
+
+
+
+
+
             // this.setGpsListData(arr)
             // this.initMap()
         },
@@ -1526,7 +1551,7 @@ export default {
             let info = {}
             if (data.type == 1) {
                 res = await gettReportRoadInfo(data.id)
-                info.title = '[' + res.data.companyDesc + res.data.orgDesc + ']' 
+                info.title = '[' + res.data.companyDesc + res.data.orgDesc + ']'
                 info.vehcli = res.data.patrolNub
                 info.typeName = '路网巡查'
                 info.type = data.type
@@ -1539,7 +1564,7 @@ export default {
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
             } else {
                 res = await getInfo(data.id)
-                info.title = '[' + res.data.company + res.data.orgDesc + ']' 
+                info.title = '[' + res.data.company + res.data.orgDesc + ']'
                 info.vehcli = res.data.wreckerNumber
                 info.typeName = '清障救援'
                 info.type = data.type
@@ -2023,6 +2048,7 @@ export default {
 
 
         getBoundary(city) {
+
             const { BMap, map } = this;
             const bdary = new BMap.Boundary();
             bdary.get(city, function (rs) {//获取行政区域
@@ -2160,6 +2186,15 @@ export default {
                     regionNum--;
                 });
             });
+
+            this.$nextTick(function () {
+                setTimeout(() => {
+                    // 地图渲染完后才展示图标点
+                    this.getinWorkOrderData()
+                }, 1000);
+
+
+            });
         },
 
         citySetLabel(cityCenter, cityName) {
@@ -2184,6 +2219,7 @@ export default {
             this.BMap = BMap;
             this.map = map
             this.getBoundary('山西省')
+
         },
 
 
@@ -2412,7 +2448,7 @@ export default {
     // 给子盒子自定义样式
     .map_tooltip {
         background-image: url('../assets/images/v1.6_home/tooltip_kuang2.png');
-        
+
         background-size: 100% 100%;
         background-repeat: no-repeat;
         color: #fff;
@@ -2424,7 +2460,7 @@ export default {
         position: relative;
         left: 0;
         top: 0;
-        font-size:12px;
+        font-size: 12px;
 
 
 
@@ -2629,7 +2665,7 @@ export default {
         background: transparent !important;
 
     }
-    
+
     div:nth-child(7)>div {
         background: transparent !important;
         border: 0 !important;
