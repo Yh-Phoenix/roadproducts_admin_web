@@ -2,8 +2,52 @@
   <div class="app-container">
     <div class="box">
       <div class="card">
-        <div class="title">公告消息</div>
-
+        <!-- <div class="title">公告消息</div> -->
+        <div style="padding-top: 20px; padding-left: 15px;">
+          <el-form :inline="true" ref="ruleForm" :model="formInlineData">
+            <el-form-item label="" prop="wreckerNumber">
+              <!-- <el-input v-model="formInlineData.businessType" placeholder="请输入" clearable /> -->
+              <el-select v-model="formInlineData.businessType" placeholder="请选择分类">
+              <el-option
+                v-for="item in options"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value">
+                </el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="" prop="companyId">
+              <el-input v-model="formInlineData.title" clearable placeholder="请输入标题">
+              </el-input>
+            </el-form-item>
+            <el-form-item label="发布时间" prop="companyId">
+              <el-date-picker
+              format="yyyy-MM-DD hh:mm:ss"
+              value-format="yyyy-MM-DD hh:mm:ss"
+              style="width: 150px;margin-right: 8px;"
+                v-model="formInlineData.startTime"
+                type="datetime"
+                placeholder="开始时间">
+              </el-date-picker>
+            </el-form-item>
+            <el-form-item label="" prop="companyId">
+              <el-date-picker
+              format="yyyy-MM-DD hh:mm:ss"
+              value-format="yyyy-MM-DD hh:mm:ss"
+              style="width: 150px;margin-right: 8px;"
+                v-model="formInlineData.endTime"
+                type="datetime"
+                placeholder="结束时间">
+              </el-date-picker>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="getData">查询</el-button>
+            </el-form-item>
+            <el-form-item>
+              <el-button @click="resetForm">重置</el-button>
+            </el-form-item>
+          </el-form>
+        </div>
         <div class="content">
           <el-row style="margin: 10px 0" v-hasPermi="['add:btn']">
             <el-button size="mini" type="primary" @click="addFn(0)">新增</el-button>
@@ -27,15 +71,34 @@
               </div>
 
             </template>
-            <template #status="{ row }">
+            <template #type="{ row }">
+              <div> {{ row.businessType == 'NEW_FILE' ? '文件' : '文本' }}</div>
+            </template>
+            <template #top1="{ row }">
+              <div  v-if="isTOtop">
+                <el-switch
+                 v-model="row.isTop" 
+                 :active-text="row.isTop=='1' ? '是' : '否'"
+                  active-value="1"
+                  inactive-value="0"
+                   @change="topChange($event,row)">
+                </el-switch>
+              </div>
+              <div v-else>
+                {{ row.isTop=='1' ? '是' : '否' }}
+              </div>
+            </template>
+            <template #readCnt="{ row }" v-if="isTOtop">
+              {{ row.readCnt }}
+            </template>
+            <template #status="{ row }" v-else>
               <!-- <span>{{ row.isRead == 1 ? "已读" : "未读" }}</span> -->
 
               <span v-if="row.isReadFlag">已读</span>
-              <el-switch v-else @change="switchChange($event, row)" v-model="row.isReadFlag" inactive-color="#ff4949">
-              </el-switch>
-
+              <!-- <el-switch v-else @change="switchChange($event, row)" v-model="row.isReadFlag" inactive-color="#ff4949">
+              </el-switch> -->
+              <span v-else>未读</span>
             </template>
-
             <template #optionChargeSituationTime="{ row }">
               <span>{{ row.createTime ? row.createTime : "-" }}</span>
             </template>
@@ -108,7 +171,7 @@
       </div> -->
 
       <!-- 弹出层 -->
-      <el-dialog :title="edit ? '编辑消息' : '新增消息'" width="500px" :visible.sync="dialogFormVisible">
+      <el-dialog :title="edit ? '编辑消息' : '新增消息'" width="40%" :visible.sync="dialogFormVisible">
         <el-form style="padding-bottom: 40px" :rules="rules" :inline="true" ref="formInline" :model="formInline">
           <!-- <el-row>
             <el-form-item label="消息类型" prop="businessType">
@@ -137,11 +200,17 @@
             </el-form-item>
           </el-row> -->
 
-
+          <el-row>
+            <el-col :span="24">
+              <el-form-item label="标题" prop="title">
+                <el-input style="width: 650px" v-model="formInline.title" placeholder="请输入" />
+              </el-form-item>
+            </el-col>
+          </el-row>
           <el-row>
             <el-col :span="24">
               <el-form-item label="内容" prop="content">
-                <el-input style="width: 180%" :rows="5" v-model="formInline.content" type="textarea" placeholder="请输入" />
+                <el-input style="width: 650px" :rows="5" v-model="formInline.content" type="textarea" placeholder="请输入" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -397,15 +466,23 @@ import {
   editMessageNotice,
   setMessageAllRead,
 } from "@/api/common.js";
+import {changeTop} from '@/api/system/notice'
 import pdf from 'vue-pdf'
 
 export default {
   components: { pdf, uploadFile, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
   data() {
     return {
+      // 判断用户是否有展示置顶权限
+      isTOtop: false,
       // 用户信息
       user: [],
-
+      formInlineData:{
+        businessType:null,
+        startTime:null,
+        endTime:null,
+        title:null
+      },
       isSpecialDialog: false,
       selections: [],
       // 公告消息表格数据
@@ -416,38 +493,59 @@ export default {
 
           { type: "seq", title: "序号", align: "center", width: 100 },
           {
+            title: "类型",
+            slots: { default: "type" },
+            align: "center",
+            width: 120
+          },
+          {
+            title: "分类",
+            field: "businessTypeDesc",
+            align: "center",
+            width: 120
+          },
+          {
+            title: "标题",
+            field: "title",
+            align: "left",
+            headerAlign: "center"
+          },
+          {
             title: "发送人",
             field: "senderName",
             align: "center",
             width: 100
           },
           {
-            title: "内容",
-            field: "content",
-            align: "center",
-          },
-          {
-            title: "发送时间",
+            title: "发布时间",
             field: "createTime",
             slots: { default: "optionChargeSituationTime" },
             align: "center",
-            width: 150
+            width: 300
           },
-
+          // {
+          //   title: "附件",
+          //   slots: { default: "attachName" },
+          //   // field: "attachName",
+          //   align: "center",
+          // },
           {
-            title: "附件",
-            slots: { default: "attachName" },
-            // field: "attachName",
+            title: "是否置顶",
+            slots: { default: "top1" },
             align: "center",
           },
           {
-            title: "状态",
+            title: "已阅人数",
+            slots: { default: "readCnt" },
+            align: "center",
+            width: 100
+          },
+          {
+            title: "阅读状态",
             slots: { default: "status" },
             align: "center",
             width: 100
-
           },
-
           {
             title: "操作",
             align: "center",
@@ -475,7 +573,17 @@ export default {
           perfect: true,
         },
       },
-
+      // 分类下拉
+      options:[
+        {
+        label:'管理文件',
+        value:'NEW_FILE'
+      },
+      {
+        label:'集团通知',
+        value:'XT'
+      },
+    ],
       // 业务消息表格数据
       tableData2: {
         loading: false,
@@ -573,6 +681,7 @@ export default {
           { required: true, message: "请选择接收人类型", trigger: "blur" },
         ],
         content: [{ required: true, message: "请输入内容", trigger: "blur" }],
+        title: [{ required: true, message: "请输入内容", trigger: "blur" }],
       },
 
       // 消息类型列表
@@ -685,7 +794,8 @@ export default {
       }
     },
   },
-  mounted() { },
+  mounted() {
+  },
   created() {
     this.$nextTick(() => {
       this.user = this.$store.getters.userInfo;
@@ -695,9 +805,119 @@ export default {
           this.fallbackAuthority = true;
         }
       });
+      if (this.$store.state.user.roles.includes('admin')  || this.$store.state.user.permissions.includes('add:btn')) {
+      this.isTOtop = true
+      this.tableData.tableColumns = [
 
+        { type: "seq", title: "序号", align: "center", width: 100 },
+        {
+          title: "类型",
+          slots: { default: "type" },
+          align: "center",
+          width: 120
+        },
+        {
+          title: "分类",
+          field: "businessTypeDesc",
+          align: "center",
+          width: 120
+        },
+        {
+          title: "标题",
+          field: "title",
+          align: "left",
+          headerAlign: "center"
+        },
+        {
+          title: "发送人",
+          field: "senderName",
+          align: "center",
+          width: 100
+        },
+        {
+          title: "发布时间",
+          field: "createTime",
+          slots: { default: "optionChargeSituationTime" },
+          align: "center",
+          width: 300
+        },
+        {
+          title: "是否置顶",
+          slots: { default: "top1" },
+          align: "center",
+        },
+        {
+          title: "已阅人数",
+          slots: { default: "readCnt" },
+          align: "center",
+          width: 100
+        },
+        {
+          title: "操作",
+          align: "center",
+          slots: { default: "operation" },
+          width: 150
+
+        },
+      ]
+    } else {
+      this.tableData.tableColumns = [
+
+        { type: "seq", title: "序号", align: "center", width: 100 },
+        {
+          title: "类型",
+          slots: { default: "type" },
+          align: "center",
+          width: 120
+        },
+        {
+          title: "分类",
+          field: "businessTypeDesc",
+          align: "center",
+          width: 120
+        },
+        {
+          title: "标题",
+          field: "title",
+          align: "left",
+          headerAlign: "center"
+        },
+        {
+          title: "发送人",
+          field: "senderName",
+          align: "center",
+          width: 100
+        },
+        {
+          title: "发布时间",
+          field: "createTime",
+          slots: { default: "optionChargeSituationTime" },
+          align: "center",
+          width: 300
+        },
+
+        {
+          title: "是否置顶",
+          slots: { default: "top1" },
+          align: "center",
+        },
+
+        {
+          title: "阅读状态",
+          slots: { default: "status" },
+          align: "center",
+          width: 100
+        },
+        {
+          title: "操作",
+          align: "center",
+          slots: { default: "operation" },
+          width: 150
+
+        },
+      ]
+    }
       this.getData();
-
       if (this.$route.query.id) {
         this.getInfo(this.$route.query.id, true)
       }
@@ -711,7 +931,7 @@ export default {
       if (e.target.scrollTop === 0 && this.pageNum > 1) {
         this.pageNum = this.pageNum - 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo(0,50);
+        scrollContainer.scrollTo(0, 50);
 
       }
       if (this.pageNum >= this.pageTotalNum) return
@@ -719,7 +939,7 @@ export default {
       if (bottomOfContainer) {
         this.pageNum = this.pageNum + 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo(0,50);
+        scrollContainer.scrollTo(0, 50);
 
       }
     },
@@ -1089,7 +1309,29 @@ export default {
             : null,
       }));
     },
-
+    // 置顶改变
+    topChange(value,e){
+      changeTop({
+        id:e.id,
+        isTop:value
+      }).then(
+        res=>{
+          this.$message({
+            type:'success',
+            message:'修改成功'
+          })
+        }
+      )
+    },
+    resetForm(){
+      this.formInlineData = {
+        businessType:null,
+        startTime:null,
+        endTime:null,
+        title:null
+      }
+      
+    },
     async getData() {
       this.tableData.loading = true;
       this.tableData2.loading = true;
@@ -1098,6 +1340,7 @@ export default {
       this.businessMessages = [];
 
       const res = await reqMessageNoticeList({
+        ...this.formInlineData,
         queryType: 1,
         receiverId: this.user.userId,
         senderId: this.user.userId,
@@ -1116,8 +1359,8 @@ export default {
         // }
       });
 
-      this.announcementMessageList = res.rows;
-
+      this.announcementMessageList = JSON.parse(JSON.stringify(res.rows));
+      console.log(this.announcementMessageList);
       // const res2 = await reqMessageNoticeList({
       //   queryType: 2,
       //   receiverId: this.user.userId,
@@ -1162,6 +1405,11 @@ export default {
 .message_dialog ::v-deep.el-dialog .el-dialog__header {
   border-bottom: 1px solid #ccc;
 
+}
+
+::v-deep .el-upload .el-button {
+  background-color: #fff;
+  color: #2F7EF5;
 }
 
 .document_manage_dialog ::v-deep .el-dialog__header {
