@@ -60,7 +60,9 @@ import Print from 'vue-print-nb'
 import { initWebSocket } from '@/utils/webSocket/pushMessage'
 // 全局绑定
 Vue.prototype.$connectSocket = initWebSocket;
-
+// 引入vue-amap
+import VueAMap from 'vue-amap';
+Vue.use(VueAMap);
 
 
 
@@ -112,6 +114,16 @@ Vue.use(BaiduMap, {
   // ak 是在百度地图开发者平台申请的密钥 详见 http://lbsyun.baidu.com/apiconsole/key */
   ak: 'ZLYk8hGoXN8nI9UEL2AlTUze8H4gsjyV'
 })
+
+// 初始化vue-amap
+VueAMap.initAMapApiLoader({
+  // 高德的key
+  key: 'f5b928f607865239efdb5c2ff7a50bde',
+  // 插件集合
+  plugin: ['AMap.Autocomplete', 'AMap.PlaceSearch', 'AMap.Scale', 'AMap.OverView', 'AMap.ToolBar', 'AMap.MapType', 'AMap.PolyEditor', 'AMap.CircleEditor', 'AMap.Geolocation', 'AMap.DistrictSearch'],
+  // 高德 sdk 版本，默认为 1.4.4
+  v: '1.4.15'
+});
 new Vue({
   el: '#app',
   router,
