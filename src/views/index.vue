@@ -278,7 +278,7 @@
                         <div class="map_tooltip">
                             <div class="tooltip_title">
                                 <div class="tooltip_title_name" :title="info.title">{{ info.title }}</div>
-                                <div class="tooltip_title_vehcli">{{ info.vehcli }}</div>
+                                <div class="tooltip_title_vehcli" :title="info.vehcli">{{ info.vehcli }}</div>
                             </div>
                             <div class="tooltip_location">
                                 <span class="tooltip_title_item" :title="info.location">{{ info.location }}</span>
@@ -1571,7 +1571,7 @@ export default {
                 info.statusName = res.data.statusName
                 info.usrName = res.data.personnel
                 info.startTime = res.data.yksTime
-                info.location = res.data?.nodeList[0]?.locationName
+                info.location = res.data.section || '-' // res.data?.nodeList[0]?.locationName
                 info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
             }
             const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
@@ -2452,7 +2452,7 @@ export default {
         background-size: 100% 100%;
         background-repeat: no-repeat;
         color: #fff;
-        width: 100%;
+        width: 325px;
         height: 100%;
         padding: 20px;
         padding-top: 25px;
@@ -2476,12 +2476,19 @@ export default {
             align-items: center;
 
             .tooltip_title_name {
-                max-width: 85%;
+                max-width: 75%;
                 overflow: hidden;
                 text-overflow: ellipsis;
+                white-space: nowrap;
                 margin-right: 5px;
             }
 
+            .tooltip_title_vehcli {
+                max-width: 25%;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
 
         }
 
@@ -2501,9 +2508,10 @@ export default {
                 padding-left: 8px;
                 position: relative;
                 box-sizing: border-box;
-                max-width: 90%;
+                max-width: 77%;
                 overflow: hidden;
                 text-overflow: ellipsis;
+                white-space: nowrap;
 
                 &::before {
                     position: absolute;
@@ -2523,6 +2531,7 @@ export default {
                 padding: 0px 9px;
                 color: rgba(255, 255, 255, .8);
                 background-color: #fabf49;
+                width: 55px;
             }
 
 
