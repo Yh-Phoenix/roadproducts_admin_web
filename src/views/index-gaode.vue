@@ -1,0 +1,3766 @@
+<template>
+    <div class="homepage">
+
+        <div class="params">
+            <el-form :inline="true" :model="formInline">
+
+
+                <el-row>
+                    <!-- <el-col :span="5" v-if="isPower">
+                        <el-form-item label-width="100px" label="公司类型" prop="companyType">
+                            <el-select @change="selectOrgType" v-model="formInline.companyType" clearable
+                                placeholder="选择公司">
+                                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+
+                    <el-col :span="5">
+                        <el-form-item label="所属公司">
+                            <el-select v-model="formInline.companyId" clearable placeholder="请选择">
+                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col> -->
+
+                    <el-col :span="5" v-if="isPower">
+                        <el-form-item label="公司名称：" prop="ancestors">
+                            <el-cascader clearable v-model="formInline.ancestors" popper-class="home_cascader"
+                                ref="cascader" :key="cascaderKey" :options="DWList" @change="handleChange"
+                                :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                                expand-trigger="hover"></el-cascader>
+                        </el-form-item>
+                    </el-col>
+
+                    <el-col :span="14">
+
+                        <el-row>
+
+                            <el-col :span="8">
+                                <el-form-item label="统计时间">
+                                    <el-radio-group v-model="paramsRadio">
+                                        <el-radio :label="'MONTH'">本月</el-radio>
+                                        <el-radio :label="'YEAR'">本年</el-radio>
+                                        <el-radio :label="'CUSTOM'">自定义</el-radio>
+                                    </el-radio-group>
+                                </el-form-item>
+                            </el-col>
+
+                            <el-col :span="11">
+                                <el-form-item>
+                                    <el-date-picker popper-class="home_picker" @change="changeTime"
+                                        style="width: 150px;margin-right: 8px;"
+                                        :disabled="paramsRadio == 'CUSTOM' ? false : true" v-model="paramsStartTime"
+                                        type="date" placeholder="开始日期">
+                                    </el-date-picker>
+                                    <el-date-picker popper-class="home_picker" @change="changeTime"
+                                        style="width: 150px;margin-right: 8px;"
+                                        :disabled="paramsRadio == 'CUSTOM' ? false : true" v-model="paramsEndTime"
+                                        type="date" placeholder="结束日期">
+                                    </el-date-picker>
+                                </el-form-item>
+                            </el-col>
+
+
+                            <!-- <el-col :span="2">
+                                <el-form-item>
+                                    <el-button type="primary" @click="queryFn">查询</el-button>
+                                </el-form-item>
+                            </el-col> -->
+
+                        </el-row>
+                    </el-col>
+
+                </el-row>
+            </el-form>
+
+
+
+
+
+        </div>
+
+        <div class="content">
+
+
+            <div class="home home_left">
+                <div class="left-top" v-loading="roadLoading">
+                    <HeaderTitle title="路网巡查" />
+                    <div class="card_border">
+                        <div class="road-top" id="kuang">
+                            <div class="roadTop_one">
+                                <span class="roadTop_span">签发任务总次数</span>
+                                <p class="roadTop_p" id="home_num_font">{{ roadData.totalCnt | formatNum }}</p>
+                                <!-- <div class="roadTop_div">
+                                    <span class="roadTop_p2_tb">
+                                        同比：
+                                    </span>
+                                    <span class="roadTop_p2_tb_data">
+                                        {{ roadData.totalCntTB || 0 }}%
+                                    </span>
+                                    <span class="up_arrow">
+
+                                    </span>
+                                </div> -->
+                            </div>
+                            <div class="roadTop_one roadTop_two">
+                                <span class="roadTop_span">已完成次数</span>
+                                <p class="roadTop_p" id="home_num_font">{{ roadData.completedCnt | formatNum }}</p>
+                                <!-- <div class="roadTop_div">
+                                    <span class="roadTop_p2_tb">
+                                        同比：
+                                    </span>
+                                    <span class="roadTop_p2_tb_data roadTop_p2_tb_data2">
+                                        {{ roadData.completedCntTB || 0 }}%
+                                    </span>
+                                    <span class="down_arrow">
+
+                                    </span>
+                                </div> -->
+                            </div>
+                            <div class="roadTop_one roadTop_three">
+                                <div class="roadTop_three_div">
+                                    <span>完成率</span>
+                                    <div><span class="roadTop_three_span" id="home_num_font">{{ roadData.completedRate
+                                    }}</span>%</div>
+                                </div>
+
+                                <p class="roadTop_p">
+                                    <el-progress style="height: 100%; width: 100%;margin: 8px 0;"
+                                        :percentage="roadData.completedRate ? roadData.completedRate * 1 : 0"
+                                        :show-text=false></el-progress>
+                                </p>
+
+
+                                <!-- <div class="roadTop_div">
+                                    <span class="roadTop_p2_tb">
+                                        同比：
+                                    </span>
+                                    <span class="roadTop_p2_tb_data roadTop_p2_tb_data2">
+                                        {{ roadData.completedRateTB || 0 }}%
+                                    </span>
+                                    <span class="down_arrow">
+
+                                    </span>
+                                </div> -->
+
+                            </div>
+                        </div>
+                        <div class="road-middle" id="road-middle">
+
+                        </div>
+                        <div class="road-bottom">
+                            <img src="../assets/images/v1.6_home/mileage.png" alt="">
+                            <div class="p_list">
+                                <p class="first-p">完成总里程（公里）</p>
+                                <p class="second-p">{{ roadData.completedMile | formatNum }} <span class="first-p">公里</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="left-bottom" v-loading="clearLoading">
+                    <HeaderTitle title="清障救援" />
+                    <div class="card_border">
+                        <div class="clear-top" id="kuang">
+                            <div class="clearTop_one">
+                                <span class="clearTop_span">总次数(次)</span>
+                                <p class="clearTop_p" id="home_num_font">{{ qzData.totalCnt | formatNum }}</p>
+                                <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
+                                    qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
+
+
+                                <!-- <div class="roadTop_div">
+                                    <span class="roadTop_p2_tb">
+                                        同比：
+                                    </span>
+                                    <span class="roadTop_p2_tb_data">
+                                        {{ qzData.cntYoy }}%
+                                    </span>
+                                    <span class="up_arrow">
+
+                                    </span>
+                                </div> -->
+                            </div>
+                            <div class="clearTop_one clearTop_two">
+                                <span class="clearTop_span">总金额(元)</span>
+                                <p class="clearTop_p" id="home_num_font">{{ qzData.totalAmt | formatNum }}</p>
+                                <!-- <div class="roadTop_div">
+                                    <span class="roadTop_p2_tb">
+                                        同比：
+                                    </span>
+                                    <span class="roadTop_p2_tb_data roadTop_p2_tb_data2">
+                                        {{ qzData.amtYoy }}%
+                                    </span>
+                                    <span class="down_arrow">
+
+                                    </span>
+                                </div> -->
+                            </div>
+                            <div class="clearTop_one clearTop_three">
+                                <span class="clearTop_span">平均作业时间</span>
+                                <p class="clearTop_p"> <span id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟</p>
+                                <!-- <div class="clearTop-div"></div> -->
+                            </div>
+                        </div>
+                        <div class="clear-middle">
+                            <p class="title-p">服务指标</p>
+                            <div class="clearMiddle-div">
+                                <div class="rate-div" id="kuang">
+                                    <p class="rate-p">10分钟出发率</p>
+                                    <el-progress class="circle2" type="circle"
+                                        :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
+                                        color="#4ffaf8" :stroke-width="4" :width="40"></el-progress>
+
+
+
+                                    <!-- 要替换的svg -->
+                                    <div class="circle_svg" style="position: absolute;width: 0px;height: 0px;">
+                                        <svg width="100%" height="100%">
+                                            <defs>
+                                                <linearGradient id="write" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" style="stop-color:#4982fd" stop-opacity="0.8"></stop>
+                                                    <stop offset="100%" style="stop-color:#96bffc" stop-opacity="1"></stop>
+                                                </linearGradient>
+                                            </defs>
+                                        </svg>
+                                    </div>
+
+                                </div>
+                                <div class="rate-div" id="kuang">
+                                    <p class="rate-p">40分钟到达率</p>
+                                    <el-progress class="circle2" type="circle"
+                                        :percentage="qzData.within30To40MinutesReach ? qzData.within30To40MinutesReach * 1 : 0"
+                                        color="#f4c157" :stroke-width="4" :width="40"></el-progress>
+
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clear-bottom">
+                            <p class="title-p">清障救援事故类型占比</p>
+                            <div class="bottom-echarts" id="bottom-echarts" style="width: 100%; height: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
+                <div class="car-tip">
+                    <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum || 0 }}</p>辆
+                    </div>
+                    <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum || 0
+                    }}</p>辆
+                    </div>
+                </div>
+                <div class="btn_x" @click="toLaneRouteMap()">
+                    查看进行中工单
+                </div>
+                <!-- <div ref="chinaMap" id="map_div" style="height:93%;width: 100%;">
+                </div> -->
+                <div class="amapBox">
+                    <el-amap class="amap-box" :vid="'hunan-amap'" style="width: 100%; height: 94%"
+                        :center="mapCenter" :zooms="[6,8]" :events="events" ref="map"  mapStyle="light">
+                    </el-amap>
+                </div>
+                <!-- <baidu-map id="map_div" class="map" style="width: 100%; height: 94%" :zoom="8" :min-zoom='7'
+                    :scroll-wheel-zoom="false" :double-click-zoom="false" center="太原" @ready="handlerMap">
+
+
+
+                    <bm-boundary name="山西省" :strokeWeight="2" strokeColor="#93effa" fillColor="#2070ed"
+                        :fillOpacity="1"></bm-boundary>
+
+                    <bm-marker v-for="(item, index) in pList" :position="item"
+                        :icon="{ url: item.imgUrl, size: { width: 40, height: 40 } }" :key="index"
+                        @click="handlePoint(item)"></bm-marker>
+
+                    <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="show">
+                        <div class="map_tooltip">
+                            <div class="tooltip_title">
+                                <div class="tooltip_title_name" :title="info.title">{{ info.title }}</div>
+                                <div class="tooltip_title_vehcli">{{ info.vehcli }}</div>
+                            </div>
+                            <div class="tooltip_location">
+                                <span class="tooltip_title_item" :title="info.location">{{ info.location }}</span>
+                                <span class="tooltip_start">{{ info.statusName }}</span>
+                            </div>
+
+                            <div class="tooltip_info">
+                                <ul>
+                                    <li>
+                                        <div class="info_left">任务类型:</div>
+                                        <div class="info_right">{{ info.typeName }}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">速度:</div>
+                                        <div class="info_right">{{ info.speed || 0 }}km/h</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">{{ info.type == 1 ? '巡查人员' : '清障人员' }}:</div>
+                                        <div class="info_right">{{ info.usrName }}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">{{ info.type == 1 ? '巡查开始时间' : '清障开始时间' }}:</div>
+                                        <div class="info_right">{{ info.startTime }}</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="icon-list">
+                                <div class="icon video" onClick="icon_click('video')"></div>
+                                <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
+                            </div>
+
+                        </div>
+                    </bm-info-window>
+
+                </baidu-map> -->
+            </div>
+
+
+
+            <div class="home home_right">
+                <div class="right-top" v-loading="pbcLoading">
+                    <HeaderTitle title="路产赔补偿" />
+                    <div class="card_border">
+
+                        <div class="pbc-top" id="kuang">
+                            <div class="pbcTop_one">
+                                <span class="pbcTop_span">事件总数(起)</span>
+                                <p class="pbcTop_p" id="home_num_font">{{ newPbcData.totalCnt | formatNum }}</p>
+                                <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="pbcTop-div">同比：{{newPbcData.cntYoy}}% <i
+                                    class="el-icon-top"></i></div> -->
+
+                                <!-- <div class="roadTop_div">
+                                    <span class="roadTop_p2_tb">
+                                        同比：
+                                    </span>
+                                    <span class="roadTop_p2_tb_data">
+                                        {{ newPbcData.cntYoy }}%
+                                    </span>
+                                    <span class="up_arrow">
+
+                                    </span>
+                                </div> -->
+                            </div>
+                            <div class="pbcTop_one pbcTop_two">
+                                <span class="pbcTop_span">应收总金额(元)</span>
+                                <p class="pbcTop_p" id="home_num_font">{{ newPbcData.totalAmt | formatNum }}</p>
+                                <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
+                                    class="el-icon-bottom"></i></div> -->
+
+                                <!-- <div class="roadTop_div">
+                                    <span class="roadTop_p2_tb">
+                                        同比：
+                                    </span>
+                                    <span class="roadTop_p2_tb_data roadTop_p2_tb_data2">
+                                        {{ newPbcData.receivableAmountTB || 0 }}%
+                                    </span>
+                                    <span class="down_arrow">
+
+                                    </span>
+                                </div> -->
+                            </div>
+                            <div class="pbcTop_one pbcTop_three">
+                                <span class="pbcTop_span">实收总金额(元)</span>
+                                <p class="pbcTop_p" id="home_num_font">{{ newPbcData.receivedAmount | formatNum }}</p>
+                                <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
+                                    class="el-icon-bottom"></i></div> -->
+                                <!-- <div class="roadTop_div">
+                                    <span class="roadTop_p2_tb">
+                                        同比：
+                                    </span>
+                                    <span class="roadTop_p2_tb_data roadTop_p2_tb_data2">
+                                        {{ newPbcData.receivedAmountTB || 0 }}%
+                                    </span>
+                                    <span class="down_arrow">
+
+                                    </span>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="pbc-bottom">
+                            <div class="pbc-echarts" id="pbc-echarts" style="width: 100%; height: 100%;"></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="right-middle" v-loading="pbcTableLoading">
+                    <HeaderTitle title="路产赔补偿统计排行" />
+
+                    <div style="width: 100%;height: 83%;display: flex;">
+                        <div class="card_border" style="padding: 0 15px;">
+                            <AnaysisTable :tableHeader="tableHeader" :tableData="tableData"
+                                style="margin-top:10px;height:100%" />
+                        </div>
+
+                    </div>
+                    <div class="pbc_Statistics">
+                        <div class="statistics_num" :class="{ 'ispbcNum': isNum }" @click="changePbcTable('num')">
+                            总次数
+                        </div>
+                        <div class="statistics_num statistics_money" :class="{ 'ispbcNum': !isNum }"
+                            @click="changePbcTable()">
+                            总金额</div>
+                    </div>
+                </div>
+                <div class="right-bottom" v-loading="slsgLoading">
+                    <HeaderTitle title="涉路施工" />
+                    <div class="card_border">
+                        <div class="road_construction">
+
+                            <div class="pbc-top" id="kuang">
+                                <div class="pbcTop_one">
+                                    <span class="pbcTop_span">项目总数</span>
+                                    <p class="pbcTop_p" id="home_num_font">{{ slsgData.totalCnt | formatNum }}</p>
+
+                                    <!-- <div class="roadTop_div">
+                                        <span class="roadTop_p2_tb">
+                                            同比：
+                                        </span>
+                                        <span class="roadTop_p2_tb_data">
+                                            {{ slsgData.totalCntTB || 0 }}%
+                                        </span>
+                                        <span class="up_arrow">
+
+                                        </span>
+                                    </div> -->
+                                </div>
+                                <div class="pbcTop_one">
+                                    <span class="pbcTop_span">办理中项目</span>
+                                    <p class="pbcTop_p" id="home_num_font">{{ slsgData.processingCnt | formatNum }}</p>
+
+                                    <!-- <div class="roadTop_div">
+                                        <span class="roadTop_p2_tb">
+                                            同比：
+                                        </span>
+                                        <span class="roadTop_p2_tb_data">
+                                            {{ slsgData.processingCntTB || 0 }}%
+                                        </span>
+                                        <span class="up_arrow">
+
+                                        </span>
+                                    </div> -->
+                                </div>
+                                <div class="pbcTop_one pbcTop_two">
+                                    <span class="pbcTop_span">已办理项目</span>
+                                    <p class="pbcTop_p" id="home_num_font">{{ slsgData.processedCnt | formatNum }}</p>
+
+
+                                    <!-- <div class="roadTop_div">
+                                        <span class="roadTop_p2_tb">
+                                            同比：
+                                        </span>
+                                        <span class="roadTop_p2_tb_data roadTop_p2_tb_data2">
+                                            {{ slsgData.processedCntTB || 0 }}%
+                                        </span>
+                                        <span class="down_arrow">
+
+                                        </span>
+                                </div> -->
+                                </div>
+                                <div class="pbcTop_one pbcTop_three">
+                                    <span class="pbcTop_span">赔(补)偿总收入</span>
+                                    <p class="pbcTop_p" id="home_num_font">{{ slsgData.totalAmt | formatNum }}</p>
+
+                                    <!-- <div class="roadTop_div">
+                                        <span class="roadTop_p2_tb">
+                                            同比：
+                                        </span>
+                                        <span class="roadTop_p2_tb_data roadTop_p2_tb_data2">
+                                            {{ slsgData.totalAmtTB || 0 }}%
+                                        </span>
+                                        <span class="down_arrow">
+
+                                        </span>
+                                    </div> -->
+                                </div>
+                            </div>
+
+                            <div class="bottom_echart">
+                                <div class="roadRight_echarts" id="roadRight_echarts">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <template v-if="isVideoPreview">
+                <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
+            </template>
+
+            <!-- 发送弹窗 -->
+            <div class="send_Dialog">
+                <el-dialog :modal="false" :modal-append-to-body="false" :show-close="false"
+                    :visible.sync="sendDialogVisible" width="22%" :before-close="handleCloseSendDialogVisible">
+
+                    <div class="el_body_content">
+
+                        <div class="dialog_title">
+                            <div class="left">
+                                <img src="@/assets/images/v1.6_home/heard.png" alt=""
+                                    style="width: 11px;height: 11px;margin-right: 5px;">
+                                <span>车辆维护详情</span>
+                            </div>
+                            <div class="right">
+                                <i style="cursor: pointer;" @click="sendDialogVisible = false" class="el-icon-close"></i>
+                            </div>
+                        </div>
+
+                        <div class="item_list">
+                            <div class="item_left">
+                                车辆信息:
+                            </div>
+                            <div class="item_right">
+                                {{ info.typeName }}-{{ info.vehcli }}
+                            </div>
+                        </div>
+
+                        <div class="item_list">
+                            <div class="item_left">
+                                维护类型:
+                            </div>
+                            <div class="item_right">
+                                <el-select v-model="maintenanceType" placeholder="请选择维护类型" clearable>
+                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
+                                        :value="dict.label" />
+                                </el-select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div slot="footer" class="dialog-footer">
+                        <div class="black_btn dialog-footer_btn" @click="sendDialogVisible = false">
+                            返 回
+                        </div>
+                        <div class="send_btn dialog-footer_btn" @click="sendVehicleMaintenanceRemind">发 送</div>
+                    </div>
+                </el-dialog>
+            </div>
+
+        </div>
+    </div>
+</template>
+<script>
+// 文字字体
+import '@/assets/text/home_characters/index.css';
+// 数字字体
+import '@/assets/text/home_number/index.css';
+
+import 'echarts-gl';
+import pie3D from "./echartsComponents/pie3D.js";
+import pie3DTwo from "./echartsComponents/pie3DTwo.js";
+import pie3DThree from "./echartsComponents/pie3DThree.js";
+import MyOverlay from '@/components/MyOverlay/index.vue'
+import HomeCard from '@/components/HomeCard'
+import ParamsCard from '@/components/ParamsCard';
+import { getClaimTotalInfo } from '@/api/compensation/anaysis'
+import * as echarts from 'echarts';
+import HeaderTitle from '@/components/HeaderTitle/index2.vue'
+import moment from "moment";
+
+import {
+    getClaim,
+    getRoadConstruct,
+    getCount,
+    getInWorkVehicleList,
+    getFindLatestGps,
+    setGpsList,
+    xcTotal,
+    qzTotal,
+    lpTotal,
+    pbTotal,
+    slTotal,
+} from "@/api/home.js";
+import { getDeptList, getDeptListByUser, getDepartmentList2 } from '@/api/common.js'
+import { getInfo, reqGetCount } from '@/api/clearanceRescue/index.js'
+import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
+const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
+import AnaysisTable from '@/components/AnaysisTable/index2.vue'
+import chinaJSON from '@/utils/sx.json'
+import { vehicleMaintenanceRemind } from "@/api/home";
+
+
+
+export default {
+    dicts: ['vehicle_clean'],
+    components: { VideoPreview, MyOverlay, HomeCard, ParamsCard, HeaderTitle, AnaysisTable },
+    watch: {
+        paramsRadio(newValue, oldValue) {
+            if (newValue != oldValue) {
+
+                // 如果选的不是自定义就把开始时间和结束时间清空
+                if (newValue != 'CUSTOM') {
+                    this.paramsStartTime = ''
+                    this.paramsEndTime = ''
+                } else {
+                    this.isSelectRadio = true
+                    // 选的是自定义时间时 默认开始结束时间是当前时间
+                    this.paramsStartTime = moment(new Date()).format("YYYY-MM-DD")
+                    this.paramsEndTime = moment(new Date()).format("YYYY-MM-DD")
+                }
+                this.formInline.timeType = newValue
+                this.filterQueryFn()
+            }
+        },
+
+
+
+    },
+    data() {
+        return {
+            mapCenter: [112.55, 37.87],//地图中心
+            events: {
+                init: this.mapInit
+            },//地图事件
+            map: null,//地图实例
+            markerDatas: [],//存储标标记相关数据
+            geoCoordMap: [],//地图红点标记数据
+            polygonPath: [
+                { lng: 112.58, lat: 37.81 },
+                { lng: -112.58, lat: 37.81 },
+                { lng: -112.58, lat: -37.81 },
+                { lng: 112.58, lat: -37.81 }
+            ],
+            // 时间筛选
+            paramsRadio: 'MONTH',
+            paramsStartTime: '',
+            paramsEndTime: '',
+            // 是否是通过多选框选择的时间
+            isSelectRadio: false,
+
+            // 联级选择框
+            cascaderKey: 0,
+            // 公司数据
+            DWList: [],
+            maintenanceType: undefined,
+            sendDialogVisible: false,
+            isPower: false,
+            formInline: {
+                companyType: '',//公司类型id
+                timeType: 'MONTH',
+                ancestors: '', //公司id
+                orgId: '', //中队id
+            },
+            //公司类型数据 
+            companyTypeList: null,
+            // 部门列表
+            depList: [],
+            // 查询参数
+            params: {},
+            clearLoading: false,
+            roadLoading: false,
+            slsgLoading: false,
+            pbcLoading: false,
+            pbcTableLoading: false,
+            // 赔补偿统计是否是总次数
+            isNum: true,
+            // 赔补偿统计表头
+            tableHeader: ['排名', '公司', '总次数(次)'],
+            // 赔补偿统计数据
+            tableData: [],
+            // 清障车辆数量
+            clearNum: 0,
+            // 路网车辆数量
+            roadNum: 0,
+            info: {},
+            isVideoPreview: false,
+            timer: null,
+            positionx: {},
+            videoMap: {},
+            show: false,
+            pList: [],
+            qzinfo: {},
+            // 清障数据
+            qzData: {},
+            // 路网数据
+            roadData: {},
+            // 赔补偿数据
+            newPbcData: {},
+            // 赔补偿列表数据
+            newPbcTableData: {},
+            pbcData: {},
+            // 涉路施工数据
+            slsgData: {},
+            latArr: [],
+            roadEcharts: null,
+            qzjyEcharts: null,
+            slsgEcharts: null,
+            slsgLeftEcharts: null,
+            pbcEcharts: null,
+            // 筛选类型
+            // timeType: ''
+
+            // 地图配置项
+            mapOption: undefined,
+            // 地图对象
+            mapChart: null,
+
+            map: null,
+            BMap: null,
+
+            series: {}
+
+        };
+    },
+    mounted() {
+        // 图标的点击事件
+        window.icon_click = function (type) {
+            // console.log(type);
+            switch (type) {
+                case 'video':
+                    this.handleSP(this.info)
+
+                    break;
+
+                case 'trajectory':
+                    this.toLaneRouteMap(this.info)
+
+                    break;
+                case 'send':
+                    this.sendDialogVisible = true
+                    // console.log(this.sendDialogVisible);
+                    break;
+                default:
+                    break;
+            }
+            // this.handleSP(data)
+        }.bind(this)
+
+        // this.getData();
+        // this.getCountData();
+        this.getinWorkOrderData()
+        this.getRoadPie()
+        this.getClearPie()
+        this.getRoadconstructionPie()
+        this.getPbcData()
+        this.getPbcTableData()
+        // 获取公司类型
+        this.getDptData()
+
+        this.webSocketFn()
+
+        // console.log(this.$store.getters.userInfo);
+
+        // 是admin才可以选公司
+        if (this.$store.getters.userInfo.admin) {
+            this.isPower = true
+            getDepartmentList2({ ancestors: 100 }).then(res => {
+                this.cascaderKey = 0
+                this.DWList = res.data
+
+            })
+        }
+
+
+
+        // let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
+        // if (flag == -1) {
+        //     this.isPower = true
+        //     return
+        // }
+        // getDeptListByUser().then(
+        //     res => {
+        //         this.depList = res.data
+        //     }
+        // )
+    },
+    destroyed() {
+        clearInterval(this.timer)
+    },
+    methods: {
+        // 地图初始化函数
+        mapInit(o) {
+            this.$nextTick(() => {
+                this.drawBounds(o)
+            })
+        },
+        //绘制遮罩，显示某个省
+        drawBounds(map) {
+            //加载行政区划插件
+            let opts = {
+                subdistrict: 0,   //获取边界不需要返回下级行政区
+                extensions: 'all',  //返回行政区边界坐标组等具体信息
+                level: 'city'  //查询行政级别为 市
+            }
+            let district = new AMap.DistrictSearch(opts)
+            let polygons = []
+            district.setLevel('山西省')
+            district.search("山西省", (status, result) => {
+                map.remove(polygons)//清除上次结果
+                polygons = [];
+                let bounds = result.districtList[0].boundaries;
+                if (bounds) {
+                    for (let i = 0, l = bounds.length; i < l; i++) {
+                        //生成行政区划polygon
+                        let polygon = new AMap.Polygon({
+                            strokeWeight: 1,
+                            path: bounds[i],
+                            fillColor: '#2070ed',
+                            strokeColor: '#0A1A29'
+                        });
+                        polygons.push(polygon);
+                    }
+                }
+                map.add(polygons)
+                map.setFitView(polygons);//视口自适应
+                //那遥远的四个点在这
+                let outer = [
+                    new AMap.LngLat(-360, 90, true),
+                    new AMap.LngLat(-360, -90, true),
+                    new AMap.LngLat(360, -90, true),
+                    new AMap.LngLat(360, 90, true),
+                ]
+                let holes = result.districtList[0].boundaries
+                let pathArray = [
+                    outer
+                ]
+                pathArray.push.apply(pathArray, holes)
+                let polygon = new AMap.Polygon({
+                    pathL: pathArray,
+                    strokeColor: '#069DED',
+                    strokeWeight: 3,
+                    fillColor: '#013aa6',
+                    fillOpacity: 1
+                });
+                polygon.setPath(pathArray)
+                map.add(polygon)
+            })
+        },
+
+        changeTime() {
+
+            if (this.paramsStartTime && this.paramsEndTime) {
+                this.filterQueryFn()
+            }
+        },
+
+        sendVehicleMaintenanceRemind() {
+            let user = this.$store.getters.userInfo
+            // console.log(user);
+
+            if (!this.maintenanceType) {
+                this.$message.warning('请选择维护类型')
+                return
+            }
+
+            let param = {
+                licensePlate: this.info.vehcli,
+                id: this.info.id,
+                vehicleType: this.info.type == 1 ? 'XC' : 'QZ',
+                userIds: String(user.userId),
+                userNames: String(user.userName),
+                project: this.maintenanceType
+            }
+            vehicleMaintenanceRemind(param).then(res => {
+                if (res.code == 200) {
+                    this.$message.success('发送成功')
+                    this.maintenanceType = ''
+                    this.sendDialogVisible = false
+                }
+            })
+        },
+
+        // 级联选择器
+        handleChange(id) {
+
+            if (!id) {
+                this.formInline.ancestors = ''
+
+            }
+
+            this.filterQueryFn()
+
+            if (this.$refs.cascader) {
+                this.$refs.cascader.dropDownVisible = false
+            }
+
+
+        },
+
+        webSocketFn() {
+
+
+            if (!window.webSocket) {
+                this.$connectSocket();
+            }
+
+
+        },
+
+        handleCloseSendDialogVisible() {
+            // 发送弹窗关闭
+            this.sendDialogVisible = false
+        },
+
+        async getDptData() {
+            const res = await getDeptList({ parentId: 100, status: 0 })
+            this.companyTypeList = res.data
+        },
+        // 赔补偿表格改变
+        changePbcTable(e) {
+            if (e == 'num') {
+                this.isNum = true
+                this.tableHeader = ['排名', '公司', '总次数(次)']
+                this.getPbcTableData(this.params)
+            } else {
+                this.isNum = false
+                this.tableHeader = ['排名', '公司', '总金额(元)']
+                this.getPbcTableData(this.params, 'money')
+            }
+        },
+        // 清障救援数据和事故类型饼图
+        async getClearPie(data = {}) {
+            this.clearLoading = true
+            const res = await qzTotal(data)
+            this.qzData = res.data
+            // res.data.typeList = [
+            //     {
+            //         "name": "故障",
+            //         "data": 705,
+            //         "ext1": "66.83",
+            //         "ext2": null,
+            //         "orderNum": null
+            //     },
+            //     {
+            //         "name": "事故",
+            //         "data": 289,
+            //         "ext1": "27.39",
+            //         "ext2": null,
+            //         "orderNum": null
+            //     },
+            //     {
+            //         "name": "未选择类型",
+            //         "data": 52,
+            //         "ext1": "4.93",
+            //         "ext2": null,
+            //         "orderNum": null
+            //     },
+            //     {
+            //         "name": "其它",
+            //         "data": 9,
+            //         "ext1": "0.85",
+            //         "ext2": null,
+            //         "orderNum": null
+            //     }
+            // ]
+            let pieData = res.data.typeList.map((item) => {
+                item.value = item.data
+                return item
+            })
+            // console.log(pieData);
+            pie3DThree.init(document.getElementById('bottom-echarts'))
+            pie3DThree.show(pieData)
+            this.clearLoading = false
+        },
+        // 路网巡查数据和饼图
+        async getRoadPie(data = {}) {
+            this.roadLoading = true
+            const res = await xcTotal(data)
+            this.roadData = res.data
+            let pie3DData = [
+                {
+                    name: '未发现问题巡查次数',
+                    value: this.roadData.normalCnt,
+                    itemStyle: {
+                        opacity: 1,
+                        color: '#00B9FF'
+                    }
+                },
+                {
+                    name: '发现问题巡查次数',
+                    value: this.roadData.abnormalCnt,
+                    itemStyle: {
+                        opacity: 1,
+                        color: '#fc0'
+                    }
+                },
+            ]
+            pie3D.init(document.getElementById('road-middle'))
+            pie3D.show(pie3DData)
+
+
+            this.roadLoading = false
+        },
+
+        // 处理赔补偿echart图
+        pbcEchartsInit(data) {
+
+            let chartData = [], lengData = [], colorList = ['#D56383', '#00FF95', '#FFE900', '#F5B157', '#1DA7FF', '#2967EA'];
+            let totleText = 0
+            for (let i = 0; i < data.length; i++) {
+                chartData.push({
+                    value: data[i].value,
+                    name: data[i].name,
+                    percent: data[i].ratio,
+                    color: colorList[i]
+                })
+                lengData.push({
+                    value: data[i].value,
+                    name: data[i].name,
+                    percent: data[i].ratio,
+                    color: colorList[i]
+                })
+
+                totleText += data[i].value
+            }
+            let a = chartData.map(t => {
+                t.value = parseInt(t.value)
+                return t
+            })
+            const sum = a.reduce((per, cur) => per + cur.value, 0);
+            const gap = (1 * sum) / 100;
+            const pieData1 = [];
+            const gapData = {
+                name: "",
+                value: gap,
+                itemStyle: {
+                    color: "transparent",
+                },
+            };
+            let total = 0;
+            chartData.forEach((item) => {
+                total += parseInt(item.value);
+            });
+            for (let i = 0; i < chartData.length; i++) {
+                // 第一圈数据
+                pieData1.push({
+                    ...chartData[i],
+                });
+                pieData1.push(gapData);
+            }
+            let option = {
+                // backgroundColor: '#031a40',
+                tooltip: {
+                    confine: true,
+                    textStyle: {
+                        fontSize: 10 // 字体大小
+                    },
+                },
+                title: {   //圆环中间内容
+                    text: ['{a|' + totleText + '}'].join('\n'),
+                    subtext: ['{a|总数}'].join('\n'),
+                    itemGap: 2,
+                    left: "19%",
+                    top: "34%",
+                    textAlign: 'center',
+                    textStyle: {
+                        color: "#fff",
+                        fontSize: 14,
+                        fontWeight: '600',
+                        rich: {
+                            a: {
+                                // 上右下左
+                                padding: [0, 0, 0, 0]
+                            }
+                        }
+                    },
+                    subtextStyle: {
+                        fontSize: 10,
+                        // fontWeight: '400',
+                        // align: "center",
+                        // color: '#9eb5d7',
+                        rich: {
+                            a: {
+                                // 上右下左
+                                padding: [0, 0, 0, 0]
+                            }
+                        }
+                    },
+                },
+                color: ['#D56383', '#00FF95', '#FFE900', '#F5B157', '#1DA7FF', '#2967EA'],
+                legend: {
+                    formatter: function (name) {
+                        let str = name
+                        lengData.map(t => {
+                            if (t.name == name) {
+                                str = t.name + ' ' + t.value + '次(' + t.percent + ')'
+                            }
+                        })
+
+                        return str
+                    },
+                    top: 40,
+                    left: 200,
+                    orient: "vertical", //改变排列方式
+                    icon: "circle", //改变legend小图标形状
+                    itemGap: 10, // 设置legend的间距
+                    itemWidth: 8, // 设置宽度
+                    itemHeight: 15, // 设置高度
+                    textStyle: {
+                        fontSize: 12,
+                        color: "#fff",
+                    },
+                    itemStyle: {
+                        borderColor: "transparent",
+                    },
+                    data: lengData,
+                },
+                series: [
+                    {
+                        name: '',
+                        avoidLabelOverlap: true,//防止标签重叠
+                        type: 'pie',
+                        radius: ['90%', '70%'], //大小
+                        center: ['20%', '50%'], //位置
+                        hoverAnimation: true,
+                        labelLine: {
+                            show: false,
+                            lineStyle: {
+                                width: 3,
+                            },
+                            normal: {
+                                length: 30, // 指示线长度
+                                length2: 80
+                            },
+                        },
+                        data: pieData1,
+                        label: {
+                            show: false,
+                            formatter: function (params) { },
+                            textStyle: {
+                                fontSize: '18',
+                                fontWeight: 'bold',
+                                color: '#fff'
+                            },
+                            rich: {
+                                color0: {
+                                    color: '#D56383',
+                                },
+                                color1: {
+                                    color: '#00FF95',
+                                },
+                                color3: {
+                                    color: '#FFE900',
+                                },
+                                color2: {
+                                    color: '#F5B157',
+                                },
+                                color4: {
+                                    color: '#1DA7FF',
+                                },
+                                color5: {
+                                    color: '#2967EA'
+                                }
+                            },
+                        },
+                        emphasis: {
+                            show: false,
+                        },
+                    },
+                    {
+                        type: 'gauge',
+                        zlevel: 2,
+                        // 指针条数
+                        splitNumber: 80,
+                        radius: '90%',
+                        center: ['20%', '50%'],
+                        startAngle: 100,
+                        endAngle: -269.9999,
+                        axisLine: {
+                            show: false,
+                        },
+                        axisTick: {
+                            show: false,
+                        },
+                        axisLabel: {
+                            show: false,
+                        },
+                        splitLine: {
+                            show: true,
+                            // 长度
+                            length: 2,
+                            lineStyle: {
+                                // 宽度
+                                width: 1.5,
+                                color: '#017383',
+                            },
+                        },
+                        pointer: {
+                            show: 0,
+                        },
+                        detail: {
+                            show: 0,
+                        },
+                    },
+                ]
+            };
+
+            return option
+        },
+        // 路产赔补偿数据
+        async getPbcData(data = {}) {
+            this.pbcLoading = true
+            const res = await lpTotal(data)
+            let pieData = res.data.typeRatioList
+            if (pieData.length > 0) {
+                pieData.forEach((item) => {
+                    item.value = item.data
+                })
+            }
+            this.newPbcData = res.data
+            pie3DTwo.init(document.getElementById('pbc-echarts'))
+            pie3DTwo.show(pieData)
+            // this.pbcEcharts = echarts.init(document.getElementById('pbc-echarts'));
+            // this.pbcEcharts.setOption(this.pbcEchartsInit(pieData))
+
+            this.pbcLoading = false
+        },
+        // 赔补偿列表数据
+        async getPbcTableData(data = {}, type) {
+            this.pbcTableLoading = true
+            if (type == 'money') {
+                const res = await pbTotal({ ...data, orderByColumn: 'totalMoney' })
+                if (res.data.length > 0) {
+                    res.data.forEach((item) => {
+                        item.name = item.orgName
+                        item.value = item.totalMoney
+                    })
+                    this.tableData = res.data
+                }
+            } else {
+                const res = await pbTotal({ ...data, orderByColumn: 'totalNumber' })
+                if (res.data.length > 0) {
+                    res.data.forEach((item) => {
+                        item.name = item.orgName
+                        item.value = item.totalNumber
+                    })
+                    this.tableData = res.data
+                }
+            }
+            this.pbcTableLoading = false
+        },
+        // 涉路施工数据和饼图
+        async getRoadconstructionPie(data = {}) {
+            this.slsgLoading = true
+            const res = await slTotal(data)
+            this.slsgData = res.data
+
+            let pieData = [
+                {
+                    value: this.slsgData.processedCnt,
+                    name: '已办理',
+
+                },
+                {
+                    value: this.slsgData.processingCnt,
+                    name: '办理中',
+
+                },
+            ]
+            let pieleftData = res.data.typeList
+            let xData = [], yData1 = [], yData2 = []
+
+            if (pieleftData && pieleftData.length > 0) {
+                pieleftData.forEach((item) => {
+                    item.value = item.data
+                    xData.push(item.name)
+                    yData1.push(item.data)
+                    yData2.push(item.ext1)
+                })
+            }
+
+            this.slsgEcharts = echarts.init(document.getElementById('roadRight_echarts'));
+            this.slsgEcharts.setOption({
+                // backgroundColor: '#011c40',
+                title: {
+                    textStyle: {
+                        color: '#222'
+                    }
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        // 坐标轴指示器，坐标轴触发有效
+                        type: 'line' // 默认为直线，可选为：'line' | 'shadow'
+                    },
+                    formatter: function (params) {
+                        // console.log(params);
+                        let htmlStr = `<div style="background-color:#000;color:#fff;"><p>已办理: ${params[1].data}</p><p>办理中: ${params[0].data}</p></div>`
+
+                        return htmlStr
+                    },
+                    backgroundColor: "#000",
+                    borderColor: 'rgba(255,255,255,0)'
+                    // formatter: '{a}<br />{c}'
+                },
+
+                color: [
+                    '#FA6400',
+                    '#F7CD00',
+                    '#00CDFF',
+                    '#C4A6FB',
+                    '#48F1EE',
+                    '#1CA5A8'
+                ],
+                legend: {
+                    show: true,
+                    top: '12%',
+                    left: '38%',
+                    icon: 'rect',
+                    itemWidth: 25, // 图例标记的图形宽度。
+                    itemHeight: 10, //  图例标记的图形高度。
+                    textStyle: {
+                        color: '#b9c6db',
+                        fontSize: 14,
+                        padding: [0, 8, 0, 8]
+                    }
+                },
+                grid: {
+                    left: '7%',
+                    right: '5%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: [
+                    {
+                        type: 'category',
+                        name: '',
+                        axisLine: {
+                            // 坐标轴轴线相关设置。数学上的x轴
+                            show: true,
+                            lineStyle: {
+                                color: '#188994'
+                            }
+                        },
+                        axisLabel: {
+                            // 坐标轴刻度标签的相关设置
+                            margin: 12,
+                            interval: 0,
+                            textStyle: {
+                                color: '#b9c6db',
+                                fontSize: 14
+                            }
+                        },
+                        axisTick: {
+                            show: false
+                        },
+                        data: xData
+                    }
+                ],
+                yAxis: [
+                    {
+                        minInterval: 1,
+                        type: 'value',
+                        name: '数量(起)',
+
+                        textStyle: {
+                            color: '#fff',
+                            fontSize: 14
+                        },
+                        splitLine: {
+                            show: true,
+                            lineStyle: {
+                                color: 'rgba(203, 216, 237,.1)',
+                                type: 'dashed'
+                            }
+                        },
+                        axisLine: {
+                            // 坐标轴轴线相关设置。数学上的y轴
+                            show: false,
+                            lineStyle: {
+                                color: '#fff'
+                            }
+                        },
+                        axisLabel: {
+                            // formatter: function (value) {
+                            //     let remainder = value % 2;
+                            //     if (remainder == 0) {
+                            //         return value;
+                            //     }
+                            //     else {
+                            //         return "";
+                            //     }
+                            // },
+                            show: true,
+                            textStyle: {
+                                color: '#b9c6db',
+                                fontSize: 14,
+
+                            }
+                        },
+                        axisTick: {
+                            show: false
+                        }
+                    }
+                ],
+                series: [
+                    {
+                        name: '办理中',
+                        type: 'bar',
+                        stack: 'machine',
+                        barWidth: 20,
+                        label: {
+                            show: false
+                        },
+                        itemStyle: {
+                            color: {
+                                x: 0,
+                                y: 0,
+                                x2: 0,
+                                y2: 1,
+                                type: 'linear',
+                                global: false,
+                                colorStops: [
+                                    {
+                                        offset: 0,
+                                        color: 'rgba(223, 162, 77, 1)',
+                                    },
+                                    {
+                                        offset: 1,
+                                        color: 'rgba(223, 162, 77, 0.4)',
+                                    },
+                                ],
+                            },
+                        },
+                        data: yData1
+                    },
+                    {
+                        name: '已办理',
+                        type: 'bar',
+                        label: {
+                            show: false
+                        },
+                        stack: 'machine',
+                        itemStyle: {
+                            color: {
+                                x: 0,
+                                y: 0,
+                                x2: 0,
+                                y2: 1,
+                                type: 'linear',
+                                global: false,
+                                colorStops: [
+                                    {
+                                        offset: 0,
+                                        color: 'rgba(74, 242, 237, 1)',
+                                    },
+                                    {
+                                        offset: 1,
+                                        color: 'rgba(74, 242, 237, 0.4)',
+                                    },
+                                ],
+                            },
+                        },
+                        data: yData2
+                    },
+
+                ]
+
+
+            })
+
+            this.slsgLoading = false
+        },
+        // 条件筛选查询
+        filterQueryFn() {
+            let propsObj = {}
+            if (this.paramsRadio == 'CUSTOM') {
+                // 有些接口开始时间字段是 startTime 有些是beginTime
+                propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
+                propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
+                propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+
+
+            }
+            // propsObj.companyType = this.formInline.companyType == 102 ? 2 : this.formInline.companyType == 101 ? 1 : '';
+            propsObj = { ...this.formInline, ...propsObj }
+            this.params = propsObj
+            // this.getData(propsObj);
+            // this.getCountData(propsObj);
+            this.getRoadPie(propsObj)
+            this.getClearPie(propsObj)
+            this.getRoadconstructionPie(propsObj)
+            this.getPbcData(propsObj)
+            this.getPbcTableData(propsObj)
+        },
+        // 公司类型选择方法
+        async selectOrgType(v) {
+            this.formInline.ancestors = null
+            const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
+            this.depList = data;
+        },
+        async getinWorkOrderData(propsObj) {
+            // 自定义就都传
+            let obj = {}
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                obj.timeType = propsObj.timeType
+                obj.startTime = propsObj.startTime
+                obj.endTime = propsObj.endTime
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                obj.timeType = propsObj.timeType || 'MONTH'
+            }
+
+            const res = await getInWorkVehicleList(obj)
+            // 清障车牌 如果一辆车执行多个工单时 坐标会相同 但地图上只会显示一个图标 会导致数量对不上 需要去重
+            let clearVehicleNum = []
+            let roadVehicleNum = []
+            this.clearNum = 0
+            this.roadNum = 0
+            let arr = []
+            res.data.map(e => {
+                if (e.type == '1' && e.status == '1' && roadVehicleNum.indexOf(e.vehicleNum) == -1) {
+                    roadVehicleNum.push(e.vehicleNum)
+                    this.roadNum++
+                } else if (e.type == '2' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                    clearVehicleNum.push(e.vehicleNum)
+                    this.clearNum++
+                }
+
+                if (e.inWorkVehicleList?.length > 0) {
+                    e.lat = e.inWorkVehicleList[0].latitude
+                    e.lng = e.inWorkVehicleList[0].longitude
+                    e.vehicleIndexCode = e.inWorkVehicleList[0].vehicleIndexCode
+                }
+                const obj = {
+                    status: e.status,
+                    vehicleIndexCode: e.vehicleIndexCode,
+                    longitude: e.lng,
+                    latitude: e.lat,
+                    vehicleNum: e.vehicleNum,
+                    relationId: e.id,
+                    type: e.type,
+                }
+                arr.push(obj)
+            })
+            this.pList = res.data.filter(t => t.status == 1)
+            this.pList.forEach(e => {
+                if (e.type == 1) {
+                    e.imgUrl = require('@/assets/images/v1.6_home/xc_car2.png');
+                }
+                if (e.type == 2) {
+                    e.imgUrl = require('@/assets/images/v1.6_home/qz_car2.png');
+                }
+
+                e.value = [e.inWorkVehicleList[0]?.longitude, e.inWorkVehicleList[0]?.latitude]
+            })
+            // this.setGpsListData(arr)
+            // this.initMap()
+        },
+        handleSP(v) {
+            // console.log(v);
+            this.videoMap = v;
+            this.isVideoPreview = true
+        },
+        toLaneRouteMap(data) {
+            // 点击查看进行中工单按钮进去的
+            if (!data) {
+                this.$router.push({
+                    path: "/interface/laneRouteMap",
+                })
+                return
+            }
+            let vehicleIndexCode = ''
+            let lat = ''
+            let lng = ''
+            this.pList.map(t => {
+                if (t.id == data.id) {
+                    vehicleIndexCode = t.inWorkVehicleList?.[0].vehicleIndexCode
+                    lat = t.lat
+                    lng = t.lng
+                }
+            })
+
+
+            this.$router.push({
+                path: "/interface/laneRouteMap",
+                query: {
+                    type: this.info.type,
+                    id: this.info.id,
+                    status: true,
+                    // 传过去给轨迹页面 用来做显示框数据
+                    vehicleIndexCode,
+                    lat,
+                    lng
+                },
+
+
+            })
+
+        },
+        async handlePoint(data) {
+            // console.log(data);
+            this.show = false
+            let res = ''
+            let info = {}
+            if (data.type == 1) {
+                res = await gettReportRoadInfo(data.id)
+                info.title = '[' + res.data.companyDesc + res.data.orgDesc + ']'
+                info.vehcli = res.data.patrolNub
+                info.typeName = '路网巡查'
+                info.type = data.type
+                info.statusName = res.data.statusName
+                info.usrName = res.data.patrolUserName
+                info.startTime = res.data.yksTime
+                info.startTime = res.data.yksTime
+                // console.log(res.data.childList[0]);
+                info.location = res.data?.patrolRoadName
+                info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
+            } else {
+                res = await getInfo(data.id)
+                info.title = '[' + res.data.company + res.data.orgDesc + ']'
+                info.vehcli = res.data.wreckerNumber
+                info.typeName = '清障救援'
+                info.type = data.type
+                info.statusName = res.data.statusName
+                info.usrName = res.data.personnel
+                info.startTime = res.data.yksTime
+                info.location = res.data?.nodeList[0]?.locationName
+                info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+            }
+            const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
+            info.id = data.id
+            info.speed = res2.data[0]?.speed
+            this.info = info
+            // 设置地图弹窗
+            // this.mapOption.tooltip.formatter = function () {
+            //     let str = `
+            //     <div class="map_tooltip">
+            //         <div class="tooltip_title">${info.title}</div>
+            //         <div class="tooltip_location">
+            //          <span>${info.location}</span> 
+            //          <span class="tooltip_start">${info.statusName}</span>    
+            //         </div>
+
+            //         <div class="tooltip_info">
+            //             <ul>
+            //                 <li>
+            //                     <div class="info_left">任务类型:</div>
+            //                     <div class="info_right">${info.typeName}</div>
+            //                 </li>
+            //                 <li>
+            //                     <div class="info_left">速度:</div>
+            //                     <div class="info_right">${info.speed}</div>
+            //                 </li>
+            //                 <li>
+            //                     <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
+            //                     <div class="info_right">${info.usrName}</div>
+            //                 </li>
+            //                 <li>
+            //                     <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
+            //                     <div class="info_right">${info.startTime}</div>
+            //                 </li>
+            //             </ul>
+            //         </div>
+
+            //     </div>
+            //         `
+            //     return str
+            // }
+
+
+            // this.mapOption.tooltip.show = true
+
+
+
+            // this.pList.map((t, i) => {
+            //     if (t.id == data.id) {
+            //         this.series[i].tooltip.formatter = function () {
+            //             let str = `
+            //     <div class="map_tooltip">
+            //         <div class="tooltip_title">${info.title}</div>
+            //         <div class="tooltip_location">
+            //          <span class="tooltip_title_item">${info.location}</span> 
+            //          <span class="tooltip_start">${info.statusName}</span>    
+            //         </div>
+
+            //         <div class="tooltip_info">
+            //             <ul>
+            //                 <li>
+            //                     <div class="info_left">任务类型:</div>
+            //                     <div class="info_right">${info.typeName}</div>
+            //                 </li>
+            //                 <li>
+            //                     <div class="info_left">速度:</div>
+            //                     <div class="info_right">${info.speed}</div>
+            //                 </li>
+            //                 <li>
+            //                     <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
+            //                     <div class="info_right">${info.usrName}</div>
+            //                 </li>
+            //                 <li>
+            //                     <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
+            //                     <div class="info_right">${info.startTime}</div>
+            //                 </li>
+            //             </ul>
+            //         </div>
+
+            //         <div class="icon-list">
+            //              <div class="icon video" onClick="icon_click('video')"></div>
+            //              <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
+            //              <div class="icon send" onClick="icon_click('send')"></div>
+            //           </div>
+
+            //     </div>
+            //         `
+
+            //             return str
+            //         }
+            //         this.series[i].tooltip.show = true
+            //         // console.log(this.series[i]);
+
+
+            //     }
+            // })
+
+            // this.mapOption.series = this.series
+
+
+
+            // this.mapChart.setOption(this.mapOption);
+
+
+
+
+
+            setTimeout(() => {
+                this.positionx = { lat: data.lat, lng: data.lng }
+                this.show = true
+
+
+
+            }, 0)
+        },
+        // 传的值是筛选数据 只做筛选
+        async getData(propsObj) {
+            // 自定义就都传
+            let obj = {}
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                obj.timeType = propsObj.timeType
+                obj.startTime = propsObj.startTime
+                obj.endTime = propsObj.endTime
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                obj.timeType = propsObj.timeType || 'MONTH'
+            }
+
+            const res = await getClaim(obj);
+            this.pbcData = res.data;
+            let arr = res.data.statOrgList.map((e) => {
+                return {
+                    value: e.claimCnt,
+                    name: e.orgDesc,
+                };
+            });
+            let total = 0;
+            total = arr.reduce((t, c) => {
+                return t + c.value;
+            }, 0);
+        },
+        // 传的值是筛选数据 只做筛选
+        async getCountData(propsObj) {
+            // 自定义就都传
+            let obj = {}
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                obj.timeType = propsObj.timeType
+                obj.startTime = propsObj.startTime
+                obj.endTime = propsObj.endTime
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                obj.timeType = propsObj.timeType || 'MONTH'
+            }
+            const res = await getCount(obj);
+            this.qzinfo = res.data;
+            let arr = res.data.companyGsGdRatioList.map((e) => {
+                return {
+                    value: e.totalCount,
+                    name: e.company,
+                };
+            });
+            let total = 0;
+            total = arr.reduce((t, c) => {
+                return t + c.value;
+            }, 0);
+        },
+
+        // 地图
+        initMap2() {
+            // 初始化统计图对象
+            this.mapChart = echarts.init(document.getElementById('map_div'));
+            // 注册地图(数据放在axios返回对象的data中)
+            echarts.registerMap("SHANXI", chinaJSON);
+            let series = []
+            // this.pList = [
+            //     { value: [113.36374, 36.178141], compony: '长治公司', type: 1 },
+            //     { value: [113.849611, 40.005919], compony: '晋城公司', type: 1 },
+            //     { value: [112.10148, 38.030201], compony: '太原公司', type: 2 },
+            //     { value: [112.046445, 37.439448], compony: '测试公司', type: 2 },
+            //     { value: [112.65043, 39.710017], compony: '吕梁南公司', type: 1 },
+            // ]
+            series = this.pList.map(t => {
+                return {
+                    type: 'scatter',
+                    coordinateSystem: 'geo',
+                    data: [t],
+                    symbolSize: [22, 22],
+                    // 设置自定义图片
+                    symbol: '',
+                    showEffectOn: 'render',
+                    rippleEffect: {
+                        number: 2, // 波纹数量
+                        period: 2, // 动画周期 数值越大，波动越慢
+                        scale: 4, // 动画中波纹的最大缩放比例
+                        //涟漪特效相关配置
+                        brushType: 'stroke', //波纹的绘制方式，可选 'stroke' 和 'fill'
+                    },
+                    hoverAnimation: true, //是否开启鼠标 hover 的提示动画效果
+                    label: {
+                        //图形上的文本标签，可用于说明图形的一些数据信息，比如值，名称等，
+                        normal: {
+                            // 自定义图标显示文字
+                            show: false,
+                            formatter: (t) => {
+                                return t.data.compony
+                            },
+                            position: 'bottom',
+                            fontSize: '10',
+                            color: '#fff'
+                        },
+                    },
+                    itemStyle: {
+                        //图形样式，normal 是图形在默认状态下的样式；emphasis 是图形在高亮状态下的样式，比如在鼠标悬浮或者图例联动高亮时
+                        normal: {
+                            //散点的颜色
+                            color: {
+                                type: 'linear',  // 设置为线性渐变
+                                x: 0,           // 渐变起点 x 坐标
+                                y: 0,           // 渐变起点 y 坐标
+                                x2: 1,          // 渐变终点 x 坐标
+                                y2: 1,          // 渐变终点 y 坐标
+                                colorStops: [
+                                    {  // 渐变颜色的起始值
+                                        offset: 0, color: t.companyType == 1 ? 'rgb(251, 191, 59)' : 'rgb(23, 248, 255)'  // 0% 处的颜色
+                                    },
+                                    {
+                                        offset: 1, color: t.companyType == 1 ? 'rgb(251, 191, 59)' : 'rgb(23, 248, 255)'  // 100% 处的颜色
+                                    }
+                                ],
+                                global: false
+                            },
+                            shadowBlur: 5,
+                            shadowColor: 20,
+                            fontSize: '16px',
+                        },
+                    },
+                    zlevel: 1,
+                }
+            })
+
+
+            // 设置图标
+            series.map((t, i) => {
+                if (this.pList[i].type == 1) {
+                    t.symbol = 'image://' + require('@/assets/images/v1.6_home/xc_car.png')
+                } else {
+                    t.symbol = 'image://' + require('@/assets/images/v1.6_home/qz_car.png')
+
+                }
+            })
+
+
+            this.mapOption = {
+                tooltip: {
+                    // show: true, //是否显示提示框组件，包括提示框浮层和 axisPointer。
+                    trigger: "item", //触发类型。item,axis,none
+                    enterable: true, //鼠标是否可进入提示框浮层中，默认为false，
+                    showContent: true, //是否显示提示框浮层
+                    triggerOn: "click", //提示框触发的条件(mousemove|click|none)
+                    // showDelay: 0, //浮层显示的延迟，单位为 ms，默认没有延迟，也不建议设置。在 triggerOn 为 'mousemove' 时有效。
+                    padding: [0, 0],
+                    position: 'bottom',
+                    hideDelay: 1, //浮层隐藏的延迟
+                    className: 'custom-tooltip-box',
+                    backgroundColor: "rgba(0,0,0,0)", //提示框浮层的背景颜色。
+                    borderColor: "rgba(0,0,0,0)",  //图形的描边颜色
+                    confine: true,//
+                    // alwaysShowContent: true,
+                    formatter: (o, ticket, callback) => {
+                        let data = o.data
+                        let str = ''
+                        let info = {}
+                        if (data.type == 1) {
+                            gettReportRoadInfo(data.id).then(res => {
+                                info.title = res.data.companyDesc + res.data.orgDesc
+                                info.vehcli = res.data.patrolNub
+                                info.typeName = '路网巡查'
+                                info.type = data.type
+                                info.statusName = res.data.statusName
+                                info.usrName = res.data.patrolUserName
+                                info.startTime = res.data.yksTime
+                                info.startTime = res.data.yksTime
+                                // console.log(res.data.childList[0]);
+                                info.location = res.data?.patrolRoadName
+                                info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
+                            }).then(res => {
+                                getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode).then(res2 => {
+                                    info.id = data.id
+                                    info.speed = res2.data[0]?.speed
+                                    this.info = info
+                                    str = `
+                            <div class="map_tooltip">
+                    <div class="tooltip_title" >
+                         <div class="tooltip_title_name" title="${info.title}">[${info.title}]</div> 
+                    <div class="tooltip_title_vehcli">${info.vehcli}</div>
+                     </div>
+                    <div class="tooltip_location">
+                     <span class="tooltip_title_item" title="${info.location}">${info.location}</span> 
+                     <span class="tooltip_start">${info.statusName}</span>    
+                    </div>
+
+                    <div class="tooltip_info">
+                        <ul>
+                            <li>
+                                <div class="info_left">任务类型:</div>
+                                <div class="info_right">${info.typeName}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">速度:</div>
+                                <div class="info_right">${info.speed || 0}km/h</div>
+                            </li>
+                            <li>
+                                <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
+                                <div class="info_right">${info.usrName}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
+                                <div class="info_right">${info.startTime}</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="icon-list">
+                         <div class="icon video" onClick="icon_click('video')"></div>
+                         <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
+                      </div>
+
+                </div>
+
+                                `
+                                    callback(ticket, str);
+                                })
+                            })
+
+                        } else {
+                            getInfo(data.id).then(res => {
+                                info.title = res.data.company + res.data.orgDesc
+                                info.vehcli = res.data.wreckerNumber
+                                info.typeName = '清障救援'
+                                info.type = data.type
+                                info.statusName = res.data.statusName
+                                info.usrName = res.data.personnel
+                                info.startTime = res.data.yksTime
+                                info.location = res.data?.nodeList[0]?.locationName
+                                info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+                            }).then(res => {
+                                getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode).then(res2 => {
+                                    info.id = data.id
+                                    info.speed = res2.data[0]?.speed
+                                    this.info = info
+                                    str = `
+                            <div class="map_tooltip">
+                    <div class="tooltip_title" >
+                        <div class="tooltip_title_name" title="${info.title}">[${info.title}]</div> 
+                    <div class="tooltip_title_vehcli">${info.vehcli}</div>
+                        </div>
+                    <div class="tooltip_location">
+                     <span class="tooltip_title_item" title="${info.location}">${info.location}</span> 
+                     <span class="tooltip_start">${info.statusName}</span>    
+                    </div>
+
+                    <div class="tooltip_info">
+                        <ul>
+                            <li>
+                                <div class="info_left">任务类型:</div>
+                                <div class="info_right">${info.typeName}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">速度:</div>
+                                <div class="info_right">${info.speed || 0}km/h</div>
+                            </li>
+                            <li>
+                                <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
+                                <div class="info_right">${info.usrName}</div>
+                            </li>
+                            <li>
+                                <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
+                                <div class="info_right">${info.startTime}</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="icon-list">
+                         <div class="icon video" onClick="icon_click('video')"></div>
+                         <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
+                      </div>
+
+                </div>
+
+                                `
+                                    callback(ticket, str);
+                                })
+                            })
+
+                        }
+
+                        return '-'
+                    }
+
+                },
+                //地理坐标系组件。地理坐标系组件用于地图的绘制，支持在地理坐标系上绘制散点图，线集。
+                geo: {
+                    show: true,
+                    map: "SHANXI",
+                    roam: false,
+                    // 渲染比例
+                    zoom: 1.25,
+                    label: {
+                        normal: {
+                            show: true,
+                            fontSize: '10',
+                            // 默认地图模块字体颜色（当前代码生效）
+                            color: '#ccc',
+                            formatter: function (params) {
+                                return params.name
+                            },
+                        },
+                        emphasis: { //动态展示的样式
+                            // 鼠标悬停地图模块字体颜色（当前代码生效）
+                            show: true,
+                            color: '#fff',
+                        },
+                    },
+
+                    itemStyle: {
+                        normal: {
+                            borderWidth: 2,
+                            // 每个模块边框的描述
+                            borderColor: "#93eefa", //图形的描边颜色
+                            areaColor: "#2070ed", //图形的颜色 #eee
+                        },
+                    },
+                    // 鼠标悬停高亮配置
+                    emphasis: {
+                        textStyle: {
+                            show: false,
+                            color: '#fff',
+                            fontSize: 16,
+                        },
+
+                        // 鼠标悬停每个模块高亮样式
+                        itemStyle: {
+                            //多边形样式
+                            areaColor: "#21a3f1",
+                            shadowBlur: 20,//发光图形阴影的模糊大小
+                            shadowColor: 'rgba(2, 144, 237, 1)'//阴影颜色
+
+                        },
+
+                    },
+
+
+                },
+                series: series,
+            };
+
+            // 给地图上绑定点击事件
+            // this.mapChart.on('click', function (params) {
+            //     // 判断是否点击的是地图上的车辆图标
+            //     if (params.componentSubType == "scatter") {
+            //         // 把当前点的数据传过去 通过下面方法获取弹窗数据
+            //         this.handlePoint(params.data)
+            //     }
+            // }.bind(this))
+
+            this.mapChart.setOption(this.mapOption);
+
+            // 设置默认高亮
+            this.mapChart.dispatchAction({
+                type: "highlight",
+                seriesIndex: 0,
+                dataIndex: 0,
+            });
+        },
+
+
+
+        getBoundary(city) {
+            const { BMap, map } = this;
+            const bdary = new BMap.Boundary();
+            bdary.get(city, function (rs) {//获取行政区域
+
+
+
+                // console.log('rs.boundaries', rs.boundaries)
+                const count = rs.boundaries.length;
+                if (count === 0) {
+                    return;
+                }
+                map.clearOverlays();        //清除地图覆盖物
+                let locPoints = rs.boundaries[0];
+
+
+
+                //!!!这个主要解决有些区域遮罩层不全问题
+                rs.boundaries.forEach((item) => {
+                    if (item.split(";").length > locPoints.length) {
+                        locPoints = item;
+                    }
+                })
+                //多边形的坐标点数组
+                let plyPoints = [];
+                locPoints.split(';').map(item => {
+                    item = item.split(',');
+                    plyPoints.push(new BMap.Point(item[0], item[1]));
+                })
+
+
+
+
+                //!!!!是画边界线的
+                const polygon = new BMap.Polygon(plyPoints, { strokeColor: '#069DED', strokeWeight: 4, strokeOpacity: 0, fillColor: '', fillOpacity: 0 })
+                polygon.disableMassClear()
+                map.addOverlay(polygon);
+                const EN_JW = new BMap.Point(180, 90) // 东北角
+                const NW_JW = new BMap.Point(-180, 90) // 西北角
+                const WS_JW = new BMap.Point(-180, -90) // 西南角
+                const SE_JW = new BMap.Point(180, -90) // 东南角
+                // 添加环形遮罩层
+                if (plyPoints.length > 0) {
+                    plyPoints.push(plyPoints[0])
+                }
+                plyPoints.push(EN_JW)
+                plyPoints.push(SE_JW)
+                plyPoints.push(WS_JW)
+                plyPoints.push(NW_JW)
+                plyPoints.push(EN_JW)
+                // console.log('plyPoints', plyPoints)
+                // 遮罩层配置
+                const mask = new BMap.Polygon(plyPoints, {
+                    strokeColor: 'none',
+                    fillColor: '#013aa6',
+                    strokeOpacity: 1,
+                    fillOpacity: 1
+                })
+                mask.disableMassClear()
+                map.addOverlay(mask);
+
+
+
+
+            });
+
+            setTimeout(() => {
+                this.getRegion();
+            }, 200);
+
+
+        },
+
+        // 绘制市的轮廓
+        getRegion() {
+            var regionNum = 0;
+            var dataArr = [
+                {
+                    "name": '太原市',
+                    "cp": [112.209248, 37.957014]
+                },
+                {
+                    "name": "大同市",
+                    "cp": [113.295259, 40.09031]
+                },
+                {
+                    "name": "阳泉市",
+                    "cp": [113.583285, 37.961188]
+                },
+                {
+                    "name": "长治市",
+                    "cp": [113.013556, 36.491112]
+                },
+                {
+                    "name": "晋城市",
+                    "cp": [112.851274, 35.497553]
+                },
+                {
+                    "name": "朔州市",
+                    "cp": [112.633387, 39.531261]
+                },
+                {
+                    "name": "晋中市",
+                    "cp": [113.106465, 37.396495]
+                },
+                {
+                    "name": "运城市",
+                    "cp": [111.003957, 35.022778]
+                },
+                {
+                    "name": "忻州市",
+                    "cp": [112.333538, 38.71769]
+                },
+                {
+                    "name": "临汾市",
+                    "cp": [111.517973, 36.08415]
+                },
+                {
+                    "name": "吕梁市",
+                    "cp": [111.134335, 37.524366]
+                },
+            ];
+
+            dataArr.forEach(element => {
+                regionNum++;
+                var bdary = new BMap.Boundary();
+                bdary.get(element['name'], rs => {
+                    var count = rs.boundaries.length;
+                    for (let i = 0; i < count; i++) {
+                        var ply = new BMap.Polygon(rs.boundaries[i], {
+                            strokeWeight: 1, strokeColor: '#93effa', fillOpacity: 1, fillColor: '#2070ed'
+                        });
+                        this.map.addOverlay(ply);
+                    }
+                    this.citySetLabel(new BMap.Point(element['cp'][0], element['cp'][1]), element['name']);
+                    regionNum--;
+                });
+            });
+        },
+
+        citySetLabel(cityCenter, cityName) {
+            var label = new BMap.Label(cityName, {
+                offset: new BMap.Size(-20, -10),
+                position: cityCenter
+            });
+            label.setStyle({
+                border: 'none',
+                background: 'transparent',
+                'font-size': '14px',
+                color: '#fff',
+            });
+            this.map.addOverlay(label);
+        },
+
+
+
+
+        handlerMap({ BMap, map }) {
+            //	!!!这里解决BMap报undefined
+            this.BMap = BMap;
+            this.map = map
+            this.getBoundary('山西省')
+        },
+
+
+
+
+
+        initMap() {
+
+
+            // var map = new BMap.Map("map_div");
+            // var cityName = '山西省';
+            // map.centerAndZoom(cityName, 8);                     // 初始化地图,设置中心点坐标和地图级别。    map.addControl(new BMap.ScaleControl());                    // 添加比例尺控件
+            // map.enableScrollWheelZoom();
+            // var bdary = new BMap.Boundary();
+            // bdary.get(cityName, function (rs) {       //获取行政区域
+            //     map.clearOverlays();        //清除地图覆盖物
+            //     //网上查了下，东西经南北纬的范围
+            //     var EN_JW = "112.58, 37.81;";         //东北角
+            //     var NW_JW = "-112.58,  37.81;";       //西北角
+            //     var WS_JW = "-112.58, -37.81;";       //西南角
+            //     var SE_JW = "112.58, -37.81;";        //东南角
+            //     //4.添加环形遮罩层
+            //     var ply1 = new BMap.Polygon(rs.boundaries[0] + SE_JW + SE_JW + WS_JW + NW_JW + EN_JW + SE_JW, {
+            //         strokeColor: "none",
+            //         fillColor: "#2F3D54",//修改不想显示的地图颜色
+            //         fillOpacity: 1,
+            //         strokeOpacity: 0.5
+            //     }); //建立多边形覆盖物
+
+            //     map.addOverlay(ply1);
+            //     //5. 给目标行政区划添加边框，其实就是给目标行政区划添加一个没有填充物的遮罩层
+            //     var ply = new BMap.Polygon(rs.boundaries[0], {
+            //         strokeWeight: 2,
+            //         strokeColor: "#00f",
+            //         fillColor: "#104da7",//显示的地图区域颜色设置
+            //         fillOpacity: 1,
+            //     });
+            //     map.addOverlay(ply);
+            //     //map.setViewport(ply.getPath());    //调整视野
+            // });
+
+
+
+        }
+
+
+
+    },
+};
+</script>
+
+<style>
+.amap-marker-label {
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    border-radius: 10px;
+    border: none;
+    -webkit-box-shadow: 1px 2px 4px #cccccc;
+    -moz-box-shadow: 1px 2px 4px #cccccc;
+    box-shadow: 1px 2px 4px #cccccc;
+}
+
+.home_cascader .el-cascader-panel .el-radio {
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* 选择框背景 */
+.home_cascader .el-cascader-panel .el-cascader-menu {
+    background-color: #013baa;
+    border-color: #013baa;
+}
+
+.home_cascader .el-cascader-panel .el-cascader-menu .el-cascader-node {
+    color: #fff;
+}
+
+/* 鼠标悬停颜色 */
+.home_cascader .el-cascader-menu .el-cascader-node:not(.is-disabled):hover {
+    background-color: #74c0ff;
+}
+
+
+
+
+
+.home_cascader .el-cascader-panel .el-radio__input {
+    visibility: hidden;
+}
+
+.home_cascader .el-cascader-panel .el-cascader-node__postfix {
+    top: 10px;
+}
+
+
+/* 日期选择框 */
+.home_picker.el-picker-panel {
+    background-color: #013baa;
+    color: #fff;
+}
+
+.home_picker.el-picker-panel .el-date-picker__header .el-picker-panel__icon-btn {
+    color: #fff;
+}
+
+.home_picker .el-date-picker__header-label {
+    color: #fff;
+}
+
+.home_picker .el-picker-panel__content .el-date-table tbody tr:first-child th {
+    color: #fff !important;
+}
+</style>
+
+<style lang="scss" scoped>
+.amapBox {
+    width: 100%;
+    height: 100%;
+}
+
+// 发送弹窗
+.send_Dialog ::v-deep .el-dialog__wrapper {
+    // 遮罩层透明度
+
+    .el-dialog {
+        background-color: rgba(255, 255, 255, 0);
+        background-image: url('../assets/images/v1.6_home/juxing.png');
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        margin-left: 45vw;
+
+        &:not(.is-fullscreen) {
+            margin-top: 40vh !important;
+
+        }
+
+        .el-dialog__header {
+            height: 0;
+            padding: 0;
+        }
+
+        .el-dialog__body {
+            padding: 20px 20px 0;
+            color: #a8c0e1;
+
+            .el_body_content {
+                .dialog_title {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 16px;
+                    border-bottom: 1px solid rgba(255, 255, 255, .2);
+                    padding-bottom: 8px;
+                    padding-left: 25px;
+
+
+                }
+
+                .item_list {
+                    display: flex;
+                    align-items: center;
+                    padding: 15px;
+                    font-size: 15px;
+                    width: 90%;
+                    margin: 0 auto;
+
+                    .item_right {
+                        flex: 1;
+                        margin-left: 8px;
+                        color: #d3d6da;
+                        font-weight: 500;
+                    }
+                }
+            }
+
+            .el-input__inner {
+                background-color: #0d336a;
+                color: #fff;
+                border-color: rgba(47, 126, 245, 1);
+
+                &::placeholder {
+                    color: #fff;
+                }
+            }
+        }
+
+        .el-dialog__footer {
+            display: flex;
+            justify-content: center;
+
+            .dialog-footer {
+                display: flex;
+
+                .dialog-footer_btn {
+                    color: #fff;
+                    border-radius: 999px;
+                    padding: 5px 15px;
+                    cursor: pointer;
+                    border-radius: 999px;
+                    background-image: url('../assets/images/v1.6_home/type_name.png');
+                    background-size: 100% 100%;
+                    background-repeat: no-repeat;
+                    font-size: 12px;
+                }
+
+                .black_btn {
+                    margin-right: 8px;
+
+                }
+            }
+
+        }
+    }
+
+}
+
+
+// 去掉百度地图logo
+::v-deep {
+    .BMap_cpyCtrl {
+        display: none;
+    }
+
+    .anchorBL {
+        display: none;
+    }
+}
+
+// 地图的tooltip
+
+
+::v-deep .BMap_pop {
+    padding: 0;
+    background-color: transparent !important;
+
+
+
+    // 给子盒子自定义样式
+    .map_tooltip {
+        background-image: url('../assets/images/v1.6_home/tooltip_kuang2.png');
+
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        color: #fff;
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        padding-top: 25px;
+        box-sizing: border-box;
+        position: relative;
+        left: 0;
+        top: 0;
+        font-size: 12px;
+
+
+
+        .tooltip_title {
+            color: #B6CEEF;
+            line-height: 18px;
+            font-size: 14px;
+            font-weight: 900;
+            box-sizing: border-box;
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+
+            .tooltip_title_name {
+                max-width: 85%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                margin-right: 5px;
+            }
+
+
+        }
+
+        .tooltip_location {
+
+            display: flex;
+            align-items: center;
+            margin: 10px 5px;
+
+            .tooltip_title_item {
+                background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                -webkit-background-clip: text;
+                color: transparent;
+                font-size: 16px;
+                line-height: 16px;
+                margin-right: 8px;
+                padding-left: 8px;
+                position: relative;
+                box-sizing: border-box;
+                max-width: 90%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+
+                &::before {
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-40%);
+                    display: block;
+                    content: '';
+                    width: 2px;
+                    height: 12px;
+                    background-color: #2F7EF5;
+                }
+            }
+
+            .tooltip_start {
+                border-radius: 999px;
+                padding: 0px 9px;
+                color: rgba(255, 255, 255, .8);
+                background-color: #fabf49;
+            }
+
+
+        }
+
+
+        .tooltip_info {
+            padding: 0 15px;
+
+            ul {
+                padding: 0;
+
+                li {
+                    list-style: none;
+                    display: flex;
+                    align-items: center;
+                    width: 100%;
+                    line-height: 30px;
+                    color: rgba(255, 255, 255, .8);
+
+                    .info_left {
+                        margin-right: 5px;
+                    }
+                }
+            }
+        }
+
+
+        .icon-list {
+            display: flex;
+            justify-content: flex-start;
+            padding: 0px 15px 10px;
+            box-sizing: border-box;
+
+            .icon {
+                width: 25px;
+                height: 25px;
+                background: rgba(4, 39, 138, 0.8);
+                border: 1px solid rgba(255, 255, 255, .2);
+                border-radius: 2px;
+                box-sizing: border-box;
+                cursor: pointer;
+                position: relative;
+                margin-right: 8px;
+
+                &::after {
+                    display: block;
+                    content: '';
+                    width: 21px;
+                    height: 19px;
+                    background-image: url('../assets/images/v1.6_home/video.png');
+                    background-size: 100% 100%;
+                    background-repeat: no-repeat;
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                }
+
+                &:nth-child(2) {
+                    &::after {
+                        background-image: url('../assets/images/v1.6_home/trajectory.png');
+                    }
+                }
+
+                // &:nth-child(3) {
+                //     &::after {
+                //         background-image: url('../assets/images/v1.6_home/发送.png');
+                //     }
+                // }
+            }
+        }
+    }
+
+    .BMap_bubble_title {
+        color: #fff;
+        font-size: 18px;
+        /*font-weight: bold;*/
+        text-align: left;
+        background: transparent !important;
+    }
+
+
+    .BMap_top {
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    .BMap_center {
+        width: 251px !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    .BMap_bottom {
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    div:nth-child(3) {
+        background: transparent !important;
+    }
+
+    div:nth-child(3) div {
+        border-radius: 7px;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    &>div:nth-child(1) {
+        border-radius: 7px 0 0 0;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    &>div:nth-child(1)>div {
+        border-radius: 7px 0 0 0;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+
+    div:nth-child(5) {
+        border-radius: 0 0 0 7px;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    div:nth-child(5)>div {
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    div:nth-child(5) div {
+        border-radius: 7px;
+        background: transparent !important;
+    }
+
+    div:nth-child(7) {
+        background: transparent !important;
+
+    }
+
+    div:nth-child(7)>div {
+        background: transparent !important;
+        border: 0 !important;
+
+    }
+
+    div:nth-child(7) div {
+        border-radius: 7px;
+        background: transparent !important;
+    }
+
+    div:nth-child(8) div {
+        /*border-radius:7px;*/
+        background: transparent !important;
+    }
+
+
+
+}
+
+
+// 筛选条件的样式
+::v-deep .params .el-form-item {
+    .el-form-item__label {
+
+        color: #fff;
+        font-weight: 400;
+        font-size: 14px;
+    }
+
+    .el-form-item__content {
+
+        // 下拉输入框的样式
+        .el-input__inner {
+            background-color: #124fbc;
+            color: rgba(47, 126, 245, 1);
+            border-color: rgba(47, 126, 245, 1);
+            border-radius: 8px;
+
+            &::placeholder {
+                color: #36bcf9;
+            }
+        }
+
+        .el-radio-group {
+            font-family: Microsoft YaHei;
+
+            .el-radio__inner {
+                background-color: #003391;
+                border-color: #022f5b;
+
+            }
+
+            .el-radio__label {
+                color: rgba(57, 197, 255, 1);
+            }
+
+            .el-radio__input.is-checked .el-radio__inner {
+                background-color: #82b4ff;
+                border-color: #82b4ff;
+
+                &::after {
+                    background-color: #022f5b;
+                }
+            }
+
+            .el-radio.is-checked .el-radio__label {
+                color: #fff;
+            }
+
+        }
+    }
+
+}
+
+// 路网进度条
+.roadTop_p ::v-deep .el-progress .el-progress-bar .el-progress-bar__outer {
+    // 修改进度条背景色 
+    background-color: #004394 !important;
+
+    // 修改当前进度的颜色
+    .el-progress-bar__inner {
+        background: linear-gradient(89deg, #008AFF 20%, #00F6FF 90%);
+    }
+}
+
+// 清障进度条
+.rate-div ::v-deep .el-progress {
+
+    .el-progress-circle {
+        .el-progress-circle__track {
+            stroke: #3a5680;
+        }
+    }
+
+    // 修改圆形进度条里面的文字样式
+    .el-progress__text {
+        font-size: 9px !important;
+        color: #fff !important;
+        font-weight: 800;
+    }
+}
+
+// 把清障的圆形进度条的svg换成 #write 的
+// .circle2 ::v-deep svg>path:nth-child(2) {
+//     stroke: url(#write);
+// }
+
+// 设置背景图
+#kuang {
+    background-image: url('../assets/images/v1.6_home/kuang2.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.homepage {
+    box-sizing: border-box;
+    padding: 0px 14px 10px;
+    font-family: 'home_font'; //引入字体
+
+
+    font-weight: 400;
+    margin-top: -1px;
+
+    // height: 90%;
+    overflow: auto;
+    // background-color: rgba(1, 59, 169, 1);
+    background-image: url('../assets/images/v1.6_home/bg.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+
+    #home_num_font {
+        font-family: 'home_num_font'; //引入字体
+    }
+
+    .params {
+        // background-color: #042047;
+        padding: 15px;
+        margin-bottom: 15px;
+        margin-top: 15px;
+        color: #fff;
+    }
+
+
+    .content {
+        display: flex;
+        justify-content: space-between;
+
+    }
+
+
+    .overlay_xx {
+        margin: 4px 5px 4px 4px;
+        font-size: 14px;
+        width: 300px;
+        background-color: #FFFFFF;
+        color: #000;
+        border: 2px solid #FF6000
+    }
+
+
+    // 边框样式
+    .card_border {
+        border: 1px solid rgba(29, 162, 255, .5);
+        flex: 1;
+        border-top-color: transparent;
+        box-sizing: border-box;
+        // background: #45CCF8 linear-gradient(to bottom, #092850 70%, #022754 0%);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+
+    }
+
+    .home_left,
+    .home_right {
+        height: 812px;
+        width: 30%;
+        // background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-shrink: 0;
+
+        .left-top {
+            height: 49%;
+            // background-color: #001837;
+            display: flex;
+            flex-direction: column;
+
+
+
+            .road-top {
+                margin: 10px 20px 0 20px;
+                display: flex;
+                justify-content: space-between;
+                font-size: 12px;
+                // border: 1px dashed #9da6cb;
+
+                .roadTop_p {
+                    margin: 0;
+                    font-weight: 700;
+                    font-size: 18px;
+                    line-height: 30px;
+                    width: 100%;
+                    background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                    -webkit-background-clip: text;
+                    color: transparent;
+
+
+                }
+
+                .roadTop_div {
+                    display: flex;
+                    align-items: center;
+
+                    .up_arrow {
+                        width: 8px;
+                        height: 10px;
+                        background-image: url('../assets/images/v1.6_home/up_arrow.png');
+                        background-size: 100% 100%;
+                        background-repeat: no-repeat;
+                    }
+
+                    .down_arrow {
+                        width: 8px;
+                        height: 10px;
+                        background-image: url('../assets/images/v1.6_home/down_arrow.png');
+                        background-size: 100% 100%;
+                        background-repeat: no-repeat;
+                    }
+
+                    .roadTop_p2_tb {
+                        color: #aec6e6;
+                    }
+
+                    .roadTop_p2_tb_data {
+                        color: #e24e51;
+                        margin-right: 3px;
+
+                        &.roadTop_p2_tb_data2 {
+                            color: #3cc93d;
+                        }
+                    }
+                }
+
+                .roadTop_span {
+                    font-weight: 400;
+                    color: #aec6e6;
+
+                }
+
+                .roadTop_one {
+                    // width: 32%;
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    justify-content: center;
+                    padding: 15px;
+                }
+
+                .roadTop_two {
+                    position: relative;
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        width: 1px;
+                        height: 50%;
+                        background-color: rgba(47, 126, 245, .4);
+                    }
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        right: 0;
+                        width: 1px;
+                        height: 50%;
+                        background-color: rgba(47, 126, 245, .4);
+                    }
+                }
+
+                .roadTop_three {
+                    width: 35%;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+
+                    .roadTop_three_div {
+                        width: 100%;
+                        display: flex;
+                        justify-content: space-between;
+                        color: #aec6e6;
+                        align-items: center;
+
+                        .roadTop_three_span {
+                            font-size: 18px;
+                            background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                            -webkit-background-clip: text;
+                            color: transparent;
+                            font-weight: 600;
+                        }
+                    }
+                }
+            }
+
+            .road-middle {
+                width: 86%;
+                height: 41%;
+                // background: #F9F9F9;
+                box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.1);
+                border-radius: 6px 6px 6px 6px;
+                opacity: 1;
+                margin: 20px auto;
+                position: relative;
+                background-image: url('../assets/images/v1.6_home/base.png');
+                background-size: 40% 50%;
+                background-repeat: no-repeat;
+                background-position: 50% 80%;
+                // &::before {
+                //     content: "";
+                //     position: absolute;
+                //     top: -15px;
+                //     left: 53%;
+                //     transform: translateX(-50%);
+                //     border-bottom: 20px solid #F9F9F9;
+                //     border-left: 20px solid transparent;
+                //     border-right: 20px solid transparent;
+                // }
+            }
+
+            .road-bottom {
+                width: 86%;
+                height: 20%;
+                // background: #EAFAF8;
+                border-radius: 4px 4px 4px 4px;
+                opacity: 1;
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                padding: 0 40px;
+
+                .p_list {
+                    margin-left: 25px;
+
+
+
+                    .first-p {
+                        margin: 0;
+                        font-weight: 400;
+                        font-size: 14px;
+                        color: #B6CEEF;
+
+                    }
+
+                    .second-p {
+                        margin: 0;
+                        font-size: 20px;
+
+                        font-weight: 700;
+                        background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                        -webkit-background-clip: text;
+                        color: transparent;
+                    }
+                }
+
+
+            }
+        }
+
+        .left-bottom {
+            height: 49%;
+            // background-color: #fff;
+            display: flex;
+            flex-direction: column;
+
+            .clear-top {
+                padding: 10px;
+                margin: 10px 20px;
+
+                display: flex;
+                justify-content: space-between;
+
+                .roadTop_div {
+                    display: flex;
+                    align-items: center;
+
+                    .up_arrow {
+                        width: 8px;
+                        height: 10px;
+                        background-image: url('../assets/images/v1.6_home/up_arrow.png');
+                        background-size: 100% 100%;
+                        background-repeat: no-repeat;
+                    }
+
+                    .down_arrow {
+                        width: 8px;
+                        height: 10px;
+                        background-image: url('../assets/images/v1.6_home/down_arrow.png');
+                        background-size: 100% 100%;
+                        background-repeat: no-repeat;
+                    }
+
+                    .roadTop_p2_tb {
+                        color: #aec6e6;
+                    }
+
+                    .roadTop_p2_tb_data {
+                        color: #e24e51;
+                        margin-right: 3px;
+
+                        &.roadTop_p2_tb_data2 {
+                            color: #3cc93d;
+                        }
+                    }
+                }
+
+                .clearTop_one {
+                    width: 33%;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    color: #B6CEEF;
+                    font-size: 12px;
+
+                    .clearTop_p {
+                        margin: 5px 0;
+                        font-weight: 700;
+                        line-height: 30px;
+                        font-size: 18px;
+
+                        // color: #222222;
+                        background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                        -webkit-background-clip: text;
+                        color: transparent;
+                    }
+
+                    .clearTop_span {
+                        font-weight: 400;
+                        // color: #666666;
+                    }
+
+                    .clearTop-div {
+                        border-radius: 255px 255px 255px 255px;
+                        opacity: 1;
+                        width: 104px;
+                        height: 28px;
+                        font-size: 12px;
+                        font-weight: 400;
+                        text-align: center;
+                        line-height: 28px;
+                    }
+                }
+            }
+
+            .clear-middle {
+                width: 100%;
+                padding: 10px 20px;
+                height: 30%;
+                box-sizing: border-box;
+
+                .title-p {
+                    font-size: 14px;
+                    font-weight: 700;
+                    color: #B6CEEF;
+                    margin: 0 0 7px 0;
+                }
+
+                .clearMiddle-div {
+
+                    height: 70%;
+                    margin-top: 7px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    .rate-div {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        height: 90%;
+                        width: 49%;
+                        // background: #F9F9F9;
+                        // box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.1);
+                        // border-radius: 4px 4px 4px 4px;
+                        opacity: 1;
+                        padding: 5px 35px 5px 15px;
+                        color: #fff;
+                        font-size: 12px;
+                        box-sizing: border-box;
+
+                        .rate-p {
+                            font-weight: 400;
+                            // color: #1D2129;  
+                        }
+
+                        .el-progress--circle>>>.el-progress__text {
+                            font-size: 16px !important;
+                        }
+                    }
+                }
+            }
+
+            .clear-bottom {
+                width: 86%;
+                margin: 0 auto;
+                // height: 34%;
+                flex: 1;
+
+                .title-p {
+                    font-size: 14px;
+                    font-weight: 700;
+                    color: #B6CEEF;
+                    margin: 0 0 7px 0;
+
+
+                }
+            }
+        }
+    }
+
+    .home_middle {
+        height: 812px;
+        padding: 10px;
+        // background-color: #fff;
+    }
+
+    .home {
+        .car-tip {
+            margin-bottom: 10px;
+            display: flex;
+            // background: #F9F9F9;
+            // border-radius: 4px 4px 4px 4px;
+            opacity: 1;
+            width: 100%;
+            z-index: 999;
+            font-size: 20px;
+            font-weight: 900;
+            height: 48px;
+            padding: 0 45px;
+            justify-content: space-around;
+            color: #aec6e6;
+
+            .tip-road {
+                position: relative;
+                width: 40%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 12px;
+                font-weight: 400;
+
+
+            }
+
+
+
+            .tip-p {
+                font-weight: 700;
+                font-size: 20px;
+                margin: 0 4px 0 0;
+                background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                -webkit-background-clip: text;
+                color: transparent;
+            }
+        }
+
+        .btn_x {
+            z-index: 999;
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            padding: 6px 10px;
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            color: #85E1FF;
+            font-size: 14px;
+            // background: linear-gradient(to right, #AE2FE1, #034DFE);
+            cursor: pointer;
+
+            background: rgba(6, 77, 148, .3);
+            border-radius: 14px 14px 14px 14px;
+            opacity: 1;
+            border: 1px solid #85E1FF;
+
+        }
+
+        .border1 {
+            box-sizing: border-box;
+            //width: 500px;
+            height: 20.5%;
+            background: #ffffff;
+            border: 1px solid #e4e4e4;
+            border-radius: 3px;
+            margin-bottom: 16px;
+            // padding: 16px 27px;
+            color: #444444;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            .title {
+                display: flex;
+                align-items: center;
+                padding: 16px 27px 6px;
+
+                .line {
+                    width: 5px;
+                    height: 14px;
+                    background: #2e74ee;
+                    border-radius: 2px;
+                }
+
+                .title_name {
+                    font-size: 16px;
+                    color: #1d6dd9;
+                    line-height: 22px;
+                    margin-left: 6px;
+                }
+            }
+
+            .kilometer {
+                padding: 26px 27px 16px;
+
+                span {
+                    font-size: 36px;
+                    margin-right: 6px;
+                }
+            }
+
+            .mileageCompleted {
+                padding: 0 27px;
+                font-size: 14px;
+
+                .right {
+                    margin-left: 30px;
+
+                    .percentage {
+                        color: #ec4141;
+                    }
+                }
+            }
+        }
+
+        .border2 {
+            height: 25%;
+
+            .content {
+                display: flex;
+                justify-content: space-between;
+
+                .c_left {
+                    flex: 1;
+                    box-sizing: border-box;
+                    height: 120px;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-top: 20px;
+                    text-align: center;
+
+                    span {
+                        font-size: 14px;
+                    }
+
+                    .num {
+                        margin-top: 10px;
+
+                        span {
+                            color: #fd3000;
+                            font-size: 30px;
+                            margin-right: 8px;
+                        }
+                    }
+
+                    .banjie {
+                        font-size: 14px;
+                        color: #222222;
+                        margin-bottom: 10px;
+                    }
+                }
+
+                .c_right {
+                    text-align: center;
+                    border-left: 1px solid #e4e4e4;
+
+                    .money {
+                        color: #222222;
+                        font-size: 14px;
+                        margin-top: 6px;
+
+                        .money_num {
+                            color: #ff4800;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .home_right {
+        .right-top {
+            height: 32%;
+            // background-color: #fff;
+            display: flex;
+            flex-direction: column;
+
+            .pbc-top {
+                width: 92%;
+                // background: #F3F7FE;
+                // box-shadow: 0px 0px 6px 0px rgba(47, 126, 245, 0.3);
+                // border-radius: 6px 6px 6px 6px;
+                // margin: 10px auto;
+                margin: 10px 20px 0 20px;
+                display: flex;
+                justify-content: space-between;
+                font-size: 12px;
+
+                .pbcTop_one {
+                    width: 33%;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 15px;
+
+                    .roadTop_div {
+                        display: flex;
+                        align-items: center;
+
+                        .up_arrow {
+                            width: 8px;
+                            height: 10px;
+                            background-image: url('../assets/images/v1.6_home/up_arrow.png');
+                            background-size: 100% 100%;
+                            background-repeat: no-repeat;
+                        }
+
+                        .down_arrow {
+                            width: 8px;
+                            height: 10px;
+                            background-image: url('../assets/images/v1.6_home/down_arrow.png');
+                            background-size: 100% 100%;
+                            background-repeat: no-repeat;
+                        }
+
+                        .roadTop_p2_tb {
+                            color: #aec6e6;
+                        }
+
+                        .roadTop_p2_tb_data {
+                            color: #e24e51;
+                            margin-right: 3px;
+
+                            &.roadTop_p2_tb_data2 {
+                                color: #3cc93d;
+                            }
+                        }
+                    }
+
+                    .pbcTop_p {
+                        margin: 0;
+                        font-weight: 700;
+                        font-size: 18px;
+                        line-height: 30px;
+                        background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                        -webkit-background-clip: text;
+                        color: transparent;
+                    }
+
+                    .pbcTop_span {
+                        font-weight: 400;
+                        color: #aec6e6;
+
+                    }
+
+                    .pbcTop-div {
+                        border-radius: 255px 255px 255px 255px;
+                        opacity: 1;
+                        width: 104px;
+                        height: 28px;
+                        font-size: 12px;
+                        font-weight: 400;
+                        text-align: center;
+                        line-height: 28px;
+                    }
+                }
+
+                .pbcTop_two {
+                    position: relative;
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        width: 1px;
+                        height: 35%;
+                        background-color: rgba(47, 126, 245, .4);
+
+                    }
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        right: 0;
+                        width: 1px;
+                        height: 35%;
+                        background-color: rgba(47, 126, 245, .4);
+
+                    }
+                }
+            }
+
+            .pbc-bottom {
+                width: 100%;
+                display: flex;
+                // height: 45%;
+                flex: 1;
+                margin: 0 auto;
+
+                .pbcBottom-left {
+                    width: 50%;
+                    padding-left: 40px;
+                }
+
+                .pbcBottom-right {
+                    width: 50%;
+                    padding-left: 40px;
+                }
+
+                .pbc_p {
+                    margin: 6px 0;
+                    font-size: 16px;
+                    font-family: Source Han Sans, Source Han Sans;
+                    font-weight: 700;
+                }
+
+                .pbc_span {
+                    font-size: 16px;
+                    color: #666666;
+                    font-weight: 400;
+                }
+            }
+        }
+
+        .right-middle {
+            position: relative;
+            width: 100%;
+            height: 28%;
+            // background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+
+            .pbc_Statistics {
+                position: absolute;
+                top: 5px;
+                right: 12px;
+                width: 200px;
+                height: 30px;
+                // background: #F2F3F8;
+                opacity: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                .statistics_num {
+                    padding: 3px 15px;
+                    font-size: 14px;
+                    font-weight: 500;
+                    margin: 2px 4px;
+                    cursor: pointer;
+                    border-radius: 999px;
+                    border: 1px solid rgba(102, 192, 238, .3);
+                    color: rgba(102, 192, 238, .3);
+                    background-color: rgba(0, 0, 0, .1);
+                    box-sizing: border-box;
+                    text-align: center;
+                }
+
+                .ispbcNum {
+                    border: 1px solid rgba(102, 192, 238, 1);
+                    color: rgba(102, 192, 238, 1);
+                    background-color: rgba(23, 105, 190, 1);
+
+                }
+            }
+        }
+
+        .right-bottom {
+            height: 37%;
+            // background-color: #fff;
+            display: flex;
+            flex-direction: column;
+
+            .road_construction {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+
+                .pbc-top {
+                    width: 93.5%;
+                    // background: #F3F7FE;
+                    // box-shadow: 0px 0px 6px 0px rgba(47, 126, 245, 0.3);
+                    // border-radius: 6px 6px 6px 6px;
+                    // margin: 10px auto;
+                    margin: 10px 20px 0 20px;
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 12px;
+
+                    .pbcTop_one {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        align-items: flex-start;
+                        padding: 15px 10px;
+                        position: relative;
+                        flex: 1;
+
+                        &::after {
+                            content: '';
+                            position: absolute;
+                            right: 0;
+                            width: 1px;
+                            height: 35%;
+                            background-color: rgba(47, 126, 245, .2);
+                        }
+
+                        &:last-child {
+                            &::after {
+                                background-color: transparent;
+
+                            }
+                        }
+
+                        .roadTop_div {
+                            display: flex;
+                            align-items: center;
+
+                            .up_arrow {
+                                width: 8px;
+                                height: 10px;
+                                background-image: url('../assets/images/v1.6_home/up_arrow.png');
+                                background-size: 100% 100%;
+                                background-repeat: no-repeat;
+                            }
+
+                            .down_arrow {
+                                width: 8px;
+                                height: 10px;
+                                background-image: url('../assets/images/v1.6_home/down_arrow.png');
+                                background-size: 100% 100%;
+                                background-repeat: no-repeat;
+                            }
+
+                            .roadTop_p2_tb {
+                                color: #aec6e6;
+                                text-wrap: nowrap;
+                            }
+
+                            .roadTop_p2_tb_data {
+                                color: #e24e51;
+                                margin-right: 3px;
+
+                                &.roadTop_p2_tb_data2 {
+                                    color: #3cc93d;
+                                }
+                            }
+                        }
+
+                        .pbcTop_p {
+                            margin: 0;
+                            font-weight: 700;
+                            font-size: 18px;
+                            line-height: 30px;
+                            background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                            -webkit-background-clip: text;
+                            color: transparent;
+                        }
+
+                        .pbcTop_span {
+                            font-weight: 400;
+                            color: #aec6e6;
+
+                        }
+
+                        .pbcTop-div {
+                            border-radius: 255px 255px 255px 255px;
+                            opacity: 1;
+                            width: 104px;
+                            height: 28px;
+                            font-size: 12px;
+                            font-weight: 400;
+                            text-align: center;
+                            line-height: 28px;
+                        }
+                    }
+
+                    .pbcTop_two {
+                        position: relative;
+
+                        // &::before {
+                        //     content: '';
+                        //     position: absolute;
+                        //     left: 0;
+                        //     width: 1px;
+                        //     height: 35%;
+                        //     background-color: rgba(47, 126, 245, .4);
+
+                        // }
+
+                        // &::after {
+                        //     content: '';
+                        //     position: absolute;
+                        //     right: 0;
+                        //     width: 1px;
+                        //     height: 35%;
+                        //     background-color: rgba(47, 126, 245, .4);
+
+                        // }
+                    }
+                }
+
+                .bottom_echart {
+                    flex: 1;
+
+                    .roadRight_echarts {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+
+            }
+
+        }
+    }
+
+
+    ::v-deep .el-form-item {
+        margin-bottom: 0;
+    }
+}
+</style>
