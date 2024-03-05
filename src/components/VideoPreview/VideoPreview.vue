@@ -16,16 +16,17 @@
 
         <div class="left">
 
-          <span>
+          <span style="margin-right: 5px;">
             [{{ rowMap.title }}] {{ rowMap.vehcli }}
           </span>
 
-          <!-- <el-select  :popper-append-to-body="false" @focus="focusFn" v-model="maintenanceType" placeholder="请选择维护类型" filterable clearable>
-            <el-option v-for="dict in typeList" :key="dict.value" :label="dict.label"
+          <el-select ref="searchSelect" :popper-class="'type_popper'" :filter-method="handleInput" v-model="maintenanceType"
+            placeholder="请选择维护类型" filterable clearable>
+            <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
               :value="dict.label" />
-          </el-select> -->
+          </el-select>
 
-          <img @click="clickSend" src="../../assets/images/v1.6_home/send.png" alt=""
+          <img @click="sendVehicleMaintenanceRemind" src="../../assets/images/v1.6_home/send.png" alt=""
             style="width: 8;height: 8;margin-left: 10px;cursor: pointer;">
         </div>
 
@@ -61,6 +62,8 @@ import {
   getFindUrl
 } from "@/api/roadSecurity/index.js";
 import { number } from "echarts";
+import { vehicleMaintenanceRemind } from "@/api/home";
+
 export default {
   dicts: ['vehicle_clean'],
   props: {
@@ -91,7 +94,24 @@ export default {
       default: 'index'
     }
   },
+
+  // 自定义指令
+  directive: {
+    isLength: {
+      bind: function (el, binding, vnode) {
+        console.log(el);
+        const input = el.getElementsByTagName("input")[0];
+        if (input) {
+          input.setAttribute("maxlength", binding.value);
+        }
+      },
+    }
+  },
+
   watch: {
+
+
+
     show() {
       this.isShow = this.show;
     },
@@ -105,39 +125,14 @@ export default {
   components: {},
   data() {
     return {
-      // 输入框内容
-      maintenanceType:undefined,
+      // 维护类型
+      maintenanceType: undefined,
       isShowLoading: false,
       isShow: this.show,
       rowMap: this.videoMap,
       indexCodeList: [],
 
-      typeList:[
-        {
-          value:'1',
-          label:'类型1'
-        },
-        {
-          value:'2',
-          label:'类型2'
-        },
-        {
-          value:'3',
-          label:'类型3'
-        },
-        {
-          value:'4',
-          label:'类型4'
-        },
-        {
-          value:'3',
-          label:'类型3'
-        },
-        {
-          value:'4',
-          label:'类型4'
-        },
-      ]
+
     };
   },
   created() { },
@@ -166,17 +161,56 @@ export default {
 
   },
   methods: {
+    // 处理输入框内容 
+    handleInput(str) {
 
-    focusFn(){
-      // oWebControl.JS_HideWnd()
+      // 限制长度
+      this.maintenanceType = str.length > 20 ? str.substr(0, 20) : str
+      this.$refs.searchSelect.$data.selectedLabel = this.maintenanceType
+
     },
 
-    clickSend() {
-      // 先关闭视频弹窗
-      this.setCloseDialog()
-      // 然后再发送弹窗
-      window.icon_click('send')
+    // 发送方法
+    sendVehicleMaintenanceRemind() {
+      let user = this.$store.getters.userInfo
+      // console.log(user);
+
+      if (!this.maintenanceType) {
+        this.$message.warning('请选择维护类型')
+        return
+      }
+
+      let param = {
+        licensePlate: this.rowMap.vehcli,
+        id: this.rowMap.id,
+        vehicleType: this.rowMap.type == 1 ? 'XC' : 'QZ',
+        userIds: String(user.userId),
+        userNames: String(user.userName),
+        project: this.maintenanceType
+      }
+
+
+      vehicleMaintenanceRemind(param).then(res => {
+        if (res.code == 200) {
+          // this.$message.success(res.msg)
+          this.$message.success('发送成功')
+          this.maintenanceType = ''
+        }
+        // }else if (res.code==500) {
+        //     this.$message.error(res.msg)
+        // }
+      })
     },
+
+
+
+
+    // clickSend() {
+    //   // 先关闭视频弹窗
+    //   this.setCloseDialog()
+    //   // 然后再发送弹窗
+    //   window.icon_click('send')
+    // },
 
     async getData() {
       // console.log(this.rowMap);
@@ -523,17 +557,19 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
-
-::v-deep .el-select-dropdown {
+<style>
+.type_popper.el-select-dropdown.el-popper {
   top: 10px !important;
-
-  .popper__arrow {
-    top: 83px !important;
-    transform: rotate(180deg);
-  }
 }
 
+
+.type_popper.el-select-dropdown.el-popper .popper__arrow {
+  top: 102% !important;
+  transform: rotate(180deg);
+}
+</style>
+
+<style scoped lang="scss">
 .xVideoDia::v-deep.el-dialog__wrapper {
   background-color: rgba(255, 255, 255, 0.1) !important;
 
@@ -581,6 +617,7 @@ export default {
         color: #fff;
         display: flex;
         justify-content: space-between;
+        align-items: center;
 
         .left {
           display: flex;
@@ -594,6 +631,7 @@ export default {
           background-repeat: no-repeat;
           padding: 4px 12px;
           font-size: 12px;
+          height: 24px;
         }
       }
 
