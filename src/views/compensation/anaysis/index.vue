@@ -378,13 +378,15 @@ export default {
       console.log(name);
       if (type == 'accidentType') {
         let arr = this.accidentTypeList.filter(item => item.dictLabel == name)
-        this.$router.push(`/compensationManagement/list?accidentType=${arr[0].dictValue}`)
+        this.$router.push({path:`/compensationManagement/list`,query:{...this.param,accidentType:arr[0].dictValue,anaysis:1}})
+        // accidentType=${arr[0].dictValue}
       }
       if (type == 'total') {
         if (name == '总次数') {
-          this.$router.push(`/compensationManagement/list`)
+          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,anaysis:1}})
         } else if (name == '已办结次数') {
-          this.$router.push(`/compensationManagement/list?completeStatus=1`)
+          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,completeStatus:1,anaysis:1}})
+          // completeStatus=1
         }
       }
     },
@@ -602,7 +604,7 @@ export default {
     async getLine(data){
       this.dialogTitle = data.deptName+'路产赔补偿情况统计折线图'
       this.lineLoading = true
-     const res =  await getcompanyLine({companyId:data.deptId})
+     const res =  await getcompanyLine({...this.param,companyId:data.deptId})
      let dataArr = []
      res.data.map(t => {
         dataArr.push({

@@ -65,3 +65,43 @@ export function updateStatus(data) {
     data: data
   })
 }
+// 统计分析-项目数、赔偿收入
+export function tatisticsTotal(data) {
+  return request({
+    url: '/statistics/sl/total',
+    method: 'post',
+    data: data
+  })
+}
+// 统计分析-涉路施工项目情况统计
+export function statisticsCompanyStat(data) {
+  return request({
+    url: '/statistics/sl/companyStat',
+    method: 'post',
+    data: data
+  })
+}
+// 统计分析-各公司涉路施工项目情况排名
+export function statisticscompanyRank(data) {
+  return request({
+    url: '/statistics/sl/companyRank',
+    method: 'post',
+    data: data
+  })
+}
+//统计分析-涉路施工项目类型占比
+export function statistiStatTypeRatio(data) {
+  return request({
+    url: '/statistics/sl/statTypeRatio',
+    method: 'post',
+    data: data
+  })
+}
+// 统计分析-涉路施工已办理未办理占比
+export function statistiStatTypeCount(data) {
+  return request({
+    url: '/statistics/sl/statTypeCount',
+    method: 'post',
+    data: data
+  })
+}

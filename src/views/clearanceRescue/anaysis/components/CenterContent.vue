@@ -145,7 +145,6 @@ export default {
                         const { text } = event.event.target.style
                         const arr = that.allCompanyList.filter(item => item.deptName == text)
                         that.dialogVisible = true
-                        console.log(arr[0]);
                         that.getLine(arr[0])
                     }
                 })
@@ -162,18 +161,39 @@ export default {
                 pieChartOption.show(arr, total);
             },
             deep: true
+        },
+        query:{
+            handler(n,o){
+                if(n.companyId){
+                    this.options = []
+                    getorgTree({ancestors:n.companyId}).then(res => {
+                    this.options = res.data
+                    })
+                }else{
+                    getorgTree().then(res => {
+                    this.options = res.data
+                    })
+                }
+            },
+            deep:true
         }
     },
     methods: {
         // 清障救援趋势分析选择器改变
         async handleChange(e){
-            await trendAnalysis({}).then(res=>{
-                console.log(res);
-            })
+            let arr = []
+            arr = this.allCompanyList.filter((item)=>item.deptId == e)
+           if(arr.length >0){
+            this.getLinePie({companyId:e})
+           }else{
+            this.getLinePie({deptId:e})
+           }
+            // this.getLinePie({})
         },
         enterCompanyList1(name){
            const arr =  this.allCompanyList.filter(item=>item.deptName == name)
-            this.$router.push(`/clearanceRescue/query?companyId=${arr[0].deptId}`)
+            this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,companyId:arr[0].deptId,anaysis:1}})
+            // companyId=${arr[0].deptId}
         },
         handleTabs(type) {
             this.qzjytabs = type
@@ -196,17 +216,18 @@ export default {
             }
         },
         // 清障救援趋势分析折线柱状图
-        getLinePie() {
+        async getLinePie(data={}) {
+            let arr = []
+            const res = await trendAnalysis(data)
+            res.data.map((item)=>{
+                arr.push({
+                    name:item.name,
+                    ext1:item.data,
+                    ext2:item.ext1
+                })
+            })
             tChartOption.init(this.$refs["b_l_echarts"]);
-            tChartOption.show([{
-                name: '1月',
-                ext1: 1,
-                ext2: 2
-            }, {
-                name: '2月',
-                ext1: 1,
-                ext2: 2
-            },]);
+            tChartOption.show(arr);
             tChartOption.edit({})
         },
         // 获取清障救援类型字典数据
@@ -217,9 +238,11 @@ export default {
         enterQuery(data) {
             let arr = this.clearDict.filter(t => t.dictLabel == data)
             if (arr.length == 0) {
-                this.$router.push(`/clearanceRescue/query?qzlxType=0`)
+                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:0,anaysis:1}})
+                // qzlxType=0
             } else {
-                this.$router.push(`/clearanceRescue/query?qzlxType=${arr[0].dictValue}`)
+                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:arr[0].dictValue,anaysis:1}})
+                // qzlxType=${arr[0].dictValue}
             }
         },
         // 各公司清障情况统计折线图
@@ -259,7 +282,6 @@ export default {
             }
         )
         getorgTree().then(res => {
-            console.log(res);
             this.options = res.data
         })
     },

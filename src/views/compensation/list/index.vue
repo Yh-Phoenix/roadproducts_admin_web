@@ -170,6 +170,23 @@ export default {
   watch: {
     '$route.query': {
       handler(n) {
+        // 分析页跳转
+        if(n.anaysis){
+            // 赔补偿事故类型参数
+        if(n.accidentType){
+          this.formInline.accidentType = n.accidentType
+        }
+        // 已办结参数
+        if(n.completeStatus){
+          this.formInline.completeStatus = Number(n.completeStatus)
+        }
+          this.formInline.companyId = Number(n.companyId) || undefined
+          this.formInline.timeType = n.timeType || undefined
+          this.formInline.beginTime = n.startTime || undefined
+          this.formInline.endTime = n.endTime || undefined
+          !this.table.loading && this.getData()
+        }
+        // 我的工作跳转
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'List') {
           return
         }
@@ -461,15 +478,6 @@ export default {
         this.isShowMonthReport = true
       }
     })
-    // 赔补偿事故类型参数
-    if(this.$route.query.accidentType){
-      this.formInline.accidentType = this.$route.query.accidentType
-    }
-    // 已办结参数
-    if(this.$route.query.completeStatus){
-      this.formInline.completeStatus = Number(this.$route.query.completeStatus)
-    }
-
     // 从 我的工作  跳转过来
     // if (this.$route.query.statusList) {
     //   this.formInline.statusList = this.$route.query.statusList
