@@ -290,6 +290,10 @@ export default {
   watch: {
     '$route.query': {
       handler(n, oldName) {
+        if(n.companyId){
+          this.formInline.companyId = Number(n.companyId) 
+          !this.table.loading && this.getData()
+        }
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query') {
           return
         }
@@ -300,13 +304,11 @@ export default {
         this.formInline.createBeginTime = n.startTime || undefined
         this.formInline.createEndTime = n.endTime || undefined
         this.isMyView = true
-
         // if (n.startTime) {
         //   this.qzdate = [n.startTime, n.endTime]
         // }
         // 如果已经发送请求了 就不需要再发一次
         !this.table.loading && this.getData()
-
       },
       immediate: true
     }
@@ -548,6 +550,7 @@ export default {
     // if(this.$route.query.qzlxType){
     //   this.formInline.qzlxType = this.$route.query.qzlxType
     // }
+
     this.flag = true
     this.getDptData();
     this.getData();

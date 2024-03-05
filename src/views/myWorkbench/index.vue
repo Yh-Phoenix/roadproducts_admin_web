@@ -21,17 +21,22 @@
 
                             <div class="message_content_left">
                                 <div class="top_message">
-                                    <i :class="{ message_icon:t.isRead,message_iconred:!t.isRead}"></i>
-                                    <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span>
+                                        <!-- <i :class="{ message_icon:t.isRead,message_iconred:!t.isRead}"></i> -->
+                                        <div :class="t.isRead?'':'message_icon'" style="display: flex; align-items: center; justify-content: center;">
+                                            <img  src="@/assets/message.png" style="margin-right: 6px;"/>
+                                        </div>
+                                        <!-- <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span> -->
+                                        <span class="message_text" style="font-weight: 900;" :title="t.content">{{ t.content }}</span>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：{{ t.senderName }}</span>
                                     <span>发送时间：{{ t.updateTime }}</span>
                                 </div>
                             </div>
-
-                            <div class="message_content_right" @click="messageDetails(t)">
-                                查看
+                            
+                            <div style="height: 100%;">
+                                <div style="height: 28px;"><el-tag v-if="t.isTop=='1'" type="danger">置顶</el-tag></div>
+                                <div class="message_content_right" @click="messageDetails(t)">查看</div>
                             </div>
 
                         </div>
@@ -612,14 +617,12 @@ export default {
       if(e.target.scrollTop === 0 && this.pageNum>1){
         this.pageNum = this.pageNum-1
         scrollContainer.scrollTo(0,50);
-
       }
       if(this.pageNum>= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
       if(bottomOfContainer){
         this.pageNum = this.pageNum+1
         scrollContainer.scrollTo(0,50);
-
       }
     },
     // 下方滚动翻页
@@ -629,14 +632,12 @@ export default {
       if(e.target.scrollTop === 0 && this.pageNum>1){
         this.pageNum = this.pageNum-1
         scrollContainer.scrollTo(0,50);
-
       }
       if(this.pageNum>= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
       if(bottomOfContainer){
         this.pageNum = this.pageNum+1
         scrollContainer.scrollTo(0,50);
-
       }
     },
     // 弹窗滚动翻页
@@ -652,7 +653,6 @@ export default {
       if(bottomOfContainer){
         this.pageNum = this.pageNum+1
         scrollContainer.scrollTo(0,50);
-
       }
     },
         // 打印
@@ -1058,7 +1058,7 @@ export default {
 
         // 消息详情
         messageDetails(item) {
-            // console.log(item);
+            console.log(item);
             // 如果是文档新增文件的消息 就直接预览 不需要打开详情
             if (item.businessType == "NEW_FILE") {
                 // 如果没有文件 或者文件被删除了 就提示一下
@@ -1111,7 +1111,7 @@ export default {
         async getDocumentList() {
             this.documentManageLoading = true
 
-            let { rows } = await getStandardizationList({ modelName: 'bzwd' })
+            let { rows } = await getStandardizationList({ modelName: 'bzwd',attchType: "1,2,4,6" })
 
             // let modelNameList = ['lwxc', 'qzjy', 'lcpbc', 'slsg']
             // 过滤出文档列表
@@ -1304,7 +1304,7 @@ export default {
 
             .card {
                 flex: 1;
-                // width: 49.5%;
+                 //width: 49.5%;
                 background-color: #fff;
                 margin-top: 15px;
                 height: 420px;
@@ -1345,6 +1345,7 @@ export default {
 
                     .message_content {
                         display: flex;
+                        height: 64px;
                         justify-content: space-between;
                         align-items: center;
                         border-bottom: 1px solid #ccc;
@@ -1364,26 +1365,24 @@ export default {
                                 font-weight: bold;
                                 display: flex;
                                 align-items: center;
-
                                 .message_icon {
-                                    display: inline-block;
-                                    width: 14px;
-                                    height: 14px;
-                                    border-radius: 50%;
-                                    background-color: #8eb6ff;
+                                    // display: inline-block;
+                                    // width: 14px;
+                                    // height: 14px;
+                                    // border-radius: 50%;
+                                    // background-color: #8eb6ff;
                                     position: relative;
-                                    margin-right: 5px;
+                                    // margin-right: 5px;
 
                                     &::before {
                                         width: 7px;
                                         height: 7px;
-                                        display: inline-block;
                                         content: '';
                                         position: absolute;
-                                        left: 50%;
-                                        top: 50%;
+                                        right: -10%;
+                                        top: 5%;
                                         transform: translate(-50%, -50%);
-                                        background-color: #3380f5;
+                                        background-color: #D01D1D;
                                         border-radius: 50%;
                                     }
                                 }
@@ -1410,7 +1409,7 @@ export default {
                                     }
                                 }
                                 .message_text {
-                                    max-width: 700px;
+                                    max-width: 600px;
                                     overflow: hidden;
                                     white-space: nowrap;
                                     text-overflow: ellipsis;
@@ -1455,6 +1454,14 @@ export default {
 
                                     }
                                 }
+                                .message_top_text{
+                                    max-width: 600px;
+                                    overflow: hidden;
+                                    white-space: nowrap;
+                                    text-overflow: ellipsis;
+                                    position: relative;
+                                    padding-right: 10px;
+                                }
                             }
 
                             .bottom_message_information {
@@ -1470,7 +1477,8 @@ export default {
                         }
 
                         .message_content_right {
-                            margin-left: 15px;
+                            margin:8px 16px;
+                            // margin-left: 15px;
                             color: #017aeb;
                             font-size: 14px;
                             cursor: pointer;

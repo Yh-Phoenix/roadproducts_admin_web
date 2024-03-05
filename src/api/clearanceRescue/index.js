@@ -213,3 +213,37 @@ export function statAnalysis(data) {
     data: data
   })
 }
+
+// 清障救援统计分析-清障救援情况
+export function clearRescuePosition(data) {
+  return request({
+    url: `/statistics/qz/statTotalList`,
+    method: 'post',
+    data: data
+  })
+}
+
+// 清障救援统计分析-出发率、到达率、平均作业时间
+export function getAverageTime(data) {
+  return request({
+    url: `/statistics/qz/statRateList`,
+    method: 'post',
+    data: data
+  })
+}
+// 清障救援统计分析-各公司清障救援情况统计
+export function getStatTypeList(data) {
+  return request({
+    url: `/statistics/qz/companyStat`,
+    method: 'post',
+    data: data
+  })
+}
+// 清障救援-趋势分析
+export function trendAnalysis(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/trendAnalysis`,
+    method: 'post',
+    data: data
+  })
+}

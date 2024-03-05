@@ -22,9 +22,9 @@
           <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
         </el-form-item>
         <el-form-item label="" prop="status">
-          <el-select v-model="formInline.status" clearable placeholder="请选择任务状态">
+          <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
             <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
-              :value="item.dictValue"></el-option>
+              :value="item.dictValue" ></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="巡查时间" prop="xcdate">
@@ -191,6 +191,7 @@ export default {
         companyId: "",
         orgId: "",
         status: "",
+        isComplete:null,
         patrolRoadId: "",
         beginCreateTime: undefined,
         endCreateTime: undefined,
@@ -357,8 +358,10 @@ export default {
   },
   mounted() {
     this.getDptData();
-    if(this.$route.query.status){
-      this.formInline.status = this.$route.query.status
+    if(this.$route.query.isComplete){
+      this.formInline.isComplete = this.$route.query.isComplete
+    }else if(this.$route.query.isComplete =='0'){
+      this.formInline.isComplete = this.$route.query.isComplete
     }
     this.getData();
     this.gettVehicleInfoList();
@@ -368,6 +371,10 @@ export default {
     })
   },
   methods: {
+    // 任务状态改变
+    statusChange(){
+      this.formInline.isComplete = null
+    },
     // 出车时间改变
     dateChange(e) {
       this.formInline.patrolBeginTime = moment(e[0]).format('yyyy-MM-DD HH:mm:ss')

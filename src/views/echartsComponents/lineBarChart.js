@@ -23,8 +23,9 @@ export default {
                 type: 'category',
                 data: [],
                 axisLabel: {
-                    rotate: 20
-                }
+                    rotate: 40,  
+                },
+                triggerEvent: true  // 注意这里
             }
         ],
         yAxis: [
@@ -84,4 +85,19 @@ export default {
         echarts.init(this.$el).clear()
         echarts.init(this.$el).setOption(curOption);
     },
+    edit:function(dataArr){
+        let y = []
+        let curOption = {}
+        curOption = JSON.parse(JSON.stringify(this.lineOption))
+        curOption.yAxis = [
+            {
+                type: 'value',
+            },
+            {
+                type: 'value',
+            }
+        ];
+        echarts.init(this.$el).clear()
+        echarts.init(this.$el).setOption(curOption);
+    }
 }

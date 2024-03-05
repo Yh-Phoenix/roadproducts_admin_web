@@ -30,10 +30,10 @@
       </el-form>
     </div>
     <div class="topItem_list">
-      <TopItem :info="info" :formInline="formInline" />
+      <TopItem :info="info" :formInline="formInline" :query ='query'/>
     </div>
     <div class="content">
-      <CenterContent :info="info" />
+      <CenterContent :info="info" :query ='query'/>
     </div>
   </div>
 </template>
@@ -46,6 +46,7 @@ import ParamsCard from '@/components/ParamsCard';
 import TopItem from './components/TopItem.vue'
 import CenterContent from './components/CenterContent.vue'
 
+
 export default {
   components: {
     ParamsCard,
@@ -54,6 +55,8 @@ export default {
   },
   data() {
     return {
+      // 子组件查询参数
+      query:{},
       info: {},
       isPower: false,
       formInline: {
@@ -108,6 +111,7 @@ export default {
     },
     // 传的值是筛选类型 只做筛选
     async getData(propsObj) {
+      console.log(propsObj);
       let obj = {};
       obj.companyId = this.formInline.companyId;
       // 还贷-2 经营-1
@@ -128,6 +132,7 @@ export default {
       this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
       const res = await statAnalysis(obj)
       this.info = res.data
+      this.query = obj
     },
   },
 };
