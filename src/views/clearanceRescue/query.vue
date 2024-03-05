@@ -292,6 +292,10 @@ export default {
     '$route.query': {
       handler(n, oldName) {
         if(n.anaysis){
+          this.analsis = n.anaysis
+          if(n.qzlxType){
+            this.formInline.qzlxType = n.qzlxType|| undefined
+          }
           this.formInline.companyId = Number(n.companyId)|| undefined
           this.formInline.createBeginTime = n.startTime || undefined
           this.formInline.createEndTime = n.endTime || undefined
@@ -321,6 +325,7 @@ export default {
   },
   data() {
     return {
+      analsis:0,
       flag: false,
       statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
       // 修改费用对象
@@ -1046,7 +1051,7 @@ export default {
       this.table.loading = true;
 
       // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空
-      if (!this.isMyView) {
+      if (!this.isMyView && !this.analsis) {
         this.formInline.createBeginTime = undefined
         this.formInline.createEndTime = undefined
         this.formInline.statusList = undefined

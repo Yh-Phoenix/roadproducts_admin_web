@@ -263,14 +263,48 @@ export default {
   },
 
   methods: {
+        // 获取一个月有多少天 返回的就是最后一天
+        getMonthDay(year, month) {
+        // console.log(new Date(year, month , 0));
+        let days = new Date(year, month, 0).getDate()
+        return days
+        },
+
+        // 计算开始时间和结束时间 用于跳转页面
+        getBusinessTime() {
+            let startTime = undefined
+            let endTime = undefined
+            let Y = moment(new Date).format('yyyy')
+            let M = moment(new Date).format('MM')
+
+            // 判断本月、本年、自定义时间
+            switch (this.param.timeType) {
+                case 'MONTH':
+                    startTime = `${Y}-${M}-01 00:00:00`
+                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+                    break;
+                case 'YEAR':
+                    startTime = `${Y}-01-01 00:00:00`
+                    endTime = `${Y}-12-31 00:00:00`
+                    break;
+                case 'CUSTOM':
+                    startTime = this.param.startTime
+                    endTime = this.param.endTime
+                    break;
+                default:
+                    break;
+            }
+            return { startTime, endTime }
+        },
     // 跳转路网巡查列表
     enterQuery(name){
+      let { startTime, endTime } = this.getBusinessTime()
       if(name=='总巡查任务数'){
-        this.$router.push(`/roadSecurity/roadSecurityQuery`)
+        this.$router.push({path:`/roadSecurity/roadSecurityQuery`,query:{...this.param,anaysis:1,startTime,endTime}})
       }else if(name =='已完成任务数'){
-        this.$router.push(`/roadSecurity/roadSecurityQuery?isComplete=1`)
+        this.$router.push({path:`/roadSecurity/roadSecurityQuery`,query:{...this.param,anaysis:1,startTime,endTime,isComplete:1}})
       }else if(name =='未完成任务数'){
-        this.$router.push(`/roadSecurity/roadSecurityQuery?isComplete=0`)
+        this.$router.push({path:`/roadSecurity/roadSecurityQuery`,query:{...this.param,anaysis:1,startTime,endTime,isComplete:0}})
       }else{
         return
       }

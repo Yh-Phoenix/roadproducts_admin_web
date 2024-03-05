@@ -339,7 +339,8 @@ export default {
                         {
                             name:barName,
                             data: arry,
-                            type: 'bar'
+                            type: 'bar',
+                            barWidth: 20 // 设置柱状图的宽度为 20
                         }
                     ]
                 };

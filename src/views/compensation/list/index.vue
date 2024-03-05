@@ -172,6 +172,7 @@ export default {
       handler(n) {
         // 分析页跳转
         if(n.anaysis){
+           this.anaysis = n.anaysis
             // 赔补偿事故类型参数
         if(n.accidentType){
           this.formInline.accidentType = n.accidentType
@@ -209,6 +210,7 @@ export default {
   data() {
     const that = this
     return {
+      anaysis:0,
       statusColorArr: ['#FFC656', '#EE2626', '', '#E78911', '#33B388'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
@@ -655,7 +657,7 @@ export default {
     async getData() {
       this.table.loading = true;
       // 如果不是从 我的工作-回退业务 进来的(请求完第一次之后就不需要用从 我的工作页面带过来的数据)
-      if (!this.isMyView && this.$route.query.beginTime) {
+      if (!this.isMyView && this.$route.query.beginTime && !this.anaysis) {
         this.formInline.timeType = null
         this.formInline.statDateStr = null
         this.formInline.beginTime = undefined

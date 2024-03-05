@@ -65,6 +65,7 @@ import { deptTreeSelect } from '@/api/system/user'
 import { getDepartmentTree, getDeptListByUser,getorgTree } from '@/api/common'
 import * as echarts from 'echarts';
 import { getStatTypeList,trendAnalysis } from '@/api/clearanceRescue'
+import moment from 'moment'
 
 export default {
     props: {
@@ -179,6 +180,39 @@ export default {
         }
     },
     methods: {
+           // 获取一个月有多少天 返回的就是最后一天
+      getMonthDay(year, month) {
+        // console.log(new Date(year, month , 0));
+        let days = new Date(year, month, 0).getDate()
+        return days
+        },
+
+        // 计算开始时间和结束时间 用于跳转页面
+        getBusinessTime() {
+            let startTime = undefined
+            let endTime = undefined
+            let Y = moment(new Date).format('yyyy')
+            let M = moment(new Date).format('MM')
+
+            // 判断本月、本年、自定义时间
+            switch (this.query.timeType) {
+                case 'MONTH':
+                    startTime = `${Y}-${M}-01 00:00:00`
+                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+                    break;
+                case 'YEAR':
+                    startTime = `${Y}-01-01 00:00:00`
+                    endTime = `${Y}-12-31 00:00:00`
+                    break;
+                case 'CUSTOM':
+                    startTime = this.query.startTime
+                    endTime = this.query.endTime
+                    break;
+                default:
+                    break;
+            }
+            return { startTime, endTime }
+        },
         // 清障救援趋势分析选择器改变
         async handleChange(e){
             let arr = []
@@ -191,8 +225,9 @@ export default {
             // this.getLinePie({})
         },
         enterCompanyList1(name){
+            let { startTime, endTime } = this.getBusinessTime()
            const arr =  this.allCompanyList.filter(item=>item.deptName == name)
-            this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,companyId:arr[0].deptId,anaysis:1}})
+            this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,companyId:arr[0].deptId,anaysis:1,startTime, endTime}})
             // companyId=${arr[0].deptId}
         },
         handleTabs(type) {
@@ -236,12 +271,13 @@ export default {
             this.clearDict = res.data
         },
         enterQuery(data) {
+            let { startTime, endTime } = this.getBusinessTime()
             let arr = this.clearDict.filter(t => t.dictLabel == data)
             if (arr.length == 0) {
-                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:0,anaysis:1}})
+                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:0,anaysis:1,startTime, endTime}})
                 // qzlxType=0
             } else {
-                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:arr[0].dictValue,anaysis:1}})
+                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:arr[0].dictValue,anaysis:1,startTime, endTime}})
                 // qzlxType=${arr[0].dictValue}
             }
         },

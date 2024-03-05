@@ -167,6 +167,7 @@ import AnaysisTable from '@/components/AnaysisTable'
 import lineBarChart from "../../echartsComponents/lineBarChart";
 import { getDicts } from '@/api/system/dict/data'
 import {getComplateRateTable,getcompanyLine,getAccidentPosition} from '@/api/compensationStatistics'
+import moment from 'moment'
 export default {
   components: {
     ParamsCard,
@@ -373,19 +374,52 @@ export default {
     )
   },
   methods: {
+      // 获取一个月有多少天 返回的就是最后一天
+      getMonthDay(year, month) {
+        // console.log(new Date(year, month , 0));
+        let days = new Date(year, month, 0).getDate()
+        return days
+        },
+
+        // 计算开始时间和结束时间 用于跳转页面
+        getBusinessTime() {
+            let startTime = undefined
+            let endTime = undefined
+            let Y = moment(new Date).format('yyyy')
+            let M = moment(new Date).format('MM')
+
+            // 判断本月、本年、自定义时间
+            switch (this.param.timeType) {
+                case 'MONTH':
+                    startTime = `${Y}-${M}-01 00:00:00`
+                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+                    break;
+                case 'YEAR':
+                    startTime = `${Y}-01-01 00:00:00`
+                    endTime = `${Y}-12-31 00:00:00`
+                    break;
+                case 'CUSTOM':
+                    startTime = this.param.startTime
+                    endTime = this.param.endTime
+                    break;
+                default:
+                    break;
+            }
+            return { startTime, endTime }
+        },
     // 赔补偿类型占比跳转列表
     enterQuery(type, name) {
-      console.log(name);
+      let { startTime, endTime } = this.getBusinessTime()
       if (type == 'accidentType') {
         let arr = this.accidentTypeList.filter(item => item.dictLabel == name)
-        this.$router.push({path:`/compensationManagement/list`,query:{...this.param,accidentType:arr[0].dictValue,anaysis:1}})
+        this.$router.push({path:`/compensationManagement/list`,query:{...this.param,accidentType:arr[0].dictValue,anaysis:1,startTime,endTime}})
         // accidentType=${arr[0].dictValue}
       }
       if (type == 'total') {
         if (name == '总次数') {
-          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,anaysis:1}})
+          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,anaysis:1,startTime,endTime}})
         } else if (name == '已办结次数') {
-          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,completeStatus:1,anaysis:1}})
+          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,completeStatus:1,anaysis:1,startTime,endTime}})
           // completeStatus=1
         }
       }
@@ -573,6 +607,7 @@ export default {
         that.table.loading = false
         that.diaShow = 'table'
         that.dialogVisible = true
+        that.dialogTitle = '路产赔补偿事故类型情况(TOP5)'
       })
     },
 

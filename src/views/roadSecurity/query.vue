@@ -138,6 +138,16 @@ export default {
   watch: {
     '$route.query': {
       handler(n, oldName) {
+        // 分析页跳转
+        if(n.anaysis){
+          console.log(n);
+          this.analsis = n.anaysis
+          this.formInline.companyId = Number(n.companyId) || undefined
+          this.formInline.timeType = n.timeType || undefined
+          this.formInline.createBeginTime = n.startTime || undefined
+          this.formInline.createEndTime = n.endTime || undefined
+          !this.table.loading && this.getData()
+        }
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadSecurityQuery') {
           return
         }
@@ -158,6 +168,7 @@ export default {
   },
   data() {
     return {
+      analsis:0,
       statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
@@ -644,7 +655,7 @@ export default {
       this.table.loading = true;
 
       // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空
-      if (!this.isMyView) {
+      if (!this.isMyView && !this.analsis) {
         this.formInline.createBeginTime = undefined
         this.formInline.createEndTime = undefined
         this.formInline.statusList = undefined
