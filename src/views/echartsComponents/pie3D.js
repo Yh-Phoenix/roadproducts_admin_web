@@ -4,9 +4,6 @@ import * as echarts from 'echarts';
 export default {
     init(el) {
         this.$el = el
-
-
-
     },
     show: function (dataArr) {
         // 一开始要关闭点击事件 否则点击事件会触发多次
@@ -112,9 +109,7 @@ export default {
         });
 
         echarts.init(this.$el).setOption(option);
-        echarts.init(this.$el).on('click',(data)=>{
-            console.log(data);
-        })
+   
 
     },
 

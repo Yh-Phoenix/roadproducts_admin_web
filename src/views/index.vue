@@ -924,6 +924,27 @@ export default {
             pie3D.init(document.getElementById('road-middle'))
             pie3D.show(pie3DData)
 
+            // 给echart图绑点击事件
+            echarts.init(document.getElementById('road-middle')).on('click', (data) => {
+
+                // 不是点击事件就不执行
+                if (data.event.type!="click") {
+                    return
+                }
+
+                // console.log(data);
+                if (data.name == '未发现问题巡查次数' || data.name == '发现问题巡查次数') {
+
+                    this.$router.push({
+                        path: '/roadSecurity/roadSecurityQuery',
+                        query: {
+                            hasAbnormal: data.name == '未发现问题巡查次数' ? 0 : 1
+                        }
+                    })
+
+                }
+            })
+
 
             this.roadLoading = false
         },

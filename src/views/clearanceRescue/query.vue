@@ -118,11 +118,12 @@
               <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
                 @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status == '6' && row.clearanceRescueInvoice.status == 0">
+            <el-col :span="8" v-if="row.status == '6' && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwf) > 0">
               <el-button type="text" @click="handleInvoicing(row)"
                 v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
             </el-col>
-            <el-col :span="8" v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2">
+            <el-col :span="8"
+              v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwf) > 0">
               <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
             </el-col>
             <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
@@ -929,7 +930,7 @@ export default {
         type: "warning",
       }).then(() => {
 
-        this.$prompt(`请填写回退原因?`, "提示", {
+        this.$prompt(`请填写删除原因?`, "提示", {
           confirmButtonText: "确定",
           cancelButtonText: "取消",
           inputValidator: (value) => {
@@ -938,7 +939,7 @@ export default {
             }
           },
         }).then(({ value }) => {
-          delClearanceRescueList1({ ids: data,reason:value }).then((res) => {
+          delClearanceRescueList1({ ids: data, reason: value }).then((res) => {
             this.getData();
             this.$message({
               message: "已删除",
