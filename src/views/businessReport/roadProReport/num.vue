@@ -98,7 +98,7 @@ export default {
             { field: 'rampBridgeCount', title: '匝道桥(座)', align: "center", },
             { field: 'transferBridgeCount', title: '渡桥(座)', align: "center", },
             { field: 'connectingBridgeCount', title: '连接线桥(座)', align: "center", },
-            { field: 'overpassCount', title: '跨线天桥(座)', align: "center", },
+            { field: 'ovuPassCount', title: '跨线天桥(座)', align: "center", },
             { field: 'bridgeTotalCount', title: '桥梁合计(座)', align: "center", },
           ]
         },
@@ -228,7 +228,7 @@ export default {
               { field: 'rampBridgeCount', title: '匝道桥(座)', align: "center", },
               { field: 'transferBridgeCount', title: '渡桥(座)', align: "center", },
               { field: 'connectingBridgeCount', title: '连接线桥(座)', align: "center", },
-              { field: 'overpassCount', title: '跨线天桥(座)', align: "center", },
+              { field: 'ovuPassCount', title: '跨线天桥(座)', align: "center", },
               { field: 'bridgeTotalCount', title: '桥梁合计(座)', align: "center", },
             ]
           },
@@ -284,7 +284,7 @@ export default {
               { field: 'rampBridgeCount', title: '匝道桥(座)', align: "center", },
               { field: 'transferBridgeCount', title: '渡桥(座)', align: "center", },
               { field: 'connectingBridgeCount', title: '连接线桥(座)', align: "center", },
-              { field: 'overpassCount', title: '跨线天桥(座)', align: "center", },
+              { field: 'ovuPassCount', title: '跨线天桥(座)', align: "center", },
               { field: 'bridgeTotalCount', title: '桥梁合计(座)', align: "center", },
             ]
           },
