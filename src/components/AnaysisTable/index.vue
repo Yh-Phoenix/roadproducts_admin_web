@@ -9,7 +9,7 @@
                     {{ index + 1 }}
                 </div>
             </div>
-            <div class="item">{{ item.name }}</div>
+            <div class="item" @click="enterCompanyList(item.name)">{{ item.name }}</div>
             <div class="item">{{ item.value | formatNum}}</div>
         </div>
     </div>
@@ -31,6 +31,11 @@ export default {
                 return []
             }
         },
+    },
+    methods:{
+        enterCompanyList(name){
+            this.$emit('enterList',name)
+        }
     }
 }
 </script>

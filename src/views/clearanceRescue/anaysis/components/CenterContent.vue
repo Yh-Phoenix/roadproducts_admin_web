@@ -3,22 +3,11 @@
         <div class="c_left">
             <div class="top_item">
                 <div class="tl_con">
-                    <HeaderTitle title="清障救援补录次数" />
-                    <div class="lc_item">
-                        <div class="cs">
-                            总次数
-                        </div>
-                        <div class="number">
-                            0 <span>次</span>
-                        </div>
-                        <!-- <div class="hb">
-                         <span :class="[item.topHB > 0 ? 'red' : 'green']">环比：{{ item.topHB }}% <img
-                                :src="item.topHB > 0 ? require('@/assets/icons/to-top-red.png') : require('@/assets/icons/to-top-green.png')"
-                                style="height: 12px;width: 12px;" alt="">
-                        </span>
-                    </div> -->
-                    </div>
-                    <AnaysisTable style="height:260px" :tableHeader="tableHeader" :tableData="tableData" />
+                    <HeaderTitle title="清障救援趋势分析" />
+                    <el-cascader v-model="formInline.orgId" popper-class="cascader" ref="orgCascader" :options="options"
+                        @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }" clearable
+                        expand-trigger="hover"></el-cascader>
+                    <div ref="b_l_echarts" style="height: 250px; width: 100%;"></div>
                 </div>
                 <div class="tl_con">
                     <HeaderTitle title="清障救援类型占比" />
@@ -28,16 +17,16 @@
                         </div>
                         <div class="chart_data">
                             <div class="chart_data_item" v-for="(c, i) in pieData" :key="i">
-                                <div class="top">
+                                <div class="top" @click="enterQuery(c.name)">
                                     <div class="item_btn" :style="{ '--color': c.color, backgroundColor: c.bgColor }">
                                     </div>
                                     <span>{{ c.name }}</span>
                                     <span>{{ c.value }}次（{{ c.percent }}%）</span>
                                 </div>
                                 <div class="chart_border" :style="{
-                                    borderBottomColor: c.color,
-                                    borderLeftColor: c.color
-                                }">
+                        borderBottomColor: c.color,
+                        borderLeftColor: c.color
+                    }">
                                 </div>
                             </div>
                         </div>
@@ -46,7 +35,7 @@
             </div>
             <div class="bottom_item">
                 <HeaderTitle title="各公司清障救援情况统计" />
-                <div ref="tjChart" style="margin-top:10px;height: 300px; width: 100%"></div>
+                <div ref="tjChart" id="tjChart" style="margin-top:10px;height: 300px; width: 100%"></div>
             </div>
         </div>
         <div class="c_right">
@@ -57,15 +46,26 @@
                     <div @click="handleTabs(2)" :class="['tab', qzjytabs == 2 ? 'tab_s' : '']">总金额</div>
                 </div>
             </div>
-            <AnaysisTable style="height:645px" :tableHeader="companyRankHeader" :tableData="companyRank" />
+            <AnaysisTable style="height:645px" :tableHeader="companyRankHeader" :tableData="companyRank" @enterList="enterCompanyList1"/>
         </div>
+        <!-- echarts图表弹窗 -->
+        <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="70%">
+            <div id="clear_Line" style="width: 100%; height: 600px;"></div>
+        </el-dialog>
     </div>
 </template>
+
 <script>
 import HeaderTitle from '@/components/HeaderTitle'
 import AnaysisTable from '@/components/AnaysisTable'
 import tChartOption from "@/views/echartsComponents/lineBarChart";
 import pieChartOption from "./pieChart";
+import { getDicts } from '@/api/system/dict/data'
+import { deptTreeSelect } from '@/api/system/user'
+import { getDepartmentTree, getDeptListByUser,getorgTree } from '@/api/common'
+import * as echarts from 'echarts';
+import { getStatTypeList,trendAnalysis } from '@/api/clearanceRescue'
+
 export default {
     props: {
         info: {
@@ -73,7 +73,13 @@ export default {
             default: () => {
                 return {}
             }
-        }
+        },
+        query:{
+            type: Object,
+            default: () => {
+                return {}
+            }
+        },
     },
     components: {
         HeaderTitle,
@@ -81,6 +87,10 @@ export default {
     },
     data() {
         return {
+            dialogTitle:'',
+            // 所有公司的列表数据
+            allCompanyList: [],
+            dialogVisible: false,
             pieData: [
                 {
                     color: '#FAC858',
@@ -103,7 +113,12 @@ export default {
             companyRankHeader: ['排名', '公司', '总次数'],
             companyList: [],//各公司清障救援情况统计
             tableHeader: ['排名', '公司', '补录次数'],
-            tableData: [] //清障救援补录次数
+            tableData: [], //清障救援补录次数
+            clearDict: [],//清障救援字典数据
+            options: [],//清障救援趋势分析公司数据
+            formInline: {
+                orgId: null
+            }
         }
     },
     watch: {
@@ -116,11 +131,24 @@ export default {
                         ext2: e.ext1,
                     }
                 })
+                let that = this
                 this.companyRankArr = news.companyRank
                 this.tableData = news.recordingList
                 this.handleTabs(1)
+                const el = document.getElementById('tjChart')
                 tChartOption.init(this.$refs["tjChart"]);
                 tChartOption.show(this.companyList);
+                echarts.getInstanceByDom(el).off('click')
+                echarts.getInstanceByDom(el).on('click', function (event) {
+                    console.log(event);
+                    if (event.event.target.type === 'tspan') {
+                        const { text } = event.event.target.style
+                        const arr = that.allCompanyList.filter(item => item.deptName == text)
+                        that.dialogVisible = true
+                        console.log(arr[0]);
+                        that.getLine(arr[0])
+                    }
+                })
                 let total = 0
                 let arr = news.typeList.map((e, index) => {
                     total += Number(e.data)
@@ -137,6 +165,16 @@ export default {
         }
     },
     methods: {
+        // 清障救援趋势分析选择器改变
+        async handleChange(e){
+            await trendAnalysis({}).then(res=>{
+                console.log(res);
+            })
+        },
+        enterCompanyList1(name){
+           const arr =  this.allCompanyList.filter(item=>item.deptName == name)
+            this.$router.push(`/clearanceRescue/query?companyId=${arr[0].deptId}`)
+        },
         handleTabs(type) {
             this.qzjytabs = type
             if (type == 1) {
@@ -156,10 +194,78 @@ export default {
                     }
                 }).sort((a, b) => { return b.value - a.value })
             }
-        }
-    }
+        },
+        // 清障救援趋势分析折线柱状图
+        getLinePie() {
+            tChartOption.init(this.$refs["b_l_echarts"]);
+            tChartOption.show([{
+                name: '1月',
+                ext1: 1,
+                ext2: 2
+            }, {
+                name: '2月',
+                ext1: 1,
+                ext2: 2
+            },]);
+            tChartOption.edit({})
+        },
+        // 获取清障救援类型字典数据
+        async getClearDict() {
+            const res = await getDicts('qzjy_qzlx')
+            this.clearDict = res.data
+        },
+        enterQuery(data) {
+            let arr = this.clearDict.filter(t => t.dictLabel == data)
+            if (arr.length == 0) {
+                this.$router.push(`/clearanceRescue/query?qzlxType=0`)
+            } else {
+                this.$router.push(`/clearanceRescue/query?qzlxType=${arr[0].dictValue}`)
+            }
+        },
+        // 各公司清障情况统计折线图
+        async getLine(data) {
+            this.dialogTitle = data.deptName + '清障救援情况统计折线图'
+            const res = await getStatTypeList({ ...this.query,companyId: data.deptId })
+            console.log(res);
+            let dataArr = []
+            res.data.map(e => {
+                dataArr.push({
+                    name: e.deptName,
+                    ext1: e.count,
+                    ext2: e.amount,
+                })
+            })
+            this.$nextTick(() => {
+                let chartDom = document.getElementById('clear_Line');
+                tChartOption.init(chartDom)
+                tChartOption.show(dataArr)
+            })
+        },
+    },
+    mounted() {
+        this.getLinePie()
+        this.getClearDict()
+        // 获取清障救趋势公司下拉选择
+        // getDeptListByUser().then(
+        //     res => {
+        //         console.log(res);
+        //         this.options  = res.data  
+        //     }
+        //     )
+        // 获取所有公司的数据
+        getDeptListByUser().then(
+            res => {
+                this.allCompanyList = res.data
+            }
+        )
+        getorgTree().then(res => {
+            console.log(res);
+            this.options = res.data
+        })
+    },
 }
 </script>
+
 <style lang="scss" scoped>
 .c_content {
     font-family: Source Han Sans, Source Han Sans;
@@ -355,5 +461,24 @@ export default {
             }
         }
     }
+}
+</style>
+
+<style>
+.cascader .el-cascader-panel .el-radio {
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+    visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+    top: 10px;
 }
 </style>

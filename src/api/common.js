@@ -286,3 +286,12 @@ export function getMessageNoticeNum(data = '') {
   })
 }
 
+
+// 获取机构树
+export function getorgTree(data) {
+  return request({
+    url: `/system/dept/getDeptTree`,
+    method: 'get',
+    params: data
+  })
+}

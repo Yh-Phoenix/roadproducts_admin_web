@@ -43,7 +43,7 @@
 
           <div class="card_content">
             <div class="left_text" :style="{ flex: t.title == '巡查里程数'?'1':'0 0 65%' }">
-              <div class="text" v-for="(l, i) in t.leftText" :key="i" v-show="i == 1 || t.title != '巡查里程数'">
+              <div class="text" v-for="(l, i) in t.leftText" :key="i" v-show="i == 1 || t.title != '巡查里程数'" @click="enterQuery(l.label)">
                 <p>{{ Number(l.num) && Number(l.num) < 0 ? 0 : l.num }} <span>{{ l.unit }}</span></p>
                 <p>{{ l.label }}</p>
               </div>
@@ -92,6 +92,9 @@
     </div>
     <!-- 表格数据 -->
     <div class="my-vxe-grid">
+        <div style="width: 100%; height: 60px;">
+          <el-button type="primary" style="float:right" @click="exportTable">导出</el-button>
+        </div>
       <vxe-grid @sort-change="handleTableChange" highlight-hover-row stripe resizable auto-resize max-height="720"
         @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas">
       </vxe-grid>
@@ -141,32 +144,27 @@ export default {
       },
       columns: [
         {
-          title: "公司名称",
-          field: "companyDesc",
-          align: "center"
-        },
-
-        {
-          title: "任务数",
+          title: "巡查情况",
           align: "center",
           children: [
+            { title: "公司名称",field: "companyDesc", align: "center"},
             { field: 'zxcRwNum', title: '总任务数', align: "center", sortable: true },
             { field: 'ywcRwNum', title: '已完成任务数', align: "center", sortable: true },
             { field: 'wwcRwNum', title: '未完成任务数', align: "center", sortable: true },
             { field: 'completionCntRate', title: '完成率', align: "center", sortable: true },
+            { field: 'ywcXcLcNum', title: '总巡查里程数', align: "center", sortable: true },
           ]
         },
 
-        {
-          title: "巡查里程数",
-          align: "center",
-          children: [
-            // { field: 'zxcLcNum', title: '总巡查里程数', align: "center", sortable: true },
-            { field: 'ywcXcLcNum', title: '总巡查里程数', align: "center", sortable: true },
-            // { field: 'wwcXcLcNum', title: '未完成巡查里程数', align: "center", sortable: true },
-            // { field: 'completionMileRate', title: '完成率', align: "center", sortable: true },
-          ]
-        },
+        // {
+        //   title: "巡查里程数",
+        //   align: "center",
+        //   children: [
+        //     // { field: 'zxcLcNum', title: '总巡查里程数', align: "center", sortable: true },
+        //     // { field: 'wwcXcLcNum', title: '未完成巡查里程数', align: "center", sortable: true },
+        //     // { field: 'completionMileRate', title: '完成率', align: "center", sortable: true },
+        //   ]
+        // },
 
       ],
       depList: [],
@@ -263,7 +261,22 @@ export default {
   },
 
   methods: {
-
+    // 跳转路网巡查列表
+    enterQuery(name){
+      if(name=='总巡查任务数'){
+        this.$router.push(`/roadSecurity/roadSecurityQuery`)
+      }else if(name =='已完成任务数'){
+        this.$router.push(`/roadSecurity/roadSecurityQuery?isComplete=1`)
+      }else if(name =='未完成任务数'){
+        this.$router.push(`/roadSecurity/roadSecurityQuery?isComplete=0`)
+      }else{
+        return
+      }
+    },
+    // 导出列表数据
+    exportTable(){
+      this.download('/roadProducts/tReportRoadInfo/statListExport', {}, `巡查情况_${new Date().getTime()}.xlsx`)
+    },
     //筛选排序设置
     handleTableChange({ field, order }) {
       // console.log(field);

@@ -2,7 +2,7 @@
     <div class="list">
         <div class="l_item" v-for="(item, index) in list" :key="index">
             <HeaderTitle :title="item.title" />
-            <div v-if="item.type == 1" class="l_content">
+            <div v-if="item.type == 1" class="l_content" @click="openClearList">
                 <div class="lc_item">
                     <div class="cs">
                         总{{ item.name }}
@@ -45,7 +45,7 @@
                 </div>
             </div>
             <div v-if="item.type == 2" class="l_content gl_content">
-                <div class="gl_item">
+                <div class="gl_item" @click="openBar('setOut')">
                     <span class="totitle">
                         10分钟出发率
                     </span>
@@ -56,17 +56,18 @@
                         查看详情
                     </span> -->
                 </div>
-                <div class="gl_item">
+                <div class="gl_item" @click="openBar('arrive')">
                     <span class="totitle">
                         40分钟到达率
                     </span>
                     <el-progress type="circle" style="margin: 4px 0;" :width="74" :stroke-width="8"
-                        :percentage="item.within40MinReach ? Number(item.within40MinReach) : 0" color="#14C9C9"></el-progress>
+                        :percentage="item.within40MinReach ? Number(item.within40MinReach) : 0"
+                        color="#14C9C9"></el-progress>
                     <!-- <span class="btn" @click="handleGoTo(2)">
                         查看详情
                     </span> -->
                 </div>
-                <div class="gl_item">
+                <div class="gl_item" @click="openLine">
                     <span class="totitle">
                         平均作业时间
                     </span>
@@ -77,8 +78,9 @@
                         style="position: relative;margin: 4px 0;font-size: 14px;font-weight: bold;">
                         <el-progress :show-text="false" type="circle" :width="74" :stroke-width="8" :percentage="100"
                             color="#fac858"></el-progress>
-                        <span style="width: 100%;text-align: center; position: absolute;left: 50%;top: 50%;transform: translate(-50%,-50%);">{{
-                            item.avgJobTime }}分钟</span>
+                        <span
+                            style="width: 100%;text-align: center; position: absolute;left: 50%;top: 50%;transform: translate(-50%,-50%);">{{
+                                item.avgJobTime }}分钟</span>
 
                     </div>
 
@@ -88,10 +90,25 @@
                 </div>
             </div>
         </div>
+        <!-- echarts图表弹窗 -->
+        <el-dialog :visible.sync="dialogVisible" width="70%">
+            <!-- 表格 -->
+            <div v-if="dialogShow == 'form'">
+                <vxe-grid ref="table" highlight-hover-row stripe border max-height="600" :loading="table.loading"
+                    :columns="columns" :data="table.datas"></vxe-grid>
+            </div>
+            <!-- 柱状图 -->
+            <div  v-if="dialogShow == 'bar'" id="rate_Bar" style="width: 100%; height: 600px;"></div>
+            <!-- 平均作业时间折线图 -->
+            <div v-if="dialogShow == 'line'" id="average_Line" style="width: 100%; height: 600px;"></div>
+        </el-dialog>
     </div>
 </template>
 <script>
 import HeaderTitle from '@/components/HeaderTitle'
+import * as echarts from 'echarts';
+import {clearRescuePosition,getAverageTime} from '@/api/clearanceRescue'
+import { getDeptListByUser } from "@/api/common.js";
 export default {
     props: {
         info: {
@@ -105,14 +122,108 @@ export default {
             default: () => {
                 return {}
             }
-        }
+        },
+        query:{
+            type: Object,
+            default: () => {
+                return {}
+            }
+        },
     },
     components: {
         HeaderTitle
     },
     data() {
         return {
-            list: []
+            // 所有公司的数据
+            allCompanyList:[],
+            // 判断弹窗展示的数据
+            dialogShow: null,
+            list: [],
+            dialogVisible: false,
+            // 表格配置
+            table: {
+                loading: true,
+                page: {
+                    total: 0,
+                    perfect: true,
+                },
+                datas: [],
+            },
+            columns: [{
+                title: '清障救援情况',
+                align: 'center',
+                children: [
+                    {
+                        title: '公司名称',
+                        field: 'companyName',
+                        align: 'center'
+                    },
+                    {
+                        title: '清障救援次数',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总次数',
+                                field: 'totalCnt',
+                                align: 'center'
+                            },
+                            {
+                                title: '总清障次数',
+                                align: 'center',
+                                field: 'normalCnt'
+                            },
+                            {
+                                title: '总空驶次数',
+                                align: 'center',
+                                field: 'abnormalCnt'
+                            },
+                        ]
+                    },
+                    {
+                        title: '清障救援金额',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总金额',
+                                align: 'center',
+                                field: 'totalAmt'
+                            },
+                            {
+                                title: '总清障金额',
+                                align: 'center',
+                                field: 'normalAmt'
+                            },
+                            {
+                                title: '总空驶金额',
+                                align: 'center',
+                                field: 'abnormalAmt'
+                            },
+                        ]
+                    },
+                    {
+                        title: '清障救援作业里程',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总里程',
+                                align: 'center',
+                                field: 'totalMile'
+                            },
+                            {
+                                title: '总清障里程',
+                                align: 'center',
+                                field: 'normalMile'
+                            },
+                            {
+                                title: '总空驶里程',
+                                align: 'center',
+                                field: 'abnormalMile'
+                            },
+                        ]
+                    },
+                ]
+            }],
         }
     },
     watch: {
@@ -169,6 +280,152 @@ export default {
         }
     },
     methods: {
+        async openClearList() {
+            this.dialogShow = 'form'
+            this.dialogVisible = true
+            this.table.loading = true
+            await clearRescuePosition({...this.query}).then(res=>{
+                this.table.datas = res.data
+            })
+            this.table.loading =false
+        },
+        async openBar(value) {
+            let that = this
+            let res = null
+            let arrx = []
+            let arry = []
+            let barName = ''
+            let searchParams = {}
+            if(value =='arrive'){
+                res = await getAverageTime({...this.query,isArrivalRate:true})
+                searchParams = {...this.query,isArrivalRate:true}
+                barName = '到达率'
+            }else if(value =='setOut'){
+                res = await getAverageTime({...this.query,isDepartureRate:true})
+                barName = '出发率'
+                searchParams = {...this.query,isDepartureRate:true}
+            }
+            res.data.map((item)=>{
+                arrx.push(item.name)
+                arry.push(item.data)
+            })
+            this.dialogShow = 'bar'
+            this.dialogVisible = true
+            this.$nextTick(()=>{
+                const chartDom = document.getElementById('rate_Bar');
+                 let myChart = echarts.init(chartDom);
+                let option = {
+                    xAxis: {
+                        type: 'category',
+                        data:arrx,
+                        axisLabel: {
+                        rotate: 40,  
+                        },
+                    triggerEvent: true  // 注意这里
+                    },
+                    yAxis: {
+                        type: 'value',
+                        
+                    },
+                    
+                    legend: {},
+                    tooltip: {
+                        trigger: 'axis',
+                        axisPointer: {
+                        type: 'shadow'
+                        }
+                    },
+                    series: [
+                        {
+                            name:barName,
+                            data: arry,
+                            type: 'bar'
+                        }
+                    ]
+                };
+                myChart.setOption(option);
+                myChart.off('click')
+                myChart.on('click',async function(event){
+                    if(event.componentType == "xAxis" && !that.query?.companyId){
+                        let arrxChildren = []
+                        let arryChildren = []
+                        let arr = that.allCompanyList.filter(item=>item.deptName == event.value)
+                        const resChildren = await getAverageTime({...searchParams,companyId:arr[0].deptId})
+                        resChildren.data.map((item)=>{
+                        arrxChildren.push(item.name)
+                        arryChildren.push(item.data)
+                        })
+                        option.xAxis.data = arrxChildren
+                        option.series[0].data = arryChildren
+                        myChart.setOption(option);
+                    }
+
+                })
+                })
+
+        },
+        async openLine(){
+            let that = this
+            let arrx = []
+            let arry = []
+            this.dialogShow = 'line'
+            this.dialogVisible = true
+            const res = await getAverageTime({...this.query,isAvgOperationTime:true})
+            res.data.map((item)=>{
+                arrx.push(item.name)
+                arry.push(item.data)
+            })
+            this.$nextTick(()=>{
+                const chartDom = document.getElementById('average_Line');
+                let myChart1 = echarts.init(chartDom);
+                let option = {
+                    xAxis: {
+                        type: 'category',
+                        data:arrx,
+                        axisLabel: {
+                        rotate: 40,  
+                        },
+                    triggerEvent: true  // 注意这里
+                    },
+                    yAxis: {
+                        type: 'value'
+                    },
+                    legend: {},
+                    tooltip: {
+                        trigger: 'axis',
+                        axisPointer: {
+                        type: 'shadow'
+                        }
+                    },
+                    series: [
+                        {
+                        name:'平均作业时间',
+                        data: arry,
+                        type: 'line'
+                        }
+                    ]
+                    };
+                myChart1.setOption(option);
+                myChart1.off('click')
+                myChart1.on('click',async function(event){
+                    if(event.componentType == "xAxis" && !that.query?.companyId){
+                        let arrxChildren = []
+                        let arryChildren = []
+                        let arr = that.allCompanyList.filter(item=>item.deptName == event.value)
+                        const resChildren = await getAverageTime({...that.query,isAvgOperationTime:true,companyId:arr[0].deptId})
+                        resChildren.data.map((item)=>{
+                        arrxChildren.push(item.name)
+                        arryChildren.push(item.data)
+                        })
+                        option.xAxis.data = arrxChildren
+                        option.series[0].data = arryChildren
+                        myChart1.setOption(option);
+                    }
+
+                })
+                })
+        },
+
         handleGoTo(type) {
             console.log(this.formInline)
             this.$router.push({
@@ -181,6 +438,14 @@ export default {
                 }
             })
         }
+    },
+    mounted(){
+    // 获取所有公司的数据
+    getDeptListByUser().then(
+      res => {
+        this.allCompanyList = res.data
+      }
+    )
     }
 
 }

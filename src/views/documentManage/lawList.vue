@@ -26,7 +26,7 @@
     </div>
     <!-- 表格数据 -->
     <div>
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="760" @page-change="handlePageChange"
+      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="760" border @page-change="handlePageChange"
         :loading="table.loading" :columns="columns" :data="table.datas" :pager-config="table.page">
         <!-- <template #attchType="{ row }">
           <span>{{ typeList.filter(e => e.dictValue == row.attchType).length > 0 ? typeList.filter(e => e.dictValue ==
@@ -66,6 +66,13 @@
 
           </el-row>
 
+        </template>
+        <template #top="{row}" v-hasPermi="['roadProducts:attchManager:add']">
+          <!-- <el-switch
+            v-model="row.isTop"
+            on-text="是"
+            off-text="否">
+          </el-switch> -->
         </template>
       </vxe-grid>
     </div>
@@ -244,6 +251,13 @@ export default {
           align: "center",
           width: 150
         },
+        {
+          title: "文档标题",
+          field: "fileName",
+          align: "left",
+          headerAlign:"center",
+          width:500
+        },
         // {
         //   title: "归属业务",
         //   slots: { default: 'modelName' },
@@ -252,6 +266,11 @@ export default {
         {
           title: "发布时间",
           field: "createTime",
+          align: "center"
+        },
+        {
+          title: "是否置顶",
+          slots: { default: 'top' },
           align: "center"
         },
         {
