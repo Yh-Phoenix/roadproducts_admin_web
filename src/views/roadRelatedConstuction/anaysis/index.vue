@@ -37,19 +37,19 @@
               <div class="lcontent-list">
                 <div class="left_text">
                   <div class="text">
-                    <p>10 <span>起</span></p>
+                    <p>{{projectNum.totalCnt}} <span>起</span></p>
                     <p>项目总数</p>
                   </div>
                 </div>
                 <div class="left_text">
                   <div class="text">
-                    <p>10 <span>起</span></p>
+                    <p>{{projectNum.completedCnt}} <span>起</span></p>
                     <p>已办理项目</p>
                   </div>
                 </div>
                 <div class="left_text">
                   <div class="text">
-                    <p>10 <span>起</span></p>
+                    <p>{{projectNum.inProgressCnt}} <span>起</span></p>
                     <p>办理中项目</p>
                   </div>
                 </div>
@@ -60,19 +60,19 @@
               <div class="lcontent-list">
                 <div class="left_text">
                   <div class="text">
-                    <p>100000 <span>万元</span></p>
+                    <p>{{projectNum.totalAmt}} <span>万元</span></p>
                     <p>总收入</p>
                   </div>
                 </div>
                 <div class="left_text">
                   <div class="text">
-                    <p>100000 <span>万元</span></p>
+                    <p>{{projectNum.completedAmt}} <span>万元</span></p>
                     <p>已办理收入</p>
                   </div>
                 </div>
                 <div class="left_text">
                   <div class="text">
-                    <p>100000 <span>万元</span></p>
+                    <p>{{projectNum.inProgressAmt}} <span>万元</span></p>
                     <p>办理中收入</p>
                   </div>
                 </div>
@@ -117,7 +117,7 @@
 </template>
 
 <script>
-import { getClaimTotalInfo, getCompensationStatistics, getCompensationEventHandlingRanking } from "@/api//compensation/anaysis.js";
+import { getClaimTotalInfo, getCompensationStatistics, getCompensationEventHandlingRanking } from "@/api/compensation/anaysis.js";
 import { getDeptList, getDeptListByUser } from "@/api/common.js";
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
@@ -125,7 +125,15 @@ import AnaysisTable from '@/components/AnaysisTable'
 import lineBarChart from "../../echartsComponents/lineBarChart";
 import pieChartOption from "./pieChart";
 import barChartOption from "./barChart";
-
+import {tatisticsTotal,statisticsCompanyStat,statisticscompanyRank,statistiStatTypeRatio,statistiStatTypeCount} from '@/api/roadRelatedConstuction'
+const colorList =Object.freeze([
+        {name:'立交枢纽',color:'#165DFF'},
+        {name:'电力上跨',color:'#9FDB1D'},
+        {name:'桥梁上跨',color:'#F7BA1E'},
+        {name:'道路下穿',color:'#722ED1'},
+        {name:'管道穿越',color:'#14C9C9'},
+        {name:'其他',color:'#C9CDD4'},
+      ]);
 export default {
   components: {
     ParamsCard,
@@ -136,21 +144,30 @@ export default {
     activeTab(n, o) {
       if (n != o) {
         this.tableHeader = ['排名', '公司', this.tabsList[n - 1].label]
-        getCompensationEventHandlingRanking({ ...this.param, type: n }).then(res => {
           this.tableData = []
-          res.data.map(t => {
+          if(n == '1'){
+            this.boxTableData.map(t => {
             this.tableData.push({
-              name: t.orgDesc,
-              value: t.rate
+              name: t.deptName,
+              value: t.count
             })
           })
-
-        })
+          }else if(n == '2'){
+            this.boxTableData.map(t => {
+            this.tableData.push({
+              name: t.deptName,
+              value: t.amount
+            })
+          })
+          }
+          this.tableData = this.tableData.sort((a,b)=>b.value - a.value)
       }
     },
   },
   data() {
     return {
+      projectNum:{},// 项目数、收入
+      boxTableData:[],
       param: {},
       // 是否显示公司类型
       isPower: false,
@@ -158,14 +175,14 @@ export default {
 
       // 饼图数据
       pieData: [
-        { value: 40, name: '立交枢纽', percent: 40, color: '#165DFF' },
-        { value: 20, name: '电力上跨', percent: 20, color: '#9FDB1D' },
-        { value: 20, name: '桥梁上跨', percent: 20.25, color: '#F7BA1E' },
-        { value: 20, name: '道路下穿', percent: 19.75, color: '#722ED1' },
-        { value: 20, name: '管道穿越', percent: 19.75, color: '#14C9C9' },
-        { value: 20, name: '其他', percent: 19.75, color: '#C9CDD4' },
+        // { value: 40, name: '立交枢纽', percent: 40, color: '#165DFF' },
+        // { value: 20, name: '电力上跨', percent: 20, color: '#9FDB1D' },
+        // { value: 20, name: '桥梁上跨', percent: 20.25, color: '#F7BA1E' },
+        // { value: 20, name: '道路下穿', percent: 19.75, color: '#722ED1' },
+        // { value: 20, name: '管道穿越', percent: 19.75, color: '#14C9C9' },
+        // { value: 20, name: '其他', percent: 19.75, color: '#C9CDD4' },
       ],
-
+      colorKey:colorList,
       // 表头
       tableHeader: ['排名', '公司', '项目数'],
       // 表格数据
@@ -243,12 +260,11 @@ export default {
       let dataArr = []
       data.map(t => {
         dataArr.push({
-          name: t.orgDesc,
-          ext1: t.claimCnt,
-          ext2: t.claimAmount,
+          name: t.deptName,
+          ext1: t.count,
+          ext2: t.amount,
         })
       })
-
 
       lineBarChart.init(document.getElementById('situation_statistics'))
       lineBarChart.show(dataArr)
@@ -293,30 +309,70 @@ export default {
       this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
       //  用来做表格切换的请求参数
       this.param = param
-      pieChartOption.init(this.$refs["lxzbChart"]);
-      pieChartOption.show(this.pieData);
-      barChartOption.init(this.$refs["xmChart"]);
-      barChartOption.show({
-        arr1:[1,2,3,4,5,6],
-        arr2:[5,4,3,2,1,5],
-        x:['立交枢纽','电力上跨','桥梁上跨','道路下穿','管道穿越','其他']
-      });
-      const res2 = await getCompensationStatistics(param)
-      // console.log(res2);
-      this.situationStatisticsFn(res2.data)
-
-      const res3 = await getCompensationEventHandlingRanking({ ...param, type: this.activeTab })
-      this.tableData = []
-      res3.data.map(t => {
-        this.tableData.push({
-          name: t.orgDesc,
-          value: t.rate
-        })
-      })
-      // console.log(res3);
+      this.getProjectNum()
+      this.getProjectPosition()
+      this.getCompanyRank()
+      this.getProjectTypeRatio()
+      this.getHandleRatio()
       this.loading = false
 
     },
+    // 项目数、赔偿收入
+    async getProjectNum(){
+      const res = await tatisticsTotal({...this.param})
+      this.projectNum = res.data
+    },
+    // 项目情况统计
+    async getProjectPosition(){
+      const res = await statisticsCompanyStat({...this.param})
+      this.situationStatisticsFn(res.data)
+    },
+    // 各公司涉路施工项目情况排名
+    async getCompanyRank(){
+      const res = await statisticscompanyRank({...this.param})
+      this.boxTableData = res.data
+      this.tableData = []
+      this.boxTableData.map(t => {
+        this.tableData.push({
+            name: t.deptName,
+            value: t.count
+          })
+        })
+        this.tableData = this.tableData.sort((a,b)=>b.value - a.value)
+    },
+    // 涉路施工项目类型占比
+    async getProjectTypeRatio(){
+      const res = await statistiStatTypeRatio({...this.param})
+      res.data.forEach((item)=>{
+        item.value = item.data
+        item.percent = item.ratio
+        this.colorKey.map((item1)=>{
+          if(item.name == item1.name) item.color = item1.color
+        })
+      })
+      this.pieData = res.data
+      pieChartOption.init(this.$refs["lxzbChart"]);
+      pieChartOption.show(this.pieData);
+    },
+    // 涉路施工已办理未办理占比
+    async getHandleRatio(){
+      const res = await statistiStatTypeCount({...this.param})
+      let x = []
+      let arr1 = []
+      let arr2 = []
+      console.log(res);
+      res.data.map((item)=>{
+        x.push(item.name)
+        arr1.push(item.ext1)
+        arr2.push(item.data)
+      })
+      barChartOption.init(this.$refs["xmChart"]);
+      barChartOption.show({
+        arr1,
+        arr2,
+        x
+      });
+    }
   },
 };
 </script>

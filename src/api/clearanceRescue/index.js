@@ -242,7 +242,7 @@ export function getStatTypeList(data) {
 // 清障救援-趋势分析
 export function trendAnalysis(data) {
   return request({
-    url: `/roadProducts/clearanceRescue/trendAnalysis`,
+    url: `/statistics/qz/trendAnalysis`,
     method: 'post',
     data: data
   })

@@ -291,8 +291,12 @@ export default {
   watch: {
     '$route.query': {
       handler(n, oldName) {
-        if(n.companyId){
-          this.formInline.companyId = Number(n.companyId) 
+        if(n.anaysis){
+          this.formInline.companyId = Number(n.companyId)|| undefined
+          this.formInline.createBeginTime = n.startTime || undefined
+          this.formInline.createEndTime = n.endTime || undefined
+          this.formInline.companyType = n.companyType || undefined
+          this.formInline.qzlxType = n.qzlxType || undefined
           !this.table.loading && this.getData()
         }
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query') {
