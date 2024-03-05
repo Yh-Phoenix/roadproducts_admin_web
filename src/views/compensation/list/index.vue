@@ -182,18 +182,15 @@ export default {
           this.formInline.completeStatus = Number(n.completeStatus)
         }
           // this.$set(this.formInline, 'statusList', [n.status])
-          this.formInline.statusList = n.status
+          this.formInline.statusList = [n.status] ||undefined
           this.formInline.companyId = Number(n.companyId) || undefined
           this.formInline.timeType = n.timeType || undefined
           this.formInline.beginTime = n.startTime || undefined
           this.formInline.endTime = n.endTime || undefined
-          console.log(this.formInline);
-          console.log(this.formInline.statusList);
-          // this.formInline = {...this.formInline}
           !this.table.loading && this.getData()
         }
         // 我的工作跳转
-        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'List') {
+        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'List'||this.anaysis) {
           return
         }
         this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
