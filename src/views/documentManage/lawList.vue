@@ -268,11 +268,11 @@ export default {
           field: "createTime",
           align: "center"
         },
-        {
-          title: "是否置顶",
-          slots: { default: 'top' },
-          align: "center"
-        },
+        // {
+        //   title: "是否置顶",
+        //   slots: { default: 'top' },
+        //   align: "center"
+        // },
         {
           title: "操作",
           slots: { default: 'option' },
