@@ -561,11 +561,11 @@ export default {
       this.statusList = res.data
     })
   },
-  activated() {
-    if (!this.flag) {
-      this.getData();
-    }
-  },
+  // activated() {
+  //   if (!this.flag) {
+  //     this.getData();
+  //   }
+  // },
   methods: {
     // 取消修改清障救援费用
     cancelChangeFree() {
