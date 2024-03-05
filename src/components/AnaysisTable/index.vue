@@ -5,7 +5,7 @@
         </div>
         <div class="t_item" v-for="(item, index) in tableData" :key="index">
             <div class="item">
-                <div :class="['number_s', index + 1 == 1 ? 'one' : index + 1 == 2 ? 'two' : index + 1 == 3 ? 'three' : '']">
+                <div :class="['number_s', ['one', 'two', 'three'][index]]">
                     {{ index + 1 }}
                 </div>
             </div>
