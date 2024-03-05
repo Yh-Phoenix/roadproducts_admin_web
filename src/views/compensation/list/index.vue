@@ -181,10 +181,15 @@ export default {
         if(n.completeStatus){
           this.formInline.completeStatus = Number(n.completeStatus)
         }
+          // this.$set(this.formInline, 'statusList', [n.status])
+          this.formInline.statusList = n.status
           this.formInline.companyId = Number(n.companyId) || undefined
           this.formInline.timeType = n.timeType || undefined
           this.formInline.beginTime = n.startTime || undefined
           this.formInline.endTime = n.endTime || undefined
+          console.log(this.formInline);
+          console.log(this.formInline.statusList);
+          // this.formInline = {...this.formInline}
           !this.table.loading && this.getData()
         }
         // 我的工作跳转
@@ -664,7 +669,6 @@ export default {
         this.formInline.endTime = undefined
         this.formInline.statusList = undefined
       }
-
       if (this.month) {
         this.formInline.timeType = 'MONTH'
         this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
@@ -682,7 +686,6 @@ export default {
         this.formInline.timeType = 'CUSTOM'
         this.formInline.statDateStr = undefined
       }
-
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,

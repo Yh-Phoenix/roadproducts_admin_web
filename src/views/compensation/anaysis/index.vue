@@ -412,14 +412,14 @@ export default {
       let { startTime, endTime } = this.getBusinessTime()
       if (type == 'accidentType') {
         let arr = this.accidentTypeList.filter(item => item.dictLabel == name)
-        this.$router.push({path:`/compensationManagement/list`,query:{...this.param,accidentType:arr[0].dictValue,anaysis:1,startTime,endTime}})
+        this.$router.push({path:`/compensationManagement/list`,query:{...this.param,accidentType:arr[0].dictValue,anaysis:1,startTime,endTime,status:'4'}})
         // accidentType=${arr[0].dictValue}
       }
       if (type == 'total') {
         if (name == '总次数') {
-          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,anaysis:1,startTime,endTime}})
+          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,anaysis:1,startTime,endTime,status:'4'}})
         } else if (name == '已办结次数') {
-          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,completeStatus:1,anaysis:1,startTime,endTime}})
+          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,completeStatus:1,anaysis:1,startTime,endTime,status:'4'}})
           // completeStatus=1
         }
       }

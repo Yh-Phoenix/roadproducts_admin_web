@@ -301,6 +301,7 @@ export default {
           this.formInline.createEndTime = n.endTime || undefined
           this.formInline.companyType = n.companyType || undefined
           this.formInline.qzlxType = n.qzlxType || undefined
+          this.formInline.status = n.status || undefined
           !this.table.loading && this.getData()
         }
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query') {
