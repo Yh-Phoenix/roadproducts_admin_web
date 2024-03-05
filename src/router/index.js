@@ -132,6 +132,19 @@ export const constantRoutes = [
     ]
   },
 
+    // 路产台账详情页
+    {
+      path: '/propertyInfo/list',
+      component: Layout,
+      redirect: 'details',
+      children: [
+        {
+          path: '/propertyInfo/list',
+          component: () => import('@/views/propertyInfo/ledgerList/list.vue'),
+        },
+      ]
+    },
+
 
   //   {
   //   path: '/allMessage',

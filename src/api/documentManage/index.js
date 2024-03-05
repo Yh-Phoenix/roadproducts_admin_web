@@ -25,6 +25,17 @@ export function addStandardization(data) {
   })
 }
 
+// 新增文档管理
+export function editStandardization(data) {
+  return request({
+    url: '/roadProducts/attchManager/edit',
+    method: 'put',
+    data: data
+  })
+}
+
+
+
 // 下载文档
 export function downLoadDocument(data) {
   return request({

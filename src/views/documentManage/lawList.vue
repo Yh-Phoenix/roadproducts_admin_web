@@ -36,6 +36,13 @@
           {{ row.model == 'lwxc' ? '路产赔补偿' : row.modelName }}
         </template> -->
 
+        <template #isTop="{ row }" v-if="isTop">
+          <el-switch v-model="row.isTop" :active-text="row.isTop == '1' ? '是' : '否'" active-value="1" inactive-value="0"
+            @change="topChange($event, row)">
+          </el-switch>
+        </template>
+
+
         <template #option="{ row }">
           <el-row>
 
@@ -142,7 +149,7 @@
 </template>
 
 <script>
-import { getStandardizationList, removeStandardization, addStandardization, downLoadDocument } from '@/api/documentManage/index.js'
+import { editStandardization, getStandardizationList, removeStandardization, addStandardization, downLoadDocument } from '@/api/documentManage/index.js'
 import { getDictList } from '@/api/common.js'
 import uploadFile from "@/components/upload/uploadFile";
 //引入VueOfficeDocx组件
@@ -159,6 +166,8 @@ export default {
   components: { uploadFile, VueOfficeDocx, VueOfficeExcel, pdf },
   data() {
     return {
+      // 是否显示置顶开关
+      isTop: false,
       print: {
         id: 'print-hz'
       },
@@ -223,11 +232,24 @@ export default {
         datas: []
       },
       columns: [
-      { type: 'seq', width: 100, title: "序号", align: "center", fixed: "left", },
-      {
+        { type: "seq", title: "序号", align: "center", width: 100 },
+
+        {
+          title: "文件名称",
+          field: "fileName",
+          align: "center"
+        },
+        {
+          title: "发布人",
+          field: "createBy",
+          align: "center",
+          width: 100
+        },
+        {
           title: "分类",
           field: "attchTypeName",
           align: "center",
+          width: 150
         },
         {
           title: "文档标题",
@@ -241,12 +263,6 @@ export default {
         //   slots: { default: 'modelName' },
         //   align: "center",
         // },
-        {
-          title: "发布人",
-          field: "createBy",
-          align: "center",
-          width:120
-        },
         {
           title: "发布时间",
           field: "createTime",
@@ -281,23 +297,89 @@ export default {
   mounted() {
     this.getData()
     this.getTypeList()
+
+    // console.log(this.$store.state.user);
+    if (this.$store.state.user.roles.includes('admin') || this.$store.state.user.permissions.includes('add:btn')) {
+      this.isTop = true
+      this.columns = [
+        { type: "seq", title: "序号", align: "center", width: 100 },
+        {
+          title: "文件名称",
+          field: "fileName",
+          align: "left",
+          headerAlign: "center"
+        },
+        {
+          title: "发布人",
+          field: "createBy",
+          align: "center",
+          width: 100
+        },
+        {
+          title: "分类",
+          field: "attchTypeName",
+          align: "center",
+          width: 150
+        },
+
+        {
+          title: "发布时间",
+          field: "createTime",
+          align: "center"
+        },
+
+        {
+          title: "是否置顶",
+          slots: { default: 'isTop' },
+          align: "center",
+          width: '150'
+        },
+        {
+          title: "操作",
+          slots: { default: 'option' },
+          align: "center",
+          width: '250'
+        }
+      ]
+    }
+
   },
   methods: {
+
+    // 置顶改变
+    topChange(value, e) {
+      editStandardization({
+        id: e.id,
+        isTop: value
+      }).then(
+        res => {
+          if (res.code == 200) {
+            this.getData()
+            this.$message({
+              type: 'success',
+              message: '修改成功'
+            })
+          }
+
+        }
+      )
+    },
+
     // 滚动翻页
-    handleScroll(e){
-      if(this.fileUrl.split('.')[1] != 'pdf') return
-      if(e.target.scrollTop === 0 && this.pageNum>1){
-        this.pageNum = this.pageNum-1
+    handleScroll(e) {
+      if (this.fileUrl.split('.')[1] != 'pdf') return
+      if (e.target.scrollTop === 0 && this.pageNum > 1) {
+        this.pageNum = this.pageNum - 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo(0,50);
+        scrollContainer.scrollTo(0, 50);
 
       }
-      if(this.pageNum>= this.pageTotalNum) return
+      if (this.pageNum >= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
-      if(bottomOfContainer){
-        this.pageNum = this.pageNum+1
+      if (bottomOfContainer) {
+        this.pageNum = this.pageNum + 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo(0,50);
+        scrollContainer.scrollTo(0, 50);
 
       }
     },

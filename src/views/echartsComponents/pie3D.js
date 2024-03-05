@@ -4,8 +4,13 @@ import * as echarts from 'echarts';
 export default {
     init(el) {
         this.$el = el
+
+
+
     },
     show: function (dataArr) {
+        // 一开始要关闭点击事件 否则点击事件会触发多次
+        echarts.init(this.$el).off('click')
         const option = getPie3D(dataArr, 0);// 可做为调整内环大小 0为实心圆饼图，大于0 小于1 为圆环
         echarts.init(this.$el).clear()
         // 是否显示 Label和labelLine
@@ -14,7 +19,7 @@ export default {
             // 但凡有一个数据大于0 就显示
             if (t.value > 0) {
                 showLabel = true
-                return 
+                return
             }
         })
 
@@ -22,7 +27,7 @@ export default {
             option.series.push({
                 name: 'pie2d',
                 type: 'pie',
-                silent: true,
+                // silent: true,
                 backgroundColor: 'transparent',
                 label: {
                     show: showLabel,
@@ -44,7 +49,7 @@ export default {
                             fontSize: 10,
                         },
                     },
-    
+
                 },
                 labelLine: {
                     normal: {
@@ -62,6 +67,10 @@ export default {
                 data: dataArr,
                 itemStyle: {
                     opacity: 0,
+                },
+                emphasis: {
+                    disabled: true,
+                    focus: 'none'
                 },
             });
         }
@@ -101,8 +110,11 @@ export default {
                 },
             },
         });
-  
+
         echarts.init(this.$el).setOption(option);
+        echarts.init(this.$el).on('click',(data)=>{
+            console.log(data);
+        })
 
     },
 

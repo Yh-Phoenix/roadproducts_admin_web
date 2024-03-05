@@ -155,10 +155,11 @@ export default {
                 }
 
                 // 如果是系统账号或者是交控集团账号 第一行展示集团信息
-                if (this.$store.getters.userInfo.dept.type == 0) {
+                if (this.$store.getters.userInfo.dept.type == 0||this.$store.getters.userInfo.dept.deptId==99) {
                     let dept = {
                         ...res.data[0],
-                        deptName: '山西交通控股集团有限公司',
+                        // deptName: '山西交通控股集团有限公司',
+                        deptName: '集团',
                         deptId: 0
                     }
                     res.data.unshift(dept)

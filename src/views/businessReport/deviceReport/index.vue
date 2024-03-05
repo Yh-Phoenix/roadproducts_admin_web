@@ -54,6 +54,9 @@
       <!-- :pager-config="table.page" 分页功能(暂时不要) -->
       <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="730"
         @page-change="handlePageChange" @cell-click="cellClickEvent" :columns="columns" :data="table.datas">
+        <template #operation="{ row }">
+          <span @click="toDetails(row)" style="color: #3378ee;cursor: pointer;" v-if="row.companyDesc != '总计'">详情</span>
+        </template>
       </vxe-grid>
     </div>
   </div>
@@ -117,6 +120,8 @@ export default {
         datas: [],
       },
       columns: [
+        { type: 'seq', width: 50, title: "序号", align: "center", },
+
         {
           title: "所属公司",
           field: "companyDesc",
@@ -157,6 +162,8 @@ export default {
           align: "center",
           field: "qtFacility",
         },
+        { title: '操作', align: "center", slots: { default: 'operation' }, width: 100 },
+
       ],
     };
   },
@@ -174,8 +181,23 @@ export default {
     this.getData()
   },
   methods: {
+
+    // 详情按钮点击
+    toDetails(data) {
+      this.$router.push({
+        path: '/propertyInfo/list',
+        query: {
+          companyId: data.companyId,
+          orgId: data.deptId,
+          roadDesc:this.isSecondShow?data.roadDesc:undefined
+        }
+      })
+    },
+
+
     async cellClickEvent(value) {
-      if (value.$columnIndex == 0 && !this.isShow && value.row.companyDesc != '总计') {
+      // 点击公司名称切换部门表格
+      if (value.$columnIndex == 1 && !this.isShow && value.row.companyDesc != '总计' && value.column.field == "companyDesc") {
         this.table.loading = true;
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
         this.companyType = res.data[0].parentId
@@ -241,10 +263,12 @@ export default {
             align: "center",
             field: "qtFacility",
           },
+          { title: '操作', align: "center", slots: { default: 'operation' }, width: 100 },
+
         ]
         this.getData()
-      }
-      if (value.$columnIndex == 1 && this.isShow) {
+      } else if (value.$columnIndex == 1 && this.isShow && value.column.field == "deptDesc") {
+
         this.isSecondShow = true
         this.formInline.deptId = value.row.deptId
         await getRoadList({ orgId: this.formInline.deptId }).then(
@@ -298,9 +322,12 @@ export default {
             align: "center",
             field: "qtFacility",
           },
+          { title: '操作', align: "center", slots: { default: 'operation' }, width: 100 },
+
         ]
         this.getData()
       }
+
     },
     returnData() {
       this.formInline.deptId = null
@@ -310,6 +337,7 @@ export default {
         this.formInline.companyType = null
         this.formInline.companyId = null
         this.columns = [
+          { type: 'seq', width: 50, title: "序号", align: "center", },
           {
             title: "所属公司",
             field: "companyDesc",
@@ -350,6 +378,8 @@ export default {
             align: "center",
             field: "qtFacility",
           },
+          { title: '操作', align: "center", slots: { default: 'operation' }, width: 100 },
+
         ]
         this.isShow = false
       }
@@ -401,6 +431,8 @@ export default {
             align: "center",
             field: "qtFacility",
           },
+          { title: '操作', align: "center", slots: { default: 'operation' }, width: 100 },
+
         ]
         this.isSecondShow = false
       }
@@ -434,7 +466,7 @@ export default {
       let rowStyle = {}
 
 
-      if (columnIndex == 0 && column.field == "companyDesc" && !this.isShow && row.companyDesc != '总计') {
+      if (columnIndex == 1 && column.field == "companyDesc" && !this.isShow && row.companyDesc != '总计') {
         rowStyle.color = '#1890ff';
         rowStyle.cursor = 'pointer';
       }
@@ -491,7 +523,7 @@ export default {
     },
     async getDptData() {
       const res = await getDeptList({ parentId: 100, status: 0 });
-      console.log(res.data);
+      // console.log(res.data);
       this.depType = res.data;
     },
     resetForm(formName) {
@@ -521,7 +553,6 @@ export default {
         if (item.companyDesc == '总计')
           item.roadDesc = '总计'
       })
-      console.log(res);
       // console.log(res);
       // this.table.datas = res.rows;
       // this.table.page.total = res.total;

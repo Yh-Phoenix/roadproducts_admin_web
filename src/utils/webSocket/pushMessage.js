@@ -52,7 +52,12 @@ export const connectSocket = () => {
             data.data.isShow = true
             data.data.id = data.data.businessId
             data.data.type = data.type
-            // console.log(data);
+            console.log(store.state.user);
+
+            // 如果发布人是当前账号就不推送弹窗
+            if (data.data.fromUser.userId==store.state.user.userInfo.userId) {
+                return
+            }
 
             // data.id = Date.now()
             store.commit('setIsPushMessage', { id: data.data.businessId, isShow: true })

@@ -92,7 +92,7 @@
         </template>
         <template #sumConsumeTime="{ row }">
           <span>
-            {{ timeToMinutes(row.yjsTime,row.incomingCallDate) }}
+            {{ timeToMinutes(row.yjsTime, row.incomingCallDate) }}
             <!-- {{ row.sumConsumeTime ? row.sumConsumeTime  : '0' }} -->
           </span>
         </template>
@@ -173,7 +173,7 @@
             <el-radio :disabled="form.disabledRadio" v-model="form.status" label="1">已开票</el-radio>
           </el-form-item>
 
-          <el-form-item v-show="form.status==1" label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
+          <el-form-item v-show="form.status == 1" label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
             <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes($event)"
               @returnResDel="_returnResDel($event)" />
           </el-form-item>
@@ -930,15 +930,28 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      }).then(({ value }) => {
-        delClearanceRescueList1({ ids: data }).then((res) => {
-          this.getData();
-          this.$message({
-            message: "已删除",
-            type: "success",
+      }).then(() => {
+
+        this.$prompt(`请填写回退原因?`, "提示", {
+          confirmButtonText: "确定",
+          cancelButtonText: "取消",
+          inputValidator: (value) => {
+            if (!value) {
+              return "回退原因不能为空";
+            }
+          },
+        }).then(({ value }) => {
+          delClearanceRescueList1({ ids: data,reason:value }).then((res) => {
+            this.getData();
+            this.$message({
+              message: "已删除",
+              type: "success",
+            });
+            this.deleteList = []
           });
-          this.deleteList = []
-        });
+        })
+
+
       })
       // delClearanceRescueList({ids:data}).then((res) => {
       //   this.getData();
@@ -1080,11 +1093,11 @@ export default {
   computed: {
     ...mapGetters(["userInfo"]),
     timeToMinutes() {
-      return function (yjs,incomingCallDate) {
-        if (!yjs||!incomingCallDate) return '-'
+      return function (yjs, incomingCallDate) {
+        if (!yjs || !incomingCallDate) return '-'
         let incomingCallDateStamp = new Date(incomingCallDate).getTime()
         let yjsStamp = new Date(yjs).getTime()
-        return Math.floor((yjsStamp-incomingCallDateStamp) / 60/1000) > 0 ? Math.floor((yjsStamp-incomingCallDateStamp) / 60/1000)+'分钟':'-'
+        return Math.floor((yjsStamp - incomingCallDateStamp) / 60 / 1000) > 0 ? Math.floor((yjsStamp - incomingCallDateStamp) / 60 / 1000) + '分钟' : '-'
         // let hours = data.split(':')[0]
         // let minutes = data.split(':')[1]
         // return (hours ? Number(hours) * 60 + Number(minutes) : Number(minutes)) + '分钟'

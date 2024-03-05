@@ -534,15 +534,30 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      }).then(({ value }) => {
-        reqTReportRoadInfoRemove({ ids: this.deleteList }).then((res) => {
-          this.getData();
-          this.$message({
-            message: "已删除",
-            type: "success",
+      }).then(() => {
+
+        this.$prompt(`请填写删除原因?`, "提示", {
+          confirmButtonText: "确定",
+          cancelButtonText: "取消",
+          inputValidator: (value) => {
+            if (!value) {
+              return "回退删除不能为空";
+            }
+          },
+        }).then(({ value }) => {
+
+          reqTReportRoadInfoRemove({ ids: this.deleteList,reason:value }).then((res) => {
+            this.getData();
+            this.$message({
+              message: "已删除",
+              type: "success",
+            });
+            this.deleteList = []
           });
-          this.deleteList = []
-        });
+
+        })
+
+
       })
       // reqTReportRoadInfoRemove({ids:this.deleteList}).then((res) => {
       //   this.getData();
@@ -690,9 +705,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.app-container{
+.app-container {
   background-color: #fff;
 }
+
 ::v-deep .el-input--medium .el-input__inner {
   width: 155px;
 }

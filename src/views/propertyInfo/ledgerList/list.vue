@@ -13,7 +13,7 @@
             </el-form-item>
           </el-row>
 
-        <!-- <el-form-item label="公路等级：" prop="technicalLevel" v-if="formInline.roadTypeCode == '主线路段'">
+          <!-- <el-form-item label="公路等级：" prop="technicalLevel" v-if="formInline.roadTypeCode == '主线路段'">
             <el-select v-model="formInline.technicalLevel" clearable placeholder="请选择">
               <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
                 :value="item.dictValue"></el-option>
@@ -34,12 +34,12 @@
               </el-select>
             </el-form-item>
 
-            <el-form-item label="路产保护中队"  prop="orgId"
-              v-if="formInline.roadTypeCode != '附属设施'">
-              <el-cascader v-model="formInline.orgId" ref="cascader" popper-class="cascader" :key="cascaderKey" :disabled="!DWList" :options="DWList" @change="handleChange"
+            <el-form-item label="路产保护中队" prop="orgId" v-if="formInline.roadTypeCode != '附属设施'">
+              <el-cascader v-model="formInline.orgId" ref="cascader" popper-class="cascader" :key="cascaderKey"
+                :disabled="!DWList" :options="DWList" @change="handleChange"
                 :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
 
-            <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable
+              <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable
                 placeholder="请选择">
                 <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                   :value="item.deptId"></el-option>
@@ -52,7 +52,7 @@
               formInline.roadTypeCode == '桥梁' ||
               formInline.roadTypeCode == '涵洞通道' ||
               formInline.roadTypeCode == '其他'
-            ">
+              ">
               <el-select @focus="setRoadIsNull" v-model="formInline.roadCode" clearable placeholder="请选择">
                 <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc"
                   :value="item.roadCode"></el-option>
@@ -241,6 +241,21 @@ export default {
   },
 
   created() {
+    if (this.$route.query.companyId) {
+      this.formInline.companyId = Number(this.$route.query.companyId)
+      this.setZDID(this.$route.query.companyId)
+    }
+
+    if (this.$route.query.orgId) {
+      this.formInline.orgId =  Number(this.$route.query.orgId)
+    }
+
+    if (this.$route.query.roadDesc) {
+      this.formInline.roadDesc = this.$route.query.roadDesc
+    }
+
+
+
     this.INITDATA();
     this.getRoadType()
 
@@ -330,6 +345,7 @@ export default {
       this.DWList = res1.data || [];
     },
     async onSubmit() {
+
       if (this.formInline.roadTypeCode == "主线路段") this.$refs.main.getData();
       if (this.formInline.roadTypeCode == "非主线路段") {
         this.getReqMainLineRampList();
@@ -397,6 +413,9 @@ export default {
       // 清空部门选择
       this.DWList = []
       this.cascaderKey = 0
+      this.formInline.companyId = undefined
+      this.formInline.orgId = undefined
+      this.formInline.roadDesc = undefined
 
       // console.log(this.formInline);
 

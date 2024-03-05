@@ -158,11 +158,6 @@
 </template>
 
 <script>
-import moment from "moment";
-import tChartOption from "../../echartsComponents/barChartOne";
-import pChartOption from "../../echartsComponents/pieChartThree";
-import pChartOption2 from "../../echartsComponents/pieChartFive";
-import pChartOption3 from "../../echartsComponents/pieChartSix";
 import { getClaimTotalInfo, getCompensationStatistics, getCompensationEventHandlingRanking } from "@/api//compensation/anaysis.js";
 import { getDeptList, getDeptListByUser } from "@/api/common.js";
 import * as echarts from 'echarts';
