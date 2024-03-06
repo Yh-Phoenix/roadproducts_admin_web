@@ -31,7 +31,9 @@ export default {
             }
         },
         xAxis: {},
-        yAxis: {},
+        yAxis: {
+        interval: 1, // 设置 Y 轴步长为 1，即固定为整数
+        },
         series: [
             {
                 name: '办理中',

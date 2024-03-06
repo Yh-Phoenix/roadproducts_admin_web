@@ -139,38 +139,40 @@ export default {
   components: { VideoPreview, DeptTree },
   name: 'RoadSecurityQuery',
   watch: {
-    '$route.query': {
-      handler(n, oldName) {
-        // 分析页跳转
-        if(n.anaysis){
-          this.analsis = n.anaysis
-          // 查询条件置空
-          this.formInline.companyId = Number(n.companyId) || undefined
-          this.formInline.timeType = n.timeType || undefined
-          this.formInline.createBeginTime = n.startTime || undefined
-          this.formInline.createEndTime = n.endTime || undefined
-          !this.table.loading && this.getData()
-        }
-        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadSecurityQuery'||this.anaysis) {
-          return
-        }
-        this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
-        this.formInline.createBy = n.createBy || undefined
-        this.formInline.optReturn = n.optReturn || undefined
-        this.formInline.createBeginTime = n.startTime || undefined
-        this.formInline.createEndTime = n.endTime || undefined
-        this.isMyView = true
+    // '$route.query': {
+    //   handler(n, oldName) {
+    //     // 分析页跳转
+    //     if(n.anaysis){
+    //       this.analsis = n.anaysis
+    //       // 查询条件置空
+    //       this.formInline.companyId = Number(n.companyId) || undefined
+    //       this.formInline.timeType = n.timeType || undefined
+    //       this.formInline.createBeginTime = n.startTime || undefined
+    //       this.formInline.createEndTime = n.endTime || undefined
+    //       !this.table.loading && this.getData()
+    //     }
+    //     if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadSecurityQuery'||this.anaysis) {
+    //       return
+    //     }
+    //     this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
+    //     this.formInline.createBy = n.createBy || undefined
+    //     this.formInline.optReturn = n.optReturn || undefined
+    //     this.formInline.createBeginTime = n.startTime || undefined
+    //     this.formInline.createEndTime = n.endTime || undefined
+    //     this.isMyView = true
 
-        // 如果已经发送请求了 就不需要再发一次
-        !this.table.loading && this.getData()
+    //     // 如果已经发送请求了 就不需要再发一次
+    //     !this.table.loading && this.getData()
 
-      },
-      immediate: true
-    }
+    //   },
+    //   immediate: true
+    // }
 
   },
   data() {
     return {
+      flag: false,
+      fromRouterName: '',
       analsis:0,
       statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0'],
       // 判断是否是 我的工作 跳过来调查询方法
@@ -371,12 +373,14 @@ export default {
     };
   },
   mounted() {
+    this.getParams()
     this.getDptData();
     if(this.$route.query.isComplete){
       this.formInline.isComplete = this.$route.query.isComplete
     }else if(this.$route.query.isComplete =='0'){
       this.formInline.isComplete = this.$route.query.isComplete
     }
+    this.flag = true
     this.getData();
     this.gettVehicleInfoList();
     // this.getMainRoadInfoData();
@@ -384,7 +388,54 @@ export default {
       this.statusOpt = res.data
     })
   },
+  beforeRouteEnter(to, from, next) {
+    next((vn) => {
+      vn.fromRouterName = from.name
+      console.log(vn.fromRouterName);
+    })
+  },
+  activated() {
+    this.getParams()
+    if (!this.flag) {
+      this.getData();
+    }
+  },
   methods: {
+    getParams(){
+      if (Object.keys(this.$route.query).length > 0) {
+      // this.formInline = {}
+      const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
+        if (value !== undefined && value !== null) {
+          acc[key] = value;
+        }
+        return acc;
+      }, {});
+      if(this.$route.query.companyId){
+        filteredObj.companyId = Number(this.$route.query.companyId)
+      }
+      this.formInline = { ...this.$route.query,...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
+    } else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
+      this.formInline = {
+        companyId: "",
+        orgId: "",
+        status: "",
+        isComplete:null,
+        patrolRoadId: "",
+        beginCreateTime: undefined,
+        endCreateTime: undefined,
+        // 巡查日期-开始
+        patrolBeginTime: undefined,
+        // 巡查日期-结束
+        patrolEndTime: undefined,
+        patrolNub: "",
+        createBy: undefined,
+        optReturn: undefined,
+        createBeginTime: undefined,
+        createEndTime: undefined,
+        statusList: undefined
+      }
+    }
+    },
     // 任务状态改变
     statusChange(){
       this.formInline.isComplete = null
@@ -657,12 +708,12 @@ export default {
 
       this.table.loading = true;
 
-      // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空
-      if (!this.isMyView && !this.analsis) {
-        this.formInline.createBeginTime = undefined
-        this.formInline.createEndTime = undefined
-        this.formInline.statusList = undefined
-      }
+      // // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空
+      // if (!this.isMyView && !this.analsis) {
+      //   this.formInline.createBeginTime = undefined
+      //   this.formInline.createEndTime = undefined
+      //   this.formInline.statusList = undefined
+      // }
 
       const param = {
         ...this.formInline,
@@ -692,8 +743,7 @@ export default {
       this.table.page.total = res.total;
       this.table.loading = false;
       this.isMyView = false
-
-
+      this.flag = false
     },
     // 复选框选中方法
     checkboxChange(e) {

@@ -609,8 +609,20 @@ export default {
   methods: {
     getParams(){
       if (Object.keys(this.$route.query).length > 0) {
-      this.formInline = {}
-      this.formInline = { ...this.$route.query, statusList: this.$route.query?.statusList?.split(',') }
+      // this.formInline = {}
+      const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
+        if (value !== undefined && value !== null) {
+          acc[key] = value;
+        }
+        return acc;
+      }, {});
+      if(!this.$route.query.qzlxType){
+        filteredObj.qzlxType = null
+      }
+      if(this.$route.query.companyId){
+        filteredObj.companyId = Number(this.$route.query.companyId)
+      }
+      this.formInline = { ...this.$route.query,...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
     } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
       this.formInline = {
         companyId: "",
