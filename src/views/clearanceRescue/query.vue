@@ -575,6 +575,7 @@ export default {
     // if(this.$route.query.qzlxType){
     //   this.formInline.qzlxType = this.$route.query.qzlxType
     // }
+    this.getParams()
     this.tableHeight = window.innerHeight - 290
     this.flag = true
     this.getDptData();
@@ -590,7 +591,24 @@ export default {
     })
   },
   activated() {
-    if (Object.keys(this.$route.query).length > 0) {
+   this.getParams()
+    //   if(!this.$route.query.anaysis && this.analsis){
+    //   this.formInline.qzlxType = undefined
+    //   this.formInline.companyId =  undefined
+    //   this.formInline.createBeginTime = undefined
+    //   this.formInline.createEndTime = undefined
+    //   this.formInline.companyType =  undefined
+    //   this.formInline.qzlxType =  undefined
+    //   this.formInline.status =  undefined
+    //   this.getData()
+    // }
+    if (!this.flag) {
+      this.getData();
+    }
+  },
+  methods: {
+    getParams(){
+      if (Object.keys(this.$route.query).length > 0) {
       this.formInline = {}
       this.formInline = { ...this.$route.query, statusList: this.$route.query?.statusList?.split(',') }
     } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
@@ -614,21 +632,7 @@ export default {
         qzlxType: undefined
       }
     }
-    //   if(!this.$route.query.anaysis && this.analsis){
-    //   this.formInline.qzlxType = undefined
-    //   this.formInline.companyId =  undefined
-    //   this.formInline.createBeginTime = undefined
-    //   this.formInline.createEndTime = undefined
-    //   this.formInline.companyType =  undefined
-    //   this.formInline.qzlxType =  undefined
-    //   this.formInline.status =  undefined
-    //   this.getData()
-    // }
-    if (!this.flag) {
-      this.getData();
-    }
-  },
-  methods: {
+    },
     // 取消修改清障救援费用
     cancelChangeFree() {
       this.dialogFreeVisible = false
