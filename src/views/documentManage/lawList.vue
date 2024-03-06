@@ -251,13 +251,13 @@ export default {
           align: "center",
           width: 150
         },
-        {
-          title: "文档标题",
-          field: "fileName",
-          align: "left",
-          headerAlign:"center",
-          width:500
-        },
+        // {
+        //   title: "文档标题",
+        //   field: "fileName",
+        //   align: "left",
+        //   headerAlign:"center",
+        //   width:500
+        // },
         // {
         //   title: "归属业务",
         //   slots: { default: 'modelName' },
