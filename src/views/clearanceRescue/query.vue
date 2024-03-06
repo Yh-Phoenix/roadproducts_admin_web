@@ -68,6 +68,9 @@
           <el-col :span="3">
             <el-button type="primary" @click="exportDoc" v-hasPermi="['clearanceRescue:query:export']">导出</el-button>
           </el-col>
+          <el-col :span="3">
+            <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
+          </el-col>
         </el-row>
       </el-form>
       <!-- 查询 -->
@@ -293,6 +296,15 @@ export default {
       handler(n, oldName) {
         if(n.anaysis){
           this.analsis = n.anaysis
+          // 每一次进来清空查询条件再赋值
+          this.formInline.qzlxType = undefined
+          this.formInline.companyId =  undefined
+          this.formInline.createBeginTime = undefined
+          this.formInline.createEndTime = undefined
+          this.formInline.companyType =  undefined
+          this.formInline.qzlxType =  undefined
+          this.formInline.status =  undefined
+          // 赋值
           if(n.qzlxType){
             this.formInline.qzlxType = n.qzlxType|| undefined
           }
@@ -304,7 +316,7 @@ export default {
           this.formInline.status = n.status || undefined
           !this.table.loading && this.getData()
         }
-        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query'||this.anaysis) {
+        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query'||this.analsis) {
           return
         }
         // 监听从 我的工作 跳过来
@@ -571,11 +583,22 @@ export default {
       this.statusList = res.data
     })
   },
-  // activated() {
-  //   if (!this.flag) {
-  //     this.getData();
+  
+  // activated() { 
+  //     if(!this.$route.query.anaysis && this.analsis){
+  //     this.formInline.qzlxType = undefined
+  //     this.formInline.companyId =  undefined
+  //     this.formInline.createBeginTime = undefined
+  //     this.formInline.createEndTime = undefined
+  //     this.formInline.companyType =  undefined
+  //     this.formInline.qzlxType =  undefined
+  //     this.formInline.status =  undefined
+  //     this.getData()
   //   }
-  // },
+    // if (!this.flag) {
+    //   this.getData();
+    // }
+  },
   methods: {
     // 取消修改清障救援费用
     cancelChangeFree() {

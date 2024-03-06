@@ -47,6 +47,9 @@
           <el-col :span="3">
             <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
           </el-col>
+          <el-col :span="3">
+            <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
+          </el-col>
         </el-row>
       </el-form>
       <el-form :inline="true" style="width: 200px;text-align: center;">
@@ -140,8 +143,8 @@ export default {
       handler(n, oldName) {
         // 分析页跳转
         if(n.anaysis){
-          console.log(n);
           this.analsis = n.anaysis
+          // 查询条件置空
           this.formInline.companyId = Number(n.companyId) || undefined
           this.formInline.timeType = n.timeType || undefined
           this.formInline.createBeginTime = n.startTime || undefined

@@ -85,6 +85,7 @@
         <el-button @click="toPages({}, null)" type="primary" v-hasPermi="['compensation:tReportClaimInfo']">添加</el-button>
         <el-button @click="handleDelete(deleteList)" type="primary" v-hasPermi="['compensation:delete']">删除</el-button>
         <el-button @click="exportList" type="primary">导出</el-button>
+        <el-button type="primary" @click="$router.back()" v-if="anaysis">返回</el-button>
       </div>
       <!-- 表格数据 -->
       <div style="width: 100%;">
@@ -173,6 +174,15 @@ export default {
         // 分析页跳转
         if(n.anaysis){
            this.anaysis = n.anaysis
+          //  清空上一次查询参数
+          this.formInline.accidentType = null
+          this.formInline.completeStatus = null
+          this.formInline.statusList = null
+          this.formInline.companyId = null
+          this.formInline.timeType = null
+          this.formInline.beginTime = null
+          this.formInline.endTime = null
+          // 重新赋值
             // 赔补偿事故类型参数
         if(n.accidentType){
           this.formInline.accidentType = n.accidentType
