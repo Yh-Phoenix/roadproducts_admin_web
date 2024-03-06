@@ -141,7 +141,6 @@ export default {
                 tChartOption.show(this.companyList);
                 echarts.getInstanceByDom(el).off('click')
                 echarts.getInstanceByDom(el).on('click', function (event) {
-                    console.log(event);
                     if (event.event.target.type === 'tspan') {
                         const { text } = event.event.target.style
                         const arr = that.allCompanyList.filter(item => item.deptName == text)
