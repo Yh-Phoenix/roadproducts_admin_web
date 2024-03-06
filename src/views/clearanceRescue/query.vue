@@ -304,7 +304,7 @@ export default {
           this.formInline.status = n.status || undefined
           !this.table.loading && this.getData()
         }
-        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query') {
+        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query'||this.anaysis) {
           return
         }
         // 监听从 我的工作 跳过来

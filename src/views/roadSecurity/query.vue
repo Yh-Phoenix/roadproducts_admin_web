@@ -148,7 +148,7 @@ export default {
           this.formInline.createEndTime = n.endTime || undefined
           !this.table.loading && this.getData()
         }
-        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadSecurityQuery') {
+        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadSecurityQuery'||this.anaysis) {
           return
         }
         this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
