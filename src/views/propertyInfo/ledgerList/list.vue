@@ -5,6 +5,8 @@
 
       <div class="card">
         <el-form :inline="true" label-width="120px" ref="ruleForm" :model="formInline" class="demo-form-inline">
+          <el-button @click="$router.go(-1)" style="margin: 0 0 10px 35px;">返回</el-button>
+
           <el-row>
             <el-form-item label="路产类型：" style="margin-bottom: 0;">
               <el-radio-group @input="setInput" v-model="formInline.roadTypeCode">
@@ -23,6 +25,7 @@
 
 
           <div class="form-group" style="margin-top: 15px;">
+
 
             <el-form-item label="路段名称：" prop="roadDesc" v-if="formInline.roadTypeCode == '主线路段'">
               <el-input v-model="formInline.roadDesc" placeholder="请输入"></el-input>
@@ -363,7 +366,10 @@ export default {
           orgId: this.formInline.orgId,
           companyId: this.formInline.companyId,
           roadCode: this.formInline.roadCode,
-          tunnelLengthTypeId: this.formInline.tunnelLengthTypeId
+          tunnelLengthTypeId: this.formInline.tunnelLengthTypeId,
+          roadTypeName:'102',
+          relationId:'102',
+          roadId:undefined
         });
       }
       if (this.formInline.roadTypeCode == "桥梁") {
@@ -376,6 +382,8 @@ export default {
           companyId: this.formInline.companyId,
           roadCode: this.formInline.roadCode,
           upAndDownDirectionId: this.formInline.upAndDownDirectionId,
+          relationId:'106',
+          roadId:undefined
         });
       }
       if (this.formInline.roadTypeCode == "涵洞通道") {
