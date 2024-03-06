@@ -482,7 +482,13 @@ export default {
         this.diaShow = 'table'
         this.dialogVisible = true
         this.dialogTitle = '路产赔补偿情况'
-        await getComplateRateTable({...this.param}).then(res=>{
+        let companyId = null
+        if (this.$store.getters.userInfo.dept.type == 0||this.$store.getters.userInfo.dept.deptId==99){
+          companyId = this.param.companyId
+        }else{
+          companyId = this.$store.getters.userInfo.dept.deptId
+        }
+        await getComplateRateTable({...this.param,companyId}).then(res=>{
             this.table.datas = res.data
           })
         this.table.loading = false
