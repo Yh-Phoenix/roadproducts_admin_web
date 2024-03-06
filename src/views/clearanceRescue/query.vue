@@ -621,6 +621,7 @@ export default {
       }
       if(this.$route.query.companyId){
         filteredObj.companyId = Number(this.$route.query.companyId)
+        this.companyChange(this.$route.query.companyId)
       }
       this.formInline = { ...this.$route.query,...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
     } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
