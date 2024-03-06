@@ -1221,7 +1221,9 @@ export default {
                 pieleftData.forEach((item) => {
                     item.value = item.data
                     xData.push(item.name)
+                    // 已办理
                     yData1.push(item.data)
+                    // 办理中
                     yData2.push(item.ext1)
                 })
             }
@@ -1379,7 +1381,7 @@ export default {
                                 ],
                             },
                         },
-                        data: yData1
+                        data: yData2
                     },
                     {
                         name: '已办理',
@@ -1408,7 +1410,7 @@ export default {
                                 ],
                             },
                         },
-                        data: yData2
+                        data: yData1
                     },
 
                 ]
