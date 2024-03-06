@@ -68,6 +68,9 @@
           <el-col :span="3">
             <el-button type="primary" @click="exportDoc" v-hasPermi="['clearanceRescue:query:export']">导出</el-button>
           </el-col>
+          <el-col :span="3">
+            <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
+          </el-col>
         </el-row>
       </el-form>
       <!-- 查询 -->
@@ -83,8 +86,8 @@
     <!-- 表格数据 -->
     <div>
       <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
-        stripe border max-height="800" @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading"
-        :columns="columns" :data="table.datas" class="mytable-scrollbar">
+        stripe border :height="tableHeight" @page-change="handlePageChange" :pager-config="table.page"
+        :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
         <template #rescuedWreckerNumber="{ row }">
           <div v-for="(item, index) in  row.rescueVehicleList" :key="index">
             {{ item.rescuedWreckerNumber }}
@@ -286,47 +289,59 @@ import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
 import moment from 'moment'
 export default {
+
   components: { VideoPreview, upload, ParamsCard },
   name: 'Query',
   watch: {
-    '$route.query': {
-      handler(n, oldName) {
-        if(n.anaysis){
-          this.analsis = n.anaysis
-          if(n.qzlxType){
-            this.formInline.qzlxType = n.qzlxType|| undefined
-          }
-          this.formInline.companyId = Number(n.companyId)|| undefined
-          this.formInline.createBeginTime = n.startTime || undefined
-          this.formInline.createEndTime = n.endTime || undefined
-          this.formInline.companyType = n.companyType || undefined
-          this.formInline.qzlxType = n.qzlxType || undefined
-          this.formInline.status = n.status || undefined
-          !this.table.loading && this.getData()
-        }
-        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query'||this.anaysis) {
-          return
-        }
-        // 监听从 我的工作 跳过来
-        this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
-        this.formInline.createBy = n.createBy || undefined
-        this.formInline.optReturn = n.optReturn || undefined
-        this.formInline.createBeginTime = n.startTime || undefined
-        this.formInline.createEndTime = n.endTime || undefined
-        this.isMyView = true
-        // if (n.startTime) {
-        //   this.qzdate = [n.startTime, n.endTime]
-        // }
-        // 如果已经发送请求了 就不需要再发一次
-        !this.table.loading && this.getData()
-      },
-      immediate: true
-    }
+    // '$route.query': {
+    //   handler(n, oldName) {
+    //     if(n.anaysis){
+    //       this.analsis = n.anaysis
+    //       // 每一次进来清空查询条件再赋值
+    //       this.formInline.qzlxType = undefined
+    //       this.formInline.companyId =  undefined
+    //       this.formInline.createBeginTime = undefined
+    //       this.formInline.createEndTime = undefined
+    //       this.formInline.companyType =  undefined
+    //       this.formInline.qzlxType =  undefined
+    //       this.formInline.status =  undefined
+    //       // 赋值
+    //       if(n.qzlxType){
+    //         this.formInline.qzlxType = n.qzlxType|| undefined
+    //       }
+    //       this.formInline.companyId = Number(n.companyId)|| undefined
+    //       this.formInline.createBeginTime = n.startTime || undefined
+    //       this.formInline.createEndTime = n.endTime || undefined
+    //       this.formInline.companyType = n.companyType || undefined
+    //       this.formInline.qzlxType = n.qzlxType || undefined
+    //       this.formInline.status = n.status || undefined
+    //       !this.table.loading && this.getData()
+    //     }
+    //     if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query'||this.analsis) {
+    //       return
+    //     }
+    //     // 监听从 我的工作 跳过来
+    //     this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
+    //     this.formInline.createBy = n.createBy || undefined
+    //     this.formInline.optReturn = n.optReturn || undefined
+    //     this.formInline.createBeginTime = n.startTime || undefined
+    //     this.formInline.createEndTime = n.endTime || undefined
+    //     this.isMyView = true
+    //     // if (n.startTime) {
+    //     //   this.qzdate = [n.startTime, n.endTime]
+    //     // }
+    //     // 如果已经发送请求了 就不需要再发一次
+    //     !this.table.loading && this.getData()
+    //   },
+    //   immediate: true
+    // }
 
   },
   data() {
     return {
-      analsis:0,
+      fromRouterName: '',
+      tableHeight: 500,
+      analsis: 0,
       flag: false,
       statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
       // 修改费用对象
@@ -386,23 +401,22 @@ export default {
       videoDate: [],
       videoMap: {},
       formInline: {
-        // qzlxType:null,
-        companyId: "",
-        orgId: "",
-        roadId: "",
-        wreckerNumber: "",
-        clearingVehicle: "",
-        qzdate: "",
-        status: "",
-        isEmptyDriving: "",
-        isChargeFees: "",
-        departureBeginTime: null,
-        departureEndTime: null,
-        createBy: undefined,
-        optReturn: undefined,
-        createBeginTime: undefined,
-        createEndTime: undefined,
-        statusList: []
+        // companyId: "",
+        // orgId: "",
+        // roadId: "",
+        // wreckerNumber: "",
+        // clearingVehicle: "",
+        // qzdate: "",
+        // status: "",
+        // isEmptyDriving: "",
+        // isChargeFees: "",
+        // departureBeginTime: null,
+        // departureEndTime: null,
+        // createBy: undefined,
+        // optReturn: undefined,
+        // createBeginTime: undefined,
+        // createEndTime: undefined,
+        // statusList: []
       },
       // 是否空驶选择列表
       isEmptyList: [
@@ -561,22 +575,76 @@ export default {
     // if(this.$route.query.qzlxType){
     //   this.formInline.qzlxType = this.$route.query.qzlxType
     // }
-
+    this.getParams()
+    this.tableHeight = window.innerHeight - 290
     this.flag = true
     this.getDptData();
     this.getData();
     this.getstateList();
     getDicts('qzjy_status').then(res => {
-      // console.log(res);
       this.statusList = res.data
     })
   },
-  // activated() {
-  //   if (!this.flag) {
-  //     this.getData();
-  //   }
-  // },
+  beforeRouteEnter(to, from, next) {
+    next((vn) => {
+      vn.fromRouterName = from.name
+    })
+  },
+  activated() {
+   this.getParams()
+    //   if(!this.$route.query.anaysis && this.analsis){
+    //   this.formInline.qzlxType = undefined
+    //   this.formInline.companyId =  undefined
+    //   this.formInline.createBeginTime = undefined
+    //   this.formInline.createEndTime = undefined
+    //   this.formInline.companyType =  undefined
+    //   this.formInline.qzlxType =  undefined
+    //   this.formInline.status =  undefined
+    //   this.getData()
+    // }
+    if (!this.flag) {
+      this.getData();
+    }
+  },
   methods: {
+    getParams(){
+      if (Object.keys(this.$route.query).length > 0) {
+      // this.formInline = {}
+      const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
+        if (value !== undefined && value !== null) {
+          acc[key] = value;
+        }
+        return acc;
+      }, {});
+      if(!this.$route.query.qzlxType){
+        filteredObj.qzlxType = null
+      }
+      if(this.$route.query.companyId){
+        filteredObj.companyId = Number(this.$route.query.companyId)
+      }
+      this.formInline = { ...this.$route.query,...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
+    } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
+      this.formInline = {
+        companyId: "",
+        orgId: "",
+        roadId: "",
+        wreckerNumber: "",
+        clearingVehicle: "",
+        qzdate: "",
+        status: "",
+        isEmptyDriving: "",
+        isChargeFees: "",
+        departureBeginTime: null,
+        departureEndTime: null,
+        createBy: undefined,
+        optReturn: undefined,
+        createBeginTime: undefined,
+        createEndTime: undefined,
+        statusList: [],
+        qzlxType: undefined
+      }
+    }
+    },
     // 取消修改清障救援费用
     cancelChangeFree() {
       this.dialogFreeVisible = false
@@ -1052,11 +1120,11 @@ export default {
       this.table.loading = true;
 
       // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空
-      if (!this.isMyView && !this.analsis) {
-        this.formInline.createBeginTime = undefined
-        this.formInline.createEndTime = undefined
-        this.formInline.statusList = undefined
-      }
+      // if (!this.isMyView && !this.analsis) {
+      //   this.formInline.createBeginTime = undefined
+      //   this.formInline.createEndTime = undefined
+      //   this.formInline.statusList = undefined
+      // }
 
       const param = {
         ...this.formInline,

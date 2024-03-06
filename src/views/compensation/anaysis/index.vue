@@ -451,11 +451,11 @@ export default {
               align: "center",
               field: 'thisHandleRate'
             },
-            {
-              title: "路产赔补偿收入(元)",
-              align: "center",
-              field: 'sumReceivedAmount'
-            },
+            // {
+            //   title: "路产赔补偿收入(元)",
+            //   align: "center",
+            //   field: 'sumReceivedAmount'
+            // },
             {
               title: "应收金额(元)",
               align: "center",
