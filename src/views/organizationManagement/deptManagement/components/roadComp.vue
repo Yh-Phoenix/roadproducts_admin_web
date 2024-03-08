@@ -119,14 +119,14 @@
                                 <el-row>
                                     <el-col :span="12">
                                         <el-input class="x_w_l" placeholder="请输入"
-                                            oninput="value=value.replace(/[^0-9]/g,'')"
+                                           
                                             v-model="scope.row.startLocationName">-
 
                                         </el-input>
                                     </el-col>
                                     <el-col :span="12">
                                         <el-input class="x_w_l" placeholder="请输入"
-                                            oninput="value=value.replace(/[^0-9\.]/g,'')"
+                                            
                                             v-model="scope.row.endLocationName">
 
                                         </el-input>
@@ -419,7 +419,7 @@ export default {
             }
             this.download('/roadProducts/mainRoadInfo/export', {
                 ...queryParams
-            }, `user_${new Date().getTime()}.xlsx`)
+            }, `路段管理_${new Date().getTime()}.xlsx`)
         },
 
         // 弹窗提交方法

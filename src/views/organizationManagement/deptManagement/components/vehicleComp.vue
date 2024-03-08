@@ -164,7 +164,7 @@ export default {
             }
             this.download('/roadProducts/tVehicleInfo/export', {
                 ...queryParams
-            }, `user_${new Date().getTime()}.xlsx`)
+            }, `车辆管理_${new Date().getTime()}.xlsx`)
         },
 
         // 新增按钮

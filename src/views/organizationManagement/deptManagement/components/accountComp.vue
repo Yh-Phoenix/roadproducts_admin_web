@@ -364,7 +364,7 @@ export default {
             }
             this.download('system/user/export', {
                 ...queryParams
-            }, `user_${new Date().getTime()}.xlsx`)
+            }, `账号管理_${new Date().getTime()}.xlsx`)
         },
 
         // 取消按钮

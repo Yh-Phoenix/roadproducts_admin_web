@@ -194,7 +194,7 @@ export default {
             }
             this.download('/roadProducts/employee/export', {
                 ...queryParams
-            }, `user_${new Date().getTime()}.xlsx`)
+            }, `人员管理_${new Date().getTime()}.xlsx`)
         },
 
         resetForm(formName) {

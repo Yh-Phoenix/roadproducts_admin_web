@@ -105,7 +105,7 @@ export default {
             }
             this.download('/roadProducts/dept/deptListExport', {
                 ...queryParams
-            }, `user_${new Date().getTime()}.xlsx`)
+            }, `部门管理_${new Date().getTime()}.xlsx`)
         },
 
         /** 查询用户列表 */
