@@ -24,7 +24,7 @@
         <el-form-item label="" prop="status">
           <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
             <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
-              :value="item.dictValue" ></el-option>
+              :value="item.dictValue"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="巡查时间" prop="xcdate">
@@ -138,6 +138,14 @@ export default {
   watch: {
     '$route.query': {
       handler(n, oldName) {
+
+        // 从首页echart图点跳过来
+        if (this.$route.name == 'RoadSecurityQuery' && n.hasAbnormal) {
+          this.formInline.hasAbnormal = n.hasAbnormal || undefined
+          // 如果已经发送请求了 就不需要再发一次
+          !this.table.loading && this.getData()
+        }
+
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadSecurityQuery') {
           return
         }
@@ -191,7 +199,7 @@ export default {
         companyId: "",
         orgId: "",
         status: "",
-        isComplete:null,
+        isComplete: null,
         patrolRoadId: "",
         beginCreateTime: undefined,
         endCreateTime: undefined,
@@ -204,7 +212,9 @@ export default {
         optReturn: undefined,
         createBeginTime: undefined,
         createEndTime: undefined,
-        statusList: undefined
+        statusList: undefined,
+        //  是否有巡查异常 0-无、1-有
+        hasAbnormal:undefined
       },
       xcdate: [],
       businessTypeList: [],
@@ -358,9 +368,9 @@ export default {
   },
   mounted() {
     this.getDptData();
-    if(this.$route.query.isComplete){
+    if (this.$route.query.isComplete) {
       this.formInline.isComplete = this.$route.query.isComplete
-    }else if(this.$route.query.isComplete =='0'){
+    } else if (this.$route.query.isComplete == '0') {
       this.formInline.isComplete = this.$route.query.isComplete
     }
     this.getData();
@@ -372,7 +382,7 @@ export default {
   },
   methods: {
     // 任务状态改变
-    statusChange(){
+    statusChange() {
       this.formInline.isComplete = null
     },
     // 出车时间改变
@@ -546,7 +556,7 @@ export default {
           },
         }).then(({ value }) => {
 
-          reqTReportRoadInfoRemove({ ids: this.deleteList,reason:value }).then((res) => {
+          reqTReportRoadInfoRemove({ ids: this.deleteList, reason: value }).then((res) => {
             this.getData();
             this.$message({
               message: "已删除",

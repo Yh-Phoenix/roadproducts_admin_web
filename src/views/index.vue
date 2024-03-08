@@ -167,7 +167,9 @@
                         <div class="clear-top" id="kuang">
                             <div class="clearTop_one">
                                 <span class="clearTop_span">总次数(次)</span>
-                                <p class="clearTop_p" id="home_num_font">{{ qzData.totalCnt | formatNum }}</p>
+                                <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('qz')">{{
+                                        qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
 
@@ -186,7 +188,8 @@
                             </div>
                             <div class="clearTop_one clearTop_two">
                                 <span class="clearTop_span">总金额(元)</span>
-                                <p class="clearTop_p" id="home_num_font">{{ qzData.totalAmt | formatNum }}</p>
+                                <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('qz')">{{ qzData.totalAmt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
@@ -201,7 +204,8 @@
                             </div>
                             <div class="clearTop_one clearTop_three">
                                 <span class="clearTop_span">平均作业时间</span>
-                                <p class="clearTop_p"> <span id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟</p>
+                                <p class="clearTop_p" style="cursor: pointer;" @click="tableDialog('qz_pjzy')"> <span
+                                        id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟</p>
                                 <!-- <div class="clearTop-div"></div> -->
                             </div>
                         </div>
@@ -492,7 +496,7 @@
                 <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
             </template>
 
-            <!-- 发送弹窗 -->
+            <!-- 发送弹窗 (废弃)-->
             <div class="send_Dialog">
                 <el-dialog :modal="false" :modal-append-to-body="false" :show-close="false"
                     :visible.sync="sendDialogVisible" width="22%" :before-close="handleCloseSendDialogVisible">
@@ -542,6 +546,32 @@
                 </el-dialog>
             </div>
 
+            <div class="table_dialog">
+                <el-dialog :modal-append-to-body="false" :show-close="false" :visible.sync="tableDialogVisible"
+                    :before-close="handleCloseTableDialogVisible">
+                    <!-- 自定义title -->
+                    <div slot="title" class="header-title">
+                        <span class="title-text">{{ isTabel ? '表格' : '折线图' }} </span>
+                        <span class="title-close" @click="handleCloseTableDialogVisible">x</span>
+                    </div>
+
+                    <div class="table_div">
+                        <vxe-grid v-if="isTabel" border-color="red" border max-height="600" :loading="table.loading"
+                            :columns="columns" :data="table.datas">
+                        </vxe-grid>
+
+                        <div v-else class="line_chart" id="line_chart" style="width: 100%;height: 600px;">
+
+                        </div>
+
+                    </div>
+
+
+                </el-dialog>
+            </div>
+
+
+
         </div>
     </div>
 </template>
@@ -577,7 +607,7 @@ import {
     slTotal,
 } from "@/api/home.js";
 import { getDeptList, getDeptListByUser, getDepartmentList2 } from '@/api/common.js'
-import { getInfo, reqGetCount } from '@/api/clearanceRescue/index.js'
+import { getInfo, reqGetCount, clearRescuePosition, getAverageTime } from '@/api/clearanceRescue/index.js'
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import AnaysisTable from '@/components/AnaysisTable/index2.vue'
@@ -613,12 +643,95 @@ export default {
     },
     data() {
         return {
-            polygonPath: [
-                { lng: 112.58, lat: 37.81 },
-                { lng: -112.58, lat: 37.81 },
-                { lng: -112.58, lat: -37.81 },
-                { lng: 112.58, lat: -37.81 }
-            ],
+            // 用来判断展示的是表格还是折线图
+            isTabel: true,
+            // 表格弹窗
+            tableDialogVisible: false,
+            // 表格配置
+            table: {
+                loading: true,
+                page: {
+                    total: 0,
+                    perfect: true,
+                },
+                datas: [],
+            },
+            columns: [],
+            // 清障表格标题
+            clearTableColumns: [{
+                title: '清障救援情况',
+                align: 'center',
+                children: [
+                    {
+                        title: '公司名称',
+                        field: 'companyName',
+                        align: 'center'
+                    },
+                    {
+                        title: '清障救援次数',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总次数',
+                                field: 'totalCnt',
+                                align: 'center'
+                            },
+                            {
+                                title: '总清障次数',
+                                align: 'center',
+                                field: 'normalCnt'
+                            },
+                            {
+                                title: '总空驶次数',
+                                align: 'center',
+                                field: 'abnormalCnt'
+                            },
+                        ]
+                    },
+                    {
+                        title: '清障救援金额',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总金额',
+                                align: 'center',
+                                field: 'totalAmt'
+                            },
+                            {
+                                title: '总清障金额',
+                                align: 'center',
+                                field: 'normalAmt'
+                            },
+                            {
+                                title: '总空驶金额',
+                                align: 'center',
+                                field: 'abnormalAmt'
+                            },
+                        ]
+                    },
+                    {
+                        title: '清障救援作业里程',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总里程',
+                                align: 'center',
+                                field: 'totalMile'
+                            },
+                            {
+                                title: '总清障里程',
+                                align: 'center',
+                                field: 'normalMile'
+                            },
+                            {
+                                title: '总空驶里程',
+                                align: 'center',
+                                field: 'abnormalMile'
+                            },
+                        ]
+                    },
+                ]
+            }],
             // 时间筛选
             paramsRadio: 'MONTH',
             paramsStartTime: '',
@@ -768,6 +881,198 @@ export default {
     methods: {
 
 
+        // 点击数字打开表格弹窗
+        async tableDialog(type) {
+            this.tableDialogVisible = true
+            this.table.loading = true
+
+            let propsObj = {}
+            // 当时间类型为自定义时需要处理开始和结束时间
+            if (this.paramsRadio == 'CUSTOM') {
+                // 有些接口开始时间字段是 startTime 有些是beginTime
+                propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
+                propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
+                propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+            }
+            propsObj = { ...this.formInline, ...propsObj }
+
+            switch (type) {
+                case 'qz':
+                    this.columns = this.clearTableColumns
+                    clearRescuePosition({ ...propsObj }).then(res => {
+                        this.table.datas = res.data
+                    })
+                    break;
+
+                case 'qz_pjzy':
+                    const res = await getAverageTime({ ...propsObj, isAvgOperationTime: true })
+                    let arrx = []
+                    let arry = []
+                    this.isTabel = false
+                    res.data.map((item) => {
+                        arrx.push(item.name)
+                        arry.push(item.data)
+                    })
+                    this.$nextTick(() => {
+                        const chartDom = document.getElementById('line_chart');
+                        let myChart1 = echarts.init(chartDom);
+                        // console.log(myChart1);
+                        // console.log(arrx);
+                       let option = {
+                            textStyle: {
+                                color: 'rgba(255,255,255,0.78)',
+                            },
+                            grid: {
+                                top: '70px',
+                                right: '30px',
+                                bottom: '35px',
+                                left: '40px',
+                            },
+                            tooltip: {
+                                trigger: 'axis',
+                                padding: [10, 15, 10, 15],
+                                backgroundColor: 'rgba(2, 239, 251,0.1)',
+                                borderColor: '#006871',
+                                // width: 55,
+                                position: 'top',
+                                axisPointer: {
+                                    type: 'line',
+                                    lineStyle: {
+                                        width: 0.5,
+                                        color: 'rgba(2, 239, 251,0.5)',
+                                        cap: 'none',
+                                    },
+                                },
+                                textStyle: {
+                                    color: 'rgba(255,255,255,1)',
+                                    fontSize: 15,
+                                },
+                            },
+                            legend: {
+                                right: 0,
+                                top: '5',
+                                show: true,
+                                itemWidth: 15,
+                                itemHeight: 4,
+                                textStyle: {
+                                    color: 'rgba(255,255,255,0.7)'
+                                },
+                            },
+                            dataZoom: [{
+                                type: 'inside', //1平移 缩放
+                                throttle: '50', //设置触发视图刷新的频率。单位为毫秒（ms）。
+                                minValueSpan: 6, //用于限制窗口大小的最小值,在类目轴上可以设置为 5 表示 5 个类目
+                                start: 1, //数据窗口范围的起始百分比 范围是：0 ~ 100。表示 0% ~ 100%。
+                                end: 10, //数据窗口范围的结束百分比。范围是：0 ~ 100。
+                                zoomLock: true, //如果设置为 true 则锁定选择区域的大小，也就是说，只能平移，不能缩放。
+                            }],
+                            xAxis: {
+                                type: 'category',
+                                data: arrx,
+                                axisPointer: {
+                                    show: true,
+                                },
+                                axisTick: {
+                                    show: true,
+                                    // alignWithLabel: true,
+                                },
+                                axisLine: {
+                                    lineStyle: {
+                                        color: '#fff',
+                                    }
+                                },
+                                axisLabel: {
+                                    fontFamily: 'DIN Alternate-Bold, DIN Alternate',
+                                    interval: 0,
+                                    rotate:30
+                                },
+                            },
+                            yAxis: {
+                                type: 'value',
+                                minInterval:1,
+                                splitLine: {
+                                    show: false
+                                },
+                                axisTick: {
+                                    show: true,
+                                },
+                                axisLine: {
+                                    show: true, //隐藏X轴轴线
+                                    lineStyle: {
+                                        color: "#fff",
+                                        width: 1,
+                                    },
+                                },
+                                axisLabel: {
+                                    interval: '0',
+                                    show: true,
+                                    textStyle: {
+                                        color: "#BDD8FB",
+                                        fontSize: 12,
+                                    },
+                                },
+                            },
+                            series: [
+                                {
+                                    name: '',
+                                    type: 'line',
+                                    data: arry,
+                                    symbol: 'circle',
+                                    symbolSize: 6,
+                                    itemStyle: {
+                                        normal: {
+                                            color: '#200202',
+                                            borderColor: '#00E4F7',
+                                            borderWidth: 1,
+                                            lineStyle: {
+                                                color: '#00E4F7'
+                                            }
+                                        },
+                                        emphasis: {
+                                            color: '#00E4F7',
+                                            borderColor: '#00E4F7',
+                                            borderWidth: 2,
+                                        }
+                                    },
+                                    label: {
+                                        show: true,
+                                        position: "top",
+                                        distance: 0,
+                                        color: "#fff",
+                                        formatter: "{c}",
+                                    },
+                                    areaStyle: {
+                                        origin: 'start',
+                                        color: new echarts.graphic.LinearGradient(0, 1, 0, 0, [
+                                            {
+                                                offset: 0,
+                                                color: 'rgba(0,228,247,0.1)'
+                                            },
+                                            {
+                                                offset: 1,
+                                                color: 'rgba(0,228,247,0.5)'
+                                            },
+                                        ]),
+                                    },
+                                },
+                            ],
+                        };
+
+                        myChart1.setOption(option);
+                    })
+
+
+
+
+                    break;
+
+                default:
+                    break;
+            }
+
+
+            this.table.loading = false
+        },
 
         changeTime() {
 
@@ -776,6 +1081,7 @@ export default {
             }
         },
 
+        // 发送维护类型
         sendVehicleMaintenanceRemind() {
             let user = this.$store.getters.userInfo
             // console.log(user);
@@ -831,6 +1137,11 @@ export default {
             }
 
 
+        },
+
+        handleCloseTableDialogVisible() {
+            // 表格弹窗关闭
+            this.tableDialogVisible = false
         },
 
         handleCloseSendDialogVisible() {
@@ -893,9 +1204,30 @@ export default {
                 item.value = item.data
                 return item
             })
+            echarts.init(document.getElementById('bottom-echarts')).off('click')
             // console.log(pieData);
             pie3DThree.init(document.getElementById('bottom-echarts'))
             pie3DThree.show(pieData)
+            // 给echart图绑点击事件
+            echarts.init(document.getElementById('bottom-echarts')).on('click', (data) => {
+
+                // 不是点击事件就不执行
+                if (data.event.type != "click") {
+                    return
+                }
+
+                let obj = pieData.find(t => t.name == data.seriesName)
+                if (obj) {
+                    this.$router.push({
+                        path: '/clearanceRescue/query',
+                        query: {
+                            qzlxType: obj.name
+                        }
+                    })
+
+                }
+            })
+
             this.clearLoading = false
         },
         // 路网巡查数据和饼图
@@ -928,7 +1260,7 @@ export default {
             echarts.init(document.getElementById('road-middle')).on('click', (data) => {
 
                 // 不是点击事件就不执行
-                if (data.event.type!="click") {
+                if (data.event.type != "click") {
                     return
                 }
 
@@ -2350,6 +2682,175 @@ export default {
 </style>
 
 <style lang="scss" scoped>
+// 表格弹窗
+.table_dialog::v-deep .el-dialog__wrapper {
+    // background-color: rgba(255, 255, 255, 0) !important;
+
+    .el-dialog {
+        background-color: transparent;
+        background-image: url('../assets/images/v1.6_home/video_kuang.png');
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+
+        &:not(.is-fullscreen) {
+            margin-top: 20vh !important;
+
+        }
+
+        /*修改表头背景色*/
+        .vxe-table--header-wrapper,
+        .vxe-header--row,
+        .vxe-table--header {
+            background-color: #03357c;
+        }
+
+        /*调整表格 单元格背景颜色*/
+        .vxe-table .vxe-table--body-wrapper,
+        .vxe-table .vxe-table--footer-wrapper {
+            background-color: #002c6b;
+        }
+
+        /*调整表格文字及位置*/
+        .vxe-table .vxe-body--column,
+        .vxe-table .vxe-footer--column,
+        .vxe-table .vxe-header--column {
+            position: relative;
+            line-height: 24px;
+            text-align: center;
+            color: #ffffff;
+            background-color: #002c6b;
+
+        }
+
+        /*调整表头首行  line 的颜色*/
+        .vxe-table .vxe-table--header-wrapper .vxe-table--header-border-line {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 0;
+            border-bottom: 1px solid #e8eaec;
+        }
+
+        .vxe-body--row.row--hover {
+            background-color: rgba(255, 255, 255, 0.3) !important;
+        }
+
+        .vxe-table--main-wrapper .vxe-table--body-wrapper {
+
+            min-height: 0 !important;
+        }
+
+        /*表格滚动条样式*/
+        .vxe-table--body-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .vxe-table--body-wrapper::-webkit-scrollbar-thumb {
+            border-radius: 5px;
+            height: 50px;
+            background-color: #5C6974 !important;
+            border-radius: 30px !important;
+        }
+
+        .vxe-table--body-wrapper::-webkit-scrollbar-track {
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+            border-radius: 2px;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+
+        .vxe-table.border--default .vxe-table--header-wrapper,
+        .vxe-table.border--full .vxe-table--header-wrapper,
+        .vxe-table.border--outer .vxe-table--header-wrapper {
+            background-color: #113238;
+
+        }
+
+        /*有垂直 垂直下拉时  右上角处多出块状 背景色调整*/
+        .vxe-table--header-wrapper {
+            background-color: transparent !important;
+        }
+
+
+        .el-dialog__header {
+            // height: 0;
+            // padding: 0;
+            padding-top: 30px;
+            padding-bottom: 0;
+
+            .header-title {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                .title-text {
+                    font-size: 16px;
+                    color: #FFFFFF;
+                    font-weight: bold;
+                }
+
+                .title-close {
+                    border-radius: 50%;
+                    border: 1px solid #2F7EF5;
+                    color: #2F7EF5;
+                    padding: 0 8px;
+                    text-align: center;
+                    cursor: pointer;
+                }
+            }
+
+
+        }
+
+        .el-dialog__body {
+            padding: 10px 20px;
+            color: #a8c0e1;
+
+            .table_div {
+                padding: 15px;
+            }
+
+            .el_body_content {
+                .dialog_title {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 16px;
+                    border-bottom: 1px solid rgba(255, 255, 255, .2);
+                    padding-bottom: 8px;
+
+
+                }
+
+
+            }
+        }
+
+        .el-dialog__footer {
+            display: flex;
+            justify-content: center;
+
+            .dialog-footer {
+                display: flex;
+
+                .dialog-footer_btn {
+                    color: #fff;
+                    border-radius: 999px;
+                    padding: 3px 15px;
+                    border: 3px solid #1c53a2;
+                    cursor: pointer;
+                }
+
+                .black_btn {
+                    margin-right: 8px;
+                }
+            }
+
+        }
+    }
+
+}
+
+
 // 发送弹窗
 .send_Dialog ::v-deep .el-dialog__wrapper {
     // 遮罩层透明度

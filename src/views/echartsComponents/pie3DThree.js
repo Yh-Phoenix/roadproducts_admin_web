@@ -5,6 +5,7 @@ export default {
         this.$el = el
     },
     show: function (dataArr) {
+
         const serData = dataArr.map((dItem, index) => {
             return {
                 ...dItem,
@@ -304,7 +305,7 @@ function getPie3D(pieData, internalDiameterRatio) {
             itemGap: 30,
             itemWidth: 12,
             itemHeight: 12,
-            selectedMode: false, // 关闭图例选择
+            selectedMode: true, // 关闭图例选择
             textStyle: {
                 color: '#fff',
                 fontSize: 12,
