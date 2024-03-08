@@ -2,17 +2,19 @@
 <template>
   <div>
     <!-- 表格数据 -->
-    <div >
+    <div>
       <!-- <div style="margin: 0 60px 15px">{{ formInline.roadTypeCode }}：</div> -->
 
       <slot></slot>
       <el-row style="padding: 40px 0 20px;">
-        <el-button  @click="setAdd" icon="el-icon-plus" type="primary" v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
-        </el-row>
+        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
+          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+      </el-row>
       <!-- <el-divider></el-divider> -->
 
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
+        class="mytable-scrollbar">
         <template #optionMidLineKmLevel="{ row }">
           {{ renText(row.lineKmLevel, row.lineMLevel) }}
         </template>
@@ -45,6 +47,7 @@ export default {
   watch: {
     search: {
       handler(newName, oldName) {
+        console.log(newName);
         this.formInline = newName;
         this.formInline.relationId = this.formInline.roadTypeName;
 
@@ -194,13 +197,23 @@ export default {
       this.getData();
     },
 
-    async getData() {
+    async getData(data) {
       this.table.loading = true;
-      const param = {
+      let param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+
+      // 处理传参错误
+      if (data && data.relationId) {
+        param = {
+          ...param,
+          ...data
+        }
+
+      }
+
       const res = await reqRoadTunnelList(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
@@ -211,8 +224,4 @@ export default {
 </script>
 
 
-<style lang="scss" scoped>
-
-
-
-</style>
+<style lang="scss" scoped></style>

@@ -95,8 +95,8 @@
         <div style="width: 100%; height: 60px;">
           <el-button type="primary" style="float:right" @click="exportTable">导出</el-button>
         </div>
-      <vxe-grid @sort-change="handleTableChange" highlight-hover-row stripe resizable auto-resize max-height="720"
-        @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas">
+      <vxe-grid ref="xTable" @sort-change="handleTableChange" highlight-hover-row stripe resizable auto-resize max-height="720"
+        @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas" :footer-method="footerMethod1" :show-footer="true" >
       </vxe-grid>
     </div>
   </div>
@@ -113,6 +113,8 @@ export default {
   components: { ParamsCard, HeaderTitle, },
   data() {
     return {
+      footerMethod:[],
+      param:{},
       isPower: false,
       roles: '', //admin公司角色 
       formInline: {
@@ -261,21 +263,55 @@ export default {
   },
 
   methods: {
+        // 获取一个月有多少天 返回的就是最后一天
+        getMonthDay(year, month) {
+        // console.log(new Date(year, month , 0));
+        let days = new Date(year, month, 0).getDate()
+        return days
+        },
+
+        // 计算开始时间和结束时间 用于跳转页面
+        getBusinessTime() {
+            let startTime = undefined
+            let endTime = undefined
+            let Y = moment(new Date).format('yyyy')
+            let M = moment(new Date).format('MM')
+
+            // 判断本月、本年、自定义时间
+            switch (this.param.timeType) {
+                case 'MONTH':
+                    startTime = `${Y}-${M}-01 00:00:00`
+                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+                    break;
+                case 'YEAR':
+                    startTime = `${Y}-01-01 00:00:00`
+                    endTime = `${Y}-12-31 00:00:00`
+                    break;
+                case 'CUSTOM':
+                    startTime = this.param.startTime
+                    endTime = this.param.endTime
+                    break;
+                default:
+                    break;
+            }
+            return { startTime, endTime }
+        },
     // 跳转路网巡查列表
     enterQuery(name){
+      let { startTime, endTime } = this.getBusinessTime()
       if(name=='总巡查任务数'){
-        this.$router.push(`/roadSecurity/roadSecurityQuery`)
+        this.$router.push({path:`/roadSecurity/roadSecurityQuery`,query:{...this.param,anaysis:1,startTime,endTime}})
       }else if(name =='已完成任务数'){
-        this.$router.push(`/roadSecurity/roadSecurityQuery?isComplete=1`)
+        this.$router.push({path:`/roadSecurity/roadSecurityQuery`,query:{...this.param,anaysis:1,startTime,endTime,isComplete:1}})
       }else if(name =='未完成任务数'){
-        this.$router.push(`/roadSecurity/roadSecurityQuery?isComplete=0`)
+        this.$router.push({path:`/roadSecurity/roadSecurityQuery`,query:{...this.param,anaysis:1,startTime,endTime,isComplete:0}})
       }else{
         return
       }
     },
     // 导出列表数据
     exportTable(){
-      this.download('/roadProducts/tReportRoadInfo/statListExport', {}, `巡查情况_${new Date().getTime()}.xlsx`)
+      this.download('/roadProducts/tReportRoadInfo/statListExport', {...this.param}, `巡查情况_${new Date().getTime()}.xlsx`)
     },
     //筛选排序设置
     handleTableChange({ field, order }) {
@@ -313,7 +349,7 @@ export default {
       param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
 
       this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
-
+      this.param = param
       // 统计
       let res = await getStatTotal(param)
       let statClaimSummary = res.data
@@ -340,10 +376,14 @@ export default {
 
       // 列表查询
       let res2 = await getStatList(param)
-      this.table.datas = res2.data
-      // console.log(res2);
-
+      const totalRow = res2.data.find(item => item.companyDesc == '总计');
+      const filteredData = res2.data.filter(item => item.companyDesc != '总计');
+      this.table.datas = filteredData
+      this.footerMethod = [[totalRow.companyDesc,totalRow.zxcRwNum,totalRow.ywcRwNum,totalRow.wwcRwNum,totalRow.completionCntRate,totalRow.ywcXcLcNum]]
       this.table.loading = false
+    },
+    footerMethod1(){
+      return this.footerMethod
     },
     handlePageChange({ currentPage, pageSize }) {
       this.table.page.currentPage = currentPage

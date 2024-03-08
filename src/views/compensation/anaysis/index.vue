@@ -167,6 +167,7 @@ import AnaysisTable from '@/components/AnaysisTable'
 import lineBarChart from "../../echartsComponents/lineBarChart";
 import { getDicts } from '@/api/system/dict/data'
 import {getComplateRateTable,getcompanyLine,getAccidentPosition} from '@/api/compensationStatistics'
+import moment from 'moment'
 export default {
   components: {
     ParamsCard,
@@ -373,18 +374,53 @@ export default {
     )
   },
   methods: {
+      // 获取一个月有多少天 返回的就是最后一天
+      getMonthDay(year, month) {
+        // console.log(new Date(year, month , 0));
+        let days = new Date(year, month, 0).getDate()
+        return days
+        },
+
+        // 计算开始时间和结束时间 用于跳转页面
+        getBusinessTime() {
+            let startTime = undefined
+            let endTime = undefined
+            let Y = moment(new Date).format('yyyy')
+            let M = moment(new Date).format('MM')
+
+            // 判断本月、本年、自定义时间
+            switch (this.param.timeType) {
+                case 'MONTH':
+                    startTime = `${Y}-${M}-01 00:00:00`
+                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+                    break;
+                case 'YEAR':
+                    startTime = `${Y}-01-01 00:00:00`
+                    endTime = `${Y}-12-31 00:00:00`
+                    break;
+                case 'CUSTOM':
+                    startTime = this.param.startTime
+                    endTime = this.param.endTime
+                    break;
+                default:
+                    break;
+            }
+            return { startTime, endTime }
+        },
     // 赔补偿类型占比跳转列表
     enterQuery(type, name) {
-      console.log(name);
+      let { startTime, endTime } = this.getBusinessTime()
       if (type == 'accidentType') {
         let arr = this.accidentTypeList.filter(item => item.dictLabel == name)
-        this.$router.push(`/compensationManagement/list?accidentType=${arr[0].dictValue}`)
+        this.$router.push({path:`/compensationManagement/list`,query:{...this.param,accidentType:arr[0].dictValue,anaysis:1,startTime,endTime,status:'4'}})
+        // accidentType=${arr[0].dictValue}
       }
       if (type == 'total') {
         if (name == '总次数') {
-          this.$router.push(`/compensationManagement/list`)
+          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,anaysis:1,startTime,endTime,status:'4'}})
         } else if (name == '已办结次数') {
-          this.$router.push(`/compensationManagement/list?completeStatus=1`)
+          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,completeStatus:1,anaysis:1,startTime,endTime,status:'4'}})
+          // completeStatus=1
         }
       }
     },
@@ -415,11 +451,11 @@ export default {
               align: "center",
               field: 'thisHandleRate'
             },
-            {
-              title: "路产赔补偿收入(元)",
-              align: "center",
-              field: 'sumReceivedAmount'
-            },
+            // {
+            //   title: "路产赔补偿收入(元)",
+            //   align: "center",
+            //   field: 'sumReceivedAmount'
+            // },
             {
               title: "应收金额(元)",
               align: "center",
@@ -446,7 +482,13 @@ export default {
         this.diaShow = 'table'
         this.dialogVisible = true
         this.dialogTitle = '路产赔补偿情况'
-        await getComplateRateTable({...this.param}).then(res=>{
+        let companyId = null
+        if (this.$store.getters.userInfo.dept.type == 0||this.$store.getters.userInfo.dept.deptId==99){
+          companyId = this.param.companyId
+        }else{
+          companyId = this.$store.getters.userInfo.dept.deptId
+        }
+        await getComplateRateTable({...this.param,companyId}).then(res=>{
             this.table.datas = res.data
           })
         this.table.loading = false
@@ -571,6 +613,7 @@ export default {
         that.table.loading = false
         that.diaShow = 'table'
         that.dialogVisible = true
+        that.dialogTitle = '路产赔补偿事故类型情况(TOP5)'
       })
     },
 
@@ -602,7 +645,7 @@ export default {
     async getLine(data){
       this.dialogTitle = data.deptName+'路产赔补偿情况统计折线图'
       this.lineLoading = true
-     const res =  await getcompanyLine({companyId:data.deptId})
+     const res =  await getcompanyLine({...this.param,companyId:data.deptId})
      let dataArr = []
      res.data.map(t => {
         dataArr.push({

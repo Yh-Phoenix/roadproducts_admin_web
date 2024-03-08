@@ -270,21 +270,21 @@
 
             <tr v-for="i in 4" :key="(i + 1) * 10">
                 <td colspan="2">
-                    {{ data && data.dsrList[i] ? data.dsrList[i].name : '' }}
+                    {{ data && data.dsrList[i-1] && data.dsrList[i-1].name ? data.dsrList[i-1].name : "" }}
                 </td>
 
                 <td colspan="2">
-                    {{ data && data.dsrList[i] ? data.dsrList[i].gender : '' }}
+                    {{ data && data.dsrList[i-1] && data.dsrList[i-1].gender ? data.dsrList[i-1].gender : '' }}
                 </td>
                 <td colspan="1">
-                    {{ data && data.dsrList[i] ? data.dsrList[i].age : '' }}
+                    {{ data && data.dsrList[i-1] && data.dsrList[i-1].age ? data.dsrList[i-1].age : '' }}
                 </td>
                 <td colspan="3">
-                    {{ data && data.dsrList[i] ? data.dsrList[i].occupation : '' }}
+                    {{ data && data.dsrList[i-1] && data.dsrList[i-1].occupation ? data.dsrList[i-1].occupation : '' }}
 
                 </td>
                 <td colspan="2">
-                    {{ data && data.dsrList[i] ? data.dsrList[i].name : '' }}
+                    {{ data && data.dsrList[i-1] && data.dsrList[i-1].name ? data.dsrList[i-1].name : '' }}
                 </td>
             </tr>
 
@@ -320,21 +320,22 @@
 
             <tr v-for="i in 3" :key="(i + 2) * 20">
                 <td colspan="2">
-                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].name : '' }}
+                    {{ data && data.jzPersonList[i] && data.jzPersonList[i].name ? data.jzPersonList[i].name : ''
+                    }}
                 </td>
 
                 <td colspan="2">
-                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].gender : '' }}
+                    {{ data && data.jzPersonList[i] && data.jzPersonList[i].gender ? data.jzPersonList[i].gender : '' }}
                 </td>
                 <td colspan="1">
-                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].age : '' }}
+                    {{ data && data.jzPersonList[i] && data.jzPersonList[i].age ? data.jzPersonList[i].age : '' }}
                 </td>
                 <td colspan="3">
-                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].occupation : '' }}
+                    {{ data && data.jzPersonList[i] && data.jzPersonList[i].occupation ? data.jzPersonList[i].occupation : '' }}
 
                 </td>
                 <td colspan="2">
-                    {{ data && data.jzPersonList[i + 1] ? data.jzPersonList[i + 1].name : '' }}
+                    {{ data && data.jzPersonList[i] ? data.jzPersonList[i].name : '' }}
                 </td>
             </tr>
 

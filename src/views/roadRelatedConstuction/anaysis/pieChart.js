@@ -27,7 +27,7 @@ export default {
         },
         label: {
           formatter: (params) => {
-            return `${params.name}\n${params.value}(${params.data.progress}%)`
+            return `${params.name}\n${params.value}(${params.data.percent}%)`
           },
           textStyle: {
             color: '#1D2129', // 标签文字颜色

@@ -639,7 +639,7 @@ export default {
       // this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
       // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
       if (this.imgsList.length != 0) {
-        console.log(this.imgsList);
+        // console.log(this.imgsList);
         let arr = this.imgsList.map(t => t.attachId)
         this.ruleForm.pic = this.removeDuplicate(arr).join(',');
       }
@@ -662,6 +662,11 @@ export default {
           return
         }
 
+      }
+
+      // 不知道什么原因relationId变成105(主线路段) 在下面强写成102
+      if (this.ruleForm.relationId=='105') {
+        this.ruleForm.relationId = '102'
       }
 
       this.$refs[formName].validate((valid) => {

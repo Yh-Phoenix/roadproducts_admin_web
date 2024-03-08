@@ -183,24 +183,22 @@
               </el-input>
             </el-form-item></el-col>
         </el-row>
-        
+
 
         <el-row>
           <el-col :span="9">
-            <el-form-item label="是否安装设备：" prop="energy_type">
+            <el-form-item label="是否安装定位：" prop="isInstallDevice">
               <el-select v-model="ruleForm.isInstallDevice" clearable placeholder="请选择">
-                <el-option v-for="item in DeviceSelect" :key="item.id" :label="item.label"
-                  :value="item.id"></el-option> 
-                </el-select>
-              </el-form-item>
+                <el-option v-for="item in DeviceSelect" :key="item.id" :label="item.label" :value="item.id"></el-option>
+              </el-select>
+            </el-form-item>
           </el-col>
           <el-col :span="9">
-            <el-form-item label="是否安装云台：" prop="energy_type">
+            <el-form-item label="是否安装云台：" prop="isInstallCamera">
               <el-select v-model="ruleForm.isInstallCamera" clearable placeholder="请选择">
-                <el-option v-for="item in DeviceSelect" :key="item.id" :label="item.label"
-                  :value="item.id"></el-option> 
-                </el-select>
-              </el-form-item>
+                <el-option v-for="item in DeviceSelect" :key="item.id" :label="item.label" :value="item.id"></el-option>
+              </el-select>
+            </el-form-item>
           </el-col>
         </el-row>
 
@@ -271,7 +269,6 @@ export default {
     },
     search: {
       handler(newName, oldName) {
-        // console.log(newName);
         this.crow = newName;
         this.ruleForm.companyId = newName.deptId;
         this.initData(newName);
@@ -295,8 +292,8 @@ export default {
       nylxList: [],
       crow: {},
       ruleForm: {
-        isInstallDevice:"2",
-        isInstallCamera:"2",
+        isInstallDevice: "2",
+        isInstallCamera: "2",
         companyId: "",
         orgId: "",
         orgDesc: "",
@@ -330,14 +327,14 @@ export default {
       },
       // -------------
       // 设备和云台选择器
-      DeviceSelect:[
-      {
-          label:'否',
-          id:"2"
+      DeviceSelect: [
+        {
+          label: '否',
+          id: "2"
         },
         {
-          label:'是',
-          id:"1"
+          label: '是',
+          id: "1"
         },
       ],
       filesList: [],
@@ -349,6 +346,8 @@ export default {
         ],
         orgId: [{ required: true, message: "请选择", trigger: "change" }],
         endLineDate: [{ required: true, message: "请选择", trigger: "change" }],
+        isInstallDevice: [{ required: true, message: "请选择", trigger: "change" }],
+        isInstallCamera: [{ required: true, message: "请选择", trigger: "change" }],
         useType: [{ required: true, message: "请选择", trigger: "change" }],
         purchaseDate: [
           { required: true, message: "请选择", trigger: "change" },
@@ -419,7 +418,8 @@ export default {
       //   status: 0,
       //   type: "101",
       // });
-      const res1 = await TreeDept(this.crow.deptId);
+      // console.log(this.crow.deptId);
+      const res1 = await TreeDept(crow.deptId || this.crow.deptId);
       this.DWList = res1.data;
       // console.log(this.DWList);
       const res5 = await getDeptList({ parentId: 100, status: 0 });

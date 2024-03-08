@@ -26,11 +26,12 @@
                                             <img  src="@/assets/message.png" style="margin-right: 6px;"/>
                                         </div>
                                         <!-- <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span> -->
-                                        <span class="message_text" style="font-weight: 900;" :title="t.content">{{ t.content }}</span>
+                                        <span class="message_text" style="font-weight: 900;" :title="t.title">{{ t.title }}</span>
+                                        <div style="height: 28px;"><el-tag :type="t.businessTypeDesc =='管理文件'?'':'warning'">{{t.businessTypeDesc}}</el-tag></div>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：{{ t.senderName }}</span>
-                                    <span>发送时间：{{ t.updateTime }}</span>
+                                    <span>发送时间：{{ t.createTime }}</span>
                                 </div>
                             </div>
                             

@@ -65,6 +65,7 @@ import { deptTreeSelect } from '@/api/system/user'
 import { getDepartmentTree, getDeptListByUser,getorgTree } from '@/api/common'
 import * as echarts from 'echarts';
 import { getStatTypeList,trendAnalysis } from '@/api/clearanceRescue'
+import moment from 'moment'
 
 export default {
     props: {
@@ -140,12 +141,10 @@ export default {
                 tChartOption.show(this.companyList);
                 echarts.getInstanceByDom(el).off('click')
                 echarts.getInstanceByDom(el).on('click', function (event) {
-                    console.log(event);
                     if (event.event.target.type === 'tspan') {
                         const { text } = event.event.target.style
                         const arr = that.allCompanyList.filter(item => item.deptName == text)
                         that.dialogVisible = true
-                        console.log(arr[0]);
                         that.getLine(arr[0])
                     }
                 })
@@ -162,18 +161,73 @@ export default {
                 pieChartOption.show(arr, total);
             },
             deep: true
+        },
+        query:{
+            handler(n,o){
+                if(n.companyId){
+                    this.options = []
+                    getorgTree({ancestors:n.companyId}).then(res => {
+                    this.options = res.data
+                    })
+                }else{
+                    getorgTree().then(res => {
+                    this.options = res.data
+                    })
+                }
+            },
+            deep:true
         }
     },
     methods: {
+           // 获取一个月有多少天 返回的就是最后一天
+      getMonthDay(year, month) {
+        // console.log(new Date(year, month , 0));
+        let days = new Date(year, month, 0).getDate()
+        return days
+        },
+
+        // 计算开始时间和结束时间 用于跳转页面
+        getBusinessTime() {
+            let startTime = undefined
+            let endTime = undefined
+            let Y = moment(new Date).format('yyyy')
+            let M = moment(new Date).format('MM')
+
+            // 判断本月、本年、自定义时间
+            switch (this.query.timeType) {
+                case 'MONTH':
+                    startTime = `${Y}-${M}-01 00:00:00`
+                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+                    break;
+                case 'YEAR':
+                    startTime = `${Y}-01-01 00:00:00`
+                    endTime = `${Y}-12-31 00:00:00`
+                    break;
+                case 'CUSTOM':
+                    startTime = this.query.startTime
+                    endTime = this.query.endTime
+                    break;
+                default:
+                    break;
+            }
+            return { startTime, endTime }
+        },
         // 清障救援趋势分析选择器改变
         async handleChange(e){
-            await trendAnalysis({}).then(res=>{
-                console.log(res);
-            })
+            let arr = []
+            arr = this.allCompanyList.filter((item)=>item.deptId == e)
+           if(arr.length >0){
+            this.getLinePie({companyId:e})
+           }else{
+            this.getLinePie({deptId:e})
+           }
+            // this.getLinePie({})
         },
         enterCompanyList1(name){
+            let { startTime, endTime } = this.getBusinessTime()
            const arr =  this.allCompanyList.filter(item=>item.deptName == name)
-            this.$router.push(`/clearanceRescue/query?companyId=${arr[0].deptId}`)
+            this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,companyId:arr[0].deptId,anaysis:1,startTime, endTime,status:'6'}})
+            // companyId=${arr[0].deptId}
         },
         handleTabs(type) {
             this.qzjytabs = type
@@ -196,17 +250,18 @@ export default {
             }
         },
         // 清障救援趋势分析折线柱状图
-        getLinePie() {
+        async getLinePie(data={}) {
+            let arr = []
+            const res = await trendAnalysis(data)
+            res.data.map((item)=>{
+                arr.push({
+                    name:item.name,
+                    ext1:item.data,
+                    ext2:item.ext1
+                })
+            })
             tChartOption.init(this.$refs["b_l_echarts"]);
-            tChartOption.show([{
-                name: '1月',
-                ext1: 1,
-                ext2: 2
-            }, {
-                name: '2月',
-                ext1: 1,
-                ext2: 2
-            },]);
+            tChartOption.show(arr);
             tChartOption.edit({})
         },
         // 获取清障救援类型字典数据
@@ -215,11 +270,14 @@ export default {
             this.clearDict = res.data
         },
         enterQuery(data) {
+            let { startTime, endTime } = this.getBusinessTime()
             let arr = this.clearDict.filter(t => t.dictLabel == data)
             if (arr.length == 0) {
-                this.$router.push(`/clearanceRescue/query?qzlxType=0`)
+                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:0,anaysis:1,startTime, endTime,status:'6'}})
+                // qzlxType=0
             } else {
-                this.$router.push(`/clearanceRescue/query?qzlxType=${arr[0].dictValue}`)
+                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:arr[0].dictValue,anaysis:1,startTime, endTime,status:'6'}})
+                // qzlxType=${arr[0].dictValue}
             }
         },
         // 各公司清障情况统计折线图
@@ -259,7 +317,6 @@ export default {
             }
         )
         getorgTree().then(res => {
-            console.log(res);
             this.options = res.data
         })
     },
