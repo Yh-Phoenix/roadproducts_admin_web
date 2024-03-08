@@ -335,7 +335,16 @@ export default {
     //   },
     //   immediate: true
     // }
-
+    '$route.query':{
+      handler(n,o){
+        if(n.anaysis){
+          this.analsis = n.anaysis
+        }else{
+          this.analsis = null
+        }
+      },
+      immediate: true
+    }
   },
   data() {
     return {
