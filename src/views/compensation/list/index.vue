@@ -12,7 +12,6 @@
           <el-row style="width: 72%;">
             <el-col :span="6">
               <el-form-item label="" prop="companyId">
-                <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
                 <el-select clearable v-model="formInline.companyId" placeholder="请选择单位名称" @change="companyChange">
                   <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
                   </el-option>
@@ -29,7 +28,7 @@
             <el-col :span="6">
               <el-form-item label="" prop="accidentRoadId">
                 <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
-                  <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
+                  <el-option v-for="(item,index) in roadList" :key="index" :label="item.roadDesc" :value="item.id">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -66,8 +65,6 @@
                 <el-option v-for="item in monthList" :key="item.id" :label="item.month" :value="item.id">
                 </el-option>
               </el-select>
-              <!-- <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" :picker-options="pickerOptions">
-              </el-date-picker> -->
             </el-form-item>
           </el-row>
         </el-form>
@@ -169,59 +166,72 @@ export default {
   dicts: ['lp_status'],
   name: 'List',
   watch: {
-    '$route.query': {
-      handler(n) {
-        // 分析页跳转
+    // '$route.query': {
+    //   handler(n) {
+    //     // 分析页跳转
+    //     if(n.anaysis){
+    //        this.anaysis = n.anaysis
+    //       //  清空上一次查询参数
+    //       this.formInline.accidentType = null
+    //       this.formInline.completeStatus = null
+    //       this.formInline.statusList = null
+    //       this.formInline.companyId = null
+    //       this.formInline.timeType = null
+    //       this.formInline.beginTime = null
+    //       this.formInline.endTime = null
+    //       // 重新赋值
+    //         // 赔补偿事故类型参数
+    //     if(n.accidentType){
+    //       this.formInline.accidentType = n.accidentType
+    //     }
+    //     // 已办结参数
+    //     if(n.completeStatus){
+    //       this.formInline.completeStatus = Number(n.completeStatus)
+    //     }
+    //       // this.$set(this.formInline, 'statusList', [n.status])
+    //       this.formInline.statusList = [n.status] ||undefined
+    //       this.formInline.companyId = Number(n.companyId) || undefined
+    //       this.formInline.timeType = n.timeType || undefined
+    //       this.formInline.beginTime = n.startTime || undefined
+    //       this.formInline.endTime = n.endTime || undefined
+    //       !this.table.loading && this.getData()
+    //     }else{
+    //       this.anaysis = null
+    //     }
+    //     // 我的工作跳转
+    //     if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'List'||this.anaysis) {
+    //       return
+    //     }
+    //     this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
+    //     this.formInline.createBy = n.createBy || undefined
+    //     this.formInline.optReturn = n.optReturn || undefined
+    //     this.formInline.beginTime = n.startTime || undefined
+    //     this.formInline.endTime = n.endTime || undefined
+
+    //     this.isMyView = true
+
+    //     // 如果已经发送请求了 就不需要再发一次
+    //     !this.table.loading && this.getData()
+
+    //   },
+    //   immediate: true
+    // }
+    '$route.query':{
+      handler(n,o){
         if(n.anaysis){
-           this.anaysis = n.anaysis
-          //  清空上一次查询参数
-          this.formInline.accidentType = null
-          this.formInline.completeStatus = null
-          this.formInline.statusList = null
-          this.formInline.companyId = null
-          this.formInline.timeType = null
-          this.formInline.beginTime = null
-          this.formInline.endTime = null
-          // 重新赋值
-            // 赔补偿事故类型参数
-        if(n.accidentType){
-          this.formInline.accidentType = n.accidentType
+          this.anaysis = n.anaysis
+        }else{
+          this.anaysis = null
         }
-        // 已办结参数
-        if(n.completeStatus){
-          this.formInline.completeStatus = Number(n.completeStatus)
-        }
-          // this.$set(this.formInline, 'statusList', [n.status])
-          this.formInline.statusList = [n.status] ||undefined
-          this.formInline.companyId = Number(n.companyId) || undefined
-          this.formInline.timeType = n.timeType || undefined
-          this.formInline.beginTime = n.startTime || undefined
-          this.formInline.endTime = n.endTime || undefined
-          !this.table.loading && this.getData()
-        }
-        // 我的工作跳转
-        if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'List'||this.anaysis) {
-          return
-        }
-        this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
-        this.formInline.createBy = n.createBy || undefined
-        this.formInline.optReturn = n.optReturn || undefined
-        this.formInline.beginTime = n.startTime || undefined
-        this.formInline.endTime = n.endTime || undefined
-
-        this.isMyView = true
-
-        // 如果已经发送请求了 就不需要再发一次
-        !this.table.loading && this.getData()
-
       },
       immediate: true
     }
-
   },
   data() {
     const that = this
     return {
+      fromRouterName: '',
+      flag: false,
       anaysis:0,
       statusColorArr: ['#FFC656', '#EE2626', '', '#E78911', '#33B388'],
       // 判断是否是 我的工作 跳过来调查询方法
@@ -485,6 +495,7 @@ export default {
     };
   },
   mounted() {
+    this.getParams()
     this.isShowMonthReport = false
 
     this.$store.getters.permissions.map(t => {
@@ -496,7 +507,7 @@ export default {
     // if (this.$route.query.statusList) {
     //   this.formInline.statusList = this.$route.query.statusList
     // }
-
+    this.flag = true
     this.getData();
     getDeptListByUser().then(
       res => {
@@ -504,7 +515,57 @@ export default {
       }
     )
   },
+  beforeRouteEnter(to, from, next) {
+    next((vn) => {
+      vn.fromRouterName = from.name
+      console.log(vn.fromRouterName);
+    })
+  },
+  activated() {
+    this.getParams()
+    if (!this.flag) {
+      this.getData();
+    }
+  },
   methods: {
+    getParams(){
+      if (Object.keys(this.$route.query).length > 0) {
+      const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
+        if (value !== undefined && value !== null) {
+          acc[key] = value;
+        }
+        return acc;
+      }, {});
+      if(this.$route.query.completeStatus){
+        this.$route.query.completeStatus = Number(this.$route.query.completeStatus)
+      }
+      if(this.$route.query.companyId){
+        this.$route.query.companyId = Number(this.$route.query.companyId)
+        this.companyChange(this.$route.query.companyId)
+      }
+      if(this.$route.query.timeType=='CUSTOM'){
+        this.year = null
+      }
+      this.formInline = {...filteredObj,...this.$route.query, statusList: this.$route.query?.statusList?.split(',')||[this.$route.query.status] }
+    } else if (!['compensationDetails'].includes(this.fromRouterName)) {
+      this.formInline = {
+        companyId: null,
+        orgId: null,
+        accidentRoadId: null,
+        reviewStatus: null,
+        completeStatus: null,
+        timeType: null,
+        statDateStr: null,
+        statusList: null,
+        accidentType:null,
+        createBy: undefined,
+        optReturn: undefined,
+        beginTime: undefined,
+        endTime: undefined
+      }
+      this.year = moment(new Date()).format('yyyy')
+    }
+    },
     // 工单状态改变
     changeStatus(v) {
       if (!v) {
@@ -668,14 +729,14 @@ export default {
     },
     async getData() {
       this.table.loading = true;
-      // 如果不是从 我的工作-回退业务 进来的(请求完第一次之后就不需要用从 我的工作页面带过来的数据)
-      if (!this.isMyView && this.$route.query.beginTime && !this.anaysis) {
-        this.formInline.timeType = null
-        this.formInline.statDateStr = null
-        this.formInline.beginTime = undefined
-        this.formInline.endTime = undefined
-        this.formInline.statusList = undefined
-      }
+      // // 如果不是从 我的工作-回退业务 进来的(请求完第一次之后就不需要用从 我的工作页面带过来的数据)
+      // if (!this.isMyView && this.$route.query.beginTime && !this.anaysis) {
+      //   this.formInline.timeType = null
+      //   this.formInline.statDateStr = null
+      //   this.formInline.beginTime = undefined
+      //   this.formInline.endTime = undefined
+      //   this.formInline.statusList = undefined
+      // }
       if (this.month) {
         this.formInline.timeType = 'MONTH'
         this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
@@ -687,12 +748,12 @@ export default {
         this.formInline.statDateStr = null
       }
 
-      // 如果是从 我的工作-回退业务 进来的
-      if (this.formInline.beginTime) {
-        // 就把时间类型改成自定义的
-        this.formInline.timeType = 'CUSTOM'
-        this.formInline.statDateStr = undefined
-      }
+      // // 如果是从 我的工作-回退业务 进来的
+      // if (this.formInline.beginTime) {
+      //   // 就把时间类型改成自定义的
+      //   this.formInline.timeType = 'CUSTOM'
+      //   this.formInline.statDateStr = undefined
+      // }
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -711,7 +772,7 @@ export default {
       this.table.loading = false;
 
       this.isMyView = false
-
+      this.flag = false
 
     },
     // 回退方法

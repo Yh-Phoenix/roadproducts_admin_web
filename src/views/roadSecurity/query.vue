@@ -139,6 +139,16 @@ export default {
   components: { VideoPreview, DeptTree },
   name: 'RoadSecurityQuery',
   watch: {
+    '$route.query':{
+      handler(n,o){
+        if(n.anaysis){
+          this.analsis = n.anaysis
+        }else{
+          this.analsis = null
+        }
+      },
+      immediate: true
+    }
     // '$route.query': {
     //   handler(n, oldName) {
     //     // 分析页跳转
@@ -412,6 +422,7 @@ export default {
       }, {});
       if(this.$route.query.companyId){
         filteredObj.companyId = Number(this.$route.query.companyId)
+        this.deptTreeChange(this.$route.query.companyId)
       }
       this.formInline = { ...this.$route.query,...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
     } else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
