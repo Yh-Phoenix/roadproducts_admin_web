@@ -12,7 +12,6 @@
           <el-row style="width: 72%;">
             <el-col :span="6">
               <el-form-item label="" prop="companyId">
-                <!-- <el-input v-model="formInline.companyDesc" clearable placeholder="请选择单位名称"></el-input> -->
                 <el-select clearable v-model="formInline.companyId" placeholder="请选择单位名称" @change="companyChange">
                   <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
                   </el-option>
@@ -29,7 +28,7 @@
             <el-col :span="6">
               <el-form-item label="" prop="accidentRoadId">
                 <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
-                  <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
+                  <el-option v-for="(item,index) in roadList" :key="index" :label="item.roadDesc" :value="item.id">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -66,8 +65,6 @@
                 <el-option v-for="item in monthList" :key="item.id" :label="item.month" :value="item.id">
                 </el-option>
               </el-select>
-              <!-- <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" :picker-options="pickerOptions">
-              </el-date-picker> -->
             </el-form-item>
           </el-row>
         </el-form>
@@ -544,7 +541,7 @@ export default {
       }
       if(this.$route.query.companyId){
         this.$route.query.companyId = Number(this.$route.query.companyId)
-        this.deptTreeChange(this.$route.query.companyId)
+        this.companyChange(this.$route.query.companyId)
       }
       if(this.$route.query.timeType=='CUSTOM'){
         this.year = null
