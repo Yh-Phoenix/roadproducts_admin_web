@@ -8,6 +8,36 @@ export function reqRoadTypeTreeList(data) {
   })
 }
 
+
+// 编辑部门管辖路段
+export function updateDeptRoad(data) {
+  return request({
+    url: `/roadProducts/mainRoadInfo/updateDeptRoad`,
+    method: 'post',
+    data: data
+  })
+}
+
+export function getDeptRoadInfoByDeptId(deptId) {
+  return request({
+    url: `/roadProducts/dept/getDeptRoadInfoByDeptId/${deptId}`,
+    method: 'get',
+  })
+}
+
+
+
+// 保存部门道路信息
+export function saveDeptRoadInfo(data) {
+  return request({
+    url: `/roadProducts/dept/saveDeptRoadInfo`,
+    method: 'post',
+    data: data
+  })
+}
+
+
+
 // 获取查询路线列表
 export function getRoadLineOrgList(data) {
   return request({
