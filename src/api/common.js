@@ -30,6 +30,16 @@ export function noFilterPersonnelVehicles(id, data) {
   })
 }
 
+// 查询事故路段列表
+export function deptManagementRoadList(data) {
+  return request({
+    url: '/roadProducts/dept/roadList',
+    method: 'post',
+    data: data
+  })
+}
+
+
 // 获取部门列表 不需要过滤  不同公司的账号也可以获取(联级数据)
 export function noFilterDepartmentList(ancestors) {
   return request({
