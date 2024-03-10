@@ -170,7 +170,7 @@
 </template>
   
 <script>
-import { getMainRoadInfoList, getDeptListByUser, getDepartmentList } from "@/api/common";
+import { deptManagementRoadList, getDeptListByUser, getDepartmentList } from "@/api/common";
 import { updateDeptRoad, saveDeptRoadInfo, getDeptRoadInfoByDeptId ,reqMainRoadInfoDel} from "@/api/propertyInfo";
 import {
     reqTVehicleInfoDel,
@@ -544,7 +544,7 @@ export default {
 
         async getRoadNameList(v) {
 
-            const res2 = await getMainRoadInfoList({
+            const res2 = await deptManagementRoadList({
                 pageNum: 1,
                 pageSize: 100,
                 ancestors: v,
@@ -637,7 +637,7 @@ export default {
                 pageSize: this.table.page.pageSize,
                 ancestors: n || this.deptId,
             }
-            getMainRoadInfoList(queryParams).then(response => {
+            deptManagementRoadList(queryParams).then(response => {
                 this.table.datas = response.rows;
 
                 this.dataList = response.rows
