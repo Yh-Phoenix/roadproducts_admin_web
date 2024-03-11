@@ -68,8 +68,8 @@
                         <el-table-column fixed prop="direction" label="方向" width="150" align="center">
                             <template slot-scope="scope">
                                 <el-select v-model="scope.row.direction" clearable placeholder="请选择">
-                                    <el-option v-for="(item, index) in directionList" :key="index" :label="item.label"
-                                        :value="item.label"></el-option>
+                                    <el-option v-for="(item, index) in scope.row.directionList" :key="index"
+                                        :label="item.label" :value="item.label"></el-option>
                                 </el-select>
                             </template>
                         </el-table-column>
@@ -118,16 +118,12 @@
                             <template slot-scope="scope">
                                 <el-row>
                                     <el-col :span="12">
-                                        <el-input class="x_w_l" placeholder="请输入"
-                                           
-                                            v-model="scope.row.startLocationName">-
+                                        <el-input class="x_w_l" placeholder="请输入" v-model="scope.row.startLocationName">-
 
                                         </el-input>
                                     </el-col>
                                     <el-col :span="12">
-                                        <el-input class="x_w_l" placeholder="请输入"
-                                            
-                                            v-model="scope.row.endLocationName">
+                                        <el-input class="x_w_l" placeholder="请输入" v-model="scope.row.endLocationName">
 
                                         </el-input>
                                     </el-col>
@@ -171,7 +167,7 @@
   
 <script>
 import { deptManagementRoadList, getDeptListByUser, getDepartmentList } from "@/api/common";
-import { updateDeptRoad, saveDeptRoadInfo, getDeptRoadInfoByDeptId ,reqMainRoadInfoDel} from "@/api/propertyInfo";
+import { updateDeptRoad, saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel } from "@/api/propertyInfo";
 import {
     reqTVehicleInfoDel,
 } from '@/api/organizationManagement'
@@ -297,12 +293,14 @@ export default {
                         totalMileage: "",
                         direction: '',
                         id: Date.now(),
+                        // 方向集合
+                        directionList: [],
                     },
                 ],
             },
 
             // 方向集合
-            directionList: [],
+            // directionList: [],
 
             // 公司数据
             depList: [],
@@ -347,7 +345,7 @@ export default {
             if (t.endLocationKm && t.endLocationM && t.startLocationKm && t.startLocationM) {
                 num = (t.endLocationKm * 1 + t.endLocationM / 1000) + (t.startLocationKm * 1 + t.startLocationM / 1000)
             }
-            return (num/2).toFixed(4)
+            return (num / 2).toFixed(4)
         },
 
         // 计算出主线里程
@@ -378,6 +376,8 @@ export default {
                         totalMileage: "",
                         direction: '',
                         id: Date.now(),
+                        // 方向集合
+                        directionList: [],
                     },
                 ],
             }
@@ -385,10 +385,12 @@ export default {
 
         // 路段选择
         roadIdChang(e, id) {
+            let index = -1
             // 清空方向选择
             this.form.roadList.map((t, i) => {
                 if (t.id == id) {
                     t.direction = ''
+                    index = i
                 }
             })
 
@@ -399,16 +401,18 @@ export default {
             // 从列表拿方向
             this.dataList.map(t => {
                 if (t.id == e) {
-                    this.directionList = [
+                    this.form.roadList[index].directionList = [
                         {
                             label: t.endDirection,
                         },
                         {
                             label: t.startDirection
                         }
-                    ]
+                    ].filter(item=>item.label) //过滤掉lable为null的
                 }
             })
+
+
         },
         // 导出
         handleExport() {
@@ -446,11 +450,12 @@ export default {
                         }
 
 
-                        // 把用来做标识的id去掉
+                        // 把用来做标识的id和方向集合去掉
                         let obj = {
                             ...t
                         }
                         delete obj.id
+                        delete obj.directionList
                         return obj
 
                     })
@@ -497,7 +502,7 @@ export default {
         handleAdd(row) {
             // console.log(row);
             let obj = {
-                rId: '',
+                rId: "",
                 startLocationKm: "",
                 startLocationM: "",
                 endLocationKm: "",
@@ -507,8 +512,10 @@ export default {
                 centerLocation: "",
                 totalMileage: "",
                 direction: '',
-                id: Date.now()
-            };
+                id: Date.now(),
+                // 方向集合
+                directionList: [],
+            }
             this.form.roadList.push(obj);
         },
 
@@ -549,6 +556,7 @@ export default {
                 pageSize: 100,
                 ancestors: v,
             })
+
 
             this.dataList = res2.rows
             this.roadNameList = []
@@ -607,6 +615,38 @@ export default {
                 this.form = res.data
                 const res1 = await getDepartmentList(this.form.companyId);
                 this.DWList = res1.data || [];
+
+                // console.log(this.form);
+
+                // 判断是否有公司id 没有部门id  然后去获取路段信息
+                if (this.form.companyId && !this.form.deptId) {
+                    this.getRoadNameList(this.form.companyId)
+                } else if (this.form.deptId) {
+                    //  只要有部门id就传部门id
+                    this.getRoadNameList(this.form.deptId)
+
+                }
+
+                // 拿到的路段列表判断一下 是否选择了路段 如果选择了路段 那方向列表需要对应赋值
+                this.form.roadList.map((t, i) => {
+                    if (t.rId) {
+                        t.directionList = [
+                            {
+                                label: this.dataList[i].endDirection
+                            },
+                         
+                            {
+                                label: this.dataList[i].startDirection
+                            }
+
+                        ].filter(item=>item.label) //过滤掉lable为null的
+
+                    }
+                })
+
+                // console.log(this.form.roadList);
+
+           
 
             })
 
