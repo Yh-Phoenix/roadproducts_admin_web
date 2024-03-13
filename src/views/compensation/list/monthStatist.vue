@@ -3,7 +3,7 @@
     <div class="container">
         <el-button @click="$router.go(-1)">返回</el-button>
         <h1 style="text-align: center;">集团辖区高速公路路产赔偿情况统计表</h1>
-        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{  CompanyName }}</div>
+        <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{ CompanyName }}</div>
         <el-form :inline="true" :model="formInline" class="demo-form-inline">
             <!-- <el-form-item label="单位名称" prop="companyDesc">
                 <el-select v-if="formInline.companyId!=0" v-model="formInline.companyId" placeholder="请选择单位名称" disabled>
@@ -150,7 +150,6 @@ export default {
     methods: {
         // 行样式
         rowClassName({ row }) {
-            console.log(row);
             if (row.companyDesc == '[合计]') {
                 return 'row-green'; // 返回样式类名
             } else {
@@ -171,7 +170,7 @@ export default {
             }
             const param = { ...this.formInline }
             const res = await getmonthTotalStat(param)
-            const obj = {
+            let obj = {
                 companyDesc: '[合计]',
                 thisClaimCnt: 0,
                 thisHandleCnt: 0,
@@ -193,20 +192,28 @@ export default {
                 obj.thisClaimCnt += Number(item.thisClaimCnt)
                 obj.thisHandleCnt += Number(item.thisHandleCnt)
                 obj.thisUnHandleCnt += Number(item.thisUnHandleCnt)
-                obj.thisHandleRate += Number(item.thisHandleRate)
+                // obj.thisHandleRate += Number(item.thisHandleRate)
                 obj.thisTotalAmount += Number(item.thisTotalAmount)
                 obj.thisReceivedAmount += Number(item.thisReceivedAmount)
                 obj.thisUnReceivedAmount += Number(item.thisUnReceivedAmount)
                 obj.sumClaimCnt += Number(item.sumClaimCnt)
                 obj.sumHandleCnt += Number(item.sumHandleCnt)
                 obj.sumUnHandleCnt += Number(item.sumUnHandleCnt)
-                obj.sumHandleRate += Number(item.sumHandleRate)
+                // obj.sumHandleRate += Number(item.sumHandleRate)
                 obj.sumTotalAmount += Number(item.sumTotalAmount)
                 obj.sumReceivedAmount += Number(item.sumReceivedAmount)
                 obj.sumUnReceivedAmount += Number(item.sumUnReceivedAmount)
-                obj.sumRate += Number(item.sumRate)
+                // obj.sumRate += Number(item.sumRate)
 
             })
+
+            // 总计 当月路赔情况 办结率
+            obj.thisHandleRate =  (obj.thisHandleCnt /obj.thisClaimCnt)*100 
+            // 总计 截止至当月累计情况 办结率
+            obj.sumHandleRate = (obj.sumUnHandleCnt / obj.sumClaimCnt )*100
+            // 总计 截止至当月累计情况 赔付率
+            obj.sumRate =  (obj.sumReceivedAmount / obj.sumTotalAmount)*100 
+
 
             let arr = ['thisClaimCnt',
                 'thisHandleCnt',

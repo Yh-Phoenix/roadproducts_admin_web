@@ -89,7 +89,7 @@
         </div>
         <div class="th1">
           <span class="left">出车时间</span>
-          <span>{{ info.yksTime }}</span>
+          <span>{{ info.departureDate }}</span>
           <span class="left">出车里程指数</span>
           <span>{{ info.departureMileage }}</span>
           <span style="flex:5.5">出车延误时间说明</span>

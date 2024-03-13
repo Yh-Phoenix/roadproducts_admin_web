@@ -28,11 +28,13 @@
                 </tr>
 
                 <tr v-for="(t, i) in tableData" :key="i">
-                    <td>{{ i + 1 }}</td>
+                    <td>{{ t.title || i + 1 }}</td>
                     <td>{{ t.accidentTime }}</td>
                     <td>{{ t.accidentRoad }}</td>
-                    <td>K{{ t.accidentLocationKm }}+{{ t.accidentLocationM }}</td>
+                    <td>{{ t.accidentLocationKm ? 'K' + t.accidentLocationKm : '' }} {{
+                        t.accidentLocationM ? '+' + t.accidentLocationM : '' }}</td>
                     <td>{{ t.accidentDesc }}</td>
+
                     <td>{{ t.claimAmount }}</td>
                     <td>{{ t.receivedAmount }}</td>
                     <td>{{ t.unreceivedAmount }}</td>
@@ -115,6 +117,31 @@ export default {
             let { rows } = await getRoadClaimInfo(this.parmas)
             // console.log(rows);
             this.tableData = rows
+
+            let obj = {
+                title: '合计',
+                accidentDesc: this.tableData.length + '件',
+                claimAmount: 0,
+                receivedAmount: 0,
+                unreceivedAmount: 0,
+
+                accidentTime: '',
+                accidentRoad: '',
+                accidentLocationKm: '',
+                accidentLocationM: '',
+                notCompleteReason: '',
+                completeStatus: '',
+                remark: '',
+            }
+
+            this.tableData.map(t => {
+                obj.claimAmount += Number(t.claimAmount)
+                obj.receivedAmount += Number(t.claimAmount)
+                obj.unreceivedAmount += Number(t.claimAmount)
+            })
+
+            this.tableData.push(obj)
+
             this.loadding = false
 
         }

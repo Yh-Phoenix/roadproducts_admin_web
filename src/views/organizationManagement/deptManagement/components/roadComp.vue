@@ -52,10 +52,10 @@
                 </div>
 
                 <el-button type="primary" plain @click="handleAdd()">添加</el-button>
-                <el-row style="padding: 15px;">
-                    <el-table :data="form.roadList" border style="width: 100%">
+                <el-row style="padding: 15px 0;">
+                    <el-table :data="form.roadList" border>
 
-                        <el-table-column fixed prop="rId" label="名称" width="200" align="center">
+                        <el-table-column prop="rId" label="名称" width="200" align="center">
                             <template slot-scope="scope">
                                 <el-select @change="roadIdChang($event, scope.row.id)" v-model="scope.row.rId" clearable
                                     placeholder="请选择">
@@ -65,7 +65,7 @@
                             </template>
                         </el-table-column>
 
-                        <el-table-column fixed prop="direction" label="方向" width="150" align="center">
+                        <el-table-column prop="direction" label="方向" width="150" align="center">
                             <template slot-scope="scope">
                                 <el-select v-model="scope.row.direction" clearable placeholder="请选择">
                                     <el-option v-for="(item, index) in scope.row.directionList" :key="index"
@@ -74,7 +74,7 @@
                             </template>
                         </el-table-column>
 
-                        <el-table-column fixed prop="startLocationKm" label="起点桩号" width="200" align="center">
+                        <el-table-column prop="startLocationKm" label="起点桩号" align="center">
                             <template slot-scope="scope">
                                 <el-row>
                                     <el-col :span="12">
@@ -95,7 +95,7 @@
 
                         </el-table-column>
 
-                        <el-table-column fixed prop="endLocationKm" label="终点桩号" width="200" align="center">
+                        <el-table-column prop="endLocationKm" label="终点桩号" align="center">
                             <template slot-scope="scope">
                                 <el-row>
                                     <el-col :span="12">
@@ -114,7 +114,7 @@
                             </template>
                         </el-table-column>
 
-                        <el-table-column fixed prop="startLocationName" label="起终点名称" width="200" align="center">
+                        <el-table-column prop="startLocationName" label="起终点名称" width="200" align="center">
                             <template slot-scope="scope">
                                 <el-row>
                                     <el-col :span="12">
@@ -131,17 +131,18 @@
                             </template>
                         </el-table-column>
 
-                        <el-table-column fixed prop="centerLocation" label="中心桩号" width="100" align="center">
+                        <!-- <el-table-column fixed prop="centerLocation" label="中心桩号" width="100" align="center">
                             <template slot-scope="scope">
                                 <el-input v-model="scope.row.centerLocation"></el-input>
                             </template>
-                        </el-table-column>
+                        </el-table-column> -->
 
-                        <el-table-column fixed prop="totalMileage" label="里程数(km)" width="100" align="center">
+                        <el-table-column prop="totalMileage" label="里程数(km)" width="130" align="center">
                             <template slot-scope="scope">
                                 <el-input v-model="scope.row.totalMileage"></el-input>
                             </template>
                         </el-table-column>
+
 
 
                         <el-table-column label="操作" width="90" align="center">
@@ -408,7 +409,17 @@ export default {
                         {
                             label: t.startDirection
                         }
-                    ].filter(item=>item.label) //过滤掉lable为null的
+                    ].filter(item => item.label) //过滤掉lable为null的
+
+
+
+
+                    // 设置开始桩号和结束桩号
+                    this.form.roadList[index].startLocationKm = t.startLineKmLevel
+                    this.form.roadList[index].startLocationM = t.startLineMLevel
+                    this.form.roadList[index].endLocationKm = t.endLineKmLevel
+                    this.form.roadList[index].endLocationM = t.endLineMLevel
+
                 }
             })
 
@@ -532,7 +543,7 @@ export default {
                 return
             }
 
-            this.getRoadNameList(e)
+            // this.getRoadNameList(e)
         },
 
         async setZDID(v) {
@@ -619,13 +630,18 @@ export default {
                 // console.log(this.form);
 
                 // 判断是否有公司id 没有部门id  然后去获取路段信息
-                if (this.form.companyId && !this.form.deptId) {
-                    this.getRoadNameList(this.form.companyId)
-                } else if (this.form.deptId) {
-                    //  只要有部门id就传部门id
-                    this.getRoadNameList(this.form.deptId)
+                // if (this.form.companyId && !this.form.deptId) {
+                //     this.getRoadNameList(this.form.companyId)
+                // } else if (this.form.deptId) {
+                //     //  只要有部门id就传部门id
+                //     this.getRoadNameList(this.form.deptId)
 
+                // }
+
+                if (this.form.companyId) {
+                    this.getRoadNameList(this.form.companyId)
                 }
+
 
                 // 拿到的路段列表判断一下 是否选择了路段 如果选择了路段 那方向列表需要对应赋值
                 this.form.roadList.map((t, i) => {
@@ -634,19 +650,26 @@ export default {
                             {
                                 label: this.dataList[i].endDirection
                             },
-                         
+
                             {
                                 label: this.dataList[i].startDirection
                             }
 
-                        ].filter(item=>item.label) //过滤掉lable为null的
+                        ].filter(item => item.label) //过滤掉lable为null的
+
+
+                        // 设置开始桩号和结束桩号
+                        t.startLocationKm = this.dataList[i].startLineKmLevel
+                        t.startLocationM = this.dataList[i].startLineMLevel
+                        t.endLocationKm = this.dataList[i].endLineKmLevel
+                        t.endLocationM = this.dataList[i].endLineMLevel
 
                     }
                 })
 
                 // console.log(this.form.roadList);
 
-           
+
 
             })
 
