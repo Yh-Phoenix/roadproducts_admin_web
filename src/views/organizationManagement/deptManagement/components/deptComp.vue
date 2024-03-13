@@ -1,7 +1,7 @@
 <!-- 部门管理组件 -->
 <template>
     <div class="dept_comp">
-        <el-button type="primary" style="margin-bottom: 15px;">导出</el-button>
+        <el-button type="primary" style="margin-bottom: 15px;" @click="handleExport">导出</el-button>
         <vxe-grid :pager-config="table.page" border resizable auto-resize height="700" @page-change="handlePageChange"
             :loading="table.loading" :columns="columns" :data="userList">
 
@@ -10,7 +10,7 @@
 </template>
 
 <script>
-import { listUser } from "@/api/system/user";
+import { getDeptList, deptListExport } from "@/api/system/dept";
 
 export default {
     props: ['deptId'],
@@ -41,43 +41,43 @@ export default {
             },
             columns: [
                 {
-                    title: "部门名称",
+                    title: "公司名称",
                     field: "companyName",
                     align: "center",
                 },
                 {
                     title: "所辖路保队",
-                    field: "companyName",
+                    field: "deptName",
                     align: "center",
                 },
                 {
                     title: "部门职能",
-                    field: "companyName",
+                    field: "deptFunctions",
                     align: "center",
                 },
                 {
                     title: "负责人",
-                    field: "companyName",
+                    field: "leader",
                     align: "center",
                 },
                 {
                     title: "电话",
-                    field: "companyName",
+                    field: "phone",
                     align: "center",
                 },
                 {
                     title: "办公驻地",
-                    field: "companyName",
+                    field: "location",
                     align: "center",
                 },
                 {
                     title: "辖区对应执法机构",
-                    field: "companyName",
+                    field: "lawEnforcementAgency",
                     align: "center",
                 },
                 {
                     title: "辖区对应高速交警支队",
-                    field: "companyName",
+                    field: "trafficControlAgency",
                     align: "center",
                 },
             ]
@@ -85,7 +85,7 @@ export default {
     },
 
     mounted() {
-        this.handleQuery()
+        // this.handleQuery()
     },
 
     methods: {
@@ -97,15 +97,27 @@ export default {
             this.handleQuery();
         },
 
+        handleExport() {
+            let queryParams = {
+                pageNum: this.table.page.currentPage,
+                pageSize: this.table.page.pageSize,
+                ancestors: this.deptId,
+            }
+            this.download('/roadProducts/dept/deptListExport', {
+                ...queryParams
+            }, `部门管理_${new Date().getTime()}.xlsx`)
+        },
+
         /** 查询用户列表 */
         handleQuery(n) {
             this.table.loading = true;
             let queryParams = {
                 pageNum: this.table.page.currentPage,
                 pageSize: this.table.page.pageSize,
-                deptId: n || this.deptId,
+                ancestors: n || this.deptId,
             }
-            listUser(this.addDateRange(queryParams)).then(response => {
+            getDeptList(queryParams).then(response => {
+
                 this.userList = response.rows;
                 this.table.page.total = response.total;
                 this.table.loading = false;

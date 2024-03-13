@@ -8,6 +8,25 @@ export function getRoadConstruct(data) {
     data: data
   })
 }
+
+// 统计分析-涉路施工项目情况
+export function getStatTotalList(data) {
+  return request({
+    url: '/statistics/sl/statTotalList',
+    method: 'post',
+    data: data
+  })
+}
+
+// 按项目类型统计各公司涉路施工项目情况
+export function getStatCompanyByType(data) {
+  return request({
+    url: '/statistics/sl/statCompanyByType',
+    method: 'post',
+    data: data
+  })
+}
+
 // 涉路施工项目列表
 export function getRoadConstructList(data) {
   return request({

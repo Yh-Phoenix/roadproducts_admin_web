@@ -92,7 +92,8 @@
                         <div class="road-top" id="kuang">
                             <div class="roadTop_one">
                                 <span class="roadTop_span">签发任务总次数</span>
-                                <p class="roadTop_p" id="home_num_font">{{ roadData.totalCnt | formatNum }}</p>
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
+                                    {{ roadData.totalCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
@@ -107,7 +108,8 @@
                             </div>
                             <div class="roadTop_one roadTop_two">
                                 <span class="roadTop_span">已完成次数</span>
-                                <p class="roadTop_p" id="home_num_font">{{ roadData.completedCnt | formatNum }}</p>
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
+                                    {{ roadData.completedCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
@@ -123,8 +125,9 @@
                             <div class="roadTop_one roadTop_three">
                                 <div class="roadTop_three_div">
                                     <span>完成率</span>
-                                    <div><span class="roadTop_three_span" id="home_num_font">{{ roadData.completedRate
-                                    }}</span>%</div>
+                                    <div><span class="roadTop_three_span" id="home_num_font" style="cursor: pointer;"
+                                            @click="tableDialog('xc')">{{ roadData.completedRate
+                                            }}</span>%</div>
                                 </div>
 
                                 <p class="roadTop_p">
@@ -155,7 +158,8 @@
                             <img src="../assets/images/v1.6_home/mileage.png" alt="">
                             <div class="p_list">
                                 <p class="first-p">完成总里程（公里）</p>
-                                <p class="second-p">{{ roadData.completedMile | formatNum }} <span class="first-p">公里</span>
+                                <p class="second-p" style="cursor: pointer;" @click="tableDialog('xc')">{{
+                                    roadData.completedMile | formatNum }} <span class="first-p">公里</span>
                                 </p>
                             </div>
                         </div>
@@ -167,7 +171,9 @@
                         <div class="clear-top" id="kuang">
                             <div class="clearTop_one">
                                 <span class="clearTop_span">总次数(次)</span>
-                                <p class="clearTop_p" id="home_num_font">{{ qzData.totalCnt | formatNum }}</p>
+                                <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('qz')">{{
+                                        qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
 
@@ -186,7 +192,8 @@
                             </div>
                             <div class="clearTop_one clearTop_two">
                                 <span class="clearTop_span">总金额(元)</span>
-                                <p class="clearTop_p" id="home_num_font">{{ qzData.totalAmt | formatNum }}</p>
+                                <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('qz')">{{ qzData.totalAmt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
@@ -201,7 +208,8 @@
                             </div>
                             <div class="clearTop_one clearTop_three">
                                 <span class="clearTop_span">平均作业时间</span>
-                                <p class="clearTop_p"> <span id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟</p>
+                                <p class="clearTop_p" style="cursor: pointer;" @click="tableDialog('qz_pjzy')"> <span
+                                        id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟</p>
                                 <!-- <div class="clearTop-div"></div> -->
                             </div>
                         </div>
@@ -209,7 +217,7 @@
                             <p class="title-p">服务指标</p>
                             <div class="clearMiddle-div">
                                 <div class="rate-div" id="kuang">
-                                    <p class="rate-p">10分钟出发率</p>
+                                    <p class="rate-p" style="cursor: pointer;" @click="tableDialog('qz_cfl')">10分钟出发率</p>
                                     <el-progress class="circle2" type="circle"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
                                         color="#4ffaf8" :stroke-width="4" :width="40"></el-progress>
@@ -230,7 +238,7 @@
 
                                 </div>
                                 <div class="rate-div" id="kuang">
-                                    <p class="rate-p">40分钟到达率</p>
+                                    <p class="rate-p" style="cursor: pointer;" @click="tableDialog('qz_ddl')">40分钟到达率</p>
                                     <el-progress class="circle2" type="circle"
                                         :percentage="qzData.within30To40MinutesReach ? qzData.within30To40MinutesReach * 1 : 0"
                                         color="#f4c157" :stroke-width="4" :width="40"></el-progress>
@@ -327,7 +335,8 @@
                         <div class="pbc-top" id="kuang">
                             <div class="pbcTop_one">
                                 <span class="pbcTop_span">事件总数(起)</span>
-                                <p class="pbcTop_p" id="home_num_font">{{ newPbcData.totalCnt | formatNum }}</p>
+                                <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('pbc_total')">{{ newPbcData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="pbcTop-div">同比：{{newPbcData.cntYoy}}% <i
                                     class="el-icon-top"></i></div> -->
 
@@ -345,7 +354,8 @@
                             </div>
                             <div class="pbcTop_one pbcTop_two">
                                 <span class="pbcTop_span">应收总金额(元)</span>
-                                <p class="pbcTop_p" id="home_num_font">{{ newPbcData.totalAmt | formatNum }}</p>
+                                <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('pbc_ysje')">{{ newPbcData.totalAmt | formatNum }}</p>
                                 <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
                                     class="el-icon-bottom"></i></div> -->
 
@@ -363,7 +373,8 @@
                             </div>
                             <div class="pbcTop_one pbcTop_three">
                                 <span class="pbcTop_span">实收总金额(元)</span>
-                                <p class="pbcTop_p" id="home_num_font">{{ newPbcData.receivedAmount | formatNum }}</p>
+                                <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('pbc_ssje')">{{ newPbcData.receivedAmount | formatNum }}</p>
                                 <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
                                     class="el-icon-bottom"></i></div> -->
                                 <!-- <div class="roadTop_div">
@@ -412,7 +423,8 @@
                             <div class="pbc-top" id="kuang">
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">项目总数</span>
-                                    <p class="pbcTop_p" id="home_num_font">{{ slsgData.totalCnt | formatNum }}</p>
+                                    <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
+                                        @click="tableDialog('slsg')">{{ slsgData.totalCnt | formatNum }}</p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -428,7 +440,8 @@
                                 </div>
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">办理中项目</span>
-                                    <p class="pbcTop_p" id="home_num_font">{{ slsgData.processingCnt | formatNum }}</p>
+                                    <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
+                                        @click="tableDialog('slsg')">{{ slsgData.processingCnt | formatNum }}</p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -444,7 +457,8 @@
                                 </div>
                                 <div class="pbcTop_one pbcTop_two">
                                     <span class="pbcTop_span">已办理项目</span>
-                                    <p class="pbcTop_p" id="home_num_font">{{ slsgData.processedCnt | formatNum }}</p>
+                                    <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
+                                        @click="tableDialog('slsg')">{{ slsgData.processedCnt | formatNum }}</p>
 
 
                                     <!-- <div class="roadTop_div">
@@ -461,7 +475,8 @@
                                 </div>
                                 <div class="pbcTop_one pbcTop_three">
                                     <span class="pbcTop_span">赔(补)偿总收入</span>
-                                    <p class="pbcTop_p" id="home_num_font">{{ slsgData.totalAmt | formatNum }}</p>
+                                    <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
+                                        @click="tableDialog('slsg')">{{ slsgData.totalAmt | formatNum }}</p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -492,7 +507,7 @@
                 <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
             </template>
 
-            <!-- 发送弹窗 -->
+            <!-- 发送弹窗 (废弃)-->
             <div class="send_Dialog">
                 <el-dialog :modal="false" :modal-append-to-body="false" :show-close="false"
                     :visible.sync="sendDialogVisible" width="22%" :before-close="handleCloseSendDialogVisible">
@@ -542,6 +557,33 @@
                 </el-dialog>
             </div>
 
+            <div class="table_dialog">
+                <el-dialog :modal-append-to-body="false" :show-close="false" :visible.sync="tableDialogVisible"
+                    :before-close="handleCloseTableDialogVisible">
+                    <!-- 自定义title -->
+                    <div slot="title" class="header-title">
+                        <span class="title-text">{{ tableDialogTitle }} </span>
+                        <span class="title-close" @click="handleCloseTableDialogVisible">x</span>
+                    </div>
+
+                    <div class="table_div">
+                        <vxe-grid v-if="isTabel" border-color="red" border max-height="600" :loading="table.loading"
+                            :columns="columns" :data="table.datas">
+                        </vxe-grid>
+
+                        <div v-else v-loading="table.loading" class="line_chart" id="line_chart"
+                            style="width: 100%;height: 600px;">
+
+                        </div>
+
+                    </div>
+
+
+                </el-dialog>
+            </div>
+
+
+
         </div>
     </div>
 </template>
@@ -562,6 +604,7 @@ import { getClaimTotalInfo } from '@/api/compensation/anaysis'
 import * as echarts from 'echarts';
 import HeaderTitle from '@/components/HeaderTitle/index2.vue'
 import moment from "moment";
+import { getDicts } from '@/api/system/dict/data'
 
 import {
     getClaim,
@@ -577,12 +620,15 @@ import {
     slTotal,
 } from "@/api/home.js";
 import { getDeptList, getDeptListByUser, getDepartmentList2 } from '@/api/common.js'
-import { getInfo, reqGetCount } from '@/api/clearanceRescue/index.js'
+import { getInfo, reqGetCount, clearRescuePosition, getAverageTime } from '@/api/clearanceRescue/index.js'
+import { getStatTotalList, getStatCompanyByType } from '@/api/roadRelatedConstuction/index.js'
+
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import AnaysisTable from '@/components/AnaysisTable/index2.vue'
 import chinaJSON from '@/utils/sx.json'
 import { vehicleMaintenanceRemind } from "@/api/home";
+import { getComplateRateTable } from '@/api/compensationStatistics'
 
 
 
@@ -613,12 +659,153 @@ export default {
     },
     data() {
         return {
-            polygonPath: [
-                { lng: 112.58, lat: 37.81 },
-                { lng: -112.58, lat: 37.81 },
-                { lng: -112.58, lat: -37.81 },
-                { lng: 112.58, lat: -37.81 }
-            ],
+            // 用来判断展示的是表格还是折线图
+            isTabel: true,
+            // 表格弹窗
+            tableDialogVisible: false,
+            tableDialogTitle: '',
+            // 表格配置
+            table: {
+                loading: true,
+                page: {
+                    total: 0,
+                    perfect: true,
+                },
+                datas: [],
+            },
+            columns: [],
+            // 清障表格标题
+            clearTableColumns: [{
+                title: '清障救援情况',
+                align: 'center',
+                children: [
+                    {
+                        title: '公司名称',
+                        field: 'companyName',
+                        align: 'center'
+                    },
+                    {
+                        title: '清障救援次数',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总次数',
+                                field: 'totalCnt',
+                                align: 'center'
+                            },
+                            {
+                                title: '总清障次数',
+                                align: 'center',
+                                field: 'normalCnt'
+                            },
+                            {
+                                title: '总空驶次数',
+                                align: 'center',
+                                field: 'abnormalCnt'
+                            },
+                        ]
+                    },
+                    {
+                        title: '清障救援金额',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总金额',
+                                align: 'center',
+                                field: 'totalAmt'
+                            },
+                            {
+                                title: '总清障金额',
+                                align: 'center',
+                                field: 'normalAmt'
+                            },
+                            {
+                                title: '总空驶金额',
+                                align: 'center',
+                                field: 'abnormalAmt'
+                            },
+                        ]
+                    },
+                    {
+                        title: '清障救援作业里程',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总里程',
+                                align: 'center',
+                                field: 'totalMile'
+                            },
+                            {
+                                title: '总清障里程',
+                                align: 'center',
+                                field: 'normalMile'
+                            },
+                            {
+                                title: '总空驶里程',
+                                align: 'center',
+                                field: 'abnormalMile'
+                            },
+                        ]
+                    },
+                ]
+            }],
+
+            // 涉路施工表格标题
+            slsgTableColumns: [{
+                title: '涉路施工项目情况',
+                align: 'center',
+                children: [
+                    {
+                        title: '公司名称',
+                        field: 'companyName',
+                        align: 'center'
+                    },
+                    {
+                        title: '涉路施工项目(起)',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '项目总数',
+                                field: 'totalCnt',
+                                align: 'center'
+                            },
+                            {
+                                title: '已办理项目',
+                                align: 'center',
+                                field: 'completedCnt'
+                            },
+                            {
+                                title: '办理中项目',
+                                align: 'center',
+                                field: 'inProgressCnt'
+                            },
+                        ]
+                    },
+                    {
+                        title: '涉路施工项目赔(补)偿收入(万元)',
+                        align: 'center',
+                        children: [
+                            {
+                                title: '总收入',
+                                align: 'center',
+                                field: 'totalAmt'
+                            },
+                            {
+                                title: '已办理项目收入',
+                                align: 'center',
+                                field: 'completedAmt'
+                            },
+                            {
+                                title: '办理中项目收入',
+                                align: 'center',
+                                field: 'inProgressAmt'
+                            },
+                        ]
+                    },
+
+                ]
+            }],
+
             // 时间筛选
             paramsRadio: 'MONTH',
             paramsStartTime: '',
@@ -767,7 +954,291 @@ export default {
     },
     methods: {
 
+        // 设置弹窗折线图的配置项
+        setDialogOption(xData, yData) {
+            this.$nextTick(() => {
 
+                const chartDom = document.getElementById('line_chart');
+                let myChart1 = echarts.init(chartDom);
+                let option = {
+                    textStyle: {
+                        color: 'rgba(255,255,255,0.78)',
+                    },
+                    grid: {
+                        top: '70px',
+                        right: '30px',
+                        bottom: '50px',
+                        left: '40px',
+                    },
+                    tooltip: {
+                        trigger: 'axis',
+                        padding: [10, 15, 10, 15],
+                        backgroundColor: 'rgba(2, 239, 251,0.1)',
+                        borderColor: '#006871',
+                        // width: 55,
+                        position: 'top',
+                        axisPointer: {
+                            type: 'line',
+                            lineStyle: {
+                                width: 0.5,
+                                color: 'rgba(2, 239, 251,0.5)',
+                                cap: 'none',
+                            },
+                        },
+                        textStyle: {
+                            color: 'rgba(255,255,255,1)',
+                            fontSize: 15,
+                        },
+                    },
+                    legend: {
+                        right: 0,
+                        top: '5',
+                        show: true,
+                        itemWidth: 15,
+                        itemHeight: 4,
+                        textStyle: {
+                            color: 'rgba(255,255,255,0.7)'
+                        },
+                    },
+                    dataZoom: [{
+                        type: 'inside', //1平移 缩放
+                        throttle: '50', //设置触发视图刷新的频率。单位为毫秒（ms）。
+                        minValueSpan: 6, //用于限制窗口大小的最小值,在类目轴上可以设置为 5 表示 5 个类目
+                        start: 1, //数据窗口范围的起始百分比 范围是：0 ~ 100。表示 0% ~ 100%。
+                        end: 10, //数据窗口范围的结束百分比。范围是：0 ~ 100。
+                        zoomLock: true, //如果设置为 true 则锁定选择区域的大小，也就是说，只能平移，不能缩放。
+                    }],
+                    xAxis: {
+                        type: 'category',
+                        data: xData,
+                        axisPointer: {
+                            show: true,
+                        },
+                        axisTick: {
+                            show: true,
+                            // alignWithLabel: true,
+                        },
+                        axisLine: {
+                            lineStyle: {
+                                color: '#fff',
+                            }
+                        },
+                        axisLabel: {
+                            fontFamily: 'DIN Alternate-Bold, DIN Alternate',
+                            interval: 0,
+                            rotate: 30
+                        },
+                    },
+                    yAxis: {
+                        type: 'value',
+                        minInterval: 1,
+                        splitLine: {
+                            show: false
+                        },
+                        axisTick: {
+                            show: true,
+                        },
+                        axisLine: {
+                            show: true, //隐藏X轴轴线
+                            lineStyle: {
+                                color: "#fff",
+                                width: 1,
+                            },
+                        },
+                        axisLabel: {
+                            interval: '0',
+                            show: true,
+                            textStyle: {
+                                color: "#BDD8FB",
+                                fontSize: 12,
+                            },
+                        },
+                    },
+                    series: [
+                        {
+                            name: '',
+                            type: 'line',
+                            data: yData,
+                            symbol: 'circle',
+                            symbolSize: 6,
+                            itemStyle: {
+                                normal: {
+                                    color: '#200202',
+                                    borderColor: '#00E4F7',
+                                    borderWidth: 1,
+                                    lineStyle: {
+                                        color: '#00E4F7'
+                                    }
+                                },
+                                emphasis: {
+                                    color: '#00E4F7',
+                                    borderColor: '#00E4F7',
+                                    borderWidth: 2,
+                                }
+                            },
+                            label: {
+                                show: true,
+                                position: "top",
+                                distance: 0,
+                                color: "#fff",
+                                formatter: "{c}",
+                            },
+                            areaStyle: {
+                                origin: 'start',
+                                color: new echarts.graphic.LinearGradient(0, 1, 0, 0, [
+                                    {
+                                        offset: 0,
+                                        color: 'rgba(0,228,247,0.1)'
+                                    },
+                                    {
+                                        offset: 1,
+                                        color: 'rgba(0,228,247,0.5)'
+                                    },
+                                ]),
+                            },
+                        },
+                    ],
+                };
+
+                myChart1.setOption(option);
+            })
+
+        },
+
+
+        // 点击数字打开弹窗
+        async tableDialog(type) {
+            if (!['xc', 'pbc_total'].includes(type)) {
+                this.tableDialogVisible = true
+                this.table.loading = true
+            }
+
+
+            let propsObj = {}
+            // 当时间类型为自定义时需要处理开始和结束时间
+            if (this.paramsRadio == 'CUSTOM') {
+                // 有些接口开始时间字段是 startTime 有些是beginTime
+                propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
+                propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
+                propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+            }
+            propsObj = { ...this.formInline, ...propsObj }
+
+            switch (type) {
+                case 'xc':
+                    this.$router.push({
+                        path: 'roadSecurity/analysis',
+                    })
+                    break;
+                case 'qz':
+                    this.isTabel = true
+                    this.columns = this.clearTableColumns
+                    clearRescuePosition({ ...propsObj }).then(res => {
+                        this.table.datas = res.data
+                    })
+                    break;
+
+                case 'qz_pjzy':
+                case 'qz_cfl':
+                case 'qz_ddl':
+                    this.isTabel = false
+                    propsObj = {
+                        ...propsObj,
+                        isAvgOperationTime: type == 'qz_pjzy' ? true : undefined,
+                        isDepartureRate: type == 'qz_cfl' ? true : undefined,
+                        isArrivalRate: type == 'qz_ddl' ? true : undefined,
+                    }
+                    const res = await getAverageTime(propsObj)
+                    let arrx = []
+                    let arry = []
+                    res.data.map((item) => {
+                        arrx.push(item.name)
+                        arry.push(item.data)
+                    })
+
+                    this.setDialogOption(arrx, arry)
+
+
+                    break;
+
+                // 赔补偿总金额
+                case 'pbc_total':
+
+                    this.$router.push({ path: `/compensationManagement/list`, query: { ...propsObj, anaysis: 1, status: '4' } })
+
+                    break;
+                // 赔补偿应收金额 , 实收金额
+                case 'pbc_ysje':
+                case 'pbc_ssje':
+                    this.isTabel = true
+                    this.columns = [
+                        {
+                            title: "路产赔补偿情况",
+                            align: "center",
+                            children: [
+                                {
+                                    title: "公司名称",
+                                    align: "center",
+                                    field: 'companyDesc'
+                                },
+                                {
+                                    title: "路产赔补偿事件(起)",
+                                    align: "center",
+                                    field: 'thisClaimCnt'
+                                },
+                                {
+                                    title: "已办结事件(起)",
+                                    align: "center",
+                                    field: 'thisHandleCnt'
+                                },
+                                {
+                                    title: "办结率",
+                                    align: "center",
+                                    field: 'thisHandleRate'
+                                },
+                                {
+                                    title: "应收金额(元)",
+                                    align: "center",
+                                    field: 'thisTotalAmount'
+                                },
+                                {
+                                    title: "已收金额(元)",
+                                    align: "center",
+                                    field: 'thisReceivedAmount'
+                                },
+                                {
+                                    title: "未收金额(元)",
+                                    align: "center",
+                                    field: 'thisUnReceivedAmount'
+                                },
+                                {
+                                    title: "赔付率",
+                                    align: "center",
+                                    field: 'thisRate'
+                                },
+                            ]
+                        },
+                    ]
+                    getComplateRateTable({ ...propsObj, startTime: propsObj.timeType == 'CUSTOM' ? propsObj.startTime + ' 00:00:00' : propsObj.startTime }).then(res => {
+                        this.table.datas = res.data
+                    })
+                    break;
+
+                case 'slsg':
+                    this.isTabel = true
+                    this.columns = this.slsgTableColumns
+                    getStatTotalList({ ...propsObj }).then(res => {
+                        this.table.datas = res.data
+                    })
+                    break;
+
+                default:
+                    break;
+            }
+
+
+            this.table.loading = false
+        },
 
         changeTime() {
 
@@ -776,6 +1247,7 @@ export default {
             }
         },
 
+        // 发送维护类型
         sendVehicleMaintenanceRemind() {
             let user = this.$store.getters.userInfo
             // console.log(user);
@@ -831,6 +1303,11 @@ export default {
             }
 
 
+        },
+
+        handleCloseTableDialogVisible() {
+            // 表格弹窗关闭
+            this.tableDialogVisible = false
         },
 
         handleCloseSendDialogVisible() {
@@ -893,9 +1370,49 @@ export default {
                 item.value = item.data
                 return item
             })
+            echarts.init(document.getElementById('bottom-echarts')).off('click')
             // console.log(pieData);
             pie3DThree.init(document.getElementById('bottom-echarts'))
             pie3DThree.show(pieData)
+            // 给echart图绑点击事件
+            echarts.init(document.getElementById('bottom-echarts')).on('click', (data) => {
+
+                // console.log(data);
+                // 不是点击事件就不执行
+                // if (data.event.type != "click") {
+                //     return
+                // }
+
+                let obj = pieData.find(t => t.name == data.seriesName)
+                if (obj) {
+                    // 获取清障救援类型字典数据
+                    getDicts('qzjy_qzlx').then(res => {
+
+                        let arr = res.data.filter(t => t.dictLabel == obj.name)
+                        let propsObj = {}
+                        // 当时间类型为自定义时需要处理开始和结束时间
+                        if (this.paramsRadio == 'CUSTOM') {
+                            // 有些接口开始时间字段是 startTime 有些是beginTime
+                            propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
+                            propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
+                            propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+                        }
+                        propsObj = { ...this.formInline, ...propsObj }
+
+                        if (arr.length == 0) {
+                            this.$router.push({ path: `/clearanceRescue/query`, query: { ...propsObj, qzlxType: 0, anaysis: 1, status: '6' } })
+                        } else {
+                            this.$router.push({ path: `/clearanceRescue/query`, query: { ...propsObj, qzlxType: arr[0].dictValue, anaysis: 1, status: '6' } })
+                        }
+
+
+                    })
+
+
+
+                }
+            })
+
             this.clearLoading = false
         },
         // 路网巡查数据和饼图
@@ -925,25 +1442,37 @@ export default {
             pie3D.show(pie3DData)
 
             // // 给echart图绑点击事件
-            // echarts.init(document.getElementById('road-middle')).on('click', (data) => {
+            echarts.init(document.getElementById('road-middle')).on('click', (data) => {
 
-            //     // 不是点击事件就不执行
-            //     if (data.event.type!="click") {
-            //         return
-            //     }
+                // 不是点击事件就不执行
+                if (data.event.type != "click") {
+                    return
+                }
 
-            //     // console.log(data);
-            //     if (data.name == '未发现问题巡查次数' || data.name == '发现问题巡查次数') {
+                // console.log(data);
+                if (data.name == '未发现问题巡查次数' || data.name == '发现问题巡查次数') {
 
-            //         this.$router.push({
-            //             path: '/roadSecurity/roadSecurityQuery',
-            //             query: {
-            //                 hasAbnormal: data.name == '未发现问题巡查次数' ? 0 : 1
-            //             }
-            //         })
+                    let propsObj = {}
+                    // 当时间类型为自定义时需要处理开始和结束时间
+                    if (this.paramsRadio == 'CUSTOM') {
+                        // 有些接口开始时间字段是 startTime 有些是beginTime
+                        propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
+                        propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
+                        propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+                    }
+                    propsObj = { ...this.formInline, ...propsObj }
 
-            //     }
-            // })
+                    this.$router.push({
+                        path: '/roadSecurity/roadSecurityQuery',
+                        query: {
+                            ...propsObj,
+                            anaysis: 1,
+                            hasAbnormal: data.name == '未发现问题巡查次数' ? 0 : 1
+                        }
+                    })
+
+                }
+            })
 
 
             this.roadLoading = false
@@ -1169,6 +1698,42 @@ export default {
             pie3DTwo.show(pieData)
             // this.pbcEcharts = echarts.init(document.getElementById('pbc-echarts'));
             // this.pbcEcharts.setOption(this.pbcEchartsInit(pieData))
+
+            // // 给echart图绑点击事件
+            echarts.init(document.getElementById('pbc-echarts')).on('click', (data) => {
+
+                // 不是点击事件就不执行
+                if (data.event.type != "click") {
+                    return
+                }
+
+                let obj = pieData.find(t => t.name == data.seriesName)
+                if (obj) {
+                    // 获取清障救援类型字典数据
+                    getDicts('accident_type').then(res => {
+
+                        let arr = res.data.filter(t => t.dictLabel == obj.name)
+                        let propsObj = {}
+                        // 当时间类型为自定义时需要处理开始和结束时间
+                        if (this.paramsRadio == 'CUSTOM') {
+                            // 有些接口开始时间字段是 startTime 有些是beginTime
+                            propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
+                            propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
+                            propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+                        }
+                        propsObj = { ...this.formInline, ...propsObj }
+                        this.$router.push({ path: `/compensationManagement/list`, query: { ...propsObj, accidentType: arr[0].dictValue, anaysis: 1, status: '4' } })
+
+
+
+                    })
+
+
+
+                }
+
+                console.log(data);
+            })
 
             this.pbcLoading = false
         },
@@ -1415,6 +1980,75 @@ export default {
 
                 ]
 
+
+            })
+
+            echarts.init(document.getElementById('roadRight_echarts')).off('click')
+
+            // // 给echart图绑点击事件
+            echarts.init(document.getElementById('roadRight_echarts')).on('click', (data) => {
+
+                // 不是点击事件就不执行
+                if (data.event.type != "click") {
+                    return
+                }
+                let obj = pieleftData.find(t => t.name == data.name)
+                if (obj) {
+                    // 获取清障救援类型字典数据
+                    getDicts('road_construct_type').then(res => {
+
+                        let arr = res.data.filter(t => t.dictLabel == obj.name)
+                        let propsObj = {}
+                        // 当时间类型为自定义时需要处理开始和结束时间
+                        if (this.paramsRadio == 'CUSTOM') {
+                            // 有些接口开始时间字段是 startTime 有些是beginTime
+                            propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
+                            propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
+                            propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+                        }
+                        propsObj = { ...this.formInline, ...propsObj }
+
+                        this.isTabel = true
+                        this.columns = [{
+                            title: obj.name + '类型-涉路施工项目情况',
+                            align: 'center',
+                            children: [
+                                {
+                                    title: '公司名称',
+                                    field: 'companyName',
+                                    align: 'center'
+                                },
+                                {
+                                    title: '办理中项目(起)',
+                                    align: 'center',
+                                    field: 'inProgressCnt',
+                                },
+                                {
+                                    title: '已办理项目(起)',
+                                    align: 'center',
+                                    field: 'completedCnt',
+                                },
+                                {
+                                    title: '项目总数',
+                                    align: 'center',
+                                    field: 'totalCnt',
+                                },
+
+                            ]
+                        }]
+                        this.tableDialogVisible = true
+                        this.table.loading = true
+                        getStatCompanyByType({ ...propsObj, type: arr[0].dictValue }).then(res => {
+                            this.table.datas = res.data
+                        })
+                        this.table.loading = false
+
+
+                    })
+
+
+
+                }
 
             })
 
@@ -2352,6 +2986,175 @@ export default {
 </style>
 
 <style lang="scss" scoped>
+// 表格弹窗
+.table_dialog::v-deep .el-dialog__wrapper {
+    // background-color: rgba(255, 255, 255, 0) !important;
+
+    .el-dialog {
+        background-color: transparent;
+        background-image: url('../assets/images/v1.6_home/video_kuang.png');
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+
+        &:not(.is-fullscreen) {
+            margin-top: 20vh !important;
+
+        }
+
+        /*修改表头背景色*/
+        .vxe-table--header-wrapper,
+        .vxe-header--row,
+        .vxe-table--header {
+            background-color: #03357c;
+        }
+
+        /*调整表格 单元格背景颜色*/
+        .vxe-table .vxe-table--body-wrapper,
+        .vxe-table .vxe-table--footer-wrapper {
+            background-color: #002c6b;
+        }
+
+        /*调整表格文字及位置*/
+        .vxe-table .vxe-body--column,
+        .vxe-table .vxe-footer--column,
+        .vxe-table .vxe-header--column {
+            position: relative;
+            line-height: 24px;
+            text-align: center;
+            color: #ffffff;
+            background-color: #002c6b;
+
+        }
+
+        /*调整表头首行  line 的颜色*/
+        .vxe-table .vxe-table--header-wrapper .vxe-table--header-border-line {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 0;
+            border-bottom: 1px solid #e8eaec;
+        }
+
+        .vxe-body--row.row--hover {
+            background-color: rgba(255, 255, 255, 0.3) !important;
+        }
+
+        .vxe-table--main-wrapper .vxe-table--body-wrapper {
+
+            min-height: 0 !important;
+        }
+
+        /*表格滚动条样式*/
+        .vxe-table--body-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .vxe-table--body-wrapper::-webkit-scrollbar-thumb {
+            border-radius: 5px;
+            height: 50px;
+            background-color: #5C6974 !important;
+            border-radius: 30px !important;
+        }
+
+        .vxe-table--body-wrapper::-webkit-scrollbar-track {
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+            border-radius: 2px;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+
+        .vxe-table.border--default .vxe-table--header-wrapper,
+        .vxe-table.border--full .vxe-table--header-wrapper,
+        .vxe-table.border--outer .vxe-table--header-wrapper {
+            background-color: #113238;
+
+        }
+
+        /*有垂直 垂直下拉时  右上角处多出块状 背景色调整*/
+        .vxe-table--header-wrapper {
+            background-color: transparent !important;
+        }
+
+
+        .el-dialog__header {
+            // height: 0;
+            // padding: 0;
+            padding-top: 30px;
+            padding-bottom: 0;
+
+            .header-title {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                .title-text {
+                    font-size: 16px;
+                    color: #FFFFFF;
+                    font-weight: bold;
+                }
+
+                .title-close {
+                    border-radius: 50%;
+                    border: 1px solid #2F7EF5;
+                    color: #2F7EF5;
+                    padding: 0 8px;
+                    text-align: center;
+                    cursor: pointer;
+                }
+            }
+
+
+        }
+
+        .el-dialog__body {
+            padding: 10px 20px;
+            color: #a8c0e1;
+
+            .table_div {
+                padding: 15px;
+            }
+
+            .el_body_content {
+                .dialog_title {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 16px;
+                    border-bottom: 1px solid rgba(255, 255, 255, .2);
+                    padding-bottom: 8px;
+
+
+                }
+
+
+            }
+        }
+
+        .el-dialog__footer {
+            display: flex;
+            justify-content: center;
+
+            .dialog-footer {
+                display: flex;
+
+                .dialog-footer_btn {
+                    color: #fff;
+                    border-radius: 999px;
+                    padding: 3px 15px;
+                    border: 3px solid #1c53a2;
+                    cursor: pointer;
+                }
+
+                .black_btn {
+                    margin-right: 8px;
+                }
+            }
+
+        }
+    }
+
+}
+
+
 // 发送弹窗
 .send_Dialog ::v-deep .el-dialog__wrapper {
     // 遮罩层透明度

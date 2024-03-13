@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询部门列表
+// 查询部门列表(不带分页)
 export function listDept(query) {
   return request({
     url: '/system/dept/list',
@@ -8,6 +8,26 @@ export function listDept(query) {
     params: query
   })
 }
+
+// 查询部门列表(带分页)
+export function getDeptList(data) {
+  return request({
+    url: '/roadProducts/dept/deptList',
+    method: 'post',
+    data: data
+  })
+}
+
+// 查询部门列表导出
+export function deptListExport(data) {
+  return request({
+    url: '/roadProducts/dept/deptListExport',
+    method: 'post',
+    data: data
+  })
+}
+
+
 
 // 查询部门列表（排除节点）
 export function listDeptExcludeChild(deptId) {
