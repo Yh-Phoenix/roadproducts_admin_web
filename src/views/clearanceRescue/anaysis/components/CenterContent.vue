@@ -273,10 +273,10 @@ export default {
             let { startTime, endTime } = this.getBusinessTime()
             let arr = this.clearDict.filter(t => t.dictLabel == data)
             if (arr.length == 0) {
-                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:0,anaysis:1,startTime, endTime,status:'6'}})
+                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:0,anaysis:1,createBeginTime:startTime, createEndTime:endTime,status:'6'}})
                 // qzlxType=0
             } else {
-                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:arr[0].dictValue,anaysis:1,startTime, endTime,status:'6'}})
+                this.$router.push({path:`/clearanceRescue/query`,query:{...this.query,qzlxType:arr[0].dictValue,anaysis:1,createBeginTime:startTime, createEndTime:endTime,status:'6'}})
                 // qzlxType=${arr[0].dictValue}
             }
         },
