@@ -132,18 +132,31 @@ export const constantRoutes = [
     ]
   },
 
-    // 路产台账详情页
-    {
-      path: '/propertyInfo/list',
-      component: Layout,
-      redirect: 'details',
-      children: [
-        {
-          path: '/propertyInfo/list',
-          component: () => import('@/views/propertyInfo/ledgerList/list.vue'),
-        },
-      ]
-    },
+  // 路产台账详情页
+  {
+    path: '/propertyInfo/list',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/propertyInfo/list',
+        component: () => import('@/views/propertyInfo/ledgerList/list.vue'),
+      },
+    ]
+  },
+
+  // 清障补录
+  {
+    path: '/clearanceRescue/supplementary',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/clearanceRescue/supplementary',
+        component: () => import('@/views/clearanceRescue/supplementary.vue'),
+      },
+    ]
+  },
 
 
   //   {

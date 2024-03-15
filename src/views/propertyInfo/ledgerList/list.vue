@@ -246,11 +246,15 @@ export default {
   created() {
     if (this.$route.query.companyId) {
       this.formInline.companyId = Number(this.$route.query.companyId)
+      // this.setInput('附属设施')
       this.setZDID(this.$route.query.companyId)
+    }
+    if (this.$route.query.roadTypeCode) {
+      this.formInline.roadTypeCode = this.$route.query.roadTypeCode
     }
 
     if (this.$route.query.orgId) {
-      this.formInline.orgId =  Number(this.$route.query.orgId)
+      this.formInline.orgId = Number(this.$route.query.orgId)
     }
 
     if (this.$route.query.roadDesc) {
@@ -325,7 +329,8 @@ export default {
     },
     setInput(e) {
       // 清空部门选择
-      this.DWList = []
+      // this.DWList = []
+      // this.formInline.orgId = null;
       this.cascaderKey = 0
       for (let i = 0; i < this.typeList.length; i++) {
         if (this.typeList[i].label == e) {
@@ -335,7 +340,7 @@ export default {
         }
       }
       // console.log(e);
-      this.resetForm('ruleForm');
+      // this.resetForm('ruleForm');
       setTimeout(() => {
         this.onSubmit();
       }, 500);
@@ -367,9 +372,9 @@ export default {
           companyId: this.formInline.companyId,
           roadCode: this.formInline.roadCode,
           tunnelLengthTypeId: this.formInline.tunnelLengthTypeId,
-          roadTypeName:'102',
-          relationId:'102',
-          roadId:undefined
+          roadTypeName: '102',
+          relationId: '102',
+          roadId: undefined
         });
       }
       if (this.formInline.roadTypeCode == "桥梁") {
@@ -382,8 +387,8 @@ export default {
           companyId: this.formInline.companyId,
           roadCode: this.formInline.roadCode,
           upAndDownDirectionId: this.formInline.upAndDownDirectionId,
-          relationId:'106',
-          roadId:undefined
+          relationId: '106',
+          roadId: undefined
         });
       }
       if (this.formInline.roadTypeCode == "涵洞通道") {

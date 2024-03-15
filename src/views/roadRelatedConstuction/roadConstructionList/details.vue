@@ -650,6 +650,7 @@ export default {
     // 在线预览
     handlePreviewDoc(id, url, name) {
       console.log(id);
+      this.pageNum = 1
       this.fileObj.id = id
       this.fileObj.name = name
       this.fileUrl = process.env.VUE_APP_BASE_API + url

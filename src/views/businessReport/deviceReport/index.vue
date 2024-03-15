@@ -189,7 +189,8 @@ export default {
         query: {
           companyId: data.companyId,
           orgId: data.deptId,
-          roadDesc:this.isSecondShow?data.roadDesc:undefined
+          roadDesc:this.isSecondShow?data.roadDesc:undefined,
+          roadTypeCode:'附属设施'
         }
       })
     },

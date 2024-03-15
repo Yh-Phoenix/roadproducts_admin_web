@@ -1063,7 +1063,7 @@ export default {
     // 文档在线预览
     documentPreview(data) {
       let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1])
-
+      this.pageNum = 1
       // 除去以上几种文件格式 其他的点击就下载
       if (!flag) {
         this.downloadGet(

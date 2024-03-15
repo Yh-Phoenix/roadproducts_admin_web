@@ -45,10 +45,10 @@
             </el-select>
           </el-form-item>
           <el-form-item label="部门名称" prop="orgId">
-            <el-cascader @change="handleChange" @focus="setOrgIsNull" v-model="formInline.orgId" clearable popper-class="cascader"
-              ref="cascader" :key="cascaderKey" :options="DWList"
+            <el-cascader @change="handleChange" @focus="setOrgIsNull" v-model="formInline.orgId" clearable
+              popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList"
               :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
-          <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable placeholder="请选择">
+            <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable placeholder="请选择">
               <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                 :value="item.deptId"></el-option>
                 </el-select> -->
@@ -75,11 +75,13 @@
 
 
       <el-row style="margin: 40px 0 20px;">
-        <el-button @click="setAdd" icon="el-icon-plus" type="primary" v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
+          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
       </el-row>
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas" class="mytable-scrollbar">
+        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas"
+        class="mytable-scrollbar">
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
@@ -431,6 +433,21 @@ export default {
   },
 
   created() {
+
+    if (this.$route.query.companyId) {
+      this.formInline.companyId = Number(this.$route.query.companyId)
+      this.setZDID(this.$route.query.companyId)
+    }
+
+    if (this.$route.query.orgId) {
+      this.formInline.orgId = Number(this.$route.query.orgId)
+    }
+
+    if (this.$route.query.roadDesc) {
+      this.formInline.roadDesc = this.$route.query.roadDesc
+    }
+
+
     this.initData();
     this.typeList = this.list
     if (this.list) {
@@ -755,5 +772,4 @@ export default {
 .r_page {
   padding: 20px;
 }
-
 </style>

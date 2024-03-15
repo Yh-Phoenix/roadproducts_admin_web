@@ -905,6 +905,7 @@ export default {
       this.fileUrl = process.env.VUE_APP_BASE_API + url
       this.pdfscale = 1
       this.perviewFile = true
+      this.pageNum = 1
     },
     //   全部文书下载
     allDocDownLoad() {

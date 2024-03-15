@@ -545,6 +545,7 @@ export default {
       this.roadList.map(t => {
         if (t.roadDesc == v) {
           this.ruleForm.roadCode = t.roadCode
+          this.ruleForm.roadId = t.id
         }
       })
     },

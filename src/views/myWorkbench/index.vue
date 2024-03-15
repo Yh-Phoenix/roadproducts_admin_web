@@ -1020,7 +1020,7 @@ export default {
         documentPreview(data) {
             // console.log(data);
             let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1])
-
+            this.pageNum = 1
             // 除去以上几种文件格式 其他的点击就下载
             if (!flag) {
                 this.downloadGet(
@@ -1040,6 +1040,7 @@ export default {
         // 消息在线预览
         handlePreview(data, type = undefined) {
             let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1])
+            this.pageNum = 1
 
             // 除去以上几种文件格式 其他的点击就下载
             if (!flag) {
@@ -1059,7 +1060,7 @@ export default {
 
         // 消息详情
         messageDetails(item) {
-            console.log(item);
+            // console.log(item);
             // 如果是文档新增文件的消息 就直接预览 不需要打开详情
             if (item.businessType == "NEW_FILE") {
                 // 如果没有文件 或者文件被删除了 就提示一下

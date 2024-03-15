@@ -755,6 +755,7 @@ export default {
           for (let i = 0; i < this.roadList.length; i++) {
             if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
               this.ruleForm.roadDesc = this.roadList[i].roadDesc;
+              this.ruleForm.roadId = this.roadList[i].id;
               break;
             }
           }
