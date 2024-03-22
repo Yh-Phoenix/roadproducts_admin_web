@@ -12,8 +12,9 @@
 
       <slot></slot>
       <el-row style="padding: 40px 0 20px;">
-        <el-button  @click="setAdd" icon="el-icon-plus" type="primary" v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
-        </el-row>
+        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
+          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+      </el-row>
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="roadTypeName == '互通' ? columns : columns2"
@@ -30,11 +31,13 @@
         </template>
 
         <template #startLineMileage="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.startLineKmLevel?'k'+r.startLineKmLevel: r.startLineKmLevel}}{{ r.startLineMLevel ?'+'+r.startLineMLevel:r.startLineMLevel}}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.startLineKmLevel ? 'k' + r.startLineKmLevel : r.startLineKmLevel }}{{
+            r.startLineMLevel ? '+' + r.startLineMLevel : r.startLineMLevel }}</p>
         </template>
 
         <template #endLineMileage="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.endLineKmLevel?'k'+r.endLineKmLevel: r.endLineKmLevel}}{{ r.endLineMLevel ?'+'+r.endLineMLevel:r.endLineMLevel}}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.endLineKmLevel ? 'k' + r.endLineKmLevel : r.endLineKmLevel }}{{
+            r.endLineMLevel ? '+' + r.endLineMLevel : r.endLineMLevel }}</p>
         </template>
 
         <template #highWayWidth="{ row }">
@@ -60,7 +63,7 @@
 </template>
 
 <script>
-import { reqlistRoadInfoByType, reqUnMainRoadInfoDel,getUnMainLinkInfo } from "@/api/propertyInfo";
+import { reqlistRoadInfoByType, reqUnMainRoadInfoDel, getUnMainLinkInfo } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 const detailsNoDialog = () => import("./detailsNo");
 export default {
@@ -188,6 +191,13 @@ export default {
           align: "center",
         },
         {
+          title: "创建时间",
+          field: "createTime",
+          align: "center",
+          width: 150,
+
+        },
+        {
           title: "操作",
           slots: { default: "option" },
           align: "center",
@@ -228,6 +238,12 @@ export default {
           title: "连接线宽度",
           field: "linkWidth",
           align: "center",
+        },
+        {
+          title: "创建时间",
+          field: "createTime",
+          align: "center",
+          width: 150,
         },
         {
           title: "操作",
@@ -284,7 +300,7 @@ export default {
         type: "warning",
       })
         .then(() => {
-          
+
           reqUnMainRoadInfoDel(row.id)
             .then((res) => {
               // console.log({
@@ -330,7 +346,7 @@ export default {
 
     async getData(data) {
       this.table.loading = true;
- 
+
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -349,7 +365,7 @@ export default {
           param[key] = data[key]
         }
       }
-   
+
       // console.log(param);
       // const res = await reqlistRoadInfoByType(param);
       const res = await getUnMainLinkInfo(param);
@@ -366,5 +382,4 @@ export default {
   background-color: #fff;
   min-height: 0;
 }
-
 </style>

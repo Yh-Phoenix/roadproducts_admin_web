@@ -21,22 +21,27 @@
 
                             <div class="message_content_left">
                                 <div class="top_message">
-                                        <!-- <i :class="{ message_icon:t.isRead,message_iconred:!t.isRead}"></i> -->
-                                        <div :class="t.isRead?'':'message_icon'" style="display: flex; align-items: center; justify-content: center;">
-                                            <img  src="@/assets/message.png" style="margin-right: 6px;"/>
-                                        </div>
-                                        <!-- <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span> -->
-                                        <span class="message_text" style="font-weight: 900;" :title="t.title">{{ t.title }}</span>
-                                        <div style="height: 28px;"><el-tag :type="t.businessTypeDesc =='管理文件'?'':'warning'">{{t.businessTypeDesc}}</el-tag></div>
+                                    <!-- <i :class="{ message_icon:t.isRead,message_iconred:!t.isRead}"></i> -->
+                                    <div :class="t.isRead ? '' : 'message_icon'"
+                                        style="display: flex; align-items: center; justify-content: center;">
+                                        <img src="@/assets/message.png" style="margin-right: 6px;" />
+                                    </div>
+                                    <!-- <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span> -->
+                                    <span class="message_text" style="font-weight: 900;" :title="t.title">{{ t.title
+                                    }}</span>
+                                    <div style="height: 28px;"><el-tag
+                                            :type="t.businessTypeDesc == '管理文件' ? '' : 'warning'">{{ t.businessTypeDesc
+                                            }}</el-tag>
+                                    </div>
                                 </div>
                                 <div class="bottom_message_information">
                                     <span>发送人：{{ t.senderName }}</span>
                                     <span>发送时间：{{ t.createTime }}</span>
                                 </div>
                             </div>
-                            
+
                             <div style="height: 100%;">
-                                <div style="height: 28px;"><el-tag v-if="t.isTop=='1'" type="danger">置顶</el-tag></div>
+                                <div style="height: 28px;"><el-tag v-if="t.isTop == '1'" type="danger">置顶</el-tag></div>
                                 <div class="message_content_right" @click="messageDetails(t)">查看</div>
                             </div>
 
@@ -412,7 +417,7 @@
     pageTotalNum }}
                     </div>
                 </div>
-                <div :style="{ height: '70vh', overflow: 'auto' }"  @scroll="handleBottomScroll" ref="scrollBootmContainer">
+                <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll" ref="scrollBootmContainer">
                     <vue-office-docx id="print-hz" ref="wordContent"
                         v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
                         style="height: auto;" />
@@ -611,51 +616,51 @@ export default {
     },
 
     methods: {
-    // 上方滚动翻页
-    handleScroll(e){
-      if(this.fileUrl.split('.')[1] != 'pdf') return
-      const scrollContainer = this.$refs.scrollContainer;
-      if(e.target.scrollTop === 0 && this.pageNum>1){
-        this.pageNum = this.pageNum-1
-        scrollContainer.scrollTo(0,50);
-      }
-      if(this.pageNum>= this.pageTotalNum) return
-      const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
-      if(bottomOfContainer){
-        this.pageNum = this.pageNum+1
-        scrollContainer.scrollTo(0,50);
-      }
-    },
-    // 下方滚动翻页
-    handleBottomScroll(e){
-      if(this.documentFileUrl.split('.')[1] != 'pdf') return
-      const scrollContainer = this.$refs.scrollBootmContainer;
-      if(e.target.scrollTop === 0 && this.pageNum>1){
-        this.pageNum = this.pageNum-1
-        scrollContainer.scrollTo(0,50);
-      }
-      if(this.pageNum>= this.pageTotalNum) return
-      const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
-      if(bottomOfContainer){
-        this.pageNum = this.pageNum+1
-        scrollContainer.scrollTo(0,50);
-      }
-    },
-    // 弹窗滚动翻页
-    handleDiaScroll(e){
-      if(this.fileUrl.split('.')[1] != 'pdf') return
-      const scrollContainer = this.$refs.scrollDiaContainer;
-      if(e.target.scrollTop === 0 && this.pageNum>1){
-        this.pageNum = this.pageNum-1
-        scrollContainer.scrollTo(0,50);
-      }
-      if(this.pageNum>= this.pageTotalNum) return
-      const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
-      if(bottomOfContainer){
-        this.pageNum = this.pageNum+1
-        scrollContainer.scrollTo(0,50);
-      }
-    },
+        // 上方滚动翻页
+        handleScroll(e) {
+            if (this.fileUrl.split('.')[1] != 'pdf') return
+            const scrollContainer = this.$refs.scrollContainer;
+            if (e.target.scrollTop === 0 && this.pageNum > 1) {
+                this.pageNum = this.pageNum - 1
+                scrollContainer.scrollTo(0, 50);
+            }
+            if (this.pageNum >= this.pageTotalNum) return
+            const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
+            if (bottomOfContainer) {
+                this.pageNum = this.pageNum + 1
+                scrollContainer.scrollTo(0, 50);
+            }
+        },
+        // 下方滚动翻页
+        handleBottomScroll(e) {
+            if (this.documentFileUrl.split('.')[1] != 'pdf') return
+            const scrollContainer = this.$refs.scrollBootmContainer;
+            if (e.target.scrollTop === 0 && this.pageNum > 1) {
+                this.pageNum = this.pageNum - 1
+                scrollContainer.scrollTo(0, 50);
+            }
+            if (this.pageNum >= this.pageTotalNum) return
+            const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
+            if (bottomOfContainer) {
+                this.pageNum = this.pageNum + 1
+                scrollContainer.scrollTo(0, 50);
+            }
+        },
+        // 弹窗滚动翻页
+        handleDiaScroll(e) {
+            if (this.fileUrl.split('.')[1] != 'pdf') return
+            const scrollContainer = this.$refs.scrollDiaContainer;
+            if (e.target.scrollTop === 0 && this.pageNum > 1) {
+                this.pageNum = this.pageNum - 1
+                scrollContainer.scrollTo(0, 50);
+            }
+            if (this.pageNum >= this.pageTotalNum) return
+            const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
+            if (bottomOfContainer) {
+                this.pageNum = this.pageNum + 1
+                scrollContainer.scrollTo(0, 50);
+            }
+        },
         // 打印
         pdfPrintAll() {
             if (this.fileUrl.split('.')[1] == 'pdf') {
@@ -1060,9 +1065,9 @@ export default {
 
         // 消息详情
         messageDetails(item) {
-            // console.log(item);
+            console.log(item);
             // 如果是文档新增文件的消息 就直接预览 不需要打开详情
-            if (item.businessType == "NEW_FILE") {
+            if (item.businessType == "NEW_FILE" || (item.attachList && item.attachList.length > 0)) {
                 // 如果没有文件 或者文件被删除了 就提示一下
                 if (!item.attachList || item.attachList.length <= 0) {
                     this.$message({
@@ -1113,7 +1118,7 @@ export default {
         async getDocumentList() {
             this.documentManageLoading = true
 
-            let { rows } = await getStandardizationList({ modelName: 'bzwd',attchType: "1,2,4,6" })
+            let { rows } = await getStandardizationList({ modelName: 'bzwd', attchType: "1,2,4,6" })
 
             // let modelNameList = ['lwxc', 'qzjy', 'lcpbc', 'slsg']
             // 过滤出文档列表
@@ -1306,7 +1311,7 @@ export default {
 
             .card {
                 flex: 1;
-                 //width: 49.5%;
+                //width: 49.5%;
                 background-color: #fff;
                 margin-top: 15px;
                 height: 420px;
@@ -1367,6 +1372,7 @@ export default {
                                 font-weight: bold;
                                 display: flex;
                                 align-items: center;
+
                                 .message_icon {
                                     // display: inline-block;
                                     // width: 14px;
@@ -1388,6 +1394,7 @@ export default {
                                         border-radius: 50%;
                                     }
                                 }
+
                                 .message_iconred {
                                     display: inline-block;
                                     width: 14px;
@@ -1410,6 +1417,7 @@ export default {
                                         border-radius: 50%;
                                     }
                                 }
+
                                 .message_text {
                                     max-width: 600px;
                                     overflow: hidden;
@@ -1456,7 +1464,8 @@ export default {
 
                                     }
                                 }
-                                .message_top_text{
+
+                                .message_top_text {
                                     max-width: 600px;
                                     overflow: hidden;
                                     white-space: nowrap;
@@ -1479,7 +1488,7 @@ export default {
                         }
 
                         .message_content_right {
-                            margin:8px 16px;
+                            margin: 8px 16px;
                             // margin-left: 15px;
                             color: #017aeb;
                             font-size: 14px;

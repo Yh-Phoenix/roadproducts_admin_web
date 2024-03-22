@@ -88,6 +88,9 @@
       <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
         stripe border :height="tableHeight" @page-change="handlePageChange" :pager-config="table.page"
         :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
+        <template #clearanceTypeDesc="{ row }">
+          <div class="qzlx_type" :class="'qzlx_type' + row.clearanceType">{{ row.clearanceTypeDesc }}</div>
+        </template>
         <template #rescuedWreckerNumber="{ row }">
           <div v-for="(item, index) in  row.rescueVehicleList" :key="index">
             {{ item.rescuedWreckerNumber }}
@@ -261,6 +264,209 @@
     </el-row>
 
 
+    <el-dialog class="process_orders_dialog" :visible.sync="detailsDialog" size="full" width="40%" :title="'工单详情页'"
+      top="20vh">
+
+      <el-form ref="detailsDialog" :model="detailsDialogData" label-width="auto">
+
+        <div class="details_dialog_head">
+          <img src="../../assets/icons/wendang.jpg" alt="">
+          <div class="work_order_num">
+            工单编号：{{ detailsDialogData.workNumber }}
+          </div>
+
+          <div class="status_text" :class="'status_text' + detailsDialogData.status">
+            {{ detailsDialogData.statusName }}
+          </div>
+        </div>
+
+
+        <div class="info">
+
+          <div class="work_info">
+            <div class="item">
+              信息来源：{{ detailsDialogData.sourceValue }}
+            </div>
+            <div class="item">
+              单位名称：{{ detailsDialogData.company }}
+            </div>
+            <div class="item">
+              创建时间：{{ detailsDialogData.createTime }}
+            </div>
+          </div>
+
+          <div class="details_info">
+            <el-row style="margin-bottom: 15px;">
+              <el-col :span="10">
+                <span style="color:#999;"> 清障位置：</span>
+                <span style="color:#111;">
+                  {{ detailsDialogData.section }} k{{ detailsDialogData.locationKm }}+{{ detailsDialogData.locationM }}
+                </span>
+              </el-col>
+
+              <el-col :span="10">
+                <span style="color: #999;">
+                  清障类型：
+                </span>
+                <span
+                  style="font-size: 12px; display: inline-block; text-align: center;color: #eee; transform: skew(-20deg);background-color: #222;padding: 0px 8px;">
+                  {{ detailsDialogData.clearanceTypeDesc }}
+                </span>
+              </el-col>
+            </el-row>
+
+
+
+            <el-row style="margin-bottom: 15px;">
+              <el-col :span="10">
+                <span style="color:#999;"> 报警人信息：</span>
+                <span style="color:#111;">
+                  {{ detailsDialogData.callPolice }}-{{ detailsDialogData.policePhone }}
+                </span>
+              </el-col>
+              <el-col :span="10" v-if="detailsDialogData.status != 0">
+                <span style="color:#999;"> 预计等待时间：</span>
+                <span style="color:#111;">
+                  {{ detailsDialogData.expectWaitTime }}
+                </span>
+              </el-col>
+
+              <el-col :span="10" v-else>
+                <span style="color:#999;"> 清障形式：</span>
+                <span style="color:#111;">
+                  {{ detailsDialogData.rescueTypeDesc }}
+                </span>
+              </el-col>
+
+            </el-row>
+
+            <el-row style="margin-bottom: 15px;"
+              v-if="detailsDialogData.status == 0 && detailsDialogData.rescueType == 1">
+              <el-col :span="10">
+                <span style="color:#999;"> 清障机构：</span>
+                <span style="color:#111;">
+                  {{ detailsDialogData.thirdPartyOrgName }}
+                </span>
+              </el-col>
+
+              <el-col :span="10">
+                <span style="color:#999;"> 联系方式：</span>
+                <span style="color:#111;">
+                  {{ detailsDialogData.thirdPartyOrgPhone }}
+                </span>
+              </el-col>
+
+            </el-row>
+
+
+
+
+            <el-row v-if="detailsDialogData.status == 0">
+
+              <el-row style="margin-bottom: 15px;" v-for=" t  in  detailsDialogData.clearanceVehicleList " :key="t.id">
+                <el-col :span="10">
+                  <span style="color:#999;"> 清障人员：</span>
+                  <span style="color:#111;">
+                    {{ t.clearancePersonList.length > 0 ? t.clearancePersonList.map(p => p.name).join(',') : '' }}
+                  </span>
+                </el-col>
+
+                <el-col :span="10">
+                  <span style="color:#999;"> 清障车号：</span>
+                  <span style="background: #F2F2FD;border-radius: 2px 2px 2px 2px;color: #2F7EF5;padding: 3px 6px;">
+                    {{ t.licensePlate }}
+                  </span>
+                </el-col>
+
+                <el-col :span="4" style="margin-top: 10px;" v-if="detailsDialogData.rescueType == 1">
+                  <span style="color:#999;"> 清障司机：</span>
+                  <span style="color:#111;">
+                    {{ t.driverName }}
+                  </span>
+                </el-col>
+
+              </el-row>
+            </el-row>
+
+            <el-row style="margin-bottom: 15px;" v-if="detailsDialogData.status == 11">
+              <el-col :span="10">
+                <span style="color:#999;"> 情况说明：</span>
+                <span style="color:#111;">
+                  {{ detailsDialogData.waitReason }}
+                </span>
+              </el-col>
+
+            </el-row>
+
+            <el-row style="margin-bottom: 15px;">
+              <el-col :span="10">
+                <span style="color:#999;"> 事件描述：</span>
+                <span style="color:#111;">
+                  {{ detailsDialogData.note }}
+                </span>
+              </el-col>
+
+            </el-row>
+
+            <el-row style="margin-bottom: 15px;" v-if="detailsDialogData.status == 8">
+              <el-col :span="10">
+                <span style="color:#999;"> 取消原因：</span>
+                <span style="color:#111;">
+                  {{ detailsDialogData.cancelReason }}
+                </span>
+              </el-col>
+
+            </el-row>
+
+
+          </div>
+
+
+          <div class="rescue_Vehicle_info">
+
+            <div class="title">
+              被救援车辆信息
+            </div>
+
+            <el-row style="margin: 15px 0; " v-for=" item  in  detailsDialogData.rescueVehicleList " :key="item.id">
+              <el-col :span="10">
+                <span style="color:#999;"> 被救援人员姓名：</span>
+                <span style="color:#111;">
+                  {{ item.rescuedName }}
+                </span>
+              </el-col>
+              <el-col :span="10">
+                <span style="color:#999;"> 被救援人员电话：</span>
+                <span style="color:#111;">
+                  {{ item.rescuedPhone }}
+                </span>
+              </el-col>
+              <el-col :span="10" style="margin-top: 10px;">
+                <span style="color:#999;"> 被救援车牌号：</span>
+                <span style="background: #F2F2FD;border-radius: 2px 2px 2px 2px;color: #2F7EF5;padding: 3px 6px;">
+                  {{ item.rescuedWreckerNumber }}
+                </span>
+              </el-col>
+
+            </el-row>
+
+
+          </div>
+
+        </div>
+
+
+      </el-form>
+
+
+
+      <div class="dialog_footer" style="display: flex;justify-content: center;align-items: center;margin-top: 35px;">
+        <el-button @click="detailsDialog = false">关闭</el-button>
+      </div>
+
+    </el-dialog>
+
+
   </div>
 </template>
 
@@ -335,11 +541,11 @@ export default {
     //   },
     //   immediate: true
     // }
-    '$route.query':{
-      handler(n,o){
-        if(n.anaysis){
+    '$route.query': {
+      handler(n, o) {
+        if (n.anaysis) {
           this.analsis = n.anaysis
-        }else{
+        } else {
           this.analsis = null
         }
       },
@@ -348,6 +554,11 @@ export default {
   },
   data() {
     return {
+      // 详情弹窗
+      detailsDialog: false,
+      // 详情弹窗数据绑定
+      detailsDialogData: {},
+
       fromRouterName: '',
       tableHeight: 500,
       analsis: 0,
@@ -499,18 +710,25 @@ export default {
           fixed: "left",
           width: 120,
         },
+        // {
+        //   title: "清障类型",
+        //   slots: { default: 'clearanceTypeDesc' },
+        //   align: "center",
+        //   width: 120,
+        // },
+
+        // {
+        //   title: "清障形式",
+        //   field: "rescueTypeDesc",
+        //   align: "center",
+        //   width: 120,
+        // },
+
         {
           title: "清障路段",
           field: "section",
           align: "center",
           width: 200,
-        },
-        {
-          title: "清障车信息",
-          // field: "wreckerNumber",
-          slots: { default: 'wreckerNumber' },
-          align: "center",
-          width: 160,
         },
         {
           title: "清障人员",
@@ -519,30 +737,48 @@ export default {
           width: 180,
         },
         {
+          title: "清障车信息",
+          // field: "wreckerNumber",
+          slots: { default: 'wreckerNumber' },
+          align: "center",
+          width: 160,
+        },
+
+
+        {
           title: "被清理车辆",
           slots: { default: "rescuedWreckerNumber" },
           // field: "rescuedWreckerNumber",
           align: "center",
           width: 120,
         },
+
+        // {
+        //   title: "工单创建时间",
+        //   field: "createTime",
+        //   align: "center",
+        //   width: 150,
+        // },
+
         {
           title: "清障出车时间",
           field: "yksTime",
           align: "center",
           width: 150,
         },
+
         {
-          title: "清障服务费",
-          field: "qzfwf",
-          align: "center",
-          width: 90,
-        },
-        {
-          title: "清障用时",
+          title: "清障用时(分钟)",
           // field: "sumConsumeTime",
           slots: { default: "sumConsumeTime" },
           align: "center",
           width: 80,
+        },
+        {
+          title: "清障服务费(元)",
+          field: "qzfwf",
+          align: "center",
+          width: 90,
         },
         {
           title: "是否空驶",
@@ -600,7 +836,7 @@ export default {
     })
   },
   activated() {
-   this.getParams()
+    this.getParams()
     //   if(!this.$route.query.anaysis && this.analsis){
     //   this.formInline.qzlxType = undefined
     //   this.formInline.companyId =  undefined
@@ -616,44 +852,44 @@ export default {
     }
   },
   methods: {
-    getParams(){
+    getParams() {
       if (Object.keys(this.$route.query).length > 0) {
-      // this.formInline = {}
-      const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
-        if (value !== undefined && value !== null) {
-          acc[key] = value;
+        // this.formInline = {}
+        const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
+          if (value !== undefined && value !== null) {
+            acc[key] = value;
+          }
+          return acc;
+        }, {});
+        if (!this.$route.query.qzlxType) {
+          filteredObj.qzlxType = null
         }
-        return acc;
-      }, {});
-      if(!this.$route.query.qzlxType){
-        filteredObj.qzlxType = null
+        if (this.$route.query.companyId) {
+          filteredObj.companyId = Number(this.$route.query.companyId)
+          this.companyChange(this.$route.query.companyId)
+        }
+        this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
+      } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
+        this.formInline = {
+          companyId: "",
+          orgId: "",
+          roadId: "",
+          wreckerNumber: "",
+          clearingVehicle: "",
+          qzdate: "",
+          status: "",
+          isEmptyDriving: "",
+          isChargeFees: "",
+          departureBeginTime: null,
+          departureEndTime: null,
+          createBy: undefined,
+          optReturn: undefined,
+          createBeginTime: undefined,
+          createEndTime: undefined,
+          statusList: [],
+          qzlxType: undefined
+        }
       }
-      if(this.$route.query.companyId){
-        filteredObj.companyId = Number(this.$route.query.companyId)
-        this.companyChange(this.$route.query.companyId)
-      }
-      this.formInline = { ...this.$route.query,...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
-    } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
-      this.formInline = {
-        companyId: "",
-        orgId: "",
-        roadId: "",
-        wreckerNumber: "",
-        clearingVehicle: "",
-        qzdate: "",
-        status: "",
-        isEmptyDriving: "",
-        isChargeFees: "",
-        departureBeginTime: null,
-        departureEndTime: null,
-        createBy: undefined,
-        optReturn: undefined,
-        createBeginTime: undefined,
-        createEndTime: undefined,
-        statusList: [],
-        qzlxType: undefined
-      }
-    }
     },
     // 取消修改清障救援费用
     cancelChangeFree() {
@@ -998,6 +1234,12 @@ export default {
       this.stateList = res.rows;
     },
     handleDetail(data, type) {
+      // if (!type && ['0', '10', '8'].includes(data.status)) {
+      //   this.detailsDialog = true
+      //   this.detailsDialogData = data
+      //   return
+      // }
+
       this.$router.push({
         path: '/clearanceRescue/clearanceDetails',
         query: {
@@ -1085,7 +1327,8 @@ export default {
     // 修改
     handleEdit(data) {
       this.$router.push({
-        path: "/clearanceRescue/clearanceReport",
+        path: data.rescueType == 2 ? '/clearanceRescue/socialAssistanceEdit' : "/clearanceRescue/clearanceReport",
+        // path: "/clearanceRescue/clearanceReport",
         query: {
           id: data.id,
         },
@@ -1118,7 +1361,7 @@ export default {
       this.table.page.pageSize = pageSize;
       this.getData();
     },
-    async getData(propsObj) {
+    async getData(propsObj) { 
       if (this.formInline.departureEndTime && !this.formInline.departureBeginTime) {
         this.$message.warning('请选择开始时间')
         return
@@ -1198,6 +1441,156 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.process_orders_dialog ::v-deep .el-dialog__body {
+  padding: 15px 35px;
+  border-top: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.process_orders_dialog {
+  .details_dialog_head {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #333333;
+
+    img {
+      width: 18px;
+      height: 18px;
+    }
+
+    .status_text {
+      font-family: Source Han Sans, Source Han Sans;
+      font-weight: 400;
+      font-size: 14px;
+      color: #FFFFFF;
+      line-height: 22px;
+      text-align: left;
+      font-style: normal;
+      text-transform: none;
+      background: #2F7EF5;
+      border-radius: 255px 255px 255px 255px;
+      padding: 2px 8px;
+      margin-left: 15px;
+
+      // 已取消
+      &.status_text8 {
+        background: #D0D0D0;
+      }
+
+
+      // 待信息中心确认
+      &.status_text11 {
+        background: #F7BD49;
+      }
+
+    }
+
+
+  }
+
+  .info {
+
+    width: 94%;
+    margin: 0 auto;
+
+    .work_info {
+      display: flex;
+      margin: 10px 0;
+
+      .item {
+
+        &:nth-child(2) {
+          padding: 0 13px;
+          margin: 0 13px;
+          // border: 2px solid #ccc;
+          // border-top: transparent;
+          // border-bottom: transparent;
+          box-sizing: border-box;
+          position: relative;
+
+          &::after {
+            display: inline-block;
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-40%);
+            width: 2px;
+            background-color: #888;
+            height: 80%;
+          }
+
+          &::before {
+            display: inline-block;
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-40%);
+            width: 2px;
+            background-color: #888;
+            height: 80%;
+          }
+
+        }
+      }
+    }
+
+    .details_info {
+      padding-top: 10px;
+      border-top: 1px solid #ccc;
+    }
+
+    .rescue_Vehicle_info {
+      .title {
+        color: #000;
+        font-weight: bold;
+        position: relative;
+
+        &::before {
+          display: inline-block;
+          position: absolute;
+          content: '';
+          left: -7px;
+          top: 50%;
+          transform: translateY(-42%);
+          height: 65%;
+          width: 4px;
+          background-color: #2F7EF5;
+        }
+      }
+    }
+  }
+}
+
+
+.qzlx_type {
+  color: #fff;
+  border-radius: 255px 255px 255px 255px;
+  padding: 4px 12px;
+  display: inline-block;
+
+  &.qzlx_typenull {
+    background-color: #66b1ff;
+  }
+
+  &.qzlx_type1 {
+    background-color: #d01d1d;
+  }
+
+  &.qzlx_type2 {
+    background-color: #ff7d00;
+  }
+
+  &.qzlx_type3 {
+    background-color: #67c23a;
+  }
+
+}
+
+
 .app-container {
   background-color: #fff;
 }

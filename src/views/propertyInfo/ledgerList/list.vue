@@ -253,13 +253,13 @@ export default {
       this.formInline.roadTypeCode = this.$route.query.roadTypeCode
     }
 
-    if (this.$route.query.orgId) {
-      this.formInline.orgId = Number(this.$route.query.orgId)
-    }
+    // if (this.$route.query.orgId) {
+    //   this.formInline.orgId = Number(this.$route.query.orgId)
+    // }
 
-    if (this.$route.query.roadDesc) {
-      this.formInline.roadDesc = this.$route.query.roadDesc
-    }
+    // if (this.$route.query.roadDesc) {
+    //   this.formInline.roadDesc = this.$route.query.roadDesc
+    // }
 
 
 

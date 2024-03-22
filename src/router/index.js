@@ -158,6 +158,19 @@ export const constantRoutes = [
     ]
   },
 
+    // 清障社会救援修改
+    {
+      path: '/clearanceRescue/socialAssistanceEdit',
+      component: Layout,
+      redirect: 'details',
+      children: [
+        {
+          path: '/clearanceRescue/socialAssistanceEdit',
+          component: () => import('@/views/clearanceRescue/socialAssistanceEdit.vue'),
+        },
+      ]
+    },
+
 
   //   {
   //   path: '/allMessage',

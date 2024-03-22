@@ -420,6 +420,11 @@ export default {
                     this.form.roadList[index].endLocationKm = t.endLineKmLevel
                     this.form.roadList[index].endLocationM = t.endLineMLevel
 
+                    // 设置起止点名称
+                    this.form.roadList[index].startLocationName = t.startLocationDesc
+                    this.form.roadList[index].endLocationName = t.endLocationDesc
+
+
                 }
             })
 
@@ -663,6 +668,8 @@ export default {
                         t.startLocationM = this.dataList[i].startLineMLevel
                         t.endLocationKm = this.dataList[i].endLineKmLevel
                         t.endLocationM = this.dataList[i].endLineMLevel
+
+                    
 
                     }
                 })

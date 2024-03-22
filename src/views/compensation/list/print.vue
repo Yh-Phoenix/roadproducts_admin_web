@@ -19,9 +19,11 @@
                     <td>路段</td>
                     <td>桩号</td>
                     <td>事件描述</td>
+
                     <td>应收金额（元）</td>
                     <td>实收金额（元）</td>
                     <td>未收金额（元）</td>
+
                     <td>未办结具体原因</td>
                     <td>办结情况</td>
                     <td>备注</td>
@@ -38,6 +40,7 @@
                     <td>{{ t.claimAmount }}</td>
                     <td>{{ t.receivedAmount }}</td>
                     <td>{{ t.unreceivedAmount }}</td>
+                    
                     <td>{{ t.notCompleteReason }}</td>
                     <td>{{ t.completeStatus }}</td>
                     <td>{{ t.remark }}</td>
@@ -124,7 +127,6 @@ export default {
                 claimAmount: 0,
                 receivedAmount: 0,
                 unreceivedAmount: 0,
-
                 accidentTime: '',
                 accidentRoad: '',
                 accidentLocationKm: '',
@@ -136,8 +138,8 @@ export default {
 
             this.tableData.map(t => {
                 obj.claimAmount += Number(t.claimAmount)
-                obj.receivedAmount += Number(t.claimAmount)
-                obj.unreceivedAmount += Number(t.claimAmount)
+                obj.receivedAmount += Number(t.receivedAmount)
+                obj.unreceivedAmount += Number(t.unreceivedAmount)
             })
 
             this.tableData.push(obj)

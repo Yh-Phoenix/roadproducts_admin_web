@@ -66,7 +66,7 @@
 <script>
 import moment from "moment";
 import { getlistLWXCReport } from "@/api/businessReport/index.js";
-import { getDeptList } from "@/api/common.js";
+import { getDeptListByUser } from "@/api/common.js";
 import { TreeDept } from "@/api/system/dept";
 import ParamsCard from '@/components/ParamsCard';
 
@@ -322,7 +322,7 @@ export default {
       this.orgList = res.data;
     },
     async getDptData() {
-      const res = await getDeptList({ type: 1, status: 0 });
+      const res = await getDeptListByUser();
       this.depList = res.data;
     },
     resetForm(formName) {

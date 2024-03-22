@@ -11,11 +11,13 @@
 
       <slot></slot>
       <el-row style="padding: 40px 0 20px;">
-        <el-button  @click="setAdd" icon="el-icon-plus" type="primary"  v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
-        </el-row>
+        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
+          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+      </el-row>
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
+        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
+        class="mytable-scrollbar">
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
@@ -121,6 +123,11 @@ export default {
           align: "center",
         },
         {
+          title: "创建时间",
+          field: "createTime",
+          align: "center",
+        },
+        {
           title: "操作",
           slots: { default: "option" },
           align: "center",
@@ -223,5 +230,4 @@ export default {
   background-color: #fff;
   min-height: 0;
 }
-
 </style>

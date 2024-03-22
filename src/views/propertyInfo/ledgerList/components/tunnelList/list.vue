@@ -124,6 +124,12 @@ export default {
           align: "center",
         },
         {
+          title: "创建时间",
+          field: "createTime",
+          align: "center",
+          width: 150,
+        },
+        {
           title: "操作",
           slots: { default: "option" },
           align: "center",
@@ -209,10 +215,12 @@ export default {
       if (data && data.relationId) {
         param = {
           ...param,
-          ...data
+          ...data,
         }
 
       }
+      param.relationId = '102'
+      console.log(param);
 
       const res = await reqRoadTunnelList(param);
       this.table.datas = res.rows;

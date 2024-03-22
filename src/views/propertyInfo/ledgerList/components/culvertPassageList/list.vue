@@ -2,18 +2,20 @@
 <template>
   <div>
     <!-- 表格数据 -->
-    <div >
+    <div>
       <div v-if="list" style="margin:0 30px 15px">
         {{ formInline.roadTypeCode }}：
       </div>
 
       <slot></slot>
       <el-row style="padding: 40px 0 20px;">
-        <el-button  @click="setAdd" icon="el-icon-plus" type="primary" v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
-        </el-row>
+        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
+          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+      </el-row>
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas" class="mytable-scrollbar">
+        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas"
+        class="mytable-scrollbar">
         <template #optionMidLineKmLevel="{ row }">
           {{ renText(row.lineKmLevel, row.lineMLevel) }}
         </template>
@@ -125,6 +127,12 @@ export default {
             align: "center",
           },
           {
+            title: "创建时间",
+            field: "createTime",
+            align: "center",
+            width: 150,
+          },
+          {
             title: "操作",
             slots: { default: "option" },
             align: "center",
@@ -185,6 +193,12 @@ export default {
               title: "设施位置",
               field: "installationLocationName",
               align: "center",
+            },
+            {
+              title: "创建时间",
+              field: "createTime",
+              align: "center",
+              width: 150,
             },
             {
               title: "操作",
@@ -286,7 +300,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 ::v-deep.app-container {
   background-color: #fff;
   min-height: 0;

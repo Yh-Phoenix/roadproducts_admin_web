@@ -421,6 +421,12 @@ export default {
         //   align: "center",
         // },
         {
+          title: "创建时间",
+          field: "createTime",
+          align: "center",
+          width: 150,
+        },
+        {
           title: "操作",
           slots: { default: "option" },
           align: "center",

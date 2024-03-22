@@ -168,7 +168,7 @@ export default {
                 phonenumber: undefined,
                 personContract: undefined,
                 jobStatus: undefined,
-                isFilter: false
+                // isFilter: false
             },
 
             // 任职状态

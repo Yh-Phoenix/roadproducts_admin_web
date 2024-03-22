@@ -1,12 +1,30 @@
 <template>
   <div class="uploadStyle">
-    <el-upload :class="{ uploadHide: isuploadHide }" :action="actionUrl" :headers="headersToken" name="file"
-      enctype="multipart/form-data" :list-type="listType" class="companyLogo-img" :disabled="isEdit" :file-list="fileList"
-      :limit="atmLimit" :data="atmData" :accept="atmAccepts" :before-upload="beforeUpload" :on-preview="imagePreview"
-      :on-remove="removeImage" :on-success="isSuccess" :on-exceed="handleExceed">
-      <i v-if="listType === 'picture-card'" class="el-icon-plus"></i>
+
+    <el-upload :class="{ uploadHide: isuploadHide, 'new_style': atmParams.newStyle }" :action="actionUrl"
+      :headers="headersToken" name="file" enctype="multipart/form-data" :list-type="listType" class="companyLogo-img"
+      :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData" :accept="atmAccepts"
+      :before-upload="beforeUpload" :on-preview="imagePreview" :on-remove="removeImage" :on-success="isSuccess"
+      :on-exceed="handleExceed">
+
+      <i v-if="listType === 'picture-card' && !atmParams.newStyle" class="el-icon-plus"></i>
+
+      <svg v-if="atmParams.newStyle" t="1710902093709" class="icon" viewBox="0 0 1024 1024" version="1.1"
+        xmlns="http://www.w3.org/2000/svg" p-id="3780" width="25" height="25">
+        <path d="M672 576a160 160 0 1 1-320 0 160 160 0 0 1 320 0z m-64 0a96 96 0 1 0-192 0 96 96 0 0 0 192 0z"
+          fill="#2F7EF5" p-id="3781"></path>
+        <path
+          d="M663.04 192h-302.08l-32 96H128v576h768V288h-200.96l-32-96z m-288 160l32-96h209.92l32 96H832v448H192V352h183.04z"
+          fill="#2F7EF5" p-id="3782"></path>
+      </svg>
+
+      <!-- 中间文字 -->
+      <div class="content_text"> {{ atmParams.beforeContent || '' }}</div>
+
       <div v-if="atmParams.describe" slot="tip" class="el-upload__tip">{{ atmParams.describe }}</div>
+
     </el-upload>
+
     <el-dialog :visible.sync="imgDialogVisible" size="full" :modal="false" title="查看大图片">
       <img width="100%" :src="assemblePreviewImageUrl" alt="" />
     </el-dialog>
@@ -31,6 +49,7 @@ export default {
         // 附件上传额外参数
         // jobTypeCode: "",
         // objectId: "",
+        type: this.objParams.type
       },
       atmParams: this.objParams,
       atmLimit: 999,
@@ -88,8 +107,10 @@ export default {
   // 组件加载时调用该钩子,只执行一次
   mounted() {
     this.renderFileList();
+
   },
   methods: {
+
     handleExceed(files, fileList) {
       this.$message.warning(`当前限制选择 ${this.atmLimit} 个文件，,请删除后操作!`);
     },
@@ -165,10 +186,20 @@ export default {
 };
 </script>
 
+<style lang="scss" scoped>
+// 图片大小
+.uploadStyle .new_style ::v-deep .el-upload-list__item {
+  width: 100px;
+  height: 100px;
+
+}
+</style>
+
 <style scoped>
 .uploadStyle {
   display: inline-block;
   float: left;
+  position: relative;
 }
 
 .upload .companyLogo-img {
@@ -177,7 +208,49 @@ export default {
   float: left;
 }
 </style>
+
+
 <style>
+.uploadStyle .new_style .el-upload--picture-card {
+  border: 1px dashed #92BBFF;
+  background-color: #EFF5FF;
+  width: 100px;
+  height: 100px;
+  position: relative;
+
+}
+
+.uploadStyle .new_style .el-upload--picture-card svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -80%);
+}
+
+
+
+.uploadStyle .el-upload--picture-card .content_text {
+  display: inline-block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -38%);
+  width: 60px;
+  font-size: 12px;
+  z-index: 1;
+}
+
+/* .uploadStyle .new_style .el-upload--picture-card::after {
+  display: block;
+  content:'请上传视频';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 0%);
+} */
+
+
+
 .uploadHide .el-upload--picture-card {
   display: none;
 }

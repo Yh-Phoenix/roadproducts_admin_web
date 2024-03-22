@@ -439,13 +439,13 @@ export default {
       this.setZDID(this.$route.query.companyId)
     }
 
-    if (this.$route.query.orgId) {
-      this.formInline.orgId = Number(this.$route.query.orgId)
-    }
+    // if (this.$route.query.orgId) {
+    //   this.formInline.orgId = Number(this.$route.query.orgId)
+    // }
 
-    if (this.$route.query.roadDesc) {
-      this.formInline.roadDesc = this.$route.query.roadDesc
-    }
+    // if (this.$route.query.roadDesc) {
+    //   this.formInline.roadDesc = this.$route.query.roadDesc
+    // }
 
 
     this.initData();
@@ -498,6 +498,12 @@ export default {
             field: "location",
             align: "center",
           },
+          {
+          title: "创建时间",
+          field: "createTime",
+          align: "center",
+          width: 150,
+        },
           {
             title: "操作",
             slots: { default: "option" },

@@ -9,6 +9,16 @@ export function getCompanyList() {
   })
 }
 
+
+//修改清障救援(新修改清障工单详情接口 目前用来改社会救援工单)
+export function clearanceRescue_v1Edit(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue_v1/edit`,
+    method: 'POST',
+    data
+  })
+}
+
 //获取部门及部门下的中队集合
 export function getDepartmentAndSquadron({ancestors}) {
   return request({
@@ -17,6 +27,14 @@ export function getDepartmentAndSquadron({ancestors}) {
   })
 }
 
+//修改附件
+export function editAttachment(data) {
+  return request({
+    url: `/roadProducts/standardization/edit`,
+    method: 'PUT',
+    data
+  })
+}
 
 // 取消清障救援工单
 export function cancelClearanceRescueList(data) {

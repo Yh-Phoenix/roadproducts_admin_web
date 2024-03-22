@@ -3,7 +3,7 @@
 
         <div class="content">
 
-            <el-form :model="ruleForm" ref="queryForm" :rules="rules" :inline="true" label-width="100px">
+            <el-form :model="ruleForm" ref="queryForm" :rules="rules" :inline="true" label-width="auto">
 
                 <div class="content_card">
                     <div class="card_title">
@@ -38,24 +38,27 @@
                         出发
                     </div>
 
-                    <el-row>
+                    <el-row style="padding:0 15px;">
 
-                        <el-form-item label="出车时间" prop="departureDate">
-                            <el-date-picker clearable v-model="ruleForm.departureDate" type="datetime"
-                                value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
-                            </el-date-picker>
-                        </el-form-item>
-
-
-                        <el-form-item label="出车里程" prop="departureMileage">
-                            <el-input class="departure_mileage" v-model="ruleForm.departureMileage"
-                                placeholder="请输入内容"></el-input>
-                        </el-form-item>
-
-                        <el-form-item label="是否空驶" prop="optNotDrive">
-                            <el-radio v-model="ruleForm.optNotDrive" label="1">是</el-radio>
-                            <el-radio v-model="ruleForm.optNotDrive" label="0">否</el-radio>
-                        </el-form-item>
+                        <el-col :span="6">
+                            <el-form-item label="出车时间" prop="departureDate">
+                                <el-date-picker clearable v-model="ruleForm.departureDate" type="datetime"
+                                    value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                                </el-date-picker>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :span="6">
+                            <el-form-item label="出车里程" prop="departureMileage">
+                                <el-input class="departure_mileage" v-model="ruleForm.departureMileage"
+                                    placeholder="请输入内容"></el-input>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :span="6">
+                            <el-form-item label="是否空驶" prop="optNotDrive">
+                                <el-radio v-model="cfNode.optNotDrive" label="1">是</el-radio>
+                                <el-radio v-model="cfNode.optNotDrive" label="0">否</el-radio>
+                            </el-form-item>
+                        </el-col>
 
                     </el-row>
 
@@ -68,6 +71,127 @@
 
                 </div>
 
+                <div class="content_card">
+                    <div class="card_title">
+                        到达
+                    </div>
+
+                    <el-row style="padding:0 15px;">
+                        <el-col :span="6">
+                            <el-form-item label="清障类型" prop="clearanceType">
+                                <el-radio v-model="ruleForm.clearanceType" label="1">事故</el-radio>
+                                <el-radio v-model="ruleForm.clearanceType" label="0">故障</el-radio>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :span="6">
+                            <el-form-item label="到达时间" prop="yddTime">
+                                <el-date-picker clearable v-model="ruleForm.yddTime" type="datetime"
+                                    value-format="yyyy-MM-dd HH:mm" placeholder="请选择时间">
+                                </el-date-picker>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="6">
+                            <el-form-item label="到达里程" prop="arrivedMileage">
+                                <el-input class="departure_mileage" v-model="ruleForm.arrivedMileage"
+                                    placeholder="请输入内容"></el-input>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="6">
+                            <el-form-item label="是否空驶" prop="optNotDrive">
+                                <el-radio v-model="ruleForm.optNotDrive" label="1">是</el-radio>
+                                <el-radio v-model="ruleForm.optNotDrive" label="0">否</el-radio>
+                            </el-form-item>
+                        </el-col>
+
+                    </el-row>
+
+                    <el-row style="padding:0 15px;">
+                        <el-col :span="6">
+                            <el-form-item label="路段" prop="roadId">
+                                <el-select v-model="ruleForm.roadId" placeholder="请选择路段">
+                                    <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc"
+                                        :value="item.id">
+                                    </el-option>
+                                </el-select>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="6">
+                            <el-form-item label="路段方向" prop="roadId">
+                                <el-select v-model="ruleForm.roadId" placeholder="请选择路段方向">
+                                    <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc"
+                                        :value="item.id">
+                                    </el-option>
+                                </el-select>
+                            </el-form-item>
+                        </el-col>
+
+
+                        <el-col :span="12">
+
+                            <el-row>
+                                <el-col :span="11">
+                                    <el-form-item label="桩号" prop="optNotDrive">
+                                        <el-radio v-model="ruleForm.optNotDrive" label="0">默认</el-radio>
+                                        <el-radio v-model="ruleForm.optNotDrive" label="1">起止桩号</el-radio>
+                                        <el-radio v-model="ruleForm.optNotDrive" label="2">无桩号</el-radio>
+                                    </el-form-item>
+                                </el-col>
+
+
+                                <el-col :span="6">
+                                    <el-row>
+                                        <el-col :span="12">
+                                            <el-input placeholder="公里" oninput="value=value.replace(/[^0-9]/g,'')"
+                                                v-model="ruleForm.startLocationKm" class="x_w_l">
+                                                <template slot="prepend">k</template>
+                                            </el-input>
+                                        </el-col>
+                                        <el-col :span="12">
+                                            <el-input class="x_w_l" placeholder="米"
+                                                oninput="value=value.replace(/[^0-9\.]/g,'')"
+                                                v-model="ruleForm.startLocationM">
+                                                <template slot="prepend">+</template>
+                                            </el-input>
+                                        </el-col>
+                                    </el-row>
+                                </el-col>
+
+                            </el-row>
+
+                        </el-col>
+
+                    </el-row>
+
+                    <el-row style="padding:0 15px;">
+
+                        <el-col :span="12">
+                            <el-form-item label="现场照片" prop="departureDate">
+                                <upload v-model="ruleForm.vehiclePic" :filesList="filesList"
+                                    :objParams="{ type:1, atmLimit: 1, newStyle: true, beforeContent: '上传照片' }"
+                                    @returnRes="_returnRes" @returnResDel="_returnResDel" />
+
+                                <upload style="margin-left:15px;" v-model="ruleForm.vehiclePic" :filesList="filesList"
+                                    :objParams="{type:2, atmLimit: 1, newStyle: true, beforeContent: '上传视频' }"
+                                    @returnRes="_returnRes" @returnResDel="_returnResDel" />
+                            </el-form-item>
+
+                        </el-col>
+
+                        <el-col :span="12">
+                            <el-form-item class="textarea_input" label="备注" prop="reason" style="width: 100%;">
+                                <el-input type="textarea" placeholder="请输入内容" v-model="ruleForm.remark">
+                                </el-input>
+                            </el-form-item>
+                        </el-col>
+
+
+                    </el-row>
+
+                </div>
+
 
                 <div class="content_card">
                     <div class="card_title">
@@ -75,7 +199,7 @@
                     </div>
 
 
-                    <el-row>
+                    <el-row style="padding:0 15px;">
                         <el-form-item label="作业时间" prop="departureDate">
                             <el-date-picker clearable v-model="ruleForm.departureDate" type="datetime"
                                 value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
@@ -83,8 +207,9 @@
                         </el-form-item>
 
                         <el-form-item label="现场照片" prop="departureDate">
-                            <upload v-model="ruleForm.vehiclePic" :filesList="filesList" :objParams="{ atmLimit: 1 }"
-                                @returnRes="_returnRes" @returnResDel="_returnResDel" />
+                            <upload v-model="ruleForm.vehiclePic" :filesList="filesList"
+                                :objParams="{ atmLimit: 1, newStyle: true, beforeContent: '上传视频' }" @returnRes="_returnRes"
+                                @returnResDel="_returnResDel" />
                         </el-form-item>
 
                     </el-row>
@@ -106,6 +231,14 @@ export default {
 
     data() {
         return {
+            roadList: [],
+
+            cfNode:{
+                optNotDrive:'0',
+                remark: undefined,
+
+            },
+
             ruleForm: {
                 // 补录原因
                 reason: undefined,
@@ -117,12 +250,20 @@ export default {
                 optNotDrive: '0',
                 // 备注
                 remark: undefined,
+
+                clearanceType: undefined,
             },
             rules: {
                 departureDate: [{ required: true, message: "请选择", trigger: "change" }],
                 departureMileage: [{ required: true, message: "请输入", trigger: "blur" }],
+                arrivedMileage: [{ required: true, message: "请输入", trigger: "blur" }],
+                clearanceType: [{ required: true, message: "请选择", trigger: "change" }],
+                yddTime: [{ required: true, message: "请选择", trigger: "change" }],
+                optNotDrive: [{ required: true, message: "请选择", trigger: "change" }],
+                roadId: [{ required: true, message: "请选择", trigger: "change" }],
+            },
 
-            }
+            filesList: []
         };
     },
 
@@ -131,7 +272,8 @@ export default {
     },
 
     methods: {
-
+        _returnResDel() { },
+        _returnRes() { },
     },
 };
 </script>

@@ -1049,6 +1049,35 @@ const list = [
             color: '',
         },
     },
+
+    {
+        component: 'huochecemiantu2',
+        label: '货车侧面右',
+        propValue: '双击编辑文字',
+        icon: 'huochecemiantu2',
+        request: {
+            method: 'GET',
+            data: [],
+            url: '',
+            series: false, // 是否定时发送请求
+            time: 1000, // 定时更新时间
+            paramType: '', // string object array
+            requestCount: 0, // 请求次数限制，0 为无限
+        },
+        style: {
+
+
+             width: 48,
+            height: 48,
+            fontSize: '',
+            fontWeight: 400,
+            lineHeight: '',
+            letterSpacing: 0,
+            textAlign: '',
+            color: '',
+        },
+    },
+
     {
         component: 'jiaochepingmiantu',
         label: '轿车平面',
@@ -1075,6 +1104,9 @@ const list = [
             color: '',
         },
     },
+
+
+
     {
         component: 'jiaochecemiantu',
         label: '轿车侧面',
@@ -1102,6 +1134,35 @@ const list = [
             color: '',
         },
     },
+
+    {
+        component: 'jiaochecemiantu2',
+        label: '轿车侧面右',
+        propValue: '双击编辑文字',
+        icon: 'jiaochecemiantu2',
+        request: {
+            method: 'GET',
+            data: [],
+            url: '',
+            series: false, // 是否定时发送请求
+            time: 1000, // 定时更新时间
+            paramType: '', // string object array
+            requestCount: 0, // 请求次数限制，0 为无限
+        },
+        style: {
+
+
+             width: 48,
+            height: 48,
+            fontSize: '',
+            fontWeight: 400,
+            lineHeight: '',
+            letterSpacing: 0,
+            textAlign: '',
+            color: '',
+        },
+    },
+
     {
         component: 'kechepingmiantu',
         label: '客车平面',
