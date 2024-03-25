@@ -153,8 +153,9 @@
               <div class="lable">
                 故障车牌号：
               </div>
-              <div class="item_content" v-if="processOrdersData.wreckerNumber">
-                {{ processOrdersData.wreckerNumber }}
+              <div class="item_content"
+                v-if="processOrdersData.rescueVehicleList && processOrdersData.rescueVehicleList.length > 0">
+                {{ processOrdersData.rescueVehicleList.map(t => t.rescuedWreckerNumber).join(',') }}
               </div>
             </div>
 
@@ -1133,6 +1134,7 @@ export default {
           this.processOrdersData[key] = data[key]
         }
       }
+      this.processOrdersData.rescueVehicleList = data.rescueVehicleList
       this.cancelOrdersData.workNumber = data.workNumber
       this.cancelOrdersData.id = data.id
       this.getList()

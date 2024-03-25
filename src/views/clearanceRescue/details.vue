@@ -86,7 +86,7 @@
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
                         <div class="left">清障形式:</div>
-                        <div class="right">{{ detailInfo.rescueTypeDesc }}</div>
+                        <div class="right">{{ detailInfo.rescueTypeDesc ? detailInfo.rescueTypeDesc : '自主救援' }}</div>
                       </div>
                     </div>
                   </el-col>
@@ -94,7 +94,7 @@
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
                         <div class="left">清障人员:</div>
-                        <div class="right"> {{ detailInfo.personnel }} </div>
+                        <div class="right"> {{ detailInfo.personList }} </div>
                       </div>
                     </div>
                   </el-col>
@@ -1186,6 +1186,13 @@ export default {
       this.bRescueLicensePlateList = this.detailInfo.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
 
       this.tableData = this.detailInfo.clearanceRescueInvoice.childList.filter(t => t.status == 1)
+
+      if (res.data.rescueType != 2) {
+        // 处理清障人员
+        res.data.personList = res.data.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
+      } else {
+        res.data.personList = res.data.clearanceVehicleList[0].clearancePersonList.map(t=>t.name).join(',')
+      }
 
       // 清障记事
       res.data.clearanceRecordList.map((item) => {

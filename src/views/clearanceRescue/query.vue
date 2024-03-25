@@ -91,6 +91,12 @@
         <template #clearanceTypeDesc="{ row }">
           <div class="qzlx_type" :class="'qzlx_type' + row.clearanceType">{{ row.clearanceTypeDesc }}</div>
         </template>
+
+        <template #rescueTypeDesc="{ row }">
+          <div>{{ row.rescueTypeDesc ? row.rescueTypeDesc : '自主救援' }}</div>
+        </template>
+
+
         <template #rescuedWreckerNumber="{ row }">
           <div v-for="(item, index) in  row.rescueVehicleList" :key="index">
             {{ item.rescuedWreckerNumber }}
@@ -143,7 +149,7 @@
         </template>
         <!-- 清障车信息 -->
         <template #wreckerNumber="{ row }">
-          {{ row.wreckerNumber }} - {{ row.driver }}
+          {{ row.clearanceVehicleList.map(t => t.driverName + '-' + t.licensePlate).join('') }}
         </template>
         <!-- 是否收取费用 -->
         <template #free="{ row }">
@@ -710,19 +716,19 @@ export default {
           fixed: "left",
           width: 120,
         },
-        // {
-        //   title: "清障类型",
-        //   slots: { default: 'clearanceTypeDesc' },
-        //   align: "center",
-        //   width: 120,
-        // },
+        {
+          title: "清障类型",
+          slots: { default: 'clearanceTypeDesc' },
+          align: "center",
+          width: 120,
+        },
 
-        // {
-        //   title: "清障形式",
-        //   field: "rescueTypeDesc",
-        //   align: "center",
-        //   width: 120,
-        // },
+        {
+          title: "清障形式",
+          slots: { default: 'rescueTypeDesc' },
+          align: "center",
+          width: 120,
+        },
 
         {
           title: "清障路段",
@@ -732,7 +738,7 @@ export default {
         },
         {
           title: "清障人员",
-          field: "personnel",
+          field: "personList",
           align: "center",
           width: 180,
         },
@@ -753,12 +759,12 @@ export default {
           width: 120,
         },
 
-        // {
-        //   title: "工单创建时间",
-        //   field: "createTime",
-        //   align: "center",
-        //   width: 150,
-        // },
+        {
+          title: "工单创建时间",
+          field: "createTime",
+          align: "center",
+          width: 150,
+        },
 
         {
           title: "清障出车时间",
@@ -1361,7 +1367,7 @@ export default {
       this.table.page.pageSize = pageSize;
       this.getData();
     },
-    async getData(propsObj) { 
+    async getData(propsObj) {
       if (this.formInline.departureEndTime && !this.formInline.departureBeginTime) {
         this.$message.warning('请选择开始时间')
         return
@@ -1389,6 +1395,13 @@ export default {
       }
       const res = await getClearanceRescueQuery(param);
       res.rows.forEach((item) => {
+
+        if (item.rescueType != 2) {
+          // 处理清障人员
+          item.personList = item.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
+        } else {
+          item.personList = item.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
+        }
         if (item.nodeList && item.nodeList.length > 0) {
           item.nodeList.map((item1) => {
             if (item1.rStatus == 1 && item1.optNotDrive) {
@@ -1403,6 +1416,10 @@ export default {
           item.optNotDriveName = '-'
         }
       })
+
+
+
+
       this.table.datas = []
       this.table.datas = res.rows;
 
