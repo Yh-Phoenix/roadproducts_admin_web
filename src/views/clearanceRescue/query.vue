@@ -13,6 +13,14 @@
             :key="cascaderKey" :options="DWList" @change="deptChange"
             :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
         </el-form-item>
+
+        <el-form-item label="" prop="qzlxType">
+          <el-select v-model="formInline.qzlxType" placeholder="请选择清障类型">
+            <el-option v-for="item in dict.type.qzjy_xxly" :key="item.id" :label="item.label" :value="item.id">
+            </el-option>
+          </el-select>
+        </el-form-item>
+
         <el-form-item label="" prop="roadId">
           <el-select v-model="formInline.roadId" placeholder="请选择路线名称">
             <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
@@ -41,11 +49,47 @@
         <el-form-item label="" prop="clearingVehicle">
           <el-input v-model="formInline.clearingVehicle" placeholder="请输入被清车号" clearable />
         </el-form-item>
-        <el-form-item label="清障出车时间" prop="">
 
-          <!-- <el-date-picker v-model="qzdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
-            end-placeholder="结束日期" @change="dateChange">
-          </el-date-picker> -->
+
+
+
+
+        <el-form-item label="桩号区间" prop="startLocationK">
+          <el-row style="width:300px;">
+            <el-col :span="12">
+              <el-input placeholder="公里" v-model="formInline.startLocationK">
+                <template slot="prepend">k</template>
+              </el-input>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="" prop="startLocationM">
+                <el-input placeholder="米" v-model="formInline.startLocationM">
+                  <template slot="prepend">+</template>
+                </el-input>
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </el-form-item>
+
+        <el-form-item label="至" prop="endLocationK">
+          <el-row style="width:275px;">
+            <el-col :span="12">
+              <el-input placeholder="公里" v-model="formInline.endLocationK">
+                <template slot="prepend">k</template>
+              </el-input>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="" prop="endLocationM">
+                <el-input placeholder="米" v-model="formInline.endLocationM">
+                  <template slot="prepend">+</template>
+                </el-input>
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </el-form-item>
+
+
+        <el-form-item label="清障出车时间" prop="">
 
           <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
             style="width: 150px;margin-right: 8px;" v-model="formInline.departureBeginTime" type="datetime"
@@ -57,6 +101,24 @@
           </el-date-picker>
 
         </el-form-item>
+
+        <el-form-item label="创建时间" prop="">
+
+          <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+            style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime" type="datetime"
+            placeholder="开始日期">
+          </el-date-picker>
+          <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+            style="width: 150px;margin-right: 8px;" v-model="formInline.createEndTime" type="datetime" placeholder="结束日期">
+          </el-date-picker>
+
+        </el-form-item>
+
+
+
+
+
+
         <el-row style="width: 50%;margin-bottom: 10px;">
           <el-col :span="3">
             <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
@@ -74,7 +136,7 @@
         </el-row>
       </el-form>
       <!-- 查询 -->
-      <el-form :inline="true" style="width: 200px;text-align: center;flex-shrink: 0;">
+      <el-form :inline="true" style="width: 160px;text-align: center;flex-shrink: 0;">
         <el-form-item>
           <el-button type="primary" @click="getData">查询</el-button>
         </el-form-item>
@@ -501,6 +563,8 @@ import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
 import moment from 'moment'
 export default {
+
+  dicts: ["qzjy_qzlx"],
 
   components: { VideoPreview, upload, ParamsCard },
   name: 'Query',
