@@ -172,7 +172,7 @@
                             <div class="clearTop_one">
                                 <span class="clearTop_span">总次数(次)</span>
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
-                                    @click="tableDialog('qz')">{{
+                                    @click="tableDialog('qz', '总次数(次)')">{{
                                         qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
@@ -193,7 +193,7 @@
                             <div class="clearTop_one clearTop_two">
                                 <span class="clearTop_span">总金额(元)</span>
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
-                                    @click="tableDialog('qz')">{{ qzData.totalAmt | formatNum }}</p>
+                                    @click="tableDialog('qz', '总金额(元)')">{{ qzData.totalAmt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
@@ -208,8 +208,9 @@
                             </div>
                             <div class="clearTop_one clearTop_three">
                                 <span class="clearTop_span">平均作业时间</span>
-                                <p class="clearTop_p" style="cursor: pointer;" @click="tableDialog('qz_pjzy')"> <span
-                                        id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟</p>
+                                <p class="clearTop_p" style="cursor: pointer;" @click="tableDialog('qz_pjzy', '平均作业时间')">
+                                    <span id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟
+                                </p>
                                 <!-- <div class="clearTop-div"></div> -->
                             </div>
                         </div>
@@ -217,15 +218,29 @@
                             <p class="title-p">服务指标</p>
                             <div class="clearMiddle-div">
                                 <div class="rate-div" id="kuang">
-                                    <p class="rate-p" style="cursor: pointer;" @click="tableDialog('qz_cfl')">10分钟出发率</p>
-                                    <el-progress class="circle2" type="circle"
+
+                                    <div class="rate_title" style="cursor: pointer;"
+                                        @click="tableDialog('qz_cfl', '10分钟出发率')">
+                                        <span>10分钟出发率</span>
+                                        <div class="rate_percentage">
+                                            <span id="home_num_font">{{ qzData.within10MinutesSetOut ?
+                                                qzData.within10MinutesSetOut * 1 : 0 }}</span>%
+                                        </div>
+                                    </div>
+
+
+                                    <el-progress color="#43eeec" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
-                                        color="#4ffaf8" :stroke-width="4" :width="40"></el-progress>
+                                        :show-text=false></el-progress>
+
+                                    <!-- <el-progress class="circle2" type="circle"
+                                        :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
+                                        color="#4ffaf8" :stroke-width="4" :width="40"></el-progress> -->
 
 
 
                                     <!-- 要替换的svg -->
-                                    <div class="circle_svg" style="position: absolute;width: 0px;height: 0px;">
+                                    <!-- <div class="circle_svg" style="position: absolute;width: 0px;height: 0px;">
                                         <svg width="100%" height="100%">
                                             <defs>
                                                 <linearGradient id="write" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -234,14 +249,26 @@
                                                 </linearGradient>
                                             </defs>
                                         </svg>
-                                    </div>
+                                    </div> -->
 
                                 </div>
                                 <div class="rate-div" id="kuang">
-                                    <p class="rate-p" style="cursor: pointer;" @click="tableDialog('qz_ddl')">40分钟到达率</p>
-                                    <el-progress class="circle2" type="circle"
+                                    <div class="rate_title" style="cursor: pointer;"
+                                        @click="tableDialog('qz_ddl', '40分钟到达率')">
+                                        <span>40分钟到达率</span>
+                                        <div class="rate_percentage">
+                                            <span id="home_num_font">{{ qzData.within30To40MinutesReach ?
+                                                qzData.within30To40MinutesReach * 1 : 0 }}</span>%
+                                        </div>
+                                    </div>
+
+
+                                    <el-progress color="#f4c157" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within30To40MinutesReach ? qzData.within30To40MinutesReach * 1 : 0"
-                                        color="#f4c157" :stroke-width="4" :width="40"></el-progress>
+                                        :show-text=false></el-progress>
+
+
+
 
 
                                 </div>
@@ -282,7 +309,7 @@
                         :icon="{ url: item.imgUrl, size: { width: 40, height: 40 } }" :key="index"
                         @click="handlePoint(item)"></bm-marker> -->
 
-                    <bm-info-window :offset="{ width: 0, height: -28 }" :position="positionx" :show="show">
+                    <bm-info-window :autoPan="true" :offset="{ width: 0, height: -28 }" :position="positionx" :show="show">
                         <div class="map_tooltip">
                             <div class="tooltip_title">
                                 <div class="tooltip_title_name" :title="info.title">{{ info.title }}</div>
@@ -424,7 +451,7 @@
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">项目总数</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg')">{{ slsgData.totalCnt | formatNum }}</p>
+                                        @click="tableDialog('slsg', '项目总数')">{{ slsgData.totalCnt | formatNum }}</p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -441,7 +468,7 @@
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">办理中项目</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg')">{{ slsgData.processingCnt | formatNum }}</p>
+                                        @click="tableDialog('slsg', '办理中项目')">{{ slsgData.processingCnt | formatNum }}</p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -458,7 +485,7 @@
                                 <div class="pbcTop_one pbcTop_two">
                                     <span class="pbcTop_span">已办理项目</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg')">{{ slsgData.processedCnt | formatNum }}</p>
+                                        @click="tableDialog('slsg', '已办理项目')">{{ slsgData.processedCnt | formatNum }}</p>
 
 
                                     <!-- <div class="roadTop_div">
@@ -476,7 +503,7 @@
                                 <div class="pbcTop_one pbcTop_three">
                                     <span class="pbcTop_span">赔(补)偿总收入</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg')">{{ slsgData.totalAmt | formatNum }}</p>
+                                        @click="tableDialog('slsg', '赔(补)偿总收入')">{{ slsgData.totalAmt | formatNum }}</p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -1031,6 +1058,7 @@ export default {
                     },
                     yAxis: {
                         type: 'value',
+                        name: this.tableDialogTitle == '平均作业时间' ? '分钟' : '百分比(%)',
                         minInterval: 1,
                         splitLine: {
                             show: false
@@ -1107,12 +1135,13 @@ export default {
 
 
         // 点击数字打开弹窗
-        async tableDialog(type) {
+        async tableDialog(type, title = '') {
             if (!['xc', 'pbc_total'].includes(type)) {
                 this.tableDialogVisible = true
                 this.table.loading = true
             }
 
+            this.tableDialogTitle = title
 
             let propsObj = {}
             // 当时间类型为自定义时需要处理开始和结束时间
@@ -3579,7 +3608,7 @@ export default {
 // 路网进度条
 .roadTop_p ::v-deep .el-progress .el-progress-bar .el-progress-bar__outer {
     // 修改进度条背景色 
-    background-color: #004394 !important;
+    background-color: #1b57c9 !important;
 
     // 修改当前进度的颜色
     .el-progress-bar__inner {
@@ -3594,6 +3623,10 @@ export default {
         .el-progress-circle__track {
             stroke: #3a5680;
         }
+    }
+
+    &.circle2 .el-progress-bar .el-progress-bar__outer {
+        background-color: #1b57c9 !important;
     }
 
     // 修改圆形进度条里面的文字样式
@@ -3984,8 +4017,8 @@ export default {
 
                     .rate-div {
                         display: flex;
-                        align-items: center;
-                        justify-content: space-between;
+                        flex-direction: column;
+                        justify-content: center;
                         height: 90%;
                         width: 49%;
                         // background: #F9F9F9;
@@ -3997,14 +4030,33 @@ export default {
                         font-size: 12px;
                         box-sizing: border-box;
 
+                        .rate_title {
+                            width: 100%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+
+                            .rate_percentage {
+                                color: #aec6e6;
+
+
+                                span {
+                                    font-size: 18px;
+                                    background: linear-gradient(to bottom, #fff, #fff, #fff, #67eeff, #24d8ff);
+                                    -webkit-background-clip: text;
+                                    color: transparent;
+                                    font-weight: 600;
+                                    margin-right: 3px;
+                                }
+                            }
+                        }
+
                         .rate-p {
                             font-weight: 400;
                             // color: #1D2129;  
                         }
 
-                        .el-progress--circle>>>.el-progress__text {
-                            font-size: 16px !important;
-                        }
+
                     }
                 }
             }
