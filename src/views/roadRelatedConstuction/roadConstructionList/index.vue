@@ -18,9 +18,6 @@
         <el-form-item label="" prop="projectName">
           <el-input v-model="formInline.projectName" clearable placeholder="请输入项目名称"></el-input>
         </el-form-item>
-
-
-
         <el-form-item label="" prop="type">
           <el-select v-model="formInline.type" clearable placeholder="请选择项目类型">
             <el-option v-for="item in dict.type.road_construct_type" :key="item.value" :label="item.label"
@@ -278,6 +275,12 @@ export default {
         {
           title: "赔(补)偿收入（万元）",
           field: "totalCost",
+          align: "center",
+          width: 160,
+        },
+        {
+          title: "填报时间",
+          field: "createTime",
           align: "center",
           width: 160,
         },
