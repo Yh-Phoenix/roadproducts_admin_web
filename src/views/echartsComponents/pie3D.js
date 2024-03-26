@@ -26,6 +26,9 @@ export default {
                 type: 'pie',
                 // silent: true,
                 backgroundColor: 'transparent',
+
+
+
                 label: {
                     show: showLabel,
                     formatter: function (val) {
@@ -109,7 +112,7 @@ export default {
         });
 
         echarts.init(this.$el).setOption(option);
-   
+
 
     },
 
@@ -273,6 +276,20 @@ function getPie3D(pieData, internalDiameterRatio) {
 
     // 准备待返回的配置项，把准备好的 legendData、series 传入。
     let obj = {
+        tooltip: {
+            show: true, // 显示tooltip
+            axisPointer: {
+                // 坐标轴指示器，坐标轴触发有效
+                type: 'line' // 默认为直线，可选为：'line' | 'shadow'
+            },
+            formatter: function (params) {
+                let htmlStr = `<div style="background-color:#000;color:#fff;"><p>${pieData[0].name}:${pieData[0].value} </p><p>${pieData[1].name}:${pieData[1].value}  </p></div>`
+
+                return htmlStr
+            },
+            backgroundColor: "#000",
+            borderColor: 'rgba(255,255,255,0)'
+        },
         //animation: false,
         xAxis3D: {
             min: -1,

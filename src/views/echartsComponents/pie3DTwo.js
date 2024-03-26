@@ -7,10 +7,13 @@ export default {
     show: function (dataArr) {
         const series = getPie3D(dataArr, 0.7);// 可做为调整内环大小 0为实心圆饼图，大于0 小于1 为圆环
 
-        let legendData = dataArr.map(t=>t.name)
+        let legendData = dataArr.map(t => t.name)
         series.push({
             name: "pie2d",
             type: "pie",
+            tooltip:{
+                show:false
+            },
             label: {
                 opacity: 1,
                 fontSize: 14,
@@ -44,9 +47,7 @@ export default {
         let option = {
             legend: {
                 show: true,
-                tooltip: {
-                    show: true,
-                },
+
                 orient: "vertical",
                 data: legendData,
                 top: "center",
@@ -75,16 +76,21 @@ export default {
                     let res = dataArr.filter((v) => v.name === name);
                     res = res[0] || {};
                     const p = res.value;
-                    return "{name|" + name + "：}" + "{value|" + p + "}次("+res.ratio+'%)';
+                    return "{name|" + name + "：}" + "{value|" + p + "}次(" + res.ratio + '%)';
                     // return "{name|" + name + "}";
                 },
             },
             animation: true,
             tooltip: {
-                show: false,
-                textStyle: {
-                    fontSize: 14,
+                show: true,
+                formatter: function (params) {
+ 
+                    let htmlStr = `<div style="background-color:#000;color:#fff;"><p>${ params.seriesName}:${ dataArr[params.seriesIndex].value } </p></div>`
+
+                    return htmlStr
                 },
+                backgroundColor: "#000",
+                borderColor: 'rgba(255,255,255,0)'
             },
             title: {
                 x: "center",

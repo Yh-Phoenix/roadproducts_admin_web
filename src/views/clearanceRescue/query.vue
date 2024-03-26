@@ -846,7 +846,7 @@ export default {
         },
         {
           title: "清障服务费(元)",
-          field: "qzfwfTotal",
+          field: "qzfwfTotalTotal",
           align: "center",
           width: 90,
         },
@@ -1277,7 +1277,7 @@ export default {
       this.isVideoPreview = true;
     },
     toLaneRouteMap(row) {
-      console.log(row);
+      // console.log(row);
       this.$router.push({
         path: "/interface/laneRouteMap",
         query: {
@@ -1459,11 +1459,7 @@ export default {
       }
       const res = await getClearanceRescueQuery(param);
       res.rows.forEach((item) => {
-        // 处理清障救援费用
-        item.qzfwfTotal = 0
-        item.rescueCostList.map(t => {
-          item.qzfwfTotal += t.totalCost ? Number(t.totalCost) : 0
-        })
+
         if (item.rescueType != 2) {
           // 处理清障人员
           item.personList = item.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
