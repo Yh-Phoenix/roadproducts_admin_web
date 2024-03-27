@@ -124,3 +124,10 @@ export function statistiStatTypeCount(data) {
     data: data
   })
 }
+// 涉路施工撤回
+export function returnRoadConstuction(id){
+  return request({
+    url:`/roadProducts/roadConstruct/withdraw/${id}`,
+    method:'patch'
+  })
+}
