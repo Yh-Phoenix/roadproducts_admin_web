@@ -92,14 +92,15 @@
         <div class="left">
 
           <div class="left_top">
-            <HeaderTitle :title="'赔补偿事故类型占比（TOP5）'"></HeaderTitle>
-            <div class="left_top_content">
+            <div class="left_top_one">
+              <HeaderTitle :title="'赔补偿事故类型占比（TOP5）'"></HeaderTitle>
+              <div class="left_top_content">
 
-              <div class="chart">
-                <div ref="type_proportion" id="type_proportion" style="width: 100%; height: 330px;"></div>
-              </div>
+                <div class="chart">
+                  <div ref="type_proportion" id="type_proportion" style="width: 100%; height: 330px;"></div>
+                </div>
 
-              <div class="chart_data">
+                <!-- <div class="chart_data">
                 <div class="chart_data_item" :style="{
                   borderBottomColor: c.color,
                   borderLeftColor: c.color
@@ -111,8 +112,13 @@
                   <span>{{ c.name }}</span>
                   <span @click="enterQuery('accidentType', c.name)">{{ c.value }}次（{{ c.percent }}%）</span>
                 </div>
-              </div>
+              </div> -->
 
+              </div>
+            </div>
+            <div class="left_top_two">
+              <HeaderTitle :title="'赔补偿路产类型占比'"></HeaderTitle>
+              <div ref="type_roadType" id="type_roadType" style="width: 100%; height: 330px;"></div>
             </div>
           </div>
 
@@ -142,13 +148,13 @@
 
     </div>
     <!-- 弹窗 -->
-    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible"  width="70%">
+    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="70%">
       <!-- 折线图 -->
-      <div v-if="diaShow =='line'" v-loading="lineLoading">
-        <div  id="line-charts" ref="line-charts" style="width: 100%;height: 600px;"></div>
+      <div v-if="diaShow == 'line'" v-loading="lineLoading">
+        <div id="line-charts" ref="line-charts" style="width: 100%;height: 600px;"></div>
       </div>
       <!-- 表格数据 -->
-      <div style="width: 100%;" v-if="diaShow =='table'">
+      <div style="width: 100%;" v-if="diaShow == 'table'">
         <vxe-grid highlight-hover-row stripe border max-height="600" :loading="table.loading" :columns="columns"
           :data="table.datas">
         </vxe-grid>
@@ -158,7 +164,7 @@
 </template>
 
 <script>
-import { getClaimTotalInfo, getCompensationStatistics, getCompensationEventHandlingRanking } from "@/api//compensation/anaysis.js";
+import { getClaimTotalInfo, getCompensationStatistics, getCompensationEventHandlingRanking} from "@/api/compensation/anaysis.js";
 import { getDeptList, getDeptListByUser } from "@/api/common.js";
 import * as echarts from 'echarts';
 import ParamsCard from '@/components/ParamsCard';
@@ -166,7 +172,7 @@ import HeaderTitle from '@/components/HeaderTitle';
 import AnaysisTable from '@/components/AnaysisTable'
 import lineBarChart from "../../echartsComponents/lineBarChart";
 import { getDicts } from '@/api/system/dict/data'
-import {getComplateRateTable,getcompanyLine,getAccidentPosition} from '@/api/compensationStatistics'
+import { getComplateRateTable, getcompanyLine, getAccidentPosition } from '@/api/compensationStatistics'
 import moment from 'moment'
 export default {
   components: {
@@ -194,11 +200,11 @@ export default {
   },
   data() {
     return {
-      dialogTitle:'',
-      lineLoading:false,
+      dialogTitle: '',
+      lineLoading: false,
       // 所有公司的列表数据
-      allCompanyList:[],
-      diaShow:null,
+      allCompanyList: [],
+      diaShow: null,
       // 表格配置
       table: {
         loading: true,
@@ -374,130 +380,130 @@ export default {
     )
   },
   methods: {
-      // 获取一个月有多少天 返回的就是最后一天
-      getMonthDay(year, month) {
-        // console.log(new Date(year, month , 0));
-        let days = new Date(year, month, 0).getDate()
-        return days
-        },
+    // 获取一个月有多少天 返回的就是最后一天
+    getMonthDay(year, month) {
+      // console.log(new Date(year, month , 0));
+      let days = new Date(year, month, 0).getDate()
+      return days
+    },
 
-        // 计算开始时间和结束时间 用于跳转页面
-        getBusinessTime() {
-            let startTime = undefined
-            let endTime = undefined
-            let Y = moment(new Date).format('yyyy')
-            let M = moment(new Date).format('MM')
+    // 计算开始时间和结束时间 用于跳转页面
+    getBusinessTime() {
+      let startTime = undefined
+      let endTime = undefined
+      let Y = moment(new Date).format('yyyy')
+      let M = moment(new Date).format('MM')
 
-            // 判断本月、本年、自定义时间
-            switch (this.param.timeType) {
-                case 'MONTH':
-                    startTime = `${Y}-${M}-01 00:00:00`
-                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
-                    break;
-                case 'YEAR':
-                    startTime = `${Y}-01-01 00:00:00`
-                    endTime = `${Y}-12-31 00:00:00`
-                    break;
-                case 'CUSTOM':
-                    startTime = this.param.startTime
-                    endTime = this.param.endTime
-                    break;
-                default:
-                    break;
-            }
-            return { startTime, endTime }
-        },
+      // 判断本月、本年、自定义时间
+      switch (this.param.timeType) {
+        case 'MONTH':
+          startTime = `${Y}-${M}-01 00:00:00`
+          endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+          break;
+        case 'YEAR':
+          startTime = `${Y}-01-01 00:00:00`
+          endTime = `${Y}-12-31 00:00:00`
+          break;
+        case 'CUSTOM':
+          startTime = this.param.startTime
+          endTime = this.param.endTime
+          break;
+        default:
+          break;
+      }
+      return { startTime, endTime }
+    },
     // 赔补偿类型占比跳转列表
     enterQuery(type, name) {
       let { startTime, endTime } = this.getBusinessTime()
       if (type == 'accidentType') {
         let arr = this.accidentTypeList.filter(item => item.dictLabel == name)
-        this.$router.push({path:`/compensationManagement/list`,query:{...this.param,accidentType:arr[0].dictValue,anaysis:1,startTime,endTime,status:'4'}})
+        this.$router.push({ path: `/compensationManagement/list`, query: { ...this.param, accidentType: arr[0].dictValue, anaysis: 1, startTime, endTime, status: '4' } })
         // accidentType=${arr[0].dictValue}
       }
       if (type == 'total') {
         if (name == '总次数') {
-          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,anaysis:1,startTime,endTime,status:'4'}})
+          this.$router.push({ path: `/compensationManagement/list`, query: { ...this.param, anaysis: 1, startTime, endTime, status: '4' } })
         } else if (name == '已办结次数') {
-          this.$router.push({path:`/compensationManagement/list`,query:{...this.param,completeStatus:1,anaysis:1,startTime,endTime,status:'4'}})
+          this.$router.push({ path: `/compensationManagement/list`, query: { ...this.param, completeStatus: 1, anaysis: 1, startTime, endTime, status: '4' } })
           // completeStatus=1
         }
       }
     },
-    async  openDialog(name) {
+    async openDialog(name) {
       if (name == '路赔补偿金额' || name == '办结率') {
-        this.columns =  [
-        {
-          title: "路产赔补偿情况",
-          align: "center",
-          children: [
-            {
-              title: "公司名称",
-              align: "center",
-              field: 'companyDesc'
-            },
-            {
-              title: "路产赔补偿事件(起)",
-              align: "center",
-              field: 'thisClaimCnt'
-            },
-            {
-              title: "已办结事件(起)",
-              align: "center",
-              field: 'thisHandleCnt'
-            },
-            {
-              title: "办结率",
-              align: "center",
-              field: 'thisHandleRate'
-            },
-            // {
-            //   title: "路产赔补偿收入(元)",
-            //   align: "center",
-            //   field: 'sumReceivedAmount'
-            // },
-            {
-              title: "应收金额(元)",
-              align: "center",
-              field: 'thisTotalAmount'
-            },
-            {
-              title: "已收金额(元)",
-              align: "center",
-              field: 'thisReceivedAmount'
-            },
-            {
-              title: "未收金额(元)",
-              align: "center",
-              field: 'thisUnReceivedAmount'
-            },
-            {
-              title: "赔付率",
-              align: "center",
-              field: 'thisRate'
-            },
-          ]
-        },
-          ],
-        this.diaShow = 'table'
+        this.columns = [
+          {
+            title: "路产赔补偿情况",
+            align: "center",
+            children: [
+              {
+                title: "公司名称",
+                align: "center",
+                field: 'companyDesc'
+              },
+              {
+                title: "路产赔补偿事件(起)",
+                align: "center",
+                field: 'thisClaimCnt'
+              },
+              {
+                title: "已办结事件(起)",
+                align: "center",
+                field: 'thisHandleCnt'
+              },
+              {
+                title: "办结率",
+                align: "center",
+                field: 'thisHandleRate'
+              },
+              // {
+              //   title: "路产赔补偿收入(元)",
+              //   align: "center",
+              //   field: 'sumReceivedAmount'
+              // },
+              {
+                title: "应收金额(元)",
+                align: "center",
+                field: 'thisTotalAmount'
+              },
+              {
+                title: "已收金额(元)",
+                align: "center",
+                field: 'thisReceivedAmount'
+              },
+              {
+                title: "未收金额(元)",
+                align: "center",
+                field: 'thisUnReceivedAmount'
+              },
+              {
+                title: "赔付率",
+                align: "center",
+                field: 'thisRate'
+              },
+            ]
+          },
+        ],
+          this.diaShow = 'table'
         this.dialogVisible = true
         this.dialogTitle = '路产赔补偿情况'
         let companyId = null
-        if (this.$store.getters.userInfo.dept.type == 0||this.$store.getters.userInfo.dept.deptId==99){
+        if (this.$store.getters.userInfo.dept.type == 0 || this.$store.getters.userInfo.dept.deptId == 99) {
           companyId = this.param.companyId
-        }else{
+        } else {
           companyId = this.$store.getters.userInfo.dept.deptId
         }
-        await getComplateRateTable({...this.param,companyId}).then(res=>{
-            this.table.datas = res.data
-          })
+        await getComplateRateTable({ ...this.param, companyId }).then(res => {
+          this.table.datas = res.data
+        })
         this.table.loading = false
       } else {
         return
       }
     },
     // 赔补偿事故类型占比图
-    typeProportionFn(data,that) {
+    typeProportionFn(data, that) {
 
       let typeProportion = echarts.init(document.getElementById('type_proportion'));
 
@@ -505,21 +511,45 @@ export default {
         tooltip: {
           trigger: 'item'
         },
-
+        legend: {
+          icon: 'circle',
+          top: '5%',
+          right: '0%',
+          orient: 'vertical',
+          textStyle: {
+            rich: {
+              name: {
+                width: 80,
+                padding: [0, 0, 0, 10],
+              },
+              value: {
+                width: 40,
+                padding: [0, 20, 0, 10],
+              },
+              percent: {
+              },
+            }
+          },
+          formatter: function (name) {
+            let i = data.filter((item) => item.name == name)[0]
+            return `{name|${i.name}}{value|${i.value}}{percent|${i.percent}}`
+          }
+        },
         series: [
           {
             type: 'pie',
-            center: ['50%', '50%'],
+            center: ['28%', '50%'],
             // radius: ['10%', '15%'],  
             avoidLabelOverlap: false,
             emphasis: {
               label: {
-                show: true,
+                show: false,
                 fontSize: 40,
                 fontWeight: 'bold'
               }
             },
             label: {
+              show: false,
               formatter: function (pram) {
                 return `{a|${pram.data.name} \n ${pram.percent}% }`
               },
@@ -553,8 +583,8 @@ export default {
       })
       // 饼图绑定点击事件
       typeProportion.off('click')
-        typeProportion.on('click',async function(params){
-        await getAccidentPosition({...that.param}).then(res=>{
+      typeProportion.on('click', async function (params) {
+        await getAccidentPosition({ ...that.param }).then(res => {
           const data1 = res.data.data
           // 转换数据结构
           const transformedData = [];
@@ -566,48 +596,48 @@ export default {
             transformedData.push(rowData);
           });
           that.columns = [
-          {
-            title: "路产赔补偿事故类型情况(TOP5)",
-            align: "center",
-            children:[
-              {
-                title: "公司名称",
-                align: "center",
-                field: 'companyName'
-              },
-              {
-                title: Object.keys(transformedData[0])[1],
-                align: "center",
-                field: Object.keys(transformedData[0])[1]
-              },
-              {
-                title: Object.keys(transformedData[0])[2],
-                align: "center",
-                field: Object.keys(transformedData[0])[2]
-              },
-              {
-                title:Object.keys(transformedData[0])[3],
-                align: "center",
-                field: Object.keys(transformedData[0])[3]
-              },
-              {
-                title: Object.keys(transformedData[0])[4],
-                align: "center",
-                field: Object.keys(transformedData[0])[4]
-              },
-              {
-                title: Object.keys(transformedData[0])[5],
-                align: "center",
-                field: Object.keys(transformedData[0])[5]
-              },
-              {
-                title: Object.keys(transformedData[0])[6],
-                align: "center",
-                field: Object.keys(transformedData[0])[6]
-              },
-            ]
-          }
-        ]
+            {
+              title: "路产赔补偿事故类型情况(TOP5)",
+              align: "center",
+              children: [
+                {
+                  title: "公司名称",
+                  align: "center",
+                  field: 'companyName'
+                },
+                {
+                  title: Object.keys(transformedData[0])[1],
+                  align: "center",
+                  field: Object.keys(transformedData[0])[1]
+                },
+                {
+                  title: Object.keys(transformedData[0])[2],
+                  align: "center",
+                  field: Object.keys(transformedData[0])[2]
+                },
+                {
+                  title: Object.keys(transformedData[0])[3],
+                  align: "center",
+                  field: Object.keys(transformedData[0])[3]
+                },
+                {
+                  title: Object.keys(transformedData[0])[4],
+                  align: "center",
+                  field: Object.keys(transformedData[0])[4]
+                },
+                {
+                  title: Object.keys(transformedData[0])[5],
+                  align: "center",
+                  field: Object.keys(transformedData[0])[5]
+                },
+                {
+                  title: Object.keys(transformedData[0])[6],
+                  align: "center",
+                  field: Object.keys(transformedData[0])[6]
+                },
+              ]
+            }
+          ]
           that.table.datas = transformedData
         })
         that.table.loading = false
@@ -618,7 +648,7 @@ export default {
     },
 
     // 各公司路产赔补偿情况统计
-    situationStatisticsFn(data,that) {
+    situationStatisticsFn(data, that) {
       let dataArr = []
       data.map(t => {
         dataArr.push({
@@ -631,10 +661,10 @@ export default {
       lineBarChart.init(document.getElementById('situation_statistics'))
       lineBarChart.show(dataArr)
       echarts.getInstanceByDom(el).off('click')
-      echarts.getInstanceByDom(el).on('click',function(event){
+      echarts.getInstanceByDom(el).on('click', function (event) {
         if (event.event.target.type === 'tspan') {
-          const {text} = event.event.target.style
-          const arr = that.allCompanyList.filter(item=>item.deptName == text)
+          const { text } = event.event.target.style
+          const arr = that.allCompanyList.filter(item => item.deptName == text)
           that.diaShow = 'line'
           that.dialogVisible = true
           that.getLine(arr[0])
@@ -642,19 +672,19 @@ export default {
       })
     },
     // 各公司路产赔补偿情况统计折线图
-    async getLine(data){
-      this.dialogTitle = data.deptName+'路产赔补偿情况统计折线图'
+    async getLine(data) {
+      this.dialogTitle = data.deptName + '路产赔补偿情况统计折线图'
       this.lineLoading = true
-     const res =  await getcompanyLine({...this.param,companyId:data.deptId})
-     let dataArr = []
-     res.data.map(t => {
+      const res = await getcompanyLine({ ...this.param, companyId: data.deptId })
+      let dataArr = []
+      res.data.map(t => {
         dataArr.push({
           name: t.orgDesc,
           ext1: t.claimCnt,
           ext2: t.claimAmount,
         })
       })
-      this.$nextTick(()=>{
+      this.$nextTick(() => {
         let chartDom = document.getElementById('line-charts');
         lineBarChart.init(chartDom)
         lineBarChart.show(dataArr)
@@ -670,7 +700,6 @@ export default {
       // 公司列表获取
       let { data } = await getDeptList({ ancestors: e, status: 0, type: 1 })
       this.depList = data
-      console.log(data);
     },
 
     // 公司类型
@@ -678,7 +707,62 @@ export default {
       const res = await getDeptList({ parentId: 100, status: 0 });
       this.companyTypeList = res.data;
     },
+    // 获取路产赔补偿类型占比
+    async getTypeRatio(data){
+      let color=["#14c9c9","#2f7ef5","#fac858","#fa9466","#00FF00","#00FFFF"]
+      let chartDom = document.getElementById('type_roadType');
+      let myChart = echarts.init(chartDom);
+      let option = {
+        tooltip: {
+          trigger: 'item',
+          formatter: '{b}<br/>({d}%)'
+        },
+        legend: {
+          icon: 'circle',
+          bottom: '5%',
+          // textStyle: {
+          //   rich: {
+          //     name: {
+          //       width: 80,
+          //       padding: [0, 0, 0, 10],
+          //     },
+          //     value: {
+          //       width: 40,
+          //       padding: [0, 20, 0, 10],
+          //     },
+          //     percent: {
+          //     },
+          //   }
+          // },
+          // formatter: 
+        },
+        series: [
+          {
+            type: 'pie',
+            radius: ['45%', '60%'],
+            labelLine: {
+              length: 30
+            },
+            label: {
+              formatter: '{b|{b}\n\n}{d}%  ',
+              rich: {
+              
+              }
+            },
+            itemStyle: {
+              normal: {
+                color: function (colors) {
+                  return color[colors.dataIndex];
+                }
+              },
+            },
+            data: data
+          }
+        ]
+      };
 
+      option && myChart.setOption(option);
+    },
     async getData(propsObj) {
       this.loading = true
       const param = {
@@ -701,6 +785,12 @@ export default {
       this.param = param
 
       const res = await getClaimTotalInfo(param);
+      // 赔补偿路产类型占比
+      res.data.roadCategoryList.forEach((item)=>{
+        item.value = item.data
+      })
+      this.getTypeRatio(res.data.roadCategoryList)
+      
       // console.log(res.data);
       let statClaimSummary = res.data.statClaimSummary
       // 总次数
@@ -734,12 +824,12 @@ export default {
         })
       })
       // console.log(this.pieData);
-      this.typeProportionFn(this.pieData,this)
+      this.typeProportionFn(this.pieData, this)
 
 
       const res2 = await getCompensationStatistics(param)
       // console.log(res2);
-      this.situationStatisticsFn(res2.data,this)
+      this.situationStatisticsFn(res2.data, this)
 
       const res3 = await getCompensationEventHandlingRanking({ ...param, type: this.activeTab })
       this.tableData = []
@@ -749,6 +839,7 @@ export default {
           value: t.rate
         })
       })
+
       // console.log(res3);
       this.loading = false
 
@@ -775,6 +866,10 @@ export default {
   }
 }
 
+// echarts图例样式
+.legend_name {
+  width: 100px;
+}
 
 .anaysis_content {
   width: 100%;
@@ -925,58 +1020,68 @@ export default {
       margin-right: 15px;
 
       .left_top {
-        background-color: #fff;
+        display: flex;
+        justify-content: space-between;
 
-        .left_top_content {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
+        .left_top_one {
+          width: 49%;
+          background-color: #fff;
 
-          .chart {
-            flex: 1;
-            padding: 15px;
-          }
+          .left_top_content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
 
-          .chart_data {
-            flex: 1;
+            .chart {
+              flex: 1;
+              padding: 15px;
+            }
 
-            .chart_data_item {
-              position: relative;
-              width: 60%;
-              display: flex;
-              justify-content: space-between;
-              padding: 0 25px 10px;
-              border: 2px solid transparent;
-              margin-bottom: 25px;
+            .chart_data {
+              flex: 1;
 
-              .item_btn {
-                width: 20px;
-                height: 20px;
-                position: absolute;
-                left: 0;
-                top: -2px;
-                background-color: #b9efef;
-                transform: translateX(-50%);
+              .chart_data_item {
+                position: relative;
+                width: 60%;
+                display: flex;
+                justify-content: space-between;
+                padding: 0 25px 10px;
+                border: 2px solid transparent;
+                margin-bottom: 25px;
 
-                &::after {
-                  display: block;
-                  width: 10px;
-                  height: 10px;
-                  content: "";
+                .item_btn {
+                  width: 20px;
+                  height: 20px;
                   position: absolute;
-                  left: 50%;
-                  top: 50%;
-                  transform: translate(-50%, -50%);
-                  background-color: var(--color);
-                  border-radius: 50%;
+                  left: 0;
+                  top: -2px;
+                  background-color: #b9efef;
+                  transform: translateX(-50%);
+
+                  &::after {
+                    display: block;
+                    width: 10px;
+                    height: 10px;
+                    content: "";
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    background-color: var(--color);
+                    border-radius: 50%;
+                  }
                 }
+
               }
 
             }
-
           }
         }
 
+        .left_top_two {
+          width: 49%;
+          background-color: #fff;
+        }
       }
 
       .left_bottom {
@@ -1026,7 +1131,8 @@ export default {
     }
   }
 }
-::v-deep .el-dialog__header{
+
+::v-deep .el-dialog__header {
   border-bottom: 1px solid #d3d6df;
 }
 </style>

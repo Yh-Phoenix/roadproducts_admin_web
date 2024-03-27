@@ -18,9 +18,6 @@
         <el-form-item label="" prop="projectName">
           <el-input v-model="formInline.projectName" clearable placeholder="请输入项目名称"></el-input>
         </el-form-item>
-
-
-
         <el-form-item label="" prop="type">
           <el-select v-model="formInline.type" clearable placeholder="请选择项目类型">
             <el-option v-for="item in dict.type.road_construct_type" :key="item.value" :label="item.label"
@@ -112,6 +109,10 @@
             <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
               @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
           </el-col>
+          <el-col :span="6" v-if="row.status == 6">
+            <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)"
+              class="click-sapn">撤回</span>
+          </el-col>
         </template>
 
       </vxe-grid>
@@ -120,7 +121,7 @@
 </template>
 
 <script>
-import { getRoadConstructList, removeWorkOrder } from "@/api/roadRelatedConstuction/index.js";
+import { getRoadConstructList, removeWorkOrder,returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
 import { getDeptList, workOrderFallback, getDepartmentTree } from "@/api/common.js";
 import moment from 'moment';
 
@@ -281,6 +282,12 @@ export default {
           align: "center",
           width: 160,
         },
+        {
+          title: "填报时间",
+          field: "createTime",
+          align: "center",
+          width: 160,
+        },
         // {
         //   title: "施工地点",
         //   field: "place",
@@ -332,7 +339,29 @@ export default {
 
   },
   methods: {
-
+    handleReturn(e){
+      console.log(e);
+      this.$confirm('此操作将撤回该工单, 是否继续?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          returnRoadConstuction(e.id).then(res=>{
+            if(res.code == 200){
+              this.$message({
+              type: 'success',
+              message: '撤回成功!'
+          });
+          this.getData()
+            }
+          })
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消'
+          });          
+        });
+    },
     cellStyle(data) {
       // console.log(data);
       // console.log(col); 

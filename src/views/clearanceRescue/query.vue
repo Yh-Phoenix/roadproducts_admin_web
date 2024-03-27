@@ -192,12 +192,12 @@
               <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
                 @click="handleDetail(row, 'edit')">审批</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status == '6' && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwf) > 0">
+            <el-col :span="8" v-if="row.status == '6' && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
               <el-button type="text" @click="handleInvoicing(row)"
                 v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
             </el-col>
             <el-col :span="8"
-              v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwf) > 0">
+              v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
               <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
             </el-col>
             <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
@@ -846,7 +846,7 @@ export default {
         },
         {
           title: "清障服务费(元)",
-          field: "qzfwfTotal",
+          field: "qzfwfTotalTotal",
           align: "center",
           width: 90,
         },
@@ -1056,7 +1056,7 @@ export default {
       this.FreeArr.rescueCostList.map((item) => {
         this.ComfirmfreeArr.push(Number(item.baseCost))
       })
-      this.FreeArr.qzfwf = row.qzfwf
+      this.FreeArr.qzfwf = row.qzfwfTotal || row.qzfwf
       this.dialogFreeVisible = true
     },
     // 出车时间改变
@@ -1459,11 +1459,6 @@ export default {
       }
       const res = await getClearanceRescueQuery(param);
       res.rows.forEach((item) => {
-        // 处理清障救援费用
-        item.qzfwfTotal = 0
-        item.rescueCostList.map(t => {
-          item.qzfwfTotal += t.totalCost ? Number(t.totalCost) : 0
-        })
 
         if (item.rescueType != 2) {
           // 处理清障人员
