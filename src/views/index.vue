@@ -293,8 +293,8 @@
                 <div class="amapBox">
                     <!-- <div id="container" style="position: relative;width: 100%;height: 100%;"></div> -->
 
-                    <el-amap id="container" class="amap-box" :vid="'hunan-amap'" style="width: 100%; height: 94%"
-                        :center="mapCenter" :zooms="[7, 8]" :events="events" ref="map" mapStyle="light">
+                    <el-amap id="container" class="amap-box" :vid="'hunan-amap'" style="width: 100%; height: 95%"
+                        :zooms="[7, 8]" :events="events" ref="map" mapStyle="light">
 
                         <!--坐标点-->
                         <el-amap-marker vid="hunan-amap" v-for="marker in pList" :position="marker.position"
@@ -1048,7 +1048,7 @@ export default {
                 viewMode: '3D', // 地图模式
                 resizeEnable: true, //是否监控地图容器尺寸变化
                 //小 右 上
-                center: [112, 37.873499],//地图中心点
+                center: [112, 37.83499],//地图中心点
                 zoom: 7,//级别
                 expandZoomRange: true,
                 zooms: [7, 20],
@@ -1061,13 +1061,22 @@ export default {
 
             });
             this.$nextTick(() => {
-                
+                // 监听地图加载完成事件
+                AMap.event.addListener(this.map, 'complete', function () {
+                    // 设置地图中心点
+                    // this.map.setCenter([112, 37.53610]);
+                }.bind(this));
                 this.drawBounds(this.map)
+
+
             })
         },
 
         //绘制遮罩，显示某个省
         drawBounds(map) {
+
+
+
             //加载行政区划插件
             let opts = {
                 subdistrict: 1,   //获取边界不需要返回下级行政区
@@ -1077,7 +1086,7 @@ export default {
             let district = new AMap.DistrictSearch(opts)
             let polygons = []
             // district.setLevel('山西省')
-            
+
             district.search("山西省", (status, result) => {
                 map.remove(polygons)//清除上次结果
                 polygons = [];
@@ -1126,7 +1135,7 @@ export default {
                 });
                 polygon2.setPath(pathArray)
                 polygon2.setMap(map);
-                
+
                 // map.add(polygon2)
 
                 // 把市级的中心点拿出来 方便修改
@@ -1214,11 +1223,14 @@ export default {
 
             })
 
-            
+
             this.$nextTick(() => {
                 setTimeout(() => {
-                    
+
                     this.getinWorkOrderData()
+
+
+
                 }, 20);
             })
         },
@@ -2357,7 +2369,7 @@ export default {
             this.depList = data;
         },
         async getinWorkOrderData(propsObj) {
-            
+
             // 自定义就都传
             let obj = {}
             if (propsObj && propsObj.timeType == 'CUSTOM') {
@@ -2367,7 +2379,7 @@ export default {
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
                 obj.timeType = propsObj.timeType || 'MONTH'
             }
-            
+
             const res = await getInWorkVehicleList(obj)
 
 
@@ -2405,7 +2417,7 @@ export default {
             this.pList = res.data.filter(t => t.status == 1)
 
             let that = this
-            
+
             this.pList.map(e => {
                 if (e.type == 1) {
                     e.imgUrl = require('@/assets/images/v1.6_home/xc_car2.png');

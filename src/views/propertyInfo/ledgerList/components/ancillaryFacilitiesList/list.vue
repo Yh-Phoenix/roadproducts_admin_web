@@ -55,8 +55,8 @@
           </el-form-item>
           <el-form-item label="路线名称：" prop="roadId">
             <el-select @focus="setRoadIsNull" v-model="formInline.roadId" clearable placeholder="请选择">
-              <el-option v-for="item in XLList" :key="item.roadCode" :label="item.roadDesc"
-                :value="item.roadCode"></el-option>
+              <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc"
+                :value="item.id"></el-option>
             </el-select>
           </el-form-item>
 
@@ -539,7 +539,12 @@ export default {
       this.DWList = res1.data;
     },
     // 级联选择器
-    handleChange() {
+    handleChange(e) {
+
+      if (e) {
+        this.setGetList(e)
+      }
+
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
       }
@@ -562,7 +567,7 @@ export default {
     },
     async setGetList(e) {
       const param = {
-        ...this.formInline,
+        orgId:e,
         pageNum: 1,
         pageSize: 99,
       };

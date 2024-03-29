@@ -1,6 +1,13 @@
 <!-- 涉路施工查询 -->
 <template>
   <div class="app-container">
+
+    <el-tabs v-hasPermi="['roadRelatedConstuction:monthReport']" v-model="activeName" @tab-click="handleClick">
+      <el-tab-pane label="涉路施工信息" name="sllb"></el-tab-pane>
+      <el-tab-pane label="涉路施工月报" name="slyb"></el-tab-pane>
+    </el-tabs>
+
+    <div v-show="activeName=='sllb'">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
         <el-form-item label="" prop="companyId">
@@ -75,8 +82,8 @@
     <div>
       <!-- <el-row style="margin-bottom: 20px"><el-button @click="toAdd()" type="primary">新增</el-button></el-row> -->
       <vxe-grid @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" :cell-style="cellStyle"
-        highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
+        highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
+        :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
         <template #status="{ row }">
           <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc }}</el-tag>
         </template>
@@ -110,22 +117,29 @@
               @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
           </el-col>
           <el-col :span="6" v-if="row.status == 6">
-            <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)"
-              class="click-sapn">撤回</span>
+            <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)" class="click-sapn">撤回</span>
           </el-col>
         </template>
 
       </vxe-grid>
     </div>
+    </div>
+
+    <div v-if="activeName=='slyb'">
+      <MonthReport></MonthReport>
+    </div>
+
   </div>
 </template>
 
 <script>
-import { getRoadConstructList, removeWorkOrder,returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
+import { getRoadConstructList, removeWorkOrder, returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
 import { getDeptList, workOrderFallback, getDepartmentTree } from "@/api/common.js";
 import moment from 'moment';
+import MonthReport from '../MonthReport/index'
 
 export default {
+  components: { MonthReport },
   name: 'RoadConstructionList',
   dicts: ['road_construct_status', 'road_construct_type'],
   watch: {
@@ -148,6 +162,7 @@ export default {
   },
   data() {
     return {
+      activeName: 'sllb',
       statusColorArr: ['#FFC656', '#EE2626', '', '#E78911', '#33B388', '', '', '', '#E78911'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
@@ -339,28 +354,33 @@ export default {
 
   },
   methods: {
-    handleReturn(e){
-      console.log(e);
+    // 导航栏改变
+    handleClick(tab, e) {
+      this.activeName = tab.name
+    },
+
+    handleReturn(e) {
+      // console.log(e);
       this.$confirm('此操作将撤回该工单, 是否继续?', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          returnRoadConstuction(e.id).then(res=>{
-            if(res.code == 200){
-              this.$message({
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        returnRoadConstuction(e.id).then(res => {
+          if (res.code == 200) {
+            this.$message({
               type: 'success',
               message: '撤回成功!'
-          });
-          this.getData()
-            }
-          })
-        }).catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消'
-          });          
+            });
+            this.getData()
+          }
+        })
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消'
         });
+      });
     },
     cellStyle(data) {
       // console.log(data);

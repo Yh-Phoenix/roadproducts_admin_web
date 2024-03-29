@@ -1,539 +1,554 @@
 <!-- 清障服务查询 -->
 <template>
   <div class="app-container">
-    <div class="params">
-      <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司" @change="companyChange">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="" prop="orgId">
-          <el-cascader placeholder="请选择部门名称" v-model="formInline.orgId" popper-class="cascader" ref="cascader"
-            :key="cascaderKey" :options="DWList" @change="deptChange"
-            :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
-        </el-form-item>
 
-        <el-form-item label="" prop="qzlxType">
-          <el-select v-model="formInline.qzlxType" placeholder="请选择清障类型">
-            <el-option v-for="item in dict.type.qzjy_xxly" :key="item.id" :label="item.label" :value="item.id">
-            </el-option>
-          </el-select>
-        </el-form-item>
+    <el-tabs v-hasPermi="['clearanceRescue:query:monthReport']" v-model="activeName" @tab-click="handleClick">
+      <el-tab-pane label="清障信息" name="qzlb"></el-tab-pane>
+      <el-tab-pane   label="清障月报" name="qzyb"></el-tab-pane>
+    </el-tabs>
 
-        <el-form-item label="" prop="roadId">
-          <el-select v-model="formInline.roadId" placeholder="请选择路线名称">
-            <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
-            </el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="" prop="status">
-          <el-select v-model="formInline.status" clearable placeholder="请选择工单状态">
-            <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
-              "></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="" prop="isEmptyDriving">
-          <el-select v-model="formInline.isEmptyDriving" clearable placeholder="是否空驶">
-            <el-option v-for="item in isEmptyList" :key="item.id" :label="item.label" :value="item.val"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="" prop="isChargeFees">
-          <el-select v-model="formInline.isChargeFees" clearable placeholder="是否收取费用">
-            <el-option v-for="item in isChargeFeesList" :key="item.id" :label="item.label" :value="item.val"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="" prop="wreckerNumber">
-          <el-input v-model="formInline.wreckerNumber" placeholder="请输入清障车牌号" clearable />
-        </el-form-item>
-        <el-form-item label="" prop="clearingVehicle">
-          <el-input v-model="formInline.clearingVehicle" placeholder="请输入被清车号" clearable />
-        </el-form-item>
+    <div v-show="activeName == 'qzlb'">
+      <div class="params">
+        <el-form :inline="true" ref="ruleForm" :model="formInline">
+          <el-form-item label="" prop="companyId">
+            <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司" @change="companyChange">
+              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="" prop="orgId">
+            <el-cascader placeholder="请选择部门名称" v-model="formInline.orgId" popper-class="cascader" ref="cascader"
+              :key="cascaderKey" :options="DWList" @change="deptChange"
+              :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+          </el-form-item>
 
-
-
-
-
-        <el-form-item label="桩号区间" prop="startLocationK">
-          <el-row style="width:300px;">
-            <el-col :span="12">
-              <el-input placeholder="公里" v-model="formInline.startLocationK">
-                <template slot="prepend">k</template>
-              </el-input>
-            </el-col>
-            <el-col :span="12">
-              <el-form-item label="" prop="startLocationM">
-                <el-input placeholder="米" v-model="formInline.startLocationM">
-                  <template slot="prepend">+</template>
-                </el-input>
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </el-form-item>
-
-        <el-form-item label="至" prop="endLocationK">
-          <el-row style="width:275px;">
-            <el-col :span="12">
-              <el-input placeholder="公里" v-model="formInline.endLocationK">
-                <template slot="prepend">k</template>
-              </el-input>
-            </el-col>
-            <el-col :span="12">
-              <el-form-item label="" prop="endLocationM">
-                <el-input placeholder="米" v-model="formInline.endLocationM">
-                  <template slot="prepend">+</template>
-                </el-input>
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </el-form-item>
-
-
-        <el-form-item label="清障出车时间" prop="">
-
-          <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-            style="width: 150px;margin-right: 8px;" v-model="formInline.departureBeginTime" type="datetime"
-            placeholder="开始日期">
-          </el-date-picker>
-          <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-            style="width: 150px;margin-right: 8px;" v-model="formInline.departureEndTime" type="datetime"
-            placeholder="结束日期">
-          </el-date-picker>
-
-        </el-form-item>
-
-        <el-form-item label="创建时间" prop="">
-
-          <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-            style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime" type="datetime"
-            placeholder="开始日期">
-          </el-date-picker>
-          <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-            style="width: 150px;margin-right: 8px;" v-model="formInline.createEndTime" type="datetime" placeholder="结束日期">
-          </el-date-picker>
-
-        </el-form-item>
-
-
-
-
-
-
-        <el-row style="width: 50%;margin-bottom: 10px;">
-          <el-col :span="3">
-            <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
-          </el-col>
-          <el-col :span="3">
-            <el-button type="primary" @click="handleDelete(deleteList)"
-              v-hasPermi="['clearanceRescue:query:remove']">删除</el-button>
-          </el-col>
-          <el-col :span="3">
-            <el-button type="primary" @click="exportDoc" v-hasPermi="['clearanceRescue:query:export']">导出</el-button>
-          </el-col>
-          <el-col :span="3">
-            <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
-          </el-col>
-        </el-row>
-      </el-form>
-      <!-- 查询 -->
-      <el-form :inline="true" style="width: 160px;text-align: center;flex-shrink: 0;">
-        <el-form-item>
-          <el-button type="primary" @click="getData">查询</el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item>
-      </el-form>
-    </div>
-    <!-- 表格数据 -->
-    <div>
-      <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" highlight-hover-row
-        stripe border :height="tableHeight" @page-change="handlePageChange" :pager-config="table.page"
-        :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
-        <template #clearanceTypeDesc="{ row }">
-          <div class="qzlx_type" :class="'qzlx_type' + row.clearanceType">{{ row.clearanceTypeDesc }}</div>
-        </template>
-
-        <template #rescueTypeDesc="{ row }">
-          <div>{{ row.rescueTypeDesc ? row.rescueTypeDesc : '自主救援' }}</div>
-        </template>
-
-
-        <template #rescuedWreckerNumber="{ row }">
-          <div v-for="(item, index) in  row.rescueVehicleList" :key="index">
-            {{ item.rescuedWreckerNumber }}
-          </div>
-        </template>
-        <template #sumConsumeTime="{ row }">
-          <span>
-            {{ timeToMinutes(row.yjsTime, row.incomingCallDate) }}
-            <!-- {{ row.sumConsumeTime ? row.sumConsumeTime  : '0' }} -->
-          </span>
-        </template>
-        <template #option="{ row }">
-          <el-row>
-            <el-col :span="8">
-              <el-button type="text" @click="handleDetail(row)">查看</el-button>
-            </el-col>
-            <el-col :span="8" v-if="row.status == '6'">
-              <el-button type="text" @click="handlePrint(row)">打印</el-button>
-            </el-col>
-            <el-col :span="8" v-if="row.status == '6'">
-              <el-button type="text" @click="handleFallback(row)"
-                v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
-            </el-col>
-            <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7,].includes(Number(row.status))">
-              <el-button type="text" @click="handleEdit(row)">修改</el-button>
-            </el-col>
-            <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7].includes(Number(row.status))">
-              <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
-            </el-col>
-            <el-col :span="8" v-if="row.status == '5'">
-              <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
-                @click="handleDetail(row, 'edit')">审批</el-button>
-            </el-col>
-            <el-col :span="8" v-if="row.status == '6' && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
-              <el-button type="text" @click="handleInvoicing(row)"
-                v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
-            </el-col>
-            <el-col :span="8"
-              v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
-              <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
-            </el-col>
-            <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
-              <el-button @click="toEdit(row)" type="text">回访</el-button>
-            </el-col>
-          </el-row>
-        </template>
-
-        <template #status="{ row }">
-          <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
-        </template>
-        <!-- 清障车信息 -->
-        <template #wreckerNumber="{ row }">
-          {{ row.clearanceVehicleList.map(t => t.driverName + '-' + t.licensePlate).join('') }}
-        </template>
-        <!-- 是否收取费用 -->
-        <template #free="{ row }">
-          {{ row.isChargeFees == 1 ? '是' : row.isChargeFees == 2 ? '否' : '-' }}
-        </template>
-      </vxe-grid>
-
-      <!-- 发票弹窗 -->
-      <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
-
-        <el-form ref="form" style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;"
-          :model="form" label-width="120px">
-
-          <el-form-item label="被清障车牌号" prop="bRescueLicensePlate" :rules="rules.bRescueLicensePlate">
-            <el-select v-model="form.bRescueLicensePlate" placeholder="请选择车牌号">
-              <el-option v-for="item in bRescueLicensePlateList" :key="item" :label="item" :value="item">
+          <el-form-item label="" prop="qzlxType">
+            <el-select v-model="formInline.qzlxType" placeholder="请选择清障类型">
+              <el-option v-for="item in dict.type.qzjy_xxly" :key="item.id" :label="item.label" :value="item.id">
               </el-option>
             </el-select>
           </el-form-item>
 
-          <el-form-item label="发票号" prop="invoiceNum" :rules="rules.invoiceNum">
-            <el-input v-model="form.invoiceNum" placeholder="请输入发票号"></el-input>
+          <el-form-item label="" prop="roadId">
+            <el-select v-model="formInline.roadId" placeholder="请选择路线名称">
+              <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
+              </el-option>
+            </el-select>
           </el-form-item>
-          <el-form-item label="开票时间" prop="invoiceTime" :rules="rules.invoiceTime">
-            <el-date-picker v-model="form.invoiceTime" type="datetime" placeholder="请选择开票时间"
-              value-format="yyyy-MM-dd HH:mm" />
+          <el-form-item label="" prop="status">
+            <el-select v-model="formInline.status" clearable placeholder="请选择工单状态">
+              <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
+                "></el-option>
+            </el-select>
           </el-form-item>
-          <el-form-item label="发票金额" prop="invoiceAmount" :rules="rules.invoiceAmount">
-            <el-input v-model="form.invoiceAmount" placeholder="请输入金额"></el-input>
+          <el-form-item label="" prop="isEmptyDriving">
+            <el-select v-model="formInline.isEmptyDriving" clearable placeholder="是否空驶">
+              <el-option v-for="item in isEmptyList" :key="item.id" :label="item.label" :value="item.val"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="" prop="isChargeFees">
+            <el-select v-model="formInline.isChargeFees" clearable placeholder="是否收取费用">
+              <el-option v-for="item in isChargeFeesList" :key="item.id" :label="item.label"
+                :value="item.val"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="" prop="wreckerNumber">
+            <el-input v-model="formInline.wreckerNumber" placeholder="请输入清障车牌号" clearable />
+          </el-form-item>
+          <el-form-item label="" prop="clearingVehicle">
+            <el-input v-model="formInline.clearingVehicle" placeholder="请输入被清车号" clearable />
           </el-form-item>
 
-          <el-form-item label="状态" prop="status">
-            <el-radio :disabled="form.disabledRadio" v-model="form.status" label="0">未开票</el-radio>
-            <el-radio :disabled="form.disabledRadio" v-model="form.status" label="1">已开票</el-radio>
+
+
+
+
+          <el-form-item label="桩号区间" prop="startLocationK">
+            <el-row style="width:300px;">
+              <el-col :span="12">
+                <el-input placeholder="公里" v-model="formInline.startLocationK">
+                  <template slot="prepend">k</template>
+                </el-input>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="" prop="startLocationM">
+                  <el-input placeholder="米" v-model="formInline.startLocationM">
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
           </el-form-item>
 
-          <el-form-item v-show="form.status == 1" label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
-            <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes($event)"
-              @returnResDel="_returnResDel($event)" />
+          <el-form-item label="至" prop="endLocationK">
+            <el-row style="width:275px;">
+              <el-col :span="12">
+                <el-input placeholder="公里" v-model="formInline.endLocationK">
+                  <template slot="prepend">k</template>
+                </el-input>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="" prop="endLocationM">
+                  <el-input placeholder="米" v-model="formInline.endLocationM">
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
           </el-form-item>
 
 
-          <el-form-item label="备注：" prop="remark">
-            <el-input v-model="form.remark" type="textarea" placeholder="请输入" />
+          <el-form-item label="清障出车时间" prop="">
+
+            <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+              style="width: 150px;margin-right: 8px;" v-model="formInline.departureBeginTime" type="datetime"
+              placeholder="开始日期">
+            </el-date-picker>
+            <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+              style="width: 150px;margin-right: 8px;" v-model="formInline.departureEndTime" type="datetime"
+              placeholder="结束日期">
+            </el-date-picker>
+
+          </el-form-item>
+
+          <el-form-item label="创建时间" prop="">
+
+            <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+              style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime" type="datetime"
+              placeholder="开始日期">
+            </el-date-picker>
+            <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+              style="width: 150px;margin-right: 8px;" v-model="formInline.createEndTime" type="datetime"
+              placeholder="结束日期">
+            </el-date-picker>
+
           </el-form-item>
 
 
+
+
+
+
+          <el-row style="width: 50%;margin-bottom: 10px;">
+            <el-col :span="3">
+              <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
+            </el-col>
+            <el-col :span="3">
+              <el-button type="primary" @click="handleDelete(deleteList)"
+                v-hasPermi="['clearanceRescue:query:remove']">删除</el-button>
+            </el-col>
+            <el-col :span="3">
+              <el-button type="primary" @click="exportDoc" v-hasPermi="['clearanceRescue:query:export']">导出</el-button>
+            </el-col>
+            <el-col :span="3">
+              <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
+            </el-col>
+          </el-row>
         </el-form>
-
-
-        <div slot="footer" class="dialog-footer">
-          <el-button @click="dialogFormVisible = false">取 消</el-button>
-          <el-button type="primary" @click="handleSave">确 定</el-button>
-        </div>
-      </el-dialog>
-      <!-- 修改费用弹窗 -->
-      <el-dialog :title="'修改清障救援费用'" width="750px" :visible.sync="dialogFreeVisible">
-
-        <el-form ref="FreeArr" :model="FreeArr" label-width="140px">
-
-          <el-form-item label="是否收取费用">
-            <el-radio v-model="FreeArr.isChargeFees" :label="Number(1)">是</el-radio>
-            <el-radio v-model="FreeArr.isChargeFees" :label="Number(2)">否</el-radio>
+        <!-- 查询 -->
+        <el-form :inline="true" style="width: 160px;text-align: center;flex-shrink: 0;">
+          <el-form-item>
+            <el-button type="primary" @click="getData">查询</el-button>
           </el-form-item>
-          <el-form-item label="未收取费用原因：" prop="notChargeFeesReason"
-            :rules="{ required: true, message: '请输入未收取费用原因', trigger: 'blur' }" v-if="FreeArr.isChargeFees == 2"
-            key="notChargeFeesReason">
-            <el-input v-model="FreeArr.notChargeFeesReason" type="textarea" placeholder="请输入" />
+          <el-form-item>
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
           </el-form-item>
-          <div v-for="(item, index) in FreeArr.rescueCostList" :key="index">
-            <div class="B_R_title">被救援车辆 | {{ item.carOwnerPlate }}</div>
-            <el-form-item label="清障救援费用" :prop="'rescueCostList[' + index + '].baseCost'"
-              :rules="{ required: true, message: '请输入清障救援费用', trigger: 'blur' }">
-              <el-input style="width: 450px;" v-model="item.baseCost" @input="clearFreeChange(index)"><i slot="suffix"
-                  style="font-style:normal;margin-right: 10px;">元</i></el-input>
-            </el-form-item>
-            <el-form-item label="修改金额原因" v-if="item.changeFreeReason" :prop="'rescueCostList[' + index + '].remark'"
-              :rules="{ required: true, message: '请输入修改金额原因', trigger: 'blur' }"
-              :key="'rescueCostList[' + index + '].remark'">
-              <el-input style="width: 450px;" v-model="item.remark" placeholder="请输入修改金额原因"></el-input>
-            </el-form-item>
-            <el-form-item label="其他救援费用">
-              <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i slot="suffix"
-                  style="font-style:normal;margin-right: 10px;">元</i></el-input>
-            </el-form-item>
-            <el-form-item label="当前车辆总计">
-              <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i slot="suffix"
-                  style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
-            </el-form-item>
-          </div>
-          <div>
-            <div class="B_R_title" style="width: 44px;">合计</div>
-            <el-form-item label="总计(实收金额)">
-              <el-input style="width: 450px;" v-model="FreeArr.qzfwf" placeholder="自动计算无需填写" disabled><i slot="suffix"
-                  style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
-            </el-form-item>
-          </div>
         </el-form>
-
-
-        <div slot="footer" class="dialog-footer">
-          <el-button @click="cancelChangeFree">返回</el-button>
-          <el-button type="primary" @click="cofirmChangeFree('FreeArr')">确 定</el-button>
-        </div>
-      </el-dialog>
-
-    </div>
-    <!--  -->
-    <template v-if="isVideoPreview">
-      <video-preview :show.sync="isVideoPreview" :videoMap="videoMap"></video-preview>
-    </template>
-
-    <el-row style="padding-top: 15px" v-show="isDel">
-      <div class="btn-group" style="display: flex; justify-content: center">
-        <el-button type="primary" @click="delTabData">删除</el-button>
-        <el-button @click="changeTabDelState">取消</el-button>
       </div>
-    </el-row>
+      <!-- 表格数据 -->
+      <div>
+        <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
+          highlight-hover-row stripe border :height="tableHeight" @page-change="handlePageChange"
+          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
+          class="mytable-scrollbar">
+          <template #clearanceTypeDesc="{ row }">
+            <div class="qzlx_type" :class="'qzlx_type' + row.clearanceType">{{ row.clearanceTypeDesc }}</div>
+          </template>
+
+          <template #rescueTypeDesc="{ row }">
+            <div>{{ row.rescueTypeDesc ? row.rescueTypeDesc : '自主救援' }}</div>
+          </template>
 
 
-    <el-dialog class="process_orders_dialog" :visible.sync="detailsDialog" size="full" width="40%" :title="'工单详情页'"
-      top="20vh">
+          <template #rescuedWreckerNumber="{ row }">
+            <div v-for="(item, index) in  row.rescueVehicleList" :key="index">
+              {{ item.rescuedWreckerNumber }}
+            </div>
+          </template>
+          <template #sumConsumeTime="{ row }">
+            <span>
+              {{ timeToMinutes(row.yjsTime, row.incomingCallDate) }}
+              <!-- {{ row.sumConsumeTime ? row.sumConsumeTime  : '0' }} -->
+            </span>
+          </template>
+          <template #option="{ row }">
+            <el-row>
+              <el-col :span="8">
+                <el-button type="text" @click="handleDetail(row)">查看</el-button>
+              </el-col>
+              <el-col :span="8" v-if="row.status == '6'">
+                <el-button type="text" @click="handlePrint(row)">打印</el-button>
+              </el-col>
+              <el-col :span="8" v-if="row.status == '6'">
+                <el-button type="text" @click="handleFallback(row)"
+                  v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
+              </el-col>
+              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7,].includes(Number(row.status))">
+                <el-button type="text" @click="handleEdit(row)">修改</el-button>
+              </el-col>
+              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7].includes(Number(row.status))">
+                <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
+              </el-col>
+              <el-col :span="8" v-if="row.status == '5'">
+                <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                  @click="handleDetail(row, 'edit')">审批</el-button>
+              </el-col>
+              <el-col :span="8"
+                v-if="row.status == '6' && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
+                <el-button type="text" @click="handleInvoicing(row)"
+                  v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
+              </el-col>
+              <el-col :span="8"
+                v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
+                <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
+              </el-col>
+              <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
+                <el-button @click="toEdit(row)" type="text">回访</el-button>
+              </el-col>
+            </el-row>
+          </template>
 
-      <el-form ref="detailsDialog" :model="detailsDialogData" label-width="auto">
+          <template #status="{ row }">
+            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
+          </template>
+          <!-- 清障车信息 -->
+          <template #wreckerNumber="{ row }">
+            {{ row.clearanceVehicleList.map(t => t.driverName + '-' + t.licensePlate).join('') }}
+          </template>
+          <!-- 是否收取费用 -->
+          <template #free="{ row }">
+            {{ row.isChargeFees == 1 ? '是' : row.isChargeFees == 2 ? '否' : '-' }}
+          </template>
+        </vxe-grid>
 
-        <div class="details_dialog_head">
-          <img src="../../assets/icons/wendang.jpg" alt="">
-          <div class="work_order_num">
-            工单编号：{{ detailsDialogData.workNumber }}
+        <!-- 发票弹窗 -->
+        <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
+
+          <el-form ref="form" style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;"
+            :model="form" label-width="120px">
+
+            <el-form-item label="被清障车牌号" prop="bRescueLicensePlate" :rules="rules.bRescueLicensePlate">
+              <el-select v-model="form.bRescueLicensePlate" placeholder="请选择车牌号">
+                <el-option v-for="item in bRescueLicensePlateList" :key="item" :label="item" :value="item">
+                </el-option>
+              </el-select>
+            </el-form-item>
+
+            <el-form-item label="发票号" prop="invoiceNum" :rules="rules.invoiceNum">
+              <el-input v-model="form.invoiceNum" placeholder="请输入发票号"></el-input>
+            </el-form-item>
+            <el-form-item label="开票时间" prop="invoiceTime" :rules="rules.invoiceTime">
+              <el-date-picker v-model="form.invoiceTime" type="datetime" placeholder="请选择开票时间"
+                value-format="yyyy-MM-dd HH:mm" />
+            </el-form-item>
+            <el-form-item label="发票金额" prop="invoiceAmount" :rules="rules.invoiceAmount">
+              <el-input v-model="form.invoiceAmount" placeholder="请输入金额"></el-input>
+            </el-form-item>
+
+            <el-form-item label="状态" prop="status">
+              <el-radio :disabled="form.disabledRadio" v-model="form.status" label="0">未开票</el-radio>
+              <el-radio :disabled="form.disabledRadio" v-model="form.status" label="1">已开票</el-radio>
+            </el-form-item>
+
+            <el-form-item v-show="form.status == 1" label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
+              <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes($event)"
+                @returnResDel="_returnResDel($event)" />
+            </el-form-item>
+
+
+            <el-form-item label="备注：" prop="remark">
+              <el-input v-model="form.remark" type="textarea" placeholder="请输入" />
+            </el-form-item>
+
+
+          </el-form>
+
+
+          <div slot="footer" class="dialog-footer">
+            <el-button @click="dialogFormVisible = false">取 消</el-button>
+            <el-button type="primary" @click="handleSave">确 定</el-button>
           </div>
+        </el-dialog>
+        <!-- 修改费用弹窗 -->
+        <el-dialog :title="'修改清障救援费用'" width="750px" :visible.sync="dialogFreeVisible">
 
-          <div class="status_text" :class="'status_text' + detailsDialogData.status">
-            {{ detailsDialogData.statusName }}
+          <el-form ref="FreeArr" :model="FreeArr" label-width="140px">
+
+            <el-form-item label="是否收取费用">
+              <el-radio v-model="FreeArr.isChargeFees" :label="Number(1)">是</el-radio>
+              <el-radio v-model="FreeArr.isChargeFees" :label="Number(2)">否</el-radio>
+            </el-form-item>
+            <el-form-item label="未收取费用原因：" prop="notChargeFeesReason"
+              :rules="{ required: true, message: '请输入未收取费用原因', trigger: 'blur' }" v-if="FreeArr.isChargeFees == 2"
+              key="notChargeFeesReason">
+              <el-input v-model="FreeArr.notChargeFeesReason" type="textarea" placeholder="请输入" />
+            </el-form-item>
+            <div v-for="(item, index) in FreeArr.rescueCostList" :key="index">
+              <div class="B_R_title">被救援车辆 | {{ item.carOwnerPlate }}</div>
+              <el-form-item label="清障救援费用" :prop="'rescueCostList[' + index + '].baseCost'"
+                :rules="{ required: true, message: '请输入清障救援费用', trigger: 'blur' }">
+                <el-input style="width: 450px;" v-model="item.baseCost" @input="clearFreeChange(index)"><i slot="suffix"
+                    style="font-style:normal;margin-right: 10px;">元</i></el-input>
+              </el-form-item>
+              <el-form-item label="修改金额原因" v-if="item.changeFreeReason" :prop="'rescueCostList[' + index + '].remark'"
+                :rules="{ required: true, message: '请输入修改金额原因', trigger: 'blur' }"
+                :key="'rescueCostList[' + index + '].remark'">
+                <el-input style="width: 450px;" v-model="item.remark" placeholder="请输入修改金额原因"></el-input>
+              </el-form-item>
+              <el-form-item label="其他救援费用">
+                <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i slot="suffix"
+                    style="font-style:normal;margin-right: 10px;">元</i></el-input>
+              </el-form-item>
+              <el-form-item label="当前车辆总计">
+                <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i slot="suffix"
+                    style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
+              </el-form-item>
+            </div>
+            <div>
+              <div class="B_R_title" style="width: 44px;">合计</div>
+              <el-form-item label="总计(实收金额)">
+                <el-input style="width: 450px;" v-model="FreeArr.qzfwf" placeholder="自动计算无需填写" disabled><i slot="suffix"
+                    style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
+              </el-form-item>
+            </div>
+          </el-form>
+
+
+          <div slot="footer" class="dialog-footer">
+            <el-button @click="cancelChangeFree">返回</el-button>
+            <el-button type="primary" @click="cofirmChangeFree('FreeArr')">确 定</el-button>
           </div>
+        </el-dialog>
+
+      </div>
+      <!--  -->
+      <template v-if="isVideoPreview">
+        <video-preview :show.sync="isVideoPreview" :videoMap="videoMap"></video-preview>
+      </template>
+
+      <el-row style="padding-top: 15px" v-show="isDel">
+        <div class="btn-group" style="display: flex; justify-content: center">
+          <el-button type="primary" @click="delTabData">删除</el-button>
+          <el-button @click="changeTabDelState">取消</el-button>
         </div>
+      </el-row>
 
 
-        <div class="info">
+      <el-dialog class="process_orders_dialog" :visible.sync="detailsDialog" size="full" width="40%" :title="'工单详情页'"
+        top="20vh">
 
-          <div class="work_info">
-            <div class="item">
-              信息来源：{{ detailsDialogData.sourceValue }}
+        <el-form ref="detailsDialog" :model="detailsDialogData" label-width="auto">
+
+          <div class="details_dialog_head">
+            <img src="../../assets/icons/wendang.jpg" alt="">
+            <div class="work_order_num">
+              工单编号：{{ detailsDialogData.workNumber }}
             </div>
-            <div class="item">
-              单位名称：{{ detailsDialogData.company }}
-            </div>
-            <div class="item">
-              创建时间：{{ detailsDialogData.createTime }}
+
+            <div class="status_text" :class="'status_text' + detailsDialogData.status">
+              {{ detailsDialogData.statusName }}
             </div>
           </div>
 
-          <div class="details_info">
-            <el-row style="margin-bottom: 15px;">
-              <el-col :span="10">
-                <span style="color:#999;"> 清障位置：</span>
-                <span style="color:#111;">
-                  {{ detailsDialogData.section }} k{{ detailsDialogData.locationKm }}+{{ detailsDialogData.locationM }}
-                </span>
-              </el-col>
 
-              <el-col :span="10">
-                <span style="color: #999;">
-                  清障类型：
-                </span>
-                <span
-                  style="font-size: 12px; display: inline-block; text-align: center;color: #eee; transform: skew(-20deg);background-color: #222;padding: 0px 8px;">
-                  {{ detailsDialogData.clearanceTypeDesc }}
-                </span>
-              </el-col>
-            </el-row>
+          <div class="info">
 
+            <div class="work_info">
+              <div class="item">
+                信息来源：{{ detailsDialogData.sourceValue }}
+              </div>
+              <div class="item">
+                单位名称：{{ detailsDialogData.company }}
+              </div>
+              <div class="item">
+                创建时间：{{ detailsDialogData.createTime }}
+              </div>
+            </div>
 
-
-            <el-row style="margin-bottom: 15px;">
-              <el-col :span="10">
-                <span style="color:#999;"> 报警人信息：</span>
-                <span style="color:#111;">
-                  {{ detailsDialogData.callPolice }}-{{ detailsDialogData.policePhone }}
-                </span>
-              </el-col>
-              <el-col :span="10" v-if="detailsDialogData.status != 0">
-                <span style="color:#999;"> 预计等待时间：</span>
-                <span style="color:#111;">
-                  {{ detailsDialogData.expectWaitTime }}
-                </span>
-              </el-col>
-
-              <el-col :span="10" v-else>
-                <span style="color:#999;"> 清障形式：</span>
-                <span style="color:#111;">
-                  {{ detailsDialogData.rescueTypeDesc }}
-                </span>
-              </el-col>
-
-            </el-row>
-
-            <el-row style="margin-bottom: 15px;"
-              v-if="detailsDialogData.status == 0 && detailsDialogData.rescueType == 1">
-              <el-col :span="10">
-                <span style="color:#999;"> 清障机构：</span>
-                <span style="color:#111;">
-                  {{ detailsDialogData.thirdPartyOrgName }}
-                </span>
-              </el-col>
-
-              <el-col :span="10">
-                <span style="color:#999;"> 联系方式：</span>
-                <span style="color:#111;">
-                  {{ detailsDialogData.thirdPartyOrgPhone }}
-                </span>
-              </el-col>
-
-            </el-row>
-
-
-
-
-            <el-row v-if="detailsDialogData.status == 0">
-
-              <el-row style="margin-bottom: 15px;" v-for=" t  in  detailsDialogData.clearanceVehicleList " :key="t.id">
+            <div class="details_info">
+              <el-row style="margin-bottom: 15px;">
                 <el-col :span="10">
-                  <span style="color:#999;"> 清障人员：</span>
+                  <span style="color:#999;"> 清障位置：</span>
                   <span style="color:#111;">
-                    {{ t.clearancePersonList.length > 0 ? t.clearancePersonList.map(p => p.name).join(',') : '' }}
+                    {{ detailsDialogData.section }} k{{ detailsDialogData.locationKm }}+{{ detailsDialogData.locationM }}
                   </span>
                 </el-col>
 
                 <el-col :span="10">
-                  <span style="color:#999;"> 清障车号：</span>
-                  <span style="background: #F2F2FD;border-radius: 2px 2px 2px 2px;color: #2F7EF5;padding: 3px 6px;">
-                    {{ t.licensePlate }}
+                  <span style="color: #999;">
+                    清障类型：
+                  </span>
+                  <span
+                    style="font-size: 12px; display: inline-block; text-align: center;color: #eee; transform: skew(-20deg);background-color: #222;padding: 0px 8px;">
+                    {{ detailsDialogData.clearanceTypeDesc }}
+                  </span>
+                </el-col>
+              </el-row>
+
+
+
+              <el-row style="margin-bottom: 15px;">
+                <el-col :span="10">
+                  <span style="color:#999;"> 报警人信息：</span>
+                  <span style="color:#111;">
+                    {{ detailsDialogData.callPolice }}-{{ detailsDialogData.policePhone }}
+                  </span>
+                </el-col>
+                <el-col :span="10" v-if="detailsDialogData.status != 0">
+                  <span style="color:#999;"> 预计等待时间：</span>
+                  <span style="color:#111;">
+                    {{ detailsDialogData.expectWaitTime }}
                   </span>
                 </el-col>
 
-                <el-col :span="4" style="margin-top: 10px;" v-if="detailsDialogData.rescueType == 1">
-                  <span style="color:#999;"> 清障司机：</span>
+                <el-col :span="10" v-else>
+                  <span style="color:#999;"> 清障形式：</span>
                   <span style="color:#111;">
-                    {{ t.driverName }}
+                    {{ detailsDialogData.rescueTypeDesc }}
                   </span>
                 </el-col>
 
               </el-row>
-            </el-row>
 
-            <el-row style="margin-bottom: 15px;" v-if="detailsDialogData.status == 11">
-              <el-col :span="10">
-                <span style="color:#999;"> 情况说明：</span>
-                <span style="color:#111;">
-                  {{ detailsDialogData.waitReason }}
-                </span>
-              </el-col>
+              <el-row style="margin-bottom: 15px;"
+                v-if="detailsDialogData.status == 0 && detailsDialogData.rescueType == 1">
+                <el-col :span="10">
+                  <span style="color:#999;"> 清障机构：</span>
+                  <span style="color:#111;">
+                    {{ detailsDialogData.thirdPartyOrgName }}
+                  </span>
+                </el-col>
 
-            </el-row>
+                <el-col :span="10">
+                  <span style="color:#999;"> 联系方式：</span>
+                  <span style="color:#111;">
+                    {{ detailsDialogData.thirdPartyOrgPhone }}
+                  </span>
+                </el-col>
 
-            <el-row style="margin-bottom: 15px;">
-              <el-col :span="10">
-                <span style="color:#999;"> 事件描述：</span>
-                <span style="color:#111;">
-                  {{ detailsDialogData.note }}
-                </span>
-              </el-col>
-
-            </el-row>
-
-            <el-row style="margin-bottom: 15px;" v-if="detailsDialogData.status == 8">
-              <el-col :span="10">
-                <span style="color:#999;"> 取消原因：</span>
-                <span style="color:#111;">
-                  {{ detailsDialogData.cancelReason }}
-                </span>
-              </el-col>
-
-            </el-row>
+              </el-row>
 
 
-          </div>
 
 
-          <div class="rescue_Vehicle_info">
+              <el-row v-if="detailsDialogData.status == 0">
 
-            <div class="title">
-              被救援车辆信息
+                <el-row style="margin-bottom: 15px;" v-for=" t  in  detailsDialogData.clearanceVehicleList " :key="t.id">
+                  <el-col :span="10">
+                    <span style="color:#999;"> 清障人员：</span>
+                    <span style="color:#111;">
+                      {{ t.clearancePersonList.length > 0 ? t.clearancePersonList.map(p => p.name).join(',') : '' }}
+                    </span>
+                  </el-col>
+
+                  <el-col :span="10">
+                    <span style="color:#999;"> 清障车号：</span>
+                    <span style="background: #F2F2FD;border-radius: 2px 2px 2px 2px;color: #2F7EF5;padding: 3px 6px;">
+                      {{ t.licensePlate }}
+                    </span>
+                  </el-col>
+
+                  <el-col :span="4" style="margin-top: 10px;" v-if="detailsDialogData.rescueType == 1">
+                    <span style="color:#999;"> 清障司机：</span>
+                    <span style="color:#111;">
+                      {{ t.driverName }}
+                    </span>
+                  </el-col>
+
+                </el-row>
+              </el-row>
+
+              <el-row style="margin-bottom: 15px;" v-if="detailsDialogData.status == 11">
+                <el-col :span="10">
+                  <span style="color:#999;"> 情况说明：</span>
+                  <span style="color:#111;">
+                    {{ detailsDialogData.waitReason }}
+                  </span>
+                </el-col>
+
+              </el-row>
+
+              <el-row style="margin-bottom: 15px;">
+                <el-col :span="10">
+                  <span style="color:#999;"> 事件描述：</span>
+                  <span style="color:#111;">
+                    {{ detailsDialogData.note }}
+                  </span>
+                </el-col>
+
+              </el-row>
+
+              <el-row style="margin-bottom: 15px;" v-if="detailsDialogData.status == 8">
+                <el-col :span="10">
+                  <span style="color:#999;"> 取消原因：</span>
+                  <span style="color:#111;">
+                    {{ detailsDialogData.cancelReason }}
+                  </span>
+                </el-col>
+
+              </el-row>
+
+
             </div>
 
-            <el-row style="margin: 15px 0; " v-for=" item  in  detailsDialogData.rescueVehicleList " :key="item.id">
-              <el-col :span="10">
-                <span style="color:#999;"> 被救援人员姓名：</span>
-                <span style="color:#111;">
-                  {{ item.rescuedName }}
-                </span>
-              </el-col>
-              <el-col :span="10">
-                <span style="color:#999;"> 被救援人员电话：</span>
-                <span style="color:#111;">
-                  {{ item.rescuedPhone }}
-                </span>
-              </el-col>
-              <el-col :span="10" style="margin-top: 10px;">
-                <span style="color:#999;"> 被救援车牌号：</span>
-                <span style="background: #F2F2FD;border-radius: 2px 2px 2px 2px;color: #2F7EF5;padding: 3px 6px;">
-                  {{ item.rescuedWreckerNumber }}
-                </span>
-              </el-col>
 
-            </el-row>
+            <div class="rescue_Vehicle_info">
 
+              <div class="title">
+                被救援车辆信息
+              </div>
+
+              <el-row style="margin: 15px 0; " v-for=" item  in  detailsDialogData.rescueVehicleList " :key="item.id">
+                <el-col :span="10">
+                  <span style="color:#999;"> 被救援人员姓名：</span>
+                  <span style="color:#111;">
+                    {{ item.rescuedName }}
+                  </span>
+                </el-col>
+                <el-col :span="10">
+                  <span style="color:#999;"> 被救援人员电话：</span>
+                  <span style="color:#111;">
+                    {{ item.rescuedPhone }}
+                  </span>
+                </el-col>
+                <el-col :span="10" style="margin-top: 10px;">
+                  <span style="color:#999;"> 被救援车牌号：</span>
+                  <span style="background: #F2F2FD;border-radius: 2px 2px 2px 2px;color: #2F7EF5;padding: 3px 6px;">
+                    {{ item.rescuedWreckerNumber }}
+                  </span>
+                </el-col>
+
+              </el-row>
+
+
+            </div>
 
           </div>
 
+
+        </el-form>
+
+
+
+        <div class="dialog_footer" style="display: flex;justify-content: center;align-items: center;margin-top: 35px;">
+          <el-button @click="detailsDialog = false">关闭</el-button>
         </div>
 
-
-      </el-form>
-
-
-
-      <div class="dialog_footer" style="display: flex;justify-content: center;align-items: center;margin-top: 35px;">
-        <el-button @click="detailsDialog = false">关闭</el-button>
-      </div>
-
-    </el-dialog>
-
+      </el-dialog>
+    </div>
+    <div v-if="activeName == 'qzyb'">
+      <MonthReport></MonthReport>
+    </div>
 
   </div>
 </template>
@@ -562,11 +577,13 @@ const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
 import moment from 'moment'
+import MonthReport from './MonthReport/index.vue'
+
 export default {
 
   dicts: ["qzjy_qzlx"],
 
-  components: { VideoPreview, upload, ParamsCard },
+  components: { VideoPreview, upload, ParamsCard, MonthReport },
   name: 'Query',
   watch: {
     // '$route.query': {
@@ -624,6 +641,7 @@ export default {
   },
   data() {
     return {
+      activeName: 'qzlb',
       // 详情弹窗
       detailsDialog: false,
       // 详情弹窗数据绑定
@@ -846,7 +864,7 @@ export default {
         },
         {
           title: "清障服务费(元)",
-          field: "qzfwfTotalTotal",
+          field: "qzfwfTotal",
           align: "center",
           width: 90,
         },
@@ -922,6 +940,10 @@ export default {
     }
   },
   methods: {
+    // 导航栏改变
+    handleClick(tab, e) {
+      this.activeName = tab.name
+    },
     getParams() {
       if (Object.keys(this.$route.query).length > 0) {
         // this.formInline = {}
@@ -1459,6 +1481,11 @@ export default {
       }
       const res = await getClearanceRescueQuery(param);
       res.rows.forEach((item) => {
+        // 处理清障救援费用
+        item.qzfwfTotal = 0
+        item.rescueCostList.map(t => {
+          item.qzfwfTotal += t.totalCost ? Number(t.totalCost) : 0
+        })
 
         if (item.rescueType != 2) {
           // 处理清障人员

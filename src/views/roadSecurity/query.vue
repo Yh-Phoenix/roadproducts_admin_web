@@ -1,120 +1,134 @@
 <!-- 路网巡查查询 -->
 <template>
   <div class="app-container">
-    <div class="params" style="display: flex;justify-content: space-between;margin-bottom: 10px;">
-      <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="" prop="companyId">
-          <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称" @change="deptTreeChange">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="" prop="orgId">
-          <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
-            @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
-        </el-form-item>
 
-        <el-form-item label="" prop="patrolRoadId">
-          <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择巡查路段">
-            <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="" prop="optReturn">
-          <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
-        </el-form-item>
-        <el-form-item label="" prop="status">
-          <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
-            <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
-              :value="item.dictValue"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="巡查时间" prop="xcdate">
-          <!-- <el-date-picker v-model="xcdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
+    <el-tabs v-hasPermi="['roadSecurity:query:monthReport']"  v-model="activeName" @tab-click="handleClick">
+      <el-tab-pane label="巡查信息" name="xclb"></el-tab-pane>
+      <el-tab-pane label="巡查月报"  name="xcyb"></el-tab-pane>
+    </el-tabs>
+
+    <div v-show="activeName=='xclb'">
+      <div class="params" style="display: flex;justify-content: space-between;margin-bottom: 10px;">
+        <el-form :inline="true" ref="ruleForm" :model="formInline">
+          <el-form-item label="" prop="companyId">
+            <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称" @change="deptTreeChange">
+              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="" prop="orgId">
+            <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
+              @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
+          </el-form-item>
+
+          <el-form-item label="" prop="patrolRoadId">
+            <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择巡查路段">
+              <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="" prop="optReturn">
+            <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
+          </el-form-item>
+          <el-form-item label="" prop="status">
+            <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
+              <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
+                :value="item.dictValue"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="巡查时间" prop="xcdate">
+            <!-- <el-date-picker v-model="xcdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
             end-placeholder="结束日期" @change="dateChange">
           </el-date-picker> -->
-          <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="date" placeholder="开始日期">
-          </el-date-picker>
-          <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="date" placeholder="结束日期">
-          </el-date-picker>
-        </el-form-item>
-        <el-row style="width: 50%;margin-bottom: 10px;">
-          <el-col :span="3">
-            <el-button type="primary" @click="addNew">添加</el-button>
-          </el-col>
-          <el-col :span="3">
-            <el-button type="primary" @click="handleDelete(deleteList)"
-              v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
-          </el-col>
-          <el-col :span="3">
-            <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
-          </el-col>
-          <el-col :span="3">
-            <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
-          </el-col>
-        </el-row>
-      </el-form>
-      <el-form :inline="true" style="width: 200px;text-align: center;">
-        <el-form-item>
-          <el-button type="primary" @click="getData">查询</el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item>
-      </el-form>
-    </div>
-    <!-- 表格数据 -->
-    <div>
-      <vxe-grid highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
-        @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
-        @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
-        <template #endMileage="{ row }">
-          {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
-        </template>
-
-        <template #patrolNubId="{ row }">
-          {{
-            cllist.filter((e) => e.id == row.patrolNubId)[0] &&
-            cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
-          }}
-        </template>
-        <template #option="{ row }">
-          <el-row>
-            <el-col :span="8">
-              <el-button type="text" @click="handleDetail(row, 'info')">查看</el-button>
+            <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="date" placeholder="开始日期">
+            </el-date-picker>
+            <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="date" placeholder="结束日期">
+            </el-date-picker>
+          </el-form-item>
+          <el-row style="width: 50%;margin-bottom: 10px;">
+            <el-col :span="3">
+              <el-button type="primary" @click="addNew">添加</el-button>
             </el-col>
-            <el-col :span="8" v-if="[0, 1, 2, 5].includes(Number(row.status))">
-              <el-button v-hasPermi="['roadSecurity:query:edit']" type="text" @click="handleEdit(row)">修改</el-button>
+            <el-col :span="3">
+              <el-button type="primary" @click="handleDelete(deleteList)"
+                v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
             </el-col>
-            <el-col :span="8" v-if="[0, 1, 2, 5].includes(Number(row.status))">
-              <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
+            <el-col :span="3">
+              <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
             </el-col>
-            <el-col :span="8" v-if="row.status == '4'">
-              <el-button type="text" @click="handlePrint(row)">打印</el-button>
-            </el-col>
-            <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']" v-if="row.status == '4'">
-              <el-button type="text" @click="handleFallback(row)"
-                v-hasPermi="['roadSecurity:query:return']">回退</el-button>
-            </el-col>
-
-            <el-col :span="8" v-if="row.status == '3'">
-              <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
-                @click="handleDetail(row, 'edit')">审批</el-button>
+            <el-col :span="3">
+              <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
             </el-col>
           </el-row>
-        </template>
-        <template #status="{ row }">
-          <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
-        </template>
-        <template #rwksTime="{ row }">
-          {{ row.rwksTime + "~" + row.rwjsTime }}
-          <!-- {{ row.patrolDate }} -->
-        </template>
-      </vxe-grid>
+        </el-form>
+        <el-form :inline="true" style="width: 200px;text-align: center;">
+          <el-form-item>
+            <el-button type="primary" @click="getData">查询</el-button>
+          </el-form-item>
+          <el-form-item>
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+      <!-- 表格数据 -->
+      <div>
+        <vxe-grid highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
+          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
+          @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
+          @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
+          <template #endMileage="{ row }">
+            {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
+          </template>
+
+          <template #patrolNubId="{ row }">
+            {{
+              cllist.filter((e) => e.id == row.patrolNubId)[0] &&
+              cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
+            }}
+          </template>
+          <template #option="{ row }">
+            <el-row>
+              <el-col :span="8">
+                <el-button type="text" @click="handleDetail(row, 'info')">查看</el-button>
+              </el-col>
+              <el-col :span="8" v-if="[0, 1, 2, 5].includes(Number(row.status))">
+                <el-button v-hasPermi="['roadSecurity:query:edit']" type="text" @click="handleEdit(row)">修改</el-button>
+              </el-col>
+              <el-col :span="8" v-if="[0, 1, 2, 5].includes(Number(row.status))">
+                <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
+              </el-col>
+              <el-col :span="8" v-if="row.status == '4'">
+                <el-button type="text" @click="handlePrint(row)">打印</el-button>
+              </el-col>
+              <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']" v-if="row.status == '4'">
+                <el-button type="text" @click="handleFallback(row)"
+                  v-hasPermi="['roadSecurity:query:return']">回退</el-button>
+              </el-col>
+
+              <el-col :span="8" v-if="row.status == '3'">
+                <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
+                  @click="handleDetail(row, 'edit')">审批</el-button>
+              </el-col>
+            </el-row>
+          </template>
+          <template #status="{ row }">
+            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
+          </template>
+          <template #rwksTime="{ row }">
+            {{ row.rwksTime + "~" + row.rwjsTime }}
+            <!-- {{ row.patrolDate }} -->
+          </template>
+        </vxe-grid>
+      </div>
+      <!--  -->
+      <template v-if="isVideoPreview">
+        <video-preview :show.sync="isVideoPreview" :videoMap="videoMap"></video-preview>
+      </template>
     </div>
-    <!--  -->
-    <template v-if="isVideoPreview">
-      <video-preview :show.sync="isVideoPreview" :videoMap="videoMap"></video-preview>
-    </template>
+
+    <div v-if="activeName=='xcyb'">
+      <MonthReport></MonthReport>
+    </div>
+
   </div>
 </template>
 
@@ -135,15 +149,16 @@ import {
 import { getDicts } from '@/api/system/dict/data'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import DeptTree from "@/components/DeptTree/index.vue";
+import MonthReport from './MonthReport/index.vue'
 export default {
-  components: { VideoPreview, DeptTree },
+  components: { VideoPreview, DeptTree,MonthReport },
   name: 'RoadSecurityQuery',
   watch: {
-    '$route.query':{
-      handler(n,o){
-        if(n.anaysis){
+    '$route.query': {
+      handler(n, o) {
+        if (n.anaysis) {
           this.analsis = n.anaysis
-        }else{
+        } else {
           this.analsis = null
         }
       },
@@ -181,9 +196,10 @@ export default {
   },
   data() {
     return {
+      activeName: 'xclb',
       flag: false,
       fromRouterName: '',
-      analsis:0,
+      analsis: 0,
       statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
@@ -232,7 +248,7 @@ export default {
         createEndTime: undefined,
         statusList: undefined,
         //  是否有巡查异常 0-无、1-有
-        hasAbnormal:undefined
+        hasAbnormal: undefined
       },
       xcdate: [],
       businessTypeList: [],
@@ -413,41 +429,47 @@ export default {
     }
   },
   methods: {
-    getParams(){
+
+    // 导航栏改变
+    handleClick(tab, e) {
+      this.activeName = tab.name
+    },
+
+    getParams() {
       if (Object.keys(this.$route.query).length > 0) {
-      // this.formInline = {}
-      const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
-        if (value !== undefined && value !== null) {
-          acc[key] = value;
+        // this.formInline = {}
+        const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
+          if (value !== undefined && value !== null) {
+            acc[key] = value;
+          }
+          return acc;
+        }, {});
+        if (this.$route.query.companyId) {
+          filteredObj.companyId = Number(this.$route.query.companyId)
+          this.deptTreeChange(this.$route.query.companyId)
         }
-        return acc;
-      }, {});
-      if(this.$route.query.companyId){
-        filteredObj.companyId = Number(this.$route.query.companyId)
-        this.deptTreeChange(this.$route.query.companyId)
+        this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
+      } else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
+        this.formInline = {
+          companyId: "",
+          orgId: "",
+          status: "",
+          isComplete: null,
+          patrolRoadId: "",
+          beginCreateTime: undefined,
+          endCreateTime: undefined,
+          // 巡查日期-开始
+          patrolBeginTime: undefined,
+          // 巡查日期-结束
+          patrolEndTime: undefined,
+          patrolNub: "",
+          createBy: undefined,
+          optReturn: undefined,
+          createBeginTime: undefined,
+          createEndTime: undefined,
+          statusList: undefined
+        }
       }
-      this.formInline = { ...this.$route.query,...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
-    } else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
-      this.formInline = {
-        companyId: "",
-        orgId: "",
-        status: "",
-        isComplete:null,
-        patrolRoadId: "",
-        beginCreateTime: undefined,
-        endCreateTime: undefined,
-        // 巡查日期-开始
-        patrolBeginTime: undefined,
-        // 巡查日期-结束
-        patrolEndTime: undefined,
-        patrolNub: "",
-        createBy: undefined,
-        optReturn: undefined,
-        createBeginTime: undefined,
-        createEndTime: undefined,
-        statusList: undefined
-      }
-    }
     },
     // 任务状态改变
     statusChange() {
