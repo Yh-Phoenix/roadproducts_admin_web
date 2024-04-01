@@ -7,13 +7,16 @@
         <el-form-item label="公司类型" prop="companyId" v-show="!isShow">
           <el-select v-model="companyType" clearable placeholder="请选择" :disabled="isShow"
             @change="value => depTypeChange(value, 'type')">
-            <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+            <!-- <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option> -->
+            <el-option v-for="(item, index) in depType" :key="index" :label="item.dictLabel"
+              :value="item.dictValue"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="公司名称" prop="companyId" v-show="isShow">
+        <el-form-item label="公司名称" prop="companyId">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择" :disabled="isShow"
             @change="value => depTypeChange(value, 'other')">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+              :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="所属部门" prop="companyId" v-show="isShow">
@@ -37,7 +40,8 @@
     <div>
       <!-- :pager-config="table.page" 分页功能(暂时不要) -->
       <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="800"
-        @page-change="handlePageChange" @cell-click="cellClickEvent" :columns="columns" :data="table.datas" class="mytable-scrollbar">
+        @page-change="handlePageChange" @cell-click="cellClickEvent" :columns="columns" :data="table.datas"
+        class="mytable-scrollbar">
         <template #operation="{ row }">
           <span @click="goInformationView(row)" style="cursor: pointer;color: #1890ff;">详情</span>
         </template>
@@ -45,11 +49,12 @@
     </div>
   </div>
 </template>
-  
+
 <script>
 import moment from 'moment'
 import { gerPersonReport } from '@/api/businessReport/index.js'
-import { getDeptList, getDeptListByOurSelf, getSystemDeptListsByAncest } from "@/api/common.js";
+import { getDeptList, getDeptListByOurSelf, getSystemDeptListsByAncest, getDeptListByUser } from "@/api/common.js";
+import { getDicts } from "@/api/system/dict/data.js";
 import { number } from 'echarts';
 export default {
   data() {
@@ -173,7 +178,7 @@ export default {
         path: '/organizationManagement/information/details',
         query: {
           companyId: data.companyId,
-          orgId:data.deptId || ''
+          orgId: data.deptId || ''
         }
       })
     },
@@ -324,6 +329,12 @@ export default {
       if (name == 'type') {
         this.formInline.companyId = null
         this.formInline.deptId = null
+        this.formInline.companyType = value
+        // const res = await getDeptList({ parentId: value, status: 0 });
+        const res = await getDeptListByUser({ orgType: value })
+        this.depList = res.data;
+        this.departList = []
+        return
         if (typeof (value) == 'number') {
           if (value == 102) {
             this.formInline.companyType = 2
@@ -368,8 +379,10 @@ export default {
       }
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 });
-      this.depType = res.data;
+      // const res = await getDeptList({ parentId: 100, status: 0 });
+      // this.depType = res.data;
+      const new_res = await getDicts('company_type')
+      this.depType = new_res.data
     },
     resetForm(formName) {
       this.returnData()
@@ -399,7 +412,7 @@ export default {
   },
 };
 </script>
-  
+
 <style lang="scss" scoped>
 .params {
   display: flex;
