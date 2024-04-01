@@ -118,6 +118,89 @@ export const constantRoutes = [
     ]
   },
 
+  // 巡查报表打印页
+  {
+    path: '/roadSecurity/MonthReport/print',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/roadSecurity/MonthReport/print',
+
+        component: () => import('@/views/roadSecurity/MonthReport/print'),
+      },
+    ]
+  },
+
+  // 清障月报表页
+  {
+    path: '/clearanceRescue/MonthReport/monthStatist',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/clearanceRescue/MonthReport/monthStatist',
+        component: () => import('@/views/clearanceRescue/MonthReport/monthStatist'),
+      },
+    ]
+  },
+
+    // 清障报表打印页
+    {
+      path: '/clearanceRescue/MonthReport/print',
+      component: Layout,
+      redirect: 'details',
+      children: [
+        {
+          path: '/clearanceRescue/MonthReport/print',
+  
+          component: () => import('@/views/clearanceRescue/MonthReport/print'),
+        },
+      ]
+    },
+  
+    // 涉路施工月报表页
+    {
+      path: '/roadRelatedConstuction/MonthReport/monthStatist',
+      component: Layout,
+      redirect: 'details',
+      children: [
+        {
+          path: '/roadRelatedConstuction/MonthReport/monthStatist',
+          component: () => import('@/views/roadRelatedConstuction/MonthReport/monthStatist'),
+        },
+      ]
+    },
+
+      //涉路施工报表打印页
+  {
+    path: '/roadRelatedConstuction/MonthReport/print',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/roadRelatedConstuction/MonthReport/print',
+
+        component: () => import('@/views/roadRelatedConstuction/MonthReport/print'),
+      },
+    ]
+  },
+
+  // 巡查月报表页
+  {
+    path: '/roadSecurity/MonthReport/monthStatist',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/roadSecurity/MonthReport/monthStatist',
+        component: () => import('@/views/roadSecurity/MonthReport/monthStatist'),
+      },
+    ]
+  },
+
+
+
 
   // 车辆轨迹地图详情页
   {
@@ -158,18 +241,18 @@ export const constantRoutes = [
     ]
   },
 
-    // 清障社会救援修改
-    {
-      path: '/clearanceRescue/socialAssistanceEdit',
-      component: Layout,
-      redirect: 'details',
-      children: [
-        {
-          path: '/clearanceRescue/socialAssistanceEdit',
-          component: () => import('@/views/clearanceRescue/socialAssistanceEdit.vue'),
-        },
-      ]
-    },
+  // 清障社会救援修改
+  {
+    path: '/clearanceRescue/socialAssistanceEdit',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/clearanceRescue/socialAssistanceEdit',
+        component: () => import('@/views/clearanceRescue/socialAssistanceEdit.vue'),
+      },
+    ]
+  },
 
 
   //   {

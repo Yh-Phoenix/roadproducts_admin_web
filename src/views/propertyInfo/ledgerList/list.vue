@@ -56,9 +56,9 @@
               formInline.roadTypeCode == '涵洞通道' ||
               formInline.roadTypeCode == '其他'
               ">
-              <el-select @focus="setRoadIsNull" v-model="formInline.roadCode" clearable placeholder="请选择">
+              <el-select @focus="setRoadIsNull" v-model="formInline.roadId" clearable placeholder="请选择">
                 <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc"
-                  :value="item.roadCode"></el-option>
+                  :value="item.id"></el-option>
               </el-select>
             </el-form-item>
             <el-form-item label="长度分类：" prop="tunnelLengthTypeId" v-if="formInline.roadTypeCode == '隧道'">
@@ -374,7 +374,7 @@ export default {
           tunnelLengthTypeId: this.formInline.tunnelLengthTypeId,
           roadTypeName: '102',
           relationId: '102',
-          roadId: undefined
+          roadId: this.formInline.roadId
         });
       }
       if (this.formInline.roadTypeCode == "桥梁") {
@@ -388,7 +388,7 @@ export default {
           roadCode: this.formInline.roadCode,
           upAndDownDirectionId: this.formInline.upAndDownDirectionId,
           relationId: '106',
-          roadId: undefined
+          roadId: this.formInline.roadId
         });
       }
       if (this.formInline.roadTypeCode == "涵洞通道") {

@@ -430,55 +430,55 @@ export default {
 
         // <存在的问题:工单回退了重新跑 有时候nodelist里面的数据没有清空 所以需要根据childList外层字段判断有没有该类型
         //  把有数据的类型加里面
-        let typeArr = []
-        if (res.data.childList && res.data.childList[0] && res.data.childList[0].nodeList) {
-          let arr = ['无', "正常"]
+        // let typeArr = []
+        // if (res.data.childList && res.data.childList[0] && res.data.childList[0].nodeList) {
+        //   let arr = ['无', "正常"]
 
-          // 判断是否有该类型 路况
-          if (arr.indexOf(res.data.childList[0].roadConditions) == -1) {
-            typeArr.push(1)
-          }
+        //   // 判断是否有该类型 路况
+        //   if (arr.indexOf(res.data.childList[0].roadConditions) == -1) {
+        //     typeArr.push(1)
+        //   }
 
-          //  桥梁
-          if (arr.indexOf(res.data.childList[0].bridgesTunnels) == -1) {
-            typeArr.push(7)
-          }
-          // 建筑控制区
-          if (arr.indexOf(res.data.childList[0].controlArea) == -1) {
-            typeArr.push(4)
-          }
-          // 路产设施
-          if (arr.indexOf(res.data.childList[0].roadFacilities) == -1) {
-            typeArr.push(6)
-          }
+        //   //  桥梁
+        //   if (arr.indexOf(res.data.childList[0].bridgesTunnels) == -1) {
+        //     typeArr.push(7)
+        //   }
+        //   // 建筑控制区
+        //   if (arr.indexOf(res.data.childList[0].controlArea) == -1) {
+        //     typeArr.push(4)
+        //   }
+        //   // 路产设施
+        //   if (arr.indexOf(res.data.childList[0].roadFacilities) == -1) {
+        //     typeArr.push(6)
+        //   }
 
-          // 施工情况
-          if (arr.indexOf(res.data.childList[0].roadConstruction) == -1) {
-            typeArr.push(2)
-          }
+        //   // 施工情况
+        //   if (arr.indexOf(res.data.childList[0].roadConstruction) == -1) {
+        //     typeArr.push(2)
+        //   }
 
-          // （事故）
-          if (arr.indexOf(res.data.childList[0].accident) == -1) {
-            typeArr.push(5)
-          }
+        //   // （事故）
+        //   if (arr.indexOf(res.data.childList[0].accident) == -1) {
+        //     typeArr.push(5)
+        //   }
 
-          // 故障车情况
-          if (arr.indexOf(res.data.childList[0].troubleCarHandling) == -1) {
-            typeArr.push(3)
-          }
+        //   // 故障车情况
+        //   if (arr.indexOf(res.data.childList[0].troubleCarHandling) == -1) {
+        //     typeArr.push(3)
+        //   }
 
-          // 其他
-          // if (arr.indexOf(res.data.childList[0].troubleCarHandling) == -1) {
-          //   typeArr.push('3')
-          // }
+        //   // 其他
+        //   // if (arr.indexOf(res.data.childList[0].troubleCarHandling) == -1) {
+        //   //   typeArr.push('3')
+        //   // }
 
-          // console.log(typeArr);
-          typeArr.push(8)
+        //   // console.log(typeArr);
+        //   typeArr.push(8)
 
-          // 把没有的过滤掉
-          res.data.childList[0].nodeList = res.data.childList[0].nodeList.filter(t => typeArr.indexOf(t.patrolType) != -1)
+        //   // 把没有的过滤掉
+        //   res.data.childList[0].nodeList = res.data.childList[0].nodeList.filter(t => typeArr.indexOf(t.patrolType) != -1)
 
-        }
+        // }
         // />
 
         this.info = { ...res.data, ...res.data.childList[0] };

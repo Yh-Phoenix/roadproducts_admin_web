@@ -153,7 +153,7 @@ export default {
             { field: 'zxcRwNum', title: '总任务数', align: "center", sortable: true },
             { field: 'ywcRwNum', title: '已完成任务数', align: "center", sortable: true },
             { field: 'wwcRwNum', title: '未完成任务数', align: "center", sortable: true },
-            { field: 'completionCntRate', title: '完成率', align: "center", sortable: true },
+            { field: 'patrolRate', title: '巡查率', align: "center", sortable: true },
             { field: 'ywcXcLcNum', title: '总巡查里程数', align: "center", sortable: true },
           ]
         },
@@ -177,7 +177,7 @@ export default {
           id: 0,
           title: '巡查任务数',
           progressVal: 0,
-          progressLabel: '完成率',
+          progressLabel: '巡查率',
           progressColor: '#165dff',
           yearTb: 0,
           monthHb: 0,
@@ -361,8 +361,8 @@ export default {
       // 未完成任务数
       this.topCardData[0].leftText[2].num = statClaimSummary.wwcRwNum
 
-      // 次数完成率
-      this.topCardData[0].progressVal = statClaimSummary.completionCntRate ? Number(statClaimSummary.completionCntRate) : ''
+      // 次数巡查率
+      this.topCardData[0].progressVal = statClaimSummary.patrolRate ? Number(statClaimSummary.patrolRate) : ''
 
       // 总巡查里程数
       this.topCardData[1].leftText[0].num = statClaimSummary.zxcLcNum
