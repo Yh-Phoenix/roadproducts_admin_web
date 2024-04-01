@@ -9,3 +9,33 @@ export function monthTotalStat(data) {
     data
   })
 }
+
+//清障救援-清障救援统计-日期统计
+export function dateStat(data) {
+  return request({
+    url: `/statistics/qz/dateStat`,
+    method: 'post',
+    data
+  })
+}
+
+//清障救援-清障救援统计-数量金额统计
+export function quantityAndAmountStat(data) {
+  return request({
+    url: `/statistics/qz/quantityAndAmountStat`,
+    method: 'post',
+    data
+  })
+}
+
+
+//清障救援-清障救援统计-效率统计
+export function efficiencyStat(data) {
+  return request({
+    url: `/statistics/qz/efficiencyStat`,
+    method: 'post',
+    data
+  })
+}
+
+

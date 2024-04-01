@@ -705,6 +705,7 @@ import { getComplateRateTable } from '@/api/compensationStatistics'
 
 import xc_car2 from '../assets/images/v1.6_home/xc_car2.png'
 import qz_car2 from '../assets/images/v1.6_home/qz_car2.png'
+import axios from 'axios';
 
 
 
@@ -1075,19 +1076,26 @@ export default {
         //绘制遮罩，显示某个省
         drawBounds(map) {
 
-
-
             //加载行政区划插件
             let opts = {
                 subdistrict: 1,   //获取边界不需要返回下级行政区
                 extensions: 'all',  //返回行政区边界坐标组等具体信息
-                level: 'city'  //查询行政级别为 市
+                level: 'province'  //province:省 city：市
             }
             let district = new AMap.DistrictSearch(opts)
             let polygons = []
             // district.setLevel('山西省')
 
             district.search("山西省", (status, result) => {
+
+                // if (!result) {
+                //     axios.get('https://restapi.amap.com/v3/config/district?key=d2e74f353c3964dac3d481e320f87361&keywords=山西省&subdistrict=2').then(res => {
+                //         console.log(res);
+                //         result
+                //     })
+
+                // }
+
                 map.remove(polygons)//清除上次结果
                 polygons = [];
                 let bounds = result.districtList[0].boundaries;
@@ -4048,6 +4056,7 @@ export default {
 }
 
 .homepage {
+    height: calc(100vh - 70px);
     box-sizing: border-box;
     padding: 0px 14px 10px;
     font-family: 'home_font'; //引入字体
