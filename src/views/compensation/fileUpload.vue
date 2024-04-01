@@ -1146,7 +1146,7 @@
                 </el-row>
                 <el-row>
                   <el-col :span="8">
-                    <el-form-item label="姓名" prop="kyjcbl.weather">
+                    <el-form-item label="承办人姓名" prop="kyjcbl.weather">
                       <el-input class="w_w" v-model="item.name" placeholder="请输入"></el-input>
                     </el-form-item>
                   </el-col>

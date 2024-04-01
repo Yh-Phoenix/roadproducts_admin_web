@@ -4,7 +4,8 @@
 
     <el-tabs v-hasPermi="['clearanceRescue:query:monthReport']" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="清障信息" name="qzlb"></el-tab-pane>
-      <el-tab-pane   label="清障月报" name="qzyb"></el-tab-pane>
+      <el-tab-pane label="清障月报" name="qzyb"></el-tab-pane>
+      <el-tab-pane label="清障日报" name="qzrb"></el-tab-pane>
     </el-tabs>
 
     <div v-show="activeName == 'qzlb'">
@@ -99,14 +100,17 @@
 
 
           <el-form-item label="清障出车时间" prop="">
+            <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
+            <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
+            <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-            <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-              style="width: 150px;margin-right: 8px;" v-model="formInline.departureBeginTime" type="datetime"
-              placeholder="开始日期">
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
+              format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;" v-model="formInline.departureBeginTime"
+              type="datetime" placeholder="开始日期">
             </el-date-picker>
-            <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-              style="width: 150px;margin-right: 8px;" v-model="formInline.departureEndTime" type="datetime"
-              placeholder="结束日期">
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
+              format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;" v-model="formInline.departureEndTime"
+              type="datetime" placeholder="结束日期">
             </el-date-picker>
 
           </el-form-item>
@@ -550,6 +554,10 @@
       <MonthReport></MonthReport>
     </div>
 
+    <div v-if="activeName == 'qzrb'">
+      <Daily></Daily>
+    </div>
+
   </div>
 </template>
 
@@ -578,14 +586,24 @@ import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
 import moment from 'moment'
 import MonthReport from './MonthReport/index.vue'
+import Daily from "./MonthReport/daily.vue";
 
 export default {
 
   dicts: ["qzjy_qzlx"],
 
-  components: { VideoPreview, upload, ParamsCard, MonthReport },
+  components: { VideoPreview, upload, ParamsCard, MonthReport, Daily },
   name: 'Query',
   watch: {
+    'formInline.timeType': {
+      handler(n, o) {
+        if (n != 'CUSTOM') {
+          this.formInline.departureBeginTime = undefined
+          this.formInline.departureEndTime = undefined
+        }
+      },
+      deep: true
+    },
     // '$route.query': {
     //   handler(n, oldName) {
     //     if(n.anaysis){
@@ -709,6 +727,7 @@ export default {
       videoDate: [],
       videoMap: {},
       formInline: {
+        timeType: 'MONTH',
         // companyId: "",
         // orgId: "",
         // roadId: "",
@@ -963,6 +982,7 @@ export default {
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
       } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
         this.formInline = {
+          timeType: 'MONTH',
           companyId: "",
           orgId: "",
           roadId: "",
@@ -1430,6 +1450,7 @@ export default {
       this.qzdate = null
       this.$refs[formName].resetFields();
       this.formInline = {
+        timeType: 'MONTH',
         companyId: "",
         orgId: "",
         roadId: "",

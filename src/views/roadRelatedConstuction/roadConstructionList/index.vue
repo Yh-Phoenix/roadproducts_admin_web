@@ -7,125 +7,133 @@
       <el-tab-pane label="涉路施工月报" name="slyb"></el-tab-pane>
     </el-tabs>
 
-    <div v-show="activeName=='sllb'">
-    <div class="params">
-      <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="" prop="companyId">
-          <el-select @change="companyChange" v-model="formInline.companyId" clearable placeholder="请选择单位名称">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
-          </el-select>
-        </el-form-item>
+    <div v-show="activeName == 'sllb'">
+      <div class="params">
+        <el-form :inline="true" ref="ruleForm" :model="formInline">
+          <el-form-item label="" prop="companyId">
+            <el-select @change="companyChange" v-model="formInline.companyId" clearable placeholder="请选择单位名称">
+              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option>
+            </el-select>
+          </el-form-item>
 
-        <el-form-item label="" prop="regulatoryDeptId">
-          <el-cascader placeholder="请选择监管中队" v-model="formInline.regulatoryDeptId" popper-class="cascader" ref="cascader"
-            :key="cascaderKey" :options="DWList" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-            expand-trigger="hover"></el-cascader>
-        </el-form-item>
+          <el-form-item label="" prop="regulatoryDeptId">
+            <el-cascader placeholder="请选择监管中队" v-model="formInline.regulatoryDeptId" popper-class="cascader"
+              ref="cascader" :key="cascaderKey" :options="DWList"
+              :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+          </el-form-item>
 
-        <el-form-item label="" prop="projectName">
-          <el-input v-model="formInline.projectName" clearable placeholder="请输入项目名称"></el-input>
-        </el-form-item>
-        <el-form-item label="" prop="type">
-          <el-select v-model="formInline.type" clearable placeholder="请选择项目类型">
-            <el-option v-for="item in dict.type.road_construct_type" :key="item.value" :label="item.label"
-              :value="item.value"></el-option>
-          </el-select>
-        </el-form-item>
+          <el-form-item label="" prop="projectName">
+            <el-input v-model="formInline.projectName" clearable placeholder="请输入项目名称"></el-input>
+          </el-form-item>
+          <el-form-item label="" prop="type">
+            <el-select v-model="formInline.type" clearable placeholder="请选择项目类型">
+              <el-option v-for="item in dict.type.road_construct_type" :key="item.value" :label="item.label"
+                :value="item.value"></el-option>
+            </el-select>
+          </el-form-item>
 
-        <el-form-item label="" prop="status">
-          <el-select v-model="formInline.status" placeholder="请选择工单状态" clearable>
-            <el-option v-for="item in dict.type.road_construct_status" :key="item.value" :label="item.label"
-              :value="item.value">
-            </el-option>
-          </el-select>
-        </el-form-item>
+          <el-form-item label="" prop="status">
+            <el-select v-model="formInline.status" placeholder="请选择工单状态" clearable>
+              <el-option v-for="item in dict.type.road_construct_status" :key="item.value" :label="item.label"
+                :value="item.value">
+              </el-option>
+            </el-select>
+          </el-form-item>
 
 
-        <el-form-item label="创建时间：" prop="establishDate">
-          <!-- <el-date-picker value-format="yyyy-MM-dd" format="yyyy-MM-dd" v-model="formInline.establishDate"
-            type="daterange" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期">
-          </el-date-picker> -->
+          <el-form-item label="创建时间：" prop="establishDate">
+            <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
+            <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
+            <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-          <el-date-picker value-format="yyyy-MM-dd" format="yyyy-MM-dd" style="width: 150px;margin-right: 8px;"
-            v-model="formInline.establishDate[0]" type="date" placeholder="开始日期">
-          </el-date-picker>
-          <el-date-picker value-format="yyyy-MM-dd" format="yyyy-MM-dd" style="width: 150px;margin-right: 8px;"
-            v-model="formInline.establishDate[1]" type="date" placeholder="结束日期">
-          </el-date-picker>
-        </el-form-item>
-        <el-row>
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd" format="yyyy-MM-dd" style="width: 150px;margin-right: 8px;"
+              v-model="formInline.establishDate[0]" type="date" placeholder="开始日期">
+            </el-date-picker>
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd" format="yyyy-MM-dd" style="width: 150px;margin-right: 8px;"
+              v-model="formInline.establishDate[1]" type="date" placeholder="结束日期">
+            </el-date-picker>
+          </el-form-item>
+          <el-row>
+            <el-form-item>
+              <el-button v-hasPermi="['roadRelatedConstuction:report']" type="primary"
+                @click="$router.push('/roadRelatedConstuction/roadRelatedConstuctionReport')">添加</el-button>
+            </el-form-item>
+            <el-form-item>
+              <el-button v-hasPermi="['roadRelatedConstuction:delete']" type="primary"
+                @click="handleDelete(deleteList)">删除</el-button>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="handleExport">导出</el-button>
+            </el-form-item>
+          </el-row>
+
+        </el-form>
+        <!-- 查询 -->
+        <el-form :inline="true" style="width: 200px;text-align: center;">
           <el-form-item>
-            <el-button v-hasPermi="['roadRelatedConstuction:report']" type="primary"
-              @click="$router.push('/roadRelatedConstuction/roadRelatedConstuctionReport')">添加</el-button>
+            <el-button type="primary" @click="getData">查询</el-button>
           </el-form-item>
           <el-form-item>
-            <el-button v-hasPermi="['roadRelatedConstuction:delete']" type="primary"
-              @click="handleDelete(deleteList)">删除</el-button>
+            <el-button @click="resetForm('ruleForm')">重置</el-button>
           </el-form-item>
-          <el-form-item>
-            <el-button type="primary" @click="handleExport">导出</el-button>
-          </el-form-item>
-        </el-row>
+        </el-form>
+      </div>
+      <!-- 表格数据 -->
+      <div>
+        <!-- <el-row style="margin-bottom: 20px"><el-button @click="toAdd()" type="primary">新增</el-button></el-row> -->
+        <vxe-grid @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" :cell-style="cellStyle"
+          highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
+          :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
+          <template #status="{ row }">
+            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc }}</el-tag>
+          </template>
+          <template #date="{ row }">
+            {{ row.constructStartTime }}-{{ row.constructEndTime }}
+          </template>
+          <template #option="{ row }">
+            <el-col :span="6">
+              <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']" @click="handleDetail(row)"
+                class="click-sapn">详情</span>
+            </el-col>
+            <el-col :span="6" v-if="row.status == 0 || row.status == 1">
+              <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
+            </el-col>
+            <el-col :span="12" v-if="row.status == 0 || row.status == 1">
+              <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
+                @click="toMaterialUploadDetails(row)" class="click-sapn">待材料上传</span>
+            </el-col>
 
-      </el-form>
-      <!-- 查询 -->
-      <el-form :inline="true" style="width: 200px;text-align: center;">
-        <el-form-item>
-          <el-button type="primary" @click="getData">查询</el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item>
-      </el-form>
-    </div>
-    <!-- 表格数据 -->
-    <div>
-      <!-- <el-row style="margin-bottom: 20px"><el-button @click="toAdd()" type="primary">新增</el-button></el-row> -->
-      <vxe-grid @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" :cell-style="cellStyle"
-        highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
-        :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
-        <template #status="{ row }">
-          <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc }}</el-tag>
-        </template>
-        <template #date="{ row }">
-          {{ row.constructStartTime }}-{{ row.constructEndTime }}
-        </template>
-        <template #option="{ row }">
-          <el-col :span="6">
-            <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']" @click="handleDetail(row)"
-              class="click-sapn">详情</span>
-          </el-col>
-          <el-col :span="6" v-if="row.status == 0 || row.status == 1">
-            <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
-          </el-col>
-          <el-col :span="12" v-if="row.status == 0 || row.status == 1">
-            <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
-              @click="toMaterialUploadDetails(row)" class="click-sapn">待材料上传</span>
-          </el-col>
+            <!-- 集团审批 -->
+            <el-col :span="6" v-if="row.status == 3">
+              <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']"
+                @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
+            </el-col>
 
-          <el-col :span="6" v-if="row.status == 3 || row.status == 8">
-            <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']" @click="handleDetail(row, 'edit')"
-              class="click-sapn">审核</span>
-          </el-col>
+            <!-- 子集团审批 -->
+            <el-col :span="6" v-if="row.status == 8">
+              <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList2']"
+                @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
+            </el-col>
 
-          <el-col :span="6" v-if="row.status == 4">
-            <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
-              class="click-sapn">回退</span>
-          </el-col>
-          <el-col :span="12" v-if="row.status == 6">
-            <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
-              @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
-          </el-col>
-          <el-col :span="6" v-if="row.status == 6">
-            <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)" class="click-sapn">撤回</span>
-          </el-col>
-        </template>
+            <el-col :span="6" v-if="row.status == 4">
+              <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
+                class="click-sapn">回退</span>
+            </el-col>
+            <el-col :span="12" v-if="row.status == 6">
+              <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
+                @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
+            </el-col>
+            <el-col :span="6" v-if="row.status == 6">
+              <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)" class="click-sapn">撤回</span>
+            </el-col>
+          </template>
 
-      </vxe-grid>
-    </div>
+        </vxe-grid>
+      </div>
     </div>
 
-    <div v-if="activeName=='slyb'">
+    <div v-if="activeName == 'slyb'">
       <MonthReport></MonthReport>
     </div>
 
@@ -143,6 +151,14 @@ export default {
   name: 'RoadConstructionList',
   dicts: ['road_construct_status', 'road_construct_type'],
   watch: {
+    'formInline.timeType': {
+      handler(n, o) {
+        if (n != 'CUSTOM') {
+          this.formInline.establishDate = []
+        }
+      },
+      deep: true
+    },
     '$route.query': {
       handler(n) {
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadConstructionList') {
@@ -209,6 +225,8 @@ export default {
       ],
 
       formInline: {
+        timeType: 'MONTH',
+
         companyId: undefined,
         // 监管中队
         regulatoryDeptId: undefined,
@@ -402,7 +420,7 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
-        timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
+        // timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
         startTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
         endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
@@ -572,6 +590,7 @@ export default {
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();
+      this.formInline.timeType = "MONTH"
       this.table.page.currentPage = 1;
       this.table.page.pageSize = 10;
       this.getData()
@@ -600,11 +619,13 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
-        timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
+        // timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
         startTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
         endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
+
+   
 
 
       delete param.establishDate

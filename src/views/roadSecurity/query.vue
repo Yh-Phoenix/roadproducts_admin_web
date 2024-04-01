@@ -2,48 +2,72 @@
 <template>
   <div class="app-container">
 
-    <el-tabs v-hasPermi="['roadSecurity:query:monthReport']"  v-model="activeName" @tab-click="handleClick">
+    <el-tabs v-hasPermi="['roadSecurity:query:monthReport']" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="巡查信息" name="xclb"></el-tab-pane>
-      <el-tab-pane label="巡查月报"  name="xcyb"></el-tab-pane>
+      <el-tab-pane label="巡查月报" name="xcyb"></el-tab-pane>
     </el-tabs>
 
-    <div v-show="activeName=='xclb'">
+    <div v-show="activeName == 'xclb'">
       <div class="params" style="display: flex;justify-content: space-between;margin-bottom: 10px;">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
-          <el-form-item label="" prop="companyId">
-            <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称" @change="deptTreeChange">
-              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                :value="item.deptId"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="" prop="orgId">
-            <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
-              @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
-          </el-form-item>
+          <el-row>
 
-          <el-form-item label="" prop="patrolRoadId">
-            <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择巡查路段">
-              <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="" prop="optReturn">
-            <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
-          </el-form-item>
-          <el-form-item label="" prop="status">
-            <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
-              <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
-                :value="item.dictValue"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item label="巡查时间" prop="xcdate">
-            <!-- <el-date-picker v-model="xcdate" type="datetimerange" range-separator="至" start-placeholder="开始日期"
-            end-placeholder="结束日期" @change="dateChange">
-          </el-date-picker> -->
-            <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="date" placeholder="开始日期">
-            </el-date-picker>
-            <el-date-picker style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="date" placeholder="结束日期">
-            </el-date-picker>
-          </el-form-item>
+            <el-col :span="3">
+              <el-form-item label="" prop="companyId">
+                <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称" @change="deptTreeChange">
+                  <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                    :value="item.deptId"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="3">
+              <el-form-item label="" prop="orgId">
+                <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
+                  @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="3">
+              <el-form-item label="" prop="patrolRoadId">
+                <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择巡查路段">
+                  <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="3">
+              <el-form-item label="" prop="optReturn">
+                <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="3">
+              <el-form-item label="" prop="status">
+                <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
+                  <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
+                    :value="item.dictValue"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="12">
+              <el-form-item label="巡查时间" prop="xcdate">
+                <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
+                <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
+                <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
+
+                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;"
+                  v-model="xcdate[0]" type="date" placeholder="开始日期">
+                </el-date-picker>
+                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;"
+                  v-model="xcdate[1]" type="date" placeholder="结束日期">
+                </el-date-picker>
+
+              </el-form-item>
+            </el-col>
+
+          </el-row>
+
           <el-row style="width: 50%;margin-bottom: 10px;">
             <el-col :span="3">
               <el-button type="primary" @click="addNew">添加</el-button>
@@ -125,7 +149,7 @@
       </template>
     </div>
 
-    <div v-if="activeName=='xcyb'">
+    <div v-if="activeName == 'xcyb'">
       <MonthReport></MonthReport>
     </div>
 
@@ -151,7 +175,7 @@ const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import DeptTree from "@/components/DeptTree/index.vue";
 import MonthReport from './MonthReport/index.vue'
 export default {
-  components: { VideoPreview, DeptTree,MonthReport },
+  components: { VideoPreview, DeptTree, MonthReport },
   name: 'RoadSecurityQuery',
   watch: {
     '$route.query': {
@@ -163,7 +187,17 @@ export default {
         }
       },
       immediate: true
-    }
+    },
+
+    'formInline.timeType': {
+      handler(n, o) {
+        if (n != 'CUSTOM') {
+          this.xcdate = []
+        }
+      },
+      deep: true
+    },
+
     // '$route.query': {
     //   handler(n, oldName) {
     //     // 分析页跳转
@@ -230,6 +264,11 @@ export default {
       cllist: [],
       videoMap: {},
       formInline: {
+        // 统计时间类型。MONTH、YEAR、CUSTOM
+        // MONTH：本月
+        // YEAR：本年
+        // CUSTOM：自定义
+        timeType: 'MONTH',
         companyId: "",
         orgId: "",
         status: "",
@@ -451,6 +490,7 @@ export default {
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
       } else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
         this.formInline = {
+          timeType: 'MONTH',
           companyId: "",
           orgId: "",
           status: "",
@@ -702,6 +742,7 @@ export default {
     },
     resetForm(formName) {
       this.formInline = {
+        timeType: 'MONTH',
         companyId: "",
         orgId: "",
         status: "",
@@ -761,9 +802,8 @@ export default {
       }
       if (param.xcdate?.length > 0) {
 
-
-        param.startTime = param.xcdate[0] ? moment(param.xcdate[0]).format("YYYY-MM-DD") : undefined;
-        param.endTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD") : undefined;
+        param.patrolBeginTime = param.xcdate[0] ? moment(param.xcdate[0]).format("YYYY-MM-DD HH:mm:ss") : undefined;
+        param.patrolEndTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD HH:mm:ss") : undefined;
       }
       if (param.date?.length > 0) {
         param.beginReportTime = moment(param.date[0]).format("YYYY-MM-DD");

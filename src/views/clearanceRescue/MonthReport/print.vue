@@ -15,6 +15,8 @@
 
                 <tr>
                     <td>序号</td>
+                    <td>所属公司</td>
+                    <td>清障单位</td>
                     <td>清障出车时间</td>
                     <td>清障路段</td>
                     <td>清障车辆</td>
@@ -33,6 +35,8 @@
 
                 <tr v-for="(t, i) in tableData" :key="i">
                     <td>{{ t.title || i + 1 }}</td>
+                    <td>{{ t.company }}</td>
+                    <td>{{ t.orgDesc }}</td>
                     <td>{{ t.yksTime }}</td>
                     <td>{{ t.section }}</td>
                     <td>{{ t.clearanceVehicleList.map(t => t.licensePlate).join('') }}</td>
@@ -50,7 +54,7 @@
                 </tr>
 
                 <tr v-if="tableData.length < 1">
-                    <td colspan="13">暂无数据</td>
+                    <td colspan="15">暂无数据</td>
                 </tr>
 
 

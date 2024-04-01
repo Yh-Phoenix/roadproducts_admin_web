@@ -15,8 +15,9 @@
 
                 <tr>
                     <td>序号</td>
-                    <td>施工日期</td>
-                    <td>监管单位</td>
+                    <td>公司名称</td>
+                    
+                    <td>监管中队</td>
                     <td>项目名称</td>
 
                     <td>建设单位</td>
@@ -24,13 +25,15 @@
                     <td>项目类型</td>
 
                     <td>路产赔补偿(万元)</td>
-                    <td>办结情况</td>
+                    <td>施工日期</td>
+                    <td>项目状态</td>
                     <td>备注</td>
                 </tr>
 
                 <tr v-for="(t, i) in tableData" :key="i">
                     <td>{{ t.title || i + 1 }}</td>
-                    <td>{{ t.constructStartTime }}-{{ t.constructEndTime }}</td>
+                    <td>{{ t.companyName }}</td>
+
                     <td>{{ t.regulatoryDeptName }}</td>
                     <td>{{ t.projectName }}</td>
 
@@ -39,6 +42,7 @@
                     <td>{{ t.typeValue }}</td>
                     
                     <td>{{ t.totalCost }}</td>
+                    <td>{{ t.constructStartTime }}-{{ t.constructEndTime }}</td>
                     <td>{{ t.statusDesc }}</td>
                     <td>{{ t.remark }}</td>
                 </tr>

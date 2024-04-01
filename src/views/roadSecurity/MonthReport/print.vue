@@ -15,6 +15,8 @@
 
                 <tr>
                     <td>序号</td>
+                    <td>巡查公司</td>
+                    <td>单位名称</td>
                     <td>巡查时间</td>
                     <td>路段</td>
                     <td>巡查车辆</td>
@@ -30,6 +32,8 @@
 
                 <tr v-for="(t, i) in tableData" :key="i">
                     <td>{{ t.title || i + 1 }}</td>
+                    <td>{{ t.companyDesc }}</td>
+                    <td>{{ t.orgDesc }}</td>
                     <td>{{ t.rwksTime }}--{{ t.rwjsTime }}</td>
                     <td>{{ t.patrolRoadName }}</td>
                     <td>{{ t.patrolNub }}</td>

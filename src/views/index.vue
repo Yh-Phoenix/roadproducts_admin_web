@@ -119,15 +119,15 @@
                             </div>
                             <div class="roadTop_one roadTop_three">
                                 <div class="roadTop_three_div">
-                                    <span>完成率</span>
+                                    <span>巡查率</span>
                                     <div><span class="roadTop_three_span" id="home_num_font" style="cursor: pointer;"
-                                            @click="tableDialog('xc')">{{ roadData.completedRate
+                                            @click="tableDialog('xc')">{{ roadData.patrolRate
                                             }}</span>%</div>
                                 </div>
 
                                 <p class="roadTop_p">
                                     <el-progress style="height: 100%; width: 100%;margin: 8px 0;"
-                                        :percentage="roadData.completedRate ? roadData.completedRate * 1 : 0"
+                                        :percentage="roadData.patrolRate ? roadData.patrolRate * 1 : 0"
                                         :show-text=false></el-progress>
                                 </p>
 
@@ -1214,6 +1214,8 @@ export default {
                             fontSize: 10,
                             backgroundColor: '#2070ed',
                             border: 'none',
+                            zIndex: 9,
+
                         }
                     });
                     cityName.setMap(map);
@@ -2454,7 +2456,8 @@ export default {
                     // 创建一个 Marker 实例
                     var marker = new AMap.Marker({
                         position: e.position,  // 设置图标点的位置坐标
-                        icon: e.imgUrl  // 设置图标点的图标样式
+                        icon: e.imgUrl, // 设置图标点的图标样式
+                        zIndex: 10,
                     });
 
                     // 给高德地图图标点绑定点击事件
