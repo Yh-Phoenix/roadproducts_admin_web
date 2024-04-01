@@ -10,12 +10,15 @@
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-form-item label="公司类型" prop="companyId" v-show="typeShow">
-            <el-select v-model="companyType" clearable placeholder="请选择" @change="value => companyChange(value, 'type')">
-              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                :value="item.deptId"></el-option>
+            <el-select v-model="companyType" clearable placeholder="请选择"
+              @change="value => companyChange(value, 'type')">
+              <!-- <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option> -->
+              <el-option v-for="(item, index) in depList" :key="index" :label="item.dictLabel"
+                :value="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="公司名称" prop="companyId" v-show="!typeShow">
+          <el-form-item label="公司名称" prop="companyId">
             <el-select v-model="formInline.companyId" :disabled="!typeShow" clearable placeholder="请选择"
               @change="value => companyChange(value, 'other')">
               <el-option v-for="item in departList" :key="item.deptId" :label="item.deptName"
@@ -48,11 +51,12 @@
       <!-- 表格数据 -->
       <div>
         <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-        <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="700"
-          @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas"
-          :row-config="{ isHover: true }" @cell-click="cellClickEvent" class="mytable-scrollbar">
+        <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize
+          max-height="700" @page-change="handlePageChange" :loading="table.loading" :columns="columns"
+          :data="table.datas" :row-config="{ isHover: true }" @cell-click="cellClickEvent" class="mytable-scrollbar">
           <template #operation="{ row }">
-            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)" style="cursor: pointer;color: #1890ff;">详情</span>
+            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)"
+              style="cursor: pointer;color: #1890ff;">详情</span>
           </template>
         </vxe-grid>
       </div>
@@ -63,8 +67,10 @@
           <el-form-item label="公司类型" prop="companyId">
             <el-select v-model="companyType" :disabled="!mileageShow" clearable placeholder="请选择"
               @change="value => companyChange(value, 'type')">
-              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                :value="item.deptId"></el-option>
+              <!-- <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option> -->
+              <el-option v-for="(item, index) in depList" :key="index" :label="item.dictLabel"
+                :value="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="公司名称" prop="companyId">
@@ -103,7 +109,8 @@
           @cell-click="cellClickEvent" class="mytable-scrollbar">
 
           <template #operation="{ row }">
-            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)" style="cursor: pointer;color: #1890ff;">详情</span>
+            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)"
+              style="cursor: pointer;color: #1890ff;">详情</span>
           </template>
         </vxe-grid>
       </div>
@@ -113,7 +120,7 @@
 
 <script>
 import { getCarNumReport, getCarMileage } from '@/api/businessReport/index.js'
-import { getDeptList, getDeptListByOurSelf, getSystemDeptListsByAncest } from "@/api/common.js";
+import { getDeptList, getDeptListByOurSelf, getSystemDeptListsByAncest,getDeptListByUser } from "@/api/common.js";
 import { getDicts } from '@/api/system/dict/data'
 export default {
   data() {
@@ -222,7 +229,7 @@ export default {
               { field: 'xcYTDeviceCnt', title: '云台个数', align: "center", },
             ]
           }
-        ]
+          ]
         },
         {
           title: "清障车辆情况",
@@ -255,7 +262,7 @@ export default {
               { field: 'qzYTDeviceCnt', title: '云台个数', align: "center", },
             ]
           }
-        ]
+          ]
         },
         {
           title: "操作",
@@ -468,11 +475,9 @@ export default {
       }
     },
     async cellClickEvent(value) {
-
       if (!this.isCompany) {
         return
       }
-
       if (value.$columnIndex == 0 && this.typeShow && this.activeName == 'first' && value.row.companyDesc != '总计') {
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
         this.companyType = res.data[0].parentId
@@ -735,6 +740,14 @@ export default {
     },
     async companyChange(value, type) {
       if (type == 'type') {
+        this.formInline.companyType = value
+        // const res = await getDeptList({ parentId: value, status: 0 });
+        const res = await getDeptListByUser({orgType:value})
+        this.formInline.companyId = null
+        this.formInline.deptId = null
+        this.departList = res.data;
+        this.departmentList = []
+        return
         if (typeof (value) == 'number') {
           if (value == 102) {
             this.formInline.companyType = 2
@@ -791,8 +804,10 @@ export default {
       }
     },
     async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 });
-      this.depList = res.data;
+      // const res = await getDeptList({ parentId: 100, status: 0 });
+      // this.depList = res.data;
+      const new_res = await getDicts('company_type')
+      this.depList = new_res.data
     },
     resetForm(formName) {
       this.returnData()
@@ -850,5 +865,4 @@ export default {
   display: flex;
   justify-content: space-between;
 }
-
 </style>
