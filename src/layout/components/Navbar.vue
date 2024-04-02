@@ -6,7 +6,9 @@
 
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!topNav" />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
-
+    <div class="flow">
+      <el-button type="primary" @click="openFlow">流程图</el-button>
+    </div>
     <div class="login-person" v-if="olineNumber" @click="toOnline" style="cursor: pointer;">
       <p class="people-p">在线人数:{{ olineNumber | formatNum }}</p>
       <!-- <P class="people-p num-p">
@@ -58,6 +60,23 @@
         </el-dropdown-menu>
       </el-dropdown>
     </div>
+    <!-- 流程图 -->
+    <el-dialog
+      title="业务流程图"
+      :visible.sync="dialogVisible"
+      width="70%"
+      >
+      <el-radio-group v-model="tabPosition" style="margin-bottom: 30px;">
+        <el-radio-button label="lw">路网巡查</el-radio-button>
+        <el-radio-button label="qz">清障救援</el-radio-button>
+        <el-radio-button label="pbc">路产赔补偿</el-radio-button>
+        <el-radio-button label="sg">涉路施工</el-radio-button>
+      </el-radio-group>
+      <img v-show="tabPosition == 'qz'" src="@/assets/images/flow/清障救援.png" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'lw'" src="@/assets/images/flow/路网巡查.png" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'pbc'" src="@/assets/images/flow/路产赔补偿.png" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'sg'" src="@/assets/images/flow/涉路施工.png" alt="" style="width: 100%; object-fit: cover;">
+    </el-dialog>
   </div>
 </template>
 
@@ -77,6 +96,8 @@ import { onlineAndLoginNumber } from '@/api/home.js'
 export default {
   data() {
     return {
+      tabPosition:'lw',
+      dialogVisible:false,
       // messageNoticeNum: '',
       timer: null,
       olineNumber: null,
@@ -137,7 +158,9 @@ export default {
 
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
-
+    openFlow(){
+      this.dialogVisible = !this.dialogVisible
+    },
     toOnline(){
       let isEnter = false
       this.$store.state.permission.routes.map((item)=>{
@@ -253,13 +276,18 @@ export default {
   background-image: url('../../../src/assets/images/headbg3.png');
   background-size: 100% 100%;
   background-repeat: no-repeat;
-
+  .flow{
+    position:absolute;
+    top: 50%;
+    left: 70%;
+    transform: translate(-50%,-50%);
+  }
   .login-person {
     display: flex;
     position: absolute;
-    top: 28%;
+    top: 50%;
     left: 80%;
-
+    transform: translate(-50%,-50%);
     .people-p {
       margin: 0 52px 0 0;
       font-size: 14px;
