@@ -262,7 +262,7 @@ export default {
             })
             tChartOption.init(this.$refs["b_l_echarts"]);
             tChartOption.show(arr);
-            tChartOption.edit({})
+            tChartOption.edit()
         },
         // 获取清障救援类型字典数据
         async getClearDict() {

@@ -74,7 +74,7 @@
           <el-col :span="4">
             <div class="span-container">
               <div class="left">项目状态:</div>
-              <div class="right" :title="detailInfo.status">{{ detailInfo.status }}</div>
+              <div class="right" :title="detailInfo.statusDesc">{{ detailInfo.statusDesc }}</div>
             </div>
           </el-col>
         </el-row>
