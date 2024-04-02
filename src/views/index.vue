@@ -738,7 +738,7 @@ import AnaysisTable from '@/components/AnaysisTable/index2.vue'
 import chinaJSON from '@/utils/sx.json'
 import { vehicleMaintenanceRemind } from "@/api/home";
 import { getComplateRateTable } from '@/api/compensationStatistics'
-
+import StationPosition from './stationPosition.json'
 import xc_car2 from '../assets/images/v1.6_home/xc_car2.png'
 import qz_car2 from '../assets/images/v1.6_home/qz_car2.png'
 import axios from 'axios';
@@ -1272,6 +1272,35 @@ export default {
                 // map.setFitView(polygons);//视口自适应
 
             })
+            // 高速路线绘画
+            let coordinateGroup = new AMap.OverlayGroup();
+		    this.map.add(coordinateGroup);
+            let coordinateList = JSON.parse(JSON.stringify(StationPosition))
+            coordinateGroup.clearOverlays()
+            for (const x in coordinateList) {
+                let coordinate = coordinateList[x];
+                let site = coordinate.coordinateSet;
+                let arr = JSON.parse(site)
+                let path = arr;
+                let polyline = new AMap.Polyline({
+                    path: path,
+                    isOutline: true,
+                    outlineColor: '#ffeeff',
+                    borderWeight: 1,
+                    strokeColor: '#ffeeff',
+                    strokeOpacity: 1,
+                    strokeWeight: 1,
+                    // 折线样式还支持 'dashed'
+                    strokeStyle: "solid",
+                    // strokeStyle是dashed时有效
+                    strokeDasharray: [10, 5],
+                    cursor: 'pointer',
+                    lineJoin: 'round',
+                    lineCap: 'round',
+                    zIndex: 50,
+                })
+                coordinateGroup.addOverlay(polyline);
+            }
 
 
             // // 重新绘制地图的路线
