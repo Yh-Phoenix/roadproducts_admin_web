@@ -7,7 +7,21 @@
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!topNav" />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
     <div class="flow">
-      <el-button type="primary" @click="openFlow">流程图</el-button>
+      <div class="r_m_message" @click="openBusiness">
+        <img src="../../assets/images/flow/business.png" alt="" style="width: 23px; height: 23px;">
+        <div class="r_m_name">业务中台</div>
+      </div>
+      <div class="r_m_message" @click="openFlow">
+        <img src="../../assets/images/flow/flow.png" alt="" style="width: 23px; height: 23px;">
+        <div class="r_m_name">流程图</div>
+      </div>
+      <div class="r_m_message">
+        <el-badge v-if="messageNoticeNum != 0" class="my-badge item" :value="messageNoticeNum" :max="99">
+          <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
+        </el-badge>
+          <i v-else style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
+        <div class="r_m_name">消息</div>
+      </div>
     </div>
     <div class="login-person" v-if="olineNumber" @click="toOnline" style="cursor: pointer;">
       <p class="people-p">在线人数:{{ olineNumber | formatNum }}</p>
@@ -17,11 +31,7 @@
     </div>
 
     <div class="right-menu">
-      <el-badge v-if="messageNoticeNum != 0" class="my-badge item" :value="messageNoticeNum" :max="99">
-        <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
-      </el-badge>
 
-      <i v-else style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
 
       <template v-if="device !== 'mobile'">
         <!-- <search id="header-search" class="right-menu-item" /> -->
@@ -72,10 +82,10 @@
         <el-radio-button label="pbc">路产赔补偿</el-radio-button>
         <el-radio-button label="sg">涉路施工</el-radio-button>
       </el-radio-group>
-      <img v-show="tabPosition == 'qz'" src="@/assets/images/flow/清障救援.png" alt="" style="width: 100%; object-fit: cover;">
-      <img v-show="tabPosition == 'lw'" src="@/assets/images/flow/路网巡查.png" alt="" style="width: 100%; object-fit: cover;">
-      <img v-show="tabPosition == 'pbc'" src="@/assets/images/flow/路产赔补偿.png" alt="" style="width: 100%; object-fit: cover;">
-      <img v-show="tabPosition == 'sg'" src="@/assets/images/flow/涉路施工.png" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'qz'" src="@/assets/images/flow/清障救援.jpg" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'lw'" src="@/assets/images/flow/路网巡查.jpg" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'pbc'" src="@/assets/images/flow/路产赔补偿.jpg" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'sg'" src="@/assets/images/flow/涉路施工.jpg" alt="" style="width: 100%; object-fit: cover;">
     </el-dialog>
   </div>
 </template>
@@ -160,6 +170,9 @@ export default {
     ...mapMutations(['modifyMessageNoticeNum']),
     openFlow(){
       this.dialogVisible = !this.dialogVisible
+    },
+    openBusiness(){
+      window.location.href = 'http://211.142.13.49:8099/indexumw/#/userindexpage'
     },
     toOnline(){
       let isEnter = false
@@ -248,9 +261,9 @@ export default {
 
 .el-icon-message-solid {
   height: 75%;
-  font-size: 24px;
+  font-size: 23px;
   vertical-align: text-bottom;
-  margin-right: 10px;
+  // margin-right: 10px;
   position: relative;
 }
 
@@ -277,16 +290,30 @@ export default {
   background-size: 100% 100%;
   background-repeat: no-repeat;
   .flow{
+    height: 50px;
     position:absolute;
-    top: 50%;
-    left: 70%;
-    transform: translate(-50%,-50%);
+    display: flex;
+    padding:4px;
+    box-sizing: border-box;
+    left:80%;
+    .r_m_message{
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-right: 20px;
+      .r_m_name{
+        font-size: 14px;
+        color:#fff;
+        font-weight: 700;
+      }
+    }
   }
   .login-person {
     display: flex;
     position: absolute;
     top: 50%;
-    left: 80%;
+    left: 76%;
     transform: translate(-50%,-50%);
     .people-p {
       margin: 0 52px 0 0;
@@ -344,7 +371,6 @@ export default {
     float: right;
     height: 100%;
     line-height: 50px;
-
     &:focus {
       outline: none;
     }
@@ -397,5 +423,6 @@ export default {
       }
     }
   }
+
 }
 </style>
