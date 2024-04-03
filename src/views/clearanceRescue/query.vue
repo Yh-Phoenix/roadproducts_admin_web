@@ -4,8 +4,8 @@
 
     <el-tabs v-hasPermi="['clearanceRescue:query:monthReport']" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="清障信息" name="qzlb"></el-tab-pane>
-      <el-tab-pane label="清障月报" name="qzyb"></el-tab-pane>
-      <el-tab-pane label="清障日报" name="qzrb"></el-tab-pane>
+      <!-- <el-tab-pane label="清障月报" name="qzyb"></el-tab-pane> -->
+      <el-tab-pane label="清障统计" name="qzrb"></el-tab-pane>
     </el-tabs>
 
     <div v-show="activeName == 'qzlb'">
@@ -979,6 +979,12 @@ export default {
           filteredObj.companyId = Number(this.$route.query.companyId)
           this.companyChange(this.$route.query.companyId)
         }
+
+        // 跳转到日报
+        if (this.$route.query.tabName) {
+          this.activeName = this.$route.query.tabName
+        }
+
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
       } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
         this.formInline = {

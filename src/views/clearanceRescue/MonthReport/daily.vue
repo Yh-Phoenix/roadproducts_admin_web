@@ -26,6 +26,11 @@
                 <el-form-item>
                     <el-button type="primary" @click="reset('formInline')">重置</el-button>
                 </el-form-item>
+
+                <el-form-item style="float: right;">
+                    <el-button type="primary" @click="handDateStatExport">导出</el-button>
+                </el-form-item>
+
             </el-form>
         </div>
 
@@ -53,9 +58,15 @@
             <el-date-picker value-format="yyyy-MM-dd" :picker-options="pickerOptions" style="width: 150px;"
                 v-model="endTime" type="date" placeholder="结束日期">
             </el-date-picker>
+
+            <div style="float: right;">
+                <el-button type="primary" @click="dateStatListExport">导出</el-button>
+            </div>
+
         </el-row>
 
-        <vxe-grid :loading="table.loading" stripe border resizable auto-resize max-height="730" :columns="columns2"
+        <vxe-grid  :pager-config="table2.page" @page-change="handlePageChange2" @sort-change="handleSortChange"
+            :loading="table2.loading" stripe border resizable auto-resize max-height="730" :columns="columns2"
             :data="table.datas2">
             <template #clearanceTypeDesc="{ row }">
                 <div class="qzlx_type" :class="'qzlx_type' + row.clearanceType">
@@ -67,16 +78,16 @@
 
 
             <template #departureTime="{ row }">
-                <span :style="{ color: row.departureTime > 10 ? '#f00f0f': ''}">{{ row.departureTime }}</span>
+                <span :style="{ color: row.departureTime > 10 ? '#f00f0f' : '' }">{{ row.departureTime }}</span>
             </template>
 
             <template #arrivalTime="{ row }">
-                <span :style="{ color: row.arrivalTime > 40 ? '#f00f0f': ''}">{{ row.arrivalTime }}</span>
+                <span :style="{ color: row.arrivalTime > 40 ? '#f00f0f' : '' }">{{ row.arrivalTime }}</span>
 
             </template>
 
             <template #reviewTime="{ row }">
-                <span :style="{ color: row.reviewTime > 24 ? '#f00f0f': ''}">{{ row.reviewTime }}</span>
+                <span :style="{ color: row.reviewTime > 24 ? '#f00f0f' : '' }">{{ row.reviewTime }}</span>
 
             </template>
 
@@ -212,6 +223,31 @@ export default {
                 datas: [],
                 datas2: [],
             },
+
+            table2: {
+                loading: false,
+                page: {
+                    total: 0,
+                    currentPage: 1,
+                    pageSize: 10,
+                    align: "left",
+                    pageSizes: [10, 20, 50],
+                    layouts: [
+                        "Sizes",
+                        "PrevJump",
+                        "PrevPage",
+                        "Number",
+                        "NextPage",
+                        "NextJump",
+                        "FullJump",
+                        "Total",
+                    ],
+                    perfect: true,
+                },
+                datas: [],
+                datas2: [],
+            },
+
             columns: [
                 {
                     title: '年份',
@@ -257,18 +293,21 @@ export default {
                     align: "center",
                     fixed: "left",
                     width: 220,
+                    sortable: true
                 },
                 {
                     title: "工单创建时间",
                     field: "createTime",
                     align: "center",
                     width: 150,
+                    sortable: true
                 },
                 {
                     title: "清障类型",
                     slots: { default: 'clearanceTypeDesc' },
                     align: "center",
                     width: 120,
+                    sortable: true
                 },
 
                 {
@@ -307,6 +346,7 @@ export default {
                     slots: { default: "departureTime" },
                     align: "center",
                     width: 150,
+                    sortable: true
                 },
 
                 {
@@ -315,6 +355,7 @@ export default {
                     slots: { default: "arrivalTime" },
                     align: "center",
                     width: 150,
+                    sortable: true
                 },
 
                 {
@@ -322,12 +363,14 @@ export default {
                     field: "isEmptyDriving",
                     align: "center",
                     width: 100,
+                    sortable: true
                 },
                 {
                     title: "作业时间(分钟)",
                     field: "operationTime",
                     align: "center",
                     width: 100,
+                    sortable: true
                 },
 
                 {
@@ -336,6 +379,7 @@ export default {
                     slots: { default: "reviewTime" },
                     align: "center",
                     width: 100,
+                    sortable: true
                 },
 
                 {
@@ -350,6 +394,7 @@ export default {
                     field: "clearanceCost",
                     align: "center",
                     width: 90,
+                    sortable: true
                 },
 
 
@@ -377,7 +422,96 @@ export default {
 
     methods: {
 
+        handlePageChange2({ currentPage, pageSize }) {
+            this.table2.page.currentPage = currentPage;
+            this.table2.page.pageSize = pageSize;
+            this.getQueryList();
+        },
 
+        handlePageChange({ currentPage, pageSize }) {
+            this.table.page.currentPage = currentPage;
+            this.table.page.pageSize = pageSize;
+            this.getDateStat();
+        },
+
+        handleSortChange(sortInfo) {
+            const { field, order } = sortInfo;
+            // 调用接口，传递排序条件 field 和 order
+            // 示例：假设接口地址为 '/api/getData'，使用 axios 进行请求
+
+            if (this.month) {
+                this.formInline.timeType = 'MONTH'
+                this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
+            } else if (this.year) {
+                this.formInline.timeType = 'YEAR'
+                this.formInline.statDateStr = this.year
+            } else {
+                this.formInline.timeType = undefined
+                this.formInline.statDateStr = undefined
+            }
+            let parmas = {
+                ...this.formInline,
+                companyId: 10040,
+                orderByColumn: field,
+                isAsc: order,
+            }
+
+            this.getQueryList(parmas)
+
+        },
+
+        handDateStatExport() {
+
+            if (this.month) {
+                this.formInline.timeType = 'MONTH'
+                this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
+            } else if (this.year) {
+                this.formInline.timeType = 'YEAR'
+                this.formInline.statDateStr = this.year
+            } else {
+                this.formInline.timeType = undefined
+                this.formInline.statDateStr = undefined
+            }
+            let parmas = {
+                ...this.formInline,
+                companyId: 10040
+            }
+
+            this.download('/statistics/qz/dateStatExport', {
+                ...parmas
+            }, `日期统计信息.xlsx`)
+
+        },
+
+        dateStatListExport() {
+
+            if (this.month) {
+                this.formInline.timeType = 'MONTH'
+                this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
+            } else if (this.year) {
+                this.formInline.timeType = 'YEAR'
+                this.formInline.statDateStr = this.year
+            } else {
+                this.formInline.timeType = undefined
+                this.formInline.statDateStr = undefined
+            }
+            let parmas = {
+                ...this.formInline,
+                companyId: 10040
+            }
+
+            if (this.beginTime || this.endTime) {
+                parmas.timeType = 'CUSTOM'
+            }
+
+            this.download('/statistics/qz/dateStatListExport', {
+                ...parmas, endTime: this.endTime && this.endTime + ' 00:00:00', beginTime: this.beginTime && this.beginTime + ' 00:00:00'
+            }, `清障救援信息.xlsx`)
+
+        },
+
+
+        // 跳详情
         handleDetail(data) {
             this.$router.push({
                 path: '/clearanceRescue/clearanceDetails',
@@ -387,8 +521,28 @@ export default {
             })
         },
 
-        async getDateStat(parmas) {
-            let { data } = await dateStat(parmas)
+        // 日期统计表格
+        async getDateStat(parmas2) {
+
+            if (this.month) {
+                this.formInline.timeType = 'MONTH'
+                this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
+            } else if (this.year) {
+                this.formInline.timeType = 'YEAR'
+                this.formInline.statDateStr = this.year
+            } else {
+                this.formInline.timeType = undefined
+                this.formInline.statDateStr = undefined
+            }
+            let parmas = {
+                ...this.formInline,
+                companyId: 10040,
+                pageNum: this.table.page.currentPage,
+                pageSize: this.table.page.pageSize,
+            }
+
+
+            let { data } = await dateStat(parmas2 || parmas)
             // let obj = {
             //     avgWorkTime: "0",
             //     date: "合计",
@@ -407,6 +561,7 @@ export default {
         },
 
 
+        // 金额统计
         async getQuantityAndAmountStat(parmas) {
             let { data } = await quantityAndAmountStat(parmas)
             let quantity = []
@@ -436,6 +591,7 @@ export default {
         },
 
 
+        // 效率统计
         async getEfficiencyStat(parmas) {
             let { data } = await efficiencyStat(parmas)
             let xData = []
@@ -564,13 +720,35 @@ export default {
 
         },
 
-        async getQueryList(parmas) {
-            if (this.beginTime || this.endTime) {
-                parmas.timeType = 'CUSTOM'
-            }
-            let { rows } = await dateStatList({ ...parmas, endTime: this.endTime && this.endTime + ' 00:00:00', beginTime: this.beginTime && this.beginTime + ' 00:00:00' })
+        // 救援信息列表
+        async getQueryList(parmas={}) {
 
-            rows.map(t => {
+            if (this.month) {
+                this.formInline.timeType = 'MONTH'
+                this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
+            } else if (this.year) {
+                this.formInline.timeType = 'YEAR'
+                this.formInline.statDateStr = this.year
+            } else {
+                this.formInline.timeType = undefined
+                this.formInline.statDateStr = undefined
+            }
+
+
+            let parmas2 = {
+                ...parmas,
+                ...this.formInline,
+                companyId: 10040,
+                pageNum: this.table2.page.currentPage,
+                pageSize: this.table2.page.pageSize,
+            }
+
+            if (this.beginTime || this.endTime) {
+                parmas2.timeType = 'CUSTOM'
+            }
+            let  res = await dateStatList({ ...parmas2, endTime: this.endTime && this.endTime + ' 00:00:00', beginTime: this.beginTime && this.beginTime + ' 00:00:00' })
+            
+           res.rows.map(t => {
                 if (t.clearanceType) {
                     t.clearanceTypeDesc = t.clearanceType
                     t.clearanceType = this.typeList.find(item => item.label == t.clearanceType).id
@@ -578,7 +756,8 @@ export default {
 
             })
 
-            this.table.datas2 = rows
+            this.table.datas2 = res.rows
+            this.table2.page.total = res.total
         },
 
 
@@ -616,7 +795,8 @@ export default {
             }
             let parmas = {
                 ...this.formInline,
-                companyId: 10040
+                companyId: 10040,
+    
             }
 
             this.columns = [

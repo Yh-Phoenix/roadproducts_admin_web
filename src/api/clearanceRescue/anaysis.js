@@ -19,6 +19,17 @@ export function dateStat(data) {
   })
 }
 
+//清障救援-清障救援统计-日期统计-导出
+export function dateStatExport(data) {
+  return request({
+    url: `/statistics/qz/dateStatExport`,
+    method: 'post',
+    data
+  })
+}
+
+
+
 //清障救援-清障救援统计-数量金额统计
 export function quantityAndAmountStat(data) {
   return request({
@@ -46,6 +57,16 @@ export function dateStatList(data) {
     data
   })
 }
+
+//清障救援-清障救援统计-清障救援列表-导出
+export function dateStatListExport(data) {
+  return request({
+    url: `/statistics/qz/dateStatListExport`,
+    method: 'post',
+    data
+  })
+}
+
 
 
 

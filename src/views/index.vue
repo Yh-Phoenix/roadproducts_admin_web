@@ -674,7 +674,13 @@
                     <!-- 自定义title -->
                     <div slot="title" class="header-title">
                         <span class="title-text">{{ tableDialogTitle }} </span>
-                        <span class="title-close" @click="handleCloseTableDialogVisible">x</span>
+                        <div class="title_right" >
+
+
+                            <span v-if="['10分钟出发率','40分钟到达率','平均作业时间'].includes(tableDialogTitle)" @click="goAnalysis" class="indicator_analysis">指标分析</span>
+
+                            <span @click="handleCloseTableDialogVisible" class="title-close">x</span>
+                        </div>
                     </div>
 
                     <div class="table_div">
@@ -735,12 +741,15 @@ import { getStatTotalList, getStatCompanyByType } from '@/api/roadRelatedConstuc
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import AnaysisTable from '@/components/AnaysisTable/index2.vue'
-import chinaJSON from '@/utils/sx.json'
+// import chinaJSON from '@/utils/sx.json'
 import { vehicleMaintenanceRemind } from "@/api/home";
 import { getComplateRateTable } from '@/api/compensationStatistics'
 import xc_car2 from '../assets/images/v1.6_home/xc_car2.png'
 import qz_car2 from '../assets/images/v1.6_home/qz_car2.png'
 import axios from 'axios';
+
+import cityBoundaryData2 from '@/utils/map/cityBoundaryData.json'
+import provinceBoundaryData from '@/utils/map/provinceBoundaryData.json'
 
 
 
@@ -926,7 +935,7 @@ export default {
             }],
 
             // 时间筛选
-            paramsRadio: 'MONTH',
+            paramsRadio: 'YEAR',
             paramsStartTime: '',
             paramsEndTime: '',
             // 是否是通过多选框选择的时间
@@ -941,7 +950,7 @@ export default {
             isPower: false,
             formInline: {
                 companyType: '',//公司类型id
-                timeType: 'MONTH',
+                timeType: 'YEAR',
                 ancestors: '', //公司id
                 orgId: '', //中队id
             },
@@ -1037,11 +1046,15 @@ export default {
         // this.getinWorkOrderData()
         // this.getData();
         // this.getCountData();
-        this.getRoadPie()
-        this.getClearPie()
-        this.getRoadconstructionPie()
-        this.getPbcData()
-        this.getPbcTableData()
+        // 业务数据查询集中到filterQueryFn
+        // this.getRoadPie()
+        // this.getClearPie()
+        // this.getRoadconstructionPie()
+        // this.getPbcData()
+        // this.getPbcTableData()
+
+        this.filterQueryFn()
+
         // 获取公司类型
         this.getDptData()
 
@@ -1076,6 +1089,16 @@ export default {
         clearInterval(this.timer)
     },
     methods: {
+
+        // 跳转清障日报
+        goAnalysis(){
+            this.$router.push({
+                path:'clearanceRescue/query',
+                query:{
+                    tabName:'qzrb'
+                }
+            })
+        },
 
         // 地图初始化函数
         mapInit(o) {
@@ -1114,11 +1137,13 @@ export default {
             let opts = {
                 subdistrict: 1,   //获取边界不需要返回下级行政区
                 extensions: 'all',  //返回行政区边界坐标组等具体信息
-                level: 'province'  //province:省 city：市
+                level: 'city'  //province:省 city：市
             }
             let district = new AMap.DistrictSearch(opts)
             let polygons = []
-            // district.setLevel('山西省')
+            district.setLevel('山西省')
+            district.setSubdistrict(1)
+
 
             district.search("山西省", (status, result) => {
                 map.remove(polygons)//清除上次结果
@@ -1226,6 +1251,9 @@ export default {
                     // 由于 拿不到市级城市的boundaries  所以需要重新搜索一下 一个个去查询  
                     new AMap.DistrictSearch(opts).search(cityData.name, (status, res) => {
                         let boundaries = res.districtList[0].boundaries
+                        newArr.push(res.districtList[0].boundaries)
+                        // console.log(res);
+
                         // 然后给每个市级模块填充颜色
                         var cityPolygon = new AMap.Polygon({
                             path: boundaries, // 市级行政区边界数据
@@ -1241,55 +1269,55 @@ export default {
 
                     })
 
-                    // // 添加市名标签
-                    // var cityName = new AMap.Text({
-                    //     text: cityData.name,  // 市名
-                    //     position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
-                    //     offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
-                    //     style: {
-                    //         color: '#fff',
-                    //         fontSize: 10,
-                    //         backgroundColor: '#2070ed',
-                    //         border: 'none',
-                    //         zIndex: 9,
+                    // 添加市名标签
+                    var cityName = new AMap.Text({
+                        text: cityData.name,  // 市名
+                        position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
+                        offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
+                        style: {
+                            color: '#fff',
+                            fontSize: 10,
+                            backgroundColor: '#2070ed',
+                            border: 'none',
+                            zIndex: 9,
 
-                    //     }
-                    // });
-                    // cityName.setMap(map);
+                        }
+                    });
+                    cityName.setMap(map);
 
                 });
                 // map.setFitView(polygons);//视口自适应
 
             })
             // 高速路线绘画
-            let coordinateGroup = new AMap.OverlayGroup();
-		    this.map.add(coordinateGroup);
-            let coordinateList = JSON.parse(JSON.stringify(StationPosition))
-            coordinateGroup.clearOverlays()
-            for (const x in coordinateList) {
-                let coordinate = coordinateList[x];
-                let site = coordinate.coordinateSet;
-                let arr = JSON.parse(site)
-                let path = arr;
-                let polyline = new AMap.Polyline({
-                    path: path,
-                    isOutline: true,
-                    outlineColor: '#ffeeff',
-                    borderWeight: 1,
-                    strokeColor: '#ffeeff',
-                    strokeOpacity: 1,
-                    strokeWeight: 1,
-                    // 折线样式还支持 'dashed'
-                    strokeStyle: "solid",
-                    // strokeStyle是dashed时有效
-                    strokeDasharray: [10, 5],
-                    cursor: 'pointer',
-                    lineJoin: 'round',
-                    lineCap: 'round',
-                    zIndex: 50,
-                })
-                coordinateGroup.addOverlay(polyline);
-            }
+            // let coordinateGroup = new AMap.OverlayGroup();
+            // this.map.add(coordinateGroup);
+            // let coordinateList = JSON.parse(JSON.stringify(StationPosition))
+            // coordinateGroup.clearOverlays()
+            // for (const x in coordinateList) {
+            //     let coordinate = coordinateList[x];
+            //     let site = coordinate.coordinateSet;
+            //     let arr = JSON.parse(site)
+            //     let path = arr;
+            //     let polyline = new AMap.Polyline({
+            //         path: path,
+            //         isOutline: true,
+            //         outlineColor: '#ffeeff',
+            //         borderWeight: 1,
+            //         strokeColor: '#ffeeff',
+            //         strokeOpacity: 1,
+            //         strokeWeight: 1,
+            //         // 折线样式还支持 'dashed'
+            //         strokeStyle: "solid",
+            //         // strokeStyle是dashed时有效
+            //         strokeDasharray: [10, 5],
+            //         cursor: 'pointer',
+            //         lineJoin: 'round',
+            //         lineCap: 'round',
+            //         zIndex: 50,
+            //     })
+            //     coordinateGroup.addOverlay(polyline);
+            // }
 
 
             this.$nextTick(() => {
@@ -3412,13 +3440,30 @@ export default {
                     font-weight: bold;
                 }
 
-                .title-close {
-                    border-radius: 50%;
-                    border: 1px solid #2F7EF5;
-                    color: #2F7EF5;
-                    padding: 0 8px;
-                    text-align: center;
-                    cursor: pointer;
+                .title_right {
+                    display: flex;
+
+                    .title-close {
+                        border-radius: 50%;
+                        border: 1px solid #2F7EF5;
+                        color: #2F7EF5;
+                        padding: 0 8px;
+                        text-align: center;
+                        cursor: pointer;
+                    }
+
+                    .indicator_analysis {
+                        color: #fff;
+                        border-radius: 999px;
+                        padding: 5px 15px;
+                        cursor: pointer;
+                        border-radius: 999px;
+                        background-image: url('../assets/images/v1.6_home/type_name.png');
+                        background-size: 100% 100%;
+                        background-repeat: no-repeat;
+                        font-size: 12px;
+                        margin-right: 12px;
+                    }
                 }
             }
 

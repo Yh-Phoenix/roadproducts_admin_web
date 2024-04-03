@@ -27,6 +27,9 @@ export const login = () => {
 
             // 登录
             store.dispatch("Login", { username: 'yc_gs001', password: encryptPwd, uuid }).then(res => {
+                // 菜单收缩
+                store.dispatch("app/toggleSideBar");
+
                 // 跳转首页
                 router.push({ path: "/" }).catch(() => { });
             })
