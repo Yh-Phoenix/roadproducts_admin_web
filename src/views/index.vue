@@ -475,6 +475,8 @@
                                 <div class="rate_title">
                                     <span class="rate_text">办结率</span>
                                     <div class="progress_div">
+                                        <!-- <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
+                                            }}</span>% -->
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
                                         }}</span>%
                                     </div>
@@ -720,7 +722,6 @@ import * as echarts from 'echarts';
 import HeaderTitle from '@/components/HeaderTitle/index2.vue'
 import moment from "moment";
 import { getDicts } from '@/api/system/dict/data'
-
 import {
     getClaim,
     getRoadConstruct,
@@ -737,14 +738,12 @@ import {
 import { getDeptList, getDeptListByUser, getDepartmentList2 } from '@/api/common.js'
 import { getInfo, reqGetCount, clearRescuePosition, getAverageTime } from '@/api/clearanceRescue/index.js'
 import { getStatTotalList, getStatCompanyByType } from '@/api/roadRelatedConstuction/index.js'
-
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import AnaysisTable from '@/components/AnaysisTable/index2.vue'
 // import chinaJSON from '@/utils/sx.json'
 import { vehicleMaintenanceRemind } from "@/api/home";
 import { getComplateRateTable } from '@/api/compensationStatistics'
-// import StationPosition from './stationPosition.json'
 import xc_car2 from '../assets/images/v1.6_home/xc_car2.png'
 import qz_car2 from '../assets/images/v1.6_home/qz_car2.png'
 import axios from 'axios';
@@ -1117,7 +1116,7 @@ export default {
                 disableSocket: true,
                 // 获取当前地图标注的显示顺序 130 以上省外文字会显示
                 labelzIndex: 100,
-                mapStyle: "amap://styles/1e2ca951d7b9d2342a4e1d1e9d12e53f", //自定义地图样式
+                mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02", //自定义地图样式
 
             });
             this.$nextTick(() => {
@@ -1148,15 +1147,6 @@ export default {
 
 
             district.search("山西省", (status, result) => {
-
-                // if (!result) {
-                //     axios.get('https://restapi.amap.com/v3/config/district?key=d2e74f353c3964dac3d481e320f87361&keywords=山西省&subdistrict=2').then(res => {
-                //         console.log(res);
-                //         result
-                //     })
-
-                // }
-
                 map.remove(polygons)//清除上次结果
                 polygons = [];
                 let bounds = result.districtList[0].boundaries;
@@ -1164,23 +1154,21 @@ export default {
                 let cityBoundaryData = result.districtList[0].districtList;     // 市级边界数据数组
 
                 if (bounds) {
-
-                    for (let i = 0, l = bounds.length; i < l; i++) {
-
-                        //生成行政区划polygon
-                        let polygon = new AMap.Polygon({
-                            strokeWeight: 1,
-                            path: bounds[i],
-                            fillColor: '#2070ed',
-                            strokeColor: '#2070ed',
-                            fillOpacity: 1,
+                    // for (let i = 0, l = bounds.length; i < l; i++) {
+                    //     //生成行政区划polygon
+                    //     let polygon = new AMap.Polygon({
+                    //         strokeWeight: 1,
+                    //         path: bounds[i],
+                    //         fillColor: '#2070ed',
+                    //         strokeColor: '#2070ed',
+                    //         fillOpacity: 1,
 
 
-                        });
-                        polygons.push(polygon);
-                        polygon.setMap(map);
+                    //     });
+                    //     polygons.push(polygon);
+                    //     polygon.setMap(map);
 
-                    }
+                    // }
                 }
                 // map.add(polygons)
                 map.setFitView(polygons);//视口自适应
@@ -1257,23 +1245,7 @@ export default {
                     },
                 ];
 
-                let newArr = []
 
-                // provinceBoundaryData.map(function (cityData, i) {
-                //     console.log(cityData);
-
-                //     // 然后给每个市级模块填充颜色
-                //     var cityPolygon = new AMap.Polygon({
-                //         path: cityData, // 市级行政区边界数据
-                //         strokeColor: '#5eb5f4',
-                //         strokeWeight: 1,
-                //         fillColor: '#2070ed',
-                //         fillOpacity: 1
-                //     });
-                //     cityPolygon.setMap(map);
-
-                // });
-                // return
                 // 遍历各市级行政区数据，为每个市级行政区添加填充色
                 cityBoundaryData.map(function (cityData, i) {
 
@@ -1286,10 +1258,10 @@ export default {
                         // 然后给每个市级模块填充颜色
                         var cityPolygon = new AMap.Polygon({
                             path: boundaries, // 市级行政区边界数据
-                            strokeColor: '#5eb5f4',
+                            strokeColor: '#fff',
                             strokeWeight: 1,
                             fillColor: '#2070ed',
-                            fillOpacity: 1
+                            fillOpacity: 0
                         });
                         cityPolygon.setMap(map);
 
@@ -1315,7 +1287,6 @@ export default {
                     cityName.setMap(map);
 
                 });
-
                 // map.setFitView(polygons);//视口自适应
 
             })
@@ -1348,17 +1319,6 @@ export default {
             //     })
             //     coordinateGroup.addOverlay(polyline);
             // }
-
-
-            // // 重新绘制地图的路线
-            // var polyline = new AMap.Polyline({
-            //     path: boundaries[0], // 新的路线经纬度坐标点
-            //     strokeColor: '#fc0', // 线条颜色
-            //     strokeWeight: 6, // 线条宽度
-            //     strokeOpacity: 0.7 // 线条透明度
-            // });
-            // map.add(polyline); // 添加到地图上
-
 
 
             this.$nextTick(() => {
