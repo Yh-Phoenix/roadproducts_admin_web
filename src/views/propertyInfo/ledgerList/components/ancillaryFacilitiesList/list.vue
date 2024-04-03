@@ -55,8 +55,7 @@
           </el-form-item>
           <el-form-item label="路线名称：" prop="roadId">
             <el-select @focus="setRoadIsNull" v-model="formInline.roadId" clearable placeholder="请选择">
-              <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc"
-                :value="item.id"></el-option>
+              <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
             </el-select>
           </el-form-item>
 
@@ -82,6 +81,15 @@
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas"
         class="mytable-scrollbar">
+        <template #location="{ row }">
+          {{ row.startLineKmLevel && 'k' }}{{ row.startLineKmLevel }} {{ row.startLineMLevel && '+' }} {{
+            row.startLineMLevel }} - {{ row.endLineKmLevel && 'k' }}{{ row.endLineKmLevel }} {{ row.endLineMLevel && '+' }}
+          {{ row.endLineMLevel }}
+        </template>
+
+        <template #lineLevel="{ row }">
+          {{ row.lineKmLevel && 'k' }}{{ row.lineKmLevel }} {{ row.lineMLevel && '+' }} {{ row.lineMLevel }}
+        </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
@@ -499,11 +507,21 @@ export default {
             align: "center",
           },
           {
-          title: "创建时间",
-          field: "createTime",
-          align: "center",
-          width: 150,
-        },
+            title: "起止点桩号",
+            slots: { default: "location" },
+            align: "center",
+          },
+          {
+            title: "中心桩号",
+            slots: { default: "lineLevel" },
+            align: "center",
+          },
+          {
+            title: "创建时间",
+            field: "createTime",
+            align: "center",
+            width: 150,
+          },
           {
             title: "操作",
             slots: { default: "option" },
@@ -567,7 +585,7 @@ export default {
     },
     async setGetList(e) {
       const param = {
-        orgId:e,
+        orgId: e,
         pageNum: 1,
         pageSize: 99,
       };

@@ -38,4 +38,14 @@ export function efficiencyStat(data) {
   })
 }
 
+//清障救援-清障救援统计-清障救援列表
+export function dateStatList(data) {
+  return request({
+    url: `/statistics/qz/dateStatList`,
+    method: 'post',
+    data
+  })
+}
+
+
 
