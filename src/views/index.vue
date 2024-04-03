@@ -475,8 +475,8 @@
                                 <div class="rate_title">
                                     <span class="rate_text">办结率</span>
                                     <div class="progress_div">
-                                        <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
-                                            }}</span>%
+                                        <!-- <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
+                                            }}</span>% -->
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
                                         }}</span>%
                                     </div>
