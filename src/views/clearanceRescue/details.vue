@@ -1174,10 +1174,6 @@ export default {
         res.data.rate = Number(res.data.rate)
       }
 
-      // 手动给发票子项加id
-      res.data.clearanceRescueInvoice.childList.map(t => {
-        t.id = Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10
-      })
 
       this.detailInfo = res.data;
       // 用来存储发票信息 方便修改发票信息
@@ -1185,14 +1181,25 @@ export default {
       // 被清车牌号集合
       this.bRescueLicensePlateList = this.detailInfo.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
 
-      this.tableData = this.detailInfo.clearanceRescueInvoice.childList.filter(t => t.status == 1)
+      if (res.data.clearanceRescueInvoice && res.data.clearanceRescueInvoice.childList) {
+        // 手动给发票子项加id
+        res.data.clearanceRescueInvoice.childList.map(t => {
+          t.id = Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10
+        })
+
+        this.tableData = this.detailInfo.clearanceRescueInvoice.childList.filter(t => t.status == 1)
+
+
+      }
+
+
 
       if (res.data.rescueType != 2) {
         // 处理清障人员
         res.data.personList = res.data.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
       } else {
         // 社会救援只需要拿第一个就行 其他的都是相同的
-        res.data.personList = res.data.clearanceVehicleList[0].clearancePersonList.map(t=>t.name).join(',')
+        res.data.personList = res.data.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
       }
 
       // 清障记事
