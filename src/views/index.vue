@@ -1107,8 +1107,8 @@ export default {
                 viewMode: '3D', // 地图模式
                 resizeEnable: true, //是否监控地图容器尺寸变化
                 //小 右 上
-                center: [112, 37.83499],//地图中心点
-                zoom: 7,//级别
+                center: [111.003957, 35.022778],//地图中心点
+                zoom: 7.8,//级别
                 expandZoomRange: true,
                 zooms: [7, 20],
                 showLabel: true,
@@ -1278,6 +1278,9 @@ export default {
                     //         border: 'none',
                     //         zIndex: 9,
 
+                    //     }
+                    // });
+                    // cityName.setMap(map);
                     //     }
                     // });
                     // cityName.setMap(map);
