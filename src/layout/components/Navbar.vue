@@ -75,6 +75,7 @@
       title="业务流程图"
       :visible.sync="dialogVisible"
       width="70%"
+      class="custom-dialog"
       >
       <el-radio-group v-model="tabPosition" style="margin-bottom: 30px;">
         <el-radio-button label="lw">路网巡查</el-radio-button>
@@ -82,10 +83,10 @@
         <el-radio-button label="pbc">路产赔补偿</el-radio-button>
         <el-radio-button label="sg">涉路施工</el-radio-button>
       </el-radio-group>
-      <img v-show="tabPosition == 'qz'" src="../../assets/images/flow/clear.jpg" alt="" style="width: 100%; object-fit: cover;">
-      <img v-show="tabPosition == 'lw'" src="@/assets/images/flow/road.jpg" alt="" style="width: 100%; object-fit: cover;">
-      <img v-show="tabPosition == 'pbc'" src="@/assets/images/flow/pbc.jpg" alt="" style="width: 100%; object-fit: cover;">
-      <img v-show="tabPosition == 'sg'" src="@/assets/images/flow/sg.jpg" alt="" style="width: 100%; object-fit: cover;">
+      <div class='dialogDiv' v-show="tabPosition == 'qz'"><img  src="../../assets/images/flow/clear.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'lw'"><img  src="@/assets/images/flow/road.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'pbc'"><img  src="@/assets/images/flow/pbc.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'sg'"><img  src="@/assets/images/flow/sg.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
     </el-dialog>
   </div>
 </template>
@@ -295,7 +296,7 @@ export default {
     display: flex;
     padding:4px;
     box-sizing: border-box;
-    left:80%;
+    left:77%;
     .r_m_message{
       cursor: pointer;
       display: flex;
@@ -313,7 +314,7 @@ export default {
     display: flex;
     position: absolute;
     top: 50%;
-    left: 76%;
+    left: 72%;
     transform: translate(-50%,-50%);
     .people-p {
       margin: 0 52px 0 0;
@@ -424,5 +425,14 @@ export default {
     }
   }
 
+}
+.dialogDiv{
+  height: 600px;
+  overflow-y: scroll;
+}
+</style>
+<style>
+.custom-dialog .el-dialog__header {
+  border-bottom: 1px solid #ebeef5; /* 设置底部边框样式 */
 }
 </style>
