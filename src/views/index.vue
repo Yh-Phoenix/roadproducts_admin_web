@@ -1251,9 +1251,6 @@ export default {
                     // 由于 拿不到市级城市的boundaries  所以需要重新搜索一下 一个个去查询  
                     new AMap.DistrictSearch(opts).search(cityData.name, (status, res) => {
                         let boundaries = res.districtList[0].boundaries
-                        newArr.push(res.districtList[0].boundaries)
-                        // console.log(res);
-
                         // 然后给每个市级模块填充颜色
                         var cityPolygon = new AMap.Polygon({
                             path: boundaries, // 市级行政区边界数据
@@ -1269,57 +1266,26 @@ export default {
 
                     })
 
-                    // 添加市名标签
-                    var cityName = new AMap.Text({
-                        text: cityData.name,  // 市名
-                        position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
-                        offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
-                        style: {
-                            color: '#fff',
-                            fontSize: 10,
-                            backgroundColor: '#2070ed',
-                            border: 'none',
-                            zIndex: 9,
+                    // // 添加市名标签
+                    // var cityName = new AMap.Text({
+                    //     text: cityData.name,  // 市名
+                    //     position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
+                    //     offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
+                    //     style: {
+                    //         color: '#fff',
+                    //         fontSize: 10,
+                    //         backgroundColor: '#2070ed',
+                    //         border: 'none',
+                    //         zIndex: 9,
 
-                        }
-                    });
-                    cityName.setMap(map);
+                    //     }
+                    // });
+                    // cityName.setMap(map);
 
                 });
                 // map.setFitView(polygons);//视口自适应
 
             })
-            // 高速路线绘画
-            // let coordinateGroup = new AMap.OverlayGroup();
-            // this.map.add(coordinateGroup);
-            // let coordinateList = JSON.parse(JSON.stringify(StationPosition))
-            // coordinateGroup.clearOverlays()
-            // for (const x in coordinateList) {
-            //     let coordinate = coordinateList[x];
-            //     let site = coordinate.coordinateSet;
-            //     let arr = JSON.parse(site)
-            //     let path = arr;
-            //     let polyline = new AMap.Polyline({
-            //         path: path,
-            //         isOutline: true,
-            //         outlineColor: '#ffeeff',
-            //         borderWeight: 1,
-            //         strokeColor: '#ffeeff',
-            //         strokeOpacity: 1,
-            //         strokeWeight: 1,
-            //         // 折线样式还支持 'dashed'
-            //         strokeStyle: "solid",
-            //         // strokeStyle是dashed时有效
-            //         strokeDasharray: [10, 5],
-            //         cursor: 'pointer',
-            //         lineJoin: 'round',
-            //         lineCap: 'round',
-            //         zIndex: 50,
-            //     })
-            //     coordinateGroup.addOverlay(polyline);
-            // }
-
-
             this.$nextTick(() => {
                 setTimeout(() => {
 
