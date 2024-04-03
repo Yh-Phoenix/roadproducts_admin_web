@@ -1107,8 +1107,8 @@ export default {
                 viewMode: '3D', // 地图模式
                 resizeEnable: true, //是否监控地图容器尺寸变化
                 //小 右 上
-                center: [112, 37.83499],//地图中心点
-                zoom: 7,//级别
+                center: [111.003957, 35.022778],//地图中心点
+                zoom: 7.8,//级别
                 expandZoomRange: true,
                 zooms: [7, 20],
                 showLabel: true,
@@ -1252,7 +1252,6 @@ export default {
                     // 由于 拿不到市级城市的boundaries  所以需要重新搜索一下 一个个去查询  
                     new AMap.DistrictSearch(opts).search(cityData.name, (status, res) => {
                         let boundaries = res.districtList[0].boundaries
-                        newArr.push(res.districtList[0].boundaries)
                         // console.log(res);
 
                         // 然后给每个市级模块填充颜色
@@ -1271,20 +1270,20 @@ export default {
                     })
 
                     // 添加市名标签
-                    var cityName = new AMap.Text({
-                        text: cityData.name,  // 市名
-                        position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
-                        offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
-                        style: {
-                            color: '#fff',
-                            fontSize: 10,
-                            backgroundColor: '#2070ed',
-                            border: 'none',
-                            zIndex: 9,
+                    // var cityName = new AMap.Text({
+                    //     text: cityData.name,  // 市名
+                    //     position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
+                    //     offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
+                    //     style: {
+                    //         color: '#fff',
+                    //         fontSize: 10,
+                    //         backgroundColor: '#2070ed',
+                    //         border: 'none',
+                    //         zIndex: 9,
 
-                        }
-                    });
-                    cityName.setMap(map);
+                    //     }
+                    // });
+                    // cityName.setMap(map);
 
                 });
                 // map.setFitView(polygons);//视口自适应

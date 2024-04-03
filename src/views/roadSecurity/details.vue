@@ -982,8 +982,8 @@ export default {
         });
         sss++;
       }
-      if (this.detailInfo.yzpTime) {
-        this.stepList[0 + sss].time = this.detailInfo.yzpTime;
+      if (this.detailInfo.qfrqTime) {
+        this.stepList[0 + sss].time = this.detailInfo.qfrqTime;
         this.stepList[0 + sss].status = "finish";
         this.active = 1;
       }
