@@ -478,8 +478,8 @@
                                 <div class="rate_title">
                                     <span class="rate_text">办结率</span>
                                     <div class="progress_div">
-                                        <span id="home_num_font"
-                                            class="progress_div_span">{{ newPbcData.completionRate }}</span>%
+                                        <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
+                                            }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#43eeec" class="circle2"
@@ -491,8 +491,8 @@
                                 <div class="rate_title">
                                     <span class="rate_text">赔付率</span>
                                     <div class="progress_div">
-                                        <span id="home_num_font"
-                                            class="progress_div_span">{{ newPbcData.claimRate }}</span>%
+                                        <span id="home_num_font" class="progress_div_span">{{ newPbcData.claimRate
+                                            }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#f4c157" class="circle2"
@@ -718,7 +718,6 @@ import * as echarts from 'echarts';
 import HeaderTitle from '@/components/HeaderTitle/index2.vue'
 import moment from "moment";
 import { getDicts } from '@/api/system/dict/data'
-
 import {
     getClaim,
     getRoadConstruct,
@@ -735,14 +734,12 @@ import {
 import { getDeptList, getDeptListByUser, getDepartmentList2 } from '@/api/common.js'
 import { getInfo, reqGetCount, clearRescuePosition, getAverageTime } from '@/api/clearanceRescue/index.js'
 import { getStatTotalList, getStatCompanyByType } from '@/api/roadRelatedConstuction/index.js'
-
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import AnaysisTable from '@/components/AnaysisTable/index2.vue'
 import chinaJSON from '@/utils/sx.json'
 import { vehicleMaintenanceRemind } from "@/api/home";
 import { getComplateRateTable } from '@/api/compensationStatistics'
-import StationPosition from './stationPosition.json'
 import xc_car2 from '../assets/images/v1.6_home/xc_car2.png'
 import qz_car2 from '../assets/images/v1.6_home/qz_car2.png'
 import axios from 'axios';
@@ -1098,7 +1095,7 @@ export default {
                 disableSocket: true,
                 // 获取当前地图标注的显示顺序 130 以上省外文字会显示
                 labelzIndex: 100,
-                mapStyle: "amap://styles/1e2ca951d7b9d2342a4e1d1e9d12e53f", //自定义地图样式
+                mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02", //自定义地图样式
 
             });
             this.$nextTick(() => {
@@ -1127,15 +1124,6 @@ export default {
             // district.setLevel('山西省')
 
             district.search("山西省", (status, result) => {
-
-                // if (!result) {
-                //     axios.get('https://restapi.amap.com/v3/config/district?key=d2e74f353c3964dac3d481e320f87361&keywords=山西省&subdistrict=2').then(res => {
-                //         console.log(res);
-                //         result
-                //     })
-
-                // }
-
                 map.remove(polygons)//清除上次结果
                 polygons = [];
                 let bounds = result.districtList[0].boundaries;
@@ -1143,21 +1131,21 @@ export default {
                 let cityBoundaryData = result.districtList[0].districtList;     // 市级边界数据数组
 
                 if (bounds) {
-                    for (let i = 0, l = bounds.length; i < l; i++) {
-                        //生成行政区划polygon
-                        let polygon = new AMap.Polygon({
-                            strokeWeight: 1,
-                            path: bounds[i],
-                            fillColor: '#2070ed',
-                            strokeColor: '#2070ed',
-                            fillOpacity: 1,
+                    // for (let i = 0, l = bounds.length; i < l; i++) {
+                    //     //生成行政区划polygon
+                    //     let polygon = new AMap.Polygon({
+                    //         strokeWeight: 1,
+                    //         path: bounds[i],
+                    //         fillColor: '#2070ed',
+                    //         strokeColor: '#2070ed',
+                    //         fillOpacity: 1,
 
 
-                        });
-                        polygons.push(polygon);
-                        polygon.setMap(map);
+                    //     });
+                    //     polygons.push(polygon);
+                    //     polygon.setMap(map);
 
-                    }
+                    // }
                 }
                 // map.add(polygons)
                 map.setFitView(polygons);//视口自适应
@@ -1244,65 +1232,34 @@ export default {
                         // 然后给每个市级模块填充颜色
                         var cityPolygon = new AMap.Polygon({
                             path: boundaries, // 市级行政区边界数据
-                            strokeColor: '#5eb5f4',
+                            strokeColor: '#fff',
                             strokeWeight: 1,
                             fillColor: '#2070ed',
-                            fillOpacity: 1
+                            fillOpacity: 0
                         });
                         cityPolygon.setMap(map);
                     })
 
-                    // 添加市名标签
-                    var cityName = new AMap.Text({
-                        text: cityData.name,  // 市名
-                        position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
-                        offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
-                        style: {
-                            color: '#fff',
-                            fontSize: 10,
-                            backgroundColor: '#2070ed',
-                            border: 'none',
-                            zIndex: 9,
+                    // // 添加市名标签
+                    // var cityName = new AMap.Text({
+                    //     text: cityData.name,  // 市名
+                    //     position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
+                    //     offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
+                    //     style: {
+                    //         color: '#fff',
+                    //         fontSize: 10,
+                    //         backgroundColor: '#2070ed',
+                    //         border: 'none',
+                    //         zIndex: 9,
 
-                        }
-                    });
-                    cityName.setMap(map);
+                    //     }
+                    // });
+                    // cityName.setMap(map);
 
                 });
                 // map.setFitView(polygons);//视口自适应
 
             })
-            // 高速路线绘画
-            let coordinateGroup = new AMap.OverlayGroup();
-		    this.map.add(coordinateGroup);
-            let coordinateList = JSON.parse(JSON.stringify(StationPosition))
-            coordinateGroup.clearOverlays()
-            for (const x in coordinateList) {
-                let coordinate = coordinateList[x];
-                let site = coordinate.coordinateSet;
-                let arr = JSON.parse(site)
-                let path = arr;
-                let polyline = new AMap.Polyline({
-                    path: path,
-                    isOutline: true,
-                    outlineColor: '#ffeeff',
-                    borderWeight: 1,
-                    strokeColor: '#ffeeff',
-                    strokeOpacity: 1,
-                    strokeWeight: 1,
-                    // 折线样式还支持 'dashed'
-                    strokeStyle: "solid",
-                    // strokeStyle是dashed时有效
-                    strokeDasharray: [10, 5],
-                    cursor: 'pointer',
-                    lineJoin: 'round',
-                    lineCap: 'round',
-                    zIndex: 50,
-                })
-                coordinateGroup.addOverlay(polyline);
-            }
-
-
             this.$nextTick(() => {
                 setTimeout(() => {
 

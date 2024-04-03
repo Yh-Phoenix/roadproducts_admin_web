@@ -118,7 +118,7 @@ Vue.use(BaiduMap, {
 // 初始化vue-amap
 VueAMap.initAMapApiLoader({
   // 高德的key
-  key: 'f5b928f607865239efdb5c2ff7a50bde',
+  key: '0163d3aea02ff95b982d619e6217db19',
   // 插件集合
   plugin: ['AMap.Autocomplete', 'AMap.PlaceSearch', 'AMap.Scale', 'AMap.OverView', 'AMap.ToolBar', 'AMap.MapType', 'AMap.PolyEditor', 'AMap.CircleEditor', 'AMap.Geolocation', 'AMap.DistrictSearch'],
   // 高德 sdk 版本，默认为 1.4.4
