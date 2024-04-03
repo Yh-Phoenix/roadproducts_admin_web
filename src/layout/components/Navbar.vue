@@ -82,10 +82,10 @@
         <el-radio-button label="pbc">路产赔补偿</el-radio-button>
         <el-radio-button label="sg">涉路施工</el-radio-button>
       </el-radio-group>
-      <img v-show="tabPosition == 'qz'" src="@/assets/images/flow/清障救援.jpg" alt="" style="width: 100%; object-fit: cover;">
-      <img v-show="tabPosition == 'lw'" src="@/assets/images/flow/路网巡查.jpg" alt="" style="width: 100%; object-fit: cover;">
-      <img v-show="tabPosition == 'pbc'" src="@/assets/images/flow/路产赔补偿.jpg" alt="" style="width: 100%; object-fit: cover;">
-      <img v-show="tabPosition == 'sg'" src="@/assets/images/flow/涉路施工.jpg" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'qz'" src="../../assets/images/flow/clear.jpg" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'lw'" src="@/assets/images/flow/road.jpg" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'pbc'" src="@/assets/images/flow/pbc.jpg" alt="" style="width: 100%; object-fit: cover;">
+      <img v-show="tabPosition == 'sg'" src="@/assets/images/flow/sg.jpg" alt="" style="width: 100%; object-fit: cover;">
     </el-dialog>
   </div>
 </template>

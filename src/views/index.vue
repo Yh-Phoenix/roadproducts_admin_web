@@ -1094,7 +1094,6 @@ export default {
                 // 获取当前地图标注的显示顺序 130 以上省外文字会显示
                 labelzIndex: 100,
                 mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02", //自定义地图样式
-
             });
             this.$nextTick(() => {
                 // 监听地图加载完成事件
