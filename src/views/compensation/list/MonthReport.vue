@@ -14,7 +14,7 @@
                 </el-date-picker>
             </el-form-item>
             <el-form-item label="月份" prop="companyDesc">
-                <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" @change="monthChange"
+                <el-date-picker :clearable="false" v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" @change="monthChange"
                     :picker-options="pickerOptions">
                 </el-date-picker>
             </el-form-item>
