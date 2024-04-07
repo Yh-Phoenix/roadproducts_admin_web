@@ -7,7 +7,7 @@
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!topNav" />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
     <div class="flow">
-      <div class="r_m_message" @click="openBusiness" >
+      <div class="r_m_message" @click="openBusiness" v-hasPermi="['business:btn']">
         <img src="../../assets/images/flow/business.png" alt="" style="width: 23px; height: 23px;">
         <div class="r_m_name">业务中台</div>
       </div>
@@ -77,13 +77,16 @@
       :visible.sync="dialogVisible"
       width="70%"
       class="custom-dialog"
+      :before-close="handleClose"
       >
       <el-radio-group v-model="tabPosition" style="margin-bottom: 30px;">
+        <el-radio-button label="glff">管理方法</el-radio-button>
         <el-radio-button label="lw">路网巡查</el-radio-button>
         <el-radio-button label="qz">清障救援</el-radio-button>
         <el-radio-button label="pbc">路产赔补偿</el-radio-button>
         <el-radio-button label="sg">涉路施工</el-radio-button>
       </el-radio-group>
+      <div class='dialogDiv' v-show="tabPosition == 'glff'"><img  src="../../assets/images/flow/glff.png" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'qz'"><img  src="../../assets/images/flow/clear.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'lw'"><img  src="@/assets/images/flow/road.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'pbc'"><img  src="@/assets/images/flow/pbc.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
@@ -108,7 +111,7 @@ import { onlineAndLoginNumber } from '@/api/home.js'
 export default {
   data() {
     return {
-      tabPosition:'lw',
+      tabPosition:'glff',
       dialogVisible:false,
       // messageNoticeNum: '',
       timer: null,
@@ -170,6 +173,10 @@ export default {
 
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
+    handleClose(){
+      this.tabPosition = 'glff'
+      this.dialogVisible = false
+    },
     openFlow(){
       this.dialogVisible = !this.dialogVisible
     },

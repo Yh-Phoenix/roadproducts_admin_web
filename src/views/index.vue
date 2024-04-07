@@ -2620,6 +2620,7 @@ export default {
                 info.location = res.data.section || '-' // res.data?.nodeList[0]?.locationName
                 info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
             }
+            console.log(data?.inWorkVehicleList[0]?.vehicleIndexCode);
             const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
             info.id = data.id
             info.speed = res2.data[0]?.speed
