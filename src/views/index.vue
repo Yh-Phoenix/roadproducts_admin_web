@@ -87,7 +87,8 @@
                         <div class="road-top" id="kuang">
                             <div class="roadTop_one">
                                 <span class="roadTop_span">签发任务总次数</span>
-                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('xc')">
                                     {{ roadData.totalCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -103,7 +104,8 @@
                             </div>
                             <div class="roadTop_one roadTop_two">
                                 <span class="roadTop_span">已完成次数</span>
-                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('xc')">
                                     {{ roadData.completedCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -130,7 +132,13 @@
                                         :percentage="roadData.patrolRate ? roadData.patrolRate * 1 : 0"
                                         :show-text=false></el-progress>
                                 </p>
-
+                                <div style="color: #FFF;font-size: 12px;display: flex;align-items: center">
+                                    <span>集团公司排名：</span>
+                                    <div
+                                        style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                        <span style="display: block; transform: skew(20deg);">01</span>
+                                    </div>
+                                </div>
 
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -154,7 +162,7 @@
                             <div class="p_list">
                                 <p class="first-p">完成总里程（公里）</p>
                                 <p class="second-p" style="cursor: pointer;" @click="tableDialog('xc')">{{
-                                    roadData.completedMile | formatNum }} <span class="first-p">公里</span>
+                roadData.completedMile | formatNum }} <span class="first-p">公里</span>
                                 </p>
                             </div>
                         </div>
@@ -168,7 +176,7 @@
                                 <span class="clearTop_span">总次数(次)</span>
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
                                     @click="tableDialog('qz', '总次数(次)')">{{
-                                        qzData.totalCnt | formatNum }}</p>
+                qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
 
@@ -203,7 +211,8 @@
                             </div>
                             <div class="clearTop_one clearTop_three">
                                 <span class="clearTop_span">平均作业时间</span>
-                                <p class="clearTop_p" style="cursor: pointer;" @click="tableDialog('qz_pjzy', '平均作业时间')">
+                                <p class="clearTop_p" style="cursor: pointer;"
+                                    @click="tableDialog('qz_pjzy', '平均作业时间')">
                                     <span id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟
                                 </p>
                                 <!-- <div class="clearTop-div"></div> -->
@@ -214,12 +223,12 @@
                             <div class="clearMiddle-div">
                                 <div class="rate-div" id="kuang">
 
-                                    <div class="rate_title" style="cursor: pointer;"
+                                    <div class="rate_title" style="cursor: pointer;margin-top: 30px;"
                                         @click="tableDialog('qz_cfl', '10分钟出发率')">
                                         <span>10分钟出发率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within10MinutesSetOut ?
-                                                qzData.within10MinutesSetOut * 1 : 0 }}</span>%
+                qzData.within10MinutesSetOut * 1 : 0 }}</span>%
                                         </div>
                                     </div>
 
@@ -227,7 +236,13 @@
                                     <el-progress color="#43eeec" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
                                         :show-text=false></el-progress>
-
+                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;padding-bottom: 30px;">
+                                        <span>集团公司排名：</span>
+                                        <div
+                                            style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                            <span style="display: block; transform: skew(20deg);">01</span>
+                                        </div>
+                                    </div>
                                     <!-- <el-progress class="circle2" type="circle"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
                                         color="#4ffaf8" :stroke-width="4" :width="40"></el-progress> -->
@@ -248,12 +263,12 @@
 
                                 </div>
                                 <div class="rate-div" id="kuang">
-                                    <div class="rate_title" style="cursor: pointer;"
+                                    <div class="rate_title" style="cursor: pointer;margin-top: 30px;"
                                         @click="tableDialog('qz_ddl', '40分钟到达率')">
                                         <span>40分钟到达率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within30To40MinutesReach ?
-                                                qzData.within30To40MinutesReach * 1 : 0 }}</span>%
+                qzData.within30To40MinutesReach * 1 : 0 }}</span>%
                                         </div>
                                     </div>
 
@@ -261,7 +276,13 @@
                                     <el-progress color="#f4c157" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within30To40MinutesReach ? qzData.within30To40MinutesReach * 1 : 0"
                                         :show-text=false></el-progress>
-
+                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;padding-bottom: 30px;">
+                                        <span>集团公司排名：</span>
+                                        <div
+                                            style="display: inline-block;width: 20px;height: 15px;background-color: #41EC96;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                            <span style="display: block; transform: skew(20deg);">02</span>
+                                        </div>
+                                    </div>
 
 
 
@@ -281,11 +302,11 @@
             <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
                 <div class="car-tip">
                     <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum
-                        || 0 }}</p>辆
+                || 0 }}</p>辆
                     </div>
                     <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum ||
-                        0
-                    }}</p>辆
+                0
+                            }}</p>辆
                     </div>
                 </div>
                 <div class="btn_x" @click="toLaneRouteMap()">
@@ -478,26 +499,42 @@
                                         <!-- <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
                                             }}</span>% -->
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
-                                        }}</span>%
+                                            }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#43eeec" class="circle2"
-                                    style="width: 80%;margin: 8px auto;padding-bottom: 10px;"
+                                    style="width: 80%;margin: 8px auto;"
                                     :percentage="newPbcData.completionRate ? newPbcData.completionRate * 1 : 0"
                                     :show-text=false></el-progress>
+                                <div
+                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;">
+                                    <span>集团公司排名：</span>
+                                    <div
+                                        style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                        <span style="display: block; transform: skew(20deg);">01</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="rate-div" id="kuang">
                                 <div class="rate_title">
                                     <span class="rate_text">赔付率</span>
                                     <div class="progress_div">
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.claimRate
-                                        }}</span>%
+                                            }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#f4c157" class="circle2"
-                                    style="width: 80%;margin: 8px auto;padding-bottom: 10px;"
+                                    style="width: 80%;margin: 8px auto;"
                                     :percentage="newPbcData.claimRate ? newPbcData.claimRate * 1 : 0"
                                     :show-text=false></el-progress>
+                                <div
+                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;">
+                                    <span>集团公司排名：</span>
+                                    <div
+                                        style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                        <span style="display: block; transform: skew(20deg);">01</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -632,7 +669,8 @@
                                 <span>车辆维护详情</span>
                             </div>
                             <div class="right">
-                                <i style="cursor: pointer;" @click="sendDialogVisible = false" class="el-icon-close"></i>
+                                <i style="cursor: pointer;" @click="sendDialogVisible = false"
+                                    class="el-icon-close"></i>
                             </div>
                         </div>
 
@@ -651,8 +689,8 @@
                             </div>
                             <div class="item_right">
                                 <el-select v-model="maintenanceType" placeholder="请选择维护类型" clearable>
-                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
-                                        :value="dict.label" />
+                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value"
+                                        :label="dict.label" :value="dict.label" />
                                 </el-select>
                             </div>
                         </div>
@@ -674,10 +712,11 @@
                     <!-- 自定义title -->
                     <div slot="title" class="header-title">
                         <span class="title-text">{{ tableDialogTitle }} </span>
-                        <div class="title_right" >
+                        <div class="title_right">
 
 
-                            <span v-if="['10分钟出发率','40分钟到达率','平均作业时间'].includes(tableDialogTitle)" @click="goAnalysis" class="indicator_analysis">指标分析</span>
+                            <span v-if="['10分钟出发率', '40分钟到达率', '平均作业时间'].includes(tableDialogTitle)" @click="goAnalysis"
+                                class="indicator_analysis">指标分析</span>
 
                             <span @click="handleCloseTableDialogVisible" class="title-close">x</span>
                         </div>
@@ -1091,11 +1130,11 @@ export default {
     methods: {
 
         // 跳转清障日报
-        goAnalysis(){
+        goAnalysis() {
             this.$router.push({
-                path:'clearanceRescue/query',
-                query:{
-                    tabName:'qzrb'
+                path: 'clearanceRescue/query',
+                query: {
+                    tabName: 'qzrb'
                 }
             })
         },
