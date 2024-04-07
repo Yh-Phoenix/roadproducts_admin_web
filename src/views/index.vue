@@ -87,8 +87,7 @@
                         <div class="road-top" id="kuang">
                             <div class="roadTop_one">
                                 <span class="roadTop_span">签发任务总次数</span>
-                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;"
-                                    @click="tableDialog('xc')">
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
                                     {{ roadData.totalCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -104,8 +103,7 @@
                             </div>
                             <div class="roadTop_one roadTop_two">
                                 <span class="roadTop_span">已完成次数</span>
-                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;"
-                                    @click="tableDialog('xc')">
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
                                     {{ roadData.completedCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -162,7 +160,7 @@
                             <div class="p_list">
                                 <p class="first-p">完成总里程（公里）</p>
                                 <p class="second-p" style="cursor: pointer;" @click="tableDialog('xc')">{{
-                roadData.completedMile | formatNum }} <span class="first-p">公里</span>
+                                    roadData.completedMile | formatNum }} <span class="first-p">公里</span>
                                 </p>
                             </div>
                         </div>
@@ -190,7 +188,7 @@
                                 <span class="clearTop_span">总次数(次)</span>
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
                                     @click="tableDialog('qz', '总次数(次)')">{{
-                qzData.totalCnt | formatNum }}</p>
+                                        qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
 
@@ -225,8 +223,7 @@
                             </div>
                             <div class="clearTop_one clearTop_three">
                                 <span class="clearTop_span">平均作业时间</span>
-                                <p class="clearTop_p" style="cursor: pointer;"
-                                    @click="tableDialog('qz_pjzy', '平均作业时间')">
+                                <p class="clearTop_p" style="cursor: pointer;" @click="tableDialog('qz_pjzy', '平均作业时间')">
                                     <span id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟
                                 </p>
                                 <!-- <div class="clearTop-div"></div> -->
@@ -242,7 +239,7 @@
                                         <span>10分钟出发率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within10MinutesSetOut ?
-                qzData.within10MinutesSetOut * 1 : 0 }}</span>%
+                                                qzData.within10MinutesSetOut * 1 : 0 }}</span>%
                                         </div>
                                     </div>
 
@@ -282,7 +279,7 @@
                                         <span>40分钟到达率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within30To40MinutesReach ?
-                qzData.within30To40MinutesReach * 1 : 0 }}</span>%
+                                                qzData.within30To40MinutesReach * 1 : 0 }}</span>%
                                         </div>
                                     </div>
 
@@ -316,11 +313,11 @@
             <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
                 <div class="car-tip">
                     <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum
-                || 0 }}</p>辆
+                        || 0 }}</p>辆
                     </div>
                     <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum ||
-                0
-                            }}</p>辆
+                        0
+                    }}</p>辆
                     </div>
                 </div>
                 <div class="btn_x" @click="toLaneRouteMap()">
@@ -513,7 +510,7 @@
                                         <!-- <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
                                             }}</span>% -->
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
-                                            }}</span>%
+                                        }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#43eeec" class="circle2"
@@ -534,7 +531,7 @@
                                     <span class="rate_text">赔付率</span>
                                     <div class="progress_div">
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.claimRate
-                                            }}</span>%
+                                        }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#f4c157" class="circle2"
@@ -687,8 +684,7 @@
                                 <span>车辆维护详情</span>
                             </div>
                             <div class="right">
-                                <i style="cursor: pointer;" @click="sendDialogVisible = false"
-                                    class="el-icon-close"></i>
+                                <i style="cursor: pointer;" @click="sendDialogVisible = false" class="el-icon-close"></i>
                             </div>
                         </div>
 
@@ -707,8 +703,8 @@
                             </div>
                             <div class="item_right">
                                 <el-select v-model="maintenanceType" placeholder="请选择维护类型" clearable>
-                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value"
-                                        :label="dict.label" :value="dict.label" />
+                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
+                                        :value="dict.label" />
                                 </el-select>
                             </div>
                         </div>
@@ -1362,6 +1358,8 @@ export default {
 
         // 设置弹窗折线图的配置项
         setDialogOption(xData, yData) {
+
+
             this.$nextTick(() => {
 
                 const chartDom = document.getElementById('line_chart');
@@ -1375,6 +1373,7 @@ export default {
                         right: '30px',
                         bottom: '50px',
                         left: '40px',
+                        containLabel: true // 自动适应标签内容
                     },
                     tooltip: {
                         trigger: 'axis',
@@ -1406,14 +1405,14 @@ export default {
                             color: 'rgba(255,255,255,0.7)'
                         },
                     },
-                    dataZoom: [{
-                        type: 'inside', //1平移 缩放
-                        throttle: '50', //设置触发视图刷新的频率。单位为毫秒（ms）。
-                        minValueSpan: 6, //用于限制窗口大小的最小值,在类目轴上可以设置为 5 表示 5 个类目
-                        start: 1, //数据窗口范围的起始百分比 范围是：0 ~ 100。表示 0% ~ 100%。
-                        end: 10, //数据窗口范围的结束百分比。范围是：0 ~ 100。
-                        zoomLock: true, //如果设置为 true 则锁定选择区域的大小，也就是说，只能平移，不能缩放。
-                    }],
+                    // dataZoom: [{
+                    //     type: 'inside', //1平移 缩放
+                    //     throttle: '50', //设置触发视图刷新的频率。单位为毫秒（ms）。
+                    //     minValueSpan: 1, //用于限制窗口大小的最小值,在类目轴上可以设置为 5 表示 5 个类目
+                    //     start: 1, //数据窗口范围的起始百分比 范围是：0 ~ 100。表示 0% ~ 100%。
+                    //     end: 10, //数据窗口范围的结束百分比。范围是：0 ~ 100。
+                    //     zoomLock: false, //如果设置为 true 则锁定选择区域的大小，也就是说，只能平移，不能缩放。
+                    // }],
                     xAxis: {
                         type: 'category',
                         data: xData,
@@ -1431,8 +1430,10 @@ export default {
                         },
                         axisLabel: {
                             fontFamily: 'DIN Alternate-Bold, DIN Alternate',
-                            interval: 0,
-                            rotate: 30
+                            rotate: 30,
+                            interval: 0, // 0 表示显示所有标签
+                            minInterval:1,
+
                         },
                     },
                     yAxis: {
@@ -1559,10 +1560,14 @@ export default {
                     const res = await getAverageTime(propsObj)
                     let arrx = []
                     let arry = []
+
+      
                     res.data.map((item) => {
                         arrx.push(item.name)
                         arry.push(item.data)
                     })
+
+
 
                     this.setDialogOption(arrx, arry)
 
