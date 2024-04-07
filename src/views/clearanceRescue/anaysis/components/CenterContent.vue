@@ -103,10 +103,10 @@ export default {
                     color: '#2F7EF5',
                     bgColor: '#C1D9FD',
                 },
-                {
-                    color: '#14C9C9',
-                    bgColor: '#7be390',
-                },
+                // {
+                //     color: '#14C9C9',
+                //     bgColor: '#7be390',
+                // },
             ],
             qzjytabs: 1, //各公司清障救援情况排名 1总次数 2总金额
             companyRank: [],//各公司清障救援情况排名
