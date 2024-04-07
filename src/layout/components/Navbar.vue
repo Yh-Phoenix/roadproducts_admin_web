@@ -7,7 +7,7 @@
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!topNav" />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
     <div class="flow">
-      <div class="r_m_message" @click="openBusiness">
+      <div class="r_m_message" @click="openBusiness" >
         <img src="../../assets/images/flow/business.png" alt="" style="width: 23px; height: 23px;">
         <div class="r_m_name">业务中台</div>
       </div>
@@ -16,10 +16,11 @@
         <div class="r_m_name">流程图</div>
       </div>
       <div class="r_m_message">
-        <el-badge v-if="messageNoticeNum != 0" class="my-badge item" :value="messageNoticeNum" :max="99">
+        <!-- <el-badge v-if="messageNoticeNum != 0" class="my-badge item" :value="messageNoticeNum" :max="99">
           <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
-        </el-badge>
-          <i v-else style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
+        </el-badge> -->
+          <span class='r_n_value' v-if="messageNoticeNum>0">{{messageNoticeNum}}</span>
+          <i  style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
         <div class="r_m_name">消息</div>
       </div>
     </div>
@@ -303,10 +304,22 @@ export default {
       flex-direction: column;
       align-items: center;
       margin-right: 20px;
+      position: relative;
       .r_m_name{
         font-size: 14px;
         color:#fff;
         font-weight: 700;
+      }
+      .r_n_value{
+        position: absolute;
+        border-radius: 50%;
+        top:-2px;
+        z-index: 999;
+        right:-6px;
+        background-color: red;
+        padding:0px 4px;
+        color:#fff;
+        font-size: 12px;
       }
     }
   }
