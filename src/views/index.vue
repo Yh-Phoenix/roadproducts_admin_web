@@ -161,7 +161,21 @@
                     </div>
                 </div>
                 <div class="left-bottom" v-loading="clearLoading">
-                    <HeaderTitle title="清障救援" />
+                    <HeaderTitle title="清障救援">
+
+                        <div v-hasRole="['ycxch']" @click="$router.push('/clearanceRescue/query')" style="position: absolute;right: 15px;top: 6px;width: 76px;height: 28px;line-height: 2;
+                    font-size: 14px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    border-radius: 999px;
+                    border: 1px solid #66c0ee;
+                    color: #66c0ee;
+                    background-color: #1769be;
+                    box-sizing: border-box;
+                    text-align: center;
+                ">明细</div>
+
+                    </HeaderTitle>
                     <div class="card_border">
                         <div class="clear-top" id="kuang">
                             <div class="clearTop_one">
@@ -533,7 +547,8 @@
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">项目总数</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '项目总数')">{{ slsgData.totalCnt | formatNum }}</p>
+                                        @click="tableDialog('slsg', '项目总数')">{{ slsgData.totalCnt | formatNum }}<span
+                                            style="font-size: 14px;">起</span></p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -550,7 +565,8 @@
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">办理中项目</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '办理中项目')">{{ slsgData.processingCnt | formatNum }}
+                                        @click="tableDialog('slsg', '办理中项目')">{{ slsgData.processingCnt | formatNum }} <span
+                                            style="font-size: 14px;">起</span>
                                     </p>
 
                                     <!-- <div class="roadTop_div">
@@ -568,7 +584,8 @@
                                 <div class="pbcTop_one pbcTop_two">
                                     <span class="pbcTop_span">已办理项目</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '已办理项目')">{{ slsgData.processedCnt | formatNum }}
+                                        @click="tableDialog('slsg', '已办理项目')">{{ slsgData.processedCnt | formatNum }} <span
+                                            style="font-size: 14px;">起</span>
                                     </p>
 
 
@@ -587,7 +604,8 @@
                                 <div class="pbcTop_one pbcTop_three">
                                     <span class="pbcTop_span">赔(补)偿总收入</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '赔(补)偿总收入')">{{ slsgData.totalAmt | formatNum }}</p>
+                                        @click="tableDialog('slsg', '赔(补)偿总收入')">{{ slsgData.totalAmt | formatNum }} <span
+                                            style="font-size: 14px;">万元</span> </p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -674,10 +692,11 @@
                     <!-- 自定义title -->
                     <div slot="title" class="header-title">
                         <span class="title-text">{{ tableDialogTitle }} </span>
-                        <div class="title_right" >
+                        <div class="title_right">
 
 
-                            <span v-if="['10分钟出发率','40分钟到达率','平均作业时间'].includes(tableDialogTitle)" @click="goAnalysis" class="indicator_analysis">指标分析</span>
+                            <span v-if="['10分钟出发率', '40分钟到达率', '平均作业时间'].includes(tableDialogTitle)" @click="goAnalysis"
+                                class="indicator_analysis">指标分析</span>
 
                             <span @click="handleCloseTableDialogVisible" class="title-close">x</span>
                         </div>
@@ -1091,11 +1110,11 @@ export default {
     methods: {
 
         // 跳转清障日报
-        goAnalysis(){
+        goAnalysis() {
             this.$router.push({
-                path:'clearanceRescue/query',
-                query:{
-                    tabName:'qzrb'
+                path: 'clearanceRescue/query',
+                query: {
+                    tabName: 'qzrb'
                 }
             })
         },
@@ -4396,6 +4415,7 @@ export default {
             // background-color: #fff;
             display: flex;
             flex-direction: column;
+            position: relative;
 
             .clear-top {
                 padding: 10px;

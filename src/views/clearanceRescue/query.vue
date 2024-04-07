@@ -24,8 +24,8 @@
           </el-form-item>
 
           <el-form-item label="" prop="qzlxType">
-            <el-select v-model="formInline.qzlxType" placeholder="请选择清障类型">
-              <el-option v-for="item in dict.type.qzjy_xxly" :key="item.id" :label="item.label" :value="item.id">
+            <el-select v-model="formInline.qzlxType" clearable placeholder="请选择清障类型">
+              <el-option v-for="item in qzlxTypeList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue">
               </el-option>
             </el-select>
           </el-form-item>
@@ -590,7 +590,7 @@ import Daily from "./MonthReport/daily.vue";
 
 export default {
 
-  dicts: ["qzjy_qzlx"],
+  // dicts: ["qzjy_qzlx"],
 
   components: { VideoPreview, upload, ParamsCard, MonthReport, Daily },
   name: 'Query',
@@ -665,6 +665,8 @@ export default {
       // 详情弹窗数据绑定
       detailsDialogData: {},
 
+      // 清障类型列表
+      qzlxTypeList:[],
       fromRouterName: '',
       tableHeight: 500,
       analsis: 0,
@@ -936,6 +938,11 @@ export default {
     getDicts('qzjy_status').then(res => {
       this.statusList = res.data
     })
+
+    getDicts('qzjy_qzlx').then(res => {
+      this.qzlxTypeList = res.data
+    })
+
   },
   beforeRouteEnter(to, from, next) {
     next((vn) => {
@@ -973,7 +980,7 @@ export default {
           return acc;
         }, {});
         if (!this.$route.query.qzlxType) {
-          filteredObj.qzlxType = null
+          filteredObj.qzlxType = undefined
         }
         if (this.$route.query.companyId) {
           filteredObj.companyId = Number(this.$route.query.companyId)

@@ -14,8 +14,8 @@
                     </el-select>
                 </el-form-item>
 
-                <el-form-item label="清障单位" prop="orgId">
-                    <el-cascader clearable @change="deptChange" v-model="formInline.orgId" placeholder="请选择"
+                <el-form-item label="清障单位" prop="deptId">
+                    <el-cascader clearable @change="deptChange" v-model="formInline.deptId" placeholder="请选择"
                         popper-class="cascader" ref="cascader" :options="DWList"
                         :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
                 </el-form-item>

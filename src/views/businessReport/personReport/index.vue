@@ -15,8 +15,7 @@
         <el-form-item label="公司名称" prop="companyId">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择" :disabled="isShow"
             @change="value => depTypeChange(value, 'other')">
-            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-              :value="item.deptId"></el-option>
+            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="所属部门" prop="companyId" v-show="isShow">
@@ -402,6 +401,22 @@ export default {
         // pageSize: this.table.page.pageSize,
       };
       const res = await gerPersonReport(param);
+
+      // 用来做数据过滤 选择了公司时(选择框状态下 不是点击表格中的公司从而选中的公司) 只显示一个数据 而不是显示全部部门
+      if (param.companyId && !this.isShow) {
+
+        let obj = { ...res.data[res.data.length - 1] }
+        let arr = ['companyDesc', 'companyId', 'deptDesc', 'deptId']
+        arr.map(t => {
+          obj[t] = res.data[0][t]
+        })
+
+        res.data = [
+          { ...obj }
+        ]
+
+      }
+
       // console.log(res);
       // this.table.datas = res.rows;
       // this.table.page.total = res.total;
