@@ -132,7 +132,7 @@
                                         :percentage="roadData.patrolRate ? roadData.patrolRate * 1 : 0"
                                         :show-text=false></el-progress>
                                 </p>
-                                <div style="color: #FFF;font-size: 12px;display: flex;align-items: center">
+                                <div style="color: #FFF;font-size: 12px;display: flex;align-items: center" v-hasRole="['ycxch']">
                                     <span>集团公司排名：</span>
                                     <div
                                         style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
@@ -237,7 +237,7 @@
                             <div class="clearMiddle-div">
                                 <div class="rate-div" id="kuang">
 
-                                    <div class="rate_title" style="cursor: pointer;margin-top: 30px;"
+                                    <div class="rate_title" style="cursor: pointer;"
                                         @click="tableDialog('qz_cfl', '10分钟出发率')">
                                         <span>10分钟出发率</span>
                                         <div class="rate_percentage">
@@ -250,7 +250,7 @@
                                     <el-progress color="#43eeec" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
                                         :show-text=false></el-progress>
-                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;padding-bottom: 30px;">
+                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;" v-hasRole="['ycxch']">
                                         <span>集团公司排名：</span>
                                         <div
                                             style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
@@ -277,7 +277,7 @@
 
                                 </div>
                                 <div class="rate-div" id="kuang">
-                                    <div class="rate_title" style="cursor: pointer;margin-top: 30px;"
+                                    <div class="rate_title" style="cursor: pointer;"
                                         @click="tableDialog('qz_ddl', '40分钟到达率')">
                                         <span>40分钟到达率</span>
                                         <div class="rate_percentage">
@@ -290,7 +290,7 @@
                                     <el-progress color="#f4c157" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within30To40MinutesReach ? qzData.within30To40MinutesReach * 1 : 0"
                                         :show-text=false></el-progress>
-                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;padding-bottom: 30px;">
+                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;" v-hasRole="['ycxch']">
                                         <span>集团公司排名：</span>
                                         <div
                                             style="display: inline-block;width: 20px;height: 15px;background-color: #41EC96;text-align: center;    line-height: 15px;transform: skew(-25deg)">
@@ -517,11 +517,11 @@
                                     </div>
                                 </div>
                                 <el-progress color="#43eeec" class="circle2"
-                                    style="width: 80%;margin: 8px auto;"
+                                    style="width: 80%;margin: 8px auto 0px auto;padding-bottom: 10px; "
                                     :percentage="newPbcData.completionRate ? newPbcData.completionRate * 1 : 0"
                                     :show-text=false></el-progress>
                                 <div
-                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;">
+                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;" v-hasRole="['ycxch']">
                                     <span>集团公司排名：</span>
                                     <div
                                         style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
@@ -538,11 +538,11 @@
                                     </div>
                                 </div>
                                 <el-progress color="#f4c157" class="circle2"
-                                    style="width: 80%;margin: 8px auto;"
+                                    style="width: 80%;margin: 8px auto 0px auto;padding-bottom: 10px; "
                                     :percentage="newPbcData.claimRate ? newPbcData.claimRate * 1 : 0"
                                     :show-text=false></el-progress>
                                 <div
-                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;">
+                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;" v-hasRole="['ycxch']">
                                     <span>集团公司排名：</span>
                                     <div
                                         style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
@@ -1164,8 +1164,8 @@ export default {
                 viewMode: '3D', // 地图模式
                 resizeEnable: true, //是否监控地图容器尺寸变化
                 //小 右 上
-                center: [111.003957, 35.022778],//地图中心点
-                zoom: 7.8,//级别
+                center: [112.55, 37.87],//地图中心点
+                zoom: 7,//级别
                 expandZoomRange: true,
                 zooms: [7, 20],
                 showLabel: true,
@@ -4561,7 +4561,7 @@ export default {
                         display: flex;
                         flex-direction: column;
                         justify-content: center;
-                        height: 90%;
+                        height: 100%;
                         width: 49%;
                         // background: #F9F9F9;
                         // box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.1);
