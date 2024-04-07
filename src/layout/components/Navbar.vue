@@ -7,7 +7,7 @@
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!topNav" />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
     <div class="flow">
-      <div class="r_m_message" @click="openBusiness">
+      <div class="r_m_message" @click="openBusiness" v-hasPermi="['business:btn']">
         <img src="../../assets/images/flow/business.png" alt="" style="width: 23px; height: 23px;">
         <div class="r_m_name">业务中台</div>
       </div>
@@ -16,10 +16,11 @@
         <div class="r_m_name">流程图</div>
       </div>
       <div class="r_m_message">
-        <el-badge v-if="messageNoticeNum != 0" class="my-badge item" :value="messageNoticeNum" :max="99">
+        <!-- <el-badge v-if="messageNoticeNum != 0" class="my-badge item" :value="messageNoticeNum" :max="99">
           <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
-        </el-badge>
-          <i v-else style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
+        </el-badge> -->
+          <span class='r_n_value' v-if="messageNoticeNum>0">{{messageNoticeNum}}</span>
+          <i  style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
         <div class="r_m_name">消息</div>
       </div>
     </div>
@@ -76,13 +77,16 @@
       :visible.sync="dialogVisible"
       width="70%"
       class="custom-dialog"
+      :before-close="handleClose"
       >
       <el-radio-group v-model="tabPosition" style="margin-bottom: 30px;">
+        <el-radio-button label="glff">管理方法</el-radio-button>
         <el-radio-button label="lw">路网巡查</el-radio-button>
         <el-radio-button label="qz">清障救援</el-radio-button>
         <el-radio-button label="pbc">路产赔补偿</el-radio-button>
         <el-radio-button label="sg">涉路施工</el-radio-button>
       </el-radio-group>
+      <div class='dialogDiv' v-show="tabPosition == 'glff'"><img  src="../../assets/images/flow/glff.png" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'qz'"><img  src="../../assets/images/flow/clear.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'lw'"><img  src="@/assets/images/flow/road.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'pbc'"><img  src="@/assets/images/flow/pbc.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
@@ -107,7 +111,7 @@ import { onlineAndLoginNumber } from '@/api/home.js'
 export default {
   data() {
     return {
-      tabPosition:'lw',
+      tabPosition:'glff',
       dialogVisible:false,
       // messageNoticeNum: '',
       timer: null,
@@ -169,6 +173,10 @@ export default {
 
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
+    handleClose(){
+      this.tabPosition = 'glff'
+      this.dialogVisible = false
+    },
     openFlow(){
       this.dialogVisible = !this.dialogVisible
     },
@@ -303,10 +311,22 @@ export default {
       flex-direction: column;
       align-items: center;
       margin-right: 20px;
+      position: relative;
       .r_m_name{
         font-size: 14px;
         color:#fff;
         font-weight: 700;
+      }
+      .r_n_value{
+        position: absolute;
+        border-radius: 50%;
+        top:-2px;
+        z-index: 999;
+        right:-6px;
+        background-color: red;
+        padding:0px 4px;
+        color:#fff;
+        font-size: 12px;
       }
     }
   }

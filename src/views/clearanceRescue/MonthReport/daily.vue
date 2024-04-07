@@ -4,12 +4,13 @@
             <p>单位名称：运城公司</p>
             <el-form ref="formInline" :inline="true" :model="formInline" class="demo-form-inline">
                 <el-form-item label="年份" prop="">
-                    <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择" @change="yearChange">
+                    <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择"
+                        @change="yearChange">
                     </el-date-picker>
                 </el-form-item>
                 <el-form-item label="月份" prop="">
                     <el-select v-model="month" placeholder="请选择月份" clearable>
-                        <el-option v-for="item in monthList" :key="item.id" :label="item.month" :value="item.id">
+                        <el-option v-for="item in newMouthList" :key="item.id" :label="item.month" :value="item.id">
                         </el-option>
                     </el-select>
                 </el-form-item>
@@ -17,7 +18,8 @@
                 <el-form-item label="清障单位" prop="deptId">
                     <el-cascader clearable @change="deptChange" v-model="formInline.deptId" placeholder="请选择"
                         popper-class="cascader" ref="cascader" :options="DWList"
-                        :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+                        :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                        expand-trigger="hover"></el-cascader>
                 </el-form-item>
 
                 <el-form-item>
@@ -65,7 +67,7 @@
 
         </el-row>
 
-        <vxe-grid  :pager-config="table2.page" @page-change="handlePageChange2" @sort-change="handleSortChange"
+        <vxe-grid :pager-config="table2.page" @page-change="handlePageChange2" @sort-change="handleSortChange"
             :loading="table2.loading" stripe border resizable auto-resize max-height="730" :columns="columns2"
             :data="table.datas2">
             <template #clearanceTypeDesc="{ row }">
@@ -406,6 +408,8 @@ export default {
                     width: 200
                 },
             ],
+            // 新的月份
+            newMouthList: []
 
         };
     },
@@ -418,9 +422,23 @@ export default {
         })
 
         this.getData()
+        this.getPastMonths(this.year)
     },
 
     methods: {
+        // 获取月份方法
+        getPastMonths(year) {
+            let currentDate = new Date();
+            let currentYear = currentDate.getFullYear();
+            if (year > currentYear) {
+                this.newMouthList = []
+            } else if (year == currentYear) {
+                let currentMonth = currentDate.getMonth()
+                this.newMouthList = this.monthList.slice(0,currentMonth)
+            } else {
+                this.newMouthList = this.monthList
+            }
+        },
 
         handlePageChange2({ currentPage, pageSize }) {
             this.table2.page.currentPage = currentPage;
@@ -721,7 +739,7 @@ export default {
         },
 
         // 救援信息列表
-        async getQueryList(parmas={}) {
+        async getQueryList(parmas = {}) {
 
             if (this.month) {
                 this.formInline.timeType = 'MONTH'
@@ -746,9 +764,9 @@ export default {
             if (this.beginTime || this.endTime) {
                 parmas2.timeType = 'CUSTOM'
             }
-            let  res = await dateStatList({ ...parmas2, endTime: this.endTime && this.endTime + ' 00:00:00', beginTime: this.beginTime && this.beginTime + ' 00:00:00' })
-            
-           res.rows.map(t => {
+            let res = await dateStatList({ ...parmas2, endTime: this.endTime && this.endTime + ' 00:00:00', beginTime: this.beginTime && this.beginTime + ' 00:00:00' })
+
+            res.rows.map(t => {
                 if (t.clearanceType) {
                     t.clearanceTypeDesc = t.clearanceType
                     t.clearanceType = this.typeList.find(item => item.label == t.clearanceType).id
@@ -780,6 +798,7 @@ export default {
         // 年份改变
         yearChange() {
             this.month = undefined
+            this.getPastMonths(this.year)
         },
         async getData() {
             this.table.loading = true
@@ -796,7 +815,7 @@ export default {
             let parmas = {
                 ...this.formInline,
                 companyId: 10040,
-    
+
             }
 
             this.columns = [
