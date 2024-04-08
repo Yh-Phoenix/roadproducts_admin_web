@@ -80,7 +80,7 @@
       :before-close="handleClose"
       >
       <el-radio-group v-model="tabPosition" style="margin-bottom: 30px;">
-        <el-radio-button label="glff">管理方法</el-radio-button>
+        <el-radio-button label="glff">管理办法</el-radio-button>
         <el-radio-button label="lw">路网巡查</el-radio-button>
         <el-radio-button label="qz">清障救援</el-radio-button>
         <el-radio-button label="pbc">路产赔补偿</el-radio-button>
