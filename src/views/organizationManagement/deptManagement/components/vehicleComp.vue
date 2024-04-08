@@ -171,6 +171,7 @@ export default {
         setAdd() {
             this.isShowAdd = true;
             this.crow.deptId = this.deptId
+            if(!this.crow.deptId) this.crow.deptId = 99 //在未选择树的时候默认为系统
             this.$nextTick(() => {
                 this.$refs.details.setUrl("add");
                 this.$refs.details.initData(this.crow)

@@ -329,7 +329,7 @@
             </el-table-column>
             <el-table-column align="center" label="备注">
               <template slot-scope="scope">
-                <div v-if="scope.row.nodeObj">
+                <div v-if="scope.row.nodeObj" style="white-space: pre-line">
                   {{ scope.row.nodeObj.remark }}
                 </div>
                 <div v-else></div>
