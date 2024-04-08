@@ -1070,6 +1070,12 @@ export default {
     },
     mounted() {
 
+        
+        if (this.$store.getters.roles.includes("ycxch")) {
+            // 运城现场会账号就需要改成运城中心点
+            this.mapCenter = [111.003957, 35.022778]
+        }
+
         // 地图弹窗窗口的图标点击事件
         window.icon_click = function (type) {
             // console.log(type);
@@ -1160,7 +1166,7 @@ export default {
                 viewMode: '3D', // 地图模式
                 resizeEnable: true, //是否监控地图容器尺寸变化
                 //小 右 上
-                center: [112.55, 37.87],//地图中心点
+                center: this.mapCenter ,//地图中心点
                 zoom: 7,//级别
                 expandZoomRange: true,
                 zooms: [7, 20],

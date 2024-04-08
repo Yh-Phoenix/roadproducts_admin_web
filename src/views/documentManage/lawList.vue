@@ -61,7 +61,7 @@
 
             <el-col :span="8">
               <el-button type="primary" @click="handleDel(row.id)"
-                v-hasPermi="['roadProducts:attchManager:del']">删除</el-button>
+                v-hasPermi="['roadProducts:attchManager:remove']">删除</el-button>
             </el-col>
 
           </el-row>
