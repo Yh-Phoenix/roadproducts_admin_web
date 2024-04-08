@@ -85,12 +85,14 @@
         <el-radio-button label="qz">清障救援</el-radio-button>
         <el-radio-button label="pbc">路产赔补偿</el-radio-button>
         <el-radio-button label="sg">涉路施工</el-radio-button>
+        <el-radio-button label="yg">阳光救援</el-radio-button>
       </el-radio-group>
       <div class='dialogDiv' v-show="tabPosition == 'glff'"><img  src="../../assets/images/flow/glff.png" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'qz'"><img  src="../../assets/images/flow/clear.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'lw'"><img  src="@/assets/images/flow/road.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'pbc'"><img  src="@/assets/images/flow/pbc.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'sg'"><img  src="@/assets/images/flow/sg.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'yg'"><img  src="@/assets/images/flow/ygjj.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
     </el-dialog>
   </div>
 </template>
