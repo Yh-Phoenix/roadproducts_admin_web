@@ -6,7 +6,7 @@
         <img src="@/assets/person.png" class="item-image" />
         <div>
           <p class="item-p">{{ totalLoginPerson }}</p>
-          <span class="item-span">总登录人数</span>
+          <span class="item-span">在线人数</span>
         </div>
         <div id="left-echarts" style="width: 65%;height: 200px;"></div>
       </div>
