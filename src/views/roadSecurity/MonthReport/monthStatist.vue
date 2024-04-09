@@ -90,9 +90,32 @@ export default {
                 { field: "companyName", title: "巡查公司", align: "center" },
                 { field: "deptName", title: "巡查中队", align: "center" },
                 { field: "roadName", title: "路段名称", align: "center" },
-                { field: "totalCount", title: "巡查任务数", align: "center" },
-                { field: "completedCount", title: "已完成", align: "center" },
-                { field: "completedMileage", title: "巡查完里程数", align: "center" },
+
+                {
+                    title: "当月巡查情况",
+                    align: "center",
+                    children: [
+                        { field: "totalCount", title: "巡查任务数", align: "center" },
+                        { field: "completedCount", title: "已完成任务数", align: "center" },
+                        { field: "notCompletedCount", title: "未完成任务数", align: "center" },
+                        { field: "completedMileage", title: "巡查完里程数", align: "center" },
+                    ]
+                },
+
+                {
+                    title: "截止至当月巡查情况",
+                    align: "center",
+                    children: [
+                        { field: "sumTotalCount", title: "巡查任务数", align: "center" },
+                        { field: "sumCompletedCount", title: "已完成", align: "center" },
+                        { field: "sumNotCompletedCount", title: "未完成任务数", align: "center" },
+                        { field: "sumCompletedMileage", title: "巡查完里程数", align: "center" },
+                    ]
+                },
+
+
+
+
             ],
             // 限制月份选择器
             pickerOptions: {

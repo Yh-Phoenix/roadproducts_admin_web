@@ -1228,10 +1228,13 @@ export default {
         t.vehicleType = t.vehicleType ? String(t.vehicleType) : ''
         t.qzLx = t.qzLx ? String(t.qzLx) : ''
       })
+      this.getCdList();
       if (this.ruleForm.sectionId) {
-        this.getCdList();
         this.getMainRoadInfoData(this.ruleForm.sectionId);
+      }else {
+        this.getMainRoadInfoData()
       }
+
       if (this.ruleForm.roadSectionType == 2 || this.ruleForm.roadSectionType == 3) {
         this.getlistRoadInfoByTypeData(this.ruleForm.roadSectionType, 1)
       }
