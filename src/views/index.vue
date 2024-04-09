@@ -834,6 +834,7 @@ export default {
             // 当前弹窗对象
             infoWindow: null,
             mapCenter: [112.55, 37.87],//地图中心
+            mapZoom:7,
             events: {
                 init: this.mapInit
             },//地图事件
@@ -1072,8 +1073,9 @@ export default {
 
         
         if (this.$store.getters.roles.includes("ycxch")) {
-            // 运城现场会账号就需要改成运城中心点
-            this.mapCenter = [111.003957, 35.022778]
+            // 运城现场会账号就需要改成运城(永济市)中心点
+            this.mapCenter = [111.009,35.103]
+            this.mapZoom = 8.8
         }
 
         // 地图弹窗窗口的图标点击事件
@@ -1167,7 +1169,7 @@ export default {
                 resizeEnable: true, //是否监控地图容器尺寸变化
                 //小 右 上
                 center: this.mapCenter ,//地图中心点
-                zoom: 7,//级别
+                zoom: this.mapZoom,//级别
                 expandZoomRange: true,
                 zooms: [7, 20],
                 showLabel: true,
