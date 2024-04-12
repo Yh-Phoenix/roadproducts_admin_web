@@ -1,12 +1,15 @@
 <template>
-  <div class="uploadStyle">
-    <el-upload class="upload-demo" :action="actionUrl" :headers="headersToken" name="file" multiple
+  <div class="uploadStyle" v-if="loading">
+    <!-- hideList 是否显示已上传文件列表 -->
+    <el-upload :ref="objKey || ''" :class="{ 'new_style_class': atmParams.newStyleClass }" class="upload-demo"
+      :show-file-list="!atmParams || !atmParams.hideList" :action="actionUrl" :headers="headersToken" name="file" multiple
       enctype="multipart/form-data" :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData"
       :accept="atmAccepts" :before-upload="beforeUpload" :on-preview="imagePreview" :on-remove="removeImage"
       :on-success="isSuccess" :on-exceed="handleExceed">
-      <el-button size="small" type="primary">点击上传</el-button>
+      <slot v-if="atmParams && atmParams.replaceBtn"></slot>
+      <el-button v-else size="small" type="primary">点击上传</el-button>
     </el-upload>
-    <!--  -->
+    <!-- 图片 -->
     <el-dialog width="30%" title="设置" center :modal="false" :close-on-click-modal="false" :close-on-press-escape="false"
       :visible.sync="isShowBtn" append-to-body>
       <span slot="footer" class="dialog-footer">
@@ -35,16 +38,22 @@ export default {
         // jobTypeCode: "",
         // objectId: "",
       },
-      atmParams: this.objParams,
+      atmParams: {},
       atmLimit: 2,
       atmAccepts: "",
       objKey: "",
       fileList: [],
       imgList: [], // 组装后的图片顺序
-      selectId: ''
+      selectId: '',
+      loading: false
     };
   },
   props: {
+    //< 2024.04.11 涉路施工材料上传页面新增参数
+    // replaceBtn:替换默认的上传按钮 通过插槽
+    // hideList:是否显示已上传列表
+    // newStyleClass:改变已上传列表的样式
+    // />
     objParams: {
       type: Object,
     },
@@ -60,7 +69,14 @@ export default {
   },
   // 监听父组件是否传参进来
   watch: {
-    objParams: function (newVal, oldVal) {
+    objParams: {
+      handler(newVal, oldVal) {
+        if (newVal) {
+          this.atmParams = newVal
+        }
+      },
+      deep: true,
+      immediate: true
     },
     filesList: {
       handler(newVal, oldVal) {
@@ -85,6 +101,10 @@ export default {
   // 组件加载时调用该钩子,只执行一次
   mounted() {
     this.renderFileList();
+
+    this.$nextTick(() => {
+      this.loading = true
+    })
   },
   methods: {
     download() {
@@ -128,7 +148,7 @@ export default {
     },
     // 删除图片后的操作
     removeImage(file, fileList) {
-
+      console.log(file);
       if (this.objKey)
         this.$emit("returnResDel", file, this.objKey);
       else this.$emit("returnResDel", file);
@@ -136,6 +156,8 @@ export default {
     // 上传成功后操作
     isSuccess(result) {
 
+      // console.log(result.data);
+      // console.log(this.$refs[this.keyId]);
       //   this.atmId = result.data;
       //   this.uploadStatus = result.status;
       if (this.objKey) this.$emit("returnRes", result.data, this.objKey);
@@ -143,8 +165,8 @@ export default {
     },
     // 图片预览
     imagePreview(file, fileList) {
-      console.log(file)
-      this.downloadGet(`/roadProducts/attach/download/${file.id || file.response.data.id}`, file.fileName || file.name)
+      // console.log(file)
+      this.downloadGet(`/roadProducts/attach/download/${file.id || file.attachId || file.response.data.id}`, file.fileName || file.name)
       // this.selectId = file.id
       // this.isShowBtn = true;
     },
@@ -165,7 +187,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .uploadStyle {
   display: inline-block;
   float: left;
@@ -175,6 +197,14 @@ export default {
   display: inline-block !important;
   /*line-height: 148px;*/
   float: left;
+}
+
+.new_style_class.upload-demo {
+  display: block;
+
+  ::v-deep .el-upload-list {
+    display: block;
+  }
 }
 </style>
 <style>
@@ -194,3 +224,4 @@ export default {
   color: #ffffff !important;
 }
 </style>
+

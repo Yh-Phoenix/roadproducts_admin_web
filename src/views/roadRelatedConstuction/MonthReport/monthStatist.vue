@@ -17,7 +17,7 @@
                 </el-date-picker>
             </el-form-item>
             <el-form-item label="月份" prop="companyDesc">
-                <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择"
+                <el-date-picker :clearable="false"  :editable="false"   v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择"
                     :picker-options="pickerOptions">
                 </el-date-picker>
             </el-form-item>
@@ -167,7 +167,11 @@ export default {
             }
         },
         async getData() {
+
             this.table.loading = true
+
+
+
             if (this.month) {
                 this.formInline.timeType = 'MONTH'
                 this.formInline.statDateStr = this.month

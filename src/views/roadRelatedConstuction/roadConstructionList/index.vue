@@ -47,17 +47,18 @@
             <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
             <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd" format="yyyy-MM-dd" style="width: 150px;margin-right: 8px;"
-              v-model="formInline.establishDate[0]" type="date" placeholder="开始日期">
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd" format="yyyy-MM-dd"
+              style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[0]" type="date"
+              placeholder="开始日期">
             </el-date-picker>
-            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd" format="yyyy-MM-dd" style="width: 150px;margin-right: 8px;"
-              v-model="formInline.establishDate[1]" type="date" placeholder="结束日期">
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd" format="yyyy-MM-dd"
+              style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[1]" type="date"
+              placeholder="结束日期">
             </el-date-picker>
           </el-form-item>
           <el-row>
             <el-form-item>
-              <el-button v-hasPermi="['roadRelatedConstuction:report']" type="primary"
-                @click="$router.push('/roadRelatedConstuction/roadRelatedConstuctionReport')">添加</el-button>
+              <el-button v-hasPermi="['roadRelatedConstuction:report']" type="primary" @click="handleAdd">添加</el-button>
             </el-form-item>
             <el-form-item>
               <el-button v-hasPermi="['roadRelatedConstuction:delete']" type="primary"
@@ -131,6 +132,145 @@
 
         </vxe-grid>
       </div>
+
+      <el-dialog class="process_orders_dialog" :visible.sync="detailsDialog" size="full" width="40%" :title="'涉路施工创建'"
+        top="20vh">
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm2" label-width="100px" class="demo-ruleForm">
+
+          <el-row>
+            <el-col :span="24">
+              <el-form-item label="项目名称：" prop="projectName">
+                <el-input v-model="ruleForm.projectName" placeholder="请输入"></el-input>
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-row>
+            <el-col :span="24">
+              <el-form-item label="监管中队：" prop="regulatoryDeptId">
+                <el-cascader style="width: 100% !important;"
+                  @focus="() => { !this.ruleForm.companyId && this.$message.warning('请先选择所属公司') }" placeholder="请选择监管中队"
+                  v-model="ruleForm.regulatoryDeptId" popper-class="cascader" ref="cascader" :key="cascaderKey"
+                  :options="regulatoryDeptList"
+                  :props="{ value: 'id', checkStrictly: true, emitPath: false, multiple: true }"
+                  expand-trigger="hover"></el-cascader>
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="项目类型：" prop="type">
+                <el-select v-model="ruleForm.type" clearable placeholder="请选择">
+                  <el-option v-for="item in dict.type.road_construct_type" :key="item.value" :label="item.label"
+                    :value="item.value"></el-option>
+                </el-select>
+
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="12">
+              <el-form-item label="建设单位：" prop="buildOrgName">
+                <el-input style="width: 217px !important;" v-model="ruleForm.buildOrgName" placeholder="请输入"></el-input>
+              </el-form-item>
+            </el-col>
+
+          </el-row>
+
+
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="施工单位：" prop="constructOrgName">
+                <el-input style="width: 217px !important;" v-model="ruleForm.constructOrgName"
+                  placeholder="请输入"></el-input>
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="12">
+              <el-form-item label="所属公司：" prop="companyId">
+                <el-select @change="companyChange2" v-model="ruleForm.companyId" clearable placeholder="请选择单位名称">
+                  <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                    :value="item.deptId"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+
+          </el-row>
+
+
+          <el-row v-for="(item, i) in ruleForm.placeList" :key="i">
+            <el-col :span="12">
+              <el-form-item class="place_item" label="施工地点：" :prop="'placeList.' + i + '.place'" :rules="{
+                required: true,
+                message: '施工地点不能为空',
+                trigger: 'blur',
+              }">
+                <el-input style="width: 217px !important;" v-model="item.place" placeholder="请输入"></el-input>
+
+                <div @click="addPlace" class="place_btn btn1" v-if="i == 0">
+                  +
+                </div>
+                <div @click="delPlace(item.id)" class="place_btn" v-if="i != 0">
+                  -
+                </div>
+
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+
+
+
+        </el-form>
+        <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
+          <el-button @click="detailsDialog = false">取消</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm2')">提交</el-button>
+        </div>
+      </el-dialog>
+
+      <el-dialog class="process_orders_dialog" :visible.sync="licenseDialog" size="full" width="40%" :title="'许可证上传'"
+        top="20vh">
+
+        <el-form :model="licenseForm">
+          <el-row>
+            <el-col :span="9">
+              <el-form-item label="施工日期" prop="date" :rules="{
+                required: true,
+                message: '施工日期不能为空',
+                trigger: 'change',
+              }">
+                <el-date-picker v-model="licenseForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
+                  end-placeholder="结束日期">
+                </el-date-picker>
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-row>
+            <el-col :span="9">
+              <el-form-item label="行政许可决定书" prop="name">
+                <upload :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999" :filesList="filesList"
+                  @returnRes="_returnRes" @returnResDel="_returnResDel">
+                  <div class="attach_btn">
+                    上传附件
+                  </div>
+                </upload>
+              </el-form-item>
+            </el-col>
+
+          </el-row>
+
+          <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
+            <el-button @click="licenseDialog = false">取消</el-button>
+            <el-button type="primary" @click="licenseSubmitForm">提交</el-button>
+          </div>
+
+
+        </el-form>
+
+      </el-dialog>
+
+
     </div>
 
     <div v-if="activeName == 'slyb'">
@@ -141,13 +281,14 @@
 </template>
 
 <script>
-import { getRoadConstructList, removeWorkOrder, returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
+import { materialSubmit, saveRoadConstruct, getRoadConstructList, removeWorkOrder, returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
 import { getDeptList, workOrderFallback, getDepartmentTree } from "@/api/common.js";
 import moment from 'moment';
 import MonthReport from '../MonthReport/index'
+const upload = () => import("@/components/upload/uploadFile");
 
 export default {
-  components: { MonthReport },
+  components: { MonthReport, upload },
   name: 'RoadConstructionList',
   dicts: ['road_construct_status', 'road_construct_type'],
   watch: {
@@ -178,6 +319,66 @@ export default {
   },
   data() {
     return {
+      // 许可上传弹窗
+      licenseDialog: false,
+      // 许可上传弹窗绑定的数据
+      licenseForm: {
+        businessId: '',
+        status: 4,
+        license: '',
+        constructStartTime: '',
+        constructEndTime: '',
+        date: []
+      },
+      //许可上传文件
+      filesList: [],
+      imgsList: [],
+
+      // 监管部门列表
+      regulatoryDeptList: [],
+
+      // 创建工单弹窗
+      detailsDialog: false,
+
+      // 创建工单弹窗数据绑定
+      ruleForm: {
+        projectName: undefined,
+        regulatoryDeptId: undefined,
+        type: undefined,
+        buildOrgName: undefined,
+        constructOrgName: undefined,
+        companyId: undefined,
+        placeList: [
+          {
+            place: undefined,
+            id: Date.now()
+          },
+          {
+            place: undefined,
+            id: Date.now() + 10
+          },
+        ],
+
+      },
+      rules: {
+        regulatoryDeptId: [{ required: true, message: "请选择", trigger: "change" }],
+        constructTime: [
+          { required: true, message: "请选择", trigger: "change" },
+        ],
+        companyName: [{ required: true, message: "请填写", trigger: "change" }],
+        projectName: [{ required: true, message: "请填写", trigger: "blur" }],
+        buildOrgName: [{ required: true, message: "请填写", trigger: "blur" }],
+        place: [{ required: true, message: "请填写", trigger: "blur" }],
+        constructOrgName: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
+        type: [{ required: true, message: "请选择", trigger: "change" }],
+        date: [{ required: true, message: "请选择", trigger: "change" }],
+        acceptanceTime: [
+          { required: true, message: "请选择", trigger: "change" },
+        ],
+      },
+
       activeName: 'sllb',
       statusColorArr: ['#FFC656', '#EE2626', '', '#E78911', '#33B388', '', '', '', '#E78911'],
       // 判断是否是 我的工作 跳过来调查询方法
@@ -372,6 +573,114 @@ export default {
 
   },
   methods: {
+
+    // 重置许可上传表单
+    resetLicenseForm() {
+      this.licenseForm = {
+        businessId: '',
+        status: 4,
+        license: '',
+        constructStartTime: '',
+        constructEndTime: '',
+        date: []
+      },
+        this.filesList = []
+      this.imgsList = []
+    },
+    _returnRes(row) {
+      const obj = {
+        name: row.fileName,
+        attachId: row.id,
+      };
+      this.imgsList.push(obj);
+    },
+    _returnResDel(items) {
+      const obj = {
+        name: items.fileName || items.response.data.fileName,
+        attachId: items.id || items.response.data.id,
+      };
+      this.imgsList = this.imgsList.filter(t => t.attachId != obj.attachId)
+
+    },
+
+    async licenseSubmitForm() {
+
+      if (this.imgsList.length <= 0) {
+        this.$message.warning('行政许可决定书不能为空！')
+        return
+      }
+
+      if (this.licenseForm.date.length <= 0) {
+        this.$message.warning('施工日期不能为空！')
+        return
+      }
+
+      // this.licenseForm.businessId = this.$route.query.id
+      this.licenseForm.license = this.imgsList.map(e => e.attachId).join(',')
+      this.licenseForm.constructStartTime = moment(this.licenseForm.date[0]).format("YYYY-MM-DD")
+      this.licenseForm.constructEndTime = moment(this.licenseForm.date[1]).format("YYYY-MM-DD")
+      // console.log( this.ruleForm);
+      const res = await materialSubmit(this.licenseForm)
+      if (res.code == 200) {
+        this.$message.success('提交成功！')
+        this.getData()
+        this.licenseDialog = false
+      }
+    },
+
+    // 工单创建-添加施工地点
+    addPlace() {
+      this.ruleForm.placeList.push({ place: undefined, id: Date.now() })
+    },
+    // 工单创建-删除施工地点
+    delPlace(id) {
+      this.ruleForm.placeList = this.ruleForm.placeList.filter(t => t.id != id)
+    },
+
+    // 工单创建
+    handleAdd() {
+      // 由于打开弹窗是异步操作 在detailsDialog赋值为true后 会先执行表单重置的方法 然后在打开弹窗 这样执行表单重置方法时会找不到ref绑定的元素
+      new Promise((resolve, reject) => {
+        this.detailsDialog = true
+        resolve()
+      }).then(res => {
+        this.$refs['ruleForm2'].resetFields();
+        // 默认所属公司为当前用户所在的公司
+        // this.ruleForm.companyName = this.$store.state.user.userInfo.companyName
+        // this.ruleForm.companyId = this.$store.state.user.userInfo.companyId
+      })
+
+
+    },
+
+    // 工单创建提交
+    submitForm(formName) {
+      this.$refs[formName].validate(async (valid) => {
+        if (valid) {
+
+
+          let params = JSON.parse(JSON.stringify(this.ruleForm))
+
+          params.place = params.placeList.map(t => t.place).join(',')
+          params.regulatoryDeptId = params.regulatoryDeptId.map(t => t).join(',')
+          delete params.placeList
+          console.log(params);
+
+
+          const res = await saveRoadConstruct(params);
+          if (res.code == 200) {
+            this.$message.success("数据填报成功");
+            this.$refs[formName].resetFields();
+            this.getData();
+            this.detailsDialog = false
+          }
+        } else {
+          console.log("error submit!!");
+          return false;
+        }
+      });
+    },
+
     // 导航栏改变
     handleClick(tab, e) {
       this.activeName = tab.name
@@ -444,12 +753,19 @@ export default {
     },
     // 许可上传按钮
     toLicenseUploadDetails(data) {
-      this.$router.push({
-        path: "licenseUploadDetails",
-        query: {
-          id: data.businessId,
-        },
-      });
+
+
+      // this.$router.push({
+      //   path: "licenseUploadDetails",
+      //   query: {
+      //     id: data.businessId,
+      //   },
+      // });
+      this.resetLicenseForm()
+      this.licenseDialog = true
+      this.licenseForm.businessId = data.businessId
+
+
     },
 
 
@@ -524,6 +840,25 @@ export default {
             })
         })
     },
+
+
+    // 涉路施工创建弹窗所属公司改变
+    async companyChange2(e) {
+      this.ruleForm.regulatoryDeptId = undefined
+      if (!e) {
+        this.ruleForm.companyId = undefined
+        this.ruleForm.companyName = undefined
+        this.regulatoryDeptList = []
+        return
+      }
+      // 根据选中的公司id找到公司名称
+      this.ruleForm.companyName = this.depList.find(t => t.deptId == e).deptName
+      // 获取部门列表
+      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+      this.cascaderKey++
+      this.regulatoryDeptList = res1.data;
+    },
+
 
     // 公司选择
     async companyChange(e) {
@@ -625,7 +960,7 @@ export default {
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
 
-   
+
 
 
       delete param.establishDate
@@ -641,6 +976,7 @@ export default {
 };
 </script>
 <style>
+.cascader .el-cascader-panel .el-checkbox,
 .cascader .el-cascader-panel .el-radio {
   width: 100%;
   height: 100%;
@@ -650,6 +986,7 @@ export default {
   right: 10px;
 }
 
+.cascader .el-cascader-panel .el-checkbox__inner,
 .cascader .el-cascader-panel .el-radio__input {
   visibility: hidden;
 }
@@ -659,6 +996,72 @@ export default {
 }
 </style>
 <style lang="scss" scoped>
+// .process_orders_dialog ::v-deep .el-input__inner {
+//   width: 217px !important;
+// }
+.process_orders_dialog ::v-deep .el-dialog__body {
+  padding: 15px 35px;
+  border-top: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.process_orders_dialog ::v-deep .el-form-item {
+  margin-bottom: 15px;
+
+
+}
+
+.process_orders_dialog ::v-deep .el-form-item__label-wrap {
+  margin-left: 10px !important;
+}
+
+.process_orders_dialog ::v-deep .el-form-item__content {
+  margin-left: 102px !important;
+}
+
+
+.attach_btn {
+  width: 88px;
+  height: 32px;
+  line-height: 2;
+  color: #2F7EF5;
+  border-radius: 2px 2px 2px 2px;
+  border: 1px solid #2F7EF5;
+}
+
+.place_item {
+  position: relative;
+
+  .place_btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+    border-radius: 50%;
+    color: #fff;
+    background-color: #d01d1d;
+    font-weight: 800;
+    cursor: pointer;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 14px;
+
+    &.btn1 {
+      background-color: #2f7ef5;
+    }
+
+
+  }
+
+
+
+
+}
+
+
 .params {
   display: flex;
 }
