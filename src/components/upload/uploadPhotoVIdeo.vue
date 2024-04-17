@@ -4,8 +4,8 @@
     <el-upload :class="{ uploadHide: isuploadHide, 'new_style': atmParams.newStyle }" :action="actionUrl"
       :headers="headersToken" name="files" enctype="multipart/form-data" :list-type="listType" class="companyLogo-img"
       :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData" :accept="atmAccepts"
-      :before-upload="beforeUpload" :before-remove="removeFn"	 :on-preview="imagePreview" :on-remove="removeImage" :on-success="isSuccess"
-      :on-exceed="handleExceed">
+      :before-upload="beforeUpload" :before-remove="removeFn" :on-preview="imagePreview" :on-remove="removeImage"
+      :on-success="isSuccess" :on-exceed="handleExceed">
 
       <template v-if="objParams.type == 2" #file="{ file }">
         <div class="video_item">
@@ -85,7 +85,7 @@ export default {
       },
       atmParams: this.objParams,
       atmLimit: 999,
-      atmAccepts: "",
+      // atmAccepts: "",
       describe: "",
       fileList: [],
       listType: "picture-card",
@@ -136,13 +136,32 @@ export default {
     }
 
   },
+
+  computed: {
+    // 限制只传图片或者视频
+    atmAccepts() {
+      if (!this.atmData || !this.atmData.type) {
+        return ''
+      }
+
+      if (this.atmData.type==1) {
+        return 'image/*'
+      }
+
+      if (this.atmData.type==2) {
+        return 'video/*'
+      }
+
+    }
+  },
+
   // 组件加载时调用该钩子,只执行一次
   mounted() {
     this.renderFileList();
 
   },
   methods: {
-    removeFn(file){
+    removeFn(file) {
       // 删除图片
       this.removeFile(file)
     },
@@ -152,6 +171,7 @@ export default {
     },
     // 上传文件前对类型和大小进行过滤
     beforeUpload(file) {
+
       // 获取上传文件的类型
       //   let fileType = file.name.replace(/.+\./, "");
       //   let fileSize = file.size / 1024 / 1024 < this.atmParams.atmSize;
@@ -173,10 +193,11 @@ export default {
     },
     // 删除图片后的操作
     removeImage(file, fileList) {
-      console.log({
-        file,
-        fileList
-      })
+      // console.log({
+      //   file,
+      //   fileList
+      // })
+      this.fileList = fileList
       if (this.isChange) {
         this.$emit("returnResDel", { ...file, different: this.different, subscript: this.subscript, Index: this.Index });
       } else {
@@ -222,7 +243,7 @@ export default {
 
     removeFile(file) {
       if (file.response) {
-        file =  { ...file, ...file.response.data }
+        file = { ...file, ...file.response.data }
       }
       reqRoadAreaFacilitiesRemove(file.id).then(res => {
         if (res.code == 200) {

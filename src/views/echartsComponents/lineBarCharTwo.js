@@ -37,6 +37,9 @@ export default {
                     emphasis: { focus: 'series' },
                     animationDuration: 2500,
                     animationEasing: 'cubicInOut',
+                    itemStyle: {
+                        color: colorList[index] 
+                    },
                     lineStyle: {
                         width: 4,
                         color: `rgba(${rgb.r},${rgb.g},${rgb.b},1)`
@@ -128,7 +131,7 @@ export default {
         echarts.init(this.$el).setOption(option);
     },
 
-    setData(xData2,yData2){
+    setData(xData2, yData2) {
         xData = xData2
         yData = yData2
     },

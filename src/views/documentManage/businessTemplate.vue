@@ -41,7 +41,7 @@
                     <el-form-item label="分类" prop="model">
                         <el-select @change="changeMode" v-model="form.model" placeholder="请选择">
                             <el-option v-for="item in typeList" :key="item.dictValue" :label="item.dictLabel"
-                                :value="item.dictValue">
+                                 :value="item.dictValue">
                             </el-option>
                         </el-select>
                     </el-form-item>

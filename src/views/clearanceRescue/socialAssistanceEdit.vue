@@ -387,7 +387,7 @@
                     <el-row style="padding:15px; display: flex;justify-content: center;align-items: center;">
 
                         <el-button @click="$router.go(-1)">取消</el-button>
-                        <el-button type="primary" @click="submit('queryForm',5)">提交审核</el-button>
+                        <el-button type="primary" @click="submit('queryForm', 5)">提交审核</el-button>
                         <el-button type="primary" @click="submit('queryForm')">暂存</el-button>
                     </el-row>
 
@@ -578,6 +578,7 @@ export default {
                     this.ruleForm.rescueCostList[0].excessAmount = this.ruleForm.excessAmount
                     this.ruleForm.rescueCostList[0].totalCost = this.ruleForm.totalCost
 
+
                     if (type) {
                         this.ruleForm.status = 5
                     }
@@ -668,41 +669,48 @@ export default {
             // 处理清障人员(社会救援的清障人员都是一样的 所以只需要拿第一个)
             res.data.personnelList = res.data.clearanceVehicleList[0].clearancePersonList.map(t => t.userId)
 
-            res.data.basePrice = res.data.rescueCostList[0].basePrice
-            res.data.excessAmount = res.data.rescueCostList[0].excessAmount
-            res.data.totalCost = res.data.rescueCostList[0].totalCost
-
-            // 处理照片
-            let beforeObj = res.data.nodeList.find(t => t.rStatus == 0)
-            let afterObj = res.data.nodeList.find(t => t.rStatus == 1)
-            this.beforeRid = beforeObj.id
-            this.afterRid = afterObj.id
-
-            if (beforeObj.fileList && beforeObj.fileList.length > 0) {
-                this.beforePhoto = beforeObj.fileList.filter(t => {
-                    t.url = this.imgUrl + t.fileUrl
-                    return t.type == 1
-                })
-                this.beforeVideo = beforeObj.fileList.filter(t => {
-                    t.url = this.imgUrl + t.fileUrl
-                    return t.type == 2
-                })
+            if (res.data.rescueCostList[0]) {
+                res.data.basePrice = res.data.rescueCostList[0].basePrice
+                res.data.excessAmount = res.data.rescueCostList[0].excessAmount
+                res.data.totalCost = res.data.rescueCostList[0].totalCost
             }
 
-            if (afterObj.fileList && afterObj.fileList.length > 0) {
 
-                this.afterPhoto = afterObj.fileList.filter(t => {
-                    t.url = this.imgUrl + t.fileUrl
-                    return t.type == 1
-                })
-                this.afterVideo = afterObj.fileList.filter(t => {
-                    t.url = this.imgUrl + t.fileUrl
-                    return t.type == 2
-                })
+            if (res.data.nodeList) {
 
+                // 处理照片
+                let beforeObj = res.data.nodeList.find(t => t.rStatus == 0)
+                let afterObj = res.data.nodeList.find(t => t.rStatus == 1)
+                this.beforeRid = beforeObj.id
+                this.afterRid = afterObj.id
+
+                if (beforeObj.fileList && beforeObj.fileList.length > 0) {
+                    this.beforePhoto = beforeObj.fileList.filter(t => {
+                        t.url = this.imgUrl + t.fileUrl
+                        return t.type == 1
+                    })
+                    this.beforeVideo = beforeObj.fileList.filter(t => {
+                        t.url = this.imgUrl + t.fileUrl
+                        return t.type == 2
+                    })
+                }
+
+                if (afterObj.fileList && afterObj.fileList.length > 0) {
+
+                    this.afterPhoto = afterObj.fileList.filter(t => {
+                        t.url = this.imgUrl + t.fileUrl
+                        return t.type == 1
+                    })
+                    this.afterVideo = afterObj.fileList.filter(t => {
+                        t.url = this.imgUrl + t.fileUrl
+                        return t.type == 2
+                    })
+
+                }
             }
 
-   
+
+
 
 
 

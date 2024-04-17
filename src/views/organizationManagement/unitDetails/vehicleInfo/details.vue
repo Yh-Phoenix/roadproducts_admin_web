@@ -247,7 +247,7 @@ import {
   getSystemDeptLists,
 } from "@/api/common.js";
 import upload from "@/components/upload/upload";
-import { TreeDept } from "@/api/system/dept";
+import { TreeSelfDept } from "@/api/system/dept";
 
 export default {
   components: { upload },
@@ -419,7 +419,7 @@ export default {
       //   type: "101",
       // });
       // console.log(this.crow.deptId);
-      const res1 = await TreeDept(crow.deptId || this.crow.deptId);
+      const res1 = await TreeSelfDept(crow.deptId || this.crow.deptId);
       this.DWList = res1.data;
       // console.log(this.DWList);
       const res5 = await getDeptList({ parentId: 100, status: 0 });

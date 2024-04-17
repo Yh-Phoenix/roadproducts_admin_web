@@ -10,6 +10,34 @@ export function getCompanyList() {
 }
 
 
+//清障救援-补录数据
+export function updateData(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/updateData`,
+    method: 'PUT',
+    data
+  })
+}
+
+
+//生成清障记录
+export function generateClearanceRecord(id) {
+  return request({
+    url: `/roadProducts/clearanceRescue/generateClearanceRecord/${id}`,
+    method: 'get',
+  })
+}
+
+//系统计算清障服务费
+export function getCostCount(data) {
+  return request({
+    url: `/roadProducts/clearanceRescueCost/getCostCount`,
+    method: 'POST',
+    data
+  })
+}
+
+
 //修改清障救援(新修改清障工单详情接口 目前用来改社会救援工单)
 export function clearanceRescue_v1Edit(data) {
   return request({
@@ -20,7 +48,7 @@ export function clearanceRescue_v1Edit(data) {
 }
 
 //获取部门及部门下的中队集合
-export function getDepartmentAndSquadron({ancestors}) {
+export function getDepartmentAndSquadron({ ancestors }) {
   return request({
     url: `/system/dept/getOrgTree?ancestors=${ancestors}&isFilter=false`,
     method: 'get',
@@ -50,7 +78,7 @@ export function cancelClearanceRescueList(data) {
 // 删除清障救援列表
 export function delClearanceRescueList(data) {
   return request({
-    url: '/roadProducts/clearanceRescue/remove?ids='+data,
+    url: '/roadProducts/clearanceRescue/remove?ids=' + data,
     method: 'DELETE',
   })
 }
@@ -103,11 +131,11 @@ export function getInfo(id) {
   })
 }
 // 修改清障记事
-export function changeReCord(data){
-  return  request({
-    url:'/roadProducts/clearanceRescue/saveClearanceRecord',
+export function changeReCord(data) {
+  return request({
+    url: '/roadProducts/clearanceRescue/saveClearanceRecord',
     data,
-    method:"post"
+    method: "post"
   })
 }
 // 清障救援管理新增
@@ -144,7 +172,7 @@ export function updateStatus(data) {
 }
 
 // 新增 修改 删除开票三合一
-export function changeInvoice(data,type) {
+export function changeInvoice(data, type) {
   return request({
     url: `/roadProducts/invoice/${type}`,
     method: 'post',

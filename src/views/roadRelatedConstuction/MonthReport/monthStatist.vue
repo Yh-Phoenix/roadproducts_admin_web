@@ -17,7 +17,7 @@
                 </el-date-picker>
             </el-form-item>
             <el-form-item label="月份" prop="companyDesc">
-                <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择"
+                <el-date-picker :clearable="false"  :editable="false"   v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择"
                     :picker-options="pickerOptions">
                 </el-date-picker>
             </el-form-item>
@@ -86,23 +86,54 @@ export default {
                 },
                 datas: [],
             },
+            // columns: [
+            //     { field: "companyName", title: "公司名称", align: "center" },
+            //     { field: "projectName", title: "项目名称", align: "center" },
+            //     { field: "type", title: "项目类型", align: "center" },
+            //     { field: "shb", title: "涉路施工初步审核表", align: "center" },
+            //     { field: "sgfa", title: "施工方案", align: "center" },
+            //     { field: "yjya", title: "应急预案", align: "center" },
+            //     { field: "apbg", title: "安评报告", align: "center" },
+            //     { field: "pbcxy", title: "赔补偿协议", align: "center" },
+            //     { field: "zxyj", title: "专家咨询意见", align: "center" },
+            //     { field: "servicesAmount", title: "涉路施工协调服务费(万元)", align: "center" },
+            //     { field: "compAmount", title: "路产赔补偿费(万元)", align: "center" },
+            //     { field: "occupyCompAmount", title: "公路资源站(利)用补偿费(万元)", align: "center" },
+            //     { field: "lossCompAmount", title: "通行费损失补偿(万元)", align: "center" },
+            //     { field: "createTime", title: "办理时间", align: "center" },
+            //     { field: "license", title: "行政许可决定书", align: "center" },
+            // ],
+
             columns: [
                 { field: "companyName", title: "公司名称", align: "center" },
-                { field: "projectName", title: "项目名称", align: "center" },
-                { field: "type", title: "项目类型", align: "center" },
-                { field: "shb", title: "涉路施工初步审核表", align: "center" },
-                { field: "sgfa", title: "施工方案", align: "center" },
-                { field: "yjya", title: "应急预案", align: "center" },
-                { field: "apbg", title: "安评报告", align: "center" },
-                { field: "pbcxy", title: "赔补偿协议", align: "center" },
-                { field: "zxyj", title: "专家咨询意见", align: "center" },
-                { field: "servicesAmount", title: "涉路施工协调服务费(万元)", align: "center" },
-                { field: "compAmount", title: "路产赔补偿费(万元)", align: "center" },
-                { field: "occupyCompAmount", title: "公路资源站(利)用补偿费(万元)", align: "center" },
-                { field: "lossCompAmount", title: "通行费损失补偿(万元)", align: "center" },
-                { field: "createTime", title: "办理时间", align: "center" },
-                { field: "license", title: "行政许可决定书", align: "center" },
+                { field: "totalCount", title: "项目总数", align: "center" },
+                { field: "completedCount", title: "已办理项目", align: "center" },
+                { field: "inProcessCount", title: "办理中项目", align: "center" },
+                {
+                    title: "当月涉路施工情况",
+                    align: "center",
+                    children: [
+                        { field: "serviceAmount", title: "涉路施工协调服务费(万元)", align: "center" },
+                        { field: "claimAmount", title: "路产赔补偿费(万元)", align: "center" },
+                        { field: "occupyClaimAmount", title: "公路资源站(利)用补偿费(万元)", align: "center" },
+                        { field: "tollClaimAmount", title: "通行费损失补偿(万元)", align: "center" },
+                        { field: "totalAmount", title: "总收入(万元)", align: "center" },
+                    ]
+                },
+                {
+                    title: "截止至当月累计涉路施工情况",
+                    align: "center",
+                    children: [
+                        { field: "sumServiceAmount", title: "涉路施工协调服务费(万元)", align: "center" },
+                        { field: "sumClaimAmount", title: "路产赔补偿费(万元)", align: "center" },
+                        { field: "sumOccupyClaimAmount", title: "公路资源站(利)用补偿费(万元)", align: "center" },
+                        { field: "sumToliClaimAmount", title: "通行费损失补偿(万元)", align: "center" },
+                        { field: "sumTotalAmount", title: "总收入(万元)", align: "center" },
+                    ]
+                },
+
             ],
+
             // 限制月份选择器
             pickerOptions: {
                 disabledDate(time) {
@@ -136,7 +167,11 @@ export default {
             }
         },
         async getData() {
+
             this.table.loading = true
+
+
+
             if (this.month) {
                 this.formInline.timeType = 'MONTH'
                 this.formInline.statDateStr = this.month

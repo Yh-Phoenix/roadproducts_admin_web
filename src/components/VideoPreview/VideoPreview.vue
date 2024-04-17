@@ -20,8 +20,8 @@
             [{{ rowMap.title }}] {{ rowMap.vehcli }}
           </span>
 
-          <el-select ref="searchSelect" :popper-class="'type_popper'" :filter-method="handleInput" v-model="maintenanceType"
-            placeholder="请选择维护类型" filterable clearable>
+          <el-select ref="searchSelect" :popper-class="'type_popper'" :filter-method="handleInput"
+            v-model="maintenanceType" placeholder="请选择维护类型" filterable clearable>
             <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
               :value="dict.label" />
           </el-select>
@@ -112,10 +112,14 @@ export default {
 
   watch: {
 
-
-
-    show() {
-      this.isShow = this.show;
+    show(n) {
+      this.isShow = n;
+      // 如果关闭了弹窗 对应的插件弹窗也需要隐藏
+      if (!n) {
+        oWebControl.JS_HideWnd();
+        
+        oWebControl = undefined
+      }
     },
     videoMap: {
       handler(newName, oldName) {
@@ -133,7 +137,7 @@ export default {
       isShow: this.show,
       rowMap: this.videoMap,
       indexCodeList: [],
-
+      timer:null,
 
     };
   },
@@ -151,7 +155,7 @@ export default {
       video_h = this.height
       let that = this;
       that.getData();
-      setTimeout(() => {
+      this.timer = setTimeout(() => {
         $(window).resize(function () {
           if (oWebControl != null) {
             oWebControl.JS_Resize(video_w, video_h);
@@ -165,7 +169,7 @@ export default {
           }
         });
         // console.log(this.indexCodeList)
-      }, 800);
+      }, 80);
     });
 
   },

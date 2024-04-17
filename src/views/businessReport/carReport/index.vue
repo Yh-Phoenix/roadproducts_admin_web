@@ -10,8 +10,7 @@
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-form-item label="公司类型" prop="companyId" v-show="typeShow">
-            <el-select v-model="companyType" clearable placeholder="请选择"
-              @change="value => companyChange(value, 'type')">
+            <el-select v-model="companyType" clearable placeholder="请选择" @change="value => companyChange(value, 'type')">
               <!-- <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                 :value="item.deptId"></el-option> -->
               <el-option v-for="(item, index) in depList" :key="index" :label="item.dictLabel"
@@ -51,12 +50,11 @@
       <!-- 表格数据 -->
       <div>
         <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-        <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize
-          max-height="700" @page-change="handlePageChange" :loading="table.loading" :columns="columns"
-          :data="table.datas" :row-config="{ isHover: true }" @cell-click="cellClickEvent" class="mytable-scrollbar">
+        <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="700"
+          @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas"
+          :row-config="{ isHover: true }" @cell-click="cellClickEvent" class="mytable-scrollbar">
           <template #operation="{ row }">
-            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)"
-              style="cursor: pointer;color: #1890ff;">详情</span>
+            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)" style="cursor: pointer;color: #1890ff;">详情</span>
           </template>
         </vxe-grid>
       </div>
@@ -109,8 +107,7 @@
           @cell-click="cellClickEvent" class="mytable-scrollbar">
 
           <template #operation="{ row }">
-            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)"
-              style="cursor: pointer;color: #1890ff;">详情</span>
+            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)" style="cursor: pointer;color: #1890ff;">详情</span>
           </template>
         </vxe-grid>
       </div>
@@ -120,7 +117,7 @@
 
 <script>
 import { getCarNumReport, getCarMileage } from '@/api/businessReport/index.js'
-import { getDeptList, getDeptListByOurSelf, getSystemDeptListsByAncest,getDeptListByUser } from "@/api/common.js";
+import { getDeptList, getDeptListByOurSelf, getSystemDeptListsByAncest, getDeptListByUser } from "@/api/common.js";
 import { getDicts } from '@/api/system/dict/data'
 export default {
   data() {
@@ -405,9 +402,18 @@ export default {
       ],
 
       // 判断是否是公司
-      isCompany: true
+      isCompany: true,
+
+
     };
   },
+
+  computed: {
+    filteredData() {
+      return this.formInline.companyId ? this.table.datas.filter(item => item.companyId == this.formInline.companyId) : this.table.datas;
+    }
+  },
+
   watch: {
     'formInline.resource': {
       handler(news) {
@@ -415,7 +421,9 @@ export default {
           this.formInline.date = []
         }
       }
-    }
+    },
+
+
   },
   mounted() {
 
@@ -742,7 +750,7 @@ export default {
       if (type == 'type') {
         this.formInline.companyType = value
         // const res = await getDeptList({ parentId: value, status: 0 });
-        const res = await getDeptListByUser({orgType:value})
+        const res = await getDeptListByUser({ orgType: value })
         this.formInline.companyId = null
         this.formInline.deptId = null
         this.departList = res.data;
@@ -823,6 +831,23 @@ export default {
         ...this.formInline,
       };
       const res = await getCarNumReport(param);
+
+      // 用来做数据过滤 选择了公司时(选择框状态下 不是点击表格中的公司从而选中的公司) 只显示一个数据 而不是显示全部部门
+      if (param.companyId && !this.deptShow) {
+
+        let obj = { ...res.data[res.data.length - 1] }
+        let arr = ['companyDesc', 'companyId', 'deptDesc', 'deptId']
+        arr.map(t => {
+          obj[t] = res.data[0][t]
+        })
+
+        res.data = [
+          { ...obj }
+        ]
+
+      }
+
+
       this.table.datas = res.data;
       this.table.loading = false;
       // const res2 = await getDictList({ dictType: "vehicle_class" });
@@ -834,6 +859,21 @@ export default {
         ...this.formInline,
       };
       const res1 = await getCarMileage(param)
+
+      // 用来做数据过滤 选择了公司时(选择框状态下 不是点击表格中的公司从而选中的公司) 只显示一个数据 而不是显示全部部门
+      if (param.companyId) {
+        let obj = { ...res1.data[res1.data.length - 1] }
+        let arr = ['companyDesc', 'companyId', 'deptDesc', 'deptId']
+        arr.map(t => {
+          obj[t] = res1.data[0][t]
+        })
+
+        res1.data = [
+          { ...obj }
+        ]
+
+      }
+
       this.table1.datas = res1.data;
       this.table1.loading = false;
     },

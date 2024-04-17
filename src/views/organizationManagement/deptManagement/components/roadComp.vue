@@ -167,7 +167,7 @@
 </template>
   
 <script>
-import { deptManagementRoadList, getDeptListByUser, getDepartmentList } from "@/api/common";
+import { deptManagementRoadList, getDeptListByUser, getDepartmentList, getMainRoadInfoList } from "@/api/common";
 import { updateDeptRoad, saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel } from "@/api/propertyInfo";
 import {
     reqTVehicleInfoDel,
@@ -561,10 +561,30 @@ export default {
             const res1 = await getDepartmentList(v);
             this.DWList = res1.data || [];
 
-            this.getRoadNameList(v)
+            this.getMainRoadInfoList(v)
 
         },
 
+        // 获取台账主线路段列表
+        async getMainRoadInfoList(id) {
+            let { rows } = await getMainRoadInfoList({
+                pageNum: 1,
+                pageSize: 100,
+                ancestors: id,
+            })
+
+            this.dataList = rows
+            this.roadNameList = []
+            // 路段从主线列表接口拿
+            this.dataList.map(t => {
+                this.roadNameList.push({
+                    label: t.roadDesc,
+                    value: t.id,
+                })
+            })
+        },
+
+        // 获取管辖路段列表
         async getRoadNameList(v) {
 
             const res2 = await deptManagementRoadList({
@@ -591,6 +611,7 @@ export default {
             this.isShowAdd = true;
             this.title = '新增'
             this.reset()
+            this.getMainRoadInfoList()
         },
 
         // 列表删除按钮
@@ -644,7 +665,8 @@ export default {
                 // }
 
                 if (this.form.companyId) {
-                    this.getRoadNameList(this.form.companyId)
+                    this.getMainRoadInfoList(this.form.companyId)
+
                 }
 
 
@@ -669,7 +691,7 @@ export default {
                         t.endLocationKm = this.dataList[i].endLineKmLevel
                         t.endLocationM = this.dataList[i].endLineMLevel
 
-                    
+
 
                     }
                 })

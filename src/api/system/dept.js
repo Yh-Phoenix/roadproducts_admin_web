@@ -78,3 +78,10 @@ export function TreeDept(id){
     method:'get'
   })
 }
+// 获取本级及以下部门树
+export function TreeSelfDept(id){
+  return request({
+    url:`/system/user/deptTree?deptIdAndBelow=${id}`,
+    method:'get'
+  })
+}

@@ -4,8 +4,8 @@
 
     <el-tabs v-hasPermi="['clearanceRescue:query:monthReport']" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="清障信息" name="qzlb"></el-tab-pane>
-      <el-tab-pane label="清障月报" name="qzyb"></el-tab-pane>
-      <el-tab-pane label="清障日报" name="qzrb"></el-tab-pane>
+      <!-- <el-tab-pane label="清障月报" name="qzyb"></el-tab-pane> -->
+      <el-tab-pane label="清障统计" name="qzrb"></el-tab-pane>
     </el-tabs>
 
     <div v-show="activeName == 'qzlb'">
@@ -24,8 +24,9 @@
           </el-form-item>
 
           <el-form-item label="" prop="qzlxType">
-            <el-select v-model="formInline.qzlxType" placeholder="请选择清障类型">
-              <el-option v-for="item in dict.type.qzjy_xxly" :key="item.id" :label="item.label" :value="item.id">
+            <el-select v-model="formInline.qzlxType" clearable placeholder="请选择清障类型">
+              <el-option v-for="item in qzlxTypeList" :key="item.dictValue" :label="item.dictLabel"
+                :value="item.dictValue">
               </el-option>
             </el-select>
           </el-form-item>
@@ -134,6 +135,10 @@
 
 
           <el-row style="width: 50%;margin-bottom: 10px;">
+
+            <el-col :span="3">
+              <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
+            </el-col>
             <el-col :span="3">
               <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
             </el-col>
@@ -187,6 +192,11 @@
           </template>
           <template #option="{ row }">
             <el-row>
+
+              <el-col :span="8" v-if="row.status == '4' && row.isMendData == 1">
+                <el-button @click="toSupplementary(row.id)" type="text">补录</el-button>
+              </el-col>
+
               <el-col :span="8">
                 <el-button type="text" @click="handleDetail(row)">查看</el-button>
               </el-col>
@@ -590,7 +600,7 @@ import Daily from "./MonthReport/daily.vue";
 
 export default {
 
-  dicts: ["qzjy_qzlx"],
+  // dicts: ["qzjy_qzlx"],
 
   components: { VideoPreview, upload, ParamsCard, MonthReport, Daily },
   name: 'Query',
@@ -665,6 +675,8 @@ export default {
       // 详情弹窗数据绑定
       detailsDialogData: {},
 
+      // 清障类型列表
+      qzlxTypeList: [],
       fromRouterName: '',
       tableHeight: 500,
       analsis: 0,
@@ -936,6 +948,11 @@ export default {
     getDicts('qzjy_status').then(res => {
       this.statusList = res.data
     })
+
+    getDicts('qzjy_qzlx').then(res => {
+      this.qzlxTypeList = res.data
+    })
+
   },
   beforeRouteEnter(to, from, next) {
     next((vn) => {
@@ -959,6 +976,16 @@ export default {
     }
   },
   methods: {
+
+    toSupplementary(id) {
+      this.$router.push({
+        path: '/clearanceRescue/supplementary',
+        query: {
+          id
+        }
+      })
+    },
+
     // 导航栏改变
     handleClick(tab, e) {
       this.activeName = tab.name
@@ -973,12 +1000,18 @@ export default {
           return acc;
         }, {});
         if (!this.$route.query.qzlxType) {
-          filteredObj.qzlxType = null
+          filteredObj.qzlxType = undefined
         }
         if (this.$route.query.companyId) {
           filteredObj.companyId = Number(this.$route.query.companyId)
           this.companyChange(this.$route.query.companyId)
         }
+
+        // 跳转到日报
+        if (this.$route.query.tabName) {
+          this.activeName = this.$route.query.tabName
+        }
+
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
       } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
         this.formInline = {

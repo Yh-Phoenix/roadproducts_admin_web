@@ -17,7 +17,7 @@
                 </el-date-picker>
             </el-form-item>
             <el-form-item label="月份" prop="companyDesc">
-                <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择"
+                <el-date-picker :clearable="false"  :editable="false"  v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择"
                     :picker-options="pickerOptions">
                 </el-date-picker>
             </el-form-item>
@@ -208,11 +208,11 @@ export default {
             })
 
             // 总计 当月路赔情况 办结率
-            obj.thisHandleRate =  (obj.thisHandleCnt /obj.thisClaimCnt)*100 
+            obj.thisHandleRate = obj.thisClaimCnt ? (obj.thisHandleCnt / obj.thisClaimCnt) * 100 : 0
             // 总计 截止至当月累计情况 办结率
-            obj.sumHandleRate = (obj.sumUnHandleCnt / obj.sumClaimCnt )*100
+            obj.sumHandleRate = obj.sumClaimCnt ? (obj.sumUnHandleCnt / obj.sumClaimCnt) * 100 : 0
             // 总计 截止至当月累计情况 赔付率
-            obj.sumRate =  (obj.sumReceivedAmount / obj.sumTotalAmount)*100 
+            obj.sumRate = obj.sumTotalAmount ? (obj.sumReceivedAmount / obj.sumTotalAmount) * 100 : 0
 
 
             let arr = ['thisClaimCnt',

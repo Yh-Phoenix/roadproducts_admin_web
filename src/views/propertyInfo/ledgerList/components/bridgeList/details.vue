@@ -596,6 +596,8 @@ export default {
     },
     _returnResDel(items) {
       this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
+      console.log(items);
+      console.log(this.imgsList);
     },
     _returnRes1(row) {
       const obj = {
@@ -740,6 +742,8 @@ export default {
 
       if (this.imgsList.length != 0) this.ruleForm.pic = this.imgsList.map(t => t.attachId).join(',');
 
+
+
       // 校验是否存在填了一个桩号 另一个没填
       let flag = this.checkLineLevel()
 
@@ -765,8 +769,9 @@ export default {
           // this.ruleForm.companyId = this.$store.getters.userInfo.companyId
           // this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
           // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
-          this.ruleForm.relationId = this.ruleForm.relationId ? this.ruleForm.relationId : this.relationId
+          this.ruleForm.relationId = this.ruleForm.relationId ? this.ruleForm.relationId : this.relationId;
 
+          delete this.ruleForm.picList
 
           // console.log(this.ruleForm);
           reqRoadBridgeInfoAdd(this.ruleForm, this.reqUrl, mod)

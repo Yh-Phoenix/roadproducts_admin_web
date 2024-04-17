@@ -12,7 +12,8 @@
           <div style="padding:16px 30px">
             <!-- 工单编号行 -->
             <div class="base_t_title">
-              <img src="@/assets/message.png" class="b_t_t_img" />
+              <!-- <img src="@/assets/message.png" class="b_t_t_img" /> -->
+              <div class="b_t_t_type" v-if="detailInfo.clearanceTypeDesc">{{ detailInfo.clearanceTypeDesc }}</div>
               <div class="t_t_t_num">工单编号:{{ detailInfo.workNumber }}</div>
               <div class="b_t_t_status">{{ detailInfo.statusName }}</div>
             </div>
@@ -28,7 +29,7 @@
               <div class="b_t_b_left">
                 <el-row>
                   <!-- 主线路段 -->
-                  <el-col :span="12" v-if="detailInfo.roadSectionType == 1">
+                  <el-col :span="24" v-if="detailInfo.roadSectionType == 1">
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.direction">{{ detailInfo.section }}{{ detailInfo.locationKm ?
@@ -50,22 +51,22 @@
                     </div>
                   </el-col>
                   <!-- 连接线 -->
-                  <el-col :span="12" v-if="detailInfo.roadSectionType == 3">
+                  <el-col :span="24" v-if="detailInfo.roadSectionType == 3">
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.linkDesc">{{ detailInfo.linkDesc }}{{ detailInfo.locationKm ?
                         'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
-                    </div>
+                    </div>  
                   </el-col>
                   <!-- 其他 -->
-                  <el-col :span="12" v-if="detailInfo.roadSectionType == 4">
+                  <el-col :span="24" v-if="detailInfo.roadSectionType == 4">
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.direction">{{ detailInfo.direction }}{{ detailInfo.locationKm
                         ? 'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
                     </div>
                   </el-col>
-                  <el-col :span="12">
+                  <!-- <el-col :span="12">
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
                         <div class="left">清障类型:</div>
@@ -73,7 +74,7 @@
                           detailInfo.rescueVehicleList[0] && detailInfo.rescueVehicleList[0].qzLxName }}</div>
                       </div>
                     </div>
-                  </el-col>
+                  </el-col> -->
                   <el-col :span="12">
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
@@ -328,7 +329,7 @@
             </el-table-column>
             <el-table-column align="center" label="备注">
               <template slot-scope="scope">
-                <div v-if="scope.row.nodeObj">
+                <div v-if="scope.row.nodeObj" style="white-space: pre-line">
                   {{ scope.row.nodeObj.remark }}
                 </div>
                 <div v-else></div>
@@ -1174,10 +1175,6 @@ export default {
         res.data.rate = Number(res.data.rate)
       }
 
-      // 手动给发票子项加id
-      res.data.clearanceRescueInvoice.childList.map(t => {
-        t.id = Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10
-      })
 
       this.detailInfo = res.data;
       // 用来存储发票信息 方便修改发票信息
@@ -1185,14 +1182,25 @@ export default {
       // 被清车牌号集合
       this.bRescueLicensePlateList = this.detailInfo.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
 
-      this.tableData = this.detailInfo.clearanceRescueInvoice.childList.filter(t => t.status == 1)
+      if (res.data.clearanceRescueInvoice && res.data.clearanceRescueInvoice.childList) {
+        // 手动给发票子项加id
+        res.data.clearanceRescueInvoice.childList.map(t => {
+          t.id = Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10 + '' + Math.random() * 10
+        })
+
+        this.tableData = this.detailInfo.clearanceRescueInvoice.childList.filter(t => t.status == 1)
+
+
+      }
+
+
 
       if (res.data.rescueType != 2) {
         // 处理清障人员
         res.data.personList = res.data.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
       } else {
         // 社会救援只需要拿第一个就行 其他的都是相同的
-        res.data.personList = res.data.clearanceVehicleList[0].clearancePersonList.map(t=>t.name).join(',')
+        res.data.personList = res.data.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
       }
 
       // 清障记事
@@ -1490,6 +1498,15 @@ export default {
       .b_t_t_img {
         position: absolute;
         left: -12px;
+      }
+      .b_t_t_type{
+        width: 74px;
+        color:#FFDDB4;
+        font-weight: 900;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url('../../assets/images/v1.6_home/clearType.png') no-repeat;
       }
 
       .t_t_t_num {

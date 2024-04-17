@@ -130,7 +130,13 @@
                                         :percentage="roadData.patrolRate ? roadData.patrolRate * 1 : 0"
                                         :show-text=false></el-progress>
                                 </p>
-
+                                <div style="color: #FFF;font-size: 12px;display: flex;align-items: center" v-hasRole="['ycxch']">
+                                    <span>集团公司排名：</span>
+                                    <div
+                                        style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                        <span style="display: block; transform: skew(20deg);">01</span>
+                                    </div>
+                                </div>
 
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -161,7 +167,21 @@
                     </div>
                 </div>
                 <div class="left-bottom" v-loading="clearLoading">
-                    <HeaderTitle title="清障救援" />
+                    <HeaderTitle title="清障救援">
+
+                        <div v-hasRole="['ycxch']" @click="$router.push('/clearanceRescue/query')" style="position: absolute;right: 15px;top: 6px;width: 76px;height: 28px;line-height: 2;
+                    font-size: 14px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    border-radius: 999px;
+                    border: 1px solid #66c0ee;
+                    color: #66c0ee;
+                    background-color: #1769be;
+                    box-sizing: border-box;
+                    text-align: center;
+                ">明细</div>
+
+                    </HeaderTitle>
                     <div class="card_border">
                         <div class="clear-top" id="kuang">
                             <div class="clearTop_one">
@@ -227,7 +247,13 @@
                                     <el-progress color="#43eeec" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
                                         :show-text=false></el-progress>
-
+                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;" v-hasRole="['ycxch']">
+                                        <span>集团公司排名：</span>
+                                        <div
+                                            style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                            <span style="display: block; transform: skew(20deg);">01</span>
+                                        </div>
+                                    </div>
                                     <!-- <el-progress class="circle2" type="circle"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
                                         color="#4ffaf8" :stroke-width="4" :width="40"></el-progress> -->
@@ -261,7 +287,13 @@
                                     <el-progress color="#f4c157" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within30To40MinutesReach ? qzData.within30To40MinutesReach * 1 : 0"
                                         :show-text=false></el-progress>
-
+                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;" v-hasRole="['ycxch']">
+                                        <span>集团公司排名：</span>
+                                        <div
+                                            style="display: inline-block;width: 20px;height: 15px;background-color: #41EC96;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                            <span style="display: block; transform: skew(20deg);">02</span>
+                                        </div>
+                                    </div>
 
 
 
@@ -475,14 +507,24 @@
                                 <div class="rate_title">
                                     <span class="rate_text">办结率</span>
                                     <div class="progress_div">
+                                        <!-- <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
+                                            }}</span>% -->
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
                                         }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#43eeec" class="circle2"
-                                    style="width: 80%;margin: 8px auto;padding-bottom: 10px;"
+                                    style="width: 80%;margin: 8px auto 0px auto;padding-bottom: 10px; "
                                     :percentage="newPbcData.completionRate ? newPbcData.completionRate * 1 : 0"
                                     :show-text=false></el-progress>
+                                <div
+                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;" v-hasRole="['ycxch']">
+                                    <span>集团公司排名：</span>
+                                    <div
+                                        style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                        <span style="display: block; transform: skew(20deg);">01</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="rate-div" id="kuang">
                                 <div class="rate_title">
@@ -493,9 +535,17 @@
                                     </div>
                                 </div>
                                 <el-progress color="#f4c157" class="circle2"
-                                    style="width: 80%;margin: 8px auto;padding-bottom: 10px;"
+                                    style="width: 80%;margin: 8px auto 0px auto;padding-bottom: 10px; "
                                     :percentage="newPbcData.claimRate ? newPbcData.claimRate * 1 : 0"
                                     :show-text=false></el-progress>
+                                <div
+                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;" v-hasRole="['ycxch']">
+                                    <span>集团公司排名：</span>
+                                    <div
+                                        style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
+                                        <span style="display: block; transform: skew(20deg);">01</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -531,7 +581,8 @@
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">项目总数</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '项目总数')">{{ slsgData.totalCnt | formatNum }}</p>
+                                        @click="tableDialog('slsg', '项目总数')">{{ slsgData.totalCnt | formatNum }}<span
+                                            style="font-size: 14px;">起</span></p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -548,7 +599,8 @@
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">办理中项目</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '办理中项目')">{{ slsgData.processingCnt | formatNum }}
+                                        @click="tableDialog('slsg', '办理中项目')">{{ slsgData.processingCnt | formatNum }} <span
+                                            style="font-size: 14px;">起</span>
                                     </p>
 
                                     <!-- <div class="roadTop_div">
@@ -566,7 +618,8 @@
                                 <div class="pbcTop_one pbcTop_two">
                                     <span class="pbcTop_span">已办理项目</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '已办理项目')">{{ slsgData.processedCnt | formatNum }}
+                                        @click="tableDialog('slsg', '已办理项目')">{{ slsgData.processedCnt | formatNum }} <span
+                                            style="font-size: 14px;">起</span>
                                     </p>
 
 
@@ -585,7 +638,8 @@
                                 <div class="pbcTop_one pbcTop_three">
                                     <span class="pbcTop_span">赔(补)偿总收入</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '赔(补)偿总收入')">{{ slsgData.totalAmt | formatNum }}</p>
+                                        @click="tableDialog('slsg', '赔(补)偿总收入')">{{ slsgData.totalAmt | formatNum }} <span
+                                            style="font-size: 14px;">万元</span> </p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -672,7 +726,14 @@
                     <!-- 自定义title -->
                     <div slot="title" class="header-title">
                         <span class="title-text">{{ tableDialogTitle }} </span>
-                        <span class="title-close" @click="handleCloseTableDialogVisible">x</span>
+                        <div class="title_right">
+
+
+                            <span v-if="['10分钟出发率', '40分钟到达率', '平均作业时间'].includes(tableDialogTitle)" @click="goAnalysis"
+                                class="indicator_analysis">指标分析</span>
+
+                            <span @click="handleCloseTableDialogVisible" class="title-close">x</span>
+                        </div>
                     </div>
 
                     <div class="table_div">
@@ -714,7 +775,6 @@ import * as echarts from 'echarts';
 import HeaderTitle from '@/components/HeaderTitle/index2.vue'
 import moment from "moment";
 import { getDicts } from '@/api/system/dict/data'
-
 import {
     getClaim,
     getRoadConstruct,
@@ -731,17 +791,18 @@ import {
 import { getDeptList, getDeptListByUser, getDepartmentList2 } from '@/api/common.js'
 import { getInfo, reqGetCount, clearRescuePosition, getAverageTime } from '@/api/clearanceRescue/index.js'
 import { getStatTotalList, getStatCompanyByType } from '@/api/roadRelatedConstuction/index.js'
-
 import { gettReportRoadInfo } from '@/api/roadSecurity/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import AnaysisTable from '@/components/AnaysisTable/index2.vue'
-import chinaJSON from '@/utils/sx.json'
+// import chinaJSON from '@/utils/sx.json'
 import { vehicleMaintenanceRemind } from "@/api/home";
 import { getComplateRateTable } from '@/api/compensationStatistics'
-import StationPosition from './stationPosition.json'
 import xc_car2 from '../assets/images/v1.6_home/xc_car2.png'
 import qz_car2 from '../assets/images/v1.6_home/qz_car2.png'
 import axios from 'axios';
+
+import cityBoundaryData2 from '@/utils/map/cityBoundaryData.json'
+import provinceBoundaryData from '@/utils/map/provinceBoundaryData.json'
 
 
 
@@ -773,6 +834,7 @@ export default {
             // 当前弹窗对象
             infoWindow: null,
             mapCenter: [112.55, 37.87],//地图中心
+            mapZoom:7,
             events: {
                 init: this.mapInit
             },//地图事件
@@ -927,7 +989,7 @@ export default {
             }],
 
             // 时间筛选
-            paramsRadio: 'MONTH',
+            paramsRadio: 'YEAR',
             paramsStartTime: '',
             paramsEndTime: '',
             // 是否是通过多选框选择的时间
@@ -942,7 +1004,7 @@ export default {
             isPower: false,
             formInline: {
                 companyType: '',//公司类型id
-                timeType: 'MONTH',
+                timeType: 'YEAR',
                 ancestors: '', //公司id
                 orgId: '', //中队id
             },
@@ -1010,6 +1072,13 @@ export default {
     },
     mounted() {
 
+        
+        if (this.$store.getters.roles.includes("ycxch")) {
+            // 运城现场会账号就需要改成运城(永济市)中心点
+            this.mapCenter = [111.009,35.103]
+            this.mapZoom = 8.8
+        }
+
         // 地图弹窗窗口的图标点击事件
         window.icon_click = function (type) {
             // console.log(type);
@@ -1039,11 +1108,15 @@ export default {
         // this.getinWorkOrderData()
         // this.getData();
         // this.getCountData();
-        this.getRoadPie()
-        this.getClearPie()
-        this.getRoadconstructionPie()
-        this.getPbcData()
-        this.getPbcTableData()
+        // 业务数据查询集中到filterQueryFn
+        // this.getRoadPie()
+        // this.getClearPie()
+        // this.getRoadconstructionPie()
+        // this.getPbcData()
+        // this.getPbcTableData()
+
+        this.filterQueryFn()
+
         // 获取公司类型
         this.getDptData()
 
@@ -1079,6 +1152,16 @@ export default {
     },
     methods: {
 
+        // 跳转清障日报
+        goAnalysis() {
+            this.$router.push({
+                path: 'clearanceRescue/query',
+                query: {
+                    tabName: 'qzrb'
+                }
+            })
+        },
+
         // 地图初始化函数
         mapInit(o) {
             this.map = new AMap.Map('container', {
@@ -1086,8 +1169,8 @@ export default {
                 viewMode: '3D', // 地图模式
                 resizeEnable: true, //是否监控地图容器尺寸变化
                 //小 右 上
-                center: [112, 37.83499],//地图中心点
-                zoom: 7,//级别
+                center: this.mapCenter ,//地图中心点
+                zoom: this.mapZoom,//级别
                 expandZoomRange: true,
                 zooms: [7, 20],
                 showLabel: true,
@@ -1095,8 +1178,7 @@ export default {
                 disableSocket: true,
                 // 获取当前地图标注的显示顺序 130 以上省外文字会显示
                 labelzIndex: 100,
-                mapStyle: "amap://styles/1e2ca951d7b9d2342a4e1d1e9d12e53f", //自定义地图样式
-
+                mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02", //自定义地图样式
             });
             console.log(this.map)
             this.$nextTick(() => {
@@ -1118,22 +1200,15 @@ export default {
             let opts = {
                 subdistrict: 1,   //获取边界不需要返回下级行政区
                 extensions: 'all',  //返回行政区边界坐标组等具体信息
-                level: 'province'  //province:省 city：市
+                level: 'city'  //province:省 city：市
             }
             let district = new AMap.DistrictSearch(opts)
             let polygons = []
-            // district.setLevel('山西省')
+            district.setLevel('山西省')
+            district.setSubdistrict(1)
+
 
             district.search("山西省", (status, result) => {
-
-                // if (!result) {
-                //     axios.get('https://restapi.amap.com/v3/config/district?key=d2e74f353c3964dac3d481e320f87361&keywords=山西省&subdistrict=2').then(res => {
-                //         console.log(res);
-                //         result
-                //     })
-
-                // }
-
                 map.remove(polygons)//清除上次结果
                 polygons = [];
                 let bounds = result.districtList[0].boundaries;
@@ -1141,21 +1216,21 @@ export default {
                 let cityBoundaryData = result.districtList[0].districtList;     // 市级边界数据数组
 
                 if (bounds) {
-                    for (let i = 0, l = bounds.length; i < l; i++) {
-                        //生成行政区划polygon
-                        let polygon = new AMap.Polygon({
-                            strokeWeight: 1,
-                            path: bounds[i],
-                            fillColor: '#2070ed',
-                            strokeColor: '#2070ed',
-                            fillOpacity: 1,
+                    // for (let i = 0, l = bounds.length; i < l; i++) {
+                    //     //生成行政区划polygon
+                    //     let polygon = new AMap.Polygon({
+                    //         strokeWeight: 1,
+                    //         path: bounds[i],
+                    //         fillColor: '#2070ed',
+                    //         strokeColor: '#2070ed',
+                    //         fillOpacity: 1,
 
 
-                        });
-                        polygons.push(polygon);
-                        polygon.setMap(map);
+                    //     });
+                    //     polygons.push(polygon);
+                    //     polygon.setMap(map);
 
-                    }
+                    // }
                 }
                 // map.add(polygons)
                 map.setFitView(polygons);//视口自适应
@@ -1242,10 +1317,10 @@ export default {
                         // 然后给每个市级模块填充颜色
                         var cityPolygon = new AMap.Polygon({
                             path: boundaries, // 市级行政区边界数据
-                            strokeColor: '#5eb5f4',
+                            strokeColor: '#fff',
                             strokeWeight: 1,
                             fillColor: '#2070ed',
-                            fillOpacity: 1
+                            fillOpacity: 0
                         });
                         cityPolygon.setMap(map);
 
@@ -1254,68 +1329,29 @@ export default {
 
                     })
 
-                    // 添加市名标签
-                    var cityName = new AMap.Text({
-                        text: cityData.name,  // 市名
-                        position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
-                        offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
-                        style: {
-                            color: '#fff',
-                            fontSize: 10,
-                            backgroundColor: '#2070ed',
-                            border: 'none',
-                            zIndex: 9,
+                    // // 添加市名标签
+                    // var cityName = new AMap.Text({
+                    //     text: cityData.name,  // 市名
+                    //     position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
+                    //     offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
+                    //     style: {
+                    //         color: '#fff',
+                    //         fontSize: 10,
+                    //         backgroundColor: '#2070ed',
+                    //         border: 'none',
+                    //         zIndex: 9,
 
-                        }
-                    });
-                    cityName.setMap(map);
+                    //     }
+                    // });
+                    // cityName.setMap(map);
+                    //     }
+                    // });
+                    // cityName.setMap(map);
 
                 });
                 // map.setFitView(polygons);//视口自适应
 
             })
-            // 高速路线绘画
-            let coordinateGroup = new AMap.OverlayGroup();
-		    this.map.add(coordinateGroup);
-            let coordinateList = JSON.parse(JSON.stringify(StationPosition))
-            coordinateGroup.clearOverlays()
-            for (const x in coordinateList) {
-                let coordinate = coordinateList[x];
-                let site = coordinate.coordinateSet;
-                let arr = JSON.parse(site)
-                let path = arr;
-                let polyline = new AMap.Polyline({
-                    path: path,
-                    isOutline: true,
-                    outlineColor: '#ffeeff',
-                    borderWeight: 1,
-                    strokeColor: '#ffeeff',
-                    strokeOpacity: 1,
-                    strokeWeight: 1,
-                    // 折线样式还支持 'dashed'
-                    strokeStyle: "solid",
-                    // strokeStyle是dashed时有效
-                    strokeDasharray: [10, 5],
-                    cursor: 'pointer',
-                    lineJoin: 'round',
-                    lineCap: 'round',
-                    zIndex: 50,
-                })
-                coordinateGroup.addOverlay(polyline);
-            }
-
-
-            // // 重新绘制地图的路线
-            // var polyline = new AMap.Polyline({
-            //     path: boundaries[0], // 新的路线经纬度坐标点
-            //     strokeColor: '#fc0', // 线条颜色
-            //     strokeWeight: 6, // 线条宽度
-            //     strokeOpacity: 0.7 // 线条透明度
-            // });
-            // map.add(polyline); // 添加到地图上
-
-
-
             this.$nextTick(() => {
                 setTimeout(() => {
 
@@ -1332,6 +1368,8 @@ export default {
 
         // 设置弹窗折线图的配置项
         setDialogOption(xData, yData) {
+
+
             this.$nextTick(() => {
 
                 const chartDom = document.getElementById('line_chart');
@@ -1345,6 +1383,7 @@ export default {
                         right: '30px',
                         bottom: '50px',
                         left: '40px',
+                        containLabel: true // 自动适应标签内容
                     },
                     tooltip: {
                         trigger: 'axis',
@@ -1376,14 +1415,14 @@ export default {
                             color: 'rgba(255,255,255,0.7)'
                         },
                     },
-                    dataZoom: [{
-                        type: 'inside', //1平移 缩放
-                        throttle: '50', //设置触发视图刷新的频率。单位为毫秒（ms）。
-                        minValueSpan: 6, //用于限制窗口大小的最小值,在类目轴上可以设置为 5 表示 5 个类目
-                        start: 1, //数据窗口范围的起始百分比 范围是：0 ~ 100。表示 0% ~ 100%。
-                        end: 10, //数据窗口范围的结束百分比。范围是：0 ~ 100。
-                        zoomLock: true, //如果设置为 true 则锁定选择区域的大小，也就是说，只能平移，不能缩放。
-                    }],
+                    // dataZoom: [{
+                    //     type: 'inside', //1平移 缩放
+                    //     throttle: '50', //设置触发视图刷新的频率。单位为毫秒（ms）。
+                    //     minValueSpan: 1, //用于限制窗口大小的最小值,在类目轴上可以设置为 5 表示 5 个类目
+                    //     start: 1, //数据窗口范围的起始百分比 范围是：0 ~ 100。表示 0% ~ 100%。
+                    //     end: 10, //数据窗口范围的结束百分比。范围是：0 ~ 100。
+                    //     zoomLock: false, //如果设置为 true 则锁定选择区域的大小，也就是说，只能平移，不能缩放。
+                    // }],
                     xAxis: {
                         type: 'category',
                         data: xData,
@@ -1401,8 +1440,10 @@ export default {
                         },
                         axisLabel: {
                             fontFamily: 'DIN Alternate-Bold, DIN Alternate',
-                            interval: 0,
-                            rotate: 30
+                            rotate: 30,
+                            interval: 0, // 0 表示显示所有标签
+                            minInterval:1,
+
                         },
                     },
                     yAxis: {
@@ -1529,10 +1570,14 @@ export default {
                     const res = await getAverageTime(propsObj)
                     let arrx = []
                     let arry = []
+
+      
                     res.data.map((item) => {
                         arrx.push(item.name)
                         arry.push(item.data)
                     })
+
+
 
                     this.setDialogOption(arrx, arry)
 
@@ -2667,6 +2712,7 @@ export default {
                     info.startTime = '-'
                 }
             }
+            console.log(data?.inWorkVehicleList[0]?.vehicleIndexCode);
             const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
             info.id = data.id
             info.speed = res2.data[0]?.speed
@@ -3456,13 +3502,30 @@ export default {
                     font-weight: bold;
                 }
 
-                .title-close {
-                    border-radius: 50%;
-                    border: 1px solid #2F7EF5;
-                    color: #2F7EF5;
-                    padding: 0 8px;
-                    text-align: center;
-                    cursor: pointer;
+                .title_right {
+                    display: flex;
+
+                    .title-close {
+                        border-radius: 50%;
+                        border: 1px solid #2F7EF5;
+                        color: #2F7EF5;
+                        padding: 0 8px;
+                        text-align: center;
+                        cursor: pointer;
+                    }
+
+                    .indicator_analysis {
+                        color: #fff;
+                        border-radius: 999px;
+                        padding: 5px 15px;
+                        cursor: pointer;
+                        border-radius: 999px;
+                        background-image: url('../assets/images/v1.6_home/type_name.png');
+                        background-size: 100% 100%;
+                        background-repeat: no-repeat;
+                        font-size: 12px;
+                        margin-right: 12px;
+                    }
                 }
             }
 
@@ -4426,6 +4489,7 @@ export default {
             // background-color: #fff;
             display: flex;
             flex-direction: column;
+            position: relative;
 
             .clear-top {
                 padding: 10px;
@@ -4532,7 +4596,7 @@ export default {
                         display: flex;
                         flex-direction: column;
                         justify-content: center;
-                        height: 90%;
+                        height: 100%;
                         width: 49%;
                         // background: #F9F9F9;
                         // box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.1);

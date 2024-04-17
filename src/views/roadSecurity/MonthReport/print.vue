@@ -14,41 +14,132 @@
             <table v-loading="loadding" border="1" cellspacing="0px" align="center">
 
                 <tr>
-                    <td>序号</td>
-                    <td>巡查公司</td>
-                    <td>单位名称</td>
-                    <td>巡查时间</td>
+                    <td style="width: 80px;">序号</td>
+                    <td>
+                        <div class="sort">
+                            <span class="td_left">巡查公司</span>
+                            <span class="td_right" v-if="$route.query.status == 0">
+                                <svg :class="{ 'active': activeIndex == 1 }"
+                                    @click="handleSort(1, { isAsc: 'asc', orderByColumn: 'companyName' })" t="1712131314749"
+                                    class="icon" viewBox="0 0 1085 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                                    p-id="4611" width="12" height="12">
+                                    <path d="M545.20232799 240.601164L1087.99999999 783.398836l-1085.595343 0z" p-id="4612">
+                                    </path>
+                                </svg>
+                                <svg :class="{ 'active': activeIndex == 2 }"
+                                    @click="handleSort(2, { isAsc: 'desc', orderByColumn: 'companyName' })"
+                                    t="1712131436034" class="icon" viewBox="0 0 1085 1024" version="1.1"
+                                    xmlns="http://www.w3.org/2000/svg" p-id="4821" width="12" height="12">
+                                    <path d="M542.797672 783.398836L0 240.601164h1085.595343z" p-id="4822"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="sort">
+                            <span class="td_left">单位名称</span>
+                            <span class="td_right" v-if="$route.query.status == 0">
+                                <svg :class="{ 'active': activeIndex == 3 }"
+                                    @click="handleSort(3, { isAsc: 'asc', orderByColumn: 'deptName' })" t="1712131314749"
+                                    class="icon" viewBox="0 0 1085 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                                    p-id="4611" width="12" height="12">
+                                    <path d="M545.20232799 240.601164L1087.99999999 783.398836l-1085.595343 0z" p-id="4612">
+                                    </path>
+                                </svg>
+                                <svg :class="{ 'active': activeIndex == 4 }"
+                                    @click="handleSort(4, { isAsc: 'desc', orderByColumn: 'deptName' })" t="1712131436034"
+                                    class="icon" viewBox="0 0 1085 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                                    p-id="4821" width="12" height="12">
+                                    <path d="M542.797672 783.398836L0 240.601164h1085.595343z" p-id="4822"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </td>
+
+
+                    <td>
+                        <div class="sort">
+                            <span class="td_left">巡查日期/趟次</span>
+                            <span class="td_right" v-if="$route.query.status == 0">
+                                <svg :class="{ 'active': activeIndex == 5 }"
+                                    @click="handleSort(5, { isAsc: 'asc', orderByColumn: 'patrolDate' })" t="1712131314749"
+                                    class="icon" viewBox="0 0 1085 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                                    p-id="4611" width="12" height="12">
+                                    <path d="M545.20232799 240.601164L1087.99999999 783.398836l-1085.595343 0z" p-id="4612">
+                                    </path>
+                                </svg>
+                                <svg :class="{ 'active': activeIndex == 6 }"
+                                    @click="handleSort(6, { isAsc: 'desc', orderByColumn: 'patrolDate' })" t="1712131436034"
+                                    class="icon" viewBox="0 0 1085 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                                    p-id="4821" width="12" height="12">
+                                    <path d="M542.797672 783.398836L0 240.601164h1085.595343z" p-id="4822"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </td>
+
+                    <td>巡查开始时间</td>
+                    <td>巡查结束时间</td>
+                    <td>
+
+                        <div class="sort">
+                            <span class="td_left">巡查审核时间</span>
+                            <span class="td_right" v-if="$route.query.status == 0">
+                                <svg :class="{ 'active': activeIndex == 7 }"
+                                    @click="handleSort(7, { isAsc: 'asc', orderByColumn: 'auditTime' })" t="1712131314749"
+                                    class="icon" viewBox="0 0 1085 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                                    p-id="4611" width="12" height="12">
+                                    <path d="M545.20232799 240.601164L1087.99999999 783.398836l-1085.595343 0z" p-id="4612">
+                                    </path>
+                                </svg>
+                                <svg :class="{ 'active': activeIndex == 8 }"
+                                    @click="handleSort(8, { isAsc: 'desc', orderByColumn: 'auditTime' })" t="1712131436034"
+                                    class="icon" viewBox="0 0 1085 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                                    p-id="4821" width="12" height="12">
+                                    <path d="M542.797672 783.398836L0 240.601164h1085.595343z" p-id="4822"></path>
+                                </svg>
+                            </span>
+                        </div>
+
+                    </td>
+                    <td>巡查用时</td>
+                    <td>审核用时</td>
+
                     <td>路段</td>
                     <td>巡查车辆</td>
-
                     <td>巡查人员</td>
-                    <td>出车里程</td>
-                    <td>收车里程</td>
+                    <td>巡查里程</td>
+                    <td>巡查节点</td>
+                    <td v-if="$route.query.status == 0">操作</td>
 
-                    <td>是否有异常情况</td>
-                    <td>异常情况详情</td>
-                    <td>备注</td>
                 </tr>
 
                 <tr v-for="(t, i) in tableData" :key="i">
-                    <td>{{ t.title || i + 1 }}</td>
-                    <td>{{ t.companyDesc }}</td>
-                    <td>{{ t.orgDesc }}</td>
-                    <td>{{ t.rwksTime }}--{{ t.rwjsTime }}</td>
-                    <td>{{ t.patrolRoadName }}</td>
-                    <td>{{ t.patrolNub }}</td>
+                    <td style="width: 80px;">{{ t.title || i + 1 }}</td>
+                    <td>{{ t.companyName }}</td>
+                    <td>{{ t.deptName }}</td>
 
-                    <td>{{ t.patrolUserName }}</td>
-                    <td>{{ t.startMileage }}</td>
-                    <td>{{ t.endMileage }}</td>
+                    <td>{{ t.patrolDate }}</td>
+                    <td>{{ t.patrolStartTime }}</td>
+                    <td>{{ t.patrolEndTime }}</td>
+                    <td>{{ t.auditTime }}</td>
+                    <td>{{ t.patrolConsumeTime }}</td>
+                    <td
+                        :style="{ color: Number(t.auditConsumeTime && t.auditConsumeTime.replace('分钟', '')) > (24 * 60 )? '#f04949' : '' }">
+                        {{ t.auditConsumeTime }}</td>
 
-                    <td>{{ t.hasAbnormal }}</td>
-                    <td>{{ t.nodeList.map(t=>t.patrolTypeDesc).join(',') }}</td>
-                    <td>{{ t.remark }}</td>
+                    <td>{{ t.roadName }}</td>
+                    <td>{{ t.patrolVehicle }}</td>
+                    <td>{{ t.patrolPerson }}</td>
+                    <td>{{ t.patrolMileage }}</td>
+                    <td>{{ t.node }}</td>
+                    <td v-if="$route.query.status == 0" style="color:#3783F5; cursor:pointer;padding:5px;"> <span
+                            @click="nodeDialog(t.id)">详情</span> </td>
                 </tr>
 
                 <tr v-if="tableData.length < 1">
-                    <td colspan="12">暂无数据</td>
+                    <td colspan="15">暂无数据</td>
                 </tr>
 
 
@@ -56,15 +147,81 @@
             </table>
         </div>
 
+        <el-dialog class="process_orders_dialog" :visible.sync="openDetails" size="full" :title="'巡查记事'">
+            <el-table v-if="openDetails && detailInfo" row-height="80" :data="detailInfo.childList[0].nodeList"
+                style="width: 96%; margin: 20px 30px">
+                <el-table-column label="巡查内容详情" align="center">
+                    <el-table-column width="50px" type="index" label="序号" align="center">
+                    </el-table-column>
+                    <el-table-column width="100px" prop="patrolTypeDesc" label="巡查内容" align="center">
+                    </el-table-column>
+                    <el-table-column width="150px" prop="time" label="时间" align="center">
+                    </el-table-column>
+                    <el-table-column prop="roadDesc" label="路段" align="center">
+                    </el-table-column>
+                    <el-table-column prop="roadDirectionDesc" label="路段方向" align="center">
+                    </el-table-column>
+                    <el-table-column label="桩号" align="center">
+                        <template slot-scope="scope">
+                            <div v-if="!scope.row.endLocationKm || !scope.row.endLocationM">
+                                {{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}
+                            </div>
+                            <div v-else>
+                                <div>
+                                    起点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}</span>
+                                </div>
+                                <div>
+                                    终点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.endZh || '' }}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="具体情况" align="center">
+                        <template slot-scope="scope">
+                            <div class="over" :title="scope.row.patrolDesc">
+                                {{ scope.row.patrolDesc }}
+                            </div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="处理结果" align="center">
+                        <template slot-scope="scope">
+                            <div class="over" :title="scope.row.processingResult">
+                                {{ scope.row.processingResult }}
+                            </div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="备注" align="center">
+                        <template slot-scope="scope">
+                            <div class="over" :title="scope.row.remark">
+                                {{ scope.row.remark }}
+                            </div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="图片" align="center">
+                        <template slot-scope="scope">
+                            <el-image v-for="(item, index) in scope.row.fileList" :key="index"
+                                style="width: 70px; height: 70px" :src="imgSrc + item.fileUrl"
+                                :preview-src-list="[...(imgSrc + item.fileUrl)]">
+                            </el-image>
+                        </template>
+                    </el-table-column>
+                </el-table-column>
+            </el-table>
+        </el-dialog>
+
     </div>
 </template>
 
 <script>
-import { getQueryList } from "@/api/roadSecurity/index.js";
+import { monthTotalList } from "@/api/roadSecurity/anaysis.js";
+import { gettReportRoadInfo } from "@/api/roadSecurity/index.js";
+import { color } from "echarts";
+
 export default {
 
     data() {
         return {
+            activeIndex: 0,
 
             print: {
                 id: "printWrap",
@@ -95,7 +252,12 @@ export default {
             },
 
             tableData: [],
-            status: 0
+            status: 0,
+
+            openDetails: false,
+            imgSrc: process.env.VUE_APP_BASE_API,
+
+            detailInfo: undefined,
 
 
         };
@@ -116,39 +278,34 @@ export default {
     },
 
     methods: {
-        async getData() {
+
+        // 记事详情弹窗
+        async nodeDialog(id) {
+            this.openDetails = true
+            const { data } = await gettReportRoadInfo(id);
+
+
+            this.detailInfo = data
+
+        },
+
+        // 排序
+        handleSort(index, { isAsc, orderByColumn }) {
+            this.activeIndex = index
+
+            this.getData({ ...this.parmas, isAsc, orderByColumn })
+        },
+
+        async getData(parmas = undefined) {
             this.loadding = true
-            let { rows } = await getQueryList(this.parmas)
+            let { data } = await monthTotalList(parmas || this.parmas)
 
 
-            rows.map(t => {
-                t.nodeList = t.childList && t.childList[0] && t.childList[0].nodeList ? t.childList[0].nodeList : []
-            })
+
             // console.log(rows);
-            this.tableData = rows
+            this.tableData = data
 
-            // let obj = {
-            //     title: '合计',
-            //     accidentDesc: this.tableData.length + '件',
-            //     claimAmount: 0,
-            //     receivedAmount: 0,
-            //     unreceivedAmount: 0,
-            //     accidentTime: '',
-            //     accidentRoad: '',
-            //     accidentLocationKm: '',
-            //     accidentLocationM: '',
-            //     notCompleteReason: '',
-            //     completeStatus: '',
-            //     remark: '',
-            // }
 
-            // this.tableData.map(t => {
-            //     obj.claimAmount += Number(t.claimAmount)
-            //     obj.receivedAmount += Number(t.receivedAmount)
-            //     obj.unreceivedAmount += Number(t.unreceivedAmount)
-            // })
-
-            // this.tableData.push(obj)
 
             this.loadding = false
 
@@ -188,16 +345,26 @@ html {
                 min-height: 25px;
                 text-align: center;
 
+
                 &:first-child {
                     text-wrap: nowrap;
                     padding: 1px 0px;
 
                 }
 
+
+
                 &:last-child {
                     text-wrap: nowrap;
                     padding: 1px 0px;
                 }
+
+
+
+
+
+
+
             }
         }
 
@@ -243,9 +410,34 @@ html {
         width: 1600px;
 
         td {
-            padding: 3px;
+            width: 106px;
+            padding: 6px 3px;
+            box-sizing: border-box;
             min-height: 25px;
             text-align: center;
+
+            .sort {
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+
+                .td_right {
+                    display: flex;
+                    flex-direction: column;
+                    cursor: pointer;
+                    margin-left: 3px;
+
+                    color: red;
+
+                    .active {
+                        fill: currentColor;
+                        /* 子元素继承父元素的颜色 */
+                    }
+
+                }
+            }
 
         }
     }
