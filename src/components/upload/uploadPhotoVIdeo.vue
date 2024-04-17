@@ -129,7 +129,7 @@ export default {
     },
     filesList: {
       handler(newVal, oldVal) {
-        // this.fileList = newVal
+        this.fileList = newVal
       },
       deep: true,
       immediate: true

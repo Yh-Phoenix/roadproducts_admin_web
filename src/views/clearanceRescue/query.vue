@@ -193,8 +193,8 @@
           <template #option="{ row }">
             <el-row>
 
-              <el-col :span="8" v-if="row.status == '0'">
-                <el-button @click="toSupplementary(row.id)" type="text" >补录</el-button>
+              <el-col :span="8" v-if="row.status == '4' && row.isMendData == 1">
+                <el-button @click="toSupplementary(row.id)" type="text">补录</el-button>
               </el-col>
 
               <el-col :span="8">
@@ -977,10 +977,10 @@ export default {
   },
   methods: {
 
-    toSupplementary(id){
+    toSupplementary(id) {
       this.$router.push({
-        path:'/clearanceRescue/supplementary',
-        query:{
+        path: '/clearanceRescue/supplementary',
+        query: {
           id
         }
       })
