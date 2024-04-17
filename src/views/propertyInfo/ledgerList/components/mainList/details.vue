@@ -19,7 +19,7 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <!-- <el-col :span="12">
               <el-form-item label="中队：" style="width: 347px;" prop="deptIds">
 
                 <el-cascader v-model="ruleForm.deptIds" popper-class="cascader" ref="cascader" :key="cascaderKey"
@@ -28,7 +28,7 @@
                   expand-trigger="hover"></el-cascader>
 
               </el-form-item>
-            </el-col>
+            </el-col> -->
           </el-row>
 
           <el-row>
@@ -398,9 +398,9 @@ export default {
       const res = await reqMainRoadInfoInfo(id);
       this.ruleForm = res.data;
       console.log(res.data)
-      const res3 = await noFilterDepartmentList(this.ruleForm.companyId)
+      // const res3 = await noFilterDepartmentList(this.ruleForm.companyId)
       this.cascaderKey++
-      this.DWList = res3.data;
+      // this.DWList = res3.data;
 
 
     },
@@ -421,8 +421,8 @@ export default {
       // const res1 = await getDeptList({ parentId: e, status: 0 });
       // this.DWList = res1.data;
       this.cascaderKey = 0
-      const res1 = await noFilterDepartmentList(e)
-      this.DWList = res1.data;
+      // const res1 = await noFilterDepartmentList(e)
+      // this.DWList = res1.data;
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
@@ -445,9 +445,9 @@ export default {
       this.depList = res1.data;
       // console.log(res1.data)
       //  获取中队列表
-      const res3 = await noFilterDepartmentList(this.$store.getters.userInfo.companyId)
+      // const res3 = await noFilterDepartmentList(this.$store.getters.userInfo.companyId)
       this.cascaderKey++
-      this.DWList = res3.data;
+      // this.DWList = res3.data;
       // console.log(this.DWList);
 
 

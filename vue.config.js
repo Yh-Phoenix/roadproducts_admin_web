@@ -39,8 +39,8 @@ module.exports = {
       [process.env.VUE_APP_BASE_API]: {
 
         // target: `http://10.0.202.56:1181/prod-api`,
-        target: `https://sxlc.yicheyilu.com:1181/prod-api`,
-        // target: `http://192.168.188.199:9901`,
+        // target: `https://sxlc.yicheyilu.com:1181/prod-api`,
+        target: `http://localhost:9901`,
         // target: `http://10.0.202.56:1181/prod-api`,
         // 业主正式环境
         // target: `https://luchanxcx.sxjkszjt.com:9090/prod-api`,

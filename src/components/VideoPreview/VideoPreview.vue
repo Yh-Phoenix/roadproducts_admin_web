@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <el-dialog v-if="routeName == 'index'" :show-close="false" :visible.sync="isShow" :isShow="show"
+    <el-dialog :show-close="false" :visible.sync="isShow" :isShow="show"
       @close="setCloseDialog" top="10vh" class="xVideoDia" append-to-body :close-on-click-modal="false"
       :close-on-press-escape="false">
 
@@ -36,11 +36,13 @@
 
       </div>
 
-      <div id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
+      <div v-if="routeName == 'index'" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
+      
+      <div v-else id="playWnd1" class="playWnd">
+        <FlvVideoPlayer ref="VideoPlayerPY" :plate="rowMap.vehcli"/>
+      </div>
     </el-dialog>
 
-    <div v-else id="playWnd" class="playWnd ">
-    </div>
 
   </div>
 </template>
@@ -63,7 +65,7 @@ import {
 } from "@/api/roadSecurity/index.js";
 import { number } from "echarts";
 import { vehicleMaintenanceRemind } from "@/api/home";
-
+const FlvVideoPlayer = () => import("@/components/VideoPreview/FlvVideoPlayer");
 export default {
   dicts: ['vehicle_clean'],
   props: {
@@ -122,7 +124,7 @@ export default {
       immediate: true,
     },
   },
-  components: {},
+  components: {FlvVideoPlayer},
   data() {
     return {
       // 维护类型
@@ -137,6 +139,13 @@ export default {
   },
   created() { },
   mounted() {
+    if(this.routeName!='index'&&this.rowMap.vehcli){
+      this.$nextTick(function () {
+        // this.$refs.VideoPlayerPY.vedioStart(this.rowMap.vehcli)
+        return
+      });
+    };
+    
     this.$nextTick(function () {
       video_w = this.width
       video_h = this.height
@@ -541,6 +550,9 @@ export default {
     },
   },
   beforeDestroy() {
+    if(this.routeName!='index'){
+      return;
+    };
     if (oWebControl) {
       oWebControl.JS_HideWnd(); // 先让窗口隐藏，规避可能的插件窗口滞后于浏览器消失问题
       oWebControl.JS_Disconnect().then(

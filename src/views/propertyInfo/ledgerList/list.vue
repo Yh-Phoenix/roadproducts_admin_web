@@ -37,10 +37,10 @@
               </el-select>
             </el-form-item>
 
-            <el-form-item label="路产保护中队" prop="orgId" v-if="formInline.roadTypeCode != '附属设施'">
+            <!-- <el-form-item label="路产保护中队" prop="orgId" v-if="formInline.roadTypeCode != '附属设施'">
               <el-cascader v-model="formInline.orgId" ref="cascader" popper-class="cascader" :key="cascaderKey"
                 :disabled="!DWList" :options="DWList" @change="handleChange"
-                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader> -->
 
               <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable
                 placeholder="请选择">
@@ -48,7 +48,7 @@
                   :value="item.deptId"></el-option>
                       </el-select> -->
 
-            </el-form-item>
+            <!-- </el-form-item> -->
 
             <el-form-item label="路线名称：" prop="roadId" v-if="formInline.roadTypeCode == '非主线路段' ||
               formInline.roadTypeCode == '隧道' ||
@@ -349,8 +349,8 @@ export default {
       this.formInline.orgId = null;
       // 为了保证部门级联选择器 数据切换为空时报错 加一个key去识别
       this.cascaderKey++
-      const res1 = await getDepartmentList(v);
-      this.DWList = res1.data || [];
+      // const res1 = await getDepartmentList(v);
+      // this.DWList = res1.data || [];
     },
     async onSubmit() {
 

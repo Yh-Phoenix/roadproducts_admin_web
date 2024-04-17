@@ -87,11 +87,11 @@ export default {
           field: "companyDesc",
           align: "center",
         },
-        {
-          title: "中队",
-          field: "orgDesc",
-          align: "center",
-        },
+        // {
+        //   title: "中队",
+        //   field: "orgDesc",
+        //   align: "center",
+        // },
         {
           title: "路段名称",
           field: "roadDesc",

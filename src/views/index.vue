@@ -613,7 +613,7 @@
             </div>
 
             <template v-if="isVideoPreview">
-                <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
+                <video-preview :show.sync="isVideoPreview" :videoMap='videoMap' :routeName='routeName'></video-preview>
             </template>
 
             <!-- 发送弹窗 (废弃)-->
@@ -1003,7 +1003,8 @@ export default {
             // map: null,
             // BMap: null,
 
-            series: {}
+            series: {},
+            routeName:''
 
         };
     },
@@ -1097,6 +1098,7 @@ export default {
                 mapStyle: "amap://styles/1e2ca951d7b9d2342a4e1d1e9d12e53f", //自定义地图样式
 
             });
+            console.log(this.map)
             this.$nextTick(() => {
                 // 监听地图加载完成事件
                 AMap.event.addListener(this.map, 'complete', function () {
@@ -2490,6 +2492,9 @@ export default {
                 } else if (e.type == '2' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
                     clearVehicleNum.push(e.vehicleNum)
                     this.clearNum++
+                } else if (e.type == '3' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                    clearVehicleNum.push(e.vehicleNum)
+                    this.clearNum++
                 }
 
                 if (e.inWorkVehicleList?.length > 0) {
@@ -2519,9 +2524,12 @@ export default {
                 if (e.type == 2) {
                     e.imgUrl = require('@/assets/images/v1.6_home/qz_car2.png');
                 }
+                if (e.type == 3) {
+                    e.imgUrl = require('@/assets/images/v1.6_home/qz_car2.png');
+                }
 
 
-
+                e.speed = e.inWorkVehicleList[0]?.speed
                 e.value = [e.inWorkVehicleList[0]?.longitude, e.inWorkVehicleList[0]?.latitude]
                 e.position = [e.inWorkVehicleList[0]?.longitude, e.inWorkVehicleList[0]?.latitude]
                 e.events = {
@@ -2619,6 +2627,7 @@ export default {
         async handlePoint(data, event = undefined) {
             this.show = false
             let res = ''
+            this.routeName = 'index'
             let info = {}
             if (data.type == 1) {
                 res = await gettReportRoadInfo(data.id)
@@ -2634,16 +2643,29 @@ export default {
                 info.location = res.data?.patrolRoadName
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
             } else {
-                res = await getInfo(data.id)
-                info.title = '[' + res.data.company + res.data.orgDesc + ']'
-                info.vehcli = res.data.wreckerNumber
-                info.typeName = '清障救援'
-                info.type = data.type
-                info.statusName = res.data.statusName
-                info.usrName = res.data.personnel
-                info.startTime = res.data.yksTime
-                info.location = res.data.section || '-' // res.data?.nodeList[0]?.locationName
-                info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+                if(data.id){
+                    res = await getInfo(data.id)
+                    info.title = '[' + res.data.company + res.data.orgDesc + ']'
+                    info.vehcli = res.data.wreckerNumber
+                    info.typeName = '清障救援'
+                    info.type = data.type
+                    info.statusName = res.data.statusName
+                    info.usrName = res.data.personnel
+                    info.startTime = res.data.yksTime
+                    info.location = res.data.section || '-' // res.data?.nodeList[0]?.locationName
+                    info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+                    
+                }
+                else{
+                    this.routeName = 'py_clear'
+                    info.title = '[平榆高速]'
+                    info.vehcli = data.plateNo
+                    info.typeName = '清障救援'
+                    info.location = '平榆高速'
+                    info.statusName = '在线'
+                    info.usrName = '未记录'
+                    info.startTime = '-'
+                }
             }
             const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
             info.id = data.id
@@ -2652,7 +2674,7 @@ export default {
 
 
             if (event) {
-
+            
                 // 设置高德地图弹窗
                 let infoWindowContent = `
             <div class="map_tooltip">

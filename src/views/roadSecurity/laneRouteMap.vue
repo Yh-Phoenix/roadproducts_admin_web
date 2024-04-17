@@ -584,7 +584,7 @@ export default {
 
 
       this.treeLoading = true
-
+debugger;
       let { rows } = await getVehicleInfoList({ orgId: id, vehicleClass })
 
       rows.map(t => {
