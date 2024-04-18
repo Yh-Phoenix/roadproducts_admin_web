@@ -5,7 +5,7 @@
       <div class="item-left">
         <img src="@/assets/person.png" class="item-image" />
         <div>
-          <p class="item-p">{{ totalLoginPerson }}</p>
+          <p class="item-p">{{ olineNumber || totalLoginPerson }}</p>
           <span class="item-span">在线人数</span>
         </div>
         <div id="left-echarts" style="width: 65%;height: 200px;"></div>
@@ -80,6 +80,7 @@ import { getDeptList, getDeptListByUser, getDepartmentTree } from '@/api/common.
 import { getOnlinePerson } from '@/api/home'
 import ParamsCard from '@/components/ParamsCard';
 import * as echarts from 'echarts';
+import { mapState } from "vuex";
 
 export default {
   dicts: ["sys_normal_disable", "sys_user_sex"],
@@ -146,7 +147,12 @@ export default {
       ],
     };
   },
-
+  computed: {
+    // 在线人数
+    ...mapState('settings', {
+      olineNumber: state => state.olineNumber
+    })
+  },
   mounted() {
     this.getJournalList();
     this.getLineData()
@@ -467,6 +473,10 @@ export default {
         t.val = data[t.field];
       });
       this.totalLoginPerson = data['loginPersonTotal']
+
+      // 重新设置登录人数
+      this.$store.commit('settings/setOlineNumber', data['loginPersonTotal'])
+
       this.totalLoginNum = data['loginTotal']
     },
 

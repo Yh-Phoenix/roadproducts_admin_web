@@ -130,13 +130,13 @@
                                         :percentage="roadData.patrolRate ? roadData.patrolRate * 1 : 0"
                                         :show-text=false></el-progress>
                                 </p>
-                                <div style="color: #FFF;font-size: 12px;display: flex;align-items: center" v-hasRole="['ycxch']">
+                                <!-- <div style="color: #FFF;font-size: 12px;display: flex;align-items: center" v-hasRole="['ycxch']">
                                     <span>集团公司排名：</span>
                                     <div
                                         style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
                                         <span style="display: block; transform: skew(20deg);">01</span>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -169,7 +169,7 @@
                 <div class="left-bottom" v-loading="clearLoading">
                     <HeaderTitle title="清障救援">
 
-                        <div v-hasRole="['ycxch']" @click="$router.push('/clearanceRescue/query')" style="position: absolute;right: 15px;top: 6px;width: 76px;height: 28px;line-height: 2;
+                        <!-- <div v-hasRole="['ycxch']" @click="$router.push('/clearanceRescue/query')" style="position: absolute;right: 15px;top: 6px;width: 76px;height: 28px;line-height: 2;
                     font-size: 14px;
                     font-weight: 500;
                     cursor: pointer;
@@ -179,7 +179,7 @@
                     background-color: #1769be;
                     box-sizing: border-box;
                     text-align: center;
-                ">明细</div>
+                ">明细</div> -->
 
                     </HeaderTitle>
                     <div class="card_border">
@@ -247,13 +247,14 @@
                                     <el-progress color="#43eeec" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
                                         :show-text=false></el-progress>
-                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;" v-hasRole="['ycxch']">
+                                    <!-- <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;"
+                                        v-hasRole="['ycxch']">
                                         <span>集团公司排名：</span>
                                         <div
                                             style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
                                             <span style="display: block; transform: skew(20deg);">01</span>
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <!-- <el-progress class="circle2" type="circle"
                                         :percentage="qzData.within10MinutesSetOut ? qzData.within10MinutesSetOut * 1 : 0"
                                         color="#4ffaf8" :stroke-width="4" :width="40"></el-progress> -->
@@ -287,13 +288,14 @@
                                     <el-progress color="#f4c157" class="circle2" style="width: 100%;margin: 8px 0;"
                                         :percentage="qzData.within30To40MinutesReach ? qzData.within30To40MinutesReach * 1 : 0"
                                         :show-text=false></el-progress>
-                                    <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;" v-hasRole="['ycxch']">
+                                    <!-- <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;"
+                                        v-hasRole="['ycxch']">
                                         <span>集团公司排名：</span>
                                         <div
                                             style="display: inline-block;width: 20px;height: 15px;background-color: #41EC96;text-align: center;    line-height: 15px;transform: skew(-25deg)">
                                             <span style="display: block; transform: skew(20deg);">02</span>
                                         </div>
-                                    </div>
+                                    </div> -->
 
 
 
@@ -517,14 +519,14 @@
                                     style="width: 80%;margin: 8px auto 0px auto;padding-bottom: 10px; "
                                     :percentage="newPbcData.completionRate ? newPbcData.completionRate * 1 : 0"
                                     :show-text=false></el-progress>
-                                <div
-                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;" v-hasRole="['ycxch']">
+                                <!-- <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;"
+                                    v-hasRole="['ycxch']">
                                     <span>集团公司排名：</span>
                                     <div
                                         style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
                                         <span style="display: block; transform: skew(20deg);">01</span>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="rate-div" id="kuang">
                                 <div class="rate_title">
@@ -538,14 +540,14 @@
                                     style="width: 80%;margin: 8px auto 0px auto;padding-bottom: 10px; "
                                     :percentage="newPbcData.claimRate ? newPbcData.claimRate * 1 : 0"
                                     :show-text=false></el-progress>
-                                <div
-                                    style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;" v-hasRole="['ycxch']">
+                                <!-- <div style="color: #FFF;font-size: 12px;display: flex;align-items: center;width: 80%;margin: 0px auto;padding-bottom: 10px;"
+                                    v-hasRole="['ycxch']">
                                     <span>集团公司排名：</span>
                                     <div
                                         style="display: inline-block;width: 20px;height: 15px;background-color: #ECA641;text-align: center;    line-height: 15px;transform: skew(-25deg)">
                                         <span style="display: block; transform: skew(20deg);">01</span>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
 
@@ -834,7 +836,7 @@ export default {
             // 当前弹窗对象
             infoWindow: null,
             mapCenter: [112.55, 37.87],//地图中心
-            mapZoom:7,
+            mapZoom: 7,
             events: {
                 init: this.mapInit
             },//地图事件
@@ -989,7 +991,7 @@ export default {
             }],
 
             // 时间筛选
-            paramsRadio: 'YEAR',
+            paramsRadio: 'MONTH',
             paramsStartTime: '',
             paramsEndTime: '',
             // 是否是通过多选框选择的时间
@@ -1004,7 +1006,7 @@ export default {
             isPower: false,
             formInline: {
                 companyType: '',//公司类型id
-                timeType: 'YEAR',
+                timeType: 'MONTH',
                 ancestors: '', //公司id
                 orgId: '', //中队id
             },
@@ -1071,10 +1073,10 @@ export default {
     },
     mounted() {
 
-        
+
         if (this.$store.getters.roles.includes("ycxch")) {
             // 运城现场会账号就需要改成运城(永济市)中心点
-            this.mapCenter = [111.009,35.103]
+            this.mapCenter = [111.009, 35.103]
             this.mapZoom = 8.8
         }
 
@@ -1168,7 +1170,7 @@ export default {
                 viewMode: '3D', // 地图模式
                 resizeEnable: true, //是否监控地图容器尺寸变化
                 //小 右 上
-                center: this.mapCenter ,//地图中心点
+                center: this.mapCenter,//地图中心点
                 zoom: this.mapZoom,//级别
                 expandZoomRange: true,
                 zooms: [7, 20],
@@ -1440,7 +1442,7 @@ export default {
                             fontFamily: 'DIN Alternate-Bold, DIN Alternate',
                             rotate: 30,
                             interval: 0, // 0 表示显示所有标签
-                            minInterval:1,
+                            minInterval: 1,
 
                         },
                     },
@@ -1569,7 +1571,7 @@ export default {
                     let arrx = []
                     let arry = []
 
-      
+
                     res.data.map((item) => {
                         arrx.push(item.name)
                         arry.push(item.data)

@@ -19,8 +19,8 @@
         <!-- <el-badge v-if="messageNoticeNum != 0" class="my-badge item" :value="messageNoticeNum" :max="99">
           <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
         </el-badge> -->
-          <span class='r_n_value' v-if="messageNoticeNum>0">{{messageNoticeNum}}</span>
-          <i  style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
+        <span class='r_n_value' v-if="messageNoticeNum > 0">{{ messageNoticeNum }}</span>
+        <i style="color:#fff" @click="toAllMessage" class="el-icon-message-solid "></i>
         <div class="r_m_name">消息</div>
       </div>
     </div>
@@ -51,7 +51,7 @@
           <size-select id="size-select" class="right-menu-item hover-effect" />
         </el-tooltip> -->
       </template>
-      
+
       <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click">
         <div class="avatar-wrapper">
           <!-- <img :src="avatar" class="user-avatar" /> -->
@@ -72,13 +72,7 @@
       </el-dropdown>
     </div>
     <!-- 流程图 -->
-    <el-dialog
-      title="业务流程图"
-      :visible.sync="dialogVisible"
-      width="70%"
-      class="custom-dialog"
-      :before-close="handleClose"
-      >
+    <el-dialog title="业务流程图" :visible.sync="dialogVisible" width="70%" class="custom-dialog" :before-close="handleClose">
       <el-radio-group v-model="tabPosition" style="margin-bottom: 30px;">
         <el-radio-button label="glff">管理办法</el-radio-button>
         <el-radio-button label="lw">路网巡查</el-radio-button>
@@ -87,12 +81,18 @@
         <el-radio-button label="sg">涉路施工</el-radio-button>
         <el-radio-button label="yg">阳光救援</el-radio-button>
       </el-radio-group>
-      <div class='dialogDiv' v-show="tabPosition == 'glff'"><img  src="../../assets/images/flow/glff.png" alt="" style="width: 100%; object-fit: cover;"></div>
-      <div class='dialogDiv' v-show="tabPosition == 'qz'"><img  src="../../assets/images/flow/clear.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
-      <div class='dialogDiv' v-show="tabPosition == 'lw'"><img  src="@/assets/images/flow/road.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
-      <div class='dialogDiv' v-show="tabPosition == 'pbc'"><img  src="@/assets/images/flow/pbc.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
-      <div class='dialogDiv' v-show="tabPosition == 'sg'"><img  src="@/assets/images/flow/sg.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
-      <div class='dialogDiv' v-show="tabPosition == 'yg'"><img  src="@/assets/images/flow/ygjj.jpg" alt="" style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'glff'"><img src="../../assets/images/flow/glff.png" alt=""
+          style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'qz'"><img src="../../assets/images/flow/clear.jpg" alt=""
+          style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'lw'"><img src="@/assets/images/flow/road.jpg" alt=""
+          style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'pbc'"><img src="@/assets/images/flow/pbc.jpg" alt=""
+          style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'sg'"><img src="@/assets/images/flow/sg.jpg" alt=""
+          style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'yg'"><img src="@/assets/images/flow/ygjj.jpg" alt=""
+          style="width: 100%; object-fit: cover;"></div>
     </el-dialog>
   </div>
 </template>
@@ -113,11 +113,11 @@ import { onlineAndLoginNumber } from '@/api/home.js'
 export default {
   data() {
     return {
-      tabPosition:'glff',
-      dialogVisible:false,
+      tabPosition: 'glff',
+      dialogVisible: false,
       // messageNoticeNum: '',
       timer: null,
-      olineNumber: null,
+      // olineNumber: null,
       loginNumber: null
     };
   },
@@ -140,8 +140,12 @@ export default {
     RuoYiDoc,
   },
   computed: {
-    ...mapGetters(["sidebar", "avatar", "device","userInfo"]),
+    ...mapGetters(["sidebar", "avatar", "device", "userInfo"]),
     ...mapState(['messageNoticeNum', 'isPushMessage']),
+    // 在线人数
+    ...mapState('settings', {
+      olineNumber: state => state.olineNumber
+    }),
     setting: {
       get() {
         return this.$store.state.settings.showSettings;
@@ -167,36 +171,37 @@ export default {
       this.modifyMessageNoticeNum(data)
     })
     onlineAndLoginNumber().then(res => {
-      this.olineNumber = res.data.olineNumber
+      // this.olineNumber = res.data.olineNumber
       this.loginNumber = res.data.loginNumber
+      this.$store.commit('settings/setOlineNumber',res.data.olineNumber)
     })
   },
 
 
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
-    handleClose(){
+    handleClose() {
       this.tabPosition = 'glff'
       this.dialogVisible = false
     },
-    openFlow(){
+    openFlow() {
       this.dialogVisible = !this.dialogVisible
     },
-    openBusiness(){
+    openBusiness() {
       window.location.href = 'http://211.142.13.49:8099/indexumw/#/userindexpage'
     },
-    toOnline(){
+    toOnline() {
       let isEnter = false
-      this.$store.state.permission.routes.map((item)=>{
-        if(item.children && item.children.length>0){
-          item.children.map((item1)=>{
-            if(item1.path == '/online')  isEnter = true
+      this.$store.state.permission.routes.map((item) => {
+        if (item.children && item.children.length > 0) {
+          item.children.map((item1) => {
+            if (item1.path == '/online') isEnter = true
           })
         }
       })
-      if(!isEnter){
+      if (!isEnter) {
         return
-      }else{
+      } else {
         this.$router.push('/online')
       }
     },
@@ -300,44 +305,50 @@ export default {
   background-image: url('../../../src/assets/images/headbg3.png');
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  .flow{
+
+  .flow {
     height: 50px;
-    position:absolute;
+    position: absolute;
     display: flex;
-    padding:4px;
+    padding: 4px;
     box-sizing: border-box;
-    left:77%;
-    .r_m_message{
+    left: 77%;
+
+    .r_m_message {
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       margin-right: 20px;
       position: relative;
-      .r_m_name{
+
+      .r_m_name {
         font-size: 14px;
-        color:#fff;
+        color: #fff;
         font-weight: 700;
       }
-      .r_n_value{
+
+      .r_n_value {
         position: absolute;
         border-radius: 50%;
-        top:-2px;
+        top: -2px;
         z-index: 999;
-        right:-6px;
+        right: -6px;
         background-color: red;
-        padding:0px 4px;
-        color:#fff;
+        padding: 0px 4px;
+        color: #fff;
         font-size: 12px;
       }
     }
   }
+
   .login-person {
     display: flex;
     position: absolute;
     top: 50%;
     left: 72%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
+
     .people-p {
       margin: 0 52px 0 0;
       font-size: 14px;
@@ -394,6 +405,7 @@ export default {
     float: right;
     height: 100%;
     line-height: 50px;
+
     &:focus {
       outline: none;
     }
@@ -415,16 +427,19 @@ export default {
         }
       }
     }
-    .right-name{
+
+    .right-name {
       display: inline-block;
       // height: 100%;
-      vertical-align:text-bottom;
-      color:#fff;
+      vertical-align: text-bottom;
+      color: #fff;
       font-size: 14px;
     }
+
     .avatar-container {
       margin-right: 30px;
       position: relative;
+
       .avatar-wrapper {
         // margin-top: 5px;
         position: relative;
@@ -448,13 +463,15 @@ export default {
   }
 
 }
-.dialogDiv{
+
+.dialogDiv {
   height: 600px;
   overflow-y: scroll;
 }
 </style>
 <style>
 .custom-dialog .el-dialog__header {
-  border-bottom: 1px solid #ebeef5; /* 设置底部边框样式 */
+  border-bottom: 1px solid #ebeef5;
+  /* 设置底部边框样式 */
 }
 </style>
