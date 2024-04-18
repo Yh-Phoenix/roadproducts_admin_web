@@ -124,11 +124,11 @@ export default {
           field: "companyDesc",
           align: "center",
         },
-        {
-          title: "路产保护中队",
-          field: "orgDesc",
-          align: "center",
-        },
+        // {
+        //   title: "路产保护中队",
+        //   field: "orgDesc",
+        //   align: "center",
+        // },
         {
           title: "路线名称",
           field: "roadDesc",
@@ -209,11 +209,11 @@ export default {
           field: "companyDesc",
           align: "center",
         },
-        {
-          title: "路产保护中队",
-          field: "orgDesc",
-          align: "center",
-        },
+        // {
+        //   title: "路产保护中队",
+        //   field: "orgDesc",
+        //   align: "center",
+        // },
         {
           title: "路线名称",
           field: "roadDesc",

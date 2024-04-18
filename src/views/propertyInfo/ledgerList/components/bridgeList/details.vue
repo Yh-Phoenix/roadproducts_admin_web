@@ -52,17 +52,17 @@
 
               </el-form-item>
             </el-col>
-            <el-col :span="9">
+            <!-- <el-col :span="9">
               <el-form-item label="路产保护中队：" prop="orgId">
                 <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="bridgeCascader" :key="cascaderKey"
                   :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                  expand-trigger="hover"></el-cascader>
+                  expand-trigger="hover"></el-cascader> -->
                 <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
                 <!-- <el-select v-model="ruleForm.orgDesc" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select>  -->
-              </el-form-item></el-col>
+              <!-- </el-form-item></el-col> -->
           </el-row>
         </div>
 
@@ -937,8 +937,8 @@ export default {
      
       this.ruleForm.companyDesc = this.depList.filter(t => t.deptId == e)[0].deptName
       this.cascaderKey = 0
-      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
-      this.DWList = res1.data;
+      // const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+      // this.DWList = res1.data;
 
       const param = {
         companyId:e,
@@ -959,9 +959,9 @@ export default {
       this.depList = res1.data;
 
       //  获取中队列表
-      const res3 = await getDepartmentTree({ ancestors: this.$store.getters.userInfo.companyId, isFilter: true })
+      // const res3 = await getDepartmentTree({ ancestors: this.$store.getters.userInfo.companyId, isFilter: true })
       this.cascaderKey++
-      this.DWList = res3.data;
+      // this.DWList = res3.data;
 
       // 如果是集团领导或者admin就不用默认显示部门和中队
       this.$store.getters.userInfo.roles.map(t => {

@@ -213,3 +213,21 @@ export function getQueryList(data) {
     data: data
   })
 }
+
+
+
+// 根据设备编号获取流
+export function videoStart_py(plate) {
+  return request({
+    url: `/roadProducts/gps/videoStart_py/${plate}`,
+    method: 'get',
+  })
+}
+
+// 根据设备编号获取流
+export function videoStop_py(plate) {
+  return request({
+    url: `/roadProducts/gps/videoStop_py/${plate}`,
+    method: 'get',
+  })
+}

@@ -50,17 +50,17 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="9">
+            <!-- <el-col :span="9">
               <el-form-item label="路产保护中队：" prop="orgId">
                 <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="myCascader" :key="cascaderKey"
                   :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                  expand-trigger="hover"></el-cascader>
+                  expand-trigger="hover"></el-cascader> -->
                 <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
                 <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select> -->
-              </el-form-item></el-col>
+              <!-- </el-form-item></el-col> -->
           </el-row>
           <el-row>
             <el-col :span="9">
@@ -477,8 +477,8 @@ export default {
       const res1 = await getDeptListByUser()
       this.depList = res1.data;
 
-      const res2 = await getDepartmentTree({ ancestors: this.ruleForm.companyId, isFilter: true })
-      this.DWList = res2.data;
+      // const res2 = await getDepartmentTree({ ancestors: this.ruleForm.companyId, isFilter: true })
+      // this.DWList = res2.data;
 
       // 如果是集团领导或者admin就不用默认显示部门和中队
       user.roles.map(t => {
@@ -665,8 +665,8 @@ export default {
       // const res1 = await getDeptList({ parentId: e, status: 0 });
       // this.DWList = res1.data;
       this.cascaderKey = 0
-      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
-      this.DWList = res1.data;
+      // const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+      // this.DWList = res1.data;
       // console.log(this.DWList);
     },
     async INITDATA() {
