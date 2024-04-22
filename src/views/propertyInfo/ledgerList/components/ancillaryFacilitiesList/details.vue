@@ -72,9 +72,9 @@
 
               <el-col :span="9">
                 <el-form-item label="路段名称">
-                  <el-select v-model="ruleForm.roadDesc" clearable placeholder="选择路段" @change="ldSelect">
-                    <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc"
-                      :value="item.roadDesc"></el-option>
+                  <el-select v-model="ruleForm.roadId" clearable placeholder="选择路段" @change="ldSelect">
+                    <el-option v-for="(item, index) in roadList" :key="item.id + index" :label="item.roadDesc"
+                      :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -353,8 +353,11 @@ export default {
     },
   },
   watch: {
-    show() {
-      this.isShow = this.show;
+    show(newVal) {
+      this.isShow = newVal;
+      if (!newVal) {
+        this.resetForm("ruleForm");
+      }
     },
     search: {
       handler(newName, oldName) {
@@ -540,14 +543,14 @@ export default {
 
 
     ldSelect(v) {
-      // console.log(v);
       // console.log(this.XLList);
       this.roadList.map(t => {
-        if (t.roadDesc == v) {
+        if (t.id == v) {
           this.ruleForm.roadCode = t.roadCode
-          this.ruleForm.roadId = t.id
+          this.ruleForm.roadDesc = t.roadDesc
         }
       })
+      // console.log(this.ruleForm);
     },
 
     // 部门级联选择器(弃用)
@@ -595,6 +598,7 @@ export default {
     },
 
     async getstateList() { },
+    // 弃用
     setInitPage(e) {
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.roadList[i].id == e) {
@@ -734,7 +738,7 @@ export default {
 
         // }
 
-      }else {
+      } else {
         this.ruleForm.pic = ''
 
       }
@@ -750,23 +754,24 @@ export default {
 
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          for (let i = 0; i < this.roadList.length; i++) {
-            if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
-              this.ruleForm.roadDesc = this.roadList[i].roadDesc;
-              break;
-            }
-          }
+          // for (let i = 0; i < this.roadList.length; i++) {
+          //   if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
+          //     this.ruleForm.roadDesc = this.roadList[i].roadDesc;
+          //     break;
+          //   }
+          // }
           if (this.isShowLoading) return;
           this.isShowLoading = true;
           // this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
           // this.ruleForm.companyId = this.$store.getters.userInfo.companyId
           // this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
           // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+          // console.log(this.ruleForm);
           reqRoadAccessoryInfoAdd(this.ruleForm, this.reqUrl, mod)
             .then((res) => {
-              console.log({
-                res: res,
-              });
+              // console.log({
+              //   res: res,
+              // });
               if (res.code == 200) {
                 this.$message({
                   message: "成功!",
@@ -789,17 +794,66 @@ export default {
       });
     },
     resetForm(formName) {
-      this.ruleForm.orgId = undefined;
-      this.ruleForm.companyId = undefined;
-      this.ruleForm.technicalLevel = undefined;
-      this.ruleForm.startLineMLevel = undefined;
-      this.ruleForm.endLineMLevel = undefined;
-      this.ruleForm.installationTypeId = undefined;
-      // this.ruleForm.companyDesc = undefined
-      this.ruleForm.roadCode = undefined
-      this.ruleForm.roadDesc = undefined
-      this.ruleForm.lineKmLevel = undefined
-      this.ruleForm.lineMLevel = undefined
+
+      this.ruleForm = {
+        relationId: "",
+        orgId: "",
+        orgDesc: "",
+        companyId: "",
+        companyDesc: "",
+        roadId: "",
+        roadCode: "",
+        roadDesc: "",
+        technicalLevel: "",
+        rampDir: "",
+        rampName: "",
+        remark: "",
+        directionId: "",
+        labelTypeId: "",
+        installationClassId: "118",
+        // ------------------
+        labelCode: "",
+        nearPickTime: "",
+        installationPickTime: "",
+        nearPic: "",
+        farPickTime: "",
+        setDesc: "",
+        controlDesc: "",
+        buildDate: "",
+        installationPic: "",
+        farPic: "",
+        picPickTime: "",
+        buildDesc: "",
+        panelSize: "",
+        holdForm: "",
+        columnSize: "",
+        bridgeTunnelDesc: "",
+        installationLocation: "",
+        startLineKmLevel: "",
+        startLineMLevel: "",
+        endLineKmLevel: "",
+        endLineMLevel: "",
+        lineKmLevel: '',
+        lineMLevel: '',
+        numCnt: "",
+        installationCategory: "",
+        entryName: "",
+        // 设施名称
+        facilityName: '',
+        // 路产编号
+        roadPropertyNumber: '',
+        // 路产数量
+        quantity: '',
+        // 所在辖区
+        location: '',
+        // 路产内容
+        facilityDesc: '',
+        // 设施状态
+        status: '',
+        pic: '',
+        picTime: ''
+      }
+
 
 
       this.filesList = [];

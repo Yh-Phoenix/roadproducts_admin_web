@@ -682,7 +682,7 @@ export default {
       //   return
       // }
 
-      console.log(this.levelLabel);
+      // console.log(this.levelLabel);
       if (!this.levelLabel) {
         this.$message({
           message: '请先选择' + this.roadTypeName,
