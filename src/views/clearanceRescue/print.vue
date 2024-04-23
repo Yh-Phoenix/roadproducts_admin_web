@@ -496,6 +496,7 @@ export default {
       // console.log(data);
       const res = await getInfo(id);
       this.info = res.data
+      this.info.nodeList = this.info.nodeList || []
       // this.info.ddimg = this.info.nodeList.filter(e => e.rStatus == 2)[0]?.fileList[0]?.fileUrl
       // this.info.xcimg = this.info.nodeList.filter(e => e.rStatus == 3)[0]?.fileList[0]?.fileUrl
       // this.info.jsimg = this.info.nodeList.filter(e => e.rStatus == 4)[0]?.fileList[0]?.fileUrl
@@ -514,9 +515,9 @@ export default {
       // this.info.jsimg = this.info.nodeList.filter(e => e.rStatus == 4)[0]?.fileList
 
 
-      this.info.ddimg = this.changePhoto(this.info.nodeList.filter(e => e.rStatus == 2)[0]?.fileList)
-      this.info.xcimg = this.changePhoto(this.info.nodeList.filter(e => e.rStatus == 3)[0]?.fileList)
-      this.info.jsimg = this.changePhoto(this.info.nodeList.filter(e => e.rStatus == 4)[0]?.fileList)
+      this.info.ddimg = this.changePhoto(this.info.nodeList?.filter(e => e.rStatus == 2)[0]?.fileList)
+      this.info.xcimg = this.changePhoto(this.info.nodeList?.filter(e => e.rStatus == 3)[0]?.fileList)
+      this.info.jsimg = this.changePhoto(this.info.nodeList?.filter(e => e.rStatus == 4)[0]?.fileList)
 
        
 

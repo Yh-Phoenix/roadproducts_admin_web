@@ -1182,7 +1182,7 @@ export default {
                 labelzIndex: 100,
                 mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02", //自定义地图样式
             });
-            console.log(this.map)
+            // console.log(this.map)
             this.$nextTick(() => {
                 // 监听地图加载完成事件
                 AMap.event.addListener(this.map, 'complete', function () {
@@ -1190,7 +1190,6 @@ export default {
                     // this.map.setCenter([112, 37.53610]);
                 }.bind(this));
                 this.drawBounds(this.map)
-
 
             })
         },
@@ -1319,7 +1318,7 @@ export default {
                         // 然后给每个市级模块填充颜色
                         var cityPolygon = new AMap.Polygon({
                             path: boundaries, // 市级行政区边界数据
-                            strokeColor: '#fff',
+                            strokeColor: '#1951be',
                             strokeWeight: 1,
                             fillColor: '#2070ed',
                             fillOpacity: 0
@@ -1332,20 +1331,21 @@ export default {
                     })
 
                     // // 添加市名标签
-                    // var cityName = new AMap.Text({
-                    //     text: cityData.name,  // 市名
-                    //     position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
-                    //     offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
-                    //     style: {
-                    //         color: '#fff',
-                    //         fontSize: 10,
-                    //         backgroundColor: '#2070ed',
-                    //         border: 'none',
-                    //         zIndex: 9,
+                    var cityName = new AMap.Text({
+                        text: cityData.name,  // 市名
+                        position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
+                        offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
+                        style: {
+                            color: '#fff',
+                            fontSize: 10,
+                            backgroundColor: 'rgba(255,255,255,0)',
+                            border: 'none',
+                            // zIndex: 11,
+                            padding:0,
 
-                    //     }
-                    // });
-                    // cityName.setMap(map);
+                        }
+                    });
+                    cityName.setMap(map);
                     //     }
                     // });
                     // cityName.setMap(map);
@@ -2604,7 +2604,7 @@ export default {
                     var marker = new AMap.Marker({
                         position: e.position,  // 设置图标点的位置坐标
                         icon: e.imgUrl, // 设置图标点的图标样式
-                        zIndex: 10,
+                        // zIndex: 10,
                     });
 
                     // 给高德地图图标点绑定点击事件
@@ -2730,11 +2730,11 @@ export default {
                                 ×
                             </div>
                             <div class="tooltip_title">
-                                <div class="tooltip_title_name" :title="info.title">${info.title}</div>
-                                <div class="tooltip_title_vehcli" :title="info.vehcli">${info.vehcli}</div>
+                                <div class="tooltip_title_name" title="${info.title}">${info.title}</div>
+                                <div class="tooltip_title_vehcli" title="${info.vehcli}">${info.vehcli}</div>
                             </div>
                             <div class="tooltip_location">
-                                <span class="tooltip_title_item" :title="info.location">${info.location}</span>
+                                <span class="tooltip_title_item" title="${info.location}">${info.location}</span>
                                 <span class="tooltip_start">${info.statusName}</span>
                             </div>
 
@@ -2776,6 +2776,7 @@ export default {
             }
 
 
+            
             setTimeout(() => {
                 this.positionx = { lat: data.lat, lng: data.lng }
                 this.show = true

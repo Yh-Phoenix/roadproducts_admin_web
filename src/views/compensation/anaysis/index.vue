@@ -164,7 +164,7 @@
 </template>
 
 <script>
-import { getClaimTotalInfo, getCompensationStatistics, getCompensationEventHandlingRanking} from "@/api/compensation/anaysis.js";
+import { getClaimTotalInfo, getCompensationStatistics, getCompensationEventHandlingRanking } from "@/api/compensation/anaysis.js";
 import { getDeptList, getDeptListByUser } from "@/api/common.js";
 import * as echarts from 'echarts';
 import ParamsCard from '@/components/ParamsCard';
@@ -708,8 +708,8 @@ export default {
       this.companyTypeList = res.data;
     },
     // 获取路产赔补偿类型占比
-    async getTypeRatio(data){
-      let color=["#14c9c9","#2f7ef5","#fac858","#fa9466","#00FF00","#00FFFF"]
+    async getTypeRatio(data) {
+      let color = ["#14c9c9", "#2f7ef5", "#fac858", "#FF007F", "#fa9466", "#00FF00", "#00FFFF", "#FF99CC", "FFFF00", "#FFFACD", "BC8F8F"]
       let chartDom = document.getElementById('type_roadType');
       let myChart = echarts.init(chartDom);
       let option = {
@@ -719,7 +719,7 @@ export default {
         },
         legend: {
           icon: 'circle',
-          bottom: '5%',
+          bottom: '0%',
           // textStyle: {
           //   rich: {
           //     name: {
@@ -746,7 +746,7 @@ export default {
             label: {
               formatter: '{b|{b}\n\n}{d}%  ',
               rich: {
-              
+
               }
             },
             itemStyle: {
@@ -785,12 +785,13 @@ export default {
       this.param = param
 
       const res = await getClaimTotalInfo(param);
+      
       // 赔补偿路产类型占比
-      res.data.roadCategoryList.forEach((item)=>{
+      res.data.roadCategoryList.forEach((item) => {
         item.value = item.data
       })
       this.getTypeRatio(res.data.roadCategoryList)
-      
+
       // console.log(res.data);
       let statClaimSummary = res.data.statClaimSummary
       // 总次数

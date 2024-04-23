@@ -168,7 +168,7 @@
   
 <script>
 import { deptManagementRoadList, getDeptListByUser, getDepartmentList, getMainRoadInfoList } from "@/api/common";
-import { updateDeptRoad, saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel } from "@/api/propertyInfo";
+import {  saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel } from "@/api/propertyInfo";
 import {
     reqTVehicleInfoDel,
 } from '@/api/organizationManagement'

@@ -1094,6 +1094,7 @@ export default {
     },
     setUp() {
 
+
       if (this.param.status == 7 && !this.param.spyj) {
         this.$message.warning('请填写审批意见')
         return
@@ -1122,7 +1123,6 @@ export default {
             approver: user.userName
           };
 
-          // console.log(obj);
           addClearanceRescue(obj, "edit")
             .then((res) => {
               let { code, msg } = res;
@@ -1277,7 +1277,7 @@ export default {
         }
 
       })
-      this.param.status = res.data.status;
+      // this.param.status = res.data.status;
       this.param.spyj = res.data.spyj;
       if (this.detailInfo?.nodeList?.length > 0) {
         this.detailInfo.nodeList.forEach(e => {

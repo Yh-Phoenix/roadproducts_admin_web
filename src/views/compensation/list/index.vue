@@ -86,7 +86,7 @@
       </div>
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid highlight-hover-row stripe border max-height="600" @page-change="handlePageChange"
+        <vxe-grid show-overflow highlight-hover-row stripe border max-height="600" @page-change="handlePageChange"
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
           <template #option="{ row }">
@@ -388,7 +388,7 @@ export default {
           field: "orgDesc",
           align: "center",
           fixed: "left",
-          width: 120,
+          width: 150,
         },
         {
           title: "路线名称",

@@ -129,6 +129,15 @@
 
           </el-form-item>
 
+          <el-form-item label="" prop="isMendData">
+
+            <el-select v-model="formInline.isMendData" clearable placeholder="是否补录">
+              <el-option v-for="item in mendList" :key="item.val" :label="item.label" :value="item.val
+                "></el-option>
+            </el-select>
+
+          </el-form-item>
+
 
 
 
@@ -191,7 +200,7 @@
           <template #option="{ row }">
             <el-row>
 
-              <el-col :span="8" v-if="row.status == '4' && row.isMendData == 1">
+              <el-col :span="8" v-if="row.status == '4' && row.isMendData == 0">
                 <el-button @click="toSupplementary(row.id)" type="text">补录</el-button>
               </el-col>
 
@@ -241,6 +250,13 @@
           <template #free="{ row }">
             {{ row.isChargeFees == 1 ? '是' : row.isChargeFees == 2 ? '否' : '-' }}
           </template>
+
+          <!-- 是否收取费用 -->
+          <template #isMendData="{ row }">
+            {{ row.isMendData == 0 ? '是' : row.isMendData == 1 ? '否' : '-' }}
+          </template>
+
+
         </vxe-grid>
 
         <!-- 发票弹窗 -->
@@ -667,6 +683,17 @@ export default {
   },
   data() {
     return {
+      // 补录查询条件集合
+      mendList: [
+        {
+          label: '是',
+          val: true
+        },
+        {
+          label: '否',
+          val: false
+        },
+      ],
       activeName: 'qzlb',
       // 详情弹窗
       detailsDialog: false,
@@ -910,6 +937,12 @@ export default {
           width: 110,
         },
         {
+          title: "是否补录",
+          slots: { default: "isMendData" },
+          align: "center",
+          width: 110,
+        },
+        {
           title: "状态",
           field: "statusName",
           slots: { default: "status" },
@@ -1030,7 +1063,8 @@ export default {
           createBeginTime: undefined,
           createEndTime: undefined,
           statusList: [],
-          qzlxType: undefined
+          qzlxType: undefined,
+          isMendData: undefined,
         }
       }
     },
@@ -1496,7 +1530,8 @@ export default {
         createBy: undefined,
         optReturn: undefined,
         createBeginTime: undefined,
-        createEndTime: undefined
+        createEndTime: undefined,
+        isMendData: undefined
       }
       this.getData()
     },

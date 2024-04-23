@@ -500,19 +500,47 @@
           </el-table-column>
           <el-table-column prop="weatherName" label="天气" align="center">
           </el-table-column>
+
           <el-table-column prop="roadConditions" label="路况" align="center">
+            <template slot-scope="scope">
+              <span>{{ isAbnormal(scope.row.nodeList, 1) }}</span>
+            </template>
           </el-table-column>
+
           <el-table-column prop="bridgesTunnels" label="桥隧" align="center">
+            <template slot-scope="scope">
+              <span>{{ isAbnormal(scope.row.nodeList, 7) }}</span>
+            </template>
           </el-table-column>
+
           <el-table-column prop="controlArea" label="建筑控制区" align="center">
+            <template slot-scope="scope">
+              <span>{{ isAbnormal(scope.row.nodeList, 4) }}</span>
+            </template>
           </el-table-column>
+
           <el-table-column prop="roadFacilities" label="路产设施" align="center">
+            <template slot-scope="scope">
+              <span>{{ isAbnormal(scope.row.nodeList, 6) }}</span>
+            </template>
           </el-table-column>
+
           <el-table-column prop="roadConstruction" label="施工" align="center">
+            <template slot-scope="scope">
+              <span>{{ isAbnormal(scope.row.nodeList, 2) }}</span>
+            </template>
           </el-table-column>
+
           <el-table-column prop="accident" label="事故" align="center">
+            <template slot-scope="scope">
+              <span>{{ isAbnormal(scope.row.nodeList, 5) }}</span>
+            </template>
           </el-table-column>
+
           <el-table-column prop="troubleCarHandling" label="故障车情况" align="center">
+            <template slot-scope="scope">
+              <span>{{ isAbnormal(scope.row.nodeList, 3) }}</span>
+            </template>
           </el-table-column>
         </el-table-column>
       </el-table>
@@ -798,6 +826,19 @@ export default {
     this.getData();
   },
   methods: {
+
+    // 巡查记事是否有异常
+
+    isAbnormal(data, patrolType) {
+      let str = '正常'
+      if (data) {
+        str = data.find(t => t.patrolType == patrolType) ? '有异常' : '正常'
+      }
+
+      return str
+    },
+
+
     toLaneVideoMap(row) {
       // if(this.videoDate.length != 2){
       //     this.$notify({
@@ -909,7 +950,8 @@ export default {
       // <存在的问题:工单回退了重新跑 有时候nodelist里面的数据没有清空 所以需要根据childList外层字段判断有没有该类型
       // 要展示的数据集合
       let typeArr = []
-      if (this.detailInfo.childList && this.detailInfo.childList[0] && this.detailInfo.childList[0].nodeList) {
+      // 外层字段没有了 暂时不需要判断(2024.04.23)
+      if (false && this.detailInfo.childList && this.detailInfo.childList[0] && this.detailInfo.childList[0].nodeList) {
         let arr = ['无', "正常"]
 
         // 判断是否有该类型 如果没有 即是有异常 记事列表要展示出来 路况
