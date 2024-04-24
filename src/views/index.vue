@@ -186,8 +186,9 @@
                         <div class="clear-top" id="kuang">
                             <div class="clearTop_one">
                                 <span class="clearTop_span">总次数(次)</span>
+                                <!-- @click="tableDialog('qz', '总次数(次)')" -->
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
-                                    @click="tableDialog('qz', '总次数(次)')">{{
+                                    >{{
                                         qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
@@ -207,8 +208,9 @@
                             </div>
                             <div class="clearTop_one clearTop_two">
                                 <span class="clearTop_span">总金额(元)</span>
+                                <!--  @click="tableDialog('qz', '总金额(元)')" -->
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
-                                    @click="tableDialog('qz', '总金额(元)')">{{ qzData.totalAmt | formatNum }}</p>
+                                   >{{ qzData.totalAmt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
@@ -2776,7 +2778,7 @@ export default {
             }
 
 
-            
+
             setTimeout(() => {
                 this.positionx = { lat: data.lat, lng: data.lng }
                 this.show = true
