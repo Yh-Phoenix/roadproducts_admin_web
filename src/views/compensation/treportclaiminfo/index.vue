@@ -572,7 +572,8 @@ export default {
     async getEditData() {
       const res = await detailTReportClaimInfo(this.$route.query.id);
       this.$nextTick(() => {
-        res.data.lossesList = res.data.lossesInfoList;
+        // 如果lossesInfoList为null 就用默认的
+        res.data.lossesList = res.data.lossesInfoList || this.ruleForm.lossesList;
         const ig = res.data.picUrlList || [], ls = [];
         for (let i = 0; i < ig.length; i++) {
           let obj = {
@@ -591,7 +592,7 @@ export default {
           obj.response.data.id = ig[i].id;
           obj.response.data.fileUrl = ig[i].fileUrl;
           obj.response.data.url = process.env.VUE_APP_BASE_API + ig[i].fileUrl;
-
+ 
           row.name = ig[i].fileName;
           row.id = ig[i].id;
           ls.push(obj);
