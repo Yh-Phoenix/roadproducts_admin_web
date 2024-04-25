@@ -39,18 +39,16 @@
           </el-col>
 
         </el-row> -->
-        <el-row>
+
+        <!-- 2024.04.24 -->
+        <!-- <el-row>
           <el-col :span="18">
             <el-form-item label="身份证号：" prop="idCard">
               <el-input v-model="ruleForm.idCard" placeholder="请输入"></el-input>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="9">
-            <el-form-item label="年龄：" prop="birthday">
-              <el-date-picker v-model="ruleForm.birthday" type="date" placeholder="请选择" value-format="yyyy-MM-dd" />
-            </el-form-item>
-          </el-col> -->
-        </el-row>
+        </el-row> -->
+
         <el-row>
           <el-col :span="18">
             <el-form-item label="电子邮箱：" prop="email">
@@ -384,17 +382,17 @@ export default {
             trigger: "blur",
           },
         ],
-        idCard: [
-          {
-            required: true,
-            message: "请输入身份证号",
-            trigger: "blur",
-          },
-          {
-            validator: validateIdCard,
-            trigger: "blur",
-          },
-        ],
+        // idCard: [
+        //   {
+        //     required: true,
+        //     message: "请输入身份证号",
+        //     trigger: "blur",
+        //   },
+        //   {
+        //     validator: validateIdCard,
+        //     trigger: "blur",
+        //   },
+        // ],
 
         password: [
           {

@@ -28,7 +28,7 @@
                                 姓名：
                             </div>
                             <div class="content" v-if="data && data.inners &&  data.inners.length > 0">
-                                <p v-for="(n, i) in data.inners" :key="i">{{ n.dsr.name }}</p>
+                                <p v-for="(n, i) in data.inners" :key="i">{{  n.dsr.name  }}</p>
                             </div>
                         </div>
                     </td>
@@ -38,7 +38,7 @@
                                 地址：
                             </div>
                             <div class="content">
-                                <p v-for="(n, i) in data.inners" :key="i">{{ n.dsr.address }}</p>
+                                <p v-for="(n, i) in data.inners" :key="i">{{ n.dsr.address }} </p>
                             </div>
                         </div>
                     </td>
@@ -62,7 +62,7 @@
                                 法人代表：
                             </div>
                             <div class="content">
-                                <p v-for="(n, i) in data.inners" :key="i">{{ n.dsr.dlr.name }}</p>
+                                <p v-for="(n, i) in data.inners" :key="i">{{ n.dsr.dlr && n.dsr.dlr.name }}</p>
                             </div>
                         </div>
                     </td>
@@ -112,7 +112,10 @@
 
                 <tr>
                     <td colspan="6" rowspan="2">
-                        <p v-for="(n, i) in data.inners" :key="i">{{ n.dsr.record }}</p>
+                        <!-- {{ n.dsr.record }}  -->
+                        <p v-for="(n, i) in data.inners" :key="i">
+                         <span v-html="n.record"></span>
+                        </p>
                     </td>
                 </tr>
 
@@ -319,7 +322,7 @@ export default {
                     align-items: center;
                     padding: 8px 0;
                     box-sizing: border-box;
-
+                    
                     span {
                         line-height: 20px;
                     }

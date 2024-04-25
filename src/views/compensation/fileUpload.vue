@@ -2631,7 +2631,7 @@ export default {
     // 计算价格
     changgeMoney() {
       let count = 0;
-      this.ruleForm.lossesInfoList.forEach((e) => {
+      this.ruleForm?.lossesInfoList?.forEach((e) => {
         if (e.count && e.unitPrice) {
           this.$set(e, "subtotal", e.count * e.unitPrice);
           count += e.subtotal;

@@ -221,8 +221,8 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">出车时间:</div>
-              <div class="right" :title="item.startTime">
-                {{ item.startTime }}
+              <div class="right" :title="detailInfo.startTime || item.startTime">
+                {{ detailInfo.startTime || item.startTime }}
               </div>
             </div>
           </el-col>
@@ -230,8 +230,8 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">出车里程指数:</div>
-              <div class="right" :title="item.startMileage">
-                {{ item.startMileage }}
+              <div class="right" :title="detailInfo.startMileage || item.startMileage">
+                {{ detailInfo.startMileage || item.startMileage }}
               </div>
             </div>
           </el-col>
@@ -257,7 +257,8 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">收车时间:</div>
-              <div class="right" :title="item.endTime">{{ item.endTime }}</div>
+              <div class="right" :title="detailInfo.endTime || item.endTime">{{ detailInfo.endTime || item.endTime
+              }}</div>
             </div>
           </el-col>
         </el-row>
@@ -269,8 +270,9 @@
               <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
                 -
               </div>
-              <div v-else class="right" :title="renXcli(item)">
-                {{ renXcli(item) }}
+              <!-- renXcli(item) -->
+              <div v-else class="right" :title="renXcli(detailInfo)">
+                {{ renXcli(detailInfo) }}
               </div>
             </div>
           </el-col>
@@ -281,8 +283,8 @@
               <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
                 -
               </div>
-              <div v-else class="right" :title="item.endMileage">
-                {{ item.endMileage }}
+              <div v-else class="right" :title="detailInfo.endMileage || item.endMileage">
+                {{ detailInfo.endMileage || item.endMileage }}
               </div>
             </div>
           </el-col>
@@ -310,7 +312,7 @@
           <el-col :span="24">
             <div class="tb_item">
               <div class="left">备注:</div>
-              <div class="right">{{ item.remark }}</div>
+              <div class="right">{{detailInfo.remark || item.remark }}</div>
             </div>
           </el-col>
         </el-row>
@@ -1029,8 +1031,10 @@ export default {
         this.stepList[0 + sss].status = "finish";
         this.active = 1;
       }
-      if (this.detailInfo.childList[0] && this.detailInfo.childList[0].startTime) {
-        this.stepList[1 + sss].time = this.detailInfo.childList[0].startTime;
+
+      // 2024.04.24 从this.detailInfo.childList[0].startTime 变为 this.detailInfo.startTime （使用外层数据）
+      if (this.detailInfo.startTime || (this.detailInfo.childList[0] && this.detailInfo.childList[0].startTime)) {
+        this.stepList[1 + sss].time = this.detailInfo.startTime || this.detailInfo.childList[0].startTime;
         this.stepList[1 + sss].status = "finish";
         this.active = 2;
       }
@@ -1039,8 +1043,8 @@ export default {
         this.stepList[2 + sss].status = "finish";
         this.active = 3;
       }
-      if (this.detailInfo.childList[0] && this.detailInfo.childList[0].endTime) {
-        this.stepList[3 + sss].time = this.detailInfo.childList[0].endTime;
+      if (this.detailInfo.endTime || (this.detailInfo.childList[0] && this.detailInfo.childList[0].endTime)) {
+        this.stepList[3 + sss].time = this.detailInfo.endTime || this.detailInfo.childList[0].endTime;
         this.stepList[3 + sss].status = "finish";
         this.active = 4;
       }

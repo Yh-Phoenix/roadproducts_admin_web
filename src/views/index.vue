@@ -187,9 +187,8 @@
                             <div class="clearTop_one">
                                 <span class="clearTop_span">总次数(次)</span>
                                 <!-- @click="tableDialog('qz', '总次数(次)')" -->
-                                <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
-                                    >{{
-                                        qzData.totalCnt | formatNum }}</p>
+                                <p class="clearTop_p" id="home_num_font" style="cursor: pointer;">{{
+                                    qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
 
@@ -209,8 +208,8 @@
                             <div class="clearTop_one clearTop_two">
                                 <span class="clearTop_span">总金额(元)</span>
                                 <!--  @click="tableDialog('qz', '总金额(元)')" -->
-                                <p class="clearTop_p" id="home_num_font" style="cursor: pointer;"
-                                   >{{ qzData.totalAmt | formatNum }}</p>
+                                <p class="clearTop_p" id="home_num_font" style="cursor: pointer;">{{ qzData.totalAmt |
+                                    formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
@@ -1070,9 +1069,18 @@ export default {
             // BMap: null,
 
             series: {},
-            routeName:''
+            routeName: ''
 
         };
+    },
+
+
+    created() {
+        if (localStorage.getItem('passwordNotModified')) {
+            this.$message.warning('已三个月未修改密码，请重新修改密码！')
+            this.$router.replace({ path: "/setpassword" });
+            return
+        }
     },
     mounted() {
 
@@ -1343,7 +1351,7 @@ export default {
                             backgroundColor: 'rgba(255,255,255,0)',
                             border: 'none',
                             // zIndex: 11,
-                            padding:0,
+                            padding: 0,
 
                         }
                     });
@@ -2692,7 +2700,7 @@ export default {
                 info.location = res.data?.patrolRoadName
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
             } else {
-                if(data.id){
+                if (data.id) {
                     res = await getInfo(data.id)
                     info.title = '[' + res.data.company + res.data.orgDesc + ']'
                     info.vehcli = res.data.wreckerNumber
@@ -2703,9 +2711,9 @@ export default {
                     info.startTime = res.data.yksTime
                     info.location = res.data.section || '-' // res.data?.nodeList[0]?.locationName
                     info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
-                    
+
                 }
-                else{
+                else {
                     this.routeName = 'py_clear'
                     info.title = '[平榆高速]'
                     info.vehcli = data.plateNo
@@ -2724,7 +2732,7 @@ export default {
 
 
             if (event) {
-            
+
                 // 设置高德地图弹窗
                 let infoWindowContent = `
             <div class="map_tooltip">

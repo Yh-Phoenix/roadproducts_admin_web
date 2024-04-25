@@ -31,7 +31,7 @@
 </template>
 
 <script>
-import { reqRoadTypeList, reqMainRoadInfoDel } from "@/api/propertyInfo";
+import { reqRoadTypeList, reqMainRoadInfoDel,mainRoadInfoQuery } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 export default {
   components: { detailsDialog },
@@ -216,7 +216,7 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
-      const res = await reqRoadTypeList(param);
+      const res = await mainRoadInfoQuery(param);
       this.table.datas = res.rows;
       this.table.page.total = res.total;
       this.table.loading = false;

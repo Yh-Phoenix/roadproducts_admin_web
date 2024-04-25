@@ -9,6 +9,17 @@ export function reqRoadTypeTreeList(data) {
 }
 
 
+// 主线路段列表(2024.04.25)
+export function mainRoadInfoQuery(data) {
+  return request({
+    url: `/roadProducts/mainRoadInfo/query`,
+    method: 'post',
+    data: data
+  })
+}
+
+
+
 // 编辑部门管辖路段
 export function updateDeptRoad(data) {
   return request({

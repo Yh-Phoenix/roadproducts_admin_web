@@ -168,7 +168,7 @@
   
 <script>
 import { deptManagementRoadList, getDeptListByUser, getDepartmentList, getMainRoadInfoList } from "@/api/common";
-import {  saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel } from "@/api/propertyInfo";
+import {  saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel,mainRoadInfoQuery } from "@/api/propertyInfo";
 import {
     reqTVehicleInfoDel,
 } from '@/api/organizationManagement'
@@ -567,7 +567,7 @@ export default {
 
         // 获取台账主线路段列表
         async getMainRoadInfoList(id) {
-            let { rows } = await getMainRoadInfoList({
+            let { rows } = await mainRoadInfoQuery({
                 pageNum: 1,
                 pageSize: 100,
                 ancestors: id,
