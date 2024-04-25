@@ -206,6 +206,13 @@ export default {
 
 
   created() {
+
+    if (localStorage.getItem('passwordNotModified')) {
+      this.$message.warning('已三个月未修改密码，请重新修改密码！')
+      this.$router.replace({ path: "/setpassword" });
+      return
+    }
+
     let token = Cookies.get('Admin-Token')
     // let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
     if (token) {
@@ -229,16 +236,15 @@ export default {
 #app .theme-picker {
   display: none;
 }
-
 </style>
 <style>
-
 /*滚动条整体部分*/
 .mytable-scrollbar ::-webkit-scrollbar {
   z-index: 9999;
   width: 14px;
   height: 14px;
 }
+
 /*滚动条的轨道*/
 .mytable-scrollbar ::-webkit-scrollbar-track {
   background-color: #FFFFFF;
@@ -246,20 +252,23 @@ export default {
 
 /*滚动条里面的小方块，能向上向下移动*/
 .mytable-scrollbar ::-webkit-scrollbar-thumb {
-    width: 10px;
+  width: 10px;
   height: 10px;
   background-color: #bfbfbf;
   border-radius: 5px;
   border: 1px solid #F1F1F1;
-  box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, .3);
 }
-.mytable-scrollbar ::-webkit-scrollbar-thumb:hover{
+
+.mytable-scrollbar ::-webkit-scrollbar-thumb:hover {
   background-color: #A8A8A8;
 }
+
 .mytable-scrollbar ::-webkit-scrollbar-thumb:active {
 
   background-color: #787878;
 }
+
 /*边角，即两个滚动条的交汇处*/
 .mytable-scrollbar ::-webkit-scrollbar-corner {
   background-color: #FFFFFF;

@@ -34,7 +34,7 @@
       </el-form-item>
 
 
-      <el-checkbox v-model="loginForm.rememberMe" style="margin: 0px 0px 25px 0px">记住密码</el-checkbox>
+      <!-- <el-checkbox v-model="loginForm.rememberMe" style="margin: 0px 0px 25px 0px">记住密码</el-checkbox> -->
       <el-form-item style="width: 100%">
         <el-button :loading="loading" @keyup.enter="handleLogin" size="medium" type="primary" style="width: 100%"
           @click.native.prevent="handleLogin">
@@ -60,6 +60,7 @@ import Cookies from "js-cookie";
 import { encrypt, decrypt } from "@/utils/jsencrypt";
 import { mapMutations } from "vuex";
 import { reqMessageNoticeList } from '@/api/common'
+import { checkPassword } from '@/api/system/user'
 
 export default {
   name: "Login",
@@ -155,11 +156,12 @@ export default {
       this.$refs.loginForm.validate(async (valid) => {
         if (valid) {
           this.loading = true;
-          if (this.loginForm.rememberMe) {
+          // 暂时去掉记住账号密码
+          if (this.loginForm.rememberMe && false) {
             Cookies.set("username", this.loginForm.username, { expires: 120 });
             // 点记住密码存储 密码
             Cookies.set("rememberPassword", this.loginForm.password, { expires: 120, });
-            Cookies.set("password", encrypt(this.loginForm.password), {expires: 120});
+            Cookies.set("password", encrypt(this.loginForm.password), { expires: 120 });
             Cookies.set("rememberMe", this.loginForm.rememberMe, {
               expires: 120,
             });
@@ -180,6 +182,8 @@ export default {
             .then(() => {
               let reg =
                 /^(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F])[\da-zA-Z\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F]{8,}$/;
+
+              // 验证密码复杂度
               if (!reg.test(this.loginForm.password)) {
                 this.$alert(
                   "当前登录密码过于简单，请先去修改密码！",
@@ -193,9 +197,27 @@ export default {
                 });
                 return;
               }
+              // 验证是否要强制修改密码(三个月强制修改一次)
+              new Promise((resolve, reject) => {
 
-              this.$router.push({ path: this.redirect || "/" }).catch(() => { });
-              this.getUnreadMessages()
+                checkPassword().then(res => {
+                  // 返回的res.data   false:跳到修改密码页面 , true：跳到主页
+                  if (res.data) {
+                    this.$router.push({ path: this.redirect || "/" }).catch(() => { });
+                    this.getUnreadMessages()
+                    localStorage.clear('passwordNotModified')
+
+                  } else {
+                    localStorage.setItem('passwordNotModified',true)
+                    this.$message.warning('已三个月未修改密码，请重新修改密码！')
+                    this.$router.replace({ path: "/setpassword" });
+                  }
+                })
+
+
+              })
+
+
             })
             .catch(() => {
               this.loading = false;

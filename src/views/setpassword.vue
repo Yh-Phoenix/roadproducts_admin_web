@@ -94,6 +94,13 @@ export default {
                         let newPassword = encryptor.encrypt(this.user.newPassword);
                         updateUserPwd(oldPassword, newPassword).then(response => {
                             this.$modal.msgSuccess("修改成功");
+                            if (localStorage.getItem('passwordNotModified')) {
+                                // 修改成功后清除 三个月未修改密码字段
+                                localStorage.clear('passwordNotModified')
+                                location.href = "/index";
+                                return
+                            }
+
                             this.$store.dispatch("LogOut").then(() => {
                                 location.href = "/index";
                             });
