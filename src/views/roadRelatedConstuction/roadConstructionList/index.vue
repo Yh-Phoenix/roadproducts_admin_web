@@ -282,7 +282,7 @@
 
 <script>
 import { materialSubmit, saveRoadConstruct, getRoadConstructList, removeWorkOrder, returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
-import { getDeptList, workOrderFallback, getDepartmentTree } from "@/api/common.js";
+import { getDeptList,getDeptListByUser, workOrderFallback, getDepartmentTree } from "@/api/common.js";
 import moment from 'moment';
 import MonthReport from '../MonthReport/index'
 const upload = () => import("@/components/upload/uploadFile");
@@ -911,7 +911,7 @@ export default {
     },
 
     async getDptData() {
-      const res = await getDeptList({ parentId: '', status: 0, type: 1 });
+      const res = await getDeptListByUser({});
       this.depList = res.data;
     },
     handleDetail(data, type) {
