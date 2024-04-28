@@ -486,8 +486,8 @@ export default {
       this.isHasPermi = true;
     }
 
-    // 如果有补录权限和页面类型为true(也就是修改页面)
-    if (this.isHasPermi && this.$route.query.type) {
+    // 如果有补录权限
+    if (this.isHasPermi ) {
       this.getDataList();
     }
 
@@ -671,11 +671,11 @@ export default {
       if (res.data.companyId) {
         this.setCompanyId(res.data.companyId, "edit");
       }
-      
+
       res.data.companyId = res.data.companyId && Number(res.data.companyId)
       res.data.orgId = res.data.orgId && Number(res.data.orgId)
       res.data.accidentLocationType = res.data.accidentLocationType && String(res.data.accidentLocationType)
-      
+
 
       this.$nextTick(() => {
         // 如果lossesInfoList为null 就用默认的
@@ -731,6 +731,10 @@ export default {
       this.laneTypeList = res3.rows;
     },
     async setInitForm() {
+
+      if (this.isHasPermi) {
+        return
+      }
       // const res = await getDeptList({ parentId: 100, status: 0 });
       const user = this.$store.getters.userInfo;
       const obj = {
@@ -924,8 +928,6 @@ export default {
 .cascader .el-cascader-panel .el-cascader-node__postfix {
   top: 10px;
 }
-
-
 </style>
 
 
