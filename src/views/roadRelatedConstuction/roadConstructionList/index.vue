@@ -87,7 +87,8 @@
           highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
           :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
           <template #status="{ row }">
-            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc }}</el-tag>
+            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc
+              }}</el-tag>
           </template>
           <template #date="{ row }">
             {{ row.constructStartTime }}-{{ row.constructEndTime }}
@@ -126,7 +127,8 @@
                 @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
             </el-col>
             <el-col :span="6" v-if="row.status == 6">
-              <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)" class="click-sapn">撤回</span>
+              <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)"
+                class="click-sapn">撤回</span>
             </el-col>
           </template>
 
@@ -282,7 +284,7 @@
 
 <script>
 import { materialSubmit, saveRoadConstruct, getRoadConstructList, removeWorkOrder, returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
-import { getDeptList,getDeptListByUser, workOrderFallback, getDepartmentTree } from "@/api/common.js";
+import { getDeptList, getDeptListByUser, workOrderFallback, getDepartmentTree } from "@/api/common.js";
 import moment from 'moment';
 import MonthReport from '../MonthReport/index'
 const upload = () => import("@/components/upload/uploadFile");
@@ -487,16 +489,22 @@ export default {
           width: 200,
         },
         {
+          title: "项目名称",
+          field: "projectName",
+          align: "center",
+          width: 240,
+        },
+        {
           title: "项目类型",
           field: "typeValue",
           align: "center",
           width: 150,
         },
         {
-          title: "项目名称",
-          field: "projectName",
+          title: "赔(补)偿收入（万元）",
+          field: "totalCost",
           align: "center",
-          width: 240,
+          width: 160,
         },
         {
           title: "建设单位",
@@ -510,12 +518,15 @@ export default {
           align: "center",
           width: 220,
         },
+
         {
-          title: "赔(补)偿收入（万元）",
-          field: "totalCost",
+          title: "施工日期",
+          // field: "constructStartTime",
+          slots: { default: "date" },
           align: "center",
-          width: 160,
+          width: 220,
         },
+
         {
           title: "填报时间",
           field: "createTime",
@@ -527,13 +538,7 @@ export default {
         //   field: "place",
         //   align: "center",
         // },
-        {
-          title: "施工日期",
-          // field: "constructStartTime",
-          slots: { default: "date" },
-          align: "center",
-          width: 220,
-        },
+
         {
           title: "状态",
           field: "statusDesc",

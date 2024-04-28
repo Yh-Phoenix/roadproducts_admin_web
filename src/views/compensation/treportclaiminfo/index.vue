@@ -3,35 +3,56 @@
   <div class="app-container">
     <div class="header">
       <div>
-        <p>1</p>填写基本信息
+        <p>1</p>
+        填写基本信息
       </div>
       <div>
-        <p>2</p>填写事故情况
+        <p>2</p>
+        填写事故情况
       </div>
       <div>
-        <p>3</p>填写路产损失清单
+        <p>3</p>
+        填写路产损失清单
       </div>
       <div>
-        <p>4</p>上传路产损失照片
+        <p>4</p>
+        上传路产损失照片
       </div>
       <div>
-        <p>!</p>注意：事故相关参数必填
+        <p>!</p>
+        注意：事故相关参数必填
       </div>
     </div>
     <div class="com_details">
       <el-form :model="ruleForm" :rules="rules" :inline="true" ref="ruleForm" label-width="120px" class="demo-ruleForm">
         <div class="baseInfo">
           <div class="title">基础信息</div>
-          <el-form-item label="单位名称" prop="companyDesc">
-            <el-input class="w_w" v-model="ruleForm.companyDesc" disabled></el-input>
+          <el-form-item label="单位名称" :prop="isHasPermi ? 'companyId' : 'companyDesc'">
+            <el-input class="w_w" v-model="ruleForm.companyDesc" disabled v-if="!isHasPermi"></el-input>
+            <el-select @change="setCompanyId" v-else v-model="ruleForm.companyId" placeholder="请选择">
+              <el-option v-for="item in companyList" :key="item.deptId" :label="item.deptName" :value="item.deptId">
+              </el-option>
+            </el-select>
           </el-form-item>
-          <el-form-item label="部门名称" prop="orgDesc">
-            <el-input class="w_w" v-model="ruleForm.orgDesc" disabled></el-input>
+
+
+
+          <el-form-item label="部门名称" :prop="isHasPermi ? 'orgId' : 'orgDesc'">
+            <el-input class="w_w" v-model="ruleForm.orgDesc" disabled v-if="!isHasPermi"></el-input>
+
+            <el-cascader v-else v-model="ruleForm.orgId" clearable popper-class="cascader" ref="cascader"
+              :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+              expand-trigger="hover"></el-cascader>
           </el-form-item>
           <el-form-item label="记录人" prop="reporter">
-            <el-input class="w_w" v-model="ruleForm.reporter" disabled></el-input>
+            <el-input class="w_w" v-model="ruleForm.reporter" disabled v-if="!isHasPermi"></el-input>
+
+            <el-select class="w_w" v-model="ruleForm.reporter" placeholder="请选择" filterable v-else>
+              <el-option v-for="(item, index) in handlerList" :key="index" :label="item.nickName"
+                :value="item.nickName"></el-option>
+            </el-select>
           </el-form-item>
-        <!-- <el-form-item label="记录时间">
+          <!-- <el-form-item label="记录时间">
           <el-form-item prop="reportTime">
             <el-date-picker class="w_w" v-model="ruleForm.reportTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
               placeholder="选择日期时间">
@@ -106,7 +127,7 @@
           <div v-if="ruleForm.accidentLocationType == 2">
             <br />
             <el-form-item label="匝道名称(方向)" prop="rampCode">
-              <div style="display: flex;">
+              <div style="display: flex">
                 <div class="fiexArr">{{ ruleForm.rampCode }}</div>
                 <el-select class="w_w" v-model="ruleForm.rampCode" placeholder="请选择">
                   <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
@@ -115,13 +136,13 @@
               </div>
             </el-form-item>
             <el-form-item label="事故位置" prop="accidentLocationKm">
-              <div style="display: flex;">
+              <div style="display: flex">
                 <div class="accident-position">
-                <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px;">
-                  <template slot="prepend">{{ ruleForm.rampCode }}K</template>
-                </el-input>
+                  <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px">
+                    <template slot="prepend">{{ ruleForm.rampCode }}K</template>
+                  </el-input>
                 </div>
-                <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px;">
+                <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px">
                   <template slot="prepend">+</template>
                 </el-input>
               </div>
@@ -141,13 +162,13 @@
           </el-form-item>
 
           <el-form-item label="事故位置" prop="accidentLocationKm" v-if="ruleForm.accidentLocationType != 2">
-            <div style="display: flex;">
+            <div style="display: flex">
               <div class="accident-position">
-              <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px;">
-                <template slot="prepend">K</template>
-              </el-input>
+                <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px">
+                  <template slot="prepend">K</template>
+                </el-input>
               </div>
-              <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px;">
+              <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px">
                 <template slot="prepend">+</template>
               </el-input>
             </div>
@@ -161,13 +182,20 @@
             <!-- <el-input class="w_w" v-model="ruleForm.handler" disabled></el-input> -->
           </el-form-item>
           <el-form-item label="事故描述" prop="accidentDesc">
-            <div style="display: flex;flex-direction: column;">
-              <el-input class="w_w" type="textarea" style="width: 400px;" :autosize="{ minRows: 4, maxRows: 4 }"
+            <div style="display: flex; flex-direction: column">
+              <el-input class="w_w" type="textarea" style="width: 400px" :autosize="{ minRows: 4, maxRows: 4 }"
                 placeholder="请输入内容" v-model="ruleForm.accidentDesc">
               </el-input>
-              <div
-                style="width: 79px;height: 29px;background: #75C05F;border-radius: 2px;text-align: center;line-height: 29px;margin-top: 9px">
-                <span style="font-size: 14px;color: #FFFFFF;cursor: pointer;" @click="generateShiGu()">点击生成</span>
+              <div style="
+                  width: 79px;
+                  height: 29px;
+                  background: #75c05f;
+                  border-radius: 2px;
+                  text-align: center;
+                  line-height: 29px;
+                  margin-top: 9px;
+                ">
+                <span style="font-size: 14px; color: #ffffff; cursor: pointer" @click="generateShiGu()">点击生成</span>
               </div>
             </div>
           </el-form-item>
@@ -178,14 +206,13 @@
           <el-row style="margin: 0 20px 20px 0; text-align: right"><el-button type="primary" icon="el-icon-plus"
               @click="addDomain">新增清单</el-button></el-row>
           <div v-for="(domain, index) in ruleForm.lossesList" :key="index">
-
             <el-form-item label-width="100px" label="名称" :prop="'lossesList.' + index + '.name'" :rules="{
               required: true,
               message: '请选择',
               trigger: 'change',
             }">
-              <el-select style="width:200px" class="mingcheng" v-model="domain.name" placeholder="请选择" filterable remote
-                :remote-method="remotekeywordItemList" @change="changeName(domain)">
+              <el-select style="width: 200px" class="mingcheng" v-model="domain.name" placeholder="请选择" filterable
+                remote :remote-method="remotekeywordItemList" @change="changeName(domain)">
                 <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
                   :value="item.name"></el-option>
               </el-select>
@@ -197,12 +224,12 @@
                 message: '不能为空',
                 trigger: 'blur',
               }">
-              <el-input-number style="width:192px" class="w_w" :precision="2" v-model="domain.unitPrice" :min="0"
+              <el-input-number style="width: 192px" class="w_w" :precision="2" v-model="domain.unitPrice" :min="0"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
 
-            <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="单位" :prop="'lossesList.' + index + '.unit'"
-              :rules="{
+            <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="单位"
+              :prop="'lossesList.' + index + '.unit'" :rules="{
                 required: true,
                 message: '不能为空',
                 trigger: 'blur',
@@ -210,13 +237,13 @@
               <el-input class="w_w" :min="0" v-model="domain.unit" disabled></el-input>
             </el-form-item>
 
-            <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="数量" :prop="'lossesList.' + index + '.count'"
-              :rules="{
+            <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="数量"
+              :prop="'lossesList.' + index + '.count'" :rules="{
                 required: true,
                 message: '不能为空',
                 trigger: 'blur',
               }">
-              <el-input-number style="width:192px" class="w_w" :min="0" v-model="domain.count"
+              <el-input-number style="width: 192px" class="w_w" :min="0" v-model="domain.count"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
             <el-form-item label-width="50px" label="位置" :prop="'lossesList.' + index + '.no'"
@@ -228,7 +255,7 @@
               </el-select>
             </el-form-item>
             <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="小计">
-              <el-input style="width:192px" class="w_w" v-model="domain.subtotal" disabled></el-input>
+              <el-input style="width: 192px" class="w_w" v-model="domain.subtotal" disabled></el-input>
             </el-form-item>
 
             <el-form-item>
@@ -236,13 +263,13 @@
                 icon="el-icon-delete">删除</el-button>
             </el-form-item>
           </div>
-          <div style="display: flex;justify-content: end;" :class="isMainLoad ? 'isMianRoad' : 'isNoMainRoad'">
+          <div style="display: flex; justify-content: end" :class="isMainLoad ? 'isMianRoad' : 'isNoMainRoad'">
             <el-form-item label-width="100px" label="应收金额合计">
-              <el-input style="width:192px" class="w_w" v-model="ruleForm.claimAmount" disabled></el-input>
+              <el-input style="width: 192px" class="w_w" v-model="ruleForm.claimAmount" disabled></el-input>
             </el-form-item>
           </div>
         </div>
-      <!-- <div class="title">赔补偿记录</div>
+        <!-- <div class="title">赔补偿记录</div>
         <el-divider></el-divider>
         <el-form-item label="赔补偿类型" prop="claimType">
           <el-select class="w_w" v-model="ruleForm.claimType" placeholder="请选择">
@@ -274,7 +301,7 @@
         <el-divider></el-divider>
         <div class="btn">
           <!-- <el-button v-if="edit" @click="goBack('ruleForm', true)">返回</el-button> -->
-          <el-button  @click="goBack('ruleForm', true)">返回</el-button>
+          <el-button @click="goBack('ruleForm', true)">返回</el-button>
           <el-button @click="goBack('ruleForm')">重置</el-button>
           <el-button type="primary" @click="submitForm('ruleForm')">保存</el-button>
         </div>
@@ -289,16 +316,28 @@ import {
   detailTReportClaimInfo,
   getMainRoadInfoList,
   getlistRoadInfoByType,
-  getkeywordItem
+  getkeywordItem,
 } from "@/api/roadProducts/tReportAccidentInfo";
 import moment from "moment";
-import { getDictList, getUserList } from "@/api/common.js";
+import {
+  getDictList,
+  getUserList,
+  getDeptListByUser,
+  getDepartmentList,
+} from "@/api/common.js";
 import upload from "@/components/upload/upload";
-import { debounce } from '@/utils/utils.js'
+import { debounce } from "@/utils/utils.js";
 export default {
   components: { upload },
   data() {
     return {
+      // 2024.04.28 路产补录是否开放 单位名称 部门名称 记录人 选择
+      isHasPermi: false,
+      // 公司列表
+      companyList: [],
+      // 部门列表
+      DWList: [],
+
       // 判断是否为主线路段
       isMainLoad: false,
       edit: false,
@@ -321,7 +360,7 @@ export default {
         accidentDesc: "",
         accidentLocationType: "",
         accidentRoad: "",
-        accidentRoadId:null,
+        accidentRoadId: null,
         claimType: "",
         accidentType: "",
         date: moment(new Date()).format("YYYY-MM-DD"),
@@ -337,15 +376,15 @@ export default {
             unitPrice: "",
             count: "",
             subtotal: 0,
-            unit: '',
-            no: ''
+            unit: "",
+            no: "",
           },
         ],
         attachDocList: [],
         accidentDir: "",
         rampCode: "",
         accidentLocationKm: "",
-        accidentLocationM: '',
+        accidentLocationM: "",
         // accidentLoactionM:'',
         interflowDesc: "",
         linkDesc: "",
@@ -369,7 +408,9 @@ export default {
         ],
         claimType: [{ required: true, message: "请选择", trigger: "change" }],
         handler: [{ required: true, message: "请选择", trigger: "change" }],
-        accidentRoad: [{ required: true, message: "请选择", trigger: "change" }],
+        accidentRoad: [
+          { required: true, message: "请选择", trigger: "change" },
+        ],
         accidentDesc: [{ required: true, message: "请填写", trigger: "blur" }],
         claimAmount: [{ required: true, message: "请填写", trigger: "blur" }],
         receivedAmount: [
@@ -380,15 +421,20 @@ export default {
         ],
         accidentDir: [{ required: true, message: "请选择", trigger: "change" }],
         rampCode: [{ required: true, message: "请选择", trigger: "change" }],
-        interflowDesc: [{ required: true, message: "请选择", trigger: "change" }],
+        interflowDesc: [
+          { required: true, message: "请选择", trigger: "change" },
+        ],
         linkDesc: [{ required: true, message: "请选择", trigger: "change" }],
         locationDesc: [{ required: true, message: "请填写", trigger: "blur" }],
-        accidentLocationKm: [{ required: true, message: "请填写", trigger: "blur" }],
+        accidentLocationKm: [
+          { required: true, message: "请填写", trigger: "blur" },
+        ],
       },
       accidentLocationTypeList: [],
       accidentTypeList: [],
       imgsList: [],
       filesList: [],
+      // 用户列表
       handlerList: [],
       sgldList: [],
       roadTypeList: [],
@@ -405,147 +451,197 @@ export default {
         { value: 1, label: "已结办" },
         { value: 2, label: "未办结" },
       ],
-      options: [{
-        value: '1线'
-      },
-      {
-        value: '2线'
-      },
-      {
-        value: '3线'
-      },
-      {
-        value: '4线'
-      },]
+      options: [
+        {
+          value: "1线",
+        },
+        {
+          value: "2线",
+        },
+        {
+          value: "3线",
+        },
+        {
+          value: "4线",
+        },
+      ],
     };
   },
   created() {
     this.getCdList();
-    this.getHandleUser()
-    this.getMainRoadInfoData()
+    this.getHandleUser();
+    this.getMainRoadInfoData();
   },
   mounted() {
     this.edit = this.$route.query.type ? true : false;
+
+    // console.log(this.$store.state.user);
+
+    let permissions = this.$store.state.user.permissions;
+
+    if (
+      permissions.includes("*") ||
+      permissions.includes("compensation:list:supplementary")
+    ) {
+      this.isHasPermi = true;
+    }
+
+    // 如果有补录权限和页面类型为true(也就是修改页面)
+    if (this.isHasPermi && this.$route.query.type) {
+      this.getDataList();
+    }
+
     // setTimeout(() => {
     //   if (this.$route.query.type) this.getEditData();
     //   else this.setInitForm();
     // }, 10)
   },
   methods: {
-    testFn(e) {
-      console.log(e);
+    // 公司id改变  type: 在请详情接口中如果返回的数据有公司id 需要根据公司id去请求部门集合且部门id不能设为空
+    async setCompanyId(v, type) {
+      this.ruleForm.orgId = type ? this.ruleForm.orgId : null;
+      // 为了保证部门级联选择器 数据切换为空时报错 加一个key去识别
+      if (!v) {
+        return;
+      }
+      const res1 = await getDepartmentList(v);
+      this.DWList = res1.data || [];
     },
+
+    // 获取公司列表
+    getCompanyList() {
+      getDeptListByUser().then((res) => {
+        this.companyList = res.data;
+      });
+    },
+
+    // 补录时请求 公司列表 部门列表(根据当前公司id去请求) 记录人列表
+    getDataList() {
+      this.getCompanyList();
+    },
+
+    // 部门级联选择器
+    handleChange(e) {
+      if (this.$refs.cascader) {
+        this.$refs.cascader.dropDownVisible = false;
+      }
+    },
+
     // 计算价格
     changgeMoney() {
-      let count = 0
-      this.ruleForm.lossesList.forEach(e => {
+      let count = 0;
+      this.ruleForm.lossesList.forEach((e) => {
         if (e.count && e.unitPrice) {
-          this.$set(e, 'subtotal', e.count * e.unitPrice)
-          count += e.subtotal
+          this.$set(e, "subtotal", e.count * e.unitPrice);
+          count += e.subtotal;
         }
-      })
-      this.$set(this.ruleForm, 'claimAmount', count)
+      });
+      this.$set(this.ruleForm, "claimAmount", count);
       if (this.ruleForm.receivedAmount > this.ruleForm.claimAmount) {
-        this.ruleForm.receivedAmount = this.ruleForm.claimAmount
+        this.ruleForm.receivedAmount = this.ruleForm.claimAmount;
       }
-      this.ruleForm.unreceivedAmount = this.ruleForm.claimAmount - this.ruleForm.receivedAmount
+      this.ruleForm.unreceivedAmount =
+        this.ruleForm.claimAmount - this.ruleForm.receivedAmount;
     },
     // 选择名称
     changeName(value) {
-      const price = this.keywordList.filter(e => e.name == value.name)[0]
-      this.$set(value, 'unitPrice', price.data)
-      this.$set(value, 'count', 1)
-      this.$set(value, 'subtotal', price.data)
-      this.$set(value, 'unit', price.ext1)
-      this.changgeMoney()
+      const price = this.keywordList.filter((e) => e.name == value.name)[0];
+      this.$set(value, "unitPrice", price.data);
+      this.$set(value, "count", 1);
+      this.$set(value, "subtotal", price.data);
+      this.$set(value, "unit", price.ext1);
+      this.changgeMoney();
     },
     // 选择事故路段
     changesgld(value) {
-      this.ldfx = this.sgldList.filter(e => e.id == value)[0]?.ldfxList
-      this.ruleForm.accidentLocationType = ''
-      this.ruleForm.accidentRoadId = value
+      this.ldfx = this.sgldList.filter((e) => e.id == value)[0]?.ldfxList;
+      this.ruleForm.accidentLocationType = "";
+      this.ruleForm.accidentRoadId = value;
     },
     // 选择所属互通
     changessht() {
       // this.rampList = this.roadTypeList.filter(e => e.interflowDesc == this.ruleForm.interflowDesc)[0]?.rampList
       //  判断是否是从修改按钮进来 如果是 那数据第一次初始化就不要清空 匝道方向数据
       if (!this.ruleForm.isEdit) {
-        this.ruleForm.rampCode = '';
+        this.ruleForm.rampCode = "";
       }
-      this.ruleForm.isEdit = false
+      this.ruleForm.isEdit = false;
 
-      this.roadTypeList.map(e => {
+      this.roadTypeList.map((e) => {
         if (e.interflowDesc == this.ruleForm.interflowDesc) {
-          this.rampList = e.rampList
-          return
+          this.rampList = e.rampList;
+          return;
         }
-      })
-
+      });
     },
     // 选择事故位置类型
     changesgwzlx(value) {
       if (value == 1) {
-        this.isMainLoad = true
+        this.isMainLoad = true;
       } else {
-        this.isMainLoad = false
+        this.isMainLoad = false;
       }
-      this.getlistRoadInfoByTypeData(value)
-      this.ruleForm.interflowDesc = ''
-      this.rampList = []
+      this.getlistRoadInfoByTypeData(value);
+      this.ruleForm.interflowDesc = "";
+      this.rampList = [];
     },
     remotekeywordItemList(keyname) {
-      debounce(this.getkeywordItemList(keyname), 500)
+      debounce(this.getkeywordItemList(keyname), 500);
     },
     async getkeywordItemList(keyname) {
-      const res = await getkeywordItem(keyname)
-      this.keywordList = res.data
+      const res = await getkeywordItem(keyname);
+      this.keywordList = res.data;
     },
     async getlistRoadInfoByTypeData(lineType) {
-      const res = await getlistRoadInfoByType({ lineType, id: this.ruleForm.accidentRoad })
-      this.roadTypeList = res.rows
+      const res = await getlistRoadInfoByType({
+        lineType,
+        id: this.ruleForm.accidentRoad,
+      });
+      this.roadTypeList = res.rows;
       if (this.ruleForm.interflowDesc) {
-        this.changessht()
+        this.changessht();
       }
     },
     async getMainRoadInfoData() {
       const user = this.$store.getters.userInfo;
-      let orgId = user.dept.deptId
+      let orgId = user.dept.deptId;
       if (user.companyId == 99) {
-        orgId = ''
+        orgId = "";
       }
 
-      const res = await getMainRoadInfoList({ pageSize:200 })
-      res.rows.forEach(e => {
-
+      const res = await getMainRoadInfoList({ pageSize: 200 });
+      res.rows.forEach((e) => {
         e.ldfxList = [
           {
             key: e.startDirection,
-            value: e.startDirection
+            value: e.startDirection,
           },
           {
             key: e.endDirection,
-            value: e.endDirection
+            value: e.endDirection,
           },
-        ]
-      })
-      this.sgldList = res.rows
-
+        ];
+      });
+      this.sgldList = res.rows;
 
       setTimeout(() => {
         if (this.$route.query.type) this.getEditData();
         else this.setInitForm();
-      }, 10)
+      }, 10);
     },
     async getHandleUser() {
-      let num = 1
+      let num = 1;
       const user = this.$store.getters.userInfo;
-      const res = await getUserList({ deptId: user.dept.deptId, pageNum: num })
-      this.handlerList = res.rows
+      const res = await getUserList({ deptId: user.dept.deptId, pageNum: num });
+      this.handlerList = res.rows;
       for (let i = 1; i < Math.ceil(res.total / 500); i++) {
         if (this.handlerList.length < res.total) {
-          num += 1
-          const res = await getUserList({ deptId: user.dept.deptId, pageNum: num })
-          this.handlerList = [...this.handlerList, ...res.rows]
+          num += 1;
+          const res = await getUserList({
+            deptId: user.dept.deptId,
+            pageNum: num,
+          });
+          this.handlerList = [...this.handlerList, ...res.rows];
         }
       }
     },
@@ -571,16 +667,29 @@ export default {
     },
     async getEditData() {
       const res = await detailTReportClaimInfo(this.$route.query.id);
+
+      if (res.data.companyId) {
+        this.setCompanyId(res.data.companyId, "edit");
+      }
+      
+      res.data.companyId = res.data.companyId && Number(res.data.companyId)
+      res.data.orgId = res.data.orgId && Number(res.data.orgId)
+      res.data.accidentLocationType = res.data.accidentLocationType && String(res.data.accidentLocationType)
+      
+
       this.$nextTick(() => {
         // 如果lossesInfoList为null 就用默认的
-        res.data.lossesList = res.data.lossesInfoList || this.ruleForm.lossesList;
-        const ig = res.data.picUrlList || [], ls = [];
+        res.data.lossesList =
+          res.data.lossesInfoList || this.ruleForm.lossesList;
+        const ig = res.data.picUrlList || [],
+          ls = [];
         for (let i = 0; i < ig.length; i++) {
           let obj = {
             response: {
-              data: {}
-            }
-          }, row = {};
+              data: {},
+            },
+          },
+            row = {};
           obj.name = ig[i].fileName;
           obj.fileName = ig[i].fileName;
           obj.id = ig[i].id;
@@ -592,22 +701,26 @@ export default {
           obj.response.data.id = ig[i].id;
           obj.response.data.fileUrl = ig[i].fileUrl;
           obj.response.data.url = process.env.VUE_APP_BASE_API + ig[i].fileUrl;
- 
+
           row.name = ig[i].fileName;
           row.id = ig[i].id;
           ls.push(obj);
           this.imgsList.push(row);
-        };
+        }
 
         this.filesList = ls;
         this.ruleForm = res.data;
-        this.ruleForm.handler = Number(this.ruleForm.handler)
-        this.ruleForm.isEdit = true
-        this.ruleForm.accidentRoad = this.sgldList.filter(e => e.roadDesc == this.ruleForm.accidentRoad)[0]?.id
+        this.ruleForm.handler = Number(this.ruleForm.handler);
+        this.ruleForm.isEdit = true;
+        this.ruleForm.accidentRoad = this.sgldList.filter(
+          (e) => e.roadDesc == this.ruleForm.accidentRoad
+        )[0]?.id;
 
-        this.ldfx = this.sgldList.filter(e => e.id == this.ruleForm.accidentRoad)[0]?.ldfxList
-        this.getlistRoadInfoByTypeData(res.data.accidentLocationType)
-      })
+        this.ldfx = this.sgldList.filter(
+          (e) => e.id == this.ruleForm.accidentRoad
+        )[0]?.ldfxList;
+        this.getlistRoadInfoByTypeData(res.data.accidentLocationType);
+      });
     },
     async getCdList() {
       const res1 = await getDictList({ dictType: "accident_location_type" });
@@ -633,7 +746,7 @@ export default {
         obj.orgDesc = user.dept.deptName;
       }
       // this.ruleForm.handler = user.nickName
-      this.ruleForm.handler = user.userId
+      this.ruleForm.handler = user.userId;
       this.ruleForm.companyId = obj.companyId;
       this.ruleForm.companyDesc = obj.companyDesc;
       this.ruleForm.orgId = obj.orgId;
@@ -653,8 +766,8 @@ export default {
         unitPrice: "",
         count: "",
         subtotal: 0,
-        unit: '',
-        no: ''
+        unit: "",
+        no: "",
       });
     },
     submitForm(formName) {
@@ -667,68 +780,100 @@ export default {
       });
     },
     generateShiGu() {
-      console.log(this.ruleForm);
-      if (!this.ruleForm.accidentType || !this.ruleForm.accidentDate || !this.ruleForm.accidentTime
-        || !this.ruleForm.accidentRoad || !this.ruleForm.accidentLocationType || !this.ruleForm.accidentLocationKm
-        || !this.ruleForm.accidentLocationM) {
-        this.$message.warning('请填写好事故情况再生成！')
-        return false
+      // console.log(this.ruleForm);
+      if (
+        !this.ruleForm.accidentType ||
+        !this.ruleForm.accidentDate ||
+        !this.ruleForm.accidentTime ||
+        !this.ruleForm.accidentRoad ||
+        !this.ruleForm.accidentLocationType ||
+        !this.ruleForm.accidentLocationKm ||
+        !this.ruleForm.accidentLocationM
+      ) {
+        this.$message.warning("请填写好事故情况再生成！");
+        return false;
       }
-      const sgwz = this.accidentLocationTypeList.filter(e => e.dictValue == this.ruleForm.accidentLocationType)[0]?.dictLabel
-      let road = this.sgldList.filter(e => e.id == this.ruleForm.accidentRoad)[0]
-      let sglx = this.accidentTypeList.filter(e => e.dictValue == this.ruleForm.accidentType)[0]
-      let vehicleTypeName = this.laneTypeList.filter(e => e.dictValue == this.ruleForm.vehicleType)[0]?.dictLabel
-      let str = `${this.ruleForm.accidentTime},${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum}${this.ruleForm.vehicleBrand}${vehicleTypeName},位于（${road.roadCode + road.roadDesc}-${sgwz}-`
+
+      const sgwz = this.accidentLocationTypeList.filter(
+        (e) => e.dictValue == this.ruleForm.accidentLocationType
+      )[0]?.dictLabel;
+      let road = this.sgldList.filter(
+        (e) => e.id == this.ruleForm.accidentRoad
+      )[0];
+      let sglx = this.accidentTypeList.filter(
+        (e) => e.dictValue == this.ruleForm.accidentType
+      )[0];
+      let vehicleTypeName = this.laneTypeList.filter(
+        (e) => e.dictValue == this.ruleForm.vehicleType
+      )[0]?.dictLabel;
+      let str = `${this.ruleForm.accidentTime},${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum
+        }${this.ruleForm.vehicleBrand}${vehicleTypeName},位于（${road.roadCode + road.roadDesc
+        }-${sgwz}-`;
       switch (this.ruleForm.accidentLocationType) {
-        case '1':
+        case "1":
           if (!this.ruleForm.accidentDir) {
-            this.$message.warning('请填写好事故情况再生成！')
-            return false
+            this.$message.warning("请填写好事故情况再生成！");
+            return false;
           }
-          let str1 = str + `向${this.ruleForm.accidentDir}方向-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`
-          this.$set(this.ruleForm, 'accidentDesc', str1)
+          let str1 =
+            str +
+            `向${this.ruleForm.accidentDir}方向-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+          this.$set(this.ruleForm, "accidentDesc", str1);
           break;
-        case '2':
+        case "2":
           if (!this.ruleForm.interflowDesc || !this.ruleForm.rampCode) {
-            this.$message.warning('请填写好事故情况再生成！')
-            return false
+            this.$message.warning("请填写好事故情况再生成！");
+            return false;
           }
-          const rampDesc = this.rampList.filter(e => e.rampCode == this.ruleForm.rampCode)[0]?.rampDesc
-          let str2 = str + `${this.ruleForm.interflowDesc}-${rampDesc}-${this.ruleForm.rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`
-          this.$set(this.ruleForm, 'accidentDesc', str2)
+          const rampDesc = this.rampList.filter(
+            (e) => e.rampCode == this.ruleForm.rampCode
+          )[0]?.rampDesc;
+          let str2 =
+            str +
+            `${this.ruleForm.interflowDesc}-${rampDesc}-${this.ruleForm.rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+          this.$set(this.ruleForm, "accidentDesc", str2);
           break;
-        case '3':
+        case "3":
           if (!this.ruleForm.linkDesc) {
-            this.$message.warning('请填写好事故情况再生成！')
-            return false
+            this.$message.warning("请填写好事故情况再生成！");
+            return false;
           }
-          let str3 = str + `${this.ruleForm.linkDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`
-          this.$set(this.ruleForm, 'accidentDesc', str3)
+          let str3 =
+            str +
+            `${this.ruleForm.linkDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+          this.$set(this.ruleForm, "accidentDesc", str3);
           break;
-        case '4':
+        case "4":
           if (!this.ruleForm.locationDesc) {
-            this.$message.warning('请填写好事故情况再生成！')
-            return false
+            this.$message.warning("请填写好事故情况再生成！");
+            return false;
           }
-          let str4 = str + `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`
-          this.$set(this.ruleForm, 'accidentDesc', str4)
+          let str4 =
+            str +
+            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+          this.$set(this.ruleForm, "accidentDesc", str4);
           break;
       }
     },
     setUp() {
       if (this.isShowUp) return;
       this.isShowUp = true;
-      let arr = [], url = 'add';
+      let arr = [],
+        url = "add";
       for (let i = 0; i < this.imgsList.length; i++) {
-        arr.push(this.imgsList[i].id)
-      };
+        arr.push(this.imgsList[i].id);
+      }
       this.ruleForm.picUrl = arr.join(",");
       if (this.edit) {
         delete this.ruleForm.status;
-        url = "edit"
+        url = "edit";
       }
-      this.ruleForm.rampDesc = this.rampList.filter(e => e.rampCode == this.ruleForm.rampCode)[0]?.rampDesc
-      this.ruleForm.accidentRoad = this.sgldList.filter(e => e.id == this.ruleForm.accidentRoad)[0]?.roadDesc
+      this.ruleForm.rampDesc = this.rampList.filter(
+        (e) => e.rampCode == this.ruleForm.rampCode
+      )[0]?.rampDesc;
+      this.ruleForm.accidentRoad = this.sgldList.filter(
+        (e) => e.id == this.ruleForm.accidentRoad
+      )[0]?.roadDesc;
       //  console.log(this.ruleForm);
       //  return
       addTReportClaimInfo(this.ruleForm, url)
@@ -755,18 +900,40 @@ export default {
     goBack(formName, flag) {
       this.$refs[formName].resetFields();
       if (flag) {
-        this.$router.go(-1)
+        this.$router.go(-1);
       }
     },
   },
 };
 </script>
 
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
+}
+
+
+</style>
+
+
 <style lang="scss" scoped>
 .header {
   width: 1680px;
   height: 49px;
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   display: flex;
@@ -785,9 +952,9 @@ export default {
       margin: 0;
       width: 22px;
       height: 22px;
-      background: #BCD8FE;
+      background: #bcd8fe;
       border-radius: 50%;
-      color: #0084FF;
+      color: #0084ff;
       line-height: 22px;
       text-align: center;
       font-size: 12px;
@@ -798,29 +965,29 @@ export default {
 
   :nth-child(2) {
     p {
-      background: #FBD0C8;
-      color: #F3664C;
+      background: #fbd0c8;
+      color: #f3664c;
     }
   }
 
   :nth-child(3) {
     p {
-      background: #CAE4C2;
-      color: #2EB008;
+      background: #cae4c2;
+      color: #2eb008;
     }
   }
 
   :nth-child(4) {
     p {
-      background: #EDD0E9;
-      color: #CB67BD;
+      background: #edd0e9;
+      color: #cb67bd;
     }
   }
 
   :nth-child(5) {
     p {
-      background: #FFAE00;
-      color: #FEFEFF;
+      background: #ffae00;
+      color: #fefeff;
     }
   }
 }
@@ -828,7 +995,7 @@ export default {
 .baseInfo {
   margin-top: 23px;
   width: 1679px;
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   position: relative;
@@ -837,14 +1004,15 @@ export default {
 .position {
   position: relative;
   width: 1679px;
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   margin-top: 23px;
 }
-.accident-position{
-  ::v-deep .el-input__inner{
-    border-top-right-radius:0;
+
+.accident-position {
+  ::v-deep .el-input__inner {
+    border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
 }
@@ -852,7 +1020,7 @@ export default {
 .list {
   margin-top: 21px;
   width: 1679px;
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 }
@@ -861,7 +1029,7 @@ export default {
   margin-top: 20px;
   position: relative;
   width: 1679px;
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 }
@@ -873,7 +1041,7 @@ export default {
   min-width: 108px;
   max-width: 150px;
   height: 32px;
-  background: #FDEAE3;
+  background: #fdeae3;
   border-radius: 4px;
   border-bottom-right-radius: 30px;
   text-align: center;
@@ -883,10 +1051,10 @@ export default {
 
   &::before {
     display: block;
-    content: '';
+    content: "";
     width: 3px;
     height: 14px;
-    background: #FF7800;
+    background: #ff7800;
     border-radius: 1px;
     position: absolute;
     left: 0;
@@ -903,9 +1071,9 @@ export default {
 .fiexArr {
   height: 40px;
   width: 50px;
-  background-color: #F5F7FA;
+  background-color: #f5f7fa;
   color: #909399;
-  border: 1px solid #DCDFE6;
+  border: 1px solid #dcdfe6;
   border-radius: 4px;
   display: flex;
   justify-content: center;
