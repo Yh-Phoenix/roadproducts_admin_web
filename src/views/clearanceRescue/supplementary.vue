@@ -76,7 +76,7 @@
 
                     <div v-if="nodeList[0].optNotDrive == 1">
 
-                        <div v-for="(item, index) in ruleForm.rescueVehicleList">
+                        <div v-for="(item, index) in ruleForm.rescueVehicleList" :key="index+itme.id">
                             <div class="rescue_vehicle_list" style="display:flex;align-items:center;">
                                 <div style="display:flex;">
                                     <div class="second_level_title card_title">

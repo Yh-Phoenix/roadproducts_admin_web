@@ -836,8 +836,8 @@ export default {
         return {
             // 当前弹窗对象
             infoWindow: null,
-            mapCenter: [112.55, 37.87],//地图中心
-            mapZoom: 7,
+            mapCenter: [112, 37.01610],//地图中心
+            mapZoom: 7.3,
             events: {
                 init: this.mapInit
             },//地图事件
@@ -1177,7 +1177,7 @@ export default {
         // 地图初始化函数
         mapInit(o) {
             this.map = new AMap.Map('container', {
-                pitch: 45, // 地图俯仰角度，有效范围 0 度- 83 度
+                pitch: 30, // 地图俯仰角度，有效范围 0 度- 83 度
                 viewMode: '3D', // 地图模式
                 resizeEnable: true, //是否监控地图容器尺寸变化
                 //小 右 上
@@ -1197,7 +1197,7 @@ export default {
                 // 监听地图加载完成事件
                 AMap.event.addListener(this.map, 'complete', function () {
                     // 设置地图中心点
-                    // this.map.setCenter([112, 37.53610]);
+                    // this.map.setCenter([112, 37.33610]);
                 }.bind(this));
                 this.drawBounds(this.map)
 
