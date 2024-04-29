@@ -506,12 +506,28 @@ export default {
         return;
       }
 
-     let obj = this.companyList.find(t=>t.deptId == v)
+      let obj = this.companyList.find(t => t.deptId == v)
 
-      this.ruleForm.companyDesc =  obj.deptName
+      this.ruleForm.companyDesc = obj.deptName
 
       const res1 = await getDepartmentList(v);
       this.DWList = res1.data || [];
+
+      // 路段获取
+      const res = await getMainRoadInfoList({ companyId: v, pageSize: 500 });
+      res.rows.forEach((e) => {
+        e.ldfxList = [
+          {
+            key: e.startDirection,
+            value: e.startDirection,
+          },
+          {
+            key: e.endDirection,
+            value: e.endDirection,
+          },
+        ];
+      });
+      this.sgldList = res.rows;
 
     },
 
@@ -528,14 +544,30 @@ export default {
     },
 
     // 部门级联选择器
-    handleChange(e) {
+   async handleChange(e) {
 
-      if(e){
-         const arr = this.$refs["cascader"].getCheckedNodes();
+      if (e) {
+        const arr = this.$refs["cascader"].getCheckedNodes();
 
         this.ruleForm.orgDesc = arr[0].label
 
-      }else {
+        // 路段获取
+        const res = await getMainRoadInfoList({ companyId:this.ruleForm.companyId, orgId: e, pageSize: 500 });
+        res.rows.forEach((e) => {
+          e.ldfxList = [
+            {
+              key: e.startDirection,
+              value: e.startDirection,
+            },
+            {
+              key: e.endDirection,
+              value: e.endDirection,
+            },
+          ];
+        });
+        this.sgldList = res.rows;
+
+      } else {
         this.ruleForm.orgDesc = ''
       }
 
@@ -626,7 +658,7 @@ export default {
         orgId = "";
       }
 
-      const res = await getMainRoadInfoList({ pageSize: 200 });
+      const res = await getMainRoadInfoList({ pageSize: 500 });
       res.rows.forEach((e) => {
         e.ldfxList = [
           {
@@ -688,11 +720,11 @@ export default {
       if (res.data.companyId) {
         this.setCompanyId(res.data.companyId, "edit");
       }
-      
+
       res.data.companyId = res.data.companyId && Number(res.data.companyId)
       res.data.orgId = res.data.orgId && Number(res.data.orgId)
       res.data.accidentLocationType = res.data.accidentLocationType && String(res.data.accidentLocationType)
-      
+
 
       this.$nextTick(() => {
         // 如果lossesInfoList为null 就用默认的
@@ -749,9 +781,9 @@ export default {
     },
     async setInitForm() {
 
-        if(this.isHasPermi){
-          return
-        }
+      if (this.isHasPermi) {
+        return
+      }
 
       // const res = await getDeptList({ parentId: 100, status: 0 });
       const user = this.$store.getters.userInfo;
@@ -946,8 +978,6 @@ export default {
 .cascader .el-cascader-panel .el-cascader-node__postfix {
   top: 10px;
 }
-
-
 </style>
 
 
