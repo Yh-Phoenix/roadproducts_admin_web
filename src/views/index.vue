@@ -87,7 +87,8 @@
                         <div class="road-top" id="kuang">
                             <div class="roadTop_one">
                                 <span class="roadTop_span">签发任务总次数</span>
-                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('xc')">
                                     {{ roadData.totalCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -103,7 +104,8 @@
                             </div>
                             <div class="roadTop_one roadTop_two">
                                 <span class="roadTop_span">已完成次数</span>
-                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;"
+                                    @click="tableDialog('xc')">
                                     {{ roadData.completedCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -224,7 +226,8 @@
                             </div>
                             <div class="clearTop_one clearTop_three">
                                 <span class="clearTop_span">平均作业时间</span>
-                                <p class="clearTop_p" style="cursor: pointer;" @click="tableDialog('qz_pjzy', '平均作业时间')">
+                                <p class="clearTop_p" style="cursor: pointer;"
+                                    @click="tableDialog('qz_pjzy', '平均作业时间')">
                                     <span id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟
                                 </p>
                                 <!-- <div class="clearTop-div"></div> -->
@@ -320,7 +323,7 @@
                     </div>
                     <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum ||
                         0
-                    }}</p>辆
+                            }}</p>辆
                     </div>
                 </div>
                 <div class="btn_x" @click="toLaneRouteMap()">
@@ -513,7 +516,7 @@
                                         <!-- <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
                                             }}</span>% -->
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
-                                        }}</span>%
+                                            }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#43eeec" class="circle2"
@@ -534,7 +537,7 @@
                                     <span class="rate_text">赔付率</span>
                                     <div class="progress_div">
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.claimRate
-                                        }}</span>%
+                                            }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#f4c157" class="circle2"
@@ -602,8 +605,8 @@
                                 <div class="pbcTop_one">
                                     <span class="pbcTop_span">办理中项目</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '办理中项目')">{{ slsgData.processingCnt | formatNum }} <span
-                                            style="font-size: 14px;">起</span>
+                                        @click="tableDialog('slsg', '办理中项目')">{{ slsgData.processingCnt | formatNum }}
+                                        <span style="font-size: 14px;">起</span>
                                     </p>
 
                                     <!-- <div class="roadTop_div">
@@ -621,8 +624,8 @@
                                 <div class="pbcTop_one pbcTop_two">
                                     <span class="pbcTop_span">已办理项目</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '已办理项目')">{{ slsgData.processedCnt | formatNum }} <span
-                                            style="font-size: 14px;">起</span>
+                                        @click="tableDialog('slsg', '已办理项目')">{{ slsgData.processedCnt | formatNum }}
+                                        <span style="font-size: 14px;">起</span>
                                     </p>
 
 
@@ -641,8 +644,8 @@
                                 <div class="pbcTop_one pbcTop_three">
                                     <span class="pbcTop_span">赔(补)偿总收入</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                        @click="tableDialog('slsg', '赔(补)偿总收入')">{{ slsgData.totalAmt | formatNum }} <span
-                                            style="font-size: 14px;">万元</span> </p>
+                                        @click="tableDialog('slsg', '赔(补)偿总收入')">{{ slsgData.totalAmt | formatNum }}
+                                        <span style="font-size: 14px;">万元</span> </p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -687,7 +690,8 @@
                                 <span>车辆维护详情</span>
                             </div>
                             <div class="right">
-                                <i style="cursor: pointer;" @click="sendDialogVisible = false" class="el-icon-close"></i>
+                                <i style="cursor: pointer;" @click="sendDialogVisible = false"
+                                    class="el-icon-close"></i>
                             </div>
                         </div>
 
@@ -706,8 +710,8 @@
                             </div>
                             <div class="item_right">
                                 <el-select v-model="maintenanceType" placeholder="请选择维护类型" clearable>
-                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
-                                        :value="dict.label" />
+                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value"
+                                        :label="dict.label" :value="dict.label" />
                                 </el-select>
                             </div>
                         </div>
@@ -1205,7 +1209,7 @@ export default {
         },
 
         //绘制遮罩，显示某个省
-        drawBounds(map) {
+        drawBounds2(map) {
 
             //加载行政区划插件
             let opts = {
@@ -1375,6 +1379,76 @@ export default {
             })
         },
 
+        drawBounds() {
+            var opts = {
+                subdistrict: 0,
+                extensions: 'all',
+                level: 'city'
+            };
+            //利用行政区查询获取边界构建mask路径
+            //也可以直接通过经纬度构建mask路径
+            var district = new AMap.DistrictSearch(opts);
+            let that = this
+            district.search('山西省', function (status, result) {
+                var bounds = result.districtList[0].boundaries;
+
+                var map = new AMap.Map('container', {
+                    mask: bounds,
+                    center: [111.8, 36.62],
+                    disableSocket: true,
+                    viewMode: '3D',
+                    // showLabel: false,
+                    labelzIndex: 130,
+                    pitch: 40,
+                    zoom: 7.4,
+                    mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02",
+                    // layers: [
+                    // new AMap.TileLayer.RoadNet({
+                    //     //rejectMapMask:true
+                    // }),
+                    // new AMap.TileLayer.Satellite()
+                    // ]
+                });
+
+
+
+
+                //添加高度面
+                var object3Dlayer = new AMap.Object3DLayer({ zIndex: 1, });
+                map.add(object3Dlayer)
+                var height = -150000;
+                var color = '#c7cdf5';//rgba
+                var wall = new AMap.Object3D.Wall({
+                    path: bounds,
+                    height: height,
+                    color: color,
+                });
+                wall.transparent = true
+                object3Dlayer.add(wall)
+                //添加描边
+                // for (var i = 0; i < bounds.length; i += 1) {
+                //     new AMap.Polyline({
+                //     path: bounds[i],
+                //     strokeColor: '#fff',
+                //     strokeWeight: 4,
+                //     map: map
+                //     })
+                // }
+                that.map = map
+            });
+
+
+            this.$nextTick(() => {
+                setTimeout(() => {
+
+                    this.getinWorkOrderData()
+
+
+
+                }, 20);
+            })
+
+        },
 
 
 
