@@ -18,8 +18,10 @@
           fill="#2F7EF5" p-id="3782"></path>
       </svg>
 
+
+
       <!-- 中间文字 -->
-      <div class="content_text"> {{ atmParams.beforeContent || '' }}</div>
+      <div class="content_text"> {{ atmParams.beforeContent || '上传照片' }}</div>
 
       <div v-if="atmParams.describe" slot="tip" class="el-upload__tip">{{ atmParams.describe }}</div>
 
@@ -49,7 +51,7 @@ export default {
         // 附件上传额外参数
         // jobTypeCode: "",
         // objectId: "",
-        type: this.objParams.type
+        type: this.objParams.type || ''
       },
       atmParams: this.objParams,
       atmLimit: 999,
@@ -79,7 +81,7 @@ export default {
       default: false
     },
     different: {
-      type: Number
+      type: [Number, String]
     },
     Index: {
       type: Number
@@ -106,7 +108,7 @@ export default {
   },
   // 组件加载时调用该钩子,只执行一次
   mounted() {
-    this.renderFileList();
+    // this.renderFileList();
 
   },
   methods: {

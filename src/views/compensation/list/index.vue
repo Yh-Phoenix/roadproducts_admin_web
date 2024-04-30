@@ -9,8 +9,8 @@
     <div v-show="activeName == 'lpxx'">
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
-          <el-row style="width: 72%;">
-            <el-col :span="6">
+          <el-row style="width: 100%;">
+            <el-col :span="3">
               <el-form-item label="" prop="companyId">
                 <el-select clearable v-model="formInline.companyId" placeholder="请选择单位名称" @change="companyChange">
                   <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
@@ -18,30 +18,30 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="6">
+            <el-col :span="3">
               <el-form-item label="" prop="orgId">
                 <el-cascader v-model="formInline.orgId" placeholder="请选择部门名称" popper-class="cascader" ref="cascader"
                   :key="cascaderKey" :options="DWList" @change="deptChange"
                   :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
               </el-form-item>
             </el-col>
-            <el-col :span="6">
+            <el-col :span="3">
               <el-form-item label="" prop="accidentRoadId">
                 <el-select v-model="formInline.accidentRoadId" placeholder="请选择路线名称">
-                  <el-option v-for="(item,index) in roadList" :key="index" :label="item.roadDesc" :value="item.id">
+                  <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc" :value="item.id">
                   </el-option>
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="6">
+            <!-- <el-col :span="6">
               <el-form-item label="" prop="reviewStatus">
                 <el-select v-model="formInline.reviewStatus" placeholder="请选择审核状态" clearable>
                   <el-option v-for="item in auditList" :key="item.id" :label="item.label" :value="item.id">
                   </el-option>
                 </el-select>
               </el-form-item>
-            </el-col>
-            <el-col :span="6">
+            </el-col> -->
+            <el-col :span="3">
               <el-form-item label="" prop="status">
                 <el-select @change="changeStatus" v-model="workOrderStatus" placeholder="请选择工单状态" clearable>
                   <el-option v-for="item in dict.type.lp_status" :key="item.value" :label="item.label"
@@ -50,22 +50,33 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-form-item label="" prop="completeStatus">
-              <el-select v-model="formInline.completeStatus" placeholder="请选择办结情况" clearable>
-                <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
-                </el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="" prop="companyDesc">
-              <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择年份" @change="yearChange">
-              </el-date-picker>
-            </el-form-item>
-            <el-form-item label="" prop="companyDesc">
-              <el-select v-model="month" placeholder="请选择月份">
-                <el-option v-for="item in monthList" :key="item.id" :label="item.month" :value="item.id">
-                </el-option>
-              </el-select>
-            </el-form-item>
+
+            <el-col :span="3">
+
+              <el-form-item label="" prop="completeStatus">
+                <el-select v-model="formInline.completeStatus" placeholder="请选择办结情况" clearable>
+                  <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="4">
+
+              <el-form-item label="" prop="companyDesc">
+                <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择年份" @change="yearChange">
+                </el-date-picker>
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="4">
+              <el-form-item label="" prop="companyDesc">
+                <el-select v-model="month" placeholder="请选择月份">
+                  <el-option v-for="item in monthList" :key="item.id" :label="item.month" :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
           </el-row>
         </el-form>
         <!-- 查询 -->
@@ -88,7 +99,8 @@
       <div style="width: 100%;">
         <vxe-grid show-overflow highlight-hover-row stripe border max-height="600" @page-change="handlePageChange"
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
-          :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
+          :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
+          class="mytable-scrollbar">
           <template #option="{ row }">
             <el-row>
               <!-- <el-col :span="6">
@@ -216,11 +228,11 @@ export default {
     //   },
     //   immediate: true
     // }
-    '$route.query':{
-      handler(n,o){
-        if(n.anaysis){
+    '$route.query': {
+      handler(n, o) {
+        if (n.anaysis) {
           this.anaysis = n.anaysis
-        }else{
+        } else {
           this.anaysis = null
         }
       },
@@ -232,7 +244,7 @@ export default {
     return {
       fromRouterName: '',
       flag: false,
-      anaysis:0,
+      anaysis: 0,
       statusColorArr: ['#FFC656', '#EE2626', '', '#E78911', '#33B388'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
@@ -330,7 +342,7 @@ export default {
         timeType: null,
         statDateStr: null,
         statusList: null,
-        accidentType:null,
+        accidentType: null,
         createBy: undefined,
         optReturn: undefined,
         beginTime: undefined,
@@ -528,43 +540,43 @@ export default {
     }
   },
   methods: {
-    getParams(){
+    getParams() {
       if (Object.keys(this.$route.query).length > 0) {
-      const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
-        if (value !== undefined && value !== null) {
-          acc[key] = value;
+        const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
+          if (value !== undefined && value !== null) {
+            acc[key] = value;
+          }
+          return acc;
+        }, {});
+        if (this.$route.query.completeStatus) {
+          this.$route.query.completeStatus = Number(this.$route.query.completeStatus)
         }
-        return acc;
-      }, {});
-      if(this.$route.query.completeStatus){
-        this.$route.query.completeStatus = Number(this.$route.query.completeStatus)
+        if (this.$route.query.companyId) {
+          this.$route.query.companyId = Number(this.$route.query.companyId)
+          this.companyChange(this.$route.query.companyId)
+        }
+        if (this.$route.query.timeType == 'CUSTOM') {
+          this.year = null
+        }
+        this.formInline = { ...filteredObj, ...this.$route.query, statusList: this.$route.query?.statusList?.split(',') || [this.$route.query.status] }
+      } else if (!['compensationDetails'].includes(this.fromRouterName)) {
+        this.formInline = {
+          companyId: null,
+          orgId: null,
+          accidentRoadId: null,
+          reviewStatus: null,
+          completeStatus: null,
+          timeType: null,
+          statDateStr: null,
+          statusList: null,
+          accidentType: null,
+          createBy: undefined,
+          optReturn: undefined,
+          beginTime: undefined,
+          endTime: undefined
+        }
+        this.year = moment(new Date()).format('yyyy')
       }
-      if(this.$route.query.companyId){
-        this.$route.query.companyId = Number(this.$route.query.companyId)
-        this.companyChange(this.$route.query.companyId)
-      }
-      if(this.$route.query.timeType=='CUSTOM'){
-        this.year = null
-      }
-      this.formInline = {...filteredObj,...this.$route.query, statusList: this.$route.query?.statusList?.split(',')||[this.$route.query.status] }
-    } else if (!['compensationDetails'].includes(this.fromRouterName)) {
-      this.formInline = {
-        companyId: null,
-        orgId: null,
-        accidentRoadId: null,
-        reviewStatus: null,
-        completeStatus: null,
-        timeType: null,
-        statDateStr: null,
-        statusList: null,
-        accidentType:null,
-        createBy: undefined,
-        optReturn: undefined,
-        beginTime: undefined,
-        endTime: undefined
-      }
-      this.year = moment(new Date()).format('yyyy')
-    }
     },
     // 工单状态改变
     changeStatus(v) {

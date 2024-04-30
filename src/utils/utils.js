@@ -22,6 +22,18 @@ export function throttle(fn, time = 300) {
   }
 }
 
+// 保留小数点多少位
+export function truncateDecimal(number) {
+  const strNumber = number.toString();
+  const decimalIndex = strNumber.indexOf('.');
+
+  if (decimalIndex === -1) {
+    return strNumber; // 如果没有小数点，直接返回原数值
+  } else {
+    return strNumber.slice(0, decimalIndex + 7); // 截取小数点后6位
+  }
+}
+
 function S4() {
   return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
 }
@@ -33,16 +45,16 @@ export const uuid = () => {
 
 export function deepCopy(target) {
   if (typeof target == 'object') {
-      const result = Array.isArray(target) ? [] : {}
-      for (const key in target) {
-          if (typeof target[key] == 'object') {
-              result[key] = deepCopy(target[key])
-          } else {
-              result[key] = target[key]
-          }
+    const result = Array.isArray(target) ? [] : {}
+    for (const key in target) {
+      if (typeof target[key] == 'object') {
+        result[key] = deepCopy(target[key])
+      } else {
+        result[key] = target[key]
       }
+    }
 
-      return result
+    return result
   }
 
   return target
@@ -69,16 +81,16 @@ export function isPreventDrop(component) {
  * @param {String} type 文件类型(例如：image/png)
  */
 export function base64toFile(base64, filename, type) {
-	// 将base64转为Unicode规则编码
-	let bstr = window.atob(base64);
-	let n = bstr.length;
-	let u8arr = new Uint8Array(n);
-	while (n--) {
-		u8arr[n] = bstr.charCodeAt(n); // 转换编码后才可以使用charCodeAt 找到Unicode编码
-	}
-	return new File([u8arr], filename, {
-		type: type
-	});
+  // 将base64转为Unicode规则编码
+  let bstr = window.atob(base64);
+  let n = bstr.length;
+  let u8arr = new Uint8Array(n);
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n); // 转换编码后才可以使用charCodeAt 找到Unicode编码
+  }
+  return new File([u8arr], filename, {
+    type: type
+  });
 }
 /**
  * Base64字符串转二进制流
@@ -86,14 +98,14 @@ export function base64toFile(base64, filename, type) {
  * @param {String} type 文件类型(例如：image/png)
  */
 export function base64toBlob(base64, type) {
-	// 将base64转为Unicode规则编码
-	let bstr = atob(base64),
-		n = bstr.length,
-		u8arr = new Uint8Array(n);
-	while (n--) {
-		u8arr[n] = bstr.charCodeAt(n); // 转换编码后才可以使用charCodeAt 找到Unicode编码
-	}
-	return new Blob([u8arr], {
-		type,
-	})
+  // 将base64转为Unicode规则编码
+  let bstr = atob(base64),
+    n = bstr.length,
+    u8arr = new Uint8Array(n);
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n); // 转换编码后才可以使用charCodeAt 找到Unicode编码
+  }
+  return new Blob([u8arr], {
+    type,
+  })
 }

@@ -1,3 +1,4 @@
+<!-- 通常用于绑定节点(传rid) -->
 <template>
   <div class="uploadStyle">
 

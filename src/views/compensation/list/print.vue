@@ -16,6 +16,7 @@
                 <tr>
                     <td>序号</td>
                     <td>发生时间</td>
+                    <td>公司名字</td>
                     <td>路段</td>
                     <td>桩号</td>
                     <td>事件描述</td>
@@ -32,6 +33,7 @@
                 <tr v-for="(t, i) in tableData" :key="i">
                     <td>{{ t.title || i + 1 }}</td>
                     <td>{{ t.accidentTime }}</td>
+                    <td>{{ t.companyDesc }}</td>
                     <td>{{ t.accidentRoad }}</td>
                     <td>{{ t.accidentLocationKm ? 'K' + t.accidentLocationKm : '' }} {{
                         t.accidentLocationM ? '+' + t.accidentLocationM : '' }}</td>

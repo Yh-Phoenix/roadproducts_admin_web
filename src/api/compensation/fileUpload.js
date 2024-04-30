@@ -1,0 +1,18 @@
+// 赔补偿管理-文书填报(2024.04.26 文书变为6个)
+import request from '@/utils/request'
+// 文档数据详情(文书详情)
+export function docDetails({ businessId, docCode }) {
+    return request({
+        url: `/roadProducts/roadDoc/docDetails/${businessId}/${docCode}`,
+        method: 'get',
+    })
+}
+
+// 保存文档数据(文书在线编辑保存)
+export function saveDoc(data,{ businessId, docCode }) {
+    return request({
+        url: `/roadProducts/roadDoc/saveDoc/${businessId}/${docCode}`,
+        method: 'post',
+        data
+    })
+}
