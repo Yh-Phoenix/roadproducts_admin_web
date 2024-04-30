@@ -206,7 +206,7 @@ export default {
       let obj = {
         path: img.fileUrl,
         id: img.id,
-        src: this.imgUrl + img.fileUrl
+        url: this.imgUrl + img.fileUrl
       }
 
       // 用来发请求传的值
