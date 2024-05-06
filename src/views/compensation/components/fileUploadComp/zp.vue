@@ -6,28 +6,28 @@
         <div class="title">
           <span>事故信息</span>
         </div>
-        <el-form ref="form" :model="ruleForm" label-width="80px">
+        <el-form ref="form" :model="ruleForm" label-width="80px" :rules="rules">
         <el-row>
-          <el-col :span="10">
-            <el-form-item label="时间">
-              <el-input v-model="ruleForm.time" placeholder="时间" disabled></el-input>
+          <el-col :span="8">
+            <el-form-item label="时间" prop="time">
+              <el-input v-model="ruleForm.time" placeholder="时间" disabled style="width: 300px;"></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="10">
-            <el-form-item label="桩号">
-              <el-input v-model="ruleForm.time" placeholder="桩号" disabled></el-input>
+            <el-form-item label="桩号" prop="accidentLocation">
+              <el-input v-model="ruleForm.accidentLocation" placeholder="桩号" disabled style="width: 500px;"></el-input>
             </el-form-item> 
           </el-col>
         </el-row>
         <el-row>
-          <el-col :span="10">
-            <el-form-item label="车牌号">
-              <el-input v-model="ruleForm.carPlates" placeholder="车牌号"></el-input>
+          <el-col :span="8">
+            <el-form-item label="车牌号" prop="carPlates">
+              <el-input v-model="ruleForm.carPlates" placeholder="车牌号" style="width: 300px;"></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="10">
-            <el-form-item label="记录人">
-              <el-input v-model="ruleForm.reporter" placeholder="记录人"></el-input>
+            <el-form-item label="记录人" prop="reporter">
+              <el-input v-model="ruleForm.reporter" placeholder="记录人" style="width: 300px;"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -109,23 +109,15 @@ export default {
     return {
       fileList: [],
       ruleForm: {
-
       },
-      rules: {},
+      rules: {
+        time: [{ required: true, message: '请选择时间', trigger: 'blur' }],
+        accidentLocation: [{ required: true, message: '请选择桩号', trigger: 'blur' }],
+        carPlates: [{ required: true, message: '请输入车牌号', trigger: 'blur' }],
+        reporter: [{ required: true, message: '请输入记录人', trigger: 'blur' }],
+      },
       loading: true,
       imgUrl: process.env.VUE_APP_BASE_API,
-
-      innersObj: {
-        dsr: {
-          name: undefined
-        },
-        jszList: [],
-        jszList2: [],
-        sfzList: [],
-        sfzList2: [],
-        xszList: [],
-        xszList2: []
-      }
     };
   },
 
@@ -137,62 +129,22 @@ export default {
 
     // 提交方法
     submitForm() {
-
-      this.loading = true
-
-      let obj = JSON.parse(JSON.stringify(this.ruleForm))
-      obj.inners.map(t => {
-        delete t.jszList2
-        delete t.sfzList2
-        delete t.xszList2
-      })
-
-      let zfyj = {
-        inners: obj.inners
-      }
-
-      saveDoc({ zfyj }, { businessId: this.$route.query.id, docCode: "new_zfyj", }).then(res => {
-        if (res.code == 200) {
-          this.loading = false
-          this.$message.success('保存成功')
-          this.$emit('close')
-        }
-      })
-
+      this.$refs['form'].validate((valid) => {
+          if (valid) {
+            this.loading = true
+            let xczp = {...this.ruleForm}
+            saveDoc({xczp}, { businessId: this.$route.query.id, docCode: "new_xczp", }).then(res => {
+              if (res.code == 200) {
+                this.loading = false
+                this.$message.success('保存成功')
+                this.$emit('close')
+              }
+            })
+          } else {
+            return false;
+          }
+        });
     },
-
-
-    // 删除某个当事人
-    innersDel(index) {
-      this.ruleForm.inners = this.ruleForm.inners.filter((t, i) => i != index)
-    },
-
-    // 添加多个当事人
-    innersAdd() {
-      let obj = {
-        dsr: {
-          name: undefined
-        },
-        jszList: [],
-        jszList2: [],
-        sfzList: [],
-        sfzList2: [],
-        xszList: [],
-        xszList2: []
-      }
-      this.ruleForm.inners.push(obj)
-    },
-
-    // 处理图片
-    processingImg(data) {
-      let arr = JSON.parse(JSON.stringify(data))
-      arr.map(t => {
-        t.url = this.imgUrl + t.path
-      })
-
-      return arr
-    },
-
     uploadImg(img) {
       let obj = {
         path: img.fileUrl,
@@ -220,6 +172,20 @@ export default {
         if(!this.ruleForm.images2) this.ruleForm.images2 = []
         if(!this.ruleForm.images3) this.ruleForm.images3 = []
         if(!this.ruleForm.images4) this.ruleForm.images4 = []
+        this.ruleForm.images1.forEach((item)=>{
+          item.url = this.imgUrl + item.path
+        })
+        this.ruleForm.images2.forEach((item)=>{
+          item.url = this.imgUrl + item.path
+        })
+        this.ruleForm.images3.forEach((item)=>{
+          item.url = this.imgUrl + item.path
+        })
+        this.ruleForm.images4.forEach((item)=>{
+          item.url = this.imgUrl + item.path
+        })
+        this.ruleForm.time = res.data.baseData.accidentTime
+        this.ruleForm.accidentLocation = res.data.baseData.accidentLocation
         this.loading = false
 
         // console.log(this.ruleForm);
