@@ -131,23 +131,27 @@ export default {
 
   methods: {
 
-    submitForm() {
-      this.loading = true
-      let obj = JSON.parse(JSON.stringify(this.ruleForm))
-      obj.inners.map(t => {
-        delete t.images2
-      })
+    submitForm(formName) {
+      this.$refs[formName].validate(async (valid) => {
+        if (valid) {
+          this.loading = true
+          let obj = JSON.parse(JSON.stringify(this.ruleForm))
+          obj.inners.map(t => {
+            delete t.images2
+          })
 
 
-      let pjfyj = {
-        inners: obj.inners
-      }
+          let pjfyj = {
+            inners: obj.inners
+          }
 
-      saveDoc({ pjfyj }, { businessId: this.$route.query.id, docCode: "new_pjfyj", }).then(res => {
-        if (res.code == 200) {
-          this.loading = false
-          this.$message.success('保存成功')
-          this.$emit('close')
+          saveDoc({ pjfyj }, { businessId: this.$route.query.id, docCode: "new_pjfyj", }).then(res => {
+            if (res.code == 200) {
+              this.loading = false
+              this.$message.success('保存成功')
+              this.$emit('close')
+            }
+          })
         }
       })
 

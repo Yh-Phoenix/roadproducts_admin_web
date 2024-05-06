@@ -189,6 +189,53 @@
             </template>
           </el-table-column>
 
+          <el-table-column width="180" label="车牌号码" align="center">
+            <!-- 自定义标题 -->
+            <template slot-scope="scope" slot="header">
+              <span class="star_required">
+                {{ scope.column.label }}
+              </span>
+            </template>
+            <!-- 自定义内容 -->
+            <template slot-scope="scope">
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.carPlate'" :rules="[
+                {
+                  required: true,
+                  message: '车牌号码不能为空',
+                  trigger: 'blur',
+                },
+              ]">
+                <el-input placeholder="请输入" v-model="scope.row.carPlate">
+                </el-input>
+              </el-form-item>
+            </template>
+          </el-table-column>
+
+
+          <el-table-column width="180" label="车型" align="center">
+            <!-- 自定义标题 -->
+            <template slot-scope="scope" slot="header">
+              <span class="star_required">
+                {{ scope.column.label }}
+              </span>
+            </template>
+            <!-- 自定义内容 -->
+            <template slot-scope="scope">
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.carModel'" :rules="[
+                {
+                  required: true,
+                  message: '车型不能为空',
+                  trigger: 'blur',
+                },
+              ]">
+                <el-input placeholder="请输入" v-model="scope.row.carModel">
+                </el-input>
+              </el-form-item>
+            </template>
+          </el-table-column>
+
+
+
           <el-table-column label="单位名称" align="center">
             <!-- 自定义标题 -->
             <template slot-scope="scope" slot="header">
@@ -254,7 +301,7 @@
                 </el-input> -->
 
                 <el-select @change="lossesNameChange($event, index, scope.$index)" clearable class="mingcheng"
-                  v-model="scope.row.name" placeholder="请选择" filterable remote :remote-method="remotekeywordItemList">
+                  v-model="scope.row.name" placeholder="请选择">
                   <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
                     :value="item.name"></el-option>
                 </el-select>
@@ -582,12 +629,12 @@ export default {
         return
       }
       // 单价
-      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unitPrice = obj.data
+      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unitPrice = obj.unitPrice
       // 数量
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].count = 1
-      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unit = obj.ext1
+      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unit = obj.unit
       // 小计
-      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].subtotal = obj.data
+      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].subtotal = obj.subtotal
 
       this.changMoney(v, ywrIndex, ssqdIndex);
 
@@ -678,6 +725,8 @@ export default {
         age: undefined,
         deptName: undefined,
         occupation: undefined,
+        carPlate: undefined,
+        carModel: undefined,
         lossesInfoId: Date.now() * (Math.random() * 10) * (this.ruleForm.ywrPersonList.length + 1),
         lossesInfoList: [
           {
@@ -739,13 +788,16 @@ export default {
         if (valid) {
           let params = JSON.parse(JSON.stringify(this.ruleForm));
 
+          let baseData = JSON.parse(JSON.stringify(params.baseData))
+
           // 处理承办人
           delete params.cbrPerson;
 
+          delete params.baseData
 
 
 
-          saveDoc({ kyjl: params }, { businessId: this.$route.query.id, docCode: "new_kyjl", }).then(res => {
+          saveDoc({ kyjl: params, baseData }, { businessId: this.$route.query.id, docCode: "new_kyjl", }).then(res => {
             if (res.code == 200) {
               this.loading = false
               this.$message.success('保存成功')
@@ -772,6 +824,11 @@ export default {
         res.data.cbrPerson = []
 
         this.ruleForm = res.data.kyjl || this.ruleForm;
+
+        this.ruleForm.baseData = res.data.baseData
+        this.keywordList = res.data.baseData.lossesInfoList
+
+
         // 有变动记录 就改变单选框当前值
         this.isChange = this.ruleForm.changeRecord ? "1" : "0";
 
@@ -794,6 +851,8 @@ export default {
             gender: undefined,
             age: undefined,
             deptName: undefined,
+            carPlate: undefined,
+            carModel: undefined,
             occupation: undefined,
             lossesInfoList: [
               {
@@ -813,9 +872,9 @@ export default {
 
         this.ruleForm.ywrPersonList.map((t, i) => {
           // 在外面给一个路产损失id 路产损失集合也给一个 用来关联
-          t.lossesInfoId = (t.name||'') + Date.now() + i
+          t.lossesInfoId = (t.name || '') + Date.now() + i
           t.lossesInfoList.map((item, index) => {
-            item.lossesInfoId = t.lossesInfoId + (item.name||'') + index
+            item.lossesInfoId = t.lossesInfoId + (item.name || '') + index
           })
 
         })

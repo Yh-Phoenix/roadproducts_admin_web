@@ -74,7 +74,8 @@ export function downLoadDoc(businessId,docCode){
 //获取赔补偿文书全部数据
 export function getAllDocData(businessId){
   return request({
-    url:`/roadProducts/pbcDocData/getAll/${businessId}`,
+    // url:`/roadProducts/pbcDocData/getAll/${businessId}`,
+    url:`/roadProducts/roadDoc/getAll/${businessId}`,
     method:'get'
   })
 }

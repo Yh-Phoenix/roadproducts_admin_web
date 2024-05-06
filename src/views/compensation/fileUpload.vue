@@ -1489,8 +1489,8 @@
 
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
                     handleDownload(
-                      'kybg',
-                      '高速公路路产赔（补）偿事件现场勘验报告'
+                      'new_kyjl',
+                      '高速公路路产赔（补）偿事件现场勘验记录'
                     )
                     " icon="el-icon-download">模板下载
                   </el-button>
@@ -1500,8 +1500,8 @@
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning" @click="
                     downloadDoc(
-                      'kybg',
-                      '高速公路路产赔（补）偿事件现场勘验报告'
+                      'new_kyjl',
+                      '高速公路路产赔（补）偿事件现场勘验记录'
                     )
                     " icon="el-icon-download">下载文书
                   </el-button>
@@ -1518,14 +1518,14 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[9], '高速公路事件现场照片')" icon="el-icon-download">模板下载
+                    @click="handleDownload('new_xczp', '高速公路事件现场照片')" icon="el-icon-download">模板下载
                   </el-button>
 
                   <el-button style="margin-left: 10px" size="small" type="success"
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(5)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('zp', '高速公路事件现场照片')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('new_xczp', '高速公路事件现场照片')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -1567,7 +1567,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
-                    handleDownload('zfyj', '高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片')
+                    handleDownload('new_zfyj', '高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片')
                     " icon="el-icon-download">模板下载
                   </el-button>
 
@@ -1575,7 +1575,7 @@
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(4)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('zfyj', '高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('new_zfyj', '高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -1592,7 +1592,7 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
-                    handleDownload(fileKey[7], '高速公路路产赔（补）偿通知书')
+                    handleDownload('new_tzs', '高速公路路产赔（补）偿通知书')
                     " icon="el-icon-download">模板下载
                   </el-button>
 
@@ -1600,7 +1600,7 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('tzs', '高速公路路产赔（补）偿通知书')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('new_tzs', '高速公路路产赔（补）偿通知书')" icon="el-icon-download">下载文书
                   </el-button>
 
                 </div>
@@ -1658,7 +1658,7 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
-                    handleDownload(fileKey[15], '高速公路路产赔偿协议')
+                    handleDownload('new_pcxy', '高速公路路产赔偿协议')
                     " icon="el-icon-download">模板下载
                   </el-button>
 
@@ -1666,7 +1666,7 @@
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('pcxy', '高速公路路产赔偿协议')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('new_pcxy', '高速公路路产赔偿协议')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -1683,13 +1683,13 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[10], '高速公路路产赔（补）偿缴费票据复印件')" icon="el-icon-download">模板下载
+                    @click="handleDownload('new_pjfyj', '高速公路路产赔（补）偿缴费票据复印件')" icon="el-icon-download">模板下载
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(13)"
                     icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('pjfyj', '高速公路路产赔（补）偿缴费票据复印件')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('new_pjfyj', '高速公路路产赔（补）偿缴费票据复印件')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -2534,7 +2534,8 @@ export default {
       // const res = await getonlyOfficeCopy(id)
       // let fileName = res.data.fileName.slice(0, res.data.fileName.length - 5) + '_电子版.docx'
       this.downloadGet(
-        `/roadProducts/pbcDocData/download/template/${docCode}`,
+        // `/roadProducts/pbcDocData/download/template/${docCode}`,
+        `/roadProducts/roadDoc/download/template/${docCode}`,
         `${name}_电子版.docx`
       );
     },
@@ -2796,7 +2797,7 @@ export default {
           });
           break;
         case 1:
-          this.title = "高速公路路产赔（补）偿事件现场勘验报告";
+          this.title = "高速公路路产赔（补）偿事件现场勘验记录";
           this.dataKey = "kybg";
           // 设置显示组件
           this.isComp = 'kybgCom'
@@ -2944,52 +2945,6 @@ export default {
           this.dataKey = "zfyj";
           // 设置显示组件
           this.isComp = 'zfyjCom'
-          // detailDoc(this.$route.query.id, this.dataKey).then((res) => {
-          //   const { zfyj } = res.data;
-          //   if (zfyj) this.ruleForm.zfyj = zfyj;
-          //   if (
-          //     !this.ruleForm.zfyj.inners ||
-          //     this.ruleForm.zfyj.inners.length == 0
-          //   ) {
-          //     this.ruleForm.zfyj.inners = [
-          //       {
-          //         dsr: {
-          //           name: "",
-          //         },
-          //         xszList: [],
-          //         jszList: [],
-          //         sfzList: [],
-          //       },
-          //     ];
-          //   }
-          //   this.ruleForm.zfyj.inners = this.ruleForm.zfyj.inners.map(
-          //     (item) => {
-          //       if (!item.xszList) item.xszList = [];
-          //       if (!item.jszList) item.jszList = [];
-          //       if (!item.sfzList) item.sfzList = [];
-          //       return item;
-          //     }
-          //   );
-          //   this.ruleForm.zfyj.inners = this.ruleForm.zfyj.inners.map(
-          //     (item) => {
-          //       if (!item.dsr)
-          //         item.dsr = {
-          //           name: "",
-          //         };
-          //       item.jszList.forEach((item) => {
-          //         item.url = this.path + item.path;
-          //       });
-          //       item.sfzList.forEach((item) => {
-          //         item.url = this.path + item.path;
-          //       });
-          //       item.xszList.forEach((item) => {
-          //         item.url = this.path + item.path;
-          //       });
-          //       return item;
-          //     }
-          //   );
-          //   this.dsrList = res.data.dsrList;
-          // });
           break;
         case 5:
           this.title = "高速公路事件现场照片";
@@ -3120,51 +3075,7 @@ export default {
           this.dataKey = "tzs";
           // 设置显示组件
           this.isComp = 'tzsCom'
-          detailDoc(this.$route.query.id, this.dataKey).then((res) => {
-            const { tzs } = res.data;
-            if (tzs) this.ruleForm.tzs = tzs;
-            if (!this.ruleForm.tzs.inners || this.ruleForm.tzs.inners.length == 0) {
-              this.ruleForm.tzs.inners = [
-                {
-                  record: "",
-                  dsr: {
-                    name: "",
-                    address: "",
-                    dlr: {
-                      name: "",
-                    },
-                    carModel: "",
-                    carPlate: "",
-                    occupation: "",
-                    carAddress: "",
-                  },
-                },
-              ];
-            }
-            this.ruleForm.tzs.inners = this.ruleForm.tzs.inners.map((item) => {
-              if (!item.dsr || item.dsr == {}) {
-                item.dsr = {
-                  name: "",
-                  address: "",
-                  dlr: {
-                    name: "",
-                  },
-                  carModel: "",
-                  carPlate: "",
-                  occupation: "",
-                  carAddress: "",
-                };
-              }
-              if (!item.dsr.dlr || item.dsr.dlr == {}) {
-                item.dsr.dlr = {
-                  name: "",
-                };
-              }
-              return item;
-            });
-            // console.log(this.ruleForm.tzs);
-            this.dsrList = res.data.dsrList;
-          });
+  
           break;
         case 10:
           this.title = "高速公路路产赔（补）偿通知书送达回证";
@@ -3222,39 +3133,6 @@ export default {
           this.dataKey = "pjfyj";
           // 设置显示组件
           this.isComp = 'pjfyjCom'
-          detailDoc(this.$route.query.id, this.dataKey).then((res) => {
-            const { pjfyj } = res.data;
-            if (pjfyj) this.ruleForm.pjfyj = pjfyj;
-            if (
-              !this.ruleForm.pjfyj.inners ||
-              this.ruleForm.pjfyj.inners.length == 0
-            ) {
-              this.ruleForm.pjfyj.inners = [
-                {
-                  carPlate: "",
-                  images: [],
-                },
-              ];
-            }
-            this.ruleForm.pjfyj.inners = this.ruleForm.pjfyj.inners.map(
-              (item) => {
-                if (!item.images) item.images = [];
-                item.images.forEach((item1) => {
-                  if (item1.id) item1.url = this.path + item1.path;
-                });
-                return item;
-              }
-            );
-            // if(!this.ruleForm.pjfyj.inners[0].images) this.ruleForm.pjfyj.inners[0].images = []
-            // if(this.ruleForm.pjfyj.inners[0].images[0]?.id)
-            //   this.ruleForm.pjfyj.inners= this.ruleForm.pjfyj.inners.map((item) => {
-            //   item.images.forEach((item) => {
-            //     item.url = this.path + item.path
-            //   })
-            //   return item
-            // })
-            this.dsrList = res.data.dsrList;
-          });
           break;
         case 14:
           this.title = "高速公路路产赔（补）偿通知书（存根）";
@@ -3844,13 +3722,13 @@ export default {
         headers: { Authorization: "Bearer " + getToken() },
         url:
           process.env.VUE_APP_BASE_API +
-          `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
+          `/roadProducts/roadDoc/downloadDoc/${this.$route.query.id}/${item}`,
       }).then((res) => {
         console.log(res);
         let arr = res.headers["content-disposition"].split(".")[1];
         let arr1 = arr.split(";")[0];
         downloadGet(
-          `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
+          `/roadProducts/roadDoc/downloadDoc/${this.$route.query.id}/${item}`,
           name + "." + arr1
         );
 

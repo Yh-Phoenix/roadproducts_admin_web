@@ -39,8 +39,8 @@
       <section class="section_card" v-for="(t, index) in ruleForm.ywrPersonList" :key="t.lossesInfoId">
         <div class="title table_title">
           <span>赔偿义务人{{ index + 1 }}</span>
-          <div v-if="index == 0" class="add_table add_table2" @click="ywrPersonListAdd">新增义务人</div>
-          <div v-else class="add_table add_table2" @click="ywrPersonListDel(t.lossesInfoId)">删除</div>
+          <!-- <div v-if="index == 0" class="add_table add_table2" @click="ywrPersonListAdd">新增义务人</div>
+          <div v-else class="add_table add_table2" @click="ywrPersonListDel(t.lossesInfoId)">删除</div> -->
 
         </div>
 
@@ -153,7 +153,7 @@
 
         <div class="title second_title" style=" margin-top: 25px;">
           <div>路产损失清单</div>
-          <div class="add_table " @click="lossesInfoListAdd(index)">添加</div>
+          <!-- <div class="add_table " @click="lossesInfoListAdd(index)">添加</div> -->
         </div>
 
         <el-table :data="t.lossesInfoList" border stripe>
@@ -285,12 +285,12 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="操作" align="center" width="120">
+          <!-- <el-table-column label="操作" align="center" width="120">
             <template slot-scope="scope">
               <el-button type="text" size="small"
                 @click="lossesInfoListDel(index, scope.row.lossesInfoId)">删除</el-button>
             </template>
-          </el-table-column>
+          </el-table-column> -->
 
           <template v-slot:append>
             <el-row style="display: flex;background-color: #ededed;">

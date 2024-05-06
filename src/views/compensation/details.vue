@@ -115,7 +115,7 @@
           <el-row :gutter="20">
             <el-col :span="4">
               <div class="span-container">
-                <div class="left">驾驶员名:</div>
+                <div class="left">赔偿义务人:</div>
                 <div class="right" :title="detailInfo.driverName">
                   {{ detailInfo.driverName }}
                 </div>
@@ -439,7 +439,7 @@
             </template>
 
             <template #option="{ rowIndex }">
-              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="rowIndex != 10">查看</el-button>
+              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="rowIndex != documentList.length-1">查看</el-button>
             </template>
           </vxe-grid>
         </div>
@@ -704,15 +704,15 @@ export default {
       // 赔补偿文书上传的数据
       documentList: [
         {
-          code: "kybg",
-          label: "高速公路赔（补）偿事件现场勘察报告",
+          code: "kyjl",
+          label: "高速公路路产赔（补）偿事件现场勘验记录",
           state: 0,
         },
-        {
-          code: "kcpmt",
-          label: "高速公路现场勘察平面图",
-          state: 0,
-        },
+        // {
+        //   code: "kcpmt",
+        //   label: "高速公路现场勘察平面图",
+        //   state: 0,
+        // },
         // {
         //   code: 'sjspb',
         //   label: '公路赔偿事件审批表',
@@ -735,42 +735,42 @@ export default {
         // },
         {
           code: "tzs",
-          label: "高速公路赔（补）偿通知书",
+          label: "高速公路路产赔（补）偿通知书",
+          state: 0,
+        },
+        // {
+        //   code: "tzs_cg",
+        //   label: "高速公路赔（补）偿通知书（存根）",
+        //   state: 0,
+        // },
+        {
+          code: "zfyj",
+          label: "高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片",
           state: 0,
         },
         {
-          code: "tzs_cg",
-          label: "高速公路赔（补）偿通知书（存根）",
-          state: 0,
-        },
-        {
-          code: "fyj",
-          label: "高速公路驾驶证行车证复印件",
-          state: 0,
-        },
-        {
-          code: "zp",
+          code: "xczp",
           label: "高速公路事件现场照片",
           state: 0,
         },
         {
           code: "pjfyj",
-          label: "高速公路票据复印件",
+          label: "高速公路路产赔（补）偿缴费票据复印件",
           state: 0,
         },
-        {
-          code: "hz",
-          label: "高速公路赔（补）偿通知书送达回证",
-          state: 0,
-        },
-        {
-          code: "jabg",
-          label: "高速公路赔（补）偿事件办结报告",
-          state: 0,
-        },
+        // {
+        //   code: "hz",
+        //   label: "高速公路赔（补）偿通知书送达回证",
+        //   state: 0,
+        // },
+        // {
+        //   code: "jabg",
+        //   label: "高速公路赔（补）偿事件办结报告",
+        //   state: 0,
+        // },
         {
           code: "pcxy",
-          label: "高速公路路产赔（补）偿协议",
+          label: "高速公路路产赔偿协议",
           state: 0,
         },
 
@@ -978,7 +978,6 @@ export default {
 
       // 文书填报的数据
       let { data } = await getAllDocData(id);
-      // console.log(data);
       for (let key2 in data) {
         if (data[key2]) {
 
@@ -997,7 +996,7 @@ export default {
       }
 
       if (this.detailInfo?.lossesInfoList?.length > 0) {
-        this.documentList[10].state = 1;
+        this.documentList[this.documentList.length-1].state = 1;
       }
 
       // 切成两边

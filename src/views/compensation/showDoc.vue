@@ -7,27 +7,27 @@
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">1</p>
-            <p class="label-text">高速公路路产赔（补）偿事件现场勘验报告</p> <i class="el-icon-caret-right"></i>
+            <p class="label-text">高速公路路产赔（补）偿事件现场勘验记录</p> <i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路路产赔（补）偿事件现场勘验报告</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿事件现场勘验记录</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('kybg', '高速公路路产赔（补）偿事件现场勘验报告')">下载文书</el-button>
+                  @click="downloadFn('new_kyjl', '高速公路路产赔（补）偿事件现场勘验记录')">下载文书</el-button>
               </el-col>
 
               <el-col :span="14" style="display: flex;justify-content: end;">
                 <el-button v-print="print" style="margin-left: 10px" size="small" type="warning" icon="el-icon-printer"
-                  @click="printTitle = '高速公路路产赔（补）偿事件现场勘验报告'">打印文书</el-button>
+                  @click="printTitle = '高速公路路产赔（补）偿事件现场勘验记录'">打印文书</el-button>
               </el-col>
             </el-row>
 
 
             <div id="print" v-if="activeIndex == 0">
-              <kybgCom :data="ruleForm1.kybg"></kybgCom>
+              <kybgCom :data="ruleForm1.kyjl"></kybgCom>
             </div>
 
           </div>
@@ -35,424 +35,6 @@
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">2</p>
-            <p class="label-text">高速公路现场勘察平面图</p><i class="el-icon-caret-right"></i>
-
-
-          </div>
-          <div class="box">
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>高速公路现场勘察平面图</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px;" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('kcpmt', '高速公路现场勘察平面图')">下载文书</el-button>
-              </el-col>
-
-            </el-row>
-            <div class="doc-com">
-              <kcpmtCom :data="ruleForm1.kcpmt"></kcpmtCom>
-            </div>
-
-
-
-
-
-          </div>
-        </el-tab-pane>
-        <!-- <el-tab-pane>
-          <div slot="label" class="div">
-            <p class="p">3</p>公路赔偿事件审批表<i class="el-icon-caret-right"></i>
-          </div>
-          <div class="box">
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>公路赔偿事件审批表</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('sjspb', '公路赔偿事件审批表')">下载文书</el-button>
-              </el-col>
-            </el-row>
-            
-              <sjspbCom :data="ruleForm1.sjspb"></sjspbCom>
-            
-
-
-
-          </div>
-
-        </el-tab-pane> -->
-
-        <!-- <el-tab-pane>
-          <div slot="label" class="div">
-            <p class="p">4</p>公路赔偿事件勘察验查笔录<i class="el-icon-caret-right"></i>
-          </div>
-          <div class="box">
-
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>公路赔偿事件勘察验查笔录</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('kyjcbl', '公路赔偿事件勘察验查笔录')">下载文书</el-button>
-              </el-col>
-            </el-row>
-
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="事件编号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.caseNumber" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="事件原由" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.caseDesc" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="天气情况" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.weather" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col>
-                <el-form-item label="勘验时间" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.kyStartTime" disabled></el-input>
-                  至
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.kyEndTime" disabled></el-input>
-
-                </el-form-item>
-
-              </el-col>
-            </el-row>
-
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="勘验场所" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.address" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-
-            <div class="third-title">
-              <p></p>勘验人
-            </div>
-            <el-row v-for="(t, i) in ruleForm1.kyjcbl.kcrList" :key="('4' + i) * Date.now()">
-              <el-col :span="8">
-                <el-form-item label="名字" prop="">
-                  <el-input class="w_w" v-model="t.name" disabled></el-input>
-                </el-form-item>
-
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="地址" prop="">
-                  <el-input class="w_w" v-model="t.address" disabled></el-input>
-                </el-form-item>
-
-              </el-col>
-
-
-              <el-col :span="8">
-                <el-form-item label="职业" prop="">
-                  <el-input class="w_w" v-model="t.occupation" disabled></el-input>
-                </el-form-item>
-
-              </el-col>
-            </el-row>
-
-            <div class="third-title">
-              <p></p>当事人或当事人代表
-            </div>
-            <el-row v-for="(t, i) in ruleForm1.kyjcbl.dsrList" :key="('5' + i) * Date.now()">
-              <el-col :span="8">
-                <el-form-item label="名字" prop="">
-                  <el-input class="w_w" v-model="t.name" disabled></el-input>
-                </el-form-item>
-
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="地址" prop="">
-                  <el-input class="w_w" v-model="t.address" disabled></el-input>
-                </el-form-item>
-
-              </el-col>
-
-
-              <el-col :span="8">
-                <el-form-item label="职业" prop="">
-                  <el-input class="w_w" v-model="t.occupation" disabled></el-input>
-                </el-form-item>
-
-              </el-col>
-            </el-row>
-
-            <div class="third-title">
-              <p></p>被邀请人
-            </div>
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="名字" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.byrqName" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="单位及职务" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.byqrOccupation" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-
-            <div class="third-title">
-              <p></p>记录人
-            </div>
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="名字" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.jlr.name" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="单位及职务" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.kyjcbl.jlr.occupation" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="勘验情况及结果" prop="">
-                  <el-input type="textarea" :rows="6" class="w_w" v-model="ruleForm1.kyjcbl.record" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-          </div>
-        </el-tab-pane> -->
-        <!-- <el-tab-pane>
-          <div slot="label" class="div">
-            <p class="p">5</p>公路赔偿事件询问笔录<i class="el-icon-caret-right"></i>
-          </div>
-          <div class="box">
-
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>公路赔偿事件询问笔录</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('xwbl', '公路赔偿事件询问笔录')">下载文书</el-button>
-              </el-col>
-            </el-row>
-
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="事件编号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.xwbl.caseNumber" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="时间" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.xwbl.date" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="地点" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.xwbl.dd" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="询问人" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.xwbl.xwr" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="记录人" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.xwbl.jlr" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row v-for="(t, i) in ruleForm1.xwbl.inners" :key="('8' + i) * 1 * Date.now()">
-
-              <el-col :span="8">
-                <el-form-item label="被询问人" prop="">
-                  <el-input class="w_w" v-model="t.person.name" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="性别" prop="">
-                  <el-input class="w_w" v-model="t.person.gender" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="年龄" prop="">
-                  <el-input class="w_w" v-model="t.person.age" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="与事件关系" prop="">
-                  <el-input class="w_w" v-model="t.relation" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="工作单位及职务" prop="">
-                  <el-input class="w_w" v-model="t.person.occupation" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="电话" prop="">
-                  <el-input class="w_w" v-model="t.person.phone" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="地址" prop="">
-                  <el-input class="w_w" v-model="t.person.address" disabled></el-input>
-                </el-form-item>
-
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="邮编" prop="">
-                  <el-input class="w_w" v-model="t.yb" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-            </el-row>
-          </div>
-        </el-tab-pane> -->
-        <!-- <el-tab-pane>
-          <div slot="label" class="div">
-            <p class="p">6</p>公路赔偿事件调查报告<i class="el-icon-caret-right"></i>
-          </div>
-          <div class="box">
-
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>公路赔偿事件调查报告</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('dcbg', '公路赔偿事件调查报告')">下载文书</el-button>
-              </el-col>
-            </el-row>
-
-            <el-form :model="ruleForm1" label-width="140px" ref="ruleForm1" class="demo-ruleForm">
-              <el-row>
-                <el-col :span="8">
-                  <el-form-item label="事件编号" prop="">
-                    <el-input class="w_w" v-model="ruleForm1.dcbg.caseNumber" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="事件原由" prop="">
-                    <el-input class="w_w" v-model="ruleForm1.dcbg.caseDesc" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-              <div class="third-title">
-                <p></p>事件调查人员姓名及证件号
-              </div>
-              <el-row v-for="(t, i) in ruleForm1.dcbg.dcrList" :key="('6' + i) * Date.now()">
-                <el-col :span="8">
-                  <el-form-item label="姓名" prop="">
-                    <el-input class="w_w" v-model="t.name" disabled></el-input>
-                  </el-form-item>
-
-                </el-col>
-
-                <el-col :span="8">
-                  <el-form-item label="证件号" prop="">
-                    <el-input class="w_w" v-model="t.idNumber" disabled></el-input>
-                  </el-form-item>
-
-                </el-col>
-
-
-              </el-row>
-              <div class="third-title">
-                <p></p>当事人基本情况
-              </div>
-              <div v-for="(item, index) in ruleForm1.dcbg.inners" :key="index">
-                <el-row>
-                  <el-col :span="8">
-                    <el-form-item label="姓名" prop="">
-                      <el-input class="w_w" v-model="item.dsr.name" disabled></el-input>
-                    </el-form-item>
-
-                  </el-col>
-
-                  <el-col :span="8">
-                    <el-form-item label="单位名称" prop="">
-                      <el-input class="w_w" v-model="item.dsr.occupation" disabled></el-input>
-                    </el-form-item>
-
-                  </el-col>
-
-                  <el-col :span="8">
-                    <el-form-item label="地址" prop="">
-                      <el-input class="w_w" v-model="item.dsr.address" disabled></el-input>
-                    </el-form-item>
-
-                  </el-col>
-
-                  <el-col :span="8">
-                    <el-form-item label="法定代表人" prop="">
-                      <el-input class="w_w" v-model="item.dbr" disabled></el-input>
-                    </el-form-item>
-
-                  </el-col>
-
-                  <el-col :span="8">
-                    <el-form-item label="车辆所在地" prop="">
-                      <el-input class="w_w" v-model="item.dsr.carAddress" disabled></el-input>
-                    </el-form-item>
-
-                  </el-col>
-
-                  <el-col :span="8">
-                    <el-form-item label="车型" prop="">
-                      <el-input class="w_w" v-model="item.dsr.carPlate" disabled></el-input>
-                    </el-form-item>
-
-                  </el-col>
-
-                  <el-col :span="8">
-                    <el-form-item label="车牌号" prop="">
-                      <el-input class="w_w" v-model="item.dsr.carModel" disabled></el-input>
-                    </el-form-item>
-
-                  </el-col>
-
-                </el-row>
-              </div>
-
-
-              <el-row>
-                <el-col :span="8">
-                  <el-form-item label="事件调查经过及讨论" prop="">
-                    <el-input type="textarea" class="w_w" :rows="6" v-model="ruleForm1.dcbg.inners[0].record"
-                      disabled></el-input>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-
-
-
-            </el-form>
-          </div>
-        </el-tab-pane> -->
-        <el-tab-pane>
-          <div slot="label" class="div">
-            <p class="p">3</p>
             <p class="label-text">高速公路路产赔（补）偿通知书</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -463,7 +45,7 @@
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('tzs', '高速公路路产赔（补）偿通知书')">下载文书</el-button>
+                  @click="downloadFn('new_tzs', '高速公路路产赔（补）偿通知书')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -471,116 +53,27 @@
               <tzsCom :data="ruleForm1.tzs"></tzsCom>
             </div>
 
-            <!-- <el-row>
-              <el-col :span="8">
-                <el-form-item label="事件编号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.tzs.caseNumber" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="时间" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.tzs.date" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="地点" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.tzs.address" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <div class="third-title">
-              <p></p>当事人基本情况
-            </div>
-            <div class="basic-information" v-for="(t, i) in ruleForm1.tzs.inners" :key="('7' + i) * Date.now()">
-              <el-row>
-                <el-col :span="8">
-                  <el-form-item label="姓名" prop="">
-                    <el-input class="w_w" v-model="t.dsr.name" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="住址" prop="">
-                    <el-input class="w_w" v-model="t.dsr.address" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="单位名称" prop="">
-                    <el-input class="w_w" v-model="t.dsr.occupation" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="车辆所在地" prop="">
-                    <el-input class="w_w" v-model="t.dsr.carAddress" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="车型" prop="">
-                    <el-input class="w_w" v-model="t.dsr.carModel" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="车牌号" prop="">
-                    <el-input class="w_w" v-model="t.dsr.carPlate" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="法定代表人" prop="">
-                    <el-input class="w_w" v-model="t.dsr.dlr.name" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-              <el-row>
-                <el-col :span="8">
-                  <el-form-item label="事实认定" prop="">
-                    <el-input type="textarea" class="w_w" :rows="6" v-model="t.record" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-            </div> -->
 
           </div>
         </el-tab-pane>
 
-        <el-tab-pane>
-          <div slot="label" class="div">
-            <p class="p">4</p>
-            <p class="label-text">高速公路路产赔（补）偿通知书（存根）</p><i class="el-icon-caret-right"></i>
 
-
-          </div>
-          <div class="box">
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>高速公路路产赔（补）偿通知书（存根）</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px;" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('tzs_cg', '高速公路路产赔（补）偿通知书（存根）')">下载文书</el-button>
-              </el-col>
-
-            </el-row>
-            <div>
-              <tzsCgCom :data="ruleForm1.tzs_cg"></tzsCgCom>
-            </div>
-
-          </div>
-        </el-tab-pane>
 
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">5</p>
-            <p class="label-text">高速公路驾驶证行车证复印件</p><i class="el-icon-caret-right"></i>
+            <p class="p" style="display: inline-block;">3</p>
+            <p class="label-text" style="flex: 1;" :title="'高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片'">高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路驾驶证行车证复印件</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('zfyj', '高速公路驾驶证行车证复印件')">下载文书</el-button>
+                  @click="downloadFn('new_zfyj', '高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -620,9 +113,11 @@
             </div> -->
           </div>
         </el-tab-pane>
+
+
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">6</p>
+            <p class="p">4</p>
             <p class="label-text">高速公路事件现场照片</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -634,65 +129,34 @@
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('zp', '高速公路事件现场照片')">下载文书</el-button>
+                  @click="downloadFn('new_xczp', '高速公路事件现场照片')">下载文书</el-button>
               </el-col>
             </el-row>
 
             <div class="doc-com">
-              <zpCom :data="ruleForm1.zp"></zpCom>
+              <zpCom :data="ruleForm1.xczp"></zpCom>
             </div>
 
-            <!-- <el-row>
-              <el-col :span="8">
-                <el-form-item label="时间" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.zp.date" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="桩号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.zp.zh" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="摄影人" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.zp.syr" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-
-            <div v-for="(t, i) in ruleForm1.zp.inners" :key="('10' + i) * Date.now()">
-              <el-row>
-                <el-col :span="12">
-                  <el-form-item label="车号" prop="">
-                    <el-input class="w_w" v-model="t.ch" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-              <div v-for="(item) in t.images" :Key="item.ch">
-                <el-image style="width: 150px; height: 150px;margin-left: 140px;margin-bottom: 20px"
-                  :src="imgPath + item.path" :preview-src-list="[imgPath + item.path]">
-                </el-image>
-              </div>
-            </div> -->
+         
           </div>
         </el-tab-pane>
+
+
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">7</p>
-            <p class="label-text">高速公路票据复印件</p><i class="el-icon-caret-right"></i>
+            <p class="p">5</p>
+            <p class="label-text">高速公路路产赔（补）偿缴费票据复印件</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
 
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路票据复印件</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿缴费票据复印件</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('pjfyj', '高速公路票据复印件')">下载文书</el-button>
+                  @click="downloadFn('new_pjfyj', '高速公路路产赔（补）偿缴费票据复印件')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -700,161 +164,13 @@
               <pjfyjCom :data="ruleForm1.pjfyj"></pjfyjCom>
             </div>
 
-            <!-- <div class="bill" v-for="(t, i) in ruleForm1.pjfyj.inners" :key="('9' + i) * Date.now()">
-              <el-form-item label="车牌" prop="">
-                <el-input class="w_w" v-model="t.carPlate" disabled></el-input>
-              </el-form-item>
-              <div v-for="(item) in t.images" :key="item.id">
-                <el-image style="width: 150px; height: 150px;margin-left: 140px;margin-bottom: 20px"
-                  :src="imgPath + item.path" :preview-src-list="[imgPath + item.path]">
-                </el-image>
-              </div>
-            </div> -->
+   
           </div>
         </el-tab-pane>
+    
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">8</p>
-            <p class="label-text">高速公路路产赔（补）偿通知书送达回证</p><i class="el-icon-caret-right"></i>
-          </div>
-          <div class="box">
-
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>高速公路路产赔（补）偿通知书送达回证</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('hz', '高速公路路产赔（补）偿通知书送达回证')">下载文书</el-button>
-              </el-col>
-            </el-row>
-
-            <div class="doc-com">
-              <hzCom :data="ruleForm1.hz"></hzCom>
-            </div>
-            <!-- 
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="事件编号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.hz.caseNumber" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="事件原由" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.hz.caseDesc" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="送达单位" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.hz.sdUnit" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="8">
-                <el-form-item label="送达地点" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.hz.sdAddress" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-
-            <div class="third-title">
-              <p></p>送达文书信息
-            </div>
-            <div v-for="(item, index) in ruleForm1.hz.inners" :key="index">
-
-              <el-row>
-                <el-col :span="8">
-                  <el-form-item label="送达文书名称" prop="">
-                    <el-input class="w_w" v-model="item.wsmc" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="送达人" prop="">
-                    <el-input class="w_w" v-model="item.sdr" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="收到日期" prop="">
-                    <el-input class="w_w" v-model="item.sdrq" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="受送达人" prop="">
-                    <el-input class="w_w" v-model="item.ssdr" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-            </div>
-             -->
-          </div>
-        </el-tab-pane>
-        <el-tab-pane>
-          <div slot="label" class="div">
-            <p class="p">9</p>
-            <p class="label-text">高速公路路产赔（补）偿事件办结报告</p><i class="el-icon-caret-right"></i>
-          </div>
-          <div class="box">
-
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>高速公路路产赔（补）偿事件办结报告</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('jabg', '高速公路路产赔（补）偿事件办结报告')">下载文书</el-button>
-              </el-col>
-            </el-row>
-
-            <div class="doc-com">
-              <jabgCom :data="ruleForm1.jabg"></jabgCom>
-            </div>
-
-            <!-- <el-row>
-              <el-col :span="8">
-                <el-form-item label="事件编号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.jabg.caseNumber" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="事件原由" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.jabg.caseDesc" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <div class="third-title">
-              <p></p>案件承办人
-            </div>
-            <div class="undertaker" v-for="(t, i) in ruleForm1.jabg.cbrList" :key="('9' + i) * Date.now()">
-              <el-row>
-                <el-col :span="8">
-                  <el-form-item label="姓名" prop="">
-                    <el-input class="w_w" v-model="t.name" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span="8">
-                  <el-form-item label="证件号" prop="">
-                    <el-input class="w_w" v-model="t.idNumber" disabled></el-input>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-            </div>
-            <el-row>
-              <el-col :span="8">
-                <el-form-item label="赔偿决定" prop="">
-                  <el-input class="w_w" type="textarea" :rows="6" v-model="ruleForm1.jabg.pcjd" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="执行情况" prop="">
-                  <el-input class="w_w" type="textarea" :rows="6" v-model="ruleForm1.jabg.zxqk" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row> -->
-          </div>
-        </el-tab-pane>
-        <el-tab-pane>
-          <div slot="label" class="div">
-            <p class="p">10</p>
+            <p class="p">6</p>
             <p class="label-text">高速公路路产赔（补）偿协议</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -865,70 +181,13 @@
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('pcxy', '高速公路路产赔（补）偿协议')">下载文书</el-button>
+                  @click="downloadFn('new_pcxy', '高速公路路产赔（补）偿协议')">下载文书</el-button>
               </el-col>
             </el-row>
 
             <div class="doc-com">
               <pcxyCom :data="ruleForm1.pcxy"></pcxyCom>
             </div>
-
-            <!-- <el-row>
-              <el-col :span="8">
-                <el-form-item label="事件编号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.pcxy.caseNumber" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="公司名称" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.pcxy.companyDesc" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="大队" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.pcxy.dd" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="中队" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.pcxy.zd" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="赔偿协议编号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.pcxy.tzsNumber" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="办理单位名称" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.pcxy.handlingUnit" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="路段及桩号" prop="">
-                  <el-input class="w_w" v-model="ruleForm1.pcxy.roadDirection" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-            </el-row>
-            <el-row v-for="(t, i) in ruleForm1.pcxy.inners" :key="('11' + i) * Date.now()">
-              <el-col :span="8">
-                <el-form-item label="赔偿金额(元)" prop="">
-                  <el-input class="w_w" v-model="t.amount" disabled></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :span="8">
-                <el-form-item label="车型车牌" prop="">
-                  <el-input class="w_w" v-model="t.car" disabled></el-input>
-                </el-form-item>
-              </el-col>
-
-              <el-col :span="24">
-                <el-form-item label="事实认定" prop="">
-                  <el-input type="textarea" :rows="6" class="w_w" v-model="t.record" disabled></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row> -->
 
           </div>
 
@@ -965,7 +224,7 @@ import pcxyCom from './components/documentsList/pcxyCom.vue'
 
 
 export default {
-  components: {pcxyCom,pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom },
+  components: { pcxyCom, pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom },
   data() {
     return {
       // 打印的标题
@@ -1019,7 +278,7 @@ export default {
           dcbg: [],
           tzs: [],
           fyj: [],
-          zp: [],
+          xczp: [],
           pjfyj: [],
           hz: [],
           jabg: [],
@@ -1053,7 +312,7 @@ export default {
           }]
         },
         // 公路配补偿事件现场勘验报告
-        kybg: {
+        kyjl: {
           caseDesc: '',
           count: '',
           faAddress: '',
@@ -1278,7 +537,7 @@ export default {
           ]
         },
         //   照片
-        zp: {
+        xczp: {
           date: '',
           zh: '',
           syr: '',
@@ -1325,7 +584,7 @@ export default {
           this.ruleForm1 = res.data
 
 
-          // console.log(this.ruleForm1);
+          console.log(res);
           for (const key in this.ruleForm1) {
             if (!this.ruleForm1[key]) {
               this.ruleForm1[key] = {}
@@ -1334,16 +593,16 @@ export default {
           // console.log(this.ruleForm1);
 
           // 数据处理
-          if (!this.ruleForm1.kybg.bhPersonList) {
-            this.ruleForm1.kybg.bhPersonList = [
+          if (!this.ruleForm1.kyjl.bhPersonList) {
+            this.ruleForm1.kyjl.bhPersonList = [
               {
                 name: '',
                 address: '',
                 occupation: ''
               }]
           }
-          if (!this.ruleForm1.kybg.kyPersonList) {
-            this.ruleForm1.kybg.kyPersonList = [
+          if (!this.ruleForm1.kyjl.kyPersonList) {
+            this.ruleForm1.kyjl.kyPersonList = [
               {
                 name: '',
                 occupation: '',
@@ -1351,8 +610,8 @@ export default {
               }
             ]
           }
-          if (!this.ruleForm1.kybg.jzPersonList) {
-            this.ruleForm1.kybg.jzPersonList = [
+          if (!this.ruleForm1.kyjl.jzPersonList) {
+            this.ruleForm1.kyjl.jzPersonList = [
               {
                 name: '',
                 gender: '',
@@ -1361,8 +620,8 @@ export default {
               }
             ]
           }
-          if (!this.ruleForm1.kybg.dsrList) {
-            this.ruleForm1.kybg.dsrList = [{
+          if (!this.ruleForm1.kyjl.dsrList) {
+            this.ruleForm1.kyjl.dsrList = [{
               carPlate: '',
               carModel: '',
               name: '',
@@ -1379,12 +638,12 @@ export default {
             }]
           }
           // 平面图数据处理
-          if (!this.ruleForm1.kcpmt.kcpmt) {
-            this.ruleForm1.kcpmt.kcpmt = {
-              id: '',
-              path: ''
-            }
-          }
+          // if (!this.ruleForm1.kcpmt.kcpmt) {
+          //   this.ruleForm1.kcpmt.kcpmt = {
+          //     id: '',
+          //     path: ''
+          //   }
+          // }
           // 公路赔偿事件勘察验查笔录数据处理
           // if (!this.ruleForm1.kyjcbl.kcrList || this.ruleForm1.kyjcbl.kcrList.length == 0) {
           //   this.ruleForm1.kyjcbl.kcrList = [
@@ -1431,16 +690,16 @@ export default {
               }
           })
           // 照片数据处理
-          if (!this.ruleForm1.zp.inners || this.ruleForm1.zp.inners.length == 0) {
-            this.ruleForm1.zp.inners = [
+          if (!this.ruleForm1.xczp.inners || this.ruleForm1.xczp.inners.length == 0) {
+            this.ruleForm1.xczp.inners = [
               {
                 ch: '',
                 images: []
               }
             ]
           }
-          if (!this.ruleForm1.zp.inners[0].images) {
-            this.ruleForm1.zp.inners[0].images = []
+          if (!this.ruleForm1.xczp.inners[0].images) {
+            this.ruleForm1.xczp.inners[0].images = []
           }
           //公路赔偿事件询问笔录数据处理
           // if (!this.ruleForm1.xwbl.inners || this.ruleForm1.xwbl.inners?.length == 0) {
@@ -1561,27 +820,27 @@ export default {
             }
             return item
           })
-          // 公路赔偿事件管理文书送达回证数据处理
-          if (!this.ruleForm1.hz.inners || this.ruleForm1.hz.inners.length == 0) {
-            this.ruleForm1.hz.inners = [
-              {
-                wsmc: '',
-                sdr: '',
-                sdrq: '',
-                ssdr: '',
-                remake: ''
-              }
-            ]
-          }
-          // 公路赔偿事件结案报告数据处理
-          if (!this.ruleForm1.jabg.cbrList || this.ruleForm1.jabg.cbrList.length == 0) {
-            this.ruleForm1.jabg.cbrList = [
-              {
-                name: '',
-                idNumber: ''
-              }
-            ]
-          }
+          // // 公路赔偿事件管理文书送达回证数据处理
+          // if (!this.ruleForm1.hz.inners || this.ruleForm1.hz.inners.length == 0) {
+          //   this.ruleForm1.hz.inners = [
+          //     {
+          //       wsmc: '',
+          //       sdr: '',
+          //       sdrq: '',
+          //       ssdr: '',
+          //       remake: ''
+          //     }
+          //   ]
+          // }
+          // // 公路赔偿事件结案报告数据处理
+          // if (!this.ruleForm1.jabg.cbrList || this.ruleForm1.jabg.cbrList.length == 0) {
+          //   this.ruleForm1.jabg.cbrList = [
+          //     {
+          //       name: '',
+          //       idNumber: ''
+          //     }
+          //   ]
+          // }
           // 高速公路路产赔偿协议数据处理
           if (!this.ruleForm1.pcxy.inners || this.ruleForm1.pcxy.inners.length == 0) {
             this.ruleForm1.pcxy.inners = [{
@@ -1614,7 +873,7 @@ export default {
       axios({
         method: 'get',
         headers: { Authorization: 'Bearer ' + getToken() },
-        url: process.env.VUE_APP_BASE_API + `/roadProducts/pbcDocData/downloadDoc/${this.$route.query.id}/${item}`,
+        url: process.env.VUE_APP_BASE_API + `/roadProducts/roadDoc/downloadDoc/${this.$route.query.id}/${item}`,
       }).then(
         res => {
           console.log(res);
@@ -1706,12 +965,12 @@ Printing documents
     align-items: center;
     line-height: 62px;
 
-    // .label-text {
-    //   max-width: 70%;
-    //   overflow: hidden;
-    //   text-overflow: ellipsis;
-    //   white-space: nowrap;
-    // }
+    .label-text {
+      max-width: 98%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
     .p {
       margin: 0;
