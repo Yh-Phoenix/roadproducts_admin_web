@@ -3256,46 +3256,7 @@ export default {
           this.dataKey = "pcxy";
           // 设置显示组件
           this.isComp = 'pcxyCom'
-          detailDoc(this.$route.query.id, this.dataKey).then((res) => {
-            const { pcxy } = res.data;
-            if (pcxy) this.ruleForm.pcxy = pcxy;
-
-            getDeptListByUser().then(res => {
-              // console.log(res);
-              this.depList = res.data
-
-              // 如果有填公司就请求大队数据
-              if (pcxy.companyDesc) {
-                this.companyDescChange(pcxy.companyDesc, 'getInfo')
-              }
-
-
-              // 等大队数据请求完先
-              setTimeout(() => {
-                // 如果填了大队 就请求中队数据
-                if (pcxy.dd) {
-                  this.ddChange(pcxy.dd, 'getInfo')
-                }
-              }, 1000);
-
-            })
-
-            if (
-              !this.ruleForm.pcxy.inners ||
-              this.ruleForm.pcxy.inners.length == 0
-            ) {
-              this.ruleForm.pcxy.inners = [
-                {
-                  car: "",
-                  record: "",
-                  lossRecord: "",
-                  amount: "",
-                  chineseAmount: "",
-                },
-              ];
-            }
-            this.dsrList = res.data.dsrList;
-          });
+   
           break;
         case 13:
           this.title = "高速公路路产赔（补）偿缴费票据复印件";
