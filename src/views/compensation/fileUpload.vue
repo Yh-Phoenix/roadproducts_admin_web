@@ -2996,47 +2996,6 @@ export default {
           this.dataKey = "zp";
           // 设置显示组件
           this.isComp = 'zpCom'
-          detailDoc(this.$route.query.id, this.dataKey).then((res) => {
-            const { zp } = res.data;
-            if (zp) {
-              this.ruleForm.zp = zp;
-            }
-
-            if (zp.date) {
-              zp.date = zp.date.indexOf('日') == -1 ? zp.date + '日' : zp.date
-            }
-
-
-            if (
-              !this.ruleForm.zp.inners ||
-              this.ruleForm.zp.inners.length == 0
-            ) {
-              this.ruleForm.zp.inners = [
-                {
-                  ch: "",
-                  images: [],
-                },
-              ];
-            }
-            this.ruleForm.zp.inners = this.ruleForm.zp.inners.map((item) => {
-              if (!item.images) item.images = [];
-              item.images.forEach((item1) => {
-                if (item1.id) {
-                  item1.url = this.path + item1.path;
-                }
-              });
-              return item;
-            });
-            // if(this.ruleForm.zp.inners[0].images[0]?.id)
-            // {
-            //   this.ruleForm.zp.inners.map((item) => {
-            //     item.images.forEach((item) => {
-            //       item.url = this.path + item.path
-            //     })
-            //   })
-            // }
-            this.dsrList = res.data.dsrList;
-          });
           break;
         case 6:
           this.title = "事情经过";
