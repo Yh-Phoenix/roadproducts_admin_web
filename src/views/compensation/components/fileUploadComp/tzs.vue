@@ -330,6 +330,27 @@ export default {
         this.ruleForm.time = this.ruleForm.baseData.accidentTime
         this.ruleForm.address = this.ruleForm.baseData.accidentLocation
 
+
+        if (!this.ruleForm.inners || this.ruleForm.inners.length == 0) {
+          let dsr = {
+            name: undefined,
+            address: undefined,
+            phone: undefined,
+            idNumber: undefined,
+            carPlate: undefined,
+            carBrand: undefined,
+            carModel: undefined,
+            eventDesc: undefined,
+            id: Date.now() * (Math.random() * 100)
+          }
+
+          this.ruleForm.inners = []
+
+          this.ruleForm.inners.push({ dsr })
+
+        }
+
+
         // console.log(this.ruleForm);
 
         this.loading = false

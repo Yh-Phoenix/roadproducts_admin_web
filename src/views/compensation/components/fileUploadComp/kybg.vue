@@ -803,18 +803,19 @@ export default {
                 unit: undefined,
                 subtotal: undefined,
                 remark: undefined,
-                lossesInfoId: Date.now() * (Math.random() * 100)
+                lossesInfoId: Date.now()
               }
             ]
           }
           this.ruleForm.ywrPersonList = [ywrPersonObj]
+
         }
 
         this.ruleForm.ywrPersonList.map((t, i) => {
           // 在外面给一个路产损失id 路产损失集合也给一个 用来关联
-          t.lossesInfoId = t.name + Date.now() + i
+          t.lossesInfoId = (t.name||'') + Date.now() + i
           t.lossesInfoList.map((item, index) => {
-            item.lossesInfoId = t.lossesInfoId + item.name + index
+            item.lossesInfoId = t.lossesInfoId + (item.name||'') + index
           })
 
         })
@@ -825,6 +826,7 @@ export default {
             t.jzrId = Date.now() * (Math.random() * 10) * (this.ruleForm.ywrPersonList.length + 1)
           })
         }
+        console.log(this.ruleForm);
 
         // console.log(this.ruleForm.ywrPersonList);
         this.loading = false

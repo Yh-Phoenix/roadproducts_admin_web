@@ -387,7 +387,7 @@ export default {
       loading: true,
       // 现场有无变动 1-有 0-无
       isChange: "1",
-      ruleForm: { cbrPerson: undefined, baseData: { protocolNumber: undefined } },
+      ruleForm: { ywrPersonList: [], cbrPerson: undefined, baseData: { protocolNumber: undefined } },
       rules: {
         address: [{ required: true, message: "请填写", trigger: "blur" }],
 
@@ -507,36 +507,40 @@ export default {
     // 义务人添加
     ywrPersonListAdd() {
 
-      this.ruleForm.ywrPersonList = this.ruleForm.ywrPersonList || new Array();
+      this.ruleForm.ywrPersonList = this.ruleForm.ywrPersonList || [];
 
+      let id = Date.now()
       let obj = {
-        name: undefined,
-        gender: undefined,
-        age: undefined,
-        deptName: undefined,
-        occupation: undefined,
-        lossesInfoId: Date.now() * (Math.random() * 10) * (this.ruleForm.ywrPersonList.length + 1),
+        name: '',
+        gender: '',
+        age: '',
+        deptName: '',
+        occupation: '',
+        lossesInfoId: String(id),
         lossesInfoList: [
           {
-            name: undefined,
-            unitPrice: undefined,
-            count: undefined,
-            unit: undefined,
-            subtotal: undefined,
-            remark: undefined,
-            lossesInfoId: Date.now() * (Math.random() * 100)
+            name: '',
+            unitPrice: '',
+            count: '',
+            unit: '',
+            subtotal: '',
+            remark: '',
+            lossesInfoId: String(id)
           }
-        ],
-        eventDesc: undefined
+        ]
+      }
 
-      };
 
-      let arr = JSON.parse(JSON.stringify(this.ruleForm.ywrPersonList))
-      arr.push(obj);
+      this.ruleForm.ywrPersonList.push(obj)
 
-      this.$set(this.ruleForm, 'ywrPersonList', arr)
+      // let arr = this.ruleForm.ywrPersonList.slice();
+      // arr.push(obj);
 
-      // console.log(this.ruleForm);
+
+      // this.$set(this.ruleForm, 'ywrPersonList', arr)
+
+
+      console.log(this.ruleForm);
     },
     // 义务人删除
     ywrPersonListDel(id) {
@@ -548,6 +552,7 @@ export default {
 
     // 提交方法
     submitForm(formName) {
+      console.log(this.ruleForm);
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
           let params = JSON.parse(JSON.stringify(this.ruleForm));
@@ -622,34 +627,42 @@ export default {
 
         // 如果没有义务人
         if (!this.ruleForm.ywrPersonList || this.ruleForm.ywrPersonList.length == 0) {
+
+          let id = Math.floor(Date.now() * (Math.random() * 100))
+
           let ywrPersonObj = {
-            name: undefined,
-            gender: undefined,
-            age: undefined,
-            deptName: undefined,
-            occupation: undefined,
+            name: '',
+            gender: '',
+            age: '',
+            deptName: '',
+            occupation: '',
+            lossesInfoId: String(id),
             lossesInfoList: [
               {
-                name: undefined,
-                unitPrice: undefined,
-                count: undefined,
-                unit: undefined,
-                subtotal: undefined,
-                remark: undefined,
-                lossesInfoId: Date.now() * (Math.random() * 100)
+                name: '',
+                unitPrice: '',
+                count: '',
+                unit: '',
+                subtotal: '',
+                remark: '',
+                lossesInfoId: String(id)
               }
             ]
           }
 
-          this.ruleForm.ywrPersonList = [{ ...ywrPersonObj }]
+          this.ruleForm.ywrPersonList = [ywrPersonObj]
+          console.log(this.ruleForm.ywrPersonList);
         }
 
         this.ruleForm.ywrPersonList.map((t, i) => {
           // 在外面给一个路产损失id 路产损失集合也给一个 用来关联
-          t.lossesInfoId = t.name + Date.now() + i
-          t.lossesInfoList.map((item, index) => {
-            item.lossesInfoId = t.lossesInfoId + item.name + index
-          })
+          t.lossesInfoId = (t.name || '') + Date.now() + i
+          if (t.lossesInfoList && t.lossesInfoList.length > 0) {
+            t.lossesInfoList.map((item, index) => {
+              item.lossesInfoId = t.lossesInfoId + (item.name || '') + index
+            })
+          }
+
 
         })
 
