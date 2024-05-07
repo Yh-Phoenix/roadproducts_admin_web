@@ -217,7 +217,7 @@
 </template>
 
 <script>
-import { TreeDept } from "@/api/system/dept";
+import { TreeSelfDept } from "@/api/system/dept";
 import { getDeptList, getSystemDeptList, getDictList, getSystemDeptLists, getPostList, noFilterDepartmentList } from "@/api/common.js";
 import { listUserAdd, listUserInfo, addEmployee, geteMployeeInfo } from "@/api/organizationManagement.js";
 import upload from "@/components/upload/upload";
@@ -514,7 +514,7 @@ export default {
       //   type: "101",
       // });
 
-      const res1 = await TreeDept(crow.deptId)
+      const res1 = await TreeSelfDept(crow.deptId)
 
       // console.log(res1);
       this.cascaderKey++
