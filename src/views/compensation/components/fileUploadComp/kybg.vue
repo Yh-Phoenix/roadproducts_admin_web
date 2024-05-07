@@ -236,24 +236,7 @@
 
 
 
-          <el-table-column label="单位名称" align="center">
-            <!-- 自定义标题 -->
-            <template slot-scope="scope" slot="header">
-              <span>
-                {{ scope.column.label }}
-              </span>
-            </template>
-
-            <!-- 自定义内容 -->
-            <template slot-scope="scope">
-              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.deptName'">
-                <el-input placeholder="请输入" v-model="scope.row.deptName">
-                </el-input>
-              </el-form-item>
-            </template>
-          </el-table-column>
-
-          <el-table-column label="职业" align="center">
+          <el-table-column label="所在单位及职业" align="center">
             <!-- 自定义标题 -->
             <template slot-scope="scope" slot="header">
               <span>
@@ -269,6 +252,7 @@
               </el-form-item>
             </template>
           </el-table-column>
+
 
         </el-table>
 
@@ -768,8 +752,9 @@ export default {
             // idNumber:findObj.idNumber,
             // occupation:findObj.occupation,
             phone: findObj.phonenumber,
-            dept: findObj.dept.deptName,
+            deptName: findObj.dept.deptName,
           };
+
 
           arr.push(newObj);
         }
