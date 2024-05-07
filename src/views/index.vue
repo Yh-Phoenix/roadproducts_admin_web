@@ -645,7 +645,8 @@
                                     <span class="pbcTop_span">赔(补)偿总收入</span>
                                     <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
                                         @click="tableDialog('slsg', '赔(补)偿总收入')">{{ slsgData.totalAmt | formatNum }}
-                                        <span style="font-size: 14px;">万元</span> </p>
+                                        <span style="font-size: 14px;">万元</span>
+                                    </p>
 
                                     <!-- <div class="roadTop_div">
                                         <span class="roadTop_p2_tb">
@@ -1203,7 +1204,14 @@ export default {
                     // 设置地图中心点
                     // this.map.setCenter([112, 37.33610]);
                 }.bind(this));
-                this.drawBounds(this.map)
+                new Promise((resolve, reject) => {
+                    // 先渲染图层
+                    this.drawBounds(this.map, resolve)
+
+                }).then(() => {
+                    // 后发请求拿车坐标
+                    this.getinWorkOrderData()
+                })
 
             })
         },
@@ -1379,7 +1387,7 @@ export default {
             })
         },
 
-        drawBounds() {
+        drawBounds(map,resolve) {
             var opts = {
                 subdistrict: 0,
                 extensions: 'all',
@@ -1438,15 +1446,10 @@ export default {
             });
 
 
-            this.$nextTick(() => {
-                setTimeout(() => {
 
-                    this.getinWorkOrderData()
+            resolve()
 
-
-
-                }, 20);
-            })
+  
 
         },
 

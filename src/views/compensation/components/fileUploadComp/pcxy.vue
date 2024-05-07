@@ -17,7 +17,7 @@
           </el-col>
 
           <el-col :span="8">
-            <el-form-item class="w_250" label="大队名称" :prop="'baseData.deptName'">
+            <el-form-item class="w_250" label="中队名称" :prop="'baseData.deptName'">
               <el-input disabled v-model="ruleForm.baseData.deptName" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>

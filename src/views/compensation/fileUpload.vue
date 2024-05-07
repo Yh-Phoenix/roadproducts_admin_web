@@ -2678,8 +2678,6 @@ export default {
         row.attachId = ig[i].id;
         this.ruleForm.doc[key].push(row);
         ls.push(obj);
-        console.log(key);
-        console.log(this.fileKey);
         this.fileKey.doc[key].push(obj);
       }
       // this.fileKey.doc[key] = ls
