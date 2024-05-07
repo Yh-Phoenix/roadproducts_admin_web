@@ -27,7 +27,7 @@
                                         <img src="@/assets/message.png" style="margin-right: 6px;" />
                                     </div>
                                     <!-- <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span> -->
-                                    <span class="message_text" style="font-weight: 900;" :title="t.title">{{ t.title
+                                    <span class="message_text" style="font-weight: 900;" :title="t.title" @click="messageDetails(t)">{{ t.title
                                     }}</span>
                                     <div style="height: 28px;"><el-tag
                                             :type="t.businessTypeDesc == '管理文件' ? '' : 'warning'">{{ t.businessTypeDesc
@@ -275,7 +275,7 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <svg-icon class-name="doc-icon" :icon-class="`myWorkbench_${d.fileType}`" />
-                                    <span class="message_text" :title="d.fileName">{{ d.fileName }}
+                                    <span class="message_text" :title="d.fileName" @click="documentPreview(d)">{{ d.fileName }}
                                         <i class="message_label" :class="'message_label_' + d.attchType">{{ d.attchTypeName
                                         }}</i>
                                     </span>
@@ -1425,7 +1425,7 @@ export default {
                                     text-overflow: ellipsis;
                                     position: relative;
                                     padding-right: 70px;
-
+                                    cursor: pointer;
                                     .message_label {
                                         font-style: normal;
                                         position: absolute;
