@@ -1958,38 +1958,38 @@ export default {
       isShowUp: false,
       fileKey: {
         0: "sjspb",
-        1: "kcbg",
+        1: "new_kyjl",
         2: "kcpmt",
         3: "kcycbl",
         4: "sqjg",
         5: "xwbl",
         6: "dcbg",
-        7: "tzs",
-        8: "fyj",
-        9: "zp",
-        10: "pjfyj",
+        7: "new_tzs",
+        8: "new_zfyj",
+        9: "new_xczp",
+        10: "new_pjfyj",
         11: "hz",
         12: "jabg",
         13: "qd",
         14: "tzs_cg",
-        15: "pcxy",
+        15: "new_pcxy",
         doc: {
           sjspb: [],
-          kcbg: [],
+          new_kyjl: [],
           kcpmt: [],
           kcycbl: [],
           sqjg: [],
           xwbl: [],
           dcbg: [],
-          tzs: [],
-          fyj: [],
-          zp: [],
-          pjfyj: [],
+          new_tzs: [],
+          new_zfyj: [],
+          new_xczp: [],
+          new_pjfyj: [],
           hz: [],
           jabg: [],
           qd: [],
           tzs_cg: [],
-          pcxy: [],
+          new_pcxy: [],
         },
       },
       path: "",
@@ -2039,6 +2039,12 @@ export default {
           qd: [],
           tzs_cg: [],
           pcxy: [],
+          new_kyjl:[],
+          new_pcxy:[],
+          new_pjfyj:[],
+          new_tzs:[],
+          new_xczp:[],
+          new_zfyj:[],
         },
         // 公路赔偿事件立案审批表
         sjspb: {
@@ -2616,13 +2622,15 @@ export default {
       );
     },
     _returnRes(row, key) {
-      console.log(row);
+      // console.log(row);
+      // console.log(key);
       const obj = {
         name: row.fileName,
         attachId: row.id,
         ext1: 1,
       };
       // this.ruleForm.doc[key].push(obj);
+      // console.log(this.ruleForm);
       const list = this.ruleForm.doc[key].concat([obj]);
       this.$nextTick(() => {
         this.$set(this.ruleForm.doc, key, list);
@@ -2670,6 +2678,8 @@ export default {
         row.attachId = ig[i].id;
         this.ruleForm.doc[key].push(row);
         ls.push(obj);
+        console.log(key);
+        console.log(this.fileKey);
         this.fileKey.doc[key].push(obj);
       }
       // this.fileKey.doc[key] = ls
@@ -2690,8 +2700,9 @@ export default {
       this.ruleForm.completionStatus = res.data.completionStatus;
       this.ruleForm.notCompletionReason = res.data.notCompletionReason;
       this.ruleForm.remark = res.data.remark
+      let arr = ['new_kyjl','new_pcxy','new_pjfyj','new_tzs','new_xczp','new_zfyj',]
       for (let key in doc) {
-        if (doc[key].length >= 1) this.setFiles(doc[key], key);
+        if (doc[key].length >= 1 && arr.includes(key)) this.setFiles(doc[key], key);
       }
       this.changgeMoney();
       this.loading = false;

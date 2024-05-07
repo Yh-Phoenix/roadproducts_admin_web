@@ -1,6 +1,6 @@
 <template>
   <div class="kyjl_comp" v-loading="loading">
-    <el-form :model="ruleForm" :rules="rules" label-width="120px" ref="ruleForm" class="demo-ruleForm">
+    <el-form v-if="!loading" :model="ruleForm" :rules="rules" label-width="120px" ref="ruleForm" class="demo-ruleForm">
       <section class="section_card">
         <div class="title">事件信息</div>
         <el-row>
@@ -601,8 +601,8 @@ export default {
       // 事件类别集合
       categoryList: [
         {
-          label: "损坏公共路产",
-          value: "损坏公共路产",
+          label: "损坏公路路产",
+          value: "损坏公路路产",
         },
       ],
       // 用户列表
@@ -826,7 +826,11 @@ export default {
         this.ruleForm = res.data.kyjl || this.ruleForm;
 
         this.ruleForm.baseData = res.data.baseData
-        this.keywordList = res.data.baseData.lossesInfoList
+
+        if (res.data.baseData && res.data.baseData.lossesInfoList) {
+          this.keywordList = res.data.baseData.lossesInfoList
+        }
+
 
 
         // 有变动记录 就改变单选框当前值

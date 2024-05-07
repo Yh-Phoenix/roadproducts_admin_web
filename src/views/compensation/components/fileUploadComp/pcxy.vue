@@ -5,20 +5,20 @@
       <section class="section_card">
         <el-row>
           <el-col :span="8">
-            <el-form-item class="w_250" label="赔偿协议编号" :prop="'baseData.protocolNumber'">
-              <el-input v-model="ruleForm.baseData.protocolNumber" placeholder="请输入内容"></el-input>
+            <el-form-item class="w_250" label="赔偿协议编号" prop="baseData.protocolNumber">
+              <el-input v-model="ruleForm.protocolNumber" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item class="w_250" label="公司名称" :prop="'baseData.companyName'">
-              <el-input v-model="ruleForm.baseData.companyName" placeholder="请输入内容"></el-input>
+              <el-input disabled v-model="ruleForm.baseData.companyName" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item class="w_250" label="大队名称" :prop="'baseData.deptName'">
-              <el-input v-model="ruleForm.baseData.deptName" placeholder="请输入内容"></el-input>
+              <el-input disabled v-model="ruleForm.baseData.deptName" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
 
@@ -27,7 +27,7 @@
         <el-row>
           <el-col :span="16">
             <el-form-item class="w_1" label="路段及方向" :prop="'baseData.accidentLocation'">
-              <el-input v-model="ruleForm.baseData.accidentLocation" placeholder="请输入内容"></el-input>
+              <el-input disabled v-model="ruleForm.baseData.accidentLocation" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -179,7 +179,7 @@
                 </el-input> -->
 
                 <el-select @change="lossesNameChange($event, index, scope.$index)" clearable class="mingcheng"
-                  v-model="scope.row.name" placeholder="请选择" filterable remote :remote-method="remotekeywordItemList">
+                  v-model="scope.row.name" placeholder="请选择" >
                   <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
                     :value="item.name"></el-option>
                 </el-select>
@@ -399,13 +399,15 @@ export default {
         kcStartTime: [{ required: true, message: "请选择", trigger: "change" }],
         kcEndTime: [{ required: true, message: "请选择", trigger: "change" }],
 
-        baseData: {
-          protocolNumber: [{ required: false, message: "请填写", trigger: "blur" }],
-          accidentLocation: [{ required: true, message: "请填写", trigger: "blur" }],
-          companyName: [{ required: true, message: "请填写", trigger: "blur" }],
-          deptName: [{ required: true, message: "请填写", trigger: "blur" }],
+        // baseData: {
+        //   protocolNumber: [{ required: false, message: "请填写", trigger: "blur" }],
+        //   accidentLocation: [{ required: true, message: "请填写", trigger: "blur" }],
+        //   companyName: [{ required: true, message: "请填写", trigger: "blur" }],
+        //   deptName: [{ required: true, message: "请填写", trigger: "blur" }],
 
-        }
+        // },
+
+
       },
       // 事件类别集合
       categoryList: [
@@ -437,12 +439,12 @@ export default {
         return
       }
       // 单价
-      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unitPrice = obj.data
+      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unitPrice = obj.unitPrice
       // 数量
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].count = 1
-      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unit = obj.ext1
+      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unit = obj.unit
       // 小计
-      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].subtotal = obj.data
+      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].subtotal = obj.subtotal
 
       this.changMoney(v, ywrIndex, ssqdIndex);
 
@@ -606,7 +608,7 @@ export default {
         this.ruleForm = res.data.pcxy || this.ruleForm;
 
         // 公共信息拿出来 方便用
-        this.ruleForm.baseData = res.data.baseData
+        this.ruleForm.baseData = { ...res.data.baseData }
 
         // console.log(this.ruleForm)
 
@@ -623,6 +625,9 @@ export default {
         // console.log(this.ruleForm.ywrPersonList);
 
 
+        if (this.ruleForm.baseData && this.ruleForm.baseData.lossesInfoList) {
+          this.keywordList = this.ruleForm.baseData.lossesInfoList
+        }
 
 
         // 如果没有义务人
@@ -651,7 +656,7 @@ export default {
           }
 
           this.ruleForm.ywrPersonList = [ywrPersonObj]
-          console.log(this.ruleForm.ywrPersonList);
+          // console.log(this.ruleForm.ywrPersonList);
         }
 
         this.ruleForm.ywrPersonList.map((t, i) => {

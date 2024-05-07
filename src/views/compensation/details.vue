@@ -959,12 +959,22 @@ export default {
       //   }
       // });
 
+      console.log(res.data);
       // 文书上传的数据
       if (res.data.doc) {
         let doc = res.data.doc;
-        doc.kybg = doc.kcbg;
+        // doc.kybg = doc.kcbg;
+
+        doc.kyjl = doc.new_kyjl
+        doc.pcxy = doc.new_pcxy
+        doc.pjfyj = doc.new_pjfyj
+        doc.tzs = doc.new_tzs
+        doc.xczp = doc.new_xczp
+        doc.zfyj = doc.new_zfyj
+
         delete doc.kcbg;
         for (let key in doc) {
+          // 相关材料
           if (doc[key].length >= 1) this.setFiles(doc[key]);
           // 处理赔补偿文书状态
           this.documentList.map((t) => {
