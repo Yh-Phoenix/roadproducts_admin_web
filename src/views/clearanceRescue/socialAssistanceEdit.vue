@@ -163,7 +163,7 @@
                         <el-col :span="6" v-if="ruleForm.roadSectionType == 1">
                             <el-form-item label="路线方向" prop="direction">
                                 <el-select @focus="directionFocus" v-model="ruleForm.direction" placeholder="请选择">
-                                    <el-option v-for="(item, index) in ldfx" :key="item.key" :label="item.value"
+                                    <el-option v-for="(item) in ldfx" :key="item.key" :label="item.value"
                                         :value="item.key"></el-option>
                                 </el-select>
                             </el-form-item>
@@ -247,7 +247,7 @@
                         被救援车辆信息
                     </div>
 
-                    <el-row style="padding:0 15px;" v-for="item in ruleForm.rescueVehicleList">
+                    <el-row style="padding:0 15px;" v-for="(item,index) in ruleForm.rescueVehicleList" :key="index">
 
                         <el-col :span="6">
                             <el-form-item label="车主姓名" prop="rescuedName">

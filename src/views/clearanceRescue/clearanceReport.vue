@@ -102,7 +102,7 @@
           <el-col :span="6">
             <el-form-item v-show="ruleForm.roadSectionType == 1" label="路线方向" prop="direction">
               <el-select @focus="directionFocus" v-model="ruleForm.direction" placeholder="请选择">
-                <el-option v-for="(item, index) in ldfx" :key="item.key" :label="item.value" :value="item.key"></el-option>
+                <el-option v-for="(item) in ldfx" :key="item.key" :label="item.value" :value="item.key"></el-option>
               </el-select>
               <!-- <el-input v-model="ruleForm.direction" placeholder="请输入路线方向" clearable /> -->
             </el-form-item>

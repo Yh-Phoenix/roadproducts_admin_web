@@ -137,7 +137,8 @@
             </el-row>
           </template>
           <template #status="{ row }">
-            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
+            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName
+              }}</el-tag>
           </template>
           <template #rwksTime="{ row }">
             {{ row.rwksTime + "~" + row.rwjsTime }}
@@ -150,15 +151,16 @@
         <video-preview :show.sync="isVideoPreview" :videoMap="videoMap"></video-preview>
       </template>
     </div>
+    <div v-if="activeName == 'zxxc'">
+      <SpecialPatrol></SpecialPatrol>
+    </div>
     <div v-if="activeName == 'jdxc'">
       <FlexiblePatrol></FlexiblePatrol>
     </div>
     <div v-if="activeName == 'xcyb'">
       <MonthReport></MonthReport>
     </div>
-    <div v-if="activeName == 'zxxc'">
-      <SpecialPatrol></SpecialPatrol>
-    </div>
+
   </div>
 </template>
 
@@ -183,7 +185,7 @@ import MonthReport from './MonthReport/index.vue'
 import FlexiblePatrol from "./patrolType/flexiblePatrol.vue";
 import SpecialPatrol from "./patrolType/specialPatrol.vue";
 export default {
-  components: { VideoPreview, DeptTree, MonthReport,FlexiblePatrol,SpecialPatrol },
+  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol },
   name: 'RoadSecurityQuery',
   watch: {
     '$route.query': {

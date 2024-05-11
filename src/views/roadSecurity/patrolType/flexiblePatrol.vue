@@ -1,86 +1,76 @@
+<!-- 机动巡查列表 -->
 <template>
     <div>
         <div class="params" style="display: flex;justify-content: space-between;margin-bottom: 10px;">
-            <el-form :inline="true" ref="ruleForm" :model="formInline">
+            <el-form style="width: 90%;" :inline="true" ref="ruleForm" :model="formInline">
                 <el-row>
 
-                    <el-col :span="3">
-                        <el-form-item label="" prop="companyId">
-                            <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称"
-                                @change="deptTreeChange">
-                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                                    :value="item.deptId"></el-option>
-                            </el-select>
-                        </el-form-item>
-                    </el-col>
-                    <el-col :span="3">
-                        <el-form-item label="" prop="orgId">
-                            <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey"
-                                :options="orgList" @change="handleChange" :props="{ value: 'id' }"
-                                ref="cascader"></el-cascader>
-                        </el-form-item>
-                    </el-col>
+                    <el-form-item label="" prop="companyId">
+                        <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称"
+                            @change="deptTreeChange">
+                            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                :value="item.deptId"></el-option>
+                        </el-select>
+                    </el-form-item>
+                    <el-form-item label="" prop="orgId">
+                        <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey"
+                            :options="orgList" @change="handleChange" :props="{ value: 'id' }"
+                            ref="cascader"></el-cascader>
+                    </el-form-item>
 
-                    <el-col :span="3">
-                        <el-form-item label="" prop="patrolRoadId">
-                            <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择巡查路段">
-                                <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc"
-                                    :value="item.id"></el-option>
-                            </el-select>
-                        </el-form-item>
-                    </el-col>
+                    <el-form-item label="" prop="patrolRoadId">
+                        <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择巡查路段">
+                            <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc"
+                                :value="item.id"></el-option>
+                        </el-select>
+                    </el-form-item>
 
-                    <el-col :span="3">
-                        <el-form-item label="" prop="optReturn">
-                            <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
-                        </el-form-item>
-                    </el-col>
+                    <el-form-item label="" prop="optReturn">
+                        <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
+                    </el-form-item>
 
-                    <el-col :span="3">
-                        <el-form-item label="" prop="status">
-                            <el-select v-model="formInline.status" clearable placeholder="请选择任务状态"
-                                @change="statusChange">
-                                <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
-                                    :value="item.dictValue"></el-option>
-                            </el-select>
-                        </el-form-item>
-                    </el-col>
+                    <el-form-item label="" prop="status">
+                        <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
+                            <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
+                                :value="item.dictValue"></el-option>
+                        </el-select>
+                    </el-form-item>
 
-                    <el-col :span="12">
-                        <el-form-item label="巡查时间" prop="xcdate">
-                            <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
-                            <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
-                            <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-                            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
-                                style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="date"
-                                placeholder="开始日期">
-                            </el-date-picker>
-                            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
-                                style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="date"
-                                placeholder="结束日期">
-                            </el-date-picker>
+                    <el-form-item label="" prop="userId">
+                        <el-select v-model="formInline.userId" clearable placeholder="请选择巡查人员" @change="statusChange">
+                            <el-option v-for="item in userInfoList" :key="item.nickName" :label="item.nickName"
+                                :value="item.userId"></el-option>
+                        </el-select>
+                    </el-form-item>
 
-                        </el-form-item>
-                    </el-col>
+                    <el-form-item label="创建时间" prop="">
+
+                        <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+                            style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime" type="datetime"
+                            placeholder="开始日期">
+                        </el-date-picker>
+                        <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+                            style="width: 150px;margin-right: 8px;" v-model="formInline.createEndTime" type="datetime"
+                            placeholder="结束日期">
+                        </el-date-picker>
+
+                    </el-form-item>
+
+
+
 
                 </el-row>
 
-                <el-row style="width: 50%;margin-bottom: 10px;">
-                    <el-col :span="3">
-                        <el-button type="primary" @click="addNew">添加</el-button>
-                    </el-col>
-                    <el-col :span="3">
-                        <el-button type="primary" @click="handleDelete(deleteList)"
-                            v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
-                    </el-col>
-                    <el-col :span="3">
-                        <el-button type="primary" @click="exportDoc"
-                            v-hasPermi="['roadSecurity:query:export']">导出</el-button>
-                    </el-col>
+                <el-row style="margin-bottom: 10px;">
+                    <el-button type="primary" @click="addNew">添加</el-button>
+                    <el-button type="primary" @click="handleDelete(deleteList)"
+                        v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
+                    <el-button type="primary" @click="exportDoc"
+                        v-hasPermi="['roadSecurity:query:export']">导出</el-button>
                 </el-row>
             </el-form>
-            <el-form :inline="true" style="width: 200px;text-align: center;">
+            <el-form :inline="true" style="text-align: center;">
                 <el-form-item>
                     <el-button type="primary" @click="getData">查询</el-button>
                 </el-form-item>
@@ -99,11 +89,16 @@
                     {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
                 </template>
 
+                <template #drivingMileage="{ row }">
+                    {{ row.endMileage - row.startMileage }}
+                </template>
+
+
                 <template #patrolNubId="{ row }">
                     {{
-                cllist.filter((e) => e.id == row.patrolNubId)[0] &&
-                cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
-            }}
+                        cllist.filter((e) => e.id == row.patrolNubId)[0] &&
+                        cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
+                    }}
                 </template>
                 <template #option="{ row }">
                     <el-row>
@@ -133,13 +128,20 @@
                         </el-col>
                     </el-row>
                 </template>
+
+                <template #accidentType="{ row }">
+                    <span style="border-radius: 255px; color: #fff; padding: 3px 15px;"
+                        :style="{ backgroundColor: row.accidentType === '1' ? '#D01D1D' : (row.accidentType === '0' ? '#FF7D00' : '') }">
+                        {{ row.accidentType === '1' ? '事故' : (row.accidentType === '0' ? '故障' : '') }}
+                    </span>
+                </template>
                 <template #status="{ row }">
-                    <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName
+                    <el-tag :color="statusColorArr[row.status]" style="border: none;border-radius: 255px;"
+                        effect="dark">{{ row.statusName
                         }}</el-tag>
                 </template>
                 <template #rwksTime="{ row }">
-                    {{ row.rwksTime + "~" + row.rwjsTime }}
-                    <!-- {{ row.patrolDate }} -->
+                    {{ row.rwksTime + "至" + row.rwjsTime }}
                 </template>
             </vxe-grid>
         </div>
@@ -153,6 +155,7 @@ import {
     getDeptListByUser,
     workOrderFallback,
     getDepartmentList,
+    getUserList,
 } from "@/api/common.js";
 import { getDicts } from '@/api/system/dict/data'
 import {
@@ -163,6 +166,7 @@ import {
 export default {
     data() {
         return {
+            userInfoList: [],
             statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0'],
             formInline: {
                 // 统计时间类型。MONTH、YEAR、CUSTOM
@@ -250,8 +254,23 @@ export default {
                 datas: [],
             },
             columns: [
-                { type: 'checkbox', width: 50, align: "center", fixed: "left", },
-                { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+                // { type: 'checkbox', width: 50, align: "center", fixed: "left", },
+                // { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+                {
+                    title: "订单编号",
+                    field: "businessId",
+                    align: "center",
+                    width: 150,
+                    fixed: "left"
+                },
+                {
+                    title: "事件类型",
+                    slots: { default: "accidentType" },
+                    align: "center",
+                    width: 100,
+                    fixed: "left"
+
+                },
                 {
                     title: "单位名称",
                     field: "companyDesc",
@@ -267,47 +286,16 @@ export default {
                     width: 120,
                 },
                 {
-                    title: "巡查路段",
+                    title: "路段",
                     field: "patrolRoadName",
                     align: "center",
                     width: 240,
                 },
                 {
-                    title: "巡查车号",
-                    field: "patrolNub",
-                    align: "center",
-                    width: 100,
-                },
-                {
-                    title: "签发领导",
+                    title: "签发人",
                     field: "signer",
                     align: "center",
                     width: 80,
-                },
-                {
-                    title: "趟次名称",
-                    field: "patrolTimesName",
-                    align: "center",
-                    width: 100,
-                },
-                {
-                    title: "出车里程",
-                    field: "startMileage",
-                    align: "center",
-                    width: 120,
-                },
-                {
-                    title: "收车里程",
-                    // field: "endMileage",
-                    slots: { default: "endMileage" },
-                    align: "center",
-                    width: 120,
-                },
-                {
-                    title: "是否有异常情况",
-                    field: "hasAbnormal",
-                    align: "center",
-                    width: 120,
                 },
                 {
                     title: "巡查人员",
@@ -316,13 +304,53 @@ export default {
                     width: 180,
                 },
                 {
-                    title: "巡查时间",
-                    field: "rwksTime",
+                    title: "巡查车辆",
+                    field: "patrolNub",
+                    align: "center",
+                    width: 100,
+                },
+                {
+                    title: "起止时间",
                     slots: { default: "rwksTime" },
                     align: "center",
-                    width: 200,
-                    sortable: true,
+                    width: 100,
                 },
+
+
+                {
+                    title: "出车里程(km)",
+                    field: "startMileage",
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "收车里程(km)",
+                    // field: "endMileage",
+                    slots: { default: "endMileage" },
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "巡查里程(km)",
+                    slots: { default: "drivingMileage" },
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "发现问题",
+                    field: "hasAbnormal",
+                    align: "center",
+                    width: 120,
+                },
+
+                // {
+                //     title: "巡查时间",
+                //     field: "rwksTime",
+                //     slots: { default: "rwksTime" },
+                //     align: "center",
+                //     width: 200,
+                //     sortable: true,
+                // },
                 {
                     title: "状态",
                     field: "statusName",
@@ -344,6 +372,18 @@ export default {
         }
     },
     methods: {
+
+        async userList() {
+
+            let obj = {
+                companyId: this.formInline.companyId,
+                deptId: this.formInline.orgId
+            }
+            let data = await getUserList(obj);
+            this.userInfoList = data.rows;
+        },
+
+
         // 取消
         handleDel(row) {
             this.$confirm(`此操作将取消${row.businessId}该工单, 是否继续?`, "提示", {
@@ -382,7 +422,7 @@ export default {
         },
         handleDetail(data, type) {
             this.$router.push({
-                path: "roadSecurityDetails",
+                path: "/roadSecurity/detailsPatrol",
                 query: {
                     id: data.id,
                     type,
@@ -392,7 +432,7 @@ export default {
         // 修改
         handleEdit(data) {
             this.$router.push({
-                path: "roadSecurityReport",
+                path: "/roadSecurity/editPatrol",
                 query: {
                     id: data.id,
                 },
@@ -452,10 +492,20 @@ export default {
             this.depList = res.data;
         },
         // 单位名称选择方法
-        async deptTreeChange() {
+        async deptTreeChange(e) {
+            // 用户列表查询
+            this.userList()
+            if (!e) {
+                this.orgList = []
+                this.formInline.orgId = ''
+                return
+            }
             this.cascaderKey++;
             let { data } = await getDepartmentList(this.formInline.companyId);
             this.orgList = data;
+
+
+
         },
         async getData() {
 
@@ -475,7 +525,9 @@ export default {
                 ...this.formInline,
                 pageNum: this.table.page.currentPage,
                 pageSize: this.table.page.pageSize,
-                xcdate: this.xcdate
+                xcdate: this.xcdate,
+                // 专项巡查-2 机动巡查-1 常规巡查-0
+                patrolType: 1
             };
             if (this.status == 6) {
                 param.status = this.status;
@@ -506,14 +558,18 @@ export default {
         },
         // 部门级联选择器
         handleChange(ids) {
+
             // console.log(ids);
             this.formInline.orgId = ids[ids.length - 1];
-
+            // 用户列表查询
+            this.userList()
             this.getMainRoadInfoData(this.formInline.orgId)
+
         },
     },
     mounted() {
         this.getDptData();
+        this.userList()
         getDicts('report_road_info_status').then(res => {
             this.statusOpt = res.data
         })

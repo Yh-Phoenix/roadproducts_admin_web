@@ -145,34 +145,34 @@ export const constantRoutes = [
     ]
   },
 
-    // 清障报表打印页
-    {
-      path: '/clearanceRescue/MonthReport/print',
-      component: Layout,
-      redirect: 'details',
-      children: [
-        {
-          path: '/clearanceRescue/MonthReport/print',
-  
-          component: () => import('@/views/clearanceRescue/MonthReport/print'),
-        },
-      ]
-    },
-  
-    // 涉路施工月报表页
-    {
-      path: '/roadRelatedConstuction/MonthReport/monthStatist',
-      component: Layout,
-      redirect: 'details',
-      children: [
-        {
-          path: '/roadRelatedConstuction/MonthReport/monthStatist',
-          component: () => import('@/views/roadRelatedConstuction/MonthReport/monthStatist'),
-        },
-      ]
-    },
+  // 清障报表打印页
+  {
+    path: '/clearanceRescue/MonthReport/print',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/clearanceRescue/MonthReport/print',
 
-      //涉路施工报表打印页
+        component: () => import('@/views/clearanceRescue/MonthReport/print'),
+      },
+    ]
+  },
+
+  // 涉路施工月报表页
+  {
+    path: '/roadRelatedConstuction/MonthReport/monthStatist',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/roadRelatedConstuction/MonthReport/monthStatist',
+        component: () => import('@/views/roadRelatedConstuction/MonthReport/monthStatist'),
+      },
+    ]
+  },
+
+  //涉路施工报表打印页
   {
     path: '/roadRelatedConstuction/MonthReport/print',
     component: Layout,
@@ -199,7 +199,31 @@ export const constantRoutes = [
     ]
   },
 
+  // 巡查-专项巡查和机动巡查修改页
+  {
+    path: '/roadSecurity/editPatrol',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/roadSecurity/editPatrol',
+        component: () => import('@/views/roadSecurity/patrolType/editPatrol'),
+      },
+    ]
+  },
 
+  // 巡查-专项巡查和机动巡查详情页
+  {
+    path: '/roadSecurity/detailsPatrol',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/roadSecurity/detailsPatrol',
+        component: () => import('@/views/roadSecurity/patrolType/detailsPatrol'),
+      },
+    ]
+  },
 
 
   // 车辆轨迹地图详情页
