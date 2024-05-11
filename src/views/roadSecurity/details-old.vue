@@ -231,7 +231,7 @@
     <el-divider></el-divider>
     <div>
       <div v-if="edit">
-        审批结果
+        审核结果
         <el-button
           style="margin-left: 20px"
           size="small"
@@ -243,7 +243,7 @@
         >
       </div>
       <div v-if="edit" style="margin-top: 20px; display: flex">
-        <div style="flex-shrink: 0; margin-right: 20px">审批意见</div>
+        <div style="flex-shrink: 0; margin-right: 20px">审核意见</div>
         <el-input
           type="textarea"
           :rows="2"
@@ -252,9 +252,9 @@
         >
         </el-input>
       </div>
-      <div v-if="info">审批结果：{{ detailInfo.statusName }}</div>
+      <div v-if="info">审核结果：{{ detailInfo.statusName }}</div>
       <div v-if="info" style="margin-top: 20px">
-        审批意见：{{ detailInfo.spyj }}
+        审核意见：{{ detailInfo.spyj }}
       </div>
       <div class="btn">
         <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
@@ -375,7 +375,7 @@ export default {
       let title = "";
       for (let i = 0; i < this.statusList.length; i++) {
         if (this.statusList[i].type == this.param.status) {
-          title = `确认${this.statusList[i].title}审批吗?`;
+          title = `确认${this.statusList[i].title}审核吗?`;
           break;
         }
       }

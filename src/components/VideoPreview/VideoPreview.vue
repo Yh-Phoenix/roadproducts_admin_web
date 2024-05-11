@@ -36,11 +36,11 @@
 
       </div>
 
-      <div v-if="routeName == 'index'" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
+      <div  id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
       
-      <div v-else id="playWnd1" class="playWnd">
+      <!-- <div v-else id="playWnd1" class="playWnd">
         <FlvVideoPlayer ref="VideoPlayerPY" :plate="rowMap.vehcli"/>
-      </div>
+      </div> -->
     </el-dialog>
 
 
@@ -63,7 +63,6 @@ import {
   getFindVehicleInfo,
   getFindUrl
 } from "@/api/roadSecurity/index.js";
-import { number } from "echarts";
 import { vehicleMaintenanceRemind } from "@/api/home";
 const FlvVideoPlayer = () => import("@/components/VideoPreview/FlvVideoPlayer");
 export default {
@@ -91,10 +90,6 @@ export default {
       type: Number,
       default: 600
     },
-    routeName: {
-      type: String,
-      default: 'index'
-    }
   },
 
   // 自定义指令
@@ -143,13 +138,7 @@ export default {
   },
   created() { },
   mounted() {
-    if(this.routeName!='index'&&this.rowMap.vehcli){
-      this.$nextTick(function () {
-        // this.$refs.VideoPlayerPY.vedioStart(this.rowMap.vehcli)
-        return
-      });
-    };
-    
+
     this.$nextTick(function () {
       video_w = this.width
       video_h = this.height
@@ -554,9 +543,6 @@ export default {
     },
   },
   beforeDestroy() {
-    if(this.routeName!='index'){
-      return;
-    };
     if (oWebControl) {
       oWebControl.JS_HideWnd(); // 先让窗口隐藏，规避可能的插件窗口滞后于浏览器消失问题
       oWebControl.JS_Disconnect().then(

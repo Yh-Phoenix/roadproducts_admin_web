@@ -374,15 +374,15 @@
    </template>
  </div>
        <div style="margin-top:20px;display: flex;" v-if="edit">
-         <div style="flex-shrink: 0;margin-right: 20px;"> 审批意见：</div>
+         <div style="flex-shrink: 0;margin-right: 20px;"> 审核意见：</div>
         <el-input v-if="edit" type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
          </el-input>
        </div>
     <div v-if="info">
-      审批结果： {{ detailInfo.statusName }}
+      审核结果： {{ detailInfo.statusName }}
   </div
        <div style="margin-top:20px;display: flex;" v-if="info">
-      审批意见：
+      审核意见：
      {{ detailInfo.spyj }}
   </div> 
 
@@ -535,7 +535,7 @@ export default {
       let title = "";
       for (let i = 0; i < this.statusList.length; i++) {
         if (this.statusList[i].type == this.param.status) {
-          title = `确认${this.statusList[i].title}审批吗?`;
+          title = `确认${this.statusList[i].title}审核吗?`;
           break;
         }
       }

@@ -138,14 +138,22 @@
 
         </div>
 
+        <el-row>
+          <el-col :span="8">
+            <el-form-item label-width="120px" label="缴费单位地址" prop="payFeeAddress">
+              <el-input v-model="ruleForm.payFeeAddress" placeholder="请输入内容"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
         <p style="display: flex;align-items: center;">
           <span>法律法规依据：违法了《中国人民共和国公路法》第</span>
           <el-form-item style="width: 60px;height: 20px;margin: 0px 8px 20px;" label-width="0" label="">
-            <el-input v-model="ruleForm.flfg1"></el-input>
+            <el-input oninput="value=value.replace(/[^0-9]/g,'')" v-model="ruleForm.flfg1"></el-input>
           </el-form-item>
           <span>条，《公路安全保护条例》第</span>
           <el-form-item style="width: 60px;height: 20px;margin: 0px 8px 20px;" label-width="0" label="" prop="">
-            <el-input v-model="ruleForm.flfg2"></el-input>
+            <el-input oninput="value=value.replace(/[^0-9]/g,'')" v-model="ruleForm.flfg2"></el-input>
           </el-form-item>
           <span>条</span>
         </p>
@@ -154,19 +162,19 @@
         <p style="display: flex;align-items: center;">
           <span>路产赔偿决定：根据《中国人民共和国公路法》第</span>
           <el-form-item style="width: 60px;height: 20px;margin: 0px 8px 20px;" label-width="0" label="">
-            <el-input v-model="ruleForm.lcpc1"></el-input>
+            <el-input oninput="value=value.replace(/[^0-9]/g,'')" v-model="ruleForm.lcpc1"></el-input>
           </el-form-item>
           <span>条、第</span>
           <el-form-item style="width: 60px;height: 20px;margin: 0px 8px 20px;" label-width="0" label="">
-            <el-input v-model="ruleForm.lcpc2"></el-input>
+            <el-input oninput="value=value.replace(/[^0-9]/g,'')" v-model="ruleForm.lcpc2"></el-input>
           </el-form-item>
           <span>款，《公路安全保护条例》第</span>
           <el-form-item style="width: 60px;height: 20px;margin: 0px 8px 20px;" label-width="0" label="" prop="">
-            <el-input v-model="ruleForm.lcpc3"></el-input>
+            <el-input oninput="value=value.replace(/[^0-9]/g,'')" v-model="ruleForm.lcpc3"></el-input>
           </el-form-item>
           <span>条、第</span>
           <el-form-item style="width: 60px;height: 20px;margin: 0px 8px 20px;" label-width="0" label="">
-            <el-input v-model="ruleForm.lcpc4"></el-input>
+            <el-input oninput="value=value.replace(/[^0-9]/g,'')" v-model="ruleForm.lcpc4"></el-input>
           </el-form-item>
           <span>款的规定</span>
 
@@ -220,7 +228,11 @@ export default {
 
   data() {
     return {
-      ruleForm: {},
+      ruleForm: {
+        time:undefined,
+        address:undefined
+
+      },
       loading: true,
       rules: {
         address: [{ required: true, message: "请填写", trigger: "blur" }],

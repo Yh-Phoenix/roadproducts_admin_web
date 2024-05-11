@@ -1376,9 +1376,12 @@ export default {
             return
           }
 
+
+
           const param = { ...this.ruleForm };
 
           if (param.roadSectionType == 2) {
+            param.rampCode = param.direction
             param.direction = this.rampList.filter(e => e.rampCode == param.direction)[0] ? this.rampList.filter(e => e.rampCode == param.direction)[0].rampDesc : param.direction
           }
 

@@ -703,7 +703,7 @@
           <el-col :span="4">
             <div class="tb_list" style="margin-top: 0">
               <div class="tb_item">
-                <div class="left">审批状态:</div>
+                <div class="left">审核状态:</div>
                 <div class="right" :title="p.processStatus">
                   {{ p.processStatus }}
                 </div>
@@ -713,7 +713,7 @@
           <el-col :span="4">
             <div class="tb_list" style="margin-top: 0">
               <div class="tb_item">
-                <div class="left">审批意见:</div>
+                <div class="left">审核意见:</div>
                 <div class="right" :title="p.systemMsg">{{ p.systemMsg }}</div>
               </div>
             </div>
@@ -724,19 +724,19 @@
 
     <div v-if="edit || info">
       <div v-if="edit">
-        审批结果
+        审核结果
         <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
           @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title }}</el-button>
       </div>
       <div v-if="edit" style="margin-top: 20px; display: flex">
-        <div style="flex-shrink: 0; margin-right: 20px">审批意见</div>
+        <div style="flex-shrink: 0; margin-right: 20px">审核意见</div>
         <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
         </el-input>
       </div>
       <div v-if="info">
-        {{ detailInfo.status < 4 ? "巡查结果：" : "审批结果：" }}{{ detailInfo.statusName }} </div>
+        {{ detailInfo.status < 4 ? "巡查结果：" : "审核结果：" }}{{ detailInfo.statusName }} </div>
           <div v-if="info && detailInfo.status == 4" style="margin-top: 20px">
-            审批意见：{{ detailInfo.spyj }}
+            审核意见：{{ detailInfo.spyj }}
           </div>
       </div>
       <div class="btn">
@@ -896,7 +896,7 @@ export default {
       let title = "";
       for (let i = 0; i < this.statusList.length; i++) {
         if (this.statusList[i].type == this.param.status) {
-          title = `确认${this.statusList[i].title}审批吗?`;
+          title = `确认${this.statusList[i].title}审核吗?`;
           break;
         }
       }

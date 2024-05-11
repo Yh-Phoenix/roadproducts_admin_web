@@ -80,6 +80,14 @@ export function getAllDocData(businessId){
   })
 }
 
+// 获取赔补偿文书全部数据(旧版)
+export function getOldAllDoc(businessId){
+  return request({
+    url:`/roadProducts/pbcDocData/getAll/${businessId}`,
+    method:'get'
+  })
+}
+
 
 // 下载所有赔补偿文件
 export function AllDocDown(){

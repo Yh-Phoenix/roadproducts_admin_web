@@ -178,7 +178,7 @@
                     <td rowspan="4">
                         <div class="col-center">
                             <span>负责人</span>
-                            <span>审批意</span>
+                            <span>审核意</span>
                             <span>见</span>
                         </div>
                     </td>
@@ -213,7 +213,7 @@ export default {
         return {
             print: {
                 id: 'print-sjspb',
-                popTitle: '公路赔偿事件审批表', // 打印配置页上方标题
+                popTitle: '公路赔偿事件审核表', // 打印配置页上方标题
                 extraHead: "", //最上方的头部文字，附加在head标签上的额外标签,使用逗号分隔
                 preview: "", // 是否启动预览模式，默认是false（开启预览模式，可以先预览后打印）
                 previewTitle: "", // 打印预览的标题（开启预览模式后出现）,

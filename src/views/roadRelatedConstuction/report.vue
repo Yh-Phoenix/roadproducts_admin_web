@@ -175,7 +175,7 @@ export default {
           val: 5,
         },
         {
-          name: "待审批",
+          name: "待审核",
           val: 6,
         },
         {

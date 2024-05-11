@@ -284,7 +284,7 @@ export default {
           jabg: [],
           qd: []
         },
-        // 公路赔偿事件立案审批表
+        // 公路赔偿事件立案审核表
         sjspb: {
           caseDesc: '',
           caseNumber: '',

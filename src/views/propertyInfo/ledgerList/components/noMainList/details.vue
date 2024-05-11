@@ -55,12 +55,12 @@
                 <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="myCascader" :key="cascaderKey"
                   :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                   expand-trigger="hover"></el-cascader> -->
-                <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
-                <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
+            <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
+            <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select> -->
-              <!-- </el-form-item></el-col> -->
+            <!-- </el-form-item></el-col> -->
           </el-row>
           <el-row>
             <el-col :span="9">
@@ -668,6 +668,15 @@ export default {
       // const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       // this.DWList = res1.data;
       // console.log(this.DWList);
+
+      const param = {
+        pageNum: 1,
+        pageSize: 99,
+        companyId: e,
+      };
+      const res = await reqRoadTypeList(param);
+      this.roadList = res.rows;
+
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });

@@ -224,13 +224,13 @@
               <!-- 清障中队 副中队审核 -->
               <el-col :span="8" v-if="row.status == '5'">
                 <el-button v-hasrole="['qz_zz','qz_fzz']"  v-hasPermi="['clearanceRescue:query:approval']" type="text"
-                  @click="handleDetail(row, 'edit')">审批</el-button>
+                  @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
               <!-- 大队长审核 -->
               <el-col :span="8" v-if="row.status == '13'">
                 <el-button v-hasrole="['ddz_qz']"  v-hasPermi="['clearanceRescue:query:approval']" type="text"
-                  @click="handleDetail(row, 'edit')">审批</el-button>
+                  @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
 

@@ -56,7 +56,8 @@
               formInline.roadTypeCode == '涵洞通道' ||
               formInline.roadTypeCode == '其他'
               ">
-              <el-select @focus="setRoadIsNull" v-model="formInline.roadId" clearable placeholder="请选择">
+              <!-- @focus="setRoadIsNull" -->
+              <el-select  v-model="formInline.roadId" clearable placeholder="请选择">
                 <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc"
                   :value="item.id"></el-option>
               </el-select>
@@ -288,13 +289,12 @@ export default {
 
     async setGetList(e) {
       const param = {
-        companyId: this.formInline.companyId,
-        orgId: this.formInline.orgId,
+        companyId: e,
+        // orgId: this.formInline.orgId,
         pageNum: 1,
         pageSize: 99,
       };
       const res = await getRoadLineOrgList(param);
-      // console.log(res.rows)
 
 
       this.XLList = res.rows;
@@ -351,6 +351,10 @@ export default {
       this.cascaderKey++
       // const res1 = await getDepartmentList(v);
       // this.DWList = res1.data || [];
+      if (v) {
+        this.setGetList(v)
+        
+      }
     },
     async onSubmit() {
 

@@ -7,7 +7,7 @@
         <div class="header" v-if="isShow">
           <div>
             <p>!</p>
-            注意：全部文书材料必须上传，否则审批可能不通过。
+            注意：全部文书材料必须上传，否则审核可能不通过。
           </div>
         </div>
         <div class="base" v-if="isShow">
@@ -45,7 +45,7 @@
         <!--对话框-->
         <el-dialog :title="title" :visible.sync="dialogVisible" width="70%" :close-on-click-modal="false">
           <div style="width: 90%; margin: 0 auto">
-            <!--      公路赔偿事件审批表      -->
+            <!--      公路赔偿事件审核表      -->
             <div v-show="editNum == 0">
               <el-row>
                 <el-col :span="6">
@@ -1530,7 +1530,7 @@
             <div class="line-container">
               <!-- <div class="bg-div">
                 <div>
-                  <p>3</p>公路赔偿事件审批表
+                  <p>3</p>公路赔偿事件审核表
                 </div>
 
                 <div style="margin-right:50px;display: flex;align-items: center;justify-content: space-around;">
@@ -1538,14 +1538,14 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary"
-                    @click="handleDownload(fileKey[0], '公路赔偿事件审批表')" icon="el-icon-download">模板下载
+                    @click="handleDownload(fileKey[0], '公路赔偿事件审核表')" icon="el-icon-download">模板下载
                   </el-button>
                  
                   <el-button style="margin-left: 10px" size="small" type="success"
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(0)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('sjspb', '公路赔偿事件审批表')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('sjspb', '公路赔偿事件审核表')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
                                                                               </div> -->
@@ -2161,7 +2161,7 @@ export default {
           tzs_cg: [],
           pcxy: [],
         },
-        // 公路赔偿事件立案审批表
+        // 公路赔偿事件立案审核表
         sjspb: {
           caseDesc: "",
           caseNumber: "",
@@ -2851,7 +2851,7 @@ export default {
     async openDialog(index) {
       switch (index) {
         case 0:
-          this.title = "公路赔偿事件审批表";
+          this.title = "公路赔偿事件审核表";
           this.dataKey = "sjspb";
           detailDoc(this.$route.query.id, this.dataKey).then((res) => {
             const { sjspb } = res.data;

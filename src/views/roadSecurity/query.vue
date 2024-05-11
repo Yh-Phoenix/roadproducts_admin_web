@@ -130,7 +130,7 @@
 
               <el-col :span="8" v-if="row.status == '3'">
                 <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
-                  @click="handleDetail(row, 'edit')">审批</el-button>
+                  @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
             </el-row>
           </template>

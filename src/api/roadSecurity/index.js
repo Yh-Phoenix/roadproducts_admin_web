@@ -77,7 +77,7 @@ export function addReportInfo(data) {
     data: data
   })
 }
-// 巡查查询处理审批
+// 巡查查询处理审核
 export function reqjt(data) {
   return request({
     url: '/roadProducts/tReportRoadInfo/edit',

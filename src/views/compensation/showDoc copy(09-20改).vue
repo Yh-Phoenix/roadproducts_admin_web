@@ -322,16 +322,16 @@
         </el-tab-pane>
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">3</p>公路赔偿事件审批表<i class="el-icon-caret-right"></i>
+            <p class="p">3</p>公路赔偿事件审核表<i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>公路赔偿事件审批表</span></div>
+                <div class="second-title"><span>公路赔偿事件审核表</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('sjspb', '公路赔偿事件审批表')">下载文书</el-button>
+                  @click="downloadFn('sjspb', '公路赔偿事件审核表')">下载文书</el-button>
               </el-col>
             </el-row>
 
@@ -1304,7 +1304,7 @@ export default {
           jabg: [],
           qd: []
         },
-        // 公路赔偿事件立案审批表
+        // 公路赔偿事件立案审核表
         sjspb: {
           caseDesc: '',
           caseNumber: '',

@@ -814,6 +814,13 @@ export default {
       this.cascaderKey = 0
       // const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       // this.DWList = res1.data;
+      const param = {
+        companyId:e,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      const res = await reqRoadTypeList(param);
+      this.roadList = res.rows;
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });

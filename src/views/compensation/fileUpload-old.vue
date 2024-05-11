@@ -36,7 +36,7 @@
         <el-divider></el-divider>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="公路赔偿事件审批表">
+            <el-form-item label="公路赔偿事件审核表">
               <upload-file :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
                 @returnResDel="_returnResDel">
               </upload-file>

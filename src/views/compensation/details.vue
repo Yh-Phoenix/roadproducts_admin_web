@@ -310,7 +310,8 @@
                               </div> -->
         </div>
 
-        <div v-if="!detailInfo.remark" class="total" style="padding: 15px; text-align: right; width: 80%; margin: 0 auto">
+        <div v-if="!detailInfo.remark" class="total"
+          style="padding: 15px; text-align: right; width: 80%; margin: 0 auto">
           总计：{{ detailInfo.claimAmount }}（元）
         </div>
       </div>
@@ -366,8 +367,9 @@
           </div>
           <div class="tb_item">
             <div class="left">未收金额:</div>
-            <div class="right">{{ detailInfo.completionStatus == 0 ? detailInfo.claimAmount : detailInfo.unreceivedAmount
-            }}元</div>
+            <div class="right">{{ detailInfo.completionStatus == 0 ? detailInfo.claimAmount :
+              detailInfo.unreceivedAmount
+              }}元</div>
           </div>
         </div>
 
@@ -404,7 +406,7 @@
 
       </div>
 
-      <div  class="document-list record">
+      <div class="document-list record">
         <div class="title">赔补偿文书</div>
 
         <!-- <div class="document-title" style="margin: 15px auto ;width: 80%;">
@@ -418,7 +420,7 @@
         </el-row>
         <div class="table" style="padding: 15px">
           <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :loading="table.loading"
-            :columns="columns" :data="documentList">
+            :columns="columns" :data="isOldDocument ? oldDocumentList : documentList">
             <template #state="{ row }">
               <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
               </i>
@@ -438,8 +440,8 @@
               </p>
             </template>
 
-            <template #option="{ rowIndex }">
-              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="rowIndex != documentList.length-1">查看</el-button>
+            <template #option="{ row, rowIndex }">
+              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="row.code!='dcb'">查看</el-button>
             </template>
           </vxe-grid>
         </div>
@@ -502,11 +504,11 @@
             <div class="right" :title="p.userName">{{ p.userName }}</div>
           </div>
           <div class="tb_item">
-            <div class="left">审批状态：</div>
+            <div class="left">审核状态：</div>
             <div class="right" :title="p.processStatus">{{ p.processStatus }}</div>
           </div>
           <div class="tb_item">
-            <div class="left">审批意见：</div>
+            <div class="left">审核意见：</div>
             <div class="right" :title="p.systemMsg">{{ p.systemMsg }}</div>
           </div>
         </div>
@@ -568,16 +570,16 @@
       <div class="check" v-if="isApproveInfo">
         <div class="title">工单审核</div>
         <el-form label-width="80px" :model="ruleForm" style="margin-top: 40px">
-          <el-form-item label="审批结果" v-if="isApprove">
+          <el-form-item label="审核结果" v-if="isApprove">
             <el-button @click="setBtnStatus(4)" :type="ruleForm.status == 4 ? 'warning' : ''">通过</el-button>
             <el-button @click="setBtnStatus(1)" :type="ruleForm.status == 1 ? 'warning' : ''">不通过</el-button>
             <!-- <el-button @click="setBtnStatus(5)" :type="ruleForm.status == 5 ? 'primary' : ''">终止</el-button>
                                 <el-button @click="setBtnStatus(7)" :type="ruleForm.status == 7 ? 'primary' : ''">忽略</el-button> -->
           </el-form-item>
-          <el-form-item label="审批结果" v-else>
+          <el-form-item label="审核结果" v-else>
             {{ detailInfo.approvalResult }}
           </el-form-item>
-          <el-form-item label="审批意见">
+          <el-form-item label="审核意见">
             <el-input v-if="isApprove" type="textarea" :autosize="{ minRows: 4, maxRows: 4 }" placeholder="请输入内容"
               v-model="ruleForm.remark">
             </el-input>
@@ -607,7 +609,8 @@
           v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
         <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
             class="el-icon-arrow-right el-icon--right"></i></el-button>
-        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'"> 顺时针</el-button>
+        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+          顺时针</el-button>
         <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
           逆时针</el-button>
         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
@@ -655,7 +658,7 @@ import { reqUpdateStatus } from "@/api/roadProducts/tReportAccidentInfo";
 import { getDetails } from "@/api/compensation/anaysis";
 import { getDictList, getUserList, viewFile } from "@/api/common.js";
 import { download } from "../../utils/request";
-import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
+import { getAllDocData, getOldAllDoc } from "@/api/roadProducts/tReportClaimInfo";
 import { fallbackInformation } from '@/api/clearanceRescue/index.js';
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -671,6 +674,8 @@ export default {
   components: { VueOfficeDocx, VueOfficeExcel, pdf },
   data() {
     return {
+      // 是否是旧版文书
+      isOldDocument: true,
       // 下载文件对象
       fileObj: {
         id: null,
@@ -715,7 +720,7 @@ export default {
         // },
         // {
         //   code: 'sjspb',
-        //   label: '公路赔偿事件审批表',
+        //   label: '公路赔偿事件审核表',
         //   state: 0
         // },
         // {
@@ -777,10 +782,73 @@ export default {
         {
           code: "dcb",
           label: "高速公路路产损坏调查表",
-          state: 0,
+          state: 1,
         },
 
       ],
+
+      // 赔补偿文书上传的数据(旧文书)
+      oldDocumentList: [
+        {
+          code: "kybg",
+          label: "高速公路赔（补）偿事件现场勘察报告",
+          state: 0,
+        },
+        {
+          code: "kcpmt",
+          label: "高速公路现场勘察平面图",
+          state: 0,
+        },
+
+        {
+          code: "tzs",
+          label: "高速公路赔（补）偿通知书",
+          state: 0,
+        },
+        {
+          code: "tzs_cg",
+          label: "高速公路赔（补）偿通知书（存根）",
+          state: 0,
+        },
+        {
+          code: "fyj",
+          label: "高速公路驾驶证行车证复印件",
+          state: 0,
+        },
+        {
+          code: "zp",
+          label: "高速公路事件现场照片",
+          state: 0,
+        },
+        {
+          code: "pjfyj",
+          label: "高速公路票据复印件",
+          state: 0,
+        },
+        {
+          code: "hz",
+          label: "高速公路赔（补）偿通知书送达回证",
+          state: 0,
+        },
+        {
+          code: "jabg",
+          label: "高速公路赔（补）偿事件办结报告",
+          state: 0,
+        },
+        {
+          code: "pcxy",
+          label: "高速公路路产赔（补）偿协议",
+          state: 0,
+        },
+
+        {
+          code: "dcb",
+          label: "高速公路路产损坏调查表",
+          state: 1,
+        },
+
+      ],
+
 
       table: {
         loading: false,
@@ -843,21 +911,21 @@ export default {
     this.getData();
   },
   methods: {
-           // 滚动翻页
-           handleScroll(e){
-      if(this.fileUrl.split('.')[1] != 'pdf') return
-      if(e.target.scrollTop === 0 && this.pageNum>1){
-        this.pageNum = this.pageNum-1
+    // 滚动翻页
+    handleScroll(e) {
+      if (this.fileUrl.split('.')[1] != 'pdf') return
+      if (e.target.scrollTop === 0 && this.pageNum > 1) {
+        this.pageNum = this.pageNum - 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo(0,50);
+        scrollContainer.scrollTo(0, 50);
 
       }
-      if(this.pageNum>= this.pageTotalNum) return
+      if (this.pageNum >= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
-      if(bottomOfContainer){
-        this.pageNum = this.pageNum+1
+      if (bottomOfContainer) {
+        this.pageNum = this.pageNum + 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo(0,50);
+        scrollContainer.scrollTo(0, 50);
 
       }
     },
@@ -934,10 +1002,19 @@ export default {
       this.sgwz = res2.rows;
     },
     async getData() {
+
       this.attachDocList = [];
       const id = this.$route.query.id;
       const res = await getDetails(id);
       this.detailInfo = res.data;
+      //  res.data.createTime = '2024-04-01 00:00:00'
+      // 判断是新文书 还是旧文书(2024-05-06 之后都是新文书)
+      if (res.data.createTime) {
+        let oldDate = new Date('2024-05-06 00:00:00').getTime()
+        let newDate = new Date(res.data.createTime).getTime()
+        this.isOldDocument = newDate <= oldDate ? true : false
+      }
+
 
       // 回退信息
       let res2 = await fallbackInformation({ businessId: this.detailInfo.businessId, businessType: 'LP' })
@@ -959,7 +1036,11 @@ export default {
       //   }
       // });
 
-      console.log(res.data);
+      // console.log(res.data);
+
+      // 判断新旧数据 浅拷贝一个数据出来循环
+      let docList = this.isOldDocument ? this.oldDocumentList : this.documentList
+
       // 文书上传的数据
       if (res.data.doc) {
         let doc = res.data.doc;
@@ -975,9 +1056,9 @@ export default {
         delete doc.kcbg;
         for (let key in doc) {
           // 相关材料
-          if (doc[key].length >= 1) this.setFiles(doc[key]);
+          // if (doc[key].length >= 1) this.setFiles(doc[key]);
           // 处理赔补偿文书状态
-          this.documentList.map((t) => {
+          docList.map((t) => {
             if (t.code == key && doc[key].length > 0) {
               t.state = 1;
               t.fileList = doc[key];
@@ -986,13 +1067,14 @@ export default {
         }
       }
 
-      // 文书填报的数据
-      let { data } = await getAllDocData(id);
+      // 文书填报的数据 getOldAllDoc-旧文书接口 getAllDocData-新文书接口
+      let { data } = this.isOldDocument ? await getOldAllDoc(id) : await getAllDocData(id);
+
       for (let key2 in data) {
         if (data[key2]) {
 
           // 处理赔补偿文书状态
-          this.documentList.map((t) => {
+          docList.map((t) => {
             if (t.code == key2) {
               t.state = 1;
             }
@@ -1005,8 +1087,9 @@ export default {
         }
       }
 
+
       if (this.detailInfo?.lossesInfoList?.length > 0) {
-        this.documentList[this.documentList.length-1].state = 1;
+        docList[docList.length - 1].state = 1;
       }
 
       // 切成两边
@@ -1041,7 +1124,7 @@ export default {
           break;
       }
 
-      this.$confirm(`确认${title}审批吗?`, "提示", {
+      this.$confirm(`确认${title}审核吗?`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -1100,7 +1183,10 @@ export default {
       //  console.log(activeIndex);
       this.$router.push({
         path: `/compensationManagement/compensationFileUpload?id=${this.$route.query.id}`,
-        query: { activeIndex },
+        query: {
+          activeIndex,
+          type: this.isOldDocument ? 'old' : undefined
+        },
       });
     },
   },

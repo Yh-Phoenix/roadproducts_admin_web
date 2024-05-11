@@ -674,7 +674,7 @@
             </div>
 
             <template v-if="isVideoPreview">
-                <video-preview :show.sync="isVideoPreview" :videoMap='videoMap' :routeName='routeName'></video-preview>
+                <video-preview :show.sync="isVideoPreview" :videoMap='videoMap' ></video-preview>
             </template>
 
             <!-- 发送弹窗 (废弃)-->
@@ -1181,30 +1181,44 @@ export default {
 
         // 地图初始化函数
         mapInit(o) {
+
             this.map = new AMap.Map('container', {
-                pitch: 30, // 地图俯仰角度，有效范围 0 度- 83 度
-                viewMode: '3D', // 地图模式
-                resizeEnable: true, //是否监控地图容器尺寸变化
-                //小 右 上
-                center: this.mapCenter,//地图中心点
-                zoom: this.mapZoom,//级别
-                expandZoomRange: true,
-                zooms: [7, 20],
-                showLabel: true,
-                showIndoorMap: true,
+                // mask: bounds,
+                center: [111.8, 36.62],
                 disableSocket: true,
-                // 获取当前地图标注的显示顺序 130 以上省外文字会显示
+                viewMode: '3D',
+                // showLabel: false,
                 labelzIndex: 100,
-                mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02", //自定义地图样式
+                pitch: 40,
+                zoom: 7.4,
+                mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02",
+                // layers: [
+                // new AMap.TileLayer.RoadNet({
+                //     //rejectMapMask:true
+                // }),
+                // new AMap.TileLayer.Satellite()
+                // ]
             });
+
+            // this.map = new AMap.Map('container', {
+            //     pitch: 30, // 地图俯仰角度，有效范围 0 度- 83 度
+            //     viewMode: '3D', // 地图模式
+            //     resizeEnable: true, //是否监控地图容器尺寸变化
+            //     //小 右 上
+            //     center: this.mapCenter,//地图中心点
+            //     zoom: this.mapZoom,//级别
+            //     expandZoomRange: true,
+            //     zooms: [7, 20],
+            //     showLabel: true,
+            //     showIndoorMap: true,
+            //     disableSocket: true,
+            //     // 获取当前地图标注的显示顺序 130 以上省外文字会显示
+            //     labelzIndex: 100,
+            //     mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02", //自定义地图样式
+            // });
             // console.log(this.map)
-            this.$nextTick(() => {
-                // 监听地图加载完成事件
-                AMap.event.addListener(this.map, 'complete', function () {
-                    // 设置地图中心点
-                    // this.map.setCenter([112, 37.33610]);
-                }.bind(this));
-                new Promise((resolve, reject) => {
+
+            new Promise((resolve, reject) => {
                     // 先渲染图层
                     this.drawBounds(this.map, resolve)
 
@@ -1212,6 +1226,14 @@ export default {
                     // 后发请求拿车坐标
                     this.getinWorkOrderData()
                 })
+
+            this.$nextTick(() => {
+                // 监听地图加载完成事件
+                AMap.event.addListener(this.map, 'complete', function () {
+                    // 设置地图中心点
+                    // this.map.setCenter([112, 37.33610]);
+                }.bind(this));
+          
 
             })
         },
@@ -1387,7 +1409,7 @@ export default {
             })
         },
 
-        drawBounds(map,resolve) {
+        drawBounds(map, resolve) {
             var opts = {
                 subdistrict: 0,
                 extensions: 'all',
@@ -1400,29 +1422,27 @@ export default {
             district.search('山西省', function (status, result) {
                 var bounds = result.districtList[0].boundaries;
 
-                var map = new AMap.Map('container', {
-                    mask: bounds,
-                    center: [111.8, 36.62],
-                    disableSocket: true,
-                    viewMode: '3D',
-                    // showLabel: false,
-                    labelzIndex: 130,
-                    pitch: 40,
-                    zoom: 7.4,
-                    mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02",
-                    // layers: [
-                    // new AMap.TileLayer.RoadNet({
-                    //     //rejectMapMask:true
-                    // }),
-                    // new AMap.TileLayer.Satellite()
-                    // ]
-                });
+                // var map = new AMap.Map('container', {
+                //     mask: bounds,
+                //     center: [111.8, 36.62],
+                //     disableSocket: true,
+                //     viewMode: '3D',
+                //     // showLabel: false,
+                //     labelzIndex: 130,
+                //     pitch: 40,
+                //     zoom: 7.4,
+                //     mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02",
+                //     // layers: [
+                //     // new AMap.TileLayer.RoadNet({
+                //     //     //rejectMapMask:true
+                //     // }),
+                //     // new AMap.TileLayer.Satellite()
+                //     // ]
+                // });
 
-
-
-
+                
                 //添加高度面
-                var object3Dlayer = new AMap.Object3DLayer({ zIndex: 1, });
+                var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
                 map.add(object3Dlayer)
                 var height = -150000;
                 var color = '#c7cdf5';//rgba
@@ -1433,6 +1453,34 @@ export default {
                 });
                 wall.transparent = true
                 object3Dlayer.add(wall)
+
+
+                //那遥远的四个点在这
+                let outer = [
+                    new AMap.LngLat(-360, 90, true),
+                    new AMap.LngLat(-360, -90, true),
+                    new AMap.LngLat(360, -90, true),
+                    new AMap.LngLat(360, 90, true),
+                ]
+                let holes = result.districtList[0].boundaries
+                let pathArray = [
+                    outer
+                ]
+                pathArray.push.apply(pathArray, holes)
+                // 遮罩层
+                let polygon2 = new AMap.Polygon({
+                    pathL: pathArray,
+                    strokeColor: '#069DED',
+                    strokeWeight: 1,
+                    fillColor: '#013aa6',
+                    fillOpacity: 1,
+                    zIndex: 140
+                });
+                polygon2.setPath(pathArray)
+                polygon2.setMap(map);
+
+
+
                 //添加描边
                 // for (var i = 0; i < bounds.length; i += 1) {
                 //     new AMap.Polyline({
@@ -1442,14 +1490,14 @@ export default {
                 //     map: map
                 //     })
                 // }
-                that.map = map
+                // that.map = map
             });
 
 
 
             resolve()
 
-  
+
 
         },
 
@@ -2691,7 +2739,7 @@ export default {
                     var marker = new AMap.Marker({
                         position: e.position,  // 设置图标点的位置坐标
                         icon: e.imgUrl, // 设置图标点的图标样式
-                        // zIndex: 10,
+                        zIndex: 145,
                     });
 
                     // 给高德地图图标点绑定点击事件

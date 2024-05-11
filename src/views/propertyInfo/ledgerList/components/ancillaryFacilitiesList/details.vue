@@ -1007,6 +1007,14 @@ export default {
       this.cascaderKey = 0
       const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       this.DWList = res1.data;
+
+      const param = {
+        pageNum: 1,
+        pageSize: 99,
+        companyId: e,
+      };
+      const res = await reqRoadTypeList(param);
+      this.roadList = res.rows;
     },
     async INITDATA() {
       const res5 = await getDictList({ dictType: "tunnel_direction" });

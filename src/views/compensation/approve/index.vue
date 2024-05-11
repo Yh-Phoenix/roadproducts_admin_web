@@ -28,8 +28,8 @@
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
         <template #option="{ row }">
           <el-button type="primary" @click="handleDetail(row, null)">查看</el-button>
-          <el-button v-if="row.businessStatus == '待审核' || row.businessStatus =='待审批'" @click="handleDetail(row, true)"
-            type="success">审批</el-button>
+          <el-button v-if="row.businessStatus == '待审核' || row.businessStatus =='待审核'" @click="handleDetail(row, true)"
+            type="success">审核</el-button>
         </template>
       </vxe-grid>
     </div>

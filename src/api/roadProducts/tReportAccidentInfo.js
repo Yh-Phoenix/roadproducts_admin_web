@@ -81,7 +81,7 @@ export function reqClaimHandleList(data) {
     data: data
   })
 }
-// 配补偿处理列表-审批
+// 配补偿处理列表-审核
 export function reqUpdateStatus(data) {
   return request({
     url: '/roadProducts/tReportClaimInfo/updateStatus',

@@ -606,10 +606,10 @@
       </div>
 
       <div class="shenpi" v-if="edit || info">
-        <div class="title">工单审批</div>
+        <div class="title">工单审核</div>
         <div class="shenpi-item">
           <div v-if="edit">
-            审批结果：
+            审核结果：
             <template>
               <el-button style="margin-left:20px" size="small" v-for="( item, index ) in  statusList " :key="index"
                 @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title
@@ -618,14 +618,14 @@
           </div>
 
           <div style="margin-top:20px;display: flex;" v-if="edit">
-            <div style="flex-shrink: 0;margin-right: 20px;"> 审批意见：</div>
+            <div style="flex-shrink: 0;margin-right: 20px;"> 审核意见：</div>
             <el-input required v-if="edit" type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
             </el-input>
           </div>
           <div v-if="info">
-            {{ detailInfo.status < 6 ? '清障结果：' : '审批结果：' }} {{ detailInfo.statusName }} </div>
+            {{ detailInfo.status < 6 ? '清障结果：' : '审核结果：' }} {{ detailInfo.statusName }} </div>
               <div style="margin-top:20px;display: flex;" v-if="info && detailInfo.status > 6">
-                审批意见：
+                审核意见：
                 {{ detailInfo.spyj }}
               </div>
           </div>
@@ -1096,14 +1096,14 @@ export default {
 
 
       if (this.param.status == 7 && !this.param.spyj) {
-        this.$message.warning('请填写审批意见')
+        this.$message.warning('请填写审核意见')
         return
       }
 
       let title = "";
       for (let i = 0; i < this.statusList.length; i++) {
         if (this.statusList[i].type == this.param.status) {
-          title = `确认${this.statusList[i].title}审批吗?`;
+          title = `确认${this.statusList[i].title}审核吗?`;
           break;
         }
       }

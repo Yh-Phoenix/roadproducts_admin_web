@@ -106,13 +106,13 @@
                 @click="toMaterialUploadDetails(row)" class="click-sapn">待材料上传</span>
             </el-col>
 
-            <!-- 集团审批 -->
+            <!-- 集团审核 -->
             <el-col :span="6" v-if="row.status == 3">
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']"
                 @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
             </el-col>
 
-            <!-- 子集团审批 -->
+            <!-- 子集团审核 -->
             <el-col :span="6" v-if="row.status == 8">
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList2']"
                 @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>

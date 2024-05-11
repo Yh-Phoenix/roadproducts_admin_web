@@ -252,7 +252,8 @@ export default {
           window.pushMessageWebSocket.onclose()
           window.pushMessageWebSocket = undefined
           this.$store.dispatch("LogOut").then(() => {
-            location.href = "/index";
+            // location.href = "/index";
+            this.$router.push('/login')
           });
         })
         .catch(() => { });

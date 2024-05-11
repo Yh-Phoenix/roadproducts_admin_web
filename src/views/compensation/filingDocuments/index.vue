@@ -52,8 +52,8 @@
         </el-form-item>
 
 
-        <!--   公路赔偿案件立案审批表 -->
-        <div class="title">公路赔偿案件立案审批表</div>
+        <!--   公路赔偿案件立案审核表 -->
+        <div class="title">公路赔偿案件立案审核表</div>
         <el-divider></el-divider>
         <el-form-item label="案件来源" prop="sjspb.caseSource">
           <el-input class="w_w" v-model="ruleForm.sjspb.caseSource" placeholder="请输入"></el-input>
@@ -436,7 +436,7 @@ export default {
           ext2:'',
           ext3:''
         },
-        // 公路赔偿案件立案审批表
+        // 公路赔偿案件立案审核表
         sjspb:{
           caseSource:'',
           saDate:''

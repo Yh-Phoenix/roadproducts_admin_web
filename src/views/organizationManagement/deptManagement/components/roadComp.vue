@@ -570,7 +570,7 @@ export default {
             let { rows } = await mainRoadInfoQuery({
                 pageNum: 1,
                 pageSize: 100,
-                ancestors: id,
+                companyId: id,
             })
 
             this.dataList = rows

@@ -1,4 +1,4 @@
-<!--  清障审批列表 -->
+<!--  清障审核列表 -->
 <template>
   <div class="app-container">
     <div class="params">

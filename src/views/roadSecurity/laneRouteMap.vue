@@ -6,7 +6,7 @@
       <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4" :icons="icons" v-if="polylinePath.length>0">
       </newPolyline>
       <!-- 行驶中车辆图标 -->
-      <bm-marker :top="true" v-if="carPosition" :position="carPosition" :icon="{
+      <bm-marker @click="startClick" :top="true" v-if="carPosition" :position="carPosition" :icon="{
         url: newCar,
         size: { width: 40, height: 50 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker> 
@@ -68,12 +68,12 @@
       <bm-marker :top="true"  :position="startPosition" :icon="{
         url: mapStart,
         size: { width: 36, height: 44 },
-      }" :offset="{ width: 2, height: -18 }" @click="startClick"></bm-marker>
+      }" :offset="{ width: 2, height: -18 }" ></bm-marker>
       <!-- 图标点·结束 -->
       <bm-marker :top="true" :position="endPosition" v-if="endPosition.lng && endPosition.lat" :icon="{
         url: mapEnd,
         size: { width: 36, height: 44 },
-      }" :offset="{ width: 2, height: -18 }" @click="startClick"></bm-marker>
+      }" :offset="{ width: 2, height: -18 }" ></bm-marker>
       <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="endPosition" :show="Boolean(endPosition.lng)">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
@@ -163,9 +163,9 @@
     <div v-if="isVideoPreview" class="right_video"
       style="position: absolute;right: 20px;top: 40px;width: 450px;height: 750px;background-color: #fff;padding:  15px;box-sizing: border-box;display: flex;flex-direction: column;justify-content: space-around;">
 
-      <div class="video_view" style="height: 300px;">
+      <div class="video_view" >
         <template v-if="isVideoPreview">
-          <video-preview :width="420" :height="300" :routeName="'laneRouteMap'" :show.sync="isVideoPreview"
+          <video-preview  :show.sync="isVideoPreview"
             :videoMap='videoMap'></video-preview>
         </template>
       </div>

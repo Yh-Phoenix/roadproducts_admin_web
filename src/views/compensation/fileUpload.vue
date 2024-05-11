@@ -7,7 +7,7 @@
         <div class="header" v-if="isShow">
           <div>
             <p>!</p>
-            注意：全部文书材料必须上传，否则审批可能不通过。
+            注意：全部文书材料必须上传，否则审核可能不通过。
           </div>
         </div>
         <div class="base" v-if="isShow">
@@ -44,14 +44,15 @@
 
         <el-dialog class="process_orders_dialog" :title="title" :visible.sync="dialogVisible" width="70%"
           :close-on-click-modal="false">
-          <component :show="dialogVisible" @close="closeDialog" :deptId="isComp == 'kybgCom' ? currentCompanyId : undefined" :is="isComp"></component>
+          <component :show="dialogVisible" @close="closeDialog"
+            :deptId="isComp == 'kybgCom' ? currentCompanyId : undefined" :is="isComp"></component>
         </el-dialog>
 
         <!--对话框(2024.04.26-废弃)-->
         <el-dialog class="process_orders_dialog" :title="title" :visible.sync="dialogVisible2" width="70%"
           :close-on-click-modal="false">
           <div style="width: 90%; margin: 0 auto">
-            <!--      公路赔偿事件审批表      -->
+            <!--      公路赔偿事件审核表      -->
             <div v-show="editNum == 0">
               <el-row>
                 <el-col :span="6">
@@ -1774,7 +1775,10 @@
           </el-row>
         </div>
         <div v-else>
-          <ShowDoc />
+          <!-- 旧版本文书tab查看 -->
+          <OldShowDoc  v-if="this.$route.query.type=='old'"/>
+          <!-- 新版本文书tab查看 -->
+          <ShowDoc  v-else/>
         </div>
 
         <el-row v-if="isShow">
@@ -1907,6 +1911,7 @@ import moment from "moment";
 import { downloadGet, download } from "../../utils/request";
 import { detailDoc, AllDocDown } from "../../api/roadProducts/tReportClaimInfo";
 import ShowDoc from "./showDoc.vue";
+import OldShowDoc from "./oldShowDoc.vue";
 
 const kybgCom = () => import("./components/fileUploadComp/kybg.vue");
 const pcxyCom = () => import("./components/fileUploadComp/pcxy.vue");
@@ -1916,7 +1921,7 @@ const zfyjCom = () => import("./components/fileUploadComp/zfyj.vue");
 const zpCom = () => import("./components/fileUploadComp/zp.vue");
 
 export default {
-  components: { kybgCom, pcxyCom, pjfyjCom, tzsCom, zfyjCom, zpCom, upload, uploadFile, ShowDoc },
+  components: { kybgCom, pcxyCom, pjfyjCom, tzsCom, zfyjCom, zpCom, upload, uploadFile, ShowDoc, OldShowDoc },
   data() {
     return {
 
@@ -2039,14 +2044,14 @@ export default {
           qd: [],
           tzs_cg: [],
           pcxy: [],
-          new_kyjl:[],
-          new_pcxy:[],
-          new_pjfyj:[],
-          new_tzs:[],
-          new_xczp:[],
-          new_zfyj:[],
+          new_kyjl: [],
+          new_pcxy: [],
+          new_pjfyj: [],
+          new_tzs: [],
+          new_xczp: [],
+          new_zfyj: [],
         },
-        // 公路赔偿事件立案审批表
+        // 公路赔偿事件立案审核表
         sjspb: {
           caseDesc: "",
           caseNumber: "",
@@ -2466,7 +2471,7 @@ export default {
   methods: {
 
     // 关闭在线编辑弹窗
-    closeDialog(){
+    closeDialog() {
       this.dialogVisible = false
     },
 
@@ -2698,7 +2703,7 @@ export default {
       this.ruleForm.completionStatus = res.data.completionStatus;
       this.ruleForm.notCompletionReason = res.data.notCompletionReason;
       this.ruleForm.remark = res.data.remark
-      let arr = ['new_kyjl','new_pcxy','new_pjfyj','new_tzs','new_xczp','new_zfyj',]
+      let arr = ['new_kyjl', 'new_pcxy', 'new_pjfyj', 'new_tzs', 'new_xczp', 'new_zfyj',]
       for (let key in doc) {
         if (doc[key].length >= 1 && arr.includes(key)) this.setFiles(doc[key], key);
       }
@@ -2748,7 +2753,7 @@ export default {
     async openDialog(index) {
       switch (index) {
         case 0:
-          this.title = "公路赔偿事件审批表";
+          this.title = "公路赔偿事件审核表";
           this.dataKey = "sjspb";
           detailDoc(this.$route.query.id, this.dataKey).then((res) => {
             const { sjspb } = res.data;
@@ -3084,7 +3089,7 @@ export default {
           this.dataKey = "tzs";
           // 设置显示组件
           this.isComp = 'tzsCom'
-  
+
           break;
         case 10:
           this.title = "高速公路路产赔（补）偿通知书送达回证";
@@ -3135,7 +3140,7 @@ export default {
           this.dataKey = "pcxy";
           // 设置显示组件
           this.isComp = 'pcxyCom'
-   
+
           break;
         case 13:
           this.title = "高速公路路产赔（补）偿缴费票据复印件";
@@ -3747,7 +3752,7 @@ export default {
     //   全部文书下载
     allDocDownLoad() {
       download(
-        `/roadProducts/pbcDocData/downloadAll/${this.$route.query.id}`,
+        `/roadProducts/roadDoc/downloadAll/${this.$route.query.id}`,
         {},
         "赔补偿.zip"
       );
@@ -4027,15 +4032,15 @@ export default {
   width: 180px;
 }
 
-.com_details .record-item  ::v-deep .el-input .el-input__inner {
+.com_details .record-item ::v-deep .el-input .el-input__inner {
   width: 100%;
 }
 
-.com_details .record-item  ::v-deep .el-textarea {
+.com_details .record-item ::v-deep .el-textarea {
   width: 300px;
 }
 
-.record-item  .el-textarea .el-textarea__inner {
+.record-item .el-textarea .el-textarea__inner {
   width: 100%;
 }
 
@@ -4043,11 +4048,11 @@ export default {
   line-height: 20px;
 }
 
- .com_details .record-item  ::v-deep .el-form-item__label {
+.com_details .record-item ::v-deep .el-form-item__label {
   width: 150px;
 }
 
-.com_details .record-item  ::v-deep .el-form-item__content {
+.com_details .record-item ::v-deep .el-form-item__content {
   margin-left: 0px !important;
 }
 

@@ -5,7 +5,7 @@
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="160px" class="demo-ruleForm">
         <div class="header">
           <div>
-            <p>!</p> 注意：全部材料必须上传，费用全部必填，否则审批可能不通过。
+            <p>!</p> 注意：全部材料必须上传，费用全部必填，否则审核可能不通过。
           </div>
         </div>
         <div class="base">
