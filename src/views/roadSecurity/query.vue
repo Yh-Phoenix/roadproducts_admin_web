@@ -4,6 +4,8 @@
 
     <el-tabs v-hasPermi="['roadSecurity:query:monthReport']" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="巡查信息" name="xclb"></el-tab-pane>
+      <el-tab-pane label="专项巡查" name="zxxc"></el-tab-pane>
+      <el-tab-pane label="机动巡查" name="jdxc"></el-tab-pane>
       <el-tab-pane label="巡查月报" name="xcyb"></el-tab-pane>
     </el-tabs>
 
@@ -135,7 +137,8 @@
             </el-row>
           </template>
           <template #status="{ row }">
-            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
+            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName
+              }}</el-tag>
           </template>
           <template #rwksTime="{ row }">
             {{ row.rwksTime + "~" + row.rwjsTime }}
@@ -148,7 +151,12 @@
         <video-preview :show.sync="isVideoPreview" :videoMap="videoMap"></video-preview>
       </template>
     </div>
-
+    <div v-if="activeName == 'zxxc'">
+      <SpecialPatrol></SpecialPatrol>
+    </div>
+    <div v-if="activeName == 'jdxc'">
+      <FlexiblePatrol></FlexiblePatrol>
+    </div>
     <div v-if="activeName == 'xcyb'">
       <MonthReport></MonthReport>
     </div>
@@ -174,8 +182,10 @@ import { getDicts } from '@/api/system/dict/data'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import DeptTree from "@/components/DeptTree/index.vue";
 import MonthReport from './MonthReport/index.vue'
+import FlexiblePatrol from "./patrolType/flexiblePatrol.vue";
+import SpecialPatrol from "./patrolType/specialPatrol.vue";
 export default {
-  components: { VideoPreview, DeptTree, MonthReport },
+  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol },
   name: 'RoadSecurityQuery',
   watch: {
     '$route.query': {

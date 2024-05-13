@@ -42,7 +42,7 @@
       <!-- 中间文字 -->
       <div class="content_text"> {{ atmParams.beforeContent || '' }}</div>
 
-      <div v-if="atmParams.describe" slot="tip" class="el-upload__tip">{{ atmParams.describe }}</div>
+      <div :style="{color:atmParams.describeColor}" v-if="atmParams.describe" slot="tip" class="el-upload__tip">{{ atmParams.describe }}</div>
 
     </el-upload>
 

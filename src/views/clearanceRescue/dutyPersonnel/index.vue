@@ -240,7 +240,8 @@
 
 
 
-        <el-row v-if="processOrdersData.isAvailable" style="position: relative;"
+        <div v-if="processOrdersData.isAvailable">
+        <el-row  style="position: relative;"
           v-for="(t, i) in processOrdersData.clearanceResourceList" :key="i">
 
           <el-col :span="processOrdersData.rescueType == 2 ? 12 : 8">
@@ -301,6 +302,7 @@
 
 
         </el-row>
+      </div>
 
         <div class="dialog_footer" style="display: flex;justify-content: center;align-items: center;margin-top: 35px;">
           <el-button @click="processOrdersDialog = false">取 消</el-button>
