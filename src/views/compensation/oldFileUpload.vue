@@ -1,3 +1,4 @@
+<!-- (24.04.26文书只留6个) -->
 <!-- 赔补偿文件上传 -->
 <template>
   <div class="app-container" v-loading="loading" element-loading-text="加载中" element-loading-spinner="el-icon-loading"
@@ -79,8 +80,8 @@
               </el-row>
               <div v-for="(item, index) in ruleForm.sjspb.inners" :key="'sjspbinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(6, index)" icon="el-icon-delete" type="danger"
-                    size="mini" class="deleteBtn">删除</el-button>
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(6, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除</el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
@@ -105,7 +106,8 @@
                 <el-row>
                   <el-col :span="8">
                     <el-form-item label="当事人身份证号" prop="businessId">
-                      <el-input class="w_w" style="width: 180px" v-model="item.dsr.idNumber" placeholder="请输入"></el-input>
+                      <el-input class="w_w" style="width: 180px" v-model="item.dsr.idNumber"
+                        placeholder="请输入"></el-input>
                     </el-form-item>
                   </el-col>
                   <el-col :span="8">
@@ -150,7 +152,8 @@
                 <el-row>
                   <el-col :span="12">
                     <el-form-item label="事件基本情况">
-                      <el-input class="w_w" v-model="item.record" type="textarea" :rows="8" placeholder="请输入"></el-input>
+                      <el-input class="w_w" v-model="item.record" type="textarea" :rows="8"
+                        placeholder="请输入"></el-input>
                     </el-form-item>
                   </el-col>
                 </el-row>
@@ -399,8 +402,8 @@
                     </el-col>
                     <el-col :span="8">
                       <el-form-item label="现场勘验结束时间" prop="kybg.kyEndTime" class="change-label-calss">
-                        <el-date-picker v-model="ruleForm.kybg.kyEndTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
-                          format="yyyy-MM-dd HH:mm" placeholder="选择日期时间" align="right">
+                        <el-date-picker v-model="ruleForm.kybg.kyEndTime" type="datetime"
+                          value-format="yyyy年MM月dd日HH时mm分" format="yyyy-MM-dd HH:mm" placeholder="选择日期时间" align="right">
                         </el-date-picker>
                       </el-form-item>
                     </el-col>
@@ -464,7 +467,8 @@
                   <el-row>
                     <el-col :span="12">
                       <el-form-item label="备注" prop="kybg.remark">
-                        <el-input type="textarea" class="w_w" v-model="ruleForm.kybg.remark" placeholder="请输入"></el-input>
+                        <el-input type="textarea" class="w_w" v-model="ruleForm.kybg.remark"
+                          placeholder="请输入"></el-input>
                       </el-form-item>
                     </el-col>
                   </el-row>
@@ -557,8 +561,8 @@
                 </el-col>
                 <el-col :span="6">
                   <el-form-item label="现场勘验开始时间" prop="kyjcbl.weather" class="change-label-calss">
-                    <el-date-picker v-model="ruleForm.kyjcbl.kyStartTime" type="datetime" value-format="yyyy年MM月dd日HH时mm分"
-                      format="yyyy-MM-dd HH:mm" placeholder="选择日期">
+                    <el-date-picker v-model="ruleForm.kyjcbl.kyStartTime" type="datetime"
+                      value-format="yyyy年MM月dd日HH时mm分" format="yyyy-MM-dd HH:mm" placeholder="选择日期">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
@@ -596,8 +600,8 @@
               </el-row>
               <div v-for="(item, index) in ruleForm.kyjcbl.kcrList" :key="'kyjcblkcrList' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(4, index)" icon="el-icon-delete" type="danger"
-                    size="mini" class="deleteBtn">删除
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(4, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除
                   </el-button>
                 </el-row>
                 <el-row>
@@ -622,8 +626,8 @@
               </el-row>
               <div v-for="(item, index) in ruleForm.kyjcbl.dsrList" :key="'kyjcbldsrList' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(7, index)" icon="el-icon-delete" type="danger"
-                    size="mini" class="deleteBtn">删除</el-button>
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(7, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除</el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
@@ -703,8 +707,8 @@
               <el-row>
                 <el-col :span="8">
                   <el-form-item label="时间" prop="sjspb.saTime">
-                    <el-date-picker v-model="ruleForm.zp.date" type="date" format="yyyy-MM-dd" value-format="yyyy年MM月dd日"
-                      placeholder="选择日期">
+                    <el-date-picker v-model="ruleForm.zp.date" type="date" format="yyyy-MM-dd"
+                      value-format="yyyy年MM月dd日" placeholder="选择日期">
                     </el-date-picker>
                   </el-form-item>
                 </el-col>
@@ -951,7 +955,8 @@
                 <el-row>
                   <el-col :span="12">
                     <el-form-item label="事件调查经过及结论" prop="kyjcbl.weather" class="change-label-calss">
-                      <el-input class="w_w" type="textarea" v-model="item1.record" :rows="8" placeholder="请输入"></el-input>
+                      <el-input class="w_w" type="textarea" v-model="item1.record" :rows="8"
+                        placeholder="请输入"></el-input>
                     </el-form-item>
                   </el-col>
                 </el-row>
@@ -971,8 +976,8 @@
               </el-row>
               <div v-for="(item, index) in ruleForm.tzs.inners" :key="'tzsinners' + index" class="border-line">
                 <el-row style="margin: 0 20px 20px 0; text-align: right">
-                  <el-button v-if="index != 0" @click.prevent="removeDomain(8, index)" icon="el-icon-delete" type="danger"
-                    size="mini" class="deleteBtn">删除</el-button>
+                  <el-button v-if="index != 0" @click.prevent="removeDomain(8, index)" icon="el-icon-delete"
+                    type="danger" size="mini" class="deleteBtn">删除</el-button>
                 </el-row>
                 <el-row>
                   <el-col :span="8">
@@ -1020,7 +1025,8 @@
                 <el-row>
                   <el-col :span="12">
                     <el-form-item label="事实认定" prop="kyjcbl.weather">
-                      <el-input class="w_w" type="textarea" v-model="item.record" :rows="8" placeholder="请输入"></el-input>
+                      <el-input class="w_w" type="textarea" v-model="item.record" :rows="8"
+                        placeholder="请输入"></el-input>
                     </el-form-item>
                   </el-col>
                 </el-row>
@@ -1284,7 +1290,8 @@
                 <el-row>
                   <el-col :span="12">
                     <el-form-item label="事实认定" prop="kyjcbl.weather">
-                      <el-input class="w_w" type="textarea" :rows="8" v-model="item.record" placeholder="请输入"></el-input>
+                      <el-input class="w_w" type="textarea" :rows="8" v-model="item.record"
+                        placeholder="请输入"></el-input>
                     </el-form-item>
                   </el-col>
                 </el-row>
@@ -1395,7 +1402,8 @@
                 <el-row>
                   <el-col :span="12">
                     <el-form-item label="事实认定" prop="kyjcbl.weather">
-                      <el-input class="w_w" type="textarea" v-model="item.record" :rows="8" placeholder="请输入"></el-input>
+                      <el-input class="w_w" type="textarea" v-model="item.record" :rows="8"
+                        placeholder="请输入"></el-input>
                     </el-form-item>
                   </el-col>
                 </el-row>
@@ -1422,9 +1430,11 @@
                 <el-col :span="24">
                   <el-form-item label-width="120px" label="法律法规依据：" prop="kyjcbl.weather">
                     违反了《中华人民共和国公路法》第
-                    <el-input style="width: 55px" class="w_w" v-model="ruleForm.tzs_cg.lawsAndRegulationsOpt1"></el-input>
+                    <el-input style="width: 55px" class="w_w"
+                      v-model="ruleForm.tzs_cg.lawsAndRegulationsOpt1"></el-input>
                     条，《公路安全保护条例》第
-                    <el-input class="w_w" style="width: 55px" v-model="ruleForm.tzs_cg.lawsAndRegulationsOpt2"></el-input>
+                    <el-input class="w_w" style="width: 55px"
+                      v-model="ruleForm.tzs_cg.lawsAndRegulationsOpt2"></el-input>
                     条的规定。
                   </el-form-item>
                 </el-col>
@@ -2802,8 +2812,11 @@ export default {
       this.ruleForm.completionStatus = res.data.completionStatus;
       this.ruleForm.notCompletionReason = res.data.notCompletionReason;
       this.ruleForm.remark = res.data.remark
+
+      let docArr = ['new_kyjl', 'new_pcxy', 'new_pjfyj', 'new_tzs', 'new_xczp', 'new_zfyj',]
       for (let key in doc) {
-        if (doc[key].length >= 1) this.setFiles(doc[key], key);
+        // 因为本页面是旧文书页面 所以需要排除新文书字段
+        if (doc[key].length >= 1 && !docArr.includes(key)) this.setFiles(doc[key], key);
       }
       this.changgeMoney();
       this.loading = false;
@@ -3109,7 +3122,7 @@ export default {
             }
 
             if (zp.date) {
-              zp.date =  zp.date.indexOf('日') == -1 ? zp.date+'日':zp.date
+              zp.date = zp.date.indexOf('日') == -1 ? zp.date + '日' : zp.date
             }
 
 
@@ -3954,11 +3967,11 @@ export default {
         // })
         // this.ruleForm.zfyj.inners.filter(t => t)
       } else if (data.different == 2) {
-        this.ruleForm.zfyj.inners[data.Index].jszList =  this.ruleForm.zfyj.inners[data.Index].jszList.filter((item) => {
-            if (item.id != data.id) {
-              return item;
-            }
-          });
+        this.ruleForm.zfyj.inners[data.Index].jszList = this.ruleForm.zfyj.inners[data.Index].jszList.filter((item) => {
+          if (item.id != data.id) {
+            return item;
+          }
+        });
         // 处理图片都为空时把字段删除
         // this.ruleForm.zfyj.inners = this.ruleForm.zfyj.inners.map(t => {
         //   if (t.jszList.length == 0 && t.sfzList.length == 0 && t.xszList.length == 0 && t.dsr.name == '') {

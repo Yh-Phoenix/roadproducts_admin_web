@@ -441,7 +441,7 @@
             </template>
 
             <template #option="{ row, rowIndex }">
-              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="row.code!='dcb'">查看</el-button>
+              <el-button type="primary" @click="lookUpBook(rowIndex)" v-if="row.code != 'dcb'">查看</el-button>
             </template>
           </vxe-grid>
         </div>
@@ -1181,8 +1181,9 @@ export default {
     //   查看文书字段填报信息
     lookUpBook(activeIndex) {
       //  console.log(activeIndex);
+      let url = this.isOldDocument ? '/compensationManagement/oldFileUpload' : '/compensationManagement/compensationFileUpload'
       this.$router.push({
-        path: `/compensationManagement/compensationFileUpload?id=${this.$route.query.id}`,
+        path: `${url}?id=${this.$route.query.id}`,
         query: {
           activeIndex,
           type: this.isOldDocument ? 'old' : undefined

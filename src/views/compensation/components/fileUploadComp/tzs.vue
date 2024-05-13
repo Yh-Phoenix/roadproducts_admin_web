@@ -362,6 +362,15 @@ export default {
 
         }
 
+        // 设置默认法律法规条款
+        this.ruleForm.flfg1 = this.ruleForm.flfg1 || 52
+        this.ruleForm.flfg2 = this.ruleForm.flfg2 || 9
+        this.ruleForm.lcpc1 = this.ruleForm.lcpc1 || 85
+        this.ruleForm.lcpc2 = this.ruleForm.lcpc2 || 1
+        this.ruleForm.lcpc3 = this.ruleForm.lcpc3 || 71
+        this.ruleForm.lcpc4 = this.ruleForm.lcpc4 || 1
+
+
 
         // console.log(this.ruleForm);
 

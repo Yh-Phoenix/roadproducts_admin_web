@@ -931,7 +931,7 @@ export default {
        params.rampDesc = this.rampList.filter(
         (e) => e.id == params.rampCode
       )[0]?.rampDesc;
-      params.rampCode = this.rampList.find(t => t.id == params.rampCode).rampCode
+      params.rampCode = this.rampList.find(t => t.id == params.rampCode) ? this.rampList.find(t => t.id == params.rampCode).rampCode : ''
 
       params.accidentRoad = this.sgldList.filter(
         (e) => e.id == params.accidentRoad

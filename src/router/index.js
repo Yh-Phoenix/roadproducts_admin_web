@@ -118,6 +118,21 @@ export const constantRoutes = [
     ]
   },
 
+    // 赔补偿旧文书在线编辑页面
+    {
+      path: '/compensationManagement/oldFileUpload',
+      component: Layout,
+      redirect: 'details',
+      children: [
+        {
+          path: '/compensationManagement/oldFileUpload',
+          component: () => import('@/views/compensation/oldFileUpload'),
+        },
+      ]
+    },
+
+  
+
   // 巡查报表打印页
   {
     path: '/roadSecurity/MonthReport/print',

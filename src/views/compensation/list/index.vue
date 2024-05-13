@@ -90,7 +90,8 @@
         </el-form>
       </div>
       <div style="margin-bottom: 20px">
-        <el-button @click="toPages({}, null)" type="primary" v-hasPermi="['compensation:tReportClaimInfo']">添加</el-button>
+        <el-button @click="toPages({}, null)" type="primary"
+          v-hasPermi="['compensation:tReportClaimInfo']">添加</el-button>
         <el-button @click="handleDelete(deleteList)" type="primary" v-hasPermi="['compensation:delete']">删除</el-button>
         <el-button @click="exportList" type="primary">导出</el-button>
         <el-button type="primary" @click="$router.back()" v-if="anaysis">返回</el-button>
@@ -130,7 +131,8 @@
                 <span @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">修改</span>
               </el-col>
               <el-col :span="10" v-if="row.businessStatus == 0 || row.businessStatus == 1">
-                <span @click="toFileUpPages(row)" class="click-sapn" v-hasPermi="['compensation:fileUpload']">进入办结</span>
+                <span @click="toFileUpPages(row)" class="click-sapn"
+                  v-hasPermi="['compensation:fileUpload']">进入办结</span>
               </el-col>
               <el-col :span="7" v-if="row.businessStatus == 3" v-hasPermi="['compensation:list:auditing']">
                 <span class="click-sapn" @click="handleAuditDetail(row, true)">审核</span>
@@ -701,8 +703,16 @@ export default {
       });
     },
     toFileUpPages(data) {
+      let isOldDocument = true
+      if (data.createTime) {
+        let oldDate = new Date('2024-05-06 00:00:00').getTime()
+        let newDate = new Date(data.createTime).getTime()
+        isOldDocument = newDate <= oldDate ? true : false
+      }
+
+      let url = isOldDocument ? '/compensationManagement/oldFileUpload' : 'compensationFileUpload'
       this.$router.push({
-        path: "compensationFileUpload",
+        path: url,
         query: {
           id: data.businessId,
         },
