@@ -131,7 +131,7 @@
                 <div class="fiexArr">{{ ruleForm.rampCode }}</div>
                 <el-select class="w_w" v-model="ruleForm.rampCode" placeholder="请选择">
                   <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
-                    :value="item.rampCode"></el-option>
+                    :value="item.id"></el-option>
                 </el-select>
               </div>
             </el-form-item>
@@ -139,7 +139,7 @@
               <div style="display: flex">
                 <div class="accident-position">
                   <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px">
-                    <template slot="prepend">{{ ruleForm.rampCode }}K</template>
+                    <template slot="prepend">{{ rampList.find(t=>t.id==ruleForm.rampCode).rampCode }}K</template>
                   </el-input>
                 </div>
                 <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px">
@@ -544,7 +544,7 @@ export default {
     },
 
     // 部门级联选择器
-   async handleChange(e) {
+    async handleChange(e) {
 
       if (e) {
         const arr = this.$refs["cascader"].getCheckedNodes();
@@ -552,7 +552,7 @@ export default {
         this.ruleForm.orgDesc = arr[0].label
 
         // 路段获取
-        const res = await getMainRoadInfoList({ companyId:this.ruleForm.companyId, orgId: e, pageSize: 500 });
+        const res = await getMainRoadInfoList({ companyId: this.ruleForm.companyId, orgId: e, pageSize: 500 });
         res.rows.forEach((e) => {
           e.ldfxList = [
             {
@@ -880,11 +880,14 @@ export default {
             return false;
           }
           const rampDesc = this.rampList.filter(
-            (e) => e.rampCode == this.ruleForm.rampCode
+            (e) => e.id == this.ruleForm.rampCode
           )[0]?.rampDesc;
+
+          let rampCode = this.rampList.find(t=>{t.id==this.ruleForm.rampCode}).rampCode
+
           let str2 =
             str +
-            `${this.ruleForm.interflowDesc}-${rampDesc}-${this.ruleForm.rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+            `${this.ruleForm.interflowDesc}-${rampDesc}-${rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
           this.$set(this.ruleForm, "accidentDesc", str2);
           break;
         case "3":
@@ -914,23 +917,28 @@ export default {
       this.isShowUp = true;
       let arr = [],
         url = "add";
+
+      let params = JSON.parse(JSON.stringify(this.ruleForm))
       for (let i = 0; i < this.imgsList.length; i++) {
         arr.push(this.imgsList[i].id);
       }
-      this.ruleForm.picUrl = arr.join(",");
+      params.picUrl = arr.join(",");
       if (this.edit) {
-        delete this.ruleForm.status;
+        delete params.status;
         url = "edit";
       }
-      this.ruleForm.rampDesc = this.rampList.filter(
-        (e) => e.rampCode == this.ruleForm.rampCode
+      // 因为rampCode有些没填的会为 ''  所以改用id
+       params.rampDesc = this.rampList.filter(
+        (e) => e.id == params.rampCode
       )[0]?.rampDesc;
-      this.ruleForm.accidentRoad = this.sgldList.filter(
-        (e) => e.id == this.ruleForm.accidentRoad
+      params.rampCode = this.rampList.find(t => t.id == params.rampCode).rampCode
+
+      params.accidentRoad = this.sgldList.filter(
+        (e) => e.id == params.accidentRoad
       )[0]?.roadDesc;
-      //  console.log(this.ruleForm);
+      //  console.log(params);
       //  return
-      addTReportClaimInfo(this.ruleForm, url)
+      addTReportClaimInfo(params, url)
         .then((res) => {
           let { code } = res;
           if (code == 200) {

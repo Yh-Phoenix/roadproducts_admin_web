@@ -531,6 +531,12 @@ export default {
       if (this.info.optNotDrive) {
         this.check.push(4)
       }
+
+    // 添加事故类型 1-事故  2-故障
+    if (this.info.clearanceType) {
+        this.check.push(this.info.clearanceType)
+      }
+
       this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
       let arr = []
       this.info.nodeList.map(e => {
