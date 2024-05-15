@@ -27,7 +27,7 @@
 
 
             <div id="print" v-if="activeIndex == 0">
-              <kybgCom :data="ruleForm1.kyjl"></kybgCom>
+              <kybgCom :data="{...ruleForm1.kyjl,baseData:ruleForm1.baseData}"></kybgCom>
             </div>
 
           </div>
@@ -50,7 +50,7 @@
             </el-row>
 
             <div class="doc-com">
-              <tzsCom :data="ruleForm1.tzs"></tzsCom>
+              <tzsCom :data="{...ruleForm1.tzs,baseData:ruleForm1.baseData}"></tzsCom>
             </div>
 
 
@@ -134,7 +134,7 @@
             </el-row>
 
             <div class="doc-com">
-              <zpCom :data="ruleForm1.xczp"></zpCom>
+              <zpCom :data="{...ruleForm1.xczp,baseData:ruleForm1.baseData}"></zpCom>
             </div>
 
          
@@ -186,7 +186,7 @@
             </el-row>
 
             <div class="doc-com">
-              <pcxyCom :data="ruleForm1.pcxy"></pcxyCom>
+              <pcxyCom :data="{...ruleForm1.pcxy,baseData:ruleForm1.baseData}"></pcxyCom>
             </div>
 
           </div>
@@ -209,17 +209,17 @@ import { getAllDocData } from '@/api/roadProducts/tReportClaimInfo'
 import moment from 'moment/moment'
 import axios from 'axios'
 import { getToken } from '@/utils/auth'
-import kybgCom from './components/documentsList/kybgCom.vue'
-import kcpmtCom from './components/documentsList/kcpmtCom.vue'
-import sjspbCom from './components/documentsList/sjspbCom.vue'
-import tzsCom from './components/documentsList/tzsCom.vue'
-import zfyjCom from './components/documentsList/zfyjCom.vue'
-import hzCom from './components/documentsList/hzCom.vue'
-import jabgCom from './components/documentsList/jabgCom.vue'
-import tzsCgCom from './components/documentsList/tzsCgCom.vue'
-import zpCom from './components/documentsList/zpCom.vue'
-import pjfyjCom from './components/documentsList/pjfyjCom.vue'
-import pcxyCom from './components/documentsList/pcxyCom.vue'
+import kybgCom from './components/newDocumentsList/kybgCom.vue'
+import kcpmtCom from './components/newDocumentsList/kcpmtCom.vue'
+import sjspbCom from './components/newDocumentsList/sjspbCom.vue'
+import tzsCom from './components/newDocumentsList/tzsCom.vue'
+import zfyjCom from './components/newDocumentsList/zfyjCom.vue'
+import hzCom from './components/newDocumentsList/hzCom.vue'
+import jabgCom from './components/newDocumentsList/jabgCom.vue'
+import tzsCgCom from './components/newDocumentsList/tzsCgCom.vue'
+import zpCom from './components/newDocumentsList/zpCom.vue'
+import pjfyjCom from './components/newDocumentsList/pjfyjCom.vue'
+import pcxyCom from './components/newDocumentsList/pcxyCom.vue'
 
 
 

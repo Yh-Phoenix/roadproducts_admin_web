@@ -128,7 +128,7 @@
             <br />
             <el-form-item label="匝道名称(方向)" prop="rampCode">
               <div style="display: flex">
-                <div class="fiexArr">{{ ruleForm.rampCode }}</div>
+                <div class="fiexArr">{{ rampList.find(t=>t.id==ruleForm.rampCode) ? rampList.find(t=>t.id==ruleForm.rampCode).rampCode : '' }}</div>
                 <el-select class="w_w" v-model="ruleForm.rampCode" placeholder="请选择">
                   <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
                     :value="item.id"></el-option>
@@ -139,7 +139,7 @@
               <div style="display: flex">
                 <div class="accident-position">
                   <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px">
-                    <template slot="prepend">{{ rampList.find(t=>t.id==ruleForm.rampCode).rampCode }}K</template>
+                    <template slot="prepend">{{ rampList.find(t=>t.id==ruleForm.rampCode) ? rampList.find(t=>t.id==ruleForm.rampCode).rampCode : '' }}K</template>
                   </el-input>
                 </div>
                 <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px">
@@ -883,7 +883,7 @@ export default {
             (e) => e.id == this.ruleForm.rampCode
           )[0]?.rampDesc;
 
-          let rampCode = this.rampList.find(t=>{t.id==this.ruleForm.rampCode}).rampCode
+          let rampCode =  this.rampList.find(t=>{t.id==this.ruleForm.rampCode}) ? this.rampList.find(t=>{t.id==this.ruleForm.rampCode}).rampCode : ''
 
           let str2 =
             str +

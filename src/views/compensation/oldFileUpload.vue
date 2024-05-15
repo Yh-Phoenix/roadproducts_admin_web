@@ -1920,7 +1920,8 @@
           </el-row>
         </div>
         <div v-else>
-          <ShowDoc />
+          <oldShowDoc v-if="$route.query.type=='old'"/>
+          <ShowDoc v-else/>
         </div>
 
         <el-row v-if="isShow">
@@ -2053,9 +2054,10 @@ import moment from "moment";
 import { downloadGet, download } from "../../utils/request";
 import { detailDoc, AllDocDown } from "../../api/roadProducts/tReportClaimInfo";
 import ShowDoc from "./showDoc.vue";
+import oldShowDoc from "./oldShowDoc.vue";
 
 export default {
-  components: { upload, uploadFile, ShowDoc },
+  components: { upload, uploadFile, ShowDoc,oldShowDoc },
   data() {
     return {
       // 高速公路路产赔（补）偿协议  公司列表

@@ -30,7 +30,7 @@
         <el-row>
           <el-col :span="8">
             <el-form-item class="w_250" label="事件时间" prop="fsTime">
-              <el-date-picker clearable v-model="ruleForm.fsTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.fsTime" type="datetime" format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm"
                 placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
@@ -536,7 +536,7 @@ import { docDetails, saveDoc } from "@/api/compensation/fileUpload.js";
 import { getUserList } from "@/api/common";
 import { debounce } from "@/utils/utils.js";
 import { getkeywordItem } from "@/api/roadProducts/tReportAccidentInfo";
-
+import moment from "moment";
 export default {
   props: {
     deptId: {

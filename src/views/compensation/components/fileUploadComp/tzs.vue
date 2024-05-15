@@ -11,7 +11,7 @@
 
           <el-col :span="8">
             <el-form-item class="w_250" label="事件日期" prop="time">
-              <el-date-picker clearable v-model="ruleForm.time" type="datetime" value-format="yyyy-MM-dd HH:mm"
+              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.time" type="datetime" value-format="yyyy-MM-dd HH:mm"
                 placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>

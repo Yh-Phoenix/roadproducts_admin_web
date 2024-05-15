@@ -979,7 +979,7 @@ export default {
     //   全部文书下载
     allDocDownLoad() {
       download(
-        `/roadProducts/pbcDocData/downloadAll/${this.$route.query.id}`,
+        `/roadProducts/roadDoc/downloadAll/${this.$route.query.id}`,
         {},
         "赔补偿.zip"
       );
