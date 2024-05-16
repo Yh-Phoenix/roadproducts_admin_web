@@ -184,7 +184,7 @@
         </el-select>
                                                                                               </el-form-item> -->
         <el-row>
-          <el-col :span="6">
+          <el-col :span="6" v-if="this.$route.query.type != 'ZX'">
             <el-form-item label-width="100px" label="签发次数" prop="signNum">
               <el-select :disabled="isModify" @change="setEmpty" v-model="ruleForm.signNum" placeholder="请选择">
                 <el-option v-for="item in qfcsList" :key="item.userId" :label="item.nickName"
@@ -194,7 +194,7 @@
           </el-col>
           <el-col :span="6">
 
-            <el-form-item v-if="ruleForm.signNum" label="巡查趟次名称" prop="patrolTimesName">
+            <el-form-item label-width="100px" v-if="ruleForm.signNum" label="趟次名称" prop="patrolTimesName">
               <el-select :disabled="isModify" @change="setLentQfcs" v-model="ruleForm.patrolTimesName" multiple
                 placeholder="请选择">
                 <el-option v-for="item in qfcsNameList" :key="item.userId" :label="item.nickName" :value="item.nickName"
@@ -204,14 +204,32 @@
           </el-col>
 
         </el-row>
-        <!-- <br />
-      <el-form-item label="签发趟次" prop="patrolTimes">
-        <el-select v-model="ruleForm.patrolTimes" placeholder="请选择">
-          <el-option v-for="item in tcList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
-        </el-select>
-                                                                                              </el-form-item> -->
 
-        <el-row>
+        <el-row v-if="$route.query.type == 'ZX'">
+          <el-col :span="14">
+            <el-row>
+              <el-col :span="20">
+                <el-form-item label-width="100px" label="构造物类型" prop="structureTypes">
+                  <el-checkbox v-model="ruleForm.structureTypes" label="1">隔离网</el-checkbox>
+                  <el-checkbox v-model="ruleForm.structureTypes" label="2">桥下空间</el-checkbox>
+                  <el-checkbox v-model="ruleForm.structureTypes" label="3">桥梁及周围</el-checkbox>
+                  <el-checkbox v-model="ruleForm.structureTypes" label="4">隧道口周围</el-checkbox>
+                  <el-checkbox v-model="ruleForm.structureTypes" label="5">涵洞</el-checkbox>
+                  <el-checkbox v-model="ruleForm.structureTypes" label="6">控制区</el-checkbox>
+                  <el-checkbox v-model="ruleForm.structureTypes" label="7">其他</el-checkbox>
+                </el-form-item>
+              </el-col>
+              <el-col :span="4">
+                <el-form-item v-if="ruleForm.structureTypes && ruleForm.structureTypes.includes('7')
+                " label="" prop="structureTypeContent">
+                  <el-input placeholder="请输入" class="w_w" v-model="ruleForm.structureTypeContent"></el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-col>
+        </el-row>
+
+        <el-row v-if="$route.query.type != 'ZX'">
           <el-col :span="6">
             <!-- :picker-options="setDisabled"：禁止选择之前时间 -->
             <el-form-item label-width="100px" label="开始日期" prop="rwksTime">
@@ -352,6 +370,7 @@ export default {
         leaderId: [],
         patrolRoad: null,
         patrolNubId: null,
+        structureTypes: []
         // roadList: [
         //   {
         //     relationId: "",
@@ -389,9 +408,9 @@ export default {
         ],
         // patrolRoad: [{ required: true, message: "请输入", trigger: "blur" }],
         patrolNubId: [{ required: true, message: "请选择", trigger: "change" }],
-        inspectionPrecautions: [
-          { required: true, message: "请输入", trigger: "blur" },
-        ],
+        structureTypes: [{ required: true, message: "请选择", trigger: "change" }],
+        inspectionPrecautions: [{ required: true, message: "请输入", trigger: "blur" },],
+        structureTypeContent: [{ required: true, message: "请输入", trigger: "blur" }],
       },
     };
   },
@@ -413,6 +432,22 @@ export default {
     this.getxcbzData();
     // 获取公司和部门
     this.getDptData();
+
+    // 专项巡查新增
+    if (this.$route.query.type == 'ZX') {
+      // 设置巡查趟次次数
+      this.ruleForm.signNum = 1
+      // 设置巡查日期
+      this.ruleForm.patrolDate = moment(new Date()).format('YYYY-MM-DD')
+      // 巡查开始时间和结束时间
+      this.ruleForm.rwksTime = moment(new Date()).format('YYYY-MM-DD')
+      this.ruleForm.rwjsTime = moment(new Date()).format('YYYY-MM-DD')
+      // 巡查类型 0-常规巡查、1-机动巡查、2-专项巡查
+      this.ruleForm.patrolType = 2
+      // 禁止趟次名称选择
+      this.isModify = true
+
+    }
 
   },
   methods: {
@@ -528,6 +563,12 @@ export default {
         });
       });
       this.qfcsNameList = o;
+
+      if (this.$route.query.type == 'ZX') {
+        // 过滤掉不可选的趟次 默认选择过滤后的第一项
+        this.ruleForm.patrolTimesName = this.qfcsNameList.filter(t => !t.disabled).length > 0 ? [this.qfcsNameList.filter(t => !t.disabled)[0].nickName] : [this.qfcsNameList[0].nickName]
+      }
+
     },
     async getPatrolTimesNameList(date = '') {
       // const user = this.$store.getters.userInfo;
@@ -787,6 +828,12 @@ export default {
           // param.driverId = param.driverId.join(",");
           param.patrolUserId = param.patrolUserId.join(",");
           param.patrolTimesName = param.patrolTimesName.join(",");
+
+          if (this.$route.query.type=='ZX') {
+            // 构建物集合
+            param.structureTypes = param.structureTypes.join(",");
+          }
+
           setTimeout(() => {
             this.debounce = false
           }, 1000);

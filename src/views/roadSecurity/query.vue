@@ -588,7 +588,6 @@ export default {
     },
     // 新增按钮跳转
     addNew() {
-      console.log(11);
       this.$router.push('/roadSecurity/roadSecurityReport')
     },
     // 排序
