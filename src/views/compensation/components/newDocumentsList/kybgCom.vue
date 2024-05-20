@@ -97,7 +97,8 @@
 
 
             <tr>
-                <td colspan="3" :rowspan="data && data.ywrPersonList.length > 2 ? data.ywrPersonList.length : '3'">
+                <td colspan="3"
+                    :rowspan="data && data.ywrPersonList && data.ywrPersonList.length > 2 ? data.ywrPersonList.length : '3'">
                     <div class="col-center">
                         <span>赔</span>
                         <span>偿</span>
@@ -135,31 +136,32 @@
 
             <tr v-for="i in 2" :key="(i + 1) * Math.random() * 10">
                 <td colspan="2">
-                    {{ data && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].name }}
+                    {{ data && data.ywrPersonList && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].name }}
                 </td>
 
                 <td>
-                    {{ data && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].gender }}
+                    {{ data && data.ywrPersonList && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].gender }}
                 </td>
 
 
                 <td>
-                    {{ data && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].age }}
+                    {{ data && data.ywrPersonList && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].age }}
 
                 </td>
 
 
                 <td colspan="3">
-                    {{ data && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].occupation }}
+                    {{ data && data.ywrPersonList && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].occupation
+                    }}
                 </td>
 
 
                 <td colspan="2">
-                    {{ data && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].name }}
+                    {{ data && data.ywrPersonList && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].name }}
                 </td>
             </tr>
 
-            <tr v-show="data && data.ywrPersonList" v-for="t in data.ywrPersonList.slice(2)" :key="t.id">
+            <tr v-show="data && data.ywrPersonList" v-for="t in ywrPersonListSlice" :key="t.id">
                 <td colspan="2">
                     {{ t.name }}
                 </td>
@@ -340,37 +342,37 @@
             <tr v-for="i in 12" :key="(i + 1) * 10">
                 <td colspan="1">
                     {{ data && data.baseData && data.baseData.lossesInfoList && data.baseData.lossesInfoList[i - 1] &&
-                        data.baseData.lossesInfoList[i-1].number }}
+                        data.baseData.lossesInfoList[i - 1].number }}
                 </td>
                 <td colspan="4">
                     {{ data && data.baseData && data.baseData.lossesInfoList && data.baseData.lossesInfoList[i - 1] &&
-                        data.baseData.lossesInfoList[i-1].name }}
+                        data.baseData.lossesInfoList[i - 1].name }}
 
                 </td>
                 <td colspan="1">
                     {{ data && data.baseData && data.baseData.lossesInfoList && data.baseData.lossesInfoList[i - 1] &&
-                        data.baseData.lossesInfoList[i-1].unit }}
+                        data.baseData.lossesInfoList[i - 1].unit }}
 
                 </td>
                 <td colspan="1">
                     {{ data && data.baseData && data.baseData.lossesInfoList && data.baseData.lossesInfoList[i - 1] &&
-                        data.baseData.lossesInfoList[i-1].count }}
+                        data.baseData.lossesInfoList[i - 1].count }}
 
                 </td>
 
                 <td colspan="1">
-                    {{ data && data.baseData  && data.baseData.lossesInfoList && data.baseData.lossesInfoList[i - 1] &&
-                        data.baseData.lossesInfoList[i-1].unitPrice }}
+                    {{ data && data.baseData && data.baseData.lossesInfoList && data.baseData.lossesInfoList[i - 1] &&
+                        data.baseData.lossesInfoList[i - 1].unitPrice }}
 
                 </td>
                 <td colspan="1">
                     {{ data && data.baseData && data.baseData.lossesInfoList && data.baseData.lossesInfoList[i - 1] &&
-                        data.baseData.lossesInfoList[i-1].subtotal }}
+                        data.baseData.lossesInfoList[i - 1].subtotal }}
 
                 </td>
                 <td colspan="2">
                     {{ data && data.baseData && data.baseData.lossesInfoList && data.baseData.lossesInfoList[i - 1] &&
-                        data.baseData.lossesInfoList[i-1].remark }}
+                        data.baseData.lossesInfoList[i - 1].remark }}
 
                 </td>
 
@@ -416,6 +418,10 @@ export default {
             }
 
             return time;
+        },
+
+        ywrPersonListSlice() {
+            return this.data && this.data.ywrPersonList ? this.data.ywrPersonList.slice(2) : []
         },
 
     },

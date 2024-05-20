@@ -48,7 +48,8 @@
 
                         <!-- <p v-for="(t, i) in data.inners" :key="i">{{ t.amount }}</p> -->
 
-                        <p>{{ data && data.inners && data.inners[0] && data.inners[0].dsr && data.inners[0].dsr.totalAmount }}</p>
+                        <p>{{ data && data.inners && data.inners[0] && data.inners[0].dsr &&
+                            data.inners[0].dsr.totalAmount }}</p>
 
                     </td>
                 </tr>
@@ -60,7 +61,7 @@
                     </td>
 
                     <td colspan="4">
-                       {{ data && data.baseData && data.baseData.accidentLocation }} 
+                        {{ data && data.baseData && data.baseData.accidentLocation }}
 
                     </td>
 
@@ -70,7 +71,9 @@
                     </td>
                     <td colspan="2">
                         <!-- <p v-for="(t, i) in data.inners" :key="i">{{ t.car }}</p> -->
-                        <p>{{ data && data.inners && data.inners[0] && data.inners[0].dsr && data.inners[0].dsr.carModel }}-{{ data && data.inners && data.inners[0] && data.inners[0].dsr && data.inners[0].dsr.carPlate }}</p>
+                        <p>{{ data && data.inners && data.inners[0] && data.inners[0].dsr && data.inners[0].dsr.carModel
+                            }}-{{ data && data.inners && data.inners[0] && data.inners[0].dsr &&
+                                data.inners[0].dsr.carPlate }}</p>
 
                     </td>
                 </tr>
@@ -87,14 +90,17 @@
 
                     </td>
 
-                    <td colspan="8" rowspan="4">
+                    <td colspan="8" rowspan="4" style="position: relative;">
                         <!-- <p v-for="(t, i) in data.inners" :key="i">{{ t.record }}</p> -->
-                        <p>{{ data && data.inners && data.inners[0] && data.inners[0].dsr && data.inners[0].dsr.eventDesc }}</p>
+                        <div>{{ data && data.inners && data.inners[0] && data.inners[0].dsr &&
+                            data.inners[0].dsr.eventDesc && (data.inners[0].dsr.eventDesc.split('如下：')[0] + '如下：') }}</div>
+
+                        <div v-html="formattedLossesRecord"></div>
 
 
-
-                        <div class="bottom" style="height: 40%; width: 80%; text-align: right; padding: 0 15px;">
-                            合计：{{ data && data.inners && data.inners[0] && data.inners[0].dsr && data.inners[0].dsr.totalAmount }}
+                        <div class="bottom" style=" position: absolute; bottom: 10px;right: 40px; width: 80%; text-align: right; padding: 0 15px;">
+                            合计：{{ data && data.inners && data.inners[0] && data.inners[0].dsr &&
+                                data.inners[0].dsr.totalAmount }}
                         </div>
 
                     </td>
@@ -117,7 +123,8 @@
                             <div class="span-list"
                                 style="width: 80%; margin: 0 auto;display: flex;justify-content: end;">
                                 <div style="width: 65%;">
-                                    （签名）：{{ data && data.inners && data.inners[0] && data.inners[0].dsr && data.inners[0].dsr.name }}
+                                    （签名）：{{ data && data.inners && data.inners[0] && data.inners[0].dsr &&
+                                        data.inners[0].dsr.name }}
                                 </div>
                                 <div class="list" style="width: 35%; display: flex;justify-content: space-around;">
                                     <span>
@@ -271,6 +278,20 @@ export default {
             let date = this.data.date ? this.data.date.slice(0, 4) : ''
             return date;
         },
+        formattedLossesRecord() {
+            if (
+                this.data &&
+                this.data.inners &&
+                this.data.inners[0] &&
+                this.data.inners[0].dsr &&
+                this.data.inners[0].dsr.lossesRecord
+            ) {
+                const lossesRecord = this.data.inners[0].dsr.lossesRecord;
+                const formattedRecord = lossesRecord.replace(/\n/g, "<br />");
+                return formattedRecord;
+            }
+            return '';
+        }
 
     },
 
