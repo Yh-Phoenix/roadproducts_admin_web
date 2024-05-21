@@ -710,7 +710,7 @@ export default {
       documentList: [
         {
           code: "kyjl",
-          label: "高速公路路产赔（补）偿事件现场勘验记录",
+          label: "高速公路路产赔（补）偿事件现场勘查记录",
           state: 0,
         },
         // {
