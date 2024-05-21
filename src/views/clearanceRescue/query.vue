@@ -255,7 +255,8 @@
           </template>
           <!-- 清障车信息 -->
           <template #wreckerNumber="{ row }">
-            {{ row.clearanceVehicleList.map(t => t.driverName + '-' + t.licensePlate).join('') }}
+            {{ row.driver }}-{{ row.wreckerNumber }}
+            <!-- {{ row.clearanceVehicleList.map(t => t.driverName + '-' + t.licensePlate).join('') }} -->
           </template>
           <!-- 是否收取费用 -->
           <template #free="{ row }">
@@ -887,7 +888,7 @@ export default {
         },
         {
           title: "清障人员",
-          field: "personList",
+          field: "personnel",
           align: "center",
           width: 180,
         },
@@ -1585,12 +1586,13 @@ export default {
           item.qzfwfTotal += t.totalCost ? Number(t.totalCost) : 0
         })
 
-        if (item.rescueType != 2) {
-          // 处理清障人员
-          item.personList = item.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
-        } else {
-          item.personList = item.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
-        }
+        // if (item.rescueType != 2) {
+        //   // 处理清障人员
+        //   item.personList = item.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
+        // } else {
+        //   item.personList = item.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
+        // }
+        
         if (item.nodeList && item.nodeList.length > 0) {
           item.nodeList.map((item1) => {
             if (item1.rStatus == 1 && item1.optNotDrive) {
