@@ -1573,6 +1573,7 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
+        id:this.$route.query.id
       };
       if (this.status == 8) {
         param.status = this.status;

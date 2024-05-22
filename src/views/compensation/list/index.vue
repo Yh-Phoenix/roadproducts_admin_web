@@ -741,7 +741,7 @@ export default {
       }
       this.workOrderStatus = null
       this.year = null
-      this.mongth = null
+      this.month = null
       this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {

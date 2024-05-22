@@ -293,6 +293,19 @@ export const constantRoutes = [
     ]
   },
 
+  //我的工作-订单详情
+  {
+    path: '/orderList/datails',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/orderList/datails',
+        component: () => import('@/views/myWorkbench/orderDatails.vue'),
+      },
+    ]
+  },
+
 
   //   {
   //   path: '/allMessage',
@@ -321,19 +334,19 @@ export const constantRoutes = [
     ]
   },
   // 我的工作菜单
-  {
-    path: '/myWorkbench',
-    component: Layout,
-    redirect: 'myWorkbench',
-    children: [
-      {
-        path: '/myWorkbench',
-        name: 'MyWorkbench',
-        component: () => import('@/views/myWorkbench'),
-        meta: { title: '我的工作', icon: 'a-gongzuotai4', affix: true }
-      },
-    ]
-  },
+  // {
+  //   path: '/myWorkbench',
+  //   component: Layout,
+  //   redirect: 'myWorkbench',
+  //   children: [
+  //     {
+  //       path: '/myWorkbench',
+  //       name: 'MyWorkbench',
+  //       component: () => import('@/views/myWorkbench'),
+  //       meta: { title: '我的工作', icon: 'a-gongzuotai4', affix: true }
+  //     },
+  //   ]
+  // },
   {
     path: '/user',
     component: Layout,
