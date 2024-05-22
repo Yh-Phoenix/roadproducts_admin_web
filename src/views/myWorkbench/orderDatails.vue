@@ -44,7 +44,7 @@
                         </div>
 
                         <div class="info_item ">
-                            事件描述：-
+                            事件描述：{{ detailInfo.eventDesc }}
                         </div>
 
                         <div class="info_item ">

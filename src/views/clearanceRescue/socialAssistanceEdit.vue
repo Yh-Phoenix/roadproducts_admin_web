@@ -22,15 +22,16 @@
                         <el-col :span="6">
                             <el-form-item label="信息来源" prop="sourceId">
                                 <el-select v-model="ruleForm.sourceId" clearable placeholder="请选择信息来源">
-                                    <el-option v-for="item in dict.type.qzjy_xxly" :key="item.dictValue" :label="item.label"
-                                        :value="item.value"></el-option>
+                                    <el-option v-for="item in dict.type.qzjy_xxly" :key="item.dictValue"
+                                        :label="item.label" :value="item.value"></el-option>
                                 </el-select>
                             </el-form-item>
                         </el-col>
 
                         <el-col :span="6">
                             <el-form-item label="报警电话" prop="policePhone">
-                                <el-input v-model="ruleForm.policePhone" :maxlength="11" placeholder="请输入报警电话" clearable />
+                                <el-input v-model="ruleForm.policePhone" :maxlength="11" placeholder="请输入报警电话"
+                                    clearable />
                             </el-form-item>
                         </el-col>
 
@@ -49,8 +50,8 @@
                             <!-- 清障路段 -->
                             <el-form-item label="所属路段" prop="sectionId">
                                 <el-select v-model="ruleForm.sectionId" @change="changesgld" placeholder="请选择">
-                                    <el-option v-for="(item, i) in lxList" :key="item.id + '-' + i" :label="item.roadDesc"
-                                        :value="item.id"></el-option>
+                                    <el-option v-for="(item, i) in lxList" :key="item.id + '-' + i"
+                                        :label="item.roadDesc" :value="item.id"></el-option>
                                 </el-select>
                             </el-form-item>
                         </el-col>
@@ -108,7 +109,8 @@
                                         <el-col :span="10">
                                             <el-row>
                                                 <el-col :span="12">
-                                                    <el-input placeholder="公里" oninput="value=value.replace(/[^0-9]/g,'')"
+                                                    <el-input placeholder="公里"
+                                                        oninput="value=value.replace(/[^0-9]/g,'')"
                                                         v-model="ruleForm.startLocationKm" class="x_w_l">
                                                         <template slot="prepend">k</template>
                                                     </el-input>
@@ -132,7 +134,8 @@
                                         <el-col :span="10">
                                             <el-row>
                                                 <el-col :span="12">
-                                                    <el-input placeholder="公里" oninput="value=value.replace(/[^0-9]/g,'')"
+                                                    <el-input placeholder="公里"
+                                                        oninput="value=value.replace(/[^0-9]/g,'')"
                                                         v-model="ruleForm.endLocationKm" class="x_w_l">
                                                         <template slot="prepend">k</template>
                                                     </el-input>
@@ -216,8 +219,8 @@
                     <el-row style="padding:0 15px;">
                         <el-col :span="6">
                             <el-form-item label="清障人员" prop="personnelList">
-                                <el-select ref="selectLabel" @change="setItemPersonnel2" v-model="ruleForm.personnelList"
-                                    multiple clearable placeholder="请选择清障人员">
+                                <el-select ref="selectLabel" @change="setItemPersonnel2"
+                                    v-model="ruleForm.personnelList" multiple clearable placeholder="请选择清障人员">
                                     <el-option v-for="item in qzryList" :key="item.userId" :label="item.nickName"
                                         :value="item.userId"></el-option>
                                 </el-select>
@@ -247,7 +250,7 @@
                         被救援车辆信息
                     </div>
 
-                    <el-row style="padding:0 15px;" v-for="(item,index) in ruleForm.rescueVehicleList" :key="index">
+                    <el-row style="padding:0 15px;" v-for="(item, index) in ruleForm.rescueVehicleList" :key="index">
 
                         <el-col :span="6">
                             <el-form-item label="车主姓名" prop="rescuedName">
@@ -353,7 +356,7 @@
                         <el-col :span="12" v-if="beforeRid">
                             <el-form-item label="作业前照片" prop="filesList">
                                 <uploadPhotoVIdeo :filesList="beforePhoto"
-                                    :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: beforeRid }"
+                                    :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: beforeRid, modelName: 'qzjy', remark: 'before' }"
                                     @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore" />
 
                                 <uploadPhotoVIdeo style="margin-left:15px;" :filesList="beforeVideo"
@@ -370,7 +373,7 @@
                                     @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore2" />
 
                                 <uploadPhotoVIdeo style="margin-left:15px;" :filesList="afterVideo"
-                                    :objParams="{ type: 2, atmLimit: 1, newStyle: true, beforeContent: '上传视频', rId: afterRid }"
+                                    :objParams="{ type: 2, atmLimit: 1, newStyle: true, beforeContent: '上传视频', rId: afterRid, modelName: 'qzjy', remark: 'after' }"
                                     @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore2" />
                             </el-form-item>
 
@@ -569,7 +572,7 @@ export default {
                     })
 
                     // 由于社会救援的清障人员都是一样的 所以循环赋值就行
-                    this.ruleForm.clearanceVehicleList.map(e => {
+                    this.ruleForm.clearanceVehicleList?.map(e => {
                         e.clearancePersonList = newPersonneList
                     })
 
@@ -667,7 +670,8 @@ export default {
 
 
             // 处理清障人员(社会救援的清障人员都是一样的 所以只需要拿第一个)
-            res.data.personnelList = res.data.clearanceVehicleList[0].clearancePersonList.map(t => t.userId)
+            // res.data.personnelList = res.data.clearanceVehicleList[0].clearancePersonList.map(t => t.userId)
+            res.data.personnelList = res.data.personnelIds
 
             if (res.data.rescueCostList[0]) {
                 res.data.basePrice = res.data.rescueCostList[0].basePrice
@@ -678,35 +682,61 @@ export default {
 
             if (res.data.nodeList) {
 
+                // 统一用 rStatus==3 节点做处理了  用fileList里面的remark判断 作业前-before 作业后-after
+                let nodeObj = res.data.nodeList.find(t => t.rStatus == 3)
+                this.beforeRid = nodeObj.id
+                this.afterRid = nodeObj.id
+
+                this.beforePhoto = nodeObj.fileList.filter(t => {
+                    t.url = this.imgUrl + t.fileUrl
+                    return t.type == 1 && t.remark == 'before'
+                })
+                this.beforeVideo = nodeObj.fileList.filter(t => {
+                    t.url = this.imgUrl + t.fileUrl
+                    return t.type == 2 && t.remark == 'before'
+                })
+
+                this.afterPhoto = nodeObj.fileList.filter(t => {
+                    t.url = this.imgUrl + t.fileUrl
+                    return t.type == 1 && t.remark == 'after'
+                })
+                this.afterVideo = nodeObj.fileList.filter(t => {
+                    t.url = this.imgUrl + t.fileUrl
+                    return t.type == 2 && t.remark == 'after'
+                })
+
+
                 // 处理照片
-                let beforeObj = res.data.nodeList.find(t => t.rStatus == 0)
-                let afterObj = res.data.nodeList.find(t => t.rStatus == 1)
-                this.beforeRid = beforeObj.id
-                this.afterRid = afterObj.id
+                // let beforeObj = res.data.nodeList.find(t => t.rStatus == 0)
+                // let afterObj = res.data.nodeList.find(t => t.rStatus == 1)
+                // this.beforeRid = beforeObj?.id
+                // this.afterRid = afterObj?.id
 
-                if (beforeObj.fileList && beforeObj.fileList.length > 0) {
-                    this.beforePhoto = beforeObj.fileList.filter(t => {
-                        t.url = this.imgUrl + t.fileUrl
-                        return t.type == 1
-                    })
-                    this.beforeVideo = beforeObj.fileList.filter(t => {
-                        t.url = this.imgUrl + t.fileUrl
-                        return t.type == 2
-                    })
-                }
+                // if (beforeObj && beforeObj.fileList && beforeObj.fileList.length > 0) {
+                //     this.beforePhoto = beforeObj.fileList.filter(t => {
+                //         t.url = this.imgUrl + t.fileUrl
+                //         return t.type == 1
+                //     })
+                //     this.beforeVideo = beforeObj.fileList.filter(t => {
+                //         t.url = this.imgUrl + t.fileUrl
+                //         return t.type == 2
+                //     })
+                // }
 
-                if (afterObj.fileList && afterObj.fileList.length > 0) {
+                // if (afterObj.fileList && afterObj.fileList.length > 0) {
 
-                    this.afterPhoto = afterObj.fileList.filter(t => {
-                        t.url = this.imgUrl + t.fileUrl
-                        return t.type == 1
-                    })
-                    this.afterVideo = afterObj.fileList.filter(t => {
-                        t.url = this.imgUrl + t.fileUrl
-                        return t.type == 2
-                    })
+                //     this.afterPhoto = afterObj.fileList.filter(t => {
+                //         t.url = this.imgUrl + t.fileUrl
+                //         return t.type == 1
+                //     })
+                //     this.afterVideo = afterObj.fileList.filter(t => {
+                //         t.url = this.imgUrl + t.fileUrl
+                //         return t.type == 2
+                //     })
 
-                }
+                // }
+
+
             }
 
 

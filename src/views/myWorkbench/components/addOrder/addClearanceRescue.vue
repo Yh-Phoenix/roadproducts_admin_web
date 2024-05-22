@@ -141,8 +141,8 @@
 
     </el-form>
     <el-row style="margin: 40px auto 20px;width: 80%;display: flex;justify-content: center;align-items: center;">
-      <el-button @click="handlerClose">取消</el-button>
-      <el-button type="primary" @click="submitForm('formInline')">签发</el-button>
+      <el-button @click="handlerClose">取消增派</el-button>
+      <el-button type="primary" @click="submitForm('formInline')">确认增派</el-button>
     </el-row>
   </div>
 </template>

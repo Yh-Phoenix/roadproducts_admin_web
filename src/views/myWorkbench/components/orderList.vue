@@ -22,9 +22,9 @@
                                 </el-form-item>
                             </el-col>
                             <el-col :span="3">
-                                <el-form-item label="" prop="orderType">
-                                    <el-select v-model="formInline.orderType" clearable placeholder="请选择信息来源">
-                                        <el-option v-for="item in dict.type.qzjy_qzlx" :key="item.value"
+                                <el-form-item label="" prop="sourceType">
+                                    <el-select v-model="formInline.sourceType" clearable placeholder="请选择信息来源">
+                                        <el-option v-for="item in dict.type.source_type" :key="item.value"
                                             :label="item.label" :value="item.value">
                                         </el-option>
                                     </el-select>
@@ -50,8 +50,8 @@
                             </el-col>
 
                             <el-col :span="3">
-                                <el-form-item label="" prop="policePhone">
-                                    <el-input v-model="formInline.policePhone" placeholder="请输入位置信息" clearable />
+                                <el-form-item label="" prop="locationKeyword">
+                                    <el-input v-model="formInline.locationKeyword" placeholder="请输入位置信息" clearable />
                                 </el-form-item>
                             </el-col>
 
@@ -118,7 +118,7 @@
 
                 <template #option="{ row }">
                     <el-button type="text" @click="toDatalisView(row.orderId)">详情</el-button>
-                    <el-button v-if="[1, 2, 3].includes(row.status)" type="text"
+                    <el-button v-if="[1, 2].includes(row.status)" type="text"
                         @click="processOrders(row)">处理订单</el-button>
                     <el-button type="text" @click="openFallbackDialog(row)">退单</el-button>
                 </template>
@@ -210,7 +210,7 @@ const AddClearanceRescue = () => import("../components/addOrder/addClearanceResc
 const AddroadSecurity = () => import("../components/addOrder/addroadSecurity.vue");
 
 export default {
-    dicts: ["qzjy_qzlx"],
+    dicts: ["qzjy_qzlx","source_type"],
     components: { ClearanceRescueOrder, RoadSecurityOrder, RoadSecurityNoIssuance, AddClearanceRescue, AddroadSecurity },
     data() {
         return {
@@ -396,7 +396,7 @@ export default {
             new Promise((reslove, rej) => {
                 this.popsList = e
                 // 待签发状态
-                if (e.status == 3) {
+                if (e.status == 1) {
                     this.selectType = 'RoadSecurityOrder'
                     this.processOrdersDialog = true
                 } else if (e.status == 2) {//处理中状态(打开增派弹窗)

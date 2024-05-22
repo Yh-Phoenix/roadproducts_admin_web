@@ -42,7 +42,8 @@
       <!-- 中间文字 -->
       <div class="content_text"> {{ atmParams.beforeContent || '' }}</div>
 
-      <div :style="{color:atmParams.describeColor}" v-if="atmParams.describe" slot="tip" class="el-upload__tip">{{ atmParams.describe }}</div>
+      <div :style="{ color: atmParams.describeColor }" v-if="atmParams.describe" slot="tip" class="el-upload__tip">{{
+        atmParams.describe }}</div>
 
     </el-upload>
 
@@ -62,7 +63,8 @@ export default {
       return {
         body: JSON.stringify({
           type: this.objParams.type,
-          rId: this.objParams.rId
+          rId: this.objParams.rId,
+
         })
       }
     }
@@ -82,7 +84,9 @@ export default {
         // jobTypeCode: "",
         // objectId: "",
         type: this.objParams.type,
-        rId: this.objParams.rId
+        rId: this.objParams.rId,
+        modelName: this.objParams.modelName,
+        remark: this.objParams.remark
       },
       atmParams: this.objParams,
       atmLimit: 999,
@@ -145,11 +149,11 @@ export default {
         return ''
       }
 
-      if (this.atmData.type==1) {
+      if (this.atmData.type == 1) {
         return 'image/*'
       }
 
-      if (this.atmData.type==2) {
+      if (this.atmData.type == 2) {
         return 'video/*'
       }
 

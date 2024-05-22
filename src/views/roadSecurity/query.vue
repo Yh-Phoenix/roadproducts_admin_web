@@ -274,6 +274,7 @@ export default {
       cllist: [],
       videoMap: {},
       formInline: {
+        id:undefined,
         // 统计时间类型。MONTH、YEAR、CUSTOM
         // MONTH：本月
         // YEAR：本年
@@ -497,6 +498,11 @@ export default {
           filteredObj.companyId = Number(this.$route.query.companyId)
           this.deptTreeChange(this.$route.query.companyId)
         }
+
+        if (this.$route.query.id) {
+           this.formInline.id = this.$route.query.id
+        }
+
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
       } else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
         this.formInline = {
