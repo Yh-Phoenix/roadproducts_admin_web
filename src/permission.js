@@ -5,6 +5,7 @@ import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import { getToken } from '@/utils/auth'
 import { isRelogin } from '@/utils/request'
+// 自动登录方法
 import { login } from '@/utils/login'
 
 NProgress.configure({ showSpinner: false })
@@ -49,6 +50,7 @@ router.beforeEach((to, from, next) => {
       next()
     } else {
       if (to.query.isLogin) {
+        // 如果有该传值  则不需要跳到登录页登录 直接用内部账号密码登录
         login()
         return
       }

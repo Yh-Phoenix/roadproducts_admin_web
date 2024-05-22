@@ -7,21 +7,21 @@
         <el-tab-pane>
           <div slot="label" class="div">
             <p class="p">1</p>
-            <p class="label-text">高速公路路产赔（补）偿事件现场勘验记录</p> <i class="el-icon-caret-right"></i>
+            <p class="label-text">高速公路路产赔（补）偿事件现场勘查记录</p> <i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
             <el-row>
               <el-col :span="6">
-                <div class="second-title"><span>高速公路路产赔（补）偿事件现场勘验记录</span></div>
+                <div class="second-title"><span>高速公路路产赔（补）偿事件现场勘查记录</span></div>
               </el-col>
               <el-col :span="4">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('new_kyjl', '高速公路路产赔（补）偿事件现场勘验记录')">下载文书</el-button>
+                  @click="downloadFn('new_kyjl', '高速公路路产赔（补）偿事件现场勘查记录')">下载文书</el-button>
               </el-col>
 
               <el-col :span="14" style="display: flex;justify-content: end;">
                 <el-button v-print="print" style="margin-left: 10px" size="small" type="warning" icon="el-icon-printer"
-                  @click="printTitle = '高速公路路产赔（补）偿事件现场勘验记录'">打印文书</el-button>
+                  @click="printTitle = '高速公路路产赔（补）偿事件现场勘查记录'">打印文书</el-button>
               </el-col>
             </el-row>
 

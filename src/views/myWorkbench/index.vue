@@ -107,10 +107,10 @@
                         <div class="content_right">{{ currentDetailsData.senderName }}</div>
                     </div>
 
-                    <div class="message_details_conten">
+                    <!-- <div class="message_details_conten">
                         <div class="content_left">接 收 人:</div>
                         <div class="content_right">{{ currentDetailsData.senderName }}</div>
-                    </div>
+                    </div> -->
 
                     <div class="message_details_conten">
                         <div class="content_left">消息类型:</div>
@@ -442,7 +442,7 @@
 <script>
 import HeaderTitle from '@/components/HeaderTitle';
 import ParamsCard from '@/components/ParamsCard';
-import { reqMessageNoticeList } from "@/api/common.js";
+import { reqMessageNoticeList,setMessageNoticeState } from "@/api/common.js";
 import { getStandardizationList } from '@/api/documentManage/index.js'
 import { businessToDo } from '@/api/myWorkbench/index.js'
 import moment from 'moment';
@@ -1063,9 +1063,16 @@ export default {
 
         },
 
+        // 消息已读
+        readFn(id){
+            setMessageNoticeState(id)
+        },
+
         // 消息详情
         messageDetails(item) {
-            console.log(item);
+            // console.log(item);
+            item.isRead = 1
+            this.readFn(item.id)
             // 如果是文档新增文件的消息 就直接预览 不需要打开详情
             if (item.businessType == "NEW_FILE" || (item.attachList && item.attachList.length > 0)) {
                 // 如果没有文件 或者文件被删除了 就提示一下

@@ -710,7 +710,7 @@ export default {
       documentList: [
         {
           code: "kyjl",
-          label: "高速公路路产赔（补）偿事件现场勘验记录",
+          label: "高速公路路产赔（补）偿事件现场勘查记录",
           state: 0,
         },
         // {
@@ -1007,6 +1007,7 @@ export default {
       const id = this.$route.query.id;
       const res = await getDetails(id);
       this.detailInfo = res.data;
+
       //  res.data.createTime = '2024-04-01 00:00:00'
       // 判断是新文书 还是旧文书(2024-05-06 之后都是新文书)
       if (res.data.createTime) {
@@ -1038,22 +1039,43 @@ export default {
 
       // console.log(res.data);
 
+
       // 判断新旧数据 浅拷贝一个数据出来循环
       let docList = this.isOldDocument ? this.oldDocumentList : this.documentList
 
       // 文书上传的数据
       if (res.data.doc) {
         let doc = res.data.doc;
-        // doc.kybg = doc.kcbg;
 
-        doc.kyjl = doc.new_kyjl
-        doc.pcxy = doc.new_pcxy
-        doc.pjfyj = doc.new_pjfyj
-        doc.tzs = doc.new_tzs
-        doc.xczp = doc.new_xczp
-        doc.zfyj = doc.new_zfyj
+        if (this.isOldDocument) {
+          // 避免有些旧文书是 用新文书在线编辑填的(也就是6个文书)
+          doc.kcbg = doc.kcbg.concat(doc.new_kyjl)
+          doc.pcxy = doc.pcxy.concat(doc.new_pcxy)
+          doc.pjfyj = doc.pjfyj.concat(doc.new_pjfyj)
+          doc.tzs = doc.tzs.concat(doc.new_tzs)
+          doc.zp = doc.zp.concat(doc.new_xczp)
+          doc.fyj = doc.fyj.concat(doc.new_zfyj)
+        }
 
-        delete doc.kcbg;
+
+        // kybg对应kcbg
+        doc.kybg = doc.kcbg;
+
+        // 新文书字段
+        if (!this.isOldDocument) {
+          doc.kyjl = doc.new_kyjl
+          doc.pcxy = doc.new_pcxy
+          doc.pjfyj = doc.new_pjfyj
+          doc.tzs = doc.new_tzs
+          doc.xczp = doc.new_xczp
+          doc.zfyj = doc.new_zfyj
+        }
+
+
+
+
+
+        // delete doc.kcbg;
         for (let key in doc) {
           // 相关材料
           // if (doc[key].length >= 1) this.setFiles(doc[key]);

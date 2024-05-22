@@ -95,7 +95,7 @@
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
                         <div class="left">清障人员:</div>
-                        <div class="right"> {{ detailInfo.personList }} </div>
+                        <div class="right"> {{ detailInfo.personnel }} </div>
                       </div>
                     </div>
                   </el-col>
@@ -1195,13 +1195,13 @@ export default {
 
 
 
-      if (res.data.rescueType != 2) {
-        // 处理清障人员
-        res.data.personList = res.data.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
-      } else {
-        // 社会救援只需要拿第一个就行 其他的都是相同的
-        res.data.personList = res.data.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
-      }
+      // if (res.data.rescueType != 2) {
+      //   // 处理清障人员
+      //   res.data.personList = res.data.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
+      // } else {
+      //   // 社会救援只需要拿第一个就行 其他的都是相同的
+      //   res.data.personList = res.data.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
+      // }
 
       // 清障记事
       res.data.clearanceRecordList.map((item) => {

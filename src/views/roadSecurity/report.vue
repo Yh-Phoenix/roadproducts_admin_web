@@ -433,6 +433,8 @@ export default {
     // 获取公司和部门
     this.getDptData();
 
+    this.ruleForm.patrolType = 0
+
     // 专项巡查新增
     if (this.$route.query.type == 'ZX') {
       // 设置巡查趟次次数
@@ -832,7 +834,12 @@ export default {
           if (this.$route.query.type=='ZX') {
             // 构建物集合
             param.structureTypes = param.structureTypes.join(",");
+          }else {
+            delete param.structureTypes
           }
+
+          delete param.roadType
+          delete param.date
 
           setTimeout(() => {
             this.debounce = false

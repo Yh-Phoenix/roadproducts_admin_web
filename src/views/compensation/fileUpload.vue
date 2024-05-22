@@ -1479,7 +1479,7 @@
               <div class="bg-div">
                 <div>
                   <p>1</p>
-                  高速公路路产赔（补）偿事件现场勘验记录
+                  高速公路路产赔（补）偿事件现场勘查记录
                 </div>
 
                 <div style="  margin-right: 50px;display: flex; align-items: center; justify-content: space-around; ">
@@ -1491,7 +1491,7 @@
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
                     handleDownload(
                       'new_kyjl',
-                      '高速公路路产赔（补）偿事件现场勘验记录'
+                      '高速公路路产赔（补）偿事件现场勘查记录'
                     )
                     " icon="el-icon-download">模板下载
                   </el-button>
@@ -1502,7 +1502,7 @@
                   <el-button style="margin-left: 10px" size="small" type="warning" @click="
                     downloadDoc(
                       'new_kyjl',
-                      '高速公路路产赔（补）偿事件现场勘验记录'
+                      '高速公路路产赔（补）偿事件现场勘查记录'
                     )
                     " icon="el-icon-download">下载文书
                   </el-button>
@@ -2811,7 +2811,7 @@ export default {
           });
           break;
         case 1:
-          this.title = "高速公路路产赔（补）偿事件现场勘验记录";
+          this.title = "高速公路路产赔（补）偿事件现场勘查记录";
           this.dataKey = "kybg";
           // 设置显示组件
           this.isComp = 'kybgCom'
