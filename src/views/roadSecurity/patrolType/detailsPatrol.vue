@@ -7,7 +7,7 @@
 
                 <div class="order_base_info">
                     <div class="top_base">
-                        <div class="order_type">{{ detailInfo.patrolType == '1' ? '机动' : detailInfo.accidentType === '2'
+                        <div class="order_type">{{ detailInfo.patrolType == '1' ? '机动' : detailInfo.patrolType == '2'
                             ?
                             '专项' : ''
                             }}</div>
@@ -193,6 +193,12 @@
                     <span style="color: black;">{{ detailInfo.systemMsg }}</span>
                 </el-col>
             </el-row>
+        </section>
+
+        <section class="section_card">
+            <div style="display: flex;justify-content: center;align-items: center;">
+                <el-button @click="$router.go(-1)">返回</el-button>
+            </div>
         </section>
     </div>
 </template>

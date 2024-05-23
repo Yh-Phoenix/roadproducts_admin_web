@@ -64,7 +64,8 @@ export default {
         body: JSON.stringify({
           type: this.objParams.type,
           rId: this.objParams.rId,
-
+          modelName: this.objParams.modelName,
+          remark: this.objParams.remark
         })
       }
     }

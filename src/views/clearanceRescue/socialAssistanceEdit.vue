@@ -37,8 +37,8 @@
 
                         <el-col :span="6">
                             <el-form-item label="来电时间" prop="incomingCallDate">
-                                <el-date-picker v-model="ruleForm.incomingCallDate" type="datetime"
-                                    format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                                <el-date-picker value-format="yyyy-MM-dd HH:mm" v-model="ruleForm.incomingCallDate"
+                                    type="datetime" format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
                                 </el-date-picker>
                             </el-form-item>
                         </el-col>
@@ -218,9 +218,9 @@
 
                     <el-row style="padding:0 15px;">
                         <el-col :span="6">
-                            <el-form-item label="清障人员" prop="personnelList">
-                                <el-select ref="selectLabel" @change="setItemPersonnel2"
-                                    v-model="ruleForm.personnelList" multiple clearable placeholder="请选择清障人员">
+                            <el-form-item label="本中队联络人" prop="deptContact">
+                                <el-select ref="selectLabel" v-model="ruleForm.deptContact" clearable
+                                    placeholder="请选择本中队联络人">
                                     <el-option v-for="item in qzryList" :key="item.userId" :label="item.nickName"
                                         :value="item.userId"></el-option>
                                 </el-select>
@@ -360,7 +360,7 @@
                                     @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore" />
 
                                 <uploadPhotoVIdeo style="margin-left:15px;" :filesList="beforeVideo"
-                                    :objParams="{ type: 2, atmLimit: 1, newStyle: true, beforeContent: '上传视频', rId: beforeRid }"
+                                    :objParams="{ type: 2, atmLimit: 1, newStyle: true, beforeContent: '上传视频', rId: beforeRid, modelName: 'qzjy', remark: 'before' }"
                                     @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore" />
                             </el-form-item>
 
@@ -369,7 +369,7 @@
                         <el-col :span="12" v-if="afterRid">
                             <el-form-item label="作业后照片" prop="filesList">
                                 <uploadPhotoVIdeo :filesList="afterPhoto"
-                                    :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: afterRid }"
+                                    :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: afterRid, modelName: 'qzjy', remark: 'after' }"
                                     @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore2" />
 
                                 <uploadPhotoVIdeo style="margin-left:15px;" :filesList="afterVideo"
@@ -418,7 +418,7 @@ import {
     noFilterPersonnelVehicles
 } from "@/api/common.js";
 import { getlistRoadInfoByType } from "@/api/roadProducts/tReportAccidentInfo";
-import { clearanceRescue_v1Edit, addClearanceRescue, updateStatus, getInfo, addInvoice, getCompanyList, getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
+import { addNode, clearanceRescue_v1Edit, addClearanceRescue, updateStatus, getInfo, addInvoice, getCompanyList, getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
 import uploadPhotoVIdeo from "@/components/upload/uploadPhotoVIdeo";
 
 export default {
@@ -559,42 +559,42 @@ export default {
 
                 if (valid) {
 
-                    let newPersonneList = []
-                    this.ruleForm.personnelList.map(item => {
-                        // 找到对应的清障人员信息
-                        let { nickName, userId, phonenumber } = this.qzryList.find(t => item == t.userId)
-                        // 用一个新数组对象接住
-                        newPersonneList.push({
-                            name: nickName,
-                            phone: phonenumber,
-                            userId
-                        })
-                    })
+                    let params = JSON.parse(JSON.stringify(this.ruleForm))
 
-                    // 由于社会救援的清障人员都是一样的 所以循环赋值就行
-                    this.ruleForm.clearanceVehicleList?.map(e => {
-                        e.clearancePersonList = newPersonneList
-                    })
+
+
+
 
                     // 基价 超出价格 清障总金额修改 只需要修改金额列表的第一个就行
-                    this.ruleForm.rescueCostList[0].basePrice = this.ruleForm.basePrice
-                    this.ruleForm.rescueCostList[0].excessAmount = this.ruleForm.excessAmount
-                    this.ruleForm.rescueCostList[0].totalCost = this.ruleForm.totalCost
+                    if (params.rescueCostList[0]) {
+                        params.rescueCostList[0].basePrice = params.basePrice
+                        params.rescueCostList[0].excessAmount = params.excessAmount
+                        params.rescueCostList[0].totalCost = params.totalCost
+                    } else {
+                        params.rescueCostList = params.rescueCostList || []
+                        let rescueCostObj = {
+                            basePrice: params.basePrice,
+                            excessAmount: params.excessAmount,
+                            totalCost: params.totalCost,
+                        }
+                        params.rescueCostList.unshift(rescueCostObj)
+                    }
+
 
 
                     if (type) {
-                        this.ruleForm.status = 5
+                        params.status = 5
                     }
 
 
 
                     // 删掉多余的参数
-                    delete this.ruleForm.basePrice
-                    delete this.ruleForm.excessAmount
-                    delete this.ruleForm.totalCost
-                    delete this.ruleForm.personnelList
+                    delete params.basePrice
+                    delete params.excessAmount
+                    delete params.totalCost
+                    delete params.personnelList
 
-                    clearanceRescue_v1Edit(this.ruleForm).then(res => {
+                    clearanceRescue_v1Edit(params).then(res => {
                         if (res.code == 200) {
                             this.$message.success('提交成功')
                             this.$router.go(-1)
@@ -604,15 +604,6 @@ export default {
             })
         },
 
-        // 清障人员选择
-        setItemPersonnel2(e) {
-            // let newData = []
-            // // 把选中的id筛选出来 
-            // e.map(item => {
-            //     newData.push(this.qzryList.find(t => item == t.userId))
-            // })
-            // this.ruleForm.personnel = newData.map(t => t.nickName).join(',')
-        },
 
 
         directionFocus() {
@@ -669,21 +660,19 @@ export default {
 
 
 
-            // 处理清障人员(社会救援的清障人员都是一样的 所以只需要拿第一个)
-            // res.data.personnelList = res.data.clearanceVehicleList[0].clearancePersonList.map(t => t.userId)
-            res.data.personnelList = res.data.personnelIds
 
             if (res.data.rescueCostList[0]) {
-                res.data.basePrice = res.data.rescueCostList[0].basePrice
-                res.data.excessAmount = res.data.rescueCostList[0].excessAmount
-                res.data.totalCost = res.data.rescueCostList[0].totalCost
+                res.data.basePrice = res.data.rescueCostList[0].basePrice || 0
+                res.data.excessAmount = res.data.rescueCostList[0].excessAmount || 0
+                res.data.totalCost = res.data.rescueCostList[0].totalCost || 0
             }
 
 
             if (res.data.nodeList) {
 
                 // 统一用 rStatus==3 节点做处理了  用fileList里面的remark判断 作业前-before 作业后-after
-                let nodeObj = res.data.nodeList.find(t => t.rStatus == 3)
+
+                let nodeObj = res.data.nodeList.find(t => t.rStatus == 3) || {}
                 this.beforeRid = nodeObj.id
                 this.afterRid = nodeObj.id
 
@@ -737,6 +726,24 @@ export default {
                 // }
 
 
+            } else {
+
+                let nodeObj = {
+                    id: Date.now(),
+                    rStatus: 3,
+                    fileList: [],
+                    rId: res.data.id,
+                    status:1,
+                }
+
+                //如果没有节点 需要添加节点
+                addNode(nodeObj)
+                // res.data.nodeList = [
+                //     nodeObj
+                // ]
+
+                this.beforeRid = nodeObj.id
+                this.afterRid = nodeObj.id
             }
 
 
