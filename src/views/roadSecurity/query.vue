@@ -3,7 +3,7 @@
   <div class="app-container">
 
     <el-tabs v-hasPermi="['roadSecurity:query:monthReport']" v-model="activeName" @tab-click="handleClick">
-      <el-tab-pane label="巡查信息" name="xclb"></el-tab-pane>
+      <el-tab-pane label="常规巡查" name="xclb"></el-tab-pane>
       <el-tab-pane label="专项巡查" name="zxxc"></el-tab-pane>
       <el-tab-pane label="机动巡查" name="jdxc"></el-tab-pane>
       <el-tab-pane label="巡查月报" name="xcyb"></el-tab-pane>
@@ -550,7 +550,8 @@ export default {
     // 修改
     handleEdit(data) {
       this.$router.push({
-        path: "roadSecurityReport",
+        // path: "roadSecurityReport",
+        path: "/roadSecurity/editPatrol",
         query: {
           id: data.id,
         },
