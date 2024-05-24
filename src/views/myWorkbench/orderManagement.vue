@@ -1,7 +1,7 @@
 <template>
     <div class="order_management">
         <el-tabs v-model="activeName" @tab-click="handleClick">
-            <el-tab-pane label="订单列表" name="OrderList"></el-tab-pane>
+            <el-tab-pane label="调度任务列表" name="OrderList"></el-tab-pane>
             <el-tab-pane label="值班人员通讯录" name="ActiveName"></el-tab-pane>
         </el-tabs>
 

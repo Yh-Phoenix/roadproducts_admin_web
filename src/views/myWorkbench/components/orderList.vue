@@ -119,7 +119,7 @@
                 <template #option="{ row }">
                     <el-button type="text" @click="toDatalisView(row.orderId)">详情</el-button>
                     <el-button v-if="[1, 2].includes(row.status)" type="text"
-                        @click="processOrders(row)">处理订单</el-button>
+                        @click="processOrders(row)">处理调度任务</el-button>
                     <el-button type="text" @click="openFallbackDialog(row)">退单</el-button>
                 </template>
 
@@ -129,8 +129,8 @@
 
         <!-- 处理工单弹窗 -->
         <el-dialog class="orders_dialog process_orders_dialog" :visible.sync="processOrdersDialog" size="full"
-            width="40%" :title="'订单处理'">
-            <h3 style="font-weight: 800;color: #000;">订单处理选择</h3>
+            width="40%" :title="'调度任务处理'">
+            <h3 style="font-weight: 800;color: #000;">调度任务处理选择</h3>
             <div class="select_list" style="margin-bottom: 15px;">
                 <div class="select_list_item" @click="selectType = t.id"
                     :class="{ 'select_active': t.id == selectType }" v-for="t in selectList" :key="t.id">
@@ -144,8 +144,8 @@
 
         <!-- 增派工单 -->
         <el-dialog class="orders_dialog process_orders_dialog" :visible.sync="addOrdersDialog" size="full" width="40%"
-            :title="'订单处理'">
-            <h3 style="font-weight: 800;color: #000;">订单处理选择</h3>
+            :title="'调度任务处理'">
+            <h3 style="font-weight: 800;color: #000;">调度任务处理选择</h3>
             <div class="select_list" style="margin-bottom: 15px;width: 50%;">
                 <div class="select_list_item" @click="selectType2 = t.id"
                     :class="{ 'select_active': t.id == selectType2 }" v-for="t in selectList2" :key="t.id">
@@ -319,7 +319,7 @@ export default {
                     width: 120,
                 },
                 {
-                    title: "订单创建时间",
+                    title: "调度任务创建时间",
                     field: "createTime",
                     align: "center",
                     width: 180,
@@ -336,7 +336,7 @@ export default {
             fallbackForm: {},
             fallbackDialog: false,
 
-            // 处理订单弹窗绑定的数据
+            // 处理调度任务弹窗绑定的数据
             // processOrderForm: {},
             processOrdersDialog: false,
             // 增派工单
@@ -390,7 +390,7 @@ export default {
                 this.getData()
             }
         },
-        // 处理订单按钮
+        // 处理调度任务按钮
         processOrders(e) {
             // 先打开弹窗 后重置弹窗数据
             new Promise((reslove, rej) => {
@@ -524,7 +524,7 @@ export default {
 }
 
 
-// 处理订单弹窗样式
+// 处理调度任务弹窗样式
 .process_orders_dialog {
 
     .select_list {

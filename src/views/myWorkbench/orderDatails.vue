@@ -9,7 +9,7 @@
 
                 <div class="order_base_info">
                     <div class="top_base">
-                        <div class="order_num"> 订单编号：{{ detailInfo.orderId }}</div>
+                        <div class="order_num"> 调度任务编号：{{ detailInfo.orderId }}</div>
                         <div class="order_state" style="margin-left: 8px;">
                             <el-tag :color="statusColorArr[detailInfo.status]"
                                 style="line-height: 28px; border: none;border-radius: 255px;" effect="dark">{{

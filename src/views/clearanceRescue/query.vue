@@ -1061,7 +1061,7 @@ export default {
           this.activeName = this.$route.query.tabName
         }
 
-        // 从订单跳过来
+        // 从调度任务跳过来
         if (this.$route.query.id) {
           this.formInline.id = this.$route.query.id
         }
@@ -1640,7 +1640,7 @@ export default {
       this.isMyView = false
       this.flag = false
 
-      // 如果是从订单页跳过来的 用完之后就删掉
+      // 如果是从调度任务页跳过来的 用完之后就删掉
       // if (this.$route.query.id) {
 
       //   this.formInline.id = undefined

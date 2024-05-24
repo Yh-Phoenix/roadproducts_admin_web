@@ -1,5 +1,5 @@
 import request from '@/utils/request'
-// 获取订单列表
+// 获取调度任务列表
 export function getOrderList(data) {
     return request({
         url: `/roadProducts/order/list`,
@@ -8,7 +8,7 @@ export function getOrderList(data) {
     })
 }
 
-// 撤回订单
+// 撤回调度任务
 export function orderCancel(data) {
     return request({
         url: `/roadProducts/order/cancel`,
@@ -18,7 +18,7 @@ export function orderCancel(data) {
 }
 
 
-// 订单详情
+// 调度任务详情
 export function getOrderDatails(orderId) {
     return request({
         url: `/roadProducts/order/${orderId}`,
@@ -44,7 +44,7 @@ export function availableResource(data) {
     })
 }
 
-// 转派订单
+// 转派调度任务
 export function transferOrder(data) {
     return request({
         url: `/roadProducts/order/transfer`,
@@ -53,7 +53,7 @@ export function transferOrder(data) {
     })
 }
 
-// 修改订单
+// 修改调度任务
 export function editOrder(data) {
     return request({
         url: `/roadProducts/order`,
