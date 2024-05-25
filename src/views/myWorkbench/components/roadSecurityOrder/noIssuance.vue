@@ -18,10 +18,10 @@
       </el-row> -->
 
       <el-row>
-        <el-form-item label="无需签发原因" prop="patrolNotAddReason" :rules="[
+        <el-form-item label="无需签发原因" prop="delayedReasonDesc" :rules="[
           {
             required: true,
-            message: '请选择',
+            message: '请填写无需签发原因',
             trigger: 'change',
           },
         ]">
@@ -35,7 +35,7 @@
 
     <el-row style="margin: 40px auto 20px;width: 80%;display: flex;justify-content: center;align-items: center;">
       <el-button @click="handlerClose">取消</el-button>
-      <el-button type="primary" @click="submitForm('formInline')">签发</el-button>
+      <el-button type="primary" @click="submitForm('formInline')">确认</el-button>
     </el-row>
   </div>
 </template>

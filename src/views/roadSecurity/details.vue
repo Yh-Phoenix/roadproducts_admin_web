@@ -50,6 +50,20 @@
       </div>
 
       <div>
+
+        <el-row>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">巡查类型:</div>
+                <div class="right">
+                  {{ detailInfo.patrolType == 1 ? '机动巡查' : detailInfo.patrolType == 2 ? '专项巡查' : '常规巡查' }}
+                </div>
+              </div>
+            </div>
+          </el-col>
+        </el-row>
+
         <el-row>
           <el-col :span="4">
             <div class="tb_list" style="margin-top: 0">
@@ -258,7 +272,7 @@
             <div class="tb_item">
               <div class="left">收车时间:</div>
               <div class="right" :title="detailInfo.endTime || item.endTime">{{ detailInfo.endTime || item.endTime
-              }}</div>
+                }}</div>
             </div>
           </el-col>
         </el-row>
@@ -312,7 +326,7 @@
           <el-col :span="24">
             <div class="tb_item">
               <div class="left">备注:</div>
-              <div class="right">{{detailInfo.remark || item.remark }}</div>
+              <div class="right">{{ detailInfo.remark || item.remark }}</div>
             </div>
           </el-col>
         </el-row>

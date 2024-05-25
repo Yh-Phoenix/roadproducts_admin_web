@@ -31,8 +31,8 @@
                   trigger: 'change',
                 },
               ]">
-                <el-select v-model="t.clearanceVehicle" clearable placeholder="请选择">
-                  <el-option v-for="item in vehiclesList" :key="item.id" :label="item.vehicleNo"
+                <el-select @change="vehicleChange($event, index)" v-model="t.clearanceVehicle" clearable placeholder="请选择">
+                  <el-option :disabled="item.isDisabled" v-for="item in vehiclesList" :key="item.id" :label="item.vehicleNo"
                     :value="item.vehicleNo"></el-option>
                 </el-select>
               </el-form-item>
@@ -45,8 +45,8 @@
                   trigger: 'change',
                 },
               ]">
-                <el-select v-model="t.clearanceDriverId" clearable placeholder="请选择">
-                  <el-option v-for="item in userList" :key="item.userId" :label="item.nickName"
+                <el-select @change="driverChange($event, index)" v-model="t.clearanceDriverId" clearable placeholder="请选择">
+                  <el-option :disabled="item.isDisabled" v-for="item in userList2" :key="item.userId" :label="item.nickName"
                     :value="item.userId"></el-option>
                 </el-select>
               </el-form-item>
@@ -64,7 +64,7 @@
               ]">
                 <el-select multiple @change="clearancePersonChange($event, index)" v-model="t.clearancePerson" clearable
                   placeholder="请选择">
-                  <el-option v-for="item in userList" :key="item.userId" :label="item.nickName"
+                  <el-option :disabled="item.isDisabled" v-for="item in userList" :key="item.userId" :label="item.nickName"
                     :value="item.userId"></el-option>
                 </el-select>
               </el-form-item>
@@ -79,12 +79,12 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label-width="100px" label="公司" prop="">
-              <el-input disabled v-model="propList.companyName" />
+              <el-input disabled v-model="userInfo.companyName" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label-width="100px" label="部门" prop="">
-              <el-input disabled v-model="propList.orgName" />
+              <el-input disabled v-model="userInfo.dept.deptName" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -148,7 +148,7 @@
 </template>
 
 <script>
-import { noFilterPersonnelVehicles, getDepartmentList } from '@/api/common'
+import { noFilterPersonnelVehicles, noFilterDepartmentList, reqRoadProductsList } from '@/api/common'
 import { availableResource } from '../../api/index'
 export default {
   props: {
@@ -166,6 +166,10 @@ export default {
   watch: {
     dataList: {
       handler(n) {
+        this.userInfo = this.$store.state.user.userInfo
+        if (this.userInfo.companyId == 99) {
+          this.userInfo.companyId = n.companyId
+        }
         this.propList = n;
         this.init()
       },
@@ -194,6 +198,8 @@ export default {
       vehiclesList: [],
       // 用户集合
       userList: [],
+      // 司机单独处理
+      userList2: [],
       // 当前登录账号的数据
       userInfo: {},
       // 部门数据
@@ -202,11 +208,63 @@ export default {
   },
 
   mounted() {
-    this.userInfo = this.$store.state.user.userInfo
+    // this.userInfo = this.$store.state.user.userInfo
 
   },
 
   methods: {
+    // 人员选择禁用处理
+    patrolUserChange(e, index) {
+      this.formInline.clearanceResourceList[index].clearancePerson = e || []
+      this.userList.map(t => {
+        t.isDisabled = false
+      })
+
+      this.formInline.clearanceResourceList.map(t => {
+        if (t.clearancePerson) {
+          this.userList.map(item => {
+            if (t.clearancePerson.includes(item.userId)) {
+              item.isDisabled = true
+            }
+          })
+        }
+      })
+
+    },
+    // 车辆选择禁用处理
+    vehicleChange(e, index) {
+      this.formInline.clearanceResourceList[index].clearanceVehicle = e || ''
+      this.vehiclesList.map(t => {
+        t.isDisabled = false
+      })
+
+      this.formInline.clearanceResourceList.map(t => {
+        if (t.clearanceVehicle) {
+          this.vehiclesList.map(item => {
+            if (item.vehicleNo == t.clearanceVehicle) {
+              item.isDisabled = true
+            }
+          })
+        }
+      })
+    },
+    // 司机选择
+    driverChange(e, index) {
+      this.formInline.clearanceResourceList[index].clearanceDriverId = e || ''
+      this.userList2.map(t => {
+        t.isDisabled = false
+      })
+
+      this.formInline.clearanceResourceList.map(t => {
+        if (t.clearanceDriverId) {
+          this.userList2.map(item => {
+            if (t.clearanceDriverId == item.userId) {
+              item.isDisabled = true
+            }
+          })
+        }
+      })
+    },
     // 重置
     resetForm(formName) {
       this.$refs[formName].resetFields();
@@ -254,6 +312,7 @@ export default {
               clearanceResourceList: params.clearanceResourceList,
               // 是否是增派
               isAdditional: 1,
+              isAvailable: true
             }
 
           } else { //社会救援
@@ -293,6 +352,8 @@ export default {
     },
     // 选择清障人员
     clearancePersonChange(e, index) {
+      this.patrolUserChange(e, index)
+
       // 当选择清障人员时 处理需要传的清障人员对象
       // 默认为空
       this.formInline.clearanceResourceList[index].clearancePersonList = []
@@ -328,15 +389,32 @@ export default {
 
     async init() {
       // 获取用户列表和车辆列表
-      let res = await noFilterPersonnelVehicles(this.propList.orgId, { VehicleClass: 2 })
-      this.vehiclesList = res.data.vehicles
+      let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 2 })
+      // this.vehiclesList = res.data.vehicles
       this.userList = res.data.users
+      this.userList2 = JSON.parse(JSON.stringify(res.data.users))
 
       // 获取部门列表
       this.orgList = []
-      let { data } = await getDepartmentList(this.propList.companyId);
+      let { data } = await noFilterDepartmentList(this.userInfo.companyId, { typeStr: '102,103' });
       this.orgList = data;
 
+      // 车辆列表接口换这个
+      let res2 = await reqRoadProductsList({
+        vehicleClass: 2,
+        companyId: this.userInfo.companyId
+      })
+      this.vehiclesList = res2.rows
+
+      this.vehiclesList.map(t => {
+        t.isDisabled = false
+      })
+      this.userList.map(t => {
+        t.isDisabled = false
+      })
+      this.userList2.map(t => {
+        t.isDisabled = false
+      })
 
     },
   },

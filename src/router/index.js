@@ -334,16 +334,29 @@ export const constantRoutes = [
     ]
   },
   // 我的工作菜单
+  {
+    path: '/myWorkbench',
+    component: Layout,
+    redirect: 'myWorkbench',
+    children: [
+      {
+        path: '/myWorkbench',
+        name: 'MyWorkbench',
+        component: () => import('@/views/myWorkbench'),
+        meta: { title: '我的工作', icon: 'a-gongzuotai4', affix: true }
+      },
+    ]
+  },
   // {
-  //   path: '/myWorkbench',
+  //   path: '/orderList',
   //   component: Layout,
-  //   redirect: 'myWorkbench',
+  //   redirect: 'orderList',
   //   children: [
   //     {
-  //       path: '/myWorkbench',
-  //       name: 'MyWorkbench',
-  //       component: () => import('@/views/myWorkbench'),
-  //       meta: { title: '我的工作', icon: 'a-gongzuotai4', affix: true }
+  //       path: '/orderList',
+  //       name: 'OrderList',
+  //       component: () => import('@/views/myWorkbench/orderManagement'),
+  //       meta: { title: '调度任务列表', icon: 'luchantaizhang', affix: true }
   //     },
   //   ]
   // },

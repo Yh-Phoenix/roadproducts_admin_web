@@ -58,7 +58,7 @@
                             <el-col :span="6">
                                 <el-row>
                                     <el-col :span="14">
-                                        <el-form-item  label="创建时间" prop="beginTime">
+                                        <el-form-item label="创建时间" prop="beginTime">
                                             <el-date-picker value-format="yyyy-MM-dd HH:mm:ss"
                                                 format="yyyy-MM-dd HH:mm:ss" style="width: 120px;margin-right: 8px;"
                                                 v-model="formInline.beginTime" type="datetime" placeholder="开始日期">
@@ -100,6 +100,17 @@
                     </div>
                 </template>
 
+                <template #eventDesc="{ row }">
+
+                    <div style="width: 99%;height: 60px;display: flex;justify-content: center;align-items: center;">
+                        <div :title="row.eventDesc"
+                            style="overflow:hidden;text-overflow: ellipsis; -webkit-line-clamp: 2;display: -webkit-box;-webkit-box-orient: vertical;">
+                            {{ row.eventDesc }}
+                        </div>
+                    </div>
+                </template>
+
+
                 <template #roadLocationDesc="{ row }">
                     {{ row.roadName }}-{{ row.roadDirection }}-k{{ row.stakeK }}+{{ row.stakeM }}
                 </template>
@@ -118,7 +129,7 @@
 
                 <template #option="{ row }">
                     <el-button type="text" @click="toDatalisView(row.orderId)">详情</el-button>
-                    <el-button v-if="[1, 2].includes(row.status)" type="text"
+                    <el-button v-if="[1, 2].includes(row.status) && onDuty" type="text"
                         @click="processOrders(row)">处理调度任务</el-button>
                     <el-button type="text" @click="openFallbackDialog(row)">退单</el-button>
                 </template>
@@ -132,7 +143,7 @@
             width="40%" :title="'调度任务处理'">
             <h3 style="font-weight: 800;color: #000;">调度任务处理选择</h3>
             <div class="select_list" style="margin-bottom: 15px;">
-                <div class="select_list_item" @click="selectType = t.id"
+                <div v-show="!t.hide" class="select_list_item" @click="selectType = t.id"
                     :class="{ 'select_active': t.id == selectType }" v-for="t in selectList" :key="t.id">
                     {{ t.label }}
                 </div>
@@ -210,7 +221,7 @@ const AddClearanceRescue = () => import("../components/addOrder/addClearanceResc
 const AddroadSecurity = () => import("../components/addOrder/addroadSecurity.vue");
 
 export default {
-    dicts: ["qzjy_qzlx","source_type"],
+    dicts: ["qzjy_qzlx", "source_type"],
     components: { ClearanceRescueOrder, RoadSecurityOrder, RoadSecurityNoIssuance, AddClearanceRescue, AddroadSecurity },
     data() {
         return {
@@ -267,18 +278,18 @@ export default {
                 datas: [],
             },
             columns: [
-                { type: 'seq', width: 70, title: "序号", align: "center", },
+                { type: 'seq', width: 50, title: "序号", align: "center", },
                 {
                     title: "公司名称",
                     field: "companyName",
                     align: "center",
-                    width: 200,
+                    width: 150,
                 },
                 {
                     title: "部门名称",
                     field: "orgName",
                     align: "center",
-                    width: 200,
+                    width: 150,
                 },
                 {
                     title: "信息来源",
@@ -291,13 +302,14 @@ export default {
                     // field: "orderType",
                     slots: { default: "orderType" },
                     align: "center",
-                    width: 100,
+                    width: 80,
                 },
                 {
                     title: "事件描述",
                     field: "eventDesc",
+                    slots: { default: "eventDesc" },
                     align: "center",
-                    width: 80,
+                    width: 220,
                 },
                 {
                     title: "位置信息",
@@ -346,15 +358,18 @@ export default {
                 {
                     label: '机动巡查工单签发',
                     id: 'RoadSecurityOrder',
+                    hide: false
                 },
                 {
                     label: '机动巡查无需签发',
                     id: 'RoadSecurityNoIssuance',
+                    hide: false
 
                 },
                 {
                     label: '清障救援工单签发',
                     id: 'ClearanceRescueOrder',
+                    hide: false
                 },
             ],
             selectType: 'RoadSecurityOrder',
@@ -371,13 +386,18 @@ export default {
             ],
             selectType2: 'AddroadSecurity',
 
-            popsList: {}
+            popsList: {},
+            // 是否在值班中
+            onDuty: false
         };
     },
 
     mounted() {
         this.getDptData()
         this.getData()
+        if (this.$store.state.user.userInfo.dutyStatus == 1 || this.$store.state.user.userInfo.admin) {
+            this.onDuty = true
+        }
     },
 
     methods: {
@@ -395,10 +415,26 @@ export default {
             // 先打开弹窗 后重置弹窗数据
             new Promise((reslove, rej) => {
                 this.popsList = e
+
                 // 待签发状态
                 if (e.status == 1) {
+
                     this.selectType = 'RoadSecurityOrder'
                     this.processOrdersDialog = true
+                    // 防止重复签发 如果已经有工单了 就证明已经签发过了
+                    if (e.patrolVehicleCount > 0) {
+                        this.selectList[0].hide = true
+                        this.selectList[1].hide = true
+                        this.selectType = 'ClearanceRescueOrder'
+
+                    }
+
+
+                    if (e.clearanceCount > 0) {
+                        this.selectList[2].hide = true
+                    }
+
+
                 } else if (e.status == 2) {//处理中状态(打开增派弹窗)
                     this.selectType2 = 'AddroadSecurity'
                     this.addOrdersDialog = true

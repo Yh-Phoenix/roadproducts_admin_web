@@ -31,9 +31,10 @@
                                     trigger: 'change',
                                 },
                             ]">
-                                <el-select multiple v-model="t.patrolUserId" clearable placeholder="请选择">
-                                    <el-option v-for="item in userList" :key="item.userId" :label="item.nickName"
-                                        :value="item.userId"></el-option>
+                                <el-select @change="patrolUserChange($event, index)" multiple v-model="t.patrolUserId"
+                                    clearable placeholder="请选择">
+                                    <el-option :disabled="item.isDisabled" v-for="item in userList" :key="item.userId"
+                                        :label="item.nickName" :value="item.userId"></el-option>
                                 </el-select>
                             </el-form-item>
                         </el-col>
@@ -46,9 +47,10 @@
                                     trigger: 'change',
                                 },
                             ]">
-                                <el-select v-model="t.patrolNub" clearable placeholder="请选择">
-                                    <el-option v-for="item in vehiclesList" :key="item.id" :label="item.vehicleNo"
-                                        :value="item.vehicleNo"></el-option>
+                                <el-select @change="vehicleChange($event, index)" v-model="t.patrolNub" clearable
+                                    placeholder="请选择">
+                                    <el-option :disabled="item.isDisabled" v-for="item in vehiclesList" :key="item.id"
+                                        :label="item.vehicleNo" :value="item.vehicleNo"></el-option>
                                 </el-select>
                             </el-form-item>
                         </el-col>
@@ -110,7 +112,7 @@
 </template>
 
 <script>
-import { noFilterPersonnelVehicles, getDepartmentList } from '@/api/common'
+import { noFilterPersonnelVehicles, noFilterDepartmentList, reqRoadProductsList } from '@/api/common'
 import { addReportInfo } from '@/api/roadSecurity/index'
 import { transferOrder } from '../../api/index'
 
@@ -131,6 +133,10 @@ export default {
     watch: {
         dataList: {
             handler(n) {
+                this.userInfo = this.$store.state.user.userInfo
+                if (this.userInfo.companyId == 99) {
+                    this.userInfo.companyId = n.companyId
+                }
                 this.propList = n;
                 this.init()
             },
@@ -158,7 +164,8 @@ export default {
             vehiclesList: [],
             // 用户集合
             userList: [],
-
+            // 当前登录账号的数据
+            userInfo: {},
             orgList: [],
         };
     },
@@ -168,6 +175,41 @@ export default {
     },
 
     methods: {
+        // 人员选择禁用处理
+        patrolUserChange(e, index) {
+            this.formInline.roadSecurity[index].patrolUserId = e || []
+            this.userList.map(t => {
+                t.isDisabled = false
+            })
+
+            this.formInline.roadSecurity.map(t => {
+                if (t.patrolUserId) {
+                    this.userList.map(item => {
+                        if (t.patrolUserId.includes(item.userId)) {
+                            item.isDisabled = true
+                        }
+                    })
+                }
+            })
+
+        },
+        // 车辆选择禁用处理
+        vehicleChange(e, index) {
+            this.formInline.roadSecurity[index].patrolNub = e || ''
+            this.vehiclesList.map(t => {
+                t.isDisabled = false
+            })
+
+            this.formInline.roadSecurity.map(t => {
+                if (t.patrolNub) {
+                    this.vehiclesList.map(item => {
+                        if (item.vehicleNo == t.patrolNub) {
+                            item.isDisabled = true
+                        }
+                    })
+                }
+            })
+        },
 
         // 提交
         submitForm(formName) {
@@ -295,15 +337,35 @@ export default {
         },
 
         async init() {
+
             // 获取用户列表和车辆列表
-            let res = await noFilterPersonnelVehicles(this.propList.orgId, { VehicleClass: 1 })
-            this.vehiclesList = res.data.vehicles
+            let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 1 })
             this.userList = res.data.users
+
+            // console.log(this.userInfo);
 
             // 获取部门列表
             this.orgList = []
-            let { data } = await getDepartmentList(this.propList.companyId);
+            let { data } = await noFilterDepartmentList(this.userInfo.companyId, { typeStr: '104,101,103' });
             this.orgList = data;
+            // console.log(data);
+
+            // 车辆列表接口换这个
+            let res2 = await reqRoadProductsList({
+                vehicleClass: 1,
+                companyId: this.userInfo.companyId
+            })
+            this.vehiclesList = res2.rows
+
+            this.vehiclesList.map(t => {
+                t.isDisabled = false
+            })
+            this.userList.map(t => {
+                t.isDisabled = false
+            })
+
+            // this.roadSecurity[0].vehiclesList = JSON.parse(JSON.stringify(this.vehiclesList))
+
 
         },
 
