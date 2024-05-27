@@ -63,7 +63,7 @@
                 </el-row>
 
                 <el-row style="margin-bottom: 10px;">
-                    <el-button type="primary" @click="addNew">添加</el-button>
+                    <!-- <el-button type="primary" @click="addNew">添加</el-button> -->
                     <el-button type="primary" @click="handleDelete(deleteList)"
                         v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
                     <el-button type="primary" @click="exportDoc"
@@ -254,8 +254,8 @@ export default {
                 datas: [],
             },
             columns: [
-                // { type: 'checkbox', width: 50, align: "center", fixed: "left", },
-                // { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+                { type: 'checkbox', width: 50, align: "center", fixed: "left", },
+                { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
                 {
                     title: "订单编号",
                     field: "businessId",

@@ -26,4 +26,22 @@ export function monthTotalList(data) {
     method: 'post',
     data: data
   })
+}
+
+// 路网巡查-统计分析-头部
+export function statTotal(data) {
+  return request({
+    url: '/statistics/xc/statTotal',
+    method: 'post',
+    data: data
+  })
+} 
+
+// 路网巡查-统计分析-巡查详情
+export function statList(data) {
+  return request({
+    url: '/statistics/xc/statList',
+    method: 'post',
+    data: data
+  })
 } 
