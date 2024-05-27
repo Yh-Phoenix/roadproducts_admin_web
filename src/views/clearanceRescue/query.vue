@@ -106,8 +106,8 @@
             <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
             <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
-              format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;" v-model="formInline.departureBeginTime"
-              type="datetime" placeholder="开始日期">
+              format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;"
+              v-model="formInline.departureBeginTime" type="datetime" placeholder="开始日期">
             </el-date-picker>
             <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
               format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;" v-model="formInline.departureEndTime"
@@ -187,7 +187,7 @@
 
 
           <template #rescuedWreckerNumber="{ row }">
-            <div v-for="(item, index) in  row.rescueVehicleList" :key="index">
+            <div v-for="(item, index) in row.rescueVehicleList" :key="index">
               {{ item.rescuedWreckerNumber }}
             </div>
           </template>
@@ -223,13 +223,13 @@
 
               <!-- 清障中队 副中队审核 -->
               <el-col :span="8" v-if="row.status == '5'">
-                <el-button v-hasrole="['qz_zz','qz_fzz']"  v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                <el-button v-hasrole="['qz_zz', 'qz_fzz']" v-hasPermi="['clearanceRescue:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
               <!-- 大队长审核 -->
               <el-col :span="8" v-if="row.status == '13'">
-                <el-button v-hasrole="['ddz_qz']"  v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                <el-button v-hasrole="['ddz_qz']" v-hasPermi="['clearanceRescue:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
@@ -251,7 +251,8 @@
           </template>
 
           <template #status="{ row }">
-            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
+            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName
+              }}</el-tag>
           </template>
           <!-- 清障车信息 -->
           <template #wreckerNumber="{ row }">
@@ -346,12 +347,12 @@
                 <el-input style="width: 450px;" v-model="item.remark" placeholder="请输入修改金额原因"></el-input>
               </el-form-item>
               <el-form-item label="其他救援费用">
-                <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i slot="suffix"
-                    style="font-style:normal;margin-right: 10px;">元</i></el-input>
+                <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i
+                    slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>
               </el-form-item>
               <el-form-item label="当前车辆总计">
-                <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i slot="suffix"
-                    style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
+                <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i
+                    slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
               </el-form-item>
             </div>
             <div>
@@ -420,7 +421,8 @@
                 <el-col :span="10">
                   <span style="color:#999;"> 清障位置：</span>
                   <span style="color:#111;">
-                    {{ detailsDialogData.section }} k{{ detailsDialogData.locationKm }}+{{ detailsDialogData.locationM }}
+                    {{ detailsDialogData.section }} k{{ detailsDialogData.locationKm }}+{{ detailsDialogData.locationM
+                    }}
                   </span>
                 </el-col>
 
@@ -483,7 +485,7 @@
 
               <el-row v-if="detailsDialogData.status == 0">
 
-                <el-row style="margin-bottom: 15px;" v-for=" t  in  detailsDialogData.clearanceVehicleList " :key="t.id">
+                <el-row style="margin-bottom: 15px;" v-for=" t in detailsDialogData.clearanceVehicleList " :key="t.id">
                   <el-col :span="10">
                     <span style="color:#999;"> 清障人员：</span>
                     <span style="color:#111;">
@@ -548,7 +550,7 @@
                 被救援车辆信息
               </div>
 
-              <el-row style="margin: 15px 0; " v-for=" item  in  detailsDialogData.rescueVehicleList " :key="item.id">
+              <el-row style="margin: 15px 0; " v-for=" item in detailsDialogData.rescueVehicleList " :key="item.id">
                 <el-col :span="10">
                   <span style="color:#999;"> 被救援人员姓名：</span>
                   <span style="color:#111;">
@@ -777,6 +779,7 @@ export default {
       videoMap: {},
       formInline: {
         timeType: 'MONTH',
+        id: undefined
         // companyId: "",
         // orgId: "",
         // roadId: "",
@@ -792,7 +795,7 @@ export default {
         // optReturn: undefined,
         // createBeginTime: undefined,
         // createEndTime: undefined,
-        // statusList: []
+        // statusList: [],
       },
       // 是否空驶选择列表
       isEmptyList: [
@@ -982,6 +985,9 @@ export default {
     // if(this.$route.query.qzlxType){
     //   this.formInline.qzlxType = this.$route.query.qzlxType
     // }
+
+
+
     this.getParams()
     this.tableHeight = window.innerHeight - 290
     this.flag = true
@@ -1053,6 +1059,11 @@ export default {
         // 跳转到日报
         if (this.$route.query.tabName) {
           this.activeName = this.$route.query.tabName
+        }
+
+        // 从调度任务跳过来
+        if (this.$route.query.id) {
+          this.formInline.id = this.$route.query.id
         }
 
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
@@ -1592,7 +1603,7 @@ export default {
         // } else {
         //   item.personList = item.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
         // }
-        
+
         if (item.nodeList && item.nodeList.length > 0) {
           item.nodeList.map((item1) => {
             if (item1.rStatus == 1 && item1.optNotDrive) {
@@ -1628,6 +1639,13 @@ export default {
       this.table.loading = false;
       this.isMyView = false
       this.flag = false
+
+      // 如果是从调度任务页跳过来的 用完之后就删掉
+      // if (this.$route.query.id) {
+
+      //   this.formInline.id = undefined
+      // }
+
     },
   },
   computed: {
