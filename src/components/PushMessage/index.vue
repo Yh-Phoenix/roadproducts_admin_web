@@ -116,7 +116,7 @@ export default {
 
 
                 // 获取消息条数 
-                getMessageNoticeNum({ businessTypeList: 'NEW_FILE,XT' }).then(res => {
+                getMessageNoticeNum({ businessType: 'NEW_FILE,XT' }).then(res => {
                     // 更新右上角小铃铛未读消息
                     store.commit('modifyMessageNoticeNum', res.data)
                 })
@@ -157,7 +157,7 @@ export default {
             setMessageNoticeState(data.id).then(res => {
                 if (res.code == 200) {
                     // 获取消息条数 
-                    getMessageNoticeNum({ businessTypeList: 'NEW_FILE,XT' }).then(res => {
+                    getMessageNoticeNum({ businessType: 'NEW_FILE,XT' }).then(res => {
                         // 更新右上角小铃铛未读消息
                         store.commit('modifyMessageNoticeNum', res.data)
                     })
