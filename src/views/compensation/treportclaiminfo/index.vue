@@ -871,7 +871,7 @@ export default {
           }
           let str1 =
             str +
-            `向${this.ruleForm.accidentDir}方向-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+            `${this.ruleForm.accidentDir}方向-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
           this.$set(this.ruleForm, "accidentDesc", str1);
           break;
         case "2":

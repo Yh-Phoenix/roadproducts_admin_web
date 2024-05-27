@@ -30,14 +30,14 @@
         <el-row>
           <el-col :span="8">
             <el-form-item class="w_250" label="事件时间" prop="fsTime">
-              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.fsTime" type="datetime" format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm"
-                placeholder="选择日期时间">
+              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.fsTime" type="datetime"
+                format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
           <el-col :span="16">
             <el-form-item class="w_1" label="事件地点" prop="address">
-              <el-input v-model="ruleForm.address" placeholder="请输入内容"></el-input>
+              <el-input @input="$forceUpdate()" v-model="ruleForm.address" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -570,7 +570,7 @@ export default {
       loading: true,
       // 现场有无变动 1-有 0-无
       isChange: "1",
-      ruleForm: { cbrPerson: undefined },
+      ruleForm: { cbrPerson: undefined, address: undefined },
       rules: {
         address: [{ required: true, message: "请填写", trigger: "blur" }],
 
@@ -774,6 +774,8 @@ export default {
           let params = JSON.parse(JSON.stringify(this.ruleForm));
 
           let baseData = JSON.parse(JSON.stringify(params.baseData))
+          baseData.accidentLocation = params.address
+          baseData.accidentTime = params.fsTime
 
           // 处理承办人
           delete params.cbrPerson;

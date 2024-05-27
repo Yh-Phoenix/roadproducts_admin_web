@@ -305,8 +305,8 @@
                   <span style="border:none">驶</span>
                 </span>
                 <div style="flex:14;">
-                  <div style="text-align: left;">
-                    说明：
+                  <div style="text-align: left;padding: 8px;">
+                    说明：{{ kongShiRemark }}
                   </div>
                 </div>
               </div>
@@ -356,8 +356,8 @@
               </div>
               <div class="th1 th10">
                 <div class="imgx" style="flex:8">
-                  <img :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', }" :key="img.id" v-for="img in info.ddimg"
-                    :src="imgUrl + img.fileUrl" alt="">
+                  <img :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', }" :key="img.id"
+                    v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
                   <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
                                                                                               <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
                 </div>
@@ -436,6 +436,9 @@ export default {
       zhongShiCost: '',
       // 吊车总费用计算
       craneCost: 0,
+      // 空驶备注
+      kongShiRemark: ''
+
 
     };
   },
@@ -469,7 +472,7 @@ export default {
     },
 
     // 修改图片显示
-    changePhoto(dataArr=[]) {
+    changePhoto(dataArr = []) {
 
       let flag = false
 
@@ -519,7 +522,7 @@ export default {
       this.info.xcimg = this.changePhoto(this.info.nodeList?.filter(e => e.rStatus == 3)[0]?.fileList)
       this.info.jsimg = this.changePhoto(this.info.nodeList?.filter(e => e.rStatus == 4)[0]?.fileList)
 
-       
+
 
 
 
@@ -532,8 +535,8 @@ export default {
         this.check.push(4)
       }
 
-    // 添加事故类型 1-事故  2-故障
-    if (this.info.clearanceType) {
+      // 添加事故类型 1-事故  2-故障
+      if (this.info.clearanceType) {
         this.check.push(this.info.clearanceType)
       }
 
@@ -595,6 +598,9 @@ export default {
       this.info.nodeList.map(t => {
         if (t.optNotDrive == 1 && t.rStatus == 1) {
           this.kongShiCost = 0
+          this.kongShiRemark = t.remark
+        } else if (t.optNotDrive == 1 && t.rStatus == 2) {
+          this.kongShiRemark = t.remark
         } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
           this.kongShiCost = this.info.qzfwf
         } else {

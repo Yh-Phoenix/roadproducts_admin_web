@@ -48,7 +48,7 @@
 
             <div class="img-box">
 
-                <p>路产损失前景照片：</p>
+                <p>路产损失全景照片：</p>
 
                 <div class="img-list" v-if="data && data.images3 && data.images3.length > 0">
                     <el-image v-for="img in data.images3" :key="img.id"
