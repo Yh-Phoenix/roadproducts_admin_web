@@ -91,7 +91,17 @@ export default {
           this.userInfo.companyId = n.companyId
         }
         this.propList = n;
-        this.init()
+        this.propList.signer = this.userInfo.nickName
+        this.propList.signerId = this.userInfo.userId
+        this.propList.locationTypeDesc = n.roadLocationTypeDesc
+        this.propList.roadLocationType = n.roadLocationType
+        this.propList.patrolRoadName = n.roadName
+        this.propList.patrolDirection = n.roadDirection
+        this.propList.locationKm = n.stakeK
+        this.propList.locationM = n.stakeM
+        this.propList.sourceTypeDesc = n.sourceTypeDesc
+        this.propList.locationM = n.stakeM
+
       },
       immediate: true
     },
@@ -122,6 +132,7 @@ export default {
   },
 
   mounted() {
+    this.init()
 
   },
 
@@ -203,7 +214,7 @@ export default {
 
 
 
-            let promise = addReportInfo(newParams).then(res => {
+            let promise = addReportInfo({...this.propList,...newParams}).then(res => {
               if (res.code == 200) {
                 // 请求成功就返回一个 状态为fulfilled的promise(即成功状态)
                 return Promise.resolve();
@@ -259,16 +270,16 @@ export default {
 
     async init() {
       // 获取用户列表和车辆列表
-      let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 1 })
+      let res = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 1 })
       // this.vehiclesList = res.data.vehicles
-      this.userList = res.data.users
+      this.userList = res.data.users.filter(t => t.workStatus != 1)
 
       // 车辆列表接口换这个
       let res2 = await reqRoadProductsList({
         vehicleClass: 1,
         companyId: this.userInfo.companyId
       })
-      this.vehiclesList = res2.rows
+      this.vehiclesList = res2.rows.filter(t =>  t.dutyStatus != 1 )
 
       this.vehiclesList.map(t => {
         t.isDisabled = false

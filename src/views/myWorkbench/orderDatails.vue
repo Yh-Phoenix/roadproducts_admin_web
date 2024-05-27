@@ -47,7 +47,10 @@
                             事件描述：{{ detailInfo.eventDesc }}
                         </div>
 
-                        <div class="info_item ">
+                        <div class="info_item " v-if="detailInfo.sourceType == 2">
+                            报警人：{{ detailInfo.callerName }}-{{ detailInfo.callerPhone }}
+                        </div>
+                        <div class="info_item " v-else>
                             报警人：{{ detailInfo.callerName }}-{{ detailInfo.callerPhone }}
                         </div>
 
@@ -73,10 +76,10 @@
                             <el-col :span="24" style="margin-top: 8px;">
                                 <el-row>
                                     <el-col :span="12">
-                                        值班人员：<span style="color: #000;">{{ t.userName }}</span>
+                                        值班人员：<span style="color: #000;">{{ t.dutyUserName }}</span>
                                     </el-col>
                                     <el-col :span="12">
-                                        联系电话：<span style="color: #000;">{{ t.userPhone }}</span>
+                                        联系电话：<span style="color: #000;">{{ t.dutyUserPhone }}</span>
                                     </el-col>
                                 </el-row>
                             </el-col>
@@ -89,7 +92,8 @@
                             被救援信息
                         </div>
 
-                        <el-row style="padding: 0 25px;width: 90%;" v-for="(t, i) in detailInfo.rescuedVehiclelist">
+                        <el-row style="padding: 0 25px 15px;width: 90%;"
+                            v-for="(t, i) in detailInfo.rescuedVehicleList">
                             <el-col :span="10">
                                 被救援人员#{{ i + 1 }}：<span style="color: #000;">{{ t.rescuedName }}-{{ t.rescuedPhone
                                     }}</span>
@@ -130,7 +134,7 @@
                 机动巡查工单
             </div>
 
-            <el-row style="padding: 10px 20px;">
+            <el-row style="padding: 10px 20px;" v-if="detailInfo.patrolCount != -1">
                 <el-table v-if="!loading" border stripe :data="detailInfo.patrolList">
                     <el-table-column type="index" width="70" label="序号" align="center" />
                     <el-table-column label="公司" prop="companyDesc" align="center" />
@@ -173,6 +177,10 @@
                 </el-table>
             </el-row>
 
+            <el-row style="padding: 10px 20px 20px;font-size: 18px; " v-else>
+                <div style="margin: 0 auto;text-align: center;width: 80%;">该订单无需派发</div>
+            </el-row>
+
         </div>
 
         <div class="model_card">
@@ -180,7 +188,7 @@
                 清障救援工单
             </div>
 
-            <el-row style="padding: 10px 20px;">
+            <el-row style="padding: 10px 20px;" v-if="detailInfo.clearanceCount != -1">
                 <el-table v-if="!loading" border stripe :data="detailInfo.clearanceList">
                     <el-table-column type="index" width="70" label="序号" align="center" />
                     <el-table-column label="公司" prop="company" align="center" />
@@ -199,18 +207,22 @@
 
                     <el-table-column width="140" label="拖行里程(分钟)" prop="" align="center">
                         <template slot-scope="scope">
-                            {{ detailInfo.trailerMileage }}
+                            {{ scope.row.rescueCostList && scope.row.rescueCostList && scope.row.rescueCostList[0] &&
+                                scope.row.rescueCostList[0].trailerMileage }}
                         </template>
 
                     </el-table-column>
                     <el-table-column width="140" label="清障应收金额(元)" prop="" align="center">
                         <template slot-scope="scope">
-                            {{ detailInfo.receivableAmount }}
+                            {{ scope.row.rescueCostList && scope.row.rescueCostList && scope.row.rescueCostList[0] &&
+                                scope.row.rescueCostList[0].totalCost }}
                         </template>
                     </el-table-column>
                     <el-table-column width="140" label="清障实收金额(元)" prop="" align="center">
                         <template slot-scope="scope">
-                            {{ detailInfo.receivedAmount }}
+                            {{ scope.row.rescueCostList && scope.row.rescueCostList && scope.row.rescueCostList[0] &&
+                                scope.row.rescueCostList[0].isChargeFees == 1 ? scope.row.rescueCostList[0].totalCost:0 }}
+
                         </template>
                     </el-table-column>
                     <el-table-column width="120" label="工单状态" prop="statusName" align="center">
@@ -234,6 +246,10 @@
                         </template>
                     </el-table-column>
                 </el-table>
+            </el-row>
+
+            <el-row style="padding: 10px 20px 20px;font-size: 18px; " v-else>
+                <div style="margin: 0 auto;text-align: center;width: 80%;">该订单无需派发</div>
             </el-row>
 
         </div>
@@ -302,6 +318,7 @@ export default {
             this.loading = true
             let { data } = await getOrderDatails(this.$route.query.id)
             this.detailInfo = data
+            // console.log(data.rescuedVehicleList);
             this.loading = false
 
         },

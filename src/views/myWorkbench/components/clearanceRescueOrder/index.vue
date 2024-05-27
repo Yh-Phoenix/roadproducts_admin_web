@@ -217,7 +217,7 @@
                                 },
                             ]">
                                 <el-select v-model="formInline.deptContact" clearable placeholder="请选择">
-                                    <el-option v-for="item in userList" :key="item.userId" :label="item.nickName"
+                                    <el-option v-for="item in userList3" :key="item.userId" :label="item.nickName"
                                         :value="item.userId"></el-option>
                                 </el-select>
                             </el-form-item>
@@ -274,7 +274,10 @@
             <el-row
                 style="margin: 40px auto 20px;width: 80%;display: flex;justify-content: center;align-items: center;">
                 <el-button @click="handlerClose">取消</el-button>
-                <el-button type="primary" @click="submitForm('formInline')">签发</el-button>
+                <el-button type="primary" @click="submitForm('formInline')">
+                    {{ (formInline.isDelayed == 0 && formInline.isAvailable == 0 &&
+                        formInline.rescueType == 1) ? '预签发' : (formInline.isDelayed == 0 && formInline.isAvailable == 0 &&
+                            formInline.rescueType == 2) ? '转单' : '签发' }}</el-button>
             </el-row>
         </el-form>
     </div>
@@ -362,6 +365,7 @@ export default {
             userList: [],
             // 司机单独处理
             userList2: [],
+            userList3: [],
             // 当前登录账号的数据
             userInfo: {},
             // 部门数据
@@ -570,7 +574,9 @@ export default {
                                 orderId: this.propList.orderId,
                                 isAvailable: params.isAvailable == 1 ? true : false,
                                 waitReason: params.waitReason,
-                                transferDeptId: params.transferDeptId
+                                transferDeptId: params.transferDeptId,
+                                ability: '@qz'
+
                             }
 
                             // 转派接口
@@ -642,15 +648,14 @@ export default {
 
         async init() {
             // 获取用户列表和车辆列表
-            let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 2 })
-            // this.vehiclesList = res.data.vehicles
-            this.userList = res.data.users
-            this.userList2 = JSON.parse(JSON.stringify(res.data.users))
+            // let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 2 })
+            // this.userList = res.data.users.filter(t => t.workStatus != 1)
 
 
             // 获取部门列表
             this.orgList = []
             let { data } = await noFilterDepartmentList(this.userInfo.companyId, { typeStr: '102,103' });
+
             this.orgList = data;
 
 
@@ -660,7 +665,17 @@ export default {
                 vehicleClass: 2,
                 companyId: this.userInfo.companyId
             })
-            this.vehiclesList = res2.rows
+            this.vehiclesList = res2.rows.filter(t => t.dutyStatus != 1)
+
+            // 本中队联系人列表(只能选本中队的)
+            let res3 = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 2 })
+
+            this.userList3 = res3.data.users
+            this.userList2 = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
+            this.userList = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
+
+
+
 
             this.vehiclesList.map(t => {
                 t.isDisabled = false

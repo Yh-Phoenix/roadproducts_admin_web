@@ -31,9 +31,10 @@
                   trigger: 'change',
                 },
               ]">
-                <el-select @change="vehicleChange($event, index)" v-model="t.clearanceVehicle" clearable placeholder="请选择">
-                  <el-option :disabled="item.isDisabled" v-for="item in vehiclesList" :key="item.id" :label="item.vehicleNo"
-                    :value="item.vehicleNo"></el-option>
+                <el-select @change="vehicleChange($event, index)" v-model="t.clearanceVehicle" clearable
+                  placeholder="请选择">
+                  <el-option :disabled="item.isDisabled" v-for="item in vehiclesList" :key="item.id"
+                    :label="item.vehicleNo" :value="item.vehicleNo"></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
@@ -45,9 +46,10 @@
                   trigger: 'change',
                 },
               ]">
-                <el-select @change="driverChange($event, index)" v-model="t.clearanceDriverId" clearable placeholder="请选择">
-                  <el-option :disabled="item.isDisabled" v-for="item in userList2" :key="item.userId" :label="item.nickName"
-                    :value="item.userId"></el-option>
+                <el-select @change="driverChange($event, index)" v-model="t.clearanceDriverId" clearable
+                  placeholder="请选择">
+                  <el-option :disabled="item.isDisabled" v-for="item in userList2" :key="item.userId"
+                    :label="item.nickName" :value="item.userId"></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
@@ -64,8 +66,8 @@
               ]">
                 <el-select multiple @change="clearancePersonChange($event, index)" v-model="t.clearancePerson" clearable
                   placeholder="请选择">
-                  <el-option :disabled="item.isDisabled" v-for="item in userList" :key="item.userId" :label="item.nickName"
-                    :value="item.userId"></el-option>
+                  <el-option :disabled="item.isDisabled" v-for="item in userList" :key="item.userId"
+                    :label="item.nickName" :value="item.userId"></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
@@ -104,7 +106,7 @@
               },
             ]">
               <el-select v-model="formInline.deptContact" clearable placeholder="请选择">
-                <el-option v-for="item in userList" :key="item.userId" :label="item.nickName"
+                <el-option v-for="item in userList3" :key="item.userId" :label="item.nickName"
                   :value="item.userId"></el-option>
               </el-select>
             </el-form-item>
@@ -200,6 +202,7 @@ export default {
       userList: [],
       // 司机单独处理
       userList2: [],
+      userList3:[],
       // 当前登录账号的数据
       userInfo: {},
       // 部门数据
@@ -389,10 +392,8 @@ export default {
 
     async init() {
       // 获取用户列表和车辆列表
-      let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 2 })
-      // this.vehiclesList = res.data.vehicles
-      this.userList = res.data.users
-      this.userList2 = JSON.parse(JSON.stringify(res.data.users))
+      // let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 2 })
+      // this.userList = res.data.users
 
       // 获取部门列表
       this.orgList = []
@@ -404,7 +405,15 @@ export default {
         vehicleClass: 2,
         companyId: this.userInfo.companyId
       })
-      this.vehiclesList = res2.rows
+
+      // 本中队联系人列表(只能选本中队的)
+      let res3 = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 2 })
+
+      this.userList3 = res3.data.users
+      this.userList2 = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
+      this.userList = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
+
+      this.vehiclesList = res2.rows.filter(t =>  t.dutyStatus != 1 )
 
       this.vehiclesList.map(t => {
         t.isDisabled = false

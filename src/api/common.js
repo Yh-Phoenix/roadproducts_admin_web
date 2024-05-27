@@ -43,7 +43,7 @@ export function deptManagementRoadList(data) {
 // 获取部门列表 不需要过滤  不同公司的账号也可以获取(联级数据)
 export function noFilterDepartmentList(ancestors, data) {
   return request({
-    url: `/system/dept/getAllOrgTree?ancestors=${ancestors}&typeStr=${data.typeStr}`,
+    url: `/system/dept/getAllOrgTree?ancestors=${ancestors}&typeStr=${data && data.typeStr ? data.typeStr : ''}`,
     method: 'get',
   })
 }

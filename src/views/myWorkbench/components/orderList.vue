@@ -122,16 +122,14 @@
 
                 <template #status="{ row }">
                     <el-tag :color="statusColorArr[row.status]" style="border: none;border-radius: 255px;"
-                        effect="dark">{{ row.statusName ||
-                            setStatusName(row.status)
-                        }}</el-tag>
+                        effect="dark">{{ row.statusDesc }}</el-tag>
                 </template>
 
                 <template #option="{ row }">
                     <el-button type="text" @click="toDatalisView(row.orderId)">详情</el-button>
                     <el-button v-if="[1, 2].includes(row.status) && onDuty" type="text"
                         @click="processOrders(row)">处理调度任务</el-button>
-                    <el-button type="text" @click="openFallbackDialog(row)">退单</el-button>
+                    <el-button v-if="onDuty" type="text" @click="openFallbackDialog(row)">退单</el-button>
                 </template>
 
             </vxe-grid>
@@ -149,8 +147,8 @@
                 </div>
             </div>
 
-            <component @close="closeDialog" :dataList="popsList" :ref="selectType" :is="selectType"
-                :show.sync="processOrdersDialog"></component>
+            <component :detailInfo="detailInfo" @close="closeDialog" :dataList="popsList" :ref="selectType"
+                :is="selectType" :show.sync="processOrdersDialog"></component>
         </el-dialog>
 
         <!-- 增派工单 -->
@@ -164,8 +162,8 @@
                 </div>
             </div>
 
-            <component @close="closeDialog" :dataList="popsList" :ref="selectType2" :is="selectType2"
-                :show.sync="addOrdersDialog"></component>
+            <component :detailInfo="detailInfo" @close="closeDialog" :dataList="popsList" :ref="selectType2"
+                :is="selectType2" :show.sync="addOrdersDialog"></component>
         </el-dialog>
 
 
@@ -213,7 +211,7 @@ import {
     getDeptListByUser,
     getDepartmentList,
 } from "@/api/common.js";
-import { getOrderList, orderCancel } from "../api/index"
+import { getOrderList, orderCancel, getOrderDatails } from "../api/index"
 const ClearanceRescueOrder = () => import("../components/clearanceRescueOrder/index.vue");
 const RoadSecurityOrder = () => import("../components/roadSecurityOrder/index.vue");
 const RoadSecurityNoIssuance = () => import("../components/roadSecurityOrder/noIssuance.vue");
@@ -388,13 +386,15 @@ export default {
 
             popsList: {},
             // 是否在值班中
-            onDuty: false
+            onDuty: false,
+            detailInfo: {}
         };
     },
 
     mounted() {
         this.getDptData()
         this.getData()
+        // console.log(this.$store.state.user.userInfo);
         if (this.$store.state.user.userInfo.dutyStatus == 1 || this.$store.state.user.userInfo.admin) {
             this.onDuty = true
         }
@@ -418,28 +418,49 @@ export default {
 
                 // 待签发状态
                 if (e.status == 1) {
+                    let abilityArr = e.ability.split('@')
 
-                    this.selectType = 'RoadSecurityOrder'
                     this.processOrdersDialog = true
-                    // 防止重复签发 如果已经有工单了 就证明已经签发过了
-                    if (e.patrolVehicleCount > 0) {
-                        this.selectList[0].hide = true
-                        this.selectList[1].hide = true
+
+                    // 先全部隐藏
+                    this.selectList.map(t => {
+                        t.hide = true
+                    })
+
+                    // 防止重复签发 如果有该能力 就显示对应的签发模块
+                    if (abilityArr.includes('qz')) {
+
+                        this.selectList[2].hide = false
                         this.selectType = 'ClearanceRescueOrder'
 
                     }
 
 
-                    if (e.clearanceCount > 0) {
-                        this.selectList[2].hide = true
+                    if (abilityArr.includes('xc')) {
+                        this.selectList[0].hide = false
+                        this.selectList[1].hide = false
+                        this.selectType = 'RoadSecurityOrder'
                     }
+
 
 
                 } else if (e.status == 2) {//处理中状态(打开增派弹窗)
                     this.selectType2 = 'AddroadSecurity'
                     this.addOrdersDialog = true
                 }
-                reslove()
+
+                getOrderDatails(e.orderId).then(res => {
+                    this.detailInfo = res.data
+                    // 初始化一下
+                    // let currentRef = e.status == 1 ? this.selectType : e.status == 1 ? this.selectList2 : undefined
+                    // if (currentRef) {
+                    //     this.$refs[currentRef].init()
+                    // }
+
+                    reslove()
+
+                })
+
             }).then(res => {
                 let refName = e.status == 1 ? this.selectType : e.status == 2 ? this.selectType2 : ''
                 this.$refs[refName].resetForm("formInline");
@@ -481,10 +502,10 @@ export default {
         },
 
         // 状态名
-        setStatusName(index) {
-            let arr = ['等待派发', '执行中', '已完结', '退单确认', '已退单',]
-            return arr[index - 1]
-        },
+        // setStatusName(index) {
+        //     let arr = ['等待派发', '执行中', '已完结', '退单确认', '已退单',]
+        //     return arr[index - 1]
+        // },
 
         resetForm(formName) {
             this.$refs[formName].resetFields();

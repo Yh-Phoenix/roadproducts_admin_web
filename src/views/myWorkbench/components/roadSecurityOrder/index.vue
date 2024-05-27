@@ -105,7 +105,9 @@
             <el-row
                 style="margin: 40px auto 20px;width: 80%;display: flex;justify-content: center;align-items: center;">
                 <el-button @click="handlerClose">取消</el-button>
-                <el-button type="primary" @click="submitForm('formInline')">签发</el-button>
+                <el-button type="primary" @click="submitForm('formInline')"> {{ formInline.isAvailable == 1 ? '签发' :
+                    '转单' }}
+                </el-button>
             </el-row>
         </el-form>
     </div>
@@ -125,6 +127,12 @@ export default {
                 return {};
             },
         },
+        detailInfo: {
+            type: Object,
+            default: () => {
+                return {};
+            },
+        },
         // 关闭页面
         close: {
             type: Function
@@ -134,14 +142,31 @@ export default {
         dataList: {
             handler(n) {
                 this.userInfo = this.$store.state.user.userInfo
+
                 if (this.userInfo.companyId == 99) {
                     this.userInfo.companyId = n.companyId
                 }
                 this.propList = n;
-                this.init()
+                this.propList.signer = this.userInfo.nickName
+                this.propList.signerId = this.userInfo.userId
+                this.propList.locationTypeDesc = n.roadLocationTypeDesc
+                this.propList.roadLocationType = n.roadLocationType
+                this.propList.patrolRoadName = n.roadName
+                this.propList.patrolDirection = n.roadDirection
+                this.propList.locationKm = n.stakeK
+                this.propList.locationM = n.stakeM
+                this.propList.sourceTypeDesc = n.sourceTypeDesc
+                this.propList.locationM = n.stakeM
+
+
+
             },
             immediate: true
         },
+
+     
+
+
     },
     data() {
         return {
@@ -167,10 +192,13 @@ export default {
             // 当前登录账号的数据
             userInfo: {},
             orgList: [],
+            detailInfoData: {}
+
         };
     },
 
     mounted() {
+        this.init()
 
     },
 
@@ -250,8 +278,7 @@ export default {
                             }
 
 
-
-                            let promise = addReportInfo(newParams).then(res => {
+                            let promise = addReportInfo({ ...this.propList, ...newParams, ability: undefined }).then(res => {
                                 if (res.code == 200) {
                                     // 请求成功就返回一个 状态为fulfilled的promise(即成功状态)
                                     return Promise.resolve();
@@ -278,10 +305,15 @@ export default {
 
 
 
-                    } else if (params.isAvailable == 2) {
-                        newParams = {}
+                    } else if (params.isAvailable == 0) {
+                        newParams = {
+                            orderId: this.propList.orderId,
+                            transferDeptId: params.transferDeptId,
+                            transferReason: params.transferReason,
+                            ability: '@xc'
+                        }
                         // 转派接口
-                        transferOrder(newParams).then(res => {
+                        transferOrder({ ...this.propList, ...newParams }).then(res => {
                             if (res.code == 200) {
                                 this.$message.success('提交成功')
                                 this.resetForm('formInline')
@@ -337,10 +369,10 @@ export default {
         },
 
         async init() {
-
             // 获取用户列表和车辆列表
-            let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 1 })
-            this.userList = res.data.users
+            let res = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 1 })
+            // let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 1 })
+            this.userList = res.data.users.filter(t => t.workStatus != 1)
 
             // console.log(this.userInfo);
 
@@ -355,7 +387,10 @@ export default {
                 vehicleClass: 1,
                 companyId: this.userInfo.companyId
             })
-            this.vehiclesList = res2.rows
+
+
+            // dutyStatus 执行中-1 备勤中-0
+            this.vehiclesList = res2.rows.filter(t =>  t.dutyStatus != 1 )
 
             this.vehiclesList.map(t => {
                 t.isDisabled = false
@@ -363,6 +398,11 @@ export default {
             this.userList.map(t => {
                 t.isDisabled = false
             })
+
+
+     
+
+
 
             // this.roadSecurity[0].vehiclesList = JSON.parse(JSON.stringify(this.vehiclesList))
 

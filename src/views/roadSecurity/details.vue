@@ -525,13 +525,13 @@
 
           <el-table-column prop="bridgesTunnels" label="桥隧" align="center">
             <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 7) }}</span>
+              <span>{{ isAbnormal(scope.row.nodeList, 12) }}</span>
             </template>
           </el-table-column>
 
           <el-table-column prop="controlArea" label="建筑控制区" align="center">
             <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 4) }}</span>
+              <span>{{ isAbnormal(scope.row.nodeList, 14) }}</span>
             </template>
           </el-table-column>
 
@@ -543,7 +543,7 @@
 
           <el-table-column prop="roadConstruction" label="施工" align="center">
             <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 2) }}</span>
+              <span>{{ isAbnormal(scope.row.nodeList, 15) }}</span>
             </template>
           </el-table-column>
 
@@ -590,10 +590,10 @@
             </el-table-column>
             <el-table-column label="桩号" align="center">
               <template slot-scope="scope">
-                <div v-if="!scope.row.endLocationKm || !scope.row.endLocationM">
+                <div v-if="scope.row.mileageLocationType == 0">
                   {{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}
                 </div>
-                <div v-else>
+                <div v-else-if="scope.row.mileageLocationType == 1">
                   <div>
                     起点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}</span>
                   </div>
@@ -601,12 +601,18 @@
                     终点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.endZh || '' }}</span>
                   </div>
                 </div>
+
+                <div v-else-if="scope.row.mileageLocationType == 2">
+                  无桩号显示
+                </div>
+
+
               </template>
             </el-table-column>
             <el-table-column label="具体情况" align="center">
               <template slot-scope="scope">
-                <div class="over" :title="scope.row.patrolDesc">
-                  {{ scope.row.patrolDesc }}
+                <div class="over" :title="scope.row.patrolAnomalyDesc">
+                  {{ scope.row.patrolAnomalyDesc }}
                 </div>
               </template>
             </el-table-column>
@@ -849,6 +855,7 @@ export default {
       let str = '正常'
       if (data) {
         str = data.find(t => t.patrolType == patrolType) ? '有异常' : '正常'
+
       }
 
       return str
@@ -953,6 +960,18 @@ export default {
         item.name = "状态";
       });
       res.data.childList?.[0].nodeList?.forEach((item, index) => {
+
+        // 事故和故障只能用这个判断 eventType 1-事故 2-故障 5 3
+        if (item.eventType == 1) {
+          item.patrolType = 5
+          item.patrolTypeDesc = '事故'
+        }
+        if (item.eventType == 2) {
+          item.patrolType = 3
+          item.patrolTypeDesc = '故障'
+
+        }
+
         item.index = index + 1;
         if (item.locationKm || item.locationM) {
           item.startZh = "K" + item.locationKm + "+" + item.locationM;
