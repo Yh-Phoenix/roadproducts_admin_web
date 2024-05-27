@@ -38,65 +38,52 @@
 
       <div class="top_cards">
 
-        <div class="card" v-for="t in  topCardData " :key="t.id">
-          <HeaderTitle :title="t.title"></HeaderTitle>
+        <div class="card" style="flex: 1.5;">
+          <HeaderTitle title="巡查任务数"></HeaderTitle>
+          <div style="width: 100%;height: 200px;" id="tasks_echart" v-loading="table.loading"></div>
+        </div>
 
-          <div class="card_content">
-            <div class="left_text" :style="{ flex: t.title == '巡查里程数'?'1':'0 0 65%' }">
-              <div class="text" v-for="(l, i) in t.leftText" :key="i" v-show="i == 1 || t.title != '巡查里程数'" @click="enterQuery(l.label)">
-                <p>{{ Number(l.num) && Number(l.num) < 0 ? 0 : l.num }} <span>{{ l.unit }}</span></p>
-                <p>{{ l.label }}</p>
-              </div>
-            </div>
+        <div class="card" style="flex: 3;">
+          <HeaderTitle title="巡查指标考核"></HeaderTitle>
 
-            <div class="right_annular" v-if="t.title != '巡查里程数'">
-
-              <div class="progress_div">
-
-
-                <el-progress :color="t.progressColor" :stroke-width="10" :width="112" type="circle"
-                  :percentage="t.progressVal >= 0 ? (t.progressVal < 100 ? t.progressVal : 100) : 0" :show-text="false">
-                </el-progress>
-                <div class="progress_text">
-                  <span>{{ t.progressVal >= 0 ? (t.progressVal < 100 ? t.progressVal : 100) : 0 }}%</span>
-                      <span>{{ t.progressLabel }}</span>
-                </div>
-              </div>
-
-              <!-- <div class="proportion">
-        <p class="y_proportion">
-          年同比:{{ t.yearTb }}%
-          <svg style="transform: rotate(-90deg);" t="1704794263757" class="icon" viewBox="0 0 1025 1024"
-            version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12760" width="12" height="12">
-            <path
-              d="M516.22268 160.461856l418.045361 347.315464-418.045361 348.371134zM89.731959 376.874227h426.490721V633.402062H89.731959z"
-              fill="#FF2E2E" p-id="12761"></path>
-          </svg>
-        </p>
-        <p class="m_proportion">
-          月环比:{{ t.monthHb }}%
-          <svg style="transform: rotate(90deg);" t="1704794263757" class="icon" viewBox="0 0 1025 1024"
-            version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12760" width="12" height="12">
-            <path
-              d="M516.22268 160.461856l418.045361 347.315464-418.045361 348.371134zM89.731959 376.874227h426.490721V633.402062H89.731959z"
-              fill="#1AB74A" p-id="12761"></path>
-          </svg>
-        </p>
-      </div> -->
-
-            </div>
+          <div class="circle_list" style="margin-top: 15px;display: flex;justify-content: space-around;">
+            <el-progress :color="colorArr[i]" v-for="(t, i) in circleList" :key="t.key" class="after_unit"
+              :data-unit="t.label" :stroke-width="12" type="circle" :percentage="t.value"></el-progress>
           </div>
 
         </div>
       </div>
     </div>
+
+
+    <div class="mileage" style="margin-bottom: 15px;">
+      <div class="card" style="height: 400px;">
+        <HeaderTitle title="巡查里程数"></HeaderTitle>
+        <div style="width: 100%;height: 350px;" id="mileage_echart" v-loading="table.loading"></div>
+      </div>
+    </div>
+
     <!-- 表格数据 -->
     <div class="my-vxe-grid">
-        <div style="width: 100%; height: 60px;">
-          <el-button type="primary" style="float:right" @click="exportTable">导出</el-button>
-        </div>
-      <vxe-grid ref="xTable" @sort-change="handleTableChange" highlight-hover-row stripe resizable auto-resize max-height="720"
-        @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas" :footer-method="footerMethod1" :show-footer="true" >
+      <div style="width: 100%; height: 60px;">
+        <el-button type="primary" style="float:right" @click="exportTable">导出</el-button>
+      </div>
+      <vxe-grid border ref="xTable" @sort-change="handleTableChange" highlight-hover-row stripe resizable auto-resize
+        max-height="720" @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas"
+        :footer-method="footerMethod1" :show-footer="true">
+
+        <template #completionRate="{ row }">
+          <el-progress :show-text="false" :percentage="Number(row.completionRate.replace('%',''))"></el-progress>
+          {{ row.completionRate }}
+        </template>
+        <template #within10MinSetOut="{ row }">
+          <el-progress :show-text="false" :percentage="Number(row.within10MinSetOut.replace('%',''))"></el-progress>
+          {{ row.within10MinSetOut }}
+        </template>
+        <template #within30MinReach="{ row }">
+          <el-progress :show-text="false" :percentage="Number(row.within30MinReach.replace('%',''))"></el-progress>
+          {{ row.within30MinReach }}
+        </template>
       </vxe-grid>
     </div>
   </div>
@@ -105,16 +92,18 @@
 <script>
 import moment from 'moment';
 import { getDeptList, getDeptListByUser } from '@/api/common.js'
-import { getStatTotal, getStatList } from '@/api/roadSecurity/index.js'
+import { getStatList } from '@/api/roadSecurity/index.js'
+import { statTotal, statList } from '@/api/roadSecurity/anaysis.js'
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
-
+import * as echarts from 'echarts'
 export default {
   components: { ParamsCard, HeaderTitle, },
   data() {
     return {
-      footerMethod:[],
-      param:{},
+      colorArr: ['#1890ff', '#ffc81d', '#00cefe', '#a1e8fd', '#fa9466', '#a458fa'],
+      footerMethod: [],
+      param: {},
       isPower: false,
       roles: '', //admin公司角色 
       formInline: {
@@ -145,91 +134,42 @@ export default {
         datas: []
       },
       columns: [
+        { title: "公司名称", field: "deptName", align: "center" },
         {
-          title: "巡查情况",
+          title: "任务数",
           align: "center",
           children: [
-            { title: "公司名称",field: "companyDesc", align: "center"},
-            { field: 'zxcRwNum', title: '总任务数', align: "center", sortable: true },
-            { field: 'ywcRwNum', title: '已完成任务数', align: "center", sortable: true },
-            { field: 'wwcRwNum', title: '未完成任务数', align: "center", sortable: true },
-            { field: 'patrolRate', title: '巡查率', align: "center", sortable: true },
-            { field: 'ywcXcLcNum', title: '总巡查里程数', align: "center", sortable: true },
+            { field: 'totalCount', title: '总任务数', align: "center", sortable: true },
+            { field: 'completedCount', title: '已完成任务数', align: "center", sortable: true },
+            { field: 'notCompletedCount', title: '未完成任务数', align: "center", sortable: true },
           ]
         },
 
-        // {
-        //   title: "巡查里程数",
-        //   align: "center",
-        //   children: [
-        //     // { field: 'zxcLcNum', title: '总巡查里程数', align: "center", sortable: true },
-        //     // { field: 'wwcXcLcNum', title: '未完成巡查里程数', align: "center", sortable: true },
-        //     // { field: 'completionMileRate', title: '完成率', align: "center", sortable: true },
-        //   ]
-        // },
+        {
+          title: "巡查里程数",
+          align: "center",
+          children: [
+            { field: 'totalMileage', title: '总巡查里程数', align: "center", sortable: true },
+            { field: 'completedMileage', title: '已完成巡查里程数', align: "center", sortable: true },
+            { field: 'notCompletedMileage', title: '未完成巡查里程数', align: "center", sortable: true },
+          ]
+        },
+
+        {
+          title: "指标完成率",
+          align: "center",
+          children: [
+            { slots: { default: "completionRate" }, field: 'completionRate', title: '巡查完成率', align: "center", sortable: true },
+            { slots: { default: "within10MinSetOut" }, field: 'within10MinSetOut', title: '10分钟出发率', align: "center", sortable: true },
+            { slots: { default: "within30MinReach" }, field: 'within30MinReach', title: '机动巡查30分钟到达率', align: "center", sortable: true },
+          ]
+        },
 
       ],
       depList: [],
       analysisData: {},
+      circleList: []
 
-      topCardData: [
-        {
-          id: 0,
-          title: '巡查任务数',
-          progressVal: 0,
-          progressLabel: '巡查率',
-          progressColor: '#165dff',
-          yearTb: 0,
-          monthHb: 0,
-          leftText: [
-            {
-              num: '0',
-              unit: '次',
-              label: '总巡查任务数'
-            },
-            {
-              num: '0',
-              unit: '次',
-              label: '已完成任务数'
-            },
-            {
-              num: '0',
-              unit: '次',
-              label: '未完成任务数'
-            },
-          ]
-
-        },
-
-        {
-          id: 1,
-          title: '巡查里程数',
-          progressVal: 0,
-          progressLabel: '完成率',
-          progressColor: '#fa9466',
-          yearTb: 0,
-          monthHb: 0,
-          leftText: [
-            {
-              num: '0',
-              unit: 'km',
-              label: '总巡查里程数'
-            },
-            {
-              num: '0',
-              unit: 'km',
-              label: '总巡查里程数'
-            },
-            {
-              num: '0',
-              unit: 'km',
-              label: '未完成巡查里程数'
-            },
-          ]
-
-        },
-
-      ],
     }
   },
   created() {
@@ -263,55 +203,316 @@ export default {
   },
 
   methods: {
-        // 获取一个月有多少天 返回的就是最后一天
-        getMonthDay(year, month) {
-        // console.log(new Date(year, month , 0));
-        let days = new Date(year, month, 0).getDate()
-        return days
+
+    // 统计分析-头部
+    async getStatTotal(param) {
+      let res = await statTotal(param)
+
+      let datalist = []
+      let totalNum = 0
+
+      // 巡查任务ecahrt图
+      res.data.patrolTypeList.map(t => {
+        totalNum += t.data
+        datalist.push({
+          value: t.data,
+          name: t.name == 0 ? '常规' : t.name == 1 ? '机动' : t.name == 2 ? '专项' : '',
+          ratio: t.ratio
+        })
+      })
+
+      let echartsObj = echarts.init(document.getElementById('tasks_echart'))
+
+      let option = {
+        backgroundColor: '#fff',
+        color: this.colorArr,
+        title: {
+          text: `{a|${totalNum}}\n\n{b|总巡查数}`,
+          textStyle: {
+            rich: {
+              a: {
+                color: "#333",
+                fontSize: 20,
+                align: "center",
+                fontWeight: 700,
+              },
+              b: {
+                fontSize: 12,
+                color: "#666",
+                fontWeight: "bold",
+                align: "center",
+              }
+            },
+
+          },
+
+          x: "25%",
+          y: "center",
         },
-
-        // 计算开始时间和结束时间 用于跳转页面
-        getBusinessTime() {
-            let startTime = undefined
-            let endTime = undefined
-            let Y = moment(new Date).format('yyyy')
-            let M = moment(new Date).format('MM')
-
-            // 判断本月、本年、自定义时间
-            switch (this.param.timeType) {
-                case 'MONTH':
-                    startTime = `${Y}-${M}-01 00:00:00`
-                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
-                    break;
-                case 'YEAR':
-                    startTime = `${Y}-01-01 00:00:00`
-                    endTime = `${Y}-12-31 00:00:00`
-                    break;
-                case 'CUSTOM':
-                    startTime = this.param.startTime
-                    endTime = this.param.endTime
-                    break;
-                default:
-                    break;
+        tooltip: {
+          show: true,
+          formatter: '{b}{c}次 \t{d}%'
+        },
+        legend: {
+          top: 'center',
+          right: '0%',
+          itemHeight: 16,
+          itemWidth: 16,
+          y: '20%',
+          width: 20,
+          padding: [50, 20, 20],
+          textStyle: {
+            rich: {
+              one: {
+                width: 60,
+                height: 30,
+                color: '#000',
+                fontSize: 16,
+              },
+              two: {
+                width: 60,
+                height: 30,
+                color: '#000',
+                fontSize: 16,
+              }, three: {
+                width: 60,
+                height: 30,
+                color: '#000',
+                fontSize: 16,
+              },
+            },
+          },
+          formatter: (name) => {
+            var target;
+            var rate;
+            for (var i = 0; i < datalist.length; i++) {
+              if (datalist[i].name == name) {
+                target = datalist[i].value;
+                rate = datalist[i].ratio;
+              }
             }
-            return { startTime, endTime }
+            return ` {one|${name}} {two|${target}次} {three|(${rate}%)}`;
+          },
         },
+        series: [{
+          type: 'pie',
+          // startAngle:45,
+          radius: ['50%', '75%'],
+          center: ['30%', '50%'],
+          clockwise: true,
+          zIndex: 4,
+          avoidLabelOverlap: true,
+          label: {
+            show: false,
+          },
+          labelLine: {
+            //label线的长度
+            show: false,
+          },
+          itemStyle: {
+            normal: {
+              borderWidth: 5,
+              borderColor: '#fff',
+            }
+          },
+          data: datalist,
+        }]
+      };
+
+      echartsObj.setOption(option)
+
+      // 巡查指标考核
+      this.analysisData = res.data
+      this.circleList = [
+        {
+          label: '总巡查完成率',
+          value: 0,
+          key: 'totalCountRate'
+        },
+        {
+          label: '常规巡查完成率',
+          value: 0,
+          key: 'cgCountRate'
+        },
+        {
+          label: '机动巡查完成率',
+          value: 0,
+          key: 'jdCountRate'
+        },
+        {
+          label: '专项巡查完成率',
+          value: 0,
+          key: 'zxCountRate'
+        },
+        {
+          label: '巡查10分钟出发率',
+          value: 0,
+          key: 'within10MinSetOut'
+        },
+        {
+          label: '机动巡查30分钟到达率',
+          value: 0,
+          key: 'within30MinReach'
+        },
+      ]
+      this.circleList.map(t => {
+        t.value = Number(this.analysisData[t.key].replace('%', ''))
+      })
+
+      // 巡查里程数ecahrt图
+      let xArr = []
+      let yArr1 = []
+      let yArr2 = []
+      let yArr3 = []
+      let yArr4 = []
+      let yArr5 = []
+      res.data.deptMileageList.map(t => {
+        xArr.push(t.deptName)
+        yArr1.push(t.cgMileage)
+        yArr2.push(t.jdMileage)
+        yArr3.push(t.zxMileage)
+        yArr4.push(t.within10MinSetOut)
+        yArr5.push(t.within30MinReach)
+      })
+      let echartsObj2 = echarts.init(document.getElementById('mileage_echart'))
+
+      let option2 = {
+        title: {
+          show: xArr.length == 0,   // 没数据才显示
+          extStyle: {
+            color: "grey",
+            fontSize: 20
+          },
+          text: "暂无数据",
+          left: "center",
+          top: "center"
+        },
+        tooltip: {
+          trigger: 'axis',
+
+        },
+        barWidth: 30, // 设置柱状图的宽度
+        legend: {
+          top: 30,
+          data: ['常规巡查', '机动巡查', '专项巡查', '10分钟出发率', '机动巡查30分钟到达率'],
+        },
+        grid: {
+          left: '3%',
+          right: '4%',
+          bottom: '3%',
+          containLabel: true,
+        },
+        xAxis: [
+          {
+            type: 'category',
+            data: xArr,
+            show: true // 显示 x 轴
+          },
+        ],
+        yAxis: [
+          {
+            type: 'value',
+            name: '里程 km',
+            min: 0,
+            axisLabel: {
+              formatter: '{value} 个',
+            },
+          },
+
+        ],
+        series: [
+          {
+            name: '常规巡查',
+            type: 'bar',
+            stack: '版本规模',
+            data: yArr1,
+          },
+          {
+            name: '机动巡查',
+            type: 'bar',
+            stack: '版本规模',
+
+
+            data: yArr2,
+          },
+          {
+            name: '专项巡查',
+            type: 'bar',
+            stack: '版本规模',
+
+
+            data: yArr3,
+          },
+          {
+            name: '10分钟出发率',
+            type: 'line',
+            data: yArr4,
+
+          },
+          {
+            name: '机动巡查30分钟到达率',
+            type: 'line',
+            data: yArr5,
+
+          },
+        ],
+      };
+      echartsObj2.setOption(option2)
+
+
+
+      // console.log(res);
+    },
+
+    // 获取一个月有多少天 返回的就是最后一天
+    getMonthDay(year, month) {
+      // console.log(new Date(year, month , 0));
+      let days = new Date(year, month, 0).getDate()
+      return days
+    },
+
+    // 计算开始时间和结束时间 用于跳转页面
+    getBusinessTime() {
+      let startTime = undefined
+      let endTime = undefined
+      let Y = moment(new Date).format('yyyy')
+      let M = moment(new Date).format('MM')
+
+      // 判断本月、本年、自定义时间
+      switch (this.param.timeType) {
+        case 'MONTH':
+          startTime = `${Y}-${M}-01 00:00:00`
+          endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+          break;
+        case 'YEAR':
+          startTime = `${Y}-01-01 00:00:00`
+          endTime = `${Y}-12-31 00:00:00`
+          break;
+        case 'CUSTOM':
+          startTime = this.param.startTime
+          endTime = this.param.endTime
+          break;
+        default:
+          break;
+      }
+      return { startTime, endTime }
+    },
     // 跳转路网巡查列表
-    enterQuery(name){
+    enterQuery(name) {
       let { startTime, endTime } = this.getBusinessTime()
-      if(name=='总巡查任务数'){
-        this.$router.push({path:`/roadSecurity/roadSecurityQuery`,query:{...this.param,anaysis:1,startTime,endTime}})
-      }else if(name =='已完成任务数'){
-        this.$router.push({path:`/roadSecurity/roadSecurityQuery`,query:{...this.param,anaysis:1,startTime,endTime,isComplete:1}})
-      }else if(name =='未完成任务数'){
-        this.$router.push({path:`/roadSecurity/roadSecurityQuery`,query:{...this.param,anaysis:1,startTime,endTime,isComplete:0}})
-      }else{
+      if (name == '总巡查任务数') {
+        this.$router.push({ path: `/roadSecurity/roadSecurityQuery`, query: { ...this.param, anaysis: 1, startTime, endTime } })
+      } else if (name == '已完成任务数') {
+        this.$router.push({ path: `/roadSecurity/roadSecurityQuery`, query: { ...this.param, anaysis: 1, startTime, endTime, isComplete: 1 } })
+      } else if (name == '未完成任务数') {
+        this.$router.push({ path: `/roadSecurity/roadSecurityQuery`, query: { ...this.param, anaysis: 1, startTime, endTime, isComplete: 0 } })
+      } else {
         return
       }
     },
     // 导出列表数据
-    exportTable(){
-      this.download('/roadProducts/tReportRoadInfo/statListExport', {...this.param}, `巡查情况_${new Date().getTime()}.xlsx`)
+    exportTable() {
+      this.download('/statistics/xc/statListExport', { ...this.param }, `巡查情况_${new Date().getTime()}.xlsx`)
     },
     //筛选排序设置
     handleTableChange({ field, order }) {
@@ -341,8 +542,8 @@ export default {
       const param = { ...this.formInline }
       if (propsObj && propsObj.timeType == 'CUSTOM') {
         param.timeType = propsObj.timeType
-        param.startTime = propsObj.startTime+' 00:00:00'
-        param.endTime = propsObj.endTime+' 23:59:59'
+        param.startTime = propsObj.startTime + ' 00:00:00'
+        param.endTime = propsObj.endTime + ' 23:59:59'
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
         param.timeType = propsObj.timeType
       }
@@ -350,39 +551,28 @@ export default {
 
       this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
       this.param = param
-      // 统计
-      let res = await getStatTotal(param)
-      let statClaimSummary = res.data
 
-      // 总次数
-      this.topCardData[0].leftText[0].num = statClaimSummary.zxcRwNum
-      // 已完成任务数
-      this.topCardData[0].leftText[1].num = statClaimSummary.ywcRwNum
-      // 未完成任务数
-      this.topCardData[0].leftText[2].num = statClaimSummary.wwcRwNum
 
-      // 次数巡查率
-      this.topCardData[0].progressVal = statClaimSummary.patrolRate ? Number(statClaimSummary.patrolRate) : ''
+      this.getStatTotal(param)
 
-      // 总巡查里程数
-      this.topCardData[1].leftText[0].num = statClaimSummary.zxcLcNum
-      // 已完成巡查里程数
-      this.topCardData[1].leftText[1].num = statClaimSummary.ywcXcLcNum
-      // 未完成巡查里程数
-      this.topCardData[1].leftText[2].num = statClaimSummary.wwcXcLcNum
-      // 里程完成率
-      this.topCardData[1].progressVal = statClaimSummary.completionMileRate ? Number(statClaimSummary.completionMileRate) : ''
+
+
 
 
       // 列表查询
-      let res2 = await getStatList(param)
-      const totalRow = res2.data.find(item => item.companyDesc == '总计');
-      const filteredData = res2.data.filter(item => item.companyDesc != '总计');
-      this.table.datas = filteredData
-      this.footerMethod = [[totalRow.companyDesc,totalRow.zxcRwNum,totalRow.ywcRwNum,totalRow.wwcRwNum,totalRow.completionCntRate,totalRow.ywcXcLcNum]]
+      // let res2 = await getStatList(param)
+      // const totalRow = res2.data.find(item => item.companyDesc == '总计');
+      // const filteredData = res2.data.filter(item => item.companyDesc != '总计');
+      // this.table.datas = filteredData
+      // this.footerMethod = [[totalRow.companyDesc, totalRow.zxcRwNum, totalRow.ywcRwNum, totalRow.wwcRwNum, totalRow.completionCntRate, totalRow.ywcXcLcNum]]
+
+      let res2 = await statList(param)
+      this.table.datas = res2.rows
+      // console.log(res2);
+
       this.table.loading = false
     },
-    footerMethod1(){
+    footerMethod1() {
       return this.footerMethod
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -399,9 +589,29 @@ export default {
   background-color: #eef2f6;
   min-height: 100vh;
 
+  .card {
+    padding: 1px 15px;
+    background-color: #fff;
+  }
+
   .my-vxe-grid {
     padding: 15px;
     background-color: #fff;
+  }
+
+
+  .after_unit {
+    position: relative;
+
+    &::after {
+      display: inline-block;
+      content: attr(data-unit);
+      position: absolute;
+      left: 50%;
+      bottom: -30px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
   }
 
   .top {
@@ -416,8 +626,9 @@ export default {
       display: flex;
 
       .card {
-        flex: 1;
+        // flex: 1;
         // height: 178px;
+        padding: 0 15px;
         background-color: #fff;
         border-radius: 0px 0px 0px 0px;
 
@@ -425,119 +636,8 @@ export default {
           margin-right: 15px;
         }
 
-        .card_content {
-          display: flex;
-          margin: 15px 0;
-          align-items: center;
-
-          .left_text {
-            flex: 0 0 65%;
-            display: flex;
-            height: 112px;
 
 
-            .text {
-              flex: 1;
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              justify-content: center;
-
-              p {
-                font-size: 22px;
-                font-family: Source Han Sans, Source Han Sans;
-                font-weight: 700;
-                color: #222222;
-                line-height: 22px;
-                -webkit-background-clip: text;
-                text-align: center;
-                margin: 3px 0 8px;
-
-
-                span {
-                  // width: 16px;
-                  // height: 23px;
-                  font-size: 16px;
-                  font-family: Source Han Sans, Source Han Sans;
-                  font-weight: 400;
-                  color: #B5B5B5;
-                  line-height: 16px;
-                  -webkit-background-clip: text;
-                }
-
-                &:last-child {
-                  font-size: 16px;
-                  margin: 0px;
-
-                }
-              }
-            }
-          }
-
-          .right_annular {
-            flex: 0 0 35%;
-            display: flex;
-
-            .progress_div {
-              position: relative;
-              width: 112px;
-              height: 112px;
-
-              .progress_text {
-                position: absolute;
-                left: 50%;
-                top: 50%;
-                transform: translate(-50%, -50%);
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-
-                span {
-                  font-weight: bold;
-
-                  &:first-child {
-                    font-size: 20px;
-                  }
-                }
-              }
-            }
-
-            .proportion {
-
-              margin: 0 8px;
-
-              .m_proportion,
-              .y_proportion {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                height: 28px;
-                border-radius: 255px 255px 255px 255px;
-                opacity: 1;
-                font-size: 12px;
-                padding: 3px 8px;
-                box-sizing: border-box;
-
-                svg {
-                  margin-left: 3px;
-                }
-              }
-
-              .y_proportion {
-                color: #FF2E2E;
-                background: #FFF6F6;
-              }
-
-              .m_proportion {
-                color: #1AB74A;
-                background: #F7FFF9;
-
-              }
-
-            }
-
-          }
-        }
       }
     }
   }

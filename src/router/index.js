@@ -293,6 +293,19 @@ export const constantRoutes = [
     ]
   },
 
+  //我的工作-调度任务详情
+  {
+    path: '/orderList/datails',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/orderList/datails',
+        component: () => import('@/views/myWorkbench/orderDatails.vue'),
+      },
+    ]
+  },
+
 
   //   {
   //   path: '/allMessage',
@@ -334,6 +347,19 @@ export const constantRoutes = [
       },
     ]
   },
+  // {
+  //   path: '/orderList',
+  //   component: Layout,
+  //   redirect: 'orderList',
+  //   children: [
+  //     {
+  //       path: '/orderList',
+  //       name: 'OrderList',
+  //       component: () => import('@/views/myWorkbench/orderManagement'),
+  //       meta: { title: '调度任务列表', icon: 'luchantaizhang', affix: true }
+  //     },
+  //   ]
+  // },
   {
     path: '/user',
     component: Layout,

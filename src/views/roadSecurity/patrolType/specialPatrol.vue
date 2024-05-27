@@ -418,6 +418,7 @@ export default {
                 path: "/roadSecurity/editPatrol",
                 query: {
                     id: data.id,
+                    type:'ZX'
                 },
             });
         },
