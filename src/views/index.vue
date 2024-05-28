@@ -737,8 +737,8 @@
                         <div class="title_right">
 
 
-                            <span v-if="['10分钟出发率', '40分钟到达率', '平均作业时间'].includes(tableDialogTitle)" @click="goAnalysis"
-                                class="indicator_analysis">指标分析</span>
+                            <!-- <span v-if="['10分钟出发率', '40分钟到达率', '平均作业时间'].includes(tableDialogTitle)" @click="goAnalysis"
+                                class="indicator_analysis">指标分析</span> -->
 
                             <span @click="handleCloseTableDialogVisible" class="title-close">x</span>
                         </div>
