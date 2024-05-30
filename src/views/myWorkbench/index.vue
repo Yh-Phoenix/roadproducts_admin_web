@@ -1046,12 +1046,14 @@ export default {
         handlePreview(data, type = undefined) {
             let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1])
             this.pageNum = 1
+            // console.log(data);
+            // console.log(data.fileName.split('.')[0]);
 
             // 除去以上几种文件格式 其他的点击就下载
             if (!flag) {
                 this.downloadGet(
                     `/roadProducts/attach/download/${data.id}`,
-                    data.fileName.split('.')[0]
+                    data.fileName
                 );
                 return
             }
