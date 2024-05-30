@@ -142,7 +142,8 @@
           <el-col :span="9">
             <el-form-item label="车辆电瓶电压：" prop="vehicleBatteryVoltage">
               <el-select v-model="ruleForm.vehicleBatteryVoltage" clearable placeholder="请选择">
-                <el-option v-for="item in vehicleBatteryVoltageList" :key="item.id" :label="item.label" :value="item.id">
+                <el-option v-for="item in vehicleBatteryVoltageList" :key="item.id" :label="item.label"
+                  :value="item.id">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -269,8 +270,9 @@ export default {
     },
     search: {
       handler(newName, oldName) {
+        let user = this.$store.state.user.userInfo
         this.crow = newName;
-        this.ruleForm.companyId = newName.deptId;
+        this.ruleForm.companyId = newName.deptId || user.companyId;
         this.initData(newName);
       },
       immediate: true,
