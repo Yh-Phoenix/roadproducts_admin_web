@@ -1290,7 +1290,7 @@ export default {
           isCrane: ddNode && ddNode.isCrane ? '是' : '否',
           trailerMileage: rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.trailerMileage,
           totalCost: rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.totalCost,
-          socialRescueFeeStandard: (rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.socialRescueFeeStandard)?rescueVehicleList[0].rescueCost.socialRescueFeeStandard :'350元/公里  超出10元/公里',
+          socialRescueFeeStandard: (rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.socialRescueFeeStandard) ? rescueVehicleList[0].rescueCost.socialRescueFeeStandard : '350元/公里  超出10元/公里',
           collectionDate: res.data.collectionDate,
           beforePhoto: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 1 && t.remark == 'before') : [],
           beforeVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'before') : [],
@@ -1318,6 +1318,14 @@ export default {
 
       })
 
+
+      if (res.data.rescueCostList && res.data.rescueCostList.length > 0) {
+        res.data.rescueCostList.map(t => {
+          if (t.isChargeFees == 1) {
+            this.detailInfo.isChargeFees = 1
+          }
+        })
+      }
 
       // console.log(this.clearRecord);
 
