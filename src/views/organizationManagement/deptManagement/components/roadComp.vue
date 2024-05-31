@@ -78,14 +78,15 @@
                             <template slot-scope="scope">
                                 <el-row>
                                     <el-col :span="12">
-                                        <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                                        <el-input @change="changeLocation($event, scope.$index)" placeholder="请输入"
+                                            oninput="value=value.replace(/[^0-9]/g,'')"
                                             v-model="scope.row.startLocationKm" class="x_w_l">
                                             <template slot="prepend">k</template>
                                         </el-input>
                                     </el-col>
                                     <el-col :span="12">
-                                        <el-input class="x_w_l" placeholder="请输入"
-                                            oninput="value=value.replace(/[^0-9\.]/g,'')"
+                                        <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
+                                            placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
                                             v-model="scope.row.startLocationM">
                                             <template slot="prepend">+</template>
                                         </el-input>
@@ -99,14 +100,16 @@
                             <template slot-scope="scope">
                                 <el-row>
                                     <el-col :span="12">
-                                        <el-input class="x_w_l" placeholder="请输入"
-                                            oninput="value=value.replace(/[^0-9]/g,'')" v-model="scope.row.endLocationKm">
+                                        <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
+                                            placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                                            v-model="scope.row.endLocationKm">
                                             <template slot="prepend">k</template>
                                         </el-input>
                                     </el-col>
                                     <el-col :span="12">
-                                        <el-input class="x_w_l" placeholder="请输入"
-                                            oninput="value=value.replace(/[^0-9\.]/g,'')" v-model="scope.row.endLocationM">
+                                        <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
+                                            placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
+                                            v-model="scope.row.endLocationM">
                                             <template slot="prepend">+</template>
                                         </el-input>
                                     </el-col>
@@ -118,7 +121,8 @@
                             <template slot-scope="scope">
                                 <el-row>
                                     <el-col :span="12">
-                                        <el-input class="x_w_l" placeholder="请输入" v-model="scope.row.startLocationName">-
+                                        <el-input class="x_w_l" placeholder="请输入"
+                                            v-model="scope.row.startLocationName">-
 
                                         </el-input>
                                     </el-col>
@@ -165,10 +169,10 @@
         </el-dialog>
     </div>
 </template>
-  
+
 <script>
 import { deptManagementRoadList, getDeptListByUser, getDepartmentList, getMainRoadInfoList } from "@/api/common";
-import {  saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel,mainRoadInfoQuery } from "@/api/propertyInfo";
+import { saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel, mainRoadInfoQuery } from "@/api/propertyInfo";
 import {
     reqTVehicleInfoDel,
 } from '@/api/organizationManagement'
@@ -186,16 +190,16 @@ export default {
             },
             immediate: true
         },
-        'form.roadList': {
-            handler(newVal, o) {
-                newVal.map(t => {
-                    t.totalMileage = t.totalMileage || this.mainRoadDistance(t)
-                    t.centerLocation = this.setCenterLocation(t)
-                })
+        // 'form.roadList': {
+        //     handler(newVal, o) {
+        //         newVal.map(t => {
+        //             t.totalMileage = this.mainRoadDistance(t)
+        //             t.centerLocation = this.setCenterLocation(t)
+        //         })
 
-            },
-            deep: true
-        }
+        //     },
+        //     deep: true
+        // }
     },
     data() {
         return {
@@ -339,8 +343,12 @@ export default {
     },
 
     methods: {
+        // 桩号位置改变-计算里程
+        changeLocation(e, index) {
+            this.form.roadList[index].totalMileage = this.mainRoadDistance(this.form.roadList[index])
+        },
 
-        // 计算中心桩号
+        // 计算中心桩号(废弃)
         setCenterLocation(t) {
             let num = ''
             if (t.endLocationKm && t.endLocationM && t.startLocationKm && t.startLocationM) {
@@ -424,7 +432,8 @@ export default {
                     this.form.roadList[index].startLocationName = t.startLocationDesc
                     this.form.roadList[index].endLocationName = t.endLocationDesc
 
-
+                    // 设置里程数
+                    this.form.roadList[index].totalMileage = t.totalMileage || t.mainRoadDistance || this.mainRoadDistance(this.form.roadList[index])
                 }
             })
 
@@ -692,7 +701,8 @@ export default {
                         t.endLocationKm = this.dataList[i].endLineKmLevel
                         t.endLocationM = this.dataList[i].endLineMLevel
 
-
+                        // 设置里程数
+                        t.totalMileage = t.totalMileage || this.mainRoadDistance(t)
 
                     }
                 })

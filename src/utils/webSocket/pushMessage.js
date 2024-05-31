@@ -70,7 +70,7 @@ export const connectSocket = () => {
 
 
             // 获取消息条数 
-            getMessageNoticeNum({ businessTypeList: 'NEW_FILE,XT' }).then(res => {
+            getMessageNoticeNum({ businessType: 'NEW_FILE,XT' }).then(res => {
                 // 更新右上角小铃铛未读消息
                 store.commit('modifyMessageNoticeNum', res.data)
             })

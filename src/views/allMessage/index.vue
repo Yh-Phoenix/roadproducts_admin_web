@@ -1031,7 +1031,7 @@ export default {
     readFn(id = undefined) {
       setMessageNoticeState(id || this.form.id).then((res) => {
         if (res.code == 200) {
-          getMessageNoticeNum({ businessTypeList: 'NEW_FILE,XT' }).then(({ data }) => {
+          getMessageNoticeNum({ businessType: 'NEW_FILE,XT' }).then(({ data }) => {
             this.modifyMessageNoticeNum(data)
           });
 

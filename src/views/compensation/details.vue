@@ -978,8 +978,9 @@ export default {
     },
     //   全部文书下载
     allDocDownLoad() {
+      let url = this.isOldDocument ? `/roadProducts/pbcDocData/downloadAll/${this.$route.query.id}` : `/roadProducts/roadDoc/downloadAll/${this.$route.query.id}`
       download(
-        `/roadProducts/roadDoc/downloadAll/${this.$route.query.id}`,
+        url,
         {},
         "赔补偿.zip"
       );
