@@ -66,10 +66,12 @@
 </template>
 
 <script>
-import { noFilterPersonnelVehicles, reqRoadProductsList } from '@/api/common'
+import { noFilterPersonnelVehicles, reqRoadProductsList ,getMainRoadInfoList} from '@/api/common'
 import { addReportInfo } from '@/api/roadSecurity/index'
 import moment from 'moment';
-
+import {
+  reqPatrolTimesNameList,
+} from "@/api/organizationManagement.js";
 export default {
   props: {
     dataList: {
@@ -90,17 +92,25 @@ export default {
         if (this.userInfo.companyId == 99) {
           this.userInfo.companyId = n.companyId
         }
+        // console.log(n);
         this.propList = n;
         this.propList.signer = this.userInfo.nickName
         this.propList.signerId = this.userInfo.userId
         this.propList.locationTypeDesc = n.roadLocationTypeDesc
-        this.propList.roadLocationType = n.roadLocationType
+        this.propList.locationType = n.roadLocationType
         this.propList.patrolRoadName = n.roadName
         this.propList.patrolDirection = n.roadDirection
         this.propList.locationKm = n.stakeK
         this.propList.locationM = n.stakeM
         this.propList.sourceTypeDesc = n.sourceTypeDesc
         this.propList.locationM = n.stakeM
+        this.propList.mileageLocationType = 0
+        this.propList.alarmPerson = this.propList.callerName
+        this.propList.alarmPersonPhone = this.propList.callerPhone
+
+
+        this.getTimeName()
+        this.getMainRoadInfoData()
 
       },
       immediate: true
@@ -137,6 +147,25 @@ export default {
   },
 
   methods: {
+    // 巡查路线
+    async getMainRoadInfoData() {
+      const { rows } = await getMainRoadInfoList({ companyId: this.propList.companyId })
+      let arr = this.propList.roadId.split(',')
+      this.propList.roadList = this.propList.roadList || []
+      rows.map(t => {
+        if (arr.includes(t.id)) {
+          t.roadId = t.id
+          this.propList.roadList.push(t)
+        }
+      })
+    },
+    async getTimeName() {
+      let { data } = await reqPatrolTimesNameList({ date: moment(new Date()).format('YYYY-MM-DD') })
+      this.propList.patrolTimes = data.length + 1
+      this.propList.patrolTimesName = `第${data.length + 1}趟次`
+      this.propList.patrolReason = `${this.propList.roadName}K${this.propList.stakeK}+${this.propList.stakeM}处发生交通事故,需前往确认情况。`
+
+    },
 
     // 人员选择禁用处理
     patrolUserChange(e, index) {
@@ -175,7 +204,7 @@ export default {
     },
 
     // 提交
-    submitForm(formName) {
+    async submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           let params = JSON.parse(JSON.stringify(this.formInline))
@@ -214,7 +243,7 @@ export default {
 
 
 
-            let promise = addReportInfo({...this.propList,...newParams}).then(res => {
+            let promise = addReportInfo({ ...this.propList, ...newParams }).then(res => {
               if (res.code == 200) {
                 // 请求成功就返回一个 状态为fulfilled的promise(即成功状态)
                 return Promise.resolve();
@@ -270,7 +299,7 @@ export default {
 
     async init() {
       // 获取用户列表和车辆列表
-      let res = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 1 })
+      let res = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 1, roleKeyStr: 'lwxc,xcbz' })
       // this.vehiclesList = res.data.vehicles
       this.userList = res.data.users.filter(t => t.workStatus != 1)
 
@@ -279,7 +308,7 @@ export default {
         vehicleClass: 1,
         companyId: this.userInfo.companyId
       })
-      this.vehiclesList = res2.rows.filter(t =>  t.dutyStatus != 1 )
+      this.vehiclesList = res2.rows.filter(t => t.dutyStatus != 1)
 
       this.vehiclesList.map(t => {
         t.isDisabled = false

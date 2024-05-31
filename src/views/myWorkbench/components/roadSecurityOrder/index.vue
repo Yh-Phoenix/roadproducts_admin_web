@@ -82,9 +82,9 @@
                             trigger: 'change',
                         },
                     ]">
-                        <el-cascader placeholder="请转派部门" v-model="formInline.transferDeptId" popper-class="cascader"
-                            ref="cascader" :options="orgList"
-                            :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                        <el-cascader @change="changeTransferDeptId" placeholder="请转派部门"
+                            v-model="formInline.transferDeptId" popper-class="cascader" ref="cascader"
+                            :options="orgList" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                             expand-trigger="hover"></el-cascader>
 
                     </el-form-item>
@@ -114,10 +114,12 @@
 </template>
 
 <script>
-import { noFilterPersonnelVehicles, noFilterDepartmentList, reqRoadProductsList } from '@/api/common'
+import { noFilterPersonnelVehicles, noFilterDepartmentList, reqRoadProductsList, getMainRoadInfoList } from '@/api/common'
 import { addReportInfo } from '@/api/roadSecurity/index'
 import { transferOrder } from '../../api/index'
-
+import {
+    reqPatrolTimesNameList,
+} from "@/api/organizationManagement.js";
 import moment from 'moment';
 export default {
     props: {
@@ -150,21 +152,34 @@ export default {
                 this.propList.signer = this.userInfo.nickName
                 this.propList.signerId = this.userInfo.userId
                 this.propList.locationTypeDesc = n.roadLocationTypeDesc
-                this.propList.roadLocationType = n.roadLocationType
+                this.propList.locationType = n.roadLocationType
                 this.propList.patrolRoadName = n.roadName
                 this.propList.patrolDirection = n.roadDirection
                 this.propList.locationKm = n.stakeK
                 this.propList.locationM = n.stakeM
                 this.propList.sourceTypeDesc = n.sourceTypeDesc
                 this.propList.locationM = n.stakeM
+                this.propList.mileageLocationType = 0
+                this.propList.alarmPerson = this.propList.callerName
+                this.propList.alarmPersonPhone = this.propList.callerPhone
 
+
+                this.getTimeName()
+                this.getMainRoadInfoData()
 
 
             },
             immediate: true
         },
 
-     
+        // dataList: {
+        //     handler(n) {
+        //     },
+        //     immediate: true
+
+        // }
+
+
 
 
     },
@@ -203,6 +218,36 @@ export default {
     },
 
     methods: {
+        // 巡查路线
+        async getMainRoadInfoData() {
+            const { rows } = await getMainRoadInfoList({ companyId: this.propList.companyId })
+            let arr = this.propList.roadId.split(',')
+            this.propList.roadList =  this.propList.roadList || []
+            rows.map(t => {
+                if (arr.includes(t.id)) {
+                    t.roadId = t.id
+                    this.propList.roadList.push(t)
+                }
+            })
+        },
+
+        async getTimeName() {
+            let { data } = await reqPatrolTimesNameList({ date: moment(new Date()).format('YYYY-MM-DD') })
+            this.propList.patrolTimes = data.length + 1
+            this.propList.patrolTimesName = `第${data.length + 1}趟次`
+            this.propList.patrolReason = `${this.propList.roadName}K${this.propList.stakeK}+${this.propList.stakeM}处发生交通事故,需前往确认情况。`
+
+        },
+
+        changeTransferDeptId(e) {
+            // 处理转派部门名称
+            this.formInline.transferDeptName = ''
+            if (e) {
+                this.formInline.transferDeptName = this.$refs.cascader.getCheckedNodes()[0].label;
+
+            }
+        },
+
         // 人员选择禁用处理
         patrolUserChange(e, index) {
             this.formInline.roadSecurity[index].patrolUserId = e || []
@@ -306,9 +351,11 @@ export default {
 
 
                     } else if (params.isAvailable == 0) {
+
                         newParams = {
                             orderId: this.propList.orderId,
                             transferDeptId: params.transferDeptId,
+                            transferDeptName: params.transferDeptName,
                             transferReason: params.transferReason,
                             ability: '@xc'
                         }
@@ -370,7 +417,7 @@ export default {
 
         async init() {
             // 获取用户列表和车辆列表
-            let res = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 1 })
+            let res = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 1, roleKeyStr: 'lwxc,xcbz' })
             // let res = await noFilterPersonnelVehicles(this.userInfo.companyId, { VehicleClass: 1 })
             this.userList = res.data.users.filter(t => t.workStatus != 1)
 
@@ -390,7 +437,7 @@ export default {
 
 
             // dutyStatus 执行中-1 备勤中-0
-            this.vehiclesList = res2.rows.filter(t =>  t.dutyStatus != 1 )
+            this.vehiclesList = res2.rows.filter(t => t.dutyStatus != 1)
 
             this.vehiclesList.map(t => {
                 t.isDisabled = false
@@ -400,7 +447,7 @@ export default {
             })
 
 
-     
+
 
 
 

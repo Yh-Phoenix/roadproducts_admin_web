@@ -18,7 +18,7 @@
       </el-row> -->
 
       <el-row>
-        <el-form-item label="无需签发原因" prop="delayedReasonDesc" :rules="[
+        <el-form-item label="无需签发原因" prop="patrolNotAddReason" :rules="[
           {
             required: true,
             message: '请填写无需签发原因',
@@ -26,7 +26,7 @@
           },
         ]">
 
-          <el-input type="textarea" :rows="4" placeholder="补充说明" v-model="formInline.delayedReasonDesc" />
+          <el-input type="textarea" :rows="4" placeholder="补充说明" v-model="formInline.patrolNotAddReason" />
 
         </el-form-item>
       </el-row>

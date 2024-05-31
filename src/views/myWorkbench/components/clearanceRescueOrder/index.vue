@@ -127,62 +127,126 @@
                             <div v-if="index != 0" @click="delClearanceResource(t.id)" class="btns del_btn">-</div>
                         </div>
 
-                        <el-row>
-                            <el-col :span="12">
-                                <el-form-item label="清障车辆 "
-                                    :prop="'clearanceResourceList.' + index + '.clearanceVehicle'" :rules="[
-                                        {
-                                            required: true,
-                                            message: '请选择',
-                                            trigger: 'change',
-                                        },
-                                    ]">
-                                    <el-select @change="vehicleChange($event, index)" v-model="t.clearanceVehicle"
-                                        clearable placeholder="请选择">
-                                        <el-option :disabled="item.isDisabled && formInline.isAvailable != 0"
-                                            v-for="item in vehiclesList" :key="item.id" :label="item.vehicleNo"
-                                            :value="item.vehicleNo"></el-option>
-                                    </el-select>
-                                </el-form-item>
-                            </el-col>
-                            <el-col :span="12">
-                                <el-form-item label="清障司机"
-                                    :prop="'clearanceResourceList.' + index + '.clearanceDriverId'" :rules="[
-                                        {
-                                            required: true,
-                                            message: '请选择',
-                                            trigger: 'change',
-                                        },
-                                    ]">
-                                    <el-select @change="driverChange($event, index)" v-model="t.clearanceDriverId"
-                                        clearable placeholder="请选择">
-                                        <el-option :disabled="item.isDisabled && formInline.isAvailable != 0"" v-for="
-                                            item in userList2" :key="item.userId" :label="item.nickName"
-                                            :value="item.userId"></el-option>
-                                    </el-select>
-                                </el-form-item>
-                            </el-col>
-                        </el-row>
 
-                        <el-row>
-                            <el-col :span="12">
-                                <el-form-item label="清障人员" :prop="'clearanceResourceList.' + index + '.clearancePerson'"
-                                    :rules="[
-                                        {
-                                            required: true,
-                                            message: '请选择',
-                                            trigger: 'change',
-                                        },
-                                    ]">
-                                    <el-select multiple @change="clearancePersonChange($event, index)"
-                                        v-model="t.clearancePerson" clearable placeholder="请选择">
-                                        <el-option :disabled="item.isDisabled && formInline.isAvailable != 0"" v-for="
+                        <!-- 预签发(不做状态过滤-可以选择执行中的人员和车辆) -->
+                        <div
+                            v-if="formInline.isDelayed == 0 && formInline.isAvailable == 0 && formInline.rescueType == 1">
+                            <el-row>
+                                <el-col :span="12">
+                                    <el-form-item label="清障车辆2 "
+                                        :prop="'clearanceResourceList.' + index + '.clearanceVehicle'" :rules="[
+                                            {
+                                                required: true,
+                                                message: '请选择',
+                                                trigger: 'change',
+                                            },
+                                        ]">
+                                        <el-select @change="vehicleChange2($event, index)" v-model="t.clearanceVehicle"
+                                            clearable placeholder="请选择">
+                                            <el-option :disabled="item.isDisabled" v-for="item in vehiclesList2"
+                                                :key="item.id" :label="item.vehicleNo"
+                                                :value="item.vehicleNo"></el-option>
+                                        </el-select>
+                                    </el-form-item>
+                                </el-col>
+                                <el-col :span="12">
+                                    <el-form-item label="清障司机"
+                                        :prop="'clearanceResourceList.' + index + '.clearanceDriverId'" :rules="[
+                                            {
+                                                required: true,
+                                                message: '请选择',
+                                                trigger: 'change',
+                                            },
+                                        ]">
+                                        <el-select @change="patrolUserChange2($event, index, 1)"
+                                            v-model="t.clearanceDriverId" clearable placeholder="请选择">
+                                            <el-option :disabled="item.isDisabled" v-for="item in userList2"
+                                                :key="item.userId" :label="item.nickName"
+                                                :value="item.userId"></el-option>
+                                        </el-select>
+                                    </el-form-item>
+                                </el-col>
+                            </el-row>
+
+                            <el-row>
+                                <el-col :span="12">
+                                    <el-form-item label="清障人员"
+                                        :prop="'clearanceResourceList.' + index + '.clearancePerson'" :rules="[
+                                            {
+                                                required: true,
+                                                message: '请选择',
+                                                trigger: 'change',
+                                            },
+                                        ]">
+                                        <el-select multiple @change="clearancePersonChange($event, index, 1)"
+                                            v-model="t.clearancePerson" clearable placeholder="请选择">
+                                            <el-option :disabled="item.isDisabled" v-for=" item
+                                                in userList2" :key="item.userId" :label="item.nickName"
+                                                :value="item.userId"></el-option>
+                                        </el-select>
+                                    </el-form-item>
+                                </el-col>
+                            </el-row>
+                        </div>
+                        <div v-else>
+                            <el-row>
+                                <el-col :span="12">
+                                    <el-form-item label="清障车辆 "
+                                        :prop="'clearanceResourceList.' + index + '.clearanceVehicle'" :rules="[
+                                            {
+                                                required: true,
+                                                message: '请选择',
+                                                trigger: 'change',
+                                            },
+                                        ]">
+                                        <el-select @change="vehicleChange($event, index)" v-model="t.clearanceVehicle"
+                                            clearable placeholder="请选择">
+                                            <el-option :disabled="item.isDisabled && formInline.isAvailable != 0"
+                                                v-for="item in vehiclesList" :key="item.id" :label="item.vehicleNo"
+                                                :value="item.vehicleNo"></el-option>
+                                        </el-select>
+                                    </el-form-item>
+                                </el-col>
+                                <el-col :span="12">
+                                    <el-form-item label="清障司机"
+                                        :prop="'clearanceResourceList.' + index + '.clearanceDriverId'" :rules="[
+                                            {
+                                                required: true,
+                                                message: '请选择',
+                                                trigger: 'change',
+                                            },
+                                        ]">
+                                        <el-select @change="patrolUserChange($event, index, 1)"
+                                            v-model="t.clearanceDriverId" clearable placeholder="请选择">
+                                            <el-option :disabled="item.isDisabled && formInline.isAvailable != 0" v-for="
                                             item in userList" :key="item.userId" :label="item.nickName"
-                                            :value="item.userId"></el-option>
-                                    </el-select>
-                                </el-form-item>
-                            </el-col>
-                        </el-row>
+                                                :value="item.userId"></el-option>
+                                        </el-select>
+                                    </el-form-item>
+                                </el-col>
+                            </el-row>
+
+                            <el-row>
+                                <el-col :span="12">
+                                    <el-form-item label="清障人员"
+                                        :prop="'clearanceResourceList.' + index + '.clearancePerson'" :rules="[
+                                            {
+                                                required: true,
+                                                message: '请选择',
+                                                trigger: 'change',
+                                            },
+                                        ]">
+                                        <el-select multiple @change="clearancePersonChange($event, index)"
+                                            v-model="t.clearancePerson" clearable placeholder="请选择">
+                                            <el-option
+                                                :disabled="item.isDisabled && formInline.isAvailable != 0"" v-for=" item
+                                                    in userList" :key="item.userId" :label="item.nickName"
+                                                :value="item.userId"></el-option>
+                                        </el-select>
+                                    </el-form-item>
+                                </el-col>
+                            </el-row>
+                        </div>
 
                     </div>
                 </div>
@@ -255,9 +319,9 @@
                 <!-- 无资源 且 转派 -->
                 <el-row v-if="formInline.isAvailable == 0 && formInline.rescueType == 2">
                     <el-form-item label="转派部门" prop="transferDeptId">
-                        <el-cascader placeholder="请转派部门" v-model="formInline.transferDeptId" popper-class="cascader"
-                            ref="cascader" :options="orgList"
-                            :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                        <el-cascader @change="changeTransferDeptId" placeholder="请转派部门"
+                            v-model="formInline.transferDeptId" popper-class="cascader" ref="cascader"
+                            :options="orgList" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                             expand-trigger="hover"></el-cascader>
 
                     </el-form-item>
@@ -311,6 +375,93 @@ export default {
             },
             immediate: true
         },
+        'formInline.isDelayed': {
+            handler(n) {
+                this.userList2.map(t => {
+                    t.isDisabled = false
+                })
+                this.userList.map(t => {
+                    t.isDisabled = false
+                })
+                this.vehiclesList.map(t => {
+                    t.isDisabled = false
+                })
+                this.vehiclesList2.map(t => {
+                    t.isDisabled = false
+                })
+
+                this.formInline.clearanceResourceList = [
+                    {
+                        clearanceVehicle: undefined,
+                        clearanceDriverId: undefined,
+                        clearanceDriver: undefined,
+                        clearancePerson: undefined,
+                        id: Date.now(),
+                    }
+                ]
+
+            },
+            immediate: true
+
+
+        },
+        'formInline.isAvailable': {
+            handler(n) {
+                this.userList2.map(t => {
+                    t.isDisabled = false
+                })
+                this.userList.map(t => {
+                    t.isDisabled = false
+                })
+                this.vehiclesList.map(t => {
+                    t.isDisabled = false
+                })
+                this.vehiclesList2.map(t => {
+                    t.isDisabled = false
+                })
+
+
+                this.formInline.clearanceResourceList = [
+                    {
+                        clearanceVehicle: undefined,
+                        clearanceDriverId: undefined,
+                        clearanceDriver: undefined,
+                        clearancePerson: undefined,
+                        id: Date.now(),
+                    }
+                ]
+            },
+            immediate: true
+
+
+        },
+        'formInline.rescueType': {
+            handler(n) {
+                this.userList2.map(t => {
+                    t.isDisabled = false
+                })
+                this.userList.map(t => {
+                    t.isDisabled = false
+                })
+                this.vehiclesList.map(t => {
+                    t.isDisabled = false
+                })
+                this.vehiclesList2.map(t => {
+                    t.isDisabled = false
+                })
+                this.formInline.clearanceResourceList = [
+                    {
+                        clearanceVehicle: undefined,
+                        clearanceDriverId: undefined,
+                        clearanceDriver: undefined,
+                        clearancePerson: undefined,
+                        id: Date.now(),
+                    }
+                ]
+            },
+            immediate: true
+
+        },
     },
     data() {
         return {
@@ -361,6 +512,7 @@ export default {
 
             // 车辆列表
             vehiclesList: [],
+            vehiclesList2: [],
             // 用户集合
             userList: [],
             // 司机单独处理
@@ -369,7 +521,7 @@ export default {
             // 当前登录账号的数据
             userInfo: {},
             // 部门数据
-            orgList: []
+            orgList: [],
         };
     },
 
@@ -378,9 +530,25 @@ export default {
     },
 
     methods: {
-        // 人员选择禁用处理
-        patrolUserChange(e, index) {
-            this.formInline.clearanceResourceList[index].clearancePerson = e || []
+
+        changeTransferDeptId(e) {
+            // 处理转派部门名称
+            this.formInline.transferDeptName = ''
+            if (e) {
+                this.formInline.transferDeptName = this.$refs.cascader.getCheckedNodes()[0].label;
+
+            }
+        },
+
+        // 人员选择禁用处理  type-判断是司机触发的还是人员触发的
+        patrolUserChange(e, index, type) {
+            if (type == 1) {
+                this.formInline.clearanceResourceList[index].clearanceDriverId = e || ''
+            } else {
+
+                this.formInline.clearanceResourceList[index].clearancePerson = e || []
+            }
+
             this.userList.map(t => {
                 t.isDisabled = false
             })
@@ -388,7 +556,7 @@ export default {
             this.formInline.clearanceResourceList.map(t => {
                 if (t.clearancePerson) {
                     this.userList.map(item => {
-                        if (t.clearancePerson.includes(item.userId)) {
+                        if (t.clearancePerson.includes(item.userId) || t.clearanceDriverId == item.userId) {
                             item.isDisabled = true
                         }
                     })
@@ -396,6 +564,34 @@ export default {
             })
 
         },
+
+        // 人员选择禁用处理  type-判断是司机触发的还是人员触发的(预签发)
+        patrolUserChange2(e, index, type) {
+            if (type == 1) {
+                this.formInline.clearanceResourceList[index].clearanceDriverId = e || ''
+            } else {
+
+                this.formInline.clearanceResourceList[index].clearancePerson = e || []
+            }
+
+            this.userList2.map(t => {
+                t.isDisabled = false
+            })
+
+            this.formInline.clearanceResourceList.map(t => {
+                if (t.clearancePerson || t.clearanceDriverId) {
+                    this.userList2.map(item => {
+                        if (t.clearancePerson.includes(item.userId) || t.clearanceDriverId == item.userId) {
+                            item.isDisabled = true
+                        }
+                    })
+                }
+            })
+
+
+        },
+
+
         // 车辆选择禁用处理
         vehicleChange(e, index) {
             this.formInline.clearanceResourceList[index].clearanceVehicle = e || ''
@@ -413,6 +609,26 @@ export default {
                 }
             })
         },
+
+        // 车辆选择禁用处理(不过滤数据)
+        vehicleChange2(e, index) {
+            this.formInline.clearanceResourceList[index].clearanceVehicle = e || ''
+            this.vehiclesList2.map(t => {
+                t.isDisabled = false
+            })
+
+            this.formInline.clearanceResourceList.map(t => {
+                if (t.clearanceVehicle) {
+                    this.vehiclesList2.map(item => {
+                        if (item.vehicleNo == t.clearanceVehicle) {
+                            item.isDisabled = true
+                        }
+                    })
+                }
+            })
+        },
+
+
         // 司机选择
         driverChange(e, index) {
             this.formInline.clearanceResourceList[index].clearanceDriverId = e || ''
@@ -475,7 +691,10 @@ export default {
                             orderId: this.propList.orderId,
                             delayedReason: params.delayedReason,
                             delayedReasonDesc: params.delayedReasonDesc,
-                            isDelayed: true
+                            isDelayed: true,
+                            signerId: this.userInfo.userId,
+                            signerName: this.userInfo.nickName,
+
                         }
 
                         editOrder(newParams).then(res => {
@@ -504,6 +723,8 @@ export default {
                             // 签发人id和签发人名字
                             params.signerId = this.userInfo.userId
                             params.signerName = this.userInfo.nickName
+                            params.deptContactName = this.userList3.find(t => t.userId == params.deptContact).nickName
+
                             newParams = {
                                 orderId: this.propList.orderId,
                                 isAvailable: params.isAvailable == 1 ? true : false,
@@ -513,6 +734,8 @@ export default {
                                 signerName: this.userInfo.nickName,
                                 // 本中队联络人
                                 deptContact: params.deptContact,
+                                deptContactName: params.deptContactName,
+
                                 // 清障机构
                                 thirdPartyOrgName: params.thirdPartyOrgName,
                                 // 联系方式
@@ -536,7 +759,9 @@ export default {
                                 orderId: this.propList.orderId,
                                 isAvailable: params.isAvailable == 1 ? true : false,
                                 rescueType: params.rescueType,
-                                clearanceResourceList: params.clearanceResourceList
+                                clearanceResourceList: params.clearanceResourceList,
+                                signerId: this.userInfo.userId,
+                                signerName: this.userInfo.nickName,
                             }
                         }
 
@@ -552,7 +777,7 @@ export default {
                                 params.clearanceResourceList.map(t => {
                                     // console.log(this.userList.find(item => item.userId == t.clearanceDriverId));
                                     // 要传司机中文
-                                    t.clearanceDriver = this.userList.find(item => item.userId == t.clearanceDriverId).nickName
+                                    t.clearanceDriver = this.userList2.find(item => item.userId == t.clearanceDriverId).nickName
                                     // 删除不必要传的字段
                                     delete t.clearancePerson
                                     delete t.id
@@ -564,6 +789,8 @@ export default {
                                 clearanceResourceList: params.clearanceResourceList,
                                 expectWaitTime: params.expectWaitTime,
                                 waitReason: params.waitReason,
+                                signerId: this.userInfo.userId,
+                                signerName: this.userInfo.nickName,
                             }
 
 
@@ -575,7 +802,10 @@ export default {
                                 isAvailable: params.isAvailable == 1 ? true : false,
                                 waitReason: params.waitReason,
                                 transferDeptId: params.transferDeptId,
-                                ability: '@qz'
+                                transferDeptName: params.transferDeptName,
+                                ability: '@qz',
+                                signerId: this.userInfo.userId,
+                                signerName: this.userInfo.nickName,
 
                             }
 
@@ -610,16 +840,17 @@ export default {
             })
         },
 
-        // 选择清障人员
-        clearancePersonChange(e, index) {
-            this.patrolUserChange(e, index)
+        // 选择清障人员 type-1(预签发)是否过滤数据
+        clearancePersonChange(e, index, type) {
+            type ? this.patrolUserChange2(e, index) : this.patrolUserChange(e, index)
             // 当选择清障人员时 处理需要传的清障人员对象
             // 默认为空
             this.formInline.clearanceResourceList[index].clearancePersonList = []
+
             if (e) {
                 // 如果有值 需要处理
                 e.forEach(t => {
-                    let obj = this.userList.find(item => item.userId == t)
+                    let obj = type ? this.userList2.find(item => item.userId == t) : this.userList.find(item => item.userId == t)
                     this.formInline.clearanceResourceList[index].clearancePersonList.push({
                         userId: obj.userId,
                         name: obj.nickName,
@@ -666,12 +897,17 @@ export default {
                 companyId: this.userInfo.companyId
             })
             this.vehiclesList = res2.rows.filter(t => t.dutyStatus != 1)
+            // 不过滤的
+            this.vehiclesList2 = JSON.parse(JSON.stringify(res2.rows))
 
             // 本中队联系人列表(只能选本中队的)
-            let res3 = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 2 })
+            let res3 = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 2, roleKeyStr: 'qzjy,qzbz' })
 
-            this.userList3 = res3.data.users
-            this.userList2 = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
+            // 本中队联络人
+            this.userList3 = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
+            // 不过滤数据
+            this.userList2 = JSON.parse(JSON.stringify(res3.data.users))
+            // 人员选择
             this.userList = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
 
 

@@ -116,7 +116,8 @@
                 </template>
                 <template #orderNum="{ row }">
                     <p>清障救援：{{ row.clearanceCount || 0 }}条</p>
-                    <p>路网巡查：{{ row.patrolVehicleCount || 0 }}条</p>
+                    <p>路网巡查：<span v-if="row.patrolCount != -1">{{ row.patrolVehicleCount || 0 }}条</span> <span
+                            v-else>无需派发</span> </p>
                 </template>
 
 
@@ -127,7 +128,7 @@
 
                 <template #option="{ row }">
                     <el-button type="text" @click="toDatalisView(row.orderId)">详情</el-button>
-                    <el-button v-if="[1, 2].includes(row.status) && onDuty" type="text"
+                    <el-button v-if="[1, 2, '1', '2'].includes(row.status) && onDuty" type="text"
                         @click="processOrders(row)">处理调度任务</el-button>
                     <el-button v-if="onDuty" type="text" @click="openFallbackDialog(row)">退单</el-button>
                 </template>
@@ -427,8 +428,8 @@ export default {
                         t.hide = true
                     })
 
-                    // 防止重复签发 如果有该能力 就显示对应的签发模块
-                    if (abilityArr.includes('qz')) {
+                    // 防止重复签发(工单数大于0) 如果有该能力 就显示对应的签发模块  
+                    if (abilityArr.includes('qz') && e.clearanceCount <= 0) {
 
                         this.selectList[2].hide = false
                         this.selectType = 'ClearanceRescueOrder'
@@ -436,7 +437,7 @@ export default {
                     }
 
 
-                    if (abilityArr.includes('xc')) {
+                    if (abilityArr.includes('xc') && e.patrolVehicleCount <= 0) {
                         this.selectList[0].hide = false
                         this.selectList[1].hide = false
                         this.selectType = 'RoadSecurityOrder'

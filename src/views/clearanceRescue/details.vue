@@ -21,7 +21,7 @@
             <div class="base_t_message">
               <div>信息来源:{{ setRenTxt(detailInfo.sourceId, xxlyList) }}</div>
               <div>单位名称:{{ detailInfo.company }} {{ detailInfo.orgDesc }}</div>
-              <div>创建时间:{{ detailInfo.createTime }}</div>
+              <div>{{ detailInfo.rescueType == 2 ? '通知时间' : '创建时间' }} :{{ detailInfo.createTime }}</div>
               <div>签发人:{{ detailInfo.singLssue }}</div>
             </div>
             <!-- 基本信息主体内容 -->
@@ -94,7 +94,7 @@
                       </div>
                     </div>
                   </el-col>
-                  <el-col :span="12">
+                  <el-col :span="12" v-if="detailInfo.rescueType != 2">
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
                         <div class="left">清障人员:</div>
@@ -102,6 +102,16 @@
                       </div>
                     </div>
                   </el-col>
+
+                  <el-col :span="12" v-else>
+                    <div class="tb_list" style="margin-top: 0">
+                      <div class="tb_item">
+                        <div class="left">本中队联络人:</div>
+                        <div class="right"> {{ detailInfo.deptContactName }} </div>
+                      </div>
+                    </div>
+                  </el-col>
+
                   <el-col :span="12">
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
@@ -110,7 +120,7 @@
                       </div>
                     </div>
                   </el-col>
-                  <el-col :span="12">
+                  <el-col :span="12" v-if="detailInfo.rescueType != 2">
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
                         <div class="left">清障车辆:</div>
@@ -125,6 +135,25 @@
                       </div>
                     </div>
                   </el-col>
+
+                  <el-col :span="12" v-else-if="detailInfo.rescueType == 2">
+                    <div class="tb_list" style="margin-top: 0">
+                      <div class="tb_item">
+                        <div class="left">清障机构名称:</div>
+                        <div class="right"> {{ detailInfo.thirdPartyOrgName }} </div>
+                      </div>
+                    </div>
+                  </el-col>
+                  <el-col :span="12" v-if="detailInfo.rescueType == 2">
+                    <div class="tb_list" style="margin-top: 0">
+                      <div class="tb_item">
+                        <div class="left">联系方式:</div>
+                        <div class="right"> {{ detailInfo.thirdPartyOrgPhone }} </div>
+                      </div>
+                    </div>
+                  </el-col>
+
+
                 </el-row>
                 <el-row>
                   <el-col>
@@ -232,6 +261,7 @@
       </div>
 
 
+      <!-- 自主救援 -->
       <div class="progress" v-if="detailInfo.rescueType != 2">
         <div class="title">流程进度</div>
         <!-- 基础信息 -->
@@ -343,6 +373,7 @@
         </div>
       </div>
 
+      <!-- 社会救援 -->
       <div class="progress" v-else>
         <div class="title">流程进度</div>
         <!-- 清障记事 -->
@@ -350,12 +381,25 @@
           <div class="l_title" style="width: 96px;">清障记事</div>
           <el-table :data="societyClearRecord" border stripe style="width: 100%;">
 
-            <el-table-column prop="yksTime" align="center" label="出发时间" width="180">
-            </el-table-column>
+            <!-- <el-table-column prop="yksTime" align="center" label="出发时间" width="180">
+            </el-table-column> -->
+
             <el-table-column prop="yddTime" align="center" label="到达时间">
             </el-table-column>
-            <el-table-column prop="collectionDate" align="center" label="收车时间">
+            <el-table-column prop="yjsTime" align="center" label="结束时间" width="180">
             </el-table-column>
+            <el-table-column prop="consignmentLocation" align="center" label="托运目的地">
+            </el-table-column>
+            <el-table-column prop="trailerMileage" align="center" label="托运里程">
+            </el-table-column>
+            <el-table-column prop="socialRescueFeeStandard" align="center" label="收费标准">
+            </el-table-column>
+            <el-table-column prop="totalCost" align="center" label="清障总额">
+            </el-table-column>
+
+
+            <!-- <el-table-column prop="collectionDate" align="center" label="收车时间">
+            </el-table-column> -->
 
 
 
@@ -389,7 +433,7 @@
                 <div v-else>-</div>
               </template>
             </el-table-column>
-            <el-table-column align="center" label="作业前视频">
+            <!-- <el-table-column align="center" label="作业前视频">
               <template slot-scope="scope">
                 <div v-if="scope.row.beforeVideo">
                   <video controls v-for="(item, index) in scope.row.beforeVideo" :key="index"
@@ -401,7 +445,7 @@
                 </div>
                 <div v-else>-</div>
               </template>
-            </el-table-column>
+            </el-table-column> -->
 
 
             <el-table-column align="center" label="作业后照片">
@@ -433,7 +477,7 @@
                 <div v-else>-</div>
               </template>
             </el-table-column>
-            <el-table-column align="center" label="作业后视频">
+            <!-- <el-table-column align="center" label="作业后视频">
               <template slot-scope="scope">
                 <div v-if="scope.row.afterVideo">
                   <video controls v-for="(item, index) in scope.row.afterVideo" :key="index"
@@ -445,6 +489,12 @@
                 </div>
                 <div v-else>-</div>
               </template>
+            </el-table-column> -->
+
+            <el-table-column prop="isTrailer" align="center" label="是否使用拖车">
+            </el-table-column>
+
+            <el-table-column prop="isCrane" align="center" label="是否使用吊车">
             </el-table-column>
 
 
@@ -1226,16 +1276,26 @@ export default {
         // let afterFile = res.data.nodeList.find(t => t.rStatus == 1)
 
         let fileList = res.data.nodeList.find(t => t.rStatus == 3)
+        // 到达节点
+        let ddNode = res.data.nodeList.find(t => t.rStatus == 2)
 
+        let rescueVehicleList = res.data.rescueVehicleList || []
 
         let obj = {
           yksTime: res.data.yksTime,
           yddTime: res.data.yddTime,
+          yjsTime: res.data.yjsTime,
+          consignmentLocation: rescueVehicleList[0] && rescueVehicleList[0].consignmentLocation,
+          isTrailer: ddNode && ddNode.isTrailer ? '是' : '否',
+          isCrane: ddNode && ddNode.isCrane ? '是' : '否',
+          trailerMileage: rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.trailerMileage,
+          totalCost: rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.totalCost,
+          socialRescueFeeStandard: (rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.socialRescueFeeStandard)?rescueVehicleList[0].rescueCost.socialRescueFeeStandard :'350元/公里  超出10元/公里',
           collectionDate: res.data.collectionDate,
-          beforePhoto: fileList.fileList.filter(t => t.type == 1 && t.remark == 'before'),
-          beforeVideo: fileList.fileList.filter(t => t.type == 2 && t.remark == 'before'),
-          afterPhoto: fileList.fileList.filter(t => t.type == 1 && t.remark == 'after'),
-          afterVideo: fileList.fileList.filter(t => t.type == 2 && t.remark == 'after'),
+          beforePhoto: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 1 && t.remark == 'before') : [],
+          beforeVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'before') : [],
+          afterPhoto: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 1 && t.remark == 'after') : [],
+          afterVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'after') : [],
         }
         this.societyClearRecord.push(obj)
       }

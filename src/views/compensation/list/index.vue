@@ -98,10 +98,17 @@
       </div>
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid show-overflow highlight-hover-row stripe border max-height="600" @page-change="handlePageChange"
-          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
-          :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
-          class="mytable-scrollbar">
+        <vxe-grid ref="xTable" show-overflow highlight-hover-row stripe border max-height="600"
+          @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading" :columns="columns"
+          :data="table.datas" showFooter :footerMethod="footerMethod" @checkbox-change="checkboxChange"
+          @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
+
+          <template #checkbox="{ row }">
+            <!-- <input type="checkbox" disabled /> -->
+            <input style="cursor: pointer;border-color: #ccc;" :disabled="row.sourceType == 1"
+              @change="checkboxChange($event, row)" type="checkbox" v-model="row._XID" />
+          </template>
+
           <template #option="{ row }">
             <el-row>
               <!-- <el-col :span="6">
@@ -388,7 +395,11 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 50, align: "center", fixed: "left" },
+        {
+          width: 50, align: "center", fixed: "left",
+          slots: { default: "checkbox" },
+
+        },
         { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left" },
         {
           title: "单位名称",
@@ -560,7 +571,10 @@ export default {
         if (this.$route.query.timeType == 'CUSTOM') {
           this.year = null
         }
-        this.formInline = { ...filteredObj, ...this.$route.query, statusList: this.$route.query?.statusList?.split(',') || [this.$route.query.status] }
+        if (this.$route.query.businessIdList) {
+          this.$route.query.businessIdList = this.$route.query.businessIdList.split(',')
+        }
+        this.formInline = { ...filteredObj, ...this.$route.query, statusList: this.$route.query?.statusList?.split(',') || (this.$route.query.status ? [this.$route.query.status] : []) }
       } else if (!['compensationDetails'].includes(this.fromRouterName)) {
         this.formInline = {
           companyId: null,
@@ -833,14 +847,18 @@ export default {
 
 
     },
+
+
     // 复选框选中方法
-    checkboxChange(e) {
+    checkboxChange(event, row) {
+      let e = event.target
+      e.row = row
       if (e.checked) {
         this.deleteList.push(e.row.id)
       } else {
         this.deleteList = this.deleteList.filter(item => item != e.row.id)
       }
-      console.log(this.deleteList);
+      // console.log(this.deleteList);
     },
     // 复选框全选方法
     selectAllCheckboxChange(e) {

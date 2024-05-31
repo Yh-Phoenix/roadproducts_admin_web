@@ -811,7 +811,8 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
-        xcdate: this.xcdate
+        xcdate: this.xcdate,
+        patrolType:0
       };
       if (this.status == 6) {
         param.status = this.status;

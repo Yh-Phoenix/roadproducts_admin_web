@@ -11,7 +11,8 @@
                             ?
                             '专项' : ''
                             }}</div>
-                        <div class="order_num"> 订单编号：{{ detailInfo.businessId }}</div>
+                        <div class="order_num"> {{ detailInfo.patrolType == 1 ? '订单编号' : '工单编号' }}：{{ detailInfo.businessId }}
+                        </div>
                         <div class="order_state">
                             <el-tag :color="statusColorArr[detailInfo.status]"
                                 style="line-height: 28px; border: none;border-radius: 255px;" effect="dark">{{
@@ -151,10 +152,10 @@
 
         <section class="section_card">
             <div class="title">巡查记事</div>
-            <div class="table_view" style="padding: 0 25px 25px; ">
+            <div class="table_view" style="padding: 0 25px 25px; " v-if="detailInfo.patrolType == 2">
                 <el-table v-if="!loading" border stripe :data="detailInfo.childList[0].nodeList">
                     <el-table-column width="200" label="发现时间" prop="time" align="center" />
-                    <el-table-column width="200" label="构造物类型" prop="structureTypeDesc" align="center" />
+                    <el-table-column width="200" label="专项巡查内容" prop="structureTypeDesc" align="center" />
                     <el-table-column label="巡查情况" prop="patrolDesc" align="center" />
 
                     <el-table-column width="400" label="照片" prop="patrolDesc" align="center">
@@ -170,6 +171,15 @@
 
                 </el-table>
             </div>
+
+            <div class="table_view" style="padding: 0 25px 25px; " v-if="detailInfo.patrolType == 1">
+                <el-table v-if="!loading" border stripe :data="jdNodeList">
+                    <el-table-column width="200" label="时间" prop="time" align="center" />
+                    <el-table-column label="工作内容" prop="text" align="left" />
+
+                </el-table>
+            </div>
+
         </section>
 
         <section class="section_card">
@@ -243,6 +253,7 @@ export default {
                 },
             ],
             active: null,
+            jdNodeList: []
         };
     },
 
@@ -251,6 +262,97 @@ export default {
     },
 
     methods: {
+
+        // 设置机动巡查节点
+        setNodeList() {
+            let obj = this.detailInfo
+            if (obj.qfrqTime) {
+                let node = {
+                    time: obj.qfrqTime,
+                    text: '派发工单'
+                }
+                this.jdNodeList.push(node)
+            }
+            if (obj.startTime) {
+                let node = {
+                    time: obj.startTime,
+                    text: '发车'
+                }
+                this.jdNodeList.push(node)
+            }
+
+            if (obj.ddTime) {
+                let node = {
+                    time: obj.ddTime,
+                    text: '到达'
+                }
+                this.jdNodeList.push(node)
+            }
+
+            if (obj.childList && obj.childList[0] && obj.childList[0].nodeList && obj.childList[0].nodeList.length > 0) {
+                obj.childList[0].nodeList.map(t => {
+                    // 是否有创建调度任务
+                    if (t.clearanceRescueId) {
+                        let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+                        let node = {
+                            time: t.createTime,
+                            text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生路产损坏，已创建路产赔补偿工单，请前往补充完善。`
+                        }
+                        this.jdNodeList.push(node)
+
+                    }
+
+                    // 是否创建路赔工单
+                    if (t.roadClaimId) {
+                        let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+                        let node = {
+                            time: t.createTime,
+                            text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生事故，已创建调度任务，请前往补充完善。`
+
+                        }
+                        this.jdNodeList.push(node)
+                    }
+
+                })
+
+            }
+
+            if (obj.sgTime) {
+                let node = {
+                    time: obj.sgTime,
+                    text: '发现事故,并做好安全措施',
+                    fileList: []
+                }
+
+                // 拼接照片
+                if (obj.scenePhotoList) {
+                    node.fileList = node.fileList.concat(obj.scenePhotoList)
+                }
+                if (obj.safetyMeasuresPhotoList) {
+                    node.fileList = node.fileList.concat(obj.safetyMeasuresPhotoList)
+                }
+                this.jdNodeList.push(node)
+            }
+
+            if (obj.endTime) {
+                let node = {
+                    time: obj.endTime,
+                    text: '收车'
+                }
+                this.jdNodeList.push(node)
+            }
+            if (obj.jsTime) {
+                let node = {
+                    time: obj.jsTime,
+                    text: '结束'
+                }
+                this.jdNodeList.push(node)
+            }
+
+
+
+
+        },
 
         async getData() {
             this.loading = true
@@ -263,7 +365,11 @@ export default {
                 this.detailInfo.childList[0].nodeList = []
             }
 
-            console.log(this.detailInfo);
+            // console.log(this.detailInfo);
+            if (this.detailInfo.patrolType == 1) {
+                // 拼接机动巡查节点
+                this.setNodeList()
+            }
 
 
             let sss = 0;

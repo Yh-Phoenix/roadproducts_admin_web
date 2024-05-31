@@ -46,9 +46,9 @@
                   trigger: 'change',
                 },
               ]">
-                <el-select @change="driverChange($event, index)" v-model="t.clearanceDriverId" clearable
+                <el-select @change="patrolUserChange($event, index, 1)" v-model="t.clearanceDriverId" clearable
                   placeholder="请选择">
-                  <el-option :disabled="item.isDisabled" v-for="item in userList2" :key="item.userId"
+                  <el-option :disabled="item.isDisabled" v-for="item in userList" :key="item.userId"
                     :label="item.nickName" :value="item.userId"></el-option>
                 </el-select>
               </el-form-item>
@@ -202,7 +202,7 @@ export default {
       userList: [],
       // 司机单独处理
       userList2: [],
-      userList3:[],
+      userList3: [],
       // 当前登录账号的数据
       userInfo: {},
       // 部门数据
@@ -217,8 +217,13 @@ export default {
 
   methods: {
     // 人员选择禁用处理
-    patrolUserChange(e, index) {
-      this.formInline.clearanceResourceList[index].clearancePerson = e || []
+    patrolUserChange(e, index, type) {
+      if (type == 1) {
+        this.formInline.clearanceResourceList[index].clearanceDriverId = e || ''
+      } else {
+
+        this.formInline.clearanceResourceList[index].clearancePerson = e || []
+      }
       this.userList.map(t => {
         t.isDisabled = false
       })
@@ -226,7 +231,7 @@ export default {
       this.formInline.clearanceResourceList.map(t => {
         if (t.clearancePerson) {
           this.userList.map(item => {
-            if (t.clearancePerson.includes(item.userId)) {
+            if (t.clearancePerson.includes(item.userId) || t.clearanceDriverId == item.userId) {
               item.isDisabled = true
             }
           })
@@ -315,13 +320,16 @@ export default {
               clearanceResourceList: params.clearanceResourceList,
               // 是否是增派
               isAdditional: 1,
-              isAvailable: true
+              isAvailable: true,
+              signerId: this.userInfo.userId,
+              signerName: this.userInfo.nickName,
             }
 
           } else { //社会救援
             // 签发人id和签发人名字
             params.signerId = this.userInfo.userId
             params.signerName = this.userInfo.nickName
+            params.deptContactName = this.userList3.find(t => t.userId == params.deptContact).nickName
             newParams = {
               orderId: this.propList.orderId,
               rescueType: params.rescueType,
@@ -329,6 +337,7 @@ export default {
               signerName: this.userInfo.nickName,
               // 本中队联络人
               deptContact: params.deptContact,
+              deptContactName: params.deptContactName,
               // 清障机构
               thirdPartyOrgName: params.thirdPartyOrgName,
               // 联系方式
@@ -407,13 +416,13 @@ export default {
       })
 
       // 本中队联系人列表(只能选本中队的)
-      let res3 = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 2 })
+      let res3 = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 2, roleKeyStr: 'qzjy,qzbz' })
 
       this.userList3 = res3.data.users
       this.userList2 = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
       this.userList = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
 
-      this.vehiclesList = res2.rows.filter(t =>  t.dutyStatus != 1 )
+      this.vehiclesList = res2.rows.filter(t => t.dutyStatus != 1)
 
       this.vehiclesList.map(t => {
         t.isDisabled = false

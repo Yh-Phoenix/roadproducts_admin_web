@@ -272,6 +272,7 @@ export default {
       handler(newName, oldName) {
         let user = this.$store.state.user.userInfo
         this.crow = newName;
+        console.log(newName);
         this.ruleForm.companyId = newName.deptId || user.companyId;
         this.initData(newName);
       },

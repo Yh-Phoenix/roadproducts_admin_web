@@ -177,6 +177,12 @@
           highlight-hover-row stripe border :height="tableHeight" @page-change="handlePageChange"
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
           class="mytable-scrollbar">
+
+          <template #checkbox="{ row }">
+            <input style="cursor: pointer;border-color: #ccc;" :disabled="row.orderId"
+              @change="checkboxChange($event, row)" type="checkbox" v-model="row._XID" />
+          </template>
+
           <template #clearanceTypeDesc="{ row }">
             <div class="qzlx_type" :class="'qzlx_type' + row.clearanceType">{{ row.clearanceTypeDesc }}</div>
           </template>
@@ -853,7 +859,7 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 50, align: "center", fixed: "left", },
+        { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
         { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
         {
           title: "单位名称",
@@ -1328,10 +1334,10 @@ export default {
     },
     // 《表单编辑事件
     // 当前选择
-    checkboxChange() {
-      this.checkedRows = this.$refs.table.getCheckboxRecords();
-      console.log(this.checkedRows);
-    },
+    // checkboxChange() {
+    //   this.checkedRows = this.$refs.table.getCheckboxRecords();
+    //   console.log(this.checkedRows);
+    // },
     // // 全选
     // selectAllCheckboxChange(checked) {
     //   this.checkedRows = checked.records;
@@ -1349,7 +1355,9 @@ export default {
       });
     },
     // 复选框选中方法
-    checkboxChange(e) {
+    checkboxChange(event, row) {
+      let e = event.target
+      e.row = row
       if (e.checked) {
         this.deleteList.push(e.row.id)
       } else {

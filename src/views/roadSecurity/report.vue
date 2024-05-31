@@ -209,7 +209,7 @@
           <el-col :span="14">
             <el-row>
               <el-col :span="20">
-                <el-form-item label-width="100px" label="构造物类型" prop="structureTypes">
+                <el-form-item label-width="100px" label="专项巡查内容" prop="structureTypes">
                   <el-checkbox v-model="ruleForm.structureTypes" label="1">隔离网</el-checkbox>
                   <el-checkbox v-model="ruleForm.structureTypes" label="2">桥下空间</el-checkbox>
                   <el-checkbox v-model="ruleForm.structureTypes" label="3">桥梁及周围</el-checkbox>
@@ -590,7 +590,7 @@ export default {
       const user = this.$store.getters.userInfo;
       // const res = await gettVehicleInfo({ orgId: user.dept.deptId });
       const res = await gettVehicleInfo({ vehicleClass: "1", orgId: orgId || user.dept.deptId })
-      this.cllist = res.rows;
+      this.cllist = res.rows.filter(t => t.dutyStatus != 1);
     },
     async getRoadListData() {
       const user = this.$store.getters.userInfo;
@@ -757,7 +757,7 @@ export default {
         roleKeyStr: "lwxc,xcbz",
         deptId: id || user.dept.deptId,
       });
-      this.xcbzList = res.rows;
+      this.xcbzList = res.rows.filter(t => t.workStatus != 1);
     },
     // 巡查司机列表
     async getxcsjData() {
@@ -765,7 +765,7 @@ export default {
         pageNum: 1,
         pageSize: 100,
       });
-      this.xcsjList = res.rows;
+      this.xcsjList = res.rows.filter(t => t.workStatus != 1);
     },
     setEmpty() {
       this.ruleForm.patrolTimesName = [];

@@ -62,6 +62,27 @@ export function editOrder(data) {
     })
 }
 
+// 根据parentId 去查订单详情
+export function getByParentId(parentId) {
+    return request({
+        url: `/roadProducts/order/getByParentId/${parentId}`,
+        method: 'get',
+    })
+}
+
+// 根据parentId 去查订单详情
+export function listParentOrder(data) {
+    return request({
+        url: `/roadProducts/order/listParentOrder`,
+        method: 'POST',
+        data: data
+    })
+}
+
+
+
+
+
 
 
 

@@ -133,7 +133,7 @@
           </el-col>
 
           <el-col :span="12" v-if="ruleForm.patrolType == 2">
-            <el-form-item label="构造物类型" prop="structureTypes">
+            <el-form-item label="专项巡查内容" prop="structureTypes">
               <el-checkbox v-model="ruleForm.structureTypes" label="1">隔离网</el-checkbox>
               <el-checkbox v-model="ruleForm.structureTypes" label="2">桥下空间</el-checkbox>
               <el-checkbox v-model="ruleForm.structureTypes" label="3">桥梁及周围</el-checkbox>
@@ -146,7 +146,7 @@
             <div style="float: right; margin-right: 15px" v-if="
               ruleForm.structureTypes && ruleForm.structureTypes.includes('7')
             ">
-              <el-form-item label="构造物类型" prop="structureTypeContent">
+              <el-form-item label="专项巡查内容" prop="structureTypeContent">
                 <el-input placeholder="请输入" class="w_w" v-model="ruleForm.structureTypeContent"></el-input>
               </el-form-item>
             </div>
@@ -371,7 +371,7 @@
               </template>
             </el-table-column>
 
-            <el-table-column label="构造物类型" align="center" width="180">
+            <el-table-column label="专项巡查内容" align="center" width="180">
               <!-- 自定义内容 -->
               <template slot-scope="scope">
                 <el-select v-model="scope.row.structureType" placeholder="请选择">
@@ -715,7 +715,7 @@ export default {
 
           if (param.childList && param.childList[0] && param.childList[0].nodeList && param.childList[0].nodeList.length > 0) {
             param.childList[0].nodeList.map((t) => {
-              //  构造物类型 处理成字符串
+              //  专项巡查内容 处理成字符串
               // t.structureType = t.structureType.join(",");
               t.patrolType = t.patrolType ? t.patrolType.join(",") : '';
 
@@ -1021,7 +1021,7 @@ export default {
         res.data.childList[0].nodeList.length > 0
       ) {
         res.data.childList[0].nodeList.map((t) => {
-          //  构造物类型 处理成数组
+          //  专项巡查内容 处理成数组
           // t.structureType = String(t.structureType).split(",");
           t.structureType = t.structureType ? String(t.structureType) : ''
           // 巡查类型
