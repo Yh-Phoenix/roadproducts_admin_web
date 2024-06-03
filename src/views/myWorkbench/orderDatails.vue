@@ -13,8 +13,8 @@
                         <div class="order_state" style="margin-left: 8px;">
                             <el-tag :color="statusColorArr[detailInfo.status]"
                                 style="line-height: 28px; border: none;border-radius: 255px;" effect="dark">{{
-                                    setStatusName(detailInfo.status)
-                                }}</el-tag>
+        setStatusName(detailInfo.status)
+    }}</el-tag>
                         </div>
                     </div>
 
@@ -34,18 +34,15 @@
                     </div>
 
                     <div class="info_item_list">
-                        <div class="info_item ">
-                            位置信息：{{ detailInfo.roadName }}-{{ detailInfo.roadLocationTypeDesc }} -{{
-                                detailInfo.roadDirection }}-k{{ detailInfo.stakeK }}+{{ detailInfo.stakeM }}
-
-                        </div>
                         <div class="info_item" style="display: flex;align-items: center;">
                             事件类型： <div class="order_type" :class="`order_type_${detailInfo.orderType}`"></div>
                         </div>
 
-                        <div class="info_item ">
+
+
+                        <!-- <div class="info_item ">
                             事件描述：{{ detailInfo.eventDesc }}
-                        </div>
+                        </div> -->
 
                         <div class="info_item " v-if="detailInfo.sourceType == 2">
                             报警人：{{ detailInfo.callerName }}-{{ detailInfo.callerPhone }}
@@ -54,8 +51,23 @@
                             报警人：{{ detailInfo.callerName }}-{{ detailInfo.callerPhone }}
                         </div>
 
+                        <div class="info_item ">
+                            位置信息：{{ detailInfo.roadName }}-{{ detailInfo.roadLocationTypeDesc }} -{{
+        detailInfo.roadDirection }}-k{{ detailInfo.stakeK }}+{{ detailInfo.stakeM }}
+
+                        </div>
+
 
                     </div>
+
+                    <div class="info_item_list">
+
+                        <div class="info_item ">
+                            事件描述：{{ detailInfo.eventDesc }}
+                        </div>
+
+                    </div>
+
 
                 </div>
 
@@ -66,13 +78,14 @@
                             值班信息
                         </div>
 
-                        <el-row style="padding: 0 25px;" v-for="(t, i) in detailInfo.dutyInfoList" :key="i">
+                        <el-row style="padding: 0 25px 15px;" v-for="(t, i) in detailInfo.dutyInfoList" :key="i">
                             <el-col :span="12">
                                 公司名称：<span style="color: #000;">{{ t.companyName }}</span>
                             </el-col>
                             <el-col :span="12">
-                                值班部门：<span style="color: #000;">{{ t.deptName }}</span>
+                                值班部门：<span style="color: #000;"> 路网运行保障十三中队（巡查、清障）</span>
                             </el-col>
+
                             <el-col :span="24" style="margin-top: 8px;">
                                 <el-row>
                                     <el-col :span="12">
@@ -87,7 +100,7 @@
 
                     </div>
 
-                    <div class="datail_item" style="flex: 2;">
+                    <div class="datail_item">
                         <div class="title" style="background-color: #fff;">
                             被救援信息
                         </div>
@@ -101,7 +114,7 @@
                             <el-col :span="7">
                                 车牌号：<span
                                     style="background: #F2F2FD;padding: 2px 9px;border-radius: 2px 2px 2px 2px;color: #2F7EF5;display: inline-block;">{{
-                                        t.rescuedWreckerNumber }}</span>
+        t.rescuedWreckerNumber }}</span>
                             </el-col>
                             <el-col :span="7">
                                 车型：<span style="color: #000;">{{ t.vehicleTypeName }}</span>
@@ -145,8 +158,8 @@
                         <template slot-scope="scope">
                             <span @click="toListView(scope.row.childList[0].nodeList, 'lp')"
                                 style="color: #2F7EF5;cursor: pointer;" v-if="(scope.row.childList && scope.row.childList[0] && scope.row.childList[0].nodeList &&
-                                    scope.row.childList[0].nodeList.length > 0 &&
-                                    scope.row.childList[0].nodeList.find(t => t.roadClaimId))">
+        scope.row.childList[0].nodeList.length > 0 &&
+        scope.row.childList[0].nodeList.find(t => t.roadClaimId))">
                                 有
                             </span>
                             <span v-else>无</span>
@@ -156,15 +169,15 @@
                     <el-table-column width="140" label="本次巡查里程(公里)" prop="endMileage" align="center">
                         <template slot-scope="scope">
                             {{ scope.row.endMileage - scope.row.startMileage > 0 ? scope.row.endMileage -
-                                scope.row.startMileage : 0 }}
+        scope.row.startMileage : 0 }}
                         </template>
                     </el-table-column>
                     <el-table-column width="120" label="工单状态" prop="statusName" align="center">
                         <template slot-scope="scope">
                             <el-tag :color="statusColorArr2[scope.row.status]"
                                 style="line-height: 28px; border: none;border-radius: 255px;" effect="dark">{{
-                                    scope.row.statusName
-                                }}</el-tag>
+        scope.row.statusName
+    }}</el-tag>
                         </template>
                     </el-table-column>
                     <el-table-column width="120" label="是否增派" prop="" align="center">
@@ -225,20 +238,20 @@
                     <el-table-column width="140" label="拖行里程(公里)" prop="" align="center">
                         <template slot-scope="scope">
                             {{ scope.row.rescueCostList && scope.row.rescueCostList && scope.row.rescueCostList[0] &&
-                                scope.row.rescueCostList[0].trailerMileage }}
+        scope.row.rescueCostList[0].trailerMileage }}
                         </template>
 
                     </el-table-column>
                     <el-table-column width="140" label="清障应收金额(元)" prop="" align="center">
                         <template slot-scope="scope">
                             {{ scope.row.rescueCostList && scope.row.rescueCostList && scope.row.rescueCostList[0] &&
-                                scope.row.rescueCostList[0].totalCost }}
+        scope.row.rescueCostList[0].totalCost }}
                         </template>
                     </el-table-column>
                     <el-table-column width="140" label="清障实收金额(元)" prop="" align="center">
                         <template slot-scope="scope">
                             {{ scope.row.rescueCostList && scope.row.rescueCostList && scope.row.rescueCostList[0] &&
-                                scope.row.rescueCostList[0].isChargeFees == 1 ? scope.row.rescueCostList[0].totalCost : 0 }}
+        scope.row.rescueCostList[0].isChargeFees == 1 ? scope.row.rescueCostList[0].totalCost : 0 }}
 
                         </template>
                     </el-table-column>
@@ -246,7 +259,7 @@
                         <template slot-scope="scope">
                             <el-tag :color="statusColorArr3[scope.row.status]"
                                 style="line-height: 28px; border: none;border-radius: 255px;" effect="dark">{{
-                                    scope.row.statusName
+                                scope.row.statusName
                                 }}</el-tag>
                         </template>
                     </el-table-column>
@@ -285,7 +298,7 @@
 </template>
 
 <script>
-import { getOrderDatails ,getByParentId} from './api/index'
+import { getOrderDatails, getByParentId } from './api/index'
 export default {
 
     data() {
