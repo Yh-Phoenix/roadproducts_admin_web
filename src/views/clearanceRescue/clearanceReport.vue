@@ -1381,7 +1381,7 @@ export default {
 
 
 
-          const param = { ...this.ruleForm };
+          const param = { ...this.ruleForm,rescueType:1 };
 
           if (param.roadSectionType == 2) {
             param.rampCode = param.direction

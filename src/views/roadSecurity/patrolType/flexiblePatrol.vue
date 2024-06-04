@@ -63,7 +63,7 @@
                 </el-row>
 
                 <el-row style="margin-bottom: 10px;">
-                    <el-button type="primary" @click="addNew">添加</el-button>
+                    <!-- <el-button type="primary" @click="addNew">添加</el-button> -->
                     <el-button type="primary" @click="handleDelete(deleteList)"
                         v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
                     <el-button type="primary" @click="exportDoc"
@@ -85,6 +85,12 @@
                 :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
                 @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
                 @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
+
+                <template #checkbox="{ row }">
+                    <input style="cursor: pointer;border-color: #ccc;" :disabled="row.orderId"
+                        @change="checkboxChange($event, row)" type="checkbox" v-model="row._XID" />
+                </template>
+
                 <template #endMileage="{ row }">
                     {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
                 </template>
@@ -254,8 +260,8 @@ export default {
                 datas: [],
             },
             columns: [
-                // { type: 'checkbox', width: 50, align: "center", fixed: "left", },
-                // { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+                { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
+                { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
                 {
                     title: "订单编号",
                     field: "businessId",
@@ -369,6 +375,7 @@ export default {
             ],
             //  状态下拉框数据
             statusOpt: [],
+            deleteList: [],
         }
     },
     methods: {
@@ -449,8 +456,50 @@ export default {
                 this.deleteList = []
             }
         },
+        // 删除方法
+        handleDelete(data) {
+            if (data.length == 0) {
+                this.$message({
+                    message: '未选中要删除的数据',
+                    type: 'warning'
+                });
+                return
+            }
+            this.$confirm(`此操作将删除工单, 是否继续?`, "提示", {
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                type: "warning",
+            }).then(() => {
+
+                this.$prompt(`请填写删除原因?`, "提示", {
+                    confirmButtonText: "确定",
+                    cancelButtonText: "取消",
+                    inputValidator: (value) => {
+                        if (!value) {
+                            return "回退删除不能为空";
+                        }
+                    },
+                }).then(({ value }) => {
+
+                    reqTReportRoadInfoRemove({ ids: this.deleteList, reason: value }).then((res) => {
+                        this.getData();
+                        this.$message({
+                            message: "已删除",
+                            type: "success",
+                        });
+                        this.deleteList = []
+                    });
+
+                })
+
+
+            })
+
+        },
         // 复选框选中方法
-        checkboxChange(e) {
+        checkboxChange(event, row) {
+            let e = event.target
+            e.row = row
             if (e.checked) {
                 this.deleteList.push(e.row.id)
             } else {

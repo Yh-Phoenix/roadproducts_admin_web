@@ -41,9 +41,9 @@ export function deptManagementRoadList(data) {
 
 
 // 获取部门列表 不需要过滤  不同公司的账号也可以获取(联级数据)
-export function noFilterDepartmentList(ancestors) {
+export function noFilterDepartmentList(ancestors, data) {
   return request({
-    url: `/system/dept/getAllOrgTree?ancestors=${ancestors}`,
+    url: `/system/dept/getAllOrgTree?ancestors=${ancestors}&typeStr=${data && data.typeStr ? data.typeStr : ''}`,
     method: 'get',
   })
 }
@@ -92,7 +92,7 @@ export function getDepartmentList2(data) {
   return request({
     url: `/system/user/deptTree`,
     method: 'get',
-    params:data
+    params: data
   })
 }
 
@@ -141,7 +141,7 @@ export function getDeptListByUser(data) {
     // url: `/system/dept/list?parentId=${data.parentId}&status=${data.status}`,
     url: `/system/dept/listCompany`,
     method: 'get',
-    params:data
+    params: data
   })
 }
 // 获取公司列表(自己的那个数据)
