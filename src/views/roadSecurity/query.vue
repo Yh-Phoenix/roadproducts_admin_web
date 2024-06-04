@@ -3,9 +3,9 @@
   <div class="app-container">
 
     <el-tabs v-hasPermi="['roadSecurity:query:monthReport']" v-model="activeName" @tab-click="handleClick">
-      <el-tab-pane label="巡查信息" name="xclb"></el-tab-pane>
-      <!-- <el-tab-pane label="专项巡查" name="zxxc"></el-tab-pane>
-      <el-tab-pane label="机动巡查" name="jdxc"></el-tab-pane> -->
+      <el-tab-pane label="常规巡查" name="xclb"></el-tab-pane>
+      <el-tab-pane label="专项巡查" name="zxxc"></el-tab-pane>
+      <el-tab-pane label="机动巡查" name="jdxc"></el-tab-pane>
       <el-tab-pane label="巡查月报" name="xcyb"></el-tab-pane>
     </el-tabs>
 
@@ -274,6 +274,7 @@ export default {
       cllist: [],
       videoMap: {},
       formInline: {
+        id:undefined,
         // 统计时间类型。MONTH、YEAR、CUSTOM
         // MONTH：本月
         // YEAR：本年
@@ -497,6 +498,11 @@ export default {
           filteredObj.companyId = Number(this.$route.query.companyId)
           this.deptTreeChange(this.$route.query.companyId)
         }
+
+        if (this.$route.query.id) {
+           this.formInline.id = this.$route.query.id
+        }
+
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
       } else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
         this.formInline = {
@@ -544,7 +550,8 @@ export default {
     // 修改
     handleEdit(data) {
       this.$router.push({
-        path: "roadSecurityReport",
+        // path: "roadSecurityReport",
+        path: "/roadSecurity/editPatrol",
         query: {
           id: data.id,
         },
@@ -804,7 +811,8 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
-        xcdate: this.xcdate
+        xcdate: this.xcdate,
+        patrolType:0
       };
       if (this.status == 6) {
         param.status = this.status;

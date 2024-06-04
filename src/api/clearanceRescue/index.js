@@ -293,3 +293,13 @@ export function trendAnalysis(data) {
     data: data
   })
 }
+
+// 新增保存清障救援节点
+export function addNode(data) {
+  return request({
+    url: `/roadProducts/clearanceRescueNode/add`,
+    method: 'post',
+    data: data
+  })
+}
+

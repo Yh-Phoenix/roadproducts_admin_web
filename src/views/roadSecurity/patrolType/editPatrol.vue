@@ -92,14 +92,14 @@
 
           <el-col :span="6">
             <el-form-item label="巡查人员" prop="patrolUserId">
-              <el-select  v-model="ruleForm.patrolUserId" multiple placeholder="请选择">
+              <el-select v-model="ruleForm.patrolUserId" multiple placeholder="请选择">
                 <el-option v-for="item in xcryList" :key="item.userId" :label="item.nickName"
                   :value="item.userId"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
 
-          <el-col :span="6" v-if="ruleForm.patrolType == 2">
+          <el-col :span="6" v-if="ruleForm.patrolType == 2 || ruleForm.patrolType == 0">
             <el-form-item label="工单编号" prop="businessId">
               <el-input style="width: 76%" v-model="ruleForm.businessId" disabled></el-input>
             </el-form-item>
@@ -114,6 +114,9 @@
               </el-select>
             </el-form-item>
           </el-col>
+
+     
+
           <el-col :span="6">
             <el-form-item label="巡查趟次名称" prop="patrolTimesName">
               <el-select @change="setLentQfcs" v-model="ruleForm.patrolTimesName" multiple placeholder="请选择">
@@ -123,8 +126,14 @@
             </el-form-item>
           </el-col>
 
+          <el-col :span="12" v-if="ruleForm.patrolType == 0">
+            <el-form-item label="注意事项" prop="inspectionPrecautions">
+              <el-input  type="textarea" style="width: 90%" v-model="ruleForm.inspectionPrecautions" ></el-input>
+            </el-form-item>
+          </el-col>
+
           <el-col :span="12" v-if="ruleForm.patrolType == 2">
-            <el-form-item label="构造物类型" prop="structureTypes">
+            <el-form-item label="专项巡查内容" prop="structureTypes">
               <el-checkbox v-model="ruleForm.structureTypes" label="1">隔离网</el-checkbox>
               <el-checkbox v-model="ruleForm.structureTypes" label="2">桥下空间</el-checkbox>
               <el-checkbox v-model="ruleForm.structureTypes" label="3">桥梁及周围</el-checkbox>
@@ -137,7 +146,7 @@
             <div style="float: right; margin-right: 15px" v-if="
               ruleForm.structureTypes && ruleForm.structureTypes.includes('7')
             ">
-              <el-form-item label="构造物类型" prop="structureTypeContent">
+              <el-form-item label="专项巡查内容" prop="structureTypeContent">
                 <el-input placeholder="请输入" class="w_w" v-model="ruleForm.structureTypeContent"></el-input>
               </el-form-item>
             </div>
@@ -219,8 +228,8 @@
               <el-radio v-model="ruleForm.isRoadLoss" label="0">无</el-radio>
             </el-form-item>
           </el-col>
-          <el-col :span="6" v-if="ruleForm.isRoadLoss == 1">
-            <el-form-item label="现场照片" prop="scenePhotoList">
+          <el-col :span="6" >
+            <el-form-item label="现场照片" prop="scenePhoto">
               <uploadPhotoVIdeo :isChange="true" :different="1" :filesList="ruleForm.scenePhotoList" :objParams="{
                 type: 1,
                 newStyle: true,
@@ -233,9 +242,115 @@
         </el-row>
 
 
-        <div class="second_title clearfix" v-if="ruleForm.patrolType == 2">
+        <div class="second_title clearfix" v-if="ruleForm.patrolType == 2 || ruleForm.patrolType == 0">
           <span>巡查节点</span>
           <div class="add_table " style="float: right;" @click="addNodeList">新增节点</div>
+        </div>
+
+        <div class="table_view" style="padding: 0 15px 15px" v-if="ruleForm.patrolType == 0">
+          <el-table border stripe :data="ruleForm.childList[0].nodeList">
+            <el-table-column label="节点名称" align="center" width="80">
+              <!-- 自定义内容 -->
+              <template slot-scope="scope">
+                节点{{ scope.$index + 1 }}
+              </template>
+            </el-table-column>
+
+            <el-table-column label="发现时间" align="center" width="230">
+              <!-- 自定义内容 -->
+              <template slot-scope="scope">
+                <el-date-picker style="width: 95%" v-model="scope.row.time" value-format="yyyy-MM-dd hh:mm"
+                  type="datetime" placeholder="请选择时间">
+                </el-date-picker>
+              </template>
+            </el-table-column>
+
+            <el-table-column label="异常类型" align="center" width="180">
+              <!-- 自定义内容 -->
+              <template slot-scope="scope">
+                <el-select multiple v-model="scope.row.patrolType" placeholder="请选择">
+                  <el-option v-for="dict in dict.type.patrol_type" :key="dict.value" :label="dict.label"
+                    :value="dict.value"></el-option>
+                </el-select>
+              </template>
+            </el-table-column>
+
+
+            <el-table-column label="路段及方向" align="center" width="150">
+              <template slot-scope="scope">
+                <el-select v-model="scope.row.roadId" placeholder="请选择">
+                  <el-option v-for="road in roadList" :key="road.id" :label="road.roadDesc"
+                    :value="road.id"></el-option>
+                </el-select>
+              </template>
+            </el-table-column>
+
+            <el-table-column label="位置类型" align="center" width="150">
+              <template slot-scope="scope">
+                <el-select @change="locationTypeChange($event, scope.$index)" v-model="scope.row.locationType"
+                  placeholder="请选择">
+                  <el-option v-for="dict in dict.type.accident_location_type" :key="dict.value" :label="dict.label"
+                    :value="dict.value"></el-option>
+                </el-select>
+              </template>
+            </el-table-column>
+
+            <!-- <el-table-column v-if="shouldShowDateColumn" align="center" width="200">
+              <template slot-scope="scope" slot="header">
+                <span class="star_required">
+                  {{ scope.row.selectLocationTypeDesc }}
+                </span>
+              </template>
+              <template slot-scope="scope">
+                {{ scope.row.selectLocationTypeDesc }}
+
+              </template>
+            </el-table-column> -->
+
+
+            <el-table-column label="桩号" align="center" width="200">
+              <template slot-scope="scope">
+                <el-row>
+                  <el-col :span="12">
+                    <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                      v-model="scope.row.locationKm" class="x_w_l">
+                      <template slot="prepend">k</template>
+                    </el-input>
+                  </el-col>
+                  <el-col :span="12">
+                    <el-input class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
+                      v-model="scope.row.locationM">
+                      <template slot="prepend">+</template>
+                    </el-input>
+                  </el-col>
+                </el-row>
+              </template>
+            </el-table-column>
+
+            <el-table-column label="情况描述" align="center" width="200">
+              <template slot-scope="scope">
+                <el-input type="textarea" placeholder="请输入内容" v-model="scope.row.mileageDesc">
+                </el-input>
+              </template>
+            </el-table-column>
+
+            <el-table-column label="现场图片" align="center">
+              <template slot-scope="scope" v-if="scope.row.id">
+                <uploadPhotoVIdeo :filesList="scope.row.fileList" :objParams="{
+                  type: 1,
+                  newStyle: true,
+                  beforeContent: '上传照片',
+                  rId: scope.row.id,
+                }" @returnRes="_returnRes" @returnResDel="_returnResDel" />
+              </template>
+            </el-table-column>
+
+            <el-table-column prop="rescuedName" label="操作" width="80" align="center">
+              <template slot-scope="scope">
+                <el-button @click="delNodeList(scope.row.id)" type="text" size="small">删除</el-button>
+              </template>
+            </el-table-column>
+          </el-table>
         </div>
 
         <div class="table_view" style="padding: 0 15px 15px" v-if="ruleForm.patrolType == 2">
@@ -256,7 +371,7 @@
               </template>
             </el-table-column>
 
-            <el-table-column label="构造物类型" align="center" width="180">
+            <el-table-column label="专项巡查内容" align="center" width="180">
               <!-- 自定义内容 -->
               <template slot-scope="scope">
                 <el-select v-model="scope.row.structureType" placeholder="请选择">
@@ -430,6 +545,7 @@ export default {
     "report_road_weather_type",
     "structure_type",
     "accident_location_type",
+    "patrol_type"
   ],
   components: { uploadPhotoVIdeo },
   data() {
@@ -449,6 +565,7 @@ export default {
         address: [{ required: true, message: "请填写", trigger: "blur" }],
         startMileage: [{ required: true, message: "请填写", trigger: "blur" }],
         endMileage: [{ required: true, message: "请填写", trigger: "blur" }],
+        inspectionPrecautions: [{ required: true, message: "请填写", trigger: "blur" }],
         patrolNubId: [{ required: true, message: "请选择", trigger: "change" }],
         orgId: [{ required: true, message: "请选择", trigger: "change" }],
         signerId: [{ required: true, message: "请选择", trigger: "change" }],
@@ -468,7 +585,7 @@ export default {
         ddTime: [{ required: true, message: "请选择", trigger: "change" }],
         arrivedMileage: [{ required: true, message: "请选择", trigger: "change" }],
         isRoadLoss: [{ required: true, message: "请选择", trigger: "change" }],
-        scenePhotoList: [{ required: true, message: "请选择上传", trigger: "change" }],
+        scenePhoto: [{ required: true, message: "请选择上传", trigger: "change" }],
 
 
       },
@@ -542,8 +659,9 @@ export default {
 
   methods: {
     // 提交方法
-    submitForm(formName) {  
+    submitForm(formName) {
       this.debounce = true;
+      console.log(this.ruleForm);
 
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
@@ -589,13 +707,18 @@ export default {
           if (param.patrolType == 1) {
             // 只需要传图片的字符串数组id 不需要传图片对象
             param.scenePhoto = param.scenePhoto.map(t => t).join(',')
+            delete param.scenePhotoList
 
           }
 
+
+
           if (param.childList && param.childList[0] && param.childList[0].nodeList && param.childList[0].nodeList.length > 0) {
             param.childList[0].nodeList.map((t) => {
-              //  构造物类型 处理成字符串
+              //  专项巡查内容 处理成字符串
               // t.structureType = t.structureType.join(",");
+              t.patrolType = t.patrolType ? t.patrolType.join(",") : '';
+
               // 已经在上传照片的时候关联了  就不需要再传文件集合
               delete t.fileList
             })
@@ -668,6 +791,7 @@ export default {
           rId: this.ruleForm.childList[0].id,
           id: Date.now(),
           structureType: undefined,
+          patrolType: undefined,
           roadId: undefined,
           locationKm: undefined,
           locationM: undefined,
@@ -897,10 +1021,11 @@ export default {
         res.data.childList[0].nodeList.length > 0
       ) {
         res.data.childList[0].nodeList.map((t) => {
-          //  构造物类型 处理成数组
+          //  专项巡查内容 处理成数组
           // t.structureType = String(t.structureType).split(",");
           t.structureType = t.structureType ? String(t.structureType) : ''
-
+          // 巡查类型
+          t.patrolType = t.patrolType ? String(t.patrolType).split(",") : []
           t.locationType = t.locationType ? String(t.locationType) : ''
 
           t.fileList.map((file) => {
@@ -925,14 +1050,16 @@ export default {
       // 路产有无损坏
       res.data.isRoadLoss = res.data.isRoadLoss || res.data.isRoadLoss === 0 ? String(res.data.isRoadLoss) : ''
 
-      // 现场照片
-      res.data.scenePhotoList = res.data.scenePhotoList || []
 
-      res.data.scenePhotoList.map(t => {
-        t.url = this.fileSrc + t.fileUrl
 
-      })
-      res.data.scenePhoto = res.data.scenePhoto ? res.data.scenePhoto.split(",") : []
+      if (res.data.patrolType == 1) {
+        // 现场照片
+        res.data.scenePhotoList = res.data.scenePhotoList || []
+        res.data.scenePhotoList.map(t => {
+          t.url = this.fileSrc + t.fileUrl
+        })
+        res.data.scenePhoto = res.data.scenePhoto ? res.data.scenePhoto.split(",") : []
+      }
 
       this.ruleForm = res.data;
 
