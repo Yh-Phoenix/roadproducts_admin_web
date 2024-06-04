@@ -32,7 +32,7 @@
                             </el-col>
                             <el-col :span="3">
                                 <el-form-item label="" prop="orderType">
-                                    <el-select v-model="formInline.orderType" clearable placeholder="请选择清障类型">
+                                    <el-select v-model="formInline.orderType" clearable placeholder="请选择事件类型">
                                         <el-option v-for="item in dict.type.qzjy_qzlx" :key="item.value"
                                             :label="item.label" :value="item.value">
                                         </el-option>
@@ -41,7 +41,7 @@
                             </el-col>
                             <el-col :span="3">
                                 <el-form-item label="" prop="status">
-                                    <el-select v-model="formInline.status" clearable placeholder="请选择清单状态">
+                                    <el-select v-model="formInline.status" clearable placeholder="调度任务状态">
                                         <el-option v-for="item in statusList" :key="item.value" :label="item.label"
                                             :value="item.value">
                                         </el-option>
@@ -239,11 +239,11 @@ export default {
                     value: 3
                 },
                 {
-                    label: '已撤单',
+                    label: '已退单',
                     value: 4
                 },
                 {
-                    label: '撤单待确认',
+                    label: '退单待确认',
                     value: 5
                 },
             ],
