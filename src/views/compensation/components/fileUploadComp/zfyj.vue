@@ -23,31 +23,40 @@
           </el-table-column>
 
 
-          <el-table-column label="身份证照片" align="center" width="350">
+          <el-table-column label="身份证照片" align="center">
 
             <template slot-scope="scope">
 
-              <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"
-                :filesList="scope.row.sfzList2" :different="'sfzList'" :Index="scope.$index" :isChange="true"
-                :objParams="{ newStyle: true }"></upload>
+              <upload style="float: none;margin-right: 15px;" @returnRes="uploadImg" @returnResDel="removeImg"
+                :filesList="scope.row.sfz1" :different="'sfz1'" :Index="scope.$index" :isChange="true"
+                :objParams="{ newStyle: true, beforeContent: '上传身份证人像面',atmLimit:1 }"></upload>
+
+              <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg" :filesList="scope.row.sfz2"
+                :different="'sfz2'" :Index="scope.$index" :isChange="true"
+                :objParams="{ newStyle: true, beforeContent: '上传身份证国徽面',atmLimit:1 }"></upload>
 
             </template>
 
           </el-table-column>
 
-          <el-table-column label="行驶证" align="center" width="350">
+          <el-table-column label="行驶证" align="center">
 
             <template slot-scope="scope">
 
-              <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"
-                :filesList="scope.row.xszList2" :different="'xszList'" :Index="scope.$index" :isChange="true"
-                :objParams="{ newStyle: true }"></upload>
+              <upload style="float: none;margin-right: 15px;" @returnRes="uploadImg" @returnResDel="removeImg"
+                :filesList="scope.row.xsz1" :different="'xsz1'" :Index="scope.$index" :isChange="true"
+                :objParams="{ newStyle: true, beforeContent: '上传行驶证主页',atmLimit:1 }"></upload>
+
+
+              <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg" :filesList="scope.row.xsz2"
+                :different="'xsz2'" :Index="scope.$index" :isChange="true"
+                :objParams="{ newStyle: true, beforeContent: '上传行驶证副业',atmLimit:1 }"></upload>
 
             </template>
 
           </el-table-column>
 
-          <el-table-column label="驾驶证" align="center" width="350">
+          <!-- <el-table-column label="驾驶证" align="center" width="350">
 
             <template slot-scope="scope">
 
@@ -57,9 +66,9 @@
 
             </template>
 
-          </el-table-column>
+          </el-table-column> -->
 
-          <el-table-column label="操作" align="center">
+          <el-table-column label="操作" align="center" width="70">
             <template slot-scope="scope">
               <el-button type="text" size="small" @click="innersDel(scope.$index)">删除</el-button>
             </template>
@@ -127,12 +136,10 @@ export default {
         dsr: {
           name: undefined
         },
-        jszList: [],
-        jszList2: [],
-        sfzList: [],
-        sfzList2: [],
-        xszList: [],
-        xszList2: []
+        sfz1: [],
+        sfz2: [],
+        xsz1: [],
+        xsz2: [],
       }
     };
   },
@@ -149,10 +156,34 @@ export default {
       this.loading = true
 
       let obj = JSON.parse(JSON.stringify(this.ruleForm))
+
+      // 照片集合 需要处理成对象 
       obj.inners.map(t => {
-        delete t.jszList2
-        delete t.sfzList2
-        delete t.xszList2
+        delete t.sfzList
+        delete t.xszList
+
+        t.sfz1 = {
+          path: t.sfz1[0]?.path,
+          id: t.sfz1[0]?.id,
+          url: t.sfz1[0]?.url,
+        }
+        t.sfz2 = {
+          path: t.sfz2[0]?.path,
+          id: t.sfz2[0]?.id,
+          url: t.sfz2[0]?.url,
+        }
+        t.xsz1 = {
+          path: t.xsz1[0]?.path,
+          id: t.xsz1[0]?.id,
+          url: t.xsz1[0]?.url,
+        }
+        t.xsz2 = {
+          path: t.xsz2[0]?.path,
+          id: t.xsz2[0]?.id,
+          url: t.xsz2[0]?.url,
+        }
+
+
       })
 
       let zfyj = {
@@ -181,12 +212,10 @@ export default {
         dsr: {
           name: undefined
         },
-        jszList: [],
-        jszList2: [],
-        sfzList: [],
-        sfzList2: [],
-        xszList: [],
-        xszList2: []
+        sfz1: [],
+        sfz2: [],
+        xsz1: [],
+        xsz2: [],
       }
       this.ruleForm.inners.push(obj)
     },
@@ -203,16 +232,16 @@ export default {
 
     uploadImg(img) {
       // img.different: 身份证照片-sfzList 行驶证-xszList 驾驶证-jszList
+      // img.different: 身份证照片(人像面)-sfz1 身份证照片(国徽面)-sfz2 行驶证(正面)-xsz1  行驶证(反面)-xsz2 
       let obj = {
         path: img.fileUrl,
         id: img.id,
-        url: this.imgUrl + img.fileUrl
+        url: this.imgUrl + img.fileUrl,
+        status: 1,
       }
-
       // 用来发请求传的值
       this.ruleForm.inners[img.Index][img.different].push(obj)
 
-      // console.log(this.ruleForm);
 
     },
 
@@ -237,18 +266,22 @@ export default {
 
         this.ruleForm = res.data.zfyj || newObj;
 
-        if (this.ruleForm.inners.length > 0) {
+        if (this.ruleForm.inners && this.ruleForm.inners.length > 0) {
           // 处理数据
           this.ruleForm.inners.map(t => {
             t.dsr = t.dsr || {}
-            t.xszList = t.xszList || []
-            t.jszList = t.jszList || []
-            t.sfzList = t.sfzList || []
+            // t.xszList = t.xszList || []
+            // t.jszList = t.jszList || []
+            // t.sfzList = t.sfzList || []
+            t.sfz1 = t.sfz1 && t.sfz1.path ? this.processingImg([{ ...t.sfz1 }]) : []
+            t.sfz2 = t.sfz2 && t.sfz2.path ? this.processingImg([{ ...t.sfz2 }]) : []
+            t.xsz1 = t.xsz1 && t.xsz1.path ? this.processingImg([{ ...t.xsz1 }]) : []
+            t.xsz2 = t.xsz2 && t.xsz2.path ? this.processingImg([{ ...t.xsz2 }]) : []
 
             // 处理图片(用来显示上传图片)
-            t.xszList2 = this.processingImg(t.xszList)
-            t.jszList2 = this.processingImg(t.jszList)
-            t.sfzList2 = this.processingImg(t.sfzList)
+            // t.xszList2 = this.processingImg(t.xszList)
+            // t.jszList2 = this.processingImg(t.jszList)
+            // t.sfzList2 = this.processingImg(t.sfzList)
           })
 
 
@@ -257,15 +290,33 @@ export default {
         } else {
           let obj = {
             dsr: {},
-            xszList: [],
-            xszList2: [],
-            jszList: [],
-            jszList2: [],
-            sfzList: [],
-            sfzList2: [],
+            sfz1: [],
+            sfz2: [],
+            xsz1: [],
+            xsz2: [],
           }
           this.ruleForm.inners.push(obj)
         }
+
+
+        // 如果当事人名为空 那就用基础数据里面的
+        if (!this.ruleForm.inners[0].dsr || !this.ruleForm.inners[0].dsr.name) {
+          this.ruleForm.inners[0].dsr = res.data.baseData
+
+
+          res.data.baseData?.dsrList?.map((t,i) => {
+            this.ruleForm.inners[i] = {
+              dsr: JSON.parse(JSON.stringify(t)),
+              sfz1: [],
+              sfz2: [],
+              xsz1: [],
+              xsz2: [],
+            }
+          })
+        }
+
+
+
         this.loading = false
 
         // console.log(this.ruleForm);

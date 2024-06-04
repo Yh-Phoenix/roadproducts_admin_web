@@ -1,10 +1,19 @@
 // 清障救援管理-月报
 import request from '@/utils/request'
 
-//清障救援-月报
+//清障救援-月报统计
 export function monthTotalStat(data) {
   return request({
     url: `/statistics/qz/monthTotalStat`,
+    method: 'post',
+    data
+  })
+}
+
+//清障救援-月报列表
+export function monthTotalList(data) {
+  return request({
+    url: `/statistics/qz/monthTotalList`,
     method: 'post',
     data
   })

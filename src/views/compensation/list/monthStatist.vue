@@ -218,7 +218,7 @@ export default {
             // 总计 当月路赔情况 办结率
             obj.thisHandleRate = (obj.thisClaimCnt ? (obj.thisHandleCnt / obj.thisClaimCnt) * 100 : 0).toFixed(2)
             // 总计 截止至当月累计情况 办结率
-            obj.sumHandleRate = (obj.sumClaimCnt ? (obj.sumUnHandleCnt / obj.sumClaimCnt) * 100 : 0).toFixed(2)
+            obj.sumHandleRate = (obj.sumClaimCnt ? (obj.sumHandleCnt / obj.sumClaimCnt) * 100 : 0).toFixed(2)
             // 总计 截止至当月累计情况 赔付率
             obj.sumRate = (obj.sumTotalAmount ? (obj.sumReceivedAmount / obj.sumTotalAmount) * 100 : 0).toFixed(2)
 

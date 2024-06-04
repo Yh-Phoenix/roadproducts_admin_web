@@ -21,13 +21,13 @@
         </el-row>
         <el-row>
           <el-col :span="8">
-            <el-form-item label="车牌号" prop="carPlates">
+            <el-form-item label="车牌号码" prop="carPlates">
               <el-input v-model="ruleForm.carPlates" placeholder="车牌号" style="width: 300px;"></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="10">
-            <el-form-item label="记录人" prop="reporter">
-              <el-input v-model="ruleForm.reporter" placeholder="记录人" style="width: 300px;"></el-input>
+            <el-form-item label="承办人" prop="reporter">
+              <el-input v-model="ruleForm.reporter" placeholder="承办人" style="width: 300px;"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -186,6 +186,9 @@ export default {
         })
         this.ruleForm.time = res.data.baseData.accidentTime
         this.ruleForm.accidentLocation = res.data.baseData.accidentLocation
+
+        this.ruleForm.reporter = this.ruleForm.reporter || res.data.baseData?.clrList?.map(t=>t.name).join(',')
+
         this.loading = false
 
         // console.log(this.ruleForm);

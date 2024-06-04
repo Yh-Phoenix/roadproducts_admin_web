@@ -18,6 +18,7 @@
                     <td>所属公司</td>
                     <td>清障单位</td>
                     <td>清障出车时间</td>
+
                     <td>清障路段</td>
                     <td>清障车辆</td>
                     <td>清障人员</td>
@@ -35,21 +36,22 @@
 
                 <tr v-for="(t, i) in tableData" :key="i">
                     <td>{{ t.title || i + 1 }}</td>
-                    <td>{{ t.company }}</td>
-                    <td>{{ t.orgDesc }}</td>
-                    <td>{{ t.yksTime }}</td>
-                    <td>{{ t.section }}</td>
-                    <td>{{ t.clearanceVehicleList.map(t => t.licensePlate).join('') }}</td>
-                    <td>{{ t.personList }}</td>
+                    <td>{{ t.companyName }}</td>
+                    <td>{{ t.deptName }}</td>
+                    <td>{{ t.departureTime }}</td>
 
-                    <td>{{ t.rescueVehicleList.map(t => t.rescuedWreckerNumber).join('') }}</td>
-                    <td>{{ t.sumConsumeTime }}</td>
-                    <td>{{ t.optNotDrive == 1 ? '是' : '否' }}</td>
+                    <td>{{ t.roadName }}</td>
+                    <td>{{ t.clearanceVehicle }}</td>
+                    <td>{{ t.clearancePerson }}</td>
 
-                    <td>{{ t.qzfwfTotal }}</td>
-                    <td>{{ t.isChargeFees==1?'是':'否' }}</td>
+                    <td>{{ t.rescuedVehicle }}</td>
+                    <td>{{ t.clearanceTime }}</td>
+                    <td>{{ t.isEmptyDriving }}</td>
+
+                    <td>{{ t.clearanceCosts }}</td>
+                    <td>{{ t.isChargeFees }}</td>
                     <td>{{ t.notChargeFeesReason }}</td>
-                    <td>{{ t.statusName }}</td>
+                    <td>{{ t.completeStatus }}</td>
                     <td>{{ t.remark }}</td>
                 </tr>
 
@@ -67,7 +69,7 @@
 
 <script>
 
-import { getClearanceRescueQuery } from "@/api/clearanceRescue/index.js";
+import { monthTotalList } from "@/api/clearanceRescue/anaysis.js";
 
 export default {
 
@@ -126,47 +128,11 @@ export default {
     methods: {
         async getData() {
             this.loadding = true
-            let { rows } = await getClearanceRescueQuery(this.parmas)
-            rows.map(item => {
+            let { data } = await monthTotalList(this.parmas)
+  
+            this.tableData = data
 
-                // 处理清障救援费用
-                item.qzfwfTotal = 0
-                item.rescueCostList.map(t => {
-                    item.qzfwfTotal += t.totalCost ? Number(t.totalCost) : 0
-                })
-
-                if (item.rescueType != 2) {
-                    // 处理清障人员
-                    item.personList = item.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
-                } else {
-                    item.personList = item.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
-                }
-            })
-            // console.log(rows);
-            this.tableData = rows
-
-            // let obj = {
-            //     title: '合计',
-            //     accidentDesc: this.tableData.length + '件',
-            //     claimAmount: 0,
-            //     receivedAmount: 0,
-            //     unreceivedAmount: 0,
-            //     accidentTime: '',
-            //     accidentRoad: '',
-            //     accidentLocationKm: '',
-            //     accidentLocationM: '',
-            //     notCompleteReason: '',
-            //     completeStatus: '',
-            //     remark: '',
-            // }
-
-            // this.tableData.map(t => {
-            //     obj.claimAmount += Number(t.claimAmount)
-            //     obj.receivedAmount += Number(t.receivedAmount)
-            //     obj.unreceivedAmount += Number(t.unreceivedAmount)
-            // })
-
-            // this.tableData.push(obj)
+   
 
             this.loadding = false
 

@@ -87,46 +87,30 @@ export default {
                 datas: [],
             },
             columns: [
-                { field: "companyName", title: "所属公司", align: "center" },
-                { field: "deptName", title: "清障单位", align: "center" },
-                { field: "roadName", title: "清障路段", align: "center" },
-                { field: "totalCount", title: "清障数量", align: "center" },
-                { field: "totalAmount", title: "清障救援金额", align: "center" },
-                { field: "within10MinutesSetOut", title: "10分钟出发率", align: "center" },
-                { field: "within30To40MinutesReach", title: "30-40分钟到达率", align: "center" },
-                { field: "within2HourComplete", title: "2小时完成作业率", align: "center" },
+                { field: "companyName", title: "单位名称", align: "center" },
                 {
-                    title: "清障类型",
+                    title: "当月清障情况",
                     align: "center",
                     children: [
-                        { field: "sgTotal", title: "事故", align: "center" },
-                        { field: "gzTotal", title: "故障", align: "center" },
-                        { field: "qtTotal", title: "其他", align: "center" },
+                        { field: "thisTotalCount", title: "清障数量", align: "center" },
+                        { field: "thisTotalAmount", title: "清障救援金额", align: "center" },
+                        { field: "thisWithin10MinutesSetOut", title: "10分钟出发率", align: "center" },
+                        { field: "thisWithin40MinutesReach", title: "40分钟到达率", align: "center" },
+                        { field: "thisAvgWorkTime", title: "平均作业时间", align: "center" },
+                    ],
+                },
+                {
+                    title: "截至至当月累计清障情况",
+                    align: "center",
+                    children: [
+                        { field: "sumTotalCount", title: "清障数量", align: "center" },
+                        { field: "sumTotalAmount", title: "清障救援金额", align: "center" },
+                        { field: "sumWithin10MinutesSetOut", title: "10分钟出发率", align: "center" },
+                        { field: "sumWithin40MinutesReach", title: "40分钟到达率", align: "center" },
+                        { field: "sumAvgWorkTime", title: "平均作业时间", align: "center" },
                     ],
                 },
 
-                {
-                    title: "信息来源",
-                    align: "center",
-                    children: [
-                        { field: "xxzxTotal", title: "信息中心", align: "center" },
-                        { field: "xcTotal", title: "巡查", align: "center" },
-                        { field: "sjTotal", title: "司机", align: "center" },
-                    ],
-                },
-
-                {
-                    title: "清障车辆类型数量",
-                    align: "center",
-                    children: [
-                        { field: "vehicleClass1", title: "1类", align: "center" },
-                        { field: "vehicleClass2", title: "2类", align: "center" },
-                        { field: "vehicleClass3", title: "3类", align: "center" },
-                        { field: "vehicleClass4", title: "4类", align: "center" },
-                        { field: "vehicleClass5", title: "5类", align: "center" },
-                        { field: "vehicleClass6", title: "6类", align: "center" },
-                    ],
-                },
 
             ],
             // 限制月份选择器

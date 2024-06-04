@@ -244,6 +244,11 @@ export default {
 
           }
           this.ruleForm.inners.push(obj)
+
+          // 没有当事人数据 就用基础数据的当事人
+          res.data.baseData?.dsrList?.map((t,i)=>{
+            this.ruleForm.inners[i].dsr = t
+          })
         }
 
         this.ruleForm.inners.map((t, i) => {

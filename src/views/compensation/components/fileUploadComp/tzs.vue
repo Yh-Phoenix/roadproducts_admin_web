@@ -11,8 +11,8 @@
 
           <el-col :span="8">
             <el-form-item class="w_250" label="事件日期" prop="time">
-              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.time" type="datetime" value-format="yyyy-MM-dd HH:mm"
-                placeholder="选择日期时间">
+              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.time" type="datetime"
+                value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -36,36 +36,36 @@
             <el-row>
               <el-col :span="8">
                 <el-form-item label="姓名" :prop="'inners.' + index + '.dsr.name'" :rules="[
-                  {
-                    required: true,
-                    message: '姓名不能为空',
-                    trigger: 'blur',
-                  },
-                ]">
+    {
+      required: true,
+      message: '姓名不能为空',
+      trigger: 'blur',
+    },
+  ]">
                   <el-input v-model="item.dsr.name" placeholder="请输入内容"></el-input>
                 </el-form-item>
               </el-col>
 
               <el-col :span="8">
                 <el-form-item label="电话" :prop="'inners.' + index + '.dsr.phone'" :rules="[
-                  {
-                    required: true,
-                    message: '电话不能为空',
-                    trigger: 'blur',
-                  },
-                ]">
+    {
+      required: true,
+      message: '电话不能为空',
+      trigger: 'blur',
+    },
+  ]">
                   <el-input v-model="item.dsr.phone" placeholder="请输入内容"></el-input>
                 </el-form-item>
               </el-col>
 
               <el-col :span="8">
                 <el-form-item label="身份证号" :prop="'inners.' + index + '.dsr.idNumber'" :rules="[
-                  {
-                    required: true,
-                    message: '姓名不能为空',
-                    trigger: 'blur',
-                  },
-                ]">
+    {
+      required: true,
+      message: '姓名不能为空',
+      trigger: 'blur',
+    },
+  ]">
                   <el-input v-model="item.dsr.idNumber" placeholder="请输入内容"></el-input>
                 </el-form-item>
               </el-col>
@@ -74,36 +74,36 @@
             <el-row>
               <el-col :span="8">
                 <el-form-item label="住址" :prop="'inners.' + index + '.dsr.address'" :rules="[
-                  {
-                    required: false,
-                    message: '姓名不能为空',
-                    trigger: 'blur',
-                  },
-                ]">
+    {
+      required: false,
+      message: '姓名不能为空',
+      trigger: 'blur',
+    },
+  ]">
                   <el-input v-model="item.dsr.address" placeholder="请输入内容"></el-input>
                 </el-form-item>
               </el-col>
 
               <el-col :span="8">
                 <el-form-item label="车牌号" :prop="'inners.' + index + '.dsr.carPlate'" :rules="[
-                  {
-                    required: true,
-                    message: '车牌号不能为空',
-                    trigger: 'blur',
-                  },
-                ]">
+    {
+      required: true,
+      message: '车牌号不能为空',
+      trigger: 'blur',
+    },
+  ]">
                   <el-input v-model="item.dsr.carPlate" placeholder="请输入内容"></el-input>
                 </el-form-item>
               </el-col>
 
               <el-col :span="8">
                 <el-form-item label="车辆品牌" :prop="'inners.' + index + '.dsr.carBrand'" :rules="[
-                  {
-                    required: true,
-                    message: '姓名不能为空',
-                    trigger: 'blur',
-                  },
-                ]">
+    {
+      required: true,
+      message: '姓名不能为空',
+      trigger: 'blur',
+    },
+  ]">
                   <el-input v-model="item.dsr.carBrand" placeholder="请输入内容"></el-input>
                 </el-form-item>
               </el-col>
@@ -113,12 +113,12 @@
             <el-row>
               <el-col :span="8">
                 <el-form-item label="车型" :prop="'inners.' + index + '.dsr.carModel'" :rules="[
-                  {
-                    required: false,
-                    message: '姓名不能为空',
-                    trigger: 'blur',
-                  },
-                ]">
+    {
+      required: false,
+      message: '姓名不能为空',
+      trigger: 'blur',
+    },
+  ]">
                   <el-input v-model="item.dsr.carModel" placeholder="请输入内容"></el-input>
                 </el-form-item>
               </el-col>
@@ -141,9 +141,23 @@
         <el-row>
           <el-col :span="8">
             <el-form-item label-width="120px" label="缴费单位地址" prop="payFeeAddress">
-              <el-input v-model="ruleForm.payFeeAddress" placeholder="请输入内容"></el-input>
+              <!-- <el-input v-model="ruleForm.payFeeAddress" placeholder="请输入内容"></el-input> -->
+              <el-select v-model="ruleForm.payFeeAddress" placeholder="请选择">
+                <el-option v-for="item in lawEnforcementAgencyList" :key="item.label" :label="item.label"
+                  :value="item.label">
+                </el-option>
+              </el-select>
             </el-form-item>
           </el-col>
+
+          <el-col :span="8">
+            <el-form-item class="w_250" label="签收日期" prop="ysTime">
+              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.ysTime" type="date"
+                value-format="yyyy-MM-dd" placeholder="选择日期时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
         </el-row>
 
         <p style="display: flex;align-items: center;">
@@ -199,7 +213,7 @@
 
 <script>
 import { docDetails, saveDoc } from "@/api/compensation/fileUpload.js";
-
+import { getDept } from '@/api/system/dept'
 export default {
   props: {
     close: {
@@ -229,8 +243,8 @@ export default {
   data() {
     return {
       ruleForm: {
-        time:undefined,
-        address:undefined
+        time: undefined,
+        address: undefined
 
       },
       loading: true,
@@ -239,14 +253,29 @@ export default {
         time: [{ required: true, message: "请选择", trigger: "change" }],
 
       },
+
+      // 执法机构集合
+      lawEnforcementAgencyList: []
     };
   },
 
   mounted() {
     this.getData()
+    this.getCurrentDept()
   },
 
   methods: {
+
+    // 获取当前登录账号的部门详情 需要拿里面的机构信息
+    async getCurrentDept() {
+      let { data } = await getDept(this.$store.state.user.userInfo.deptId)
+      this.lawEnforcementAgencyList = data.lawEnforcementAgency.split('、').map(t => {
+        return { label: t }
+      })
+
+      // 缴费单位默认第一个
+      this.ruleForm.payFeeAddress = this.ruleForm.payFeeAddress || (this.lawEnforcementAgencyList[0] && this.lawEnforcementAgencyList[0].label)
+    },
 
     // 当事人添加
     dsrAdd() {
@@ -327,7 +356,7 @@ export default {
         this.ruleForm.baseData = res.data.baseData
 
         // 把事情认定搬出来
-        this.baseData?.dsrList.map(t => {
+        this.ruleForm.baseData?.dsrList.map(t => {
 
           this.ruleForm.inners.map(item => {
             if (t.name == item.dsr.name || t.id == item.dsr.id) {
@@ -358,7 +387,14 @@ export default {
 
           this.ruleForm.inners = []
 
+
           this.ruleForm.inners.push({ dsr })
+
+          // 如果没有数据 那就用基础数据里的当事人
+          this.ruleForm.baseData?.dsrList?.map((t, i) => {
+            this.ruleForm.inners[i].dsr = t
+          })
+
 
         }
 
@@ -369,6 +405,9 @@ export default {
         this.ruleForm.lcpc2 = this.ruleForm.lcpc2 || 1
         this.ruleForm.lcpc3 = this.ruleForm.lcpc3 || 71
         this.ruleForm.lcpc4 = this.ruleForm.lcpc4 || 1
+
+        // 缴费单位默认第一个
+        this.ruleForm.payFeeAddress = this.ruleForm.payFeeAddress || (this.lawEnforcementAgencyList[0] && this.lawEnforcementAgencyList[0].label)
 
 
 

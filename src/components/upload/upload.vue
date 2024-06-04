@@ -3,9 +3,9 @@
 
     <el-upload :class="{ uploadHide: isuploadHide, 'new_style': atmParams.newStyle }" :action="actionUrl"
       :headers="headersToken" name="file" enctype="multipart/form-data" :list-type="listType" class="companyLogo-img"
-      :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData" :accept="atmAccepts"
-      :before-upload="beforeUpload" :on-preview="imagePreview" :on-remove="removeImage" :on-success="isSuccess"
-      :on-exceed="handleExceed">
+      :disabled="isEdit" :file-list="fileList" :limit="atmParams.atmLimit || atmLimit" :data="atmData"
+      :accept="atmAccepts" :before-upload="beforeUpload" :on-preview="imagePreview" :on-remove="removeImage"
+      :on-success="isSuccess" :on-exceed="handleExceed">
 
       <i v-if="listType === 'picture-card' && !atmParams.newStyle" class="el-icon-plus"></i>
 
@@ -114,7 +114,7 @@ export default {
   methods: {
 
     handleExceed(files, fileList) {
-      this.$message.warning(`当前限制选择 ${this.atmLimit} 个文件，,请删除后操作!`);
+      this.$message.warning(`当前限制选择 ${ this.atmParams.atmLimit || this.atmLimit} 个文件，,请删除后操作!`);
     },
     // 上传文件前对类型和大小进行过滤
     beforeUpload(file) {
@@ -237,7 +237,8 @@ export default {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -38%);
-  width: 60px;
+  width: 100px;
+  height: 100px;
   font-size: 12px;
   z-index: 1;
 }

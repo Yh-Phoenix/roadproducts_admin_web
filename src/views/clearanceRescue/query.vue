@@ -4,7 +4,7 @@
 
     <el-tabs v-hasPermi="['clearanceRescue:query:monthReport']" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="清障信息" name="qzlb"></el-tab-pane>
-      <!-- <el-tab-pane label="清障月报" name="qzyb"></el-tab-pane> -->
+      <el-tab-pane label="清障月报" name="qzyb"></el-tab-pane>
       <!-- <el-tab-pane label="清障统计" name="qzrb"></el-tab-pane> -->
     </el-tabs>
 
