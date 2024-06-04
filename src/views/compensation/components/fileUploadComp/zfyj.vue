@@ -43,6 +43,8 @@
 
             <template slot-scope="scope">
 
+
+
               <upload style="float: none;margin-right: 15px;" @returnRes="uploadImg" @returnResDel="removeImg"
                 :filesList="scope.row.xsz1" :different="'xsz1'" :Index="scope.$index" :isChange="true"
                 :objParams="{ newStyle: true, beforeContent: '上传行驶证主页',atmLimit:1 }"></upload>

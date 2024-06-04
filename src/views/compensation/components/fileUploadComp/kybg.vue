@@ -22,7 +22,14 @@
 
           <el-col :span="8">
             <el-form-item class="w_250" label="初次或补充勘查" prop="count">
-              <el-input v-model="ruleForm.count" placeholder="请输入内容"></el-input>
+              <!-- <el-input v-model="ruleForm.count" placeholder="请输入内容"></el-input> -->
+
+              <el-select  class="w_250"  v-model="ruleForm.count"
+                placeholder="请选择">
+                <el-option v-for="(item, index) in countList" :key="index" :label="item.label"
+                  :value="item.label"></el-option>
+              </el-select>
+
             </el-form-item>
           </el-col>
         </el-row>
@@ -30,14 +37,14 @@
         <el-row>
           <el-col :span="8">
             <el-form-item class="w_250" label="事件时间" prop="fsTime">
-              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.fsTime" type="datetime"
+              <el-date-picker disabled @input="$forceUpdate()" clearable v-model="ruleForm.fsTime" type="datetime"
                 format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
           <el-col :span="16">
             <el-form-item class="w_1" label="事件地点" prop="address">
-              <el-input @input="$forceUpdate()" v-model="ruleForm.address" placeholder="请输入内容"></el-input>
+              <el-input disabled @input="$forceUpdate()" v-model="ruleForm.address" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -143,7 +150,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column v-if="false" label="性别" align="center" width="130">
+          <el-table-column label="性别" align="center" width="130">
             <!-- 自定义标题 -->
             <template slot-scope="scope" slot="header">
               <span class="star_required">
@@ -166,7 +173,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column v-if="false" label="年龄" align="center" width="130">
+          <el-table-column  label="年龄" align="center" width="130">
             <!-- 自定义标题 -->
             <template slot-scope="scope" slot="header">
               <span class="star_required">
@@ -567,6 +574,10 @@ export default {
   },
   data() {
     return {
+      countList:[
+        {label:'初次'},
+        {label:'补充'},
+      ],
       loading: true,
       // 现场有无变动 1-有 0-无
       isChange: "1",

@@ -11,7 +11,7 @@
 
           <el-col :span="8">
             <el-form-item class="w_250" label="事件日期" prop="time">
-              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.time" type="datetime"
+              <el-date-picker disabled @input="$forceUpdate()" clearable v-model="ruleForm.time" type="datetime"
                 value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
@@ -19,7 +19,7 @@
 
           <el-col :span="8">
             <el-form-item label="事件地点" prop="address">
-              <el-input v-model="ruleForm.address" placeholder="请输入内容"></el-input>
+              <el-input disabled v-model="ruleForm.address" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
         </el-row>

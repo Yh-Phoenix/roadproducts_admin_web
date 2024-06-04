@@ -72,10 +72,10 @@
                 :value="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="事故日期" prop="accidentDate">
+          <!-- <el-form-item label="事故日期" prop="accidentDate">
             <el-date-picker class="w_w" type="date" placeholder="选择日期" value-format="yyyy-MM-dd"
               v-model="ruleForm.accidentDate" style="width: 100%"></el-date-picker>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item label="事故时间" prop="accidentTime">
             <el-date-picker class="w_w" v-model="ruleForm.accidentTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
               placeholder="选择日期时间">
@@ -128,7 +128,8 @@
             <br />
             <el-form-item label="匝道名称(方向)" prop="rampCode">
               <div style="display: flex">
-                <div class="fiexArr">{{ rampList.find(t=>t.id==ruleForm.rampCode) ? rampList.find(t=>t.id==ruleForm.rampCode).rampCode : '' }}</div>
+                <div class="fiexArr">{{ rampList.find(t => t.id == ruleForm.rampCode) ?
+        rampList.find(t => t.id == ruleForm.rampCode).rampCode : '' }}</div>
                 <el-select class="w_w" v-model="ruleForm.rampCode" placeholder="请选择">
                   <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
                     :value="item.id"></el-option>
@@ -139,7 +140,8 @@
               <div style="display: flex">
                 <div class="accident-position">
                   <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px">
-                    <template slot="prepend">{{ rampList.find(t=>t.id==ruleForm.rampCode) ? rampList.find(t=>t.id==ruleForm.rampCode).rampCode : '' }}K</template>
+                    <template slot="prepend">{{ rampList.find(t => t.id == ruleForm.rampCode) ?
+        rampList.find(t => t.id == ruleForm.rampCode).rampCode : '' }}K</template>
                   </el-input>
                 </div>
                 <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px">
@@ -175,7 +177,7 @@
           </el-form-item>
           <br />
           <el-form-item label="处理人" prop="handler">
-            <el-select class="w_w" v-model="ruleForm.handler" placeholder="请选择" filterable>
+            <el-select multiple class="w_w" v-model="ruleForm.handler" placeholder="请选择" filterable>
               <el-option v-for="(item, index) in handlerList" :key="index" :label="item.nickName"
                 :value="item.userId"></el-option>
             </el-select>
@@ -207,10 +209,10 @@
               @click="addDomain">新增清单</el-button></el-row>
           <div v-for="(domain, index) in ruleForm.lossesList" :key="index">
             <el-form-item label-width="100px" label="名称" :prop="'lossesList.' + index + '.name'" :rules="{
-              required: true,
-              message: '请选择',
-              trigger: 'change',
-            }">
+        required: true,
+        message: '请选择',
+        trigger: 'change',
+      }">
               <el-select style="width: 200px" class="mingcheng" v-model="domain.name" placeholder="请选择" filterable
                 remote :remote-method="remotekeywordItemList" @change="changeName(domain)">
                 <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
@@ -220,29 +222,29 @@
 
             <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="单价"
               :prop="'lossesList.' + index + '.unitPrice'" :rules="{
-                required: true,
-                message: '不能为空',
-                trigger: 'blur',
-              }">
+        required: true,
+        message: '不能为空',
+        trigger: 'blur',
+      }">
               <el-input-number style="width: 192px" class="w_w" :precision="2" v-model="domain.unitPrice" :min="0"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
 
             <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="单位"
               :prop="'lossesList.' + index + '.unit'" :rules="{
-                required: true,
-                message: '不能为空',
-                trigger: 'blur',
-              }">
+        required: true,
+        message: '不能为空',
+        trigger: 'blur',
+      }">
               <el-input class="w_w" :min="0" v-model="domain.unit" disabled></el-input>
             </el-form-item>
 
             <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="数量"
               :prop="'lossesList.' + index + '.count'" :rules="{
-                required: true,
-                message: '不能为空',
-                trigger: 'blur',
-              }">
+        required: true,
+        message: '不能为空',
+        trigger: 'blur',
+      }">
               <el-input-number style="width: 192px" class="w_w" :min="0" v-model="domain.count"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
@@ -295,7 +297,7 @@
         <div class="photo">
           <div class="title">路产损坏照片上传</div>
           <el-form-item label="照片" prop="region">
-            <upload :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel" />
+            <upload :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel" :objParams="{newStyle:true}" />
           </el-form-item>
         </div>
         <el-divider></el-divider>
@@ -759,7 +761,8 @@ export default {
 
         this.filesList = ls;
         this.ruleForm = res.data;
-        this.ruleForm.handler = Number(this.ruleForm.handler);
+        // this.ruleForm.handler = Number(this.ruleForm.handler);
+        this.ruleForm.handler = this.ruleForm.handler ? this.ruleForm.handler.split(',').map(t => Number(t)) : this.ruleForm.handler;
         this.ruleForm.isEdit = true;
         this.ruleForm.accidentRoad = this.sgldList.filter(
           (e) => e.roadDesc == this.ruleForm.accidentRoad
@@ -800,7 +803,7 @@ export default {
         obj.orgDesc = user.dept.deptName;
       }
       // this.ruleForm.handler = user.nickName
-      this.ruleForm.handler = user.userId;
+      // this.ruleForm.handler = user.userId;
       this.ruleForm.companyId = obj.companyId;
       this.ruleForm.companyDesc = obj.companyDesc;
       this.ruleForm.orgId = obj.orgId;
@@ -860,8 +863,8 @@ export default {
       let vehicleTypeName = this.laneTypeList.filter(
         (e) => e.dictValue == this.ruleForm.vehicleType
       )[0]?.dictLabel;
-      let str = `${this.ruleForm.accidentTime},${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum
-        }${this.ruleForm.vehicleBrand}${vehicleTypeName},位于（${road.roadCode + road.roadDesc
+      let str = `${this.ruleForm.accidentTime}许,${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum
+        }${this.ruleForm.vehicleBrand}${vehicleTypeName}行驶至（${road.roadCode + road.roadDesc
         }-${sgwz}-`;
       switch (this.ruleForm.accidentLocationType) {
         case "1":
@@ -871,7 +874,7 @@ export default {
           }
           let str1 =
             str +
-            `${this.ruleForm.accidentDir}方向-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+            `${this.ruleForm.accidentDir}方向-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str1);
           break;
         case "2":
@@ -883,11 +886,11 @@ export default {
             (e) => e.id == this.ruleForm.rampCode
           )[0]?.rampDesc;
 
-          let rampCode =  this.rampList.find(t=>{t.id==this.ruleForm.rampCode}) ? this.rampList.find(t=>{t.id==this.ruleForm.rampCode}).rampCode : ''
+          let rampCode = this.rampList.find(t => { t.id == this.ruleForm.rampCode }) ? this.rampList.find(t => { t.id == this.ruleForm.rampCode }).rampCode : ''
 
           let str2 =
             str +
-            `${this.ruleForm.interflowDesc}-${rampDesc}-${rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+            `${this.ruleForm.interflowDesc}-${rampDesc}-${rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str2);
           break;
         case "3":
@@ -897,7 +900,7 @@ export default {
           }
           let str3 =
             str +
-            `${this.ruleForm.linkDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+            `${this.ruleForm.linkDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str3);
           break;
         case "4":
@@ -907,7 +910,7 @@ export default {
           }
           let str4 =
             str +
-            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故。`;
+            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str4);
           break;
       }
@@ -928,7 +931,7 @@ export default {
         url = "edit";
       }
       // 因为rampCode有些没填的会为 ''  所以改用id
-       params.rampDesc = this.rampList.filter(
+      params.rampDesc = this.rampList.filter(
         (e) => e.id == params.rampCode
       )[0]?.rampDesc;
       params.rampCode = this.rampList.find(t => t.id == params.rampCode) ? this.rampList.find(t => t.id == params.rampCode).rampCode : ''
@@ -936,8 +939,8 @@ export default {
       params.accidentRoad = this.sgldList.filter(
         (e) => e.id == params.accidentRoad
       )[0]?.roadDesc;
-      //  console.log(params);
-      //  return
+
+      params.handler = params.handler.join(',')
       addTReportClaimInfo(params, url)
         .then((res) => {
           let { code } = res;
