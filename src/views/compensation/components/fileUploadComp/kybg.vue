@@ -24,8 +24,7 @@
             <el-form-item class="w_250" label="初次或补充勘查" prop="count">
               <!-- <el-input v-model="ruleForm.count" placeholder="请输入内容"></el-input> -->
 
-              <el-select  class="w_250"  v-model="ruleForm.count"
-                placeholder="请选择">
+              <el-select class="w_250" v-model="ruleForm.count" placeholder="请选择">
                 <el-option v-for="(item, index) in countList" :key="index" :label="item.label"
                   :value="item.label"></el-option>
               </el-select>
@@ -173,7 +172,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column  label="年龄" align="center" width="130">
+          <el-table-column label="年龄" align="center" width="130">
             <!-- 自定义标题 -->
             <template slot-scope="scope" slot="header">
               <span class="star_required">
@@ -574,9 +573,9 @@ export default {
   },
   data() {
     return {
-      countList:[
-        {label:'初次'},
-        {label:'补充'},
+      countList: [
+        { label: '初次' },
+        { label: '补充' },
       ],
       loading: true,
       // 现场有无变动 1-有 0-无
@@ -608,10 +607,13 @@ export default {
     };
   },
 
+  created() {
+    this.userList();
+  },
+
   mounted() {
     this.$nextTick(() => {
       this.getData();
-      this.userList();
     });
   },
 
@@ -746,7 +748,7 @@ export default {
 
     // 承办人选择器
     cbrPersonChange(e) {
-
+    
       this.ruleForm.cbrPerson = e
 
       let arr = [];
@@ -851,6 +853,8 @@ export default {
           this.cbrPersonChange(this.ruleForm.cbrPerson)
 
         }
+
+        console.log();
 
 
         // 如果没有义务人
