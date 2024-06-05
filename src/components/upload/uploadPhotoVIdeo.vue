@@ -1,6 +1,6 @@
 <!-- 通常用于绑定节点(传rid) -->
 <template>
-  <div class="uploadStyle">
+  <div class="uploadStyle new_upload">
 
     <el-upload :class="{ uploadHide: isuploadHide, 'new_style': atmParams.newStyle }" :action="actionUrl"
       :headers="headersToken" name="files" enctype="multipart/form-data" :list-type="listType" class="companyLogo-img"
@@ -321,7 +321,7 @@ export default {
 
 
 
-.uploadStyle .el-upload--picture-card .content_text {
+.uploadStyle.new_upload .el-upload--picture-card .content_text {
   display: inline-block;
   position: absolute;
   left: 50%;
