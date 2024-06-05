@@ -81,7 +81,7 @@ export function TreeDept(id){
 // 获取本级及以下部门树
 export function TreeSelfDept(id){
   return request({
-    url:`/system/user/deptTree?deptIdAndBelow=${id}`,
+    url:`/system/user/deptTree?deptIdAndBelow=${id||''}`,
     method:'get'
   })
 }
