@@ -50,6 +50,20 @@
       </div>
 
       <div>
+
+        <el-row>
+          <el-col :span="4">
+            <div class="tb_list" style="margin-top: 0">
+              <div class="tb_item">
+                <div class="left">巡查类型:</div>
+                <div class="right">
+                  {{ detailInfo.patrolType == 1 ? '机动巡查' : detailInfo.patrolType == 2 ? '专项巡查' : '常规巡查' }}
+                </div>
+              </div>
+            </div>
+          </el-col>
+        </el-row>
+
         <el-row>
           <el-col :span="4">
             <div class="tb_list" style="margin-top: 0">
@@ -258,7 +272,7 @@
             <div class="tb_item">
               <div class="left">收车时间:</div>
               <div class="right" :title="detailInfo.endTime || item.endTime">{{ detailInfo.endTime || item.endTime
-              }}</div>
+                }}</div>
             </div>
           </el-col>
         </el-row>
@@ -312,7 +326,7 @@
           <el-col :span="24">
             <div class="tb_item">
               <div class="left">备注:</div>
-              <div class="right">{{detailInfo.remark || item.remark }}</div>
+              <div class="right">{{ detailInfo.remark || item.remark }}</div>
             </div>
           </el-col>
         </el-row>
@@ -496,7 +510,8 @@
         </ul>
       </div>
 
-      <el-table v-else :data="detailInfo.childList" style="width: 96%; margin: 0 30px">
+      <el-table v-if="detailInfo.patrolType != 1 && oldData.remark != '导入'" :data="detailInfo.childList"
+        style="width: 96%; margin: 0 30px">
         <el-table-column label="基础信息" align="center">
           <el-table-column prop="name" label="巡查内容" align="center">
           </el-table-column>
@@ -511,13 +526,13 @@
 
           <el-table-column prop="bridgesTunnels" label="桥隧" align="center">
             <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 7) }}</span>
+              <span>{{ isAbnormal(scope.row.nodeList, 12) }}</span>
             </template>
           </el-table-column>
 
           <el-table-column prop="controlArea" label="建筑控制区" align="center">
             <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 4) }}</span>
+              <span>{{ isAbnormal(scope.row.nodeList, 14) }}</span>
             </template>
           </el-table-column>
 
@@ -529,7 +544,7 @@
 
           <el-table-column prop="roadConstruction" label="施工" align="center">
             <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 2) }}</span>
+              <span>{{ isAbnormal(scope.row.nodeList, 15) }}</span>
             </template>
           </el-table-column>
 
@@ -576,10 +591,10 @@
             </el-table-column>
             <el-table-column label="桩号" align="center">
               <template slot-scope="scope">
-                <div v-if="!scope.row.endLocationKm || !scope.row.endLocationM">
+                <div v-if="scope.row.mileageLocationType == 0">
                   {{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}
                 </div>
-                <div v-else>
+                <div v-else-if="scope.row.mileageLocationType == 1">
                   <div>
                     起点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}</span>
                   </div>
@@ -587,36 +602,46 @@
                     终点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.endZh || '' }}</span>
                   </div>
                 </div>
+
+                <div v-else-if="scope.row.mileageLocationType == 2">
+                  {{ scope.row.mileageDesc || '无桩号' }}
+                </div>
+
+
               </template>
             </el-table-column>
             <el-table-column label="具体情况" align="center">
               <template slot-scope="scope">
-                <div class="over" :title="scope.row.patrolDesc">
-                  {{ scope.row.patrolDesc }}
-                </div>
+                {{ scope.row.patrolDesc }}
               </template>
             </el-table-column>
             <el-table-column label="处理结果" align="center">
               <template slot-scope="scope">
                 <div class="over" :title="scope.row.processingResult">
-                  {{ scope.row.processingResult }}
+                  <!-- {{ scope.row.processingResult }} -->
+                  <p @click="toDetailsView(scope.row.clearanceRescueId, true)" v-if="scope.row.clearanceRescueId"
+                    style="color: #409eff;cursor: pointer;">调度任务跳转</p>
+                  <p @click="toDetailsView(scope.row.roadClaimId)" v-if="scope.row.roadClaimId"
+                    style="color: #409eff;cursor: pointer;">路赔跳转</p>
+                  <p v-if="!scope.row.clearanceRescueId && !scope.row.roadClaimId">-</p>
                 </div>
               </template>
             </el-table-column>
+            <!-- 对应小程序的异常说明 -->
             <el-table-column label="备注" align="center">
               <template slot-scope="scope">
-                <div class="over" :title="scope.row.remark">
-                  {{ scope.row.remark }}
+                <div class="over" :title="scope.row.patrolAnomalyDesc">
+                  {{ scope.row.patrolAnomalyDesc }}
                 </div>
               </template>
             </el-table-column>
-            <el-table-column label="图片" align="center">
+            <!-- <el-table-column label="图片" align="center">
               <template slot-scope="scope">
                 <el-image v-for="(item, index) in scope.row.fileList" :key="index" style="width: 70px; height: 70px"
                   :src="src + item.fileUrl" :preview-src-list="[...(src + item.fileUrl)]">
                 </el-image>
               </template>
-            </el-table-column>
+            </el-table-column> -->
           </el-table-column>
         </el-table>
       </div>
@@ -634,6 +659,7 @@
       </div>
     </div>
 
+    <!-- 回退记录 -->
     <div class="card" v-if="fallbackInfoData && fallbackInfoData.length > 0">
       <div class="title">退回记录</div>
       <div style="padding: 0 0 0 44px" v-for="f in fallbackInfoData" :key="f.id + Date.now()">
@@ -677,7 +703,7 @@
         </el-row>
       </div>
     </div>
-
+    <!-- 审核记录 -->
     <div class="card" v-if="detailInfo.processList && detailInfo.processList.length > 0">
       <div class="title">审核记录</div>
       <div style="padding: 0 0 0 44px" v-for="p in detailInfo.processList" :key="p.id + Date.now()">
@@ -829,12 +855,25 @@ export default {
   },
   methods: {
 
+    // 调度任务详情和路赔详情
+    toDetailsView(id, type) {
+      let path = type ? "/orderList/datails" : '/compensationManagement/compensationDetails'
+      this.$router.push({
+        path: path,
+        query: {
+          id,
+          isParentId:type
+        },
+      });
+    },
+
     // 巡查记事是否有异常
 
     isAbnormal(data, patrolType) {
       let str = '正常'
       if (data) {
         str = data.find(t => t.patrolType == patrolType) ? '有异常' : '正常'
+
       }
 
       return str
@@ -939,6 +978,29 @@ export default {
         item.name = "状态";
       });
       res.data.childList?.[0].nodeList?.forEach((item, index) => {
+
+        let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + '-k' + item.endLocationKm + '+' + item.endLocationM : item.mileageDesc
+
+
+        // 具体情况
+        item.patrolDesc = '-'
+
+        // 事故和故障只能用这个判断 eventType 1-事故 2-故障 5 3
+        if (item.eventType == 1) {
+          item.patrolType = 5
+          item.patrolTypeDesc = '事故'
+          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故,需前往确认情况。`
+          // 备注(对应小程序的异常说明)
+          item.patrolAnomalyDesc = '-'
+        }
+        if (item.eventType == 2) {
+          item.patrolType = 3
+          item.patrolTypeDesc = '故障'
+          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生故障,需前往确认情况。`
+          item.patrolAnomalyDesc = '-'
+
+        }
+
         item.index = index + 1;
         if (item.locationKm || item.locationM) {
           item.startZh = "K" + item.locationKm + "+" + item.locationM;

@@ -1432,12 +1432,12 @@ export default {
                 // 处理节点 照片和视频分类
                 let nodeObj = this.ruleForm.nodeList.find(item => item.rStatus == t.rStatus)
                 nodeObj = { ...t, ...nodeObj }
-                nodeObj.photoList = nodeObj.fileList.filter(item => {
+                nodeObj.photoList = nodeObj?.fileList?.filter(item => {
                     item.url = this.fileSrc + item.fileUrl
                     item.name = item.fileName
                     return item.type == 1
                 })
-                nodeObj.videoList = nodeObj.fileList.filter(item => {
+                nodeObj.videoList = nodeObj?.fileList?.filter(item => {
                     item.url = this.fileSrc + item.fileUrl
                     item.name = item.fileName
                     return item.type == 2
