@@ -2,11 +2,11 @@
 <template>
   <div class="app-container">
 
-    <el-tabs v-hasPermi="['roadSecurity:query:monthReport']" v-model="activeName" @tab-click="handleClick">
+    <el-tabs  v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="常规巡查" name="xclb"></el-tab-pane>
-      <el-tab-pane label="专项巡查" name="zxxc"></el-tab-pane>
-      <el-tab-pane label="机动巡查" name="jdxc"></el-tab-pane>
-      <el-tab-pane label="巡查月报" name="xcyb"></el-tab-pane>
+      <el-tab-pane label="专项巡查" name="zxxc" v-if="hasAddAuthority"></el-tab-pane>
+      <el-tab-pane label="机动巡查" name="jdxc" v-if="hasAddAuthority"></el-tab-pane>
+      <el-tab-pane label="巡查月报" name="xcyb" v-if="hasMonthReport"></el-tab-pane>
     </el-tabs>
 
     <div v-show="activeName == 'xclb'">
@@ -107,9 +107,9 @@
 
           <template #patrolNubId="{ row }">
             {{
-              cllist.filter((e) => e.id == row.patrolNubId)[0] &&
-              cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
-            }}
+      cllist.filter((e) => e.id == row.patrolNubId)[0] &&
+      cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
+    }}
           </template>
           <template #option="{ row }">
             <el-row>
@@ -240,6 +240,10 @@ export default {
   },
   data() {
     return {
+      // 是否有添加权限 如果有就显示专项巡查 机动巡查
+      hasAddAuthority: false,
+      // 月报权限
+      hasMonthReport: false,
       activeName: 'xclb',
       flag: false,
       fromRouterName: '',
@@ -274,7 +278,7 @@ export default {
       cllist: [],
       videoMap: {},
       formInline: {
-        id:undefined,
+        id: undefined,
         // 统计时间类型。MONTH、YEAR、CUSTOM
         // MONTH：本月
         // YEAR：本年
@@ -451,6 +455,19 @@ export default {
     };
   },
   mounted() {
+
+    // 权限判断
+    // 添加权限(专项巡查、机动巡查)
+    if (this.$store.state.user.permissions.includes('*') || this.$store.state.user.permissions.includes('roadSecurity:report')) {
+      this.hasAddAuthority = true
+    }
+
+    // 月报权限
+    if (this.$store.state.user.permissions.includes('*') || this.$store.state.user.permissions.includes('roadSecurity:query:monthReport')) {
+      this.hasMonthReport = true
+    }
+
+
     this.getParams()
     this.getDptData();
     if (this.$route.query.isComplete) {
@@ -500,7 +517,7 @@ export default {
         }
 
         if (this.$route.query.id) {
-           this.formInline.id = this.$route.query.id
+          this.formInline.id = this.$route.query.id
         }
 
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
@@ -812,7 +829,7 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
         xcdate: this.xcdate,
-        patrolType:0
+        patrolType: 0
       };
       if (this.status == 6) {
         param.status = this.status;
