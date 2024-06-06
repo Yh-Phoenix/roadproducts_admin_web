@@ -23,7 +23,7 @@
               <div class="right" :title="detailInfo.companyName">{{ detailInfo.companyName }}</div>
             </div>
           </el-col>
-        <!-- <el-col :span="4">
+          <!-- <el-col :span="4">
             <div class="span-container">
               <div class="left">办理时间:</div>
               <div class="right" :title="detailInfo.createdAt">{{ detailInfo.createdAt }}</div>
@@ -33,7 +33,7 @@
             <div class="span-container">
               <div class="left">施工日期:</div>
               <div class="right" :title="detailInfo.constructStartTime + '~' + detailInfo.constructEndTime">{{
-                detailInfo.constructStartTime }} ~ {{ detailInfo.constructEndTime }}</div>
+          detailInfo.constructStartTime }} ~ {{ detailInfo.constructEndTime }}</div>
             </div>
           </el-col>
 
@@ -41,7 +41,7 @@
             <div class="span-container">
               <div class="left">监管中队:</div>
               <div class="right" :title="detailInfo.regulatoryDeptName">{{
-                detailInfo.regulatoryDeptName }} </div>
+          detailInfo.regulatoryDeptName }} </div>
             </div>
           </el-col>
 
@@ -147,7 +147,7 @@
       <el-button style="margin-left: 15px;" type="primary" @click="multipleFileDownloads()">下载全部 </el-button>
 
       <div class="imgList">
-      <!-- <el-row>
+        <!-- <el-row>
         <el-form :inline="true" :model="ruleForm" class="demo-form-inline">
           <el-form-item label="材料类型：">
             <el-select v-model="ruleForm.region" placeholder="材料类型">
@@ -167,7 +167,9 @@
           <template #option="{ row }">
             <!-- <el-button type="primary" @click="handlePreview(row)">预览 </el-button> -->
             <el-button type="success" @click="handleDown(row)">下载 </el-button>
-            <el-button type="primary" @click="handlePreviewDoc(row.id,row.fileUrl,row.fileName)" v-if="['docx', 'doc', 'pdf', 'xlsx','xls','jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览 </el-button>
+            <el-button type="primary" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
+              v-if="['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览
+            </el-button>
           </template>
         </vxe-grid>
       </div>
@@ -178,7 +180,7 @@
     <div class="materials">
       <div class="title">许可相关</div>
       <div class="imgList">
-        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns2"
+        <vxe-grid border highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns2"
           :data="licenseList">
 
           <template #fileType>
@@ -188,7 +190,9 @@
           <template #option="{ row }">
             <!-- <el-button type="primary" @click="handlePreview(row)">预览 </el-button> -->
             <el-button type="success" @click="handleDown(row)">下载 </el-button>
-            <el-button type="primary" @click="handlePreviewDoc(row.id,row.fileUrl,row.fileName)" v-if="['docx', 'doc', 'pdf', 'xlsx','xls','jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览 </el-button>
+            <el-button type="primary" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
+              v-if="['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览
+            </el-button>
           </template>
         </vxe-grid>
       </div>
@@ -229,10 +233,10 @@
 
     </div>
 
-    <div class="audit-records" v-if="detailInfo.auditRecordList&& detailInfo.auditRecordList.length > 0">
-      <div class="title">审核记录</div>
-      <div class="content">
-        <el-row :gutter="20" v-for="p in detailInfo.auditRecordList" :key="p.id + Date.now()">
+    <div class="audit-records" v-if="detailInfo.auditRecordList && detailInfo.auditRecordList.length > 0">
+      <div class="title">操作记录</div>
+      <div class="content" style="padding: 15px 47px 15px 0;">
+        <!-- <el-row :gutter="20" v-for="p in detailInfo.auditRecordList" :key="p.id + Date.now()">
           <el-col :span="4">
             <div class="span-container">
               <div class="left-title">时间：</div>
@@ -258,7 +262,29 @@
               <div style="width: 400px;" :title="p.systemMsg">{{ p.systemMsg }}</div>
             </div>
           </el-col>
-        </el-row>
+        </el-row> -->
+
+
+        <el-table :data="detailInfo.auditRecordList" border style="max-height: 600px;">
+
+          <el-table-column prop="processTime" label="时间"  align="center">
+          </el-table-column>
+
+          
+          <el-table-column prop="userName" label="操作人"  align="center">
+          </el-table-column>
+
+          
+          <el-table-column prop="processStatus" label="审核状态"  align="center">
+          </el-table-column>
+
+          <el-table-column prop="systemMsg" label="审核意见"  align="center">
+          </el-table-column>
+
+        </el-table>
+
+
+
       </div>
 
     </div>
@@ -282,8 +308,9 @@
           </div>
           <div v-if="edit" style="margin-top: 20px; display: flex">
             <div style="flex-shrink: 0; margin-right: 20px;position: relative;">
-              <img src="@/assets/required.png" style="position: absolute;left:-13px" v-if="param.status == '1'"/>
-              审核意见</div>
+              <img src="@/assets/required.png" style="position: absolute;left:-13px" v-if="param.status == '1'" />
+              审核意见
+            </div>
             <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.remark" required>
             </el-input>
           </div>
@@ -324,7 +351,8 @@
           v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
         <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
             class="el-icon-arrow-right el-icon--right"></i></el-button>
-        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'"> 顺时针</el-button>
+        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+          顺时针</el-button>
         <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
           逆时针</el-button>
         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
@@ -336,7 +364,8 @@
       <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
         <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
           :src="fileUrl" style="height: auto;" />
-        <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'||fileUrl.split('.')[1] == 'xls'" :src="fileUrl" style="height: 100%;" />
+        <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx' || fileUrl.split('.')[1] == 'xls'"
+          :src="fileUrl" style="height: 100%;" />
         <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
           @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
           :style="{ transform: `scale(${pdfscale})` }">
@@ -382,9 +411,9 @@ export default {
         name: null
       },
       // 在线预览路径
-      fileUrl:'',
+      fileUrl: '',
       // 是否展示在线预览
-      perviewFile:false,
+      perviewFile: false,
       // 回退信息
       fallbackInfoData: [],
       attachDocList: [],
@@ -445,7 +474,7 @@ export default {
           // field: "id",
           field: "index",
           align: "center",
-          width:100
+          width: 100
         },
         {
           title: "材料类型",
@@ -456,7 +485,7 @@ export default {
           title: "材料名称",
           field: "fileName",
           align: "center",
-          width:500
+          width: 500
         },
         {
           title: "上传时间",
@@ -467,7 +496,7 @@ export default {
           title: "下载次数",
           field: "downloadCount",
           align: "center",
-          width:100
+          width: 100
         },
         {
           title: "操作",
@@ -481,7 +510,7 @@ export default {
           // field: "id",
           field: "index",
           align: "center",
-          width:100
+          width: 100
         },
         {
           title: "材料类型",
@@ -493,7 +522,7 @@ export default {
           title: "材料名称",
           field: "fileName",
           align: "center",
-          width:500
+          width: 500
         },
         {
           title: "上传时间",
@@ -504,7 +533,7 @@ export default {
           title: "下载次数",
           field: "downloadCount",
           align: "center",
-          width:100
+          width: 100
         },
         {
           title: "操作",
@@ -581,24 +610,24 @@ export default {
     this.getData()
   },
   methods: {
-      // 附件下载
-      downloadFn() {
+    // 附件下载
+    downloadFn() {
       this.downloadGet(`/roadProducts/attach/download/count/${this.fileObj.id}`, this.fileObj.name);
     },
-      // 滚动翻页
-      handleScroll(e){
-      if(this.fileUrl.split('.')[1] != 'pdf') return
-      if(e.target.scrollTop === 0 && this.pageNum>1){
-        this.pageNum = this.pageNum-1
+    // 滚动翻页
+    handleScroll(e) {
+      if (this.fileUrl.split('.')[1] != 'pdf') return
+      if (e.target.scrollTop === 0 && this.pageNum > 1) {
+        this.pageNum = this.pageNum - 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo(0,50);
+        scrollContainer.scrollTo(0, 50);
       }
-      if(this.pageNum>= this.pageTotalNum) return
+      if (this.pageNum >= this.pageTotalNum) return
       const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
-      if(bottomOfContainer){
-        this.pageNum = this.pageNum+1
+      if (bottomOfContainer) {
+        this.pageNum = this.pageNum + 1
         const scrollContainer = this.$refs.scrollContainer;
-        scrollContainer.scrollTo(0,50);
+        scrollContainer.scrollTo(0, 50);
       }
     },
     // 打印
@@ -749,7 +778,7 @@ export default {
       this.$router.go(-1);
     },
     handleSave() {
-      if(this.param.status=='1'&&!this.param.remark){
+      if (this.param.status == '1' && !this.param.remark) {
         this.$message({
           message: '未通过审核需填写审核意见',
           type: "error",
@@ -836,7 +865,7 @@ export default {
       this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, ids, '相关材料.zip')
     }
   },
-  components: {VueOfficeDocx, VueOfficeExcel, VueOfficePdf,pdf },
+  components: { VueOfficeDocx, VueOfficeExcel, VueOfficePdf, pdf },
 };
 </script>
 
@@ -908,6 +937,7 @@ export default {
 .compensation-expenses {
   margin-top: 20px;
 }
+
 .com_details,
 .compensation-expenses {
   background: #FFFFFF;
