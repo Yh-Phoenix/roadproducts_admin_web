@@ -37,6 +37,7 @@ export default {
         // 附件上传额外参数
         // jobTypeCode: "",
         // objectId: "",
+        rId: this.objParams.rId
       },
       atmParams: {},
       atmLimit: 2,
@@ -45,7 +46,8 @@ export default {
       fileList: [],
       imgList: [], // 组装后的图片顺序
       selectId: '',
-      loading: false
+      loading: false,
+      companyId1:null
     };
   },
   props: {
@@ -63,12 +65,20 @@ export default {
     keyId: {
       type: String,
     },
+    companyId:{
+      type: Number,
+    },
     ParamsAtmLimit: {
       type: number
     }
   },
   // 监听父组件是否传参进来
   watch: {
+    companyId:{
+      handler(newVal, oldVal) {
+        this.companyId1 = newVal;
+      },
+    },
     objParams: {
       handler(newVal, oldVal) {
         if (newVal) {
