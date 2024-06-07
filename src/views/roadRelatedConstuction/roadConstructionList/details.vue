@@ -234,7 +234,7 @@
     </div>
 
     <div class="audit-records" v-if="detailInfo.auditRecordList && detailInfo.auditRecordList.length > 0">
-      <div class="title">操作记录</div>
+      <div class="title">审核记录</div>
       <div class="content" style="padding: 15px 47px 15px 0;">
         <!-- <el-row :gutter="20" v-for="p in detailInfo.auditRecordList" :key="p.id + Date.now()">
           <el-col :span="4">
@@ -267,18 +267,18 @@
 
         <el-table :data="detailInfo.auditRecordList" border style="max-height: 600px;">
 
-          <el-table-column prop="processTime" label="时间"  align="center">
+          <el-table-column prop="processTime" label="时间" align="center">
           </el-table-column>
 
-          
-          <el-table-column prop="userName" label="操作人"  align="center">
+
+          <el-table-column prop="userName" label="操作人" align="center">
           </el-table-column>
 
-          
-          <el-table-column prop="processStatus" label="审核状态"  align="center">
+
+          <el-table-column prop="processStatus" label="审核状态" align="center">
           </el-table-column>
 
-          <el-table-column prop="systemMsg" label="审核意见"  align="center">
+          <el-table-column prop="systemMsg" label="审核意见" align="center">
           </el-table-column>
 
         </el-table>
@@ -381,7 +381,7 @@
 </template>
 
 <script>
-import { getRoadInfo, updateStatus } from '@/api/roadRelatedConstuction/index.js'
+import { getRoadInfo, reviewSubmit } from '@/api/roadRelatedConstuction/index.js'
 import { fallbackInformation } from '@/api/clearanceRescue/index.js'
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -424,6 +424,7 @@ export default {
       info: false,
       detailInfo: {},
       statusList: [
+        // 进入评审阶段
         {
           title: "通过",
           type: 4,
@@ -432,14 +433,7 @@ export default {
           title: "不通过",
           type: 1,
         },
-        // {
-        //   title: "终止",
-        //   type: 5,
-        // },
-        // {
-        //   title: "忽略",
-        //   type: 7,
-        // },
+
       ],
       param: {
         status: 4,
@@ -786,12 +780,26 @@ export default {
         return
       }
       let title = "";
+
+      let bodyData = JSON.parse(JSON.stringify(this.param))
       switch (this.param.status) {
         case 4:
           title = "通过";
+          // 立项阶段的审核(不管是子集团审核还是集团审核 都传同一个值 后端会根据工单状态去判断)
+          if ([2, 3].includes(this.detailInfo.status)) {
+            bodyData.status = 4
+          }
+
+          // 评审阶段的审核
+          if ([5, 6].includes(this.detailInfo.status)) {
+            bodyData.status = 7
+          }
+
           break;
         case 1:
           title = "不通过";
+          bodyData.status = 0
+
           break;
         case 5:
           title = "终止";
@@ -807,8 +815,9 @@ export default {
       })
         .then(() => {
           this.param.businessId = this.$route.query.id;
+          bodyData.businessId = this.$route.query.id
           // console.log(this.param);
-          updateStatus(this.param)
+          reviewSubmit(bodyData)
             .then((res) => {
               let { code, msg } = res;
               if (code == 200) {

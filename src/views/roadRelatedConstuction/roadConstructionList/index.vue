@@ -113,7 +113,7 @@
             </el-col>
 
             <!-- 子集团审核 -->
-            <el-col :span="6" v-if="row.status == 8">
+            <el-col :span="6" v-if="row.status == 2">
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList2']"
                 @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
             </el-col>
@@ -122,11 +122,11 @@
               <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
                 class="click-sapn">回退</span>
             </el-col>
-            <el-col :span="12" v-if="row.status == 6">
+            <el-col :span="12" v-if="row.status == 7">
               <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
                 @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
             </el-col>
-            <el-col :span="6" v-if="row.status == 6">
+            <el-col :span="6" v-if="row.status == 7">
               <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)"
                 class="click-sapn">撤回</span>
             </el-col>
@@ -546,7 +546,7 @@ export default {
           slots: { default: "status" },
           align: "center",
           fixed: "right",
-          width: 120,
+          width: 200,
         },
         {
           title: "操作",
