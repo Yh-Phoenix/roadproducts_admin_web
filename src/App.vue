@@ -3,7 +3,7 @@
     <router-view />
     <theme-picker />
   </div>
-</template> 
+</template>
 
 <script>
 import ThemePicker from "@/components/ThemePicker";
@@ -115,12 +115,17 @@ export default {
         pageNum: 1,
         pageSize: 1000,
         isRead: 0,
-        businessType: 'NEW_FILE'
+        queryType: 1
       })
 
 
       data.rows.map(t => {
-        t.type = 1
+        // 系统-2 文档-1
+        if (t.businessType == 'XT') {
+          t.type = 2
+        } else if (t.businessType == "NEW_FILE") {
+          t.type = 1
+        }
       })
 
 
