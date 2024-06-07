@@ -52,6 +52,17 @@
               </el-form-item>
             </el-col>
 
+
+            <el-col :span="3">
+              <el-form-item label="" prop="hasAbnormal">
+                <el-select v-model="formInline.hasAbnormal" clearable placeholder="请选择是否有异常情况">
+                  <el-option v-for="item in abnormalList" :key="item.value" :label="item.label"
+                    :value="item.value"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+
+
             <el-col :span="12">
               <el-form-item label="巡查时间" prop="xcdate">
                 <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
@@ -262,6 +273,18 @@ export default {
         {
           label: "是",
           value: 1,
+        },
+      ],
+
+      // 是否有异常说明集合
+      abnormalList: [
+        {
+          label: '是',
+          value: 1
+        },
+        {
+          label: '否',
+          value: 0
         },
       ],
 

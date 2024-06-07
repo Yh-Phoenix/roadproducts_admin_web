@@ -1068,7 +1068,7 @@ export default {
       if (!flag) {
         this.downloadGet(
           `/roadProducts/attach/download/${data.id}`,
-          data.fileName.split('.')[0]
+          data.fileName
         );
         return
       }

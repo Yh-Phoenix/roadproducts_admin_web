@@ -142,7 +142,7 @@ export default {
     methods: {
         async getData() {
             this.loadding = true
-            let { data } = await monthStat(this.parmas)
+            let { data } = await monthStat({...this.parmas,isReport:true,})
             this.tableData = data
             this.loadding = false
 

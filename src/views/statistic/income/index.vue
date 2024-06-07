@@ -431,11 +431,13 @@ export default {
         if(type =='total'){
             this.download('/statistics/businessIncome/companySummaryStatExport', {
                 ...this.formInline,
+                isReport:true,
                 companyId:id
             }, `分公司总统计表.xlsx`)
         }else if(type =='part'){
             this.download('/statistics/businessIncome/monthStatExport', {
                 ...this.formInline,
+                isReport:true,
                 companyId:id
             }, `月统计表.xlsx`)
         }

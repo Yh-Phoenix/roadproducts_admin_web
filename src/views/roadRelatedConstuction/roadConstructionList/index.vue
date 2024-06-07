@@ -149,9 +149,9 @@
 
           <el-row>
             <el-col :span="24">
-              <el-form-item label="监管中队：" prop="regulatoryDeptId">
+              <el-form-item label="监管部门：" prop="regulatoryDeptId">
                 <el-cascader style="width: 100% !important;"
-                  @focus="() => { !this.ruleForm.companyId && this.$message.warning('请先选择所属公司') }" placeholder="请选择监管中队"
+                  placeholder="请选择监管中队"
                   v-model="ruleForm.regulatoryDeptId" popper-class="cascader" ref="cascader" :key="cascaderKey"
                   :options="regulatoryDeptList"
                   :props="{ value: 'id', checkStrictly: true, emitPath: false, multiple: true }"
@@ -203,10 +203,10 @@
           <el-row v-for="(item, i) in ruleForm.placeList" :key="i">
             <el-col :span="12">
               <el-form-item class="place_item" label="施工地点：" :prop="'placeList.' + i + '.place'" :rules="{
-                required: true,
-                message: '施工地点不能为空',
-                trigger: 'blur',
-              }">
+      required: true,
+      message: '施工地点不能为空',
+      trigger: 'blur',
+    }">
                 <el-input style="width: 217px !important;" v-model="item.place" placeholder="请输入"></el-input>
 
                 <div @click="addPlace" class="place_btn btn1" v-if="i == 0">
@@ -237,10 +237,10 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="施工日期" prop="date" :rules="{
-                required: true,
-                message: '施工日期不能为空',
-                trigger: 'change',
-              }">
+      required: true,
+      message: '施工日期不能为空',
+      trigger: 'change',
+    }">
                 <el-date-picker v-model="licenseForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
                   end-placeholder="结束日期">
                 </el-date-picker>
@@ -284,7 +284,7 @@
 
 <script>
 import { materialSubmit, saveRoadConstruct, getRoadConstructList, removeWorkOrder, returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
-import { getDeptList, getDeptListByUser, workOrderFallback, getDepartmentTree } from "@/api/common.js";
+import { getDeptList, getDeptListByUser, workOrderFallback, getDepartmentTree ,noFilterDepartmentList} from "@/api/common.js";
 import moment from 'moment';
 import MonthReport from '../MonthReport/index'
 const upload = () => import("@/components/upload/uploadFile");
@@ -376,6 +376,7 @@ export default {
         ],
         type: [{ required: true, message: "请选择", trigger: "change" }],
         date: [{ required: true, message: "请选择", trigger: "change" }],
+        companyId: [{ required: true, message: "请选择", trigger: "change" }],
         acceptanceTime: [
           { required: true, message: "请选择", trigger: "change" },
         ],
@@ -528,7 +529,7 @@ export default {
         },
 
         {
-          title: "填报时间",
+          title: "填报日期",
           field: "createTime",
           align: "center",
           width: 160,
@@ -647,6 +648,7 @@ export default {
       // 由于打开弹窗是异步操作 在detailsDialog赋值为true后 会先执行表单重置的方法 然后在打开弹窗 这样执行表单重置方法时会找不到ref绑定的元素
       new Promise((resolve, reject) => {
         this.detailsDialog = true
+        this.getRegulatoryDeptList()
         resolve()
       }).then(res => {
         this.$refs['ruleForm2'].resetFields();
@@ -849,19 +851,23 @@ export default {
 
     // 涉路施工创建弹窗所属公司改变
     async companyChange2(e) {
-      this.ruleForm.regulatoryDeptId = undefined
+      // this.ruleForm.regulatoryDeptId = undefined
       if (!e) {
         this.ruleForm.companyId = undefined
         this.ruleForm.companyName = undefined
-        this.regulatoryDeptList = []
+        // this.regulatoryDeptList = []
         return
       }
       // 根据选中的公司id找到公司名称
-      this.ruleForm.companyName = this.depList.find(t => t.deptId == e).deptName
-      // 获取部门列表
-      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+      this.ruleForm.companyName = this.depList.find(t => t.deptId == e).deptName;
+    },
+
+    // 获取监管部门集合
+    async getRegulatoryDeptList() {
+      console.log(this.$store.state.user.userInfo);
+      const res1 = await noFilterDepartmentList(this.$store.state.user.userInfo.companyId)
       this.cascaderKey++
-      this.regulatoryDeptList = res1.data;
+      this.regulatoryDeptList = res1.data
     },
 
 
