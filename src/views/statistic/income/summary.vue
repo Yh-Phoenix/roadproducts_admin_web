@@ -134,7 +134,7 @@ export default {
     methods: {
         async getData() {
             this.loadding = true
-            let { data } = await companySummaryStat(this.parmas)
+            let { data } = await companySummaryStat({...this.parmas,isReport:true,})
             this.tableData = data.list
             this.desc = data.desc
             this.loadding = false
