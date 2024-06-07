@@ -580,7 +580,7 @@ export default {
       loading: true,
       // 现场有无变动 1-有 0-无
       isChange: "1",
-      ruleForm: { cbrPerson: undefined, address: undefined },
+      ruleForm: { address: undefined },
       rules: {
         address: [{ required: true, message: "请填写", trigger: "blur" }],
 
@@ -748,8 +748,9 @@ export default {
 
     // 承办人选择器
     cbrPersonChange(e) {
-    
-      this.ruleForm.cbrPerson = e
+
+      // this.ruleForm.cbrPerson = e
+      // this.$set(this.ruleForm,'cbrPerson',e)
 
       let arr = [];
       e.map((t) => {
@@ -770,11 +771,13 @@ export default {
 
 
           arr.push(newObj);
+
+          // console.log(this.ruleForm.cbrPerson);
         }
       });
       // 添加到承办人列表
       this.ruleForm.cbrPersonList = arr;
-      this.$forceUpdate()
+      // this.$forceUpdate()
 
     },
 
@@ -819,12 +822,12 @@ export default {
         businessId: this.$route.query.id,
         docCode: "new_kyjl",
       }).then((res) => {
-        res.data.cbrPerson = []
+        res.data.kyjl.cbrPerson = []
 
-        this.ruleForm = res.data.kyjl || this.ruleForm;
-
+        this.ruleForm = res.data.kyjl ? JSON.parse(JSON.stringify(res.data.kyjl)) : this.ruleForm;
         this.ruleForm.baseData = res.data.baseData
         this.ruleForm.category = '损坏公路路产'
+        // console.log(this.ruleForm);
 
 
         if (res.data.baseData && res.data.baseData.lossesInfoList) {
@@ -847,9 +850,12 @@ export default {
         // 承办人
         if (this.ruleForm.cbrPersonList && this.ruleForm.cbrPersonList.length > 0) {
           this.ruleForm.cbrPerson = this.ruleForm.cbrPersonList.map(t => t.name)
+          // console.log(this.ruleForm.cbrPerson ,'@@');
           this.cbrPersonChange(this.ruleForm.cbrPerson)
         } else {
           this.ruleForm.cbrPerson = res.data.baseData?.clrList?.map(t => t.name)
+          // console.log(this.ruleForm.cbrPerson);
+
           this.cbrPersonChange(this.ruleForm.cbrPerson)
 
         }

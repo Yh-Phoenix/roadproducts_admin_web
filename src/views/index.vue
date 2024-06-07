@@ -1192,6 +1192,9 @@ export default {
                 pitch: 40,
                 zoom: 7.4,
                 mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02",
+                // 禁止旋转
+                rotateEnable: false,
+                pitchEnable: false,
                 // layers: [
                 // new AMap.TileLayer.RoadNet({
                 //     //rejectMapMask:true

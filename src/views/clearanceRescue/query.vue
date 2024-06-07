@@ -174,8 +174,9 @@
       <!-- 表格数据 -->
       <div>
         <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
-          highlight-hover-row stripe border :height="tableHeight" @page-change="handlePageChange"
-          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
+          highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
+          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
+          :footerMethod="footerMethod"
           class="mytable-scrollbar">
 
           <template #checkbox="{ row }">
@@ -703,6 +704,9 @@ export default {
   },
   data() {
     return {
+      footerData:[
+      ['', '合计', '', '', '', '', '', '', '', '', '', '']
+      ],
       // 补录查询条件集合
       mendList: [
         {
@@ -1031,6 +1035,11 @@ export default {
     }
   },
   methods: {
+
+    footerMethod() {
+      // 接收二维数组
+      return this.footerData
+    },
 
     toSupplementary(id) {
       this.$router.push({
