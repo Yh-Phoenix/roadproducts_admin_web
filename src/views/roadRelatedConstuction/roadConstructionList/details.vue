@@ -162,6 +162,9 @@
               </el-row> -->
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
           :data="attachDocList">
+          <template #materialsRemark="{ row }">
+            <el-input v-model="row.materialsRemark" placeholder="请输入"></el-input>
+          </template>
 
 
           <template #option="{ row }">
@@ -485,6 +488,12 @@ export default {
           title: "上传时间",
           field: "createTime",
           align: "center",
+        },
+        {
+          title: "批复意见",
+          slots: { default: "materialsRemark" },
+          align: "center",
+          width: 200
         },
         {
           title: "下载次数",

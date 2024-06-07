@@ -711,12 +711,14 @@ export default {
       this.$router.go(-1);
     },
     _returnRes(row, key) {
+      console.log(row);
       const obj = {
         name: row.fileName,
         attachId: row.id,
         fileUrl: row.fileUrl,
         fileName: row.fileName,
         id: row.id,
+        createTime:row.createTime
       };
       if (!key) {
         this.ruleForm.attachList.push(obj);
@@ -731,8 +733,6 @@ export default {
       });
     },
     _returnResDel(items, key) {
-      console.log(items);
-      console.log(key);
       const obj = {
         name: items.fileName || items.name || (items.response && items.response.data && items.response.data.fileName),
         attachId: items.id || items.attachId || (items.response && items.response.data && items.response.data.id),
