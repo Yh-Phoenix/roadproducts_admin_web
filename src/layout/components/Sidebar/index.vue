@@ -1,23 +1,13 @@
 <template>
-    <div :class="{'has-logo':showLogo}" :style="{ backgroundColor: settings.sideTheme === 'theme-dark' ? variables.menuBackground : variables.menuLightBackground }">
+    <div :class="{ 'has-logo': showLogo }"
+        :style="{ backgroundColor: settings.sideTheme === 'theme-dark' ? variables.menuBackground : variables.menuLightBackground }">
         <logo v-if="showLogo" :collapse="isCollapse" />
         <el-scrollbar :class="settings.sideTheme" wrap-class="scrollbar-wrapper">
-            <el-menu
-                :default-active="activeMenu"
-                :collapse="isCollapse"
+            <el-menu :default-active="activeMenu" :collapse="isCollapse"
                 :text-color="settings.sideTheme === 'theme-dark' ? variables.menuColor : variables.menuLightColor"
-                :unique-opened="true"
-                :active-text-color="settings.theme"
-                :collapse-transition="false"
-                mode="vertical"
-            >
-                <sidebar-item
-                    v-for="(route, index) in sidebarRouters"
-                    :key="route.path  + index"
-                    :item="route"
-                    :base-path="route.path"
-                    :colorIndex="index"
-                />
+                :unique-opened="true" :active-text-color="settings.theme" :collapse-transition="false" mode="vertical">
+                <sidebar-item v-for="(route, index) in sidebarRoutersList" :key="route.path + index" :item="route"
+                    :base-path="route.path" :colorIndex="index" />
             </el-menu>
         </el-scrollbar>
     </div>
@@ -51,7 +41,51 @@ export default {
         },
         isCollapse() {
             return !this.sidebar.opened;
-        }
+        },
+
+        sidebarRoutersList() {
+            // 如果是admin账号就不需要做菜单判断
+            if (this.$store.state.user.userInfo.admin) {
+                return this.sidebarRouters
+            }
+
+            let arr = this.sidebarRouters
+            if (this.$store.state.user.userInfo.dutyStatus=='1') {
+
+                arr = this.sidebarRouters.map(t => {
+                    // 如果是值班人员账号 就隐藏调度任务查询列表
+                    if (t.children && t.children[0] && t.children[0].name == "OrderQuery") {
+                        t.hidden = true
+                    }
+
+                    // 然后显示调度任务列表
+                    if (t.children && t.children[0] && t.children[0].name == "OrderManagement") {
+                        t.hidden = false
+                    }
+
+                    return t
+                })
+            } else {
+                arr = this.sidebarRouters.map(t => {
+                    // 如果不是是值班人员账号 就显示调度任务查询列表
+                    if (t.children && t.children[0] && t.children[0].name == "OrderQuery") {
+                        t.hidden = false
+                    }
+
+                    // 然后隐藏调度任务列表
+                    if (t.children && t.children[0] && t.children[0].name == "OrderManagement") {
+                        t.hidden = true
+                    }
+
+                    return t
+                })
+            }
+
+            console.log(arr);
+
+            return arr
+        },
+
     }
 };
 </script>
