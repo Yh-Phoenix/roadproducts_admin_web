@@ -12,7 +12,8 @@
 
 
 
-        <div class="money">
+        <!-- 待完善(评审阶段才填报) -->
+        <div class="money" v-if="ruleForm.status == 4">
           <div class="title">费用明细(万元)</div>
           <div class="money-container">
             <el-col :span="5" style="margin-right: 25px;">
@@ -47,154 +48,12 @@
           <div class="title">材料上传</div>
 
 
-          <!-- <el-row>
-            <div class="line-container">
-              <div class="bg-div">
-                <div>
-                  <p>1</p>
-                  征求意见函
-                </div>
-                <upload :keyId="fileKey[0]" :filesList="fileKey.doc[fileKey[0]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-
-              <div class="bg-div bg">
-                <div>
-                  <p>2</p>
-                  立项依据
-                </div>
-                <upload :keyId="fileKey[1]" :filesList="fileKey.doc[fileKey[1]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-            </div>
-
-            <div class="line-container">
-              <div class="bg-div">
-                <div>
-                  <p>3</p>
-                  申请人身份证明
-                </div>
-                <upload :keyId="fileKey[2]" :filesList="fileKey.doc[fileKey[2]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-              <div class="bg-div bg">
-                <div>
-                  <p>4</p>
-                  安全承诺书
-                </div>
-                <upload :keyId="fileKey[3]" :filesList="fileKey.doc[fileKey[3]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-            </div>
-            <div class="line-container">
-              <div class="bg-div">
-                <div>
-                  <p>5</p>
-                  初步审核表
-                </div>
-                <upload :keyId="fileKey[4]" :filesList="fileKey.doc[fileKey[4]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-              <div class="bg-div bg">
-                <div>
-                  <p>6</p>
-                  涉路施工路产赔（补）偿协议
-                </div>
-                <upload :keyId="fileKey[5]" :filesList="fileKey.doc[fileKey[5]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-            </div>
-          </el-row> -->
-
-          <!-- <el-row>
-            <div class="line-container">
-              <div class="bg-div">
-                <div>
-                  <p>7</p>
-                  专家意见
-                </div>
-                <upload :keyId="fileKey[6]" :filesList="fileKey.doc[fileKey[6]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-
-              <div class="bg-div bg">
-                <div>
-                  <p>8</p>
-                  施工图设计
-                </div>
-                <upload :keyId="fileKey[7]" :filesList="fileKey.doc[fileKey[7]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-            </div>
-
-            <div class="line-container">
-              <div class="bg-div">
-                <div>
-                  <p>9</p>
-                  施工方案
-                </div>
-                <upload :keyId="fileKey[8]" :filesList="fileKey.doc[fileKey[8]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-
-              <div class="bg-div bg">
-                <div>
-                  <p>10</p>
-                  设计方案
-                </div>
-                <upload :keyId="fileKey[9]" :filesList="fileKey.doc[fileKey[9]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-            </div>
-
-            <div class="line-container">
-              <div class="bg-div">
-                <div>
-                  <p>11</p>
-                  应急预案
-                </div>
-                <upload :keyId="fileKey[10]" :filesList="fileKey.doc[fileKey[10]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-
-              <div class="bg-div bg">
-                <div>
-                  <p>12</p>
-                  安全技术评价报告
-                </div>
-                <upload :keyId="fileKey[11]" :filesList="fileKey.doc[fileKey[11]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-            </div>
-
-            <div class="line-container">
-              <div class="bg-div">
-                <div>
-                  <p>13</p>
-                  涉路施工许可事项申请表
-                </div>
-                <upload :keyId="fileKey[12]" :filesList="fileKey.doc[fileKey[12]]" @returnRes="_returnRes"
-                  @returnResDel="_returnResDel" />
-              </div>
-
-              <div class="bg-div bg"></div>
-            </div>
-
-          </el-row> -->
-
 
           <el-row style="padding: 15px 25px;">
-            <vxe-grid stripe border resizable auto-resize max-height="730" :columns="columns" :data="table.datas">
-              <template #operation="{ row }">
-                <div style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
-                  <upload :ref="`${row.key}_ref`" :keyId="row.key" :objParams="{ replaceBtn: true, hideList: true }"
-                    :atmLimit="999" :filesList="fileKey.doc[row.key]" @returnRes="_returnRes"
-                    @returnResDel="_returnResDel">
-                    <el-button type="text">上传</el-button>
-                  </upload>
-                </div>
+            <!-- 待完善(立项阶段才填报) -->
+            <vxe-grid v-if="ruleForm.status == 1" stripe border resizable auto-resize max-height="730"
+              :columns="columns" :data="table.datas">
 
-              </template>
 
               <template #materialName="{ row }">
                 <p style="display: flex;align-items: center;justify-content: center;"
@@ -229,7 +88,124 @@
 
               </template>
 
+              <template #operation="{ row }">
+                <div
+                  style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
+                  <upload :ref="`${row.key}_ref`" :keyId="row.key" :objParams="{ replaceBtn: true, hideList: true }"
+                    :atmLimit="999" :filesList="fileKey.doc[row.key]" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel">
+                    <el-button type="text">上传</el-button>
+                  </upload>
+                </div>
+
+              </template>
+
             </vxe-grid>
+
+            <!-- 待完善(评审阶段才填报) -->
+            <vxe-grid v-else-if="ruleForm.status == 4" stripe border resizable auto-resize max-height="730"
+              :columns="columns" :data="table.datas2">
+
+
+              <template #materialName="{ row }">
+                <p style="display: flex;align-items: center;justify-content: center;"
+                  v-for="(item, index) in ruleForm.doc[row.key]" :key="item.attachId">
+
+                  <span style="color: #2F7EF5;" v-if="ruleForm.doc[row.key].length > 1">{{ index + 1 }}.</span>
+                  <span style="color: #2F7EF5;cursor: pointer;" @click="documentPreview(item)"> {{ item.name }}</span>
+
+                  <svg @click="downloadFn(item)" style="margin: 0 3px 0 20px;cursor: pointer;" t="1712814249787"
+                    class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1857"
+                    width="20" height="20">
+                    <path
+                      d="M800.287827 554.675195l0 182.162702L231.285229 736.837897 231.285229 554.675195l-45.028983 0 0 197.513492c0 15.760144 13.713372 29.678193 29.268839 29.678193l602.569658 0c15.555467 0 27.222067-13.918049 27.222067-29.678193L845.31681 554.675195 800.287827 554.675195z"
+                      p-id="1858" fill="#888"></path>
+                    <path
+                      d="M498.593644 692.11593c4.40056 4.40056 10.131521 6.54967 15.964821 6.54967 5.321607 0 10.643214-1.944433 14.941435-5.730961 1.330402-0.818709 2.456126-1.842095 3.581851-2.967819l144.706776-144.706776c8.801119-8.801119 8.801119-23.026184 0-31.827304-8.801119-8.801119-23.537877-8.801119-32.338997 0L536.254247 622.11633 536.254247 283.477913c0-12.485309-10.029182-22.514491-22.514491-22.514491s-22.514491 10.029182-22.514491 22.514491l0 338.638417L385.10014 515.479512c-8.801119-8.801119-22.821507-8.801119-31.622626 0-8.801119 8.801119-8.698781 23.026184 0.102339 31.827304L498.593644 692.11593z"
+                      p-id="1859" fill="#888"></path>
+                  </svg>
+
+                  <svg @click="_returnResDel(item, row.key)" style="cursor: pointer;" t="1712814361650" class="icon"
+                    viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20"
+                    height="20">
+                    <path
+                      d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                      fill="#888" p-id="2977"></path>
+                    <path
+                      d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                      fill="#888" p-id="2978"></path>
+                  </svg>
+
+                </p>
+
+              </template>
+
+              <template #operation="{ row }">
+                <div
+                  style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
+                  <upload :ref="`${row.key}_ref`" :keyId="row.key" :objParams="{ replaceBtn: true, hideList: true }"
+                    :atmLimit="999" :filesList="fileKey.doc[row.key]" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel">
+                    <el-button type="text">上传</el-button>
+                  </upload>
+                </div>
+
+              </template>
+
+            </vxe-grid>
+
+            <!--其他阶段照常显示全部  -->
+            <vxe-grid v-else stripe border resizable auto-resize max-height="730" :columns="columns"
+              :data="table.datas.concat(table.datas2)">
+
+
+              <template #materialName="{ row }">
+                <p style="display: flex;align-items: center;justify-content: center;"
+                  v-for="(item, index) in ruleForm.doc[row.key]" :key="item.attachId">
+
+                  <span style="color: #2F7EF5;" v-if="ruleForm.doc[row.key].length > 1">{{ index + 1 }}.</span>
+                  <span style="color: #2F7EF5;cursor: pointer;" @click="documentPreview(item)"> {{ item.name }}</span>
+
+                  <svg @click="downloadFn(item)" style="margin: 0 3px 0 20px;cursor: pointer;" t="1712814249787"
+                    class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1857"
+                    width="20" height="20">
+                    <path
+                      d="M800.287827 554.675195l0 182.162702L231.285229 736.837897 231.285229 554.675195l-45.028983 0 0 197.513492c0 15.760144 13.713372 29.678193 29.268839 29.678193l602.569658 0c15.555467 0 27.222067-13.918049 27.222067-29.678193L845.31681 554.675195 800.287827 554.675195z"
+                      p-id="1858" fill="#888"></path>
+                    <path
+                      d="M498.593644 692.11593c4.40056 4.40056 10.131521 6.54967 15.964821 6.54967 5.321607 0 10.643214-1.944433 14.941435-5.730961 1.330402-0.818709 2.456126-1.842095 3.581851-2.967819l144.706776-144.706776c8.801119-8.801119 8.801119-23.026184 0-31.827304-8.801119-8.801119-23.537877-8.801119-32.338997 0L536.254247 622.11633 536.254247 283.477913c0-12.485309-10.029182-22.514491-22.514491-22.514491s-22.514491 10.029182-22.514491 22.514491l0 338.638417L385.10014 515.479512c-8.801119-8.801119-22.821507-8.801119-31.622626 0-8.801119 8.801119-8.698781 23.026184 0.102339 31.827304L498.593644 692.11593z"
+                      p-id="1859" fill="#888"></path>
+                  </svg>
+
+                  <svg @click="_returnResDel(item, row.key)" style="cursor: pointer;" t="1712814361650" class="icon"
+                    viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20"
+                    height="20">
+                    <path
+                      d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                      fill="#888" p-id="2977"></path>
+                    <path
+                      d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                      fill="#888" p-id="2978"></path>
+                  </svg>
+
+                </p>
+
+              </template>
+
+              <template #operation="{ row }">
+                <div
+                  style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
+                  <upload :ref="`${row.key}_ref`" :keyId="row.key" :objParams="{ replaceBtn: true, hideList: true }"
+                    :atmLimit="999" :filesList="fileKey.doc[row.key]" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel">
+                    <el-button type="text">上传</el-button>
+                  </upload>
+                </div>
+
+              </template>
+
+            </vxe-grid>
+
 
             <el-dialog :title="fileName" :visible.sync="documentManageDialog" width="50vw">
               <div style="text-align: center;margin-bottom: 10px;">
@@ -247,7 +223,8 @@
                 <el-button type="primary" size="mini" @click="nextPage"
                   v-if="documentFileUrl.split('.')[1] == 'pdf'">下一页<i
                     class="el-icon-arrow-right el-icon--right"></i></el-button>
-                <el-button type="primary" @click.stop="clock" class="mr10" v-if="documentFileUrl.split('.')[1] == 'pdf'">
+                <el-button type="primary" @click.stop="clock" class="mr10"
+                  v-if="documentFileUrl.split('.')[1] == 'pdf'">
                   顺时针</el-button>
                 <el-button type="primary" @click.stop="counterClock" class="mr10"
                   v-if="documentFileUrl.split('.')[1] == 'pdf'">
@@ -255,10 +232,11 @@
                 <el-button type="primary" @click="zoomIn" v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
                 <el-button type="primary" @click="zoomOut" v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
                 <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
-                }} / {{ pageTotalNum }}
+                  }} / {{ pageTotalNum }}
                 </div>
               </div>
-              <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll" ref="scrollBootmContainer">
+              <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll"
+                ref="scrollBootmContainer">
                 <vue-office-docx id="print-hz" ref="wordContent"
                   v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
                   style="height: auto;" />
@@ -281,14 +259,14 @@
 
         </div>
 
-
-        <div class="doc">
+        <!-- 待完善(立项阶段才填报) -->
+        <div class="doc" v-if="ruleForm.status == 1">
           <div class="title">其他附属文件上传</div>
 
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
-              <upload :objParams="{ replaceBtn: true ,newStyleClass:true}" :atmLimit="999" :filesList="ruleForm.attachList"
-                @returnRes="_returnRes" @returnResDel="_returnResDel">
+              <upload :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999"
+                :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
                 <div class="attach_btn">
                   上传附件
                 </div>
@@ -300,7 +278,7 @@
         <div class="btn">
           <el-button @click="goBack('ruleForm')">返回</el-button>
           <el-button type="primary" @click="submitForm('ruleForm', 0)">保存</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 3)">提交审核</el-button>
+          <el-button v-if="isShowAuditingBtn" type="primary" @click="submitForm('ruleForm', 3)">提交审核</el-button>
         </div>
       </el-form>
     </div>
@@ -325,37 +303,69 @@ import VueOfficePdf from '@vue-office/pdf'
 import pdf from 'vue-pdf'
 export default {
   components: { upload, VueOfficeDocx, VueOfficeExcel, VueOfficePdf, pdf },
+  watch: {
+    ruleForm: {
+      handler(newVal, o) {
+        if (newVal.status == 1 || newVal.status == 4) {
+          // 先显示
+          this.isShowAuditingBtn = true
+          let keyArr = newVal.status == 1 ? this.table.datas : this.table.datas2
+
+          //材料上传判断 
+          keyArr.map(t => {
+            if (newVal.doc[t.key].length <= 0) {
+              this.isShowAuditingBtn = false
+
+            }
+          })
+
+        }
+
+        // console.log(this.isShowAuditingBtn);
+
+      },
+      immediate: true,
+      deep: true
+    },
+
+
+
+  },
   data() {
     return {
+      // 是否显示审核按钮
+      isShowAuditingBtn: true,
       fileKey: {
         0: "yjh",
         1: "yj",
         2: "sfz",
-        3: "cls",
+        3: "cns",
         4: "shb",
         5: "pbcxy",
-        6: "zxyj",
+        6: "zjyj",
         7: "sgtsj",
         8: "sgfa",
         9: "sjfa",
         10: "yjya",
         11: "apbg",
         12: "xksx",
+        13: 'kybg',
         // 12: 'qt',
         doc: {
           yjh: [],
           yj: [],
           sfz: [],
-          cls: [],
+          cns: [],
           shb: [],
           pbcxy: [],
-          zxyj: [],
+          zjyj: [],
           sgtsj: [],
           sgfa: [],
           sjfa: [],
           yjya: [],
           apbg: [],
           xksx: [],
+          kybg: []
           // qt: [],
         },
       },
@@ -370,16 +380,17 @@ export default {
           yjh: [],
           yj: [],
           sfz: [],
-          cls: [],
           shb: [],
+          cns: [],
           pbcxy: [],
-          zxyj: [],
+          zjyj: [],
           sgtsj: [],
           sgfa: [],
           sjfa: [],
           yjya: [],
           apbg: [],
           xksx: [],
+          kybg: []
           // qt: [],
         },
         attachList: [],
@@ -433,20 +444,28 @@ export default {
             key: 'sfz'
           },
           {
-            label: '安全承诺书',
-            key: 'cls'
-          },
-          {
             label: '初步审核表',
             key: 'shb'
           },
+
+        ],
+        datas2: [
+          {
+            label: '安全承诺书',
+            key: 'cns'
+          },
+
           {
             label: '涉路施工路产赔（补）偿协议',
             key: 'pbcxy'
           },
           {
             label: '专家意见',
-            key: 'zxyj'
+            key: 'zjyj'
+          },
+          {
+            label: '涉路施工许可事项申请表',
+            key: 'xksx'
           },
           {
             label: '施工图设计',
@@ -469,9 +488,10 @@ export default {
             key: 'apbg'
           },
           {
-            label: '涉路施工许可事项申请表',
-            key: 'xksx'
+            label: '现场勘验报告',
+            key: 'kybg'
           },
+
 
         ],
       },
@@ -608,12 +628,13 @@ export default {
       this.ruleForm.lossCompAmount = res.data.lossCompAmount;
       this.ruleForm.occupyCompAmount = res.data.occupyCompAmount;
       this.ruleForm.servicesAmount = res.data.servicesAmount;
+      this.ruleForm.status = res.data.status;
       if (res.data?.attachList?.length > 0) {
         res.data.attachList.map((t) => {
           const obj = {
             attachId: t.id,
             name: t.fileName,
-            fileUrl:t.fileUrl
+            fileUrl: t.fileUrl
           };
 
           this.ruleForm.attachList.push(obj);
@@ -621,8 +642,10 @@ export default {
       }
       const doc = res.data.doc;
       for (let key in doc) {
-        if (doc[key].length >= 1) this.setFiles(doc[key], key);
+        if (doc[key] && doc[key].length >= 1) this.setFiles(doc[key], key);
       }
+
+      // console.log(this.fileKey);
 
 
 
@@ -651,6 +674,8 @@ export default {
         row.name = ig[i].fileName;
         row.attachId = ig[i].id;
         row.fileUrl = ig[i].fileUrl;
+        row.id = ig[i].id;
+        row.fileName = ig[i].fileName;
 
         this.ruleForm.doc[key].push(row);
         ls.push(obj);
@@ -661,9 +686,16 @@ export default {
       // console.log(this.ruleForm.doc);
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
-          this.ruleForm.status = type;
+          let currentStatus = type
+          // 立项阶段状态
+          if (this.ruleForm.status == 1) {
+            currentStatus = 3
+          } else if (this.ruleForm.status == 4) {
+            // 评审阶段状态
+            currentStatus = 6
+          }
+          this.ruleForm.status = currentStatus;
 
-          // console.log(this.ruleForm);
           const res = await materialSubmit(this.ruleForm);
           if (res.code == 200) {
             this.$message.success("提交成功！");
@@ -679,10 +711,14 @@ export default {
       this.$router.go(-1);
     },
     _returnRes(row, key) {
+      console.log(row);
       const obj = {
         name: row.fileName,
         attachId: row.id,
-        fileUrl: row.fileUrl
+        fileUrl: row.fileUrl,
+        fileName: row.fileName,
+        id: row.id,
+        createTime:row.createTime
       };
       if (!key) {
         this.ruleForm.attachList.push(obj);
@@ -698,13 +734,13 @@ export default {
     },
     _returnResDel(items, key) {
       const obj = {
-        name: items.fileName || items.name || items.response.data.fileName,
-        attachId: items.id || items.attachId || items.response.data.id,
+        name: items.fileName || items.name || (items.response && items.response.data && items.response.data.fileName),
+        attachId: items.id || items.attachId || (items.response && items.response.data && items.response.data.id),
       };
 
       if (!key) {
         this.ruleForm.attachList = this.ruleForm.attachList.filter(t => t.attachId != obj.attachId);
-  
+
         // const ls = this.ruleForm.attachList;
         // for (let i = 0; i < ls.length; i++) {
         //   if (ls[i].attachId == obj.attachId) {
