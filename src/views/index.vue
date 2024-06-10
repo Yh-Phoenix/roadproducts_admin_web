@@ -2842,10 +2842,10 @@ export default {
 
                 }
                 else {
-                    this.routeName = 'py_clear'
                     info.title = '[平榆高速]'
                     info.vehcli = data.plateNo
                     info.typeName = '清障救援'
+                    info.type = data.type
                     info.location = '平榆高速'
                     info.statusName = '在线'
                     info.usrName = '未记录'

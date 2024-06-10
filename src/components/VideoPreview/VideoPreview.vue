@@ -36,11 +36,9 @@
 
       </div>
 
-      <div  id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
+      <div v-if="videoMap.type!=3" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
+      <div v-else class="playWnd"><FlvVideoPlayer ref="VideoPlayerPY" :plate="rowMap.vehcli"/></div>
       
-      <!-- <div v-else id="playWnd1" class="playWnd">
-        <FlvVideoPlayer ref="VideoPlayerPY" :plate="rowMap.vehcli"/>
-      </div> -->
     </el-dialog>
 
 
