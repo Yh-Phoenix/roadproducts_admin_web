@@ -256,51 +256,51 @@ export default {
 
       monthList: [
         {
-          month: '一月',
+          month: '1月',
           id: '01'
         },
         {
-          month: '二月',
+          month: '2月',
           id: '02'
         },
         {
-          month: '三月',
+          month: '3月',
           id: '03'
         },
         {
-          month: '四月',
+          month: '4月',
           id: '04'
         },
         {
-          month: '五月',
+          month: '5月',
           id: '05'
         },
         {
-          month: '六月',
+          month: '6月',
           id: '06'
         },
         {
-          month: '七月',
+          month: '7月',
           id: '07'
         },
         {
-          month: '八月',
+          month: '8月',
           id: '08'
         },
         {
-          month: '九月',
+          month: '9月',
           id: '09'
         },
         {
-          month: '十月',
+          month: '10月',
           id: '10'
         },
         {
-          month: '十一月',
+          month: '11月',
           id: '11'
         },
         {
-          month: '十二月',
+          month: '12月',
           id: '12'
         },
       ],

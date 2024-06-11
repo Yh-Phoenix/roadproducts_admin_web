@@ -40,7 +40,7 @@
           <el-form-item label="" prop="status">
             <el-select v-model="formInline.status" clearable placeholder="请选择工单状态">
               <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
-                "></el-option>
+      "></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="" prop="isEmptyDriving">
@@ -106,8 +106,8 @@
             <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
             <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
-              format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;" v-model="formInline.departureBeginTime"
-              type="datetime" placeholder="开始日期">
+              format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;"
+              v-model="formInline.departureBeginTime" type="datetime" placeholder="开始日期">
             </el-date-picker>
             <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
               format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;" v-model="formInline.departureEndTime"
@@ -133,7 +133,7 @@
 
             <el-select v-model="formInline.isMendData" clearable placeholder="是否补录">
               <el-option v-for="item in mendList" :key="item.val" :label="item.label" :value="item.val
-                "></el-option>
+      "></el-option>
             </el-select>
 
           </el-form-item>
@@ -174,9 +174,8 @@
       <!-- 表格数据 -->
       <div>
         <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
-          highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
-          :footerMethod="footerMethod"
+          highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
+          :loading="table.loading" :columns="columns" :data="table.datas" showFooter :footerMethod="footerMethod"
           class="mytable-scrollbar">
           <template #clearanceTypeDesc="{ row }">
             <div class="qzlx_type" :class="'qzlx_type' + row.clearanceType">{{ row.clearanceTypeDesc }}</div>
@@ -224,13 +223,13 @@
 
               <!-- 清障中队 副中队审核 -->
               <el-col :span="8" v-if="row.status == '5'">
-                <el-button v-hasrole="['qz_zz','qz_fzz']"  v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                <el-button v-hasrole="['qz_zz', 'qz_fzz']" v-hasPermi="['clearanceRescue:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
               <!-- 大队长审核 -->
               <el-col :span="8" v-if="row.status == '13'">
-                <el-button v-hasrole="['ddz_qz']"  v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                <el-button v-hasrole="['ddz_qz']" v-hasPermi="['clearanceRescue:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
@@ -252,7 +251,8 @@
           </template>
 
           <template #status="{ row }">
-            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName }}</el-tag>
+            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName
+              }}</el-tag>
           </template>
           <!-- 清障车信息 -->
           <template #wreckerNumber="{ row }">
@@ -347,12 +347,12 @@
                 <el-input style="width: 450px;" v-model="item.remark" placeholder="请输入修改金额原因"></el-input>
               </el-form-item>
               <el-form-item label="其他救援费用">
-                <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i slot="suffix"
-                    style="font-style:normal;margin-right: 10px;">元</i></el-input>
+                <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i
+                    slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>
               </el-form-item>
               <el-form-item label="当前车辆总计">
-                <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i slot="suffix"
-                    style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
+                <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i
+                    slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
               </el-form-item>
             </div>
             <div>
@@ -421,7 +421,8 @@
                 <el-col :span="10">
                   <span style="color:#999;"> 清障位置：</span>
                   <span style="color:#111;">
-                    {{ detailsDialogData.section }} k{{ detailsDialogData.locationKm }}+{{ detailsDialogData.locationM }}
+                    {{ detailsDialogData.section }} k{{ detailsDialogData.locationKm }}+{{ detailsDialogData.locationM
+                    }}
                   </span>
                 </el-col>
 
@@ -484,7 +485,8 @@
 
               <el-row v-if="detailsDialogData.status == 0">
 
-                <el-row style="margin-bottom: 15px;" v-for=" t  in  detailsDialogData.clearanceVehicleList " :key="t.id">
+                <el-row style="margin-bottom: 15px;" v-for=" t  in  detailsDialogData.clearanceVehicleList "
+                  :key="t.id">
                   <el-col :span="10">
                     <span style="color:#999;"> 清障人员：</span>
                     <span style="color:#111;">
@@ -696,8 +698,8 @@ export default {
   },
   data() {
     return {
-      footerData:[
-      ['', '合计', '', '', '', '', '', '', '', '', '', '']
+      footerData: [
+        ['', '合计', '', '', '', '', '', '', '', '', '', '']
       ],
       // 补录查询条件集合
       mendList: [
@@ -992,7 +994,7 @@ export default {
     this.getDptData();
     this.getData();
     this.getstateList();
-    getDicts('qzjy_status').then(res => {
+    getDicts('qzjy_status', { status: 0 }).then(res => {
       this.statusList = res.data
     })
 
@@ -1601,7 +1603,7 @@ export default {
         // } else {
         //   item.personList = item.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
         // }
-        
+
         if (item.nodeList && item.nodeList.length > 0) {
           item.nodeList.map((item1) => {
             if (item1.rStatus == 1 && item1.optNotDrive) {
