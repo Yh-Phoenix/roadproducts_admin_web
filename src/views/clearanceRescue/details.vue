@@ -16,6 +16,10 @@
               <div class="b_t_t_type" v-if="detailInfo.clearanceTypeDesc">{{ detailInfo.clearanceTypeDesc }}</div>
               <div class="t_t_t_num">工单编号:{{ detailInfo.workNumber }}</div>
               <div class="b_t_t_status">{{ detailInfo.statusName }}</div>
+              <!-- 延后救援 -->
+              <div v-if="detailInfo.isDelayedRescue && info"
+                style="padding: 3px 6px;border-radius: 50%;color: #fff;background-color: #b8741a;margin-left: 8px;">延
+              </div>
             </div>
             <!-- 信息来源行 -->
             <div class="base_t_message">
@@ -33,8 +37,8 @@
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.direction">{{ detailInfo.section }}{{ detailInfo.locationKm
-                        ?
-                        'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
+              ?
+              'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
                     </div>
                   </el-col>
                   <!-- 互通匝道 -->
@@ -42,7 +46,7 @@
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.interflowDesc">{{ detailInfo.interflowDesc }}{{
-                        detailInfo.locationKm ? 'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
+              detailInfo.locationKm ? 'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
                     </div>
                   </el-col>
                   <el-col :span="12" v-if="detailInfo.roadSectionType == 2">
@@ -56,8 +60,8 @@
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.linkDesc">{{ detailInfo.linkDesc }}{{ detailInfo.locationKm
-                        ?
-                        'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
+              ?
+              'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
                     </div>
                   </el-col>
                   <!-- 其他 -->
@@ -65,8 +69,8 @@
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.direction">{{ detailInfo.direction }}{{
-                        detailInfo.locationKm
-                          ? 'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
+              detailInfo.locationKm
+                ? 'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
                     </div>
                   </el-col>
                   <!-- <el-col :span="12">
@@ -129,8 +133,8 @@
                           <div class="b_t_b_car"
                             v-if="detailInfo.rescueCostList && detailInfo.rescueCostList.length > 0 && detailInfo.rescueCostList[0].jycTypeName"
                             :title="detailInfo.rescueCostList[0].jycTypeName">{{
-                              detailInfo.rescueCostList[0].jycTypeName
-                            }}</div>
+              detailInfo.rescueCostList[0].jycTypeName
+            }}</div>
                         </div>
                       </div>
                     </div>
@@ -159,7 +163,7 @@
                   <el-col>
                     <div class="tb_item">
                       <div class="left">事件描述:</div>
-                      <div class="right">{{ detailInfo.note }}</div>
+                      <div class="right" :title="detailInfo.note">{{ detailInfo.note }}</div>
                     </div>
                   </el-col>
                 </el-row>
@@ -197,7 +201,8 @@
         </div>
       </div>
 
-      <div class="paifa" v-if="cooperateInformation && cooperateInformation.length > 0">
+      <!-- 配合信息 -->
+      <div class="paifa" v-if="cooperateInformation && cooperateInformation.length > 0 && !detailInfo.isDelayedRescue">
         <div class="title">配合信息</div>
         <div style="padding:16px 0 16px 44px" v-for="c in cooperateInformation" :key="c.id">
 
@@ -262,7 +267,7 @@
 
 
       <!-- 自主救援 -->
-      <div class="progress" v-if="detailInfo.rescueType != 2">
+      <div class="progress" v-if="detailInfo.rescueType != 2 && !detailInfo.isDelayedRescue">
         <div class="title">流程进度</div>
         <!-- 基础信息 -->
         <div style="padding: 0 20px 20px 20px;">
@@ -271,7 +276,7 @@
             <thead>
               <tr>
                 <th>出车里程(km)</th>
-                <th>到达里程(km)</th>
+                <th>到达里程{{ detailInfo.isDelayedRescue ? '(延后救援)' : '' }}(km)</th>
                 <th>结束里程(km)</th>
                 <th>收车里程(km)</th>
                 <th>行驶里程(km)</th>
@@ -290,14 +295,14 @@
                 <td class='center'>{{ detailInfo.collectionMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.totalMileage || '-' }}</td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
-                  detailInfo.rescueCostList[0].trailerMileage) || '-'
+              detailInfo.rescueCostList[0].trailerMileage) || '-'
                   }}</td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
-                  detailInfo.rescueCostList[0].exceedingKm) || '-' }}
+              detailInfo.rescueCostList[0].exceedingKm) || '-' }}
                 </td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
-                  detailInfo.rescueCostList[0].weatherTypeName) ||
-                  '-' }}</td>
+              detailInfo.rescueCostList[0].weatherTypeName) ||
+              '-' }}</td>
                 <td class='center'> {{ detailInfo.isRefuel == '1' ? "是" : '否' }}</td>
                 <td class='center'>{{ detailInfo.isRefuel == '1' ? detailInfo.refuel + '升' : '-' }}</td>
               </tr>
@@ -374,7 +379,7 @@
       </div>
 
       <!-- 社会救援 -->
-      <div class="progress" v-else>
+      <div class="progress" v-else-if="detailInfo.rescueType == 2 && !detailInfo.isDelayedRescue">
         <div class="title">流程进度</div>
         <!-- 清障记事 -->
         <div style="padding: 0 20px 20px 20px;">
@@ -553,7 +558,7 @@
       </div>
       <!-- 发票 -->
       <div class="card"
-        v-if="detailInfo.rescueType != 2 && $route.query.id && (detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList.length > 0)">
+        v-if="!detailInfo.isDelayedRescue && detailInfo.rescueType != 2 && $route.query.id && (detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList.length > 0)">
         <div class="title">发票信息</div>
 
 
@@ -624,7 +629,7 @@
       </div>
       <!-- 审核 -->
       <div class="title_wrap" style="margin-top: 25px;"
-        v-if="detailInfo.processList && detailInfo.processList.length > 0">
+        v-if="!detailInfo.isDelayedRescue && detailInfo.processList && detailInfo.processList.length > 0">
         <div class="title">审核记录</div>
         <div style="padding: 0 20px 20px 20px;">
           <el-table border :data="detailInfo.processList" style="width: 100%"
@@ -658,6 +663,40 @@
           </el-table>
         </div>
 
+      </div>
+
+      <!-- 延后救援流程进度 -->
+      <div class="card">
+        <div class="title">流程信息</div>
+
+        <div style="padding: 15px;width: 30%;">
+          <el-steps :active="4" align-center>
+            <el-step title="签发" :description="detailInfo.ypdTime"></el-step>
+            <el-step title="出发" :description="detailInfo.yksTime"></el-step>
+            <el-step title="到达" :description="detailInfo.yddTime"></el-step>
+            <el-step title="延后申请" :description="detailInfo.delayedSubmitTime"></el-step>
+
+          </el-steps>
+        </div>
+      </div>
+
+      <!-- 延后救援信息 -->
+      <div class="card" v-if="detailInfo.isDelayedRescue && edit">
+        <div class="title">延后救援信息</div>
+
+        <div style="padding: 15px">
+          <el-row>
+            <el-col :span="12">
+              延后救援原因：{{ detailInfo.delayedReason || '' }}
+            </el-col>
+          </el-row>
+
+          <el-row style="margin-top: 15px;">
+            <el-col :span="12">
+              情况说明：{{ detailInfo.delayedReasonDesc || '' }}
+            </el-col>
+          </el-row>
+        </div>
       </div>
 
       <div class="shenpi" v-if="edit || info">
@@ -1170,9 +1209,16 @@ export default {
       })
         .then(() => {
           const user = this.$store.getters.userInfo
+
+          let status = this.param.status
+          // 延后救援的审核  11-同意 3-拒绝
+          if (this.detailInfo.status == 10 && this.detailInfo.isDelayedRescue) {
+            status = status == 6 ? 11 : status == 7 ? 3 : status
+          }
+
           let obj = {
             id: this.$route.query.id,
-            status: this.param.status,
+            status,
             spyj: this.param.spyj,
             // singLssue: user.userName,
             singLssueId: user.userId,
@@ -1596,8 +1642,7 @@ export default {
       }
 
       .b_t_t_status {
-        width: 64px;
-        height: 30px;
+        padding: 0px 15px;
         background: #2F7EF5;
         border-radius: 255px 255px 255px 255px;
         line-height: 30px;

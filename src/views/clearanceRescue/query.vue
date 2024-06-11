@@ -40,7 +40,7 @@
           <el-form-item label="" prop="status">
             <el-select v-model="formInline.status" clearable placeholder="请选择工单状态">
               <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
-                "></el-option>
+      "></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="" prop="isEmptyDriving">
@@ -133,7 +133,7 @@
 
             <el-select v-model="formInline.isMendData" clearable placeholder="是否补录">
               <el-option v-for="item in mendList" :key="item.val" :label="item.label" :value="item.val
-                "></el-option>
+      "></el-option>
             </el-select>
 
           </el-form-item>
@@ -174,9 +174,8 @@
       <!-- 表格数据 -->
       <div>
         <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
-          highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
-          :footerMethod="footerMethod"
+          highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
+          :loading="table.loading" :columns="columns" :data="table.datas" showFooter :footerMethod="footerMethod"
           class="mytable-scrollbar">
 
           <template #checkbox="{ row }">
@@ -189,7 +188,7 @@
           </template>
 
           <template #rescueTypeDesc="{ row }">
-            <div>{{ row.rescueTypeDesc ? row.rescueTypeDesc : '自主救援' }}</div>
+            <div>{{ row.rescueTypeDesc  }}{{ row.isDelayedRescue?'-延后':'' }}</div>
           </template>
 
 
@@ -240,6 +239,11 @@
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
+              <!-- 延后救援审核 -->
+              <el-col :span="8" v-if="row.status == '10'">
+                <el-button v-hasPermi="['clearanceRescue:query:delayedRescue']" type="text"
+                  @click="handleDetail(row, 'edit')">延后救援审核</el-button>
+              </el-col>
 
 
               <el-col :span="8"
@@ -704,8 +708,8 @@ export default {
   },
   data() {
     return {
-      footerData:[
-      ['', '合计', '', '', '', '', '', '', '', '', '', '']
+      footerData: [
+        ['', '合计', '', '', '', '', '', '', '', '', '', '']
       ],
       // 补录查询条件集合
       mendList: [
@@ -730,7 +734,7 @@ export default {
       tableHeight: 500,
       analsis: 0,
       flag: false,
-      statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
+      statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D','#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
       // 修改费用对象
       FreeArr: {
         workNumber: null,
