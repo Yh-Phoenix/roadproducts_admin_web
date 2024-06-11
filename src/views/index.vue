@@ -2677,7 +2677,9 @@ export default {
                 } else if (e.type == '2' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
                     clearVehicleNum.push(e.vehicleNum)
                     this.clearNum++
-                } else if (e.type == '3' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                } 
+                else if (e.type == '3' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                    return
                     clearVehicleNum.push(e.vehicleNum)
                     this.clearNum++
                 }
@@ -2710,6 +2712,7 @@ export default {
                     e.imgUrl = require('@/assets/images/v1.6_home/qz_car2.png');
                 }
                 if (e.type == 3) {
+                    return
                     e.imgUrl = require('@/assets/images/v1.6_home/qz_car2.png');
                 }
 
