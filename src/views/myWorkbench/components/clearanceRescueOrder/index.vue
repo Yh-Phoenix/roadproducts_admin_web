@@ -2,7 +2,7 @@
 <template>
     <div class="clearance_order">
         <el-form :model="formInline" ref="formInline" label-width="120px">
-            <el-row>
+            <!-- <el-row>
                 <el-form-item label="是否延后救援：" prop="isDelayed" :rules="[
                     {
                         required: true,
@@ -13,7 +13,7 @@
                     <el-radio v-model="formInline.isDelayed" label="1">是</el-radio>
                     <el-radio v-model="formInline.isDelayed" label="0">否</el-radio>
                 </el-form-item>
-            </el-row>
+            </el-row> -->
 
             <!-- 延后救援 -->
             <el-row v-if="formInline.isDelayed == 1">
@@ -273,7 +273,7 @@
                             </el-form-item>
                         </el-col>
                         <el-col :span="12">
-                            <el-form-item label-width="120px" label="本中队联络人" prop="deptContact" :rules="[
+                            <el-form-item label-width="120px" label="联络人" prop="deptContact" :rules="[
                                 {
                                     required: true,
                                     message: '请选择',
@@ -732,7 +732,7 @@ export default {
                                 clearanceResourceList: [],
                                 signerId: this.userInfo.userId,
                                 signerName: this.userInfo.nickName,
-                                // 本中队联络人
+                                // 联络人
                                 deptContact: params.deptContact,
                                 deptContactName: params.deptContactName,
 
@@ -903,7 +903,7 @@ export default {
             // 本中队联系人列表(只能选本中队的)
             let res3 = await noFilterPersonnelVehicles(this.userInfo.dept.deptId, { VehicleClass: 2, roleKeyStr: 'qzjy,qzbz' })
 
-            // 本中队联络人
+            // 联络人
             this.userList3 = JSON.parse(JSON.stringify(res3.data.users)).filter(t => t.workStatus != 1)
             // 不过滤数据
             this.userList2 = JSON.parse(JSON.stringify(res3.data.users))

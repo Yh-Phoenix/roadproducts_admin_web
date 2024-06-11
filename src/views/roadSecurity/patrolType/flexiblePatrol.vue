@@ -102,9 +102,9 @@
 
                 <template #patrolNubId="{ row }">
                     {{
-                        cllist.filter((e) => e.id == row.patrolNubId)[0] &&
-                        cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
-                    }}
+                cllist.filter((e) => e.id == row.patrolNubId)[0] &&
+                cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
+            }}
                 </template>
                 <template #option="{ row }">
                     <el-row>
@@ -574,7 +574,7 @@ export default {
                 pageNum: this.table.page.currentPage,
                 pageSize: this.table.page.pageSize,
                 xcdate: this.xcdate,
-                // 专项巡查-2 机动巡查-1 常规巡查-0
+                // 专项巡查-2 机动巡查-1 常规巡查-0  调度巡查-3
                 patrolType: 1
             };
             if (this.status == 6) {

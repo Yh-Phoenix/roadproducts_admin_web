@@ -227,7 +227,7 @@
                     </el-table-column>
 
 
-                    <el-table-column width="120" label="本中队联络人" prop="deptContactName" align="center">
+                    <el-table-column width="120" label="联络人" prop="deptContactName" align="center">
                         <template slot-scope="scope">
                             {{ scope.row.rescueType == 2 ? scope.row.deptContactName : '-' }}
                         </template>

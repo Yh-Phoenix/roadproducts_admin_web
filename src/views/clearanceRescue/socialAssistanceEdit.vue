@@ -218,9 +218,9 @@
 
                     <el-row style="padding:0 15px;">
                         <el-col :span="6">
-                            <el-form-item label="本中队联络人" prop="deptContact">
+                            <el-form-item label="联络人" prop="deptContact">
                                 <el-select ref="selectLabel" v-model="ruleForm.deptContact" clearable
-                                    placeholder="请选择本中队联络人">
+                                    placeholder="请选择联络人">
                                     <el-option v-for="item in qzryList" :key="item.userId" :label="item.nickName"
                                         :value="item.userId"></el-option>
                                 </el-select>

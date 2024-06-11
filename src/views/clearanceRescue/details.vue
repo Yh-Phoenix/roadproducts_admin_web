@@ -106,7 +106,7 @@
                   <el-col :span="12" v-else>
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
-                        <div class="left">本中队联络人:</div>
+                        <div class="left">联络人:</div>
                         <div class="right"> {{ detailInfo.deptContactName }} </div>
                       </div>
                     </div>

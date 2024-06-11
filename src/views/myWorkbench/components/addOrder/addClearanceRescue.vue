@@ -98,7 +98,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label-width="120px" label="本中队联络人" prop="deptContact" :rules="[
+            <el-form-item label-width="120px" label="联络人" prop="deptContact" :rules="[
               {
                 required: true,
                 message: '请选择',
@@ -335,7 +335,7 @@ export default {
               rescueType: params.rescueType,
               signerId: this.userInfo.userId,
               signerName: this.userInfo.nickName,
-              // 本中队联络人
+              // 联络人
               deptContact: params.deptContact,
               deptContactName: params.deptContactName,
               // 清障机构

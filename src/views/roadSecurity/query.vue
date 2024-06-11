@@ -2,10 +2,11 @@
 <template>
   <div class="app-container">
 
-    <el-tabs  v-model="activeName" @tab-click="handleClick">
+    <el-tabs v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="常规巡查" name="xclb"></el-tab-pane>
       <el-tab-pane label="专项巡查" name="zxxc" v-if="hasAddAuthority"></el-tab-pane>
       <el-tab-pane label="机动巡查" name="jdxc" v-if="hasAddAuthority"></el-tab-pane>
+      <el-tab-pane label="调度巡查" name="ddxc" v-if="hasAddAuthority"></el-tab-pane>
       <el-tab-pane label="巡查月报" name="xcyb" v-if="hasMonthReport"></el-tab-pane>
     </el-tabs>
 
@@ -168,6 +169,9 @@
     <div v-if="activeName == 'jdxc'">
       <FlexiblePatrol></FlexiblePatrol>
     </div>
+    <div v-if="activeName == 'ddxc'">
+      <DispatchPatrol></DispatchPatrol>
+    </div>
     <div v-if="activeName == 'xcyb'">
       <MonthReport></MonthReport>
     </div>
@@ -192,11 +196,12 @@ import {
 import { getDicts } from '@/api/system/dict/data'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import DeptTree from "@/components/DeptTree/index.vue";
-import MonthReport from './MonthReport/index.vue'
-import FlexiblePatrol from "./patrolType/flexiblePatrol.vue";
-import SpecialPatrol from "./patrolType/specialPatrol.vue";
+const FlexiblePatrol = () => import("./patrolType/flexiblePatrol.vue");
+const SpecialPatrol = () => import("./patrolType/specialPatrol.vue");
+const DispatchPatrol = () => import("./patrolType/dispatchPatrol.vue");
+const MonthReport = () => import("./MonthReport/index.vue");
 export default {
-  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol },
+  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol,DispatchPatrol },
   name: 'RoadSecurityQuery',
   watch: {
     '$route.query': {
