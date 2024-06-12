@@ -17,7 +17,7 @@
               <div class="t_t_t_num">工单编号:{{ detailInfo.workNumber }}</div>
               <div class="b_t_t_status">{{ detailInfo.statusName }}</div>
               <!-- 延后救援 -->
-              <div v-if="detailInfo.isDelayedRescue && info"
+              <div v-if="detailInfo.isDelayedRescue && !edit"
                 style="padding: 3px 6px;border-radius: 50%;color: #fff;background-color: #b8741a;margin-left: 8px;">延
               </div>
             </div>
@@ -202,7 +202,8 @@
       </div>
 
       <!-- 配合信息 -->
-      <div class="paifa" v-if="cooperateInformation && cooperateInformation.length > 0 && !detailInfo.isDelayedRescue">
+      <div class="paifa"
+        v-if="cooperateInformation && cooperateInformation.length > 0 && (!edit || !detailInfo.isDelayedRescue)">
         <div class="title">配合信息</div>
         <div style="padding:16px 0 16px 44px" v-for="c in cooperateInformation" :key="c.id">
 
@@ -266,8 +267,8 @@
       </div>
 
 
-      <!-- 自主救援 -->
-      <div class="progress" v-if="detailInfo.rescueType != 2 && !detailInfo.isDelayedRescue">
+      <!-- 自主救援-清障记事 -->
+      <div class="progress" v-if="detailInfo.rescueType != 2 && (!edit || !detailInfo.isDelayedRescue)">
         <div class="title">流程进度</div>
         <!-- 基础信息 -->
         <div style="padding: 0 20px 20px 20px;">
@@ -277,6 +278,7 @@
               <tr>
                 <th>出车里程(km)</th>
                 <th>到达里程{{ detailInfo.isDelayedRescue ? '(延后救援)' : '' }}(km)</th>
+                <th v-if="detailInfo.isDelayedRescue">延后救援挂起时长(h)</th>
                 <th>结束里程(km)</th>
                 <th>收车里程(km)</th>
                 <th>行驶里程(km)</th>
@@ -291,6 +293,8 @@
               <tr>
                 <td class='center'>{{ detailInfo.departureMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.arrivedMileage || '-' }}</td>
+                <!-- 挂起时长 -->
+                <td class='center' v-if="detailInfo.isDelayedRescue">{{ gqTime }}</td>
                 <td class='center'>{{ detailInfo.endMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.collectionMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.totalMileage || '-' }}</td>
@@ -379,7 +383,7 @@
       </div>
 
       <!-- 社会救援 -->
-      <div class="progress" v-else-if="detailInfo.rescueType == 2 && !detailInfo.isDelayedRescue">
+      <div class="progress" v-else-if="detailInfo.rescueType == 2 && (!edit || !detailInfo.isDelayedRescue)">
         <div class="title">流程进度</div>
         <!-- 清障记事 -->
         <div style="padding: 0 20px 20px 20px;">
@@ -666,7 +670,7 @@
       </div>
 
       <!-- 延后救援流程进度 -->
-      <div class="card">
+      <div class="card" v-if="edit && detailInfo.isDelayedRescue">
         <div class="title">流程信息</div>
 
         <div style="padding: 15px;width: 30%;">
@@ -681,7 +685,7 @@
       </div>
 
       <!-- 延后救援信息 -->
-      <div class="card" v-if="detailInfo.isDelayedRescue && edit">
+      <div class="card" v-if="edit && detailInfo.isDelayedRescue">
         <div class="title">延后救援信息</div>
 
         <div style="padding: 15px">
@@ -939,6 +943,28 @@ export default {
   },
 
   computed: {
+
+    // 挂起时间
+    gqTime() {
+      let time = ''
+      if (this.detailInfo.delayedArrivalTime) {
+        // 重新跑流程中的到达时间 
+        let time1 = new Date(this.detailInfo.delayedArrivalTime).getTime()
+        // 延后救援的审核时间
+        let time2 = new Date(this.detailInfo.delayedApprovalTime).getTime()
+
+        time = (time1 - time2) / 1000 / 60 / 60
+
+        let h = Math.floor((time1 - time2) / 1000 / 60 / 60)
+        let m = Math.floor((time1 - time2) / 1000 / 60 % 60)
+        let s = Math.floor((time1 - time2) / 1000 % 60)
+
+        // 补0
+        time = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+      }
+
+      return time
+    },
 
     rescueCostListTotal() {
       let num = 0

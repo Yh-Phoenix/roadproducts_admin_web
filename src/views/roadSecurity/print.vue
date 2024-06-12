@@ -1,26 +1,57 @@
 <template>
   <div class="print_view" v-loading="loading">
-    <component v-if="!loading" :is="compName"></component>
+    <component :dataInfo="info" v-if="!loading" :is="compName"></component>
   </div>
 </template>
 
 <script>
+import { gettReportRoadInfo } from "@/api/roadSecurity/index.js";
 const Cgxc = () => import('./printComp/cgxc.vue')
 export default {
   components: { Cgxc },
   data() {
     return {
       loading: true,
-      compName: 'cgxc'
+      compName: 'cgxc',
+      info: {},
+      patrolTypeDescList: [],
+      processInfo: {
+        userName: '',
+        processTime: ''
+      }
     };
   },
 
   mounted() {
-       this.loading = false
+    this.getData()
   },
 
   methods: {
+    async getData() {
+      this.loading = true
+      const id = this.$route.query.id;
+      if (!id) return;
+      const res = await gettReportRoadInfo(id);
 
+      if (res.code == 200) {
+
+        this.info = { ...res.data, ...res.data.childList[0] };
+
+        this.info?.nodeList?.map((t) => {
+          this.patrolTypeDescList[t.patrolType] = t.patrolTypeDesc;
+        });
+
+        this.info?.processList?.map(t => {
+          if (t.processStatus == '审核通过') {
+            this.processInfo.userName = t.userName
+            this.processInfo.processTime = t.processTime
+          }
+        })
+
+        this.loading = false
+
+      }
+    },
   },
 };
 </script>

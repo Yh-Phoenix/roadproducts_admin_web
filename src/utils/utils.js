@@ -22,15 +22,15 @@ export function throttle(fn, time = 300) {
   }
 }
 
-// 保留小数点多少位
-export function truncateDecimal(number) {
+// 保留小数点多少位 number-原数字  decimalPlaces-保留位数
+export function truncateDecimal(number,decimalPlaces=6) {
   const strNumber = number.toString();
   const decimalIndex = strNumber.indexOf('.');
 
   if (decimalIndex === -1) {
     return strNumber; // 如果没有小数点，直接返回原数值
   } else {
-    return strNumber.slice(0, decimalIndex + 7); // 截取小数点后6位
+    return strNumber.slice(0, decimalIndex+decimalPlaces+1); // 默认截取小数点后6位
   }
 }
 

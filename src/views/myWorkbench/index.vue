@@ -27,8 +27,9 @@
                                         <img src="@/assets/message.png" style="margin-right: 6px;" />
                                     </div>
                                     <!-- <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span> -->
-                                    <span class="message_text" style="font-weight: 900;" :title="t.title" @click="messageDetails(t)">{{ t.title
-                                    }}</span>
+                                    <span class="message_text" style="font-weight: 900;" :title="t.title"
+                                        @click="messageDetails(t)">{{ t.title
+                                        }}</span>
                                     <div style="height: 28px;"><el-tag
                                             :type="t.businessTypeDesc == '管理文件' ? '' : 'warning'">{{ t.businessTypeDesc
                                             }}</el-tag>
@@ -81,8 +82,10 @@
                         <div class="item_content">
 
                             <div class="item_list">
-                                <div class="item" v-for="(t, i) in createData" :key="i + Date.now() * 10">
-                                    <p @click="inProgressTopage(t)" style="color: #25a275;">{{ t.cntInProgress || 0 }}</p>
+                                <div class="item" v-for="(t, i) in (createData.slice(0, createData.length - 1))"
+                                    :key="i + Date.now() * 10">
+                                    <p @click="inProgressTopage(t)" style="color: #25a275;">{{ t.cntInProgress || 0 }}
+                                    </p>
                                     <span>{{ t.title }}</span>
                                 </div>
 
@@ -156,23 +159,28 @@
                         </el-button>
                         <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
                             v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
-                        <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
+                        <el-button type="primary" size="mini" @click="nextPage"
+                            v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
                                 class="el-icon-arrow-right el-icon--right"></i></el-button>
-                        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+                        <el-button type="primary" @click.stop="clock" class="mr10"
+                            v-if="fileUrl.split('.')[1] == 'pdf'">
                             顺时针</el-button>
                         <el-button type="primary" @click.stop="counterClock" class="mr10"
                             v-if="fileUrl.split('.')[1] == 'pdf'">
                             逆时针</el-button>
                         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
                         <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
-                        <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} /
+                        <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum
+                            }} /
                             {{
-                                pageTotalNum }}
+                pageTotalNum }}
                         </div>
                     </div>
-                    <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll" ref="scrollDiaContainer">
+                    <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll"
+                        ref="scrollDiaContainer">
                         <vue-office-docx id="print-hz" ref="wordContent"
-                            v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
+                            v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
+                            style="height: auto;" />
                         <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
                             style="height: 100%;" />
                         <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
@@ -218,17 +226,19 @@
                             class="el-icon-arrow-right el-icon--right"></i></el-button>
                     <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
                         顺时针</el-button>
-                    <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+                    <el-button type="primary" @click.stop="counterClock" class="mr10"
+                        v-if="fileUrl.split('.')[1] == 'pdf'">
                         逆时针</el-button>
                     <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
                     <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
-                    <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
-                        pageTotalNum }}
+                    <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} /
+                        {{
+                pageTotalNum }}
                     </div>
                 </div>
                 <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
-                    <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
-                        :src="fileUrl" style="height: auto;" />
+                    <vue-office-docx id="print-hz" ref="wordContent"
+                        v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
                     <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
                         style="height: 100%;" />
                     <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
@@ -275,9 +285,11 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <svg-icon class-name="doc-icon" :icon-class="`myWorkbench_${d.fileType}`" />
-                                    <span class="message_text" :title="d.fileName" @click="documentPreview(d)">{{ d.fileName }}
-                                        <i class="message_label" :class="'message_label_' + d.attchType">{{ d.attchTypeName
-                                        }}</i>
+                                    <span class="message_text" :title="d.fileName" @click="documentPreview(d)">{{
+                d.fileName }}
+                                        <i class="message_label" :class="'message_label_' + d.attchType">{{
+                d.attchTypeName
+            }}</i>
                                     </span>
                                 </div>
                                 <div class="bottom_message_information">
@@ -307,14 +319,17 @@
                         <div class="item_content item_content_created">
 
                             <div class="item_list">
-                                <div class="item item_created" v-for="(c, i) in createData" :key="i">
+                                <div class="item item_created"
+                                    v-for="(c, i) in (createData.slice(0, createData.length - 1))" :key="i">
                                     <div class="item_title">{{ c.title }}</div>
-                                    <div class="t_label"> <span>全部创建</span> <span class="t_text1" @click="createAll(c)">{{
-                                        c.totalCnt || 0 }}</span>
+                                    <div class="t_label"> <span>全部创建</span> <span class="t_text1"
+                                            @click="createAll(c)">{{
+                c.totalCnt || 0 }}</span>
                                     </div>
-                                    <div class="t_label"> <span>已完结</span> <span class="t_text2" @click="completedAll(c)">{{
-                                        c.completedCnt || 0
-                                    }}</span>
+                                    <div class="t_label"> <span>已完结</span> <span class="t_text2"
+                                            @click="completedAll(c)">{{
+                c.completedCnt || 0
+            }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -348,17 +363,17 @@
                                     <div class="t_label">
                                         <span>回退在办</span>
                                         <span class="t_text1" @click="fallbackToView(f, 1)">{{ f.data.inProgress || 0
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                     <div class="t_label">
                                         <span>回退待审</span>
                                         <span class="t_text2" @click="fallbackToView(f, 2)">{{ f.data.toBeReviewed || 0
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                     <div class="t_label">
                                         <span>回退办结</span>
                                         <span class="t_text2" @click="fallbackToView(f, 3)">{{ f.data.completed || 0
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -410,19 +425,23 @@
                     <el-button type="primary" @click.stop="counterClock" class="mr10"
                         v-if="documentFileUrl.split('.')[1] == 'pdf'">
                         逆时针</el-button>
-                    <el-button type="primary" @click="zoomIn" v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
-                    <el-button type="primary" @click="zoomOut" v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
-                    <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
-                    }} / {{
-    pageTotalNum }}
+                    <el-button type="primary" @click="zoomIn"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
+                    <el-button type="primary" @click="zoomOut"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+                    <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{
+                pageNum
+            }} / {{
+                    pageTotalNum }}
                     </div>
                 </div>
-                <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll" ref="scrollBootmContainer">
+                <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll"
+                    ref="scrollBootmContainer">
                     <vue-office-docx id="print-hz" ref="wordContent"
                         v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
                         style="height: auto;" />
-                    <vue-office-excel id="print-hz" v-if="documentFileUrl.split('.')[1] == 'xlsx'" :src="documentFileUrl"
-                        style="height: 100%;" />
+                    <vue-office-excel id="print-hz" v-if="documentFileUrl.split('.')[1] == 'xlsx'"
+                        :src="documentFileUrl" style="height: 100%;" />
                     <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'" :page="pageNum"
                         @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="documentFileUrl"
                         :style="{ transform: `scale(${pdfscale})` }">
@@ -442,7 +461,7 @@
 <script>
 import HeaderTitle from '@/components/HeaderTitle';
 import ParamsCard from '@/components/ParamsCard';
-import { reqMessageNoticeList,setMessageNoticeState } from "@/api/common.js";
+import { reqMessageNoticeList, setMessageNoticeState } from "@/api/common.js";
 import { getStandardizationList } from '@/api/documentManage/index.js'
 import { businessToDo } from '@/api/myWorkbench/index.js'
 import moment from 'moment';
@@ -466,7 +485,7 @@ export default {
         return {
 
             // 权限集合
-            permissionslist: ['路网巡查', '清障救援', '路产赔补偿'],
+            permissionslist: ['路网巡查', '清障救援', '路产赔补偿', '其他'],
             // 消息文件在线预览弹窗
             perviewFile: false,
             perviewFile2: false,
@@ -522,6 +541,14 @@ export default {
                     cntInProgress: 0,
                     toBeReviewed: 0,
 
+                },
+                {
+                    title: '其他',
+                    totalCnt: 0,
+                    completedCnt: 0,
+                    cntInProgress: 0,
+                    toBeReviewed: 0,
+                    qtCnt: 0,
                 },
             ],
 
@@ -606,7 +633,7 @@ export default {
         // 权限判断
         this.$store.getters.permissions.map(t => {
             if (t == '*') {
-                this.permissionslist = ['路网巡查', '清障救援', '路产赔补偿', '涉路施工']
+                this.permissionslist = ['路网巡查', '清障救援', '路产赔补偿', '涉路施工', '其他']
                 return
             }
             if (t == 'myWorkbench:roadConstructionList') {
@@ -773,7 +800,7 @@ export default {
 
         // 待审核业务跳转  isFallback:用来判断是否是 已回退业务点击
         pendingReviewTopage(item, isFallback = false) {
-            // console.log(item);
+            console.log(item);
             let { startTime, endTime } = this.getBusinessTime()
             if (item.title == '路网巡查') {
                 this.$router.push({
@@ -786,18 +813,20 @@ export default {
                     }
                 })
             }
-
-            if (item.title == '清障救援') {
+            // 待审核中的其他 也是跳转清障救援
+            if (item.title == '清障救援' || item.title == '其他') {
                 this.$router.push({
                     path: '/clearanceRescue/query',
                     query: {
-                        statusList: 5,
+                        // 延后救援待审核-10  普通待审核-5  
+                        statusList: item.title == '其他' ? 10 : 5,
                         optReturn: isFallback ? 1 : undefined,
                         startTime,
                         endTime,
                     }
                 })
             }
+
             if (item.title == '路产赔补偿') {
                 this.$router.push({
                     path: '/compensationManagement/list',
@@ -1066,7 +1095,7 @@ export default {
         },
 
         // 消息已读
-        readFn(id){
+        readFn(id) {
             setMessageNoticeState(id)
         },
 
@@ -1214,6 +1243,9 @@ export default {
             this.fallbackData[1].data = data.qzFallback
             this.fallbackData[2].data = data.lpFallback
             this.fallbackData[3].data = data.slFallback
+            this.createData[4].toBeReviewed = data.toBeReviewed.qtCnt
+
+            this.qtCnt = data.toBeReviewed.qtCnt
 
             // this.fallbackData[0].total = data.xcFallback
 
@@ -1435,6 +1467,7 @@ export default {
                                     position: relative;
                                     padding-right: 70px;
                                     cursor: pointer;
+
                                     .message_label {
                                         font-style: normal;
                                         position: absolute;
