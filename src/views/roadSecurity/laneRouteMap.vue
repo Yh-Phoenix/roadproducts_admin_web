@@ -393,7 +393,7 @@ export default {
         }
       )
       if (!this.isShow) {
-        this.getPoition({ relationId: data, pageSize: 5000 })
+        this.getPoition({ relationId: data, pageSize: 5000,type:1})
       } else {
         this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
       }
@@ -446,7 +446,8 @@ export default {
           this.info = info
 
           if (!this.isShow) {
-            this.getPoition({ relationId: data, pageSize: 5000 })
+            // type  1-巡查 2-清障
+            this.getPoition({ relationId: data, pageSize: 5000 ,type:2})
           } else {
             this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000 })
           }
@@ -464,6 +465,7 @@ export default {
     },
     //   获取历史轨迹坐标点
     async getPoition(data) {
+      console.log(data);
       this.loading = true
       this.polylinePath = []
       let arr = []

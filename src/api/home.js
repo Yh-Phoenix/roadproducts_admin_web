@@ -89,7 +89,7 @@ export function getFindLatestGps(vehicleIndexCode) {
     method: 'get'
   })
 }
-// 批量新增车辆-历史定位
+// 批量新增车辆-历史定位(弃用)
 export function setGpsList(data) {
   return request({
     url: `/roadProducts/gps/addList`,

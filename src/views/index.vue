@@ -789,7 +789,6 @@ import {
     getCount,
     getInWorkVehicleList,
     getFindLatestGps,
-    setGpsList,
     xcTotal,
     qzTotal,
     lpTotal,

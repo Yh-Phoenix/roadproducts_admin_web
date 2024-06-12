@@ -9,10 +9,11 @@
         </div>
         <div class="secondary_title">
           <div class="title_item">
-            <span class="font_bold">值班负责人:</span> XXX
+            <span class="font_bold">值班负责人:</span> {{detailInfo.signer}}
           </div>
           <div class="title_item">
-            2023年7月12日
+            <!-- 拿的巡查日期 -->
+            {{ patrolDate }}
           </div>
           <div class="title_item">
             <span style="font-weight: bold;">NO:</span> CZ-01-23071202
@@ -24,28 +25,28 @@
           <!-- 分为6列 -->
           <tr>
             <td class="font_bold">巡查车号</td>
-            <td colspan="2">晋AXXXXX</td>
+            <td colspan="2">{{ detailInfo.patrolNub }}</td>
             <td class="font_bold">巡查员</td>
-            <td colspan="2">XXXXX</td>
+            <td colspan="2">{{ detailInfo.patrolUserName }}</td>
           </tr>
 
           <tr>
             <td class="font_bold">出车时间</td>
-            <td colspan="2">晋AXXXXX</td>
+            <td colspan="2">{{ detailInfo.startTime }}</td>
             <td class="font_bold">出车里程指数</td>
-            <td colspan="2">XXXXX</td>
+            <td colspan="2">{{ detailInfo.startMileage }}</td>
           </tr>
 
           <tr>
             <td class="font_bold">收车时间</td>
-            <td colspan="2">11时45分</td>
+            <td colspan="2">{{ detailInfo.endTime }}</td>
             <td class="font_bold">收车里程指数</td>
-            <td colspan="2">XXXXX</td>
+            <td colspan="2">{{ detailInfo.endMileage }}</td>
           </tr>
 
           <tr>
             <td class="font_bold">巡查路段</td>
-            <td colspan="5">G55二广高速</td>
+            <td colspan="5">{{ detailInfo.patrolRoadName }} {{  detailInfo.patrolRoadName }}</td>
           </tr>
 
           <tr>
@@ -112,6 +113,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 export default {
   props: {
     dataInfo: {
@@ -139,11 +141,18 @@ export default {
         standard: "",
         extraCss: "",
       },
+      detailInfo:{},
     };
   },
 
+  computed: {
+    patrolDate(){
+      return moment(this.detailInfo.patrolDate).format('YYYY年MM月DD日')
+    }
+  },
+
   mounted() {
-    console.log(this.dataInfo);
+    this.detailInfo = JSON.parse(JSON.stringify(this.dataInfo))
   },
 
   methods: {
