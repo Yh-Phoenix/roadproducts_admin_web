@@ -77,7 +77,7 @@
               v-model="ruleForm.accidentDate" style="width: 100%"></el-date-picker>
           </el-form-item> -->
           <el-form-item label="事故时间" prop="accidentTime">
-            <el-date-picker class="w_w" v-model="ruleForm.accidentTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
+            <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
               placeholder="选择日期时间">
             </el-date-picker>
           </el-form-item>
@@ -467,6 +467,10 @@ export default {
           value: "4线",
         },
       ],
+
+      pickerOptions: {
+        disabledDate: this.disabledDate
+      },
     };
   },
   created() {
@@ -499,6 +503,22 @@ export default {
     // }, 10)
   },
   methods: {
+
+    //事故时间-如果当前日期超过2号 就不能选之前的时间
+    disabledDate(date) {
+      const today = new Date('2024-06-02');
+      today.setHours(0, 0, 0, 0); // 去掉时间部分，只比较日期
+
+      // 获取当月2号
+      const secondDayOfCurrentMonth = new Date(today.getFullYear(), today.getMonth(), 2);
+
+      // 如果今天是每月3号及以后，则禁用今天之前的所有日期
+      if (today.getDate() > 2) {
+        return date < today;
+      }
+      return false;
+    },
+
     // 公司id改变  type: 在请详情接口中如果返回的数据有公司id 需要根据公司id去请求部门集合且部门id不能设为空
     async setCompanyId(v, type) {
       this.ruleForm.orgId = type ? this.ruleForm.orgId : null;
