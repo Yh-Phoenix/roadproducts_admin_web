@@ -37,7 +37,7 @@ export default {
         // 附件上传额外参数
         // jobTypeCode: "",
         // objectId: "",
-        rId: this.objParams.rId
+        rId: this.objParams && this.objParams.rId
       },
       atmParams: {},
       atmLimit: 2,

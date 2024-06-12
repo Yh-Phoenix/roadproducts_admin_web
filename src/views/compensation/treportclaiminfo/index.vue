@@ -512,10 +512,20 @@ export default {
       // 获取当月2号
       const secondDayOfCurrentMonth = new Date(today.getFullYear(), today.getMonth(), 2);
 
-      // 如果今天是每月3号及以后，则禁用今天之前的所有日期
-      if (today.getDate() > 2) {
-        return date < today;
+      //禁用5月
+      if (date.getMonth()+1 == 5) {
+        return true
       }
+
+      // 如果今天是每月3号及以后，则禁用今天之前的所有日期
+      // if (today.getDate() > 2) {
+      //   return date < today;
+      // }
+      
+      if (date) {
+        
+      }
+
       return false;
     },
 

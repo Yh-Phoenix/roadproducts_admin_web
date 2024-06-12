@@ -1856,10 +1856,10 @@
                 </el-select>
               </el-form-item>
 
-              <el-form-item :rules="ruleForm.completionStatus == 0
+              <el-form-item :rules="(ruleForm.completionStatus == 0 && !isHasPermi)
     ? rules.notCompletionReason
     : {}
-    " v-show="ruleForm.completionStatus == 0" label="未办结原因" prop="notCompletionReason">
+    " v-show="ruleForm.completionStatus == 0" label="未办结原因" prop="notCompletionReason" >
                 <el-input class="w_w" v-model="ruleForm.notCompletionReason" style="width: 164px"></el-input>
               </el-form-item>
 
@@ -2434,6 +2434,9 @@ export default {
         { value: 2, label: "一般" },
         { value: 3, label: "简易" },
       ],
+
+      // 是否有补录权限
+      isHasPermi:false,
     };
   },
   created() {
@@ -2441,6 +2444,12 @@ export default {
     this.path = process.env.VUE_APP_BASE_API;
   },
   mounted() {
+    let permissions = this.$store.state.user.permissions;
+    if ( permissions.includes("*") ||permissions.includes("compensation:list:supplementary")) {
+      this.isHasPermi = true;
+    }
+
+
     // this.getFileList()
     this.edit = this.$route.query.type ? true : false;
     if (this.$route.query.id) this.getEditData();
