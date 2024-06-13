@@ -50,7 +50,7 @@
           </tr>
 
           <tr>
-            <td :rowspan="[0, 2].includes(detailInfo.patrolType) ? 10 : patrolTypeList.length + 1" class="font_bold ">
+            <td :rowspan="[0, 2,'0','2'].includes(detailInfo.patrolType) ? 10 : patrolTypeList.length + 1" class="font_bold ">
               <div class="col_text">
                 <span>巡</span>
                 <span>查</span>
@@ -61,7 +61,7 @@
             </td>
 
             <td class="font_bold " v-if="[0, 2].includes(detailInfo.patrolType)">天气</td>
-            <td colspan="4" class="text_left" v-if="[0, 2].includes(detailInfo.patrolType)">
+            <td colspan="4" class="text_left" v-if="[0, 2,'0','2'].includes(detailInfo.patrolType)">
               {{ detailInfo.weatherName }}
             </td>
 
@@ -250,7 +250,7 @@ export default {
 
     }
 
-    if (this.detailInfo.patrolType == 1) {
+    if ([1,3,'1','3'].includes(this.detailInfo.patrolType)) {
       // 拼接机动巡查节点
       this.setNodeList()
     }
