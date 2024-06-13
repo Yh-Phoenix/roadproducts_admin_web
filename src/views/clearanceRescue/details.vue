@@ -1237,9 +1237,9 @@ export default {
           const user = this.$store.getters.userInfo
 
           let status = this.param.status
-          // 延后救援的审核  11-同意 3-拒绝
+          // 延后救援的审核  11-同意 2-拒绝
           if (this.detailInfo.status == 10 && this.detailInfo.isDelayedRescue) {
-            status = status == 6 ? 11 : status == 7 ? 3 : status
+            status = status == 6 ? 11 : status == 7 ? 2 : status
           }
 
           let obj = {

@@ -9,14 +9,14 @@
         </div>
         <div class="secondary_title">
           <div class="title_item">
-            <span class="font_bold">值班负责人:</span> {{detailInfo.signer}}
+            <span class="font_bold">值班负责人:</span> {{ detailInfo.signer }}
           </div>
           <div class="title_item">
             <!-- 拿的巡查日期 -->
             {{ patrolDate }}
           </div>
           <div class="title_item">
-            <span style="font-weight: bold;">NO:</span> CZ-01-23071202
+            <span style="font-weight: bold;">NO:</span> {{ businessNo }}
           </div>
         </div>
 
@@ -46,7 +46,7 @@
 
           <tr>
             <td class="font_bold">巡查路段</td>
-            <td colspan="5">{{ detailInfo.patrolRoadName }} {{  detailInfo.patrolRoadName }}</td>
+            <td colspan="5">{{ detailInfo.patrolRoadName }} {{ detailInfo.roadDescStr }}</td>
           </tr>
 
           <tr>
@@ -61,15 +61,18 @@
             </td>
 
             <td class="font_bold ">天气</td>
-            <td colspan="4" class="text_left">交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况交通情况</td>
+            <td colspan="4" class="text_left">
+              {{ detailInfo.weatherName }}
+            </td>
 
           </tr>
 
-          <tr>
-            <td class="font_bold ">交通情况</td>
-            <td colspan="4" class="text_left">情</td>
+          <tr v-for="t in patrolTypeList" :key="t.value" v-show="t.label != '天气'">
+            <td class="font_bold ">{{ t.label }}</td>
+            <td colspan="4" class="text_left">{{ detailInfo.nodeList.find(item => item.patrolType == t.value) ?
+      detailInfo.nodeList.find(item => item.patrolType == t.value).patrolAnomalyDesc : '正常' }}</td>
           </tr>
-          <tr>
+          <!-- <tr>
             <td class="font_bold ">公路路产</td>
             <td colspan="4" class="text_left">情</td>
           </tr>
@@ -100,7 +103,7 @@
           <tr>
             <td class="font_bold ">其他</td>
             <td colspan="4" class="text_left">情</td>
-          </tr>
+          </tr> -->
 
 
         </table>
@@ -114,7 +117,9 @@
 
 <script>
 import moment from 'moment';
+import { getRoadNumReport } from '@/api/businessReport/index.js'
 export default {
+  dicts: ['patrol_type_v1', 'structure_type'],
   props: {
     dataInfo: {
       type: Object,
@@ -141,18 +146,80 @@ export default {
         standard: "",
         extraCss: "",
       },
-      detailInfo:{},
+      detailInfo: {},
     };
   },
 
   computed: {
-    patrolDate(){
+    patrolDate() {
       return moment(this.detailInfo.patrolDate).format('YYYY年MM月DD日')
-    }
+    },
+
+    // 编号查询
+    businessNo() {
+      // 去掉工单id的XC  然后再用正则匹配字母可得到 公司缩写
+      let abbreviation = this.detailInfo?.businessId?.substring(2).match(/[a-zA-Z]+/g);
+      //  时间
+      let time = moment(this.detailInfo.createTime).format('YYMMDD')
+      // 第几个工单  用时间去切割开  例："XCSTCS102892024061301".split('20240613') 得到 ['XCSTCS10289', '01']
+      let num = this.detailInfo?.businessId?.split(moment(this.detailInfo.createTime).format('YYYYMMDD'))[1]
+      let No = abbreviation + '-' + this.detailInfo.orgId + '-' + time + num
+      return No
+    },
+
+    patrolTypeList() {
+      let patrolType = this.detailInfo?.patrolType
+      let arr = []
+      switch (patrolType) {
+        // 常规巡查
+        case 0:
+          arr = this.dict.type.patrol_type_v1
+          break;
+
+        // 专项巡查
+        case 2:
+          arr = this.dict.type.structure_type
+          break;
+
+        default:
+          break;
+      }
+
+      return arr
+    },
+
+  },
+
+  created() {
+
+
   },
 
   mounted() {
+
+
     this.detailInfo = JSON.parse(JSON.stringify(this.dataInfo))
+
+    if (this.detailInfo.childList?.[0]?.nodeList?.[0]) {
+      let item = this.detailInfo.childList?.[0]?.nodeList?.[0]
+      let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM + 'm' : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + 'm' + '--k' + item.endLocationKm + '+' + item.endLocationM + 'm' : item.mileageDesc
+
+      this.detailInfo.roadDescStr = locationDesc + item.roadDirectionDesc + '巡查'
+      //  console.log(this.detailInfo.roadDescStr);
+    }
+    getRoadNumReport({ deptId: this.detailInfo.orgId }).then(res => {
+      console.log(res);
+      if (res.data[0]) {
+        let obj = res.data[0]
+
+        if (obj.bridgeTotalCount > 0) {
+           
+        }
+
+      }
+    })
+
+    console.log(this.detailInfo);
   },
 
   methods: {
