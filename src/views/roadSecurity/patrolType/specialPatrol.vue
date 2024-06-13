@@ -96,9 +96,9 @@
 
                 <template #patrolNubId="{ row }">
                     {{
-                        cllist.filter((e) => e.id == row.patrolNubId)[0] &&
-                        cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
-                    }}
+                cllist.filter((e) => e.id == row.patrolNubId)[0] &&
+                cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
+            }}
                 </template>
                 <template #option="{ row }">
                     <el-row>
@@ -407,6 +407,52 @@ export default {
             this.userInfoList = data.rows;
         },
 
+        // 打印页
+        handlePrint(data, type) {
+            this.$router.push({
+                path: "roadSecurityPrint",
+                query: {
+                    id: data.id,
+                    type,
+                },
+            });
+        },
+
+        // 回退方法
+        handleFallback(data) {
+            this.$confirm(`此操作将回退${data.businessId}该工单, 是否继续?`, "提示", {
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                type: "warning",
+            })
+                .then(() => {
+                    this.$prompt(`请填写回退原因?`, "提示", {
+                        confirmButtonText: "确定",
+                        cancelButtonText: "取消",
+                        inputValidator: (value) => {
+                            if (!value) {
+                                return "回退原因不能为空";
+                            }
+                        },
+                    })
+                        .then(({ value }) => {
+                            workOrderFallback({
+                                businessId: data.businessId,
+                                returnReason: value,
+                                businessType: "XC",
+                                rId: data.id
+                            }).then((res) => {
+                                this.getData();
+                                this.$message({
+                                    message: "已回退",
+                                    type: "success",
+                                });
+                            });
+                        })
+                        .catch(() => { });
+                })
+                .catch(() => { });
+        },
 
         // 取消
         handleDel(row) {

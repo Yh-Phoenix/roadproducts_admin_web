@@ -1000,8 +1000,7 @@ export default {
           item.patrolAnomalyDesc = '-'
 
         }
-
-        item.index = index + 1;
+         item.index = index + 1;
         if (item.locationKm || item.locationM) {
           item.startZh = "K" + item.locationKm + "+" + item.locationM;
         }

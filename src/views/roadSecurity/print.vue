@@ -35,7 +35,8 @@ export default {
 
       if (res.code == 200) {
 
-        this.info = { ...res.data, ...res.data.childList[0] };
+        // this.info = { ...res.data, ...res.data.childList[0] };
+        this.info = res.data;
 
         this.info?.nodeList?.map((t) => {
           this.patrolTypeDescList[t.patrolType] = t.patrolTypeDesc;
@@ -58,11 +59,9 @@ export default {
 
 
 <style lang="scss" scoped>
-
 .print_view {
   padding: 15px;
   min-height: 100vh;
   background-color: #ecf0f4;
 }
-
 </style>

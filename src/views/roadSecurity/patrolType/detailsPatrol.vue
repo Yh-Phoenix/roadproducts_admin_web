@@ -8,16 +8,17 @@
                 <div class="order_base_info">
                     <div class="top_base">
                         <div class="order_type">{{ detailInfo.patrolType == '1' ? '机动' : detailInfo.patrolType == '2'
-                            ?
-                            '专项' : ''
+        ?
+        '专项' : ''
                             }}</div>
-                        <div class="order_num"> {{ detailInfo.patrolType == 1 ? '订单编号' : '工单编号' }}：{{ detailInfo.businessId }}
+                        <div class="order_num"> {{ detailInfo.patrolType == 1 ? '订单编号' : '工单编号' }}：{{
+        detailInfo.businessId }}
                         </div>
                         <div class="order_state">
                             <el-tag :color="statusColorArr[detailInfo.status]"
                                 style="line-height: 28px; border: none;border-radius: 255px;" effect="dark">{{
-                                    detailInfo.statusName
-                                }}</el-tag>
+        detailInfo.statusName
+    }}</el-tag>
                         </div>
                     </div>
 
@@ -59,7 +60,7 @@
                         <span>巡查车辆：</span>
                         <span
                             style="color: #2F7EF5; padding: 5px; background: #F2F2FD;border-radius: 2px 2px 2px 2px;">{{
-                                detailInfo.patrolNub }}</span>
+        detailInfo.patrolNub }}</span>
 
                     </el-col>
                     <el-col :span="4">
@@ -107,7 +108,7 @@
                     <el-table-column label="巡查里程(km)" prop="drivingMileage" align="center">
                         <template slot-scope="scope">
                             {{ scope.row.endMileage - scope.row.startMileage > 0 ? (scope.row.endMileage -
-                                scope.row.startMileage) : '' }}
+        scope.row.startMileage) : '' }}
                         </template>
                     </el-table-column>
                     <el-table-column label="车辆运行和设备器材使用情况" prop="startTime" align="center">
@@ -156,7 +157,7 @@
                 <el-table v-if="!loading" border stripe :data="detailInfo.childList[0].nodeList">
                     <el-table-column width="200" label="发现时间" prop="time" align="center" />
                     <el-table-column width="200" label="专项巡查内容" prop="structureTypeDesc" align="center" />
-                    <el-table-column label="巡查情况" prop="patrolDesc" align="center" />
+                    <el-table-column label="巡查情况" prop="patrolAnomalyDesc" align="center" />
 
                     <el-table-column width="400" label="照片" prop="patrolDesc" align="center">
                         <template slot-scope="scope">
@@ -182,39 +183,59 @@
 
         </section>
 
-        <section class="section_card">
+        <section class="section_card" v-if="!loading && detailInfo.processList && detailInfo.processList.length > 0">
             <div class="title">审核记录</div>
 
             <el-row style="padding: 15px 35px;" v-for="item in detailInfo.processList">
                 <el-col :span="4">
                     <span>时间：</span>
-                    <span style="color: black;">{{ detailInfo.processTime }}</span>
+                    <span style="color: black;">{{ item.processTime }}</span>
                 </el-col>
                 <el-col :span="4">
                     <span>审核人员：</span>
-                    <span style="color: black;">{{ detailInfo.userName }}</span>
+                    <span style="color: black;">{{ item.userName }}</span>
                 </el-col>
                 <el-col :span="4">
                     <span>审核状态：</span>
-                    <span style="color: black;">{{ detailInfo.processStatus }}</span>
+                    <span style="color: black;">{{ item.processStatus }}</span>
                 </el-col>
                 <el-col :span="4">
                     <span>审核意见：</span>
-                    <span style="color: black;">{{ detailInfo.systemMsg }}</span>
+                    <span style="color: black;">{{ item.systemMsg }}</span>
                 </el-col>
             </el-row>
         </section>
 
-        <section class="section_card">
-            <div style="display: flex;justify-content: center;align-items: center;">
+        <div v-if="edit">
+            <div v-if="edit">
+                审核结果
+                <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
+                    @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title
+                    }}</el-button>
+            </div>
+            <div v-if="edit" style="margin-top: 20px; display: flex">
+                <div style="flex-shrink: 0; margin-right: 20px">审核意见</div>
+                <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.spyj">
+                </el-input>
+            </div>
+            <div v-if="info">
+                {{ detailInfo.status < 4 ? "巡查结果：" : "审核结果：" }}{{ detailInfo.statusName }} </div>
+                    <div v-if="info && detailInfo.status == 4" style="margin-top: 20px">
+                        审核意见：{{ detailInfo.spyj }}
+                    </div>
+            </div>
+
+            <div style="display: flex;justify-content: center;align-items: center;margin-top: 15px;">
+                <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
                 <el-button @click="$router.go(-1)">返回</el-button>
             </div>
-        </section>
-    </div>
+
+
+        </div>
 </template>
 
 <script>
-import { gettReportRoadInfo } from "@/api/roadSecurity/index.js";
+import { gettReportRoadInfo, reqjt } from "@/api/roadSecurity/index.js";
 
 export default {
 
@@ -253,15 +274,70 @@ export default {
                 },
             ],
             active: null,
-            jdNodeList: []
+            jdNodeList: [],
+            statusList: [
+                {
+                    title: "通过",
+                    type: 4,
+                },
+                {
+                    title: "不通过",
+                    type: 5,
+                },
+
+            ],
+            param: {
+                status: 4,
+                spyj: "",
+            },
+            edit: false,
+            info: false,
         };
     },
 
     mounted() {
+        this.edit = this.$route.query.type == "edit" ? true : false;
+        this.info = this.$route.query.type == "info" ? true : false;
         this.getData()
     },
 
     methods: {
+
+        setUp() {
+            let title = "";
+            for (let i = 0; i < this.statusList.length; i++) {
+                if (this.statusList[i].type == this.param.status) {
+                    title = `确认${this.statusList[i].title}审核吗?`;
+                    break;
+                }
+            }
+            this.$confirm(title, "提示", {
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                type: "warning",
+            })
+                .then(() => {
+                    let obj = {
+                        id: this.$route.query.id,
+                        status: this.param.status,
+                        spyj: this.param.spyj,
+                    };
+                    reqjt(obj).then((res) => {
+                        let { code, msg } = res;
+                        if (code == 200) {
+                            this.$message({
+                                message: msg,
+                                type: "success",
+                            });
+                            this.$router.go(-1)
+                        }
+                    })
+                })
+        },
+
+        handleType(type) {
+            this.param.status = type;
+        },
 
         // 设置机动巡查节点
         setNodeList() {
@@ -354,6 +430,7 @@ export default {
 
         },
 
+  
         async getData() {
             this.loading = true
             let { data } = await gettReportRoadInfo(this.$route.query.id);
@@ -371,6 +448,7 @@ export default {
                 this.setNodeList()
             }
 
+ 
 
             let sss = 0;
             if (this.detailInfo.transfer != null) {

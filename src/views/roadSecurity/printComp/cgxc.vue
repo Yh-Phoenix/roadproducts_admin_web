@@ -5,7 +5,7 @@
     <div id="printWrap">
       <div class="content_info">
         <div class="title">
-          路网运行保障日常巡查记录
+          {{ title }}
         </div>
         <div class="secondary_title">
           <div class="title_item">
@@ -32,7 +32,7 @@
 
           <tr>
             <td class="font_bold">出车时间</td>
-            <td colspan="2">{{ detailInfo.startTime }}</td>
+            <td colspan="2">{{ detailInfo.startTime || detailInfo.yksTime }}</td>
             <td class="font_bold">出车里程指数</td>
             <td colspan="2">{{ detailInfo.startMileage }}</td>
           </tr>
@@ -50,7 +50,7 @@
           </tr>
 
           <tr>
-            <td rowspan="10" class="font_bold ">
+            <td :rowspan="[0, 2].includes(detailInfo.patrolType) ? 10 : patrolTypeList.length + 1" class="font_bold ">
               <div class="col_text">
                 <span>巡</span>
                 <span>查</span>
@@ -60,50 +60,53 @@
 
             </td>
 
-            <td class="font_bold ">天气</td>
-            <td colspan="4" class="text_left">
+            <td class="font_bold " v-if="[0, 2].includes(detailInfo.patrolType)">天气</td>
+            <td colspan="4" class="text_left" v-if="[0, 2].includes(detailInfo.patrolType)">
               {{ detailInfo.weatherName }}
+            </td>
+
+            <td class="text_left" v-else rowspan="10" colspan="6" style="padding-left: 25px;">
+
+              <p v-for="(t, i) in jdNodeList" :key="i">
+                {{ t.time }}:{{ t.text }}
+              </p>
             </td>
 
           </tr>
 
-          <tr v-for="t in patrolTypeList" :key="t.value" v-show="t.label != '天气'">
+          <!-- 常规巡查的类型 -->
+          <tr v-for="t in dict.type.patrol_type_v1" :key="t.value"
+            v-show="detailInfo.patrolType == 0 && t.label != '天气'">
             <td class="font_bold ">{{ t.label }}</td>
             <td colspan="4" class="text_left">{{ detailInfo.nodeList.find(item => item.patrolType == t.value) ?
       detailInfo.nodeList.find(item => item.patrolType == t.value).patrolAnomalyDesc : '正常' }}</td>
           </tr>
-          <!-- <tr>
-            <td class="font_bold ">公路路产</td>
-            <td colspan="4" class="text_left">情</td>
+
+          <!-- 专项巡查的类型 -->
+          <tr v-for="t in dict.type.structure_type" :key="t.value" v-show="detailInfo.patrolType == 2">
+            <td class="font_bold ">{{ t.label }}</td>
+            <td colspan="4" class="text_left">{{ detailInfo.nodeList.find(item => item.structureType == t.value) ?
+      detailInfo.nodeList.find(item => item.structureType == t.value).patrolAnomalyDesc :
+      hasArr.includes(t.label) ? '无' : '正常' }}</td>
           </tr>
-          <tr>
-            <td class="font_bold ">建筑控制区</td>
-            <td colspan="4" class="text_left">情</td>
+
+          <!-- 调度机动巡查 -->
+          <tr v-for="t in 9" :key="t+ new Date()">
+
           </tr>
-          <tr>
-            <td class="font_bold ">桥梁</td>
-            <td colspan="4" class="text_left">情</td>
+
+          <tr v-if="detailInfo.patrolType != 0">
+            <td class="font_bold">车辆情况</td>
+            <td colspan="2">{{ (detailInfo.childList && detailInfo.childList[0].carCondition) || '良好' }}</td>
+            <td class="font_bold">设备情况</td>
+            <td colspan="2">{{ (detailInfo.childList && detailInfo.childList[0].healthDesc) || '良好' }}</td>
           </tr>
-          <tr>
-            <td class="font_bold ">隧道</td>
-            <td colspan="4" class="text_left">情</td>
+
+          <tr v-if="detailInfo.patrolType != 0">
+            <td colspan="6" class="text_left font_bold">
+              备注：巡查记录应据实详细填写，各类异常情况需留存相应的影像资料。
+            </td>
           </tr>
-          <tr>
-            <td class="font_bold ">施工作业</td>
-            <td colspan="4" class="text_left">情</td>
-          </tr>
-          <tr>
-            <td class="font_bold ">交通事故</td>
-            <td colspan="4" class="text_left">情</td>
-          </tr>
-          <tr>
-            <td class="font_bold ">交通风险</td>
-            <td colspan="4" class="text_left">情</td>
-          </tr>
-          <tr>
-            <td class="font_bold ">其他</td>
-            <td colspan="4" class="text_left">情</td>
-          </tr> -->
 
 
         </table>
@@ -147,6 +150,9 @@ export default {
         extraCss: "",
       },
       detailInfo: {},
+      hasArr: [],
+      title: '路网运行保障日常巡查记录',
+      jdNodeList: []
     };
   },
 
@@ -174,12 +180,20 @@ export default {
         // 常规巡查
         case 0:
           arr = this.dict.type.patrol_type_v1
+          this.title = '路网运行保障日常巡查记录'
           break;
 
         // 专项巡查
         case 2:
           arr = this.dict.type.structure_type
+          this.title = '路网运行保障专项巡查记录'
           break;
+
+        // 机动巡查
+        case 1, 3:
+          this.title = '路网运行保障机动调度巡查记录'
+          break;
+
 
         default:
           break;
@@ -206,15 +220,62 @@ export default {
 
       this.detailInfo.roadDescStr = locationDesc + item.roadDirectionDesc + '巡查'
       //  console.log(this.detailInfo.roadDescStr);
+
+
+      this.detailInfo.childList?.[0].nodeList?.forEach((item, index) => {
+
+        let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + '-k' + item.endLocationKm + '+' + item.endLocationM : item.mileageDesc
+
+
+        // 具体情况
+        item.patrolDesc = '-'
+
+        // 事故和故障只能用这个判断 eventType 1-事故 2-故障 5 3
+        if (item.eventType == 1) {
+          item.patrolType = 5
+          item.patrolTypeDesc = '事故'
+          // 备注(对应小程序的异常说明)
+          item.patrolAnomalyDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故,需前往确认情况。`
+        }
+        if (item.eventType == 2) {
+          item.patrolType = 3
+          item.patrolTypeDesc = '故障'
+          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生故障,需前往确认情况。`
+          item.patrolAnomalyDesc = '-'
+
+        }
+
+      });
+
+
     }
+
+    if (this.detailInfo.patrolType == 1) {
+      // 拼接机动巡查节点
+      this.setNodeList()
+    }
+
+    // 判断该中队下是否有巡查类型
     getRoadNumReport({ deptId: this.detailInfo.orgId }).then(res => {
-      console.log(res);
       if (res.data[0]) {
         let obj = res.data[0]
-
-        if (obj.bridgeTotalCount > 0) {
-           
+        this.hasArr = []
+        // 该中队无桥梁
+        if (obj.bridgeTotalCount <= 0) {
+          this.hasArr.push('桥下空间')
+          this.hasArr.push('桥梁及周围')
         }
+
+        // 该中队无涵洞
+        if (obj.culvertTotalCount <= 0) {
+          this.hasArr.push('涵洞')
+        }
+
+        // 该中队无涵洞
+        if (obj.tunnelCount <= 0) {
+          this.hasArr.push('隧道口周围')
+        }
+        this.hasArr.push('其他')
 
       }
     })
@@ -223,6 +284,97 @@ export default {
   },
 
   methods: {
+
+    // 设置机动巡查节点
+    setNodeList() {
+      let obj = this.detailInfo
+      if (obj.qfrqTime) {
+        let node = {
+          time: obj.qfrqTime,
+          text: '派发工单'
+        }
+        this.jdNodeList.push(node)
+      }
+      if (obj.startTime) {
+        let node = {
+          time: obj.startTime,
+          text: '发车'
+        }
+        this.jdNodeList.push(node)
+      }
+
+      if (obj.ddTime) {
+        let node = {
+          time: obj.ddTime,
+          text: '到达'
+        }
+        this.jdNodeList.push(node)
+      }
+
+      if (obj.childList && obj.childList[0] && obj.childList[0].nodeList && obj.childList[0].nodeList.length > 0) {
+        obj.childList[0].nodeList.map(t => {
+          // 是否有创建调度任务
+          if (t.clearanceRescueId) {
+            let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+            let node = {
+              time: t.createTime,
+              text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生路产损坏，已创建路产赔补偿工单，请前往补充完善。`
+            }
+            this.jdNodeList.push(node)
+
+          }
+
+          // 是否创建路赔工单
+          if (t.roadClaimId) {
+            let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+            let node = {
+              time: t.createTime,
+              text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生事故，已创建调度任务，请前往补充完善。`
+
+            }
+            this.jdNodeList.push(node)
+          }
+
+        })
+
+      }
+
+      if (obj.sgTime) {
+        let node = {
+          time: obj.sgTime,
+          text: '发现事故,并做好安全措施',
+          fileList: []
+        }
+
+        // 拼接照片
+        if (obj.scenePhotoList) {
+          node.fileList = node.fileList.concat(obj.scenePhotoList)
+        }
+        if (obj.safetyMeasuresPhotoList) {
+          node.fileList = node.fileList.concat(obj.safetyMeasuresPhotoList)
+        }
+        this.jdNodeList.push(node)
+      }
+
+      if (obj.endTime) {
+        let node = {
+          time: obj.endTime,
+          text: '收车'
+        }
+        this.jdNodeList.push(node)
+      }
+      if (obj.jsTime) {
+        let node = {
+          time: obj.jsTime,
+          text: '结束'
+        }
+        this.jdNodeList.push(node)
+      }
+
+
+
+
+    },
 
   },
 };
