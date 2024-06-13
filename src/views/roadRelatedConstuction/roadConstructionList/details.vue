@@ -802,7 +802,6 @@ export default {
       })
         .then(() => {
           this.param.businessId = this.$route.query.id;
-          bodyData.businessId = this.$route.query.id
           // console.log(this.param);
           updateStatus(this.param)
             .then((res) => {
