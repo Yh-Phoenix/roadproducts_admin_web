@@ -21,7 +21,8 @@
                     </div>
                 </div>
 
-                <table border="1" cellspacing="0px" align="center">
+                <table  border="1" cellspacing="0px" align="center"
+                    v-for="(item, index) in  detailInfo.rescueVehicleList " :key="index">
                     <tr>
                         <td class="font_bold">清障车号</td>
                         <td>{{ detailInfo.wreckerNumber }}</td>
@@ -57,37 +58,31 @@
                     <tr>
                         <td class="font_bold">车号</td>
                         <td>
-                            <p style="margin:0;" v-for="t in detailInfo.rescueVehicleList" :key="t.id">
-                                {{ t.rescuedWreckerNumber }}</p>
+                            {{ item.rescuedWreckerNumber }}
                         </td>
                         <td class="font_bold">方向</td>
                         <td>{{ detailInfo.direction }}</td>
                         <td class="font_bold">车型</td>
                         <td>
-                            <p style="margin:0;" v-for="t in detailInfo.rescueVehicleList" :key="t.id + '2'">
-                                {{ t.vehicleTypeName }}</p>
+                            {{ item.vehicleTypeName }}
                         </td>
                     </tr>
 
                     <tr>
                         <td class="font_bold">救援对象</td>
                         <td colspan="2">
-                            {{ detailInfo.rescueVehicleList && detailInfo.rescueVehicleList.length > 0 &&
-            detailInfo.rescueVehicleList.map(t => t.rescuedName).join(',')
-                            }}
+                            {{ item.rescuedName }}
                         </td>
                         <td class="font_bold">联系电话</td>
                         <td colspan="2">
-                            <p style="margin:0;" v-for="t in detailInfo.rescueVehicleList" :key="t.id + '20'">
-                                {{ t.rescuedPhone }}</p>
+                            {{ item.rescuedPhone }}
                         </td>
                     </tr>
                     <tr>
                         <td class="font_bold">托运起点</td>
                         <td colspan="2">{{ consignmentStart }}</td>
                         <td class="font_bold">托运终点</td>
-                        <td colspan="2">{{ detailInfo.rescueVehicleList && detailInfo.rescueVehicleList[0]
-            && detailInfo.rescueVehicleList[0].consignmentLocation }}</td>
+                        <td colspan="2">{{ item.consignmentLocation }}</td>
                     </tr>
 
                     <tr>
@@ -104,14 +99,29 @@
                         </td>
 
                         <td colspan="5">
-                            <div class="col_text">
+                            <div
+                                style="display: flex;flex-direction: column; justify-content: space-around; width: 100%;height: 100%;text-align: left;font-size: 14px;line-height: 2;">
 
-                                <span>天气：晴</span>
-                                <span>基价：10公里以内350元，超出10元/公里</span>
-                                <span>拖运：14公里</span>
-                                <span>超出基价费用：4×10=40元</span>
-                                <span>夜晚上浮20%：78元</span>
-                                <span>总计：468元</span>
+                                <span>
+                                    天气：{{ item.rescueCost.weatherTypeName }}
+                                </span>
+
+                                <span v-if="item.rescueCost.jycType == 1">
+                                    基价：10公里以内 {{ item.rescueCost.basePrice }} 元，超出10元/公里
+                                </span>
+                                <span v-else>
+                                    基价：单环节70%；一车多吊60%；两车配合不超180%；二次出动首次30%空驶费，再作业按标准收费。
+                                </span>
+                                <span>
+                                    拖运： {{ item.rescueCost.trailerMileage }} 公里
+                                </span>
+                                <span v-if="item.rescueCost.exceedingKm">
+                                    超出基价费用： {{ item.rescueCost.exceedingKm }} ×10= {{ item.rescueCost.exceedingKm * 10
+                                    }} 元
+                                </span>
+                                <span>夜晚上浮20%： {{ item.rescueCost.baseCost * 0.2 }} 元</span>
+                                <span>其他救援费用：{{ item.rescueCost.otherCost }} 元 </span>
+                                <span>总计：{{ item.rescueCost.totalCost }}</span>
 
                             </div>
                         </td>
@@ -132,19 +142,35 @@
 
                         <td colspan="2">
 
+                            <div
+                                style="width: 100%;height: 100%;padding: 15px;display: flex;justify-content: center;align-items: center;">
+                                <img :key="img.fileUrl" v-for="img in detailInfo.ddimg"
+                                    style="max-width: 200px;max-height: 200px;" :src="imgUrl + img.fileUrl">
+                                </img>
+                            </div>
+
                         </td>
 
                         <td class="font_bold ">
                             <div class="col_text col_text2">
                                 <span>作</span>
                                 <span>业</span>
-                                <span>前</span>
+                                <span>完</span>
+                                <span>成</span>
                                 <span>照</span>
                                 <span>片</span>
                             </div>
                         </td>
 
                         <td colspan="2">
+
+                            <div
+                                style="width: 100%;height: 100%;padding: 15px;display: flex;justify-content: center;align-items: center;">
+                                <img :key="img.fileUrl" v-for="img in detailInfo.xcimg"
+                                    style="max-width: 200px;max-height: 200px;" :src="imgUrl + img.fileUrl">
+                                </img>
+                            </div>
+
 
                         </td>
 
@@ -167,6 +193,12 @@
 
                         <td colspan="2">
 
+                            <div
+                                style="width: 100%;height: 100%;  padding: 15px;display: flex;justify-content: center;align-items: center;">
+                                <img :key="img.fileUrl" v-for="img in detailInfo.jsimg"
+                                    style="max-width: 200px;max-height: 200px;" :src="imgUrl + img.fileUrl">
+                                </img>
+                            </div>
                         </td>
 
                         <td class="font_bold ">
@@ -179,6 +211,14 @@
                         </td>
 
                         <td colspan="2">
+                            <div v-if="detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList[index] && detailInfo.clearanceRescueInvoice.childList[index].picList"
+                                style="width: 100%;height: 100%;padding: 15px;display: flex;justify-content: center;align-items: center;">
+
+                                <img :key="img.fileUrl" v-for="img in detailInfo.clearanceRescueInvoice.childList[index].picList"
+                                    style="max-width: 200px;max-height: 200px;" :src="imgUrl + img.fileUrl">
+                                </img>
+
+                            </div>
 
                         </td>
 
@@ -216,6 +256,7 @@ export default {
     data() {
         return {
             detailInfo: {},
+            imgUrl: process.env.VUE_APP_BASE_API,
             print: {
                 id: "printWrap",
                 popTitle: "", // 打印配置页上方标题
@@ -310,6 +351,7 @@ export default {
 
             table {
                 width: 100%;
+                margin-bottom: 100px;
 
                 tr {
                     width: 100%;
@@ -336,15 +378,12 @@ export default {
                             display: flex;
                             flex-direction: column;
                             align-items: center;
-                            justify-content: center;
-
-                            span {
-                                line-height: 4;
-                            }
+                            justify-content: space-around;
 
                             &.col_text2 {
                                 span {
-                                    line-height: 1.5;
+                                    padding: 5px 0;
+
                                 }
                             }
                         }
@@ -390,27 +429,8 @@ export default {
 
 @media print {
     #printWrap {
-        width: 210mm;
-        /* A4 纸张宽度 */
-        height: 297mm;
-        /* A4 纸张高度 */
-        margin: 0 auto;
-        transform: scale(1);
-
-        .no-print {
-            display: none;
-        }
-
-        @page {
-            size: auto A4 landscape;
-            /* auto is the initial value */
-            margin: 3mm;
-            /* this affects the margin in the printer settings */
-        }
-
-
         .content_info {
-            width: 780px;
+            width: 800px;
             margin: 0 auto;
             font-size: 16px;
 
@@ -420,6 +440,7 @@ export default {
 
             table {
                 width: 100%;
+                margin-bottom: 200px;
 
                 tr {
                     width: 100%;
@@ -432,7 +453,11 @@ export default {
 
                         &:not([colspan]) {
                             width: 16.66%;
+
                         }
+
+
+
 
                         &.text_left {
                             text-align: left;
@@ -442,10 +467,13 @@ export default {
                             display: flex;
                             flex-direction: column;
                             align-items: center;
-                            justify-content: center;
+                            justify-content: space-around;
 
-                            span {
-                                line-height: 4;
+                            &.col_text2 {
+                                span {
+                                    padding: 5px 0;
+
+                                }
                             }
                         }
                     }
@@ -457,11 +485,12 @@ export default {
                 text-align: center;
                 font-weight: bold;
                 font-size: 18px;
+
             }
 
             .secondary_title {
                 display: flex;
-                margin-top: 20px;
+                margin-top: 30px;
                 padding: 0 8px;
 
                 .title_item {
@@ -472,7 +501,7 @@ export default {
                     }
 
                     &:nth-child(2) {
-                        padding-left: 50px;
+                        text-align: center;
                     }
 
                     &:last-child {
@@ -484,5 +513,6 @@ export default {
 
         }
     }
+
 }
 </style>
