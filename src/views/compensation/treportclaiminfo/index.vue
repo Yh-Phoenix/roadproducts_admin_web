@@ -77,8 +77,8 @@
               v-model="ruleForm.accidentDate" style="width: 100%"></el-date-picker>
           </el-form-item> -->
           <el-form-item label="事故时间" prop="accidentTime">
-            <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
-              placeholder="选择日期时间">
+            <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime"
+              value-format="yyyy-MM-dd HH:mm" type="datetime" placeholder="选择日期时间">
             </el-date-picker>
           </el-form-item>
           <br />
@@ -205,7 +205,7 @@
 
         <div class="list">
           <div class="title">路产损失清单</div>
-          <el-row style="margin: 0 20px 20px 0; text-align: right"><el-button type="primary" icon="el-icon-plus"
+          <el-row v-if="!isDisabled" style="margin: 0 20px 20px 0; text-align: right"><el-button type="primary" icon="el-icon-plus"
               @click="addDomain">新增清单</el-button></el-row>
           <div v-for="(domain, index) in ruleForm.lossesList" :key="index">
             <el-form-item label-width="100px" label="名称" :prop="'lossesList.' + index + '.name'" :rules="{
@@ -213,7 +213,7 @@
         message: '请选择',
         trigger: 'change',
       }">
-              <el-select style="width: 200px" class="mingcheng" v-model="domain.name" placeholder="请选择" filterable
+              <el-select :disabled="isDisabled" style="width: 200px" class="mingcheng" v-model="domain.name" placeholder="请选择" filterable
                 remote :remote-method="remotekeywordItemList" @change="changeName(domain)">
                 <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
                   :value="item.name"></el-option>
@@ -226,7 +226,7 @@
         message: '不能为空',
         trigger: 'blur',
       }">
-              <el-input-number style="width: 192px" class="w_w" :precision="2" v-model="domain.unitPrice" :min="0"
+              <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2" v-model="domain.unitPrice" :min="0"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
 
@@ -245,7 +245,7 @@
         message: '不能为空',
         trigger: 'blur',
       }">
-              <el-input-number style="width: 192px" class="w_w" :min="0" v-model="domain.count"
+              <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :min="0" v-model="domain.count"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
             <el-form-item label-width="50px" label="位置" :prop="'lossesList.' + index + '.no'"
@@ -261,7 +261,7 @@
             </el-form-item>
 
             <el-form-item>
-              <el-button v-if="index != 0" @click.prevent="removeDomain(domain)" type="warning"
+              <el-button v-if="index != 0 && !isDisabled" @click.prevent="removeDomain(domain)" type="warning"
                 icon="el-icon-delete">删除</el-button>
             </el-form-item>
           </div>
@@ -297,7 +297,8 @@
         <div class="photo">
           <div class="title">路产损坏照片上传</div>
           <el-form-item label="照片" prop="region">
-            <upload :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel" :objParams="{newStyle:true}" />
+            <upload :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel"
+              :objParams="{ newStyle: true }" />
           </el-form-item>
         </div>
         <el-divider></el-divider>
@@ -471,6 +472,9 @@ export default {
       pickerOptions: {
         disabledDate: this.disabledDate
       },
+
+
+      isDisabled:false
     };
   },
   created() {
@@ -504,27 +508,38 @@ export default {
   },
   methods: {
 
+    setLossesInfoList(time) {
+      // 当前时间日期
+      let currentTime = new Date()
+      // 工单事故日期
+      let createdTime = new Date(time)
+      // 如果当前日期是本月2号之后  那以前(上个月之前 不包括本月)的路产损失清单不能修改
+      if (currentTime.getDate() >= 2) {
+        if (createdTime.getMonth() < currentTime.getMonth()) {
+            this.isDisabled = true
+        }
+      }
+    },
+
     //事故时间-如果当前日期超过2号 就不能选之前的时间
     disabledDate(date) {
-      const today = new Date('2024-06-02');
+      const today = new Date();
       today.setHours(0, 0, 0, 0); // 去掉时间部分，只比较日期
 
       // 获取当月2号
       const secondDayOfCurrentMonth = new Date(today.getFullYear(), today.getMonth(), 2);
 
       //禁用5月
-      if (date.getMonth()+1 == 5) {
-        return true
+      // if (date.getMonth()+1 == 5) {
+      //   return true
+      // }
+
+      // 如果今天是每月2号及以后，则禁用今天之前的所有日期
+      if (today.getDate() >= 2) {
+        return date < today;
       }
 
-      // 如果今天是每月3号及以后，则禁用今天之前的所有日期
-      // if (today.getDate() > 2) {
-      //   return date < today;
-      // }
-      
-      if (date) {
-        
-      }
+
 
       return false;
     },
@@ -748,6 +763,12 @@ export default {
     },
     async getEditData() {
       const res = await detailTReportClaimInfo(this.$route.query.id);
+      console.log(res.data);
+
+      // 判断是否可以修改路产损失清单
+      this.setLossesInfoList(res.data.accidentTime)
+
+
 
       if (res.data.companyId) {
         this.setCompanyId(res.data.companyId, "edit");
