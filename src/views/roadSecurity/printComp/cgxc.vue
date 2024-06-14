@@ -158,7 +158,7 @@ export default {
 
   computed: {
     patrolDate() {
-      return moment(this.detailInfo.patrolDate).format('YYYY年MM月DD日')
+      return moment(this.detailInfo.patrolDate).format('YYYY 年 MM 月 DD 日')
     },
 
     // 编号查询
