@@ -767,7 +767,6 @@ export default {
 
       // 判断是否可以修改路产损失清单
       this.setLossesInfoList(res.data.accidentTime)
-      this.disabledDate(new Date(res.data.accidentTime))
 
 
 
@@ -892,7 +891,6 @@ export default {
       // console.log(this.ruleForm);
       if (
         !this.ruleForm.accidentType ||
-        !this.ruleForm.accidentDate ||
         !this.ruleForm.accidentTime ||
         !this.ruleForm.accidentRoad ||
         !this.ruleForm.accidentLocationType ||
