@@ -535,8 +535,8 @@ export default {
       // }
 
       // 如果今天是每月2号及以后，则禁用今天之前的所有日期
-      if (today.getDate() >= 2) {
-        return date < today;
+      if (today.getMonth() > date.getMonth()) {
+        return true;
       }
 
 
@@ -763,10 +763,11 @@ export default {
     },
     async getEditData() {
       const res = await detailTReportClaimInfo(this.$route.query.id);
-      console.log(res.data);
+      // console.log(res.data);
 
       // 判断是否可以修改路产损失清单
       this.setLossesInfoList(res.data.accidentTime)
+      this.disabledDate(new Date(res.data.accidentTime))
 
 
 
