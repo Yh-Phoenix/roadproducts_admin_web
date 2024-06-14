@@ -103,25 +103,25 @@
                                 style="display: flex;flex-direction: column; justify-content: space-around; width: 100%;height: 100%;text-align: left;font-size: 14px;line-height: 2;">
 
                                 <span>
-                                    天气：{{ item.rescueCost.weatherTypeName }}
+                                    天气：{{ item.rescueCost && item.rescueCost.weatherTypeName }}
                                 </span>
 
-                                <span v-if="item.rescueCost.jycType == 1">
-                                    基价：10公里以内 {{ item.rescueCost.basePrice }} 元，超出10元/公里
+                                <span v-if=" item.rescueCost && item.rescueCost.jycType == 1">
+                                    基价：10公里以内 {{ item.rescueCost && item.rescueCost.basePrice }} 元，超出10元/公里
                                 </span>
                                 <span v-else>
                                     基价：单环节70%；一车多吊60%；两车配合不超180%；二次出动首次30%空驶费，再作业按标准收费。
                                 </span>
                                 <span>
-                                    拖运： {{ item.rescueCost.trailerMileage }} 公里
+                                    拖运： {{ item.rescueCost && item.rescueCost.trailerMileage }} 公里
                                 </span>
-                                <span v-if="item.rescueCost.exceedingKm">
-                                    超出基价费用： {{ item.rescueCost.exceedingKm }} ×10= {{ item.rescueCost.exceedingKm * 10
+                                <span v-if=" item.rescueCost && item.rescueCost.exceedingKm">
+                                    超出基价费用： {{ item.rescueCost && item.rescueCost.exceedingKm }} ×10= {{ item.rescueCost && item.rescueCost.exceedingKm * 10
                                     }} 元
                                 </span>
-                                <span>夜晚上浮20%： {{ item.rescueCost.baseCost * 0.2 }} 元</span>
-                                <span>其他救援费用：{{ item.rescueCost.otherCost }} 元 </span>
-                                <span>总计：{{ item.rescueCost.totalCost }}</span>
+                                <span>夜晚上浮20%： {{ item.rescueCost && item.rescueCost.baseCost * 0.2 }} 元</span>
+                                <span>其他救援费用：{{ item.rescueCost && item.rescueCost.otherCost }} 元 </span>
+                                <span>总计：{{ item.rescueCost && item.rescueCost.totalCost }}</span>
 
                             </div>
                         </td>
@@ -327,7 +327,6 @@ export default {
         this.detailInfo = JSON.parse(JSON.stringify(this.dataInfo))
         this.loadding = false
 
-        console.log(this.detailInfo);
     },
 
     methods: {

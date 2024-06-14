@@ -9,9 +9,10 @@
 <script>
 import { getInfo } from '@/api/clearanceRescue/index.js'
 const Zzjy = () => import('./printComp/zzjy.vue')
+const Shjy = () => import('./printComp/shjy.vue')
 
 export default {
-  components: { Zzjy },
+  components: { Zzjy,Shjy },
   data() {
     return {
       // 清障记事
@@ -200,6 +201,12 @@ export default {
           }
         })
 
+      }
+
+
+      // 清障救援类型 1-自主救援、2-社会救援
+      if (this.info.rescueType==2) {
+        this.compName = 'shjy'
       }
 
       this.loading = false
