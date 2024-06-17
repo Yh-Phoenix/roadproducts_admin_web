@@ -36,6 +36,8 @@ export default {
       if (res.code == 200) {
 
         // this.info = { ...res.data, ...res.data.childList[0] };
+        res.data.nodeList = res.data.childList[0]?.nodeList
+        res.data.weatherName = res.data.childList[0]?.weatherName
         this.info = res.data;
 
         this.info?.nodeList?.map((t) => {
