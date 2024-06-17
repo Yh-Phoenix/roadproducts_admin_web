@@ -8,7 +8,7 @@
                         style="margin-bottom: 20px" />
                 </div>
                 <div class="head-container">
-                    <el-tree :default-expanded-keys="[102, 101]" :data="deptOptionsTree" :props="defaultProps"
+                    <el-tree style="height: 705px;overflow-y: scroll;"  :default-expanded-keys="[102, 101]" :data="deptOptionsTree" :props="defaultProps"
                         :expand-on-click-node="false" :filter-node-method="filterNode" ref="tree" node-key="id"
                         highlight-current @node-click="handleNodeClick">
                         <!-- 给节点添加图标 -->
@@ -120,12 +120,12 @@
                 <el-row>
                     <el-col :span="12">
                         <el-form-item label="辖区对应执法机构" class="more_item">
-                            <el-input v-model="form.trafficControlAgency" placeholder="请输入地址" />
+                            <el-input v-model="form.lawEnforcementAgency" placeholder="请输入地址" />
                         </el-form-item>
                     </el-col>
                     <el-col :span="12">
                         <el-form-item label="辖区对应高速交警机构" class="more_item">
-                            <el-input v-model="form.lawEnforcementAgency" placeholder="请输入地址" />
+                            <el-input v-model="form.trafficControlAgency" placeholder="请输入地址" />
                         </el-form-item>
                     </el-col>
                 </el-row>
