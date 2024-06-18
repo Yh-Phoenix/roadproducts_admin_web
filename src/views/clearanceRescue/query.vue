@@ -188,7 +188,7 @@
           </template>
 
           <template #rescueTypeDesc="{ row }">
-            <div>{{ row.rescueTypeDesc  }}{{ row.isDelayedRescue?'-延后':'' }}</div>
+            <div>{{ row.rescueTypeDesc }}{{ row.isDelayedRescue == '1' ? '-延后' : '' }}</div>
           </template>
 
 
@@ -734,7 +734,7 @@ export default {
       tableHeight: 500,
       analsis: 0,
       flag: false,
-      statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D','#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
+      statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D', '#FFC656', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0', '#FF0A1D'],
       // 修改费用对象
       FreeArr: {
         workNumber: null,
