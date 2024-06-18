@@ -93,6 +93,20 @@ export const constantRoutes = [
     ]
   },
 
+
+   // 赔补偿办结页面
+   {
+    path: '/compensationManagement/completionView',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/completionView',
+        component: () => import('@/views/compensation/progress/completionView'),
+      },
+    ]
+  },
+
   // 赔补偿打印页
   {
     path: '/compensationManagement/print',

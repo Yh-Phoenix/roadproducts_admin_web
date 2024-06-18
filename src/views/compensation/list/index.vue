@@ -102,56 +102,79 @@
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
           class="mytable-scrollbar">
-          <template #option="{ row }">
-            <el-row>
-              <!-- <el-col :span="6">
-                <el-button size="mini" style=" padding: 7px 2px;" icon="el-icon-delete" type="danger"
-                  @click="handleDelete(row)" v-hasPermi="['compensation:delete']">删除</el-button>
-              </el-col>
 
-              <el-col :span="6">
-                <el-button size="mini" style=" padding: 7px;" type="primary" @click="handleDetail(row)">详情</el-button>
-              </el-col>
-
-              <el-col :span="6">
-                <el-button size="mini" style=" padding: 7px 2px;"
-                  v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toPages(row, true)"
-                  type="success"><i class="el-icon-edit"></i> 修改</el-button>
-              </el-col>
-
-              <el-col :span="6">
-                <el-button size="mini" style=" padding: 7px 2px;"
-                  v-if="row.businessStatus == '待完善' || row.businessStatus == '待改正'" @click="toFileUpPages(row)"
-                  type="warning"><i class="el-icon-folder-opened"></i>文书</el-button>
-              </el-col> -->
-              <el-col :span="7">
-                <span @click="handleDetail(row)" class="click-sapn">查看</span>
-              </el-col>
-              <el-col :span="7" v-if="row.businessStatus == 0 || row.businessStatus == 1">
-                <span @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">修改</span>
-              </el-col>
-              <el-col :span="10" v-if="row.businessStatus == 0 || row.businessStatus == 1">
-                <span @click="toFileUpPages(row)" class="click-sapn"
-                  v-hasPermi="['compensation:fileUpload']">进入办结</span>
-              </el-col>
-              <el-col :span="7" v-if="row.businessStatus == 3" v-hasPermi="['compensation:list:auditing']">
-                <span class="click-sapn" @click="handleAuditDetail(row, true)">审核</span>
-              </el-col>
-              <el-col :span="7" v-if="row.businessStatus == 4" v-hasPermi="['compensation:list:fallback']">
-                <span class="click-sapn" @click="handleFallback(row)">回退</span>
-              </el-col>
-            </el-row>
-          </template>
           <template #businessStatusDesc="{ row }">
-            <el-tag :color="statusColorArr[row.businessStatus]" style="border: none;" effect="dark">{{
-              row.businessStatusDesc }}</el-tag>
+            <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{
+      row.statusDesc }}</el-tag>
           </template>
           <template #mark="{ row }">
             <div>K{{ row.accidentLocationKm }}+{{ row.accidentLocationM }}</div>
           </template>
-          <template #status="{ row }">
-            <div :style="{ color: row.completeStatus == '已办结' ? 'green' : 'red' }">{{ row.completeStatus }}</div>
+          <template #isEscape="{ row }">
+            <div style="padding: 3px 20px;border-radius: 5px;display: inline-block;color: #fff;"
+              :style="{ backgroundColor: row.isEscape == 1 ? '#d9001b' : '#f59a23' }">{{ row.isEscape == 1 ? '逃逸' : '路赔'
+              }}</div>
           </template>
+
+
+
+          <template #completeStatus="{ row }">
+            <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
+            <span :style="{ color: [1, 2, '1', '2'].includes(row.completeStatus) ? 'green' : 'red' }">{{
+      row.completeStatusDesc }}</span>
+          </template>
+          <template #acceptanceStatus="{ row }">
+            <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
+            <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }">{{
+      row.acceptanceStatusDesc }}</span>
+          </template>
+          <template #payoutStatus="{ row }">
+            <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
+            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }">{{
+      row.payoutStatusDesc
+    }}</span>
+          </template>
+
+
+          <template #option="{ row }">
+            <el-row>
+
+              <el-col :span="6">
+                <span
+                  :style="{ color: ([0, 3, '0', '3'].includes(row.completeStatus)) || ([0, 3, '0', '3'].includes(row.acceptanceStatus)) || ([0, 3, '0', '3'].includes(row.payoutStatus)) ? '#1d8abb' : undefined }"
+                  @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
+              </el-col>
+              <el-col :span="6">
+                <span @click="toCompletionPages(row)"
+                  :style="{ color: [0, 3, '0', '3'].includes(row.completeStatus) ? '#1d8abb' : undefined }"
+                  class="click-sapn" v-hasPermi="['compensation:fileUpload']">办结</span>
+              </el-col>
+
+              <el-col :span="6">
+                <span @click="toFileUpPages(row)"
+                  :style="{ color: [0, 3, '0', '3'].includes(row.acceptanceStatus) ? '#1d8abb' : undefined }"
+                  class="click-sapn">缴费</span>
+              </el-col>
+
+              <el-col :span="6">
+                <span @click="toFileUpPages(row)"
+                  :style="{ color: [0, 3, '0', '3'].includes(row.payoutStatus) ? '#1d8abb' : undefined }"
+                  class="click-sapn">验收</span>
+              </el-col>
+
+              <el-col :span="6">
+                <span @click="handleDetail(row)" class="click-sapn" style="color: #1d8abb;">查看</span>
+              </el-col>
+
+              <el-col :span="6" v-hasPermi="['compensation:list:auditing']">
+                <span class="click-sapn" @click="handleAuditDetail(row, true)">审核</span>
+              </el-col>
+
+
+
+            </el-row>
+          </template>
+
         </vxe-grid>
       </div>
       <!-- 下方填报说明 -->
@@ -423,6 +446,12 @@ export default {
           width: 80,
         },
         {
+          title: "事件定性",
+          slots: { default: "isEscape" },
+          align: "center",
+          width: 140,
+        },
+        {
           title: "事件描述",
           field: "accidentDesc",
           align: "center",
@@ -446,25 +475,33 @@ export default {
           align: "center",
           width: 120,
         },
-
         {
-          title: "办结状态",
-          slots: { default: "status" },
-          align: "center",
-          width: 120,
-        },
-        {
-          title: "未办结原因",
-          field: "notCompleteReason",
-          align: "center",
-          width: 150,
-        },
-        {
-          title: "审核时间",
-          field: "reviewDate",
+          title: "审核时长",
+          field: "approvalTime",
           align: "center",
           width: 120
         },
+        {
+          title: "办结情况",
+          slots: { default: "completeStatus" },
+          align: "center",
+          width: 120,
+        },
+
+        {
+          title: "验收情况",
+          slots: { default: "acceptanceStatus" },
+          align: "center",
+          width: 120,
+        },
+
+        {
+          title: "赔付情况",
+          slots: { default: "payoutStatus" },
+          align: "center",
+          width: 120,
+        },
+
         {
           title: "工单状态",
           field: "businessStatusDesc",
@@ -702,6 +739,7 @@ export default {
         },
       });
     },
+    // 文书填报
     toFileUpPages(data) {
       let isOldDocument = true
       if (data.createTime) {
@@ -718,6 +756,19 @@ export default {
         },
       });
     },
+
+    toCompletionPages(data) {
+      if (![0, 3, '0', '3'].includes(data.completeStatus)) {
+        return
+      }
+      this.$router.push({
+        path: '/compensationManagement/completionView',
+        query:{
+          id: data.businessId,
+        }
+      })
+    },
+
     handleDetail(data) {
       this.$router.push({
         path: "compensationDetails",
@@ -872,8 +923,10 @@ export default {
   background-color: #fff;
 
   .click-sapn {
-    color: #3783F5;
+    // color: #3783F5;
     cursor: pointer;
+    color: #b3b3b3;
+    font-weight: 800;
   }
 
   .btn-group {
