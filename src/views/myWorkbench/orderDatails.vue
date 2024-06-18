@@ -83,7 +83,7 @@
                                 公司名称：<span style="color: #000;">{{ t.companyName }}</span>
                             </el-col>
                             <el-col :span="12">
-                                值班部门：<span style="color: #000;"> 路网运行保障十三中队（巡查、清障）</span>
+                                值班部门：<span style="color: #000;"> {{ t.deptName }} </span>
                             </el-col>
 
                             <el-col :span="24" style="margin-top: 8px;">

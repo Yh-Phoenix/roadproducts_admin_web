@@ -133,7 +133,7 @@
                             v-if="formInline.isDelayed == 0 && formInline.isAvailable == 0 && formInline.rescueType == 1">
                             <el-row>
                                 <el-col :span="12">
-                                    <el-form-item label="清障车辆2 "
+                                    <el-form-item label="清障车辆"
                                         :prop="'clearanceResourceList.' + index + '.clearanceVehicle'" :rules="[
                                             {
                                                 required: true,
@@ -791,6 +791,7 @@ export default {
                                 waitReason: params.waitReason,
                                 signerId: this.userInfo.userId,
                                 signerName: this.userInfo.nickName,
+                                rescueType:1
                             }
 
 
