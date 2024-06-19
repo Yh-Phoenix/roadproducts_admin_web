@@ -116,8 +116,10 @@
             </el-form>
         </div>
 
-        <div class="btn">
+        <div style="display: flex;justify-content: center;margin: 25px 00;">
             <el-button @click="$router.go(-1)">返回</el-button>
+            <el-button type="primary" @click="submitFn('0')">保存</el-button>
+            <el-button type="primary" @click="submitFn('1')">提交</el-button>
         </div>
 
         <el-dialog :title="fileObj.name" :visible.sync="perviewFile" width="50vw">
@@ -166,7 +168,7 @@
         <el-dialog class="process_orders_dialog" :title="title" :visible.sync="dialogVisible" width="70%"
             :close-on-click-modal="false">
             <component :show="dialogVisible" @close="closeDialog"
-                :deptId="isComp == 'kybgCom' ? currentCompanyId : undefined" :is="isComp"></component>
+                :deptId="currentCompanyId" :is="isComp"></component>
         </el-dialog>
 
     </div>
@@ -196,19 +198,29 @@ const newPcxy = () => import("../components/fileUploadComp/pcxy.vue");
 const newTzs = () => import("../components/fileUploadComp/tzs.vue");
 const newZfyj = () => import("../components/fileUploadComp/zfyj.vue");
 const newXczp = () => import("../components/fileUploadComp/zp.vue");
+const newHftzd = () => import("../components/fileUploadComp/hftzd.vue");
+const newHfsqs= () => import("../components/fileUploadComp/hfsqs.vue");
 export default {
-    components: { newKyjl, newPcxy, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
+    components: {newHfsqs, newHftzd, newKyjl, newPcxy, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
     data() {
         return {
 
             // 在线编辑用来展示的组件
-            isComp: 'new_kyjl',
+            isComp: '',
             title: "",
             dialogVisible: false,
             // 当前工单的公司id
             currentCompanyId: undefined,
             ruleForm: {
                 doc: {
+                    new_kyjl: [],
+                    new_zfyj: [],
+                    new_xczp: [],
+                    new_tzs: [],
+                    new_pcxy: [],
+                    new_hftzd: [],
+                    new_hfsqs: [],
+                    new_hfzz: [],
 
                 }
             },
@@ -324,9 +336,54 @@ export default {
     },
 
     methods: {
+
+        // 验证提交
+        verifySub() {
+            let flag = true
+            let arr = this.ruleForm.isRecover == '1' ? this.documentList : this.documentList.filter(t => t.type == 0)
+            arr.map(t => {
+                if (t.state == 0) {
+                    flag = false
+                }
+            })
+
+            return flag
+        },
+        // 提交
+        async submitFn(status = undefined) {
+            if (status == 1 && !this.verifySub()) {
+                this.$message.warning('请将文书填报完毕')
+                return
+            }
+
+            this.loading = true
+            let parmas = JSON.parse(JSON.stringify(this.ruleForm))
+            parmas = {
+                id: this.ruleForm.id,
+                // 1-路赔办结、2-路赔缴费、3-路赔验收
+                type: 1,
+                doc: this.ruleForm.doc,
+                isRecover: this.ruleForm.isRecover,
+                status,
+            }
+            submitDoc(parmas).then(res => {
+                this.loading = false
+                if (res.code == 200) {
+                    this.$message.success('提交成功')
+                    // this.getData()
+                    this.$router.go(-1)
+                } else {
+                    this.$message.error('提交失败');
+                }
+            })
+
+        },
+
         // 关闭在线编辑弹窗
         closeDialog() {
             this.dialogVisible = false
+            // 关闭弹窗后需要再次调用文书所填报的数据接口  避免已经填报了 但是状态为 非填
+            this.getDocData()
         },
         // 在线编辑函数
         async openDialog({ code, label }) {
@@ -379,10 +436,29 @@ export default {
             this.pageNum = 1
         },
 
+        // 获取文书填报的数据
+        async getDocData() {
+            // 这个接口请求回来的字段是不带 new_ 的  请求的是在线编辑数据
+            let res = await getAllDocData(this.$route.query.id)
+            for (let key2 in res.data) {
+                if (res.data[key2]) {
+                    // 处理赔补偿文书状态
+                    this.documentList.map((t) => {
+                        if (t.code.replace('new_', '') == key2) {
+                            t.state = 1;
+                        }
+                    });
+                }
+            }
+        },
+
+        //    获取初始化数据
         async getData() {
             this.loading = true
             let { data } = await detailTReportClaimInfo(this.$route.query.id)
             this.currentCompanyId = data.companyId
+            // 避免doc为null
+            data.doc = data.doc || this.ruleForm.doc
             this.ruleForm = data
             // 默认是缴费
             this.ruleForm.isRecover = this.ruleForm.isRecover || '0'
@@ -423,6 +499,7 @@ export default {
             }
 
             if (this.ruleForm?.lossesInfoList?.length > 0) {
+                // 清单的状态
                 this.documentList[this.documentList.length - 2].state = 1;
             }
 
