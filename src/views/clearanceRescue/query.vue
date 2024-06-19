@@ -223,7 +223,7 @@
               <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7,].includes(Number(row.status))">
                 <el-button type="text" @click="handleEdit(row)">修改</el-button>
               </el-col>
-              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7].includes(Number(row.status))">
+              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7].includes(Number(row.status)) && !row.orderId">
                 <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
               </el-col>
 

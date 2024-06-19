@@ -42,8 +42,8 @@
                             <el-col :span="3">
                                 <el-form-item label="" prop="status">
                                     <el-select v-model="formInline.status" clearable placeholder="调度任务状态">
-                                        <el-option v-for="item in statusList" :key="item.value" :label="item.label"
-                                            :value="item.value">
+                                        <el-option v-for="item in dict.type.order_status" :key="item.value"
+                                            :label="item.label" :value="item.value">
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
@@ -130,7 +130,9 @@
                     <el-button type="text" @click="toDatalisView(row.orderId)">详情</el-button>
                     <el-button v-if="[1, 2, '1', '2'].includes(row.status) && onDuty" type="text"
                         @click="processOrders(row)">处理调度任务</el-button>
-                    <el-button v-if="onDuty" type="text" @click="openFallbackDialog(row)">退单</el-button>
+                        <!-- 完结和退单的就不需要显示 -->
+                    <el-button v-if="onDuty && [1, 2, '1', '2'].includes(row.status) && row.clearanceCount==0 && row.patrolVehicleCount==0" type="text"
+                        @click="openFallbackDialog(row)">退单</el-button>
                 </template>
 
             </vxe-grid>
@@ -174,12 +176,12 @@
                 <el-row>
                     <el-col :span="24">
                         <el-form-item label="退单原因：" prop="cancelType" :rules="[
-                            {
-                                required: true,
-                                message: '退单原因不能为空',
-                                trigger: 'change',
-                            },
-                        ]">
+                {
+                    required: true,
+                    message: '退单原因不能为空',
+                    trigger: 'change',
+                },
+            ]">
                             <el-select v-model="fallbackForm.cancelType" placeholder="请选择">
                                 <el-option :label="'非本中队管理辖区'" :value="1"></el-option>
                                 <el-option :label="'现场车辆自行撤离'" :value="2"></el-option>
@@ -220,7 +222,7 @@ const AddClearanceRescue = () => import("../components/addOrder/addClearanceResc
 const AddroadSecurity = () => import("../components/addOrder/addroadSecurity.vue");
 
 export default {
-    dicts: ["qzjy_qzlx", "source_type"],
+    dicts: ["qzjy_qzlx", "source_type", 'order_status'],
     components: { ClearanceRescueOrder, RoadSecurityOrder, RoadSecurityNoIssuance, AddClearanceRescue, AddroadSecurity },
     data() {
         return {
@@ -355,12 +357,12 @@ export default {
             // 处理工单-签发弹窗
             selectList: [
                 {
-                    label: '机动巡查工单签发',
+                    label: '调度巡查工单签发',
                     id: 'RoadSecurityOrder',
                     hide: false
                 },
                 {
-                    label: '机动巡查无需签发',
+                    label: '调度巡查无需签发',
                     id: 'RoadSecurityNoIssuance',
                     hide: false
 
@@ -375,7 +377,7 @@ export default {
             // 处理工单-增派弹窗
             selectList2: [
                 {
-                    label: '机动巡查增派工单',
+                    label: '调度巡查增派工单',
                     id: 'AddroadSecurity',
                 },
                 {

@@ -144,7 +144,7 @@
 
         <div class="model_card">
             <div class="title">
-                机动巡查工单
+                调度巡查工单
             </div>
 
             <el-row style="padding: 10px 20px;" v-if="detailInfo.patrolCount != -1">
