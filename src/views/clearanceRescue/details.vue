@@ -160,10 +160,10 @@
 
                 </el-row>
                 <el-row>
-                  <el-col>
+                  <el-col style='width:250%'>
                     <div class="tb_item">
                       <div class="left">事件描述:</div>
-                      <div class="right" :title="detailInfo.note">{{ detailInfo.note }}</div>
+                      <div class="right" style='width:250%' :title="detailInfo.note">{{ detailInfo.note }}</div>
                     </div>
                   </el-col>
                 </el-row>
@@ -700,6 +700,18 @@
               情况说明：{{ detailInfo.delayedReasonDesc || '' }}
             </el-col>
           </el-row>
+          <el-row style="margin-top: 15px;">
+            <el-col :span="12">
+              作业前照片:
+              <el-image 
+                v-for="(item,index) in picUrlArr"
+                :key="index"
+                style="width: 100px; height: 100px"
+                :src="imgUrl+item.fileUrl" 
+                :preview-src-list="[imgUrl+item.fileUrl]">
+              </el-image>
+            </el-col>
+          </el-row>
         </div>
       </div>
 
@@ -777,12 +789,12 @@ export default {
   components: { VideoPreview, upload },
   data() {
     return {
-
       //<发票操作>
       // 车牌列表
       bRescueLicensePlateList: [],
       // 是否展示窗口
       dialogFormVisible: false,
+      picUrlArr:[],//作业前照片
       // 发票数据
       form: {
         status: "0",
@@ -1370,6 +1382,10 @@ export default {
           afterVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'after') : [],
         }
         this.societyClearRecord.push(obj)
+      }
+      // 延后救援作业前照片
+      if(res.data.isDelayedRescue){
+        this.picUrlArr = res.data.nodeList.find(t => t.rStatus == 2).fileList
       }
 
       // 处理视频和照片

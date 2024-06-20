@@ -110,9 +110,9 @@
 
           <tr v-if="detailInfo.patrolType != 0">
             <td class="font_bold">车辆情况</td>
-            <td colspan="2">{{ (detailInfo.childList && detailInfo.childList[0].carCondition) || '良好' }}</td>
+            <td colspan="2">{{ (detailInfo.childList && detailInfo.childList[0].vehicleDesc) || '良好' }}</td>
             <td class="font_bold">设备情况</td>
-            <td colspan="2">{{ (detailInfo.childList && detailInfo.childList[0].healthDesc) || '良好' }}</td>
+            <td colspan="2">{{ (detailInfo.childList && detailInfo.childList[0].equipmentDesc) || '良好' }}</td>
           </tr>
 
           <tr v-if="detailInfo.patrolType != 0">
