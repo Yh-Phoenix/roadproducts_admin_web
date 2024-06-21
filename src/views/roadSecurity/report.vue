@@ -1,12 +1,12 @@
 <!-- 路网巡查创建 -->
 <template>
   <div class="app-container">
+    <el-form :model="ruleForm" label-width="100px" :rules="rules" ref="queryForm" :inline="true">
 
-    <div class="basic-information">
-      <div class="title">
-        基本信息
-      </div>
-      <el-form :model="ruleForm" :rules="rules" ref="queryForm" :inline="true">
+      <div class="basic-information">
+        <div class="title">
+          基本信息
+        </div>
         <!-- <el-form-item label="所属公司" prop="companyId">
         <el-select v-model="ruleForm.companyId" clearable placeholder="请选择">
           <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
@@ -45,103 +45,44 @@
             </el-form-item>
           </el-col>
         </el-row>
-      </el-form>
-    </div>
-
-
-
-    <div class="patrol-information">
-      <div class="title">
-        巡查任务信息
       </div>
-      <el-form :model="ruleForm" :rules="rules" ref="queryForm" :inline="true">
-        <!-- <el-form-item label="任务日期" prop="patrolDate">
-        <el-date-picker v-model="ruleForm.patrolDate" :picker-options="setDisabled" value-format="yyyy-MM-dd" type="date"  placeholder="选择日期时间">
-        </el-date-picker>
-                                                                                              </el-form-item> -->
 
 
-        <!-- <el-form-item label="任务时间" prop="date">
-        <el-date-picker v-model="ruleForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
-          end-placeholder="结束日期">
-        </el-date-picker>
-                                                                                              </el-form-item> -->
-        <!-- v-for="(item, index) in ruleForm.roadList" :key="index" -->
+
+      <div class="patrol-information">
+        <div class="title">
+          巡查任务信息
+        </div>
+
         <el-row>
-          <el-col :span="6">
+          <el-col :span="6" v-if="$route.query.type != 'JD'">
             <el-form-item label-width="100px" label="巡查路线" :prop="'roadType'" :rules="{
-              required: true,
-              message: '不能为空',
-              trigger: 'change',
-            }">
+      required: true,
+      message: '不能为空',
+      trigger: 'change',
+    }">
               <el-select @change="$forceUpdate()" v-model="ruleForm.roadType" multiple placeholder="请选择">
                 <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
-            <!-- <el-form-item label="巡查名称" :prop="'roadList.' + index + '.roadType'" :rules="{
-            required: true,
-            message: '不能为空',
-            trigger: 'change',
-          }">
-            <el-select @focus='setIndex(index)' @change="setLXMC" v-model="item.roadType" clearable placeholder="请选择">
-              <el-option v-for="item in deptList" :key="item.id" :label="item.label" :value="item.id"></el-option>
-            </el-select>
-                                                                                                  </el-form-item> -->
-            <!-- <el-form-item label="路线名称" :prop="'roadList.' + index + '.roadId'" :rules="{
-            required: true,
-            message: '不能为空',
-            trigger: 'change',
-          }">
-            <el-select v-model="item.roadId" clearable placeholder="请选择" @change="setLXMCName">
-              <el-option v-for="item in item.lxmcList" :key="item.roadId" :label="item.roadDesc"
-                :value="item.roadId"></el-option>
-            </el-select>
-                                                                                                  </el-form-item> -->
-            <!-- <el-form-item v-if="item.roadType == 105" label="开始方向" :prop="'roadList.' + index + '.startDirection'"
-            :rules="{
-              required: true,
-              message: '不能为空',
-              trigger: 'change',
-            }">
-            <el-select v-model="item.startDirection" clearable placeholder="请选择">
-              <el-option
-                v-for="item in item.lxmcList"
-                :key="item.roadId"
-                :label="item.startDirection"
-                :value="item.startDirection"
-              ></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item v-if="item.roadType == 105" label="结束方向" :prop="'roadList.' + index + '.endDirection'"
-            :rules="{
-              required: true,
-              message: '不能为空',
-              trigger: 'change',
-            }">
-            <el-select v-model="item.endDirection" clearable placeholder="请选择">
-              <el-option
-                v-for="item in item.lxmcList"
-                :key="item.roadId"
-                :label="item.endDirection"
-                :value="item.endDirection"
-              ></el-option>
-            </el-select>
-          </el-form-item>
-          <el-button
-            @click="addNode"
-            type="primary"
-            icon="el-icon-plus"
-            circle
-          ></el-button>
-          <el-button
-            @click="removeNode(item)"
-            type="primary"
-            icon="el-icon-minus"
-            circle
-                                                                                                  ></el-button> -->
+
           </el-col>
-          <!-- <el-col :span="4"> 
-                                                                                                </el-col> -->
+
+          <el-col :span="6" v-else>
+            <!-- 清障路段 -->
+            <el-form-item label-width="100px" label="巡查路线" prop="sectionId">
+              <el-select clearable v-model="ruleForm.sectionId" @change="changeRoad" placeholder="请选择">
+                <el-option v-for="(item, i) in lxList" :key="item.id + '-' + i" :label="item.roadDesc"
+                  :value="item.id"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+
+
+
+
+
 
           <el-col :span="6">
             <el-form-item label-width="100px" label="巡查人员" prop="patrolUserId">
@@ -157,8 +98,7 @@
               <el-select v-model="ruleForm.patrolNubId" placeholder="请选择">
                 <el-option v-for="item in cllist" :key="item.id" :label="item.vehicleNo" :value="item.id"></el-option>
               </el-select>
-              <!-- <el-input placeholder="请输入" clearable v-model="ruleForm.patrolNubId">
-                                                                                                </el-input> -->
+
             </el-form-item>
           </el-col>
           <el-col :span="6">
@@ -172,19 +112,89 @@
         </el-row>
 
 
-        <!-- <el-form-item label="巡查班长" prop="leaderId">
-        <el-select v-model="ruleForm.leaderId" multiple clearable placeholder="请选择">
-          <el-option v-for="item in xcbzList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
-        </el-select>
-                                                                                              </el-form-item> -->
 
-        <!-- <el-form-item label="巡查司机" prop="driverId">
-        <el-select v-model="ruleForm.driverId" multiple clearable placeholder="请选择">
-          <el-option v-for="item in xcsjList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
-        </el-select>
-                                                                                              </el-form-item> -->
+
+        <el-row v-if="$route.query.type == 'JD'">
+
+          <el-col :span="6">
+            <el-form-item label-width="100px" label="位置类型" prop="locationType">
+              <el-select @change="roadSectionTypeChange" v-model="ruleForm.locationType" placeholder="请选择">
+                <el-option v-for="(item, index) in dict.type.accident_location_type" :key="item.value"
+                  :label="item.label" :value="item.value"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <!-- 主线路段显示 -->
+          <el-col :span="6">
+            <el-form-item v-if="ruleForm.locationType == 1" label="路线方向" prop="patrolDirection">
+              <el-select @change="$forceUpdate()" @focus="directionFocus" v-model="ruleForm.patrolDirection"
+                placeholder="请选择">
+                <el-option v-for="(item) in ldfx" :key="item.key" :label="item.value" :value="item.key"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <!-- 互通匝道显示 -->
+          <el-col :span="6">
+            <el-form-item label="所属互通" prop="subRoadName" v-if="ruleForm.locationType == 2" :rules="{
+      required: true,
+      message: '不能为空',
+      trigger: 'change',
+    }">
+              <el-select class="w_w" v-model="ruleForm.subRoadName" placeholder="请选择" @change="changessht">
+                <el-option v-for="(item, index) in roadTypeList" :key="(index + 3) * 30" :label="item.interflowDesc"
+                  :value="item.interflowDesc"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6" v-if="ruleForm.locationType == 2">
+            <el-form-item label-width="130px" label="匝道名称(方向)" prop="patrolDirection">
+              <div style="display: flex;">
+                <el-select class="w_w" v-model="ruleForm.patrolDirection" placeholder="请选择">
+                  <el-option v-for="(item, index) in rampList" :key="(index + 2) * 20" :label="item.rampDesc"
+                    :value="item.rampCode"></el-option>
+                </el-select>
+              </div>
+            </el-form-item>
+          </el-col>
+
+          <!--连接线显示 -->
+          <el-col :span="6">
+            <el-form-item label="所属连接线" prop="subRoadName" v-if="ruleForm.locationType == 3">
+              <el-select class="w_w" v-model="ruleForm.subRoadName" placeholder="请选择">
+                <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.roadDesc"
+                  :value="item.roadDesc"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <!-- 其他显示 -->
+          <el-col :span="6">
+            <el-form-item label="位置描述" prop="mileageDesc" v-if="ruleForm.locationType == 4">
+              <el-input class="w_w" v-model="ruleForm.mileageDesc"></el-input>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6">
+            <el-form-item label="桩号位置">
+
+              <div style="display: flex">
+                <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
+                  <template slot="prepend">{{ ruleForm.locationType == 2 ? ruleForm.patrolDirection : '' }}K</template>
+
+                </el-input>
+                <el-input placeholder="米" v-model="ruleForm.locationM" style="width: 96px">
+                  <template slot="prepend">+</template>
+                </el-input>
+              </div>
+
+            </el-form-item>
+          </el-col>
+        </el-row>
+
         <el-row>
-          <el-col :span="6" v-if="this.$route.query.type != 'ZX'">
+          <el-col :span="6" v-if="!this.$route.query.type">
             <el-form-item label-width="100px" label="签发次数" prop="signNum">
               <el-select :disabled="isModify" @change="setEmpty" v-model="ruleForm.signNum" placeholder="请选择">
                 <el-option v-for="item in qfcsList" :key="item.userId" :label="item.nickName"
@@ -221,7 +231,7 @@
               </el-col>
               <el-col :span="4">
                 <el-form-item v-if="ruleForm.structureTypes && ruleForm.structureTypes.includes('7')
-                " label="" prop="structureTypeContent">
+      " label="" prop="structureTypeContent">
                   <el-input placeholder="请输入" class="w_w" v-model="ruleForm.structureTypeContent"></el-input>
                 </el-form-item>
               </el-col>
@@ -257,8 +267,8 @@
         </el-row>
 
 
-      </el-form>
-    </div>
+      </div>
+    </el-form>
 
     <div class="btn-group">
       <el-button @click="resetForm('queryForm')">取消</el-button>
@@ -286,8 +296,13 @@ import {
   editReportInfo,
   gettReportRoadInfo,
 } from "@/api/roadSecurity/index.js";
+import {
+  getlistRoadInfoByType,
+} from "@/api/roadProducts/tReportAccidentInfo";
+
 import moment from "moment";
 export default {
+  dicts: ['accident_location_type'],
   data() {
     return {
       // 用来做防抖
@@ -297,6 +312,8 @@ export default {
       edit: false,
       roadIndex: 0,
       lxList: [],
+      // 路段方向
+      ldfx: [],
       cllist: [],
       depList: [],
       // 部门列表
@@ -370,7 +387,11 @@ export default {
         leaderId: [],
         patrolRoad: null,
         patrolNubId: null,
-        structureTypes: []
+        structureTypes: [],
+        locationType: null,
+        patrolDirection: null,
+        subRoadName: null,
+
         // roadList: [
         //   {
         //     relationId: "",
@@ -411,7 +432,14 @@ export default {
         structureTypes: [{ required: true, message: "请选择", trigger: "change" }],
         inspectionPrecautions: [{ required: true, message: "请输入", trigger: "blur" },],
         structureTypeContent: [{ required: true, message: "请输入", trigger: "blur" }],
+        patrolDirection: [{ required: true, message: "请选择", trigger: "change" }],
+        locationType: [{ required: true, message: "请选择", trigger: "change" }],
+        sectionId: [{ required: true, message: "请选择", trigger: "change" }],
+
       },
+
+      roadTypeList: [],
+      rampList: [],
     };
   },
   created() {
@@ -436,7 +464,7 @@ export default {
     this.ruleForm.patrolType = 0
 
     // 专项巡查新增
-    if (this.$route.query.type == 'ZX') {
+    if (this.$route.query.type == 'ZX' || this.$route.query.type == 'JD') {
       // 设置巡查趟次次数
       this.ruleForm.signNum = 1
       // 设置巡查日期
@@ -445,14 +473,66 @@ export default {
       this.ruleForm.rwksTime = moment(new Date()).format('YYYY-MM-DD')
       this.ruleForm.rwjsTime = moment(new Date()).format('YYYY-MM-DD')
       // 巡查类型 0-常规巡查、1-机动巡查、2-专项巡查
-      this.ruleForm.patrolType = 2
+      this.ruleForm.patrolType = this.$route.query.type == 'ZX' ? 2 : this.$route.query.type == 'JD' ? 1 : 0
       // 禁止趟次名称选择
       this.isModify = true
 
     }
 
+
+
   },
   methods: {
+
+    // 选择所属互通
+    changessht(type) {
+      if (!type) {
+        this.ruleForm.patrolDirection = ''
+      }
+      this.roadTypeList.map(e => {
+        if (e.interflowDesc == this.ruleForm.subRoadName) {
+          this.rampList = e.rampList
+          return
+        }
+      })
+
+      this.$forceUpdate()
+    },
+
+    // 获取互通
+    async getlistRoadInfoByTypeData(lineType, type) {
+      const res = await getlistRoadInfoByType({ lineType, id: this.ruleForm.sectionId })
+      this.roadTypeList = res.rows
+      if (this.ruleForm.subRoadName) {
+        this.changessht(type)
+      }
+    },
+    // 位置类型选择框
+    roadSectionTypeChange(lineType) {
+      this.rampList = []
+      this.ruleForm.subRoadName = ''
+      this.ruleForm.patrolDirection = ''
+      this.ruleForm.locationType = lineType
+      this.getlistRoadInfoByTypeData(lineType)
+      this.$forceUpdate()
+
+    },
+
+    // 路段选择
+    changeRoad(value) {
+      this.ldfx = this.lxList.filter((e) => e.id == value)[0]?.ldfxList;
+      this.ruleForm.locationType = ''
+      this.$forceUpdate()
+    },
+    // 方向
+    directionFocus() {
+      if (!this.ruleForm.sectionId) {
+        this.$message({
+          message: '请先选择巡查路线',
+          type: 'warning'
+        })
+      }
+    },
 
     //部门 级联选择器
     handleChange(id) {
@@ -566,7 +646,7 @@ export default {
       });
       this.qfcsNameList = o;
 
-      if (this.$route.query.type == 'ZX') {
+      if (this.$route.query.type) {
         // 过滤掉不可选的趟次 默认选择过滤后的第一项
         this.ruleForm.patrolTimesName = this.qfcsNameList.filter(t => !t.disabled).length > 0 ? [this.qfcsNameList.filter(t => !t.disabled)[0].nickName] : [this.qfcsNameList[0].nickName]
       }
@@ -583,6 +663,18 @@ export default {
       const user = this.$store.getters.userInfo;
       // const res = await getMainRoadInfoList({ orgId: user.dept.deptId });
       const res = await getMainRoadInfoList({ orgId: id || user.dept.deptId })
+      res.rows.forEach((e) => {
+        e.ldfxList = [
+          {
+            key: e.startDirection,
+            value: e.startDirection,
+          },
+          {
+            key: e.endDirection,
+            value: e.endDirection,
+          },
+        ];
+      });
       this.lxList = res.rows;
     },
     // 巡查车号
@@ -782,6 +874,14 @@ export default {
           param.roadList = this.lxList.filter((e) =>
             param.roadType.includes(e.id)
           );
+
+          if (this.$route.query.type == 'JD') {
+            // 机动巡查 路段id用的是sectionId 且是单选
+            param.roadList = []
+            let obj = this.lxList.find(t => param.sectionId == t.id)
+            param.roadList.push(obj)
+          }
+
           param.roadList = param.roadList.map(t => {
             t.roadId = t.id
             return t
@@ -831,10 +931,10 @@ export default {
           param.patrolUserId = param.patrolUserId.join(",");
           param.patrolTimesName = param.patrolTimesName.join(",");
 
-          if (this.$route.query.type=='ZX') {
+          if (this.$route.query.type == 'ZX') {
             // 构建物集合
             param.structureTypes = param.structureTypes.join(",");
-          }else {
+          } else {
             delete param.structureTypes
           }
 

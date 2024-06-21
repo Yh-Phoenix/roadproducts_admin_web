@@ -160,8 +160,9 @@ export default {
                 this.propList.sourceTypeDesc = n.sourceTypeDesc
                 this.propList.locationM = n.stakeM
                 this.propList.mileageLocationType = 0
-                this.propList.alarmPerson = this.propList.callerName
-                this.propList.alarmPersonPhone = this.propList.callerPhone
+                this.propList.alarmPerson = n.callerName
+                this.propList.alarmPersonPhone = n.callerPhone
+                this.propList.accidentType = n.orderType
 
 
                 this.getTimeName()
@@ -314,8 +315,8 @@ export default {
                                 qfrqTime: moment(new Date()).format('YYYY-MM-DD hh:mm'),
                                 patrolDate: moment(new Date()).format('YYYY-MM-DD'),
                                 signNum: 1,
-                                patrolType: 1,
-
+                                patrolType: 3,
+                                accidentType:this.propList.accidentType,
                                 patrolUserName: t.patrolUserName.join(','),
                                 patrolUserId: t.patrolUserId.join(','),
                                 patrolNub: t.patrolNub,
@@ -357,7 +358,7 @@ export default {
                             transferDeptId: params.transferDeptId,
                             transferDeptName: params.transferDeptName,
                             transferReason: params.transferReason,
-                            ability: '@xc'
+                            ability: '@xc',
                         }
                         // 转派接口
                         transferOrder({ ...this.propList, ...newParams }).then(res => {

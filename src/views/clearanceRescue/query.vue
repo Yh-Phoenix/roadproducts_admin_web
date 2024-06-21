@@ -41,7 +41,6 @@
             <el-select v-model="formInline.status" clearable placeholder="请选择工单状态">
               <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
       "></el-option>
-      "></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="" prop="isEmptyDriving">
