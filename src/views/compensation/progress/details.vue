@@ -1,6 +1,6 @@
 <template>
     <div class="details_view" v-loading="loading">
-        <el-form :model="ruleForm" label-width="auto" ref="ruleForm">
+        <el-form :model="ruleForm" label-width="160" ref="ruleForm">
             <div class="tabs" v-if="!isInfo">
                 <div class="tab_item" @click="activeName = item.id"
                     :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : '#fff' }"
@@ -168,15 +168,17 @@
             <!-- 审核 -->
             <div class="card" v-if="!isInfo">
                 <div class="title">审核记录</div>
-                <el-form-item label="审核是否通过" prop="">
-                    <el-radio v-model="parmas.status" label="1">通过</el-radio>
-                    <el-radio v-model="parmas.status" label="0">不通过</el-radio>
-                </el-form-item>
-                <el-form-item label="审核意见">
-                    <el-input style="width: 30%;" type="textarea" :autosize="{ minRows: 4, maxRows: 4 }"
-                        placeholder="请输入内容" v-model="parmas.comment">
-                    </el-input>
-                </el-form-item>
+                <el-row style="margin: 0 35px 15px;">
+                    <el-form-item label="审核是否通过" prop="">
+                        <el-radio v-model="parmas.status" label="1">通过</el-radio>
+                        <el-radio v-model="parmas.status" label="0">不通过</el-radio>
+                    </el-form-item>
+                    <el-form-item label="审核意见">
+                        <el-input style="width: 30%;" type="textarea" :autosize="{ minRows: 4, maxRows: 4 }"
+                            placeholder="请输入内容" v-model="parmas.comment">
+                        </el-input>
+                    </el-form-item>
+                </el-row>
             </div>
 
             <div class="btn" style="display: flex;justify-content: center;">

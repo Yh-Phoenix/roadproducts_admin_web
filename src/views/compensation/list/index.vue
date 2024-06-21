@@ -184,9 +184,8 @@
         <div class="tip-div">填报说明:</div>
         <p class="tip-p">1、各单位对于发生的路赔事件，应实时录入系统</p>
         <p class="tip-p">2、各单位按照路产发生事件，按次录入信息，录入完成后需及时审核上报</p>
-        <P class="tip-p">3、如果当下“进入办结”，在办结后，及时点击[进入办结]后，进行办结信息录入；</P>
-        <P class="tip-p">4、办结后，数据不可修改，如需修改，需联系上级单位进行处理；</P>
-        <P class="tip-p">5、系统会按月生成月报，各单位需及时审核确认月报信息。</P>
+        <P class="tip-p">3、办结后，数据不可修改，如需修改，需联系上级单位进行处理；</P>
+        <P class="tip-p">4、系统会按月生成月报，各单位需及时审核确认月报信息。</P>
       </div>
     </div>
     <!-- 路赔月报展示 -->
@@ -752,7 +751,7 @@ export default {
 
     // 详情页(审核、查看)
     handleAuditDetail(data, flag = false) {
-      if ((data.completeStatus == 1) || (data.payoutStatus == 1) || (data.acceptanceStatus == 1)) {
+      if ( flag || (data.completeStatus == 1) || (data.payoutStatus == 1) || (data.acceptanceStatus == 1)) {
         this.$router.push({
           path: '/compensationManagement/details',
           query: {
@@ -871,9 +870,9 @@ export default {
       // 合计
       const sum = await getRoadClaimTotal(param)
       this.footerData[0][3] = sum.data.totalCnt + '起事件'
-      this.footerData[0][8] = sum.data.ysTotalAmt
-      this.footerData[0][9] = sum.data.ssTotalAmt
-      this.footerData[0][10] = sum.data.wsTotalAmt
+      this.footerData[0][9] = sum.data.ysTotalAmt
+      this.footerData[0][10] = sum.data.ssTotalAmt
+      this.footerData[0][11] = sum.data.wsTotalAmt
       this.table.loading = false;
 
       this.isMyView = false
