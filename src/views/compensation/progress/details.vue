@@ -1,7 +1,7 @@
 <template>
     <div class="details_view" v-loading="loading">
         <el-form :model="ruleForm" label-width="auto" ref="ruleForm">
-            <div class="tabs">
+            <div class="tabs" v-if="!isInfo">
                 <div class="tab_item" @click="activeName = item.id"
                     :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : '#fff' }"
                     v-for="(item, i) in tabsList" :key="item.id"
@@ -83,6 +83,7 @@
                 </div>
             </div>
 
+            <!-- 文书填报 -->
             <div class="card">
                 <div class="title">文书填报</div>
 
@@ -127,6 +128,7 @@
                 </el-row>
             </div>
 
+            <!-- 验收结果 -->
             <div class="card" v-if="activeName == 'acceptance'">
                 <div class="title">验收结果</div>
                 <el-row style="padding:0 25px 15px;">
@@ -136,23 +138,35 @@
                 </el-row>
             </div>
 
-            
+            <!-- 审核记录表格 -->
+            <div class="card" v-if="isInfo">
+                <div class="title">审核记录</div>
+                <div style="padding: 0 25px 25px">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="columns3" :data="ruleForm.auditRecordList">
+                    </vxe-grid>
+                </div>
+            </div>
+
+
+            <!-- 缴费信息 -->
             <div class="card" v-if="activeName == 'payment'">
                 <div class="title">缴费信息</div>
                 <el-row style="padding:0 25px 15px;">
                     <el-col :span="6">
-                       应收金额：{{ ruleForm.claimAmount }}
+                        应收金额：{{ ruleForm.claimAmount }}
                     </el-col>
                     <el-col :span="6">
-                       实收金额：{{ ruleForm.receivedAmount }}
+                        实收金额：{{ ruleForm.receivedAmount }}
                     </el-col>
                     <el-col :span="6">
-                       未收金额：{{ ruleForm.unreceivedAmount }}
+                        未收金额：{{ ruleForm.unreceivedAmount }}
                     </el-col>
                 </el-row>
             </div>
 
-            <div class="card">
+            <!-- 审核 -->
+            <div class="card" v-if="!isInfo">
                 <div class="title">审核记录</div>
                 <el-form-item label="审核是否通过" prop="">
                     <el-radio v-model="parmas.status" label="1">通过</el-radio>
@@ -494,6 +508,37 @@ export default {
             pageTotalNum: 1,
             pageRotate: 0,
             perviewFile: false,
+            isInfo: false,
+
+            // 审核表格
+            columns3: [
+                {
+                    title: "时间",
+                    field: "processTime",
+                    align: "center",
+                },
+                {
+                    title: "审核项",
+                    field: "remark",
+                    align: "center",
+                },
+                {
+                    title: "操作人",
+                    field: "userName",
+                    align: "center",
+                },
+                {
+                    title: "审核状态",
+                    field: "processStatus",
+                    align: "center",
+                },
+                {
+                    title: "审核意见",
+                    field: "systemMsg",
+                    align: "center",
+                },
+
+            ],
 
         };
     },
@@ -543,6 +588,11 @@ export default {
 
     },
     mounted() {
+        this.isInfo = false
+        // 查看页
+        if (this.$route.query.type == 'info') {
+            this.isInfo = true
+        }
         this.getData()
     },
 
