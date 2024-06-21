@@ -151,23 +151,25 @@
               </el-col>
 
               <el-col :span="6">
-                <span @click="toFileUpPages(row)"
-                  :style="{ color: [0, 3, '0', '3'].includes(row.acceptanceStatus) ? '#1d8abb' : undefined }"
+                <span @click="toPaymentView(row)"
+                  :style="{ color: [0, 3, '0', '3'].includes(row.payoutStatus) ? '#1d8abb' : undefined }"
                   class="click-sapn">缴费</span>
               </el-col>
 
               <el-col :span="6">
-                <span @click="toFileUpPages(row)"
-                  :style="{ color: [0, 3, '0', '3'].includes(row.payoutStatus) ? '#1d8abb' : undefined }"
+                <span @click="toAcceptanceView(row)"
+                  :style="{ color: [0, 3, '0', '3'].includes(row.acceptanceStatus) ? '#1d8abb' : undefined }"
                   class="click-sapn">验收</span>
               </el-col>
 
               <el-col :span="6">
-                <span @click="handleDetail(row)" class="click-sapn" style="color: #1d8abb;">查看</span>
+                <span @click="handleAuditDetail(row, true)" class="click-sapn" style="color: #1d8abb;">查看</span>
               </el-col>
 
               <el-col :span="6" v-hasPermi="['compensation:list:auditing']">
-                <span class="click-sapn" @click="handleAuditDetail(row, true)">审核</span>
+                <span
+                  :style="{ color: (row.completeStatus == 1) || (row.payoutStatus == 1) || (row.acceptanceStatus == 1) ? '#1d8abb' : undefined }"
+                  class="click-sapn" @click="handleAuditDetail(row)">审核</span>
               </el-col>
 
 
@@ -635,16 +637,7 @@ export default {
       return this.footerData
     },
     // 跳转审核页面
-    handleAuditDetail(data, approve) {
-      this.$router.push({
-        path: "compensationDetails",
-        query: {
-          id: data.businessId,
-          approve,
-          isApproveInfo: true
-        },
-      });
-    },
+
     // 导航栏改变
     handleClick(tab, e) {
       this.activeName = tab.name
@@ -757,17 +750,56 @@ export default {
       });
     },
 
+    // 详情页(审核、查看)
+    handleAuditDetail(data, flag = false) {
+      if ((data.completeStatus == 1) || (data.payoutStatus == 1) || (data.acceptanceStatus == 1)) {
+        this.$router.push({
+          path: '/compensationManagement/details',
+          query: {
+            id: data.businessId,
+            type: flag ? 'info' : ''
+          }
+        })
+      }
+
+    },
+
     toCompletionPages(data) {
       if (![0, 3, '0', '3'].includes(data.completeStatus)) {
         return
       }
       this.$router.push({
         path: '/compensationManagement/completionView',
-        query:{
+        query: {
           id: data.businessId,
         }
       })
     },
+    // 缴费页面
+    toPaymentView(data) {
+      if (![0, 3, '0', '3'].includes(data.payoutStatus)) {
+        return
+      }
+      this.$router.push({
+        path: '/compensationManagement/paymentView',
+        query: {
+          id: data.businessId,
+        }
+      })
+    },
+    // 验收页面
+    toAcceptanceView(data) {
+      if (![0, 3, '0', '3'].includes(data.acceptanceStatus)) {
+        return
+      }
+      this.$router.push({
+        path: '/compensationManagement/acceptanceView',
+        query: {
+          id: data.businessId,
+        }
+      })
+    },
+
 
     handleDetail(data) {
       this.$router.push({

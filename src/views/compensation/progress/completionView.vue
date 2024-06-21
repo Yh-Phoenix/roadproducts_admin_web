@@ -1,3 +1,4 @@
+<!-- 办结进行中 -->
 <template>
     <div class="completion_view" v-loading="loading">
         <div class="card">
@@ -9,18 +10,24 @@
         </div>
         <div class="card">
             <div class="title">文书填报</div>
+
             <el-form :model="ruleForm" label-width="150px" ref="ruleForm">
-                <el-row>
+                <el-row v-if="ruleForm.isEscape!=1">
                     <el-form-item label="自行恢复或缴费" prop="companyDesc">
                         <el-radio v-model="ruleForm.isRecover" label="0">缴费</el-radio>
                         <el-radio v-model="ruleForm.isRecover" label="1">自行恢复</el-radio>
                     </el-form-item>
                 </el-row>
 
+                <el-row>
+                    <el-button style="margin: 10px 25px" size="small" type="primary" @click="handleDownload">模板下载
+                    </el-button>
+                </el-row>
+
                 <el-row style="padding: 0 25px 25px;">
                     <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize max-height="600"
                         :columns="columns"
-                        :data="ruleForm.isRecover == '1' ? documentList : documentList.filter(t => t.type == 0)">
+                        :data="currentDocList">
                         <template #fileList="{ row }">
                             <p v-for="p in row.fileList" :key="p.id"
                                 style="display: flex;align-items: center;justify-content: center">
@@ -50,7 +57,7 @@
                             </div>
                         </template>
 
-                        <template #option="{ row, rowIndex }">
+                        <template #option="{ row }">
                             <el-row v-if="!['lpqd', 'new_hfzz'].includes(row.code)">
                                 <el-col :span="8">
                                     <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
@@ -167,8 +174,7 @@
 
         <el-dialog class="process_orders_dialog" :title="title" :visible.sync="dialogVisible" width="70%"
             :close-on-click-modal="false">
-            <component :show="dialogVisible" @close="closeDialog"
-                :deptId="currentCompanyId" :is="isComp"></component>
+            <component :show="dialogVisible" @close="closeDialog" :deptId="currentCompanyId" :is="isComp"></component>
         </el-dialog>
 
     </div>
@@ -199,9 +205,10 @@ const newTzs = () => import("../components/fileUploadComp/tzs.vue");
 const newZfyj = () => import("../components/fileUploadComp/zfyj.vue");
 const newXczp = () => import("../components/fileUploadComp/zp.vue");
 const newHftzd = () => import("../components/fileUploadComp/hftzd.vue");
-const newHfsqs= () => import("../components/fileUploadComp/hfsqs.vue");
+const newHfsqs = () => import("../components/fileUploadComp/hfsqs.vue");
+const newTyjl = () => import("../components/fileUploadComp/tyjl.vue");
 export default {
-    components: {newHfsqs, newHftzd, newKyjl, newPcxy, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
+    components: { newTyjl,newHfsqs, newHftzd, newKyjl, newPcxy, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
     data() {
         return {
 
@@ -261,56 +268,111 @@ export default {
                     code: "new_kyjl",
                     label: "现场勘查记录",
                     state: 0,
-                    // 是否自行恢复 1-是、0-否(缴费)
-                    type: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
                 },
                 {
                     code: "new_zfyj",
                     label: "赔偿义务人证件照",
                     state: 0,
-                    type: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
+                },
+                {
+                    code: "new_tyjl",
+                    label: "路产损坏逃逸事件调查记录",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: false,
+                    // 是否是自行恢复
+                    isRecovery: false,
+                    // 是否逃逸
+                    isEscape: true,
                 },
                 {
                     code: "new_xczp",
                     label: "现场照片",
                     state: 0,
-                    type: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: true,
                 },
                 {
                     code: "new_tzs",
                     label: "赔补偿通知书",
                     state: 0,
-                    type: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
                 },
                 {
                     code: "new_pcxy",
                     label: "赔补偿协议",
                     state: 0,
-                    type: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
                 },
                 {
                     code: "new_hftzd",
                     label: "路产恢复通知单",
                     state: 0,
-                    type: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: true,
                 },
                 {
                     code: "new_hfsqs",
                     label: "自行恢复高速公路路产申请书",
                     state: 0,
-                    type: 1,
+                    // 是否缴费
+                    isRecover: false,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
                 },
                 {
                     code: "lpqd",
                     label: "路赔清单",
                     state: 1,
-                    type: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: true,
                 },
                 {
                     code: "new_hfzz",
                     label: "自行恢复资质上传",
                     state: 0,
-                    type: 1,
+                    // 是否缴费
+                    isRecover: false,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
                 }
             ],
 
@@ -330,7 +392,21 @@ export default {
             perviewFile: false,
         };
     },
-
+    computed: {
+        currentDocList() {
+            let arr = this.documentList
+            if (this.ruleForm.isRecover == 0) {
+                arr = this.documentList.filter(t=>t.isRecover)
+            }
+            if (this.ruleForm.isRecover == 1) {
+                arr = this.documentList.filter(t=>t.isRecovery)
+            }
+            if (this.ruleForm.isEscape == 1) {
+                arr = this.documentList.filter(t=>t.isEscape)
+            }
+            return arr
+        },
+    },
     mounted() {
         this.getData()
     },
@@ -340,8 +416,7 @@ export default {
         // 验证提交
         verifySub() {
             let flag = true
-            let arr = this.ruleForm.isRecover == '1' ? this.documentList : this.documentList.filter(t => t.type == 0)
-            arr.map(t => {
+            this.documentList.map(t => {
                 if (t.state == 0) {
                     flag = false
                 }
@@ -460,8 +535,13 @@ export default {
             // 避免doc为null
             data.doc = data.doc || this.ruleForm.doc
             this.ruleForm = data
-            // 默认是缴费
-            this.ruleForm.isRecover = this.ruleForm.isRecover || '0'
+            // 逃逸办结
+            if (this.ruleForm.isEscape == 1) {
+            } else {
+                // 默认是缴费
+                this.ruleForm.isRecover = this.ruleForm.isRecover || '0'
+            }
+
             if (data.doc) {
                 let doc = data.doc
 
@@ -511,6 +591,28 @@ export default {
             this.downloadGet(
                 `/roadProducts/tReportClaimInfo/exportLossesInfo/${this.$route.query.id}`,
                 `路产损失清单_${new Date().getTime()}.xlsx`
+            );
+        },
+
+        // 模版下载
+        async handleDownload() {
+            let docCode = ''
+            switch (this.ruleForm.isRecover) {
+                case '0':
+                    docCode = this.documentList.filter(t => t.code != 'lpqd' && t.type == 0).map(t => t.code).join(',')
+                    console.log(docCode);
+                    break;
+                case '1':
+                    docCode = this.documentList.filter(t => t.code != 'lpqd').map(t => t.code).join(',')
+                    break;
+
+                default:
+                    break;
+            }
+
+            this.downloadGet(
+                `/roadProducts/roadDoc/download/template/${docCode}`,
+                `文书模版.zip`
             );
         },
 
