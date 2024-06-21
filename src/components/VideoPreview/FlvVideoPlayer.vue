@@ -2,6 +2,9 @@
   <div  v-if="url!=null" class="VideoPlayer">
     <video ref="videoElement" controls autoplay class="videoElement"></video>
   </div>
+  <div v-else>
+    <span>无信号</span>
+  </div>
 </template>
  
 <script>
@@ -18,7 +21,7 @@ export default {
   },
   data(){
     return {
-      url
+      url:null
     }
   },
   watch: {

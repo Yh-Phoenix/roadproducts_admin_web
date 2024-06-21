@@ -90,6 +90,15 @@ export function reqUpdateStatus(data) {
   })
 }
 
+// 路赔-审核 路赔办结|路赔缴费|路赔验收
+export function approval(data) {
+  return request({
+    url: '/roadProducts/tReportClaimInfo/approval',
+    method: 'post',
+    data: data
+  })
+}
+
 // 查询事故路段列表
 export function getMainRoadInfoList(data) {
   return request({

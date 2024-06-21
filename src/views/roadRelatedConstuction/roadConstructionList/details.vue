@@ -162,6 +162,9 @@
               </el-row> -->
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
           :data="attachDocList">
+          <template #materialsRemark="{ row }">
+            <el-input v-model="row.materialsRemark" placeholder="请输入"></el-input>
+          </template>
 
 
           <template #option="{ row }">
@@ -234,7 +237,7 @@
     </div>
 
     <div class="audit-records" v-if="detailInfo.auditRecordList && detailInfo.auditRecordList.length > 0">
-      <div class="title">操作记录</div>
+      <div class="title">审核记录</div>
       <div class="content" style="padding: 15px 47px 15px 0;">
         <!-- <el-row :gutter="20" v-for="p in detailInfo.auditRecordList" :key="p.id + Date.now()">
           <el-col :span="4">
@@ -267,18 +270,18 @@
 
         <el-table :data="detailInfo.auditRecordList" border style="max-height: 600px;">
 
-          <el-table-column prop="processTime" label="时间"  align="center">
+          <el-table-column prop="processTime" label="时间" align="center">
           </el-table-column>
 
-          
-          <el-table-column prop="userName" label="操作人"  align="center">
+
+          <el-table-column prop="userName" label="操作人" align="center">
           </el-table-column>
 
-          
-          <el-table-column prop="processStatus" label="审核状态"  align="center">
+
+          <el-table-column prop="processStatus" label="审核状态" align="center">
           </el-table-column>
 
-          <el-table-column prop="systemMsg" label="审核意见"  align="center">
+          <el-table-column prop="systemMsg" label="审核意见" align="center">
           </el-table-column>
 
         </el-table>
@@ -424,6 +427,7 @@ export default {
       info: false,
       detailInfo: {},
       statusList: [
+        // 进入评审阶段
         {
           title: "通过",
           type: 4,
@@ -432,14 +436,7 @@ export default {
           title: "不通过",
           type: 1,
         },
-        // {
-        //   title: "终止",
-        //   type: 5,
-        // },
-        // {
-        //   title: "忽略",
-        //   type: 7,
-        // },
+
       ],
       param: {
         status: 4,
@@ -786,6 +783,7 @@ export default {
         return
       }
       let title = "";
+
       switch (this.param.status) {
         case 4:
           title = "通过";
@@ -795,11 +793,8 @@ export default {
           break;
         case 5:
           title = "终止";
-          break;
-        case 7:
-          title = "忽略";
-          break;
       }
+
       this.$confirm(`确认${title}审核吗?`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",

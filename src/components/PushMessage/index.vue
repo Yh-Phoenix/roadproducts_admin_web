@@ -45,7 +45,7 @@
 
                 <div class="bottom_bottom">
                     <div>发送人:{{ t.content?t.senderName:t.fromUser.nickname}}</div>
-                    <div>系统提醒:{{ t.sendTime || t.updateTime }}</div>
+                    <div>系统提醒:{{ t.sendTime || t.updateTime || t.createTime }}</div>
                 </div>
 
             </div>

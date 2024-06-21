@@ -93,6 +93,60 @@ export const constantRoutes = [
     ]
   },
 
+
+  // 赔补偿办结页面
+  {
+    path: '/compensationManagement/completionView',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/completionView',
+        component: () => import('@/views/compensation/progress/completionView'),
+      },
+    ]
+  },
+
+  // 赔补偿缴费页面
+  {
+    path: '/compensationManagement/paymentView',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/paymentView',
+        component: () => import('@/views/compensation/progress/paymentView'),
+      },
+    ]
+  },
+
+  // 赔补偿验收页面
+  {
+    path: '/compensationManagement/acceptanceView',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/acceptanceView',
+        component: () => import('@/views/compensation/progress/acceptanceView'),
+      },
+    ]
+  },
+  // 赔补偿详情页(审核、查看功能)
+  {
+    path: '/compensationManagement/details',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/details',
+        component: () => import('@/views/compensation/progress/details'),
+      },
+    ]
+  },
+
+
+
   // 赔补偿打印页
   {
     path: '/compensationManagement/print',
@@ -118,20 +172,20 @@ export const constantRoutes = [
     ]
   },
 
-    // 赔补偿旧文书在线编辑页面
-    {
-      path: '/compensationManagement/oldFileUpload',
-      component: Layout,
-      redirect: 'details',
-      children: [
-        {
-          path: '/compensationManagement/oldFileUpload',
-          component: () => import('@/views/compensation/oldFileUpload'),
-        },
-      ]
-    },
+  // 赔补偿旧文书在线编辑页面
+  {
+    path: '/compensationManagement/oldFileUpload',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/oldFileUpload',
+        component: () => import('@/views/compensation/oldFileUpload'),
+      },
+    ]
+  },
 
-  
+
 
   // 巡查报表打印页
   {

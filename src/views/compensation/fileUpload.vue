@@ -293,9 +293,9 @@
                         <el-col :span="8">
                           <el-form-item label="路产名称">
                             <el-select v-model="item1.name" placeholder="请选择路产名称" @change="(value) => {
-                              roadProChange(value, index, index1);
-                            }
-                              ">
+    roadProChange(value, index, index1);
+  }
+    ">
                               <el-option v-for="(item2, index2) in ruleForm.lossesInfoList" :label="item2.name"
                                 :value="item2.name" :key="index2"></el-option>
                             </el-select>
@@ -1489,22 +1489,22 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
-                    handleDownload(
-                      'new_kyjl',
-                      '高速公路路产赔（补）偿事件现场勘查记录'
-                    )
-                    " icon="el-icon-download">模板下载
+    handleDownload(
+      'new_kyjl',
+      '高速公路路产赔（补）偿事件现场勘查记录'
+    )
+    " icon="el-icon-download">模板下载
                   </el-button>
 
                   <el-button style="margin-left: 10px" size="small" type="success"
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(1)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning" @click="
-                    downloadDoc(
-                      'new_kyjl',
-                      '高速公路路产赔（补）偿事件现场勘查记录'
-                    )
-                    " icon="el-icon-download">下载文书
+    downloadDoc(
+      'new_kyjl',
+      '高速公路路产赔（补）偿事件现场勘查记录'
+    )
+    " icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
@@ -1568,8 +1568,8 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
-                    handleDownload('new_zfyj', '高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片')
-                    " icon="el-icon-download">模板下载
+    handleDownload('new_zfyj', '高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片')
+    " icon="el-icon-download">模板下载
                   </el-button>
 
                   <el-button style="margin-left: 10px" size="small" type="success"
@@ -1593,8 +1593,8 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
-                    handleDownload('new_tzs', '高速公路路产赔（补）偿通知书')
-                    " icon="el-icon-download">模板下载
+    handleDownload('new_tzs', '高速公路路产赔（补）偿通知书')
+    " icon="el-icon-download">模板下载
                   </el-button>
 
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(9)"
@@ -1659,8 +1659,8 @@
                     @returnResDel="_returnResDel">
                   </upload-file>
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
-                    handleDownload('new_pcxy', '高速公路路产赔偿协议')
-                    " icon="el-icon-download">模板下载
+    handleDownload('new_pcxy', '高速公路路产赔偿协议')
+    " icon="el-icon-download">模板下载
                   </el-button>
 
                   <el-button style="margin-left: 10px" size="small" type="success" @click="openDialog(12)"
@@ -1776,9 +1776,9 @@
         </div>
         <div v-else>
           <!-- 旧版本文书tab查看 -->
-          <OldShowDoc  v-if="this.$route.query.type=='old'"/>
+          <OldShowDoc v-if="this.$route.query.type == 'old'" />
           <!-- 新版本文书tab查看 -->
-          <ShowDoc  v-else/>
+          <ShowDoc v-else />
         </div>
 
         <el-row v-if="isShow">
@@ -1856,10 +1856,10 @@
                 </el-select>
               </el-form-item>
 
-              <el-form-item :rules="ruleForm.completionStatus == 0
-                ? rules.notCompletionReason
-                : {}
-                " v-show="ruleForm.completionStatus == 0" label="未办结原因" prop="notCompletionReason">
+              <el-form-item :rules="(ruleForm.completionStatus == 0 && !isHasPermi)
+    ? rules.notCompletionReason
+    : {}
+    " v-show="ruleForm.completionStatus == 0" label="未办结原因" prop="notCompletionReason" >
                 <el-input class="w_w" v-model="ruleForm.notCompletionReason" style="width: 164px"></el-input>
               </el-form-item>
 
@@ -1877,7 +1877,8 @@
         <!--        <el-divider></el-divider>-->
         <div class="btn">
           <el-button @click="goBack('ruleForm')">返回</el-button>
-          <el-button type="primary" @click="submitForm('ruleForm', 0)" v-if="isShow">保存</el-button>
+          <el-button type="primary" @click="submitForm('ruleForm', 0)"
+            v-if="isShow && ruleForm.completionStatus == 0">保存</el-button>
           <el-button type="primary" @click="submitForm('ruleForm', 3)"
             v-show="isShow && ruleForm.completionStatus == 1">提交审核</el-button>
         </div>
@@ -2433,6 +2434,9 @@ export default {
         { value: 2, label: "一般" },
         { value: 3, label: "简易" },
       ],
+
+      // 是否有补录权限
+      isHasPermi:false,
     };
   },
   created() {
@@ -2440,6 +2444,12 @@ export default {
     this.path = process.env.VUE_APP_BASE_API;
   },
   mounted() {
+    let permissions = this.$store.state.user.permissions;
+    if ( permissions.includes("*") ||permissions.includes("compensation:list:supplementary")) {
+      this.isHasPermi = true;
+    }
+
+
     // this.getFileList()
     this.edit = this.$route.query.type ? true : false;
     if (this.$route.query.id) this.getEditData();

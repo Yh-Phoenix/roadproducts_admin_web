@@ -1,0 +1,867 @@
+<template>
+    <div class="details_view" v-loading="loading">
+        <el-form :model="ruleForm" label-width="auto" ref="ruleForm">
+            <div class="tabs" v-if="!isInfo">
+                <div class="tab_item" @click="activeName = item.id"
+                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : '#fff' }"
+                    v-for="(item, i) in tabsList" :key="item.id"
+                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费'">{{
+        item.label }}</div>
+            </div>
+            <div class="card">
+                <div class="title">处理人信息</div>
+                <el-row style="padding: 0 35px;">
+                    <el-col :span="6">
+                        单位： {{ ruleForm.companyDesc }}
+                    </el-col>
+                    <el-col :span="6">
+                        部门： {{ ruleForm.orgDesc }}
+                    </el-col>
+                    <el-col :span="6">
+                        处理人： {{ ruleForm.handlerDesc }}
+                    </el-col>
+                    <el-col :span="6">
+                        工单编号： {{ ruleForm.businessId }}
+                    </el-col>
+                </el-row>
+
+            </div>
+
+            <div class="card">
+                <div class="title">事件信息</div>
+                <el-row style="margin: 0 35px 15px;">
+                    <el-col :span="6">
+                        发生时间： {{ ruleForm.accidentTime }}
+                    </el-col>
+                    <el-col :span="6">
+                        路产损坏类型： {{ ruleForm.accidentTypeDesc }}
+                    </el-col>
+                    <el-col :span="6">
+                        事件编号： {{ businessNo }}
+                    </el-col>
+                </el-row>
+
+                <el-row style="margin: 0 35px 15px;">
+                    <el-col :span="6">
+                        路段及方向： {{ ruleForm.accidentRoad }}
+                    </el-col>
+                    <el-col :span="6">
+                        位置类型： {{ ruleForm.accidentLocationTypeDesc }}
+                    </el-col>
+                    <el-col :span="6">
+                        路段方向： {{ ruleForm.accidentDir }}
+                    </el-col>
+                    <el-col :span="6">
+                        桩号： {{ 'k' + ruleForm.accidentLocationKm + '+' + ruleForm.accidentLocationM }}
+                    </el-col>
+                </el-row>
+
+                <el-row style="margin: 0 35px 15px;">
+                    <el-col :span="18">
+                        <div :title="ruleForm.accidentDesc">事件描述： {{ ruleForm.accidentDesc }}</div>
+                    </el-col>
+                </el-row>
+            </div>
+
+            <div class="card" style="padding: 25px;">
+                <el-form-item label="是否逃逸" prop="isEscape">
+                    <el-radio v-model="ruleForm.isEscape" label="1">是</el-radio>
+                    <el-radio v-model="ruleForm.isEscape" label="0">否</el-radio>
+                </el-form-item>
+                <el-form-item v-if="ruleForm.isEscape == 0" label="自行恢复或缴费" prop="isRecover">
+                    <el-radio v-model="ruleForm.isRecover" label="0">缴费</el-radio>
+                    <el-radio v-model="ruleForm.isRecover" label="1">自行恢复</el-radio>
+                </el-form-item>
+            </div>
+
+            <div class="card">
+                <div class="title">路产损失清单</div>
+                <div style="padding: 0 25px 25px">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns"
+                        :data="ruleForm.lossesInfoList" showFooter :footerMethod="footerMethod">
+                    </vxe-grid>
+                </div>
+            </div>
+
+            <!-- 文书填报 -->
+            <div class="card">
+                <div class="title">文书填报</div>
+
+                <el-row style="padding: 0 25px 25px;">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="columns2" :data="currentDocList">
+                        <template #fileList="{ row }">
+                            <p v-for="p in row.fileList" :key="p.id"
+                                style="display: flex;align-items: center;justify-content: center">
+                                <span style="color: #1890ff; cursor: pointer;margin-right: 5px;"
+                                    @click="handlePreviewDoc(p)">{{
+        p.fileName }}</span>
+                                <svg style="cursor: pointer;" t="1712814361650" class="icon" viewBox="0 0 1024 1024"
+                                    version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20" height="20">
+                                    <path
+                                        d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                                        fill="#888" p-id="2977"></path>
+                                    <path
+                                        d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                                        fill="#888" p-id="2978"></path>
+                                </svg>
+                            </p>
+                        </template>
+
+                        <template #state="{ row }">
+                            <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
+                            </i>
+
+                            <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px">
+                            </i>
+                        </template>
+
+                        <template #option="{ row }">
+                            <el-row>
+                                <span style="color: #087cd4;cursor: pointer;">预览</span>
+                            </el-row>
+
+
+                        </template>
+
+                    </vxe-grid>
+                </el-row>
+            </div>
+
+            <!-- 验收结果 -->
+            <div class="card" v-if="activeName == 'acceptance'">
+                <div class="title">验收结果</div>
+                <el-row style="padding:0 25px 15px;">
+                    <el-col>
+                        验收是否合格: {{ ruleForm.isQualified == 1 ? '合格' : '不合格' }}
+                    </el-col>
+                </el-row>
+            </div>
+
+            <!-- 审核记录表格 -->
+            <div class="card" v-if="isInfo">
+                <div class="title">审核记录</div>
+                <div style="padding: 0 25px 25px">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="columns3" :data="ruleForm.auditRecordList">
+                    </vxe-grid>
+                </div>
+            </div>
+
+
+            <!-- 缴费信息 -->
+            <div class="card" v-if="activeName == 'payment'">
+                <div class="title">缴费信息</div>
+                <el-row style="padding:0 25px 15px;">
+                    <el-col :span="6">
+                        应收金额：{{ ruleForm.claimAmount }}
+                    </el-col>
+                    <el-col :span="6">
+                        实收金额：{{ ruleForm.receivedAmount }}
+                    </el-col>
+                    <el-col :span="6">
+                        未收金额：{{ ruleForm.unreceivedAmount }}
+                    </el-col>
+                </el-row>
+            </div>
+
+            <!-- 审核 -->
+            <div class="card" v-if="!isInfo">
+                <div class="title">审核记录</div>
+                <el-form-item label="审核是否通过" prop="">
+                    <el-radio v-model="parmas.status" label="1">通过</el-radio>
+                    <el-radio v-model="parmas.status" label="0">不通过</el-radio>
+                </el-form-item>
+                <el-form-item label="审核意见">
+                    <el-input style="width: 30%;" type="textarea" :autosize="{ minRows: 4, maxRows: 4 }"
+                        placeholder="请输入内容" v-model="parmas.comment">
+                    </el-input>
+                </el-form-item>
+            </div>
+
+            <div class="btn" style="display: flex;justify-content: center;">
+                <el-button @click="$router.go(-1)">取消</el-button>
+                <el-button @click="submitFn" type="primary">确定</el-button>
+            </div>
+        </el-form>
+
+        <el-dialog :title="fileObj.name" :visible.sync="perviewFile" width="50vw">
+            <div style="text-align: center;margin-bottom: 10px;">
+                <el-button type="primary" @click="downloadFn">
+                    下载
+                </el-button>
+                <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+                    打印
+                </el-button>
+                <el-button type="primary" v-else v-print="print">
+                    打印
+                </el-button>
+                <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+                    v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
+                <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
+                        class="el-icon-arrow-right el-icon--right"></i></el-button>
+                <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+                    顺时针</el-button>
+                <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+                    逆时针</el-button>
+                <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
+                <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+                <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
+        pageTotalNum }}
+                </div>
+            </div>
+            <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
+                <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
+                    :src="fileUrl" style="height: auto;" />
+                <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
+                    style="height: 100%;" />
+                <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
+                    @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
+                    :style="{ transform: `scale(${pdfscale})` }">
+                </pdf>
+                <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
+                    style="display: flex;justify-content: center;align-items: center;">
+                    <el-image style="width: 400px; height: 400px;" :src="fileUrl" :preview-src-list="[fileUrl]">
+                    </el-image>
+                </div>
+            </div>
+        </el-dialog>
+    </div>
+</template>
+
+<script>
+import { detailTReportClaimInfo, approval } from '@/api/roadProducts/tReportAccidentInfo';
+import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
+//引入VueOfficeDocx组件
+import VueOfficeDocx from '@vue-office/docx'
+//引入相关样式
+import '@vue-office/docx/lib/index.css'
+//引入VueOfficeExcel组件
+import VueOfficeExcel from '@vue-office/excel'
+//引入相关样式
+import '@vue-office/excel/lib/index.css'
+import pdf from 'vue-pdf'
+import moment from 'moment';
+export default {
+    components: { VueOfficeDocx, VueOfficeExcel, pdf },
+    data() {
+        return {
+            parmas: {
+                id: '',
+                // 1-路赔办结、2-路赔缴费、3-路赔验收
+                type: 1,
+                // 0-不通过、1-通过
+                status: '0',
+                comment: ''
+            },
+            tabsList: [
+                {
+                    label: '办结',
+                    id: 'completion'
+                },
+                {
+                    label: '验收',
+                    id: 'acceptance'
+                },
+                {
+                    label: '缴费',
+                    id: 'payment'
+                },
+            ],
+            activeName: 'completion',
+            loading: false,
+            ruleForm: {
+                doc: {
+                    new_kyjl: [],
+                    new_zfyj: [],
+                    new_xczp: [],
+                    new_tzs: [],
+                    new_pcxy: [],
+                    new_hftzd: [],
+                    new_hfsqs: [],
+                    new_hfzz: [],
+
+                }
+            },
+            columns: [
+                { type: "seq", title: "序号", align: "center", width: 60 },
+                {
+                    title: "名字",
+                    field: "name",
+                    align: "center",
+                },
+                {
+                    title: "单位",
+                    field: "unit",
+                    align: "center",
+                },
+                {
+                    title: "单价",
+                    field: "unitPrice",
+                    align: "center",
+                },
+                {
+                    title: "数量",
+                    field: "count",
+                    align: "center",
+                },
+                {
+                    title: "位置",
+                    field: "no",
+                    align: "center",
+                },
+                {
+                    title: "总价",
+                    field: "subtotal",
+                    align: "center",
+                },
+            ],
+            footerData: [["合计", "", "", "", "", ""]],
+            // 缴费文书列表
+            documentList: [
+                {
+                    code: "new_kyjl",
+                    label: "现场勘查记录",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
+                    // 验收审核
+                    isAcceptance: false
+                },
+                {
+                    code: "new_zfyj",
+                    label: "赔偿义务人证件照",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
+                    // 验收审核
+                    isAcceptance: false
+                },
+                {
+                    code: "new_tyjl",
+                    label: "路产损坏逃逸事件调查记录",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: false,
+                    // 是否是自行恢复
+                    isRecovery: false,
+                    // 是否逃逸
+                    isEscape: true,
+                    // 验收审核
+                    isAcceptance: false
+                },
+                {
+                    code: "new_xczp",
+                    label: "现场照片",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: true,
+                    // 验收审核
+                    isAcceptance: false
+                },
+                {
+                    code: "new_tzs",
+                    label: "赔补偿通知书",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
+                    // 验收审核
+                    isAcceptance: false
+                },
+                {
+                    code: "new_pcxy",
+                    label: "赔补偿协议",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
+                    // 验收审核
+                    isAcceptance: false
+                },
+                {
+                    code: "new_hftzd",
+                    label: "路产恢复通知单",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: true,
+                    // 验收审核
+                    isAcceptance: false
+                },
+                {
+                    code: "new_hfsqs",
+                    label: "自行恢复高速公路路产申请书",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: false,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
+                    // 验收审核
+                    isAcceptance: false
+                },
+                {
+                    code: "new_hfzz",
+                    label: "自行恢复资质上传",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: false,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
+                    // 验收审核
+                    isAcceptance: false
+                },
+                {
+                    code: "new_hfysd",
+                    label: "高速公路路产恢复验收单",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: false,
+                    // 是否是自行恢复
+                    isRecovery: false,
+                    // 是否逃逸
+                    isEscape: false,
+                    // 验收审核
+                    isAcceptance: true,
+                },
+                {
+                    code: "new_pjfyj",
+                    label: "缴费票据复印件",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: false,
+                    // 是否逃逸
+                    isEscape: false,
+                    // 验收审核
+                    isAcceptance: false,
+                    // tab切换的缴费
+                    tabPay: true
+                }
+            ],
+            columns2: [
+                { type: "seq", title: "序号", align: "center", width: 60 },
+                {
+                    title: "文书标题",
+                    field: "label",
+                    align: "center",
+                },
+                {
+                    title: "附件",
+                    slots: { default: "fileList" },
+                    align: "center",
+                },
+                {
+                    title: "状态",
+                    slots: { default: "state" },
+                    align: "center",
+                    width: 100
+                },
+
+                {
+                    title: "操作",
+                    slots: { default: "option" },
+                    align: "center",
+                    width: 250
+
+                },
+            ],
+
+
+            // 下载文件对象
+            fileObj: {
+                id: null,
+                name: null
+            },
+            print: {
+                id: 'print-hz'
+            },
+            fileUrl: '',
+            pdfscale: 1,
+            pageNum: 1,
+            pageTotalNum: 1,
+            pageRotate: 0,
+            perviewFile: false,
+            isInfo: false,
+
+            // 审核表格
+            columns3: [
+                {
+                    title: "时间",
+                    field: "processTime",
+                    align: "center",
+                },
+                {
+                    title: "审核项",
+                    field: "remark",
+                    align: "center",
+                },
+                {
+                    title: "操作人",
+                    field: "userName",
+                    align: "center",
+                },
+                {
+                    title: "审核状态",
+                    field: "processStatus",
+                    align: "center",
+                },
+                {
+                    title: "审核意见",
+                    field: "systemMsg",
+                    align: "center",
+                },
+
+            ],
+
+        };
+    },
+    computed: {
+        // 处理文书显示问题
+        currentDocList() {
+            let arr = this.documentList
+
+            // tab切换的缴费
+            if (this.activeName == 'payment') {
+                arr = this.documentList.filter(t => t.tabPay)
+                return arr
+            }
+            // 验收审核
+            if (this.activeName == 'acceptance') {
+                arr = this.documentList.filter(t => t.isAcceptance)
+                return arr
+            }
+            // 逃逸
+            if (this.ruleForm.isEscape == 1) {
+                arr = this.documentList.filter(t => t.isEscape)
+                return arr
+            }
+            // 缴费
+            if (this.ruleForm.isRecover == 0) {
+                arr = this.documentList.filter(t => t.isRecover)
+                return arr
+            }
+            // 自行恢复
+            if (this.ruleForm.isRecover == 1) {
+                arr = this.documentList.filter(t => t.isRecovery)
+                return arr
+            }
+            return arr
+        },
+        // 编号
+        businessNo() {
+            // 去掉工单id的XC  然后再用正则匹配字母可得到 公司缩写
+            let abbreviation = this.ruleForm?.businessId?.substring(2).match(/[a-zA-Z]+/g);
+            //  时间
+            let time = moment(this.ruleForm.createTime).format('YYMMDD')
+            // 第几个工单  用时间去切割开  例："XCSTCS102892024061301".split('20240613') 得到 ['XCSTCS10289', '01']
+            let num = this.ruleForm?.businessId?.split(moment(this.ruleForm.createTime).format('YYYYMMDD'))[1]
+            let No = abbreviation + '-' + this.ruleForm.orgId + '-' + time + num
+            return No
+        },
+
+    },
+    mounted() {
+        this.isInfo = false
+        // 查看页
+        if (this.$route.query.type == 'info') {
+            this.isInfo = true
+        }
+        this.getData()
+    },
+
+    methods: {
+
+        submitFn() {
+            this.$confirm(`确认${this.parmas.status == 1 ? '通过' : '不通过'}审核吗?`, "提示", {
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                type: "warning",
+            })
+                .then(() => {
+
+
+                    this.parmas.id = this.ruleForm.id;
+
+
+                    // 1-路赔办结、2-路赔缴费、3-路赔验收
+                    switch (this.activeName) {
+                        case 'completion':
+                            this.parmas.type = 1
+                            break;
+                        case 'payment':
+                            this.parmas.type = 2
+                            break;
+                        case 'acceptance':
+                            this.parmas.type = 3
+                            break;
+
+                        default:
+                            break;
+                    }
+
+                    approval(this.parmas)
+                        .then((res) => {
+                            let { code, msg } = res;
+                            if (code == 200) {
+                                this.$message({
+                                    message: msg,
+                                    type: "success",
+                                });
+                                this.$router.go(-1)
+                            }
+                        })
+
+                })
+        },
+
+        footerMethod() {
+            // 接收二维数组
+            return this.footerData;
+        },
+
+        //获取初始化数据
+        async getData() {
+            this.loading = true
+            let { data } = await detailTReportClaimInfo(this.$route.query.id)
+            this.currentCompanyId = data.companyId
+            // 避免doc为null
+            data.doc = data.doc || this.ruleForm.doc
+            this.ruleForm = data
+
+            // 是否逃逸 默认否
+            this.ruleForm.isEscape = this.ruleForm.isEscape || '0'
+            // 是否自行恢复
+            this.ruleForm.isRecover = this.ruleForm.isEscape || '0'
+
+            if (data.doc) {
+                let doc = data.doc
+
+                this.documentList.map(t => {
+
+
+
+                    // 如果有该文书  就改变状态
+                    if (doc[t.code] && doc[t.code].length > 0) {
+                        t.state = 1;
+                        t.fileList = doc[t.code]
+                        // 用来发请求的数据
+                    } else {
+                        t.fileList = []
+                    }
+                })
+
+
+
+            }
+
+            // 这个接口请求回来的字段是不带 new_ 的  请求的是在线编辑数据
+            let res = await getAllDocData(this.$route.query.id)
+            for (let key2 in res.data) {
+                if (res.data[key2]) {
+                    // 处理赔补偿文书状态
+                    this.documentList.map((t) => {
+                        if (t.code.replace('new_', '') == key2) {
+                            t.state = 1;
+                        }
+                    });
+                }
+            }
+
+            //   处理清单总计
+            let num = 0;
+            this.ruleForm.lossesInfoList?.map((t) => {
+                num += Number(t.subtotal);
+            });
+            this.footerData[0][5] = num;
+            this.loading = false
+
+        },
+
+        // 在线预览
+        handlePreviewDoc({ id, fileUrl, fileName }) {
+            this.fileObj.id = id
+            this.fileObj.name = fileName
+            this.fileUrl = process.env.VUE_APP_BASE_API + fileUrl
+            this.pdfscale = 1
+            this.perviewFile = true
+            this.pageNum = 1
+        },
+
+        // 附件下载
+        downloadFn() {
+            this.downloadGet(`/roadProducts/attach/download/count/${this.fileObj.id}`, this.fileObj.name);
+        },
+
+        // 滚动翻页
+        handleScroll(e) {
+            if (this.fileUrl.split('.')[1] != 'pdf') return
+            if (e.target.scrollTop === 0 && this.pageNum > 1) {
+                this.pageNum = this.pageNum - 1
+                const scrollContainer = this.$refs.scrollContainer;
+                scrollContainer.scrollTo(0, 50);
+
+            }
+            if (this.pageNum >= this.pageTotalNum) return
+            const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
+            if (bottomOfContainer) {
+                this.pageNum = this.pageNum + 1
+                const scrollContainer = this.$refs.scrollContainer;
+                scrollContainer.scrollTo(0, 50);
+
+            }
+        },
+        // 打印
+        pdfPrintAll() {
+            if (this.fileUrl.split('.')[1] == 'pdf') {
+                this.$nextTick(() => {
+                    this.$refs.pdf.print()
+                })
+            }
+        },
+        // 放大
+        zoomIn() {
+            if (this.pdfscale > 1.7) return
+            this.pdfscale += 0.1
+        },
+        // 缩小
+        zoomOut() {
+            if (this.pdfscale < 0.7) return
+            this.pdfscale -= 0.1
+        },
+        // 页面顺时针翻转90度。
+        clock() {
+            this.pageRotate += 90
+        },
+        // 页面逆时针翻转90度。
+        counterClock() {
+            this.pageRotate -= 90
+        },
+        // 上一页
+        prePage() {
+            let page = this.pageNum
+            page = page > 1 ? page - 1 : this.pageTotalNum
+            this.pageNum = page
+        },
+
+        // 下一页
+        nextPage() {
+            let page = this.pageNum
+            page = page < this.pageTotalNum ? page + 1 : 1
+            this.pageNum = page
+        },
+
+    },
+};
+</script>
+
+
+<style lang="scss" scoped>
+// 在线编辑弹窗样式
+.process_orders_dialog ::v-deep .el-dialog__body {
+    padding: 15px 35px;
+    border-top: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.process_orders_dialog ::v-deep .el-form-item {
+    margin-bottom: 15px;
+
+}
+
+.details_view {
+    padding: 15px;
+    background-color: #ecf0f4;
+    min-height: 100vh;
+
+    .tabs {
+        display: flex;
+        align-items: center;
+        padding: 10px 20px 30px;
+
+        .tab_item {
+            padding: 5px 35px;
+            border: 1px solid #eee;
+            cursor: pointer;
+
+            &:first-child {
+                border-top-left-radius: 8px;
+                border-bottom-left-radius: 8px;
+            }
+
+            &:last-child {
+                border-top-right-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+        }
+    }
+
+
+
+    .card {
+        background: #ffffff;
+        box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
+        border-radius: 4px;
+        padding-bottom: 15px;
+        font-size: 14px;
+        margin-bottom: 25px;
+
+
+        .title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            min-width: 88px;
+            max-width: 150px;
+            height: 32px;
+            background: #fdeae3;
+            border-radius: 4px;
+            border-bottom-right-radius: 30px;
+            text-align: center;
+            line-height: 32px;
+            padding-right: 20px;
+            position: relative;
+
+            &::before {
+                display: block;
+                content: "";
+                width: 3px;
+                height: 14px;
+                background: #ff7800;
+                border-radius: 1px;
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+        }
+
+    }
+}
+</style>

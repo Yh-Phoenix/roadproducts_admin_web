@@ -16,3 +16,14 @@ export function saveDoc(data,{ businessId, docCode }) {
         data
     })
 }
+
+// 路赔-保存提交  路赔办结|路赔缴费|路赔验收
+export function submitDoc(data) {
+    return request({
+        url: `roadProducts/tReportClaimInfo/submit`,
+        method: 'post',
+        data
+    })
+}
+
+

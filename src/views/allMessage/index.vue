@@ -795,6 +795,7 @@ export default {
     },
   },
   mounted() {
+
   },
   created() {
     this.$nextTick(() => {
@@ -917,10 +918,17 @@ export default {
         },
       ]
     }
-      this.getData();
+
+    new Promise((res,rej)=>{
+      this.getData(res);
+    }).then(res=>{
       if (this.$route.query.id) {
         this.getInfo(this.$route.query.id, true)
       }
+    })
+
+    
+  
     });
   },
   methods: {
@@ -1109,11 +1117,11 @@ export default {
 
     // 获取详情
     getInfo(id, fromMessageNotification = false) {
-      this.readFn(id)
+      // this.readFn(id)
 
       // 找到当前对象
       let item = this.announcementMessageList.find(t => t.id == id)
-      // console.log(item);
+      console.log(item);
 
       // 如果是文档新增文件的消息 就直接预览 不需要打开详情
       if (item.businessType == 'NEW_FILE') {
@@ -1332,7 +1340,7 @@ export default {
       }
       
     },
-    async getData() {
+    async getData(cb) {
       this.tableData.loading = true;
       this.tableData2.loading = true;
 
@@ -1377,6 +1385,7 @@ export default {
       // this.businessMessages = res2.rows;
 
       // this.tableData.columnsDataList = res.rows;
+      cb && cb()
     },
 
     // 获取部门列表

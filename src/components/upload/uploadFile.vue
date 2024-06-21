@@ -2,8 +2,8 @@
   <div class="uploadStyle" v-if="loading">
     <!-- hideList 是否显示已上传文件列表 -->
     <el-upload :ref="objKey || ''" :class="{ 'new_style_class': atmParams.newStyleClass }" class="upload-demo"
-      :show-file-list="!atmParams || !atmParams.hideList" :action="actionUrl" :headers="headersToken" name="file" multiple
-      enctype="multipart/form-data" :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData"
+      :show-file-list="!atmParams || !atmParams.hideList" :action="actionUrl" :headers="headersToken" name="file"
+      multiple enctype="multipart/form-data" :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData"
       :accept="atmAccepts" :before-upload="beforeUpload" :on-preview="imagePreview" :on-remove="removeImage"
       :on-success="isSuccess" :on-exceed="handleExceed">
       <slot v-if="atmParams && atmParams.replaceBtn"></slot>
@@ -37,7 +37,7 @@ export default {
         // 附件上传额外参数
         // jobTypeCode: "",
         // objectId: "",
-        rId: (this.objParams && this.objParams.rId)||''
+        // rId: this.objParams && this.objParams.rId
       },
       atmParams: {},
       atmLimit: 2,
@@ -47,7 +47,7 @@ export default {
       imgList: [], // 组装后的图片顺序
       selectId: '',
       loading: false,
-      companyId1:null
+      companyId1: null
     };
   },
   props: {
@@ -65,7 +65,7 @@ export default {
     keyId: {
       type: String,
     },
-    companyId:{
+    companyId: {
       type: Number,
     },
     ParamsAtmLimit: {
@@ -74,7 +74,7 @@ export default {
   },
   // 监听父组件是否传参进来
   watch: {
-    companyId:{
+    companyId: {
       handler(newVal, oldVal) {
         this.companyId1 = newVal;
       },
@@ -83,6 +83,10 @@ export default {
       handler(newVal, oldVal) {
         if (newVal) {
           this.atmParams = newVal
+          this.atmData = {}
+          if (newVal.rId) {
+            this.atmData = {rId:newVal.rId}
+          }
         }
       },
       deep: true,
@@ -234,4 +238,3 @@ export default {
   color: #ffffff !important;
 }
 </style>
-

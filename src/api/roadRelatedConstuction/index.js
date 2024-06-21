@@ -84,6 +84,16 @@ export function updateStatus(data) {
     data: data
   })
 }
+
+// 更新状态(工单审核)
+export function reviewSubmit(data) {
+  return request({
+    url: 'roadProducts/roadConstruct/reviewSubmit',
+    method: 'post',
+    data: data
+  })
+}
+
 // 统计分析-项目数、赔偿收入
 export function tatisticsTotal(data) {
   return request({

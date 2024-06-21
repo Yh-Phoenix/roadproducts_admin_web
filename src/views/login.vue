@@ -115,7 +115,8 @@ export default {
         pageNum: 1,
         pageSize: 1000,
         isRead: 0,
-        businessType: 'NEW_FILE'
+        // businessType: 'NEW_FILE'
+        queryType:1
       })
 
       // console.log(data.rows);
