@@ -45,7 +45,7 @@
             >查看回放
               </el-button> -->
           <el-button style="margin-right: 10px" type="warning" size="mini"
-            v-if="detailInfo.status == 3 || detailInfo.status == 4" @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
+            v-if="(detailInfo.status == 3 || detailInfo.status == 4) && hasTrack" @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
         </div>
       </div>
 
@@ -754,12 +754,13 @@
 import { gettReportRoadInfo, reqjt } from "@/api/roadSecurity/index.js";
 import { gettVehicleInfo } from "@/api/common.js";
 import { fallbackInformation } from '@/api/clearanceRescue/index.js'
-
+import {  searchStory} from "@/api/home.js";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
   components: { VideoPreview },
   data() {
     return {
+      hasTrack:false,//是否有轨迹
       // 回退记录
       fallbackInfoData: [],
       // 旧系统导入数据
@@ -948,6 +949,11 @@ export default {
         }
       });
       this.detailInfo = res.data;
+
+
+        // 判断该车辆是否有轨迹
+      const trackList = await searchStory({relationId:res.data.id,type:"1",pageSize:100})
+      if(trackList.rows.length>0) this.hasTrack = true
 
       // <存在的问题:工单回退了重新跑 有时候nodelist里面的数据没有清空 所以需要根据childList外层字段判断有没有该类型
       // 要展示的数据集合
