@@ -1,5 +1,5 @@
 <template>
-  <div class="form">
+  <div class="form" style="padding: 15px;">
     <div class="title">文书填报预览：</div>
     <el-form :model="ruleForm1" label-width="140px" ref="ruleForm1" class="demo-ruleForm">
 
@@ -575,6 +575,8 @@ export default {
     this.getData()
 
     this.activeIndex = this.$route.query.activeIndex || this.activeIndex
+
+    console.log(this.$route.query.docList);
 
   },
   methods: {
