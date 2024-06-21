@@ -118,7 +118,7 @@
 
                         <template #option="{ row }">
                             <el-row>
-                                <span style="color: #087cd4;cursor: pointer;">预览</span>
+                                <span @click="toShowView(row)" style="color: #087cd4;cursor: pointer;">预览</span>
                             </el-row>
 
 
@@ -599,6 +599,18 @@ export default {
     },
 
     methods: {
+
+        toShowView(row){
+           
+            let docList = this.currentDocList.map(t=>t.code)
+            this.$router.push({
+                path:'/compensationManagement/showDoc',
+                query:{
+                    id:this.ruleForm.businessId,
+                    docList
+                }
+            })
+        },
 
         submitFn() {
             this.$confirm(`确认${this.parmas.status == 1 ? '通过' : '不通过'}审核吗?`, "提示", {

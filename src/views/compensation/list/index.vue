@@ -152,13 +152,13 @@
 
               <el-col :span="6">
                 <span @click="toPaymentView(row)"
-                  :style="{ color: [0, 3, '0', '3'].includes(row.payoutStatus) ? '#1d8abb' : undefined }"
+                  :style="{ color: row.completeStatus==2 && [0, 3, '0', '3'].includes(row.payoutStatus) ? '#1d8abb' : undefined }"
                   class="click-sapn">缴费</span>
               </el-col>
 
               <el-col :span="6">
                 <span @click="toAcceptanceView(row)"
-                  :style="{ color: [0, 3, '0', '3'].includes(row.acceptanceStatus) ? '#1d8abb' : undefined }"
+                  :style="{ color:  row.completeStatus==2 && [0, 3, '0', '3'].includes(row.acceptanceStatus) ? '#1d8abb' : undefined }"
                   class="click-sapn">验收</span>
               </el-col>
 

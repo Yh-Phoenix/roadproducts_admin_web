@@ -145,6 +145,20 @@ export const constantRoutes = [
     ]
   },
 
+    // 文书预览页
+    {
+      path: '/compensationManagement/showDoc',
+      component: Layout,
+      redirect: 'details',
+      children: [
+        {
+          path: '/compensationManagement/showDoc',
+          component: () => import('@/views/compensation/showDoc'),
+        },
+      ]
+    },
+  
+
 
 
   // 赔补偿打印页
