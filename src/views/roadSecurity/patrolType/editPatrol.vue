@@ -76,7 +76,7 @@
         <el-row>
           <el-col :span="6">
             <el-form-item label="巡查日期" prop="patrolDate">
-              <el-date-picker @change="dateChange" v-model="ruleForm.patrolDate" value-format="yyyy-MM-dd" type="date"
+              <el-date-picker disabled @change="dateChange" v-model="ruleForm.patrolDate" value-format="yyyy-MM-dd" type="date"
                 placeholder="选择巡查日期">
               </el-date-picker>
             </el-form-item>
@@ -107,7 +107,7 @@
 
           <el-col :span="6">
             <el-form-item label="签发次数" prop="signNum">
-              <el-select @change="() => (this.ruleForm.patrolTimesName = [])" v-model="ruleForm.signNum"
+              <el-select disabled @change="() => (this.ruleForm.patrolTimesName = [])" v-model="ruleForm.signNum"
                 placeholder="请选择">
                 <el-option v-for="item in qfcsList" :key="item.userId" :label="item.nickName"
                   :value="item.userId"></el-option>
@@ -119,7 +119,7 @@
 
           <el-col :span="6">
             <el-form-item label="巡查趟次名称" prop="patrolTimesName">
-              <el-select @change="setLentQfcs" v-model="ruleForm.patrolTimesName" multiple placeholder="请选择">
+              <el-select disabled @change="setLentQfcs" v-model="ruleForm.patrolTimesName" multiple placeholder="请选择">
                 <el-option v-for="item in qfcsNameList" :key="item.userId" :label="item.nickName" :value="item.nickName"
                   :disabled="item.disabled"></el-option>
               </el-select>
@@ -490,14 +490,27 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="6" style="padding-right: 15px">
-            <el-form-item label-width="200px" label="车辆运行和设备器材使用情况">
-              <el-input v-model="ruleForm.childList[0].healthDesc" placeholder="请输入内容"></el-input>
+          <el-col :span="6" >
+            <el-form-item  label="车辆情况">
+              <div style="width: 76%">
+              <el-input v-model="ruleForm.childList[0].vehicleDesc" placeholder="请输入内容"></el-input>
+              </div>
             </el-form-item>
           </el-col>
         </el-row>
 
+        
+
         <el-row>
+
+          <el-col :span="6" >
+            <el-form-item  label="设备情况">
+              <div style="width: 76%">
+              <el-input v-model="ruleForm.childList[0].equipmentDesc" placeholder="请输入内容"></el-input>
+              </div>
+            </el-form-item>
+          </el-col>
+
           <el-col :span="6">
             <el-form-item label="加油情况" prop="refuelDesc">
               <div style="width: 76%" :data-unit="'L'" class="after_unit">
