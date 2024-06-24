@@ -146,13 +146,13 @@
           <el-row style="width: 50%;margin-bottom: 10px;">
 
 
-            <el-col :span="3">
+            <!-- <el-col :span="3">
               <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
-            </el-col>
-            <el-col :span="3">
+            </el-col> -->
+            <!-- <el-col :span="3">
               <el-button type="primary" @click="handleDelete(deleteList)"
                 v-hasPermi="['clearanceRescue:query:remove']">删除</el-button>
-            </el-col>
+            </el-col> -->
             <el-col :span="3">
               <el-button type="primary" @click="exportDoc" v-hasPermi="['clearanceRescue:query:export']">导出</el-button>
             </el-col>
@@ -220,7 +220,7 @@
                 <el-button type="text" @click="handleFallback(row)"
                   v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
               </el-col> -->
-              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7,].includes(Number(row.status))">
+              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 7,].includes(Number(row.status))">
                 <el-button type="text" @click="handleEdit(row)">修改</el-button>
               </el-col>
               <el-col :span="8" v-if="[0, 1, 2, 3, 4, 5, 7].includes(Number(row.status)) && !row.orderId">
@@ -253,7 +253,7 @@
               </el-col>
               <el-col :span="8"
                 v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
-                <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
+                <el-button v-hasPermi="['clearanceRescue:query:isChargeFees']" type="text" @click="handleUpdateFree(row)">更新费用</el-button>
               </el-col>
               <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
                 <el-button @click="toEdit(row)" type="text">回访</el-button>
@@ -867,7 +867,7 @@ export default {
         datas: [],
       },
       columns: [
-        { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
+        // { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
         { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
         {
           title: "单位名称",
