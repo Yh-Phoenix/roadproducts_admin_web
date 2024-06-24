@@ -7,7 +7,7 @@
 
         <div class="order_info">
           <div class="order_base_info">
-            <div class="order_type">{{ ruleForm.accidentType == '1' ? '事故' : ruleForm.accidentType === '0' ? '故障' : ''
+            <div class="order_type">{{ ruleForm.accidentType == '1' ? '事故' :  '故障'
               }}</div>
             <div class="order_num"> 订单编号：{{ ruleForm.businessId }}</div>
           </div>

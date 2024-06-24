@@ -137,8 +137,8 @@
 
                 <template #accidentType="{ row }">
                     <span style="border-radius: 255px; color: #fff; padding: 3px 15px;"
-                        :style="{ backgroundColor: row.accidentType === '1' ? '#D01D1D' : (row.accidentType === '0' ? '#FF7D00' : '') }">
-                        {{ row.accidentType === '1' ? '事故' : (row.accidentType === '0' ? '故障' : '') }}
+                        :style="{ backgroundColor: row.accidentType === '1' ? '#D01D1D' : '#FF7D00' }">
+                        {{ row.accidentType === '1' ? '事故' : '故障' }}
                     </span>
                 </template>
                 <template #status="{ row }">
@@ -426,6 +426,51 @@ export default {
                         .catch(() => { });
                 })
                 .catch(() => { });
+        },
+        // 回退方法
+        handleFallback(data) {
+            this.$confirm(`此操作将回退${data.businessId}该工单, 是否继续?`, "提示", {
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                type: "warning",
+            })
+                .then(() => {
+                    this.$prompt(`请填写回退原因?`, "提示", {
+                        confirmButtonText: "确定",
+                        cancelButtonText: "取消",
+                        inputValidator: (value) => {
+                            if (!value) {
+                                return "回退原因不能为空";
+                            }
+                        },
+                    })
+                        .then(({ value }) => {
+                            workOrderFallback({
+                                businessId: data.businessId,
+                                returnReason: value,
+                                businessType: "XC",
+                                rId: data.id
+                            }).then((res) => {
+                                this.getData();
+                                this.$message({
+                                    message: "已回退",
+                                    type: "success",
+                                });
+                            });
+                        })
+                        .catch(() => { });
+                })
+                .catch(() => { });
+        },
+        // 打印页
+        handlePrint(data, type) {
+            this.$router.push({
+                path: "roadSecurityPrint",
+                query: {
+                    id: data.id,
+                    type,
+                },
+            });
         },
         handleDetail(data, type) {
             this.$router.push({

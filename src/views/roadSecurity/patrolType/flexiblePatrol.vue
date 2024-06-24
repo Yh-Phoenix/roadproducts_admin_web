@@ -137,8 +137,8 @@
 
                 <template #accidentType="{ row }">
                     <span style="border-radius: 255px; color: #fff; padding: 3px 15px;"
-                        :style="{ backgroundColor: row.accidentType === '1' ? '#D01D1D' : (row.accidentType === '0' ? '#FF7D00' : '') }">
-                        {{ row.accidentType === '1' ? '事故' : (row.accidentType === '0' ? '故障' : '') }}
+                        :style="{ backgroundColor: row.accidentType === '1' ? '#D01D1D' : '#FF7D00' }">
+                        {{ row.accidentType === '1' ? '事故' :  '故障'  }}
                     </span>
                 </template>
                 <template #status="{ row }">

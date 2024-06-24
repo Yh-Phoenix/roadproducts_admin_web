@@ -87,7 +87,6 @@
       detailInfo.nodeList.find(item => item.patrolType == t.value).patrolAnomalyDesc : '正常' }}</td>
 
             <td v-if="t.label == '交通事故'" colspan="4" class="text_left">
-              {{ }}
               {{ detailInfo.nodeList && (detailInfo.nodeList.find(item => item.patrolType == t.value)) ?
       detailInfo.nodeList.find(item => item.patrolType == t.value).patrolAnomalyDesc : '正常' }}
             </td>
@@ -232,7 +231,7 @@ export default {
       let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM + 'm' : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + 'm' + '--k' + item.endLocationKm + '+' + item.endLocationM + 'm' : item.mileageDesc
 
       // 设置巡查路段
-      this.detailInfo.roadDescStr = locationDesc + item.roadDirectionDesc + '巡查'
+      this.detailInfo.roadDescStr = locationDesc + (item.roadDirectionDesc || '') + '巡查'
       //  console.log(this.detailInfo.roadDescStr);
 
     }
@@ -252,7 +251,7 @@ export default {
         item.patrolType = 18
         item.patrolTypeDesc = '事故'
         // 备注(对应小程序的异常说明)
-        item.patrolAnomalyDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故,需前往确认情况。`
+        item.patrolAnomalyDesc = `${moment(item.time).format('hh:mm')}${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故,${item.clearanceRescueId ? '有' : '未'}造成路产损坏。`
       }
       // if (item.eventType == 2) {
       //   item.patrolType = 3
@@ -262,14 +261,24 @@ export default {
 
       // }
 
+      if (![1, '1', 2, '2'].includes(item.eventType)) {
+        item.patrolAnomalyDesc = `${moment(item.time).format('hh:mm')}发现${item.roadDesc}${item.roadDirectionDesc}方向${locationDesc}处${item.patrolAnomalyDesc || ''}`
+      }
+
     });
 
 
 
-    if ([1, 3, '1', '3'].includes(this.detailInfo.patrolType)) {
+    if ([1, '1'].includes(this.detailInfo.patrolType)) {
       // 拼接机动巡查节点
       this.setNodeList()
     }
+
+    if ([3, '3'].includes(this.detailInfo.patrolType)) {
+      // 拼接调度巡查节点
+      this.setNodeList2()
+    }
+
 
 
 
@@ -298,18 +307,83 @@ export default {
       }
     })
 
-    console.log(this.detailInfo);
+    // console.log(this.detailInfo);
   },
 
   methods: {
 
+    // 设置调度巡查节点
+    setNodeList2() {
+      let obj = this.detailInfo
+      if (obj.qfrqTime) {
+        let text = `接值班人员${obj.signer}通知，${obj.patrolRoadName}-${obj.patrolDirection}方向-${obj.locationKm}+${obj.locationM}发现车辆${obj.accidentType === '1' ? '事故' : '故障'}。`
+        let node = {
+          time: obj.qfrqTime,
+          text
+        }
+        this.jdNodeList.push(node)
+      }
+
+      if (obj.startTime) {
+        let node = {
+          time: obj.startTime,
+          text: `${obj.orgDesc}出车赶往现场`
+        }
+        this.jdNodeList.push(node)
+      }
+
+      if (obj.ddTime) {
+        let node = {
+          time: obj.ddTime,
+          text: '到达现场。'
+        }
+        this.jdNodeList.push(node)
+      }
+
+
+
+      if (obj.childList && obj.childList[0] && obj.childList[0].nodeList && obj.childList[0].nodeList.length > 0) {
+
+        obj.childList[0].nodeList.map(t => {
+
+          let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+
+          // 是否创建路赔工单
+          let node = {
+            time: t.createTime,
+            text: `
+      报值班人员${obj.signer},现场具体情况为${t.trafficTypeDesc},占用车道为${t.occupancyLaneDesc},${t.roadClaimId ? '有' : '未'}造成路产损坏。
+      `
+
+          }
+          this.jdNodeList.push(node)
+
+
+        })
+
+      }
+
+
+      if (obj.endTime) {
+        let node = {
+          time: obj.endTime,
+          text: `报值班人员${obj.signer},车辆${obj.accidentType === '1' ? '事故' : '故障'}事件处置完毕。`
+        }
+        this.jdNodeList.push(node)
+      }
+
+
+    },
+
     // 设置机动巡查节点
     setNodeList() {
       let obj = this.detailInfo
+
       if (obj.qfrqTime) {
+        let text = `接值班人员${obj.signer}通知，对${obj.patrolRoadName}-${obj.patrolDirection}方向-${obj.locationKm}+${obj.locationM}进行巡查。`
         let node = {
           time: obj.qfrqTime,
-          text: '派发工单'
+          text
         }
         this.jdNodeList.push(node)
       }
@@ -330,24 +404,39 @@ export default {
       }
 
       if (obj.childList && obj.childList[0] && obj.childList[0].nodeList && obj.childList[0].nodeList.length > 0) {
+
         obj.childList[0].nodeList.map(t => {
           // 是否有创建调度任务
-          if (t.clearanceRescueId) {
-            let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+          // if (t.clearanceRescueId) {
+          //   let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+          //   let node = {
+          //     time: t.createTime,
+          //     text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生路产损坏，已创建路产赔补偿工单，请前往补充完善。`
+          //   }
+          //   this.jdNodeList.push(node)
+
+          // }
+
+          let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+          // 选了事故
+          if (t.eventType == 1) {
+            // 是否创建路赔工单
             let node = {
               time: t.createTime,
-              text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生路产损坏，已创建路产赔补偿工单，请前往补充完善。`
+              text: `
+              ${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生交通事故，${t.roadClaimId ? '有' : '未'}造成路产损坏,${t.clearanceRescueId ? '已通知信息监控中心。' : ''}
+              由于${t.trafficTypeDesc},占用车道为${t.occupancyLaneDesc},预计恢复通行时间为${t.resumptionTraffic}。
+              `
+
             }
             this.jdNodeList.push(node)
-
-          }
-
-          // 是否创建路赔工单
-          if (t.roadClaimId) {
-            let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+          } else {
+            // 巡查异常选择
             let node = {
               time: t.createTime,
-              text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生事故，已创建调度任务，请前往补充完善。`
+              text: `
+              发现${t.roadDesc}${t.roadDirectionDesc}方向${locationDesc}处${t.patrolAnomalyDesc}。
+              `
 
             }
             this.jdNodeList.push(node)
