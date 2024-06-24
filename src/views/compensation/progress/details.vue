@@ -182,8 +182,8 @@
             </div>
 
             <div class="btn" style="display: flex;justify-content: center;">
-                <el-button @click="$router.go(-1)">取消</el-button>
-                <el-button @click="submitFn" type="primary">确定</el-button>
+                <el-button @click="$router.go(-1)"> {{ isInfo ? '返回' : '取消' }} </el-button>
+                <el-button v-if="!isInfo" @click="submitFn" type="primary">确定</el-button>
             </div>
         </el-form>
 
@@ -600,13 +600,13 @@ export default {
 
     methods: {
 
-        toShowView(row){
-           
-            let docList = this.currentDocList.map(t=>t.code)
+        toShowView(row) {
+
+            let docList = this.currentDocList.map(t => t.code)
             this.$router.push({
-                path:'/compensationManagement/showDoc',
-                query:{
-                    id:this.ruleForm.businessId,
+                path: '/compensationManagement/showDoc',
+                query: {
+                    id: this.ruleForm.businessId,
                     docList
                 }
             })
