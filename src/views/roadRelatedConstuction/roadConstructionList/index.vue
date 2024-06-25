@@ -101,19 +101,19 @@
             <el-col :span="6" v-if="row.status == 0 || row.status == 1">
               <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
             </el-col>
-            <el-col :span="12" v-if="row.status == 0 || row.status == 1">
+            <el-col :span="12" v-if="[1, '1', 4, '4'].includes(row.status)">
               <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
                 @click="toMaterialUploadDetails(row)" class="click-sapn">待材料上传</span>
             </el-col>
 
             <!-- 集团审核 -->
-            <el-col :span="6" v-if="row.status == 3">
+            <el-col :span="6" v-if="[3, '3', 6, '6', 9, '9'].includes(row.status)">
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']"
                 @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
             </el-col>
 
             <!-- 子集团审核 -->
-            <el-col :span="6" v-if="row.status == 8">
+            <el-col :span="6" v-if="[2, '2', 5, '5', 8, '8'].includes(row.status)">
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList2']"
                 @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
             </el-col>
@@ -122,7 +122,7 @@
               <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
                 class="click-sapn">回退</span>
             </el-col>
-            <el-col :span="12" v-if="row.status == 6">
+            <el-col :span="12" v-if="row.status == 7">
               <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
                 @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
             </el-col>
@@ -150,10 +150,8 @@
           <el-row>
             <el-col :span="24">
               <el-form-item label="监管部门：" prop="regulatoryDeptId">
-                <el-cascader style="width: 100% !important;"
-                  placeholder="请选择监管中队"
-                  v-model="ruleForm.regulatoryDeptId" popper-class="cascader" ref="cascader" :key="cascaderKey"
-                  :options="regulatoryDeptList"
+                <el-cascader style="width: 100% !important;" placeholder="请选择监管中队" v-model="ruleForm.regulatoryDeptId"
+                  popper-class="cascader" ref="cascader" :key="cascaderKey" :options="regulatoryDeptList"
                   :props="{ value: 'id', checkStrictly: true, emitPath: false, multiple: true }"
                   expand-trigger="hover"></el-cascader>
               </el-form-item>
@@ -284,7 +282,7 @@
 
 <script>
 import { materialSubmit, saveRoadConstruct, getRoadConstructList, removeWorkOrder, returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
-import { getDeptList, getDeptListByUser, workOrderFallback, getDepartmentTree ,noFilterDepartmentList} from "@/api/common.js";
+import { getDeptList, getDeptListByUser, workOrderFallback, getDepartmentTree, noFilterDepartmentList } from "@/api/common.js";
 import moment from 'moment';
 import MonthReport from '../MonthReport/index'
 const upload = () => import("@/components/upload/uploadFile");
@@ -383,7 +381,7 @@ export default {
       },
 
       activeName: 'sllb',
-      statusColorArr: ['#FFC656', '#EE2626', '', '#E78911', '#33B388', '', '', '', '#E78911'],
+      statusColorArr: ['#ee2626', '#1890ff', '#ffc656', '#ffc656', '#1890ff', '#ffc656', '#ffc656', '#33b388', '#ffc656', '#ffc656', '#33b388'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       // 当前复选框选中数据的id
