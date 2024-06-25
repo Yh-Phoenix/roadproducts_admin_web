@@ -3,7 +3,7 @@
         <el-form :model="ruleForm" label-width="160" ref="ruleForm">
             <div class="tabs" v-if="!isInfo">
                 <div class="tab_item" @click="activeName = item.id"
-                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : '#fff' }"
+                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' :ruleForm.completeStatus!=1?'red':'#fff' }"
                     v-for="(item, i) in tabsList" :key="item.id"
                     v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费'">{{
         item.label }}</div>
@@ -63,7 +63,7 @@
                 </el-row>
             </div>
 
-            <div class="card" style="padding: 25px;">
+            <div class="card" style="padding: 25px;" v-if="isInfo">
                 <el-form-item label="是否逃逸" prop="isEscape">
                     <el-radio v-model="ruleForm.isEscape" label="1">是</el-radio>
                     <el-radio v-model="ruleForm.isEscape" label="0">否</el-radio>
@@ -323,7 +323,7 @@ export default {
             documentList: [
                 {
                     code: "new_kyjl",
-                    label: "现场勘查记录",
+                    label: "高速公路路产赔（补）偿事件现场勘查记录",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -336,7 +336,7 @@ export default {
                 },
                 {
                     code: "new_zfyj",
-                    label: "赔偿义务人证件照",
+                    label: "高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -349,7 +349,7 @@ export default {
                 },
                 {
                     code: "new_tyjl",
-                    label: "路产损坏逃逸事件调查记录",
+                    label: "高速公路路产损坏逃逸事件调查记录",
                     state: 0,
                     // 是否缴费
                     isRecover: false,
@@ -362,7 +362,7 @@ export default {
                 },
                 {
                     code: "new_xczp",
-                    label: "现场照片",
+                    label: "高速公路事件现场照片",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -375,7 +375,7 @@ export default {
                 },
                 {
                     code: "new_tzs",
-                    label: "赔补偿通知书",
+                    label: "高速公路路产赔（补）偿通知书",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -388,7 +388,7 @@ export default {
                 },
                 {
                     code: "new_pcxy",
-                    label: "赔补偿协议",
+                    label: "高速公路路产赔偿协议",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -401,7 +401,7 @@ export default {
                 },
                 {
                     code: "new_hftzd",
-                    label: "路产恢复通知单",
+                    label: "高速公路恢复通知单",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -453,7 +453,7 @@ export default {
                 },
                 {
                     code: "new_pjfyj",
-                    label: "缴费票据复印件",
+                    label: "高速公路路产赔（补）偿缴费票据复印件",
                     state: 0,
                     // 是否缴费
                     isRecover: true,

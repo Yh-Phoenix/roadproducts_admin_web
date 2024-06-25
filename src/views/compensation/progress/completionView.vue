@@ -266,7 +266,7 @@ export default {
             documentList: [
                 {
                     code: "new_kyjl",
-                    label: "现场勘查记录",
+                    label: "高速公路路产赔（补）偿事件现场勘查记录",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -277,7 +277,7 @@ export default {
                 },
                 {
                     code: "new_zfyj",
-                    label: "赔偿义务人证件照",
+                    label: "高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -288,7 +288,7 @@ export default {
                 },
                 {
                     code: "new_tyjl",
-                    label: "路产损坏逃逸事件调查记录",
+                    label: "高速公路路产损坏逃逸事件调查记录",
                     state: 0,
                     // 是否缴费
                     isRecover: false,
@@ -299,7 +299,7 @@ export default {
                 },
                 {
                     code: "new_xczp",
-                    label: "现场照片",
+                    label: "高速公路事件现场照片",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -310,7 +310,7 @@ export default {
                 },
                 {
                     code: "new_tzs",
-                    label: "赔补偿通知书",
+                    label: "高速公路路产赔（补）偿通知书",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -321,7 +321,7 @@ export default {
                 },
                 {
                     code: "new_pcxy",
-                    label: "赔补偿协议",
+                    label: "高速公路路产赔偿协议",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -332,7 +332,7 @@ export default {
                 },
                 {
                     code: "new_hftzd",
-                    label: "路产恢复通知单",
+                    label: "高速公路恢复通知单",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
