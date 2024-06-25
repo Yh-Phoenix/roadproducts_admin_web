@@ -203,7 +203,7 @@
 
       <!-- 配合信息 -->
       <div class="paifa"
-        v-if="cooperateInformation && cooperateInformation.length > 0 && (!edit || !detailInfo.isDelayedRescue)">
+        v-if="cooperateInformation && cooperateInformation.length > 0 && (!edit || !detailInfo.isDelayedRescue || detailInfo.isDelayedRescue == 0)">
         <div class="title">配合信息</div>
         <div style="padding:16px 0 16px 44px" v-for="c in cooperateInformation" :key="c.id">
 
@@ -268,7 +268,8 @@
 
 
       <!-- 自主救援-清障记事 -->
-      <div class="progress" v-if="detailInfo.rescueType != 2 && (!edit || !detailInfo.isDelayedRescue)">
+      <div class="progress"
+        v-if="detailInfo.rescueType != 2 && (!edit || !detailInfo.isDelayedRescue || detailInfo.isDelayedRescue == 0)">
         <div class="title">流程进度</div>
         <!-- 基础信息 -->
         <div style="padding: 0 20px 20px 20px;">
@@ -277,8 +278,8 @@
             <thead>
               <tr>
                 <th>出车里程(km)</th>
-                <th>到达里程{{ detailInfo.isDelayedRescue ? '(延后救援)' : '' }}(km)</th>
-                <th v-if="detailInfo.isDelayedRescue">延后救援挂起时长(h)</th>
+                <th>到达里程{{ detailInfo.isDelayedRescue == 1 ? '(延后救援)' : '' }}(km)</th>
+                <th v-if="detailInfo.isDelayedRescue == 1">延后救援挂起时长(h)</th>
                 <th>结束里程(km)</th>
                 <th>收车里程(km)</th>
                 <th>行驶里程(km)</th>
@@ -294,7 +295,7 @@
                 <td class='center'>{{ detailInfo.departureMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.arrivedMileage || '-' }}</td>
                 <!-- 挂起时长 -->
-                <td class='center' v-if="detailInfo.isDelayedRescue">{{ gqTime }}</td>
+                <td class='center' v-if="detailInfo.isDelayedRescue == 1">{{ gqTime }}</td>
                 <td class='center'>{{ detailInfo.endMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.collectionMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.totalMileage || '-' }}</td>
@@ -383,7 +384,8 @@
       </div>
 
       <!-- 社会救援 -->
-      <div class="progress" v-else-if="detailInfo.rescueType == 2 && (!edit || !detailInfo.isDelayedRescue)">
+      <div class="progress"
+        v-else-if="detailInfo.rescueType == 2 && (!edit || !detailInfo.isDelayedRescue || detailInfo.isDelayedRescue == 0)">
         <div class="title">流程进度</div>
         <!-- 清障记事 -->
         <div style="padding: 0 20px 20px 20px;">
@@ -562,7 +564,7 @@
       </div>
       <!-- 发票 -->
       <div class="card"
-        v-if="!detailInfo.isDelayedRescue && detailInfo.rescueType != 2 && $route.query.id && (detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList.length > 0)">
+        v-if="detailInfo.isDelayedRescue != 1 && detailInfo.rescueType != 2 && $route.query.id && (detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList.length > 0)">
         <div class="title">发票信息</div>
 
 
@@ -633,7 +635,7 @@
       </div>
       <!-- 审核 -->
       <div class="title_wrap" style="margin-top: 25px;"
-        v-if="!detailInfo.isDelayedRescue && detailInfo.processList && detailInfo.processList.length > 0">
+        v-if="detailInfo.isDelayedRescue != 1 && detailInfo.processList && detailInfo.processList.length > 0">
         <div class="title">审核记录</div>
         <div style="padding: 0 20px 20px 20px;">
           <el-table border :data="detailInfo.processList" style="width: 100%"
@@ -670,7 +672,7 @@
       </div>
 
       <!-- 延后救援流程进度 -->
-      <div class="card" v-if="edit && detailInfo.isDelayedRescue">
+      <div class="card" v-if="edit && detailInfo.isDelayedRescue==1">
         <div class="title">流程信息</div>
 
         <div style="padding: 15px;width: 30%;">
@@ -685,7 +687,7 @@
       </div>
 
       <!-- 延后救援信息 -->
-      <div class="card" v-if="edit && detailInfo.isDelayedRescue">
+      <div class="card" v-if="edit && detailInfo.isDelayedRescue==1">
         <div class="title">延后救援信息</div>
 
         <div style="padding: 15px">
@@ -703,12 +705,8 @@
           <el-row style="margin-top: 15px;">
             <el-col :span="12">
               作业前照片:
-              <el-image 
-                v-for="(item,index) in picUrlArr"
-                :key="index"
-                style="width: 100px; height: 100px"
-                :src="imgUrl+item.fileUrl" 
-                :preview-src-list="[imgUrl+item.fileUrl]">
+              <el-image v-for="(item, index) in picUrlArr" :key="index" style="width: 100px; height: 100px"
+                :src="imgUrl + item.fileUrl" :preview-src-list="[imgUrl + item.fileUrl]">
               </el-image>
             </el-col>
           </el-row>
@@ -794,7 +792,7 @@ export default {
       bRescueLicensePlateList: [],
       // 是否展示窗口
       dialogFormVisible: false,
-      picUrlArr:[],//作业前照片
+      picUrlArr: [],//作业前照片
       // 发票数据
       form: {
         status: "0",
@@ -1250,7 +1248,7 @@ export default {
 
           let status = this.param.status
           // 延后救援的审核  11-同意 2-拒绝
-          if (this.detailInfo.status == 10 && this.detailInfo.isDelayedRescue) {
+          if (this.detailInfo.status == 10 && this.detailInfo.isDelayedRescue==1) {
             status = status == 6 ? 11 : status == 7 ? 2 : status
           }
 
@@ -1384,7 +1382,7 @@ export default {
         this.societyClearRecord.push(obj)
       }
       // 延后救援作业前照片
-      if(res.data.isDelayedRescue){
+      if (res.data.isDelayedRescue==1) {
         this.picUrlArr = res.data.nodeList.find(t => t.rStatus == 2).fileList
       }
 
