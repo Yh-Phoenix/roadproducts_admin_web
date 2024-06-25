@@ -416,7 +416,7 @@ export default {
         // 验证提交
         verifySub() {
             let flag = true
-            this.documentList.map(t => {
+            this.currentDocList.map(t => {
                 if (t.state == 0) {
                     flag = false
                 }
