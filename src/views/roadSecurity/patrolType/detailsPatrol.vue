@@ -430,7 +430,7 @@ export default {
 
         },
 
-  
+
         async getData() {
             this.loading = true
             let { data } = await gettReportRoadInfo(this.$route.query.id);
@@ -442,13 +442,12 @@ export default {
                 this.detailInfo.childList[0].nodeList = []
             }
 
-            // console.log(this.detailInfo);
-            if (this.detailInfo.patrolType == 1) {
+            if (this.detailInfo.patrolType == 1 || this.detailInfo.patrolType == 3) {
                 // 拼接机动巡查节点
                 this.setNodeList()
             }
 
- 
+
 
             let sss = 0;
             if (this.detailInfo.transfer != null) {

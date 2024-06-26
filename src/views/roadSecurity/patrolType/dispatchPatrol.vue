@@ -146,9 +146,7 @@
                         effect="dark">{{ row.statusName
                         }}</el-tag>
                 </template>
-                <template #rwksTime="{ row }">
-                    {{ row.rwksTime + "至" + row.rwjsTime }}
-                </template>
+                
             </vxe-grid>
         </div>
     </div>
@@ -316,10 +314,10 @@ export default {
                     width: 100,
                 },
                 {
-                    title: "起止时间",
-                    slots: { default: "rwksTime" },
+                    title: "签发时间",
+                    field: "qfrqTime",
                     align: "center",
-                    width: 100,
+                    width: 150,
                 },
 
 
