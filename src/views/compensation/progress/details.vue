@@ -2,10 +2,10 @@
     <div class="details_view" v-loading="loading">
         <el-form :model="ruleForm" label-width="160" ref="ruleForm">
             <div class="tabs" v-if="!isInfo">
-                <div class="tab_item" @click="activeName = item.id"
-                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' :ruleForm.completeStatus!=1?'red':'#fff' }"
+                <div class="tab_item" @click="tabClick(item)"
+                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' :!item.isClick?'#d2cece':'#fff' }"
                     v-for="(item, i) in tabsList" :key="item.id"
-                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费'">{{
+                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费'|| (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility ==0)" >{{
         item.label }}</div>
             </div>
             <div class="card">
@@ -259,15 +259,18 @@ export default {
             tabsList: [
                 {
                     label: '办结',
-                    id: 'completion'
+                    id: 'completion',
+                    isClick:false
                 },
                 {
                     label: '验收',
-                    id: 'acceptance'
+                    id: 'acceptance',
+                    isClick:false
                 },
                 {
                     label: '缴费',
-                    id: 'payment'
+                    id: 'payment',
+                    isClick:false
                 },
             ],
             activeName: 'completion',
@@ -599,7 +602,10 @@ export default {
     },
 
     methods: {
-
+        tabClick(e){
+            if(!e.isClick) return
+            this.activeName = e.id
+        },
         toShowView(row) {
 
             let docList = this.currentDocList.map(t => t.code)
@@ -664,15 +670,28 @@ export default {
         async getData() {
             this.loading = true
             let { data } = await detailTReportClaimInfo(this.$route.query.id)
+            // tab栏状态判断
+            if(data.completeStatus ==1){
+                this.tabsList[0].isClick = true
+            }else{
+                if(data.acceptanceStatus == 1){
+                    this.activeName = 'acceptance'
+                    this.tabsList[1].isClick = true
+                }
+                if(data.payoutStatus == 1){
+                    this.tabsList[2].isClick = true
+                    this.activeName = 'payment'
+                }
+            }
             this.currentCompanyId = data.companyId
             // 避免doc为null
             data.doc = data.doc || this.ruleForm.doc
             this.ruleForm = data
 
             // 是否逃逸 默认否
-            this.ruleForm.isEscape = this.ruleForm.isEscape || '0'
+            this.ruleForm.isEscape = data.isEscape || '0'
             // 是否自行恢复
-            this.ruleForm.isRecover = this.ruleForm.isEscape || '0'
+            this.ruleForm.isRecover = data.isRecover || '0'
 
             if (data.doc) {
                 let doc = data.doc
