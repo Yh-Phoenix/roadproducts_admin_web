@@ -82,7 +82,7 @@
             <el-radio @input="$forceUpdate()" v-model="ruleForm.isQualified" label="0">否</el-radio>
           </el-form-item>
         </el-row>
-        <el-row v-if="ruleForm.isRecover == 1">
+        <el-row v-if="ruleForm.isQualified == 0">
           <el-form-item label="是否有整改能力" prop="">
             <el-radio @input="$forceUpdate()" v-model="ruleForm.isRectifyAbility" label="1">是</el-radio>
             <el-radio @input="$forceUpdate()" v-model="ruleForm.isRectifyAbility" label="0">否</el-radio>
