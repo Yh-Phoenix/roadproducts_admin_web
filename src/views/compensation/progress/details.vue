@@ -65,12 +65,12 @@
 
             <div class="card" style="padding: 25px;" v-if="isInfo">
                 <el-form-item label="是否逃逸" prop="isEscape">
-                    <el-radio v-model="ruleForm.isEscape" label="1">是</el-radio>
-                    <el-radio v-model="ruleForm.isEscape" label="0">否</el-radio>
+                    <el-radio v-model="ruleForm.isEscape" disabled label="1">是</el-radio>
+                    <el-radio v-model="ruleForm.isEscape"  disabled label="0">否</el-radio>
                 </el-form-item>
                 <el-form-item v-if="ruleForm.isEscape == 0" label="自行恢复或缴费" prop="isRecover">
-                    <el-radio v-model="ruleForm.isRecover" label="0">缴费</el-radio>
-                    <el-radio v-model="ruleForm.isRecover" label="1">自行恢复</el-radio>
+                    <el-radio v-model="ruleForm.isRecover" disabled label="0">缴费</el-radio>
+                    <el-radio v-model="ruleForm.isRecover" disabled label="1">自行恢复</el-radio>
                 </el-form-item>
             </div>
 
