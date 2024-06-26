@@ -19,6 +19,17 @@ export function workOrderFallback(data) {
   })
 }
 
+// 附件查询列表
+export function attachList(data) {
+  return request({
+    url: `/roadProducts/attach/list`,
+    method: 'POST',
+    params: data,
+    data:{}
+  })
+}
+
+
 
 
 // 获取所有部门的人员和车辆 不需要过滤  不同公司的账号也可以获取(联级数据)
