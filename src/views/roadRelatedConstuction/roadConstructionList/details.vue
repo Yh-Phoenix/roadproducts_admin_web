@@ -308,7 +308,7 @@
 
     <!--    <img :src="img" alt="">-->
     <div>
-      <div class="result" v-if="edit || info">
+      <div class="result" v-if="edit ">
         <div class="title">工单审核</div>
         <div class="edit-container">
           <div v-if="edit">
@@ -318,9 +318,7 @@
               }}</el-button>
 
           </div>
-          <div v-if="info">
-            审核结果：<span>{{ detailInfo.status }}</span>
-          </div>
+   
           <div v-if="edit" style="margin-top: 20px; display: flex">
             <div style="flex-shrink: 0; margin-right: 20px;position: relative;">
               <img src="@/assets/required.png" style="position: absolute;left:-13px" v-if="param.status == '1'" />
@@ -329,10 +327,7 @@
             <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.msg" required>
             </el-input>
           </div>
-          <div v-if="info" style="margin-top: 20px; display: flex">
-            <div style="flex-shrink: 0; margin-right: 20px">审核意见：</div>
-            <span>{{ detailInfo.remark }}</span>
-          </div>
+       
         </div>
       </div>
 
@@ -981,7 +976,7 @@ export default {
 
       // 需要判断是立项阶段还是评审阶段的审核
       this.currentDoc(res.data.status).map(t => {
-        if (doc[t.key] && doc[t.key].length > 0) {
+        if (doc && doc[t.key] && doc[t.key].length > 0) {
           doc[t.key].map(item => {
             item.label = t.label
             item.key = t.key
@@ -1036,7 +1031,7 @@ export default {
       this.$router.go(-1);
     },
     handleSave() {
-      if (this.param.status == '1' && !this.param.remark) {
+      if (this.param.status == '1' && !this.param.msg) {
         this.$message({
           message: '未通过审核需填写审核意见',
           type: "error",
