@@ -41,13 +41,13 @@
             </el-select>
           </el-form-item>
 
-          <el-form-item label="" prop="item">
-            <el-select v-model="formInline.item" placeholder="请所属阶段" clearable>
+          <!-- <el-form-item label="" prop="item">
+            <el-select v-model="formInline.item" placeholder="请选择所属阶段" clearable>
               <el-option v-for="item in itemList" :key="item.id" :label="item.label"
                 :value="item.id">
               </el-option>
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
 
 
           <el-form-item label="创建时间：" prop="establishDate">
