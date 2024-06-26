@@ -101,7 +101,7 @@
             <el-col :span="6" v-if="row.status == 0 || row.status == 1">
               <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
             </el-col>
-            <el-col :span="12" v-if="[1, '1', 4, '4'].includes(row.status)">
+            <el-col :span="12" v-if="[0, '0' ,1, '1', 4, '4'].includes(row.status)">
               <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
                 @click="toMaterialUploadDetails(row)" class="click-sapn">待材料上传</span>
             </el-col>

@@ -147,15 +147,15 @@
       <el-button style="margin-left: 15px;" type="primary" @click="multipleFileDownloads()">下载全部 </el-button>
 
       <div class="imgList">
-       
+
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
           :data="attachDocList">
           <template #materialsRemark="{ row }">
             <el-input v-model="row.remark" placeholder="请输入"></el-input>
           </template>
 
-          <template #record="{row}">
-
+          <template #record="{ row }">
+            <el-button type="text" @click="handleDetail(row)">查看</el-button>
           </template>
 
           <template #option="{ row }">
@@ -322,14 +322,24 @@
       </div>
     </div>
 
+    <el-dialog class="process_orders_dialog" :visible.sync="detailsDialog" size="full" width="55%" :title="recordTitle"
+      top="20vh">
+      <el-button style="margin-bottom: 15px;" icon="el-icon-download" @click="recordMultipleFileDownloads">批量下载</el-button>
+      <vxe-grid @checkbox-all="selectAllCheckboxChange" @checkbox-change="checkboxChange" highlight-hover-row stripe
+        resizable auto-resize max-height="600" :columns="recordColumns" :data="recordData">
+        <template #option="{ row }">
+          <el-button type="text" @click="handleDown(row)">下载 </el-button>
+          <el-button type="text" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
+            v-if="['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览
+          </el-button>
+        </template>
+      </vxe-grid>
 
-    <!-- <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
-      <div>
-        <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: 80vh;" />
-        <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
-        <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+      <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
+        <el-button @click="detailsDialog = false">关闭</el-button>
       </div>
-    </el-dialog> -->
+    </el-dialog>
+
     <el-dialog :title="fileObj.name" :visible.sync="perviewFile" width="50vw">
       <div style="text-align: center;margin-bottom: 10px;">
         <el-button type="primary" @click="downloadFn">
@@ -375,6 +385,7 @@
 </template>
 
 <script>
+import { attachList } from '@/api/common.js'
 import { getRoadInfo, reviewSubmit } from '@/api/roadRelatedConstuction/index.js'
 import { fallbackInformation } from '@/api/clearanceRescue/index.js'
 //引入VueOfficeDocx组件
@@ -482,9 +493,9 @@ export default {
         },
         {
           title: "材料上传记录",
-          field: "record",
+          slots: { default: "record" },
           align: "center",
-          width: 100
+          width: 130
         },
         {
           title: "操作",
@@ -638,7 +649,31 @@ export default {
 
         },
       ],
-
+      // 提交历史记录弹窗
+      detailsDialog: false,
+      // 弹窗标题
+      recordTitle: '',
+      recordColumns: [
+        { type: 'checkbox', width: 50, align: "center" },
+        {
+          title: "文件名称",
+          field: "fileName",
+          align: "center",
+        },
+        {
+          title: "上传时间",
+          field: "createTime",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+      ],
+      recordData: [],
+      loading: false,
+      selectList: []
     };
   },
   computed: {
@@ -650,6 +685,51 @@ export default {
     this.getData()
   },
   methods: {
+    // 多文件下载
+    async recordMultipleFileDownloads() {
+      console.log(this.selectList);
+      this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, this.selectList, this.recordTitle + '.zip')
+    },
+
+    // 复选框选中方法
+    checkboxChange(e) {
+
+      if (e.checked) {
+        this.selectList.push(e.row.id)
+      } else {
+        this.selectList = this.selectList.filter(item => item != e.row.id)
+      }
+    },
+    // 复选框全选方法
+    selectAllCheckboxChange(e) {
+      if (e.checked) {
+        this.selectList = []
+        e.records.map((item) => {
+          this.selectList.push(item.id)
+        })
+      } else {
+        this.selectList = []
+      }
+    },
+
+    // 评审审核阶段的材料上传记录查看
+    async handleDetail(row) {
+      this.detailsDialog = true
+      this.recordTitle = row.label
+      let param = {
+        rId: row.rid
+      }
+
+      console.log(row0);
+
+      this.loading = true
+      let { rows } = await attachList(param)
+      this.recordData = rows
+      this.loading = false
+
+
+    },
+
     // 返回对应的文书列表
     currentDoc(statusNum) {
       let status = statusNum || this.ruleForm.status
@@ -657,6 +737,7 @@ export default {
       // 立项阶段的审核
       if ([2, '2', 3, '3'].includes(status)) {
         arr = this.docs.filter(t => !t.isReview)
+        this.columns = this.columns.filter(t => t.title != '材料上传记录')
       }
       // 评审阶段的审核
       if ([5, '5', 6, '6'].includes(status)) {
@@ -797,8 +878,9 @@ export default {
 
       // 需要判断是立项阶段还是评审阶段的审核
       this.currentDoc(res.data.status).map(t => {
-        doc[t.key].map(item=>{
+        doc[t.key].map(item => {
           item.label = t.label
+          item.key = t.key
         })
         this.attachDocList = this.attachDocList.concat(doc[t.key])
       })
@@ -960,6 +1042,28 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.process_orders_dialog ::v-deep .el-dialog__body {
+  padding: 15px 35px;
+  border-top: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.process_orders_dialog ::v-deep .el-form-item {
+  margin-bottom: 15px;
+
+
+}
+
+.process_orders_dialog ::v-deep .el-form-item__label-wrap {
+  margin-left: 10px !important;
+}
+
+.process_orders_dialog ::v-deep .el-form-item__content {
+  margin-left: 102px !important;
+}
+
+
+
 .title {
   font-size: 14px;
   font-weight: bold;

@@ -156,7 +156,7 @@
         </div>
 
         <!-- 待完善(立项阶段才填报) -->
-        <div class="doc" v-if="ruleForm.status == 1">
+        <div class="doc" v-if="ruleForm.status == 1 || ruleForm.status == 0">
           <div class="title">其他附属文件上传</div>
 
           <div class="doc-container">
@@ -246,7 +246,7 @@ export default {
   computed: {
     currentDoc() {
       let arr = this.table.datas
-      if (this.ruleForm.status == 1) {
+      if (this.ruleForm.status == 1||this.ruleForm.status == 0) {
         arr = this.table.datas.filter(t => !t.isReview)
       }
       if (this.ruleForm.status == 4) {
