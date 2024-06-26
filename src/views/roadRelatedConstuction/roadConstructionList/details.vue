@@ -1,82 +1,54 @@
 <!-- 涉路施工查询详情 -->
 <template>
-  <div class="app-container">
-    <div class="com_details">
-      <div class="title">项目信息</div>
+  <div class="app-container" v-loading="loading2">
+
+
+    <div class="com_details" style="padding-bottom: 20px;">
+      <div class="title">基础信息</div>
       <div class="container">
-        <el-row :gutter="20">
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">项目名称:</div>
-              <div class="right" :title="detailInfo.projectName">{{ detailInfo.projectName }}</div>
-            </div>
-          </el-col>
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">项目编号:</div>
-              <div class="right" :title="detailInfo.businessId">{{ detailInfo.businessId }}</div>
-            </div>
-          </el-col>
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">公司名称:</div>
-              <div class="right" :title="detailInfo.companyName">{{ detailInfo.companyName }}</div>
-            </div>
-          </el-col>
-          <!-- <el-col :span="4">
-            <div class="span-container">
-              <div class="left">办理时间:</div>
-              <div class="right" :title="detailInfo.createdAt">{{ detailInfo.createdAt }}</div>
-            </div>
-                  </el-col> -->
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">施工日期:</div>
-              <div class="right" :title="detailInfo.constructStartTime + '~' + detailInfo.constructEndTime">{{
-          detailInfo.constructStartTime }} ~ {{ detailInfo.constructEndTime }}</div>
-            </div>
-          </el-col>
 
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">监管中队:</div>
-              <div class="right" :title="detailInfo.regulatoryDeptName">{{
-          detailInfo.regulatoryDeptName }} </div>
-            </div>
-          </el-col>
+        <div class="top_item">
+          <div class="type_btn">
+            {{ detailInfo.typeDesc }}
+          </div>
+          <div style="margin: 0 10px;font-weight: bold;">
+            项目编号：{{ detailInfo.businessId }}
+          </div>
+          <el-tag :color="statusColorArr[detailInfo.status]" style="border: none;border-radius: 999px;" effect="dark">{{
+    detailInfo.statusDesc
+  }}</el-tag>
+        </div>
 
+        <el-row style="padding: 15px 0;border-bottom: 1px solid #ccc;">
+          <el-col :span="4">
+            单位名称：{{ detailInfo.companyName }}
+          </el-col>
+          <el-col :span="1">
+            |
+          </el-col>
+          <el-col :span="4">
+            监管中队：{{ detailInfo.regulatoryDeptName }}
+          </el-col>
         </el-row>
-        <el-row :gutter="20">
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">施工地点:</div>
-              <div class="right" :title="detailInfo.place">{{ detailInfo.place }}</div>
-            </div>
+
+        <el-row style="margin-top: 10px;">
+          项目名称：{{ detailInfo.projectName }}
+        </el-row>
+
+        <el-row style="margin-top: 10px;">
+          <el-col :span="8">
+            建设单位：{{ detailInfo.buildOrgName }}
           </el-col>
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">项目类型:</div>
-              <div class="right" :title="type">{{ type }}</div>
-            </div>
+          <el-col :span="8">
+            施工单位：{{ detailInfo.constructOrgName }}
           </el-col>
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">建设单位:</div>
-              <div class="right" :title="detailInfo.buildOrgName">{{ detailInfo.buildOrgName }}</div>
-            </div>
+          <el-col :span="8">
+            施工日期单位：{{ detailInfo.constructStartTime }} ~ {{ detailInfo.constructEndTime }}
           </el-col>
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">施工单位:</div>
-              <div class="right" :title="detailInfo.constructOrgName">{{ detailInfo.constructOrgName }}</div>
-            </div>
-          </el-col>
-          <el-col :span="4">
-            <div class="span-container">
-              <div class="left">项目状态:</div>
-              <div class="right" :title="detailInfo.statusDesc">{{ detailInfo.statusDesc }}</div>
-            </div>
-          </el-col>
+        </el-row>
+
+        <el-row style="margin-top: 10px;">
+          施工地点：{{ detailInfo.place }}
         </el-row>
 
 
@@ -85,7 +57,7 @@
 
     </div>
 
-    <div class="compensation-expenses">
+    <!-- <div class="compensation-expenses">
       <div class="title">赔补偿费用</div>
       <div class="content">
         <el-row :gutter="20">
@@ -123,6 +95,28 @@
         </el-row>
       </div>
 
+    </div> -->
+
+    <div class="compensation-expenses" style="padding-bottom: 20px;"
+      v-if="[5, 6, 7, 8, 9, 10].includes(detailInfo.status)">
+      <div class="title">费用明细</div>
+      <table border="1" cellspacing="0px" align="center" style="width: 80%;">
+        <tr>
+          <td>通行费损失补偿（万元）</td>
+          <td>涉路施工协调服务费（万元）</td>
+          <td>路产赔补偿费（万元）</td>
+          <td>公路资源占(利)用补偿费（万元）</td>
+          <td>总计（万元）</td>
+        </tr>
+
+        <tr>
+          <td>{{ detailInfo.lossCompAmount }}</td>
+          <td>{{ detailInfo.servicesAmount }}</td>
+          <td>{{ detailInfo.compAmount }}</td>
+          <td>{{ detailInfo.occupyCompAmount }}</td>
+          <td>{{ detailInfo.totalCost }}</td>
+        </tr>
+      </table>
     </div>
 
     <div class="progress">
@@ -144,31 +138,50 @@
     <div class="materials">
       <div class="title">材料相关</div>
 
+      <div class="tab_list" v-if="info">
+        <div @click="clickTab(t)" :class="{ 'active_tab': currentStatus >= t.status }" class="tab" v-for="t in tabList"
+          :key="t.id">
+          {{ t.label }}
+        </div>
+      </div>
+
       <el-button style="margin-left: 15px;" type="primary" @click="multipleFileDownloads()">下载全部 </el-button>
 
       <div class="imgList">
-        <!-- <el-row>
-        <el-form :inline="true" :model="ruleForm" class="demo-form-inline">
-          <el-form-item label="材料类型：">
-            <el-select v-model="ruleForm.region" placeholder="材料类型">
-              <el-option label="材料一" value="0"></el-option>
-              <el-option label="材料二" value="1"></el-option>
-            </el-select>
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" @click="getTable()">查询</el-button>
-          </el-form-item>
-        </el-form>
-              </el-row> -->
-        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
-          :data="attachDocList">
+
+        <vxe-grid v-if="(![8, 9].includes(detailInfo.status) && edit) || (detailInfo.status <= 6 && info)"
+          highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns" :data="attachDocList">
           <template #materialsRemark="{ row }">
-            <el-input v-model="row.materialsRemark" placeholder="请输入"></el-input>
+            <el-input v-if="edit" v-model="row.remark" placeholder="请输入"></el-input>
+            <span v-if="info">{{ row.remark }}</span>
           </template>
 
+          <template #record="{ row }">
+            <el-button type="text" @click="handleDetail(row)">查看</el-button>
+          </template>
 
           <template #option="{ row }">
             <!-- <el-button type="primary" @click="handlePreview(row)">预览 </el-button> -->
+            <el-button type="success" @click="handleDown(row)">下载 </el-button>
+            <el-button type="primary" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
+              v-if="['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览
+            </el-button>
+          </template>
+        </vxe-grid>
+
+        <vxe-grid v-else-if="([8, 9].includes(detailInfo.status) && edit) || (detailInfo.status > 6 && info)" border
+          highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns2" :data="licenseList">
+
+          <template #fileType>
+            <span>行政许可决定书</span>
+          </template>
+
+          <template #materialsRemark="{ row }">
+            <el-input v-if="edit" v-model="row.remark" placeholder="请输入"></el-input>
+            <span v-if="info">{{ row.remark }}</span>
+          </template>
+
+          <template #option="{ row }">
             <el-button type="success" @click="handleDown(row)">下载 </el-button>
             <el-button type="primary" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
               v-if="['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览
@@ -180,7 +193,7 @@
 
 
     <!--  v-if="active >= 4" -->
-    <div class="materials">
+    <!-- <div class="materials">
       <div class="title">许可相关</div>
       <div class="imgList">
         <vxe-grid border highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns2"
@@ -191,7 +204,6 @@
           </template>
 
           <template #option="{ row }">
-            <!-- <el-button type="primary" @click="handlePreview(row)">预览 </el-button> -->
             <el-button type="success" @click="handleDown(row)">下载 </el-button>
             <el-button type="primary" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
               v-if="['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览
@@ -199,7 +211,7 @@
           </template>
         </vxe-grid>
       </div>
-    </div>
+    </div> -->
 
 
     <div class="fallback-info" v-if="fallbackInfoData.length > 0">
@@ -314,7 +326,7 @@
               <img src="@/assets/required.png" style="position: absolute;left:-13px" v-if="param.status == '1'" />
               审核意见
             </div>
-            <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.remark" required>
+            <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.msg" required>
             </el-input>
           </div>
           <div v-if="info" style="margin-top: 20px; display: flex">
@@ -331,14 +343,25 @@
       </div>
     </div>
 
+    <el-dialog class="process_orders_dialog" :visible.sync="detailsDialog" size="full" width="55%" :title="recordTitle"
+      top="20vh">
+      <el-button style="margin-bottom: 15px;" icon="el-icon-download"
+        @click="recordMultipleFileDownloads">批量下载</el-button>
+      <vxe-grid @checkbox-all="selectAllCheckboxChange" @checkbox-change="checkboxChange" highlight-hover-row stripe
+        resizable auto-resize max-height="600" :columns="recordColumns" :data="recordData">
+        <template #option="{ row }">
+          <el-button type="text" @click="handleDown(row)">下载 </el-button>
+          <el-button type="text" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
+            v-if="['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览
+          </el-button>
+        </template>
+      </vxe-grid>
 
-    <!-- <el-dialog title="预览文件" :visible.sync="perviewFile" width="80vw">
-      <div>
-        <vue-office-docx v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: 80vh;" />
-        <vue-office-excel v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 80vh;" />
-        <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
+      <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
+        <el-button @click="detailsDialog = false">关闭</el-button>
       </div>
-    </el-dialog> -->
+    </el-dialog>
+
     <el-dialog :title="fileObj.name" :visible.sync="perviewFile" width="50vw">
       <div style="text-align: center;margin-bottom: 10px;">
         <el-button type="primary" @click="downloadFn">
@@ -361,7 +384,7 @@
         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
         <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
         <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
-          pageTotalNum }}
+    pageTotalNum }}
         </div>
       </div>
       <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
@@ -384,7 +407,8 @@
 </template>
 
 <script>
-import { getRoadInfo, updateStatus } from '@/api/roadRelatedConstuction/index.js'
+import { attachList } from '@/api/common.js'
+import { getRoadInfo, reviewSubmit } from '@/api/roadRelatedConstuction/index.js'
 import { fallbackInformation } from '@/api/clearanceRescue/index.js'
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -401,6 +425,24 @@ import pdf from 'vue-pdf'
 export default {
   data() {
     return {
+      tabList: [
+        {
+          label: '立项阶段',
+          id: 1,
+          status: 0,
+        },
+        {
+          label: '评审阶段',
+          id: 2,
+          status: 4,
+        },
+        {
+          label: '许可上传阶段',
+          id: 3,
+          status: 7,
+        },
+      ],
+      statusColorArr: ['#ee2626', '#1890ff', '#ffc656', '#ffc656', '#1890ff', '#ffc656', '#ffc656', '#33b388', '#ffc656', '#ffc656', '#33b388'],
       print: {
         id: 'print-hz'
       },
@@ -440,7 +482,7 @@ export default {
       ],
       param: {
         status: 4,
-        remark: "",
+        msg: "",
       },
       table: {
         loading: false,
@@ -466,13 +508,7 @@ export default {
       },
       active: 0,
       columns: [
-        {
-          title: "材料编号",
-          // field: "id",
-          field: "index",
-          align: "center",
-          width: 100
-        },
+        { type: 'seq', width: 150, title: "材料编号", align: "center" },
         {
           title: "材料类型",
           field: "label",
@@ -490,10 +526,16 @@ export default {
           align: "center",
         },
         {
-          title: "下载次数",
-          field: "downloadCount",
+          title: "批复意见",
+          slots: { default: "materialsRemark" },
           align: "center",
-          width: 100
+          width: 200
+        },
+        {
+          title: "材料上传记录",
+          slots: { default: "record" },
+          align: "center",
+          width: 130
         },
         {
           title: "操作",
@@ -527,10 +569,10 @@ export default {
           align: "center",
         },
         {
-          title: "下载次数",
-          field: "downloadCount",
+          title: "批复意见",
+          slots: { default: "materialsRemark" },
           align: "center",
-          width: 100
+          width: 200
         },
         {
           title: "操作",
@@ -545,61 +587,139 @@ export default {
       // 项目类型
       type: '',
       docs: [
+        // 立项阶段的材料
         {
           label: '征求意见函',
-          code: 'yjh'
+          key: 'yjh'
+        },
+
+        {
+          label: '立项批复文件',
+          key: 'lxwj'
         },
         {
-          label: '立项依据',
-          code: 'yj'
+          label: '设计批复文件',
+          key: 'sjwj'
         },
         {
-          label: '申请人身份证明',
-          code: 'sfz'
+          label: '施工图设计或技术方案',
+          key: 'sgtfa'
         },
         {
-          label: '安全承诺书',
-          code: 'cls'
+          label: '组织施工方案',
+          key: 'sgfa'
+        },
+        {
+          label: '应急方案',
+          key: 'yjfa'
+        },
+
+        {
+          label: '安全技术评价报告',
+          key: 'apbg'
+        },
+        {
+          label: '现场勘验报告',
+          key: 'kybg'
+        },
+        {
+          label: '被委托人身份证明',
+          key: 'bwtr'
+        },
+        {
+          label: '建设单位委托书或委托函',
+          key: 'wth'
+        },
+        {
+          label: '建设单位营业执照',
+          key: 'yyzz'
+        },
+        {
+          label: '建设单位税务登记证',
+          key: 'swdjz'
+        },
+        {
+          label: '建设单位组织机构代码证',
+          key: 'dmz'
+        },
+        {
+          label: '施工单位资质证书',
+          key: 'zzzs'
+        },
+
+        // 评审阶段的材料
+        {
+          label: '施工图设计或技术方案专家意见',
+          key: 'sgtfa_yj',
+          isReview: true,
+        },
+        {
+          label: '组织施工方案专家意见',
+          key: 'sgfa_yj',
+          isReview: true,
+        },
+        {
+          label: '建设单位整改回复意见',
+          key: 'dwzg_yj',
+          isReview: true,
+
         },
         {
           label: '初步审核表',
-          code: 'shb'
+          key: 'shb',
+          isReview: true,
+
+        },
+        {
+          label: '许可事项申请表',
+          key: 'xksx',
+          isReview: true,
+
+        },
+        {
+          label: '安全承诺书',
+          key: 'cns',
+          isReview: true,
+
         },
         {
           label: '涉路施工路产赔（补）偿协议',
-          code: 'pbcxy'
-        },
-        {
-          label: '专家意见',
-          code: 'zxyj'
-        },
-        {
-          label: '施工图设计',
-          code: 'sgtsj'
-        },
-        {
-          label: '施工方案',
-          code: 'sgfa'
-        },
-        {
-          label: '设计方案',
-          code: 'sjfa'
-        },
-        {
-          label: '应急预案',
-          code: 'yjya'
-        },
-        {
-          label: '安全技术评价报告',
-          code: 'apbg'
-        },
-        {
-          label: '涉路施工许可事项申请表',
-          code: 'xksx'
-        },
-      ]
+          key: 'pbcxy',
+          isReview: true,
 
+        },
+      ],
+      // 提交历史记录弹窗
+      detailsDialog: false,
+      // 弹窗标题
+      recordTitle: '',
+      recordColumns: [
+        { type: 'checkbox', width: 50, align: "center" },
+        {
+          title: "文件名称",
+          field: "fileName",
+          align: "center",
+        },
+        {
+          title: "上传时间",
+          field: "createTime",
+          align: "center",
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+        },
+      ],
+      recordData: [],
+      loading: false,
+      loading2: false,
+      selectList: [],
+      currentStatus: 1,
     };
+  },
+  computed: {
+
   },
   mounted() {
     this.edit = this.$route.query.type == 'edit' ? true : false
@@ -607,6 +727,125 @@ export default {
     this.getData()
   },
   methods: {
+
+    clickTab(e) {
+      if (e.status > this.currentStatus) {
+        return
+      }
+      let doc = this.detailInfo.doc;
+      this.attachDocList = []
+      switch (e.status) {
+        case 0:
+          this.detailInfo.status = 3
+          // 需要判断是立项阶段还是评审阶段的审核
+          this.currentDoc(this.detailInfo.status).map(t => {
+            if (doc[t.key] && doc[t.key].length > 0) {
+              doc[t.key].map(item => {
+                item.label = t.label
+                item.key = t.key
+              })
+              this.attachDocList = this.attachDocList.concat(doc[t.key])
+            } else {
+              this.attachDocList.push({
+                label: t.label,
+                key: t.key
+              })
+            }
+
+          })
+          break;
+
+        case 4:
+          this.detailInfo.status = 6
+
+          // 需要判断是立项阶段还是评审阶段的审核
+          this.currentDoc(this.detailInfo.status).map(t => {
+            if (doc[t.key] && doc[t.key].length > 0) {
+              doc[t.key].map(item => {
+                item.label = t.label
+                item.key = t.key
+              })
+              this.attachDocList = this.attachDocList.concat(doc[t.key])
+            } else {
+              this.attachDocList.push({
+                label: t.label,
+                key: t.key
+              })
+            }
+
+          })
+
+          break;
+
+        case 7:
+          this.detailInfo.status = 9
+          break;
+
+        default:
+          break;
+      }
+    },
+
+    // 上传记录 多文件下载
+    async recordMultipleFileDownloads() {
+      // console.log(this.selectList);
+      this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, this.selectList, this.recordTitle + '.zip')
+    },
+
+    // 复选框选中方法
+    checkboxChange(e) {
+
+      if (e.checked) {
+        this.selectList.push(e.row.id)
+      } else {
+        this.selectList = this.selectList.filter(item => item != e.row.id)
+      }
+    },
+    // 复选框全选方法
+    selectAllCheckboxChange(e) {
+      if (e.checked) {
+        this.selectList = []
+        e.records.map((item) => {
+          this.selectList.push(item.id)
+        })
+      } else {
+        this.selectList = []
+      }
+    },
+
+    // 评审审核阶段的材料上传记录查看
+    async handleDetail(row) {
+      this.detailsDialog = true
+      this.recordTitle = row.label
+      let param = {
+        rId: row.rid
+      }
+
+
+      this.loading = true
+      let { rows } = await attachList(param)
+      this.recordData = rows
+      this.loading = false
+
+
+    },
+
+    // 返回对应的文书列表
+    currentDoc(statusNum) {
+      let status = statusNum || this.ruleForm.status
+      let arr = this.docs
+      // 立项阶段的审核
+      if ([1, '1', 2, '2', 3, '3'].includes(status)) {
+        arr = this.docs.filter(t => !t.isReview)
+        this.columns = this.columns.filter(t => t.title != '材料上传记录')
+      }
+      // 评审阶段的审核
+      if ([4, '4', 5, '5', 6, '6'].includes(status)) {
+        arr = this.docs.filter(t => t.isReview)
+      }
+      return arr
+    },
+
     // 附件下载
     downloadFn() {
       this.downloadGet(`/roadProducts/attach/download/count/${this.fileObj.id}`, this.fileObj.name);
@@ -684,11 +923,13 @@ export default {
       this.perviewFile = true
     },
     async getData() {
+      this.loading2 = true
       this.attachDocList = []
       const id = this.$route.query.id;
       const res = await getRoadInfo(id);
       // res.data.attachList.push(res.data.attachList[0])
       this.detailInfo = res.data;
+      this.currentStatus = res.data.status
       // console.log(this.detailInfo);
 
       // 回退信息
@@ -720,21 +961,40 @@ export default {
       // if (this.detailInfo?.licenseList?.length > 0) {
       //   this.attachDocList = this.attachDocList.concat(this.detailInfo.licenseList)
       // }
+
       // 处理表格数据
-      for (let key in doc) {
-        if (doc[key].length >= 1) {
-          // 表格要加一个材料类型的内容
-          let label = ''
-          this.docs.map(t => {
-            if (t.code == key) {
-              label = t.label
-            }
+      // for (let key in doc) {
+      //   if (doc[key] && doc[key].length >= 1) {
+      //     // 表格要加一个材料类型的内容
+      //     let label = ''
+      //     this.docs.map(t => {
+      //       if (t.key == key) {
+      //         label = t.label
+      //       }
+      //     })
+
+      //    await this.setFiles(doc[key], label, key)
+
+      //   };
+      // }
+
+
+      // 需要判断是立项阶段还是评审阶段的审核
+      this.currentDoc(res.data.status).map(t => {
+        if (doc[t.key] && doc[t.key].length > 0) {
+          doc[t.key].map(item => {
+            item.label = t.label
+            item.key = t.key
           })
+          this.attachDocList = this.attachDocList.concat(doc[t.key])
+        } else {
+          this.attachDocList.push({
+            label: t.label,
+            key: t.key
+          })
+        }
 
-          this.setFiles(doc[key], label)
-
-        };
-      }
+      })
 
 
       if (this.detailInfo?.attachList?.length > 0) {
@@ -748,23 +1008,24 @@ export default {
       this.licenseList = res.data.licenseList
       // console.log(this.licenseList);
 
-      // 材料编号改为索引值
-      this.attachDocList.map((item, i) => {
-        item.index = i + 1
-      })
+
+
       //  许可材料编号改为索引值
       if (this.active >= 4) {
-        this.licenseList.map((item, i) => {
+        this.licenseList?.map((item, i) => {
           item.index = i + 1
         })
       }
 
       // console.log(this.attachDocList);
+      this.loading2 = false
 
     },
-    setFiles(ig, label) {
+    setFiles(ig, label, key) {
+
       for (let i = 0; i < ig.length; i++) {
         ig[i].label = label
+        ig[i].key = key
         this.attachDocList.push(ig[i]);
       }
     },
@@ -784,17 +1045,38 @@ export default {
       }
       let title = "";
 
+      let bodyData = JSON.parse(JSON.stringify(this.param))
       switch (this.param.status) {
         case 4:
           title = "通过";
+          // 立项阶段的审核(不管是子集团审核还是集团审核 都传同一个值 后端会根据工单状态去判断)
+          if ([2, 3].includes(this.detailInfo.status)) {
+            bodyData.status = 4
+          }
+
+          // 评审阶段的审核
+          if ([5, 6].includes(this.detailInfo.status)) {
+            bodyData.status = 7
+          }
+
+          // 许可上传的审核
+          if ([8, 9].includes(this.detailInfo.status)) {
+            bodyData.status = 10
+          }
+
           break;
         case 1:
           title = "不通过";
+          bodyData.status = 0
+
           break;
         case 5:
           title = "终止";
+          break;
+        case 7:
+          title = "忽略";
+          break;
       }
-
       this.$confirm(`确认${title}审核吗?`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
@@ -802,8 +1084,35 @@ export default {
       })
         .then(() => {
           this.param.businessId = this.$route.query.id;
-          // console.log(this.param);
-          updateStatus(this.param)
+          bodyData.businessId = this.$route.query.id
+          bodyData.materials = {}
+
+
+          // 由于后端是拿整个materials 去覆盖的 所以除了传当前审核的材料 之前提交的资料也需要一起提交
+          for (const key in this.detailInfo.doc) {
+            bodyData.materials[key] = this.detailInfo.doc[key]
+          }
+
+
+          // 处理文件
+          this.docs.map(t => {
+            this.attachDocList.map(item => {
+              if (item.key == t.key) {
+                bodyData.materials[t.key] = bodyData.materials[t.key] || []
+                // 上面的forin 已经赋值了的 需要过滤掉
+                bodyData.materials[t.key] = bodyData.materials[t.key].filter(e=>e.id != item.id)
+                bodyData.materials[t.key].push(item)
+              }
+            })
+
+          })
+
+      
+
+
+
+
+          reviewSubmit(bodyData)
             .then((res) => {
               let { code, msg } = res;
               if (code == 200) {
@@ -865,6 +1174,28 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.process_orders_dialog ::v-deep .el-dialog__body {
+  padding: 15px 35px;
+  border-top: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.process_orders_dialog ::v-deep .el-form-item {
+  margin-bottom: 15px;
+
+
+}
+
+.process_orders_dialog ::v-deep .el-form-item__label-wrap {
+  margin-left: 10px !important;
+}
+
+.process_orders_dialog ::v-deep .el-form-item__content {
+  margin-left: 102px !important;
+}
+
+
+
 .title {
   font-size: 14px;
   font-weight: bold;
@@ -939,9 +1270,32 @@ export default {
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 
+  table {
+    tr {
+      td {
+        text-align: center;
+        padding: 3px 8px;
+      }
+    }
+  }
+
   .container,
   .content {
     margin-left: 47px;
+  }
+
+  .container {
+    .top_item {
+      display: flex;
+      align-items: center;
+
+      .type_btn {
+        padding: 2px 10px;
+        background-color: #101010;
+        color: #d0d187;
+        font-weight: bold;
+      }
+    }
   }
 
   .span-container {
@@ -982,6 +1336,57 @@ export default {
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   margin-top: 18px;
+
+  .tab_list {
+    width: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    .tab {
+      border-radius: 999px;
+      width: 135px;
+      text-align: center;
+      padding: 4px 0;
+      border: 1px solid #ccc;
+      color: #ccc;
+      position: relative;
+      cursor: pointer;
+
+      &::before {
+        display: inline-block;
+        content: '';
+        width: 95%;
+        height: 2px;
+        background-color: #ccc;
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translate(-111%, -50%);
+      }
+
+      &:first-child {
+        &::before {
+          width: 0px;
+        }
+      }
+
+
+
+
+      &.active_tab {
+        color: #2a82f0;
+        border-color: #2a82f0;
+
+        &::before {
+          background-color: #2a82f0;
+        }
+      }
+
+
+    }
+  }
 
   .imgList {
     padding: 15px;

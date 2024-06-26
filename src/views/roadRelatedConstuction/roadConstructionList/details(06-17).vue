@@ -384,7 +384,7 @@
 </template>
 
 <script>
-import { getRoadInfo, reviewSubmit } from '@/api/roadRelatedConstuction/index.js'
+import { getRoadInfo, updateStatus } from '@/api/roadRelatedConstuction/index.js'
 import { fallbackInformation } from '@/api/clearanceRescue/index.js'
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -488,12 +488,6 @@ export default {
           title: "上传时间",
           field: "createTime",
           align: "center",
-        },
-        {
-          title: "批复意见",
-          slots: { default: "materialsRemark" },
-          align: "center",
-          width: 200
         },
         {
           title: "下载次数",
@@ -790,33 +784,17 @@ export default {
       }
       let title = "";
 
-      let bodyData = JSON.parse(JSON.stringify(this.param))
       switch (this.param.status) {
         case 4:
           title = "通过";
-          // 立项阶段的审核(不管是子集团审核还是集团审核 都传同一个值 后端会根据工单状态去判断)
-          if ([2, 3].includes(this.detailInfo.status)) {
-            bodyData.status = 4
-          }
-
-          // 评审阶段的审核
-          if ([5, 6].includes(this.detailInfo.status)) {
-            bodyData.status = 7
-          }
-
           break;
         case 1:
           title = "不通过";
-          bodyData.status = 0
-
           break;
         case 5:
           title = "终止";
-          break;
-        case 7:
-          title = "忽略";
-          break;
       }
+
       this.$confirm(`确认${title}审核吗?`, "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
@@ -824,9 +802,8 @@ export default {
       })
         .then(() => {
           this.param.businessId = this.$route.query.id;
-          bodyData.businessId = this.$route.query.id
           // console.log(this.param);
-          reviewSubmit(bodyData)
+          updateStatus(this.param)
             .then((res) => {
               let { code, msg } = res;
               if (code == 200) {

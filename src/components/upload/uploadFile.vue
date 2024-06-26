@@ -55,6 +55,7 @@ export default {
     // replaceBtn:替换默认的上传按钮 通过插槽
     // hideList:是否显示已上传列表
     // newStyleClass:改变已上传列表的样式
+    // atmAcceptsList:限制上传的类型(数组)
     // />
     objParams: {
       type: Object,
@@ -85,7 +86,7 @@ export default {
           this.atmParams = newVal
           this.atmData = {}
           if (newVal.rId) {
-            this.atmData = {rId:newVal.rId}
+            this.atmData = { rId: newVal.rId }
           }
         }
       },
@@ -142,7 +143,7 @@ export default {
     // 上传文件前对类型和大小进行过滤
     beforeUpload(file) {
       // 获取上传文件的类型
-      //   let fileType = file.name.replace(/.+\./, "");
+      let fileType = file.name.replace(/.+\./, "");
       //   let fileSize = file.size / 1024 / 1024 < this.atmParams.atmSize;
       //   // es6方法判断当前文件类型是否为禁止上传的文件类型
       //   if (!this.atmAccepts.includes(fileType)) {
@@ -159,6 +160,17 @@ export default {
       //     });
       //     return false;
       //   }
+
+      if (this.atmParams.atmAcceptsList && this.atmParams.atmAcceptsList.length > 0) {
+
+        if (!this.atmParams.atmAcceptsList.includes(fileType)) {
+          this.$message.warning("请上传后缀为 " + this.atmParams.atmAcceptsList.map(t=>t).join('、') + " 类型的文件",)
+          return false;
+        }
+
+      }
+
+
     },
     // 删除图片后的操作
     removeImage(file, fileList) {

@@ -41,6 +41,14 @@
             </el-select>
           </el-form-item>
 
+          <el-form-item label="" prop="item">
+            <el-select v-model="formInline.item" placeholder="请所属阶段" clearable>
+              <el-option v-for="item in itemList" :key="item.id" :label="item.label"
+                :value="item.id">
+              </el-option>
+            </el-select>
+          </el-form-item>
+
 
           <el-form-item label="创建时间：" prop="establishDate">
             <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
@@ -95,38 +103,38 @@
           </template>
           <template #option="{ row }">
             <el-col :span="6">
-              <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']" @click="handleDetail(row)"
-                class="click-sapn">详情</span>
+              <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']"
+                @click="handleDetail(row, 'info')" class="click-sapn">详情</span>
             </el-col>
             <el-col :span="6" v-if="row.status == 0 || row.status == 1">
               <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
             </el-col>
-            <el-col :span="12" v-if="row.status == 0 || row.status == 1">
+            <el-col :span="12" v-if="[0, '0', 1, '1', 4, '4'].includes(row.status)">
               <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
                 @click="toMaterialUploadDetails(row)" class="click-sapn">待材料上传</span>
             </el-col>
 
             <!-- 集团审核 -->
-            <el-col :span="6" v-if="row.status == 3">
+            <el-col :span="6" v-if="[3, '3', 6, '6', 9, '9'].includes(row.status)">
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']"
                 @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
             </el-col>
 
             <!-- 子集团审核 -->
-            <el-col :span="6" v-if="row.status == 8">
+            <el-col :span="6" v-if="[2, '2', 5, '5', 8, '8'].includes(row.status)">
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList2']"
                 @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
             </el-col>
 
-            <el-col :span="6" v-if="row.status == 4">
+            <el-col :span="6" v-if="row.status == 10">
               <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
                 class="click-sapn">回退</span>
             </el-col>
-            <el-col :span="12" v-if="row.status == 6">
+            <el-col :span="12" v-if="row.status == 7">
               <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
                 @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
             </el-col>
-            <el-col :span="6" v-if="row.status == 6">
+            <el-col :span="6" v-if="row.status == 10">
               <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)"
                 class="click-sapn">撤回</span>
             </el-col>
@@ -150,10 +158,8 @@
           <el-row>
             <el-col :span="24">
               <el-form-item label="监管部门：" prop="regulatoryDeptId">
-                <el-cascader style="width: 100% !important;"
-                  placeholder="请选择监管中队"
-                  v-model="ruleForm.regulatoryDeptId" popper-class="cascader" ref="cascader" :key="cascaderKey"
-                  :options="regulatoryDeptList"
+                <el-cascader style="width: 100% !important;" placeholder="请选择监管中队" v-model="ruleForm.regulatoryDeptId"
+                  popper-class="cascader" ref="cascader" :key="cascaderKey" :options="regulatoryDeptList"
                   :props="{ value: 'id', checkStrictly: true, emitPath: false, multiple: true }"
                   expand-trigger="hover"></el-cascader>
               </el-form-item>
@@ -264,7 +270,7 @@
 
           <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
             <el-button @click="licenseDialog = false">取消</el-button>
-            <el-button type="primary" @click="licenseSubmitForm">提交</el-button>
+            <el-button type="primary" @click="licenseSubmitForm">提交审核</el-button>
           </div>
 
 
@@ -284,7 +290,7 @@
 
 <script>
 import { materialSubmit, saveRoadConstruct, getRoadConstructList, removeWorkOrder, returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
-import { getDeptList, getDeptListByUser, workOrderFallback, getDepartmentTree ,noFilterDepartmentList} from "@/api/common.js";
+import { getDeptList, getDeptListByUser, workOrderFallback, getDepartmentTree, noFilterDepartmentList } from "@/api/common.js";
 import moment from 'moment';
 import MonthReport from '../MonthReport/index'
 const upload = () => import("@/components/upload/uploadFile");
@@ -355,10 +361,7 @@ export default {
             place: undefined,
             id: Date.now()
           },
-          {
-            place: undefined,
-            id: Date.now() + 10
-          },
+
         ],
 
       },
@@ -383,7 +386,7 @@ export default {
       },
 
       activeName: 'sllb',
-      statusColorArr: ['#FFC656', '#EE2626', '', '#E78911', '#33B388', '', '', '', '#E78911'],
+      statusColorArr: ['#ee2626', '#1890ff', '#ffc656', '#ffc656', '#1890ff', '#ffc656', '#ffc656', '#33b388', '#ffc656', '#ffc656', '#33b388'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       // 当前复选框选中数据的id
@@ -425,6 +428,21 @@ export default {
         {
           label: '管道穿越',
           value: 5
+        },
+      ],
+
+      itemList:[
+        {
+          label:'立项阶段',
+          id:1
+        },
+        {
+          label:'评审阶段',
+          id:2
+        },
+        {
+          label:'许可证书阶段',
+          id:3
         },
       ],
 
@@ -529,7 +547,7 @@ export default {
         },
 
         {
-          title: "填报日期",
+          title: "填报时间",
           field: "createTime",
           align: "center",
           width: 160,
@@ -539,6 +557,18 @@ export default {
         //   field: "place",
         //   align: "center",
         // },
+        {
+          title: "办结时间",
+          field: "completeTime",
+          align: "center",
+          width: 160,
+        },
+        {
+          title: "所属阶段",
+          field: "item",
+          align: "center",
+          width: 160,
+        },
 
         {
           title: "状态",
@@ -584,7 +614,7 @@ export default {
     resetLicenseForm() {
       this.licenseForm = {
         businessId: '',
-        status: 4,
+        status: 9,
         license: '',
         constructStartTime: '',
         constructEndTime: '',

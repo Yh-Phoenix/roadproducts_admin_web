@@ -2,10 +2,10 @@
     <div class="details_view" v-loading="loading">
         <el-form :model="ruleForm" label-width="160" ref="ruleForm">
             <div class="tabs" v-if="!isInfo">
-                <div class="tab_item" @click="activeName = item.id"
-                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : '#fff' }"
+                <div class="tab_item" @click="tabClick(item)"
+                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' :!item.isClick?'#d2cece':'#fff' }"
                     v-for="(item, i) in tabsList" :key="item.id"
-                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费'">{{
+                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费'|| (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility ==0)" >{{
         item.label }}</div>
             </div>
             <div class="card">
@@ -63,14 +63,14 @@
                 </el-row>
             </div>
 
-            <div class="card" style="padding: 25px;">
+            <div class="card" style="padding: 25px;" v-if="isInfo">
                 <el-form-item label="是否逃逸" prop="isEscape">
-                    <el-radio v-model="ruleForm.isEscape" label="1">是</el-radio>
-                    <el-radio v-model="ruleForm.isEscape" label="0">否</el-radio>
+                    <el-radio v-model="ruleForm.isEscape" disabled label="1">是</el-radio>
+                    <el-radio v-model="ruleForm.isEscape"  disabled label="0">否</el-radio>
                 </el-form-item>
                 <el-form-item v-if="ruleForm.isEscape == 0" label="自行恢复或缴费" prop="isRecover">
-                    <el-radio v-model="ruleForm.isRecover" label="0">缴费</el-radio>
-                    <el-radio v-model="ruleForm.isRecover" label="1">自行恢复</el-radio>
+                    <el-radio v-model="ruleForm.isRecover" disabled label="0">缴费</el-radio>
+                    <el-radio v-model="ruleForm.isRecover" disabled label="1">自行恢复</el-radio>
                 </el-form-item>
             </div>
 
@@ -259,15 +259,18 @@ export default {
             tabsList: [
                 {
                     label: '办结',
-                    id: 'completion'
+                    id: 'completion',
+                    isClick:false
                 },
                 {
                     label: '验收',
-                    id: 'acceptance'
+                    id: 'acceptance',
+                    isClick:false
                 },
                 {
                     label: '缴费',
-                    id: 'payment'
+                    id: 'payment',
+                    isClick:false
                 },
             ],
             activeName: 'completion',
@@ -323,7 +326,7 @@ export default {
             documentList: [
                 {
                     code: "new_kyjl",
-                    label: "现场勘查记录",
+                    label: "高速公路路产赔（补）偿事件现场勘查记录",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -336,7 +339,7 @@ export default {
                 },
                 {
                     code: "new_zfyj",
-                    label: "赔偿义务人证件照",
+                    label: "高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -349,7 +352,7 @@ export default {
                 },
                 {
                     code: "new_tyjl",
-                    label: "路产损坏逃逸事件调查记录",
+                    label: "高速公路路产损坏逃逸事件调查记录",
                     state: 0,
                     // 是否缴费
                     isRecover: false,
@@ -362,7 +365,7 @@ export default {
                 },
                 {
                     code: "new_xczp",
-                    label: "现场照片",
+                    label: "高速公路事件现场照片",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -375,7 +378,7 @@ export default {
                 },
                 {
                     code: "new_tzs",
-                    label: "赔补偿通知书",
+                    label: "高速公路路产赔（补）偿通知书",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -388,7 +391,7 @@ export default {
                 },
                 {
                     code: "new_pcxy",
-                    label: "赔补偿协议",
+                    label: "高速公路路产赔偿协议",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -401,7 +404,7 @@ export default {
                 },
                 {
                     code: "new_hftzd",
-                    label: "路产恢复通知单",
+                    label: "高速公路恢复通知单",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -453,7 +456,7 @@ export default {
                 },
                 {
                     code: "new_pjfyj",
-                    label: "缴费票据复印件",
+                    label: "高速公路路产赔（补）偿缴费票据复印件",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -599,7 +602,10 @@ export default {
     },
 
     methods: {
-
+        tabClick(e){
+            if(!e.isClick) return
+            this.activeName = e.id
+        },
         toShowView(row) {
 
             let docList = this.currentDocList.map(t => t.code)
@@ -664,15 +670,28 @@ export default {
         async getData() {
             this.loading = true
             let { data } = await detailTReportClaimInfo(this.$route.query.id)
+            // tab栏状态判断
+            if(data.completeStatus ==1){
+                this.tabsList[0].isClick = true
+            }else{
+                if(data.acceptanceStatus == 1){
+                    this.activeName = 'acceptance'
+                    this.tabsList[1].isClick = true
+                }
+                if(data.payoutStatus == 1){
+                    this.tabsList[2].isClick = true
+                    this.activeName = 'payment'
+                }
+            }
             this.currentCompanyId = data.companyId
             // 避免doc为null
             data.doc = data.doc || this.ruleForm.doc
             this.ruleForm = data
 
             // 是否逃逸 默认否
-            this.ruleForm.isEscape = this.ruleForm.isEscape || '0'
+            this.ruleForm.isEscape = data.isEscape || '0'
             // 是否自行恢复
-            this.ruleForm.isRecover = this.ruleForm.isEscape || '0'
+            this.ruleForm.isRecover = data.isRecover || '0'
 
             if (data.doc) {
                 let doc = data.doc
