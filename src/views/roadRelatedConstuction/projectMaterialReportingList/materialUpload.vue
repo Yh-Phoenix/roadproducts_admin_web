@@ -3,11 +3,67 @@
   <div class="app-container">
     <div class="com_details">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="160px" class="demo-ruleForm">
+
         <div class="header">
           <div style="color: #ffae00;">
             <p>!</p>
             注意：全部材料必须上传，费用全部必填，否则审核可能不通过。
           </div>
+        </div>
+
+        <div class="base_details" style="padding-bottom: 20px;">
+          <div class="title">基础信息</div>
+          <div class="container">
+
+            <div class="top_item">
+              <div class="type_btn">
+                {{ detailInfo.typeDesc }}
+              </div>
+              <div style="margin: 0 10px;font-weight: bold;">
+                项目编号：{{ detailInfo.businessId }}
+              </div>
+              <el-tag :color="statusColorArr[detailInfo.status]" style="border: none;border-radius: 999px;"
+                effect="dark">{{
+        detailInfo.statusDesc
+      }}</el-tag>
+            </div>
+
+            <el-row style="padding: 15px 0;border-bottom: 1px solid #ccc;">
+              <el-col :span="4">
+                单位名称：{{ detailInfo.companyName }}
+              </el-col>
+              <el-col :span="1">
+                |
+              </el-col>
+              <el-col :span="4">
+                监管中队：{{ detailInfo.regulatoryDeptName }}
+              </el-col>
+            </el-row>
+
+            <el-row style="margin-top: 10px;">
+              项目名称：{{ detailInfo.projectName }}
+            </el-row>
+
+            <el-row style="margin-top: 10px;">
+              <el-col :span="8">
+                建设单位：{{ detailInfo.buildOrgName }}
+              </el-col>
+              <el-col :span="8">
+                施工单位：{{ detailInfo.constructOrgName }}
+              </el-col>
+              <el-col :span="8">
+                施工日期单位：{{ detailInfo.constructStartTime }} ~ {{ detailInfo.constructEndTime }}
+              </el-col>
+            </el-row>
+
+            <el-row style="margin-top: 10px;">
+              施工地点：{{ detailInfo.place }}
+            </el-row>
+
+
+          </div>
+
+
         </div>
 
 
@@ -90,7 +146,7 @@
                 <div
                   style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
                   <upload :ref="`${row.key}_ref`" :keyId="row.key"
-                    :objParams="{ replaceBtn: true, hideList: true, rId: `${$route.query.id}_${row.key}`,atmAcceptsList:['pdf','PDF','jpg','JPG','jpeg','JPEG','png','PNG'] }"
+                    :objParams="{ replaceBtn: true, hideList: true, rId: `${$route.query.id}_${row.key}`, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
                     :atmLimit="999" :filesList="fileKey.doc[row.key]" @returnRes="_returnRes"
                     @returnResDel="_returnResDel">
                     <el-button type="text">上传</el-button>
@@ -161,8 +217,9 @@
 
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
-              <upload :objParams="{ replaceBtn: true, newStyleClass: true,atmAcceptsList:['pdf','PDF','jpg','JPG','jpeg','JPEG','png','PNG'] }" :atmLimit="999"
-                :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
+              <upload
+                :objParams="{ replaceBtn: true, newStyleClass: true, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
+                :atmLimit="999" :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
                 <div class="attach_btn">
                   上传附件
                 </div>
@@ -177,8 +234,9 @@
 
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
-              <upload :objParams="{ replaceBtn: true, newStyleClass: true,atmAcceptsList:['pdf','PDF','jpg','JPG','jpeg','JPEG','png','PNG'] }" :atmLimit="999"
-                :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
+              <upload
+                :objParams="{ replaceBtn: true, newStyleClass: true, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
+                :atmLimit="999" :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
                 <div class="attach_btn">
                   上传附件
                 </div>
@@ -246,7 +304,7 @@ export default {
   computed: {
     currentDoc() {
       let arr = this.table.datas
-      if (this.ruleForm.status == 1||this.ruleForm.status == 0) {
+      if (this.ruleForm.status == 1 || this.ruleForm.status == 0) {
         arr = this.table.datas.filter(t => !t.isReview)
       }
       if (this.ruleForm.status == 4) {
@@ -257,6 +315,7 @@ export default {
   },
   data() {
     return {
+      statusColorArr: ['#ee2626', '#1890ff', '#ffc656', '#ffc656', '#1890ff', '#ffc656', '#ffc656', '#33b388', '#ffc656', '#ffc656', '#33b388'],
       // 是否显示审核按钮
       isShowAuditingBtn: true,
       fileKey: {
@@ -493,8 +552,8 @@ export default {
       pageTotalNum: 1,
       pageRotate: 0,
       relationId: '',
-      fileName: '',
-
+      fileName: '', 
+      detailInfo:{},
 
     };
   },
@@ -588,6 +647,8 @@ export default {
 
     async getEditData() {
       const res = await getRoadInfo(this.$route.query.id);
+      // 只做数据展示
+      this.detailInfo = res.data 
       this.ruleForm.compAmount = res.data.compAmount;
       this.ruleForm.lossCompAmount = res.data.lossCompAmount;
       this.ruleForm.occupyCompAmount = res.data.occupyCompAmount;
@@ -773,6 +834,64 @@ export default {
     }
   }
 }
+
+.base_details {
+  background: #FFFFFF;
+  box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  margin: 25px 0;
+
+  table {
+    tr {
+      td {
+        text-align: center;
+        padding: 3px 8px;
+      }
+    }
+  }
+
+
+  .container,
+  .content {
+    margin-left: 47px;
+  }
+
+  .container {
+    .top_item {
+      display: flex;
+      align-items: center;
+
+      .type_btn {
+        padding: 2px 10px;
+        background-color: #101010;
+        color: #d0d187;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .span-container {
+    display: flex;
+    margin-bottom: 30px;
+    align-items: center;
+
+    .left {
+      width: 80px;
+      color: #333;
+      flex-shrink: 0;
+    }
+
+    .left-title {
+      width: 120px;
+    }
+
+    .left-title1 {
+      width: 155px;
+    }
+  }
+
+}
+
 
 .header {
   height: 49px;

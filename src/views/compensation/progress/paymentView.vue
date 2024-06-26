@@ -1,6 +1,62 @@
 <!-- 缴费中 -->
 <template>
   <div class="completion_view" v-loading="loading">
+
+    <div class="card">
+      <div class="title">处理人信息</div>
+      <el-row style="padding: 0 35px;">
+        <el-col :span="6">
+          单位： {{ ruleForm.companyDesc }}
+        </el-col>
+        <el-col :span="6">
+          部门： {{ ruleForm.orgDesc }}
+        </el-col>
+        <el-col :span="6">
+          处理人： {{ ruleForm.handlerDesc }}
+        </el-col>
+        <el-col :span="6">
+          工单编号： {{ ruleForm.businessId }}
+        </el-col>
+      </el-row>
+
+    </div>
+
+    <div class="card">
+      <div class="title">事件信息</div>
+      <el-row style="margin: 0 35px 15px;">
+        <el-col :span="6">
+          发生时间： {{ ruleForm.accidentTime }}
+        </el-col>
+        <el-col :span="6">
+          路产损坏类型： {{ ruleForm.accidentTypeDesc }}
+        </el-col>
+        <el-col :span="6">
+          事件编号： {{ businessNo }}
+        </el-col>
+      </el-row>
+
+      <el-row style="margin: 0 35px 15px;">
+        <el-col :span="6">
+          路段及方向： {{ ruleForm.accidentRoad }}
+        </el-col>
+        <el-col :span="6">
+          位置类型： {{ ruleForm.accidentLocationTypeDesc }}
+        </el-col>
+        <el-col :span="6">
+          路段方向： {{ ruleForm.accidentDir }}
+        </el-col>
+        <el-col :span="6">
+          桩号： {{ 'k' + ruleForm.accidentLocationKm + '+' + ruleForm.accidentLocationM }}
+        </el-col>
+      </el-row>
+
+      <el-row style="margin: 0 35px 15px;">
+        <el-col :span="18">
+          <div :title="ruleForm.accidentDesc">事件描述： {{ ruleForm.accidentDesc }}</div>
+        </el-col>
+      </el-row>
+    </div>
+
     <div class="card">
       <div class="title">路产损失清单</div>
       <div style="padding: 0 25px 25px">
@@ -164,7 +220,7 @@ import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
 import { submitDoc } from '@/api/compensation/fileUpload';
-
+import moment from 'moment';
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
 //引入相关样式
@@ -285,6 +341,20 @@ export default {
     };
   },
 
+  computed: {
+    // 编号
+    businessNo() {
+      // 去掉工单id的XC  然后再用正则匹配字母可得到 公司缩写
+      let abbreviation = this.ruleForm?.businessId?.substring(2).match(/[a-zA-Z]+/g);
+      //  时间
+      let time = moment(this.ruleForm.createTime).format('YYMMDD')
+      // 第几个工单  用时间去切割开  例："XCSTCS102892024061301".split('20240613') 得到 ['XCSTCS10289', '01']
+      let num = this.ruleForm?.businessId?.split(moment(this.ruleForm.createTime).format('YYYYMMDD'))[1]
+      let No = abbreviation + '-' + this.ruleForm.orgId + '-' + time + num
+      return No
+    },
+  },
+
   mounted() {
     this.getData();
   },
@@ -317,9 +387,9 @@ export default {
         // 1-路赔办结、2-路赔缴费、3-路赔验收
         type: 2,
         doc: this.ruleForm.doc,
-        claimAmount:this.ruleForm.claimAmount,
-        receivedAmount:this.ruleForm.receivedAmount,
-        unreceivedAmount:this.ruleForm.unreceivedAmount,
+        claimAmount: this.ruleForm.claimAmount,
+        receivedAmount: this.ruleForm.receivedAmount,
+        unreceivedAmount: this.ruleForm.unreceivedAmount,
         status,
       }
       submitDoc(parmas).then(res => {
@@ -574,6 +644,8 @@ export default {
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
     margin-bottom: 25px;
+    font-size: 14px;
+    padding-bottom: 15px;
 
     .title {
       font-size: 14px;
