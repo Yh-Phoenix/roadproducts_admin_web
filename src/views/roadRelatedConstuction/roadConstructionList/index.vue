@@ -492,7 +492,7 @@ export default {
       },
       columns: [
         { type: 'checkbox', width: 50, align: "center", fixed: "left", },
-        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", }, ,
+        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", }, 
         {
           title: "单位名称",
           field: "companyName",
@@ -504,19 +504,21 @@ export default {
           title: "监管中队",
           field: "regulatoryDeptName",
           align: "center",
-          fixed: "left",
+          // fixed: "left",
           width: 200,
         },
         {
           title: "项目名称",
           field: "projectName",
           align: "center",
+          fixed: "left",
           width: 240,
         },
         {
           title: "项目类型",
           field: "typeValue",
           align: "center",
+          fixed: "left",
           width: 150,
         },
         {
