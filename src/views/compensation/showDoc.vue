@@ -161,61 +161,11 @@
           </div>
         </el-tab-pane>
 
-
-        <el-tab-pane  v-if="detailInfo.payoutStatus != 0">
-          <div slot="label" class="div">
-            <p class="p">5</p>
-            <p class="label-text">高速公路路产赔（补）偿缴费票据复印件</p><i class="el-icon-caret-right"></i>
-          </div>
-          <div class="box">
-
-
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>高速公路路产赔（补）偿缴费票据复印件</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('new_pjfyj', '高速公路路产赔（补）偿缴费票据复印件')">下载文书</el-button>
-              </el-col>
-            </el-row>
-
-            <div class="doc-com">
-              <pjfyjCom :data="ruleForm1.pjfyj"></pjfyjCom>
-            </div>
-
-   
-          </div>
-        </el-tab-pane>
     
-        <el-tab-pane  v-if="detailInfo.isEscape == 0">
-          <div slot="label" class="div">
-            <p class="p">5</p>
-            <p class="label-text">高速公路路产赔（补）偿协议</p><i class="el-icon-caret-right"></i>
-          </div>
-          <div class="box">
-
-            <el-row>
-              <el-col :span="6">
-                <div class="second-title"><span>高速公路路产赔（补）偿协议</span></div>
-              </el-col>
-              <el-col :span="4">
-                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
-                  @click="downloadFn('new_pcxy', '高速公路路产赔（补）偿协议')">下载文书</el-button>
-              </el-col>
-            </el-row>
-
-            <div class="doc-com">
-              <pcxyCom :data="{...ruleForm1.pcxy,baseData:ruleForm1.baseData}"></pcxyCom>
-            </div>
-
-          </div>
-
-        </el-tab-pane>
 
         <el-tab-pane>
           <div slot="label" class="div">
-            <p class="p">{{ detailInfo.isEscape == 1?'3':'6' }}</p>
+            <p class="p">{{ detailInfo.isEscape == 1?'3':'5' }}</p>
             <p class="label-text">高速公路路产恢复通知单</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -240,7 +190,7 @@
 
         <el-tab-pane  v-if="detailInfo.isEscape == 0 && detailInfo.acceptanceStatus!=0">
           <div slot="label" class="div">
-            <p class="p">8</p>
+            <p class="p">6</p>
             <p class="label-text">高速公路路产恢复验收单</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -265,7 +215,7 @@
 
         <el-tab-pane  v-if="detailInfo.isEscape == 0 && detailInfo.isRecover == 1">
           <div slot="label" class="div">
-            <p class="p">{{ detailInfo.acceptanceStatus!=0 ?'8':'7' }}</p>
+            <p class="p">{{ detailInfo.acceptanceStatus!=0 ?'7':'6' }}</p>
             <p class="label-text">自行恢复高速公路路产申请书</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -286,6 +236,55 @@
 
           </div>
 
+        </el-tab-pane>
+        <el-tab-pane  v-if="detailInfo.isEscape == 0">
+          <div slot="label" class="div">
+            <p class="p">{{detailInfo.isRecover == 1?'7':'7'}}</p>
+            <p class="label-text">高速公路路产赔（补）偿协议</p><i class="el-icon-caret-right"></i>
+          </div>
+          <div class="box">
+
+            <el-row>
+              <el-col :span="6">
+                <div class="second-title"><span>高速公路路产赔（补）偿协议</span></div>
+              </el-col>
+              <el-col :span="4">
+                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
+                  @click="downloadFn('new_pcxy', '高速公路路产赔（补）偿协议')">下载文书</el-button>
+              </el-col>
+            </el-row>
+
+            <div class="doc-com">
+              <pcxyCom :data="{...ruleForm1.pcxy,baseData:ruleForm1.baseData}"></pcxyCom>
+            </div>
+
+          </div>
+
+        </el-tab-pane>
+        <el-tab-pane  v-if="detailInfo.payoutStatus != 0">
+          <div slot="label" class="div">
+            <p class="p">8</p>
+            <p class="label-text">高速公路路产赔（补）偿缴费票据复印件</p><i class="el-icon-caret-right"></i>
+          </div>
+          <div class="box">
+
+
+            <el-row>
+              <el-col :span="6">
+                <div class="second-title"><span>高速公路路产赔（补）偿缴费票据复印件</span></div>
+              </el-col>
+              <el-col :span="4">
+                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
+                  @click="downloadFn('new_pjfyj', '高速公路路产赔（补）偿缴费票据复印件')">下载文书</el-button>
+              </el-col>
+            </el-row>
+
+            <div class="doc-com">
+              <pjfyjCom :data="ruleForm1.pjfyj"></pjfyjCom>
+            </div>
+
+   
+          </div>
         </el-tab-pane>
       </el-tabs>
 

@@ -141,7 +141,7 @@
 
               <el-col :span="6">
                 <span
-                  :style="{ color: ([0, 3, '0', '3'].includes(row.completeStatus)) || ([0, 3, '0', '3'].includes(row.acceptanceStatus)) || ([0, 3, '0', '3'].includes(row.payoutStatus)) ? '#1d8abb' : undefined }"
+                  :style="{ color: ([0, 3, '0', '3'].includes(row.completeStatus)) || ([0, 3, '0', '3'].includes(row.acceptanceStatus)) || ([0, 3, '0', '3'].includes(row.payoutStatus) && row.isEscape !=1) ? '#1d8abb' : undefined }"
                   @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
               </el-col>
               <el-col :span="6">
@@ -152,7 +152,7 @@
 
               <el-col :span="6">
                 <span @click="toPaymentView(row)"
-                  :style="{ color: row.completeStatus==2 && [0, 3, '0', '3'].includes(row.payoutStatus) ? '#1d8abb' : undefined }"
+                  :style="{ color: row.isEscape !=1 && (row.isRecover!=1 && row.completeStatus==2 && [0, 3, '0', '3'].includes(row.payoutStatus)) ||(row.isRecover==1 && row.completeStatus==2 && [0, 3, '0', '3'].includes(row.payoutStatus)&& row.isRectifyAbility ==0) ? '#1d8abb' : undefined }"
                   class="click-sapn">缴费</span>
               </el-col>
 
@@ -776,7 +776,7 @@ export default {
     },
     // 缴费页面
     toPaymentView(data) {
-      if (![0, 3, '0', '3'].includes(data.payoutStatus)) {
+      if (data.isEscape!=1  && ![0, 3, '0', '3'].includes(data.payoutStatus)) {
         return
       }
       this.$router.push({
