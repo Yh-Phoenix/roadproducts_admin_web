@@ -126,7 +126,7 @@
         <div style="display: flex;justify-content: center;margin: 25px 00;">
             <el-button @click="$router.go(-1)">返回</el-button>
             <el-button type="primary" @click="submitFn('0')">保存</el-button>
-            <el-button type="primary" @click="submitFn('1')">提交</el-button>
+            <el-button type="primary" @click="submitFn('1')">提交审核</el-button>
         </div>
 
         <el-dialog :title="fileObj.name" :visible.sync="perviewFile" width="50vw">

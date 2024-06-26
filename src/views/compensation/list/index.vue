@@ -118,21 +118,28 @@
 
 
 
-          <template #completeStatus="{ row }">
+          <template #completeStatus="{ row }" :title="row.completeStatusDesc">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.completeStatus) ? 'green' : 'red' }">{{
-      row.completeStatusDesc }}</span>
+            <div :style="{ color: [1, 2, '1', '2'].includes(row.completeStatus) ? 'green' : 'red' }" v-if="row.completeStatus == 1 || row.completeStatus == 2 ||row.completeStatus == '1'||row.completeStatus == '2'" :title="row.completeStatusDesc =='已办结'?'待审核':row.completeStatusDesc">{{
+      row.completeStatus == 1 || row.completeStatus == 2 ||row.completeStatus == '1'||row.completeStatus == '2' ? '已办结':'未办结' }}</div>
+              <div :style="{ color: [1, 2, '1', '2'].includes(row.completeStatus) ? 'green' : 'red' }" v-else >{{
+      row.completeStatus == 1 || row.completeStatus == 2 ||row.completeStatus == '1'||row.completeStatus == '2' ? '已办结':'未办结' }}</div>
           </template>
           <template #acceptanceStatus="{ row }">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }">{{
-      row.acceptanceStatusDesc }}</span>
+            <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)" :title="row.acceptanceStatusDesc">{{
+              [1, 2, '1', '2'].includes(row.acceptanceStatus)?'已验收':'未验收' }}</span>
+              <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>{{
+              [1, 2, '1', '2'].includes(row.acceptanceStatus)?'已验收':'未验收' }}</span>
           </template>
           <template #payoutStatus="{ row }">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }">{{
-      row.payoutStatusDesc
-    }}</span>
+            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" :title="row.payoutStatusDesc" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">{{
+              row.isEscape ==1 || row.isRecover ==1 &&  row.isRectifyAbility== 1 ? '-':[1, 2, '1', '2'].includes(row.payoutStatus)?'已赔付':'未赔付'
+            }}</span>
+             <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{
+              row.isEscape == 1 || row.isRecover ==1 &&  row.isRectifyAbility == 1 ? '-':[1, 2, '1', '2'].includes(row.payoutStatus)?'已赔付':'未赔付'
+            }}</span>
           </template>
 
 
