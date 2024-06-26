@@ -607,7 +607,8 @@ export default {
           const obj = {
             attachId: t.id,
             name: t.fileName,
-            fileUrl: t.fileUrl
+            fileUrl: t.fileUrl,
+            ...t
           };
 
           this.ruleForm.attachList.push(obj);
@@ -637,6 +638,7 @@ export default {
         obj.id = ig[i].id;
         obj.fileUrl = ig[i].fileUrl;
         obj.url = process.env.VUE_APP_BASE_API + ig[i].fileUrl;
+        obj.createTime = ig[i].createTime;
 
         obj.response.data.fileUrl = ig[i].fileUrl;
         obj.response.data.url = process.env.VUE_APP_BASE_API + ig[i].fileUrl;
@@ -649,6 +651,7 @@ export default {
         row.fileUrl = ig[i].fileUrl;
         row.id = ig[i].id;
         row.fileName = ig[i].fileName;
+        row.createTime = ig[i].createTime;
 
         this.ruleForm.doc[key].push(row);
         ls.push(obj);

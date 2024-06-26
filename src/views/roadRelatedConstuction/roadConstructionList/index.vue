@@ -134,7 +134,7 @@
               <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
                 @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
             </el-col>
-            <el-col :span="6" v-if="row.status == 10">
+            <el-col :span="6" v-if="row.status == 7">
               <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)"
                 class="click-sapn">撤回</span>
             </el-col>
