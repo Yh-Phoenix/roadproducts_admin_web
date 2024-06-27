@@ -153,10 +153,15 @@
 
         <section class="section_card">
             <div class="title">巡查记事</div>
+            <!-- 专项巡查 -->
             <div class="table_view" style="padding: 0 25px 25px; " v-if="detailInfo.patrolType == 2">
                 <el-table v-if="!loading" border stripe :data="detailInfo.childList[0].nodeList">
                     <el-table-column width="200" label="发现时间" prop="time" align="center" />
-                    <el-table-column width="200" label="专项巡查内容" prop="structureTypeDesc" align="center" />
+                    <el-table-column width="200" label="专项巡查内容" prop="structureTypeDesc" align="center">
+                        <template slot-scope="scope">
+                            {{ scope.row.eventType == 1 ? '事故' : scope.row.structureTypeDesc }}
+                        </template>
+                    </el-table-column>
                     <el-table-column label="巡查情况" prop="patrolAnomalyDesc" align="center" />
 
                     <el-table-column width="400" label="照片" prop="patrolDesc" align="center">
@@ -177,6 +182,14 @@
                 <el-table v-if="!loading" border stripe :data="jdNodeList">
                     <el-table-column width="200" label="时间" prop="time" align="center" />
                     <el-table-column label="工作内容" prop="text" align="left" />
+                    <el-table-column width="400" label="照片" prop="patrolDesc" align="center">
+                        <template slot-scope="scope">
+                            <el-image v-for="(item, index) in scope.row.fileList" :key="index"
+                                style="width: 70px; height: 70px;margin: 0 8px;" :src="filePath + item.fileUrl"
+                                :preview-src-list="[...(filePath + item.fileUrl)]">
+                            </el-image>
+                        </template>
+                    </el-table-column>
 
                 </el-table>
             </div>
@@ -362,6 +375,13 @@ export default {
                     time: obj.ddTime,
                     text: '到达'
                 }
+
+                obj?.childList[0]?.nodeList?.map(t=>{
+                    if (t.fileList && t.fileList.length>0) {
+                        node.fileList = t.fileList
+                    }
+                })
+
                 this.jdNodeList.push(node)
             }
 
@@ -388,6 +408,8 @@ export default {
                         }
                         this.jdNodeList.push(node)
                     }
+
+
 
                 })
 
@@ -424,6 +446,7 @@ export default {
                 }
                 this.jdNodeList.push(node)
             }
+
 
 
 
