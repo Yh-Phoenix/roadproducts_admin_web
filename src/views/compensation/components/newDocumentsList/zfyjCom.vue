@@ -25,7 +25,7 @@
 
             </div>
 
-            <div class="card" style="min-height: 130px;">
+            <!-- <div class="card" style="min-height: 130px;">
                 <p class="lebel">
                     驾驶员驾驶证复印件：
                 </p>
@@ -36,7 +36,7 @@
                     </el-image>
                 </div>
 
-            </div>
+            </div> -->
 
 
             <div class="card" style="min-height: 130px;">

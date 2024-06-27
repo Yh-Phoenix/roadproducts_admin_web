@@ -6,7 +6,7 @@
         <div class="title">基本信息</div>
         <div>
           <div class="btn-right">
-            <el-button type="primary" icon="el-icon-map-location" v-if="homeObj.id" class="btn1"
+            <el-button type="primary" icon="el-icon-map-location" v-if="homeObj.id && hasTrack" class="btn1"
               @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
           </div>
           <div style="padding:16px 30px">
@@ -782,11 +782,13 @@ import { getDictList } from '@/api/common.js'
 import { editAttachment, getInfo, addClearanceRescue, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
+import {  searchStory} from "@/api/home.js";
 
 export default {
   components: { VideoPreview, upload },
   data() {
     return {
+      hasTrack:false,//判断车辆是否有轨迹
       //<发票操作>
       // 车牌列表
       bRescueLicensePlateList: [],
@@ -1403,15 +1405,9 @@ export default {
         }
 
       })
-
-
-      if (res.data.rescueCostList && res.data.rescueCostList.length > 0) {
-        res.data.rescueCostList.map(t => {
-          if (t.isChargeFees == 1) {
-            this.detailInfo.isChargeFees = 1
-          }
-        })
-      }
+      // 判断该车辆是否有轨迹
+      const trackList = await searchStory({relationId:res.data.id,type:"2",pageSize:100})
+      if(trackList.rows.length>0) this.hasTrack = true
 
       // console.log(this.clearRecord);
 
