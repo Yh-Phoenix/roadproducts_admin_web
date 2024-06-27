@@ -97,8 +97,7 @@
 
     </div> -->
 
-    <div class="compensation-expenses" style="padding-bottom: 20px;"
-      v-if="[5, 6, 7, 8, 9, 10].includes(detailInfo.status)">
+    <div class="compensation-expenses" style="padding-bottom: 20px;" v-if="detailInfo.phaseType > 1">
       <div class="title">费用明细</div>
       <table border="1" cellspacing="0px" align="center" style="width: 80%;">
         <tr>
@@ -139,8 +138,8 @@
       <div class="title">材料相关</div>
 
       <div class="tab_list" v-if="info">
-        <div @click="clickTab(t)" :class="{ 'active_tab': currentStatus >= t.status }" class="tab" v-for="t in tabList"
-          :key="t.id">
+        <div @click="clickTab(t)" :class="{ 'active_tab': currentStatus >= t.phaseType }" class="tab"
+          v-for="t in tabList" :key="t.id">
           {{ t.label }}
         </div>
       </div>
@@ -149,8 +148,8 @@
 
       <div class="imgList">
 
-        <vxe-grid v-if="(![8, 9].includes(detailInfo.status) && edit) || (detailInfo.status <= 6 && info)"
-          highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns" :data="attachDocList">
+        <vxe-grid v-if="[1, 2].includes(Number(detailInfo.phaseType))" highlight-hover-row stripe resizable auto-resize
+          max-height="600" :columns="columns" :data="attachDocList">
           <template #materialsRemark="{ row }">
             <el-input v-if="edit" v-model="row.remark" placeholder="请输入"></el-input>
             <span v-if="info">{{ row.remark }}</span>
@@ -169,8 +168,8 @@
           </template>
         </vxe-grid>
 
-        <vxe-grid v-else-if="([8, 9].includes(detailInfo.status) && edit) || (detailInfo.status > 6 && info)" border
-          highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns2" :data="licenseList">
+        <vxe-grid v-else-if="detailInfo.phaseType > 2" border highlight-hover-row stripe resizable auto-resize
+          max-height="600" :columns="columns2" :data="licenseList">
 
           <template #fileType>
             <span>行政许可决定书</span>
@@ -308,7 +307,7 @@
 
     <!--    <img :src="img" alt="">-->
     <div>
-      <div class="result" v-if="edit ">
+      <div class="result" v-if="edit">
         <div class="title">工单审核</div>
         <div class="edit-container">
           <div v-if="edit">
@@ -318,7 +317,7 @@
               }}</el-button>
 
           </div>
-   
+
           <div v-if="edit" style="margin-top: 20px; display: flex">
             <div style="flex-shrink: 0; margin-right: 20px;position: relative;">
               <img src="@/assets/required.png" style="position: absolute;left:-13px" v-if="param.status == '1'" />
@@ -327,7 +326,7 @@
             <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="param.msg" required>
             </el-input>
           </div>
-       
+
         </div>
       </div>
 
@@ -424,20 +423,20 @@ export default {
         {
           label: '立项阶段',
           id: 1,
-          status: 0,
+          phaseType: 1,
         },
         {
           label: '评审阶段',
           id: 2,
-          status: 4,
+          phaseType: 2,
         },
         {
           label: '许可上传阶段',
           id: 3,
-          status: 7,
+          phaseType: 3,
         },
       ],
-      statusColorArr: ['#ee2626', '#1890ff', '#ffc656', '#ffc656', '#1890ff', '#ffc656', '#ffc656', '#33b388', '#ffc656', '#ffc656', '#33b388'],
+      statusColorArr: ['#ee2626', '#ffc656', '#e78911', '#e78911', '#2f7ef5', '#33b388'],
       print: {
         id: 'print-hz'
       },
@@ -539,13 +538,8 @@ export default {
         },
       ],
       columns2: [
-        {
-          title: "材料编号",
-          // field: "id",
-          field: "index",
-          align: "center",
-          width: 100
-        },
+        { type: 'seq', width: 150, title: "材料编号", align: "center" },
+
         {
           title: "材料类型",
           // field: "fileType",
@@ -724,61 +718,32 @@ export default {
   methods: {
 
     clickTab(e) {
-      if (e.status > this.currentStatus) {
+
+      // 不高亮的状态值不能点
+      if (e.phaseType > this.currentStatus) {
         return
       }
       let doc = this.detailInfo.doc;
       this.attachDocList = []
-      switch (e.status) {
-        case 0:
-          this.detailInfo.status = 3
-          // 需要判断是立项阶段还是评审阶段的审核
-          this.currentDoc(this.detailInfo.status).map(t => {
-            if (doc[t.key] && doc[t.key].length > 0) {
-              doc[t.key].map(item => {
-                item.label = t.label
-                item.key = t.key
-              })
-              this.attachDocList = this.attachDocList.concat(doc[t.key])
-            } else {
-              this.attachDocList.push({
-                label: t.label,
-                key: t.key
-              })
-            }
+      this.detailInfo.phaseType = e.phaseType
 
+      // 需要判断是立项阶段还是评审阶段的审核
+      this.currentDoc(e.phaseType).map(t => {
+        if (doc[t.key] && doc[t.key].length > 0) {
+          doc[t.key].map(item => {
+            item.label = t.label
+            item.key = t.key
           })
-          break;
-
-        case 4:
-          this.detailInfo.status = 6
-
-          // 需要判断是立项阶段还是评审阶段的审核
-          this.currentDoc(this.detailInfo.status).map(t => {
-            if (doc[t.key] && doc[t.key].length > 0) {
-              doc[t.key].map(item => {
-                item.label = t.label
-                item.key = t.key
-              })
-              this.attachDocList = this.attachDocList.concat(doc[t.key])
-            } else {
-              this.attachDocList.push({
-                label: t.label,
-                key: t.key
-              })
-            }
-
+          this.attachDocList = this.attachDocList.concat(doc[t.key])
+        } else {
+          this.attachDocList.push({
+            label: t.label,
+            key: t.key
           })
+        }
 
-          break;
+      })
 
-        case 7:
-          this.detailInfo.status = 9
-          break;
-
-        default:
-          break;
-      }
     },
 
     // 上传记录 多文件下载
@@ -812,6 +777,10 @@ export default {
     async handleDetail(row) {
       this.detailsDialog = true
       this.recordTitle = row.label
+      if (!row.rid) {
+        this.loading = false
+        return
+      }
       let param = {
         rId: row.rid
       }
@@ -827,16 +796,53 @@ export default {
 
     // 返回对应的文书列表
     currentDoc(statusNum) {
-      let status = statusNum || this.ruleForm.status
+      let phaseType = statusNum || this.ruleForm.phaseType
       let arr = this.docs
       // 立项阶段的审核
-      if ([1, '1', 2, '2', 3, '3'].includes(status)) {
+      if (phaseType == 1) {
         arr = this.docs.filter(t => !t.isReview)
         this.columns = this.columns.filter(t => t.title != '材料上传记录')
       }
       // 评审阶段的审核
-      if ([4, '4', 5, '5', 6, '6'].includes(status)) {
+      if (phaseType == 2) {
         arr = this.docs.filter(t => t.isReview)
+        this.columns = [
+          { type: 'seq', width: 150, title: "材料编号", align: "center" },
+          {
+            title: "材料类型",
+            field: "label",
+            align: "center",
+          },
+          {
+            title: "材料名称",
+            field: "fileName",
+            align: "center",
+            width: 500
+          },
+          {
+            title: "上传时间",
+            field: "createTime",
+            align: "center",
+          },
+          {
+            title: "批复意见",
+            slots: { default: "materialsRemark" },
+            align: "center",
+            width: 200
+          },
+          {
+            title: "材料上传记录",
+            slots: { default: "record" },
+            align: "center",
+            width: 130
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+          },
+        ]
+
       }
       return arr
     },
@@ -924,7 +930,7 @@ export default {
       const res = await getRoadInfo(id);
       // res.data.attachList.push(res.data.attachList[0])
       this.detailInfo = res.data;
-      this.currentStatus = res.data.status
+      this.currentStatus = res.data.phaseType
       // console.log(this.detailInfo);
 
       // 回退信息
@@ -975,7 +981,7 @@ export default {
 
 
       // 需要判断是立项阶段还是评审阶段的审核
-      this.currentDoc(res.data.status).map(t => {
+      this.currentDoc(res.data.phaseType).map(t => {
         if (doc && doc[t.key] && doc[t.key].length > 0) {
           doc[t.key].map(item => {
             item.label = t.label
@@ -1044,20 +1050,23 @@ export default {
       switch (this.param.status) {
         case 4:
           title = "通过";
-          // 立项阶段的审核(不管是子集团审核还是集团审核 都传同一个值 后端会根据工单状态去判断)
-          if ([2, 3].includes(this.detailInfo.status)) {
-            bodyData.status = 4
-          }
 
-          // 评审阶段的审核
-          if ([5, 6].includes(this.detailInfo.status)) {
-            bodyData.status = 7
-          }
+          bodyData.status = 1
 
-          // 许可上传的审核
-          if ([8, 9].includes(this.detailInfo.status)) {
-            bodyData.status = 10
-          }
+          // // 立项阶段的审核(不管是子集团审核还是集团审核 都传同一个值 后端会根据工单状态去判断)
+          // if ([2, 3].includes(this.detailInfo.status)) {
+          //   bodyData.status = 4
+          // }
+
+          // // 评审阶段的审核
+          // if ([5, 6].includes(this.detailInfo.status)) {
+          //   bodyData.status = 7
+          // }
+
+          // // 许可上传的审核
+          // if ([8, 9].includes(this.detailInfo.status)) {
+          //   bodyData.status = 10
+          // }
 
           break;
         case 1:
@@ -1095,14 +1104,14 @@ export default {
               if (item.key == t.key) {
                 bodyData.materials[t.key] = bodyData.materials[t.key] || []
                 // 上面的forin 已经赋值了的 需要过滤掉
-                bodyData.materials[t.key] = bodyData.materials[t.key].filter(e=>e.id != item.id)
+                bodyData.materials[t.key] = bodyData.materials[t.key].filter(e => e.id != item.id)
                 bodyData.materials[t.key].push(item)
               }
             })
 
           })
 
-      
+
 
 
 

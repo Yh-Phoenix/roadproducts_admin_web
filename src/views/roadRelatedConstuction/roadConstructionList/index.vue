@@ -109,32 +109,32 @@
             <el-col :span="6" v-if="row.status == 0 || row.status == 1">
               <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
             </el-col>
-            <el-col :span="12" v-if="[0, '0', 1, '1', 4, '4'].includes(row.status)">
+            <el-col :span="12" v-if="[0, 1].includes(Number(row.status))">
               <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
                 @click="toMaterialUploadDetails(row)" class="click-sapn">待材料上传</span>
             </el-col>
 
             <!-- 集团审核 -->
-            <el-col :span="6" v-if="[3, '3', 6, '6', 9, '9'].includes(row.status)">
+            <el-col :span="6" v-if="[3].includes(Number(row.status))">
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']"
                 @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
             </el-col>
 
             <!-- 子集团审核 -->
-            <el-col :span="6" v-if="[2, '2', 5, '5', 8, '8'].includes(row.status)">
+            <el-col :span="6" v-if="[2].includes(Number(row.status))">
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList2']"
                 @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
             </el-col>
 
-            <el-col :span="6" v-if="row.status == 10">
+            <el-col :span="6" v-if="row.status == 5">
               <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
                 class="click-sapn">回退</span>
             </el-col>
-            <el-col :span="12" v-if="row.status == 7">
+            <el-col :span="12" v-if="row.status == 4">
               <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
                 @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
             </el-col>
-            <el-col :span="6" v-if="row.status == 7">
+            <el-col :span="6" v-if="row.status == 4">
               <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)"
                 class="click-sapn">撤回</span>
             </el-col>
@@ -386,7 +386,7 @@ export default {
       },
 
       activeName: 'sllb',
-      statusColorArr: ['#ee2626', '#1890ff', '#ffc656', '#ffc656', '#1890ff', '#ffc656', '#ffc656', '#33b388', '#ffc656', '#ffc656', '#33b388'],
+      statusColorArr: ['#ee2626', '#ffc656', '#e78911', '#e78911','#2f7ef5','#33b388'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       // 当前复选框选中数据的id
@@ -431,18 +431,18 @@ export default {
         },
       ],
 
-      itemList:[
+      itemList: [
         {
-          label:'立项阶段',
-          id:1
+          label: '立项阶段',
+          id: 1
         },
         {
-          label:'评审阶段',
-          id:2
+          label: '评审阶段',
+          id: 2
         },
         {
-          label:'许可证书阶段',
-          id:3
+          label: '许可证书阶段',
+          id: 3
         },
       ],
 
@@ -492,7 +492,7 @@ export default {
       },
       columns: [
         { type: 'checkbox', width: 50, align: "center", fixed: "left", },
-        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", }, 
+        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
         {
           title: "单位名称",
           field: "companyName",
@@ -567,7 +567,7 @@ export default {
         },
         {
           title: "所属阶段",
-          field: "item",
+          field: "phaseTypeDesc",
           align: "center",
           width: 160,
         },
@@ -616,7 +616,7 @@ export default {
     resetLicenseForm() {
       this.licenseForm = {
         businessId: '',
-        status: 9,
+        status: 1,
         license: '',
         constructStartTime: '',
         constructEndTime: '',
@@ -657,7 +657,8 @@ export default {
       this.licenseForm.license = this.imgsList.map(e => e.attachId).join(',')
       this.licenseForm.constructStartTime = moment(this.licenseForm.date[0]).format("YYYY-MM-DD")
       this.licenseForm.constructEndTime = moment(this.licenseForm.date[1]).format("YYYY-MM-DD")
-      // console.log( this.ruleForm);
+      // console.log( this.licenseForm);
+  
       const res = await materialSubmit(this.licenseForm)
       if (res.code == 200) {
         this.$message.success('提交成功！')
