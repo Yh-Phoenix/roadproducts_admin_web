@@ -152,7 +152,7 @@
 
         </div>
 
-        <div class="position">
+        <div class="position" v-if="ruleForm.isEscape == 0">
           <div class="title">赔偿义务人信息</div>
           <el-form-item label="姓名" prop="driverName">
             <el-input class="w_w" v-model="ruleForm.driverName" placeholder="请输入姓名"></el-input>
@@ -173,7 +173,7 @@
 
         </div>
 
-        <div class="position" v-if="ruleForm.isEscape==0">
+        <div class="position">
           <div class="title">事故情况</div>
           <el-form-item label="事故类型" prop="accidentType">
             <el-select class="w_w" v-model="ruleForm.accidentType" placeholder="请选择">
@@ -215,7 +215,7 @@
 
         </div>
 
-        <div class="position" v-else-if="ruleForm.isEscape==1">
+        <div class="position" v-if="ruleForm.isEscape == 1">
           <div class="title">事件情况</div>
 
           <el-form-item label="发现时间" prop="accidentTime">
@@ -224,7 +224,7 @@
             </el-date-picker>
           </el-form-item>
           <el-form-item label="事件编号" prop="businessId">
-            <el-input  class="w_w"  v-model="ruleForm.businessId" placeholder="系统自动生成" disabled></el-input>
+            <el-input class="w_w" v-model="ruleForm.businessId" placeholder="系统自动生成" disabled></el-input>
           </el-form-item>
 
 
@@ -232,8 +232,7 @@
 
 
           <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" :rows="2" v-model="ruleForm.remark" placeholder="请输入"
-              ></el-input>
+            <el-input type="textarea" :rows="2" v-model="ruleForm.remark" placeholder="请输入"></el-input>
           </el-form-item>
 
 
@@ -986,9 +985,17 @@ export default {
       let vehicleTypeName = this.laneTypeList.filter(
         (e) => e.dictValue == this.ruleForm.vehicleType
       )[0]?.dictLabel;
-      let str = `${this.ruleForm.accidentTime}许,${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum
-        }${this.ruleForm.vehicleBrand}${vehicleTypeName}行驶至（${road.roadCode + road.roadDesc
-        }-${sgwz}-`;
+      
+      let str = '';
+      if (this.ruleForm.isEscape == 0) {
+        str = `${this.ruleForm.accidentTime}许,${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum
+          }${this.ruleForm.vehicleBrand}${vehicleTypeName}行驶至（${road.roadCode + road.roadDesc
+          }-${sgwz}-`;
+      } else {
+        str = `${this.ruleForm.accidentTime}许,在（${road.roadCode + road.roadDesc
+          }-${sgwz}-`;
+      }
+
       switch (this.ruleForm.accidentLocationType) {
         case "1":
           if (!this.ruleForm.accidentDir) {

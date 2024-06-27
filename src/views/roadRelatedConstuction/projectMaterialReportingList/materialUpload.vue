@@ -105,8 +105,8 @@
 
 
 
+          <!-- 待完善(立项阶段才填报) -->
           <el-row style="padding: 15px 25px;">
-            <!-- 待完善(立项阶段才填报) -->
             <vxe-grid stripe border resizable auto-resize :columns="columns" :data="currentDoc">
 
 
@@ -212,7 +212,7 @@
         </div>
 
         <!-- 待完善(立项阶段才填报) -->
-        <div class="doc" v-if="ruleForm.status == 1 || ruleForm.status == 0">
+        <div class="doc" v-if="[0, 1].includes(Number(ruleForm.status)) && ruleForm.phaseType == 1">
           <div class="title">其他附属文件上传</div>
 
           <div class="doc-container">
@@ -229,7 +229,7 @@
         </div>
 
         <!-- 评审阶段的其他附属文件上传 -->
-        <div class="doc" v-if="ruleForm.status == 4">
+        <div class="doc" v-if="[1].includes(Number(ruleForm.status)) && ruleForm.phaseType == 2">
           <div class="title">其他附属文件上传</div>
 
           <div class="doc-container">
@@ -303,12 +303,15 @@ export default {
   },
   computed: {
     currentDoc() {
+      // phaseType 1-立项阶段  2-评审阶段
       let arr = this.table.datas
-      if (this.ruleForm.status == 1 || this.ruleForm.status == 0) {
+      if (this.ruleForm.phaseType == 1) {
         arr = this.table.datas.filter(t => !t.isReview)
+        return arr
       }
-      if (this.ruleForm.status == 4) {
+      if (this.ruleForm.phaseType == 2) {
         arr = this.table.datas.filter(t => t.isReview)
+        return arr
       }
       return arr
     }
@@ -352,6 +355,7 @@ export default {
         lossCompAmount: "",
         businessId: this.$route.query.id,
         status: "",
+        phaseType: 1,
         doc: {
           yjh: [],
           lxwj: [],
@@ -552,8 +556,8 @@ export default {
       pageTotalNum: 1,
       pageRotate: 0,
       relationId: '',
-      fileName: '', 
-      detailInfo:{},
+      fileName: '',
+      detailInfo: {},
 
     };
   },
@@ -561,6 +565,193 @@ export default {
     if (this.$route.query.id) this.getEditData();
   },
   methods: {
+
+
+
+    // 点击下载icon 下载文件
+    downloadFn(file) {
+      // console.log(this.$refs[`${row.key}_ref`].$refs[row.key]);
+      this.downloadGet(`/roadProducts/attach/download/${file.id || file.attachId}`, file.fileName || file.name)
+
+    },
+
+    async getEditData() {
+      const res = await getRoadInfo(this.$route.query.id);
+      // 只做数据展示
+      this.detailInfo = res.data
+      this.ruleForm.compAmount = res.data.compAmount;
+      this.ruleForm.lossCompAmount = res.data.lossCompAmount;
+      this.ruleForm.occupyCompAmount = res.data.occupyCompAmount;
+      this.ruleForm.servicesAmount = res.data.servicesAmount;
+      this.ruleForm.status = res.data.status;
+      this.ruleForm.phaseType = res.data.phaseType;
+
+      // 立项阶段
+      if (res.data.phaseType == 1) {
+        res.data.attachList = res.data.lxAttachList || res.data.attachList
+      } else if (res.data.phaseType == 2) {
+        // 评审阶段
+        res.data.attachList = res.data.psAttachList || res.data.attachList
+      }
+
+      if (res.data?.attachList?.length > 0) {
+        res.data.attachList.map((t) => {
+          const obj = {
+            attachId: t.id,
+            name: t.fileName,
+            fileUrl: t.fileUrl,
+            ...t
+          };
+
+          this.ruleForm.attachList.push(obj);
+        });
+      }
+      const doc = res.data.doc;
+      for (let key in doc) {
+        if (doc[key] && doc[key].length >= 1) this.setFiles(doc[key], key);
+      }
+
+      // console.log(this.fileKey);
+
+
+
+    },
+    setFiles(ig, key) {
+      let ls = [];
+      for (let i = 0; i < ig.length; i++) {
+        let obj = {
+          response: {
+            data: {},
+          },
+        },
+          row = {};
+        obj.name = ig[i].fileName;
+        obj.fileName = ig[i].fileName;
+        obj.id = ig[i].id;
+        obj.fileUrl = ig[i].fileUrl;
+        obj.url = process.env.VUE_APP_BASE_API + ig[i].fileUrl;
+        obj.createTime = ig[i].createTime;
+
+        obj.response.data.fileUrl = ig[i].fileUrl;
+        obj.response.data.url = process.env.VUE_APP_BASE_API + ig[i].fileUrl;
+        obj.response.data.name = ig[i].fileName;
+        obj.response.data.fileName = ig[i].fileName;
+        obj.response.data.id = ig[i].id;
+
+        row.name = ig[i].fileName;
+        row.attachId = ig[i].id;
+        row.fileUrl = ig[i].fileUrl;
+        row.id = ig[i].id;
+        row.fileName = ig[i].fileName;
+        row.createTime = ig[i].createTime;
+
+        this.ruleForm.doc[key].push(row);
+        ls.push(obj);
+      }
+      this.fileKey.doc[key] = ls;
+    },
+    submitForm(formName, type) {
+      // type 0-保存 3-审核
+      this.$refs[formName].validate(async (valid) => {
+        if (valid) {
+
+          // 只有审核时才需要改变状态  保存只需要传原来的状态
+          // if (type == 3) {
+          //   let currentStatus = type
+          //   // 立项阶段状态
+          //   if (this.ruleForm.status == 1) {
+          //     currentStatus = 3
+          //   } else if (this.ruleForm.status == 4) {
+          //     // 评审阶段状态
+          //     currentStatus = 6
+          //   }
+          //   this.ruleForm.status = currentStatus;
+          // }
+
+          let param = JSON.parse(JSON.stringify(this.ruleForm))
+          param.status = 0
+
+          if (type == 3) {
+            param.status = 1
+          }
+
+          // 立项阶段
+          if (param.phaseType == 1) {
+            param.lxAttachList = param.attachList
+          } else if (param.phaseType == 2) {
+            // 评审阶段
+            param.psAttachList = param.attachList
+          }
+
+          delete param.attachList
+
+          const res = await materialSubmit(param);
+          if (res.code == 200) {
+            this.$message.success("提交成功！");
+            this.$router.go(-1);
+          }
+        } else {
+          return false;
+        }
+      });
+    },
+    goBack(formName) {
+      this.$refs[formName].resetFields();
+      this.$router.go(-1);
+    },
+    _returnRes(row, key) {
+
+      const obj = {
+        name: row.fileName,
+        attachId: row.id,
+        fileUrl: row.fileUrl,
+        fileName: row.fileName,
+        id: row.id,
+        createTime: row.createTime,
+        rid: row.rid
+      };
+      if (!key) {
+        this.ruleForm.attachList.push(obj);
+        return;
+      }
+      // console.log(key);
+      // console.log(obj);
+      // console.log(this.ruleForm.doc);
+      this.ruleForm.doc[key] = this.ruleForm.doc[key] || []
+      const list = this.ruleForm.doc[key].concat([obj]);
+      this.$nextTick(() => {
+        this.$set(this.ruleForm.doc, key, list);
+      });
+    },
+    _returnResDel(items, key) {
+      const obj = {
+        name: items.fileName || items.name || (items.response && items.response.data && items.response.data.fileName),
+        attachId: items.id || items.attachId || (items.response && items.response.data && items.response.data.id),
+      };
+
+      if (!key) {
+        this.ruleForm.attachList = this.ruleForm.attachList.filter(t => t.attachId != obj.attachId);
+
+        // const ls = this.ruleForm.attachList;
+        // for (let i = 0; i < ls.length; i++) {
+        //   if (ls[i].attachId == obj.attachId) {
+        //     this.ruleForm.attachList.splice(i, 1);
+        //     break;
+        //   }
+        // }
+        return;
+      }
+      const ls = this.ruleForm.doc[key];
+      this.ruleForm.doc[key] = this.ruleForm.doc[key].filter(t => (t.attachId != obj.attachId));
+
+      // for (let i = 0; i < ls.length; i++) {
+      //   if (ls[i].attachId == obj.attachId) {
+      //     this.ruleForm.doc[key].splice(i, 1);
+      //     break;
+      //   }
+      // }
+    },
+
 
     // 下方滚动翻页
     handleBottomScroll(e) {
@@ -636,184 +827,6 @@ export default {
       this.pdfscale = 1
       this.documentFileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
       this.documentManageDialog = true
-    },
-
-    // 点击下载icon 下载文件
-    downloadFn(file) {
-      // console.log(this.$refs[`${row.key}_ref`].$refs[row.key]);
-      this.downloadGet(`/roadProducts/attach/download/${file.id || file.attachId}`, file.fileName || file.name)
-
-    },
-
-    async getEditData() {
-      const res = await getRoadInfo(this.$route.query.id);
-      // 只做数据展示
-      this.detailInfo = res.data 
-      this.ruleForm.compAmount = res.data.compAmount;
-      this.ruleForm.lossCompAmount = res.data.lossCompAmount;
-      this.ruleForm.occupyCompAmount = res.data.occupyCompAmount;
-      this.ruleForm.servicesAmount = res.data.servicesAmount;
-      this.ruleForm.status = res.data.status;
-
-      // 立项阶段
-      if (res.data.status == 1) {
-        res.data.attachList = res.data.lxAttachList || res.data.attachList
-      } else if (res.data.status == 4) {
-        // 评审阶段
-        res.data.attachList = res.data.psAttachList || res.data.attachList
-      }
-
-      if (res.data?.attachList?.length > 0) {
-        res.data.attachList.map((t) => {
-          const obj = {
-            attachId: t.id,
-            name: t.fileName,
-            fileUrl: t.fileUrl,
-            ...t
-          };
-
-          this.ruleForm.attachList.push(obj);
-        });
-      }
-      const doc = res.data.doc;
-      for (let key in doc) {
-        if (doc[key] && doc[key].length >= 1) this.setFiles(doc[key], key);
-      }
-
-      // console.log(this.fileKey);
-
-
-
-    },
-    setFiles(ig, key) {
-      let ls = [];
-      for (let i = 0; i < ig.length; i++) {
-        let obj = {
-          response: {
-            data: {},
-          },
-        },
-          row = {};
-        obj.name = ig[i].fileName;
-        obj.fileName = ig[i].fileName;
-        obj.id = ig[i].id;
-        obj.fileUrl = ig[i].fileUrl;
-        obj.url = process.env.VUE_APP_BASE_API + ig[i].fileUrl;
-        obj.createTime = ig[i].createTime;
-
-        obj.response.data.fileUrl = ig[i].fileUrl;
-        obj.response.data.url = process.env.VUE_APP_BASE_API + ig[i].fileUrl;
-        obj.response.data.name = ig[i].fileName;
-        obj.response.data.fileName = ig[i].fileName;
-        obj.response.data.id = ig[i].id;
-
-        row.name = ig[i].fileName;
-        row.attachId = ig[i].id;
-        row.fileUrl = ig[i].fileUrl;
-        row.id = ig[i].id;
-        row.fileName = ig[i].fileName;
-        row.createTime = ig[i].createTime;
-
-        this.ruleForm.doc[key].push(row);
-        ls.push(obj);
-      }
-      this.fileKey.doc[key] = ls;
-    },
-    submitForm(formName, type) {
-      // type 0-保存 3-审核
-      this.$refs[formName].validate(async (valid) => {
-        if (valid) {
-
-          // 只有审核时才需要改变状态  保存只需要传原来的状态
-          if (type == 3) {
-            let currentStatus = type
-            // 立项阶段状态
-            if (this.ruleForm.status == 1) {
-              currentStatus = 3
-            } else if (this.ruleForm.status == 4) {
-              // 评审阶段状态
-              currentStatus = 6
-            }
-            this.ruleForm.status = currentStatus;
-          }
-
-          let param = JSON.parse(JSON.stringify(this.ruleForm))
-
-          // 立项阶段
-          if (param.status == 1) {
-            param.lxAttachList = param.attachList
-          } else if (param.status == 4) {
-            // 评审阶段
-            param.psAttachList = param.attachList
-          }
-
-          delete param.attachList
-
-          const res = await materialSubmit(param);
-          if (res.code == 200) {
-            this.$message.success("提交成功！");
-            this.$router.go(-1);
-          }
-        } else {
-          return false;
-        }
-      });
-    },
-    goBack(formName) {
-      this.$refs[formName].resetFields();
-      this.$router.go(-1);
-    },
-    _returnRes(row, key) {
-
-      const obj = {
-        name: row.fileName,
-        attachId: row.id,
-        fileUrl: row.fileUrl,
-        fileName: row.fileName,
-        id: row.id,
-        createTime: row.createTime,
-        rid: row.rid
-      };
-      if (!key) {
-        this.ruleForm.attachList.push(obj);
-        return;
-      }
-      // console.log(key);
-      // console.log(obj);
-      // console.log(this.ruleForm.doc);
-      this.ruleForm.doc[key] = this.ruleForm.doc[key] || []
-      const list = this.ruleForm.doc[key].concat([obj]);
-      this.$nextTick(() => {
-        this.$set(this.ruleForm.doc, key, list);
-      });
-    },
-    _returnResDel(items, key) {
-      const obj = {
-        name: items.fileName || items.name || (items.response && items.response.data && items.response.data.fileName),
-        attachId: items.id || items.attachId || (items.response && items.response.data && items.response.data.id),
-      };
-
-      if (!key) {
-        this.ruleForm.attachList = this.ruleForm.attachList.filter(t => t.attachId != obj.attachId);
-
-        // const ls = this.ruleForm.attachList;
-        // for (let i = 0; i < ls.length; i++) {
-        //   if (ls[i].attachId == obj.attachId) {
-        //     this.ruleForm.attachList.splice(i, 1);
-        //     break;
-        //   }
-        // }
-        return;
-      }
-      const ls = this.ruleForm.doc[key];
-      this.ruleForm.doc[key] = this.ruleForm.doc[key].filter(t => (t.attachId != obj.attachId));
-
-      // for (let i = 0; i < ls.length; i++) {
-      //   if (ls[i].attachId == obj.attachId) {
-      //     this.ruleForm.doc[key].splice(i, 1);
-      //     break;
-      //   }
-      // }
     },
   },
 };
