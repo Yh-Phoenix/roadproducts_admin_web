@@ -205,16 +205,16 @@
 
         <div class="list">
           <div class="title">路产损失清单</div>
-          <el-row v-if="!isDisabled" style="margin: 0 20px 20px 0; text-align: right"><el-button type="primary" icon="el-icon-plus"
-              @click="addDomain">新增清单</el-button></el-row>
-          <div v-for="(domain, index) in ruleForm.lossesList" :key="index">
+
+
+          <!-- <div v-for="(domain, index) in ruleForm.lossesList" :key="index">
             <el-form-item label-width="100px" label="名称" :prop="'lossesList.' + index + '.name'" :rules="{
         required: true,
         message: '请选择',
         trigger: 'change',
       }">
-              <el-select :disabled="isDisabled" style="width: 200px" class="mingcheng" v-model="domain.name" placeholder="请选择" filterable
-                remote :remote-method="remotekeywordItemList" @change="changeName(domain)">
+              <el-select :disabled="isDisabled" style="width: 200px" class="mingcheng" v-model="domain.name"
+                placeholder="请选择" filterable remote :remote-method="remotekeywordItemList" @change="changeName(domain)">
                 <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
                   :value="item.name"></el-option>
               </el-select>
@@ -226,8 +226,8 @@
         message: '不能为空',
         trigger: 'blur',
       }">
-              <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2" v-model="domain.unitPrice" :min="0"
-                @change="changgeMoney"></el-input-number>
+              <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2"
+                v-model="domain.unitPrice" :min="0" @change="changgeMoney"></el-input-number>
             </el-form-item>
 
             <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="单位"
@@ -248,14 +248,15 @@
               <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :min="0" v-model="domain.count"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
+
             <el-form-item label-width="50px" label="位置" :prop="'lossesList.' + index + '.no'"
               v-if="ruleForm.accidentLocationType == 1">
-              <!-- <el-input class="w_w" :min="0" v-model="domain.no"></el-input> -->
               <el-select v-model="domain.no" placeholder="请选择" class="w_w">
                 <el-option v-for="item in options" :key="item.value" :label="item.value" :value="item.value">
                 </el-option>
               </el-select>
             </el-form-item>
+
             <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="小计">
               <el-input style="width: 192px" class="w_w" v-model="domain.subtotal" disabled></el-input>
             </el-form-item>
@@ -269,7 +270,178 @@
             <el-form-item label-width="100px" label="应收金额合计">
               <el-input style="width: 192px" class="w_w" v-model="ruleForm.claimAmount" disabled></el-input>
             </el-form-item>
+          </div> -->
+
+          <div class="table_box" style="padding: 10px 25px 25px;">
+            <el-row v-if="!isDisabled">
+              <el-button type="primary" icon="el-icon-plus" @click="addDomain"
+                style="margin-bottom: 10px;">新增清单</el-button>
+            </el-row>
+            <el-table :data="ruleForm.lossesList" border stripe>
+              <el-table-column label="路产名称" align="center">
+                <!-- 自定义标题 -->
+                <template slot-scope="scope" slot="header">
+                  <span class="star_required">
+                    {{ scope.column.label }}
+                  </span>
+                </template>
+
+                <!-- 自定义内容 -->
+                <template slot-scope="scope">
+                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.name'" :rules="{
+        required: true,
+        message: '请选择',
+        trigger: 'change',
+      }">
+                    <el-select :disabled="isDisabled" style="width: 200px" class="mingcheng" v-model="scope.row.name"
+                      placeholder="请选择" filterable remote :remote-method="remotekeywordItemList"
+                      @change="changeName(scope.row)">
+                      <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
+                        :value="item.name"></el-option>
+                    </el-select>
+                  </el-form-item>
+                </template>
+              </el-table-column>
+
+              <el-table-column label="数量" align="center" width="220">
+                <!-- 自定义标题 -->
+                <template slot-scope="scope" slot="header">
+                  <span class="star_required">
+                    {{ scope.column.label }}
+                  </span>
+                </template>
+
+                <!-- 自定义内容 -->
+                <template slot-scope="scope">
+                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.count'" :rules="{
+        required: true,
+        message: '不能为空',
+        trigger: 'blur',
+      }">
+                    <el-input-number :disabled="isDisabled" style="width: 152px" :min="0" v-model="scope.row.count"
+                      @change="changgeMoney"></el-input-number>
+                  </el-form-item>
+                </template>
+              </el-table-column>
+
+              <el-table-column label="单价" align="center" width="240">
+                <!-- 自定义标题 -->
+                <template slot-scope="scope" slot="header">
+                  <span class="star_required">
+                    {{ scope.column.label }}
+                  </span>
+                </template>
+
+                <!-- 自定义内容 -->
+                <template slot-scope="scope">
+                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.unitPrice'" :rules="{
+        required: true,
+        message: '不能为空',
+        trigger: 'blur',
+      }">
+                    <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2"
+                      v-model="scope.row.unitPrice" :min="0" @change="changgeMoney"></el-input-number>
+                  </el-form-item>
+                </template>
+              </el-table-column>
+
+
+              <el-table-column label="位置" align="center" width="240">
+                <!-- 自定义标题 -->
+                <template slot-scope="scope" slot="header">
+                  <span class="star_required">
+                    {{ scope.column.label }}
+                  </span>
+                </template>
+
+                <!-- 自定义内容 -->
+                <template slot-scope="scope">
+                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.no'">
+                    <el-select v-model="scope.row.no" placeholder="请选择" class="w_w">
+                      <el-option v-for="item in options" :key="item.value" :label="item.value" :value="item.value">
+                      </el-option>
+                    </el-select>
+                  </el-form-item>
+                </template>
+              </el-table-column>
+
+              <el-table-column label="单位" align="center" width="120">
+                <!-- 自定义标题 -->
+                <template slot-scope="scope" slot="header">
+                  <span class="star_required">
+                    {{ scope.column.label }}
+                  </span>
+                </template>
+
+                <!-- 自定义内容 -->
+                <template slot-scope="scope">
+                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.unit'" :rules="{
+        required: true,
+        message: '不能为空',
+        trigger: 'blur',
+      }">
+                    <el-input :min="0" v-model="scope.row.unit" :disabled="scope.row.name != '其他路产设施'"></el-input>
+                  </el-form-item>
+                </template>
+              </el-table-column>
+
+              <el-table-column label="小计(元)" align="center" width="140">
+                <!-- 自定义内容 -->
+                <template slot-scope="scope">
+                  <el-form-item label-width="0px" label="">
+                    <el-input v-model="scope.row.subtotal" disabled></el-input>
+                  </el-form-item>
+                </template>
+              </el-table-column>
+
+              <el-table-column label="备注" align="center" width="240">
+                <!-- 自定义标题 -->
+                <template slot-scope="scope" slot="header">
+                  <span class="star_required">
+                    {{ scope.column.label }}
+                  </span>
+                </template>
+
+                <!-- 自定义内容 -->
+                <template slot-scope="scope">
+                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.remark'" :rules="{
+        required: scope.row.name == '其他路产设施' ? true : false,
+        message: '不能为空',
+        trigger: 'blur',
+      }">
+                    <el-input class="w_w" :disabled="scope.row.name != '其他路产设施'" v-model="scope.row.remark"></el-input>
+                  </el-form-item>
+                </template>
+              </el-table-column>
+
+
+
+              <el-table-column label="操作" align="center" width="150">
+                <template slot-scope="scope">
+                  <el-button v-if="scope.$index != 0 && !isDisabled" @click.prevent="removeDomain(scope.row)"
+                    type="text">删除</el-button>
+                </template>
+              </el-table-column>
+
+              <template v-slot:append>
+                <el-row style="display: flex;background-color: #ededed;">
+                  <div
+                    style="width: 77.2%;height: 100%;display: flex;justify-content: center;align-items: center;padding: 15px 0;border-right: 2px solid #dfe6ec;">
+                    合计
+                  </div>
+                  <div
+                    style=" flex: 1;height: 100%; display: flex;justify-content: center;align-items: center;padding: 5px 0;margin: 10px;box-sizing: border-box;background-color: #f7f7f7;">
+
+                    {{ ruleForm.claimAmount || '自动计算' }}
+                  </div>
+
+                </el-row>
+              </template>
+            </el-table>
           </div>
+
+
+
         </div>
         <!-- <div class="title">赔补偿记录</div>
         <el-divider></el-divider>
@@ -381,6 +553,7 @@ export default {
             subtotal: 0,
             unit: "",
             no: "",
+            remark: ""
           },
         ],
         attachDocList: [],
@@ -474,7 +647,7 @@ export default {
       },
 
 
-      isDisabled:false
+      isDisabled: false
     };
   },
   created() {
@@ -516,7 +689,7 @@ export default {
       // 如果当前日期是本月2号之后  那以前(上个月之前 不包括本月)的路产损失清单不能修改
       if (currentTime.getDate() >= 2) {
         if (createdTime.getMonth() < currentTime.getMonth()) {
-            this.isDisabled = true
+          this.isDisabled = true
         }
       }
     },
@@ -876,6 +1049,7 @@ export default {
         subtotal: 0,
         unit: "",
         no: "",
+        remark: "",
       });
     },
     submitForm(formName) {
@@ -990,7 +1164,15 @@ export default {
         (e) => e.id == params.accidentRoad
       )[0]?.roadDesc;
 
+      // 处理人
       params.handler = params.handler.join(',')
+
+      //路产损失
+      params.lossesList.map(t => {
+        if (t.name == '其他路产设施' && t.remark) {
+          t.name = t.remark
+        }
+      })
       addTReportClaimInfo(params, url)
         .then((res) => {
           let { code } = res;
@@ -1136,6 +1318,14 @@ export default {
   background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
+
+  ::v-deep.star_required {
+    &::before {
+      content: " *";
+      display: inline-block;
+      color: red;
+    }
+  }
 }
 
 .photo {
