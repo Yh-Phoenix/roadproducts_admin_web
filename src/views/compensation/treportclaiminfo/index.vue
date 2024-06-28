@@ -1004,7 +1004,7 @@ export default {
           }
           let str1 =
             str +
-            `${this.ruleForm.accidentDir}方向-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故，造成公路路产损坏。`;
+            `${this.ruleForm.accidentDir}方向-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str1);
           break;
         case "2":
@@ -1020,7 +1020,7 @@ export default {
 
           let str2 =
             str +
-            `${this.ruleForm.interflowDesc}-${rampDesc}-${rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故，造成公路路产损坏。`;
+            `${this.ruleForm.interflowDesc}-${rampDesc}-${rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str2);
           break;
         case "3":
@@ -1030,7 +1030,7 @@ export default {
           }
           let str3 =
             str +
-            `${this.ruleForm.linkDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故，造成公路路产损坏。`;
+            `${this.ruleForm.linkDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str3);
           break;
         case "4":
@@ -1040,7 +1040,7 @@ export default {
           }
           let str4 =
             str +
-            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}事故，造成公路路产损坏。`;
+            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str4);
           break;
       }
