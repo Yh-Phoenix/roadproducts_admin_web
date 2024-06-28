@@ -1,10 +1,11 @@
 <template>
   <div class="form" style="padding: 15px;">
+    <el-button type="primary" style="margin-bottom: 16px" @click="$router.go(-1)">返回</el-button>
     <div class="title">文书填报预览：</div>
     <el-form :model="ruleForm1" label-width="140px" ref="ruleForm1" class="demo-ruleForm">
 
       <el-tabs v-if="!loading" v-model="activeIndex" tab-position="left" style="padding:10px">
-        <el-tab-pane v-if="detailInfo.isEscape == 0">
+        <el-tab-pane v-if="detailInfo.isEscape == 0" name='new_kyjl'>
           <div slot="label" class="div">
             <p class="p">1</p>
             <p class="label-text">高速公路路产赔（补）偿事件现场勘查记录</p> <i class="el-icon-caret-right"></i>
@@ -26,13 +27,13 @@
             </el-row>
 
 
-            <div id="print" v-if="activeIndex == 0">
+            <div id="print">
               <kybgCom :data="{...ruleForm1.kyjl,baseData:ruleForm1.baseData}"></kybgCom>
             </div>
 
           </div>
         </el-tab-pane>
-        <el-tab-pane  v-if="detailInfo.isEscape == 0">
+        <el-tab-pane  v-if="detailInfo.isEscape == 0" name='new_tzs'>
           <div slot="label" class="div">
             <p class="p">2</p>
             <p class="label-text">高速公路路产赔（补）偿通知书</p><i class="el-icon-caret-right"></i>
@@ -56,7 +57,7 @@
 
           </div>
         </el-tab-pane>
-        <el-tab-pane  v-if="detailInfo.isEscape == 0">
+        <el-tab-pane  v-if="detailInfo.isEscape == 0" name='new_zfyj'>
           <div slot="label" class="div">
             <p class="p" style="display: inline-block;">3</p>
             <p class="label-text" style="flex: 1;" :title="'高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片'">高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片</p><i class="el-icon-caret-right"></i>
@@ -110,7 +111,7 @@
             </div> -->
           </div>
         </el-tab-pane>
-        <el-tab-pane v-if="detailInfo.isEscape == 1">
+        <el-tab-pane v-if="detailInfo.isEscape == 1" name='new_tyjl'>
           <div slot="label" class="div">
             <p class="p">1</p>
             <p class="label-text">高速公路路产损坏逃逸事件调查记录</p><i class="el-icon-caret-right"></i>
@@ -135,7 +136,7 @@
 
         </el-tab-pane>
 
-        <el-tab-pane>
+        <el-tab-pane name='new_xczp'>
           <div slot="label" class="div">
             <p class="p">{{ detailInfo.isEscape == 1?'2':'4' }}</p>
             <p class="label-text">高速公路事件现场照片</p><i class="el-icon-caret-right"></i>
@@ -163,7 +164,7 @@
 
     
 
-        <el-tab-pane>
+        <el-tab-pane name='new_hftzd'>
           <div slot="label" class="div">
             <p class="p">{{ detailInfo.isEscape == 1?'3':'5' }}</p>
             <p class="label-text">高速公路路产恢复通知单</p><i class="el-icon-caret-right"></i>
@@ -188,7 +189,7 @@
 
         </el-tab-pane>
 
-        <el-tab-pane  v-if="detailInfo.isEscape == 0 && detailInfo.acceptanceStatus!=0">
+        <el-tab-pane  v-if="(detailInfo.isEscape == 0 && detailInfo.acceptanceStatus!=0) || (detailInfo.isEscape == 1 && detailInfo.completeStatus == 2)" name='new_hfysd'>
           <div slot="label" class="div">
             <p class="p">6</p>
             <p class="label-text">高速公路路产恢复验收单</p><i class="el-icon-caret-right"></i>
@@ -213,7 +214,7 @@
 
         </el-tab-pane>
 
-        <el-tab-pane  v-if="detailInfo.isEscape == 0 && detailInfo.isRecover == 1">
+        <el-tab-pane  v-if="detailInfo.isEscape == 0 && detailInfo.isRecover == 1" name='new_hfsqs'>
           <div slot="label" class="div">
             <p class="p">{{ detailInfo.acceptanceStatus!=0 ?'7':'6' }}</p>
             <p class="label-text">自行恢复高速公路路产申请书</p><i class="el-icon-caret-right"></i>
@@ -237,7 +238,7 @@
           </div>
 
         </el-tab-pane>
-        <el-tab-pane  v-if="detailInfo.isEscape == 0">
+        <el-tab-pane  v-if="detailInfo.isEscape == 0" name='new_pcxy'>
           <div slot="label" class="div">
             <p class="p">{{detailInfo.isRecover == 1?'7':'7'}}</p>
             <p class="label-text">高速公路路产赔（补）偿协议</p><i class="el-icon-caret-right"></i>
@@ -261,7 +262,7 @@
           </div>
 
         </el-tab-pane>
-        <el-tab-pane  v-if="detailInfo.payoutStatus != 0">
+        <el-tab-pane   name='new_pjfyj'>
           <div slot="label" class="div">
             <p class="p">8</p>
             <p class="label-text">高速公路路产赔（补）偿缴费票据复印件</p><i class="el-icon-caret-right"></i>
@@ -353,7 +354,7 @@ export default {
       loading: true,
       imgPath: '',
       // tab切换的绑定值
-      activeIndex: 0,
+      activeIndex: 'new_kyjl',
       ruleForm1: {
         businessId: this.$route.query.id,
         status: '',
@@ -670,7 +671,7 @@ export default {
     this.imgPath = process.env.VUE_APP_BASE_API
     this.getData()
 
-    this.activeIndex = this.$route.query.activeIndex || this.activeIndex
+    this.activeIndex = this.$route.query.code || this.activeIndex
   },
   methods: {
     async getData() {

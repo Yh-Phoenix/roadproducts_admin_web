@@ -139,6 +139,23 @@
                 </el-row>
             </div>
 
+
+
+            <!-- 缴费信息 -->
+            <div class="card" v-if="activeName == 'payment'">
+                <div class="title">缴费信息</div>
+                <el-row style="padding:0 25px 15px;">
+                    <el-col :span="6">
+                        应收金额：{{ ruleForm.claimAmount }}元
+                    </el-col>
+                    <el-col :span="6">
+                        实收金额：{{ ruleForm.receivedAmount }}元
+                    </el-col>
+                    <el-col :span="6">
+                        未收金额：{{ ruleForm.unreceivedAmount }}元
+                    </el-col>
+                </el-row>
+            </div>
             <!-- 审核记录表格 -->
             <div class="card" v-if="isInfo">
                 <div class="title">审核记录</div>
@@ -148,24 +165,6 @@
                     </vxe-grid>
                 </div>
             </div>
-
-
-            <!-- 缴费信息 -->
-            <div class="card" v-if="activeName == 'payment'">
-                <div class="title">缴费信息</div>
-                <el-row style="padding:0 25px 15px;">
-                    <el-col :span="6">
-                        应收金额：{{ ruleForm.claimAmount }}
-                    </el-col>
-                    <el-col :span="6">
-                        实收金额：{{ ruleForm.receivedAmount }}
-                    </el-col>
-                    <el-col :span="6">
-                        未收金额：{{ ruleForm.unreceivedAmount }}
-                    </el-col>
-                </el-row>
-            </div>
-
             <!-- 审核 -->
             <div class="card" v-if="!isInfo">
                 <div class="title">审核记录</div>
@@ -174,7 +173,7 @@
                         <el-radio v-model="parmas.status" label="1">通过</el-radio>
                         <el-radio v-model="parmas.status" label="0">不通过</el-radio>
                     </el-form-item>
-                    <el-form-item label="审核意见"  :rules="[{
+                    <el-form-item label="审核意见" :rules="[{
         required: parmas.status == 0 ? true : false, message: '请填写', trigger: 'blur'
     }]">
                         <el-input style="width: 30%;" type="textarea" :autosize="{ minRows: 4, maxRows: 4 }"
@@ -251,6 +250,7 @@ export default {
     components: { VueOfficeDocx, VueOfficeExcel, pdf },
     data() {
         return {
+            allDoc:{},
             parmas: {
                 id: '',
                 // 1-路赔办结、2-路赔缴费、3-路赔验收
@@ -319,7 +319,7 @@ export default {
                     align: "center",
                 },
                 {
-                    title: "总价",
+                    title: "总价(元)",
                     field: "subtotal",
                     align: "center",
                 },
@@ -338,7 +338,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_zfyj",
@@ -351,7 +352,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_tyjl",
@@ -364,7 +366,8 @@ export default {
                     // 是否逃逸
                     isEscape: true,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_xczp",
@@ -377,7 +380,8 @@ export default {
                     // 是否逃逸
                     isEscape: true,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_tzs",
@@ -390,7 +394,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_pcxy",
@@ -403,7 +408,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_hftzd",
@@ -416,7 +422,8 @@ export default {
                     // 是否逃逸
                     isEscape: true,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_hfsqs",
@@ -429,7 +436,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_hfzz",
@@ -442,7 +450,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_hfysd",
@@ -456,6 +465,7 @@ export default {
                     isEscape: false,
                     // 验收审核
                     isAcceptance: true,
+                    isShow:false
                 },
                 {
                     code: "new_pjfyj",
@@ -470,7 +480,8 @@ export default {
                     // 验收审核
                     isAcceptance: false,
                     // tab切换的缴费
-                    tabPay: true
+                    tabPay: true,
+                    isShow:false
                 }
             ],
             columns2: [
@@ -553,33 +564,33 @@ export default {
     computed: {
         // 处理文书显示问题
         currentDocList() {
-            let arr = this.documentList
-
-            // tab切换的缴费
-            if (this.activeName == 'payment') {
-                arr = this.documentList.filter(t => t.tabPay)
-                return arr
-            }
-            // 验收审核
-            if (this.activeName == 'acceptance') {
-                arr = this.documentList.filter(t => t.isAcceptance)
-                return arr
-            }
-            // 逃逸
-            if (this.ruleForm.isEscape == 1) {
-                arr = this.documentList.filter(t => t.isEscape)
-                return arr
-            }
-            // 缴费
-            if (this.ruleForm.isRecover == 0) {
-                arr = this.documentList.filter(t => t.isRecover)
-                return arr
-            }
-            // 自行恢复
-            if (this.ruleForm.isRecover == 1) {
-                arr = this.documentList.filter(t => t.isRecovery)
-                return arr
-            }
+            let arr = this.documentList.filter(t => t.isShow)
+            
+            // // tab切换的缴费
+            // if (this.activeName == 'payment') {
+            //     arr = this.documentList.filter(t => t.tabPay)
+            //     return arr
+            // }
+            // // 验收审核
+            // if (this.activeName == 'acceptance') {
+            //     arr = this.documentList.filter(t => t.isAcceptance)
+            //     return arr
+            // }
+            // // 逃逸
+            // if (this.ruleForm.isEscape == 1) {
+            //     arr = this.documentList.filter(t => t.isEscape)
+            //     return arr
+            // }
+            // // 缴费
+            // if (this.ruleForm.isRecover == 0) {
+            //     arr = this.documentList.filter(t => t.isRecover)
+            //     return arr
+            // }
+            // // 自行恢复
+            // if (this.ruleForm.isRecover == 1) {
+            //     arr = this.documentList.filter(t => t.isRecovery)
+            //     return arr
+            // }
             return arr
         },
         // 编号
@@ -610,12 +621,11 @@ export default {
             this.activeName = e.id
         },
         toShowView(row) {
-
             this.$router.push({
                 path: '/compensationManagement/showDoc',
                 query: {
                     id: this.ruleForm.businessId,
-                    code:row.code
+                    code: row.code
                 }
             })
         },
@@ -733,6 +743,7 @@ export default {
                     this.documentList.map((t) => {
                         if (t.code.replace('new_', '') == key2) {
                             t.state = 1;
+                            t.isShow = true
                         }
                     });
                 }
@@ -743,7 +754,7 @@ export default {
             this.ruleForm.lossesInfoList?.map((t) => {
                 num += Number(t.subtotal);
             });
-            this.footerData[0][5] = num;
+            this.footerData[0][5] = num + '元';
             this.loading = false
 
         },

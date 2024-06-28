@@ -134,7 +134,7 @@
           <template #acceptanceStatus="{ row }">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
             <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
-              v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)" :title="row.acceptanceStatusDesc">{{
+              v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)" :title="row.acceptanceStatus == 1?'待审核':'已审核'">{{
       [1, 2, '1', '2'].includes(row.acceptanceStatus) ? '已验收' : '未验收' }}</span>
             <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>{{
       [1, 2, '1', '2'].includes(row.acceptanceStatus) ? '已验收' : '未验收' }}</span>
@@ -142,7 +142,7 @@
           <template #payoutStatus="{ row }">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
             <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }"
-              :title="row.payoutStatusDesc" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">{{
+              :title="row.payoutStatus == 1?'待审核':'已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">{{
       row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '-' : [1, 2, '1',
         '2'].includes(row.payoutStatus) ? '已赔付' : '未赔付'
     }}</span>
