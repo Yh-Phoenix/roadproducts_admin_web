@@ -3,9 +3,10 @@
         <el-form :model="ruleForm" label-width="160" ref="ruleForm">
             <div class="tabs" v-if="!isInfo">
                 <div class="tab_item" @click="tabClick(item)"
-                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' :!item.isClick?'#d2cece':'#fff' }"
+                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : !item.isClick ? '#d2cece' : '#fff' }"
                     v-for="(item, i) in tabsList" :key="item.id"
-                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费'|| (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility ==0)" >{{
+                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费' || (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0)">
+                    {{
         item.label }}</div>
             </div>
             <div class="card">
@@ -66,7 +67,7 @@
             <div class="card" style="padding: 25px;" v-if="isInfo">
                 <el-form-item label="是否逃逸" prop="isEscape">
                     <el-radio v-model="ruleForm.isEscape" disabled label="1">是</el-radio>
-                    <el-radio v-model="ruleForm.isEscape"  disabled label="0">否</el-radio>
+                    <el-radio v-model="ruleForm.isEscape" disabled label="0">否</el-radio>
                 </el-form-item>
                 <el-form-item v-if="ruleForm.isEscape == 0" label="自行恢复或缴费" prop="isRecover">
                     <el-radio v-model="ruleForm.isRecover" disabled label="0">缴费</el-radio>
@@ -138,6 +139,23 @@
                 </el-row>
             </div>
 
+
+
+            <!-- 缴费信息 -->
+            <div class="card" v-if="activeName == 'payment'">
+                <div class="title">缴费信息</div>
+                <el-row style="padding:0 25px 15px;">
+                    <el-col :span="6">
+                        应收金额：{{ ruleForm.claimAmount }}元
+                    </el-col>
+                    <el-col :span="6">
+                        实收金额：{{ ruleForm.receivedAmount }}元
+                    </el-col>
+                    <el-col :span="6">
+                        未收金额：{{ ruleForm.unreceivedAmount }}元
+                    </el-col>
+                </el-row>
+            </div>
             <!-- 审核记录表格 -->
             <div class="card" v-if="isInfo">
                 <div class="title">审核记录</div>
@@ -147,24 +165,6 @@
                     </vxe-grid>
                 </div>
             </div>
-
-
-            <!-- 缴费信息 -->
-            <div class="card" v-if="activeName == 'payment'">
-                <div class="title">缴费信息</div>
-                <el-row style="padding:0 25px 15px;">
-                    <el-col :span="6">
-                        应收金额：{{ ruleForm.claimAmount }}
-                    </el-col>
-                    <el-col :span="6">
-                        实收金额：{{ ruleForm.receivedAmount }}
-                    </el-col>
-                    <el-col :span="6">
-                        未收金额：{{ ruleForm.unreceivedAmount }}
-                    </el-col>
-                </el-row>
-            </div>
-
             <!-- 审核 -->
             <div class="card" v-if="!isInfo">
                 <div class="title">审核记录</div>
@@ -173,7 +173,9 @@
                         <el-radio v-model="parmas.status" label="1">通过</el-radio>
                         <el-radio v-model="parmas.status" label="0">不通过</el-radio>
                     </el-form-item>
-                    <el-form-item label="审核意见">
+                    <el-form-item label="审核意见" :rules="[{
+        required: parmas.status == 0 ? true : false, message: '请填写', trigger: 'blur'
+    }]">
                         <el-input style="width: 30%;" type="textarea" :autosize="{ minRows: 4, maxRows: 4 }"
                             placeholder="请输入内容" v-model="parmas.comment">
                         </el-input>
@@ -248,6 +250,7 @@ export default {
     components: { VueOfficeDocx, VueOfficeExcel, pdf },
     data() {
         return {
+            allDoc:{},
             parmas: {
                 id: '',
                 // 1-路赔办结、2-路赔缴费、3-路赔验收
@@ -260,17 +263,17 @@ export default {
                 {
                     label: '办结',
                     id: 'completion',
-                    isClick:false
+                    isClick: false
                 },
                 {
                     label: '验收',
                     id: 'acceptance',
-                    isClick:false
+                    isClick: false
                 },
                 {
                     label: '缴费',
                     id: 'payment',
-                    isClick:false
+                    isClick: false
                 },
             ],
             activeName: 'completion',
@@ -316,7 +319,7 @@ export default {
                     align: "center",
                 },
                 {
-                    title: "总价",
+                    title: "总价(元)",
                     field: "subtotal",
                     align: "center",
                 },
@@ -335,7 +338,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_zfyj",
@@ -348,7 +352,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_tyjl",
@@ -361,7 +366,8 @@ export default {
                     // 是否逃逸
                     isEscape: true,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_xczp",
@@ -374,7 +380,8 @@ export default {
                     // 是否逃逸
                     isEscape: true,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_tzs",
@@ -387,7 +394,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_pcxy",
@@ -400,7 +408,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_hftzd",
@@ -413,7 +422,8 @@ export default {
                     // 是否逃逸
                     isEscape: true,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_hfsqs",
@@ -426,7 +436,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_hfzz",
@@ -439,7 +450,8 @@ export default {
                     // 是否逃逸
                     isEscape: false,
                     // 验收审核
-                    isAcceptance: false
+                    isAcceptance: false,
+                    isShow:false
                 },
                 {
                     code: "new_hfysd",
@@ -453,6 +465,7 @@ export default {
                     isEscape: false,
                     // 验收审核
                     isAcceptance: true,
+                    isShow:false
                 },
                 {
                     code: "new_pjfyj",
@@ -467,7 +480,8 @@ export default {
                     // 验收审核
                     isAcceptance: false,
                     // tab切换的缴费
-                    tabPay: true
+                    tabPay: true,
+                    isShow:false
                 }
             ],
             columns2: [
@@ -550,33 +564,33 @@ export default {
     computed: {
         // 处理文书显示问题
         currentDocList() {
-            let arr = this.documentList
-
-            // tab切换的缴费
-            if (this.activeName == 'payment') {
-                arr = this.documentList.filter(t => t.tabPay)
-                return arr
-            }
-            // 验收审核
-            if (this.activeName == 'acceptance') {
-                arr = this.documentList.filter(t => t.isAcceptance)
-                return arr
-            }
-            // 逃逸
-            if (this.ruleForm.isEscape == 1) {
-                arr = this.documentList.filter(t => t.isEscape)
-                return arr
-            }
-            // 缴费
-            if (this.ruleForm.isRecover == 0) {
-                arr = this.documentList.filter(t => t.isRecover)
-                return arr
-            }
-            // 自行恢复
-            if (this.ruleForm.isRecover == 1) {
-                arr = this.documentList.filter(t => t.isRecovery)
-                return arr
-            }
+            let arr = this.documentList.filter(t => t.isShow)
+            
+            // // tab切换的缴费
+            // if (this.activeName == 'payment') {
+            //     arr = this.documentList.filter(t => t.tabPay)
+            //     return arr
+            // }
+            // // 验收审核
+            // if (this.activeName == 'acceptance') {
+            //     arr = this.documentList.filter(t => t.isAcceptance)
+            //     return arr
+            // }
+            // // 逃逸
+            // if (this.ruleForm.isEscape == 1) {
+            //     arr = this.documentList.filter(t => t.isEscape)
+            //     return arr
+            // }
+            // // 缴费
+            // if (this.ruleForm.isRecover == 0) {
+            //     arr = this.documentList.filter(t => t.isRecover)
+            //     return arr
+            // }
+            // // 自行恢复
+            // if (this.ruleForm.isRecover == 1) {
+            //     arr = this.documentList.filter(t => t.isRecovery)
+            //     return arr
+            // }
             return arr
         },
         // 编号
@@ -602,23 +616,28 @@ export default {
     },
 
     methods: {
-        tabClick(e){
-            if(!e.isClick) return
+        tabClick(e) {
+            if (!e.isClick) return
             this.activeName = e.id
         },
         toShowView(row) {
-
-            let docList = this.currentDocList.map(t => t.code)
             this.$router.push({
                 path: '/compensationManagement/showDoc',
                 query: {
                     id: this.ruleForm.businessId,
-                    docList
+                    code: row.code
                 }
             })
         },
 
         submitFn() {
+
+            if (this.parmas.status == 0 && !this.parmas.comment) {
+                this.$message.warning('请填写审核意见')
+                return
+            }
+
+
             this.$confirm(`确认${this.parmas.status == 1 ? '通过' : '不通过'}审核吗?`, "提示", {
                 confirmButtonText: "确定",
                 cancelButtonText: "取消",
@@ -659,6 +678,8 @@ export default {
                         })
 
                 })
+
+
         },
 
         footerMethod() {
@@ -671,14 +692,14 @@ export default {
             this.loading = true
             let { data } = await detailTReportClaimInfo(this.$route.query.id)
             // tab栏状态判断
-            if(data.completeStatus ==1){
+            if (data.completeStatus == 1) {
                 this.tabsList[0].isClick = true
-            }else{
-                if(data.acceptanceStatus == 1){
+            } else {
+                if (data.acceptanceStatus == 1) {
                     this.activeName = 'acceptance'
                     this.tabsList[1].isClick = true
                 }
-                if(data.payoutStatus == 1){
+                if (data.payoutStatus == 1) {
                     this.tabsList[2].isClick = true
                     this.activeName = 'payment'
                 }
@@ -722,6 +743,7 @@ export default {
                     this.documentList.map((t) => {
                         if (t.code.replace('new_', '') == key2) {
                             t.state = 1;
+                            t.isShow = true
                         }
                     });
                 }
@@ -732,7 +754,7 @@ export default {
             this.ruleForm.lossesInfoList?.map((t) => {
                 num += Number(t.subtotal);
             });
-            this.footerData[0][5] = num;
+            this.footerData[0][5] = num + '元';
             this.loading = false
 
         },

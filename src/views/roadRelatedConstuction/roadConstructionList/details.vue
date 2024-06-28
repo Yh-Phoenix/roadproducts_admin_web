@@ -99,23 +99,16 @@
 
     <div class="compensation-expenses" style="padding-bottom: 20px;" v-if="detailInfo.phaseType > 1">
       <div class="title">费用明细</div>
-      <table border="1" cellspacing="0px" align="center" style="width: 80%;">
-        <tr>
-          <td>通行费损失补偿（万元）</td>
-          <td>涉路施工协调服务费（万元）</td>
-          <td>路产赔补偿费（万元）</td>
-          <td>公路资源占(利)用补偿费（万元）</td>
-          <td>总计（万元）</td>
-        </tr>
 
-        <tr>
-          <td>{{ detailInfo.lossCompAmount }}</td>
-          <td>{{ detailInfo.servicesAmount }}</td>
-          <td>{{ detailInfo.compAmount }}</td>
-          <td>{{ detailInfo.occupyCompAmount }}</td>
-          <td>{{ detailInfo.totalCost }}</td>
-        </tr>
-      </table>
+      <div style="padding: 25px;">
+        <el-table :data="costDetails" border stripe>
+          <el-table-column label="通行费损失补偿（万元）" align="center" prop="lossCompAmount" />
+          <el-table-column label="涉路施工协调服务费（万元）" align="center" prop="servicesAmount" />
+          <el-table-column label="路产赔补偿费（万元）" align="center" prop="compAmount" />
+          <el-table-column label="公路资源占" align="center" prop="occupyCompAmount" />
+          <el-table-column label="总计（万元）" align="center" prop="totalCost" />
+        </el-table>
+      </div>
     </div>
 
     <div class="progress">
@@ -135,7 +128,7 @@
     </div>
 
     <div class="materials">
-      <div class="title">材料相关</div>
+      <div class="title">相关材料文件</div>
 
       <div class="tab_list" v-if="info">
         <div @click="clickTab(t)" :class="{ 'active_tab': currentStatus >= t.phaseType }" class="tab"
@@ -148,8 +141,8 @@
 
       <div class="imgList">
 
-        <vxe-grid v-if="[1, 2].includes(Number(detailInfo.phaseType))" highlight-hover-row stripe resizable auto-resize
-          max-height="600" :columns="columns" :data="attachDocList">
+        <vxe-grid  v-if="[1, 2].includes(Number(detailInfo.phaseType))" highlight-hover-row
+          stripe resizable auto-resize max-height="600" :columns="columns" :data="currentAttachDoc">
           <template #materialsRemark="{ row }">
             <el-input v-if="edit" v-model="row.remark" placeholder="请输入"></el-input>
             <span v-if="info">{{ row.remark }}</span>
@@ -247,8 +240,8 @@
 
     </div>
 
-    <div class="audit-records" v-if="detailInfo.auditRecordList && detailInfo.auditRecordList.length > 0">
-      <div class="title">审核记录</div>
+    <div class="audit-records" v-if="info && detailInfo.auditRecordList && detailInfo.auditRecordList.length > 0">
+      <div class="title">操作记录</div>
       <div class="content" style="padding: 15px 47px 15px 0;">
         <!-- <el-row :gutter="20" v-for="p in detailInfo.auditRecordList" :key="p.id + Date.now()">
           <el-col :span="4">
@@ -281,18 +274,18 @@
 
         <el-table :data="detailInfo.auditRecordList" border style="max-height: 600px;">
 
-          <el-table-column prop="processTime" label="时间" align="center">
+          <el-table-column prop="processTime" label="操作时间" align="center">
           </el-table-column>
 
 
-          <el-table-column prop="userName" label="操作人" align="center">
+          <el-table-column prop="userName" label="操作人员" align="center">
           </el-table-column>
 
 
-          <el-table-column prop="processStatus" label="审核状态" align="center">
+          <el-table-column prop="processStatus" label="操作内容" align="center">
           </el-table-column>
 
-          <el-table-column prop="systemMsg" label="审核意见" align="center">
+          <el-table-column prop="systemMsg" label="备注" align="center">
           </el-table-column>
 
         </el-table>
@@ -419,6 +412,8 @@ import pdf from 'vue-pdf'
 export default {
   data() {
     return {
+      // 费用明细
+      costDetails: [],
       tabList: [
         {
           label: '立项阶段',
@@ -708,7 +703,9 @@ export default {
     };
   },
   computed: {
-
+    currentAttachDoc(){
+      return this.attachDocList
+    }
   },
   mounted() {
     this.edit = this.$route.query.type == 'edit' ? true : false
@@ -717,6 +714,8 @@ export default {
   },
   methods: {
 
+
+    // 阶段材料点击
     clickTab(e) {
 
       // 不高亮的状态值不能点
@@ -932,6 +931,21 @@ export default {
       this.detailInfo = res.data;
       this.currentStatus = res.data.phaseType
       // console.log(this.detailInfo);
+      if (res.data.phaseType != 1) {
+        // 费用明细
+
+
+        this.costDetails[0] = {
+          lossCompAmount: res.data.lossCompAmount,
+          servicesAmount: res.data.servicesAmount,
+          compAmount: res.data.compAmount,
+          occupyCompAmount: res.data.occupyCompAmount,
+          totalCost: res.data.totalCost,
+        }
+
+
+      }
+
 
       // 回退信息
       let res2 = await fallbackInformation({ businessId: this.detailInfo.businessId, businessType: 'SL' })
@@ -1169,8 +1183,10 @@ export default {
 
     // 多文件下载
     async multipleFileDownloads() {
+      let type = this.detailInfo.phaseType
+      let text = type == 1 ? '立项阶段' : type == 2 ? '评审阶段' : '许可上传阶段'
       let ids = this.attachDocList.map(t => t.id)
-      this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, ids, '相关材料.zip')
+      this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, ids, text+'-相关材料.zip')
     }
   },
   components: { VueOfficeDocx, VueOfficeExcel, VueOfficePdf, pdf },

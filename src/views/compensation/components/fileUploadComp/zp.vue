@@ -7,57 +7,59 @@
           <span>事故信息</span>
         </div>
         <el-form ref="form" :model="ruleForm" label-width="80px" :rules="rules">
-        <el-row>
-          <el-col :span="8">
-            <el-form-item label="时间" prop="time">
-              <el-input v-model="ruleForm.time" placeholder="时间" disabled style="width: 300px;"></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="10">
-            <el-form-item label="桩号" prop="accidentLocation">
-              <el-input v-model="ruleForm.accidentLocation" placeholder="桩号" disabled style="width: 500px;"></el-input>
-            </el-form-item> 
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="8">
-            <el-form-item label="车牌号码" prop="carPlates">
-              <el-input v-model="ruleForm.carPlates" placeholder="车牌号" style="width: 300px;"></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="10">
-            <el-form-item label="承办人" prop="reporter">
-              <el-input v-model="ruleForm.reporter" placeholder="承办人" style="width: 300px;"></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
+          <el-row>
+            <el-col :span="8">
+              <el-form-item label="时间" prop="time">
+                <el-input v-model="ruleForm.time" placeholder="时间" disabled style="width: 300px;"></el-input>
+              </el-form-item>
+            </el-col>
+            <el-col :span="10">
+              <el-form-item label="桩号" prop="accidentLocation">
+                <el-input v-model="ruleForm.accidentLocation" placeholder="桩号" disabled
+                  style="width: 500px;"></el-input>
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="8" v-if="!escape">
+              <el-form-item label="车牌号码" prop="carPlates">
+                <el-input v-model="ruleForm.carPlates" placeholder="车牌号" style="width: 300px;"></el-input>
+              </el-form-item>
+            </el-col>
+            <el-col :span="10">
+              <el-form-item label="承办人" prop="reporter">
+                <el-input v-model="ruleForm.reporter" placeholder="承办人" style="width: 300px;"></el-input>
+              </el-form-item>
+            </el-col>
+          </el-row>
         </el-form>
         <div class="title">
           <span>照片资料</span>
         </div>
         <div class="img_container">
-          <div class='img_title'>1、事故现场车辆左/右前45°全景照片</div>
-          <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"
-                :filesList="ruleForm.images1" :different="'images1'" :isChange="true"
-                :objParams="{ newStyle: true }"></upload>
+          <div v-if="!escape">
+            <div class='img_title'>1、事故现场车辆左/右前45°全景照片</div>
+            <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg" :filesList="ruleForm.images1"
+              :different="'images1'" :isChange="true" :objParams="{ newStyle: true }"></upload>
+            <div class='img'>请上传到达照片，至少上传一张</div>
+          </div>
+          <div v-if="!escape">
+            <div class='img_title'>2、事故现场车辆左/右后45°全景照片</div>
+            <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg" :filesList="ruleForm.images2"
+              :different="'images2'" :isChange="true" :objParams="{ newStyle: true }"></upload>
+            <div class='img'>请上传到达照片，至少上传一张</div>
+          </div>
+
+          <div class='img_title' v-if="escape">1、事故现场公路路产损坏全景照片</div>
+          <div class='img_title' v-else>3、事故现场公路路产损坏全景照片</div>
+          <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg" :filesList="ruleForm.images3"
+            :different="'images3'" :isChange="true" :objParams="{ newStyle: true }"></upload>
           <div class='img'>请上传到达照片，至少上传一张</div>
 
-          <div class='img_title'>2、事故现场车辆左/右后45°全景照片</div>
-          <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"
-                :filesList="ruleForm.images2" :different="'images2'" :isChange="true"
-                :objParams="{ newStyle: true }"></upload>
-          <div class='img'>请上传到达照片，至少上传一张</div>
-
-          <div class='img_title'>3、事故现场公路路产损坏全景照片</div>
-          <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"
-                :filesList="ruleForm.images3" :different="'images3'"  :isChange="true"
-                :objParams="{ newStyle: true }"></upload>
-          <div class='img'>请上传到达照片，至少上传一张</div>
-
-          <div class='img_title'>4、公路路产损坏特写照片（测量照片）</div>
-          <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"
-                :filesList="ruleForm.images4" :different="'images4'" :isChange="true"
-                :objParams="{ newStyle: true }"></upload>
+          <div class='img_title' v-if="escape">2、公路路产损坏特写照片（测量照片）</div>
+          <div class='img_title' v-else>4、公路路产损坏特写照片（测量照片）</div>
+          <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg" :filesList="ruleForm.images4"
+            :different="'images4'" :isChange="true" :objParams="{ newStyle: true }"></upload>
           <div class='img'>请上传到达照片，至少上传一张</div>
         </div>
 
@@ -86,10 +88,25 @@ export default {
     },
     show: {
       type: Boolean
+    },
+    isEscape: {
+      type: String
     }
   },
 
   watch: {
+
+    isEscape: {
+      handler(newVal, oldVal) {
+        console.log(newVal);
+        if (newVal == 1) {
+          this.escape = true
+        }
+      },
+      deep: true,
+      immediate: true,  //刷新加载 立马触发一次handler
+    },
+
     show: {
       handler(newVal, oldVal) {
         if (!newVal) {
@@ -107,6 +124,7 @@ export default {
 
   data() {
     return {
+      fileObjList: [],
       fileList: [],
       ruleForm: {
       },
@@ -118,6 +136,8 @@ export default {
       },
       loading: true,
       imgUrl: process.env.VUE_APP_BASE_API,
+      // 是否逃逸
+      escape: false,
     };
   },
 
@@ -130,20 +150,20 @@ export default {
     // 提交方法
     submitForm() {
       this.$refs['form'].validate((valid) => {
-          if (valid) {
-            this.loading = true
-            let xczp = {...this.ruleForm}
-            saveDoc({xczp}, { businessId: this.$route.query.id, docCode: "new_xczp", }).then(res => {
-              if (res.code == 200) {
-                this.loading = false
-                this.$message.success('保存成功')
-                this.$emit('close')
-              }
-            })
-          } else {
-            return false;
-          }
-        });
+        if (valid) {
+          this.loading = true
+          let xczp = { ...this.ruleForm }
+          saveDoc({ xczp }, { businessId: this.$route.query.id, docCode: "new_xczp", }).then(res => {
+            if (res.code == 200) {
+              this.loading = false
+              this.$message.success('保存成功')
+              this.$emit('close')
+            }
+          })
+        } else {
+          return false;
+        }
+      });
     },
     uploadImg(img) {
       let obj = {
@@ -156,7 +176,7 @@ export default {
 
     },
     removeImg(img) {
-      img.id = img.id 
+      img.id = img.id
 
       this.ruleForm[img.different] = this.ruleForm[img.different].filter(t => t.id != img.id)
     },
@@ -168,26 +188,26 @@ export default {
         docCode: "new_xczp",
       }).then((res) => {
         this.ruleForm = res.data.xczp
-        if(!this.ruleForm.images1) this.ruleForm.images1 = []
-        if(!this.ruleForm.images2) this.ruleForm.images2 = []
-        if(!this.ruleForm.images3) this.ruleForm.images3 = []
-        if(!this.ruleForm.images4) this.ruleForm.images4 = []
-        this.ruleForm.images1.forEach((item)=>{
+        if (!this.ruleForm.images1) this.ruleForm.images1 = []
+        if (!this.ruleForm.images2) this.ruleForm.images2 = []
+        if (!this.ruleForm.images3) this.ruleForm.images3 = []
+        if (!this.ruleForm.images4) this.ruleForm.images4 = []
+        this.ruleForm.images1.forEach((item) => {
           item.url = this.imgUrl + item.path
         })
-        this.ruleForm.images2.forEach((item)=>{
+        this.ruleForm.images2.forEach((item) => {
           item.url = this.imgUrl + item.path
         })
-        this.ruleForm.images3.forEach((item)=>{
+        this.ruleForm.images3.forEach((item) => {
           item.url = this.imgUrl + item.path
         })
-        this.ruleForm.images4.forEach((item)=>{
+        this.ruleForm.images4.forEach((item) => {
           item.url = this.imgUrl + item.path
         })
         this.ruleForm.time = res.data.baseData.accidentTime
         this.ruleForm.accidentLocation = res.data.baseData.accidentLocation
 
-        this.ruleForm.reporter = this.ruleForm.reporter || res.data.baseData?.clrList?.map(t=>t.name).join(',')
+        this.ruleForm.reporter = this.ruleForm.reporter || res.data.baseData?.clrList?.map(t => t.name).join(',')
 
         this.loading = false
 
@@ -243,7 +263,8 @@ export default {
       }
 
     }
-    .img_title{
+
+    .img_title {
       font-family: Source Han Sans, Source Han Sans;
       font-weight: 400;
       font-size: 14px;
@@ -252,9 +273,10 @@ export default {
       text-align: left;
       font-style: normal;
       text-transform: none;
-      padding:10px 0;
+      padding: 10px 0;
     }
-    .img{
+
+    .img {
 
       font-family: Source Han Sans, Source Han Sans;
       font-weight: 400;
