@@ -931,9 +931,8 @@ export default {
 
 
     // 复选框选中方法
-    checkboxChange(event, row) {
-      let e = event.target
-      e.row = row
+    checkboxChange(e, row=undefined) {
+      // e.row = row
       if (e.checked) {
         this.deleteList.push(e.row.id)
       } else {
