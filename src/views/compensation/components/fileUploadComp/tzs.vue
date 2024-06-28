@@ -354,6 +354,8 @@ export default {
         this.ruleForm = res.data.tzs
         // 公共信息拿出来 方便用
         this.ruleForm.baseData = res.data.baseData
+        // 避免其他文书改了编号  导致编号对不上  所以直接用公共的
+        this.ruleForm.caseNumber = res.data.baseData?.protocolNumber || this.ruleForm.caseNumber
 
         // 把事情认定搬出来
         this.ruleForm.baseData?.dsrList.map(t => {

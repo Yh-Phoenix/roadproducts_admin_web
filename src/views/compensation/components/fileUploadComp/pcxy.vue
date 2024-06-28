@@ -630,7 +630,8 @@ export default {
         res.data.cbrPerson = []
 
         this.ruleForm = res.data.pcxy || this.ruleForm;
-
+        // 避免其他文书改了编号  导致编号对不上  所以直接用公共的
+        this.ruleForm.protocolNumber = res.data.baseData?.protocolNumber || this.ruleForm.protocolNumber
         // 公共信息拿出来 方便用
         this.ruleForm.baseData = { ...res.data.baseData }
 
@@ -725,7 +726,7 @@ export default {
         // 经办人没有就用基础数据的承办人(处理人)
 
 
-        this.ruleForm.unitOperator = this.ruleForm.unitOperator ||  this.ruleForm.baseData?.clrList?.map(t=>t.name).join(',')
+        this.ruleForm.unitOperator = this.ruleForm.unitOperator || this.ruleForm.baseData?.clrList?.map(t => t.name).join(',')
 
         this.loading = false
 
