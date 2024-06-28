@@ -1,6 +1,6 @@
 <!-- 涉路施工查询 -->
 <template>
-  <div class="app-container">
+  <div class="app-container" v-loading="loading">
 
     <el-tabs v-hasPermi="['roadRelatedConstuction:monthReport']" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="涉路施工信息" name="sllb"></el-tab-pane>
@@ -209,10 +209,10 @@
           <el-row v-for="(item, i) in ruleForm.placeList" :key="i">
             <el-col :span="12">
               <el-form-item class="place_item" label="施工地点：" :prop="'placeList.' + i + '.place'" :rules="{
-      required: true,
-      message: '施工地点不能为空',
-      trigger: 'blur',
-    }">
+    required: true,
+    message: '施工地点不能为空',
+    trigger: 'blur',
+  }">
                 <el-input style="width: 217px !important;" v-model="item.place" placeholder="请输入"></el-input>
 
                 <div @click="addPlace" class="place_btn btn1" v-if="i == 0">
@@ -243,10 +243,10 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="施工日期" prop="date" :rules="{
-      required: true,
-      message: '施工日期不能为空',
-      trigger: 'change',
-    }">
+    required: true,
+    message: '施工日期不能为空',
+    trigger: 'change',
+  }">
                 <el-date-picker v-model="licenseForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
                   end-placeholder="结束日期">
                 </el-date-picker>
@@ -289,7 +289,7 @@
 </template>
 
 <script>
-import { materialSubmit, saveRoadConstruct, getRoadConstructList, removeWorkOrder, returnRoadConstuction } from "@/api/roadRelatedConstuction/index.js";
+import { materialSubmit, saveRoadConstruct, getRoadConstructList, removeWorkOrder, returnRoadConstuction, getRoadInfo } from "@/api/roadRelatedConstuction/index.js";
 import { getDeptList, getDeptListByUser, workOrderFallback, getDepartmentTree, noFilterDepartmentList } from "@/api/common.js";
 import moment from 'moment';
 import MonthReport from '../MonthReport/index'
@@ -327,6 +327,7 @@ export default {
   },
   data() {
     return {
+      loading: false,
       // 许可上传弹窗
       licenseDialog: false,
       // 许可上传弹窗绑定的数据
@@ -386,7 +387,7 @@ export default {
       },
 
       activeName: 'sllb',
-      statusColorArr: ['#ee2626', '#ffc656', '#e78911', '#e78911','#2f7ef5','#33b388'],
+      statusColorArr: ['#ee2626', '#ffc656', '#e78911', '#e78911', '#2f7ef5', '#33b388'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       // 当前复选框选中数据的id
@@ -658,7 +659,7 @@ export default {
       this.licenseForm.constructStartTime = moment(this.licenseForm.date[0]).format("YYYY-MM-DD")
       this.licenseForm.constructEndTime = moment(this.licenseForm.date[1]).format("YYYY-MM-DD")
       // console.log( this.licenseForm);
-  
+
       const res = await materialSubmit(this.licenseForm)
       if (res.code == 200) {
         this.$message.success('提交成功！')
@@ -792,18 +793,30 @@ export default {
       });
     },
     // 许可上传按钮
-    toLicenseUploadDetails(data) {
+    async toLicenseUploadDetails(data) {
+      this.loading = true;
 
-
-      // this.$router.push({
-      //   path: "licenseUploadDetails",
-      //   query: {
-      //     id: data.businessId,
-      //   },
-      // });
+      const res = await getRoadInfo(data.businessId);
       this.resetLicenseForm()
       this.licenseDialog = true
+      this.filesList = res.data.licenseList?.map(t => {
+        t.name = t.fileName
+        t.url = process.env.VUE_APP_BASE_API + t.fileUrl
+        this.imgsList.push({
+          name: t.fileName,
+          attachId: t.id,
+        });
+        return t
+      })
+
+
+
       this.licenseForm.businessId = data.businessId
+
+      this.licenseForm.date[0] = res.data.constructStartTime || ''
+      this.licenseForm.date[1] = res.data.constructEndTime || ''
+      this.loading = false;
+
 
 
     },
