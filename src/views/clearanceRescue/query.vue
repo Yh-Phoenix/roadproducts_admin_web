@@ -1610,6 +1610,13 @@ export default {
       if (this.status == 8) {
         param.status = this.status;
       }
+
+      // times 版本后端已经将statusList删掉了  只能转成status
+      if (param.statusList && param.statusList.length>0) {
+        param.status = param.statusList.join(',')
+      }
+      delete param.statusList
+
       const res = await getClearanceRescueQuery(param);
       res.rows.forEach((item) => {
         // 处理清障救援费用
