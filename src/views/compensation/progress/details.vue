@@ -3,9 +3,10 @@
         <el-form :model="ruleForm" label-width="160" ref="ruleForm">
             <div class="tabs" v-if="!isInfo">
                 <div class="tab_item" @click="tabClick(item)"
-                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' :!item.isClick?'#d2cece':'#fff' }"
+                    :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : !item.isClick ? '#d2cece' : '#fff' }"
                     v-for="(item, i) in tabsList" :key="item.id"
-                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费'|| (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility ==0)" >{{
+                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费' || (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0)">
+                    {{
         item.label }}</div>
             </div>
             <div class="card">
@@ -66,7 +67,7 @@
             <div class="card" style="padding: 25px;" v-if="isInfo">
                 <el-form-item label="是否逃逸" prop="isEscape">
                     <el-radio v-model="ruleForm.isEscape" disabled label="1">是</el-radio>
-                    <el-radio v-model="ruleForm.isEscape"  disabled label="0">否</el-radio>
+                    <el-radio v-model="ruleForm.isEscape" disabled label="0">否</el-radio>
                 </el-form-item>
                 <el-form-item v-if="ruleForm.isEscape == 0" label="自行恢复或缴费" prop="isRecover">
                     <el-radio v-model="ruleForm.isRecover" disabled label="0">缴费</el-radio>
@@ -173,7 +174,9 @@
                         <el-radio v-model="parmas.status" label="1">通过</el-radio>
                         <el-radio v-model="parmas.status" label="0">不通过</el-radio>
                     </el-form-item>
-                    <el-form-item label="审核意见">
+                    <el-form-item label="审核意见"  :rules="[{
+        required: parmas.status == 0 ? true : false, message: '请填写', trigger: 'blur'
+    }]">
                         <el-input style="width: 30%;" type="textarea" :autosize="{ minRows: 4, maxRows: 4 }"
                             placeholder="请输入内容" v-model="parmas.comment">
                         </el-input>
@@ -260,17 +263,17 @@ export default {
                 {
                     label: '办结',
                     id: 'completion',
-                    isClick:false
+                    isClick: false
                 },
                 {
                     label: '验收',
                     id: 'acceptance',
-                    isClick:false
+                    isClick: false
                 },
                 {
                     label: '缴费',
                     id: 'payment',
-                    isClick:false
+                    isClick: false
                 },
             ],
             activeName: 'completion',
@@ -602,23 +605,29 @@ export default {
     },
 
     methods: {
-        tabClick(e){
-            if(!e.isClick) return
+        tabClick(e) {
+            if (!e.isClick) return
             this.activeName = e.id
         },
         toShowView(row) {
 
-            let docList = this.currentDocList.map(t => t.code)
             this.$router.push({
                 path: '/compensationManagement/showDoc',
                 query: {
                     id: this.ruleForm.businessId,
-                    docList
+                    code:row.code
                 }
             })
         },
 
         submitFn() {
+
+            if (this.parmas.status == 0 && !this.parmas.comment) {
+                this.$message.warning('请填写审核意见')
+                return
+            }
+
+
             this.$confirm(`确认${this.parmas.status == 1 ? '通过' : '不通过'}审核吗?`, "提示", {
                 confirmButtonText: "确定",
                 cancelButtonText: "取消",
@@ -659,6 +668,8 @@ export default {
                         })
 
                 })
+
+
         },
 
         footerMethod() {
@@ -671,14 +682,14 @@ export default {
             this.loading = true
             let { data } = await detailTReportClaimInfo(this.$route.query.id)
             // tab栏状态判断
-            if(data.completeStatus ==1){
+            if (data.completeStatus == 1) {
                 this.tabsList[0].isClick = true
-            }else{
-                if(data.acceptanceStatus == 1){
+            } else {
+                if (data.acceptanceStatus == 1) {
                     this.activeName = 'acceptance'
                     this.tabsList[1].isClick = true
                 }
-                if(data.payoutStatus == 1){
+                if (data.payoutStatus == 1) {
                     this.tabsList[2].isClick = true
                     this.activeName = 'payment'
                 }
