@@ -132,7 +132,7 @@
               <el-col :span="8">
                 <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
                   @returnRes="_returnRes" @returnResDel="_returnResDel"
-                  :objParams="{ replaceBtn: true, hideList: true }">
+                  :objParams="{ replaceBtn: true, hideList: true,atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }">
                   <span style="color: #087cd4;">上传附件</span>
                 </upload-file>
               </el-col>

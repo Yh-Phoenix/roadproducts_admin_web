@@ -309,9 +309,8 @@ export default {
                 this.ruleForm.baseData = res.data.baseData
                 this.footerData[0][5] = res.data.baseData.totalAmount
                 this.loading = false
-
-
             });
+            this.ruleForm.fsTime = this.ruleForm.fsTime?this.ruleForm.fsTime:this.ruleForm.baseData.accidentTime
         },
     },
 };
