@@ -421,8 +421,7 @@ export default {
       columns: [
         {
           width: 50, align: "center", fixed: "left",
-          slots: { default: "checkbox" },
-
+         type:"checkbox"
         },
         { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left" },
         {
