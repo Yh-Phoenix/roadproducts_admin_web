@@ -788,7 +788,7 @@ export default {
       this.$router.push({
         path: "materialUploadDetails",
         query: {
-          id: data.businessId,
+          id: data.id,
         },
       });
     },
@@ -796,7 +796,7 @@ export default {
     async toLicenseUploadDetails(data) {
       this.loading = true;
 
-      const res = await getRoadInfo(data.businessId);
+      const res = await getRoadInfo(data.id);
       this.resetLicenseForm()
       this.licenseDialog = true
       this.filesList = res.data.licenseList?.map(t => {
@@ -828,7 +828,7 @@ export default {
       this.$router.push({
         path: "roadRelatedConstuctionReport",
         query: {
-          businessId: data.businessId,
+          businessId: data.id,
           type: true
         },
       });
@@ -975,7 +975,7 @@ export default {
       this.$router.push({
         path: 'roadConstructionDetails',
         query: {
-          id: data.businessId,
+          id: data.id,
           type
         }
       })
