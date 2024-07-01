@@ -560,6 +560,11 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      // times版本已经舍弃 statusList
+      if (param.statusList && param.statusList.length > 0) {
+        param.status = param.statusList.join(',')
+      }
+      delete param.statusList
       this.download('/roadProducts/tReportRoadInfo/export', {
         ...param
       }, `路网巡查信息.xlsx`)
@@ -843,6 +848,12 @@ export default {
       }
 
       delete param.xcdate
+
+      // times版本已经舍弃 statusList
+      if (param.statusList && param.statusList.length > 0) {
+        param.status = param.statusList.join(',')
+      }
+      delete param.statusList
 
       const res = await getQueryList(param);
       this.table.datas = res.rows;

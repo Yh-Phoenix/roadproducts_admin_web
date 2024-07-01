@@ -1322,6 +1322,11 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      // times版本已经舍弃 statusList
+      if (param.statusList && param.statusList.length > 0) {
+        param.status = param.statusList.join(',')
+      }
+      delete param.statusList
       this.download('/roadProducts/clearanceRescue/export', {
         ...param
       }, `清障救援信息.xlsx`)
@@ -1589,6 +1594,13 @@ export default {
       if (this.status == 8) {
         param.status = this.status;
       }
+
+      // times版本已经舍弃 statusList
+      if (param.statusList && param.statusList.length > 0) {
+        param.status = param.statusList.join(',')
+      }
+      delete param.statusList
+
       const res = await getClearanceRescueQuery(param);
       res.rows.forEach((item) => {
         // 处理清障救援费用
