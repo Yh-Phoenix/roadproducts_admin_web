@@ -517,7 +517,7 @@ export default {
         },
         {
           title: "项目类型",
-          field: "typeValue",
+          field: "typeDesc",
           align: "center",
           fixed: "left",
           width: 150,
