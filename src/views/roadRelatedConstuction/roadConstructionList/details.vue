@@ -141,8 +141,8 @@
 
       <div class="imgList">
 
-        <vxe-grid  v-if="[1, 2].includes(Number(detailInfo.phaseType))" highlight-hover-row
-          stripe resizable auto-resize max-height="600" :columns="columns" :data="currentAttachDoc">
+        <vxe-grid v-if="[1, 2].includes(Number(detailInfo.phaseType))" highlight-hover-row stripe resizable auto-resize
+          max-height="600" :columns="columns" :data="currentAttachDoc">
           <template #materialsRemark="{ row }">
             <el-input v-if="edit" v-model="row.remark" placeholder="请输入"></el-input>
             <span v-if="info">{{ row.remark }}</span>
@@ -703,7 +703,7 @@ export default {
     };
   },
   computed: {
-    currentAttachDoc(){
+    currentAttachDoc() {
       return this.attachDocList
     }
   },
@@ -1012,11 +1012,21 @@ export default {
       })
 
 
-      if (this.detailInfo?.attachList?.length > 0) {
-        this.detailInfo.attachList.map(t => {
-          t.label = '其他附属文件'
+      // if (this.detailInfo?.attachList?.length > 0) {
+      //   this.detailInfo.attachList.map(t => {
+      //     t.label = '其他附属文件'
+      //   })
+      //   this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
+      // }
+
+      if (res.data.phaseType==1 || res.data.phaseType==2) {
+        let attachList = res.data.phaseType == 1? res.data.lxAttachList : res.data.psAttachList
+        let rid = res.data.phaseType == 1? 'lx' : 'ps'
+        attachList.map(t=>{
+          t.label = '其他'
+          t.key = rid +'_qt'
+          this.attachDocList.push(t)
         })
-        this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
       }
 
       // 许可列表
@@ -1127,9 +1137,7 @@ export default {
 
 
 
-
-
-
+          // return
           reviewSubmit(bodyData)
             .then((res) => {
               let { code, msg } = res;
@@ -1186,7 +1194,7 @@ export default {
       let type = this.detailInfo.phaseType
       let text = type == 1 ? '立项阶段' : type == 2 ? '评审阶段' : '许可上传阶段'
       let ids = this.attachDocList.map(t => t.id)
-      this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, ids, text+'-相关材料.zip')
+      this.download(`/roadProducts/attach/downloadZip?zipName=相关材料`, ids, text + '-相关材料.zip')
     }
   },
   components: { VueOfficeDocx, VueOfficeExcel, VueOfficePdf, pdf },
