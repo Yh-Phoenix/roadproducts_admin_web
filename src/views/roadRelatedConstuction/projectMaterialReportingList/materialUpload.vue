@@ -305,7 +305,7 @@ export default {
     currentDoc() {
       // phaseType 1-立项阶段  2-评审阶段
       let arr = this.table.datas
-      if (this.ruleForm.phaseType == 1) {
+      if (this.ruleForm.phaseType == 1 || this.ruleForm.status == 0) {
         arr = this.table.datas.filter(t => !t.isReview)
         return arr
       }
