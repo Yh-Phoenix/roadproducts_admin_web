@@ -843,7 +843,7 @@ export default {
                 this.$router.push({
                     path: '/roadRelatedConstuction/roadConstructionList',
                     query: {
-                        statusList: 3,
+                        statusList: '2,3',
                         optReturn: isFallback ? 1 : undefined,
                         startTime,
                         endTime,
@@ -955,7 +955,7 @@ export default {
                         createBy,
                         startTime,
                         endTime,
-                        statusList: '0,1,3,4,6,8',
+                        statusList: '0,1,2,3,4,5',
 
                     }
                 })
@@ -1015,7 +1015,7 @@ export default {
                     query: {
                         createBy: !isFallback ? createBy : undefined,
                         optReturn: isFallback ? 1 : undefined,
-                        statusList: 4,
+                        statusList: 5,
                         startTime,
                         endTime,
                     }

@@ -517,7 +517,7 @@ export default {
         },
         {
           title: "项目类型",
-          field: "typeValue",
+          field: "typeDesc",
           align: "center",
           fixed: "left",
           width: 150,
@@ -776,6 +776,11 @@ export default {
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
       delete param.establishDate
+      // times版本已经舍弃 statusList
+      if (param.statusList && param.statusList.length > 0) {
+        param.status = param.statusList.join(',')
+      }
+      delete param.statusList
 
       this.download('/roadProducts/roadConstruct/export', {
         ...param
@@ -1021,6 +1026,12 @@ export default {
 
 
       delete param.establishDate
+
+      // times版本已经舍弃 statusList
+      if (param.statusList && param.statusList.length > 0) {
+        param.status = param.statusList.join(',')
+      }
+      delete param.statusList
 
       this.table.loading = true;
       const res = await getRoadConstructList(param);
