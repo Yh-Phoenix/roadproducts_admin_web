@@ -1,6 +1,6 @@
 <!-- 我的工作-调度任务列表-处理调度任务-清障救援工单签发 -->
 <template>
-    <div class="clearance_order">
+    <div class="clearance_order" v-loading="loading">
         <el-form :model="formInline" ref="formInline" label-width="120px">
             <!-- <el-row>
                 <el-form-item label="是否延后救援：" prop="isDelayed" :rules="[
@@ -522,6 +522,8 @@ export default {
             userInfo: {},
             // 部门数据
             orgList: [],
+            loading:false
+
         };
     },
 
@@ -684,6 +686,7 @@ export default {
 
                     let params = { ...this.formInline }
                     let newParams = {}
+                    this.loading = true
 
                     // 延后救援
                     if (params.isDelayed == 1) {
@@ -836,6 +839,7 @@ export default {
                         }
 
                     })
+                    this.loading = false
 
                 }
             })

@@ -1,5 +1,5 @@
 <template>
-    <div class="road_security_order">
+    <div class="road_security_order" v-loading="loading">
         <el-form :model="formInline" ref="formInline" label-width="120px">
             <el-row>
                 <el-form-item label="可巡查资源：" prop="isAvailable" :rules="[
@@ -208,7 +208,8 @@ export default {
             // 当前登录账号的数据
             userInfo: {},
             orgList: [],
-            detailInfoData: {}
+            detailInfoData: {},
+            loading:false
 
         };
     },
@@ -293,6 +294,7 @@ export default {
                     let newParams = {}
                     let promisesArr = [];
 
+                    this.loading = true
                     // 有资源
                     if (params.isAvailable == 1) {
                         params.roadSecurity.map(t => {
@@ -353,7 +355,7 @@ export default {
 
                     } else if (params.isAvailable == 0) {
 
-                        newParams = {
+                        newParams = {  
                             orderId: this.propList.orderId,
                             transferDeptId: params.transferDeptId,
                             transferDeptName: params.transferDeptName,
@@ -370,6 +372,9 @@ export default {
 
                         })
                     }
+
+
+                    this.loading = false
 
                 }
 

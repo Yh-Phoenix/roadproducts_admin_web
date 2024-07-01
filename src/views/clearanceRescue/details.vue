@@ -17,7 +17,7 @@
               <div class="t_t_t_num">工单编号:{{ detailInfo.workNumber }}</div>
               <div class="b_t_t_status">{{ detailInfo.statusName }}</div>
               <!-- 延后救援 -->
-              <div v-if="detailInfo.isDelayedRescue && !edit"
+              <div v-if="detailInfo.isDelayedRescue==1 && !edit"
                 style="padding: 3px 6px;border-radius: 50%;color: #fff;background-color: #b8741a;margin-left: 8px;">延
               </div>
             </div>

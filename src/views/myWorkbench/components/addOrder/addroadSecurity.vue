@@ -1,5 +1,5 @@
 <template>
-  <div class="add_road_security">
+  <div class="add_road_security" v-loading="loading">
     <el-form :model="formInline" ref="formInline" label-width="120px">
       <div class="car_list">
         <div class="car_item" v-for="(t, index) in formInline.roadSecurity" :key="t.id">
@@ -139,6 +139,8 @@ export default {
       userList: [],
       // 当前登录账号的数据
       userInfo: {},
+      loading:false
+
     };
   },
 
@@ -211,6 +213,8 @@ export default {
           let params = JSON.parse(JSON.stringify(this.formInline))
           let newParams = {}
           let promisesArr = [];
+          this.loading = true
+
           params.roadSecurity.map(t => {
             // 处理巡查人员人名
             t.patrolUserName = []
@@ -267,6 +271,9 @@ export default {
               this.resetForm('formInline');
               this.$emit('close', true);
             })
+
+            this.loading = false
+
         }
       })
     },

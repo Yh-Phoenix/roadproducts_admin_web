@@ -1,5 +1,5 @@
 <template>
-  <div class="road_security_order_noissuance">
+  <div class="road_security_order_noissuance" v-loading="loading">
     <el-form :model="formInline" ref="formInline" label-width="120px">
 
       <!-- <el-row>
@@ -70,7 +70,9 @@ export default {
       formInline: {},
       userList: [],
 
-      propList: {}
+      propList: {},
+      loading:false
+
     };
   },
 
@@ -95,6 +97,8 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
+          this.loading = true
+
           let params = {
             ...this.formInline,
             orderId: this.propList.orderId,
@@ -108,6 +112,9 @@ export default {
             }
 
           })
+
+          this.loading = false
+
         }
       })
     }

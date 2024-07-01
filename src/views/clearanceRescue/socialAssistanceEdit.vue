@@ -672,24 +672,24 @@ export default {
 
                 // 统一用 rStatus==3 节点做处理了  用fileList里面的remark判断 作业前-before 作业后-after
 
-                let nodeObj = res.data.nodeList.find(t => t.rStatus == 3) || {}
+                let nodeObj = res.data.nodeList.find(t => t.rStatus == 3) || { id: Date.now() } 
                 this.beforeRid = nodeObj.id
                 this.afterRid = nodeObj.id
 
-                this.beforePhoto = nodeObj.fileList.filter(t => {
+                this.beforePhoto = nodeObj.fileList?.filter(t => {
                     t.url = this.imgUrl + t.fileUrl
                     return t.type == 1 && t.remark == 'before'
                 })
-                this.beforeVideo = nodeObj.fileList.filter(t => {
+                this.beforeVideo = nodeObj.fileList?.filter(t => {
                     t.url = this.imgUrl + t.fileUrl
                     return t.type == 2 && t.remark == 'before'
                 })
 
-                this.afterPhoto = nodeObj.fileList.filter(t => {
+                this.afterPhoto = nodeObj.fileList?.filter(t => {
                     t.url = this.imgUrl + t.fileUrl
                     return t.type == 1 && t.remark == 'after'
                 })
-                this.afterVideo = nodeObj.fileList.filter(t => {
+                this.afterVideo = nodeObj.fileList?.filter(t => {
                     t.url = this.imgUrl + t.fileUrl
                     return t.type == 2 && t.remark == 'after'
                 })
