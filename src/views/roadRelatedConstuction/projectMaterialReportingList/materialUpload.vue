@@ -69,7 +69,7 @@
 
 
         <!-- 待完善(评审阶段才填报) -->
-        <div class="money" v-if="ruleForm.status == 1 && ruleForm.phaseType==2">
+        <div class="money" v-if="ruleForm.status == 1 && ruleForm.phaseType == 2">
           <div class="title">费用明细(万元)</div>
           <div class="money-container">
             <el-col :span="5" style="margin-right: 25px;">
@@ -218,8 +218,8 @@
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
               <upload
-                :objParams="{ replaceBtn: true, newStyleClass: true, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
-                :atmLimit="999" :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
+                :objParams="{ replaceBtn: true, newStyleClass: true, rId: `${$route.query.id}_lx_qt`, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
+                :atmLimit="999"  :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
                 <div class="attach_btn">
                   上传附件
                 </div>
@@ -235,7 +235,7 @@
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
               <upload
-                :objParams="{ replaceBtn: true, newStyleClass: true, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
+                :objParams="{ replaceBtn: true, newStyleClass: true,rId: `${$route.query.id}_ps_qt`, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
                 :atmLimit="999" :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
                 <div class="attach_btn">
                   上传附件
@@ -305,7 +305,7 @@ export default {
     currentDoc() {
       // phaseType 1-立项阶段  2-评审阶段
       let arr = this.table.datas
-      if (this.ruleForm.phaseType == 1) {
+      if (this.ruleForm.phaseType == 1 || this.ruleForm.status == 0) {
         arr = this.table.datas.filter(t => !t.isReview)
         return arr
       }
@@ -642,8 +642,10 @@ export default {
         row.attachId = ig[i].id;
         row.fileUrl = ig[i].fileUrl;
         row.id = ig[i].id;
+        row.rid = ig[i].rid;
         row.fileName = ig[i].fileName;
         row.createTime = ig[i].createTime;
+        row.remark = ig[i].remark;
 
         this.ruleForm.doc[key].push(row);
         ls.push(obj);
@@ -685,6 +687,7 @@ export default {
 
           delete param.attachList
 
+    
           const res = await materialSubmit(param);
           if (res.code == 200) {
             this.$message.success("提交成功！");
