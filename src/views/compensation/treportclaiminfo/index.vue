@@ -701,11 +701,14 @@ export default {
 
       // 获取当月2号
       const secondDayOfCurrentMonth = new Date(today.getFullYear(), today.getMonth(), 2);
-
       //禁用5月
       // if (date.getMonth()+1 == 5) {
       //   return true
       // }
+
+      if (today.getDate() < 2) {
+        return false
+      }
 
       // 如果今天是每月2号及以后，则禁用今天之前的所有日期
       if (today.getMonth() > date.getMonth()) {
