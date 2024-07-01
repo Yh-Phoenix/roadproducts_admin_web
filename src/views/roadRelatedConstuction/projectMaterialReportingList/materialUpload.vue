@@ -69,7 +69,7 @@
 
 
         <!-- 待完善(评审阶段才填报) -->
-        <div class="money" v-if="ruleForm.status == 4">
+        <div class="money" v-if="ruleForm.status == 1 && ruleForm.phaseType==2">
           <div class="title">费用明细(万元)</div>
           <div class="money-container">
             <el-col :span="5" style="margin-right: 25px;">
