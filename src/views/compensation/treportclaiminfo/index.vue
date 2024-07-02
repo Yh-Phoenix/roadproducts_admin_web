@@ -706,7 +706,11 @@ export default {
       //   return true
       // }
 
-      if (today.getDate() < 2) {
+      if (this.isHasPermi) {
+        return false
+      }
+
+      if (today.getDate() < 3) {
         return false
       }
 
