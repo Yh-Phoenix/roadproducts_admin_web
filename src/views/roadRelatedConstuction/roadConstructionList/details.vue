@@ -1021,8 +1021,9 @@ export default {
 
       if (res.data.phaseType==1 || res.data.phaseType==2) {
         let attachList = res.data.phaseType == 1? res.data.lxAttachList : res.data.psAttachList
+        
         let rid = res.data.phaseType == 1? 'lx' : 'ps'
-        attachList.map(t=>{
+        attachList?.map(t=>{
           t.label = '其他'
           t.key = rid +'_qt'
           this.attachDocList.push(t)
