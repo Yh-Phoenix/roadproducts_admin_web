@@ -216,29 +216,6 @@
                     </el-row>
 
 
-                    <el-row style="padding:0 15px;">
-                        <el-col :span="6">
-                            <el-form-item label="联络人" prop="deptContact">
-                                <el-select ref="selectLabel" v-model="ruleForm.deptContact" clearable
-                                    placeholder="请选择联络人">
-                                    <el-option v-for="item in qzryList" :key="item.userId" :label="item.nickName"
-                                        :value="item.userId"></el-option>
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="6">
-                            <el-form-item label="清障机构" prop="thirdPartyOrgName">
-                                <el-input v-model="ruleForm.thirdPartyOrgName" placeholder="请输入清障机构"></el-input>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="6">
-                            <el-form-item label="联系方式" prop="thirdPartyOrgPhone">
-                                <el-input v-model="ruleForm.thirdPartyOrgPhone" placeholder="请输入联系方式"></el-input>
-                            </el-form-item>
-                        </el-col>
-                    </el-row>
 
 
                 </div>
@@ -359,9 +336,7 @@
                                     :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: beforeRid, modelName: 'qzjy', remark: 'before' }"
                                     @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore" />
 
-                                <uploadPhotoVIdeo style="margin-left:15px;" :filesList="beforeVideo"
-                                    :objParams="{ type: 2, atmLimit: 1, newStyle: true, beforeContent: '上传视频', rId: beforeRid, modelName: 'qzjy', remark: 'before' }"
-                                    @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore" />
+
                             </el-form-item>
 
                         </el-col>
@@ -372,9 +347,7 @@
                                     :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: afterRid, modelName: 'qzjy', remark: 'after' }"
                                     @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore2" />
 
-                                <uploadPhotoVIdeo style="margin-left:15px;" :filesList="afterVideo"
-                                    :objParams="{ type: 2, atmLimit: 1, newStyle: true, beforeContent: '上传视频', rId: afterRid, modelName: 'qzjy', remark: 'after' }"
-                                    @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore2" />
+
                             </el-form-item>
 
                         </el-col>
@@ -384,6 +357,149 @@
                     </el-row>
 
                 </div>
+
+
+
+
+                <!-- <div class="content_card">
+                    <div class="card_title">
+                        社会救援信息
+                    </div>
+                    <el-row style="padding:0 15px;">
+                        <el-col :span="6">
+                            <el-form-item label="出发时间" prop="yksTime">
+                                <el-date-picker clearable v-model="ruleForm.yksTime" type="datetime"
+                                    value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                                </el-date-picker>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :span="6">
+                            <el-form-item label="联络人" prop="deptContact">
+                                <el-select ref="selectLabel" v-model="ruleForm.deptContact" clearable
+                                    placeholder="请选择联络人">
+                                    <el-option v-for="item in qzryList" :key="item.userId" :label="item.nickName"
+                                        :value="item.userId"></el-option>
+                                </el-select>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :span="6">
+                            <el-form-item label="清障机构" prop="thirdPartyOrgName">
+                                <el-input v-model="ruleForm.thirdPartyOrgName" placeholder="请输入清障机构"></el-input>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="6">
+                            <el-form-item label="联系方式" prop="thirdPartyOrgPhone">
+                                <el-input v-model="ruleForm.thirdPartyOrgPhone" placeholder="请输入联系方式"></el-input>
+                            </el-form-item>
+                        </el-col>
+                    </el-row>
+
+                    <el-row style="padding:0 15px;">
+                        <el-col :span="6">
+                            <el-form-item label="是否空驶" prop="optNotDrive">
+                                <el-radio v-model="ruleForm.optNotDrive" label="0">否</el-radio>
+                                <el-radio v-model="ruleForm.optNotDrive" label="1">是</el-radio>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="6">
+                            <el-form-item label="到达时间" prop="yddTime">
+                                <el-date-picker clearable v-model="ruleForm.yddTime" type="datetime"
+                                    value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                                </el-date-picker>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="12">
+                            <el-form-item label="出车备注" prop="csRemark">
+                                <el-input style="width: 32.5vw;" type="textarea" placeholder="请输入"
+                                    v-model="ruleForm.csRemark">
+                                </el-input>
+                            </el-form-item>
+                        </el-col>
+
+
+
+                    </el-row>
+
+                    <el-row style="padding:0 15px;">
+
+                        <el-col :span="6">
+                            <el-form-item label="是否拖车" prop="optNotDrive">
+                                <el-radio v-model="ruleForm.optNotDrive" label="0">否</el-radio>
+                                <el-radio v-model="ruleForm.optNotDrive" label="1">是</el-radio>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="6">
+                            <el-form-item label="是否吊车" prop="optNotDrive">
+                                <el-radio v-model="ruleForm.optNotDrive" label="0">否</el-radio>
+                                <el-radio v-model="ruleForm.optNotDrive" label="1">是</el-radio>
+                            </el-form-item>
+                        </el-col>
+
+
+
+
+
+                    </el-row>
+
+                    <el-row style="padding:0 15px;">
+                        <el-col :span="6">
+                            <el-form-item label="驶离时间" prop="yddTime">
+                                <el-date-picker clearable v-model="ruleForm.yddTime" type="datetime"
+                                    value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                                </el-date-picker>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="6">
+                            <el-form-item label="占用车道" prop="totalCost">
+                                <el-input v-model="ruleForm.totalCost" placeholder="请输入内容"></el-input>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="12">
+                            <el-form-item label="到达备注" prop="ddRemark">
+                                <el-input style="width: 32.5vw;" type="textarea" placeholder="请输入"
+                                    v-model="ruleForm.ddRemark">
+                                </el-input>
+                            </el-form-item>
+                        </el-col>
+                    </el-row>
+
+
+                    <el-row style="padding:0 15px;">
+
+                        <el-col :span="12" v-if="beforeRid">
+                            <el-form-item label="作业前照片" prop="filesList">
+                                <uploadPhotoVIdeo :filesList="beforePhoto"
+                                    :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: beforeRid, modelName: 'qzjy', remark: 'before' }"
+                                    @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore" />
+
+
+                            </el-form-item>
+
+                        </el-col>
+
+                        <el-col :span="12" v-if="afterRid">
+                            <el-form-item label="作业后照片" prop="filesList">
+                                <uploadPhotoVIdeo :filesList="afterPhoto"
+                                    :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: afterRid, modelName: 'qzjy', remark: 'after' }"
+                                    @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore2" />
+
+
+                            </el-form-item>
+
+                        </el-col>
+
+
+
+                    </el-row>
+
+                </div> -->
+
 
                 <div class="content_card">
 
@@ -485,6 +601,23 @@ export default {
                 startLocationM: undefined,
                 endLocationKm: undefined,
                 endLocationM: undefined,
+                nodeList: [
+                    {
+                        rStatus: '1'
+                    },
+                    {
+                        rStatus: '2'
+                    },
+                    {
+                        rStatus: '3'
+                    },
+                    {
+                        rStatus: '4'
+                    },
+                    {
+                        rStatus: '5'
+                    },
+                ]
             },
             rules: {
                 singLssue: [{ required: true, message: "请选择", trigger: "change" }],
@@ -655,6 +788,7 @@ export default {
             const res = await getInfo(this.$route.query.id);
             res.data.sourceId = res.data.sourceId ? String(res.data.sourceId) : ''
             res.data.roadSectionType = res.data.roadSectionType ? String(res.data.roadSectionType) : ''
+            res.data.optNotDrive = res.data.optNotDrive ? String(res.data.optNotDrive) : ''
 
 
 
@@ -672,7 +806,28 @@ export default {
 
                 // 统一用 rStatus==3 节点做处理了  用fileList里面的remark判断 作业前-before 作业后-after
 
-                let nodeObj = res.data.nodeList.find(t => t.rStatus == 3) || { id: Date.now() } 
+                let nodeObj = res.data.nodeList.find(t => t.rStatus == 3)
+
+
+                if (!nodeObj) {
+                    let nodeObj = {
+                    id: Date.now(),
+                    rStatus: 3,
+                    fileList: [],
+                    rId: res.data.id,
+                    status: 1,
+                }
+
+                //如果没有节点 需要添加节点
+                addNode(nodeObj)
+              
+
+                this.beforeRid = nodeObj.id
+                this.afterRid = nodeObj.id
+
+                return
+                }
+
                 this.beforeRid = nodeObj.id
                 this.afterRid = nodeObj.id
 
@@ -733,7 +888,7 @@ export default {
                     rStatus: 3,
                     fileList: [],
                     rId: res.data.id,
-                    status:1,
+                    status: 1,
                 }
 
                 //如果没有节点 需要添加节点
