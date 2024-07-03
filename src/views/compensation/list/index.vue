@@ -134,7 +134,8 @@
           <template #acceptanceStatus="{ row }">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
             <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
-              v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)" :title="row.acceptanceStatus == 1?'待审核':'已审核'">{{
+              v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
+              :title="row.acceptanceStatus == 1 ? '待审核' : '已审核'">{{
       [1, 2, '1', '2'].includes(row.acceptanceStatus) ? '已验收' : '未验收' }}</span>
             <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>{{
       [1, 2, '1', '2'].includes(row.acceptanceStatus) ? '已验收' : '未验收' }}</span>
@@ -142,7 +143,7 @@
           <template #payoutStatus="{ row }">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
             <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }"
-              :title="row.payoutStatus == 1?'待审核':'已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">{{
+              :title="row.payoutStatus == 1 ? '待审核' : '已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">{{
       row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '-' : [1, 2, '1',
         '2'].includes(row.payoutStatus) ? '已赔付' : '未赔付'
     }}</span>
@@ -157,9 +158,8 @@
             <el-row>
 
               <el-col :span="6">
-                <span
-                  :style="{ color: ([0, 3, '0', '3'].includes(row.completeStatus)) || ([0, 3, '0', '3'].includes(row.acceptanceStatus)) || ([0, 3, '0', '3'].includes(row.payoutStatus) && row.isEscape != 1) ? '#1d8abb' : undefined }"
-                  @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
+                <span :style="{ color: row.completeStatus != 2 ? '#1d8abb' : undefined }" @click="toPages(row, true)"
+                  class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
               </el-col>
               <el-col :span="6">
                 <span @click="toCompletionPages(row)"
@@ -746,6 +746,9 @@ export default {
       }, `路产赔偿信息.xlsx`)
     },
     toPages(data = {}, type) {
+      if (data && data.completeStatus == 2) {
+        return
+      }
       this.$router.push({
         path: "/compensationManagement/tReportClaimInfo",
         query: {
