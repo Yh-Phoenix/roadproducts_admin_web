@@ -107,3 +107,20 @@ export function getmonthTotalStat(data) {
     data
   })
 }
+
+// 月报公司列表是否点击确定
+export function isComfirmMonthList(data){
+  return request({
+    url: `/statistics/lp/listCompany`,
+    method: 'post',
+    data
+  })
+}
+// 月报公司确认
+export function companyConfrim(data){
+  return request({
+    url: `/statistics/lp/submit`,
+    method: 'put',
+    data
+  })
+}
