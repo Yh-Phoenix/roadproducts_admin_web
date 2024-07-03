@@ -725,6 +725,7 @@ export default {
                     if (doc[t.code] && doc[t.code].length > 0) {
                         t.state = 1;
                         t.fileList = doc[t.code]
+                        t.isShow = true
                         // 用来发请求的数据
                     } else {
                         t.fileList = []
