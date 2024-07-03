@@ -222,35 +222,8 @@
 
 
 
-                <div class="content_card">
-                    <div class="card_title">
-                        被救援车辆信息
-                    </div>
 
-                    <el-row style="padding:0 15px;" v-for="(item, index) in ruleForm.rescueVehicleList" :key="index">
-
-                        <el-col :span="6">
-                            <el-form-item label="车主姓名" prop="rescuedName">
-                                <el-input v-model="item.rescuedName" placeholder="请输入车主姓名"></el-input>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="6">
-                            <el-form-item label="车主电话" prop="rescuedPhone">
-                                <el-input v-model="item.rescuedPhone" placeholder="请输入车主电话"></el-input>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="6">
-                            <el-form-item label="车牌号码" prop="rescuedWreckerNumber">
-                                <el-input v-model="item.rescuedWreckerNumber" placeholder="请输入车牌号码"></el-input>
-                            </el-form-item>
-                        </el-col>
-
-                    </el-row>
-                </div>
-
-
+                <!-- 
                 <div class="content_card">
                     <div class="card_title">
                         社会救援信息
@@ -356,12 +329,12 @@
 
                     </el-row>
 
-                </div>
+                </div> -->
 
 
 
 
-                <!-- <div class="content_card">
+                <div class="content_card">
                     <div class="card_title">
                         社会救援信息
                     </div>
@@ -423,82 +396,165 @@
 
                     </el-row>
 
-                    <el-row style="padding:0 15px;">
+                    <div v-if="ruleForm.optNotDrive != 1">
+                        <el-row style="padding:0 15px;">
+
+                            <el-col :span="6">
+                                <el-form-item label="是否拖车" prop="isTrailer">
+                                    <el-radio v-model="ruleForm.isTrailer" label="0">否</el-radio>
+                                    <el-radio v-model="ruleForm.isTrailer" label="1">是</el-radio>
+                                </el-form-item>
+                            </el-col>
+
+                            <el-col :span="6">
+                                <el-form-item label="是否吊车" prop="isCrane">
+                                    <el-radio v-model="ruleForm.isCrane" label="0">否</el-radio>
+                                    <el-radio v-model="ruleForm.isCrane" label="1">是</el-radio>
+                                </el-form-item>
+                            </el-col>
+
+
+
+
+
+                        </el-row>
+
+                        <el-row style="padding:0 15px;" v-if="ruleForm.isTrailer == 1 || ruleForm.isCrane == 1"
+                            :key="1">
+                            <el-col :span="6">
+                                <el-form-item label="驶离时间" prop="yddTime">
+                                    <el-date-picker clearable v-model="ruleForm.yddTime" type="datetime"
+                                        value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                                    </el-date-picker>
+                                </el-form-item>
+                            </el-col>
+
+                            <el-col :span="6">
+                                <el-form-item label="占用车道" prop="occupyTypeDesc">
+                                    <el-input v-model="ruleForm.occupyTypeDesc" placeholder="请输入内容"></el-input>
+                                </el-form-item>
+                            </el-col>
+
+                            <el-col :span="12">
+                                <el-form-item label="到达备注" prop="ddRemark">
+                                    <el-input style="width: 32.5vw;" type="textarea" placeholder="请输入"
+                                        v-model="ruleForm.ddRemark">
+                                    </el-input>
+                                </el-form-item>
+                            </el-col>
+                        </el-row>
+
+
+                        <el-row style="padding:0 15px;" v-if="ruleForm.isTrailer == 1 || ruleForm.isCrane == 1"
+                            :key="2">
+
+                            <el-col :span="12" v-if="beforeRid">
+                                <el-form-item label="作业前照片" prop="filesList">
+                                    <uploadPhotoVIdeo :filesList="beforePhoto"
+                                        :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: beforeRid, modelName: 'qzjy', remark: 'before' }"
+                                        @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore" />
+
+
+                                </el-form-item>
+
+                            </el-col>
+
+                            <el-col :span="12" v-if="afterRid">
+                                <el-form-item label="作业后照片" prop="filesList">
+                                    <uploadPhotoVIdeo :filesList="afterPhoto"
+                                        :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: afterRid, modelName: 'qzjy', remark: 'after' }"
+                                        @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore2" />
+
+
+                                </el-form-item>
+
+                            </el-col>
+
+
+
+                        </el-row>
+                    </div>
+                </div>
+
+
+                <div class="content_card" v-if="ruleForm.optNotDrive != 1">
+                    <div class="card_title">
+                        被救援车辆信息
+                    </div>
+
+                    <el-row style="padding:0 15px;" v-for="(item, index) in    ruleForm.rescueVehicleList   "
+                        :key="index">
+                        <p>被救援车辆信息#{{ index + 1 }}</p>
 
                         <el-col :span="6">
-                            <el-form-item label="是否拖车" prop="optNotDrive">
-                                <el-radio v-model="ruleForm.optNotDrive" label="0">否</el-radio>
-                                <el-radio v-model="ruleForm.optNotDrive" label="1">是</el-radio>
+                            <el-form-item label="车主姓名" :prop="`rescueVehicleList.${index}.rescuedName`">
+                                <el-input v-model="item.rescuedName" placeholder="请输入车主姓名"></el-input>
                             </el-form-item>
                         </el-col>
 
                         <el-col :span="6">
-                            <el-form-item label="是否吊车" prop="optNotDrive">
-                                <el-radio v-model="ruleForm.optNotDrive" label="0">否</el-radio>
-                                <el-radio v-model="ruleForm.optNotDrive" label="1">是</el-radio>
-                            </el-form-item>
-                        </el-col>
-
-
-
-
-
-                    </el-row>
-
-                    <el-row style="padding:0 15px;">
-                        <el-col :span="6">
-                            <el-form-item label="驶离时间" prop="yddTime">
-                                <el-date-picker clearable v-model="ruleForm.yddTime" type="datetime"
-                                    value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
-                                </el-date-picker>
+                            <el-form-item label="车主电话" :prop="`rescueVehicleList.${index}.rescuedPhone`">
+                                <el-input v-model="item.rescuedPhone" placeholder="请输入车主电话"></el-input>
                             </el-form-item>
                         </el-col>
 
                         <el-col :span="6">
-                            <el-form-item label="占用车道" prop="totalCost">
-                                <el-input v-model="ruleForm.totalCost" placeholder="请输入内容"></el-input>
+                            <el-form-item label="车牌号码" :prop="`rescueVehicleList.${index}.rescuedWreckerNumber`">
+                                <el-input v-model="item.rescuedWreckerNumber" placeholder="请输入车牌号码"></el-input>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :span="6">
+                            <el-form-item label="备注" :prop="`rescueVehicleList.${index}.rescueCost.remark`">
+                                <el-input v-model="item.rescueCost.remark" placeholder="请输入"></el-input>
                             </el-form-item>
                         </el-col>
 
+
+                        <el-col :span="6">
+                            <el-form-item label="托运目的地" :prop="`rescueVehicleList.${index}.consignmentLocation`" :rules="{
+            required: true,
+            message: '请输入',
+            trigger: 'blur',
+        }">
+                                <el-input v-model="item.consignmentLocation" placeholder="请输入"></el-input>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :span="6">
+                            <el-form-item label="托运里程" :prop="`rescueVehicleList.${index}.rescueCost.trailerMileage`"
+                                :rules="{
+            required: true,
+            message: '请输入',
+            trigger: 'blur',
+        }">
+                                <el-input v-model="item.rescueCost.trailerMileage" placeholder="请输入"></el-input>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :span="6">
+                            <el-form-item label="收费总数" :prop="`rescueVehicleList.${index}.rescueCost.totalCost`" :rules="{
+            required: true,
+            message: '请输入',
+            trigger: 'blur',
+        }">
+                                <el-input v-model="item.rescueCost.totalCost" placeholder="请输入"></el-input>
+                            </el-form-item>
+                        </el-col>
                         <el-col :span="12">
-                            <el-form-item label="到达备注" prop="ddRemark">
-                                <el-input style="width: 32.5vw;" type="textarea" placeholder="请输入"
-                                    v-model="ruleForm.ddRemark">
-                                </el-input>
+                            <el-form-item label="收费标准"
+                                :prop="`rescueVehicleList.${index}.rescueCost.socialRescueFeeStandard`" :rules="{
+            required: true,
+            message: '请输入',
+            trigger: 'blur',
+        }">
+                               
+                                    <el-input style="width: 32.5vw;" type="textarea" placeholder="请输入"
+                                        v-model="item.rescueCost.socialRescueFeeStandard">
+                                    </el-input>
                             </el-form-item>
                         </el-col>
-                    </el-row>
-
-
-                    <el-row style="padding:0 15px;">
-
-                        <el-col :span="12" v-if="beforeRid">
-                            <el-form-item label="作业前照片" prop="filesList">
-                                <uploadPhotoVIdeo :filesList="beforePhoto"
-                                    :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: beforeRid, modelName: 'qzjy', remark: 'before' }"
-                                    @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore" />
-
-
-                            </el-form-item>
-
-                        </el-col>
-
-                        <el-col :span="12" v-if="afterRid">
-                            <el-form-item label="作业后照片" prop="filesList">
-                                <uploadPhotoVIdeo :filesList="afterPhoto"
-                                    :objParams="{ type: 1, newStyle: true, beforeContent: '上传照片', rId: afterRid, modelName: 'qzjy', remark: 'after' }"
-                                    @returnRes="_returnResBefore" @returnResDel="_returnResDelBefore2" />
-
-
-                            </el-form-item>
-
-                        </el-col>
-
 
 
                     </el-row>
-
-                </div> -->
+                </div>
 
 
                 <div class="content_card">
@@ -578,6 +634,7 @@ export default {
             qzryList: [],
             rampList: [], // 匝道名称列表
             ruleForm: {
+                optNotDrive: undefined,
                 id: undefined,
                 singLssue: undefined,
                 sourceId: undefined,
@@ -591,7 +648,16 @@ export default {
                 linkDesc: undefined,
                 thirdPartyOrgName: undefined,
                 thirdPartyOrgPhone: undefined,
-                rescueVehicleList: [],
+                rescueVehicleList: [
+                    {
+                        rescueCost: {
+                            trailerMileage: undefined,
+                            totalCost: undefined,
+                            socialRescueFeeStandard: undefined,
+                            remark: undefined,
+                        }
+                    }
+                ],
                 yksTime: undefined,
                 yddTime: undefined,
                 collectionDate: undefined,
@@ -719,6 +785,57 @@ export default {
                         params.status = 5
                     }
 
+                 
+
+
+
+                    // 将外层数据重新返回节点内
+                    if (params.nodeList && params.nodeList.length > 0) {
+                        params.nodeList.map(t => {
+                            if (t.rStatus == 2) {
+                                t.isTrailer = params.isTrailer
+                                t.isCrane = params.isCrane
+                                t.occupyTypeDesc = params.occupyTypeDesc
+                                t.remark = params.ddRemark
+                            }
+
+                            if (t.rStatus == 1) {
+                                t.remark = params.csRemark
+                            }
+
+                        })
+
+
+                    }
+                    let nodeObj = params.nodeList.find(t => t.rStatus == 2)
+                    let csNodeObj = params.nodeList.find(t => t.rStatus == 1)
+                    // 如果没有该节点  那就直接添加
+                    if (!nodeObj) {
+                        let obj = {
+                            id: Date.now(),
+                            rStatus: 2,
+                            fileList: [],
+                            rId: res.data.id,
+                            status: 1,
+                            isTrailer: params.isTrailer,
+                            isCrane: params.isCrane,
+                            occupyTypeDesc: params.occupyTypeDesc,
+                            remark: params.ddRemark,
+                        }
+                        params.nodeList.push(obj)
+                    }
+
+                    if (!csNodeObj) {
+                        let obj = {
+                            id: Date.now(),
+                            rStatus: 1,
+                            fileList: [],
+                            rId: res.data.id,
+                            remark: params.csRemark,
+                        }
+                        params.nodeList.push(obj)
+                    }
+
 
 
                     // 删掉多余的参数
@@ -726,6 +843,13 @@ export default {
                     delete params.excessAmount
                     delete params.totalCost
                     delete params.personnelList
+                    delete params.isTrailer
+                    delete params.isCrane
+                    delete params.occupyTypeDesc
+                    delete params.ddRemark
+                    delete params.csRemark
+                    // console.log(params);
+                     
 
                     clearanceRescue_v1Edit(params).then(res => {
                         if (res.code == 200) {
@@ -788,7 +912,7 @@ export default {
             const res = await getInfo(this.$route.query.id);
             res.data.sourceId = res.data.sourceId ? String(res.data.sourceId) : ''
             res.data.roadSectionType = res.data.roadSectionType ? String(res.data.roadSectionType) : ''
-            res.data.optNotDrive = res.data.optNotDrive ? String(res.data.optNotDrive) : ''
+            res.data.optNotDrive = String(res.data.optNotDrive)
 
 
 
@@ -811,21 +935,23 @@ export default {
 
                 if (!nodeObj) {
                     let nodeObj = {
-                    id: Date.now(),
-                    rStatus: 3,
-                    fileList: [],
-                    rId: res.data.id,
-                    status: 1,
-                }
+                        id: Date.now(),
+                        rStatus: 3,
+                        fileList: [],
+                        rId: res.data.id,
+                        status: 1,
+                    }
 
-                //如果没有节点 需要添加节点
-                addNode(nodeObj)
-              
+                    res.data.nodeList.push(nodeObj)
 
-                this.beforeRid = nodeObj.id
-                this.afterRid = nodeObj.id
+                    //如果没有节点 需要添加节点
+                    addNode(nodeObj)
 
-                return
+
+                    this.beforeRid = nodeObj.id
+                    this.afterRid = nodeObj.id
+
+                    return
                 }
 
                 this.beforeRid = nodeObj.id
@@ -893,9 +1019,9 @@ export default {
 
                 //如果没有节点 需要添加节点
                 addNode(nodeObj)
-                // res.data.nodeList = [
-                //     nodeObj
-                // ]
+                res.data.nodeList = [
+                    nodeObj
+                ]
 
                 this.beforeRid = nodeObj.id
                 this.afterRid = nodeObj.id
@@ -903,10 +1029,26 @@ export default {
 
 
 
+            // 根据状态去排序
+            res.data.nodeList = res.data.nodeList?.sort((a, b) => parseInt(a.rStatus) - parseInt(b.rStatus));
+            res.data.nodeList?.map(t => {
+                if (t.rStatus == 2) {
+                    // 将拖车吊车单选框拿出来
+                    res.data.isTrailer = String(t.isTrailer)
+                    res.data.isCrane = String(t.isCrane)
+                    res.data.occupyTypeDesc = t.occupyTypeDesc
+                    res.data.ddRemark = t.remark
+                }
 
+                if (t.rStatus == 1) {
+                    res.data.csRemark = t.remark
+                }
+
+            })
 
 
             this.ruleForm = res.data;
+            console.log(this.ruleForm);
 
             // 清障人员列表获取
             const res2 = await noFilterPersonnelVehicles(res.data?.orgId);
