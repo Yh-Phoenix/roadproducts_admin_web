@@ -91,7 +91,7 @@
                 </td>
 
                 <td colspan="9">
-                    {{ data && data.changeRecord }}
+                    {{ (data && data.changeRecord)||'无变动' }}
                 </td>
             </tr>
 

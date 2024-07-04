@@ -1559,7 +1559,7 @@
               <div class="bg-div">
                 <div>
                   <p>3</p>
-                  <span style="flex: 1;">高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片</span>
+                  <span style="flex: 1;">赔偿义务人身份证及车辆证件照片</span>
                 </div>
 
                 <div style="margin-right: 50px;display: flex;align-items: center;justify-content: space-around;">
@@ -1568,7 +1568,7 @@
                   </upload-file>
 
                   <el-button style="margin-left: 10px" size="small" type="primary" @click="
-    handleDownload('new_zfyj', '高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片')
+    handleDownload('new_zfyj', '赔偿义务人身份证及车辆证件照片')
     " icon="el-icon-download">模板下载
                   </el-button>
 
@@ -2965,7 +2965,7 @@ export default {
           });
           break;
         case 4:
-          this.title = "高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片";
+          this.title = "赔偿义务人身份证及车辆证件照片";
           this.dataKey = "zfyj";
           // 设置显示组件
           this.isComp = 'zfyjCom'
