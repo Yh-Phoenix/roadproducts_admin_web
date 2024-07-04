@@ -91,7 +91,7 @@
                 </td>
 
                 <td colspan="9">
-                    {{ data && data.changeRecord }}
+                    {{ (data && data.changeRecord)||'无变动' }}
                 </td>
             </tr>
 
@@ -157,7 +157,7 @@
 
 
                 <td colspan="2">
-                    {{ data && data.ywrPersonList && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].name }}
+                    <!-- {{ data && data.ywrPersonList && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].name }} -->
                 </td>
             </tr>
 

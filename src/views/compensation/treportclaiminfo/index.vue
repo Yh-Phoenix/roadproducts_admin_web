@@ -188,7 +188,7 @@
           </el-form-item>
 
           <el-form-item label="事件编号" prop="eventNumber" v-if="ruleForm.isEscape == 0">
-            <el-input class="w_w" v-model="ruleForm.eventNumber" placeholder="请填写" ></el-input>
+            <el-input class="w_w" v-model="ruleForm.eventNumber" placeholder="请填写"></el-input>
           </el-form-item>
 
 
@@ -225,7 +225,7 @@
             </el-date-picker>
           </el-form-item>
           <el-form-item label="事件编号" prop="eventNumber">
-            <el-input class="w_w" v-model="ruleForm.eventNumber" placeholder="请填写" ></el-input>
+            <el-input class="w_w" v-model="ruleForm.eventNumber" placeholder="请填写"></el-input>
           </el-form-item>
 
 
@@ -637,6 +637,8 @@ export default {
 
         this.ruleForm.orgDesc = arr[0].label
 
+        this.getHandleUser(e)
+
         // 路段获取
         const res = await getMainRoadInfoList({ companyId: this.ruleForm.companyId, orgId: e, pageSize: 500 });
         res.rows.forEach((e) => {
@@ -764,10 +766,10 @@ export default {
         else this.setInitForm();
       }, 10);
     },
-    async getHandleUser() {
+    async getHandleUser(e) {
       let num = 1;
       const user = this.$store.getters.userInfo;
-      const res = await getUserList({ deptId: user.dept.deptId, pageNum: num });
+      const res = await getUserList({ deptId: e || user.dept.deptId, pageNum: num });
       this.handlerList = res.rows;
       for (let i = 1; i < Math.ceil(res.total / 500); i++) {
         if (this.handlerList.length < res.total) {
@@ -986,7 +988,7 @@ export default {
       let vehicleTypeName = this.laneTypeList.filter(
         (e) => e.dictValue == this.ruleForm.vehicleType
       )[0]?.dictLabel;
-      
+
       let str = '';
       if (this.ruleForm.isEscape == 0) {
         str = `${this.ruleForm.accidentTime}许,${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum
