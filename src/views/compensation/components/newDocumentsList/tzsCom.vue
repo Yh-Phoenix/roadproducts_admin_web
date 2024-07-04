@@ -65,7 +65,10 @@
                         }">{{ dataObj && dataObj.baseData &&
                             dataObj.baseData.accidentLocation }}</div>
                         处发生事故，造成公路路产损失如下：
-                        <div class="border_b" :style="{ minWidth: t.dsr.record ? '100px' : '840px' }">{{ t.dsr.record }}
+                        <span v-if="t.dsr.record"  style="text-decoration: underline;min-height: 24px;display: inline-block;" >{{ t.dsr.record}}
+                        </span>
+                        <div v-else class="border_b" style="min-width: 840px;">
+
                         </div>
                         事件,
                         由高速公路现场勘查记录及现场照片予以佐证。本单位认为，赔偿义务人<div class="border_b" :style="{ lineHeight: t.dsr.name ? 1.5 : 2 }">{{
