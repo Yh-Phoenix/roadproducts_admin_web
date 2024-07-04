@@ -44,7 +44,7 @@
 
 
                 <div class="row" style="line-height: 2;">
-                    <div style="display: flex;align-items: center;flex-wrap: wrap;">
+                    <div>
                         <div class="border_b" style="min-width: 40px;margin-left: 20px;">{{ YYYY }}</div>
                         年
                         <div class="border_b" style="min-width: 40px;">{{ MM }}</div>
@@ -65,9 +65,9 @@
                         }">{{ dataObj && dataObj.baseData &&
                             dataObj.baseData.accidentLocation }}</div>
                         处发生事故，造成公路路产损失如下：
-                        <span v-if="t.dsr.record"  style="text-decoration: underline;min-height: 24px;display: inline-block;" >{{ t.dsr.record}}
+                        <span v-if="t.dsr.record"  style="text-decoration: underline;min-height: 24px;display: inline-block;" >由高速公路现场勘查记录及现场照片予以佐证。本单位认为，赔偿义务人{{ t.dsr.record}}
                         </span>
-                        <div v-else class="border_b" style="min-width: 840px;">
+                        <div v-else class="border_b" style="min-width: 840px;display: inline-block;">
 
                         </div>
                         事件,
@@ -254,7 +254,7 @@ export default {
             height: 22px;
             line-height: 1.5;
             box-sizing: border-box;
-            display: inline-block;
+            display: inline;
             border-bottom: 1px solid black;
             padding: 0 3px;
             text-align: center;
@@ -311,7 +311,7 @@ export default {
     .border_b {
         min-width: 140px;
         box-sizing: border-box;
-        display: inline-block;
+        display: inline;
         border-bottom: 1px solid black;
         padding: 0 3px;
         text-align: center;
@@ -345,7 +345,7 @@ export default {
             height: 22px;
             line-height: 1.5;
             box-sizing: border-box;
-            display: inline-block;
+            display: inline;
             border-bottom: 1px solid black;
             padding: 0 3px;
             text-align: center;
