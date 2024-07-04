@@ -280,14 +280,14 @@
                     @returnResDel="_returnResDel" />
                 </el-form-item> -->
                 <el-form-item label="设施照片：" prop="pic">
-                  <upload v-model="ruleForm.pic" :filesList="filesList" @returnRes="_returnRes"
+                  <upload :objParams="{newStyle: true}" v-model="ruleForm.pic" :filesList="filesList" @returnRes="_returnRes"
                     @returnResDel="_returnResDel" />
                 </el-form-item>
               </el-row>
               <el-row>
                 <el-form-item label="拍摄时间：" prop="picTime">
-                  <el-date-picker v-if="Number(ruleForm.relationId) <= 121" v-model="ruleForm.picTime" type="datetime"
-                    placeholder="请选择日期" value-format="yyyy-MM-dd hh:mm" />
+                  <el-date-picker v-if="Number(ruleForm.relationId) <= 121" v-model="ruleForm.picTime"
+                    type="datetime" placeholder="请选择日期" value-format="yyyy-MM-dd hh:mm" />
                   <el-date-picker v-else v-model="ruleForm.picTime" type="datetime" placeholder="请选择日期"
                     value-format="yyyy-MM-dd hh:mm" />
                 </el-form-item>
@@ -1035,7 +1035,13 @@ export default {
 };
 </script>
 
+
+
 <style scoped lang="scss">
+.uploadStyle .el-upload--picture-card .content_text {
+  transform: translate(105%, -38%);
+}
+
 .demo-ruleForm {
   max-height: 700px;
   overflow-y: auto;

@@ -1,4 +1,4 @@
-  <!-- 附属设施列表 -->
+<!-- 附属设施列表 -->
 <template>
   <div class="r_page">
     <!-- 表格数据 -->
@@ -83,7 +83,8 @@
         class="mytable-scrollbar">
         <template #location="{ row }">
           {{ row.startLineKmLevel && 'k' }}{{ row.startLineKmLevel }} {{ row.startLineMLevel && '+' }} {{
-            row.startLineMLevel }} - {{ row.endLineKmLevel && 'k' }}{{ row.endLineKmLevel }} {{ row.endLineMLevel && '+' }}
+          row.startLineMLevel }} - {{ row.endLineKmLevel && 'k' }}{{ row.endLineKmLevel }} {{ row.endLineMLevel && '+'
+          }}
           {{ row.endLineMLevel }}
         </template>
 
@@ -91,7 +92,8 @@
           {{ row.lineKmLevel && 'k' }}{{ row.lineKmLevel }} {{ row.lineMLevel && '+' }} {{ row.lineMLevel }}
         </template>
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
+          <el-button type="text" @click="handleDetail(row)"
+            v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
           <el-button type="text" @click="handleDel(row)" v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
         </template>
@@ -692,13 +694,16 @@ export default {
         return
       }
 
-      this.$refs.details.setUrl("add");
-      this.$refs.details.setIsShowBtn(true);
-      this.isShowAdd = true;
-      setTimeout(() => {
+      new Promise((res, rej) => {
+        this.$refs.details.setUrl("add");
+        this.$refs.details.setIsShowBtn(true);
+        this.isShowAdd = true;
+        res()
+      }).then(res=>{
         this.$refs.details.resetForm("ruleForm");
         this.$refs.details.setRelationId(this.formInline.relationId);
-      }, 500);
+      })
+
     },
     handleEdit(row) {
       this.$refs.details.getInfo(row.id);

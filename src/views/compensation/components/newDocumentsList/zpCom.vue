@@ -9,8 +9,9 @@
         <div id="print-zp">
 
             <el-row>
-                <el-col :span="12">时间：{{ data && data.date }}</el-col>
-                <el-col :span="12">桩号：{{ data && data.zh }}</el-col>
+                <el-col :span="12">时间：{{ data && data.baseData && data.baseData.accidentTime }}</el-col>
+                <el-col :span="12">桩号：{{ data && data.baseData && data.baseData.accidentLocation
+                    }}</el-col>
 
             </el-row>
 

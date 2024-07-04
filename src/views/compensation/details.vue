@@ -95,14 +95,14 @@
                 </div>
               </div>
             </el-col>
-            <el-col :span="4">
+            <!-- <el-col :span="4">
               <div class="span-container">
                 <div class="left">事故日期:</div>
                 <div class="right" :title="detailInfo.accidentDate">
                   {{ detailInfo.accidentDate }}
                 </div>
               </div>
-            </el-col>
+            </el-col> -->
             <el-col :span="4">
               <div class="span-container">
                 <div class="left">事故时间:</div>
@@ -750,7 +750,7 @@ export default {
         // },
         {
           code: "zfyj",
-          label: "高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片",
+          label: "赔偿义务人身份证及车辆证件照片",
           state: 0,
         },
         {

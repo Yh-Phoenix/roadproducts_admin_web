@@ -42,8 +42,26 @@
                         </el-col>
                     </el-row>
                 </template>
+                <template #deptName="{ row }">
+                    <span :style="{color:row.reportName?'black':'red'}">{{row.deptName}}</span>
+                </template>
+                <template #date="{ row }" >
+                    <span :style="{color:row.reportName?'black':'red'}">{{row.date}}</span>
+                </template>
+                <template #title="{ row }" >
+                    <span :style="{color:row.reportName?'black':'red'}">{{row.title}}</span>
+                </template>
                 <template #statistical="{ row }">
                     <span class="click-sapn" @click="lookUp(row)">查看</span>
+                </template>
+                <template #audit="{ row }">
+                    <div v-if="!row.reportName && !row.reportTime" class="audit_box">
+                        <div  class="audit" @click="auditConfirm(row)">√</div>
+                    </div>
+                    <span v-else class="click-sapn" :title="`${row.reportName}于${row.reportTime}提交审核`">提交信息</span>
+                </template>
+                <template #reportDate="{ row }">
+                    <span class="click-sapn" style="color:black;">{{row.reportTime ||''}}</span>
                 </template>
             </vxe-grid>
         </div>
@@ -51,6 +69,7 @@
 </template>
 <script>
 import { getDeptListByUser } from '@/api/common.js'
+import {isComfirmMonthList,companyConfrim} from '@/api/compensation/anaysis'
 import moment from 'moment'
 export default {
     data() {
@@ -95,14 +114,26 @@ export default {
             },
             columns: [
                 { type: 'seq', width: 100, title: "序号", align: "center", },
-                { field: "deptName", title: "单位名称", align: "center", width: 250 },
-                { field: "date", title: "日期", align: "center", width: 250 },
-                { field: "title", title: "标题", align: "center" },
+                { slots: { default: "deptName" }, title: "单位名称", align: "center", width: 250 },
+                { slots: { default: "date" }, title: "日期", align: "center", width: 250 },
+                { slots: { default: "title" }, title: "标题", align: "center" },
                 {
                     title: "月统计表",
                     slots: { default: "statistical" },
                     align: "center",
-                    width: 250
+                    // width: 250
+                },
+                {
+                    title: "审核",
+                    slots: { default: "audit" },
+                    align: "center",
+                    // width: 250
+                },
+                {
+                    title: "上报日期",
+                    slots: { default: "reportDate" },
+                    align: "center",
+                    // width: 250
                 },
                 {
                     title: "操作",
@@ -126,7 +157,6 @@ export default {
         }
     },
     mounted() {
-        console.log(this.$store.getters.userInfo);
         // if (this.$store.getters.userInfo.dept.type == 0) {
         //     this.formInline.companyId = this.$store.getters.userInfo.dept.deptId
         // }
@@ -233,9 +263,22 @@ export default {
                     }else{
                         this.table.datas = res.data
                     }
-                    this.table.loading = false
         }
             )
+            await isComfirmMonthList({
+             timeType:"MONTH",
+            statDateStr:this.month
+                }).then(res=>{
+                    this.table.datas =  this.table.datas.map((item)=>{
+                        res.data.map((item1)=>{
+                            if(item1.companyId == item.deptId) {
+                                item = {...item,...item1}
+                            }
+                        })
+                        return item
+                    })  
+                })
+                this.table.loading = false
     },
     handleQuery() {
         this.getData()
@@ -309,6 +352,50 @@ export default {
     monthChange(e){
         this.formInline.timeType ='MONTH'
         this.formInline.statDateStr = e
+    },
+    // 提交审核
+    auditConfirm(row){
+        // 判断是否是集团
+        if(row.deptId == 0){
+           let arr =  this.table.datas.filter(i =>i.status!=1 && i.deptId!=0 && i.deptId!=10287)
+           if(!arr || arr.length == 0){
+            this.auditDialog(row)
+           }else{
+            this.$message({
+            type: 'error',
+            message: `还有${arr.length}家公司未提交数据，请前往确认！`
+          });   
+           }
+        }else{
+            this.auditDialog(row)
+        }
+    },
+    // 提交审核弹窗方法
+    auditDialog(row){
+        this.$confirm('此操作将提交该月份月报审核, 是否继续?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(async () => {
+            await companyConfrim({
+                timeType:"MONTH",
+                statDateStr:this.month,
+                companyId:row.deptId
+            }).then(res=>{
+                if(res.code == 200){
+                    this.$message({
+                        type: 'success',
+                        message: '提交成功!'
+                    });
+                    this.getData()
+                }
+            })
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消提交'
+          });          
+        });
     }
 },
 }
@@ -317,5 +404,25 @@ export default {
 .click-sapn {
     color: #3783F5;
     cursor: pointer;
+}
+.audit_box{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .audit{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: green;
+    color:#fff;
+    text-align: center;
+    line-height: 20px;
+    cursor: pointer;
+}
+}
+
+.vxe-table--render-default .vxe-cell{
+    text-align: center !important;
 }
 </style>
