@@ -137,10 +137,10 @@
               <el-col :span="8" v-if="row.status == '4'">
                 <el-button type="text" @click="handlePrint(row)">打印</el-button>
               </el-col>
-              <!-- <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']" v-if="row.status == '4'">
+              <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']" v-if="row.status == '4'">
                 <el-button type="text" @click="handleFallback(row)"
                   v-hasPermi="['roadSecurity:query:return']">回退</el-button>
-              </el-col> -->
+              </el-col>
 
               <el-col :span="8" v-if="row.status == '3'">
                 <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
