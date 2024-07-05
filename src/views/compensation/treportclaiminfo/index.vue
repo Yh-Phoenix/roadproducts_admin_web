@@ -816,7 +816,7 @@ export default {
         const arr = this.$refs["cascader"].getCheckedNodes();
 
         this.ruleForm.orgDesc = arr[0].label
-
+        this.getHandleUser(e)
         // 路段获取
         const res = await getMainRoadInfoList({ companyId: this.ruleForm.companyId, orgId: e, pageSize: 500 });
         res.rows.forEach((e) => {
@@ -944,16 +944,16 @@ export default {
         else this.setInitForm();
       }, 10);
     },
-    async getHandleUser() {
+    async getHandleUser(e) {
       let num = 1;
       const user = this.$store.getters.userInfo;
-      const res = await getUserList({ deptId: user.dept.deptId, pageNum: num });
+      const res = await getUserList({ deptId: e || user.dept.deptId, pageNum: num });
       this.handlerList = res.rows;
       for (let i = 1; i < Math.ceil(res.total / 500); i++) {
         if (this.handlerList.length < res.total) {
           num += 1;
           const res = await getUserList({
-            deptId: user.dept.deptId,
+            deptId: e || user.dept.deptId,
             pageNum: num,
           });
           this.handlerList = [...this.handlerList, ...res.rows];
