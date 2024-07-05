@@ -157,7 +157,7 @@
 
 
                 <td colspan="2">
-                    {{ data && data.ywrPersonList && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].name }}
+                    <!-- {{ data && data.ywrPersonList && data.ywrPersonList[i - 1] && data.ywrPersonList[i - 1].name }} -->
                 </td>
             </tr>
 

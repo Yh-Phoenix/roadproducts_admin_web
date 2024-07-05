@@ -531,7 +531,8 @@ export default {
         async getData() {
             this.loading = true
             let { data } = await detailTReportClaimInfo(this.$route.query.id)
-            this.currentCompanyId = data.companyId
+            // 之前是公司id 24-07-04 换成部门id
+            this.currentCompanyId = data.orgId
             // 避免doc为null
             data.doc = data.doc || this.ruleForm.doc
             this.ruleForm = data
