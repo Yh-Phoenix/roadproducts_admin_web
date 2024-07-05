@@ -202,7 +202,7 @@
       </div>
 
       <!-- 配合信息 -->
-      <div class="paifa"
+      <!-- <div class="paifa"
         v-if="cooperateInformation && cooperateInformation.length > 0 && (!edit || !detailInfo.isDelayedRescue || detailInfo.isDelayedRescue == 0)">
         <div class="title">配合信息</div>
         <div style="padding:16px 0 16px 44px" v-for="c in cooperateInformation" :key="c.id">
@@ -264,7 +264,7 @@
         </div>
 
 
-      </div>
+      </div> -->
 
 
       <!-- 自主救援-清障记事 -->
