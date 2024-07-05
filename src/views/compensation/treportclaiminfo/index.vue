@@ -242,7 +242,7 @@
 
         <div class="list">
           <div class="title">路产损失清单</div>
-          <el-row v-if="!isDisabled" style="margin: 0 20px 20px 0; text-align: right"><el-button type="primary"
+          <!-- <el-row v-if="!isDisabled" style="margin: 0 20px 20px 0; text-align: right"><el-button type="primary"
               icon="el-icon-plus" @click="addDomain">新增清单</el-button></el-row>
           <div v-for="(domain, index) in ruleForm.lossesList" :key="index">
             <el-form-item label-width="100px" label="名称" :prop="'lossesList.' + index + '.name'" :rules="{
