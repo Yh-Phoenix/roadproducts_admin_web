@@ -7,10 +7,11 @@
                     :value="item.gsName"></el-option>
             </el-select>
             <el-button style="float: right;" type="primary" @click="handleExcel()">导出</el-button>
-            <el-button style="float: right;margin-right: 20px;" type="primary" @click="handleOrgExcel">导出机构信息</el-button>
+            <el-button style="float: right;margin-right: 20px;" type="primary"
+                @click="handleOrgExcel">导出机构信息</el-button>
         </el-row>
-        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="800" :columns="columns"  class="mytable-scrollbar"
-         :data="table.datas">
+        <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="800" :columns="columns"
+            class="mytable-scrollbar" :data="table.datas">
 
             <template #option="{ row }">
 
@@ -259,26 +260,16 @@ export default {
                     },
                     {
                         seq: 6,
-                        gsName: '路桥隰吉公司',
+                        gsName: '路桥隰吉（离隰）公司',
                         ddNum: 0,
                         lbNum: 0,
-                        zdNum: 2,
+                        zdNum: 4,
                         zdzbNum: 19,
                         qzNum: 7,
                         id: 10197
                     },
                     {
                         seq: 7,
-                        gsName: '路桥离隰公司',
-                        ddNum: 0,
-                        lbNum: 0,
-                        zdNum: 2,
-                        zdzbNum: 0,
-                        qzNum: 0,
-                        id: 10270
-                    },
-                    {
-                        seq: 8,
                         gsName: '交投集团晋焦公司',
                         ddNum: 1,
                         lbNum: 22,
@@ -288,7 +279,7 @@ export default {
                         id: 10207
                     },
                     {
-                        seq: 9,
+                        seq: 8,
                         gsName: '交投集团忻阜公司',
                         ddNum: 1,
                         lbNum: 9,
@@ -298,7 +289,7 @@ export default {
                         id: 10209
                     },
                     {
-                        seq: 10,
+                        seq: 9,
                         gsName: '交投集团长晋公司',
                         ddNum: 1,
                         lbNum: 14,
@@ -308,7 +299,7 @@ export default {
                         id: 10205
                     },
                     {
-                        seq: 11,
+                        seq: 10,
                         gsName: '交投集团高新公司',
                         ddNum: 1,
                         lbNum: 13,
@@ -318,7 +309,7 @@ export default {
                         id: 10214
                     },
                     {
-                        seq: 12,
+                        seq: 11,
                         gsName: '交投集团太长公司',
                         ddNum: 1,
                         lbNum: 9,
@@ -328,7 +319,7 @@ export default {
                         id: 10149
                     },
                     {
-                        seq: 13,
+                        seq: 12,
                         gsName: '交投黎霍公司',
                         ddNum: 1,
                         lbNum: 0,
@@ -338,7 +329,7 @@ export default {
                         id: 10283
                     },
                     {
-                        seq: 14,
+                        seq: 13,
                         gsName: '高速集团吕梁环城公司',
                         ddNum: 1,
                         lbNum: 12,
@@ -348,7 +339,7 @@ export default {
                         id: 10248
                     },
                     {
-                        seq: 15,
+                        seq: 14,
                         gsName: '高速集团朔神公司',
                         ddNum: 0,
                         lbNum: 0,
@@ -358,7 +349,7 @@ export default {
                         id: 10247
                     },
                     {
-                        seq: 16,
+                        seq: 15,
                         gsName: '高速集团大成公司',
                         ddNum: 1,
                         lbNum: 11,
@@ -585,26 +576,16 @@ export default {
             },
             {
                 seq: 6,
-                gsName: '路桥隰吉公司',
+                gsName: '路桥隰吉（离隰）公司',
                 ddNum: 0,
                 lbNum: 0,
-                zdNum: 2,
+                zdNum: 4,
                 zdzbNum: 19,
                 qzNum: 7,
                 id: 10197
             },
             {
                 seq: 7,
-                gsName: '路桥离隰公司',
-                ddNum: 0,
-                lbNum: 0,
-                zdNum: 2,
-                zdzbNum: 0,
-                qzNum: 0,
-                id: 10270
-            },
-            {
-                seq: 8,
                 gsName: '交投集团晋焦公司',
                 ddNum: 1,
                 lbNum: 22,
@@ -614,7 +595,7 @@ export default {
                 id: 10207
             },
             {
-                seq: 9,
+                seq: 8,
                 gsName: '交投集团忻阜公司',
                 ddNum: 1,
                 lbNum: 9,
@@ -624,7 +605,7 @@ export default {
                 id: 10209
             },
             {
-                seq: 10,
+                seq: 9,
                 gsName: '交投集团长晋公司',
                 ddNum: 1,
                 lbNum: 14,
@@ -634,7 +615,7 @@ export default {
                 id: 10205
             },
             {
-                seq: 11,
+                seq: 10,
                 gsName: '交投集团高新公司',
                 ddNum: 1,
                 lbNum: 13,
@@ -644,7 +625,7 @@ export default {
                 id: 10214
             },
             {
-                seq: 12,
+                seq: 11,
                 gsName: '交投集团太长公司',
                 ddNum: 1,
                 lbNum: 9,
@@ -654,7 +635,7 @@ export default {
                 id: 10149
             },
             {
-                seq: 13,
+                seq: 12,
                 gsName: '交投黎霍公司',
                 ddNum: 1,
                 lbNum: 0,
@@ -664,7 +645,7 @@ export default {
                 id: 10283
             },
             {
-                seq: 14,
+                seq: 13,
                 gsName: '高速集团吕梁环城公司',
                 ddNum: 1,
                 lbNum: 12,
@@ -674,7 +655,7 @@ export default {
                 id: 10248
             },
             {
-                seq: 15,
+                seq: 14,
                 gsName: '高速集团朔神公司',
                 ddNum: 0,
                 lbNum: 0,
@@ -684,7 +665,7 @@ export default {
                 id: 10247
             },
             {
-                seq: 16,
+                seq: 15,
                 gsName: '高速集团大成公司',
                 ddNum: 1,
                 lbNum: 11,
@@ -711,7 +692,6 @@ export default {
                 zdzbNum: 1736,
                 qzNum: 414,
                 type: 2
-
             },
         ]
         // console.log(this.$store.getters.userInfo);
@@ -752,7 +732,7 @@ export default {
             this.loading = false
         },
         // 导出机构信息
-        handleOrgExcel(){
+        handleOrgExcel() {
             this.download('/orgManager/count/patrolDeptExport', {}, `机构信息_${new Date().getTime()}.xlsx`)
         },
         // 该方法负责将数组转化成二维数组
@@ -964,26 +944,16 @@ export default {
                     },
                     {
                         seq: 6,
-                        gsName: '路桥隰吉公司',
+                        gsName: '路桥隰吉（离隰）公司',
                         ddNum: 0,
                         lbNum: 0,
-                        zdNum: 2,
+                        zdNum: 4,
                         zdzbNum: 19,
                         qzNum: 7,
                         id: 10197
                     },
                     {
                         seq: 7,
-                        gsName: '路桥离隰公司',
-                        ddNum: 0,
-                        lbNum: 0,
-                        zdNum: 2,
-                        zdzbNum: 0,
-                        qzNum: 0,
-                        id: 10270
-                    },
-                    {
-                        seq: 8,
                         gsName: '交投集团晋焦公司',
                         ddNum: 1,
                         lbNum: 22,
@@ -993,7 +963,7 @@ export default {
                         id: 10207
                     },
                     {
-                        seq: 9,
+                        seq: 8,
                         gsName: '交投集团忻阜公司',
                         ddNum: 1,
                         lbNum: 9,
@@ -1003,7 +973,7 @@ export default {
                         id: 10209
                     },
                     {
-                        seq: 10,
+                        seq: 9,
                         gsName: '交投集团长晋公司',
                         ddNum: 1,
                         lbNum: 14,
@@ -1013,7 +983,7 @@ export default {
                         id: 10205
                     },
                     {
-                        seq: 11,
+                        seq: 10,
                         gsName: '交投集团高新公司',
                         ddNum: 1,
                         lbNum: 13,
@@ -1023,7 +993,7 @@ export default {
                         id: 10214
                     },
                     {
-                        seq: 12,
+                        seq: 11,
                         gsName: '交投集团太长公司',
                         ddNum: 1,
                         lbNum: 9,
@@ -1033,7 +1003,7 @@ export default {
                         id: 10149
                     },
                     {
-                        seq: 13,
+                        seq: 12,
                         gsName: '交投黎霍公司',
                         ddNum: 1,
                         lbNum: 0,
@@ -1043,7 +1013,7 @@ export default {
                         id: 10283
                     },
                     {
-                        seq: 14,
+                        seq: 13,
                         gsName: '高速集团吕梁环城公司',
                         ddNum: 1,
                         lbNum: 12,
@@ -1053,7 +1023,7 @@ export default {
                         id: 10248
                     },
                     {
-                        seq: 15,
+                        seq: 14,
                         gsName: '高速集团朔神公司',
                         ddNum: 0,
                         lbNum: 0,
@@ -1063,7 +1033,7 @@ export default {
                         id: 10247
                     },
                     {
-                        seq: 16,
+                        seq: 15,
                         gsName: '高速集团大成公司',
                         ddNum: 1,
                         lbNum: 11,
@@ -1090,7 +1060,6 @@ export default {
                         zdzbNum: 1736,
                         qzNum: 414,
                         type: 2
-
                     },
                 ]
                 return
@@ -1103,6 +1072,4 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>
