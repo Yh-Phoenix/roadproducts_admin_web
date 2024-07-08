@@ -132,7 +132,7 @@
               <el-col :span="8">
                 <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
                   @returnRes="_returnRes" @returnResDel="_returnResDel"
-                  :objParams="{ replaceBtn: true, hideList: true,atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }">
+                  :objParams="{ replaceBtn: true, hideList: true, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }">
                   <span style="color: #087cd4;">上传附件</span>
                 </upload-file>
               </el-col>
@@ -466,6 +466,8 @@ export default {
 
     receivedAmountChange(e) {
       this.ruleForm.unreceivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(this.ruleForm.claimAmount) - Number(e) : 0
+      // 限制实收金额不能大于应收金额
+      this.ruleForm.receivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(e) : Number(this.ruleForm.claimAmount) 
     },
 
     footerMethod() {
