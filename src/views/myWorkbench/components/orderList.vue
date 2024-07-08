@@ -17,8 +17,8 @@
                             <el-col :span="3">
                                 <el-form-item label="" prop="orgId">
                                     <el-cascader clearable v-model="formInline.orgId" :show-all-levels="false"
-                                        placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
-                                        :props="{ value: 'id' }" ref="cascader"></el-cascader>
+                                        placeholder="请选择部门名称" @change="handleChange" :key="cascaderKey"
+                                        :options="orgList" :props="{ value: 'id' }" ref="cascader"></el-cascader>
                                 </el-form-item>
                             </el-col>
                             <el-col :span="3">
@@ -130,9 +130,10 @@
                     <el-button type="text" @click="toDatalisView(row.orderId)">详情</el-button>
                     <el-button v-if="[1, 2, '1', '2'].includes(row.status) && onDuty" type="text"
                         @click="processOrders(row)">处理调度任务</el-button>
-                        <!-- 完结和退单的就不需要显示 -->
-                    <el-button v-if="onDuty && [1, 2, '1', '2'].includes(row.status) && row.clearanceCount==0 && row.patrolVehicleCount==0" type="text"
-                        @click="openFallbackDialog(row)">退单</el-button>
+                    <!-- 完结和退单的就不需要显示 -->
+                    <el-button
+                        v-if="onDuty && [1, 2, '1', '2'].includes(row.status) && row.clearanceCount == 0 && row.patrolVehicleCount == 0"
+                        type="text" @click="openFallbackDialog(row)">退单</el-button>
                 </template>
 
             </vxe-grid>
@@ -404,6 +405,11 @@ export default {
     },
 
     methods: {
+
+        // 部门级联选择器
+        handleChange(ids) {
+            this.formInline.orgId = ids[ids.length - 1];
+        },
 
         // isSub:true-提交数据再关闭弹窗(这种情况需要重新加载列表数据) false-关闭弹窗 
         closeDialog(isSub) {
