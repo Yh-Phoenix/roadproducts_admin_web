@@ -1,6 +1,7 @@
 <template>
   <div class="form" style="padding: 15px;">
-    <el-button type="primary" style="margin-bottom: 16px" @click="$router.go(-1)">返回</el-button>
+    <el-button size="small" type="primary" style="margin-bottom: 16px" @click="$router.go(-1)">返回</el-button>
+    <el-button size="small" type="warning" @click="downloadZip" v-if="detailInfo.isRecover == 0 && detailInfo.isEscape == 0">下载封皮、首页、目录</el-button>
     <div class="title">文书填报预览：</div>
     <el-form :model="ruleForm1" label-width="140px" ref="ruleForm1" class="demo-ruleForm">
 
@@ -15,12 +16,14 @@
               <el-col :span="6">
                 <div class="second-title"><span>高速公路路产赔（补）偿事件现场勘查记录</span></div>
               </el-col>
-              <el-col :span="4">
+              <el-col :span="6">
                 <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
                   @click="downloadFn('new_kyjl', '高速公路路产赔（补）偿事件现场勘查记录')">下载文书</el-button>
+
               </el-col>
 
-              <el-col :span="14" style="display: flex;justify-content: end;">
+
+              <el-col :span="12" style="display: flex;justify-content: end;">
                 <el-button v-print="print" style="margin-left: 10px" size="small" type="warning" icon="el-icon-printer"
                   @click="printTitle = '高速公路路产赔（补）偿事件现场勘查记录'">打印文书</el-button>
               </el-col>
@@ -28,12 +31,12 @@
 
 
             <div id="print">
-              <kybgCom :data="{...ruleForm1.kyjl,baseData:ruleForm1.baseData}"></kybgCom>
+              <kybgCom :data="{ ...ruleForm1.kyjl, baseData: ruleForm1.baseData }"></kybgCom>
             </div>
 
           </div>
         </el-tab-pane>
-        <el-tab-pane  v-if="detailInfo.isEscape == 0" name='new_tzs'>
+        <el-tab-pane v-if="detailInfo.isEscape == 0" name='new_tzs'>
           <div slot="label" class="div">
             <p class="p">2</p>
             <p class="label-text">高速公路路产赔（补）偿通知书</p><i class="el-icon-caret-right"></i>
@@ -51,16 +54,16 @@
             </el-row>
 
             <div class="doc-com">
-              <tzsCom :data="{...ruleForm1.tzs,baseData:ruleForm1.baseData}"></tzsCom>
+              <tzsCom :data="{ ...ruleForm1.tzs, baseData: ruleForm1.baseData }"></tzsCom>
             </div>
 
 
           </div>
         </el-tab-pane>
-        <el-tab-pane  v-if="detailInfo.isEscape == 0" name='new_zfyj'>
+        <el-tab-pane v-if="detailInfo.isEscape == 0" name='new_zfyj'>
           <div slot="label" class="div">
             <p class="p" style="display: inline-block;">3</p>
-            <p class="label-text"  :title="'赔偿义务人身份证及车辆证件照片'">赔偿义务人身份证及车辆证件照片</p><i class="el-icon-caret-right"></i>
+            <p class="label-text" :title="'赔偿义务人身份证及车辆证件照片'">赔偿义务人身份证及车辆证件照片</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
 
@@ -129,7 +132,7 @@
             </el-row>
 
             <div class="doc-com">
-              <tyjlCom :data="{...ruleForm1.tyjl,baseData:ruleForm1.baseData}"></tyjlCom>
+              <tyjlCom :data="{ ...ruleForm1.tyjl, baseData: ruleForm1.baseData }"></tyjlCom>
             </div>
 
           </div>
@@ -138,7 +141,7 @@
 
         <el-tab-pane name='new_xczp'>
           <div slot="label" class="div">
-            <p class="p">{{ detailInfo.isEscape == 1?'2':'4' }}</p>
+            <p class="p">{{ detailInfo.isEscape == 1 ? '2' : '4' }}</p>
             <p class="label-text">高速公路事件现场照片</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -155,18 +158,18 @@
             </el-row>
 
             <div class="doc-com">
-              <zpCom :data="{...ruleForm1.xczp,baseData:ruleForm1.baseData}"></zpCom>
+              <zpCom :data="{ ...ruleForm1.xczp, baseData: ruleForm1.baseData }"></zpCom>
             </div>
 
-         
+
           </div>
         </el-tab-pane>
 
-    
+
 
         <el-tab-pane name='new_hftzd'>
           <div slot="label" class="div">
-            <p class="p">{{ detailInfo.isEscape == 1?'3':'5' }}</p>
+            <p class="p">{{ detailInfo.isEscape == 1 ? '3' : '5' }}</p>
             <p class="label-text">高速公路路产恢复通知单</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -182,14 +185,16 @@
             </el-row>
 
             <div class="doc-com">
-              <jftzdCom :data="{...ruleForm1.hftzd,baseData:ruleForm1.baseData}"></jftzdCom>
+              <jftzdCom :data="{ ...ruleForm1.hftzd, baseData: ruleForm1.baseData }"></jftzdCom>
             </div>
 
           </div>
 
         </el-tab-pane>
 
-        <el-tab-pane  v-if="(detailInfo.isEscape == 0 && detailInfo.acceptanceStatus!=0) || (detailInfo.isEscape == 1 && detailInfo.completeStatus == 2)" name='new_hfysd'>
+        <el-tab-pane
+          v-if="(detailInfo.isEscape == 0 && detailInfo.acceptanceStatus != 0) || (detailInfo.isEscape == 1 && detailInfo.completeStatus == 2)"
+          name='new_hfysd'>
           <div slot="label" class="div">
             <p class="p">6</p>
             <p class="label-text">高速公路路产恢复验收单</p><i class="el-icon-caret-right"></i>
@@ -207,16 +212,16 @@
             </el-row>
 
             <div class="doc-com">
-              <hfysdCom :data="{...ruleForm1.hfysd,baseData:ruleForm1.baseData}"></hfysdCom>
+              <hfysdCom :data="{ ...ruleForm1.hfysd, baseData: ruleForm1.baseData }"></hfysdCom>
             </div>
 
           </div>
 
         </el-tab-pane>
 
-        <el-tab-pane  v-if="detailInfo.isEscape == 0 && detailInfo.isRecover == 1" name='new_hfsqs'>
+        <el-tab-pane v-if="detailInfo.isEscape == 0 && detailInfo.isRecover == 1" name='new_hfsqs'>
           <div slot="label" class="div">
-            <p class="p">{{ detailInfo.acceptanceStatus!=0 ?'7':'6' }}</p>
+            <p class="p">{{ detailInfo.acceptanceStatus != 0 ? '7' : '6' }}</p>
             <p class="label-text">自行恢复高速公路路产申请书</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -232,15 +237,15 @@
             </el-row>
 
             <div class="doc-com">
-              <hfsqsCom :data="{...ruleForm1.hfsqs,baseData:ruleForm1.baseData}"></hfsqsCom>
+              <hfsqsCom :data="{ ...ruleForm1.hfsqs, baseData: ruleForm1.baseData }"></hfsqsCom>
             </div>
 
           </div>
 
         </el-tab-pane>
-        <el-tab-pane  v-if="detailInfo.isEscape == 0" name='new_pcxy'>
+        <el-tab-pane v-if="detailInfo.isEscape == 0" name='new_pcxy'>
           <div slot="label" class="div">
-            <p class="p">{{detailInfo.isRecover == 1?'7':'7'}}</p>
+            <p class="p">{{ detailInfo.isRecover == 1 ? '7' : '7' }}</p>
             <p class="label-text">高速公路路产赔（补）偿协议</p><i class="el-icon-caret-right"></i>
           </div>
           <div class="box">
@@ -256,13 +261,13 @@
             </el-row>
 
             <div class="doc-com">
-              <pcxyCom :data="{...ruleForm1.pcxy,baseData:ruleForm1.baseData}"></pcxyCom>
+              <pcxyCom :data="{ ...ruleForm1.pcxy, baseData: ruleForm1.baseData }"></pcxyCom>
             </div>
 
           </div>
 
         </el-tab-pane>
-        <el-tab-pane   name='new_pjfyj'>
+        <el-tab-pane name='new_pjfyj'>
           <div slot="label" class="div">
             <p class="p">8</p>
             <p class="label-text">高速公路路产赔（补）偿缴费票据复印件</p><i class="el-icon-caret-right"></i>
@@ -284,7 +289,7 @@
               <pjfyjCom :data="ruleForm1.pjfyj"></pjfyjCom>
             </div>
 
-   
+
           </div>
         </el-tab-pane>
       </el-tabs>
@@ -320,10 +325,10 @@ import tyjlCom from './components/newDocumentsList/tyjlCom.vue'
 
 
 export default {
-  components: { pcxyCom, pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom,jftzdCom,hfysdCom,hfsqsCom,tyjlCom},
+  components: { pcxyCom, pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom, jftzdCom, hfysdCom, hfsqsCom, tyjlCom },
   data() {
     return {
-      detailInfo:{},
+      detailInfo: {},
       // 打印的标题
       printTitle: '',
       // 打印的id
@@ -966,6 +971,10 @@ export default {
       this.detailInfo = res.data
     },
 
+    // 下载 封面、首页、目录
+    downloadZip() {
+      this.download(`roadProducts/roadDoc/downloadZip/${this.$route.query.id}`, {}, `封面、首页、目录.zip`)
+    },
     downloadFn(item, name) {
       // console.log(item, name);
       axios({
@@ -994,7 +1003,6 @@ export default {
   }
 }
 </script>
-Printing documents
 <style lang="scss" scoped>
 @media print {
   #print {
