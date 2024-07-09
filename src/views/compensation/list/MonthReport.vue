@@ -56,9 +56,10 @@
                 </template>
                 <template #audit="{ row }">
                     <div v-if="!row.reportName && !row.reportTime" class="audit_box">
-                        <div  class="audit" @click="auditConfirm(row)">√</div>
+                        <!-- <div  class="audit" @click="auditConfirm(row)">√</div> -->
+                        <div class="click-sapn" @click="auditConfirm(row)">待审核提交</div>
                     </div>
-                    <span v-else class="click-sapn" :title="`${row.reportName}于${row.reportTime}提交审核`">提交信息</span>
+                    <span v-else  :title="`${row.reportName}于${row.reportTime}提交审核`">已审核提交</span>
                 </template>
                 <template #reportDate="{ row }">
                     <span class="click-sapn" style="color:black;">{{row.reportTime ||''}}</span>
@@ -130,7 +131,7 @@ export default {
                     // width: 250
                 },
                 {
-                    title: "上报日期",
+                    title: "审核提交日期",
                     slots: { default: "reportDate" },
                     align: "center",
                     // width: 250
