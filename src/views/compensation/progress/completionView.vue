@@ -12,7 +12,7 @@
             <div class="title">文书填报</div>
 
             <el-form :model="ruleForm" label-width="150px" ref="ruleForm">
-                <el-row v-if="ruleForm.isEscape!=1">
+                <el-row v-if="ruleForm.isEscape != 1">
                     <el-form-item label="自行恢复或缴费" prop="companyDesc">
                         <el-radio v-model="ruleForm.isRecover" label="0">缴费</el-radio>
                         <el-radio v-model="ruleForm.isRecover" label="1">自行恢复</el-radio>
@@ -26,8 +26,7 @@
 
                 <el-row style="padding: 0 25px 25px;">
                     <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize max-height="600"
-                        :columns="columns"
-                        :data="currentDocList">
+                        :columns="columns" :data="currentDocList">
                         <template #fileList="{ row }">
                             <p v-for="p in row.fileList" :key="p.id"
                                 style="display: flex;align-items: center;justify-content: center">
@@ -61,8 +60,8 @@
                             <el-row v-if="!['lpqd', 'new_hfzz'].includes(row.code)">
                                 <el-col :span="8">
                                     <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
-                                        @returnRes="_returnRes" @returnResDel="_returnResDel" 
-                                        :objParams="{ replaceBtn: true, hideList: true ,atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG']}">
+                                        @returnRes="_returnRes" @returnResDel="_returnResDel"
+                                        :objParams="{ replaceBtn: true, hideList: true, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }">
                                         <span style="color: #087cd4;">上传附件</span>
                                     </upload-file>
                                 </el-col>
@@ -174,7 +173,8 @@
 
         <el-dialog class="process_orders_dialog" :title="title" :visible.sync="dialogVisible" width="70%"
             :close-on-click-modal="false">
-            <component :isEscape="ruleForm.isEscape" :show="dialogVisible" @close="closeDialog" :deptId="currentCompanyId" :is="isComp"></component>
+            <component :isEscape="ruleForm.isEscape" :show="dialogVisible" @close="closeDialog"
+                :deptId="currentCompanyId" :is="isComp"></component>
         </el-dialog>
 
     </div>
@@ -208,7 +208,7 @@ const newHftzd = () => import("../components/fileUploadComp/hftzd.vue");
 const newHfsqs = () => import("../components/fileUploadComp/hfsqs.vue");
 const newTyjl = () => import("../components/fileUploadComp/tyjl.vue");
 export default {
-    components: { newTyjl,newHfsqs, newHftzd, newKyjl, newPcxy, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
+    components: { newTyjl, newHfsqs, newHftzd, newKyjl, newPcxy, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
     data() {
         return {
 
@@ -396,13 +396,13 @@ export default {
         currentDocList() {
             let arr = this.documentList
             if (this.ruleForm.isRecover == 0) {
-                arr = this.documentList.filter(t=>t.isRecover)
+                arr = this.documentList.filter(t => t.isRecover)
             }
             if (this.ruleForm.isRecover == 1) {
-                arr = this.documentList.filter(t=>t.isRecovery)
+                arr = this.documentList.filter(t => t.isRecovery)
             }
             if (this.ruleForm.isEscape == 1) {
-                arr = this.documentList.filter(t=>t.isEscape)
+                arr = this.documentList.filter(t => t.isEscape)
             }
             return arr
         },
@@ -598,18 +598,19 @@ export default {
         // 模版下载
         async handleDownload() {
             let docCode = ''
-            switch (this.ruleForm.isRecover) {
-                case '0':
-                    docCode = this.documentList.filter(t => t.code != 'lpqd' && t.type == 0).map(t => t.code).join(',')
-                    console.log(docCode);
+            switch (Number(this.ruleForm.isRecover)) {
+                case 0:
+                    docCode = this.currentDocList.filter(t => t.code != 'lpqd').map(t => t.code).join(',')
                     break;
-                case '1':
-                    docCode = this.documentList.filter(t => t.code != 'lpqd').map(t => t.code).join(',')
+                case 1:
+                    docCode = this.currentDocList.filter(t => t.code != 'lpqd').map(t => t.code).join(',')
                     break;
 
                 default:
                     break;
             }
+
+            console.log(docCode);
 
             this.downloadGet(
                 `/roadProducts/roadDoc/download/template/${docCode}`,
