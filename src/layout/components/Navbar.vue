@@ -75,6 +75,7 @@
     <el-dialog title="业务流程图" :visible.sync="dialogVisible" width="70%" class="custom-dialog" :before-close="handleClose">
       <el-radio-group v-model="tabPosition" style="margin-bottom: 30px;">
         <!-- <el-radio-button label="glff">管理办法</el-radio-button> -->
+        <el-radio-button label="dd">调度任务</el-radio-button>
         <el-radio-button label="lw">路网巡查</el-radio-button>
         <el-radio-button label="qz">清障救援</el-radio-button>
         <el-radio-button label="pbc">路产赔补偿</el-radio-button>
@@ -83,14 +84,16 @@
       </el-radio-group>
       <!-- <div class='dialogDiv' v-show="tabPosition == 'glff'"><img src="../../assets/images/flow/glff.png" alt=""
           style="width: 100%; object-fit: cover;"></div> -->
-      <div class='dialogDiv' v-show="tabPosition == 'qz'"><img src="../../assets/images/flow/clear.jpg" alt=""
+          <div class='dialogDiv' v-show="tabPosition == 'dd'"><img src="../../assets/images/flow/new_dd.jpg" alt=""
+            style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'qz'"><img src="../../assets/images/flow/new_qz.jpg" alt=""
           style="width: 100%; object-fit: cover;"></div>
-      <div class='dialogDiv' v-show="tabPosition == 'lw'"><img src="@/assets/images/flow/road.jpg" alt=""
+      <div class='dialogDiv' v-show="tabPosition == 'lw'"><img src="@/assets/images/flow/new_xc.jpg" alt=""
           style="width: 100%; object-fit: cover;"></div>
-      <div class='dialogDiv' v-show="tabPosition == 'pbc'"><img src="@/assets/images/flow/pbc.jpg" alt=""
+      <div class='dialogDiv' v-show="tabPosition == 'pbc'"><img src="@/assets/images/flow/new_lp.jpg" alt=""
           style="width: 100%; object-fit: cover;"></div>
-      <div class='dialogDiv' v-show="tabPosition == 'sg'"><img src="@/assets/images/flow/sg.jpg" alt=""
-          style="width: 100%; object-fit: cover;"></div>
+      <div class='dialogDiv' v-show="tabPosition == 'sg'"><img src="@/assets/images/flow/new_sg.jpg" alt=""
+          style="width: 100%; object-fit: cover; "></div>
       <!-- <div class='dialogDiv' v-show="tabPosition == 'yg'"><img src="@/assets/images/flow/ygjj.jpg" alt=""
           style="width: 100%; object-fit: cover;"></div> -->
     </el-dialog>
@@ -113,7 +116,7 @@ import { onlineAndLoginNumber } from '@/api/home.js'
 export default {
   data() {
     return {
-      tabPosition: 'lw',
+      tabPosition: 'dd',
       dialogVisible: false,
       // messageNoticeNum: '',
       timer: null,
