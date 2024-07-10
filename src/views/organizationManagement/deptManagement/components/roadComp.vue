@@ -231,7 +231,7 @@ export default {
                 },
                 {
                     title: "路段方向",
-                    field: "startDirection",
+                    field: "direction",
                     align: "center",
                 },
                 {
