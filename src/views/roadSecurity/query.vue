@@ -42,6 +42,11 @@
                 <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
               </el-form-item>
             </el-col>
+            <el-col :span="3">
+              <el-form-item label="" prop="patrolPerson">
+                <el-input v-model="formInline.patrolPerson" placeholder="请输入巡查人员"></el-input>
+              </el-form-item>
+            </el-col>
 
             <el-col :span="3">
               <el-form-item label="" prop="status">
