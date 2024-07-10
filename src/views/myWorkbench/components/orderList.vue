@@ -15,8 +15,8 @@
                                 </el-form-item>
                             </el-col>
                             <el-col :span="3">
-                                <el-form-item label="" prop="orgId">
-                                    <el-cascader clearable v-model="formInline.orgId" :show-all-levels="false"
+                                <el-form-item label="" prop="deptId">
+                                    <el-cascader clearable v-model="formInline.deptId" :show-all-levels="false"
                                         placeholder="请选择部门名称" @change="handleChange" :key="cascaderKey"
                                         :options="orgList" :props="{ value: 'id' }" ref="cascader"></el-cascader>
                                 </el-form-item>
@@ -408,7 +408,7 @@ export default {
 
         // 部门级联选择器
         handleChange(ids) {
-            this.formInline.orgId = ids[ids.length - 1];
+            this.formInline.deptId = ids[ids.length - 1];
         },
 
         // isSub:true-提交数据再关闭弹窗(这种情况需要重新加载列表数据) false-关闭弹窗 
