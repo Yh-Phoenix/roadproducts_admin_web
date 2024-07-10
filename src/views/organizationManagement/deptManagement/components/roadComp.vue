@@ -674,10 +674,10 @@ export default {
                 // }
 
                 if (this.form.companyId) {
-                    this.getMainRoadInfoList(this.form.companyId)
+                    // 更新this.dataList
+                   await this.getMainRoadInfoList(this.form.companyId)
 
                 }
-                console.log(res.data);
 
 
                 // 拿到的路段列表判断一下 是否选择了路段 如果选择了路段 那方向列表需要对应赋值
@@ -707,7 +707,6 @@ export default {
                     }
                 })
 
-                console.log(this.form);
 
 
 
