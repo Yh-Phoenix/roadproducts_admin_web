@@ -17,8 +17,8 @@
                 </el-date-picker>
             </el-form-item>
             <el-form-item label="月份" prop="companyDesc">
-                <el-date-picker :clearable="false"  :editable="false"  v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择"
-                    :picker-options="pickerOptions">
+                <el-date-picker :clearable="false" :editable="false" v-model="month" type="month" value-format="yyyy-MM"
+                    placeholder="请选择" :picker-options="pickerOptions">
                 </el-date-picker>
             </el-form-item>
             <el-form-item>
@@ -33,11 +33,61 @@
             <vxe-grid highlight-hover-row border stripe :auto-resize="true" max-height="600" :loading="table.loading"
                 :columns="columns" :data="table.datas" :row-class-name="rowClassName">
             </vxe-grid>
+
+            <!-- <el-table :data="table.datas" style="width: 100%;">
+                <el-table-column prop="companyName" label="单位名称" align="center">
+                </el-table-column>
+
+                <el-table-column label="调度任务数" align="center">
+                    <el-table-column prop="companyName" label="" align="center">
+                    </el-table-column>
+                    <el-table-column prop="companyName" label="其中故障调度任务数" align="center">
+                    </el-table-column>
+                    <el-table-column prop="companyName" label="其中事故调度任务数" align="center">
+                    </el-table-column>
+                </el-table-column>
+
+                <el-table-column label="总体清障救援任务数/10分钟出发率/40分钟到达率/平均作业时间" align="center">
+                    <el-table-column prop="companyName" label="" align="center">
+                    </el-table-column>
+                    <el-table-column label="其中故障服务情况" align="center">
+                        <el-table-column label="任务数/完成率" align="center">
+                            <el-table-column prop="" label="" align="center">
+                            </el-table-column>
+                            <el-table-column prop="companyName" label="已完成/未完成任务数" align="center">
+                            </el-table-column>
+                        </el-table-column>
+                        <el-table-column prop="companyName" label="10分钟出发率" align="center">
+                        </el-table-column>
+                        <el-table-column prop="companyName" label="40分钟到达率" align="center">
+                        </el-table-column>
+                        <el-table-column prop="companyName" label="平均清障救援时长（分钟）" align="center">
+                        </el-table-column>
+                    </el-table-column>
+                    <el-table-column label="其中事故处置情况" align="center">
+                        <el-table-column label="任务数/完成率" align="center">
+                            <el-table-column prop="" label="" align="center">
+                            </el-table-column>
+                            <el-table-column prop="companyName" label="已完成/未完成任务数" align="center">
+                            </el-table-column>
+                        </el-table-column>
+                        <el-table-column prop="companyName" label="10分钟出发率" align="center">
+                        </el-table-column>
+                        <el-table-column prop="companyName" label="40分钟到达率" align="center">
+                        </el-table-column>
+                        <el-table-column prop="companyName" label="平均清障救援时长（分钟）" align="center">
+                        </el-table-column>
+                    </el-table-column>
+                </el-table-column>
+
+            </el-table> -->
+
         </div>
         <!-- 下面的文字叙述 -->
         <div style="width:100%">
-            <p v-for="(item, index) in docNarrative" :key="index + new Date()" style="font-size: 14px; font-weight: 700;">{{
-                item }}</p>
+            <p v-for="(item, index) in docNarrative" :key="index + new Date()"
+                style="font-size: 14px; font-weight: 700;">{{
+            item }}</p>
         </div>
     </div>
 </template>
