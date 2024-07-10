@@ -1,7 +1,7 @@
 <template>
   <div class="form" style="padding: 15px;">
     <el-button size="small" type="primary" style="margin-bottom: 16px" @click="$router.go(-1)">返回</el-button>
-    <el-button size="small" type="warning" @click="downloadZip" v-if="detailInfo.isRecover == 0 && detailInfo.isEscape == 0">下载封皮、首页、目录</el-button>
+    <el-button style="float: right;margin-right: 35px;" size="small" type="warning" @click="downloadZip" v-if="detailInfo.isRecover == 0 && detailInfo.isEscape == 0">下载封皮、首页、目录</el-button>
     <div class="title">文书填报预览：</div>
     <el-form :model="ruleForm1" label-width="140px" ref="ruleForm1" class="demo-ruleForm">
 
