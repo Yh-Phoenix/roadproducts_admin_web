@@ -14,8 +14,8 @@
                 </el-date-picker>
             </el-form-item>
             <el-form-item label="月份" prop="companyDesc">
-                <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" @change="monthChange"
-                    :picker-options="pickerOptions">
+                <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择"
+                    @change="monthChange" :picker-options="pickerOptions">
                 </el-date-picker>
             </el-form-item>
             <el-form-item>
@@ -25,6 +25,49 @@
             <el-button @click="resetForm('ruleForm')">重置</el-button>
         </el-form-item> -->
         </el-form>
+
+        <!-- 测试能否实现的表格 merge-cells(需要合并的单元格)-->
+        <!-- <div>
+            <vxe-table border resizable ref="xTable" height="800" align="center" :print-config="{}"
+                :column-config="{ width: 90 }" :merge-cells="mergeCells" :data="[]">
+                <vxe-table-column field="a" title="单位名称"></vxe-table-column>
+                <vxe-table-colgroup field="b" title="调度任务数">
+                    <vxe-table-column header-align="center" field="c1" title="" class="no_border"
+                        style="background-image: none;"></vxe-table-column>
+                    <vxe-table-column field="c2" title="其中故障调度任务数"></vxe-table-column>
+                    <vxe-table-column field="c3" title="其中事故调度任务数"></vxe-table-column>
+                </vxe-table-colgroup>
+
+                <vxe-table-colgroup field="b2" title="总体清障救援任务数/10分钟出发率/40分钟到达率/平均作业时间">
+                    <vxe-table-column field="c4" title=""></vxe-table-column>
+
+                    <vxe-table-colgroup field="b3" title="其中故障服务情况">
+                        <vxe-table-colgroup field="b4" title="任务数/完成率">
+                            <vxe-table-column field="c5" title=""
+                                style="border-top-color: transparent;"></vxe-table-column>
+                            <vxe-table-column field="c6" title="已完成/未完成任务数"></vxe-table-column>
+                        </vxe-table-colgroup>
+                        <vxe-table-column field="c7" title="10分钟出发率"></vxe-table-column>
+                        <vxe-table-column field="c8" title="40分钟到达率"></vxe-table-column>
+                        <vxe-table-column field="c9" title="平均清障救援时长（分钟）"></vxe-table-column>
+                    </vxe-table-colgroup>
+
+                    <vxe-table-colgroup field="b5" title="其中事故处置情况">
+                        <vxe-table-colgroup field="b6" title="任务数/完成率">
+                            <vxe-table-column field="c10" title=""
+                                style="border-top-color: transparent;"></vxe-table-column>
+                            <vxe-table-column field="c11" title="已完成/未完成任务数"></vxe-table-column>
+                        </vxe-table-colgroup>
+                        <vxe-table-column field="c12" title="10分钟出发率"></vxe-table-column>
+                        <vxe-table-column field="c13" title="40分钟到达率"></vxe-table-column>
+                        <vxe-table-column field="c14" title="平均清障救援时长（分钟）"></vxe-table-column>
+                    </vxe-table-colgroup>
+
+                </vxe-table-colgroup>
+
+            </vxe-table>
+        </div> -->
+
         <!-- 表格数据 -->
         <div style="width: 100%;">
             <vxe-grid highlight-hover-row border stripe :auto-resize="true" max-height="700" :loading="table.loading"
@@ -56,6 +99,12 @@ export default {
     data() {
         const that = this
         return {
+            mergeCells: [
+                { row: 0, col: 1, rowspan: 3, colspan: 3 },
+                { row: 5, col: 0, rowspan: 2, colspan: 2 }
+            ],
+            tableData: [],
+
             // 获取日期选择 只能选择当前日期之前的年份数据
             yearPickerOptions: {
                 disabledDate(date) {
@@ -139,6 +188,7 @@ export default {
         this.formInline.timeType = 'MONTH'
     },
     methods: {
+
         async getData() {
             this.table.loading = true
             await getDeptListByUser({ deptId: this.formInline.companyId }).then(res => {
@@ -155,7 +205,7 @@ export default {
                 }
 
                 // 如果是系统账号或者是交控集团账号 第一行展示集团信息
-                if (this.$store.getters.userInfo.dept.type == 0||this.$store.getters.userInfo.dept.deptId==99) {
+                if (this.$store.getters.userInfo.dept.type == 0 || this.$store.getters.userInfo.dept.deptId == 99) {
                     let dept = {
                         ...res.data[0],
                         // deptName: '山西交通控股集团有限公司',
@@ -216,105 +266,109 @@ export default {
                         id: '12'
                     },
                 ]
-                    res.data.forEach((item, index) => {
-                        item.date = this.formInline.statDateStr
-                        if (this.year && !this.month) {
-                            let startArr = res.data.slice(index,index+1)
-                            monthList.map((item1,index1)=>{
-                                totalArr.push({...startArr[0],title:arr[0] + '年' + item1.id + '月清障救援情况月报表'})
-                            })
-                        } else {
-                            item.title = arr[0] + '年' + arr[1] + '月清障救援情况月报表'
-                        }
-                    })
-                    if(this.year && !this.month){
-                        this.table.datas = totalArr
-                    }else{
-                        this.table.datas = res.data
+                res.data.forEach((item, index) => {
+                    item.date = this.formInline.statDateStr
+                    if (this.year && !this.month) {
+                        let startArr = res.data.slice(index, index + 1)
+                        monthList.map((item1, index1) => {
+                            totalArr.push({ ...startArr[0], title: arr[0] + '年' + item1.id + '月清障救援情况月报表' })
+                        })
+                    } else {
+                        item.title = arr[0] + '年' + arr[1] + '月清障救援情况月报表'
                     }
-                    this.table.loading = false
-        }
+                })
+                if (this.year && !this.month) {
+                    this.table.datas = totalArr
+                } else {
+                    this.table.datas = res.data
+                }
+                this.table.loading = false
+            }
             )
-    },
-    handleQuery() {
-        this.getData()
-    },
-    // 操作查看
-    handleDetail(e) {
-        let date = null
-        if(this.year && !this.month){
-            let startStr = e.title.slice(0,4)
-            let endStr = e.title.slice(5,7)
-            date = startStr + '-' + endStr
-        }else{
-            date = e.date
-        }
-        this.$router.push({
-            path: `/clearanceRescue/MonthReport/print?companyId=${e.deptId}&date=${date}&status=0&companyName=${e.deptName}`
-        })
-    },
-    // 操作打印
-    toPages(e) {
-        let date = null
-        if(this.year && !this.month){
-            let startStr = e.title.slice(0,4)
-            let endStr = e.title.slice(5,7)
-            date = startStr + '-' + endStr
-        }else{
-            date = e.date
-        }
-        this.$router.push({
-            path: `/clearanceRescue/MonthReport/print?companyId=${e.deptId}&date=${date}&status=1&companyName=${e.deptName}`
-        })
-    },
-    // 操作导出
-    downloadDoc(e) {
-        const param = {
-            ...this.formInline,
-            companyId: e.deptId,
+        },
+        handleQuery() {
+            this.getData()
+        },
+        // 操作查看
+        handleDetail(e) {
+            let date = null
+            if (this.year && !this.month) {
+                let startStr = e.title.slice(0, 4)
+                let endStr = e.title.slice(5, 7)
+                date = startStr + '-' + endStr
+            } else {
+                date = e.date
+            }
+            this.$router.push({
+                path: `/clearanceRescue/MonthReport/print?companyId=${e.deptId}&date=${date}&status=0&companyName=${e.deptName}`
+            })
+        },
+        // 操作打印
+        toPages(e) {
+            let date = null
+            if (this.year && !this.month) {
+                let startStr = e.title.slice(0, 4)
+                let endStr = e.title.slice(5, 7)
+                date = startStr + '-' + endStr
+            } else {
+                date = e.date
+            }
+            this.$router.push({
+                path: `/clearanceRescue/MonthReport/print?companyId=${e.deptId}&date=${date}&status=1&companyName=${e.deptName}`
+            })
+        },
+        // 操作导出
+        downloadDoc(e) {
+            const param = {
+                ...this.formInline,
+                companyId: e.deptId,
 
-        };
-        if(this.year && !this.month){
-            let startStr = e.title.slice(0,4)
-            let endStr = e.title.slice(5,7)
-            param.timeType = 'MONTH',
-            param.statDateStr = startStr + '-' + endStr
+            };
+            if (this.year && !this.month) {
+                let startStr = e.title.slice(0, 4)
+                let endStr = e.title.slice(5, 7)
+                param.timeType = 'MONTH',
+                    param.statDateStr = startStr + '-' + endStr
+            }
+            this.download('roadProducts/clearanceRescue/export', {
+                ...param
+            }, `清障救援信息.xlsx`)
+        },
+        // 操作月统计表查看
+        lookUp(e) {
+            let date = null
+            if (this.year && !this.month) {
+                let startStr = e.title.slice(0, 4)
+                let endStr = e.title.slice(5, 7)
+                date = startStr + '-' + endStr
+            } else {
+                date = e.date
+            }
+            this.$router.push({
+                path: `/clearanceRescue/MonthReport/monthStatist?companyId=${e.deptId}&date=${date}&companyName=${e.deptName}`
+            })
+        },
+        // 年份改变
+        yearChange(e) {
+            this.month = null
+            this.formInline.timeType = 'YEAR'
+            this.formInline.statDateStr = e
+        },
+        // 月份改变
+        monthChange(e) {
+            this.formInline.timeType = 'MONTH'
+            this.formInline.statDateStr = e
         }
-        this.download('roadProducts/clearanceRescue/export', {
-            ...param
-        }, `清障救援信息.xlsx`)
     },
-    // 操作月统计表查看
-    lookUp(e) {
-        let date = null
-        if(this.year && !this.month){
-            let startStr = e.title.slice(0,4)
-            let endStr = e.title.slice(5,7)
-            date = startStr + '-' + endStr
-        }else{
-            date = e.date
-        }
-        this.$router.push({
-            path: `/clearanceRescue/MonthReport/monthStatist?companyId=${e.deptId}&date=${date}&companyName=${e.deptName}`
-        })
-    },
-    // 年份改变
-    yearChange(e) {
-        this.month = null
-        this.formInline.timeType ='YEAR'
-        this.formInline.statDateStr = e
-    },
-    // 月份改变
-    monthChange(e){
-        this.formInline.timeType ='MONTH'
-        this.formInline.statDateStr = e
-    }
-},
 }
 </script>
 <style scoped lang="scss">
 .click-sapn {
     color: #3783F5;
     cursor: pointer;
+}
+
+.vxe-table--header .vxe-table--column.no_border {
+    background-image: none;
 }
 </style>

@@ -1,5 +1,15 @@
 // 赔补偿管理
 import request from '@/utils/request'
+
+// 查询公司，默认获取当前用户公司  (用于路赔月报)
+export function listGroupCompany(data) {
+  return request({
+    url: `system/dept/listGroupCompany`,
+    method: 'get',
+    params: data
+  })
+}
+
 // 赔补偿分析-概要统计情况
 export function getClaimTotalInfo(data) {
   return request({
