@@ -23,7 +23,7 @@
           </el-table-column>
 
 
-          <el-table-column label="身份证照片" align="center">
+          <el-table-column label="身份证件照片" align="center">
 
             <template slot-scope="scope">
 
