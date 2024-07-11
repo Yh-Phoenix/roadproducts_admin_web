@@ -115,10 +115,10 @@
                             <el-button v-hasPermi="['roadSecurity:query:edit']" type="text"
                                 @click="handleEdit(row)">修改</el-button>
                         </el-col>
-                        <!-- <el-col :span="8" v-if="[0, 1, 2, 5].includes(Number(row.status))">
+                        <el-col :span="8" v-if="[0].includes(Number(row.status))">
                             <el-button type="text" @click="handleDel(row)"
                                 v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
-                        </el-col> -->
+                        </el-col>
                         <el-col :span="8" v-if="row.status == '4'">
                             <el-button type="text" @click="handlePrint(row)">打印</el-button>
                         </el-col>
