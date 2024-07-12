@@ -482,8 +482,7 @@
                         被救援车辆信息
                     </div>
 
-                    <el-row style="padding:0 15px;" v-for="(item, index) in    ruleForm.rescueVehicleList   "
-                        :key="index">
+                    <el-row style="padding:0 15px;" v-for="(item, index) in    ruleForm.rescueVehicleList" :key="index">
                         <p>被救援车辆信息#{{ index + 1 }}</p>
 
                         <el-col :span="6">
@@ -545,10 +544,10 @@
             message: '请输入',
             trigger: 'blur',
         }">
-                               
-                                    <el-input style="width: 32.5vw;" type="textarea" placeholder="请输入"
-                                        v-model="item.rescueCost.socialRescueFeeStandard">
-                                    </el-input>
+
+                                <el-input style="width: 32.5vw;" type="textarea" placeholder="请输入"
+                                    v-model="item.rescueCost.socialRescueFeeStandard">
+                                </el-input>
                             </el-form-item>
                         </el-col>
 
@@ -785,7 +784,7 @@ export default {
                         params.status = 5
                     }
 
-                 
+
 
 
 
@@ -849,7 +848,7 @@ export default {
                     delete params.ddRemark
                     delete params.csRemark
                     // console.log(params);
-                     
+
 
                     clearanceRescue_v1Edit(params).then(res => {
                         if (res.code == 200) {
@@ -1028,7 +1027,6 @@ export default {
             }
 
 
-
             // 根据状态去排序
             res.data.nodeList = res.data.nodeList?.sort((a, b) => parseInt(a.rStatus) - parseInt(b.rStatus));
             res.data.nodeList?.map(t => {
@@ -1037,13 +1035,25 @@ export default {
                     res.data.isTrailer = String(t.isTrailer)
                     res.data.isCrane = String(t.isCrane)
                     res.data.occupyTypeDesc = t.occupyTypeDesc
-                    res.data.ddRemark = t.remark
+                    res.data.ddRemark = t.remark || ''
                 }
 
                 if (t.rStatus == 1) {
-                    res.data.csRemark = t.remark
+                    res.data.csRemark = t.remark || ''
                 }
 
+            })
+
+       
+            let obj = {
+                trailerMileage: undefined,
+                totalCost: undefined,
+                socialRescueFeeStandard: undefined,
+                remark: undefined,
+            }
+            // 非空判断
+            res.data.rescueVehicleList?.map(t => {
+                t.rescueCost = t.rescueCost || obj
             })
 
 

@@ -116,7 +116,7 @@
                 </template>
                 <template #orderNum="{ row }">
                     <p>清障救援：{{ row.clearanceCount || 0 }}条</p>
-                    <p>路网巡查：<span v-if="row.patrolCount != -1">{{ row.patrolVehicleCount || 0 }}条</span> <span
+                    <p>路网巡查：<span v-if="row.patrolCount != -1">{{ row.patrolCount || 0 }}条</span> <span
                             v-else>无需派发</span> </p>
                 </template>
 
