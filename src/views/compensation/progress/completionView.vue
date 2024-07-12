@@ -610,10 +610,10 @@ export default {
                     break;
             }
 
-            console.log(docCode);
+            // console.log(docCode);
 
             this.downloadGet(
-                `/roadProducts/roadDoc/download/template/${docCode}`,
+                `/roadProducts/roadDoc/download/template/cover,home_page,directory,${docCode}`,
                 `文书模版.zip`
             );
         },
