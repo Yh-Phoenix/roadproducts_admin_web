@@ -11,7 +11,8 @@ export function workOrderList(data={}) {
 // 提交是否有可用资源
 export function availableResource(data) {
     return request({
-      url: `/roadProducts/clearanceRescue/availableResource`,
+      // url: `/roadProducts/clearanceRescue/availableResource`,
+      url: `/roadProducts/clearanceRescue`,
       method: 'post',
       data: data
     })

@@ -41,8 +41,10 @@ export function getCostCount(data) {
 //修改清障救援(新修改清障工单详情接口 目前用来改社会救援工单)
 export function clearanceRescue_v1Edit(data) {
   return request({
-    url: `/roadProducts/clearanceRescue_v1/edit`,
-    method: 'POST',
+    // url: `/roadProducts/clearanceRescue_v1/edit`,
+    // method: 'POST',
+    url: `/roadProducts/clearanceRescue`,
+    method: 'PUT',
     data
   })
 }

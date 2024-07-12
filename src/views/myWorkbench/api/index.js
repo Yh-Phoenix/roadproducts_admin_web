@@ -38,7 +38,8 @@ export function listDutyUser(data) {
 // 提交是否有可用资源-清障
 export function availableResource(data) {
     return request({
-        url: `/roadProducts/clearanceRescue/availableResource`,
+        // url: `/roadProducts/clearanceRescue/availableResource`,
+        url: `/roadProducts/clearanceRescue`,
         method: 'POST',
         data: data
     })
