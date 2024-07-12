@@ -250,7 +250,7 @@ export default {
     components: { VueOfficeDocx, VueOfficeExcel, pdf },
     data() {
         return {
-            allDoc:{},
+            allDoc: {},
             parmas: {
                 id: '',
                 // 1-路赔办结、2-路赔缴费、3-路赔验收
@@ -339,7 +339,7 @@ export default {
                     isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_zfyj",
@@ -353,7 +353,7 @@ export default {
                     isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_tyjl",
@@ -367,7 +367,7 @@ export default {
                     isEscape: true,
                     // 验收审核
                     isAcceptance: false,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_xczp",
@@ -381,7 +381,7 @@ export default {
                     isEscape: true,
                     // 验收审核
                     isAcceptance: false,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_tzs",
@@ -395,7 +395,7 @@ export default {
                     isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_pcxy",
@@ -409,7 +409,7 @@ export default {
                     isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_hftzd",
@@ -423,7 +423,7 @@ export default {
                     isEscape: true,
                     // 验收审核
                     isAcceptance: false,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_hfsqs",
@@ -437,7 +437,7 @@ export default {
                     isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_hfzz",
@@ -451,7 +451,7 @@ export default {
                     isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_hfysd",
@@ -465,7 +465,7 @@ export default {
                     isEscape: false,
                     // 验收审核
                     isAcceptance: true,
-                    isShow:false
+                    isShow: false
                 },
                 {
                     code: "new_pjfyj",
@@ -481,7 +481,7 @@ export default {
                     isAcceptance: false,
                     // tab切换的缴费
                     tabPay: true,
-                    isShow:false
+                    isShow: false
                 }
             ],
             columns2: [
@@ -565,32 +565,37 @@ export default {
         // 处理文书显示问题
         currentDocList() {
             let arr = this.documentList.filter(t => t.isShow)
-            
-            // // tab切换的缴费
-            // if (this.activeName == 'payment') {
-            //     arr = this.documentList.filter(t => t.tabPay)
-            //     return arr
-            // }
-            // // 验收审核
-            // if (this.activeName == 'acceptance') {
-            //     arr = this.documentList.filter(t => t.isAcceptance)
-            //     return arr
-            // }
-            // // 逃逸
-            // if (this.ruleForm.isEscape == 1) {
-            //     arr = this.documentList.filter(t => t.isEscape)
-            //     return arr
-            // }
-            // // 缴费
-            // if (this.ruleForm.isRecover == 0) {
-            //     arr = this.documentList.filter(t => t.isRecover)
-            //     return arr
-            // }
-            // // 自行恢复
-            // if (this.ruleForm.isRecover == 1) {
-            //     arr = this.documentList.filter(t => t.isRecovery)
-            //     return arr
-            // }
+
+            // 详情页不做限制  审核页需要审核对应的文书
+            if (!this.isInfo) {
+
+                // tab切换的缴费
+                if (this.activeName == 'payment') {
+                    arr = this.documentList.filter(t => t.tabPay)
+                    return arr
+                }
+                // 验收审核
+                if (this.activeName == 'acceptance') {
+                    arr = this.documentList.filter(t => t.isAcceptance)
+                    return arr
+                }
+                // 逃逸
+                if (this.ruleForm.isEscape == 1) {
+                    arr = this.documentList.filter(t => t.isEscape)
+                    return arr
+                }
+                // 缴费
+                if (this.ruleForm.isRecover == 0) {
+                    arr = this.documentList.filter(t => t.isRecover)
+                    return arr
+                }
+                // 自行恢复
+                if (this.ruleForm.isRecover == 1) {
+                    arr = this.documentList.filter(t => t.isRecovery)
+                    return arr
+                }
+            }
+
             return arr
         },
         // 编号

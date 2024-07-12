@@ -97,7 +97,7 @@
       <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
         <el-col :span="6" style="display: flex;align-items: center;">
           未缴费原因：
-          <el-input  type="textarea" style="width: 70%;margin-right: 8px;" v-model="ruleForm.notPayoutReason"></el-input>
+          <el-input type="textarea" style="width: 70%;margin-right: 8px;" v-model="ruleForm.notPayoutReason"></el-input>
         </el-col>
       </el-row>
     </div>
@@ -370,8 +370,8 @@ export default {
     // 验证提交
     verifySub() {
       let flag = true
-      let arr = this.ruleForm.isRecover == '1' ? this.documentList : this.documentList.filter(t => t.type == 0)
-      arr.map(t => {
+      // let arr = this.ruleForm.isRecover == '1' ? this.documentList : this.documentList.filter(t => t.type == 0)
+      this.documentList.map(t => {
         if (t.state == 0) {
           flag = false
         }
@@ -385,7 +385,6 @@ export default {
         this.$message.warning('请将文书填报完毕')
         return
       }
-
       this.loading = true
       let parmas = JSON.parse(JSON.stringify(this.ruleForm))
       parmas = {
@@ -396,7 +395,7 @@ export default {
         claimAmount: this.ruleForm.claimAmount,
         receivedAmount: this.ruleForm.receivedAmount,
         unreceivedAmount: this.ruleForm.unreceivedAmount,
-        notPayoutReason:this.ruleForm.notPayoutReason,
+        notPayoutReason: this.ruleForm.notPayoutReason,
         status,
       }
       submitDoc(parmas).then(res => {
