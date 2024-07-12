@@ -706,16 +706,13 @@ export default {
       //   return true
       // }
 
-      if (this.isHasPermi) {
-        return false
-      }
-
-      if (today.getDate() < 3) {
+      // isHasPermi：是否有补录权限   当天日期是否小于3号
+      if (this.isHasPermi || today.getDate() < 3) {
         return false
       }
 
       // 如果今天是每月2号及以后，则禁用今天之前的所有日期
-      if (today.getMonth() > date.getMonth()) {
+      if (today.getFullYear() > date.getFullYear() || today.getMonth() > date.getMonth()) {
         return true;
       }
 
