@@ -94,6 +94,12 @@
           </div>
         </el-col>
       </el-row>
+      <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
+        <el-col :span="6" style="display: flex;align-items: center;">
+          未缴费原因：
+          <el-input  type="textarea" style="width: 70%;margin-right: 8px;" v-model="ruleForm.notPayoutReason"></el-input>
+        </el-col>
+      </el-row>
     </div>
 
     <div class="card">
@@ -390,6 +396,7 @@ export default {
         claimAmount: this.ruleForm.claimAmount,
         receivedAmount: this.ruleForm.receivedAmount,
         unreceivedAmount: this.ruleForm.unreceivedAmount,
+        notPayoutReason:this.ruleForm.notPayoutReason,
         status,
       }
       submitDoc(parmas).then(res => {
@@ -467,7 +474,7 @@ export default {
     receivedAmountChange(e) {
       this.ruleForm.unreceivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(this.ruleForm.claimAmount) - Number(e) : 0
       // 限制实收金额不能大于应收金额
-      this.ruleForm.receivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(e) : Number(this.ruleForm.claimAmount) 
+      this.ruleForm.receivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(e) : Number(this.ruleForm.claimAmount)
     },
 
     footerMethod() {
