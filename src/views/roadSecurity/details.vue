@@ -192,6 +192,18 @@
             </div>
           </el-col>
         </el-row>
+
+        <el-row>
+          <el-col :span="16">
+            <div class="tb_item">
+              <div class="left">审核人员:</div>
+              <div class="right" :title="detailInfo.approvalUserNames">
+                {{ detailInfo.approvalUserNames }}
+              </div>
+            </div>
+          </el-col>
+        </el-row>
+
         <el-row>
           <el-col :span="16">
             <div class="tb_item">

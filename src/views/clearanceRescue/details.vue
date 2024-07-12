@@ -27,6 +27,7 @@
               <div>单位名称:{{ detailInfo.company }} {{ detailInfo.orgDesc }}</div>
               <div>{{ detailInfo.rescueType == 2 ? '通知时间' : '创建时间' }} :{{ detailInfo.createTime }}</div>
               <div>签发人:{{ detailInfo.singLssue }}</div>
+              <div>审核人员:{{ detailInfo.approvalUserNames }}</div>
             </div>
             <!-- 基本信息主体内容 -->
             <div class="base_t_body">
@@ -1702,7 +1703,7 @@ export default {
         position: relative;
       }
 
-      & div:nth-child(-n+3)::after {
+      & div:nth-child(-n+4)::after {
         position: absolute;
         content: '';
         width: 1px;

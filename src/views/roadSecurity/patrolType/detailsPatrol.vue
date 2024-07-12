@@ -88,6 +88,13 @@
 
                 <el-row style="margin-bottom: 15px;">
                     <el-col :span="4">
+                        <span>审核人员：</span>
+                        <span style="color: black;">{{ detailInfo.approvalUserNames }}</span>
+                    </el-col>
+                </el-row>
+
+                <el-row style="margin-bottom: 15px;">
+                    <el-col :span="4">
                         <span>巡查注意事项：</span>
                         <span style="color: black;">{{ detailInfo.inspectionPrecautions }}</span>
                     </el-col>
