@@ -92,7 +92,7 @@
       <div style="margin-bottom: 20px">
         <el-button @click="toPages({}, null)" type="primary"
           v-hasPermi="['compensation:tReportClaimInfo']">添加</el-button>
-        <!-- <el-button @click="handleDelete(deleteList)" type="primary" v-hasPermi="['compensation:delete']">删除</el-button> -->
+        <el-button @click="handleDelete(deleteList)" type="primary" v-hasPermi="['compensation:delete']">删除</el-button>
         <el-button @click="exportList" type="primary">导出</el-button>
         <el-button type="primary" @click="$router.back()" v-if="anaysis">返回</el-button>
       </div>
@@ -429,7 +429,7 @@ export default {
         datas: [],
       },
       columns: [
-        // { type: 'checkbox', width: 50, align: "center", fixed: "left" },
+        { type: 'checkbox', width: 50, align: "center", fixed: "left" },
         { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left" },
         {
           title: "单位名称",
