@@ -38,7 +38,7 @@
                         路产损坏类型： {{ ruleForm.accidentTypeDesc }}
                     </el-col>
                     <el-col :span="6">
-                        事件编号： {{ businessNo }}
+                        事件编号： {{ ruleForm.eventNumber }}
                     </el-col>
                 </el-row>
 
