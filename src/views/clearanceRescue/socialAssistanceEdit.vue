@@ -589,7 +589,7 @@ import {
     noFilterPersonnelVehicles
 } from "@/api/common.js";
 import { getlistRoadInfoByType } from "@/api/roadProducts/tReportAccidentInfo";
-import { addNode, clearanceRescue_v1Edit, addClearanceRescue, updateStatus, getInfo, addInvoice, getCompanyList, getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
+import { addNode, clearanceRescue_v1Edit, updateStatus, getInfo, addInvoice, getCompanyList, getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
 import uploadPhotoVIdeo from "@/components/upload/uploadPhotoVIdeo";
 
 export default {

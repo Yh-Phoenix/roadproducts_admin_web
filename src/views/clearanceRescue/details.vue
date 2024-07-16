@@ -780,7 +780,7 @@
 <script>
 import moment from "moment";
 import { getDictList } from '@/api/common.js'
-import { editAttachment, getInfo, addClearanceRescue, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo } from '@/api/clearanceRescue/index.js'
+import { editAttachment, getInfo, clearanceRescue_v1Edit, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import {  searchStory} from "@/api/home.js";
@@ -1264,7 +1264,7 @@ export default {
             approver: user.userName
           };
 
-          addClearanceRescue(obj, "edit")
+          clearanceRescue_v1Edit(obj, "edit")
             .then((res) => {
               let { code, msg } = res;
               if (code == 200) {

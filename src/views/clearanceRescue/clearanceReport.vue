@@ -40,10 +40,10 @@
 
             <el-col :span="6">
               <el-form-item label="报警电话" prop="policePhone" :rules="{
-                required: true,
-                message: '报警电话不能为空',
-                trigger: 'change',
-              }">
+        required: true,
+        message: '报警电话不能为空',
+        trigger: 'change',
+      }">
                 <el-input v-model="ruleForm.policePhone" :maxlength="11" placeholder="请输入报警电话" clearable />
               </el-form-item>
             </el-col>
@@ -54,10 +54,10 @@
                                                                                                                             </el-form-item> -->
             <el-col :span="6">
               <el-form-item label="信息来源" prop="sourceId" :rules="{
-                required: true,
-                message: '信息来源不能为空',
-                trigger: 'change',
-              }">
+        required: true,
+        message: '信息来源不能为空',
+        trigger: 'change',
+      }">
                 <el-select v-model="ruleForm.sourceId" clearable placeholder="请选择信息来源">
                   <el-option v-for="item in xxlyList" :key="item.dictValue" :label="item.dictLabel"
                     :value="item.dictValue"></el-option>
@@ -240,10 +240,10 @@
 
                 <el-col :span="18">
                   <el-form-item label-width="80px" label="清障类型" :prop="'rescueVehicleList.' + i + '.qzLx'" :rules="{
-                    required: true,
-                    message: '清障类型不能为空',
-                    trigger: 'change',
-                  }">
+        required: true,
+        message: '清障类型不能为空',
+        trigger: 'change',
+      }">
                     <el-select v-model="t.qzLx" clearable placeholder="请选择事故类型">
                       <el-option v-for="item in sglxList" :key="item.dictValue" :label="item.dictLabel"
                         :value="item.dictValue"></el-option>
@@ -351,10 +351,10 @@
 
             <el-col :span="6">
               <el-form-item label="清障车牌号" prop="wreckerNumberId" :rules="{
-                required: true,
-                message: '清障车牌号不能为空',
-                trigger: 'change',
-              }">
+        required: true,
+        message: '清障车牌号不能为空',
+        trigger: 'change',
+      }">
                 <el-select @change="setItemWreckerNumber2" v-model="ruleForm.wreckerNumberId" :placeholder="'请选择'">
                   <el-option v-for="(item, index) in cllist" :key="index" :label="item.vehicleNo"
                     :value="item.id"></el-option>
@@ -365,10 +365,10 @@
             <el-col :span="6" v-show="ruleForm.wreckerNumberId != 'third'">
 
               <el-form-item label="清障司机" prop="driverId" :rules="{
-                required: ruleForm.wreckerNumberId == 'third' ? false : true,
-                message: '清障司机不能为空',
-                trigger: 'change',
-              }">
+        required: ruleForm.wreckerNumberId == 'third' ? false : true,
+        message: '清障司机不能为空',
+        trigger: 'change',
+      }">
                 <el-select @change="setItemDriver2" v-model="ruleForm.driverId" clearable placeholder="请选择清障司机">
                   <el-option v-for="item in qzsjList" :key="item.userId" :label="item.nickName"
                     :value="item.userId"></el-option>
@@ -382,19 +382,19 @@
             <el-col :span="6" :style="{ height: ruleForm.wreckerNumberId == 'third' ? '120px' : '50px' }"
               v-show="ruleForm.wreckerNumberId == 'third'">
               <el-form-item label="清障车牌号" prop="wreckerNumber" :rules="{
-                required: ruleForm.wreckerNumberId == 'third' ? true : false,
-                message: '清障车牌不能为空',
-                trigger: 'change',
-              }">
+        required: ruleForm.wreckerNumberId == 'third' ? true : false,
+        message: '清障车牌不能为空',
+        trigger: 'change',
+      }">
                 <el-input required class="w_w change-input-w " v-model="ruleForm.wreckerNumber" placeholder="请输入清障车牌号">
                 </el-input>
               </el-form-item>
 
               <el-form-item style="position: relative;z-index: 1;" label="清障司机" prop="driver" :rules="{
-                required: ruleForm.wreckerNumberId == 'third' ? true : false,
-                message: '清障司机不能为空',
-                trigger: 'change',
-              }">
+        required: ruleForm.wreckerNumberId == 'third' ? true : false,
+        message: '清障司机不能为空',
+        trigger: 'change',
+      }">
                 <el-input class="w_w change-input-w" v-model="ruleForm.driver" placeholder="请输入清障司机">
                 </el-input>
               </el-form-item>
@@ -405,10 +405,10 @@
             <el-col :span="6">
 
               <el-form-item label-width="80px" label="清障人员" prop="personnelIds" :rules="{
-                required: true,
-                message: '清障人员不能为空',
-                trigger: 'change',
-              }">
+        required: true,
+        message: '清障人员不能为空',
+        trigger: 'change',
+      }">
                 <el-row>
                   <el-col :span="20">
                     <el-select ref="selectLabel" @change="setItemPersonnel2" v-model="ruleForm.personnelIds" multiple
@@ -518,10 +518,10 @@
 
                 <el-col :span="6">
                   <el-form-item label="清障车牌号" :prop="'rescueList.' + index + '.wreckerNumberId'" :rules="{
-                    required: true,
-                    message: '清障车牌号不能为空',
-                    trigger: 'change',
-                  }">
+        required: true,
+        message: '清障车牌号不能为空',
+        trigger: 'change',
+      }">
                     <el-select @focus="setRescueListI($event, index)" @change="setItemWreckerNumber"
                       v-model="item.wreckerNumberId" :placeholder="'请选择'">
                       <el-option v-for="(item, index) in item.cllist" :key="index" :label="item.vehicleNo"
@@ -534,10 +534,10 @@
                 <el-col :span="6" v-show="item.wreckerNumberId != 'third'">
 
                   <el-form-item label="清障司机" :prop="'rescueList.' + index + '.driverId'" :rules="{
-                    required: item.wreckerNumberId == 'third' ? false : true,
-                    message: '清障司机不能为空',
-                    trigger: 'change',
-                  }">
+        required: item.wreckerNumberId == 'third' ? false : true,
+        message: '清障司机不能为空',
+        trigger: 'change',
+      }">
                     <el-select @focus="setRescueListI($event, index)" @change="setItemDriver" v-model="item.driverId"
                       clearable placeholder="请选择清障司机">
                       <el-option v-for="item in item.qzsjList" :key="item.userId" :label="item.nickName"
@@ -552,20 +552,20 @@
                 <el-col :span="6" :style="{ height: index == 0 ? '50px' : '' }"
                   v-show="item.wreckerNumberId == 'third'">
                   <el-form-item label="清障车牌号" :prop="'rescueList.' + index + '.wreckerNumber'" :rules="{
-                    required: item.wreckerNumberId == 'third' ? true : false,
-                    message: '清障车牌不能为空',
-                    trigger: 'change',
-                  }">
+        required: item.wreckerNumberId == 'third' ? true : false,
+        message: '清障车牌不能为空',
+        trigger: 'change',
+      }">
                     <el-input required class="w_w change-input-w " v-model="item.wreckerNumber" placeholder="请输入清障车牌号">
                     </el-input>
                   </el-form-item>
 
                   <el-form-item style="position: relative;z-index: 1;" label="清障司机"
                     :prop="'rescueList.' + index + '.driver'" :rules="{
-                      required: item.wreckerNumberId == 'third' ? true : false,
-                      message: '清障司机不能为空',
-                      trigger: 'change',
-                    }">
+        required: item.wreckerNumberId == 'third' ? true : false,
+        message: '清障司机不能为空',
+        trigger: 'change',
+      }">
                     <el-input class="w_w change-input-w" v-model="item.driver" placeholder="请输入清障司机">
                     </el-input>
                   </el-form-item>
@@ -576,10 +576,10 @@
                 <el-col :span="6">
 
                   <el-form-item label-width="80px" label="清障人员" :prop="'rescueList.' + index + '._personnelIds'" :rules="{
-                    required: true,
-                    message: '清障人员不能为空',
-                    trigger: 'change',
-                  }">
+        required: true,
+        message: '清障人员不能为空',
+        trigger: 'change',
+      }">
                     <el-row>
                       <el-col :span="20">
                         <el-select @focus="setRescueListI($event, index)" @change="setItemPersonnel"
@@ -632,10 +632,10 @@
 
                 <el-col :span="8" v-show="isCooperate">
                   <el-form-item label="配合原因" prop="coordinateReason" :rules="{
-                    required: isCooperate ? true : false,
-                    message: '配合原因不能为空',
-                    trigger: 'blur',
-                  }">
+        required: isCooperate ? true : false,
+        message: '配合原因不能为空',
+        trigger: 'blur',
+      }">
                     <el-input required v-model="ruleForm.coordinateReason" type="textarea" :rows="2"
                       placeholder="请输入配合原因" style="width: 320px" clearable />
                   </el-form-item>
@@ -669,8 +669,8 @@
       <div class="btns" style=" display: flex;justify-content: center;">
         <el-button @click="resetForm('queryForm')">取消</el-button>
         <el-button type="primary" @click="submitForm('queryForm')">{{
-          $route.query.id ? "保存" : "提交并发单"
-        }}</el-button>
+        $route.query.id ? "保存" : "提交并发单"
+      }}</el-button>
       </div>
     </div>
 
@@ -694,7 +694,7 @@ import {
   getlistRoadInfoByType,
 } from "@/api/roadProducts/tReportAccidentInfo";
 
-import { addClearanceRescue, updateStatus, getInfo, addInvoice, getCompanyList, getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
+import { addClearanceRescue, clearanceRescue_v1Edit, updateStatus, getInfo, addInvoice, getCompanyList, getDepartmentAndSquadron } from "@/api/clearanceRescue/index.js";
 export default {
   data() {
     return {
@@ -1381,7 +1381,7 @@ export default {
 
 
 
-          const param = { ...this.ruleForm,rescueType:1 };
+          const param = { ...this.ruleForm, rescueType: 1 };
 
           if (param.roadSectionType == 2) {
             param.rampCode = param.direction
@@ -1425,9 +1425,10 @@ export default {
 
 
           }
-            // console.log(param);
-            // return
-          const res = await addClearanceRescue(param, url);
+          // console.log(param);
+          // return
+          // clearanceRescue_v1Edit 修改接口换成这个
+          const res = url == 'add' ? await addClearanceRescue(param, url) : await clearanceRescue_v1Edit(param, url);
           if (url == 'edit' && param.status == 9 && param.isChargeFees == 1) {
             await updateStatus({
               id: param.id,
