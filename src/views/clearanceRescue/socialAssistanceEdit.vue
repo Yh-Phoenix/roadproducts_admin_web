@@ -529,7 +529,7 @@
                             </el-form-item>
                         </el-col>
                         <el-col :span="6">
-                            <el-form-item label="收费总数" :prop="`rescueVehicleList.${index}.rescueCost.totalCost`" :rules="{
+                            <el-form-item label="收费金额" :prop="`rescueVehicleList.${index}.rescueCost.totalCost`" :rules="{
             required: true,
             message: '请输入',
             trigger: 'blur',

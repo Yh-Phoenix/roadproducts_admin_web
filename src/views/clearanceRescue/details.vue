@@ -528,6 +528,7 @@
                 <th>其他救援费用(元)</th>
                 <th>小计(元)</th>
                 <th>基价(元)</th>
+                <th>是否收取费用</th>
               </tr>
             </thead>
             <tbody>
@@ -538,16 +539,18 @@
                 <td class='center'>{{ r.otherCost || '-' }}</td>
                 <td class='center'>{{ r.totalCost || '-' }}</td>
                 <td class='center'>{{ r.basePrice || '-' }}</td>
+                <td class='center'>{{ r.isChargeFees == 1 ? '是' : r.isChargeFees == 2 ? '否' : '-' }}</td>
               </tr>
               <tr style="background-color: #EAF2FF;">
                 <td colspan="4" class='center'>合计</td>
                 <td class='center'>{{ rescueCostListTotal }}</td>
                 <td class='center'>-</td>
+                <td class='center'>-</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <el-row style="padding: 0px 35px 15px;">
+        <!-- <el-row style="padding: 0px 35px 15px;">
           <el-col :span="5">
             <div class="tb_item">
               <div class="left">是否收取费用:</div>
@@ -561,7 +564,7 @@
               <div class="right">{{ detailInfo.notChargeFeesReason ? detailInfo.notChargeFeesReason : '-' }}</div>
             </div>
           </el-col>
-        </el-row>
+        </el-row> -->
       </div>
       <!-- 发票 -->
       <div class="card"

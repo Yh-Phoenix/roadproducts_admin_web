@@ -253,7 +253,8 @@
               </el-col>
               <el-col :span="8"
                 v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
-                <el-button v-hasPermi="['clearanceRescue:query:isChargeFees']" type="text" @click="handleUpdateFree(row)">更新费用</el-button>
+                <el-button v-hasPermi="['clearanceRescue:query:isChargeFees']" type="text"
+                  @click="handleUpdateFree(row)">更新费用</el-button>
               </el-col>
               <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
                 <el-button @click="toEdit(row)" type="text">回访</el-button>
@@ -272,10 +273,15 @@
           </template>
           <!-- 是否收取费用 -->
           <template #free="{ row }">
-            {{ row.isChargeFees == 1 ? '是' : row.isChargeFees == 2 ? '否' : '-' }}
+            
+            <p v-for="t in row.rescueCostList" :key="t.id + t.carOwnerPlate">
+               {{ t.carOwnerPlate }}:{{ t.isChargeFees == 1 ? '是' : t.isChargeFees == 2 ? '否' : '-' }}
+            </p>
+
+            <p v-if="!row.rescueCostList||row.rescueCostList.length==0">-</p>
           </template>
 
-          <!-- 是否收取费用 -->
+          <!-- 是否补录 -->
           <template #isMendData="{ row }">
             {{ row.isMendData == 0 ? '是' : row.isMendData == 1 ? '否' : '-' }}
           </template>
@@ -1617,7 +1623,7 @@ export default {
       }
 
       // times 版本后端已经将statusList删掉了  只能转成status
-      if (param.statusList && param.statusList.length>0) {
+      if (param.statusList && param.statusList.length > 0) {
         param.status = param.statusList.join(',')
       }
       delete param.statusList
