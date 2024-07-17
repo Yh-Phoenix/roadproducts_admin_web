@@ -588,11 +588,28 @@ export default {
     },
     // 导出列表数据
     exportDoc() {
+      if (this.xcdate.length > 0 && this.xcdate[1] && !this.xcdate[0]) {
+        this.$message.warning('请选择开始时间')
+        return
+      }
+
+      if (this.xcdate.length > 0 && this.xcdate[0] && !this.xcdate[1]) {
+        this.$message.warning('请选择结束时间')
+        return
+      }
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+
+      if (this.xcdate.length > 0) {
+        param.patrolBeginTime = this.xcdate[0] ? moment(this.xcdate[0]).format("YYYY-MM-DD HH:mm:ss") : undefined;
+        param.patrolEndTime = this.xcdate[1] ? moment(this.xcdate[1]).format("YYYY-MM-DD HH:mm:ss") : undefined;
+      }
+
+
+
       // times版本已经舍弃 statusList
       if (param.statusList && param.statusList.length > 0) {
         param.status = param.statusList.join(',')
