@@ -528,7 +528,7 @@
                                 <el-input v-model="item.rescueCost.trailerMileage" placeholder="请输入"></el-input>
                             </el-form-item>
                         </el-col>
-                        <el-col :span="6">
+                        <el-col :span="6">5555523
                             <el-form-item label="收费金额" :prop="`rescueVehicleList.${index}.rescueCost.totalCost`" :rules="{
             required: true,
             message: '请输入',

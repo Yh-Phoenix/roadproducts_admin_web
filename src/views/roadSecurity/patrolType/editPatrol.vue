@@ -105,7 +105,7 @@
             </el-form-item>
           </el-col>
 
-          <el-col :span="6">
+          <el-col :span="6" v-if="ruleForm.patrolType != 3">
             <el-form-item label="签发次数" prop="signNum">
               <el-select disabled @change="() => (this.ruleForm.patrolTimesName = [])" v-model="ruleForm.signNum"
                 placeholder="请选择">
@@ -117,7 +117,7 @@
 
      
 
-          <el-col :span="6">
+          <el-col :span="6" v-if="ruleForm.patrolType != 3">
             <el-form-item label="巡查趟次名称" prop="patrolTimesName">
               <el-select disabled @change="setLentQfcs" v-model="ruleForm.patrolTimesName" multiple placeholder="请选择">
                 <el-option v-for="item in qfcsNameList" :key="item.userId" :label="item.nickName" :value="item.nickName"
@@ -159,7 +159,7 @@
         <el-row>
           <el-col :span="6">
             <el-form-item label="出车时间" prop="startTime">
-              <el-date-picker v-model="ruleForm.startTime" value-format="yyyy-MM-dd hh:mm" type="datetime"
+              <el-date-picker v-model="ruleForm.startTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
                 placeholder="选择出车日期">
               </el-date-picker>
             </el-form-item>
@@ -207,7 +207,7 @@
         <el-row v-if="ruleForm.patrolType == 1">
           <el-col :span="6">
             <el-form-item label="到达时间" prop="ddTime">
-              <el-date-picker v-model="ruleForm.ddTime" value-format="yyyy-MM-dd hh:mm" type="datetime"
+              <el-date-picker v-model="ruleForm.ddTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
                 placeholder="选择出车日期">
               </el-date-picker>
             </el-form-item>
@@ -259,7 +259,7 @@
             <el-table-column label="发现时间" align="center" width="230">
               <!-- 自定义内容 -->
               <template slot-scope="scope">
-                <el-date-picker style="width: 95%" v-model="scope.row.time" value-format="yyyy-MM-dd hh:mm"
+                <el-date-picker style="width: 95%" v-model="scope.row.time" value-format="yyyy-MM-dd HH:mm"
                   type="datetime" placeholder="请选择时间">
                 </el-date-picker>
               </template>
@@ -365,7 +365,7 @@
             <el-table-column label="发现时间" align="center" width="230">
               <!-- 自定义内容 -->
               <template slot-scope="scope">
-                <el-date-picker style="width: 95%" v-model="scope.row.time" value-format="yyyy-MM-dd hh:mm"
+                <el-date-picker style="width: 95%" v-model="scope.row.time" value-format="yyyy-MM-dd HH:mm"
                   type="datetime" placeholder="请选择时间">
                 </el-date-picker>
               </template>
@@ -461,7 +461,7 @@
         <el-row>
           <el-col :span="6">
             <el-form-item label="收车时间" prop="endTime">
-              <el-date-picker v-model="ruleForm.endTime" value-format="yyyy-MM-dd hh:mm" type="datetime"
+              <el-date-picker v-model="ruleForm.endTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
                 placeholder="选择巡查日期">
               </el-date-picker>
             </el-form-item>
