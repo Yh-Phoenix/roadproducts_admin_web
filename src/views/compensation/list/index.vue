@@ -116,40 +116,96 @@
               }}</div>
           </template>
 
+          <template #compensationMethod="{ row }">
+            <div v-if="row.compensationMethod == 1" style="color: #19ba54;">
+              缴费
+            </div>
+            <div v-else-if="row.compensationMethod == 2" style="color: #f5a71e;">
+              自行恢复
+            </div>
+            <div v-else-if="row.compensationMethod == 3" style="color: #f22c2c;">
+              缴费及自行恢复
+            </div>
+            <div v-else-if="row.compensationMethod == 4">
+              --
+            </div>
+          </template>
 
 
+
+
+
+          <!-- 办结 -->
           <template #completeStatus="{ row }" :title="row.completeStatusDesc">
-            <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
-            <div :style="{ color: [1, 2, '1', '2'].includes(row.completeStatus) ? 'green' : 'red' }"
-              v-if="row.completeStatus == 1 || row.completeStatus == 2 || row.completeStatus == '1' || row.completeStatus == '2'"
-              :title="row.completeStatusDesc == '已办结' ? '待审核' : row.completeStatusDesc">{{
-      row.completeStatus == 1 || row.completeStatus == 2 || row.completeStatus == '1' || row.completeStatus ==
-        '2'
-        ? '已办结' : '未办结' }}</div>
-            <div :style="{ color: [1, 2, '1', '2'].includes(row.completeStatus) ? 'green' : 'red' }" v-else>{{
-      row.completeStatus == 1 || row.completeStatus == 2 || row.completeStatus == '1' || row.completeStatus ==
-        '2'
-        ? '已办结' : '未办结' }}</div>
+
+
+            <!-- 赔偿方式为缴费及自行恢复 -->
+            <div v-if="row.compensationMethod == 3">
+              <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
+              <div :style="{ color: [1, 2].includes(Number(row.completeStatus)) ? 'green' : 'red' }"
+                v-if="[1, 2].includes(Number(row.completeStatus))"
+                :title="'缴费：' + (row.completeStatus == 1 ? '待审核' : '已审核')">已办结</div>
+              <div :style="{ color: [1, 2].includes(Number(row.completeStatus)) ? 'green' : 'red' }" v-else>未办结</div>
+
+              <div :style="{ color: [1, 2].includes(Number(row.completeStatus1)) ? 'green' : 'red' }"
+                v-if="[1, 2].includes(Number(row.completeStatus1))"
+                :title="'自行恢复：' + (row.completeStatus1 == 1 ? '待审核' : '已审核')">已办结
+              </div>
+              <div :style="{ color: [1, 2].includes(Number(row.completeStatus1)) ? 'green' : 'red' }" v-else>未办结</div>
+            </div>
+
+            <div v-else>
+              <div :style="{ color: [1, 2].includes(Number(row.completeStatus)) ? 'green' : 'red' }"
+                v-if="[1, 2].includes(Number(row.completeStatus))" :title="row.completeStatus == 1 ? '待审核' : '已审核'">已办结
+              </div>
+              <div :style="{ color: [1, 2].includes(Number(row.completeStatus)) ? 'green' : 'red' }" v-else>未办结</div>
+            </div>
+
           </template>
+          <!-- 验收 -->
           <template #acceptanceStatus="{ row }">
-            <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
-              v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
-              :title="row.acceptanceStatus == 1 ? '待审核' : '已审核'">{{
-      [1, 2, '1', '2'].includes(row.acceptanceStatus) ? '已验收' : '未验收' }}</span>
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>{{
-      [1, 2, '1', '2'].includes(row.acceptanceStatus) ? '已验收' : '未验收' }}</span>
+
+            <!-- 赔偿方式为缴费及自行恢复 -->
+            <div v-if="row.compensationMethod == 3">
+              <!-- 状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
+              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
+                v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
+                :title="'缴费：' + (row.acceptanceStatus == 1 ? '待审核' : '已审核')">
+                已验收</div>
+              <!-- 未验收 没有标题 -->
+              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>未验收
+              </div>
+
+              <!-- 状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
+              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus1) ? 'green' : 'red' }"
+                v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus1)"
+                :title="'自行恢复：' + (row.acceptanceStatus1 == 1 ? '待审核' : '已审核')">
+                已验收</div>
+              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus1) ? 'green' : 'red' }" v-else>未验收
+              </div>
+            </div>
+
+            <div v-else>
+              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
+                v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
+                :title=" (row.acceptanceStatus == 1 ? '待审核' : '已审核')">
+                已验收</div>
+              <!-- 未验收 没有标题 -->
+              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>未验收
+              </div>
+            </div>
+
           </template>
+
+          <!-- 赔付 -->
           <template #payoutStatus="{ row }">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
             <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }"
-              :title="row.payoutStatus == 1 ? '待审核' : '已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">{{
-      row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '-' : [1, 2, '1',
-        '2'].includes(row.payoutStatus) ? '已赔付' : '未赔付'
-    }}</span>
+              :title="row.payoutStatus == 1 ? '待审核' : '已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">
+              已赔付</span>
+            <!-- 未赔付 没有标题 -->
             <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{
-      row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '-' : [1, 2, '1',
-        '2'].includes(row.payoutStatus) ? '已赔付' : '未赔付'
+      row.isEscape == 1 && row.isRectifyAbility != 1 ? '-' : '未赔付'
     }}</span>
           </template>
 
@@ -169,7 +225,7 @@
 
               <el-col :span="6">
                 <span @click="toPaymentView(row)"
-                  :style="{ color: row.isEscape != 1 && (row.isRecover != 1 && row.completeStatus == 2 && [0, 3, '0', '3'].includes(row.payoutStatus)) || (row.isRecover == 1 && row.completeStatus == 2 && [0, 3, '0', '3'].includes(row.payoutStatus) && row.isRectifyAbility == 0) ? '#1d8abb' : undefined }"
+                  :style="{ color: row.isEscape != 1 && (row.completeStatus == 2 && [0, 3, '0', '3'].includes(row.payoutStatus)) ? '#1d8abb' : undefined }"
                   class="click-sapn">缴费</span>
               </el-col>
 
@@ -470,6 +526,12 @@ export default {
           width: 140,
         },
         {
+          title: "赔偿方式",
+          slots: { default: "compensationMethod" },
+          align: "center",
+          width: 140,
+        },
+        {
           title: "事件描述",
           field: "accidentDesc",
           align: "center",
@@ -506,16 +568,18 @@ export default {
           width: 120,
         },
 
+
+
         {
-          title: "验收情况",
-          slots: { default: "acceptanceStatus" },
+          title: "赔付情况",
+          slots: { default: "payoutStatus" },
           align: "center",
           width: 120,
         },
 
         {
-          title: "赔付情况",
-          slots: { default: "payoutStatus" },
+          title: "路产恢复情况",
+          slots: { default: "acceptanceStatus" },
           align: "center",
           width: 120,
         },
@@ -802,7 +866,7 @@ export default {
     },
     // 缴费页面
     toPaymentView(data) {
-      if (data.isEscape != 1 && ![0, 3, '0', '3'].includes(data.payoutStatus)) {
+      if (data.isEscape == 1 || row.completeStatus != 2 || ![0, 3, '0', '3'].includes(data.payoutStatus)) {
         return
       }
       this.$router.push({
