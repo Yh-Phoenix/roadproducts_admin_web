@@ -21,7 +21,7 @@
                     </div>
                 </div>
 
-                <table  border="1" cellspacing="0px" align="center"
+                <table border="1" cellspacing="0px" align="center"
                     v-for="(item, index) in  detailInfo.rescueVehicleList " :key="index">
                     <tr>
                         <td class="font_bold">清障车号</td>
@@ -106,7 +106,7 @@
                                     天气：{{ item.rescueCost && item.rescueCost.weatherTypeName }}
                                 </span>
 
-                                <span v-if=" item.rescueCost && item.rescueCost.jycType == 1">
+                                <span v-if="item.rescueCost && item.rescueCost.jycType == 1">
                                     基价：10公里以内 {{ item.rescueCost && item.rescueCost.basePrice }} 元，超出10元/公里
                                 </span>
                                 <span v-else>
@@ -115,11 +115,12 @@
                                 <span>
                                     拖运： {{ item.rescueCost && item.rescueCost.trailerMileage }} 公里
                                 </span>
-                                <span v-if=" item.rescueCost && item.rescueCost.exceedingKm">
-                                    超出基价费用： {{ item.rescueCost && item.rescueCost.exceedingKm }} ×10= {{ item.rescueCost && item.rescueCost.exceedingKm * 10
+                                <span v-if="item.rescueCost && item.rescueCost.exceedingKm">
+                                    超出基价费用： {{ item.rescueCost && item.rescueCost.exceedingKm }} ×10= {{ item.rescueCost
+            && item.rescueCost.exceedingKm * 10
                                     }} 元
                                 </span>
-                                <span>夜晚上浮20%： {{ item.rescueCost && item.rescueCost.baseCost * 0.2 }} 元</span>
+                                <span>夜晚上浮20%： {{ currentBaseCost * 0.2 }} 元</span>
                                 <span>其他救援费用：{{ item.rescueCost && item.rescueCost.otherCost }} 元 </span>
                                 <span>总计：{{ item.rescueCost && item.rescueCost.totalCost }}</span>
 
@@ -214,7 +215,8 @@
                             <div v-if="detailInfo.clearanceRescueInvoice && detailInfo.clearanceRescueInvoice.childList && detailInfo.clearanceRescueInvoice.childList[index] && detailInfo.clearanceRescueInvoice.childList[index].picList"
                                 style="width: 100%;height: 100%;padding: 15px;display: flex;justify-content: center;align-items: center;">
 
-                                <img :key="img.fileUrl" v-for="img in detailInfo.clearanceRescueInvoice.childList[index].picList"
+                                <img :key="img.fileUrl"
+                                    v-for="img in detailInfo.clearanceRescueInvoice.childList[index].picList"
                                     style="max-width: 200px;max-height: 200px;" :src="imgUrl + img.fileUrl">
                                 </img>
 
@@ -237,7 +239,7 @@
 
 <script>
 import moment from 'moment';
-
+import { getCostCount } from '@/api/clearanceRescue/index'
 export default {
     props: {
         dataInfo: {
@@ -255,6 +257,7 @@ export default {
     },
     data() {
         return {
+            currentBaseCost: '',
             detailInfo: {},
             imgUrl: process.env.VUE_APP_BASE_API,
             print: {
@@ -323,14 +326,29 @@ export default {
     },
 
     mounted() {
-        this.loadding = true
-        this.detailInfo = JSON.parse(JSON.stringify(this.dataInfo))
-        this.loadding = false
+        new Promise((res, rej) => {
+            this.loadding = true
+            this.detailInfo = JSON.parse(JSON.stringify(this.dataInfo))
+            res()
+
+        }).then(res => {
+            if (this.detailInfo.rescueVehicleList && this.detailInfo.rescueVehicleList[0]) {
+                this.getCost(this.detailInfo.rescueVehicleList[0])
+            }
+            this.loadding = false
+        })
 
     },
 
     methods: {
+        // 从工单详情拿到的基础服务费用是已经加了 夜间浮动上升20%的  所以需要重新拿基础服务费去计算上升20%是多少
+        async getCost(cost) {
+            if (cost.rescueCost) {
+                let { data } = await getCostCount({jycType:cost.rescueCost.jycType,bjycType:cost.rescueCost.bjycType})
+                this.currentBaseCost = data
+            }
 
+        }
     },
 };
 </script>
