@@ -8,118 +8,333 @@
                 注意：全部文书材料必须上传，否则审核可能不通过。
             </p>
         </div>
+
+        <div class="card" v-if="ruleForm.isEscape != 1">
+            <div class="title">赔偿方式</div>
+            <el-form :model="ruleForm" label-width="150px" ref="ruleForm">
+                <el-row>
+                    <el-form-item label="赔偿方式" prop="">
+                        <el-radio v-model="ruleForm.compensationMethod" label="1">缴费</el-radio>
+                        <el-radio v-model="ruleForm.compensationMethod" label="2">自行恢复</el-radio>
+                        <el-radio v-model="ruleForm.compensationMethod" label="3">缴费及自行恢复</el-radio>
+                    </el-form-item>
+                </el-row>
+            </el-form>
+
+        </div>
+
+        <el-row v-if="ruleForm.compensationMethod == 3" style="display: flex;justify-content: center;">
+            <el-col :span="6">
+                <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
+                    @tab-click="handleClick">
+                    <el-tab-pane label="缴费" name="1"></el-tab-pane>
+                    <el-tab-pane label="自行恢复" name="2"></el-tab-pane>
+                </el-tabs>
+            </el-col>
+        </el-row>
+
+        <div class="card" v-if="ruleForm.compensationMethod == 3">
+            <div class="title">路产损失清单</div>
+            <el-row>
+                <el-button style="margin: 0px 15px 15px" size="small" type="primary" @click="openLossesDialog">修改
+                </el-button>
+            </el-row>
+            <div class="table_box" style="padding: 0 15px 15px;">
+                <el-table show-summary :summary-method="getSummaries"
+                    :data="ruleForm.isRecover == 0 ? ruleForm.paymentLosses : ruleForm.isRecover == 1 ? ruleForm.selfRecoverLosses : []"
+                    border stripe>
+                    <el-table-column width="50px" type="index" label="序号" align="center" />
+                    <el-table-column width="300px" label="路产名称" align="center" prop="name" />
+                    <el-table-column label="总数量" align="center" prop="count" />
+                    <el-table-column label="单价(元)" align="center" prop="unitPrice" />
+                    <el-table-column label="位置" align="center" prop="no" />
+                    <el-table-column label="单位" align="center" prop="unit" />
+                    <el-table-column label="恢复数量" align="center" prop="recoveryCount" />
+                    <el-table-column label="小计（元）" align="center" prop="subtotal" />
+                    <el-table-column label="备注" align="center" prop="remark" />
+                </el-table>
+            </div>
+
+            <!-- 清单修改 -->
+            <el-dialog class="process_orders_dialog" title="路产损失清单" :visible.sync="lossesInfoListDialog" width="70%"
+                :close-on-click-modal="false">
+                <el-form v-if="lossesInfoListDialog" :model="lossesInfoListForm" label-width="120px"
+                    ref="lossesInfoListForm" class="demo-ruleForm">
+                    <el-row>
+                        <el-button style="margin: 0px 15px 15px" size="small" type="primary" @click="addLosses">新增
+                        </el-button>
+                    </el-row>
+
+                    <!-- <table class="el_table" border>
+                        <thead>
+                            <tr>
+                                <th>序号</th>
+                                <th>路产名称</th>
+                                <th>总数量</th>
+                                <th>单价(元)</th>
+                                <th>位置</th>
+                                <th>单位</th>
+                                <th>恢复数量</th>
+                                <th>小计（元）</th>
+                                <th>备注</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="ruleForm.isRecover == 0">
+                            <tr v-for="(t, index) in lossesInfoListForm.paymentLosses" :key="index + Date.now()">
+                                <td class='center'>{{ index + 1 }}</td>
+                                <td class='center'>
+                                    <div>
+                                        <el-select clearable @change="lossesNameChange($event, index)" v-model="t.name"
+                                            placeholder="请选择">
+                                            <el-option v-for="(item, i) in currentLossesInfoList" :key="item.id"
+                                                :label="item.name" :value="item.name">
+                                            </el-option>
+                                        </el-select>
+
+                                    </div>
+                                </td>
+                                <td class='center'>{{ t.count }}</td>
+                                <td class='center'>{{ t.unitPrice }}</td>
+                                <td class='center'>{{ t.no }}</td>
+                                <td class='center'>{{ t.unit }}</td>
+                                <td class='center'>
+                                    <div>
+                                        <el-input style="width: 150px;" oninput="value=value.replace(/[^0-9]/g,'')"
+                                            @change="changErecoveryCount($event, t, index)" placeholder="请输入"
+                                            v-model="t.recoveryCount">
+                                        </el-input>
+                                    </div>
+                                </td>
+                                <td class='center'>{{ t.subtotal }}</td>
+                                <td class='center'>{{ t.remark }}</td>
+                                <td class='center'>
+                                    <el-button size="small" type="text" @click="delLossesInfoList(index)">
+                                        删除
+                                    </el-button>
+                                </td>
+                            </tr>
+
+                            <tr v-if="lossesInfoListForm.paymentLosses && lossesInfoListForm.paymentLosses.length > 0">
+                                <td></td>
+                                <td class='center'>合计（元）</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class='center'>{{ totalCount }}</td>
+                                <td></td>
+                            </tr>
+
+                        </tbody>
+                        <tbody v-if="ruleForm.isRecover == 1">
+                            <tr v-for="(t, index) in lossesInfoListForm.selfRecoverLosses" :key="index + Date.now()">
+                                <td class='center'>{{ index + 1 }}</td>
+                                <td class='center'>
+                                    <div>
+                                        <el-select clearable @change="lossesNameChange($event, index)" v-model="t.name"
+                                            placeholder="请选择">
+                                            <el-option v-for="(item, i) in currentLossesInfoList" :key="item.id"
+                                                :label="item.name" :value="item.name">
+                                            </el-option>
+                                        </el-select>
+
+                                    </div>
+                                </td>
+                                <td class='center'>{{ t.count }}</td>
+                                <td class='center'>{{ t.unitPrice }}</td>
+                                <td class='center'>{{ t.no }}</td>
+                                <td class='center'>{{ t.unit }}</td>
+                                <td class='center'>
+                                    <div>
+                                        <el-input style="width: 150px;" oninput="value=value.replace(/[^0-9]/g,'')"
+                                            @change="changErecoveryCount($event, t, index)" placeholder="请输入"
+                                            v-model="t.recoveryCount">
+                                        </el-input>
+                                    </div>
+                                </td>
+                                <td class='center'>{{ t.subtotal }}</td>
+                                <td class='center'>{{ t.remark }}</td>
+                                <td class='center'>
+                                    <el-button size="small" type="text" @click="delLossesInfoList(index)">
+                                        删除
+                                    </el-button>
+                                </td>
+                            </tr>
+
+                            <tr
+                                v-if="lossesInfoListForm.selfRecoverLosses && lossesInfoListForm.selfRecoverLosses.length > 0">
+                                <td></td>
+                                <td class='center'>合计（元）</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class='center'>{{ totalCount }}</td>
+                                <td></td>
+                            </tr>
+
+                        </tbody>
+                    </table> -->
+
+                    <el-table :key="rendertable" show-summary :summary-method="getSummaries"
+                        :data="ruleForm.isRecover == 0 ? lossesInfoListForm.paymentLosses : ruleForm.isRecover == 1 ? lossesInfoListForm.selfRecoverLosses : []"
+                        border stripe>
+                        <el-table-column width="50px" type="index" label="序号" align="center" />
+                        <el-table-column width="300px" label="路产名称" align="center" prop="">
+                            <template slot-scope="scope">
+                                <el-form-item label-width="0px" prop="name">
+                                    <el-select clearable @change="lossesNameChange($event, scope.$index)"
+                                        v-model="scope.row.name" placeholder="请选择">
+                                        <el-option v-for="(item, index) in currentLossesInfoList" :key="item.id"
+                                            :label="item.name" :value="item.name">
+                                        </el-option>
+                                    </el-select>
+
+                                </el-form-item>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="总数量" align="center" prop="count" />
+                        <el-table-column label="单价(元)" align="center" prop="unitPrice" />
+                        <el-table-column label="位置" align="center" prop="no" />
+                        <el-table-column label="单位" align="center" prop="unit" />
+                        <el-table-column label="恢复数量" align="center" prop="recoveryCount">
+                            <template slot-scope="scope">
+                                <el-form-item label-width="0px">
+                                    <el-input oninput="value=value.replace(/[^0-9]/g,'')"
+                                        @change="changErecoveryCount($event, scope.row)" placeholder="请输入"
+                                        v-model="scope.row.recoveryCount">
+                                    </el-input>
+                                </el-form-item>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="小计（元）" align="center" prop="subtotal">
+                            <template slot-scope="scope">
+                                {{ Number(scope.row.recoveryCount) * Number(scope.row.unitPrice) }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="备注" align="center" prop="remark" />
+                        <el-table-column width="80px" label="操作" align="center" prop="">
+                            <template slot-scope="scope">
+                                <el-button size="small" type="text" @click="delLossesInfoList(scope.$index)">
+                                    删除
+                                </el-button>
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </el-form>
+                <div style="display: flex;justify-content: center;margin: 25px 0;">
+                    <el-button @click="lossesInfoListDialog = false">返回</el-button>
+                    <el-button type="primary" @click="submitlLossesInfoList">确定</el-button>
+                </div>
+            </el-dialog>
+
+        </div>
+
         <div class="card">
             <div class="title">文书填报</div>
 
-            <el-form :model="ruleForm" label-width="150px" ref="ruleForm">
-                <el-row v-if="ruleForm.isEscape != 1">
-                    <el-form-item label="自行恢复或缴费" prop="companyDesc">
-                        <el-radio v-model="ruleForm.isRecover" label="0">缴费</el-radio>
-                        <el-radio v-model="ruleForm.isRecover" label="1">自行恢复</el-radio>
-                    </el-form-item>
-                </el-row>
+            <el-row>
+                <el-button style="margin: 10px 25px" size="small" type="primary" @click="handleDownload">模板下载
+                </el-button>
+            </el-row>
 
-                <el-row>
-                    <el-button style="margin: 10px 25px" size="small" type="primary" @click="handleDownload">模板下载
-                    </el-button>
-                </el-row>
+            <el-row style="padding: 0 25px 25px;">
+                <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize max-height="600"
+                    :columns="columns" :data="currentDocList">
+                    <template #fileList="{ row }">
+                        <p v-for="p in row.fileList" :key="p.id"
+                            style="display: flex;align-items: center;justify-content: center">
+                            <span style="color: #1890ff; cursor: pointer;margin-right: 5px;"
+                                @click="handlePreviewDoc(p)">{{ p.fileName }}</span>
+                            <svg @click="_returnResDel(p, row.code)" style="cursor: pointer;" t="1712814361650"
+                                class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                                p-id="2976" width="20" height="20">
+                                <path
+                                    d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                                    fill="#888" p-id="2977"></path>
+                                <path
+                                    d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                                    fill="#888" p-id="2978"></path>
+                            </svg>
+                        </p>
+                    </template>
 
-                <el-row style="padding: 0 25px 25px;">
-                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize max-height="600"
-                        :columns="columns" :data="currentDocList">
-                        <template #fileList="{ row }">
-                            <p v-for="p in row.fileList" :key="p.id"
-                                style="display: flex;align-items: center;justify-content: center">
-                                <span style="color: #1890ff; cursor: pointer;margin-right: 5px;"
-                                    @click="handlePreviewDoc(p)">{{ p.fileName }}</span>
-                                <svg @click="_returnResDel(p, row.code)" style="cursor: pointer;" t="1712814361650"
-                                    class="icon" viewBox="0 0 1024 1024" version="1.1"
-                                    xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20" height="20">
-                                    <path
-                                        d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
-                                        fill="#888" p-id="2977"></path>
-                                    <path
-                                        d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
-                                        fill="#888" p-id="2978"></path>
-                                </svg>
-                            </p>
-                        </template>
+                    <template #state="{ row }">
+                        <div v-if="!['lpqd', 'new_hfzz'].includes(row.code)">
+                            <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
+                            </i>
 
-                        <template #state="{ row }">
-                            <div v-if="!['lpqd', 'new_hfzz'].includes(row.code)">
-                                <i v-if="row.state == 1" class="el-icon-success"
-                                    style="color: #a2ef4d; font-size: 20px">
-                                </i>
+                            <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px">
+                            </i>
+                        </div>
+                    </template>
 
-                                <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px">
-                                </i>
-                            </div>
-                        </template>
+                    <template #option="{ row }">
+                        <el-row v-if="!['lpqd', 'new_hfzz'].includes(row.code)">
+                            <el-col :span="8">
+                                <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
+                                    @returnRes="_returnRes" @returnResDel="_returnResDel"
+                                    :objParams="{ replaceBtn: true, hideList: true, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }">
+                                    <span style="color: #087cd4;">上传附件</span>
+                                </upload-file>
+                            </el-col>
 
-                        <template #option="{ row }">
-                            <el-row v-if="!['lpqd', 'new_hfzz'].includes(row.code)">
-                                <el-col :span="8">
-                                    <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
-                                        @returnRes="_returnRes" @returnResDel="_returnResDel"
-                                        :objParams="{ replaceBtn: true, hideList: true, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }">
-                                        <span style="color: #087cd4;">上传附件</span>
-                                    </upload-file>
-                                </el-col>
+                            <el-col :span="8">
+                                <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)">在线编辑</span>
+                            </el-col>
 
-                                <el-col :span="8">
-                                    <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)">在线编辑</span>
-                                </el-col>
+                            <el-col :span="8">
+                                <span @click="downloadDoc(row.code, row.label)"
+                                    style="color: #087cd4;cursor: pointer;">文书下载</span>
+                            </el-col>
 
-                                <el-col :span="8">
-                                    <span @click="downloadDoc(row.code, row.label)"
-                                        style="color: #087cd4;cursor: pointer;">文书下载</span>
-                                </el-col>
-
-                            </el-row>
+                        </el-row>
 
 
-                            <!-- 路赔清单的操作按钮 -->
-                            <el-row v-else-if="row.code == 'lpqd'">
-                                <el-col :span="8">
-                                    <span style="color: #b3b3b3;float: left;">上传附件</span>
-                                </el-col>
+                        <!-- 路赔清单的操作按钮 -->
+                        <el-row v-else-if="row.code == 'lpqd'">
+                            <el-col :span="8">
+                                <span style="color: #b3b3b3;float: left;">上传附件</span>
+                            </el-col>
 
-                                <el-col :span="8">
-                                    <span style="color: #b3b3b3;">在线编辑</span>
-                                </el-col>
+                            <el-col :span="8">
+                                <span style="color: #b3b3b3;">在线编辑</span>
+                            </el-col>
 
-                                <el-col :span="8">
-                                    <span style="color: #087cd4;cursor: pointer;" @click="handleDC">文书下载</span>
-                                </el-col>
+                            <el-col :span="8">
+                                <span style="color: #087cd4;cursor: pointer;" @click="handleDC">文书下载</span>
+                            </el-col>
 
-                            </el-row>
+                        </el-row>
 
-                            <!-- 自行恢复资质的操作按钮 -->
-                            <el-row v-else-if="row.code == 'new_hfzz'">
-                                <el-col :span="8">
-                                    <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
-                                        @returnRes="_returnRes" @returnResDel="_returnResDel"
-                                        :objParams="{ replaceBtn: true, hideList: true }">
-                                        <span style="color: #087cd4;">上传附件</span>
-                                    </upload-file>
-                                </el-col>
+                        <!-- 自行恢复资质的操作按钮 -->
+                        <el-row v-else-if="row.code == 'new_hfzz'">
+                            <el-col :span="8">
+                                <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
+                                    @returnRes="_returnRes" @returnResDel="_returnResDel"
+                                    :objParams="{ replaceBtn: true, hideList: true }">
+                                    <span style="color: #087cd4;">上传附件</span>
+                                </upload-file>
+                            </el-col>
 
-                                <el-col :span="8">
-                                    <span style="color: #b3b3b3;">在线编辑</span>
-                                </el-col>
+                            <el-col :span="8">
+                                <span style="color: #b3b3b3;">在线编辑</span>
+                            </el-col>
 
-                                <el-col :span="8">
-                                    <span style="color: #b3b3b3;">文书下载</span>
-                                </el-col>
+                            <el-col :span="8">
+                                <span style="color: #b3b3b3;">文书下载</span>
+                            </el-col>
 
-                            </el-row>
+                        </el-row>
 
-                        </template>
+                    </template>
 
-                    </vxe-grid>
-                </el-row>
+                </vxe-grid>
+            </el-row>
 
-            </el-form>
         </div>
 
         <div style="display: flex;justify-content: center;margin: 25px 00;">
@@ -177,6 +392,9 @@
                 :deptId="currentCompanyId" :is="isComp"></component>
         </el-dialog>
 
+
+
+
     </div>
 </template>
 
@@ -211,7 +429,13 @@ export default {
     components: { newTyjl, newHfsqs, newHftzd, newKyjl, newPcxy, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
     data() {
         return {
-
+            currentLossesInfoList: [],
+            lossesInfoListForm: {
+                paymentLosses: [],
+                selfRecoverLosses: [],
+            },
+            // 路产损失清单弹窗
+            lossesInfoListDialog: false,
             // 在线编辑用来展示的组件
             isComp: '',
             title: "",
@@ -390,9 +614,112 @@ export default {
             pageTotalNum: 1,
             pageRotate: 0,
             perviewFile: false,
+
+            rendertable: true,
         };
     },
+    watch: {
+        'ruleForm.compensationMethod': {
+            deep: true,
+            handler(newValue, oldValue) {
+                // 由于isRecover字段已经删掉了  需要根据新增的compensationMethod(赔偿方式)去加一个isRecover
+                let currentiIsRecover = '0'
+                switch (newValue) {
+                    case '1':
+                        currentiIsRecover = '0'
+                        break;
+                    case '2':
+                        currentiIsRecover = '1'
+                        break;
+                    case '3':
+                        // 缴费及自行恢复-缴费
+                        if (this.ruleForm.compensationMethodChild == 1) {
+                            currentiIsRecover = '0'
+                        } else if (this.ruleForm.compensationMethodChild == 2) {
+                            // 缴费及自行恢复-自行恢复
+                            currentiIsRecover = '1'
+                        }
+
+                        break;
+
+                    default:
+                        break;
+                }
+
+                this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
+
+                this.setLossesInfoList()
+
+            },
+        },
+
+
+    },
+
+
     computed: {
+        totalCount() {
+            let num = 0
+            if (this.ruleForm.isRecover == 0) {
+                this.lossesInfoListForm.paymentLosses?.map(t => {
+                    num += Number(t.recoveryCount) * Number(t.unitPrice)
+                })
+            } else if (this.ruleForm.isRecover == 1) {
+                this.lossesInfoListForm.selfRecoverLosses?.map(t => {
+                    num += Number(t.recoveryCount) * Number(t.unitPrice)
+                })
+            }
+
+            return num
+        },
+
+        // currentLossesInfoList() {
+        //     let arr = []
+        //     if (this.ruleForm.lossesInfoList && this.ruleForm.lossesInfoList.length > 0) {
+        //         this.ruleForm.lossesInfoList.map(t => {
+        //             // 在缴费阶段  要把自行恢复的路产数量给减掉
+        //             if (this.ruleForm.isRecover == 0) {
+        //                 this.ruleForm.selfRecoverLosses?.map(item => {
+        //                     if (item.name == t.name) {
+        //                         t.count = t.count - item.count
+        //                     }
+        //                 })
+        //             } else if (this.ruleForm.isRecover == 1) {
+        //                 // 在自行恢复阶段  要把缴费的路产数量给减掉
+        //                 this.ruleForm.paymentLosses?.map(item => {
+        //                     if (item.name == t.name) {
+        //                         t.count = t.count - item.count
+        //                     }
+        //                 })
+
+        //             }
+
+        //             //如果数量小于0 就不用显示
+        //             if (t.count <= 0) {
+        //                 return
+        //             }
+
+        //             t.id = Math.random() * 1000 + Date.now()
+        //             arr.push(t)
+        //         })
+
+
+        //     }
+
+        //     return arr
+
+        // },
+
+        currentTabelData() {
+            let arr = []
+            if (this.ruleForm.isRecover == 0) {
+                arr = this.ruleForm.paymentLosses || []
+            } else if (this.ruleForm.isRecover == 1) {
+                arr = this.ruleForm.selfRecoverLosses || []
+            }
+            return arr
+        },
+
         currentDocList() {
             let arr = this.documentList
             if (this.ruleForm.isRecover == 0) {
@@ -404,6 +731,7 @@ export default {
             if (this.ruleForm.isEscape == 1) {
                 arr = this.documentList.filter(t => t.isEscape)
             }
+
             return arr
         },
     },
@@ -412,6 +740,144 @@ export default {
     },
 
     methods: {
+
+        // 设置下拉框所绑定的数据
+        setLossesInfoList() {
+
+            // 如果不是缴费及自行恢复 不需要走下面
+            if (this.ruleForm.compensationMethod != 3) {
+                return
+            }
+
+            if (this.ruleForm.lossesInfoList && this.ruleForm.lossesInfoList.length > 0) {
+                this.currentLossesInfoList = []
+                // console.log('ruleForm=>', this.ruleForm.lossesInfoList);
+
+                let arr = JSON.parse(JSON.stringify(this.ruleForm.lossesInfoList))
+
+                arr.map(t => {
+                    // 在缴费阶段  要把自行恢复的路产数量给减掉
+                    if (this.ruleForm.isRecover == 0) {
+                        this.ruleForm.selfRecoverLosses?.map(item => {
+                            if (item.name == t.name) {
+                                t.count = Number(t.count) - Number(item.recoveryCount)
+                            }
+                        })
+                    } else if (this.ruleForm.isRecover == 1) {
+                        // 在自行恢复阶段  要把缴费的路产数量给减掉
+                        this.ruleForm.paymentLosses?.map(item => {
+
+                            if (item.name == t.name) {
+                                t.count = Number(t.count) - Number(item.recoveryCount)
+                            }
+                        })
+
+                    }
+
+                    //如果数量小于0 就不用显示
+                    if (t.count <= 0) {
+                        console.log(t);
+                        return
+                    }
+
+                    t.id = Math.random() * 1000 + Date.now()
+                    this.currentLossesInfoList.push({ ...t })
+
+                })
+
+
+
+            }
+        },
+
+        changErecoveryCount(e, row) {
+
+            // 最大恢复数量
+            let obj = this.currentLossesInfoList.find(t => t.name == row.name)
+
+
+            if (obj.count < e) {
+                this.$message.warning('当前路产恢复数量不能大于' + obj.count)
+            }
+            this.rendertable = !this.rendertable   //更新key的值
+
+
+
+        },
+
+        openLossesDialog() {
+            this.lossesInfoListDialog = true
+            this.lossesInfoListForm.paymentLosses = this.ruleForm.paymentLosses?.map(t => {
+                t.id = Math.random() * 1000 + Date.now()
+                return t
+            })
+            this.lossesInfoListForm.selfRecoverLosses = this.ruleForm.selfRecoverLosses?.map(t => {
+                t.id = Math.random() * 1000 + Date.now()
+                return t
+            })
+        },
+
+        // 选择路产名称
+        lossesNameChange(e, index) {
+
+            let obj = this.currentLossesInfoList.find(t => t.name == e)
+
+            if (this.ruleForm.isRecover == 0) {
+                this.lossesInfoListForm.paymentLosses[index] = obj
+            } else if (this.ruleForm.isRecover == 1) {
+                this.lossesInfoListForm.selfRecoverLosses[index] = obj
+            }
+
+            this.rendertable = !this.rendertable   //更新key的值
+
+
+
+        },
+        delLossesInfoList(index) {
+            if (this.ruleForm.isRecover == 0) {
+                this.lossesInfoListForm.paymentLosses = this.lossesInfoListForm.paymentLosses.filter((t, i) => index != i)
+            } else if (this.ruleForm.isRecover == 1) {
+                this.lossesInfoListForm.paymentLosses = this.lossesInfoListForm.selfRecoverLosses.filter((t, i) => index != i)
+            }
+        },
+        addLosses() {
+            let obj = {
+                id: Math.random() * 1000 + Date.now(),
+                name: '',
+                count: 0,
+                recoveryCount: 0,
+                number: null,
+                no: null,
+                remark: '',
+                subtotal: 0,
+                unit: '',
+                unitPrice: 0
+            }
+            if (this.ruleForm.isRecover == 0) {
+                this.lossesInfoListForm.paymentLosses = this.lossesInfoListForm.paymentLosses || []
+                this.lossesInfoListForm.paymentLosses.push(obj)
+            } else if (this.ruleForm.isRecover == 1) {
+
+                this.lossesInfoListForm.selfRecoverLosses = this.lossesInfoListForm.selfRecoverLosses || []
+                this.lossesInfoListForm.selfRecoverLosses.push(obj)
+            }
+        },
+
+        // 导航栏改变
+        handleClick(tab, e) {
+            this.ruleForm.compensationMethodChild = tab.name
+            let currentiIsRecover = '0'
+            // 缴费及自行恢复-缴费
+            if (tab.name == 1) {
+                currentiIsRecover = '0'
+            } else if (tab.name == 2) {
+                // 缴费及自行恢复-自行恢复
+                currentiIsRecover = '1'
+            }
+
+            this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
+            this.setLossesInfoList()
+        },
 
         // 验证提交
         verifySub() {
@@ -424,6 +890,27 @@ export default {
 
             return flag
         },
+
+        async submitlLossesInfoList() {
+            let params = {
+                id: this.ruleForm.id,
+                type: 1,
+                paymentLosses: this.lossesInfoListForm.paymentLosses,
+                selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
+                compensationMethod: this.ruleForm.compensationMethod,
+                status: 0
+            }
+            submitDoc(params).then(res => {
+                if (res.code == 200) {
+                    this.$message.success('提交成功')
+                    this.getData()
+                    this.lossesInfoListDialog = false
+                } else {
+                    this.$message.error('提交失败');
+                }
+            })
+        },
+
         // 提交
         async submitFn(status = undefined) {
             if (status == 1 && !this.verifySub()) {
@@ -438,7 +925,7 @@ export default {
                 // 1-路赔办结、2-路赔缴费、3-路赔验收
                 type: 1,
                 doc: this.ruleForm.doc,
-                isRecover: this.ruleForm.isRecover,
+                compensationMethod: this.ruleForm.compensationMethod,
                 status,
             }
             submitDoc(parmas).then(res => {
@@ -536,12 +1023,22 @@ export default {
             // 避免doc为null
             data.doc = data.doc || this.ruleForm.doc
             this.ruleForm = data
-            // 逃逸办结
-            if (this.ruleForm.isEscape == 1) {
-            } else {
+
+            // 是否逃逸 isEscape 1-是 0-否
+            if (this.ruleForm.isEscape != 1) {
                 // 默认是缴费
-                this.ruleForm.isRecover = this.ruleForm.isRecover || '0'
+                this.ruleForm.compensationMethod = this.ruleForm.compensationMethod || '1'
+
+                this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
+
+
+
+
+
             }
+
+
+
 
             if (data.doc) {
                 let doc = data.doc
@@ -588,6 +1085,37 @@ export default {
 
         },
 
+        //底部合计
+        getSummaries(param) {
+            const { columns, data } = param;
+            if (!data || !columns) {
+                return
+            }
+            const sums = {};
+            columns.forEach((column, index) => {
+                if (index === 1) {
+                    sums[index] = '合计（元）';
+                    return;
+                }
+                const values = data?.map(item => Number(item[column.property]));
+                if (column.label == "小计（元）") {
+                    if (!values.every(value => isNaN(value))) {
+                        sums[index] = values.reduce((prev, curr) => {
+                            const value = Number(curr);
+                            if (!isNaN(value)) {
+                                return prev + curr;
+                            } else {
+                                return prev;
+                            }
+                        }, 0);
+                        // sums[index] += ' kg';
+                    } else {
+                        // sums[index] = 'N/A';
+                    }
+                }
+            });
+            return sums;
+        },
         async handleDC() {
             this.downloadGet(
                 `/roadProducts/tReportClaimInfo/exportLossesInfo/${this.$route.query.id}`,
@@ -709,6 +1237,11 @@ export default {
 
 
 <style lang="scss" scoped>
+.compensation_method_tabs ::v-deep .el-tabs__nav-scroll {
+    display: flex;
+    justify-content: center;
+}
+
 // 在线编辑弹窗样式
 .process_orders_dialog ::v-deep .el-dialog__body {
     padding: 15px 35px;
@@ -721,6 +1254,39 @@ export default {
 
 }
 
+
+/* 表格样式 */
+.el_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    border-collapse: collapse;
+    /* 合并单元格边框 */
+    border: 1px solid #E4E4E4;
+    /* 设置边框样式和颜色 */
+
+    /* 内容居中样式 */
+    .center {
+        text-align: center;
+    }
+
+
+    /* 表头样式 */
+    th {
+        padding: 14px;
+        text-align: center;
+        font-weight: bold;
+        border-bottom: 1px solid #ebeef5;
+        background-color: #f5f7fa;
+    }
+
+    td {
+        padding: 14px;
+    }
+}
+
+
+
 .completion_view {
     padding: 15px;
     background-color: #ecf0f4;
@@ -732,6 +1298,7 @@ export default {
         background: #ffffff;
         box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
         border-radius: 4px;
+        margin-bottom: 15px;
 
         .title {
             font-size: 14px;

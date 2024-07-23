@@ -866,7 +866,7 @@ export default {
     },
     // 缴费页面
     toPaymentView(data) {
-      if (data.isEscape == 1 || row.completeStatus != 2 || ![0, 3, '0', '3'].includes(data.payoutStatus)) {
+      if (data.isEscape == 1 || data.completeStatus != 2 || ![0, 3].includes(Number(data.payoutStatus))) {
         return
       }
       this.$router.push({
@@ -878,7 +878,8 @@ export default {
     },
     // 验收页面
     toAcceptanceView(data) {
-      if (![0, 3, '0', '3'].includes(data.acceptanceStatus)) {
+      // 办结之后才能进
+      if (![2].includes(Number(data.completeStatus)) || ![0, 3].includes(Number(data.acceptanceStatus))) {
         return
       }
       this.$router.push({
