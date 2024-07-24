@@ -682,6 +682,11 @@ export default {
   methods: {
 
     setLossesInfoList(time) {
+      // 如果有补录权限 就不需要判断 直接放开可选
+    if (this.isHasPermi) {
+      this.isDisabled = false
+      return
+    }
       // 当前时间日期
       let currentTime = new Date()
       // 工单事故日期
