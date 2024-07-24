@@ -40,7 +40,7 @@
                     <el-col :span="6">
                         事件编号： {{ ruleForm.eventNumber }}
                     </el-col>
-           
+
                 </el-row>
 
                 <el-row style="margin: 0 35px 15px;">
@@ -64,7 +64,8 @@
                     </el-col>
                     <el-col :span="6">
                         赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
-        2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
+        2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ?
+            '逃逸' : '' }}
                     </el-col>
                 </el-row>
 
@@ -75,14 +76,18 @@
                 </el-row>
             </div>
 
-            <el-row v-if=" ruleForm.payoutStatus != 1 && ruleForm.compensationMethod == 3" style="display: flex;justify-content: center;">
+            <el-row v-if="ruleForm.payoutStatus != 1 && ruleForm.compensationMethod == 3"
+                style="display: flex;justify-content: center;">
                 <el-col :span="6">
                     <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
                         @tab-click="handleClick">
-                        <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus)) || ( ruleForm.completeStatus == 2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus))) " label="缴费"
-                            name="1"></el-tab-pane>
+                        <el-tab-pane
+                            :disabled="![1, 2].includes(Number(ruleForm.completeStatus)) || (ruleForm.completeStatus == 2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus)))"
+                            label="缴费" name="1"></el-tab-pane>
 
-                        <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus1)) || ( ruleForm.completeStatus1==2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus1)))" label="自行恢复" name="2"></el-tab-pane>
+                        <el-tab-pane
+                            :disabled="![1, 2].includes(Number(ruleForm.completeStatus1)) || (ruleForm.completeStatus1 == 2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus1)))"
+                            label="自行恢复" name="2"></el-tab-pane>
                     </el-tabs>
                 </el-col>
             </el-row>
@@ -101,9 +106,9 @@
             <div class="card" v-if="ruleForm.compensationMethod == 3">
                 <div class="title">路产损失清单</div>
                 <div style="padding: 0 25px 25px">
-                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="lossesColumns"
-                        :data="lossesInfoData" showFooter :footerMethod="footerMethod">
-                        
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="lossesColumns" :data="lossesInfoData" showFooter :footerMethod="footerMethod">
+
                     </vxe-grid>
                 </div>
             </div>
@@ -394,7 +399,7 @@ export default {
                     align: "center",
                 },
             ],
-            lossesColumns:[
+            lossesColumns: [
                 { type: "seq", title: "序号", align: "center", width: 60 },
                 {
                     title: "名字",
@@ -691,6 +696,12 @@ export default {
                 // 缴费
                 if (this.ruleForm.isRecover == 0) {
                     arr = this.documentList.filter(t => t.isRecover)
+
+                    // 如果是缴费及自行恢复 需要过滤掉票据   不然在 缴费及自行恢复-缴费阶段 中会出现
+                    if (this.ruleForm.compensationMethod == 3) {
+                        arr = arr.filter(t => t.code != 'new_pjfyj')
+                    }
+
                     return arr
                 }
                 // 自行恢复
