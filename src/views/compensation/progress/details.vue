@@ -72,9 +72,10 @@
                 <el-col :span="6">
                     <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
                         @tab-click="handleClick">
-                        <el-tab-pane :disabled="![1, 2  ].includes(Number(ruleForm.completeStatus))" label="缴费"
+                        <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus)) || ( ruleForm.completeStatus == 2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus))) " label="缴费"
                             name="1"></el-tab-pane>
-                        <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus1))" label="自行恢复" name="2"></el-tab-pane>
+
+                        <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus1)) || ( ruleForm.completeStatus1==2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus1)))" label="自行恢复" name="2"></el-tab-pane>
                     </el-tabs>
                 </el-col>
             </el-row>

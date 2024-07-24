@@ -214,25 +214,28 @@
             <el-row>
 
               <el-col :span="6">
-                <span :style="{ color: (row.compensationMethod != 3 && row.completeStatus != 2) || (row.compensationMethod == 3 && (row.completeStatus != 2 || row.completeStatus1 != 2)) ? '#1d8abb' : undefined }"
+                <span :style="{ color: (row.compensationMethod != 3 && row.completeStatus != 2) || (row.compensationMethod == 3 && (row.completeStatus != 2 && row.completeStatus1 != 2)) ? '#1d8abb' : undefined }"
                   @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
               </el-col>
+              
+
+
               <el-col :span="6">
                 <span @click="toCompletionPages(row)"
-                  :style="{ color: [0, 3].includes(Number(row.completeStatus)) || [0, 3].includes(Number(row.completeStatus1)) ? '#1d8abb' : undefined }"
+                  :style="{ color: row.isCompletion ? '#1d8abb' : undefined }"
                   class="click-sapn" v-hasPermi="['compensation:fileUpload']">办结</span>
               </el-col>
 
               <el-col :span="6">
                 <span @click="toPaymentView(row)"
-                  :style="{ color: row.isEscape != 1 && (row.completeStatus == 2 && [0, 3, '0', '3'].includes(row.payoutStatus)) ? '#1d8abb' : undefined }"
+                  :style="{ color: row.isPayment ? '#1d8abb' : undefined }"
                   class="click-sapn">缴费</span>
               </el-col>
 
               <el-col :span="6">
                 <span @click="toAcceptanceView(row)"
-                  :style="{ color: row.completeStatus == 2 && [0, 3, '0', '3'].includes(row.acceptanceStatus) ? '#1d8abb' : undefined }"
-                  class="click-sapn">验收</span>
+                  :style="{ color: row.isAcceptance ? '#1d8abb' : undefined }"
+                  class="click-sapn">验收  </span>
               </el-col>
 
               <el-col :span="6">
@@ -241,7 +244,7 @@
 
               <el-col :span="6" v-hasPermi="['compensation:list:auditing']">
                 <span
-                  :style="{ color: (row.completeStatus == 1) || (row.payoutStatus == 1) || (row.acceptanceStatus == 1) ? '#1d8abb' : undefined }"
+                  :style="{ color: (row.completeStatus == 1) || (row.completeStatus1 == 1)   || (row.payoutStatus == 1) || (row.payoutStatus1 == 1) || (row.acceptanceStatus == 1) || (row.acceptanceStatus1 == 1)   ? '#1d8abb' : undefined }"
                   class="click-sapn" @click="handleAuditDetail(row)">审核</span>
               </el-col>
 
@@ -810,7 +813,7 @@ export default {
       }, `路产赔偿信息.xlsx`)
     },
     toPages(data = {}, type) {
-      if (data && data.completeStatus == 2) {
+      if (data && (data.completeStatus == 2|| data.completeStatus1 == 2)) {
         return
       }
       this.$router.push({
@@ -840,12 +843,12 @@ export default {
     },
 
     // 详情页(审核、查看)
-    handleAuditDetail(data, flag = false) {
-      if (flag || (data.completeStatus == 1) || (data.payoutStatus == 1) || (data.acceptanceStatus == 1)) {
+    handleAuditDetail(row, flag = false) {
+      if (flag || (row.completeStatus == 1) || (row.completeStatus1 == 1)   || (row.payoutStatus == 1) || (row.payoutStatus1 == 1) || (row.acceptanceStatus == 1) || (row.acceptanceStatus1 == 1)) {
         this.$router.push({
           path: '/compensationManagement/details',
           query: {
-            id: data.businessId,
+            id: row.businessId,
             type: flag ? 'info' : ''
           }
         })
@@ -855,7 +858,7 @@ export default {
 
     toCompletionPages(data) {
       
-      if (![0, 3].includes(Number(data.completeStatus)) && ![0, 3].includes(Number(data.completeStatus1))) {
+      if (!data.isCompletion) {
         return
       }
       this.$router.push({
@@ -867,7 +870,7 @@ export default {
     },
     // 缴费页面
     toPaymentView(data) {
-      if (data.isEscape == 1 || data.completeStatus != 2 || ![0, 3].includes(Number(data.payoutStatus))) {
+      if (!data.isPayment) {
         return
       }
       this.$router.push({
@@ -879,8 +882,9 @@ export default {
     },
     // 验收页面
     toAcceptanceView(data) {
+      
       // 办结之后才能进
-      if (![2].includes(Number(data.completeStatus)) || ![0, 3].includes(Number(data.acceptanceStatus))) {
+      if (!data.isAcceptance) {
         return
       }
       this.$router.push({
@@ -965,6 +969,37 @@ export default {
 
       const res = await getRoadClaimInfo(param);
       this.table.datas = res.rows;
+
+      this.table.datas.map(t=>{
+
+        t.isCompletion = false
+        t.isPayment = false
+        t.isAcceptance = false
+        // 是否可以办结
+        if ((t.compensationMethod != 3 && [0, 3].includes(Number(t.completeStatus))) || (t.compensationMethod == 3 &&  ([0, 3].includes(Number(t.completeStatus)) || [0, 3].includes(Number(t.completeStatus1)) )  ) ) {
+        t.isCompletion = true
+        }
+
+
+        // 是否可以缴费
+        if ( ( t.isEscape != 1 && t.compensationMethod != 3 && t.completeStatus == 2 && [0, 3].includes(Number(t.payoutStatus)) ) || (t.isEscape != 1 && t.compensationMethod == 3 && t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.payoutStatus)) || [0, 3].includes(Number(t.payoutStatus1)) )  )  ) {
+        t.isPayment = true
+        }
+
+       
+
+        // 是否可以验收
+        if ( (t.compensationMethod != 3 && t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus)) ) || (t.compensationMethod == 3 && t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1))) )  ) {
+        t.isAcceptance = true
+          
+        }
+
+     
+        
+
+
+      })
+
       this.table.page.total = res.total;
       // 合计
       const sum = await getRoadClaimTotal(param)

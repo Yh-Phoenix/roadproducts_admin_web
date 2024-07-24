@@ -260,6 +260,7 @@ export default {
   components: { newHfysd, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
+      lossesInfoData:[],
       // 在线编辑用来展示的组件
       isComp: '',
       title: "",
@@ -342,7 +343,7 @@ export default {
           align: "center",
         },
       ],
-      footerData: [["合计", "", "", "", "", ""]],
+      footerData: [["","合计", "", "", "", "", ""]],
 
       // 文书列表
       documentList: [
@@ -426,6 +427,7 @@ export default {
       let arr = []
       arr = this.ruleForm.isRecover == 0 ? this.ruleForm.paymentLosses : this.ruleForm.isRecover == 1 ? this.ruleForm.selfRecoverLosses : []
       this.lossesInfoData = JSON.parse(JSON.stringify(arr))
+      // this.$set(this,'lossesInfoData',JSON.parse(JSON.stringify(arr)))
     },
 
     // 导航栏改变
@@ -568,6 +570,7 @@ export default {
       // 是否有能力整改 默认是
       this.ruleForm.isRectifyAbility = this.ruleForm.isRectifyAbility || '1'
       this.setLossesInfoData()
+      
 
       if (data.doc) {
         let doc = data.doc
@@ -605,7 +608,7 @@ export default {
       this.ruleForm.lossesInfoList?.map((t) => {
         num += Number(t.subtotal);
       });
-      this.footerData[0][5] = num;
+      this.footerData[0][6] = num;
       this.loading = false;
     },
 
