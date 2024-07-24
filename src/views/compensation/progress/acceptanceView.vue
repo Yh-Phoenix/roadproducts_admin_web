@@ -33,6 +33,10 @@
         <el-col :span="6">
           事件编号： {{ businessNo }}
         </el-col>
+        <el-col :span="6">
+          赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
+    2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
+        </el-col>
       </el-row>
 
       <el-row style="margin: 0 35px 15px;">
@@ -56,8 +60,27 @@
         </el-col>
       </el-row>
     </div>
+    <el-row v-if="ruleForm.compensationMethod == 3" style="display: flex;justify-content: center;">
+      <el-col :span="6">
+        <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild" @tab-click="handleClick">
+          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus))" label="缴费" name="1"></el-tab-pane>
+          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus1))" label="自行恢复"
+            name="2"></el-tab-pane>
+        </el-tabs>
+      </el-col>
+    </el-row>
 
-    <div class="card">
+
+    <div class="card" v-if="ruleForm.compensationMethod == 3">
+      <div class="title">路产损失清单</div>
+      <div style="padding: 0 25px 25px">
+        <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="lossesColumns"
+          :data="lossesInfoData" showFooter :footerMethod="footerMethod">
+
+        </vxe-grid>
+      </div>
+    </div>
+    <div class="card" v-else>
       <div class="title">路产损失清单</div>
       <div style="padding: 0 25px 25px">
         <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns"
@@ -104,7 +127,7 @@
               <el-col :span="8">
                 <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
                   @returnRes="_returnRes" @returnResDel="_returnResDel"
-                  :objParams="{ replaceBtn: true, hideList: true,atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }">
+                  :objParams="{ replaceBtn: true, hideList: true, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }">
                   <span style="color: #087cd4;">上传附件</span>
                 </upload-file>
               </el-col>
@@ -138,7 +161,7 @@
             <el-radio @input="$forceUpdate()" v-model="ruleForm.isQualified" label="0">否</el-radio>
           </el-form-item>
         </el-row>
-        <el-row v-if="ruleForm.isRecover ==1 &&  ruleForm.isQualified == 0">
+        <el-row v-if="ruleForm.isRecover == 1 && ruleForm.isQualified == 0">
           <el-form-item label="是否有整改能力" prop="">
             <el-radio @input="$forceUpdate()" v-model="ruleForm.isRectifyAbility" label="1">是</el-radio>
             <el-radio @input="$forceUpdate()" v-model="ruleForm.isRectifyAbility" label="0">否</el-radio>
@@ -237,6 +260,7 @@ export default {
   components: { newHfysd, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
+      lossesInfoData:[],
       // 在线编辑用来展示的组件
       isComp: '',
       title: "",
@@ -286,7 +310,40 @@ export default {
           align: "center",
         },
       ],
-      footerData: [["合计", "", "", "", "", ""]],
+      lossesColumns: [
+        { type: "seq", title: "序号", align: "center", width: 60 },
+        {
+          title: "名字",
+          field: "name",
+          align: "center",
+        },
+        {
+          title: "单位",
+          field: "unit",
+          align: "center",
+        },
+        {
+          title: "单价",
+          field: "unitPrice",
+          align: "center",
+        },
+        {
+          title: "数量",
+          field: "recoveryCount",
+          align: "center",
+        },
+        {
+          title: "位置",
+          field: "no",
+          align: "center",
+        },
+        {
+          title: "总价(元)",
+          field: "subtotal",
+          align: "center",
+        },
+      ],
+      footerData: [["","合计", "", "", "", "", ""]],
 
       // 文书列表
       documentList: [
@@ -366,6 +423,29 @@ export default {
 
 
   methods: {
+    setLossesInfoData() {
+      let arr = []
+      arr = this.ruleForm.isRecover == 0 ? this.ruleForm.paymentLosses : this.ruleForm.isRecover == 1 ? this.ruleForm.selfRecoverLosses : []
+      this.lossesInfoData = JSON.parse(JSON.stringify(arr))
+      // this.$set(this,'lossesInfoData',JSON.parse(JSON.stringify(arr)))
+    },
+
+    // 导航栏改变
+    handleClick(tab, e) {
+      this.ruleForm.compensationMethodChild = tab.name
+      let currentiIsRecover = '0'
+      // 缴费及自行恢复-缴费
+      if (tab.name == 1) {
+        currentiIsRecover = '0'
+      } else if (tab.name == 2) {
+        // 缴费及自行恢复-自行恢复
+        currentiIsRecover = '1'
+      }
+
+      this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
+      this.setLossesInfoData()
+    },
+
     // 验证提交
     verifySub() {
       let flag = true
@@ -393,6 +473,8 @@ export default {
         doc: this.ruleForm.doc,
         isQualified: this.ruleForm.isQualified,
         isRectifyAbility: this.ruleForm.isRecover == 1 ? this.ruleForm.isRectifyAbility : undefined,
+        compensationMethodChild:this.ruleForm.compensationMethodChild,
+        compensationMethod:this.ruleForm.compensationMethod,
         status,
 
       }
@@ -484,8 +566,11 @@ export default {
       this.ruleForm.isQualified = this.ruleForm.isQualified || '0'
       // 是否自行恢复
       this.ruleForm.isRecover = this.ruleForm.isRecover || '0'
+      this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
       // 是否有能力整改 默认是
       this.ruleForm.isRectifyAbility = this.ruleForm.isRectifyAbility || '1'
+      this.setLossesInfoData()
+      
 
       if (data.doc) {
         let doc = data.doc
@@ -523,7 +608,7 @@ export default {
       this.ruleForm.lossesInfoList?.map((t) => {
         num += Number(t.subtotal);
       });
-      this.footerData[0][5] = num;
+      this.footerData[0][6] = num;
       this.loading = false;
     },
 
@@ -626,6 +711,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.compensation_method_tabs ::v-deep .el-tabs__nav-scroll {
+    display: flex;
+    justify-content: center;
+}
+
 // 在线编辑弹窗样式
 .process_orders_dialog ::v-deep .el-dialog__body {
   padding: 15px 35px;
