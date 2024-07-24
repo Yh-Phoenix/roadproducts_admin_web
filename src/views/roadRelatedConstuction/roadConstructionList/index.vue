@@ -106,36 +106,41 @@
               <span v-hasPermi="['roadRelatedConstuction:roadConstructionList:details']"
                 @click="handleDetail(row, 'info')" class="click-sapn">详情</span>
             </el-col>
-            <el-col :span="6" v-if="row.status == 0 || row.status == 1">
-              <span v-hasPermi="['roadRelatedConstuction:report']" @click="toEdit(row)" class="click-sapn">修改</span>
+            <el-col :span="6">
+              <span v-if="row.status == 0 || row.status == 1" v-hasPermi="['roadRelatedConstuction:report']"
+                @click="toEdit(row)" class="click-sapn">修改</span>
             </el-col>
-            <el-col :span="12" v-if="[0, 1].includes(Number(row.status))">
-              <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
+            <el-col :span="12">
+              <span v-if="[0, 1].includes(Number(row.status))"
+                v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:materialUpload']"
                 @click="toMaterialUploadDetails(row)" class="click-sapn">待材料上传</span>
             </el-col>
 
             <!-- 集团审核 -->
-            <el-col :span="6" v-if="[3].includes(Number(row.status))">
-              <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']"
-                @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
+            <el-col :span="6">
+              <span v-if="[3].includes(Number(row.status))"
+                v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList']" @click="handleDetail(row, 'edit')"
+                class="click-sapn">审核</span>
             </el-col>
 
             <!-- 子集团审核 -->
-            <el-col :span="6" v-if="[2].includes(Number(row.status))">
-              <span v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList2']"
-                @click="handleDetail(row, 'edit')" class="click-sapn">审核</span>
+            <el-col :span="6">
+              <span v-if="[2].includes(Number(row.status))"
+                v-hasPermi="['roadRelatedConstuction:roadConstructionApprovalList2']" @click="handleDetail(row, 'edit')"
+                class="click-sapn">审核</span>
             </el-col>
 
-            <el-col :span="6" v-if="row.status == 5">
-              <span v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
+            <el-col :span="6">
+              <span v-if="row.status == 5" v-hasPermi="['roadRelatedConstuction:fallback']" @click="handleFallback(row)"
                 class="click-sapn">回退</span>
             </el-col>
-            <el-col :span="12" v-if="row.status == 4">
-              <span v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
+            <el-col :span="12">
+              <span v-if="row.status == 4"
+                v-hasPermi="['roadRelatedConstuction:projectMaterialReportingList:licenseUpload']"
                 @click="toLicenseUploadDetails(row)" class="click-sapn">待许可上传</span>
             </el-col>
-            <el-col :span="6" v-if="row.status == 4">
-              <span v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)"
+            <el-col :span="6">
+              <span v-if="row.status == 4" v-hasPermi="['roadRelatedConstuction:return']" @click="handleReturn(row)"
                 class="click-sapn">撤回</span>
             </el-col>
           </template>
@@ -607,6 +612,7 @@ export default {
     //   this.formInline.statusList = this.$route.query.statusList
     // }
 
+
     this.getDptData();
     this.getData();
 
@@ -687,8 +693,14 @@ export default {
       }).then(res => {
         this.$refs['ruleForm2'].resetFields();
         // 默认所属公司为当前用户所在的公司
-        // this.ruleForm.companyName = this.$store.state.user.userInfo.companyName
-        // this.ruleForm.companyId = this.$store.state.user.userInfo.companyId
+
+        let companyId = this.$store.state.user.userInfo.companyId
+        let obj = this.depList.find(t => t.deptId == companyId);
+        if (obj) {
+          this.ruleForm.companyId = obj.deptId
+          this.ruleForm.companyName = obj.deptName
+        }
+
       })
 
 
@@ -915,7 +927,6 @@ export default {
 
     // 获取监管部门集合
     async getRegulatoryDeptList() {
-      console.log(this.$store.state.user.userInfo);
       const res1 = await noFilterDepartmentList(this.$store.state.user.userInfo.companyId)
       this.cascaderKey++
       this.regulatoryDeptList = res1.data
@@ -975,6 +986,9 @@ export default {
     async getDptData() {
       const res = await getDeptListByUser({});
       this.depList = res.data;
+
+
+
     },
     handleDetail(data, type) {
       this.$router.push({
