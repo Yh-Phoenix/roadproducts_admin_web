@@ -307,7 +307,7 @@
             <el-form-item label-width="100px" label="应收金额合计">
               <el-input style="width: 192px" class="w_w" v-model="ruleForm.claimAmount" disabled></el-input>
             </el-form-item>
-          </div> 
+          </div> -->
 
           <div class="table_box" style="padding: 10px 25px 25px;">
             <el-row v-if="!isDisabled">
