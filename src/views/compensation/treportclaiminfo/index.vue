@@ -641,6 +641,7 @@ export default {
         ],
         linkDesc: [{ required: true, message: "请选择", trigger: "change" }],
         locationDesc: [{ required: true, message: "请填写", trigger: "blur" }],
+        eventNumber: [{ required: true, message: "请填写", trigger: "blur" }],
         accidentLocationKm: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
