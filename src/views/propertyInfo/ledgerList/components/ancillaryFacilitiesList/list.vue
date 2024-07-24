@@ -75,7 +75,7 @@
 
       <el-row style="margin: 40px 0 20px;">
         <el-button @click="setAdd" icon="el-icon-plus" type="primary"
-          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button> 
       </el-row>
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
