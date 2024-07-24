@@ -40,10 +40,7 @@
                     <el-col :span="6">
                         事件编号： {{ ruleForm.eventNumber }}
                     </el-col>
-                    <el-col :span="6">
-                        赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
-        2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
-                    </el-col>
+           
                 </el-row>
 
                 <el-row style="margin: 0 35px 15px;">
@@ -58,6 +55,16 @@
                     </el-col>
                     <el-col :span="6">
                         桩号： {{ 'k' + ruleForm.accidentLocationKm + '+' + ruleForm.accidentLocationM }}
+                    </el-col>
+                </el-row>
+
+                <el-row style="margin: 0 35px 15px;">
+                    <el-col :span="6">
+                        事件定性： {{ ruleForm.isEscape == 1 ? '逃逸' : '路赔' }}
+                    </el-col>
+                    <el-col :span="6">
+                        赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
+        2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
                     </el-col>
                 </el-row>
 
@@ -80,7 +87,7 @@
                 </el-col>
             </el-row>
 
-            <div class="card" style="padding: 25px;" v-if="isInfo">
+            <!-- <div class="card" style="padding: 25px;" v-if="isInfo">
                 <el-form-item label="是否逃逸" prop="isEscape">
                     <el-radio v-model="ruleForm.isEscape" disabled label="1">是</el-radio>
                     <el-radio v-model="ruleForm.isEscape" disabled label="0">否</el-radio>
@@ -89,7 +96,7 @@
                     <el-radio v-model="ruleForm.isRecover" disabled label="0">缴费</el-radio>
                     <el-radio v-model="ruleForm.isRecover" disabled label="1">自行恢复</el-radio>
                 </el-form-item>
-            </div>
+            </div> -->
 
             <div class="card" v-if="ruleForm.compensationMethod == 3">
                 <div class="title">路产损失清单</div>
@@ -439,7 +446,7 @@ export default {
                 },
                 {
                     code: "new_zfyj",
-                    label: "高速公路路产赔（补）偿事件赔偿义务人身份证及车辆证件照片",
+                    label: "赔偿义务人身份证及车辆证件照片",
                     state: 0,
                     // 是否缴费
                     isRecover: true,
