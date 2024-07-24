@@ -186,7 +186,8 @@
         </el-row>
 
 
-        <el-row>
+       
+        <el-row v-hasPermi="['organizationManagement:vehicle:positioning']">
           <el-col :span="9">
             <el-form-item label="是否安装定位：" prop="isInstallDevice">
               <el-select v-model="ruleForm.isInstallDevice" clearable placeholder="请选择">

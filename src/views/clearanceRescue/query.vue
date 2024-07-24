@@ -213,13 +213,16 @@
               <el-col :span="8">
                 <el-button type="text" @click="handleDetail(row)">查看</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.status == '6'">
-                <el-button type="text" @click="handlePrint(row)">打印</el-button>
+              <el-col :span="8" >
+                <el-button v-if="[6].includes(Number(row.status))" type="text" @click="handlePrint(row)">打印</el-button>
               </el-col>
+
+
               <el-col :span="8" v-if="row.status == '6'">
                 <el-button type="text" @click="handleFallback(row)"
                   v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
               </el-col>
+
               <el-col :span="8" v-if="[0, 1, 2, 3, 4, 7,].includes(Number(row.status))">
                 <el-button type="text" @click="handleEdit(row)">修改</el-button>
               </el-col>
