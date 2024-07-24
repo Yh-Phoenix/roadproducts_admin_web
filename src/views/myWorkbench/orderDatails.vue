@@ -198,7 +198,7 @@
 
             <el-row style="padding: 10px 20px 20px;" v-else>
                 <div>
-                    {{ detailInfo.patrolNotAddTime }} 该调度任务无需派发机动巡查工单- {{ detailInfo.patrolNotAddReason }}
+                    {{ detailInfo.patrolNotAddTime }} 该调度任务无需派发调度巡查工单- {{ detailInfo.patrolNotAddReason }}
 
                 </div>
             </el-row>
