@@ -40,6 +40,10 @@
                     <el-col :span="6">
                         事件编号： {{ ruleForm.eventNumber }}
                     </el-col>
+                    <el-col :span="6">
+                        赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
+        2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
+                    </el-col>
                 </el-row>
 
                 <el-row style="margin: 0 35px 15px;">
@@ -64,6 +68,17 @@
                 </el-row>
             </div>
 
+            <el-row v-if=" ruleForm.payoutStatus != 1 && ruleForm.compensationMethod == 3" style="display: flex;justify-content: center;">
+                <el-col :span="6">
+                    <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
+                        @tab-click="handleClick">
+                        <el-tab-pane :disabled="![1, 2  ].includes(Number(ruleForm.completeStatus))" label="缴费"
+                            name="1"></el-tab-pane>
+                        <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus1))" label="自行恢复" name="2"></el-tab-pane>
+                    </el-tabs>
+                </el-col>
+            </el-row>
+
             <div class="card" style="padding: 25px;" v-if="isInfo">
                 <el-form-item label="是否逃逸" prop="isEscape">
                     <el-radio v-model="ruleForm.isEscape" disabled label="1">是</el-radio>
@@ -75,7 +90,16 @@
                 </el-form-item>
             </div>
 
-            <div class="card">
+            <div class="card" v-if="ruleForm.compensationMethod == 3">
+                <div class="title">路产损失清单</div>
+                <div style="padding: 0 25px 25px">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="lossesColumns"
+                        :data="lossesInfoData" showFooter :footerMethod="footerMethod">
+                        
+                    </vxe-grid>
+                </div>
+            </div>
+            <div class="card" v-else>
                 <div class="title">路产损失清单</div>
                 <div style="padding: 0 25px 25px">
                     <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns"
@@ -248,8 +272,46 @@ import pdf from 'vue-pdf'
 import moment from 'moment';
 export default {
     components: { VueOfficeDocx, VueOfficeExcel, pdf },
+    watch: {
+        'ruleForm.compensationMethod': {
+            deep: true,
+            handler(newValue, oldValue) {
+                // 由于isRecover字段已经删掉了  需要根据新增的compensationMethod(赔偿方式)去加一个isRecover
+                let currentiIsRecover = '0'
+                switch (newValue) {
+                    case '1':
+                        currentiIsRecover = '0'
+                        break;
+                    case '2':
+                        currentiIsRecover = '1'
+                        break;
+                    case '3':
+                        // 缴费及自行恢复-缴费
+                        if (this.ruleForm.compensationMethodChild == 1) {
+                            currentiIsRecover = '0'
+                        } else if (this.ruleForm.compensationMethodChild == 2) {
+                            // 缴费及自行恢复-自行恢复
+                            currentiIsRecover = '1'
+                        }
+
+                        break;
+
+                    default:
+                        break;
+                }
+
+                this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
+
+
+            },
+        },
+
+
+    },
+
     data() {
         return {
+            lossesInfoData: [],
             allDoc: {},
             parmas: {
                 id: '',
@@ -324,7 +386,40 @@ export default {
                     align: "center",
                 },
             ],
-            footerData: [["合计", "", "", "", "", ""]],
+            lossesColumns:[
+                { type: "seq", title: "序号", align: "center", width: 60 },
+                {
+                    title: "名字",
+                    field: "name",
+                    align: "center",
+                },
+                {
+                    title: "单位",
+                    field: "unit",
+                    align: "center",
+                },
+                {
+                    title: "单价",
+                    field: "unitPrice",
+                    align: "center",
+                },
+                {
+                    title: "数量",
+                    field: "recoveryCount",
+                    align: "center",
+                },
+                {
+                    title: "位置",
+                    field: "no",
+                    align: "center",
+                },
+                {
+                    title: "总价(元)",
+                    field: "subtotal",
+                    align: "center",
+                },
+            ],
+            footerData: [["", "合计", "", "", "", "", ""]],
             // 缴费文书列表
             documentList: [
                 {
@@ -562,6 +657,7 @@ export default {
         };
     },
     computed: {
+
         // 处理文书显示问题
         currentDocList() {
             let arr = this.documentList.filter(t => t.isShow)
@@ -621,6 +717,26 @@ export default {
     },
 
     methods: {
+        setLossesInfoData() {
+            let arr = []
+            arr = this.ruleForm.isRecover == 0 ? this.ruleForm.paymentLosses : this.ruleForm.isRecover == 1 ? this.ruleForm.selfRecoverLosses : []
+            this.lossesInfoData = JSON.parse(JSON.stringify(arr))
+        },
+        // 导航栏改变
+        handleClick(tab, e) {
+            this.ruleForm.compensationMethodChild = tab.name
+            let currentiIsRecover = '0'
+            // 缴费及自行恢复-缴费
+            if (tab.name == 1) {
+                currentiIsRecover = '0'
+            } else if (tab.name == 2) {
+                // 缴费及自行恢复-自行恢复
+                currentiIsRecover = '1'
+            }
+
+            this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
+            this.setLossesInfoData()
+        },
         tabClick(e) {
             if (!e.isClick) return
             this.activeName = e.id
@@ -652,6 +768,8 @@ export default {
 
 
                     this.parmas.id = this.ruleForm.id;
+                    this.parmas.compensationMethodChild = this.ruleForm.compensationMethodChild;
+                    this.parmas.compensationMethod = this.ruleForm.compensationMethod;
 
 
                     // 1-路赔办结、2-路赔缴费、3-路赔验收
@@ -718,7 +836,8 @@ export default {
             this.ruleForm.isEscape = data.isEscape || '0'
             // 是否自行恢复
             this.ruleForm.isRecover = data.isRecover || '0'
-
+            this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
+            this.setLossesInfoData()
             if (data.doc) {
                 let doc = data.doc
 
@@ -760,7 +879,7 @@ export default {
             this.ruleForm.lossesInfoList?.map((t) => {
                 num += Number(t.subtotal);
             });
-            this.footerData[0][5] = num + '元';
+            this.footerData[0][6] = num + '元';
             this.loading = false
 
         },
@@ -844,6 +963,11 @@ export default {
 
 
 <style lang="scss" scoped>
+.compensation_method_tabs ::v-deep .el-tabs__nav-scroll {
+    display: flex;
+    justify-content: center;
+}
+
 // 在线编辑弹窗样式
 .process_orders_dialog ::v-deep .el-dialog__body {
     padding: 15px 35px;

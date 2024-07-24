@@ -65,121 +65,7 @@
                         </el-button>
                     </el-row>
 
-                    <!-- <table class="el_table" border>
-                        <thead>
-                            <tr>
-                                <th>序号</th>
-                                <th>路产名称</th>
-                                <th>总数量</th>
-                                <th>单价(元)</th>
-                                <th>位置</th>
-                                <th>单位</th>
-                                <th>恢复数量</th>
-                                <th>小计（元）</th>
-                                <th>备注</th>
-                                <th>操作</th>
-                            </tr>
-                        </thead>
-                        <tbody v-if="ruleForm.isRecover == 0">
-                            <tr v-for="(t, index) in lossesInfoListForm.paymentLosses" :key="index + Date.now()">
-                                <td class='center'>{{ index + 1 }}</td>
-                                <td class='center'>
-                                    <div>
-                                        <el-select clearable @change="lossesNameChange($event, index)" v-model="t.name"
-                                            placeholder="请选择">
-                                            <el-option v-for="(item, i) in currentLossesInfoList" :key="item.id"
-                                                :label="item.name" :value="item.name">
-                                            </el-option>
-                                        </el-select>
-
-                                    </div>
-                                </td>
-                                <td class='center'>{{ t.count }}</td>
-                                <td class='center'>{{ t.unitPrice }}</td>
-                                <td class='center'>{{ t.no }}</td>
-                                <td class='center'>{{ t.unit }}</td>
-                                <td class='center'>
-                                    <div>
-                                        <el-input style="width: 150px;" oninput="value=value.replace(/[^0-9]/g,'')"
-                                            @change="changErecoveryCount($event, t, index)" placeholder="请输入"
-                                            v-model="t.recoveryCount">
-                                        </el-input>
-                                    </div>
-                                </td>
-                                <td class='center'>{{ t.subtotal }}</td>
-                                <td class='center'>{{ t.remark }}</td>
-                                <td class='center'>
-                                    <el-button size="small" type="text" @click="delLossesInfoList(index)">
-                                        删除
-                                    </el-button>
-                                </td>
-                            </tr>
-
-                            <tr v-if="lossesInfoListForm.paymentLosses && lossesInfoListForm.paymentLosses.length > 0">
-                                <td></td>
-                                <td class='center'>合计（元）</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class='center'>{{ totalCount }}</td>
-                                <td></td>
-                            </tr>
-
-                        </tbody>
-                        <tbody v-if="ruleForm.isRecover == 1">
-                            <tr v-for="(t, index) in lossesInfoListForm.selfRecoverLosses" :key="index + Date.now()">
-                                <td class='center'>{{ index + 1 }}</td>
-                                <td class='center'>
-                                    <div>
-                                        <el-select clearable @change="lossesNameChange($event, index)" v-model="t.name"
-                                            placeholder="请选择">
-                                            <el-option v-for="(item, i) in currentLossesInfoList" :key="item.id"
-                                                :label="item.name" :value="item.name">
-                                            </el-option>
-                                        </el-select>
-
-                                    </div>
-                                </td>
-                                <td class='center'>{{ t.count }}</td>
-                                <td class='center'>{{ t.unitPrice }}</td>
-                                <td class='center'>{{ t.no }}</td>
-                                <td class='center'>{{ t.unit }}</td>
-                                <td class='center'>
-                                    <div>
-                                        <el-input style="width: 150px;" oninput="value=value.replace(/[^0-9]/g,'')"
-                                            @change="changErecoveryCount($event, t, index)" placeholder="请输入"
-                                            v-model="t.recoveryCount">
-                                        </el-input>
-                                    </div>
-                                </td>
-                                <td class='center'>{{ t.subtotal }}</td>
-                                <td class='center'>{{ t.remark }}</td>
-                                <td class='center'>
-                                    <el-button size="small" type="text" @click="delLossesInfoList(index)">
-                                        删除
-                                    </el-button>
-                                </td>
-                            </tr>
-
-                            <tr
-                                v-if="lossesInfoListForm.selfRecoverLosses && lossesInfoListForm.selfRecoverLosses.length > 0">
-                                <td></td>
-                                <td class='center'>合计（元）</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class='center'>{{ totalCount }}</td>
-                                <td></td>
-                            </tr>
-
-                        </tbody>
-                    </table> -->
-
-                    <el-table :key="rendertable" show-summary :summary-method="getSummaries"
+                    <el-table :key="rendertable"
                         :data="ruleForm.isRecover == 0 ? lossesInfoListForm.paymentLosses : ruleForm.isRecover == 1 ? lossesInfoListForm.selfRecoverLosses : []"
                         border stripe>
                         <el-table-column width="50px" type="index" label="序号" align="center" />
@@ -196,11 +82,11 @@
                                 </el-form-item>
                             </template>
                         </el-table-column>
-                        <el-table-column label="总数量" align="center" prop="count" />
-                        <el-table-column label="单价(元)" align="center" prop="unitPrice" />
-                        <el-table-column label="位置" align="center" prop="no" />
-                        <el-table-column label="单位" align="center" prop="unit" />
-                        <el-table-column label="恢复数量" align="center" prop="recoveryCount">
+                        <el-table-column width="100px" label="总数量" align="center" prop="count" />
+                        <el-table-column width="100px" label="单价(元)" align="center" prop="unitPrice" />
+                        <el-table-column width="100px" label="位置" align="center" prop="no" />
+                        <el-table-column width="100px" label="单位" align="center" prop="unit" />
+                        <el-table-column width="150px" label="恢复数量" align="center" prop="recoveryCount">
                             <template slot-scope="scope">
                                 <el-form-item label-width="0px">
                                     <el-input oninput="value=value.replace(/[^0-9]/g,'')"
@@ -210,13 +96,13 @@
                                 </el-form-item>
                             </template>
                         </el-table-column>
-                        <el-table-column label="小计（元）" align="center" prop="subtotal">
+                        <el-table-column width="150px" label="小计（元）" align="center" prop="subtotal">
                             <template slot-scope="scope">
                                 {{ Number(scope.row.recoveryCount) * Number(scope.row.unitPrice) }}
                             </template>
                         </el-table-column>
-                        <el-table-column label="备注" align="center" prop="remark" />
-                        <el-table-column width="80px" label="操作" align="center" prop="">
+                        <el-table-column width="150px" label="备注" align="center" prop="remark" />
+                        <el-table-column width="73px" label="操作" align="center" prop="">
                             <template slot-scope="scope">
                                 <el-button size="small" type="text" @click="delLossesInfoList(scope.$index)">
                                     删除
@@ -224,6 +110,24 @@
                             </template>
                         </el-table-column>
                     </el-table>
+
+                    <table class="el_table" border>
+
+                        <tr>
+                            <td style="width: 50px;"></td>
+                            <td class="center" style="width: 300px;">合计（元）</td>
+                            <td style="width: 100px;"></td>
+                            <td style="width: 100px;"></td>
+                            <td style="width: 100px;"></td>
+                            <td style="width: 100px;"></td>
+                            <td style="width: 150px;"></td>
+                            <td class="center" style="width: 150px;"> {{ totalCount }}</td>
+                            <td style="width: 150px;"></td>
+                            <td style="width: 73px;"></td>
+                        </tr>
+
+                    </table>
+
                 </el-form>
                 <div style="display: flex;justify-content: center;margin: 25px 0;">
                     <el-button @click="lossesInfoListDialog = false">返回</el-button>
@@ -429,6 +333,7 @@ export default {
     components: { newTyjl, newHfsqs, newHftzd, newKyjl, newPcxy, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
     data() {
         return {
+            totalCount: 0,
             currentLossesInfoList: [],
             lossesInfoListForm: {
                 paymentLosses: [],
@@ -658,20 +563,6 @@ export default {
 
 
     computed: {
-        totalCount() {
-            let num = 0
-            if (this.ruleForm.isRecover == 0) {
-                this.lossesInfoListForm.paymentLosses?.map(t => {
-                    num += Number(t.recoveryCount) * Number(t.unitPrice)
-                })
-            } else if (this.ruleForm.isRecover == 1) {
-                this.lossesInfoListForm.selfRecoverLosses?.map(t => {
-                    num += Number(t.recoveryCount) * Number(t.unitPrice)
-                })
-            }
-
-            return num
-        },
 
         // currentLossesInfoList() {
         //     let arr = []
@@ -792,13 +683,26 @@ export default {
 
         changErecoveryCount(e, row) {
 
+
             // 最大恢复数量
             let obj = this.currentLossesInfoList.find(t => t.name == row.name)
 
-
-            if (obj.count < e) {
+            if (Number(obj.count) < Number(e)) {
+                this.$set(row, 'recoveryCount', obj.count)
                 this.$message.warning('当前路产恢复数量不能大于' + obj.count)
             }
+            this.totalCount = 0
+            if (this.ruleForm.isRecover == 0) {
+                this.lossesInfoListForm.paymentLosses.map(t => {
+                    this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                })
+            } else if (this.ruleForm.isRecover == 1) {
+                this.lossesInfoListForm.selfRecoverLosses.map(t => {
+                    this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                })
+            }
+
+
             this.rendertable = !this.rendertable   //更新key的值
 
 
@@ -807,14 +711,20 @@ export default {
 
         openLossesDialog() {
             this.lossesInfoListDialog = true
-            this.lossesInfoListForm.paymentLosses = this.ruleForm.paymentLosses?.map(t => {
+            let arr1 = []
+            let arr2 = []
+            arr1 = this.ruleForm.paymentLosses?.map(t => {
                 t.id = Math.random() * 1000 + Date.now()
                 return t
             })
-            this.lossesInfoListForm.selfRecoverLosses = this.ruleForm.selfRecoverLosses?.map(t => {
+            arr2 = this.ruleForm.selfRecoverLosses?.map(t => {
                 t.id = Math.random() * 1000 + Date.now()
                 return t
             })
+
+            this.lossesInfoListForm.paymentLosses = arr1 && arr1.length > 0 ? JSON.parse(JSON.stringify(arr1)) : []
+            this.lossesInfoListForm.selfRecoverLosses = arr2 && arr2.length > 0 ? JSON.parse(JSON.stringify(arr2)) : []
+
         },
 
         // 选择路产名称
@@ -837,7 +747,7 @@ export default {
             if (this.ruleForm.isRecover == 0) {
                 this.lossesInfoListForm.paymentLosses = this.lossesInfoListForm.paymentLosses.filter((t, i) => index != i)
             } else if (this.ruleForm.isRecover == 1) {
-                this.lossesInfoListForm.paymentLosses = this.lossesInfoListForm.selfRecoverLosses.filter((t, i) => index != i)
+                this.lossesInfoListForm.selfRecoverLosses = this.lossesInfoListForm.selfRecoverLosses.filter((t, i) => index != i)
             }
         },
         addLosses() {
@@ -851,7 +761,7 @@ export default {
                 remark: '',
                 subtotal: 0,
                 unit: '',
-                unitPrice: 0
+                unitPrice: 0,
             }
             if (this.ruleForm.isRecover == 0) {
                 this.lossesInfoListForm.paymentLosses = this.lossesInfoListForm.paymentLosses || []
@@ -898,7 +808,8 @@ export default {
                 paymentLosses: this.lossesInfoListForm.paymentLosses,
                 selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
                 compensationMethod: this.ruleForm.compensationMethod,
-                status: 0
+                status: 0,
+                claimAmount:this.totalCount
             }
             submitDoc(params).then(res => {
                 if (res.code == 200) {
@@ -926,6 +837,7 @@ export default {
                 type: 1,
                 doc: this.ruleForm.doc,
                 compensationMethod: this.ruleForm.compensationMethod,
+                compensationMethodChild: this.ruleForm.compensationMethodChild,
                 status,
             }
             submitDoc(parmas).then(res => {
@@ -1085,6 +997,38 @@ export default {
 
         },
 
+        //底部合计2
+        getSummaries2(param) {
+            const { columns, data, row } = param;
+            if (!data || !columns) {
+                return
+            }
+            const sums = {};
+            columns?.forEach((column, index) => {
+                if (index === 1) {
+                    sums[index] = '合计（元）';
+                    return;
+                }
+                const values = data?.map(item => Number(item[column.property]));
+                if (column.label == "小计（元）") {
+                    if (!values.every(value => isNaN(value))) {
+                        sums[index] = values.reduce((prev, curr) => {
+                            const value = Number(curr);
+                            if (!isNaN(value)) {
+                                return prev + curr;
+                            } else {
+                                return prev;
+                            }
+                        }, 0);
+                        // sums[index] += ' kg';
+                    } else {
+                        // sums[index] = 'N/A';
+                    }
+                }
+            });
+            return sums;
+        },
+
         //底部合计
         getSummaries(param) {
             const { columns, data } = param;
@@ -1092,7 +1036,7 @@ export default {
                 return
             }
             const sums = {};
-            columns.forEach((column, index) => {
+            columns?.forEach((column, index) => {
                 if (index === 1) {
                     sums[index] = '合计（元）';
                     return;

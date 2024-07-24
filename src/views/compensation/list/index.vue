@@ -188,7 +188,7 @@
             <div v-else>
               <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
                 v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
-                :title=" (row.acceptanceStatus == 1 ? '待审核' : '已审核')">
+                :title="(row.acceptanceStatus == 1 ? '待审核' : '已审核')">
                 已验收</div>
               <!-- 未验收 没有标题 -->
               <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>未验收
@@ -214,12 +214,12 @@
             <el-row>
 
               <el-col :span="6">
-                <span :style="{ color: row.completeStatus != 2 ? '#1d8abb' : undefined }" @click="toPages(row, true)"
-                  class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
+                <span :style="{ color: (row.compensationMethod != 3 && row.completeStatus != 2) || (row.compensationMethod == 3 && (row.completeStatus != 2 || row.completeStatus1 != 2)) ? '#1d8abb' : undefined }"
+                  @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
               </el-col>
               <el-col :span="6">
                 <span @click="toCompletionPages(row)"
-                  :style="{ color: [0, 3, '0', '3'].includes(row.completeStatus) ? '#1d8abb' : undefined }"
+                  :style="{ color: [0, 3].includes(Number(row.completeStatus)) || [0, 3].includes(Number(row.completeStatus1)) ? '#1d8abb' : undefined }"
                   class="click-sapn" v-hasPermi="['compensation:fileUpload']">办结</span>
               </el-col>
 
@@ -854,7 +854,8 @@ export default {
     },
 
     toCompletionPages(data) {
-      if (![0, 3, '0', '3'].includes(data.completeStatus)) {
+      
+      if (![0, 3].includes(Number(data.completeStatus)) && ![0, 3].includes(Number(data.completeStatus1))) {
         return
       }
       this.$router.push({
