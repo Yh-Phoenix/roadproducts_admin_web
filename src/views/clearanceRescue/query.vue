@@ -48,12 +48,12 @@
               <el-option v-for="item in isEmptyList" :key="item.id" :label="item.label" :value="item.val"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="" prop="isChargeFees">
+          <!-- <el-form-item label="" prop="isChargeFees">
             <el-select v-model="formInline.isChargeFees" clearable placeholder="是否收取费用">
               <el-option v-for="item in isChargeFeesList" :key="item.id" :label="item.label"
                 :value="item.val"></el-option>
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item label="" prop="wreckerNumber">
             <el-input v-model="formInline.wreckerNumber" placeholder="请输入清障车牌号" clearable />
           </el-form-item>
@@ -199,7 +199,7 @@
           </template>
           <template #sumConsumeTime="{ row }">
             <span>
-              {{ timeToMinutes(row.yjsTime, row.incomingCallDate) }}
+              {{ timeToMinutes(row.yjsTime, row.singDate) }}
               <!-- {{ row.sumConsumeTime ? row.sumConsumeTime  : '0' }} -->
             </span>
           </template>
@@ -213,7 +213,7 @@
               <el-col :span="8">
                 <el-button type="text" @click="handleDetail(row)">查看</el-button>
               </el-col>
-              <el-col :span="8" >
+              <el-col :span="8">
                 <el-button v-if="[6].includes(Number(row.status))" type="text" @click="handlePrint(row)">打印</el-button>
               </el-col>
 
@@ -256,8 +256,7 @@
               </el-col>
               <el-col :span="8"
                 v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
-                <el-button v-hasPermi="['clearanceRescue:query:isChargeFees']" type="text"
-                  @click="handleUpdateFree(row)">更新费用</el-button>
+                <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
               </el-col>
               <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
                 <el-button @click="toEdit(row)" type="text">回访</el-button>
@@ -276,12 +275,12 @@
           </template>
           <!-- 是否收取费用 -->
           <template #free="{ row }">
-            
+
             <p v-for="t in row.rescueCostList" :key="t.id + t.carOwnerPlate">
-               {{ t.carOwnerPlate }}:{{ t.isChargeFees == 1 ? '是' : t.isChargeFees == 2 ? '否' : '-' }}
+              {{ t.carOwnerPlate }}:{{ t.isChargeFees == 1 ? '是' : t.isChargeFees == 2 ? '否' : '-' }}
             </p>
 
-            <p v-if="!row.rescueCostList||row.rescueCostList.length==0">-</p>
+            <p v-if="!row.rescueCostList || row.rescueCostList.length == 0">-</p>
           </template>
 
           <!-- 是否补录 -->
@@ -345,17 +344,18 @@
 
           <el-form ref="FreeArr" :model="FreeArr" label-width="140px">
 
-            <el-form-item label="是否收取费用">
-              <el-radio v-model="FreeArr.isChargeFees" :label="Number(1)">是</el-radio>
-              <el-radio v-model="FreeArr.isChargeFees" :label="Number(2)">否</el-radio>
-            </el-form-item>
-            <el-form-item label="未收取费用原因：" prop="notChargeFeesReason"
-              :rules="{ required: true, message: '请输入未收取费用原因', trigger: 'blur' }" v-if="FreeArr.isChargeFees == 2"
-              key="notChargeFeesReason">
-              <el-input v-model="FreeArr.notChargeFeesReason" type="textarea" placeholder="请输入" />
-            </el-form-item>
+
             <div v-for="(item, index) in FreeArr.rescueCostList" :key="index">
               <div class="B_R_title">被救援车辆 | {{ item.carOwnerPlate }}</div>
+              <el-form-item label="是否收取费用">
+                <el-radio v-model="item.isChargeFees" :label="Number(1)">是</el-radio>
+                <el-radio v-model="item.isChargeFees" :label="Number(2)">否</el-radio>
+              </el-form-item>
+              <el-form-item label="未收取费用原因：" prop="notChargeFeesReason"
+                :rules="{ required: true, message: '请输入未收取费用原因', trigger: 'blur' }" v-if="item.isChargeFees == 2"
+                key="notChargeFeesReason">
+                <el-input v-model="item.notChargeFeesReason" type="textarea" placeholder="请输入" />
+              </el-form-item>
               <el-form-item label="清障救援费用" :prop="'rescueCostList[' + index + '].baseCost'"
                 :rules="{ required: true, message: '请输入清障救援费用', trigger: 'blur' }">
                 <el-input style="width: 450px;" v-model="item.baseCost" @input="clearFreeChange(index)"><i slot="suffix"
@@ -1635,8 +1635,12 @@ export default {
       res.rows.forEach((item) => {
         // 处理清障救援费用
         item.qzfwfTotal = 0
+        item.isChargeFees = 1
         item.rescueCostList.map(t => {
           item.qzfwfTotal += t.totalCost ? Number(t.totalCost) : 0
+          if (t.isChargeFees == 2) {
+            item.isChargeFees = 2
+          }
         })
 
         // if (item.rescueType != 2) {
@@ -1870,7 +1874,7 @@ export default {
 .B_R_title {
   position: relative;
   font-weight: 900;
-  width: 170px;
+  width: 190px;
   height: 32px;
   line-height: 32px;
   text-align: center;
