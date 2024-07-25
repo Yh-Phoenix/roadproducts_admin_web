@@ -3,7 +3,7 @@
   <div class="app-container" v-loading="table.loading">
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
-        <el-form-item label="公司名称" prop="companyId">
+        <!-- <el-form-item label="公司名称" prop="companyId">
           <el-select v-model="formInline.companyId" clearable placeholder="请选择">
             <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
           </el-select>
@@ -13,10 +13,10 @@
         </el-form-item>
         <el-form-item>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item>
+        </el-form-item> -->
       </el-form>
       <el-row>
-        <el-button type="primary" @click="exportReport()">导出报表<i class="el-icon-arrow-right"></i></el-button>
+        <el-button style="float: right" type="primary" @click="exportReport()">导出报表<i class="el-icon-arrow-right"></i></el-button>
       </el-row>
     </div>
     <!-- 表格数据 -->

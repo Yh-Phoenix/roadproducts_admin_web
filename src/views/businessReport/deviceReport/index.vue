@@ -5,7 +5,7 @@
     <div class="params">
       <el-form :inline="true" ref="ruleForm" :model="formInline">
 
-        <el-form-item label="公司类型" prop="companyId" v-show="!isShow">
+        <!-- <el-form-item label="公司类型" prop="companyId" v-show="!isShow">
           <el-select v-model="companyType" clearable placeholder="请选择" :disabled="isShow"
             @change="value => depTypeChange(value, 'type')">
             <el-option v-for="item in depType" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
@@ -43,9 +43,9 @@
         </el-form-item>
         <el-form-item>
           <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item>
+        </el-form-item> -->
       </el-form>
-      <el-row>
+      <el-row >
         <el-button type="primary" @click="exportReport()">导出报表<i class="el-icon-arrow-right"></i></el-button>
       </el-row>
     </div>
