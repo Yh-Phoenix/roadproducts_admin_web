@@ -272,7 +272,7 @@
         </el-row> -->
 
 
-        <el-table :data="detailInfo.auditRecordList" border height="500">
+        <el-table :data="detailInfo.auditRecordList" border max-height="500">
 
           <el-table-column prop="processTime" label="操作时间" align="center">
           </el-table-column>

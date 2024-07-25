@@ -504,7 +504,7 @@ export default {
           field: "companyName",
           align: "center",
           fixed: "left",
-          width: 200,
+          width: 150,
         },
         {
           title: "监管中队",
@@ -525,7 +525,7 @@ export default {
           field: "typeDesc",
           align: "center",
           fixed: "left",
-          width: 150,
+          width: 120,
         },
         {
           title: "赔(补)偿收入（万元）",
@@ -575,7 +575,7 @@ export default {
           title: "所属阶段",
           field: "phaseTypeDesc",
           align: "center",
-          width: 160,
+          width: 120,
         },
 
         {
