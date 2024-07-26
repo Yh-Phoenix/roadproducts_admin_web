@@ -260,16 +260,26 @@ export default {
                     },
                     {
                         seq: 6,
-                        gsName: '路桥隰吉（离隰）公司',
+                        gsName: '路桥隰吉公司',
                         ddNum: 0,
                         lbNum: 0,
-                        zdNum: 4,
+                        zdNum: 2,
                         zdzbNum: 19,
                         qzNum: 7,
                         id: 10197
                     },
                     {
                         seq: 7,
+                        gsName: '路桥离隰公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 2,
+                        zdzbNum: 0,
+                        qzNum: 0,
+                        id: 10270
+                    },
+                    {
+                        seq: 8,
                         gsName: '交投集团晋焦公司',
                         ddNum: 1,
                         lbNum: 22,
@@ -279,7 +289,7 @@ export default {
                         id: 10207
                     },
                     {
-                        seq: 8,
+                        seq: 9,
                         gsName: '交投集团忻阜公司',
                         ddNum: 1,
                         lbNum: 9,
@@ -289,7 +299,7 @@ export default {
                         id: 10209
                     },
                     {
-                        seq: 9,
+                        seq: 10,
                         gsName: '交投集团长晋公司',
                         ddNum: 1,
                         lbNum: 14,
@@ -299,7 +309,7 @@ export default {
                         id: 10205
                     },
                     {
-                        seq: 10,
+                        seq: 11,
                         gsName: '交投集团高新公司',
                         ddNum: 1,
                         lbNum: 13,
@@ -309,7 +319,7 @@ export default {
                         id: 10214
                     },
                     {
-                        seq: 11,
+                        seq: 12,
                         gsName: '交投集团太长公司',
                         ddNum: 1,
                         lbNum: 9,
@@ -319,7 +329,7 @@ export default {
                         id: 10149
                     },
                     {
-                        seq: 12,
+                        seq: 13,
                         gsName: '交投黎霍公司',
                         ddNum: 1,
                         lbNum: 0,
@@ -329,7 +339,7 @@ export default {
                         id: 10283
                     },
                     {
-                        seq: 13,
+                        seq: 14,
                         gsName: '高速集团吕梁环城公司',
                         ddNum: 1,
                         lbNum: 12,
@@ -339,7 +349,7 @@ export default {
                         id: 10248
                     },
                     {
-                        seq: 14,
+                        seq: 15,
                         gsName: '高速集团朔神公司',
                         ddNum: 0,
                         lbNum: 0,
@@ -349,7 +359,7 @@ export default {
                         id: 10247
                     },
                     {
-                        seq: 15,
+                        seq: 16,
                         gsName: '高速集团大成公司',
                         ddNum: 1,
                         lbNum: 11,
@@ -377,7 +387,8 @@ export default {
                         qzNum: 414,
                         type: 2
                     },
-                ],
+                ]
+,
 
 
             },
@@ -393,307 +404,318 @@ export default {
 
         this.selectData = this.table.datas.filter(t => t.type != 2)
         this.datas2 = [
-            {
-                seq: 1,
-                gsName: '大同公司',
-                ddNum: 1,
-                lbNum: 21,
-                zdNum: 13,
-                zdzbNum: 191,
-                qzNum: 79,
-                id: 10030
-            },
-            {
-                seq: 2,
-                gsName: '朔州公司',
-                ddNum: 1,
-                lbNum: 7,
-                zdNum: 7,
-                zdzbNum: 120,
-                qzNum: 25,
-                id: 10031
+                    {
+                        seq: 1,
+                        gsName: '大同公司',
+                        ddNum: 1,
+                        lbNum: 21,
+                        zdNum: 13,
+                        zdzbNum: 191,
+                        qzNum: 79,
+                        id: 10030
+                    },
+                    {
+                        seq: 2,
+                        gsName: '朔州公司',
+                        ddNum: 1,
+                        lbNum: 7,
+                        zdNum: 7,
+                        zdzbNum: 120,
+                        qzNum: 25,
+                        id: 10031
 
-            },
-            {
-                seq: 3,
-                gsName: '忻州公司',
-                ddNum: 1,
-                lbNum: 4,
-                zdNum: 10,
-                zdzbNum: 216,
-                qzNum: 49,
-                id: 10008
-            },
-            {
-                seq: 4,
-                gsName: '吕梁北公司',
-                ddNum: 1,
-                lbNum: 7,
-                zdNum: 6,
-                zdzbNum: 85,
-                qzNum: 10,
-                id: 10032
-            },
-            {
-                seq: 5,
-                gsName: '吕梁南公司',
-                ddNum: 1,
-                lbNum: 7,
-                zdNum: 3,
-                zdzbNum: 71,
-                qzNum: 9,
-                id: 10033
-            },
-            {
-                seq: 6,
-                gsName: '中部公司',
-                ddNum: 1,
-                lbNum: 25,
-                zdNum: 11,
-                zdzbNum: 155,
-                qzNum: 22,
-                id: 10002
-            },
-            {
-                seq: 7,
-                gsName: '太旧公司',
-                ddNum: 1,
-                lbNum: 8,
-                zdNum: 7,
-                zdzbNum: 138,
-                qzNum: 0,
-                id: 10034
-            },
-            {
-                seq: 8,
-                gsName: '临汾北公司',
-                ddNum: 1,
-                lbNum: 10,
-                zdNum: 5,
-                zdzbNum: 57,
-                qzNum: 6,
-                id: 10035
-            },
-            {
-                seq: 9,
-                gsName: '临汾南公司',
-                ddNum: 1,
-                lbNum: 6,
-                zdNum: 5,
-                zdzbNum: 62,
-                qzNum: 20,
-                id: 10036
-            },
-            {
-                seq: 10,
-                gsName: '长治公司',
-                ddNum: 1,
-                lbNum: 5,
-                zdNum: 5,
-                zdzbNum: 84,
-                qzNum: 15,
-                id: 203
-            },
-            {
-                seq: 11,
-                gsName: '晋城公司',
-                ddNum: 1,
-                lbNum: 6,
-                zdNum: 6,
-                zdzbNum: 81,
-                qzNum: 19,
-                id: 10038
-            },
-            {
-                seq: 12,
-                gsName: '运城公司',
-                ddNum: 1,
-                lbNum: 6,
-                zdNum: 13,
-                zdzbNum: 244,
-                qzNum: 40,
-                id: 10040
-            },
-            {
-                gsName: '小计',
-                ddNum: 12,
-                lbNum: 112,
-                zdNum: 91,
-                zdzbNum: 1505,
-                qzNum: 294,
-                type: 2
-            },
+                    },
+                    {
+                        seq: 3,
+                        gsName: '忻州公司',
+                        ddNum: 1,
+                        lbNum: 4,
+                        zdNum: 10,
+                        zdzbNum: 216,
+                        qzNum: 49,
+                        id: 10008
+                    },
+                    {
+                        seq: 4,
+                        gsName: '吕梁北公司',
+                        ddNum: 1,
+                        lbNum: 7,
+                        zdNum: 6,
+                        zdzbNum: 85,
+                        qzNum: 10,
+                        id: 10032
+                    },
+                    {
+                        seq: 5,
+                        gsName: '吕梁南公司',
+                        ddNum: 1,
+                        lbNum: 7,
+                        zdNum: 3,
+                        zdzbNum: 71,
+                        qzNum: 9,
+                        id: 10033
+                    },
+                    {
+                        seq: 6,
+                        gsName: '中部公司',
+                        ddNum: 1,
+                        lbNum: 25,
+                        zdNum: 11,
+                        zdzbNum: 155,
+                        qzNum: 22,
+                        id: 10002
+                    },
+                    {
+                        seq: 7,
+                        gsName: '太旧公司',
+                        ddNum: 1,
+                        lbNum: 8,
+                        zdNum: 7,
+                        zdzbNum: 138,
+                        qzNum: 0,
+                        id: 10034
+                    },
+                    {
+                        seq: 8,
+                        gsName: '临汾北公司',
+                        ddNum: 1,
+                        lbNum: 10,
+                        zdNum: 5,
+                        zdzbNum: 57,
+                        qzNum: 6,
+                        id: 10035
+                    },
+                    {
+                        seq: 9,
+                        gsName: '临汾南公司',
+                        ddNum: 1,
+                        lbNum: 6,
+                        zdNum: 5,
+                        zdzbNum: 62,
+                        qzNum: 20,
+                        id: 10036
+                    },
+                    {
+                        seq: 10,
+                        gsName: '长治公司',
+                        ddNum: 1,
+                        lbNum: 5,
+                        zdNum: 5,
+                        zdzbNum: 84,
+                        qzNum: 15,
+                        id: 203
+                    },
+                    {
+                        seq: 11,
+                        gsName: '晋城公司',
+                        ddNum: 1,
+                        lbNum: 6,
+                        zdNum: 6,
+                        zdzbNum: 81,
+                        qzNum: 19,
+                        id: 10038
+                    },
+                    {
+                        seq: 12,
+                        gsName: '运城公司',
+                        ddNum: 1,
+                        lbNum: 6,
+                        zdNum: 13,
+                        zdzbNum: 244,
+                        qzNum: 40,
+                        id: 10040
+                    },
+                    {
+                        gsName: '小计',
+                        ddNum: 12,
+                        lbNum: 112,
+                        zdNum: 91,
+                        zdzbNum: 1505,
+                        qzNum: 294,
+                        type: 2
+                    },
 
-            {
-                seq: 1,
-                gsName: '路桥股份榆和公司',
-                ddNum: 1,
-                lbNum: 1,
-                zdNum: 2,
-                zdzbNum: 26,
-                qzNum: 0,
-                id: 10191
-            },
-            {
-                seq: 2,
-                gsName: '路桥股份平榆公司',
-                ddNum: 1,
-                lbNum: 18,
-                zdNum: 0,
-                zdzbNum: 0,
-                qzNum: 4,
-                id: 10216
-            },
-            {
-                seq: 3,
-                gsName: '路桥集团太佳东公司',
-                ddNum: 1,
-                lbNum: 5,
-                zdNum: 2,
-                zdzbNum: 31,
-                qzNum: 9,
-                id: 10193
-            },
-            {
-                seq: 4,
-                gsName: '路桥集团运营公司',
-                ddNum: 1,
-                lbNum: 11,
-                zdNum: 0,
-                zdzbNum: 0,
-                qzNum: 3,
-                id: 10202
-            },
-            {
-                seq: 5,
-                gsName: '路桥集团阳蟒公司',
-                ddNum: 0,
-                lbNum: 0,
-                zdNum: 1,
-                zdzbNum: 8,
-                qzNum: 11,
-                id: 10200
-            },
-            {
-                seq: 6,
-                gsName: '路桥隰吉（离隰）公司',
-                ddNum: 0,
-                lbNum: 0,
-                zdNum: 4,
-                zdzbNum: 19,
-                qzNum: 7,
-                id: 10197
-            },
-            {
-                seq: 7,
-                gsName: '交投集团晋焦公司',
-                ddNum: 1,
-                lbNum: 22,
-                zdNum: 0,
-                zdzbNum: 0,
-                qzNum: 17,
-                id: 10207
-            },
-            {
-                seq: 8,
-                gsName: '交投集团忻阜公司',
-                ddNum: 1,
-                lbNum: 9,
-                zdNum: 3,
-                zdzbNum: 56,
-                qzNum: 7,
-                id: 10209
-            },
-            {
-                seq: 9,
-                gsName: '交投集团长晋公司',
-                ddNum: 1,
-                lbNum: 14,
-                zdNum: 2,
-                zdzbNum: 24,
-                qzNum: 19,
-                id: 10205
-            },
-            {
-                seq: 10,
-                gsName: '交投集团高新公司',
-                ddNum: 1,
-                lbNum: 13,
-                zdNum: 0,
-                zdzbNum: 0,
-                qzNum: 10,
-                id: 10214
-            },
-            {
-                seq: 11,
-                gsName: '交投集团太长公司',
-                ddNum: 1,
-                lbNum: 9,
-                zdNum: 3,
-                zdzbNum: 59,
-                qzNum: 21,
-                id: 10149
-            },
-            {
-                seq: 12,
-                gsName: '交投黎霍公司',
-                ddNum: 1,
-                lbNum: 0,
-                zdNum: 2,
-                zdzbNum: 0,
-                qzNum: 0,
-                id: 10283
-            },
-            {
-                seq: 13,
-                gsName: '高速集团吕梁环城公司',
-                ddNum: 1,
-                lbNum: 12,
-                zdNum: 0,
-                zdzbNum: 0,
-                qzNum: 0,
-                id: 10248
-            },
-            {
-                seq: 14,
-                gsName: '高速集团朔神公司',
-                ddNum: 0,
-                lbNum: 0,
-                zdNum: 1,
-                zdzbNum: 8,
-                qzNum: 8,
-                id: 10247
-            },
-            {
-                seq: 15,
-                gsName: '高速集团大成公司',
-                ddNum: 1,
-                lbNum: 11,
-                zdNum: 0,
-                zdzbNum: 0,
-                qzNum: 4,
-                id: 10189
-            },
-            {
-                gsName: '小计',
-                ddNum: 12,
-                lbNum: 125,
-                zdNum: 20,
-                zdzbNum: 231,
-                qzNum: 120,
-                type: 2
+                    {
+                        seq: 1,
+                        gsName: '路桥股份榆和公司',
+                        ddNum: 1,
+                        lbNum: 1,
+                        zdNum: 2,
+                        zdzbNum: 26,
+                        qzNum: 0,
+                        id: 10191
+                    },
+                    {
+                        seq: 2,
+                        gsName: '路桥股份平榆公司',
+                        ddNum: 1,
+                        lbNum: 18,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 4,
+                        id: 10216
+                    },
+                    {
+                        seq: 3,
+                        gsName: '路桥集团太佳东公司',
+                        ddNum: 1,
+                        lbNum: 5,
+                        zdNum: 2,
+                        zdzbNum: 31,
+                        qzNum: 9,
+                        id: 10193
+                    },
+                    {
+                        seq: 4,
+                        gsName: '路桥集团运营公司',
+                        ddNum: 1,
+                        lbNum: 11,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 3,
+                        id: 10202
+                    },
+                    {
+                        seq: 5,
+                        gsName: '路桥集团阳蟒公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 1,
+                        zdzbNum: 8,
+                        qzNum: 11,
+                        id: 10200
+                    },
+                    {
+                        seq: 6,
+                        gsName: '路桥隰吉公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 2,
+                        zdzbNum: 19,
+                        qzNum: 7,
+                        id: 10197
+                    },
+                    {
+                        seq: 7,
+                        gsName: '路桥离隰公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 2,
+                        zdzbNum: 0,
+                        qzNum: 0,
+                        id: 10270
+                    },
+                    {
+                        seq: 8,
+                        gsName: '交投集团晋焦公司',
+                        ddNum: 1,
+                        lbNum: 22,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 17,
+                        id: 10207
+                    },
+                    {
+                        seq: 9,
+                        gsName: '交投集团忻阜公司',
+                        ddNum: 1,
+                        lbNum: 9,
+                        zdNum: 3,
+                        zdzbNum: 56,
+                        qzNum: 7,
+                        id: 10209
+                    },
+                    {
+                        seq: 10,
+                        gsName: '交投集团长晋公司',
+                        ddNum: 1,
+                        lbNum: 14,
+                        zdNum: 2,
+                        zdzbNum: 24,
+                        qzNum: 19,
+                        id: 10205
+                    },
+                    {
+                        seq: 11,
+                        gsName: '交投集团高新公司',
+                        ddNum: 1,
+                        lbNum: 13,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 10,
+                        id: 10214
+                    },
+                    {
+                        seq: 12,
+                        gsName: '交投集团太长公司',
+                        ddNum: 1,
+                        lbNum: 9,
+                        zdNum: 3,
+                        zdzbNum: 59,
+                        qzNum: 21,
+                        id: 10149
+                    },
+                    {
+                        seq: 13,
+                        gsName: '交投黎霍公司',
+                        ddNum: 1,
+                        lbNum: 0,
+                        zdNum: 2,
+                        zdzbNum: 0,
+                        qzNum: 0,
+                        id: 10283
+                    },
+                    {
+                        seq: 14,
+                        gsName: '高速集团吕梁环城公司',
+                        ddNum: 1,
+                        lbNum: 12,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 0,
+                        id: 10248
+                    },
+                    {
+                        seq: 15,
+                        gsName: '高速集团朔神公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 1,
+                        zdzbNum: 8,
+                        qzNum: 8,
+                        id: 10247
+                    },
+                    {
+                        seq: 16,
+                        gsName: '高速集团大成公司',
+                        ddNum: 1,
+                        lbNum: 11,
+                        zdNum: 0,
+                        zdzbNum: 0,
+                        qzNum: 4,
+                        id: 10189
+                    },
+                    {
+                        gsName: '小计',
+                        ddNum: 12,
+                        lbNum: 125,
+                        zdNum: 20,
+                        zdzbNum: 231,
+                        qzNum: 120,
+                        type: 2
 
-            },
-            {
-                gsName: '合计',
-                ddNum: 24,
-                lbNum: 237,
-                zdNum: 111,
-                zdzbNum: 1736,
-                qzNum: 414,
-                type: 2
-            },
-        ]
+                    },
+                    {
+                        gsName: '合计',
+                        ddNum: 24,
+                        lbNum: 237,
+                        zdNum: 111,
+                        zdzbNum: 1736,
+                        qzNum: 414,
+                        type: 2
+                    },
+                ]
+
         // console.log(this.$store.getters.userInfo);
         // 判断登录账号的公司
         this.selectData.map(t => {
@@ -944,16 +966,26 @@ export default {
                     },
                     {
                         seq: 6,
-                        gsName: '路桥隰吉（离隰）公司',
+                        gsName: '路桥隰吉公司',
                         ddNum: 0,
                         lbNum: 0,
-                        zdNum: 4,
+                        zdNum: 2,
                         zdzbNum: 19,
                         qzNum: 7,
                         id: 10197
                     },
                     {
                         seq: 7,
+                        gsName: '路桥离隰公司',
+                        ddNum: 0,
+                        lbNum: 0,
+                        zdNum: 2,
+                        zdzbNum: 0,
+                        qzNum: 0,
+                        id: 10270
+                    },
+                    {
+                        seq: 8,
                         gsName: '交投集团晋焦公司',
                         ddNum: 1,
                         lbNum: 22,
@@ -963,7 +995,7 @@ export default {
                         id: 10207
                     },
                     {
-                        seq: 8,
+                        seq: 9,
                         gsName: '交投集团忻阜公司',
                         ddNum: 1,
                         lbNum: 9,
@@ -973,7 +1005,7 @@ export default {
                         id: 10209
                     },
                     {
-                        seq: 9,
+                        seq: 10,
                         gsName: '交投集团长晋公司',
                         ddNum: 1,
                         lbNum: 14,
@@ -983,7 +1015,7 @@ export default {
                         id: 10205
                     },
                     {
-                        seq: 10,
+                        seq: 11,
                         gsName: '交投集团高新公司',
                         ddNum: 1,
                         lbNum: 13,
@@ -993,7 +1025,7 @@ export default {
                         id: 10214
                     },
                     {
-                        seq: 11,
+                        seq: 12,
                         gsName: '交投集团太长公司',
                         ddNum: 1,
                         lbNum: 9,
@@ -1003,7 +1035,7 @@ export default {
                         id: 10149
                     },
                     {
-                        seq: 12,
+                        seq: 13,
                         gsName: '交投黎霍公司',
                         ddNum: 1,
                         lbNum: 0,
@@ -1013,7 +1045,7 @@ export default {
                         id: 10283
                     },
                     {
-                        seq: 13,
+                        seq: 14,
                         gsName: '高速集团吕梁环城公司',
                         ddNum: 1,
                         lbNum: 12,
@@ -1023,7 +1055,7 @@ export default {
                         id: 10248
                     },
                     {
-                        seq: 14,
+                        seq: 15,
                         gsName: '高速集团朔神公司',
                         ddNum: 0,
                         lbNum: 0,
@@ -1033,7 +1065,7 @@ export default {
                         id: 10247
                     },
                     {
-                        seq: 15,
+                        seq: 16,
                         gsName: '高速集团大成公司',
                         ddNum: 1,
                         lbNum: 11,
@@ -1062,6 +1094,7 @@ export default {
                         type: 2
                     },
                 ]
+
                 return
             }
             // console.log(this.datas2);
