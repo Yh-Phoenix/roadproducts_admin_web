@@ -336,12 +336,12 @@
                         :zooms="[7, 8]" :events="events" ref="map" mapStyle="light">
 
                         <!--坐标点-->
-                        <el-amap-marker vid="hunan-amap" v-for="marker in pList" :position="marker.position"
-                            :key="marker.id" :icon="marker.imgUrl"></el-amap-marker>
+                        <!-- <el-amap-marker vid="hunan-amap" v-for="marker in pList" :position="marker.position"
+                            :key="marker.id" :icon="marker.imgUrl"></el-amap-marker> -->
 
-
-                        <el-amap-info-window v-if="pList.length > 0" :position="positionx" :visible="show"
-                            :offset="{ width: 0, height: -28 }">
+                            <!-- :position="positionx" (窗口位置换成了anchor)  -->
+                        <el-amap-info-window v-if="pList.length > 0" anchor='center' :visible="show"
+                            :offset="{ width: 0, height: 0 }">
                             <div class="map_tooltip">
                                 <div class="tooltip_title">
                                     <div class="tooltip_title_name" :title="info.title">{{ info.title }}</div>
@@ -2721,7 +2721,6 @@ export default {
                 e.value = [e.inWorkVehicleList[0]?.longitude, e.inWorkVehicleList[0]?.latitude]
                 e.position = [e.inWorkVehicleList[0]?.longitude, e.inWorkVehicleList[0]?.latitude]
                 e.events = {
-                    click() { }
                 }
 
 
@@ -2770,6 +2769,9 @@ export default {
 
             // this.setGpsListData(arr)
             // this.initMap()
+        },
+        markerClick(e) {
+            console.log('e=>',e);
         },
         handleSP(v) {
             // console.log(v);
@@ -2855,7 +2857,6 @@ export default {
                     info.startTime = '-'
                 }
             }
-            console.log(data?.inWorkVehicleList[0]?.vehicleIndexCode);
             const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
             info.id = data.id
             info.speed = res2.data[0]?.speed
@@ -2921,6 +2922,9 @@ export default {
             setTimeout(() => {
                 this.positionx = { lat: data.lat, lng: data.lng }
                 this.show = true
+                // console.log('data=>',data);
+                // console.log('e=>',event);
+                // console.log(this.positionx);
 
             }, 0)
         },
