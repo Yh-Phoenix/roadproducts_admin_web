@@ -105,7 +105,7 @@
           <el-table-column label="通行费损失补偿（万元）" align="center" prop="lossCompAmount" />
           <el-table-column label="涉路施工协调服务费（万元）" align="center" prop="servicesAmount" />
           <el-table-column label="路产赔补偿费（万元）" align="center" prop="compAmount" />
-          <el-table-column label="公路资源占" align="center" prop="occupyCompAmount" />
+          <el-table-column label="公路资源占(利)用补偿费（万元）" align="center" prop="occupyCompAmount" />
           <el-table-column label="总计（万元）" align="center" prop="totalCost" />
         </el-table>
       </div>

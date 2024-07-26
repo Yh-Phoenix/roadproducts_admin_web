@@ -2,7 +2,7 @@
 <template>
   <div class="app-container">
     <div class="com_details">
-      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="160px" class="demo-ruleForm">
+      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="182px" class="demo-ruleForm">
 
         <div class="header">
           <div style="color: #ffae00;">
@@ -86,7 +86,7 @@
 
             <el-col :span="5" style="margin-right: 25px;">
 
-              <el-form-item label="公路资源占用补偿费" prop="occupyCompAmount">
+              <el-form-item label="公路资源占(利)用补偿费" prop="occupyCompAmount">
                 <el-input placeholder="请输入" class="el_input_text" v-model="ruleForm.occupyCompAmount"></el-input>
               </el-form-item>
             </el-col>
