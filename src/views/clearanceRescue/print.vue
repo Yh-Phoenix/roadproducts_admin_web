@@ -144,7 +144,7 @@
             <div v-for="(item, index) in clearRecord" :key="index" style="text-align: left; display: block;">
               {{ item.systemMsg }} <span v-if="item.userName && item.userName.remark && item.userName.remark != '无'">
                 备注：{{
-                  item.userName.remark }}</span></div>
+    item.userName.remark }}</span></div>
           </div>
         </div>
 
@@ -226,12 +226,12 @@
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span style="flex:1">票号</span>
                     <span>{{
-                      item && item.invoiceNum
-                    }}</span>
+    item && item.invoiceNum
+  }}</span>
                     <span style="flex:1">金额</span>
                     <span>{{
-                      item && item.invoiceAmount
-                    }}</span>
+      item && item.invoiceAmount
+    }}</span>
                   </div>
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span>空驶(元)</span>
@@ -246,13 +246,13 @@
                                 }}</span> -->
                     <span>吊车(元)</span>
                     <span>{{ info.rescueCostList[index] && info.rescueCostList[index].jycType == 2 ?
-                      info.rescueCostList[index].totalCost : 0 }}</span>
+    info.rescueCostList[index].totalCost : 0 }}</span>
                   </div>
                   <div style="display: flex;border-bottom: 1px solid #000;">
                     <span>基价</span>
                     <!-- <span v-if="info.rescueCostList && info.rescueCostList.length > 0"> -->
-                    <span v-if="info.rescueCostList[index]">
-                      {{ info.rescueCostList[index].basePrice }}
+                    <span>
+                      {{ info.optNotDrive==0 && info.rescueCostList[index]? info.rescueCostList[index].basePrice :''}}
                       <!-- {{
                         info.rescueCostList.length > 0 ? (info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
                           info.rescueCostList)] && info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
@@ -266,7 +266,7 @@
                         info.rescueCostList)].basePrice : ''
                       }}</span> -->
                     <span>清障里程</span>
-                    <span>{{ info.rescueCostList.length > 0 ? info.rescueCostList[0].trailerMileage : '' }}</span>
+                    <span >{{ info.optNotDrive==0 && info.rescueCostList.length > 0 ? info.rescueCostList[0].trailerMileage : '' }}</span>
                     <span>行驶里程</span>
                     <span>{{ info.totalMileage }}</span>
                   </div>
@@ -283,7 +283,7 @@
                     <span>天气情况</span>
                     <span
                       v-if="info.rescueCostList && info.rescueCostList[0] && info.rescueCostList[0].weatherTypeName">{{
-                        info.rescueCostList[0].weatherTypeName }}</span>
+    info.rescueCostList[0].weatherTypeName }}</span>
                     <span>清障用时</span>
                     <!-- <span>{{ info.sumConsumeTime }}</span> -->
                     <span>{{ totalTime }}</span>
@@ -599,8 +599,11 @@ export default {
         if (t.optNotDrive == 1 && t.rStatus == 1) {
           this.kongShiCost = 0
           this.kongShiRemark = t.remark
+          this.checkfy = []
+
         } else if (t.optNotDrive == 1 && t.rStatus == 2) {
           this.kongShiRemark = t.remark
+          this.checkfy = []
         } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
           this.kongShiCost = this.info.qzfwf
         } else {
