@@ -253,7 +253,8 @@
                     <!-- <span v-if="info.rescueCostList && info.rescueCostList.length > 0"> -->
                     <span>
                       <!-- 出发流程空驶是没有费用的 -->
-                      {{ isOptNotDrive != 1 && info.rescueCostList[index]? info.rescueCostList[index].basePrice :'0'}}
+                      {{ isOptNotDrive != 1 && info.rescueCostList[index] ? info.rescueCostList[index].basePrice : '0'
+                      }}
                       <!-- {{
                         info.rescueCostList.length > 0 ? (info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
                           info.rescueCostList)] && info.rescueCostList[getIndexByCarnumber(item.brescueLicensePlate,
@@ -267,7 +268,8 @@
                         info.rescueCostList)].basePrice : ''
                       }}</span> -->
                     <span>清障里程</span>
-                    <span >{{ isOptNotDrive != 1 && info.rescueCostList.length > 0 ? info.rescueCostList[0].trailerMileage : '0' }}</span>
+                    <span>{{ isOptNotDrive != 1 && info.rescueCostList.length > 0 ?
+    info.rescueCostList[0].trailerMileage : '0' }}</span>
                     <span>行驶里程</span>
                     <span>{{ info.totalMileage }}</span>
                   </div>
@@ -439,9 +441,9 @@ export default {
       craneCost: 0,
       // 空驶备注
       kongShiRemark: '',
- 
+
       // 哪个流程空驶 0-不空驶 1-出发空驶 2-到达空驶
-      isOptNotDrive:0
+      isOptNotDrive: 0
 
     };
   },
@@ -543,7 +545,7 @@ export default {
         this.check.push(this.info.clearanceType)
       }
 
-      this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
+      // this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
       let arr = []
       this.info.nodeList.map(e => {
         switch (e.rStatus) {
@@ -608,6 +610,8 @@ export default {
         } else if (t.optNotDrive == 1 && t.rStatus == 2) {
           this.kongShiRemark = t.remark
           this.isOptNotDrive = 2
+          this.checkfy = [0]
+
         } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
           this.kongShiCost = this.info.qzfwf
         } else {
@@ -622,6 +626,11 @@ export default {
             // *1 将字符串转成数字
             this.craneCost += totalCost * 1
           }
+
+          if (t.isChargeFees == 1 && this.isOptNotDrive != 1) {
+            this.checkfy = [1]
+          }
+
         })
 
       }
