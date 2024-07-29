@@ -124,7 +124,7 @@ export default {
         this.check.push(this.info.clearanceType)
       }
 
-      this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
+      // this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
       let arr = []
       this.info.nodeList.map(e => {
         switch (e.rStatus) {
@@ -183,8 +183,14 @@ export default {
         if (t.optNotDrive == 1 && t.rStatus == 1) {
           this.kongShiCost = 0
           this.kongShiRemark = t.remark
+          this.checkfy = []
+          this.isOptNotDrive = 1
+
         } else if (t.optNotDrive == 1 && t.rStatus == 2) {
           this.kongShiRemark = t.remark
+          this.isOptNotDrive = 2
+          this.checkfy = [0]
+
         } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
           this.kongShiCost = this.info.qzfwf
         } else {
@@ -225,5 +231,568 @@ export default {
   padding: 15px;
   min-height: 100vh;
   background-color: #ecf0f4;
+}
+</style>
+
+<style lang="scss" scoped>
+#printWrap {
+
+  // margin-top: -200px;
+  // transform: scale(0.8);
+  box-sizing: border-box;
+  width: 595px;
+  // height: 842px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+
+
+  // margin-top: -180px;
+  ::v-deep .el-checkbox__label {
+    color: #000;
+  }
+
+  ::v-deep .el-checkbox__input.is-checked .el-checkbox__inner,
+  ::v-deep .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+    border-color: #000 !important;
+    background-color: #000 !important;
+  }
+
+  ::v-deep .el-checkbox__inner:hover {
+    border-color: #000 !important;
+  }
+
+  ::v-deep .el-checkbox__input.is-focus .el-checkbox__inner {
+    border-color: #000 !important;
+  }
+
+  .box {
+    position: relative;
+
+    &::before {
+      display: block;
+      content: '';
+      position: absolute;
+      left: -40px;
+      width: 1px;
+      height: 100%;
+      border-left: 1px solid black;
+    }
+
+    .binding-line {
+      position: absolute;
+      left: -45px;
+      top: 15px;
+      height: 80%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      z-index: 2;
+
+      span {
+        padding: 15px 0;
+        background-color: #ecf0f4;
+      }
+    }
+  }
+
+  .border_r {
+    min-height: 50px;
+    position: relative;
+    border: 1px solid black;
+    border-bottom: none;
+    display: flex;
+
+    div {
+      flex: 3;
+      border-right: 1px solid black;
+      height: auto;
+      line-height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &.left {
+        flex: 1;
+      }
+
+      &:last-child {
+        flex: 5.5;
+        border-right: none;
+
+      }
+    }
+  }
+
+
+  h2 {
+    font-weight: bold;
+    margin-top: 34px;
+  }
+
+
+
+  .title {
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .th1 {
+    border: 1px solid #000;
+    border-bottom: none;
+    display: flex;
+
+    span {
+      flex: 3;
+      border-right: 1px solid #000;
+      height: 40px;
+      line-height: 40px;
+
+      &:last-child {
+        border: none;
+      }
+    }
+
+    .left {
+      flex: 2.5;
+    }
+  }
+
+  .th10 {
+    min-height: 300px;
+
+    .imgx {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 300px;
+      max-width: 268px;
+      flex-wrap: wrap;
+      flex: 8.1;
+
+      &:nth-child(1) {
+        flex: 8;
+        border-right: 1px solid #000;
+      }
+
+      img {
+        max-height: 80%;
+        max-width: 200px;
+        object-fit: cover;
+        padding: 3px;
+        box-sizing: border-box;
+      }
+    }
+  }
+
+  .th2 {
+    min-height: 80px;
+    border-bottom: 1px solid #000;
+
+    span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 80px;
+
+      &:nth-child(1) {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      &:nth-child(2) {
+        flex: 4;
+      }
+
+      &:nth-child(3) {
+        flex: 1;
+      }
+
+      &:nth-child(4) {
+        flex: 3;
+      }
+    }
+  }
+
+  .th3 {
+    span {
+      &:nth-child(1) {
+        flex: 1;
+      }
+
+      &:nth-child(2) {
+        flex: 4;
+      }
+    }
+  }
+
+  .th4 {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 120px;
+
+    .text {
+      flex: 2.5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid #000;
+      min-height: 120px;
+
+      div {
+        margin: 6px 0;
+      }
+    }
+
+    .text2 {
+      flex: 14;
+    }
+  }
+
+
+  .th6 {
+    .name {
+      flex: 2;
+    }
+
+    .text {
+      flex: 3;
+    }
+  }
+
+  .th7 {
+    min-height: 80px;
+    border-bottom: 1px solid #000;
+
+    span {
+      height: 80px;
+    }
+
+    .name {
+      flex: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .text {
+      flex: 8;
+    }
+  }
+
+  .line {
+    margin: 60px 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    font-size: 12px;
+    font-weight: bold;
+
+    .xuxian {
+      width: 140px;
+      border-bottom: 2px dotted #000;
+      margin-bottom: 4px;
+    }
+
+    .dxian {
+      width: 60px;
+      border-bottom: 2px dotted #000;
+      margin-bottom: 4px;
+    }
+
+    .text {
+      padding: 0 2px;
+    }
+  }
+}
+
+@media print {
+
+  #printWrap {
+
+    // margin-top: -200px;
+    // transform: scale(0.8);
+    box-sizing: border-box;
+    width: 595px;
+    // height: 842px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+
+
+    // margin-top: -180px;
+    ::v-deep .el-checkbox__label {
+      color: #000;
+    }
+
+    ::v-deep .el-checkbox__input.is-checked .el-checkbox__inner,
+    ::v-deep .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+      border-color: #000 !important;
+      background-color: #000 !important;
+    }
+
+    ::v-deep .el-checkbox__inner:hover {
+      border-color: #000 !important;
+    }
+
+    ::v-deep .el-checkbox__input.is-focus .el-checkbox__inner {
+      border-color: #000 !important;
+    }
+
+    .box {
+      position: relative;
+
+      // &::before {
+      //   display: block;
+      //   content: '';
+      //   position: absolute;
+      //   left: -40px;
+      //   width: 1px;
+      //   height: 100%;
+      //   border-left: 1px solid black;
+      // }
+
+      // .binding-line {
+      //   position: absolute;
+      //   left: -45px;
+      //   top: 15px;
+      //   height: 80%;
+      //   display: flex;
+      //   flex-direction: column;
+      //   justify-content: space-around;
+      //   z-index: 2;
+
+      //   span {
+      //     padding: 15px 0;
+      //     background-color: #ecf0f4;
+      //   }
+      // }
+    }
+
+    .border_r {
+      min-height: 50px;
+      position: relative;
+      border: 1px solid black;
+      border-bottom: none;
+      display: flex;
+
+      div {
+        flex: 3;
+        border-right: 1px solid black;
+        height: auto;
+        line-height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.left {
+          flex: 2.5;
+        }
+
+        &:last-child {
+          flex: 5.5;
+          border-right: none;
+
+        }
+      }
+    }
+
+
+    h2 {
+      font-weight: bold;
+      margin-top: 34px;
+    }
+
+
+
+    .title {
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .th1 {
+      border: 1px solid #000;
+      border-bottom: none;
+      display: flex;
+
+      span {
+        flex: 3;
+        border-right: 1px solid #000;
+        height: 40px;
+        line-height: 40px;
+
+        &:last-child {
+          border: none;
+        }
+      }
+
+      .left {
+        flex: 2.5;
+      }
+    }
+
+    .th10 {
+      min-height: 200px;
+
+      .imgx {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 200px;
+        max-width: 268px;
+        flex-wrap: wrap;
+        flex: 8.1;
+
+        &:nth-child(1) {
+          flex: 8;
+          border-right: 1px solid #000;
+        }
+
+        img {
+          max-height: 80%;
+          max-width: 200px;
+          object-fit: cover;
+          padding: 3px;
+          box-sizing: border-box;
+        }
+      }
+    }
+
+    .th2 {
+      min-height: 80px;
+      border-bottom: 1px solid #000;
+
+      span {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80px;
+
+        &:nth-child(1) {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+        }
+
+        &:nth-child(2) {
+          flex: 4;
+        }
+
+        &:nth-child(3) {
+          flex: 1;
+        }
+
+        &:nth-child(4) {
+          flex: 3;
+        }
+      }
+    }
+
+    .th3 {
+      span {
+        &:nth-child(1) {
+          flex: 1;
+        }
+
+        &:nth-child(2) {
+          flex: 4;
+        }
+      }
+    }
+
+    .th4 {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 120px;
+
+      .text {
+        flex: 2.5;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-right: 1px solid #000;
+        min-height: 120px;
+
+        div {
+          margin: 6px 0;
+        }
+      }
+
+      .text2 {
+        flex: 14;
+      }
+    }
+
+
+    .th6 {
+      .name {
+        flex: 2;
+      }
+
+      .text {
+        flex: 3;
+      }
+    }
+
+    .th7 {
+      min-height: 80px;
+      border-bottom: 1px solid #000;
+
+      span {
+        height: 80px;
+      }
+
+      .name {
+        flex: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .text {
+        flex: 8;
+      }
+    }
+
+    .line {
+      margin: 250px 0 60px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      font-size: 12px;
+      font-weight: bold;
+
+      .xuxian {
+        width: 140px;
+        border-bottom: 2px dotted #000;
+        margin-bottom: 4px;
+      }
+
+      .dxian {
+        width: 60px;
+        border-bottom: 2px dotted #000;
+        margin-bottom: 4px;
+      }
+
+      .text {
+        padding: 0 2px;
+      }
+    }
+  }
+
+
+
+
 }
 </style>
