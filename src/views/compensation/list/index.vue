@@ -158,8 +158,8 @@
             <el-row>
 
               <el-col :span="6">
-                <span :style="{ color: row.completeStatus != 2 ? '#1d8abb' : undefined }" @click="toPages(row, true)"
-                  class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
+                <span :style="{ color: isAdmin || row.completeStatus != 2 ? '#1d8abb' : undefined }"
+                  @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
               </el-col>
               <el-col :span="6">
                 <span @click="toCompletionPages(row)"
@@ -560,7 +560,8 @@ export default {
         label: '已办结'
       }],
       // 路段列表
-      roadList: []
+      roadList: [],
+      isAdmin: false,
     };
   },
   mounted() {
@@ -571,6 +572,11 @@ export default {
       if (t == 'compensation:list:monthReport' || t == '*') {
         this.isShowMonthReport = true
       }
+
+      if (t == '*' || this.$store.getters.userInfo.admin) {
+        this.isAdmin = true
+      }
+
     })
     // 从 我的工作  跳转过来
     // if (this.$route.query.statusList) {
@@ -746,7 +752,7 @@ export default {
       }, `路产赔偿信息.xlsx`)
     },
     toPages(data = {}, type) {
-      if (data && data.completeStatus == 2) {
+      if (!this.isAdmin && data && data.completeStatus == 2) {
         return
       }
       this.$router.push({
