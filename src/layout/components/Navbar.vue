@@ -7,10 +7,17 @@
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" v-if="!topNav" />
     <top-nav id="topmenu-container" class="topmenu-container" v-if="topNav" />
     <div class="flow">
+
       <div class="r_m_message" @click="openBusiness" v-hasPermi="['business:btn']">
         <img src="../../assets/images/flow/business.png" alt="" style="width: 23px; height: 23px;">
         <div class="r_m_name">业务中台</div>
       </div>
+
+      <div class="r_m_message" @click="openBusiness" v-if="isLargeScreenUser">
+        <img src="../../assets/images/flow/business.png" alt="" style="width: 23px; height: 23px;">
+        <div class="r_m_name">业务中台</div>
+      </div>
+
       <div class="r_m_message" @click="openFlow">
         <img src="../../assets/images/flow/flow.png" alt="" style="width: 23px; height: 23px;">
         <div class="r_m_name">流程图</div>
@@ -118,12 +125,12 @@ export default {
       // messageNoticeNum: '',
       timer: null,
       // olineNumber: null,
-      loginNumber: null
+      loginNumber: null,
+      isLargeScreenUser:false,
     };
   },
   watch: {
     isPushMessage(n) {
-      console.log(n);
       if (n) {
         this.notificationFn()
       }
@@ -165,6 +172,12 @@ export default {
   },
 
   mounted() {
+
+    
+    // 判断是否是大屏演示账号
+    if (this.$store.state.user.userInfo.userId==5826||this.$store.state.user.userInfo.nickName=='大屏演示'||this.$store.state.user.userInfo.userName=='大屏演示') {
+      this.isLargeScreenUser = true
+    }
 
     this.pollingGetNum()
     getMessageNoticeNum({ businessType: 'NEW_FILE,XT' }).then(({ data }) => {
