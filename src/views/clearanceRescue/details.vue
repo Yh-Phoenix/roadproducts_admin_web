@@ -268,8 +268,8 @@
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
               detailInfo.rescueCostList[0].weatherTypeName) ||
               '-' }}</td>
-                <td class='center'> {{ detailInfo.isRefuel == '1' ? "是" : '否' }}</td>
-                <td class='center'>{{ detailInfo.isRefuel == '1' ? detailInfo.refuel + '升' : '-' }}</td>
+                <td class='center'> {{ detailInfo.isRefuel == '1' ? detailInfo.refuel + '升' : '0' }}</td>
+                <td class='center'>{{ detailInfo.tollFee || 0 }}</td>
               </tr>
 
             </tbody>
