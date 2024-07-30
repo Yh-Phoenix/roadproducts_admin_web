@@ -504,6 +504,8 @@ export default {
       // console.log(data);
       const res = await getInfo(id);
       this.info = res.data
+
+
       this.info.nodeList = this.info.nodeList || []
       // this.info.ddimg = this.info.nodeList.filter(e => e.rStatus == 2)[0]?.fileList[0]?.fileUrl
       // this.info.xcimg = this.info.nodeList.filter(e => e.rStatus == 3)[0]?.fileList[0]?.fileUrl
@@ -546,6 +548,9 @@ export default {
       }
 
       // this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
+
+      this.checkfy = this.info.isChargeFees == 1 ? [1] : this.info.isChargeFees == 2 ? [0] : []
+
       let arr = []
       this.info.nodeList.map(e => {
         switch (e.rStatus) {
@@ -604,13 +609,13 @@ export default {
         if (t.optNotDrive == 1 && t.rStatus == 1) {
           this.kongShiCost = 0
           this.kongShiRemark = t.remark
+          // 出发空驶没有收费情况
           this.checkfy = []
           this.isOptNotDrive = 1
 
         } else if (t.optNotDrive == 1 && t.rStatus == 2) {
           this.kongShiRemark = t.remark
           this.isOptNotDrive = 2
-          this.checkfy = [0]
 
         } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
           this.kongShiCost = this.info.qzfwf
@@ -627,8 +632,12 @@ export default {
             this.craneCost += totalCost * 1
           }
 
+          // 加个条件判断 避免rescueCostList也传了isChargeFees
           if (t.isChargeFees == 1 && this.isOptNotDrive != 1) {
             this.checkfy = [1]
+          }
+          if (t.isChargeFees == 2 && this.isOptNotDrive != 1) {
+            this.checkfy = [0]
           }
 
         })
