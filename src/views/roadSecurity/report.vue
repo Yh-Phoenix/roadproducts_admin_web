@@ -682,7 +682,8 @@ export default {
       const user = this.$store.getters.userInfo;
       // const res = await gettVehicleInfo({ orgId: user.dept.deptId });
       const res = await gettVehicleInfo({ vehicleClass: "1", orgId: orgId || user.dept.deptId })
-      this.cllist = res.rows.filter(t => t.dutyStatus != 1);
+      // this.cllist = res.rows.filter(t => t.dutyStatus != 1);
+      this.cllist = res.rows;
     },
     async getRoadListData() {
       const user = this.$store.getters.userInfo;
