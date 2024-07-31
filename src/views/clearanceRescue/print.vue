@@ -95,6 +95,8 @@ export default {
       // console.log(data);
       const res = await getInfo(id);
       this.info = res.data
+
+
       this.info.nodeList = this.info.nodeList || []
       // 清障记事与节点内容关联到一个对象中
       res.data.clearanceRecordList.map((item) => {
@@ -125,6 +127,9 @@ export default {
       }
 
       // this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
+
+      this.checkfy = this.info.isChargeFees == 1 ? [1] : this.info.isChargeFees == 2 ? [0] : []
+
       let arr = []
       this.info.nodeList.map(e => {
         switch (e.rStatus) {
@@ -183,13 +188,13 @@ export default {
         if (t.optNotDrive == 1 && t.rStatus == 1) {
           this.kongShiCost = 0
           this.kongShiRemark = t.remark
+          // 出发空驶没有收费情况
           this.checkfy = []
           this.isOptNotDrive = 1
 
         } else if (t.optNotDrive == 1 && t.rStatus == 2) {
           this.kongShiRemark = t.remark
           this.isOptNotDrive = 2
-          this.checkfy = [0]
 
         } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
           this.kongShiCost = this.info.qzfwf
