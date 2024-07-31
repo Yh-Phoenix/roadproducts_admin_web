@@ -339,13 +339,13 @@
                         社会救援信息
                     </div>
                     <el-row style="padding:0 15px;">
-                        <el-col :span="6">
+                        <!-- <el-col :span="6">
                             <el-form-item label="出发时间" prop="yksTime">
                                 <el-date-picker clearable v-model="ruleForm.yksTime" type="datetime"
                                     value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
                                 </el-date-picker>
                             </el-form-item>
-                        </el-col>
+                        </el-col> -->
                         <el-col :span="6">
                             <el-form-item label="联络人" prop="deptContact">
                                 <el-select ref="selectLabel" v-model="ruleForm.deptContact" clearable
@@ -368,7 +368,7 @@
                         </el-col>
                     </el-row>
 
-                    <el-row style="padding:0 15px;">
+                    <!-- <el-row style="padding:0 15px;">
                         <el-col :span="6">
                             <el-form-item label="是否空驶" prop="optNotDrive">
                                 <el-radio v-model="ruleForm.optNotDrive" label="0">否</el-radio>
@@ -394,9 +394,9 @@
 
 
 
-                    </el-row>
+                    </el-row> -->
 
-                    <div v-if="ruleForm.optNotDrive != 1">
+                    <!-- <div v-if="ruleForm.optNotDrive != 1">
                         <el-row style="padding:0 15px;">
 
                             <el-col :span="6">
@@ -473,7 +473,7 @@
 
 
                         </el-row>
-                    </div>
+                    </div> -->
                 </div>
 
 
@@ -502,7 +502,7 @@
                                 <el-input v-model="item.rescuedWreckerNumber" placeholder="请输入车牌号码"></el-input>
                             </el-form-item>
                         </el-col>
-                        <el-col :span="6">
+                        <!-- <el-col :span="6">
                             <el-form-item label="备注" :prop="`rescueVehicleList.${index}.rescueCost.remark`">
                                 <el-input v-model="item.rescueCost.remark" placeholder="请输入"></el-input>
                             </el-form-item>
@@ -528,7 +528,7 @@
                                 <el-input v-model="item.rescueCost.trailerMileage" placeholder="请输入"></el-input>
                             </el-form-item>
                         </el-col>
-                        <el-col :span="6">5555523
+                        <el-col :span="6">
                             <el-form-item label="收费金额" :prop="`rescueVehicleList.${index}.rescueCost.totalCost`" :rules="{
             required: true,
             message: '请输入',
@@ -549,7 +549,7 @@
                                     v-model="item.rescueCost.socialRescueFeeStandard">
                                 </el-input>
                             </el-form-item>
-                        </el-col>
+                        </el-col> -->
 
 
                     </el-row>
@@ -561,7 +561,7 @@
                     <el-row style="padding:15px; display: flex;justify-content: center;align-items: center;">
 
                         <el-button @click="$router.go(-1)">取消</el-button>
-                        <el-button type="primary" @click="submit('queryForm', 5)">提交审核</el-button>
+                        <!-- <el-button type="primary" @click="submit('queryForm', 5)">提交审核</el-button> -->
                         <el-button type="primary" @click="submit('queryForm')">暂存</el-button>
                     </el-row>
 
