@@ -154,7 +154,7 @@
         </el-row>
       </section>
 
-      <section class="section_card">
+      <section class="section_card" v-if="ruleForm.patrolType != 0">
         <div class="title">巡查情况</div>
         <el-row>
           <el-col :span="6">
