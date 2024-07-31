@@ -154,7 +154,7 @@
         </el-row>
       </section>
 
-      <section class="section_card" v-if="ruleForm.patrolType != 0">
+      <!-- <section class="section_card">
         <div class="title">巡查情况</div>
         <el-row>
           <el-col :span="6">
@@ -250,14 +250,12 @@
         <div class="table_view" style="padding: 0 15px 15px" v-if="ruleForm.patrolType == 0">
           <el-table border stripe :data="ruleForm.childList[0].nodeList">
             <el-table-column label="节点名称" align="center" width="80">
-              <!-- 自定义内容 -->
               <template slot-scope="scope">
                 节点{{ scope.$index + 1 }}
               </template>
             </el-table-column>
 
             <el-table-column label="发现时间" align="center" width="230">
-              <!-- 自定义内容 -->
               <template slot-scope="scope">
                 <el-date-picker style="width: 95%" v-model="scope.row.time" value-format="yyyy-MM-dd HH:mm"
                   type="datetime" placeholder="请选择时间">
@@ -266,7 +264,6 @@
             </el-table-column>
 
             <el-table-column label="异常类型" align="center" width="180">
-              <!-- 自定义内容 -->
               <template slot-scope="scope">
                 <el-select multiple v-model="scope.row.patrolType" placeholder="请选择">
                   <el-option v-for="dict in dict.type.patrol_type" :key="dict.value" :label="dict.label"
@@ -295,17 +292,7 @@
               </template>
             </el-table-column>
 
-            <!-- <el-table-column v-if="shouldShowDateColumn" align="center" width="200">
-              <template slot-scope="scope" slot="header">
-                <span class="star_required">
-                  {{ scope.row.selectLocationTypeDesc }}
-                </span>
-              </template>
-              <template slot-scope="scope">
-                {{ scope.row.selectLocationTypeDesc }}
 
-              </template>
-            </el-table-column> -->
 
 
             <el-table-column label="桩号" align="center" width="200">
@@ -356,14 +343,12 @@
         <div class="table_view" style="padding: 0 15px 15px" v-if="ruleForm.patrolType == 2">
           <el-table border stripe :data="ruleForm.childList[0].nodeList">
             <el-table-column label="节点名称" align="center" width="80">
-              <!-- 自定义内容 -->
               <template slot-scope="scope">
                 节点{{ scope.$index + 1 }}
               </template>
             </el-table-column>
 
             <el-table-column label="发现时间" align="center" width="230">
-              <!-- 自定义内容 -->
               <template slot-scope="scope">
                 <el-date-picker style="width: 95%" v-model="scope.row.time" value-format="yyyy-MM-dd HH:mm"
                   type="datetime" placeholder="请选择时间">
@@ -372,7 +357,6 @@
             </el-table-column>
 
             <el-table-column label="专项巡查内容" align="center" width="180">
-              <!-- 自定义内容 -->
               <template slot-scope="scope">
                 <el-select v-model="scope.row.structureType" placeholder="请选择">
                   <el-option v-for="dict in dict.type.structure_type" :key="dict.value" :label="dict.label"
@@ -400,17 +384,7 @@
               </template>
             </el-table-column>
 
-            <!-- <el-table-column v-if="shouldShowDateColumn" align="center" width="200">
-              <template slot-scope="scope" slot="header">
-                <span class="star_required">
-                  {{ scope.row.selectLocationTypeDesc }}
-                </span>
-              </template>
-              <template slot-scope="scope">
-                {{ scope.row.selectLocationTypeDesc }}
 
-              </template>
-            </el-table-column> -->
 
 
             <el-table-column label="桩号" align="center" width="200">
@@ -519,7 +493,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-      </section>
+      </section> -->
 
       <section class="section_card">
         <div class="content_card" style=" display: flex;justify-content: center;padding: 25px 0;">
