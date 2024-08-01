@@ -1025,11 +1025,9 @@ export default {
 
         }
         item.index = index + 1;
-        if (item.locationKm || item.locationM) {
-          item.startZh = "K" + item.locationKm + "+" + item.locationM;
-        }
-        if (item.endLocationKm || item.endLocationM) {
-          item.endZh = "K" + item.endLocationKm + "+" + item.endLocationM;
+        if (item.locationKm || item.locationM || item.endLocationKm || item.endLocationM) {
+          item.startZh = "K" + (item.locationKm || '0') + "+" + (item.locationM || '0');
+          item.endZh = "K" + (item.endLocationKm || '0') + "+" + (item.endLocationM || '0');
         }
       });
       this.detailInfo = res.data;
