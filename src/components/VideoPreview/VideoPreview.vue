@@ -1,8 +1,7 @@
 <template>
   <div class="container">
-    <el-dialog :show-close="false" :visible.sync="isShow" :isShow="show"
-      @close="setCloseDialog" top="10vh" class="xVideoDia" append-to-body :close-on-click-modal="false"
-      :close-on-press-escape="false">
+    <el-dialog :show-close="false" :visible.sync="isShow" :isShow="show" @close="setCloseDialog" top="10vh"
+      class="xVideoDia" append-to-body :close-on-click-modal="false" :close-on-press-escape="false">
 
 
 
@@ -36,9 +35,11 @@
 
       </div>
 
-      <div v-if="videoMap.type!=3" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
-      <div v-else class="playWnd"><FlvVideoPlayer ref="VideoPlayerPY" :plate="rowMap.vehcli"/></div>
-      
+      <div v-if="videoMap.type != 3" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
+      <div v-else class="playWnd">
+        <FlvVideoPlayer ref="VideoPlayerPY" :plate="rowMap.vehcli" />
+      </div>
+
     </el-dialog>
 
 
@@ -109,10 +110,28 @@ export default {
       this.isShow = n;
       // 如果关闭了弹窗 对应的插件弹窗也需要隐藏
       if (!n) {
-        oWebControl.JS_HideWnd();
-        
-        oWebControl = undefined
+        // oWebControl.JS_HideWnd();
+
+        // oWebControl = undefined
+
+        if (oWebControl) {
+          oWebControl.JS_HideWnd(); // 先让窗口隐藏，规避可能的插件窗口滞后于浏览器消失问题
+          oWebControl.JS_Disconnect().then(
+            function () {
+              // 断开与插件服务连接成功
+            },
+            function () {
+              // 断开与插件服务连接失败
+            }
+          );
+          oWebControl = null;
+        }
+
+
       }
+
+
+
     },
     videoMap: {
       handler(newName, oldName) {
@@ -121,7 +140,7 @@ export default {
       immediate: true,
     },
   },
-  components: {FlvVideoPlayer},
+  components: { FlvVideoPlayer },
   data() {
     return {
       // 维护类型
@@ -130,7 +149,7 @@ export default {
       isShow: this.show,
       rowMap: this.videoMap,
       indexCodeList: [],
-      timer:null,
+      timer: null,
 
     };
   },
