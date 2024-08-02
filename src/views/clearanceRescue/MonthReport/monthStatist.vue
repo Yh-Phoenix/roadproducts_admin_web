@@ -34,53 +34,7 @@
                 :columns="columns" :data="table.datas" :row-class-name="rowClassName">
             </vxe-grid>
 
-            <!-- <el-table :data="table.datas" style="width: 100%;">
-                <el-table-column prop="companyName" label="单位名称" align="center">
-                </el-table-column>
-
-                <el-table-column label="调度任务数" align="center" label-class-name="no_border">
-                    <el-table-column prop="companyName" label="" align="center" >
-                    </el-table-column>
-                    <el-table-column prop="companyName" label="其中故障调度任务数" align="center" label-class-name="top_border">
-                    </el-table-column>
-                    <el-table-column prop="companyName" label="其中事故调度任务数" align="center" label-class-name="top_border">
-                    </el-table-column>
-                </el-table-column>
-
-                <el-table-column label="总体清障救援任务数/10分钟出发率/40分钟到达率/平均作业时间" align="center" label-class-name="no_border">
-                    <el-table-column prop="companyName" label="" align="center">
-                    </el-table-column>
-                    <el-table-column label="其中故障服务情况" align="center" label-class-name="top_border">
-                        <el-table-column label="任务数/完成率" align="center" label-class-name="no_border">
-                            <el-table-column prop="" label="" align="center">
-                            </el-table-column>
-                            <el-table-column prop="companyName" label="已完成/未完成任务数" align="center" label-class-name="top_border">
-                            </el-table-column>
-                        </el-table-column>
-                        <el-table-column prop="companyName" label="10分钟出发率" align="center">
-                        </el-table-column>
-                        <el-table-column prop="companyName" label="40分钟到达率" align="center">
-                        </el-table-column>
-                        <el-table-column prop="companyName" label="平均清障救援时长（分钟）" align="center">
-                        </el-table-column>
-                    </el-table-column>
-                    <el-table-column label="其中事故处置情况" align="center" label-class-name="top_border">
-                        <el-table-column label="任务数/完成率" align="center" label-class-name="no_border">
-                            <el-table-column prop="" label="" align="center">
-                            </el-table-column>
-                            <el-table-column prop="companyName" label="已完成/未完成任务数" align="center" label-class-name="top_border">
-                            </el-table-column>
-                        </el-table-column>
-                        <el-table-column prop="companyName" label="10分钟出发率" align="center">
-                        </el-table-column>
-                        <el-table-column prop="companyName" label="40分钟到达率" align="center">
-                        </el-table-column>
-                        <el-table-column prop="companyName" label="平均清障救援时长（分钟）" align="center">
-                        </el-table-column>
-                    </el-table-column>
-                </el-table-column>
-
-            </el-table> -->
+           
 
         </div>
         <!-- 下面的文字叙述 -->
@@ -282,12 +236,6 @@ export default {
 </script>
 <style scoped lang="scss">
 
-::v-deep .el-table--border th.el-table__cell.no_border {
-    border-bottom: none !important;
-}
-::v-deep .el-table--border th.el-table__cell.top_border {
-    border-top: 1px solid #dfe6ec !important;
-}
 
 
 .container {
