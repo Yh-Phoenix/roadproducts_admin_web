@@ -241,6 +241,8 @@
             <!-- <div class="left" style="color:#409eff">{{ detailInfo.patrolTimesName }}</div> -->
           </div>
         </el-col>
+
+        
       </el-row>
 
       <div v-for="item in detailInfo.childList" :key="item.id">
@@ -318,12 +320,22 @@
 
           <el-col :span="4">
             <div class="tb_item">
-              <div class="left">车辆运行和设备器材使用情况:</div>
-              <div class="right" :title="item.healthDesc">
-                {{ item.healthDesc }}
+              <div class="left">车辆运行情况:</div>
+              <div class="right" :title="item.vehicleDesc">
+                {{ item.vehicleDesc }}
               </div>
             </div>
           </el-col>
+
+          <el-col :span="4">
+            <div class="tb_item">
+              <div class="left">设备器材使用情况:</div>
+              <div class="right" :title="item.equipmentDesc">
+                {{ item.equipmentDesc }}
+              </div>
+            </div>
+          </el-col>
+
 
           <el-col :span="4">
             <div class="tb_item">
