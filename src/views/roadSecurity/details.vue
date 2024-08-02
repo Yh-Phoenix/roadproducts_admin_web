@@ -623,15 +623,15 @@
 
               </template>
             </el-table-column>
-            <el-table-column label="具体情况" align="center">
+            <!-- 具体情况 -->
+            <el-table-column label="情况说明" align="center">
               <template slot-scope="scope">
                 {{ scope.row.patrolDesc }}
               </template>
             </el-table-column>
-            <el-table-column label="处理结果" align="center">
+            <!-- <el-table-column label="处理结果" align="center">
               <template slot-scope="scope">
                 <div class="over" :title="scope.row.processingResult">
-                  <!-- {{ scope.row.processingResult }} -->
                   <p @click="toDetailsView(scope.row.clearanceRescueId, true)" v-if="scope.row.clearanceRescueId"
                     style="color: #409eff;cursor: pointer;">调度任务跳转</p>
                   <p @click="toDetailsView(scope.row.roadClaimId)" v-if="scope.row.roadClaimId"
@@ -639,11 +639,20 @@
                   <p v-if="!scope.row.clearanceRescueId && !scope.row.roadClaimId">-</p>
                 </div>
               </template>
+            </el-table-column> -->
+
+            <el-table-column label="处理前照片" align="center">
+              <template slot-scope="scope">
+                <el-image v-for="(item, index) in scope.row.fileList.filter(t=>t.remark=='before')" :key="index"
+                  style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl"
+                  :preview-src-list="[...(src + item.fileUrl)]">
+                </el-image>
+              </template>
             </el-table-column>
 
-            <el-table-column label="照片" align="center">
+            <el-table-column label="处理后照片" align="center">
               <template slot-scope="scope">
-                <el-image v-for="(item, index) in scope.row.fileList" :key="index"
+                <el-image v-for="(item, index) in scope.row.fileList.filter(t=>t.remark=='after')" :key="index"
                   style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl"
                   :preview-src-list="[...(src + item.fileUrl)]">
                 </el-image>
@@ -651,7 +660,7 @@
             </el-table-column>
 
             <!-- 对应小程序的异常说明 -->
-            <el-table-column label="备注" align="center">
+            <el-table-column label="异常说明" align="center">
               <template slot-scope="scope">
                 <div class="over" :title="scope.row.patrolAnomalyDesc">
                   {{ scope.row.patrolAnomalyDesc }}
