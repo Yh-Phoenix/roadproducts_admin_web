@@ -127,6 +127,8 @@ import {
     getMainRoadInfoList
 } from "@/api/common.js";
 import { monthTotalList } from '@/api/clearanceRescue/anaysis'
+import lineBarCharTwo from '@/views/echartsComponents/lineBarCharTwo'
+
 export default {
     dicts: ["qzjy_qzlx", 'qzjy_xxly'],
     data() {
@@ -197,8 +199,38 @@ export default {
             this.depList = res.data;
         },
 
+        // 金额统计
+        async getQuantityAndAmountStat(parmas) {
+            // let { data } = await quantityAndAmountStat(parmas)
+            let quantity = []
+            let amountStat = []
+            let xData = []
+            data.map(t => {
+                quantity.push(t.totalCount)
+                amountStat.push(t.totalAmount)
+                xData.push(t.date)
+            })
+            let el = document.querySelector('.quantity_amount_chart')
+
+            let yData = [
+                {
+                    name: '清障数量',
+                    data: quantity
+                },
+                {
+                    name: '清障金额',
+                    data: amountStat
+                },
+            ]
+            lineBarCharTwo.init(el)
+            lineBarCharTwo.setData(xData, yData)
+            lineBarCharTwo.show()
+
+        },
+
         async getData() {
             let params = JSON.parse(JSON.stringify(this.formInline))
+            params.timeType = 'YEAR'
             let data = await monthTotalList(params)
 
             // console.log(data);
