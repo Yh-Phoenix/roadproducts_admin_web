@@ -416,7 +416,7 @@ export default {
                 date = e.date
             }
             this.$router.push({
-                path: `/compensationManagement/monthStatist?companyId=${e.deptId}&date=${date}&companyName=${e.deptName}`
+                path: `/compensationManagement/monthStatist?companyId=${e.deptId}&date=${date}&companyName=${e.deptName}&companyType=${e.type}`
             })
         },
         // 年份改变
