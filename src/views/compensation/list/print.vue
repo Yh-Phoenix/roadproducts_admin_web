@@ -36,13 +36,13 @@
                     <td>{{ t.companyDesc }}</td>
                     <td>{{ t.accidentRoad }}</td>
                     <td>{{ t.accidentLocationKm ? 'K' + t.accidentLocationKm : '' }} {{
-                        t.accidentLocationM ? '+' + t.accidentLocationM : '' }}</td>
+            t.accidentLocationM ? '+' + t.accidentLocationM : '' }}</td>
                     <td>{{ t.accidentDesc }}</td>
 
                     <td>{{ t.claimAmount }}</td>
                     <td>{{ t.receivedAmount }}</td>
                     <td>{{ t.unreceivedAmount }}</td>
-                    
+
                     <td>{{ t.notCompleteReason }}</td>
                     <td>{{ t.completeStatus }}</td>
                     <td>{{ t.remark }}</td>
@@ -110,6 +110,14 @@ export default {
                 this.parmas.companyName = this.$route.query.companyFullName || this.$route.query.companyName
                 this.parmas.statDateStr = this.$route.query.date
                 this.status = this.$route.query.status
+            }
+
+            if (this.$route.query.companyType == 1) {
+                this.parmas.companyId = Number(this.$route.query.companyId)
+                this.parmas.ancestors = undefined
+            } else if (this.$route.query.companyType == 0) {
+                this.parmas.companyId = undefined
+                this.parmas.ancestors = Number(this.$route.query.companyId)
             }
 
             this.getData()
