@@ -1,5 +1,5 @@
 <template>
-    <div class="clear_detailed">
+    <div class="clear_detailed" v-loading="table.loading">
 
         <div class="params">
             <el-form :inline="true" ref="ruleForm" :model="formInline">
@@ -115,6 +115,59 @@
             </el-form>
         </div>
 
+        <div class="clear_detailed_content">
+
+            <div class="top_chart">
+                <div class="quantity_amount_chart chart"></div>
+                <div class="quantity_amount_chart chart"></div>
+            </div>
+
+            <div class="clear_detailed_table">
+
+                <!-- 不用分页前端排序 -->
+                <vxe-table border ref="xTable" :sort-config="{ sortMethod: handleTableChange }" highlight-hover-row
+                    stripe resizable auto-resize max-height="720" @page-change="handlePageChange"
+                    :loading="table.loading" :data="table.datas">
+
+                    <vxe-table-column title="单位名称" field="companyName" align="center" fixed="left" width='150' />
+                    <vxe-table-column title="部门名称" field="deptName" align="center" fixed="left" width='150' />
+                    <vxe-table-column title="清障类型" field="clearanceType" align="center" fixed="left" width='150' />
+                    <vxe-table-column title="信息来源" field="informationSource" align="center" width='150' />
+                    <vxe-table-column title="清障救援形式" field="rescueType" align="center" width='150' />
+                    <vxe-table-column title="清障救援位置" field="location" align="center" width='150' />
+                    <vxe-table-column title="清障人员及车辆" field="clearanceVehicleInfo" align="center" width='150' />
+                    <vxe-table-column title="被救援车" field="rescuedVehicleInfo" align="center" width='150' />
+                    <vxe-table-column title="调度任务创建时间" field="orderCreateTime" align="center" width='150' />
+                    <vxe-table-column title="清障救援工单签发时长" field="issuingTimeStr" align="center" width='150' sortable />
+                    <vxe-table-column title="清障车辆出车时长" field="departureTimeStr" align="center" width='150' sortable />
+                    <vxe-table-column title="清障车辆到达现场时长" field="arriveTimeStr" align="center" width='150' sortable />
+                    <vxe-table-column title="清障服务用时/事故清障时长" field="workingTimeStr" align="center" width='150'
+                        sortable />
+                    <vxe-table-column title="工单审核时间/耗时" field="approvalTimeStr" align="center" width='150' sortable />
+                    <vxe-table-column title="清障服务费(元)" field="clearanceCost" align="center" width='150' />
+                    <vxe-table-column title="操作" field="" align="center" width='100' fixed="right">
+                        <template #default="{ row }">
+                            <el-button type="text" @click="handleDetail(row)">详情</el-button>
+                        </template>
+                    </vxe-table-column>
+                </vxe-table>
+
+
+                <!-- 分页排序 -->
+                <!-- <vxe-grid border ref="xTable" @sort-change="handleSortChange" highlight-hover-row stripe resizable
+                    auto-resize max-height="720" @page-change="handlePageChange" :loading="table.loading"
+                    :data="table.datas"  :columns="columns">
+
+                    <template #option="{ row }">
+                        <el-button type="text" @click="handleDetail(row)">详情</el-button>
+                    </template>
+
+                </vxe-grid> -->
+
+            </div>
+
+        </div>
+
     </div>
 </template>
 
@@ -160,6 +213,42 @@ export default {
                     val: true
                 },
             ],
+
+            // 表格配置
+            table: {
+                loading: false,
+                page: {
+                    total: 0,
+                    currentPage: 1,
+                    pageSize: 10,
+                    align: 'left',
+                    pageSizes: [10, 20, 50],
+                    layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
+                        'Total'],
+                    perfect: true
+                },
+                datas: []
+            },
+
+            columns: [
+                { title: "单位名称", field: "companyName", align: "center", fixed: "left", width: 150 },
+                { title: "部门名称", field: "deptName", align: "center", fixed: "left", width: 150 },
+                { title: "清障类型", field: "clearanceType", align: "center", fixed: "left", width: 150 },
+                { title: "信息来源", field: "informationSource", align: "center", width: 150 },
+                { title: "清障救援形式", field: "rescueType", align: "center", width: 150 },
+                { title: "清障救援位置", field: "location", align: "center", width: 150 },
+                { title: "清障人员及车辆", field: "clearanceVehicleInfo", align: "center", width: 150 },
+                { title: "被救援车", field: "rescuedVehicleInfo", align: "center", width: 150 },
+                { title: "调度任务创建时间", field: "orderCreateTime", align: "center", width: 150 },
+                { title: "清障救援工单签发时长", field: "issuingTimeStr", align: "center", width: 150, sortable: true },
+                { title: "清障车辆出车时长", field: "departureTimeStr", align: "center", width: 150, sortable: true },
+                { title: "清障车辆到达现场时长", field: "arriveTimeStr", align: "center", width: 150, sortable: true },
+                { title: "清障服务用时/事故清障时长", field: "workingTimeStr", align: "center", width: 150, sortable: true },
+                { title: "工单审核时间/耗时", field: "approvalTimeStr", align: "center", width: 150, sortable: true },
+                { title: "清障服务费(元)", field: "clearanceCost", align: "center", width: 150 },
+                { title: "操作", field: "cz", align: "center", fixed: "right", width: 100, slots: { default: 'option' }, },
+
+            ],
         };
     },
 
@@ -169,7 +258,82 @@ export default {
     },
 
     methods: {
+        handleDetail(data) {
+            this.$router.push({
+                path: '/clearanceRescue/clearanceDetails',
+                query: {
+                    id: data.id
+                }
+            })
+        },
 
+        // 处理排序变化
+        handleSortChange({ column, order }) {
+            // 发送排序请求到后端，获取排序后的数据
+            this.formInline.isAsc = order
+            this.formInline.orderByColumn = column.field
+            this.getData()
+        },
+
+        //筛选排序设置
+        handleTableChange({ data, sortList }) {
+            const sortItem = sortList[0]; // 取第一个排序项
+            if (!sortItem) {
+                return data; // 没有排序项直接返回原数据
+            }
+
+            const { field, order } = sortItem;
+
+            // 检查是否为特定字段，例如 'issuingTimeStr', 'departureTimeStr' 等
+            if (['issuingTimeStr', 'departureTimeStr', 'arriveTimeStr', 'workingTimeStr', 'approvalTimeStr'].includes(field)) {
+                let sortedData = data.slice(0); // 复制一份数据以免直接修改原数据
+
+                sortedData.sort((a, b) => {
+                    const timeA = this.getTimeFromField(a[field]);
+                    const timeB = this.getTimeFromField(b[field]);
+
+                    // 按时间进行升序或降序排序
+                    if (order === 'asc') {
+                        return timeA - timeB;
+                    } else {
+                        return timeB - timeA;
+                    }
+                });
+
+                return sortedData;
+            } else {
+                // 对于其他字段，使用默认排序
+                let sortedData = data.slice(0); // 复制一份数据以免直接修改原数据
+                sortedData.sort(); // 使用默认排序方法
+                if (order === 'desc') {
+                    sortedData.reverse(); // 如果是降序，反转数组
+                }
+                return sortedData;
+            }
+        },
+
+        // 提取时间数据的函数
+        getTimeFromField(fieldValue) {
+            // 判断为空就返回0
+            if (!fieldValue) {
+                return -1
+            }
+            const match = fieldValue.match(/历时(\d+)分钟/);
+            if (match) {
+                return parseInt(match[1]); // 返回分钟数
+            } else {
+                return -1; // 如果字段不符合预期格式，返回默认值或者处理方式
+            }
+        },
+
+        // 页码改变
+        handlePageChange({ currentPage, pageSize }) {
+            this.table.page.currentPage = currentPage
+            this.table.page.pageSize = pageSize
+            this.getData()
+        },
+
+        // 重置筛选条件
         resetForm(formName) {
             this.$refs[formName].resetFields();
             this.getData()
@@ -229,9 +393,16 @@ export default {
         },
 
         async getData() {
+            this.table.loading = true
             let params = JSON.parse(JSON.stringify(this.formInline))
+            params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
+            params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
             params.timeType = 'YEAR'
-            let data = await monthTotalList(params)
+            let { data } = await monthTotalList(params)
+
+            this.table.datas = data
+
+            this.table.loading = false
 
             // console.log(data);
         },
@@ -243,5 +414,25 @@ export default {
 <style lang="scss" scoped>
 .clear_detailed {
     padding: 15px;
+
+    .clear_detailed_content {
+
+        .top_chart {
+            display: flex;
+            justify-content: space-between;
+
+            .chart {
+                flex: 49.5% 0 1;
+                height: 300px;
+                border: 1px solid black
+            }
+        }
+
+
+        .clear_detailed_table {
+            margin-top: 15px;
+        }
+
+    }
 }
 </style>

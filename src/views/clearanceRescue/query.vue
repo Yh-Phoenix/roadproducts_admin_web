@@ -648,7 +648,7 @@ const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
 import moment from 'moment'
-import MonthReport from './MonthReport/index.vue'
+import MonthReport from './MonthReport/newMothReport.vue'
 import Daily from "./MonthReport/daily.vue";
 import ClearDetailed from "./MonthReport/clearDetailed.vue";
 
