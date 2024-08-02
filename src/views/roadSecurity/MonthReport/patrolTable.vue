@@ -1,0 +1,151 @@
+<template>
+    <div>
+        <h2 class="header_title">{{ Title ||'' }}</h2>
+        <div v-loading="loading">
+            <el-table :data="tableData" style="width: 100%" :header-cell-style="headerStyle"
+            :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" row-key="deptId"
+            @expand-change="changeExpand"
+            >
+                <el-table-column prop="deptName" label="单位名称" align="center">
+                </el-table-column>
+                <el-table-column label="巡查任务数（项）" align="center">
+                    <el-table-column prop="name" label="" align="center">
+                        <template slot-scope="scope">
+                            <span>{{ scope.row.totalCount }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column align="center" class="origin" label="其中已开始巡查任务数（项）">
+                        <template slot-scope="scope">
+                            <span>{{ scope.row.startedCount }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column align="center" class="origin" label="其中未开始巡查任务数（项）">
+                        <template slot-scope="scope">
+                            <span>{{ scope.row.notStartedCount }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column align="center" class="origin" label="巡查率（%）">
+                        <template slot-scope="scope">
+                            <span>{{ scope.row.patrolRate }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column align="center" class="origin" label="其中已完成巡查任务数（项）">
+                        <el-table-column prop="name" label="" align="center">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.completedCount }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="其中存在巡查异常的巡查任务数">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.patrolAbnormalCount }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="其中存在巡查异常的巡查异常数">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.abnormalCount }}</span>
+                            </template>
+                        </el-table-column>
+                    </el-table-column>
+                    <el-table-column align="center" class="origin" label="其中未完成巡查任务数（项）">
+                        <template slot-scope="scope">
+                                <span>{{ scope.row.notCompletedCount }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column align="center" class="origin" label="完成率（%）">
+                        <template slot-scope="scope">
+                                <span>{{ scope.row.completedRate }}</span>
+                        </template>
+                    </el-table-column>
+                </el-table-column>
+                <el-table-column prop="date" label="巡查任务里程（公里）" align="center">
+                    <el-table-column prop="name" label="" align="center">
+                        <template slot-scope="scope">
+                                <span>{{ scope.row.totalMileage }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column align="center" class="origin" label="其中已完成巡查任务里程">
+                        <template slot-scope="scope">
+                                <span>{{ scope.row.completedMileage }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column align="center" class="origin" label="其中未完成巡查任务里程">
+                        <template slot-scope="scope">
+                                <span>{{ scope.row.notCompletedMileage }}</span>
+                        </template>
+                    </el-table-column>
+                </el-table-column>
+            </el-table>
+        </div>
+    </div>
+
+</template>
+<script>
+import { monthTotalStat,monthStatByType } from '@/api/roadSecurity/anaysis.js'
+export default {
+    data() {
+        return {
+            tableData:[],
+            loading:false,
+        }
+    },
+    props:{
+        Title:{
+            type:String
+        },
+        TypeData:{
+            type:Array,
+        }
+    },
+    methods: {
+        // 表格表头样式
+        headerStyle({ row, column, rowIndex, columnIndex }) {
+            if (rowIndex === 0 && columnIndex === 1) return 'border-bottom:none;'
+            if (rowIndex === 0 && columnIndex === 2) return 'border-bottom:none;'
+            if (rowIndex === 1 && columnIndex === 2) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 1 && columnIndex === 1) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 1 && columnIndex === 3) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 1 && columnIndex === 4) return 'border-top:1px solid #dfe6ec;border-bottom:none;'
+            if (rowIndex === 1 && columnIndex === 5) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 1 && columnIndex === 6) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 2 && columnIndex === 1) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 2 && columnIndex === 2) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 2 && columnIndex === 3) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 1 && columnIndex === 8) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 1 && columnIndex === 9) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 2 && columnIndex === 5) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 3 && columnIndex === 5) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 3 && columnIndex === 3) return 'border-top:1px solid #dfe6ec;'
+            if (rowIndex === 3 && columnIndex === 1) return 'border-top:1px solid #dfe6ec;'
+        },
+        // 展开行方法
+        async changeExpand(row, e) {
+            // 展开
+            if (e && row.children.length <= 1) {
+                this.loading = true
+                const res = await monthStatByType({ timeType: 'YEAR', companyId: row.deptId })
+                this.tableData.forEach((i) => {
+                    if (i.deptId = row.deptId) i.children = Object.freeze(res.data)
+                })
+                this.loading = false
+            }
+        },
+    },
+    mounted() {
+        // this.tableData = this.TypeData
+    },
+    watch:{
+        TypeData:{
+            handler(newValue, oldValue){
+                this.tableData = newValue
+            },
+            immediate:true,
+            deep:true
+        }
+    }
+}
+</script>
+<style lang="scss" scoped>
+.header_title{
+    text-align: center;
+}
+</style>

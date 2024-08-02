@@ -45,3 +45,23 @@ export function statList(data) {
     data: data
   })
 } 
+
+
+// 路网巡查月报统计：常规巡查分项表、机动巡查分项表、专项巡查分项表、调度巡查分项表
+export function monthStatByType(data){
+  return request({
+    url: '/statistics/xc/monthTotalStatByType',
+    method: 'post',
+    data: data
+  })
+}
+
+
+// 巡查异常情况统计表
+export function TotalAbnormalList(data){
+  return request({
+    url: '/statistics/xc/monthTotalAbnormalList',
+    method: 'post',
+    data: data
+  })
+}
