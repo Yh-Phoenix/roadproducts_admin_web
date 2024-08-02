@@ -1013,14 +1013,14 @@ export default {
         if (item.eventType == 1) {
           item.patrolType = 5
           item.patrolTypeDesc = '事故'
-          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故,需前往确认情况。`
+          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故。`
           // 备注(对应小程序的异常说明)
           item.patrolAnomalyDesc = '-'
         }
         if (item.eventType == 2) {
           item.patrolType = 3
           item.patrolTypeDesc = '故障'
-          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生故障,需前往确认情况。`
+          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生故障。`
           item.patrolAnomalyDesc = '-'
 
         }
