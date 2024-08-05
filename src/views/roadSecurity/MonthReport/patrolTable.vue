@@ -1,9 +1,13 @@
 <template>
     <div>
+        <div style="display: flex;justify-content: flex-end;">
+            <el-button type="primary" @click="exportDoc('xc_month_by_type')">导出</el-button>
+        </div>
         <h2 class="header_title">{{ Title ||'' }}</h2>
         <div v-loading="loading">
             <el-table :data="tableData" style="width: 100%" :header-cell-style="headerStyle"
-            :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" row-key="deptId"
+            :tree-props="{ children: 'children', hasChildren: 'Children' }" 
+            row-key="deptId"
             @expand-change="changeExpand"
             >
                 <el-table-column prop="deptName" label="单位名称" align="center">
@@ -94,6 +98,12 @@ export default {
         },
         TypeData:{
             type:Array,
+        },
+        partoltype:{
+            type:Number
+        },
+        formInLine:{
+            type:Object
         }
     },
     methods: {
@@ -122,26 +132,38 @@ export default {
             // 展开
             if (e && row.children.length <= 1) {
                 this.loading = true
-                const res = await monthStatByType({ timeType: 'YEAR', companyId: row.deptId })
+                const res = await monthStatByType({ timeType: 'YEAR', companyId: row.deptId,patrolType:this.partoltype })
                 this.tableData.forEach((i) => {
-                    if (i.deptId = row.deptId) i.children = Object.freeze(res.data)
+                    if (i.deptId == row.deptId) i.children = Object.freeze(res.data)
                 })
                 this.loading = false
             }
         },
+                // 导出
+            exportDoc(type){
+                let name = ''
+                if(this.partoltype == 0) name ='常规巡查分项表.xlsx'
+                if(this.partoltype == 1) name ='机动巡查分项表.xlsx'
+                if(this.partoltype == 2) name ='专项巡查分项表.xlsx'
+                this.download(`/statistics/xc/monthReportExportTemplate/${type}`, {
+                ...this.formInLine,
+                patrolType:this.partoltype
+                }, name)
+        },
     },
     mounted() {
-        // this.tableData = this.TypeData
+        this.tableData = this.TypeData
     },
-    watch:{
-        TypeData:{
-            handler(newValue, oldValue){
-                this.tableData = newValue
-            },
-            immediate:true,
-            deep:true
-        }
-    }
+    // watch:{
+    //     TypeData:{
+    //         handler(newValue, oldValue){
+    //             this.tableData = newValue
+    //             console.log(this.tableData,'@@');
+    //         },
+    //         immediate:true,
+    //         deep:true
+    //     }
+    // }
 }
 </script>
 <style lang="scss" scoped>
