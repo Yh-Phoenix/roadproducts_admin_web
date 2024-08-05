@@ -73,30 +73,36 @@
                                 <el-form-item label="调度任务创建时间" prop="">
 
                                     <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-                                        style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime"
+                                        style="width: 150px;margin-right: 8px;" v-model="formInline.orderStartTime"
                                         type="datetime" placeholder="开始日期">
                                     </el-date-picker>
                                     <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-                                        style="width: 150px;margin-right: 8px;" v-model="formInline.createEndTime"
+                                        style="width: 150px;margin-right: 8px;" v-model="formInline.orderEndTime"
                                         type="datetime" placeholder="结束日期">
                                     </el-date-picker>
 
                                 </el-form-item>
                             </el-col>
 
-                            <el-col :span="9">
+                            <el-col :span="15">
                                 <el-form-item label="清障救援工单创建时间" prop="">
+                                    <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
+                                    <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
+                                    <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-                                    <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+                                    <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
+                                        value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
                                         style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime"
                                         type="datetime" placeholder="开始日期">
                                     </el-date-picker>
-                                    <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+                                    <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
+                                        value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
                                         style="width: 150px;margin-right: 8px;" v-model="formInline.createEndTime"
                                         type="datetime" placeholder="结束日期">
                                     </el-date-picker>
 
                                 </el-form-item>
+
                             </el-col>
                         </el-row>
                     </el-col>
@@ -118,8 +124,8 @@
         <div class="clear_detailed_content">
 
             <div class="top_chart">
-                <div class="quantity_amount_chart chart"></div>
-                <div class="quantity_amount_chart2 chart"></div>
+                <div class="quantity_amount_chart chart" v-loading="loading"></div>
+                <div class="quantity_amount_chart2 chart" v-loading="loading2"></div>
             </div>
 
             <div class="clear_detailed_table">
@@ -256,14 +262,15 @@ export default {
                 { title: "操作", field: "cz", align: "center", fixed: "right", width: 100, slots: { default: 'option' }, },
 
             ],
+
+            loading:false,
+            loading2:false,
         };
     },
 
     mounted() {
         this.getDptData()
         this.getData()
-        this.getQuantityAndAmountStat()
-        this.getMonthEfficiencyStat()
     },
 
     methods: {
@@ -374,6 +381,7 @@ export default {
 
         // 金额统计
         async getQuantityAndAmountStat() {
+            this.loading = true
             let params = JSON.parse(JSON.stringify(this.formInline))
             params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
@@ -401,11 +409,14 @@ export default {
             lineBarCharTwo.init(el)
             lineBarCharTwo.setData(xData, yData)
             lineBarCharTwo.show()
+            this.loading = false
 
         },
 
         // 效率统计(上面两条折线  下面一个柱状图)
         async getMonthEfficiencyStat() {
+            this.loading2 = true
+
             let params = JSON.parse(JSON.stringify(this.formInline))
             params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
@@ -568,6 +579,7 @@ export default {
             }
 
             chartObj.setOption(option)
+            this.loading2 = false
 
         },
 
@@ -581,6 +593,9 @@ export default {
             this.table.datas = data
 
             this.table.loading = false
+
+            this.getQuantityAndAmountStat()
+            this.getMonthEfficiencyStat()
 
             // console.log(data);
         },
@@ -598,6 +613,7 @@ export default {
         .top_chart {
             display: flex;
             justify-content: space-between;
+            margin: 15px 0 30px;
 
             .chart {
                 flex: 49.5% 0 0;

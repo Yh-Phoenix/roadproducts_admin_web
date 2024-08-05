@@ -1,8 +1,14 @@
 <!-- 新月报-改于24-08-02 -->
 <template>
-    <div>
-        <el-table :data="table.datas" style="width: 100%;">
-            <el-table-column prop="deptName" label="单位名称" align="center">
+    <div class="new_moth_report">
+
+        <div class="export_btn" style="float: right;margin-bottom: 10px;">
+            <el-button type="primary" @click="handlerExport(0)">导出</el-button>
+        </div>
+
+        <el-table :data="table.datas" style="width: 100%;" lazy row-key="id" :load="loadFn"
+            :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
+            <el-table-column prop="deptName" label="单位名称" align="left" width="170">
             </el-table-column>
 
             <el-table-column label="调度任务数" align="center" label-class-name="no_border">
@@ -18,52 +24,180 @@
                 <el-table-column prop="overallStatus" label="" align="center">
                 </el-table-column>
                 <el-table-column label="其中故障服务情况" align="center" label-class-name="top_border">
+                    <template slot="header">
+                        <span @click="openDialog(1)" style="cursor: pointer;">其中故障服务情况</span>
+                    </template>
                     <el-table-column label="任务数/完成率" align="center" label-class-name="no_border">
                         <el-table-column prop="" label="" align="center">
                             <template slot-scope="scope">
-                              {{ scope.row.gzCount }} / {{ scope.row.gzCompletedRate }}
+                                {{ scope.row.gzCount }}/{{ scope.row.gzCompletedRate }}
                             </template>
                         </el-table-column>
                         <el-table-column prop="companyName" label="已完成/未完成任务数" align="center"
                             label-class-name="top_border">
+                            <template slot-scope="scope">
+                                {{ scope.row.gzCompletedCount }}/{{ scope.row.gzUnfinishedCount }}
+                            </template>
                         </el-table-column>
                     </el-table-column>
-                    <el-table-column prop="companyName" label="10分钟出发率" align="center">
+                    <el-table-column prop="gz10MinuteDeparture" label="10分钟出发率" align="center">
                     </el-table-column>
-                    <el-table-column prop="companyName" label="40分钟到达率" align="center">
+                    <el-table-column prop="gz40MinutesArrive" label="40分钟到达率" align="center">
                     </el-table-column>
-                    <el-table-column prop="companyName" label="平均清障救援时长（分钟）" align="center">
+                    <el-table-column prop="gzAverageDuration" label="平均清障救援时长（分钟）" align="center">
                     </el-table-column>
                 </el-table-column>
                 <el-table-column label="其中事故处置情况" align="center" label-class-name="top_border">
+                    <template slot="header">
+                        <span @click="openDialog(2)" style="cursor: pointer;">其中事故处置情况</span>
+                    </template>
                     <el-table-column label="任务数/完成率" align="center" label-class-name="no_border">
                         <el-table-column prop="" label="" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.sgCount }}/{{ scope.row.sgCompletedRate }}
+                            </template>
                         </el-table-column>
                         <el-table-column prop="companyName" label="已完成/未完成任务数" align="center"
                             label-class-name="top_border">
+                            <template slot-scope="scope">
+                                {{ scope.row.sgCompletedCount }}/{{ scope.row.sgUnfinishedCount }}
+                            </template>
                         </el-table-column>
                     </el-table-column>
-                    <el-table-column prop="companyName" label="10分钟出发率" align="center">
+                    <el-table-column prop="sg10MinuteDeparture" label="10分钟出发率" align="center">
                     </el-table-column>
-                    <el-table-column prop="companyName" label="40分钟到达率" align="center">
+                    <el-table-column prop="sg40MinutesArrive" label="40分钟到达率" align="center">
                     </el-table-column>
-                    <el-table-column prop="companyName" label="平均清障救援时长（分钟）" align="center">
+                    <el-table-column prop="sgAverageDuration" label="平均清障救援时长（分钟）" align="center">
                     </el-table-column>
                 </el-table-column>
             </el-table-column>
 
         </el-table>
+
+
+        <el-dialog :title="currentClearanceType == 1 ? '故障服务情况分析表' : '事故处置情况分析表'" :visible.sync="serviceAnalysisDialog"
+            width="90%">
+            <div class="export_btn" style="float: right;margin-bottom: 10px;">
+                <el-button type="primary" @click="handlerExport(currentClearanceType)">导出</el-button>
+            </div>
+
+            <el-table :loading="table.loading" :data="table.datas2" style="width: 100%;" lazy row-key="id" :load="loadFn2"
+                :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
+                <el-table-column prop="deptName" label="单位名称" align="left" width="170">
+                </el-table-column>
+
+                <el-table-column label="清障救援任务数（项）" align="center" label-class-name="no_border">
+                    <el-table-column prop="totalCount" label="" align="center">
+                    </el-table-column>
+
+                    <el-table-column prop="gzOrderCount" label="自主清障救援任务数（项）" align="center"
+                        label-class-name="top_border no_border">
+
+                        <el-table-column prop="zzTotalCount" label="" align="center">
+                        </el-table-column>
+
+                        <el-table-column prop="" label="其中正常清障救援任务数（项）" align="center"
+                            label-class-name="no_border top_border">
+
+                            <el-table-column prop="zzNormalCount" label="" align="center">
+                            </el-table-column>
+                            <el-table-column prop="zzNormalCompletedCount" label="已完成任务数（项）" align="center"
+                                label-class-name="top_border">
+                            </el-table-column>
+
+                            <el-table-column prop="zzNormalUnfinishedCount" label="未完成任务数（项）" align="center"
+                                label-class-name="top_border">
+                            </el-table-column>
+                            <el-table-column prop="zzNormalCompletedRate" label="完成率（%）" align="center"
+                                label-class-name="top_border">
+                            </el-table-column>
+
+
+                        </el-table-column>
+
+
+                        <el-table-column prop="" label="其中空驶清障救援任务数（项）" align="center"
+                            label-class-name="no_border top_border">
+                            <el-table-column prop="zzAbnormalCount" label="" align="center">
+                            </el-table-column>
+                            <el-table-column prop="zzAbnormalDepartureCount" label="出发空驶任务数（项）" align="center"
+                                label-class-name="top_border">
+                            </el-table-column>
+                            <el-table-column prop="zzAbnormalArriveCount" label="到达空驶任务数（项）" align="center"
+                                label-class-name="top_border">
+                            </el-table-column>
+
+
+
+                        </el-table-column>
+
+                        <el-table-column prop="zzDelayRescueCount" label="其中延后救援任务数（项）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
+
+                    </el-table-column>
+
+
+
+                    <el-table-column prop="" label="社会清障救援任务数（项）" align="center"
+                        label-class-name="top_border no_border">
+
+                        <el-table-column prop="shTotalCount" label="" align="center">
+                        </el-table-column>
+
+                        <el-table-column prop="" label="其中正常清障救援任务数（项）" align="center"
+                            label-class-name="no_border top_border">
+
+                            <el-table-column prop="shNormalCount" label="" align="center">
+                            </el-table-column>
+                            <el-table-column prop="shNormalCompletedCount" label="已完成任务数（项）" align="center"
+                                label-class-name="top_border">
+                            </el-table-column>
+                            <el-table-column prop="shNormalUnfinishedCount" label="未完成任务数（项）" align="center"
+                                label-class-name="top_border">
+                            </el-table-column>
+                            <el-table-column prop="shNormalCompletedRate" label="完成率（%）" align="center"
+                                label-class-name="top_border">
+                            </el-table-column>
+
+
+                        </el-table-column>
+
+
+
+
+                        <el-table-column prop="shAbnormalCount" label="其中空驶清障救援任务数（项）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
+
+                    </el-table-column>
+
+
+                </el-table-column>
+
+
+
+            </el-table>
+
+        </el-dialog>
     </div>
 </template>
 
 <script>
 import {
     monthTotalStat,
+    monthTotalStatByType
 } from '@/api/clearanceRescue/anaysis'
+import { uuid } from '@/utils/utils'
+import moment from "moment";
 export default {
 
     data() {
         return {
+            // 服务情况的弹窗
+            serviceAnalysisDialog: false,
+            currentClearanceType: 1,
             // 表格配置
             table: {
                 loading: false,
@@ -86,8 +220,19 @@ export default {
                     perfect: true,
                 },
                 datas: [],
+                datas2: []
             },
+
+            params: {
+                timeType: 'CUSTOM',
+                beginTime: '',
+                endTime: '',
+            }
         };
+    },
+
+    created() {
+        this.setDate()
     },
 
     mounted() {
@@ -96,13 +241,112 @@ export default {
 
     methods: {
 
-        async getData() {
-            let params = {
-                timeType: 'YEAR'
+        // 设置日期
+        setDate() {
+            // 获取当前日期
+            let currentDate = new Date();
+
+            // 获取上个月的日期
+            currentDate.setMonth(currentDate.getMonth() - 1);
+
+            // 获取上个月的第一天
+            let firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            // 获取上个月的最后一天
+            let lastDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+
+
+            this.params.beginTime = moment(firstDayOfMonth).format('yyyy-MM-DD HH:mm:ss');  // 上个月的开始时间
+            this.params.endTime = moment(lastDayOfMonth).format('yyyy-MM-DD HH:mm:ss');    // 上个月的结束时间
+
+        },
+
+        // 三个报表的导出
+        handlerExport(type) {
+
+            let code = ''
+            let title = ''
+            switch (type) {
+                case 0:
+                    code = 'qz_month_report'
+                    title = '清障救援情况统计月报表'
+                    break;
+                case 1:
+                    code = 'qz_month_by_type'
+                    title = '故障服务情况分析表'
+                    break;
+                case 2:
+                    code = 'qz_month_by_type'
+                    title = '事故处置情况分析表'
+                    break;
+
+                default:
+                    break;
             }
-            let { data } = await monthTotalStat(params)
+
+
+            this.download(`/statistics/qz/monthReportExportTemplate/${code}`, {
+                ...this.params
+            }, `${title}.xlsx`)
+        },
+
+        // 故障服务情况分项表、事故处置情况分项表弹窗
+        async openDialog(type) {
+            this.table.loading  = true
+            this.serviceAnalysisDialog = true
+            let bodyData = {
+                ...this.params,
+                clearanceType: type
+            }
+
+            let { data } = await monthTotalStatByType(bodyData)
+            data?.map(t => {
+                t.id = uuid()
+                t.hasChildren = true
+            })
+            this.table.datas2 = data
+            this.currentClearanceType = type
+            this.table.loading  = false
+
+        },
+
+        // 故障服务情况分项表、事故处置情况分项表弹窗 子节点懒加载
+        async loadFn2(tree, treeNode, resolve) {
+            let bodyData = {
+                ...this.params,
+                companyId: tree.deptId,
+                clearanceType: this.currentClearanceType
+            }
+            let { data } = await monthTotalStatByType(bodyData)
+            data?.map(t => {
+                t.id = uuid()
+            })
+            resolve(data)
+        },
+
+        // 子节点懒加载
+        async loadFn(tree, treeNode, resolve) {
+            let bodyData = {
+                ...this.params,
+                companyId: tree.deptId
+            }
+            let { data } = await monthTotalStat(bodyData)
+            data?.map(t => {
+                t.id = uuid()
+            })
+            resolve(data)
+        },
+
+
+        async getData() {
+            let bodyData = {
+                ...this.params
+            }
+            let { data } = await monthTotalStat(bodyData)
+            data?.map(t => {
+                t.hasChildren = true
+                t.id = uuid()
+            })
             this.table.datas = data
-            console.log(data);
         }
 
     },
