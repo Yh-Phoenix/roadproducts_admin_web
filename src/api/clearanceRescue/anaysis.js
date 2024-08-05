@@ -1,6 +1,26 @@
 // 清障救援管理-月报
 import request from '@/utils/request'
 
+
+//清障救援-清障救援明细-清障救援数量金额统计
+export function monthQuantityAndAmountStat(data) {
+  return request({
+    url: `/statistics/qz/monthQuantityAndAmountStat`,
+    method: 'post',
+    data
+  })
+}
+
+//清障救援-清障救援明细-清障救援效率统计
+export function monthEfficiencyStat(data) {
+  return request({
+    url: `/statistics/qz/monthEfficiencyStat`,
+    method: 'post',
+    data
+  })
+}
+
+
 //清障救援-月报统计
 export function monthTotalStat(data) {
   return request({

@@ -119,7 +119,7 @@
 
             <div class="top_chart">
                 <div class="quantity_amount_chart chart"></div>
-                <div class="quantity_amount_chart chart"></div>
+                <div class="quantity_amount_chart2 chart"></div>
             </div>
 
             <div class="clear_detailed_table">
@@ -179,8 +179,13 @@ import {
     getDepartmentTree,
     getMainRoadInfoList
 } from "@/api/common.js";
-import { monthTotalList } from '@/api/clearanceRescue/anaysis'
+import {
+    monthTotalList,
+    monthQuantityAndAmountStat,
+    monthEfficiencyStat
+} from '@/api/clearanceRescue/anaysis'
 import lineBarCharTwo from '@/views/echartsComponents/lineBarCharTwo'
+import * as echarts from 'echarts';
 
 export default {
     dicts: ["qzjy_qzlx", 'qzjy_xxly'],
@@ -188,7 +193,9 @@ export default {
         return {
             depList: [],
             DWList: [],
-            formInline: {},
+            formInline: {
+                timeType: 'YEAR',
+            },
             cascaderKey: 0,
             clearanceTypeList: [
                 {
@@ -255,6 +262,8 @@ export default {
     mounted() {
         this.getDptData()
         this.getData()
+        this.getQuantityAndAmountStat()
+        this.getMonthEfficiencyStat()
     },
 
     methods: {
@@ -364,15 +373,18 @@ export default {
         },
 
         // 金额统计
-        async getQuantityAndAmountStat(parmas) {
-            // let { data } = await quantityAndAmountStat(parmas)
+        async getQuantityAndAmountStat() {
+            let params = JSON.parse(JSON.stringify(this.formInline))
+            params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
+            params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
+            let { data } = await monthQuantityAndAmountStat(params)
             let quantity = []
             let amountStat = []
             let xData = []
             data.map(t => {
                 quantity.push(t.totalCount)
                 amountStat.push(t.totalAmount)
-                xData.push(t.date)
+                xData.push(t.day)
             })
             let el = document.querySelector('.quantity_amount_chart')
 
@@ -392,12 +404,178 @@ export default {
 
         },
 
+        // 效率统计(上面两条折线  下面一个柱状图)
+        async getMonthEfficiencyStat() {
+            let params = JSON.parse(JSON.stringify(this.formInline))
+            params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
+            params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
+            let { data } = await monthEfficiencyStat(params)
+
+            // 十分钟出发率
+            let arrY = []
+            // 四十分钟到达率
+            let arrY2 = []
+            // x轴横坐标的标题
+            let arrX = []
+            // x轴横坐标的数据
+            let arrX2 = []
+
+            data.map(t => {
+                arrX.push(t.day)
+                arrX2.push(t.averageDuration)
+                arrY2.push(t.within40MinutesArrive)
+                arrY.push(t.within10MinuteDeparture)
+            })
+
+
+            let el = document.querySelector('.quantity_amount_chart2')
+
+            let chartObj = echarts.init(el)
+            let option = {
+                title: {
+                    text: '清障救援效率统计', // 主标题文本
+                    // subtext: '这是副标题', // 副标题文本
+                    left: 'left', // 标题水平居中
+                    textStyle: {
+                        fontSize: 18, // 主标题文本样式
+                        color: '#333' // 主标题文本颜色
+                    },
+                    subtextStyle: {
+                        fontSize: 14, // 副标题文本样式
+                        color: '#666' // 副标题文本颜色
+                    }
+                },
+                grid: {
+                    top: '20%',
+                    left: '2%',
+                    right: '2.5%',
+                    bottom: '0%',
+                    containLabel: true,
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'shadow',
+                    },
+                },
+                legend: {
+                    itemWidth: 8,
+                    itemHeight: 8,
+                    data: [
+                        {
+                            name: '平均作业时间',
+                            icon: 'square'
+                        },
+                        {
+                            name: '10分钟出发率',
+                            icon: 'rect',
+                        },
+                        {
+                            name: '40分钟到达率',
+                            icon: 'rect',
+                        },
+                    ],
+
+                },
+                xAxis: [
+                    {
+                        type: 'category',
+                        data: arrX,
+                        axisLabel: {
+                            // rotate: 40,
+                        },
+                        triggerEvent: true  // 注意这里
+                    }
+                ],
+                yAxis: [
+                    {
+                        name: '分钟',
+
+                        splitNumber: 2,
+                        axisLabel: {
+                            show: true,
+                            fontSize: 14,
+
+                        },
+                        axisLine: {
+                            show: false,
+                        },
+                        axisTick: {
+                            show: false,
+                        },
+                        splitLine: {
+                            lineStyle: {
+                                type: 'dashed',
+                                color: '#3E4A82',
+                            },
+                        },
+                    },
+                    {
+                        name: '%',
+                        splitNumber: 2,
+                        position: 'right', // 放在右边
+                        axisLabel: {
+                            show: true,
+                            fontSize: 14,
+
+                        },
+                        axisLine: {
+                            show: false,
+                        },
+                        axisTick: {
+                            show: false,
+                        },
+                        splitLine: {
+                            lineStyle: {
+                                type: 'dashed',
+                                color: '#3E4A82',
+                            },
+                        },
+                    },
+
+                ],
+                series: [
+                    {
+                        name: '平均作业时间',
+                        type: 'bar',
+                        silent: true,
+                        itemStyle: {
+                            color: '#2F8FFF',
+                        },
+                        barWidth: 14,
+                        data: arrX2,
+
+                    },
+                    {
+                        name: '10分钟出发率',
+                        type: 'line',
+                        yAxisIndex: 1, // 与第二个 y 轴关联
+                        itemStyle: {
+                            color: '#29cdcd', // 设置折线颜色为黄色
+                        },
+                        data: arrY, // 折线图的数据
+                    },
+                    {
+                        name: '40分钟到达率',
+                        type: 'line',
+                        yAxisIndex: 1, // 与第二个 y 轴关联
+                        itemStyle: {
+                            color: '#ff8a1a', // 设置折线颜色为黄色
+                        },
+                        data: arrY2, // 折线图的数据
+                    },
+                ],
+            }
+
+            chartObj.setOption(option)
+
+        },
+
         async getData() {
             this.table.loading = true
             let params = JSON.parse(JSON.stringify(this.formInline))
             params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
-            params.timeType = 'YEAR'
             let { data } = await monthTotalList(params)
 
             this.table.datas = data
@@ -422,9 +600,12 @@ export default {
             justify-content: space-between;
 
             .chart {
-                flex: 49.5% 0 1;
+                flex: 49.5% 0 0;
                 height: 300px;
-                border: 1px solid black
+                padding: 15px;
+                box-sizing: border-box;
+                border-radius: 6px;
+                border: 1px solid #ccc;
             }
         }
 
