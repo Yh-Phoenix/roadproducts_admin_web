@@ -850,7 +850,8 @@ export default {
         roleKeyStr: "lwxc,xcbz",
         deptId: id || user.dept.deptId,
       });
-      this.xcbzList = res.rows.filter(t => t.workStatus != 1);
+      // this.xcbzList = res.rows.filter(t => t.workStatus != 1);
+      this.xcbzList = res.rows;
     },
     // 巡查司机列表
     async getxcsjData() {
