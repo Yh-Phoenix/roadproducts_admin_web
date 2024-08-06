@@ -1576,7 +1576,7 @@
                     v-if="ruleForm.doc[fileKey[0]].length < 2" @click="openDialog(4)" icon="el-icon-edit">在线编辑
                   </el-button>
                   <el-button style="margin-left: 10px" size="small" type="warning"
-                    @click="downloadDoc('new_zfyj', '赔偿义务人身份证及车辆证件照片')" icon="el-icon-download">下载文书
+                    @click="downloadDoc('new_zfyj', '赔偿义务人身份证件及车辆证件照片')" icon="el-icon-download">下载文书
                   </el-button>
                 </div>
               </div>
