@@ -103,6 +103,23 @@
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
           class="mytable-scrollbar">
 
+
+
+
+
+
+          <template #claimAmount="{ row }">
+            {{ row.isRecover == 1 ? '0.00' : row.claimAmount }}
+          </template>
+          <template #receivedAmount="{ row }">
+            {{ row.isRecover == 1 ? '0.00' : row.receivedAmount }}
+          </template>
+          <template #unreceivedAmount="{ row }">
+            {{ row.isRecover == 1 ? '0.00' : row.unreceivedAmount }}
+          </template>
+
+
+
           <template #businessStatusDesc="{ row }">
             <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{
       row.statusDesc }}</el-tag>
@@ -148,11 +165,11 @@
             <div v-else>
               <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }"
                 :title="row.payoutStatus == 1 ? '待审核' : '已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">{{
-      row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '-' : [1, 2, '1',
+      row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '~' : [1, 2, '1',
         '2'].includes(row.payoutStatus) ? '已赔付' : '未赔付'
     }}</span>
               <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{
-      row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '-' : [1, 2, '1',
+      row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '~' : [1, 2, '1',
         '2'].includes(row.payoutStatus) ? '已赔付' : '未赔付'
     }}</span>
             </div>
@@ -483,18 +500,21 @@ export default {
         {
           title: "应收金额(元)",
           field: "claimAmount",
+          slots: { default: "claimAmount" },
           align: "center",
           width: 120,
         },
         {
           title: "实收金额(元)",
           field: "receivedAmount",
+          slots: { default: "receivedAmount" },
           align: "center",
           width: 120,
         },
         {
           title: "未收金额(元)",
           field: "unreceivedAmount",
+          slots: { default: "unreceivedAmount" },
           align: "center",
           width: 120,
         },
@@ -813,7 +833,7 @@ export default {
     },
     // 缴费页面
     toPaymentView(data) {
-      if (data.isEscape != 1 && ![0, 3, '0', '3'].includes(data.payoutStatus)) {
+      if (data.isEscape == 1 || ![0, 3, '0', '3'].includes(data.payoutStatus)) {
         return
       }
       this.$router.push({
