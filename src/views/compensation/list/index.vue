@@ -142,15 +142,20 @@
           </template>
           <template #payoutStatus="{ row }">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }"
-              :title="row.payoutStatus == 1 ? '待审核' : '已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">{{
+
+            <div v-if="row.isRecover == 1">~</div>
+
+            <div v-else>
+              <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }"
+                :title="row.payoutStatus == 1 ? '待审核' : '已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">{{
       row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '-' : [1, 2, '1',
         '2'].includes(row.payoutStatus) ? '已赔付' : '未赔付'
     }}</span>
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{
+              <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{
       row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '-' : [1, 2, '1',
         '2'].includes(row.payoutStatus) ? '已赔付' : '未赔付'
     }}</span>
+            </div>
           </template>
 
 
@@ -912,9 +917,9 @@ export default {
       // 合计
       const sum = await getRoadClaimTotal(param)
       this.footerData[0][3] = sum.data.totalCnt + '起事件'
-      this.footerData[0][8] = sum.data.ysTotalAmt
-      this.footerData[0][9] = sum.data.ssTotalAmt
-      this.footerData[0][10] = sum.data.wsTotalAmt
+      this.footerData[0][9] = sum.data.ysTotalAmt
+      this.footerData[0][10] = sum.data.ssTotalAmt
+      this.footerData[0][11] = sum.data.wsTotalAmt
       this.table.loading = false;
 
       this.isMyView = false
