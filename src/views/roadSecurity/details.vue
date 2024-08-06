@@ -267,11 +267,13 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">巡查里程:</div>
-              <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
+              <!-- <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
                 -
               </div>
-              <!-- renXcli(item) -->
               <div v-else class="right" :title="renXcli(detailInfo)">
+                {{ renXcli(detailInfo) }}
+              </div> -->
+              <div  class="right" :title="renXcli(detailInfo)">
                 {{ renXcli(detailInfo) }}
               </div>
             </div>
@@ -280,12 +282,17 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">收车里程指数:</div>
-              <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
+              <!-- <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
                 -
               </div>
               <div v-else class="right" :title="detailInfo.endMileage || item.endMileage">
                 {{ detailInfo.endMileage || item.endMileage }}
-              </div>
+              </div> -->
+
+              <div class="right" :title="detailInfo.endMileage || item.endMileage">
+                {{ detailInfo.endMileage || item.endMileage || '-' }}
+              </div> 
+
             </div>
           </el-col>
 
@@ -891,7 +898,7 @@ export default {
       // console.log(item);
       if (!item.endMileage) item.endMileage = 0;
       if (!item.startMileage) item.startMileage = 0;
-      return Number(item.endMileage) - Number(item.startMileage);
+      return Number(item.endMileage) - Number(item.startMileage) > 0 ? Number(item.endMileage) - Number(item.startMileage) : 0;
     },
     setUp() {
       let title = "";
