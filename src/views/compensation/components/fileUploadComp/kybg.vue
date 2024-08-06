@@ -667,6 +667,7 @@ export default {
         lossesInfoId: Date.now() * (Math.random() * 100)
       }
 
+      this.ruleForm.ywrPersonList[index].lossesInfoList = this.ruleForm.ywrPersonList[index].lossesInfoList || []
       this.ruleForm.ywrPersonList[index].lossesInfoList.push(obj)
     },
 
@@ -897,7 +898,7 @@ export default {
         this.ruleForm.ywrPersonList.map((t, i) => {
           // 在外面给一个路产损失id 路产损失集合也给一个 用来关联
           t.lossesInfoId = (t.name || '') + Date.now() + i
-          t.lossesInfoList.map((item, index) => {
+          t.lossesInfoList?.map((item, index) => {
             item.lossesInfoId = t.lossesInfoId + (item.name || '') + index
           })
 
