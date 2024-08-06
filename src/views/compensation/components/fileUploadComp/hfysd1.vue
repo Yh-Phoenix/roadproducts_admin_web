@@ -104,7 +104,7 @@
                         <!-- 自定义内容 -->
                         <template slot-scope="scope">
                             <el-form-item label-width="0px" prop="replaceCount">
-                                <el-input oninput="value=value.replace(/[^0-9]/g,'')" style="margin-right: 8px;"
+                                <el-input oninput="value=value.replace(/[^0-9\.]/g,'')" style="margin-right: 8px;"
                                     v-model="scope.row.replaceCount"></el-input>
                             </el-form-item>
                         </template>
@@ -113,7 +113,7 @@
                         <!-- 自定义内容 -->
                         <template slot-scope="scope">
                             <el-form-item label-width="0px" prop="repairCount">
-                                <el-input oninput="value=value.replace(/[^0-9]/g,'')" style="margin-right: 8px;"
+                                <el-input oninput="value=value.replace(/[^0-9\.]/g,'')" style="margin-right: 8px;"
                                     v-model="scope.row.repairCount"></el-input>
                             </el-form-item>
                         </template>
