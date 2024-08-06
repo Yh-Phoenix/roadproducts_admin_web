@@ -2,6 +2,71 @@
 <template>
     <div class="new_moth_report">
 
+        <div class="params">
+            <el-form :inline="true" ref="params" :model="params">
+
+                <el-row>
+                    <el-col :span="21">
+                        <el-row>
+                            <el-col :span="3">
+                                <el-form-item  label="" prop="companyId">
+                                    <el-select v-model="params.companyId" clearable placeholder="请选择单位"
+                                        @change="companyChange">
+                                        <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                            :value="item.deptId"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                            </el-col>
+
+                            <el-col :span="3">
+                                <el-form-item label="" prop="orgId">
+                                    <el-cascader clearable placeholder="请选择部门名称" v-model="params.orgId"
+                                        popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList"
+                                        :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                                        expand-trigger="hover"></el-cascader>
+                                </el-form-item>
+                            </el-col>
+                            <el-col :span="3">
+                                <el-form-item label="" prop="isDelayRescue">
+                                    <el-select v-model="params.isDelayRescue" clearable placeholder="请选择是否延后救援"
+                                        @change="getData">
+                                        <el-option v-for="item in isDelayRescueList" :key="item.value" :label="item.label"
+                                            :value="item.value"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                            </el-col>
+                            <el-col :span="15">
+                                <el-form-item label="清障救援工单创建时间" prop="timeType">
+                                    <el-radio v-model="params.timeType" label="MONTH">本月</el-radio>
+                                    <el-radio v-model="params.timeType" label="YEAR">本年</el-radio>
+                                    <el-radio v-model="params.timeType" label="CUSTOM">自定义</el-radio>
+
+                                    <el-date-picker :disabled="params.timeType != 'CUSTOM'"
+                                        value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+                                        style="width: 150px;margin-right: 8px;" v-model="params.createBeginTime"
+                                        type="datetime" placeholder="开始日期">
+                                    </el-date-picker>
+                                    <el-date-picker :disabled="params.timeType != 'CUSTOM'"
+                                        value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+                                        style="width: 150px;margin-right: 8px;" v-model="params.createEndTime"
+                                        type="datetime" placeholder="结束日期">
+                                    </el-date-picker>
+
+                                </el-form-item>
+
+                            </el-col>
+
+                        </el-row>
+                    </el-col>
+
+                    <el-col :span="3">
+                        <el-button type="primary" @click="getData">查询</el-button>
+                        <el-button @click="resetForm('params')">重置</el-button>
+                    </el-col>
+                </el-row>
+            </el-form>
+        </div>
+
         <div class="export_btn" style="float: right;margin-bottom: 10px;">
             <el-button type="primary" @click="handlerExport(0)">导出</el-button>
         </div>
@@ -82,8 +147,8 @@
                 <el-button type="primary" @click="handlerExport(currentClearanceType)">导出</el-button>
             </div>
 
-            <el-table :loading="table.loading" :data="table.datas2" style="width: 100%;" lazy row-key="id" :load="loadFn2"
-                :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
+            <el-table :loading="table.loading" :data="table.datas2" style="width: 100%;" lazy row-key="id"
+                :load="loadFn2" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
                 <el-table-column prop="deptName" label="单位名称" align="left" width="170">
                 </el-table-column>
 
@@ -186,6 +251,10 @@
 
 <script>
 import {
+    getDeptListByUser,
+    getDepartmentTree
+} from "@/api/common.js";
+import {
     monthTotalStat,
     monthTotalStatByType
 } from '@/api/clearanceRescue/anaysis'
@@ -195,6 +264,19 @@ export default {
 
     data() {
         return {
+            isDelayRescueList:[
+                {
+                    label:'是',
+                    value:1
+                },
+                {
+                    label:'否',
+                    value:0
+                },
+            ],
+            depList: [],
+            DWList: [],
+            cascaderKey: 0,
             // 服务情况的弹窗
             serviceAnalysisDialog: false,
             currentClearanceType: 1,
@@ -224,7 +306,7 @@ export default {
             },
 
             params: {
-                timeType: 'CUSTOM',
+                timeType: 'MONTH',
                 beginTime: '',
                 endTime: '',
             }
@@ -232,14 +314,42 @@ export default {
     },
 
     created() {
-        this.setDate()
+        // this.setDate()
     },
 
     mounted() {
         this.getData()
+        this.getDptData()
     },
 
     methods: {
+
+        // 重置筛选条件
+        resetForm(formName) {
+            this.$refs[formName].resetFields();
+            this.params.createBeginTime = ''
+            this.params.createEndTime = ''
+            this.getData()
+        },
+
+        // 公司选择
+        async companyChange(e) {
+            if (!e) {
+                this.params.companyId = undefined
+                this.params.orgId = undefined
+                this.DWList = []
+                return
+            }
+            const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
+            this.cascaderKey++
+            this.DWList = res1.data;
+        },
+
+        // 获取公司列表
+        async getDptData() {
+            const res = await getDeptListByUser();
+            this.depList = res.data;
+        },
 
         // 设置日期
         setDate() {
@@ -291,11 +401,12 @@ export default {
 
         // 故障服务情况分项表、事故处置情况分项表弹窗
         async openDialog(type) {
-            this.table.loading  = true
+            this.table.loading = true
             this.serviceAnalysisDialog = true
             let bodyData = {
                 ...this.params,
-                clearanceType: type
+                clearanceType: type,
+                groupByColumn: 'company_id'
             }
 
             let { data } = await monthTotalStatByType(bodyData)
@@ -305,7 +416,7 @@ export default {
             })
             this.table.datas2 = data
             this.currentClearanceType = type
-            this.table.loading  = false
+            this.table.loading = false
 
         },
 
@@ -339,7 +450,8 @@ export default {
 
         async getData() {
             let bodyData = {
-                ...this.params
+                ...this.params,
+                groupByColumn: 'company_id'
             }
             let { data } = await monthTotalStat(bodyData)
             data?.map(t => {
