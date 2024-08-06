@@ -11,20 +11,28 @@
                 <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
                     @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
             </el-form-item>
-
+            <el-date-picker  style="width: 150px;margin-right: 8px;"
+                  v-model="xcdate[0]" type="date" placeholder="开始日期">
+                </el-date-picker>
+                <el-date-picker  style="width: 150px;margin-right: 8px;"
+                  v-model="xcdate[1]" type="date" placeholder="结束日期">
+                </el-date-picker>
             <el-form-item>
                 <el-button type="primary" @click="getData">查询</el-button>
             </el-form-item>
             <el-form-item>
                 <el-button @click="resetForm">重置</el-button>
             </el-form-item>
+            <el-form-item>
+                <el-button type="primary" @click="exportDoc('xc_month_report')">导出</el-button>
+            </el-form-item>
         </el-form>
         <div v-loading="loading">
             <h2 style="text-align: center;">{{ tableTitle||'' }}</h2>
             <el-table :data="tableData" style="width: 100%" :header-cell-style="headerStyle" @header-click="handleCellClick"
-                :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" row-key="deptId"  
+                :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" row-key="deptId"   :indent="4"
                 @expand-change="changeExpand">
-                <el-table-column prop="deptName" label="单位名称" align="center">
+                <el-table-column prop="deptName" label="单位名称" >
                 </el-table-column>
                 <el-table-column label="总体巡查任务数/巡查率/完成率" align="center">
                     <el-table-column label="" align="center">
@@ -50,7 +58,7 @@
                             </template>
                             <el-table-column label="" align="center">
                                 <template slot-scope="scope">
-                                    <span>{{ scope.row.cgCount }}/{{ scope.row.cgPatrolRate }}/{{ scope.row.cgCompletedRate
+                                    <span :title="scope.row.cgPatrolRoadMileage">{{ scope.row.cgCount }}/{{ scope.row.cgPatrolRate }}/{{ scope.row.cgCompletedRate
                                         }}</span>
                                 </template>
                             </el-table-column>
@@ -119,7 +127,7 @@
                                 <span>其中发起的调度巡查<br />任务数/巡查率/完成率</span>
                             </template>
                             <template slot-scope="scope">
-                                <span>{{ scope.row.ddXcTotalCount }}/{{ scope.row.ddPatrolRate }}/{{
+                                <span>{{ scope.row.ddCount }}/{{ scope.row.ddPatrolRate }}/{{
                 scope.row.ddCompletedRate }}</span>
                             </template>
                         </el-table-column>
@@ -128,13 +136,19 @@
             </el-table>
         </div>
         <!-- 弹窗 -->
-        <el-dialog title="" :visible.sync="dialogVisible" width="80%">
+        <el-dialog title="" :visible.sync="dialogVisible" width="80%" :before-close="handleClose">
             <!-- 常规+机动+专项 -->
-            <PatrolTable :Title="title" :TypeData="typeData" v-if="dialogType == 'xc'" />
+            <PatrolTable :Title="title" :TypeData="typeData" :partoltype="partolType" :formInLine="formInline" v-if="dialogType == 'xc'" />
             <!-- 调度 -->
-            <div v-if="dialogType == 'ddxc'">
+            <div v-if="dialogType == 'ddxc'" v-loading="ddLoading">
+                <div style="display: flex;justify-content: flex-end;">
+                    <el-button type="primary" @click="exportDoc('xc_month_by_type')">导出</el-button>
+                </div>
                 <h2 class="header_title">{{ title || '' }}</h2>
-                <el-table :data="typeData" style="width: 100%" :header-cell-style="dispatchStyle">
+                <el-table :data="typeData" style="width: 100%" :header-cell-style="dispatchStyle" 
+                 :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+                  row-key="deptId"  
+                @expand-change="changeExpandDd">
                     <el-table-column prop="deptName" label="单位名称" align="center">
                     </el-table-column>
                     <el-table-column prop="orderCount" label="调度任务数（项）" align="center">
@@ -207,6 +221,9 @@ import moment from 'moment'
 export default {
     data() {
         return {
+            xcdate:[],
+            partolType:null,//巡查类型
+            ddLoading:false,
             loading:false,
             typeData:[],//分项表数据
             // 联级选择器的key
@@ -234,9 +251,18 @@ export default {
     methods: {
         // 获取数据
         async getData() {
+            if(this.xcdate && this.xcdate.length >0){
+                this.xcdate[0]?this.formInline.beginTime = moment(this.xcdate[0]).format('yyyy-MM-DD')+' 00:00:00': this.formInline.beginTime = null
+                this.xcdate[1]?this.formInline.endTime = moment(this.xcdate[1]).format('yyyy-MM-DD')+' 23:59:59':this.formInline.endTime = null
+                this.formInline.timeType = 'CUSTOM'
+                this.formInline.statDateStr = null
+                let time = moment(this.xcdate[0]).format('yyyy-MM-DD').split('-')
+                this.tableTitle = `${time[0]}年${time[1]}月路网巡查总体情况表`
+            }else{
+                let time = this.formInline.statDateStr.split('-')
+                this.tableTitle = `${time[0]}年${time[1]}月路网巡查总体情况表`
+            }
             this.loading = true
-            let time = this.formInline.statDateStr.split('-')
-            this.tableTitle = `${time[0]}年${time[1]}月路网巡查总体情况表`
             const res = await monthTotalStat({ ...this.formInline })
             // 排除部门和公司查询
             if (!this.formInline.deptId && !this.formInline.companyId) {
@@ -254,9 +280,37 @@ export default {
                 this.loading = true
                 const res = await monthTotalStat({ timeType: 'YEAR', companyId: row.deptId })
                 this.tableData.forEach((i) => {
-                    if (i.deptId = row.deptId) i.children = Object.freeze(res.data)
+                    if (i.deptId == row.deptId) i.children = Object.freeze(res.data)
                 })
                 this.loading = false
+            }
+        },
+        // 导出
+        exportDoc(type){
+            // 总表
+            if(type =='xc_month_report') { 
+                this.download(`/statistics/xc/monthReportExportTemplate/${type}`, {
+                ...this.formInline
+                }, '路网巡查月报.xlsx')
+            }
+            // 调度巡查
+            if(type =='xc_month_by_type'){
+                this.download(`/statistics/xc/monthReportExportTemplate/${type}`, {
+                ...this.formInline,
+                patrolType:3
+                }, '调度巡查分项表.xlsx')
+            }
+        },
+        // 调度任务展开行
+        async changeExpandDd(row,e){
+                // 展开
+                if (e && row.children.length <= 1) {
+                this.ddLoading = true
+                const res = await monthStatByType({ timeType: 'YEAR', companyId: row.deptId,patrolType:3 })
+                this.typeData.forEach((i) => {
+                    if (i.deptId == row.deptId) i.children = Object.freeze(res.data)
+                })
+                this.ddLoading = false
             }
         },
         // 单位名称选择方法
@@ -267,8 +321,11 @@ export default {
         },
         // 部门级联选择器
         handleChange(ids) {
-            // console.log(ids);
             this.formInline.deptId = ids[ids.length - 1];
+        },
+        handleClose(){
+            this.dialogVisible = false
+            this.dialogType = null
         },
         // 重置查询条件
         resetForm() {
@@ -279,6 +336,7 @@ export default {
                 statDateStr: moment(new Date()).format('yyyy-MM'),
                 isReport: true
             }
+            this.xcdate = []
             this.getData()
         },
         // 表格表头样式
@@ -309,7 +367,12 @@ export default {
         },
         // 表头单元格
         async handleCellClick(column, event) {
-            let time = this.formInline.statDateStr.split('-')
+            let time = ''
+            if(this.xcdate && this.xcdate.length >0){
+                time = moment(this.xcdate[0]).format('yyyy-MM-DD').split('-')
+            }else{
+                time = this.formInline.statDateStr.split('-')
+            }
             switch (event.target.innerText) {
                 case '其中常规巡查\n任务数/巡查率/完成率':
                     this.title = `${time[0]}年${time[1]}月常规巡查情况分项统计表`
@@ -350,6 +413,7 @@ export default {
             }
             this.typeData = res.data
             this.dialogType = 'xc'
+            this.partolType = type
             this.dialogVisible = true
         }
     },

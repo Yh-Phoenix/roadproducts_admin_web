@@ -65,3 +65,14 @@ export function TotalAbnormalList(data){
     data: data
   })
 }
+
+
+// 异常情况趋势图
+export function monthAbnormalTrendStat(data){
+  return request({
+    url: '/statistics/xc/monthAbnormalTrendStat',
+    method: 'post',
+    data: data
+  })
+}
+
