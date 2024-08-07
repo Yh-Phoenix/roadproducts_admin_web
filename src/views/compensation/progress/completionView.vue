@@ -50,7 +50,11 @@
                     <el-table-column label="位置" align="center" prop="no" />
                     <el-table-column label="单位" align="center" prop="unit" />
                     <el-table-column label="恢复数量" align="center" prop="recoveryCount" />
-                    <el-table-column label="小计（元）" align="center" prop="subtotal" />
+                    <el-table-column label="小计（元）" align="center" prop="subtotal">
+                        <!-- <template slot-scope="scope">
+                          {{  Number(scope.row.recoveryCount) * Number(scope.row.unitPrice)}}
+                        </template> -->
+                    </el-table-column>
                     <el-table-column label="备注" align="center" prop="remark" />
                 </el-table>
             </div>
@@ -292,7 +296,7 @@
 
         <el-dialog class="process_orders_dialog" :title="title" :visible.sync="dialogVisible" width="70%"
             :close-on-click-modal="false">
-            <component  :isEscape="ruleForm.isEscape" :show="dialogVisible" @close="closeDialog"
+            <component :isEscape="ruleForm.isEscape" :show="dialogVisible" @close="closeDialog"
                 :deptId="currentCompanyId" :is="isComp"></component>
         </el-dialog>
 
@@ -333,7 +337,7 @@ const newHftzd1 = () => import("../components/fileUploadComp/hftzd1.vue");
 const newHfsqs = () => import("../components/fileUploadComp/hfsqs.vue");
 const newTyjl = () => import("../components/fileUploadComp/tyjl.vue");
 export default {
-    components: { newTyjl, newHfsqs, newHftzd,newHftzd1, newKyjl,newKyjl1, newPcxy,newPcxy1, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
+    components: { newTyjl, newHfsqs, newHftzd, newHftzd1, newKyjl, newKyjl1, newPcxy, newPcxy1, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
     data() {
         return {
             totalCount: 0,
@@ -664,13 +668,13 @@ export default {
             let arr = this.documentList
             // 新加了一种 赔付方式-缴费及自行恢复
             if (this.ruleForm.isRecover == 0) {
-                arr = this.documentList.filter(t => t.compensationMethodChild!= 2  && t.isRecover)
+                arr = this.documentList.filter(t => t.compensationMethodChild != 2 && t.isRecover)
             }
             if (this.ruleForm.isRecover == 1) {
-                arr = this.documentList.filter(t => t.compensationMethodChild!= 2  && t.isRecovery)
+                arr = this.documentList.filter(t => t.compensationMethodChild != 2 && t.isRecovery)
             }
             if (this.ruleForm.isEscape == 1) {
-                arr = this.documentList.filter(t => t.compensationMethodChild!= 2  && t.isEscape)
+                arr = this.documentList.filter(t => t.compensationMethodChild != 2 && t.isEscape)
             }
 
             if (this.ruleForm.compensationMethod == 3) {
@@ -866,6 +870,14 @@ export default {
 
         // 提交路产损失清单
         async submitlLossesInfoList() {
+            // 金额用的是自行恢复数量的金额
+            this.lossesInfoListForm?.paymentLosses.map(t => {
+                t.subtotal = Number(t.recoveryCount) * Number(t.unitPrice)
+            })
+            this.lossesInfoListForm?.selfRecoverLosses.map(t => {
+                t.subtotal = Number(t.recoveryCount) * Number(t.unitPrice)
+            })
+
             let params = {
                 id: this.ruleForm.id,
                 type: 1,
@@ -1062,6 +1074,7 @@ export default {
 
 
             }
+
 
             // 这个接口请求回来的字段是不带 new_ 的  请求的是在线编辑数据
             let res = await getAllDocData(this.$route.query.id)
