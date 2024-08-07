@@ -160,15 +160,9 @@
 
 
                 </el-row>
-                <el-row>
-                  <el-col style='width:250%'>
-                    <div class="tb_item">
-                      <div class="left">事件描述:</div>
-                      <div class="right" style='width:250%' :title="detailInfo.note">{{ detailInfo.note }}</div>
-                    </div>
-                  </el-col>
-                </el-row>
+     
               </div>
+
               <div class="b_t_b_right">
                 <div class="l_title">被救援车辆信息</div>
                 <div class="kehu" v-for="(item, index) in detailInfo.rescueVehicleList" :key="item.id">
@@ -198,6 +192,16 @@
                 </div>
               </div>
             </div>
+
+            <el-row>
+                  <el-col :span="24">
+                    <div class="tb_item">
+                      <div class="left">事件描述:</div>
+                      <div class="right" style='width:250%' :title="detailInfo.note">{{ detailInfo.note }}</div>
+                    </div>
+                  </el-col>
+                </el-row>
+
           </div>
         </div>
       </div>
