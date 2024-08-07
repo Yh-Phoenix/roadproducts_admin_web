@@ -872,6 +872,7 @@ export default {
                 paymentLosses: this.lossesInfoListForm.paymentLosses,
                 selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
                 compensationMethod: this.ruleForm.compensationMethod,
+                compensationMethodChild: this.ruleForm.compensationMethodChild,
                 status: 0,
                 claimAmount: this.totalCount
             }
@@ -931,6 +932,7 @@ export default {
                 id: this.ruleForm.id,
                 type: 1,
                 compensationMethod: this.ruleForm.compensationMethod,
+                compensationMethodChild: this.ruleForm.compensationMethodChild,
                 status: 0,
             }
             submitDoc(params).then(res => {
