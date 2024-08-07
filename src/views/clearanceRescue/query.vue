@@ -176,8 +176,7 @@
         <!-- showFooter :footerMethod="footerMethod" -->
         <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
           highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
-          :loading="table.loading" :columns="columns" :data="table.datas" 
-          class="mytable-scrollbar">
+          :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
 
           <template #checkbox="{ row }">
             <input style="cursor: pointer;border-color: #ccc;" :disabled="row.orderId"
@@ -278,7 +277,9 @@
           <template #free="{ row }">
 
             <p v-for="t in row.rescueCostList" :key="t.id + t.carOwnerPlate">
-              {{ t.carOwnerPlate }}:{{ t.isChargeFees == 1 ? '是' : t.isChargeFees == 2 ? '否' : '-' }}
+              <span v-if="t.carOwnerPlate">
+                {{ t.carOwnerPlate }}:{{ t.isChargeFees == 1 ? '是' : t.isChargeFees == 2 ? '否' : '-' }}
+              </span>
             </p>
 
             <p v-if="!row.rescueCostList || row.rescueCostList.length == 0">-</p>
@@ -916,6 +917,12 @@ export default {
         {
           title: "清障人员",
           field: "personnel",
+          align: "center",
+          width: 180,
+        },
+        {
+          title: "中队联络人",
+          field: "deptContactName",
           align: "center",
           width: 180,
         },
@@ -1643,6 +1650,26 @@ export default {
             item.isChargeFees = 2
           }
         })
+
+        // 社会救援的rescueCostList金额计算会没有车牌号码 需要转换一下
+        if (item.rescueType == 2) {
+
+          item.personnel = '-'
+          
+          item.rescueVehicleList.map(t => {
+
+            item.rescueCostList.map(j => {
+              if (t.rescueCost && t.rescueCost.id && j.id == t.rescueCost.id) {
+
+                j.carOwnerPlate = j.carOwnerPlate || t.rescuedWreckerNumber
+
+              }
+            })
+
+          })
+        }else {
+          item.deptContactName = '-'
+        }
 
         // if (item.rescueType != 2) {
         //   // 处理清障人员
