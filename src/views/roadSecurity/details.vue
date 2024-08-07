@@ -241,6 +241,8 @@
             <!-- <div class="left" style="color:#409eff">{{ detailInfo.patrolTimesName }}</div> -->
           </div>
         </el-col>
+
+        
       </el-row>
 
       <div v-for="item in detailInfo.childList" :key="item.id">
@@ -318,12 +320,22 @@
 
           <el-col :span="4">
             <div class="tb_item">
-              <div class="left">车辆运行和设备器材使用情况:</div>
-              <div class="right" :title="item.healthDesc">
-                {{ item.healthDesc }}
+              <div class="left">车辆运行情况:</div>
+              <div class="right" :title="item.vehicleDesc">
+                {{ item.vehicleDesc }}
               </div>
             </div>
           </el-col>
+
+          <el-col :span="4">
+            <div class="tb_item">
+              <div class="left">设备器材使用情况:</div>
+              <div class="right" :title="item.equipmentDesc">
+                {{ item.equipmentDesc }}
+              </div>
+            </div>
+          </el-col>
+
 
           <el-col :span="4">
             <div class="tb_item">
@@ -623,15 +635,15 @@
 
               </template>
             </el-table-column>
-            <el-table-column label="具体情况" align="center">
+            <!-- 具体情况 -->
+            <el-table-column label="情况说明" align="center">
               <template slot-scope="scope">
                 {{ scope.row.patrolDesc }}
               </template>
             </el-table-column>
-            <el-table-column label="处理结果" align="center">
+            <!-- <el-table-column label="处理结果" align="center">
               <template slot-scope="scope">
                 <div class="over" :title="scope.row.processingResult">
-                  <!-- {{ scope.row.processingResult }} -->
                   <p @click="toDetailsView(scope.row.clearanceRescueId, true)" v-if="scope.row.clearanceRescueId"
                     style="color: #409eff;cursor: pointer;">调度任务跳转</p>
                   <p @click="toDetailsView(scope.row.roadClaimId)" v-if="scope.row.roadClaimId"
@@ -639,11 +651,20 @@
                   <p v-if="!scope.row.clearanceRescueId && !scope.row.roadClaimId">-</p>
                 </div>
               </template>
+            </el-table-column> -->
+
+            <el-table-column label="处理前照片" align="center">
+              <template slot-scope="scope">
+                <el-image v-for="(item, index) in scope.row.fileList.filter(t=>t.remark=='before')" :key="index"
+                  style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl"
+                  :preview-src-list="[...(src + item.fileUrl)]">
+                </el-image>
+              </template>
             </el-table-column>
 
-            <el-table-column label="照片" align="center">
+            <el-table-column label="处理后照片" align="center">
               <template slot-scope="scope">
-                <el-image v-for="(item, index) in scope.row.fileList" :key="index"
+                <el-image v-for="(item, index) in scope.row.fileList.filter(t=>t.remark=='after')" :key="index"
                   style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl"
                   :preview-src-list="[...(src + item.fileUrl)]">
                 </el-image>
@@ -651,7 +672,7 @@
             </el-table-column>
 
             <!-- 对应小程序的异常说明 -->
-            <el-table-column label="备注" align="center">
+            <el-table-column label="异常说明" align="center">
               <template slot-scope="scope">
                 <div class="over" :title="scope.row.patrolAnomalyDesc">
                   {{ scope.row.patrolAnomalyDesc }}
@@ -1013,23 +1034,21 @@ export default {
         if (item.eventType == 1) {
           item.patrolType = 5
           item.patrolTypeDesc = '事故'
-          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故,需前往确认情况。`
+          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故。`
           // 备注(对应小程序的异常说明)
           item.patrolAnomalyDesc = '-'
         }
         if (item.eventType == 2) {
           item.patrolType = 3
           item.patrolTypeDesc = '故障'
-          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生故障,需前往确认情况。`
+          item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生故障。`
           item.patrolAnomalyDesc = '-'
 
         }
         item.index = index + 1;
-        if (item.locationKm || item.locationM) {
-          item.startZh = "K" + item.locationKm + "+" + item.locationM;
-        }
-        if (item.endLocationKm || item.endLocationM) {
-          item.endZh = "K" + item.endLocationKm + "+" + item.endLocationM;
+        if (item.locationKm || item.locationM || item.endLocationKm || item.endLocationM) {
+          item.startZh = "K" + (item.locationKm || '0') + "+" + (item.locationM || '0');
+          item.endZh = "K" + (item.endLocationKm || '0') + "+" + (item.endLocationM || '0');
         }
       });
       this.detailInfo = res.data;

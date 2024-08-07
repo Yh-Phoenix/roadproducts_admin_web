@@ -652,15 +652,15 @@ export default {
 
       this.$refs[formName].validate(async (valid) => {
         if (valid) {
-          if (this.ruleForm.signNum != this.ruleForm.patrolTimesName.length) {
-            this.$notify({
-              title: "警告",
-              message: `当前签发次数为${this.ruleForm.signNum},巡查趟次名称请选择满${this.ruleForm.signNum}个`,
-              type: "warning",
-            });
+          // if (this.ruleForm.signNum != this.ruleForm.patrolTimesName.length) {
+          //   this.$notify({
+          //     title: "警告",
+          //     message: `当前签发次数为${this.ruleForm.signNum},巡查趟次名称请选择满${this.ruleForm.signNum}个`,
+          //     type: "warning",
+          //   });
 
-            return;
-          }
+          //   return;
+          // }
           const param = JSON.parse(JSON.stringify(this.ruleForm));
 
           // 巡查人员中文

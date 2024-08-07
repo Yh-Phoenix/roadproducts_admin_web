@@ -166,7 +166,7 @@ export default {
       let { data } = await reqPatrolTimesNameList({ date: moment(new Date()).format('YYYY-MM-DD') })
       this.propList.patrolTimes = data.length + 1
       this.propList.patrolTimesName = `第${data.length + 1}趟次`
-      this.propList.patrolReason = `${this.propList.roadName}K${this.propList.stakeK}+${this.propList.stakeM}处发生交通事故,需前往确认情况。`
+      this.propList.patrolReason = `${this.propList.roadName}K${this.propList.stakeK}+${this.propList.stakeM}处发生交通事故。`
 
     },
 

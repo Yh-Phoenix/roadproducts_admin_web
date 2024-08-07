@@ -203,7 +203,7 @@ export default {
         },
 
         hh() {
-            let y = (this.dataObj && this.dataObj.baseData && this.dataObj.baseData.accidentTime) ? moment(this.dataObj.baseData.accidentTime).format('hh') : ''
+            let y = (this.dataObj && this.dataObj.baseData && this.dataObj.baseData.accidentTime) ? moment(this.dataObj.baseData.accidentTime).format('HH') : ''
             return y
         },
 

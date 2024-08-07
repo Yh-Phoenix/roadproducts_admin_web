@@ -38,7 +38,7 @@
         <div style="width:100%">
             <p v-for="(item, index) in docNarrative" :key="index + new Date()"
                 style="font-size: 14px; font-weight: 700;">{{
-                    item }}</p>
+            item }}</p>
         </div>
     </div>
 </template>
@@ -46,7 +46,7 @@
 import { getRoadClaimInfo, getmonthTotalStat } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser } from '@/api/common.js'
 import moment from "moment";
-import {truncateDecimal} from '@/utils/utils.js'
+import { truncateDecimal } from '@/utils/utils.js'
 export default {
     data() {
         let that = this
@@ -142,8 +142,16 @@ export default {
         getDeptListByUser().then(res => {
             this.deplist = res.data
         })
-        const { companyId, date, companyName, companyFullName = '' } = this.$route.query
-        this.formInline.companyId = Number(companyId)
+        const { companyId, date, companyName, companyFullName = '', companyType = undefined } = this.$route.query
+        if (companyType == 1) {
+            this.formInline.companyId = Number(companyId)
+            this.formInline.ancestors = undefined
+        } else if (companyType == 0) {
+            this.formInline.companyId = undefined
+            this.formInline.ancestors = Number(companyId)
+        }
+
+
         this.year = date.split('-')[0]
         this.month = date
         this.CompanyName = companyFullName || companyName
@@ -222,7 +230,7 @@ export default {
             // 总计 截止至当月累计情况 赔付率
             obj.sumRate = (obj.sumTotalAmount ? (obj.sumReceivedAmount / obj.sumTotalAmount) * 100 : 0).toFixed(2)
 
-          
+
             // 不需要保留后6位小数点的
             let arr = ['thisClaimCnt',
                 'thisHandleCnt',
@@ -230,13 +238,13 @@ export default {
                 'sumClaimCnt',
                 'sumHandleCnt',
                 'sumUnHandleCnt',
-                'companyDesc','thisHandleRate', 'sumHandleRate','sumRate']
+                'companyDesc', 'thisHandleRate', 'sumHandleRate', 'sumRate']
 
             for (const key in obj) {
                 if (arr.indexOf(key) == -1) {
                     // console.log(obj[key]);
-                    obj[key] = truncateDecimal(obj[key]) 
- 
+                    obj[key] = truncateDecimal(obj[key])
+
                 }
             }
 

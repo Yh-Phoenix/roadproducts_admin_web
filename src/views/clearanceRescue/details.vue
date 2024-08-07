@@ -17,7 +17,7 @@
               <div class="t_t_t_num">工单编号:{{ detailInfo.workNumber }}</div>
               <div class="b_t_t_status">{{ detailInfo.statusName }}</div>
               <!-- 延后救援 -->
-              <div v-if="detailInfo.isDelayedRescue==1 && !edit"
+              <div v-if="detailInfo.isDelayedRescue == 1 && !edit"
                 style="padding: 3px 6px;border-radius: 50%;color: #fff;background-color: #b8741a;margin-left: 8px;">延
               </div>
             </div>
@@ -160,15 +160,9 @@
 
 
                 </el-row>
-                <el-row>
-                  <el-col style='width:250%'>
-                    <div class="tb_item">
-                      <div class="left">事件描述:</div>
-                      <div class="right" style='width:250%' :title="detailInfo.note">{{ detailInfo.note }}</div>
-                    </div>
-                  </el-col>
-                </el-row>
+
               </div>
+
               <div class="b_t_b_right">
                 <div class="l_title">被救援车辆信息</div>
                 <div class="kehu" v-for="(item, index) in detailInfo.rescueVehicleList" :key="item.id">
@@ -198,6 +192,16 @@
                 </div>
               </div>
             </div>
+
+            <el-row>
+              <el-col :span="24">
+                <div class="tb_item">
+                  <div class="left">事件描述:</div>
+                  <div class="right" style='width:250%' :title="detailInfo.note">{{ detailInfo.note }}</div>
+                </div>
+              </el-col>
+            </el-row>
+
           </div>
         </div>
       </div>
@@ -644,8 +648,6 @@
         <div style="padding: 0 20px 20px 20px;">
           <el-table border :data="detailInfo.processList" style="width: 100%"
             :header-cell-style="{ 'text-align': 'center' }">
-            <el-table-column prop="operator" label="审核内容" align="left" width="600">
-            </el-table-column>
             <el-table-column prop="userName" label="审核人员" align="center" width="160">
             </el-table-column>
             <el-table-column prop="processStatus" label="审核状态" align="center" width="160">
@@ -676,7 +678,7 @@
       </div>
 
       <!-- 延后救援流程进度 -->
-      <div class="card" v-if="edit && detailInfo.isDelayedRescue==1">
+      <div class="card" v-if="edit && detailInfo.isDelayedRescue == 1">
         <div class="title">流程信息</div>
 
         <div style="padding: 15px;width: 30%;">
@@ -691,7 +693,7 @@
       </div>
 
       <!-- 延后救援信息 -->
-      <div class="card" v-if="edit && detailInfo.isDelayedRescue==1">
+      <div class="card" v-if="edit && detailInfo.isDelayedRescue == 1">
         <div class="title">延后救援信息</div>
 
         <div style="padding: 15px">
@@ -786,13 +788,13 @@ import { getDictList } from '@/api/common.js'
 import { editAttachment, getInfo, clearanceRescue_v1Edit, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
-import {  searchStory} from "@/api/home.js";
+import { searchStory } from "@/api/home.js";
 
 export default {
   components: { VideoPreview, upload },
   data() {
     return {
-      hasTrack:false,//判断车辆是否有轨迹
+      hasTrack: false,//判断车辆是否有轨迹
       //<发票操作>
       // 车牌列表
       bRescueLicensePlateList: [],
@@ -1254,7 +1256,7 @@ export default {
 
           let status = this.param.status
           // 延后救援的审核  11-同意 2-拒绝
-          if (this.detailInfo.status == 10 && this.detailInfo.isDelayedRescue==1) {
+          if (this.detailInfo.status == 10 && this.detailInfo.isDelayedRescue == 1) {
             status = status == 6 ? 11 : status == 7 ? 2 : status
           }
 
@@ -1369,26 +1371,30 @@ export default {
 
         let rescueVehicleList = res.data.rescueVehicleList || []
 
-        let obj = {
-          yksTime: res.data.yksTime,
-          yddTime: res.data.yddTime,
-          yjsTime: res.data.yjsTime,
-          consignmentLocation: rescueVehicleList[0] && rescueVehicleList[0].consignmentLocation,
-          isTrailer: ddNode && ddNode.isTrailer ? '是' : '否',
-          isCrane: ddNode && ddNode.isCrane ? '是' : '否',
-          trailerMileage: rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.trailerMileage,
-          totalCost: rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.totalCost,
-          socialRescueFeeStandard: (rescueVehicleList[0] && rescueVehicleList[0].rescueCost && rescueVehicleList[0].rescueCost.socialRescueFeeStandard) ? rescueVehicleList[0].rescueCost.socialRescueFeeStandard : '350元/公里  超出10元/公里',
-          collectionDate: res.data.collectionDate,
-          beforePhoto: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 1 && t.remark == 'before') : [],
-          beforeVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'before') : [],
-          afterPhoto: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 1 && t.remark == 'after') : [],
-          afterVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'after') : [],
-        }
-        this.societyClearRecord.push(obj)
+        rescueVehicleList.map(t => {
+          let obj = {
+            yksTime: res.data.yksTime,
+            yddTime: res.data.yddTime,
+            yjsTime: res.data.yjsTime,
+            consignmentLocation: t?.consignmentLocation,
+            isTrailer: ddNode && ddNode.isTrailer ? '是' : '否',
+            isCrane: ddNode && ddNode.isCrane ? '是' : '否',
+            trailerMileage: t?.rescueCost?.trailerMileage,
+            totalCost: t?.rescueCost?.totalCost,
+            socialRescueFeeStandard: (t.rescueCost && t.rescueCost.socialRescueFeeStandard) ? t.rescueCost.socialRescueFeeStandard : '350元/公里  超出10元/公里',
+            collectionDate: res.data.collectionDate,
+            beforePhoto: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 1 && t.remark == 'before') : [],
+            beforeVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'before') : [],
+            afterPhoto: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 1 && t.remark == 'after') : [],
+            afterVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'after') : [],
+          }
+          this.societyClearRecord.push(obj)
+        })
+
+
       }
       // 延后救援作业前照片
-      if (res.data.isDelayedRescue==1) {
+      if (res.data.isDelayedRescue == 1) {
         this.picUrlArr = res.data.nodeList.find(t => t.rStatus == 2).fileList
       }
 
@@ -1410,8 +1416,8 @@ export default {
 
       })
       // 判断该车辆是否有轨迹
-      const trackList = await searchStory({relationId:res.data.id,type:"2",pageSize:100})
-      if(trackList.rows.length>0) this.hasTrack = true
+      const trackList = await searchStory({ relationId: res.data.id, type: "2", pageSize: 100 })
+      if (trackList.rows.length > 0) this.hasTrack = true
 
       // console.log(this.clearRecord);
 

@@ -118,11 +118,19 @@
         scope.row.startMileage) : '' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="车辆运行和设备器材使用情况" prop="startTime" align="center">
+
+                    <el-table-column label="车辆运行情况" prop="startTime" align="center">
                         <template slot-scope="scope">
-                            {{ scope.row.childList && scope.row.childList[0] && scope.row.childList[0].healthDesc }}
+                            {{ scope.row.childList && scope.row.childList[0] && scope.row.childList[0].vehicleDesc }}
                         </template>
                     </el-table-column>
+
+                    <el-table-column label="设备器材使用情况" prop="startTime" align="center">
+                        <template slot-scope="scope">
+                            {{ scope.row.childList && scope.row.childList[0] && scope.row.childList[0].equipmentDesc }}
+                        </template>
+                    </el-table-column>
+
                     <el-table-column label="加油情况(L)" prop="startTime" align="center">
                         <template slot-scope="scope">
                             {{ scope.row.childList && scope.row.childList[0] && scope.row.childList[0].refuelDesc }}

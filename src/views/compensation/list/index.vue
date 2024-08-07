@@ -103,6 +103,23 @@
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
           class="mytable-scrollbar">
 
+
+
+
+
+
+          <template #claimAmount="{ row }">
+            {{ row.isRecover == 1 ? '0.00' : row.claimAmount }}
+          </template>
+          <template #receivedAmount="{ row }">
+            {{ row.isRecover == 1 ? '0.00' : row.receivedAmount }}
+          </template>
+          <template #unreceivedAmount="{ row }">
+            {{ row.isRecover == 1 ? '0.00' : row.unreceivedAmount }}
+          </template>
+
+
+
           <template #businessStatusDesc="{ row }">
             <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{
       row.statusDesc }}</el-tag>
@@ -207,6 +224,7 @@
             <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{
       row.isEscape == 1 && row.isRectifyAbility != 1 ? '-' : '未赔付'
     }}</span>
+            </div>
           </template>
 
 
@@ -543,18 +561,21 @@ export default {
         {
           title: "应收金额(元)",
           field: "claimAmount",
+          slots: { default: "claimAmount" },
           align: "center",
           width: 120,
         },
         {
           title: "实收金额(元)",
           field: "receivedAmount",
+          slots: { default: "receivedAmount" },
           align: "center",
           width: 120,
         },
         {
           title: "未收金额(元)",
           field: "unreceivedAmount",
+          slots: { default: "unreceivedAmount" },
           align: "center",
           width: 120,
         },
@@ -1010,9 +1031,9 @@ export default {
       // 合计
       const sum = await getRoadClaimTotal(param)
       this.footerData[0][3] = sum.data.totalCnt + '起事件'
-      this.footerData[0][8] = sum.data.ysTotalAmt
-      this.footerData[0][9] = sum.data.ssTotalAmt
-      this.footerData[0][10] = sum.data.wsTotalAmt
+      this.footerData[0][9] = sum.data.ysTotalAmt
+      this.footerData[0][10] = sum.data.ssTotalAmt
+      this.footerData[0][11] = sum.data.wsTotalAmt
       this.table.loading = false;
 
       this.isMyView = false
