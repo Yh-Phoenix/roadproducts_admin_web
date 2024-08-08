@@ -767,6 +767,7 @@ export default {
   components: { VideoPreview },
   data() {
     return {
+      submitLoading:false,//提交审核按钮loading
       hasTrack:false,//是否有轨迹
       // 回退记录
       fallbackInfoData: [],
@@ -912,15 +913,15 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      })
-        .then(() => {
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            instance.confirmButtonLoading = true; // 开启确定按钮的 loading 状态
           let obj = {
             id: this.$route.query.id,
             status: this.param.status,
             spyj: this.param.spyj,
           };
-          reqjt(obj)
-            .then((res) => {
+          reqjt(obj).then((res) => {
               let { code, msg } = res;
               if (code == 200) {
                 this.$message({
@@ -928,11 +929,17 @@ export default {
                   type: "success",
                 });
                 this.goBack();
+                instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
               }
+            }).catch(reason=>{
+              instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
             })
-            .catch((err) => { });
-        })
-        .catch(() => { });
+              done(); // 关闭 confirm 弹窗
+          } else {
+            done(); // 关闭 confirm 弹窗
+          }
+        }
+      }).then(res=>{}).catch(reason=>{})
     },
     async getData() {
       const user = this.$store.getters.userInfo;
