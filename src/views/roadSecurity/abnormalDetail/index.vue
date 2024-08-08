@@ -6,8 +6,8 @@
         <div class="content_box">
             <div id="main" style="width: 800px; height: 300px;"></div>
         </div>
-        <h2 style="text-align: center;">巡查异常情况统计表</h2>
-        <el-table :data="tableData" style="width: 100%" :span-method="objectSpanMethod">
+        <!-- <h2 style="text-align: center;">巡查异常情况统计表</h2> -->
+        <el-table :data="tableData" style="width: 100%" :span-method="objectSpanMethod" border>
             <el-table-column prop="companyName" label="单位名称" align="center">
             </el-table-column>
             <el-table-column prop="deptName" label="部门名称" align="center">

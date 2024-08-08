@@ -11,12 +11,16 @@
                 <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
                     @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
             </el-form-item>
-            <el-date-picker  style="width: 150px;margin-right: 8px;"
+            <el-form-item label="开始日期">
+                <el-date-picker  style="width: 150px;margin-right: 8px;"
                   v-model="xcdate[0]" type="date" placeholder="开始日期">
                 </el-date-picker>
+            </el-form-item>
+            <el-form-item label="结束日期">
                 <el-date-picker  style="width: 150px;margin-right: 8px;"
                   v-model="xcdate[1]" type="date" placeholder="结束日期">
                 </el-date-picker>
+            </el-form-item>
             <el-form-item>
                 <el-button type="primary" @click="getData">查询</el-button>
             </el-form-item>
@@ -28,7 +32,7 @@
             </el-form-item>
         </el-form>
         <div v-loading="loading">
-            <h2 style="text-align: center;">{{ tableTitle||'' }}</h2>
+            <!-- <h2 style="text-align: center;">{{ tableTitle||'' }}</h2> -->
             <el-table :data="tableData" style="width: 100%" :header-cell-style="headerStyle" @header-click="handleCellClick"
                 :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" row-key="deptId"   :indent="4"
                 @expand-change="changeExpand">
@@ -267,7 +271,8 @@ export default {
             // 排除部门和公司查询
             if (!this.formInline.deptId && !this.formInline.companyId) {
                 res.data.forEach((i, index) => {
-                    i.children = [{ deptId: i.deptId + String(index) }] //保证id唯一性
+                    //排除各小计
+                    if(i.deptName != '总计' && i.deptName != '还贷性小计' && i.deptName != '经营性小计') i.children = [{ deptId: i.deptId + String(index) }] //保证id唯一性
                 })
             }
             this.tableData = res.data
