@@ -438,7 +438,8 @@ export default {
         async loadFn(tree, treeNode, resolve) {
             let bodyData = {
                 ...this.params,
-                companyId: tree.deptId
+                companyId: tree.deptId,
+                isTotal:false
             }
             let { data } = await monthTotalStat(bodyData)
             data?.map(t => {

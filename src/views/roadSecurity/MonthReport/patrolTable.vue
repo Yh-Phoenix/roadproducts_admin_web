@@ -6,11 +6,11 @@
         <h2 class="header_title">{{ Title ||'' }}</h2>
         <div v-loading="loading">
             <el-table :data="tableData" style="width: 100%" :header-cell-style="headerStyle"
-            :tree-props="{ children: 'children', hasChildren: 'Children' }" 
-            row-key="deptId"
-            @expand-change="changeExpand"
+            :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" 
+            row-key="id"
+            lazy :load="changeExpand"
             >
-                <el-table-column prop="deptName" label="单位名称" align="center">
+                <el-table-column prop="deptName" label="单位名称" align="center" width="180">
                 </el-table-column>
                 <el-table-column label="巡查任务数（项）" align="center">
                     <el-table-column prop="name" label="" align="center">
@@ -85,6 +85,7 @@
 </template>
 <script>
 import { monthTotalStat,monthStatByType } from '@/api/roadSecurity/anaysis.js'
+import { uuid } from '@/utils/utils'
 export default {
     data() {
         return {
@@ -128,16 +129,15 @@ export default {
             if (rowIndex === 3 && columnIndex === 1) return 'border-top:1px solid #dfe6ec;'
         },
         // 展开行方法
-        async changeExpand(row, e) {
-            // 展开
-            if (e && row.children.length <= 1) {
-                this.loading = true
-                const res = await monthStatByType({ timeType: 'YEAR', companyId: row.deptId,patrolType:this.partoltype })
-                this.tableData.forEach((i) => {
-                    if (i.deptId == row.deptId) i.children = Object.freeze(res.data)
+        async changeExpand(tree, treeNode, resolve) {
+                const res = await monthStatByType({ timeType: 'YEAR', companyId: tree.deptId,patrolType:this.partoltype })
+                res.data.forEach(i =>{
+                    i.id = uuid()
                 })
-                this.loading = false
-            }
+                resolve(res.data)
+                // this.tableData.forEach((i) => {
+                //     if (i.deptId == row.deptId) i.children = Object.freeze(res.data)
+                // })
         },
                 // 导出
             exportDoc(type){

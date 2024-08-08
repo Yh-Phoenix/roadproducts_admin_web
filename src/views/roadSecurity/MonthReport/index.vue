@@ -34,9 +34,9 @@
         <div v-loading="loading">
             <!-- <h2 style="text-align: center;">{{ tableTitle||'' }}</h2> -->
             <el-table :data="tableData" style="width: 100%" :header-cell-style="headerStyle" @header-click="handleCellClick"
-                :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" row-key="deptId"   :indent="4"
-                @expand-change="changeExpand">
-                <el-table-column prop="deptName" label="单位名称" >
+                :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" row-key="id"  lazy :load="changeExpand" :indent="4"
+                >
+                <el-table-column prop="deptName" label="单位名称"  width="180">
                 </el-table-column>
                 <el-table-column label="总体巡查任务数/巡查率/完成率" align="center">
                     <el-table-column label="" align="center">
@@ -151,9 +151,9 @@
                 <h2 class="header_title">{{ title || '' }}</h2>
                 <el-table :data="typeData" style="width: 100%" :header-cell-style="dispatchStyle" 
                  :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-                  row-key="deptId"  
-                @expand-change="changeExpandDd">
-                    <el-table-column prop="deptName" label="单位名称" align="center">
+                  row-key="id"   lazy
+                  :load="changeExpandDd">
+                    <el-table-column prop="deptName" label="单位名称" align="center" width="180">
                     </el-table-column>
                     <el-table-column prop="orderCount" label="调度任务数（项）" align="center">
                     </el-table-column>
@@ -222,6 +222,7 @@ import PatrolTable from './patrolTable.vue'
 import { monthTotalStat, monthStatByType } from '@/api/roadSecurity/anaysis.js'
 import { getDeptListByUser, getDepartmentList } from '@/api/common.js'
 import moment from 'moment'
+import { uuid } from '@/utils/utils'
 export default {
     data() {
         return {
@@ -272,23 +273,26 @@ export default {
             if (!this.formInline.deptId && !this.formInline.companyId) {
                 res.data.forEach((i, index) => {
                     //排除各小计
-                    if(i.deptName != '总计' && i.deptName != '还贷性小计' && i.deptName != '经营性小计') i.children = [{ deptId: i.deptId + String(index) }] //保证id唯一性
+                    if(i.deptName != '总计' && i.deptName != '还贷性小计' && i.deptName != '经营性小计') {
+                        i.hasChildren = true
+                        i.id = uuid()
+                    }
                 })
             }
             this.tableData = res.data
             this.loading = false
         },
         // 展开行方法
-        async changeExpand(row, e) {
+        async changeExpand(tree, treeNode, resolve) {
             // 展开
-            if (e && row.children.length <= 1) {
-                this.loading = true
-                const res = await monthTotalStat({ timeType: 'YEAR', companyId: row.deptId })
-                this.tableData.forEach((i) => {
-                    if (i.deptId == row.deptId) i.children = Object.freeze(res.data)
+                const res = await monthTotalStat({ timeType: 'YEAR', companyId: tree.deptId, isTotal:false })
+                res.data.forEach(i =>{
+                    i.id = uuid()
                 })
-                this.loading = false
-            }
+                // this.tableData.forEach((i) => {
+                //     if (i.deptId == tree.deptId) i.children = Object.freeze(res.data)
+                // })
+                resolve(res.data)
         },
         // 导出
         exportDoc(type){
@@ -307,16 +311,16 @@ export default {
             }
         },
         // 调度任务展开行
-        async changeExpandDd(row,e){
+        async changeExpandDd(tree, treeNode, resolve){
                 // 展开
-                if (e && row.children.length <= 1) {
-                this.ddLoading = true
-                const res = await monthStatByType({ timeType: 'YEAR', companyId: row.deptId,patrolType:3 })
-                this.typeData.forEach((i) => {
-                    if (i.deptId == row.deptId) i.children = Object.freeze(res.data)
+                const res = await monthStatByType({ timeType: 'YEAR', companyId: tree.deptId,patrolType:3 })
+                // this.typeData.forEach((i) => {
+                //     if (i.deptId == row.deptId) i.children = Object.freeze(res.data)
+                // })
+                res.data.forEach(i =>{
+                    i.id = uuid()
                 })
-                this.ddLoading = false
-            }
+                resolve(res.data)
         },
         // 单位名称选择方法
         async deptTreeChange() {
@@ -397,7 +401,8 @@ export default {
                     // 排除部门和公司查询
                     if (!this.formInline.deptId && !this.formInline.companyId) {
                         res.data.forEach((i, index) => {
-                            i.children = [{ deptId: i.deptId + String(index) }] //保证id唯一性
+                            i.hasChildren = true
+                            i.id = uuid()
                         })
                     }
                     this.typeData = res.data
@@ -413,7 +418,8 @@ export default {
             // 排除部门和公司查询
             if (!this.formInline.deptId && !this.formInline.companyId) {
                 res.data.forEach((i, index) => {
-                    i.children = [{ deptId: i.deptId + String(index) }] //保证id唯一性
+                    i.hasChildren = true
+                    i.id = uuid()
                 })
             }
             this.typeData = res.data
