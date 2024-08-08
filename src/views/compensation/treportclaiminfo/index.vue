@@ -307,7 +307,7 @@
             <el-form-item label-width="100px" label="应收金额合计">
               <el-input style="width: 192px" class="w_w" v-model="ruleForm.claimAmount" disabled></el-input>
             </el-form-item>
-          </div> 
+          </div>
 
           <div class="table_box" style="padding: 10px 25px 25px;">
             <el-row v-if="!isDisabled">
@@ -372,7 +372,7 @@
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
                   <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.unitPrice'" :rules="{
-        required: true,
+        required: scope.row.name != '其他路产设施' ? true : false,
         message: '不能为空',
         trigger: 'blur',
       }">
@@ -413,7 +413,7 @@
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
                   <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.unit'" :rules="{
-        required: true,
+        required: scope.row.name != '其他路产设施' ? true : false,
         message: '不能为空',
         trigger: 'blur',
       }">

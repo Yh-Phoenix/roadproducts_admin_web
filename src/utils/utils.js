@@ -21,6 +21,24 @@ export function throttle(fn, time = 300) {
     }, time);
   }
 }
+// 深拷贝
+export function deepClone(obj) {
+  if (typeof obj !== 'object' || obj === null) {
+      return obj;
+  }
+
+  let clone = Array.isArray(obj) ? [] : {};
+
+  for (let key in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, key)) {
+          clone[key] = deepClone(obj[key]);
+      }
+  }
+
+  return clone;
+}
+
+
 
 // 保留小数点多少位
 export function truncateDecimal(number) {
