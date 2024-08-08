@@ -9,7 +9,7 @@
                     <el-col :span="21">
                         <el-row>
                             <el-col :span="3">
-                                <el-form-item  label="" prop="companyId">
+                                <el-form-item label="" prop="companyId">
                                     <el-select v-model="params.companyId" clearable placeholder="请选择单位"
                                         @change="companyChange">
                                         <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
@@ -30,8 +30,8 @@
                                 <el-form-item label="" prop="isDelayRescue">
                                     <el-select v-model="params.isDelayRescue" clearable placeholder="请选择是否延后救援"
                                         @change="getData">
-                                        <el-option v-for="item in isDelayRescueList" :key="item.value" :label="item.label"
-                                            :value="item.value"></el-option>
+                                        <el-option v-for="item in isDelayRescueList" :key="item.value"
+                                            :label="item.label" :value="item.value"></el-option>
                                     </el-select>
                                 </el-form-item>
                             </el-col>
@@ -264,14 +264,14 @@ export default {
 
     data() {
         return {
-            isDelayRescueList:[
+            isDelayRescueList: [
                 {
-                    label:'是',
-                    value:1
+                    label: '是',
+                    value: 1
                 },
                 {
-                    label:'否',
-                    value:0
+                    label: '否',
+                    value: 0
                 },
             ],
             depList: [],
@@ -455,7 +455,7 @@ export default {
             }
             let { data } = await monthTotalStat(bodyData)
             data?.map(t => {
-                t.hasChildren = true
+                t.hasChildren = t.deptId ? true : false
                 t.id = uuid()
             })
             this.table.datas = data
