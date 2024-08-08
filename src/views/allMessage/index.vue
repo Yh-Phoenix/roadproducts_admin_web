@@ -117,7 +117,7 @@
                   @click="editFn(row)">编辑</el-button> -->
                 <el-col :span="12">
                   <span style="color: #1890ff;cursor: pointer;" @click="delFn(row.id)"
-                    v-if="row.senderId == user.userId">删除</span>
+                    v-if="row.senderId == user.userId || user.admin">删除</span>
                 </el-col>
 
               </el-row>

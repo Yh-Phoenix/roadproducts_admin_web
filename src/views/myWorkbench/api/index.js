@@ -81,6 +81,14 @@ export function listParentOrder(data) {
 }
 
 
+// 取消调度任务
+export function removeOrder(data) {
+    return request({
+        url: `/roadProducts/order/${data.orderId}`,
+        method: 'delete',
+    })
+}
+
 
 
 

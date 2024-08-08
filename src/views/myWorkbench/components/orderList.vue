@@ -134,6 +134,7 @@
                     <el-button
                         v-if="onDuty && [1, 2, '1', '2'].includes(row.status) && row.clearanceCount == 0 && row.patrolVehicleCount == 0"
                         type="text" @click="openFallbackDialog(row)">退单</el-button>
+                    <el-button type="text" v-if="user.admin" @click="cancelOrder(row)">取消</el-button>
                 </template>
 
             </vxe-grid>
@@ -215,7 +216,7 @@ import {
     getDeptListByUser,
     getDepartmentList,
 } from "@/api/common.js";
-import { getOrderList, orderCancel, getOrderDatails } from "../api/index"
+import { getOrderList, orderCancel, getOrderDatails,removeOrder } from "../api/index"
 const ClearanceRescueOrder = () => import("../components/clearanceRescueOrder/index.vue");
 const RoadSecurityOrder = () => import("../components/roadSecurityOrder/index.vue");
 const RoadSecurityNoIssuance = () => import("../components/roadSecurityOrder/noIssuance.vue");
@@ -227,6 +228,7 @@ export default {
     components: { ClearanceRescueOrder, RoadSecurityOrder, RoadSecurityNoIssuance, AddClearanceRescue, AddroadSecurity },
     data() {
         return {
+            user:{},
             // 状态 1-待签发、2-执行中、3-已完结（所有工单提交审核）、4-已撤单、5-撤单待确认（等待TIMS确认）
             statusList: [
                 {
@@ -396,6 +398,7 @@ export default {
     },
 
     mounted() {
+        this.user = this.$store.getters.userInfo;
         this.getDptData()
         this.getData()
         // console.log(this.$store.state.user.userInfo);
@@ -405,7 +408,24 @@ export default {
     },
 
     methods: {
-
+        // 取消调度任务
+        cancelOrder(e){
+            this.$confirm('确定要取消该调度任务吗', "提示", {
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                type: "warning",
+            }).then(res=>{
+               removeOrder({orderId:e.orderId}).then(i =>{
+                if(i.code ==200) {
+                this.$message({
+                  message: i.msg,
+                  type: "success",
+                });
+                this.getData()
+               }
+               })
+            }).catch(reason=>{})
+        },
         // 部门级联选择器
         handleChange(ids) {
             this.formInline.deptId = ids[ids.length - 1];
