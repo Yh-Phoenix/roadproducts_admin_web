@@ -82,7 +82,7 @@ export function getInWorkVehicleList(data) {
     data: data
   })
 }
-// 实时定位查询-查询指定车辆编号的最新定位
+// 实时定位查询-查询指定车辆编号的最新定位（去掉-只有laneRouteMap轨迹页中获取速度用到) 
 export function getFindLatestGps(vehicleIndexCode) {
   return request({
     url: `/roadProducts/gps/findLatestGps/${vehicleIndexCode}`,

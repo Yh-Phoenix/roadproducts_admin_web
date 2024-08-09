@@ -785,11 +785,9 @@ import moment from "moment";
 import { getDicts } from '@/api/system/dict/data'
 import {
     getClaim,
-    getRoadConstruct,
     getCount,
     getInWorkVehicleList,
     getFindLatestGps,
-    setGpsList,
     xcTotal,
     qzTotal,
     lpTotal,
@@ -2649,6 +2647,8 @@ export default {
             const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
             this.depList = data;
         },
+
+        // 获取车标列表
         async getinWorkOrderData(propsObj) {
 
             // 自定义就都传
@@ -2671,18 +2671,34 @@ export default {
             this.roadNum = 0
             let arr = []
             res.data.map(e => {
-                if (e.type == '1' && e.status == '1' && roadVehicleNum.indexOf(e.vehicleNum) == -1) {
+
+                // 24-08-09 已删除最外层的status字段
+                // if (e.type == '1' && e.status == '1' && roadVehicleNum.indexOf(e.vehicleNum) == -1) {
+                //     roadVehicleNum.push(e.vehicleNum)
+                //     this.roadNum++
+                // } else if (e.type == '2' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                //     clearVehicleNum.push(e.vehicleNum)
+                //     this.clearNum++
+                // } 
+                // else if (e.type == '3' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                //     return
+                //     clearVehicleNum.push(e.vehicleNum)
+                //     this.clearNum++
+                // }
+
+                   if (e.type == '1'  && roadVehicleNum.indexOf(e.vehicleNum) == -1) {
                     roadVehicleNum.push(e.vehicleNum)
                     this.roadNum++
-                } else if (e.type == '2' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                } else if (e.type == '2'  && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
                     clearVehicleNum.push(e.vehicleNum)
                     this.clearNum++
                 } 
-                else if (e.type == '3' && e.status == '1' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                else if (e.type == '3'  && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
                     return
                     clearVehicleNum.push(e.vehicleNum)
                     this.clearNum++
                 }
+
 
                 if (e.inWorkVehicleList?.length > 0) {
                     e.lat = e.inWorkVehicleList[0].latitude
@@ -2700,7 +2716,10 @@ export default {
                 }
                 arr.push(obj)
             })
-            this.pList = res.data.filter(t => t.status == 1)
+
+                // 24-08-09 已删除最外层的status字段
+            // this.pList = res.data.filter(t => t.status == 1)
+            this.pList = res.data
 
             let that = this
 
@@ -2814,6 +2833,7 @@ export default {
             })
 
         },
+        // 车标点的点击事件
         async handlePoint(data, event = undefined) {
             this.show = false
             let res = ''
@@ -2821,7 +2841,7 @@ export default {
             let info = {}
             if (data.type == 1) {
                 res = await gettReportRoadInfo(data.id)
-                info.title = '[' + res.data.companyDesc + res.data.orgDesc + ']'
+                info.title = '[' + res.data?.companyDesc + res.data?.orgDesc + ']'
                 info.vehcli = res.data.patrolNub
                 info.typeName = '路网巡查'
                 info.type = data.type
@@ -2857,9 +2877,15 @@ export default {
                     info.startTime = '-'
                 }
             }
-            const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
+
+            // 获取速度的  24-08-09改成从车标列表中获取
+            // const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
+            // info.speed =data[0].speed
+
+            info.speed =data.speed || 0
             info.id = data.id
-            info.speed = res2.data[0]?.speed
+            // 设备平台 1-海康平台、2-平榆公司、3-车载监控平台
+            info.devicePlatform = data.devicePlatform
             this.info = info
 
 
@@ -3085,7 +3111,7 @@ export default {
                         let info = {}
                         if (data.type == 1) {
                             gettReportRoadInfo(data.id).then(res => {
-                                info.title = res.data.companyDesc + res.data.orgDesc
+                                info.title = res.data?.companyDesc + res.data?.orgDesc
                                 info.vehcli = res.data.patrolNub
                                 info.typeName = '路网巡查'
                                 info.type = data.type

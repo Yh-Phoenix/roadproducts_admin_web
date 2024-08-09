@@ -100,21 +100,7 @@ export function reqInWorkOrder() {
     method: 'get',
   })
 }
-// 车辆信息code
-export function reqFindVehicleInfo(data) {
-  return request({
-    url: `/roadProducts/gps/findVehicleInfo/${data}`,
-    method: 'get',
-  })
-}
-// 车辆信息data
-export function reqListLatestInfos(data) {
-  return request({
-    url: `/roadProducts/gps/listLatestInfos`,
-    method: 'post',
-    data: data
-  })
-}
+
 // 监控点信息
 export function reqFindCameraPage(data) {
   return request({
@@ -124,32 +110,12 @@ export function reqFindCameraPage(data) {
   })
 }
 
-// 根据车牌号获取车辆信息
-export function getFindVehicleInfo(data) {
-  return request({
-    url: `/roadProducts/gps/findVehicleInfo`,
-    method: 'post',
-    data: data
-  })
-}
 
 
-// 根据设备编号获取流
-export function getFindUrl(cameraIndexCode) {
-  return request({
-    url: `/roadProducts/gps/viewPreview/${cameraIndexCode}`,
-    method: 'get',
-  })
-}
 
 
-// 根据车辆id获取
-export function getFindVehicleByIndexCode(indexCode) {
-  return request({
-    url: `/roadProducts/gps/findVehicleByIndexCode/${indexCode}`,
-    method: 'get',
-  })
-}
+
+
 
 // 删除工单
 export function reqTReportRoadInfoRemove(data) {
@@ -214,20 +180,24 @@ export function getQueryList(data) {
   })
 }
 
-
-
-// 根据设备编号获取流
-export function videoStart_py(plate) {
+// 根据车牌获取通道(如果是海康视频)
+export function getChannels(plateNumber) {
   return request({
-    url: `/roadProducts/gps/videoStart_py/${plate}`,
+    url: `/roadProducts/gps/channels/${plateNumber}`,
     method: 'get',
   })
 }
 
-// 根据设备编号获取流
-export function videoStop_py(plate) {
+// 获取播放地址
+export function getPlayStart(data) {
   return request({
-    url: `/roadProducts/gps/videoStop_py/${plate}`,
-    method: 'get',
+    url: `/roadProducts/gps/playStart`,
+    method: 'post',
+    data
   })
 }
+
+
+
+
+
