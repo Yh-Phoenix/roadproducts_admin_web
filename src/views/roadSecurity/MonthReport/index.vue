@@ -11,15 +11,18 @@
                 <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
                     @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
             </el-form-item>
-            <el-form-item label="开始日期">
-                <el-date-picker  style="width: 150px;margin-right: 8px;"
-                  v-model="xcdate[0]" type="date" placeholder="开始日期">
+            <el-form-item label="年份">
+                <el-date-picker
+                    v-model="xcdate[0]"
+                    type="year"
+                    format="yyyy"
+                    placeholder="选择年份">
                 </el-date-picker>
             </el-form-item>
-            <el-form-item label="结束日期">
-                <el-date-picker  style="width: 150px;margin-right: 8px;"
-                  v-model="xcdate[1]" type="date" placeholder="结束日期">
-                </el-date-picker>
+            <el-form-item label="月份">
+                <el-select v-model="xcdate[1]" placeholder="请选择月份">
+                    <el-option v-for="(item,index) in monthList" :label="item.label" :value="item.value"></el-option>
+                </el-select>
             </el-form-item>
             <el-form-item>
                 <el-button type="primary" @click="getData">查询</el-button>
@@ -36,7 +39,13 @@
             <el-table :data="tableData" style="width: 100%" :header-cell-style="headerStyle" @header-click="handleCellClick"
                 :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" row-key="id"  lazy :load="changeExpand" :indent="4"
                 >
-                <el-table-column prop="deptName" label="单位名称"  width="180">
+                <el-table-column  width="180" >
+                    <template slot="header">
+                        <div style="justify-content: center; align-items: center;display: flex;width: 100%;">单位名称</div>
+                    </template>
+                    <template slot-scope="scope">
+                            <div style="text-align: left;">{{ scope.row.deptName }}</div>
+                        </template>
                 </el-table-column>
                 <el-table-column label="总体巡查任务数/巡查率/完成率" align="center">
                     <el-table-column label="" align="center">
@@ -47,7 +56,7 @@
                     <el-table-column align="center">
                         <!-- 表头标题 -->
                         <template slot="header">
-                            <span>常规巡查、机动巡查、专项巡查<br />任务数/巡查率/完成率</span>
+                            <span>常规巡查、机动巡查、专项巡查 任务数/巡查率/完成率</span>
                         </template>
                         <el-table-column label="" align="center">
                             <template slot-scope="scope">
@@ -140,7 +149,7 @@
             </el-table>
         </div>
         <!-- 弹窗 -->
-        <el-dialog title="" :visible.sync="dialogVisible" width="80%" :before-close="handleClose">
+        <el-dialog :title="title" :visible.sync="dialogVisible" width="80%" :before-close="handleClose">
             <!-- 常规+机动+专项 -->
             <PatrolTable :Title="title" :TypeData="typeData" :partoltype="partolType" :formInLine="formInline" v-if="dialogType == 'xc'" />
             <!-- 调度 -->
@@ -153,7 +162,10 @@
                  :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
                   row-key="id"   lazy
                   :load="changeExpandDd">
-                    <el-table-column prop="deptName" label="单位名称" align="center" width="180">
+                    <el-table-column prop="deptName"  align="center" width="180">
+                        <template slot="header">
+                            <div style="justify-content: center; align-items: center;display: flex;width: 100%;">单位名称</div>
+                        </template>
                     </el-table-column>
                     <el-table-column prop="orderCount" label="调度任务数（项）" align="center">
                     </el-table-column>
@@ -248,6 +260,57 @@ export default {
             title: "",//弹窗标题
             tableTitle:'',//表格标题
             dialogVisible: false,//弹窗出现判断条件
+            monthList:[
+                {
+                    label:'一月',
+                    value:'01'
+                },
+                {
+                    label:'二月',
+                    value:'02'
+                },
+                {
+                    label:'三月',
+                    value:'03'
+                },
+                {
+                    label:'四月',
+                    value:'04'
+                },
+                {
+                    label:'五月',
+                    value:'05'
+                },
+                {
+                    label:'六月',
+                    value:'06'
+                },
+                {
+                    label:'七月',
+                    value:'07'
+                },
+                {
+                    label:'八月',
+                    value:'08'
+                },
+                {
+                    label:'九月',
+                    value:'09'
+                },
+                {
+                    label:'十月',
+                    value:'10'
+                },
+                {
+                    label:'十一月',
+                    value:'11'
+                },
+                {
+                    label:'十二月',
+                    value:'12'
+                },
+
+            ]
         }
     },
     components: {
@@ -257,15 +320,16 @@ export default {
         // 获取数据
         async getData() {
             if(this.xcdate && this.xcdate.length >0){
-                this.xcdate[0]?this.formInline.beginTime = moment(this.xcdate[0]).format('yyyy-MM-DD')+' 00:00:00': this.formInline.beginTime = null
-                this.xcdate[1]?this.formInline.endTime = moment(this.xcdate[1]).format('yyyy-MM-DD')+' 23:59:59':this.formInline.endTime = null
-                this.formInline.timeType = 'CUSTOM'
-                this.formInline.statDateStr = null
-                let time = moment(this.xcdate[0]).format('yyyy-MM-DD').split('-')
-                this.tableTitle = `${time[0]}年${time[1]}月路网巡查总体情况表`
-            }else{
-                let time = this.formInline.statDateStr.split('-')
-                this.tableTitle = `${time[0]}年${time[1]}月路网巡查总体情况表`
+                if(this.xcdate[1] && this.xcdate[0]){
+                    this.formInline.timeType = 'MONTH'
+                    this.formInline.statDateStr = moment(this.xcdate[0]).format('yyyy')+'-'+this.xcdate[1]
+                }else if(this.xcdate[0] && !this.xcdate[1]){
+                    this.formInline.timeType = 'YEAR'
+                    this.formInline.statDateStr = moment(this.xcdate[0]).format('yyyy')
+                }else if(!this.xcdate[0] && this.xcdate[1]){
+                    this.formInline.timeType = 'MONTH'
+                    this.formInline.statDateStr = moment(new Date()).format('yyyy')+'-'+this.xcdate[1]
+                }
             }
             this.loading = true
             const res = await monthTotalStat({ ...this.formInline })
@@ -346,6 +410,7 @@ export default {
                 isReport: true
             }
             this.xcdate = []
+            this.orgList = []
             this.getData()
         },
         // 表格表头样式
@@ -378,25 +443,26 @@ export default {
         async handleCellClick(column, event) {
             let time = ''
             if(this.xcdate && this.xcdate.length >0){
-                time = moment(this.xcdate[0]).format('yyyy-MM-DD').split('-')
+                time = [moment(this.xcdate[0]).format('yyyy')]
+                if(this.xcdate[1]) time.push(this.xcdate[1])
             }else{
                 time = this.formInline.statDateStr.split('-')
             }
             switch (event.target.innerText) {
                 case '其中常规巡查\n任务数/巡查率/完成率':
-                    this.title = `${time[0]}年${time[1]}月常规巡查情况分项统计表`
+                    this.title = `${time[0]}年${time[1]?time[1]+'月':''}常规巡查情况分项统计表`
                     this.changeStatus(0)
                     break;
                 case '其中机动巡查\n任务数/巡查率/完成率':
-                    this.title = `${time[0]}年${time[1]}月机动巡查情况分项统计表`
+                    this.title = `${time[0]}年${time[1]?time[1]+'月':''}机动巡查情况分项统计表`
                     this.changeStatus(1)
                     break;
                 case '其中专项巡查\n任务数/巡查率/完成率':
-                    this.title = `${time[0]}年${time[1]}月专项巡查情况分项统计表`
+                    this.title = `${time[0]}年${time[1]?time[1]+'月':''}专项巡查情况分项统计表`
                     this.changeStatus(2)
                     break;
                 case '其中发起的调度巡查\n任务数/巡查率/完成率':
-                    this.title = `${time[0]}年${time[1]}月调度巡查情况分项统计表`
+                    this.title = `${time[0]}年${time[1]?time[1]+'月':''}调度巡查情况分项统计表`
                     const res = await monthStatByType({...this.formInline,patrolType:3})
                     // 排除部门和公司查询
                     if (!this.formInline.deptId && !this.formInline.companyId) {
@@ -441,5 +507,11 @@ export default {
 <style lang="scss" scoped>
 .header_title {
     text-align: center;
+}
+ ::v-deep .el-table--border .el-table__cell:first-child .cell{
+    display: flex;
+}
+::v-deep .el-date-editor.el-input{
+    width: 8vw;
 }
 </style>

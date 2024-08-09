@@ -1,8 +1,53 @@
 <template>
     <div v-loading="loading">
-        <div style="display: flex;justify-content: flex-end;">
+        <el-form :inline="true" ref="ruleForm" :model="formInline">
+            <el-form-item label="单位名称">
+                <el-select v-model="formInline.companyId" placeholder="请选择单位名称" clearable @change="deptTreeChange">
+                    <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+            <el-form-item label="部门">
+                <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
+                    @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
+            </el-form-item>
+            <el-form-item label="巡查来源">
+                <el-select v-model="formInline.patrolType" placeholder="请选择巡查来源" clearable>
+                    <el-option v-for="item in partolList" :key="item.value" :label="item.label" :value="item.value">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+            <el-form-item label="巡查时间">
+                <el-date-picker
+                    v-model="formInline.patrolBeginTime"
+                    type="datetime"
+                    format="yyyy-MM-dd HH:mm:ss"
+                    value-format="yyyy-MM-dd HH:mm:ss"
+                    placeholder="开始时间">
+                </el-date-picker>
+            </el-form-item>
+            <el-form-item label="">
+                <el-date-picker
+                    v-model="formInline.patrolEndTime"
+                    type="datetime"
+                    format="yyyy-MM-dd HH:mm:ss"
+                    value-format="yyyy-MM-dd HH:mm:ss"
+                    placeholder="结束时间">
+                </el-date-picker>
+            </el-form-item>
+            <el-form-item>
+                <el-button type="primary" @click="getData">查询</el-button>
+            </el-form-item>
+            <el-form-item>
+                <el-button @click="resetForm">重置</el-button>
+            </el-form-item>
+            <el-form-item>
+                <el-button type="primary" @click="exportDoc">导出</el-button>
+            </el-form-item>
+        </el-form>
+        <!-- <div style="display: flex;justify-content: flex-end;">
             <el-button type="primary" @click="exportDoc">导出</el-button>
-        </div>
+        </div> -->
         <div class="content_box">
             <div id="main" style="width: 800px; height: 300px;"></div>
         </div>
@@ -48,17 +93,45 @@
 <script>
 import * as echarts from 'echarts';
 import { TotalAbnormalList, monthAbnormalTrendStat } from '@/api/roadSecurity/anaysis.js'
+import { getDeptListByUser, getDepartmentList } from '@/api/common.js'
 import moment from 'moment';
 export default {
     data() {
         return {
+            // 联级选择器的key
+            cascaderKey: 0,
+            deplist: [],//公司列表
+            orgList: [],//部门列表
             loading: false,
             tableData: [],//表格数据
             // 查询条件
             formInline: {
+                companyId:null,
+                deptId:null,
+                patrolType:null,
+                patrolBeginTime:null,
+                patrolEndTime:null,
                 timeType: 'SEVEN_DAYS',
                 statDateStr: moment(new Date()).format('yyyy-MM'),
             },
+            partolList:[
+                {
+                    label:'常规巡查',
+                    value:0
+                },
+                {
+                    label:'机动巡查',
+                    value:1
+                },
+                {
+                    label:'专项巡查',
+                    value:2
+                },
+                {
+                    label:'调度巡查',
+                    value:3
+                },
+            ],
             title: "",//弹窗标题
             dialogVisible: false,//弹窗出现判断条件
             spanArr: [],
@@ -66,12 +139,36 @@ export default {
         }
     },
     methods: {
+        // 重置表单
+        resetForm(){
+            this.formInline = {
+                companyId:null,
+                deptId:null,
+                patrolType:null,
+                patrolBeginTime:null,
+                patrolEndTime:null,
+                timeType: 'SEVEN_DAYS',
+                statDateStr: moment(new Date()).format('yyyy-MM'),
+            }
+            this.getData()
+        },
+        // 单位名称选择方法
+        async deptTreeChange() {
+            this.cascaderKey++;
+            let { data } = await getDepartmentList(this.formInline.companyId);
+            this.orgList = data;
+        },
+        // 部门级联选择器
+        handleChange(ids) {
+            this.formInline.deptId = ids[ids.length - 1];
+        },
         exportDoc(){
             this.download(`/statistics/xc/monthTotalAbnormalListExport`, {
                 ...this.formInline
                 }, '巡查异常情况明细.xlsx')
         },
         getSpanArr(data) {
+            this.spanArr = []
             // data就是我们从后台拿到的数据
             for (var i = 0; i < data.length; i++) {
                 if (i === 0) {
@@ -87,7 +184,6 @@ export default {
                         this.pos = i;
                     }
                 }
-                console.log(this.spanArr);
             }
         },
         // 同一条工单合并数据
@@ -119,6 +215,7 @@ export default {
         // 获取数据
         async getData() {
             this.loading = true
+            if(this.formInline.patrolBeginTime || this.formInline.patrolEndTime) this.formInline.timeType ='CUSTOM'
             // 列表数据
             const res = await TotalAbnormalList({ ...this.formInline })
             this.tableData = res.data
@@ -156,6 +253,12 @@ export default {
                     right: '10%',
                     bottom: '3%',
                     containLabel: true
+                },
+                tooltip:{
+                    trigger:'item',
+                    formatter:(data)=>{
+                        return  `${data.name}:(${data.value}项)`
+                         }
                 },
                 xAxis: {
                     type: 'category',
@@ -225,6 +328,11 @@ export default {
         }
     },
     mounted() {
+        getDeptListByUser().then(
+            res => {
+                this.deplist = res.data
+            }
+        )
         this.getData()
     },
 }
@@ -244,5 +352,8 @@ export default {
 .click_item {
     color: cornflowerblue;
     cursor: pointer;
+}
+::v-deep .el-date-editor.el-input{
+    width: 8.5vw;
 }
 </style>

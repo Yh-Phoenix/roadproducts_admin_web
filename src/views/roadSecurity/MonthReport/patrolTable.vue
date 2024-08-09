@@ -10,7 +10,10 @@
             row-key="id"
             lazy :load="changeExpand"
             >
-                <el-table-column prop="deptName" label="单位名称" align="center" width="180">
+                <el-table-column prop="deptName"  align="center" width="180">
+                    <template slot="header">
+                        <div style="justify-content: center; align-items: center;display: flex;width: 100%;">单位名称</div>
+                    </template>
                 </el-table-column>
                 <el-table-column label="巡查任务数（项）" align="center">
                     <el-table-column prop="name" label="" align="center">

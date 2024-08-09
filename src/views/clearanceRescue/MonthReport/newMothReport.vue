@@ -35,13 +35,14 @@
                                     </el-select>
                                 </el-form-item>
                             </el-col>
-                            <el-col :span="15">
+                            <el-col :span="7">
                                 <el-form-item label="清障救援工单创建时间" prop="timeType">
                                     <el-radio v-model="params.timeType" label="MONTH">本月</el-radio>
                                     <el-radio v-model="params.timeType" label="YEAR">本年</el-radio>
                                     <el-radio v-model="params.timeType" label="CUSTOM">自定义</el-radio>
-
-                                    <el-date-picker :disabled="params.timeType != 'CUSTOM'"
+                                </el-form-item>
+                            </el-col>
+                                    <!-- <el-date-picker :disabled="params.timeType != 'CUSTOM'"
                                         value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
                                         style="width: 150px;margin-right: 8px;" v-model="params.createBeginTime"
                                         type="datetime" placeholder="开始日期">
@@ -50,11 +51,23 @@
                                         value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
                                         style="width: 150px;margin-right: 8px;" v-model="params.createEndTime"
                                         type="datetime" placeholder="结束日期">
-                                    </el-date-picker>
+                                    </el-date-picker> -->
+                                    <el-col :span="3">
+                                        <el-date-picker
+                                            :disabled="params.timeType != 'CUSTOM'"
+                                            v-model="xcdate[0]"
+                                            type="year"
+                                            format="yyyy"
+                                            value-format="yyyy"
+                                            placeholder="选择年份">
+                                        </el-date-picker>
+                                    </el-col>
+                                    <el-col :span="3">
+                                        <el-select v-model="xcdate[1]" placeholder="选择月份" :disabled="params.timeType != 'CUSTOM'">
+                                            <el-option v-for="(item,index) in monthList" :label="item.label" :value="item.value" ></el-option>
+                                        </el-select>
+                                    </el-col>
 
-                                </el-form-item>
-
-                            </el-col>
 
                         </el-row>
                     </el-col>
@@ -66,7 +79,7 @@
                 </el-row>
             </el-form>
         </div>
-
+        <h2 style="text-align: center;">{{title || ''}}</h2>
         <div class="export_btn" style="float: right;margin-bottom: 10px;">
             <el-button type="primary" @click="handlerExport(0)">导出</el-button>
         </div>
@@ -309,7 +322,60 @@ export default {
                 timeType: 'MONTH',
                 beginTime: '',
                 endTime: '',
-            }
+            },
+            monthList:[
+                {
+                    label:'一月',
+                    value:'01'
+                },
+                {
+                    label:'二月',
+                    value:'02'
+                },
+                {
+                    label:'三月',
+                    value:'03'
+                },
+                {
+                    label:'四月',
+                    value:'04'
+                },
+                {
+                    label:'五月',
+                    value:'05'
+                },
+                {
+                    label:'六月',
+                    value:'06'
+                },
+                {
+                    label:'七月',
+                    value:'07'
+                },
+                {
+                    label:'八月',
+                    value:'08'
+                },
+                {
+                    label:'九月',
+                    value:'09'
+                },
+                {
+                    label:'十月',
+                    value:'10'
+                },
+                {
+                    label:'十一月',
+                    value:'11'
+                },
+                {
+                    label:'十二月',
+                    value:'12'
+                },
+
+            ],
+            xcdate:[],
+            title:''
         };
     },
 
@@ -320,6 +386,8 @@ export default {
     mounted() {
         this.getData()
         this.getDptData()
+        let time = moment(new Date()).format('yyyy-MM').split('-')
+        this.title = `${time[0]}年${time[1]}月清障救援情况统计月报`
     },
 
     methods: {
@@ -329,6 +397,8 @@ export default {
             this.$refs[formName].resetFields();
             this.params.createBeginTime = ''
             this.params.createEndTime = ''
+            this.params.statDateStr = null
+            this.xcdate = []
             this.getData()
         },
 
@@ -450,10 +520,28 @@ export default {
 
 
         async getData() {
+            let timeType1 = null
+            if(this.xcdate && this.xcdate[0] && !this.xcdate[1]){
+                timeType1 = 'YEAR'
+                this.params.statDateStr = this.xcdate[0]
+                this.title = `${this.xcdate[0]}年清障救援情况统计月报`
+            }
+            if(this.xcdate && !this.xcdate[0] && this.xcdate[1]){
+                timeType1 = 'MONTH'
+                this.params.statDateStr = moment(new Date()).format('yyyy')+'-'+this.xcdate[1]
+                this.title = `${this.xcdate[1]}月清障救援情况统计月报`
+            }
+            if(this.xcdate && this.xcdate[0] && this.xcdate[1]){
+                timeType1 = 'MONTH'
+                this.params.statDateStr =this.xcdate[0]+'-'+this.xcdate[1]
+                this.title = `${this.xcdate[0]}年${this.xcdate[1]}月清障救援情况统计月报`
+            }
+            if(this.params.timeType =='YEAR' && !this.xcdate[0]) this.title=`${moment(new Date()).format('yyyy')}年清障救援情况统计月报`
             let bodyData = {
                 ...this.params,
                 groupByColumn: 'company_id'
             }
+            if(timeType1) bodyData.timeType = timeType1
             let { data } = await monthTotalStat(bodyData)
             data?.map(t => {
                 t.hasChildren = t.deptId ? true : false
@@ -473,5 +561,8 @@ export default {
 
 ::v-deep .el-table--border th.el-table__cell.top_border {
     border-top: 1px solid #dfe6ec !important;
+}
+::v-deep .el-date-editor.el-input{
+    width: 8.5vw;
 }
 </style>

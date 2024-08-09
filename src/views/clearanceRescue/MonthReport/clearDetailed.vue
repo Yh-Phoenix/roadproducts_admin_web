@@ -111,6 +111,7 @@
                     <el-col :span="3">
                         <el-button type="primary" @click="getData">查询</el-button>
                         <el-button @click="resetForm('formInline')">重置</el-button>
+                        
                     </el-col>
 
                 </el-row>
@@ -120,7 +121,7 @@
 
             </el-form>
         </div>
-
+        <div style="display: flex;justify-content: flex-end;"><el-button type="primary" @click="exportDoc">导出</el-button></div>
         <div class="clear_detailed_content">
 
             <div class="top_chart">
@@ -597,6 +598,15 @@ export default {
 
             // console.log(data);
         },
+        // 导出
+        exportDoc(){
+             const params = {...this.formInline}
+             if(params.clearanceType.length ==0) params.clearanceType = null
+             if(params.sourceId.length ==0) params.sourceId = null
+                this.download(`/statistics/qz/monthTotalListExport`, {
+                ...params
+                }, '清障救援明细.xlsx')
+        }
     },
 };
 </script>
