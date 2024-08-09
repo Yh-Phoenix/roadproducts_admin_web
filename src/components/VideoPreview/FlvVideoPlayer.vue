@@ -74,7 +74,12 @@ export default {
       }
       const flvPlayer = flvjs.createPlayer({
         type: 'flv',
-        url: this.url
+        url: this.url,
+        enableStashBuffer: false,
+          referrerPolicy: 'Unsafe URL',
+          enableWorker: true, // 启用 Web Worker
+          enableStashBuffer: true, // 启用缓存策略
+          lazyLoad: true
       });
       flvPlayer.attachMediaElement(videoElement);
       flvPlayer.load();
