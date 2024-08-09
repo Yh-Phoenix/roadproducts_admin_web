@@ -800,7 +800,6 @@ export default {
   created() {
     this.$nextTick(() => {
       this.user = this.$store.getters.userInfo;
-
       this.$store.state.user.roles.map((t) => {
         if (t == "admin" || t.roleKey == "jtld" || t == "zdz") {
           this.fallbackAuthority = true;
@@ -1121,7 +1120,6 @@ export default {
 
       // 找到当前对象
       let item = this.announcementMessageList.find(t => t.id == id)
-      console.log(item);
 
       // 如果是文档新增文件的消息 就直接预览 不需要打开详情
       if (item.businessType == 'NEW_FILE') {
@@ -1368,7 +1366,6 @@ export default {
       });
 
       this.announcementMessageList = JSON.parse(JSON.stringify(res.rows));
-      console.log(this.announcementMessageList);
       // const res2 = await reqMessageNoticeList({
       //   queryType: 2,
       //   receiverId: this.user.userId,
