@@ -62,6 +62,7 @@
 
 <script>
 import { getRoadClaimInfo } from '@/api/compensation/anaysis'
+import { truncateDecimal } from '@/utils/utils.js'
 export default {
 
     data() {
@@ -129,6 +130,8 @@ export default {
             this.loadding = true
             let { rows } = await getRoadClaimInfo(this.parmas)
             // console.log(rows);
+
+  
             this.tableData = rows
 
             let obj = {
@@ -151,6 +154,10 @@ export default {
                 obj.receivedAmount += Number(t.receivedAmount)
                 obj.unreceivedAmount += Number(t.unreceivedAmount)
             })
+
+            obj.claimAmount = truncateDecimal(obj.claimAmount)
+            obj.receivedAmount = truncateDecimal(obj.receivedAmount)
+            obj.unreceivedAmount = truncateDecimal(obj.unreceivedAmount)
 
             this.tableData.push(obj)
 

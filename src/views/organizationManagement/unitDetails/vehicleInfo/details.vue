@@ -186,7 +186,7 @@
         </el-row>
 
 
-       
+
         <el-row v-hasPermi="['organizationManagement:vehicle:positioning']">
           <el-col :span="9">
             <el-form-item label="是否安装定位：" prop="isInstallDevice">
@@ -213,6 +213,14 @@
               </el-input>
             </el-form-item>
           </el-col>
+          <!-- <el-col :span="9">
+            <el-form-item label="设备平台：" prop="devicePlatform">
+              <el-select :disabled="hasDevicePlatform" v-model="ruleForm.devicePlatform" placeholder="请选择设备平台" clearable>
+                <el-option v-for="dict in dict.type.vehicle_device_platform" :key="dict.value" :label="dict.label"
+                  :value="dict.label" />
+              </el-select>
+            </el-form-item>
+          </el-col> -->
         </el-row>
 
         <el-row>
@@ -252,6 +260,7 @@ import upload from "@/components/upload/upload";
 import { TreeSelfDept } from "@/api/system/dept";
 
 export default {
+  dicts: ['vehicle_device_platform'],
   components: { upload },
   props: {
     show: {
@@ -353,6 +362,7 @@ export default {
         isInstallDevice: [{ required: true, message: "请选择", trigger: "change" }],
         isInstallCamera: [{ required: true, message: "请选择", trigger: "change" }],
         useType: [{ required: true, message: "请选择", trigger: "change" }],
+        vehicleType: [{ required: true, message: "请选择", trigger: "change" }],
         purchaseDate: [
           { required: true, message: "请选择", trigger: "change" },
         ],
@@ -369,12 +379,27 @@ export default {
           label: '24V',
           id: '24V'
         }
-      ]
+      ],
+
+      // 是否有设备平台修改权限
+      hasDevicePlatform: false,
     };
   },
   created() {
     // this.getData();
   },
+
+  mounted() {
+
+    this.$store.getters.permissions.map(t => {
+      if (['*', '*:*:*', 'organizationManagement:vehicle:devicePlatform'].includes(t)) {
+         this.hasDevicePlatform = true
+      }
+    })
+
+
+  },
+
   methods: {
 
     // 级联选择器

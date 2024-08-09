@@ -385,7 +385,7 @@ export default {
                 date = e.date
             }
             this.$router.push({
-                path: `/compensationManagement/print?companyId=${e.deptId}&date=${date}&status=1&companyName=${e.deptName}`
+                path: `/compensationManagement/print?companyId=${e.deptId}&date=${date}&status=1&companyName=${e.deptName}&companyType=${e.type}`
             })
         },
         // 操作导出

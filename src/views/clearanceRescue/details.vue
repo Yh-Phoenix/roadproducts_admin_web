@@ -1250,26 +1250,19 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      })
-        .then(() => {
-          const user = this.$store.getters.userInfo
-
-          let status = this.param.status
-          // 延后救援的审核  11-同意 2-拒绝
-          if (this.detailInfo.status == 10 && this.detailInfo.isDelayedRescue == 1) {
-            status = status == 6 ? 11 : status == 7 ? 2 : status
-          }
-
-          let obj = {
-            id: this.$route.query.id,
-            status,
-            spyj: this.param.spyj,
-            // singLssue: user.userName,
-            singLssueId: user.userId,
-            approver: user.userName
-          };
-
-          clearanceRescue_v1Edit(obj, "edit")
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            instance.confirmButtonLoading = true; // 开启确定按钮的 loading 状态
+            const user = this.$store.getters.userInfo
+            let obj = {
+              id: this.$route.query.id,
+              status: this.param.status,
+              spyj: this.param.spyj,
+              // singLssue: user.userName,
+              singLssueId: user.userId,
+              approver: user.userName
+            };
+            addClearanceRescue(obj, "edit")
             .then((res) => {
               let { code, msg } = res;
               if (code == 200) {
@@ -1277,13 +1270,19 @@ export default {
                   message: msg,
                   type: "success",
                 });
+                instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
                 this.goBack();
               }
             })
             .catch((err) => {
+              instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
             });
-        })
-        .catch(() => { });
+              done(); // 关闭 confirm 弹窗
+          } else {
+            done(); // 关闭 confirm 弹窗
+          }
+        }
+      }).then(() => {}).catch(() => { });
     },
     toLaneVideoMap(row) {
       // this.visible = !this.visible

@@ -2,6 +2,7 @@
   <div class="container">
     <el-dialog :show-close="false" :visible.sync="isShow" :isShow="show" @close="setCloseDialog" top="10vh"
       class="xVideoDia" append-to-body :close-on-click-modal="false" :close-on-press-escape="false">
+  
 
 
 
@@ -35,9 +36,10 @@
 
       </div>
 
-      <div v-if="videoMap.type != 3" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;"></div>
+      <div v-if="videoMap.devicePlatform == 1" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;">
+      </div>
       <div v-else class="playWnd">
-        <FlvVideoPlayer ref="VideoPlayerPY" :plate="rowMap.vehcli" />
+        <FlvVideoPlayer ref="VideoPlayerPY" :devicePlatform="videoMap.devicePlatform" :plate="rowMap.vehcli" />
       </div>
 
     </el-dialog>
@@ -57,9 +59,7 @@ var pubKey = "";
 var video_w = 900;
 var video_h = 600;
 import {
-  reqFindCameraPage,
-  getFindVehicleByIndexCode,
-  getFindVehicleInfo,
+  getChannels,
   getFindUrl
 } from "@/api/roadSecurity/index.js";
 import { vehicleMaintenanceRemind } from "@/api/home";
@@ -155,6 +155,10 @@ export default {
   },
   created() { },
   mounted() {
+    // 只有海康视频才走下面
+    if (this.rowMap && this.rowMap.devicePlatform != 1) {
+      return
+    }
 
     this.$nextTick(function () {
       video_w = this.width
@@ -236,22 +240,19 @@ export default {
       let obj = {
         patrolNub: this.rowMap?.vehcli,
         // patrolNub: "晋A12345",
-        pageNo: "1",
-        pageSize: "99",
+        // pageNo: "1",
+        // pageSize: "99",
       };
 
-      // 根据车牌号获取车辆编号
-      // let res2 = await getFindVehicleInfo(obj);
 
-      // 根据车辆编号获取设备状态
-      // let { data } = await getFindVehicleByIndexCode(res2.data?.indexCode);
-      // console.log(data.status);
+
+
 
       // 获取监控点的indexCode
-      let res = await reqFindCameraPage(obj);
+      let res = await getChannels(this.rowMap.vehcli);
       // console.log(res);
       // let ls = res?.data?.list;
-      this.indexCodeList = res?.data?.list;
+      this.indexCodeList = res?.data;
 
       // 根据设备编号获取流
       // let res3 = await getFindUrl(this.indexCodeList[0].indexCode)
@@ -264,9 +265,11 @@ export default {
     },
     // 预览方法
     setOpenVideo(ls) {
+      if (ls.length <= 0) {
+        return
+      }
       // console.log("实时");
-      let cameraIndexCode = ls?.[0].indexCode; //获取输入的监控点编号值，必填
-      // console.log(cameraIndexCode);
+      let cameraIndexCode = ls[0]; //获取输入的监控点编号值，必填
 
       // let cameraIndexCode = 'f8ffd62203bf4fc5af230261d273a855'; //获取输入的监控点编号值，必填
       let streamMode = 0; //主子码流标识：0-主码流，1-子码流
@@ -540,7 +543,7 @@ export default {
     },
     setCloseDialog() {
       this.$emit("update:show", false);
-      oWebControl.JS_RequestInterface({
+      oWebControl?.JS_RequestInterface({
         funcName: "stopAllPreview",
       });
       if (oWebControl) {
