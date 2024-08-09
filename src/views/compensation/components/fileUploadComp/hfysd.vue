@@ -9,7 +9,8 @@
                 </div>
                 <el-row>
                     <el-col :span="6">
-                        <el-form-item class="w_200" label="事件编号" :prop="ruleForm.baseData?'baseData.protocolNumber':''">
+                        <el-form-item class="w_200" label="事件编号"
+                            :prop="ruleForm.baseData ? 'baseData.protocolNumber' : ''">
                             <el-input @input="$forceUpdate()" v-model="ruleForm.baseData.protocolNumber"
                                 placeholder="请输入内容"></el-input>
                         </el-form-item>
@@ -145,25 +146,36 @@
                     责任人
                 </div>
                 <el-row>
-                    <el-form-item class="w_200" label="本中队负责人" prop="squadronLeaderId">
+                    <el-col :span="6">
+                        <el-form-item class="w_200" label="本中队负责人" prop="squadronLeaderId">
                             <el-select v-model="ruleForm.squadronLeaderId" placeholder="请选择">
                                 <el-option v-for="(item, index) in userInfoList" :key="index" :label="item.nickName"
                                     :value="item.userId"></el-option>
                             </el-select>
                         </el-form-item>
-                </el-row>
-                <el-row>
-                    <el-form-item class="w_200" label="路产恢复负责人" prop="recoveryLeader">
-                            <el-input  v-model="ruleForm.recoveryLeader" placeholder="请输入内容"></el-input>
+                    </el-col>
+
+                    <el-col :span="6">
+                        <el-form-item class="w_200" label="路产恢复负责人" prop="recoveryLeader">
+                            <!-- <el-input v-model="ruleForm.recoveryLeader" placeholder="请输入内容"></el-input> -->
+                            <el-select v-model="ruleForm.recoveryLeader" placeholder="请选择">
+                                <el-option v-for="(item, index) in userInfoList" :key="index" :label="item.nickName"
+                                    :value="item.nickName"></el-option>
+                            </el-select>
                         </el-form-item>
-                </el-row>
-                <el-row>
-                    <el-form-item class="w_200" label="验收时间" prop="ysTime">
+                    </el-col>
+
+                    <el-col :span="6">
+                        <el-form-item class="w_200" label="验收时间" prop="ysTime">
                             <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.ysTime" type="datetime"
                                 format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
                             </el-date-picker>
                         </el-form-item>
+                    </el-col>
+
                 </el-row>
+
+
             </section>
 
             <section style="display: flex; justify-content: center; padding: 25px 0">
@@ -310,7 +322,7 @@ export default {
                 this.footerData[0][5] = res.data.baseData.totalAmount
                 this.loading = false
             });
-            this.ruleForm.fsTime = this.ruleForm.fsTime?this.ruleForm.fsTime:this.ruleForm.baseData.accidentTime
+            this.ruleForm.fsTime = this.ruleForm.fsTime ? this.ruleForm.fsTime : this.ruleForm.baseData.accidentTime
         },
     },
 };
