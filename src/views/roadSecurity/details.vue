@@ -296,11 +296,13 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">巡查里程:</div>
-              <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
+              <!-- <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
                 -
               </div>
-              <!-- renXcli(item) -->
               <div v-else class="right" :title="renXcli(detailInfo)">
+                {{ renXcli(detailInfo) }}
+              </div> -->
+              <div  class="right" :title="renXcli(detailInfo)">
                 {{ renXcli(detailInfo) }}
               </div>
             </div>
@@ -309,12 +311,17 @@
           <el-col :span="4">
             <div class="tb_item">
               <div class="left">收车里程指数:</div>
-              <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
+              <!-- <div class="right" v-if="detailInfo.status == 1 || detailInfo.status == 2">
                 -
               </div>
               <div v-else class="right" :title="detailInfo.endMileage || item.endMileage">
                 {{ detailInfo.endMileage || item.endMileage }}
-              </div>
+              </div> -->
+
+              <div class="right" :title="detailInfo.endMileage || item.endMileage">
+                {{ detailInfo.endMileage || item.endMileage || '-' }}
+              </div> 
+
             </div>
           </el-col>
 
@@ -830,7 +837,8 @@ export default {
   components: { VideoPreview },
   data() {
     return {
-      hasTrack: false,//是否有轨迹
+      submitLoading:false,//提交审核按钮loading
+      hasTrack:false,//是否有轨迹
       // 回退记录
       fallbackInfoData: [],
       // 旧系统导入数据
@@ -974,7 +982,7 @@ export default {
       // console.log(item);
       if (!item.endMileage) item.endMileage = 0;
       if (!item.startMileage) item.startMileage = 0;
-      return Number(item.endMileage) - Number(item.startMileage);
+      return Number(item.endMileage) - Number(item.startMileage) > 0 ? Number(item.endMileage) - Number(item.startMileage) : 0;
     },
     setUp() {
       let title = "";
@@ -988,15 +996,15 @@ export default {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-      })
-        .then(() => {
+        beforeClose: (action, instance, done) => {
+          if (action === 'confirm') {
+            instance.confirmButtonLoading = true; // 开启确定按钮的 loading 状态
           let obj = {
             id: this.$route.query.id,
             status: this.param.status,
             spyj: this.param.spyj,
           };
-          reqjt(obj)
-            .then((res) => {
+          reqjt(obj).then((res) => {
               let { code, msg } = res;
               if (code == 200) {
                 this.$message({
@@ -1004,11 +1012,17 @@ export default {
                   type: "success",
                 });
                 this.goBack();
+                instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
               }
+            }).catch(reason=>{
+              instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
             })
-            .catch((err) => { });
-        })
-        .catch(() => { });
+              done(); // 关闭 confirm 弹窗
+          } else {
+            done(); // 关闭 confirm 弹窗
+          }
+        }
+      }).then(res=>{}).catch(reason=>{})
     },
     async getData() {
       const user = this.$store.getters.userInfo;
