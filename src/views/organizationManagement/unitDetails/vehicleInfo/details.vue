@@ -360,6 +360,7 @@ export default {
         isInstallDevice: [{ required: true, message: "请选择", trigger: "change" }],
         isInstallCamera: [{ required: true, message: "请选择", trigger: "change" }],
         useType: [{ required: true, message: "请选择", trigger: "change" }],
+        vehicleType: [{ required: true, message: "请选择", trigger: "change" }],
         purchaseDate: [
           { required: true, message: "请选择", trigger: "change" },
         ],
