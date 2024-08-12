@@ -60,6 +60,9 @@
               class='el-icon-caret-right'></i>被救援车号：{{
     info.bsaveCar || '-'
   }}</div>
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>设备平台：{{
+      info.devicePlatformDesc }}
+          </div>
           <div style="padding:0 12px 4px;text-align:left;" v-if="carPosition && carPosition.lng">
             <img src="@/assets/shipin.png" @click="openVideoView(info)"
               style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
@@ -209,7 +212,8 @@
             '清障' }}开始时间：{{ info.startTime }}
           </div>
 
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>设备平台：{{ info.devicePlatformDesc }}
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>设备平台：{{
+            info.devicePlatformDesc }}
           </div>
 
         </div>
@@ -337,7 +341,6 @@ export default {
     if (this.$route.query.status) {
       this.isShow = true
     }
-    console.log(this.isShow);
     if (this.$route.query.id && this.$route.query.type == 1) {
       this.getRwData(this.$route.query.id, {})
     }
@@ -348,7 +351,6 @@ export default {
   methods: {
     ready({ BMap, map }) {
       this.BMap = BMap
-      console.log(this.BMap);
     },
     // 关闭视频页面
     closeVideoView() {
@@ -398,11 +400,16 @@ export default {
           //   }, 0)
           // })
 
-          // 通过车辆详情接口去获取该车的设备平台
-          reqTVehicleInfoInfo(res.data.patrolNubId).then(res2 => {
-            info.devicePlatform = res2.devicePlatform || ''
-            info.devicePlatformDesc = res2.devicePlatformDesc || ''
-          })
+          info.devicePlatform = this.$route.query?.devicePlatform || ''
+          info.devicePlatformDesc = this.$route.query?.devicePlatformDesc || ''
+          // 如果没有把车辆的设备平台传过来  就需要获取设备平台
+          if (!this.$route.query?.devicePlatform) {
+            // 通过车辆详情接口去获取该车的设备平台
+            reqTVehicleInfoInfo(res.data.patrolNubId).then(res2 => {
+              info.devicePlatform = res2.devicePlatform || ''
+              info.devicePlatformDesc = res2.devicePlatformDesc || ''
+            })
+          }
 
           info.id = data.id
           this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
@@ -463,11 +470,21 @@ export default {
           //     this.show = true
           //   }, 0)
           // })
-          // 通过车辆详情接口去获取该车的设备平台
-          reqTVehicleInfoInfo(res.data.patrolNubId).then(res2 => {
-            info.devicePlatform = res2.devicePlatform || ''
-            info.devicePlatformDesc = res2.devicePlatformDesc || ''
-          })
+
+          info.devicePlatform = this.$route.query?.devicePlatform || ''
+          info.devicePlatformDesc = this.$route.query?.devicePlatformDesc || ''
+          // 如果没有把车辆的设备平台传过来  就需要获取设备平台
+          if (!this.$route.query?.devicePlatform) {
+            // 通过车辆详情接口去获取该车的设备平台
+            reqTVehicleInfoInfo(res.data.patrolNubId).then(res2 => {
+              info.devicePlatform = res2.devicePlatform || ''
+              info.devicePlatformDesc = res2.devicePlatformDesc || ''
+            })
+          }
+
+  
+
+
 
           info.id = data.id
           this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
@@ -538,9 +555,6 @@ export default {
 
       await searchNow(data).then(
         res => {
-
-
-
           if (res.data.length > 0) {
             // 速度拿最后一个数据的
             this.info.speed = res.data[res.data.length - 1]?.speed

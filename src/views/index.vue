@@ -2822,11 +2822,13 @@ export default {
                 query: {
                     type: this.info.type,
                     id: this.info.id,
+                    devicePlatform:this.info.devicePlatform,
+                    devicePlatformDesc:this.info.devicePlatformDesc,
                     status: true,
                     // 传过去给轨迹页面 用来做显示框数据
                     vehicleIndexCode,
                     lat,
-                    lng
+                    lng,
                 },
 
 
