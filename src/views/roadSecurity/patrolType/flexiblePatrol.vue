@@ -135,12 +135,12 @@
                     </el-row>
                 </template>
 
-                <template #accidentType="{ row }">
+                <!-- <template #accidentType="{ row }">
                     <span style="border-radius: 255px; color: #fff; padding: 3px 15px;"
                         :style="{ backgroundColor: row.accidentType === '1' ? '#D01D1D' : '#FF7D00' }">
                         {{ row.accidentType === '1' ? '事故' :  '故障'  }}
                     </span>
-                </template>
+                </template> -->
                 <template #status="{ row }">
                     <el-tag :color="statusColorArr[row.status]" style="border: none;border-radius: 255px;"
                         effect="dark">{{ row.statusName
@@ -269,14 +269,14 @@ export default {
                     width: 150,
                     fixed: "left"
                 },
-                {
-                    title: "事件类型",
-                    slots: { default: "accidentType" },
-                    align: "center",
-                    width: 100,
-                    fixed: "left"
+                // {
+                //     title: "事件类型",
+                //     slots: { default: "accidentType" },
+                //     align: "center",
+                //     width: 100,
+                //     fixed: "left"
 
-                },
+                // },
                 {
                     title: "单位名称",
                     field: "companyDesc",
