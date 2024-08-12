@@ -8,7 +8,7 @@
       <el-tab-pane label="机动巡查" name="jdxc" v-if="hasAddAuthority"></el-tab-pane>
       <el-tab-pane label="调度巡查" name="ddxc" v-if="hasAddAuthority"></el-tab-pane>
       <el-tab-pane label="巡查月报" name="xcyb" v-if="hasMonthReport"></el-tab-pane>
-      <el-tab-pane label="巡查异常情况明细" name="abnormal" v-if="hasMonthReport"></el-tab-pane>
+      <!-- <el-tab-pane label="巡查异常情况明细" name="abnormal" v-if="hasMonthReport"></el-tab-pane> -->
     </el-tabs>
 
     <div v-show="activeName == 'xclb'">

@@ -1,4 +1,4 @@
-<!-- 缴费中 -->
+<!-- 验收中 -->
 <template>
   <div class="completion_view" v-loading="loading">
 
@@ -33,6 +33,10 @@
         <el-col :span="6">
           事件编号： {{ businessNo }}
         </el-col>
+        <el-col :span="6">
+          赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
+    2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
+        </el-col>
       </el-row>
 
       <el-row style="margin: 0 35px 15px;">
@@ -56,8 +60,27 @@
         </el-col>
       </el-row>
     </div>
+    <el-row v-if="ruleForm.compensationMethod == 3" style="display: flex;justify-content: center;">
+      <el-col :span="6">
+        <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild" @tab-click="handleClick">
+          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus))" label="缴费" name="1"></el-tab-pane>
+          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus1))" label="自行恢复"
+            name="2"></el-tab-pane>
+        </el-tabs>
+      </el-col>
+    </el-row>
 
-    <div class="card">
+
+    <div class="card" v-if="ruleForm.compensationMethod == 3">
+      <div class="title">路产损失清单</div>
+      <div style="padding: 0 25px 25px">
+        <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="lossesColumns"
+          :data="lossesInfoData" showFooter :footerMethod="footerMethod">
+
+        </vxe-grid>
+      </div>
+    </div>
+    <div class="card" v-else>
       <div class="title">路产损失清单</div>
       <div style="padding: 0 25px 25px">
         <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns"
@@ -66,48 +89,14 @@
       </div>
     </div>
 
-    <div class="card">
-      <div class="title">缴费信息</div>
-      <el-row style="padding: 0 25px 25px;">
-        <el-col :span="6">
-          <div style="display: flex;align-items: center;line-height: 36px;">
-            应收金额：
-            {{ ruleForm.claimAmount }}
-            元
-          </div>
-        </el-col>
-        <el-col :span="6">
-          <div style="display: flex;align-items: center;line-height: 36px;">
 
-            实收金额：
-            <el-input oninput="value=value.replace(/[^0-9]/g,'')" @input="receivedAmountChange"
-              style="width: 30%;margin-right: 8px;" v-model="ruleForm.receivedAmount"></el-input>
-            元
-          </div>
-        </el-col>
-        <el-col :span="6">
-          <div style="display: flex;align-items: center;line-height: 36px;">
-
-            未收金额：
-            {{ ruleForm.unreceivedAmount }}
-            元
-          </div>
-        </el-col>
-      </el-row>
-      <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
-        <el-col :span="6" style="display: flex;align-items: center;">
-          未缴费原因：
-          <el-input type="textarea" style="width: 70%;margin-right: 8px;" v-model="ruleForm.notPayoutReason"></el-input>
-        </el-col>
-      </el-row>
-    </div>
 
     <div class="card">
       <div class="title">文书填报</div>
 
       <el-row style="padding: 0 25px 25px;">
         <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns2"
-          :data="documentList">
+          :data="currentDocList">
           <template #fileList="{ row }">
             <p v-for="p in row.fileList" :key="p.id" style="display: flex;align-items: center;justify-content: center">
               <span style="color: #1890ff; cursor: pointer;margin-right: 5px;" @click="handlePreviewDoc(p)">{{
@@ -163,10 +152,38 @@
       </el-row>
     </div>
 
+    <div class="card" style="padding-bottom: 10px;">
+      <div class="title">验收结果</div>
+      <el-form :model="ruleForm" label-width="200px" ref="ruleForm">
+        <el-row>
+          <el-form-item :label="ruleForm.isRecover == 1 ? '自行恢复是否合格' : '是否合格'" prop="">
+            <el-radio @input="$forceUpdate()" v-model="ruleForm.isQualified" label="1">是</el-radio>
+            <el-radio @input="$forceUpdate()" v-model="ruleForm.isQualified" label="0">否</el-radio>
+          </el-form-item>
+        </el-row>
+        <el-row v-if="ruleForm.isRecover == 1 && ruleForm.isQualified == 0">
+          <el-form-item label="是否有整改能力" prop="">
+            <el-radio @input="$forceUpdate()" v-model="ruleForm.isRectifyAbility" label="1">是</el-radio>
+            <el-radio @input="$forceUpdate()" v-model="ruleForm.isRectifyAbility" label="0">否</el-radio>
+          </el-form-item>
+
+        </el-row>
+
+        <el-row v-if="ruleForm.isRecover == 1">
+          <div style="color: #dd2138;font-size: 14px;text-align: center;font-weight: bold;">
+            注：当验收不合格，如果有继续整改意愿或整改能力，选择“是”继续自行恢复；选择“否”重启缴费流程，由相关养护部门代为修复。
+          </div>
+        </el-row>
+      </el-form>
+    </div>
+
     <div style="display: flex;justify-content: center;margin: 25px 00;">
       <el-button @click="$router.go(-1)">返回</el-button>
       <el-button type="primary" @click="submitFn('0')">保存</el-button>
-      <el-button type="primary" @click="submitFn('1')">提交</el-button>
+      <el-button v-if="ruleForm.isQualified == 1" type="primary" @click="submitFn('1')">提交审核</el-button>
+      <!-- 自行恢复-不合格-无能力整改 才能转缴费流程 -->
+      <el-button v-if="ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0" type="primary"
+        @click="submitFn('1')">转缴费流程</el-button>
     </div>
 
     <el-dialog :title="fileObj.name" :visible.sync="perviewFile" width="50vw">
@@ -227,6 +244,7 @@ import axios from "axios";
 import { downloadGet } from "@/utils/request";
 import { submitDoc } from '@/api/compensation/fileUpload';
 import moment from 'moment';
+
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
 //引入相关样式
@@ -236,12 +254,14 @@ import VueOfficeExcel from '@vue-office/excel'
 //引入相关样式
 import '@vue-office/excel/lib/index.css'
 import pdf from 'vue-pdf'
-const newPjfyj = () => import("../components/fileUploadComp/pjfyj.vue");
+const newHfysd = () => import("../components/fileUploadComp/hfysd.vue");
+const newHfysd1 = () => import("../components/fileUploadComp/hfysd1.vue");
 
 export default {
-  components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
+  components: { newHfysd, newHfysd1, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
+      lossesInfoData: [],
       // 在线编辑用来展示的组件
       isComp: '',
       title: "",
@@ -258,7 +278,10 @@ export default {
           new_hftzd: [],
           new_hfsqs: [],
           new_hfzz: [],
+          new_hfysd: [],
         },
+        isQualified: '0',
+        isRectifyAbility: '0',
       },
       columns: [
         { type: "seq", title: "序号", align: "center", width: 60 },
@@ -288,18 +311,62 @@ export default {
           align: "center",
         },
       ],
-      footerData: [["合计", "", "", "", "", ""]],
+      lossesColumns: [
+        { type: "seq", title: "序号", align: "center", width: 60 },
+        {
+          title: "名字",
+          field: "name",
+          align: "center",
+        },
+        {
+          title: "单位",
+          field: "unit",
+          align: "center",
+        },
+        {
+          title: "单价",
+          field: "unitPrice",
+          align: "center",
+        },
+        {
+          title: "数量",
+          field: "recoveryCount",
+          align: "center",
+        },
+        {
+          title: "位置",
+          field: "no",
+          align: "center",
+        },
+        {
+          title: "总价(元)",
+          field: "subtotal",
+          align: "center",
+        },
+      ],
+      footerData: [["", "合计", "", "", "", "", ""]],
 
       // 文书列表
       documentList: [
         {
-          code: "new_pjfyj",
-          label: "缴费票据复印件",
+          code: "new_hfysd",
+          label: "高速公路路产恢复验收单",
           state: 0,
-          fileList: []
+          fileList: [],
+          // 缴费及自行恢复-缴费
+          compensationMethodChild: 1,
+        },
+        {
+          code: "new_hfysd1",
+          label: "高速公路路产恢复验收单",
+          state: 0,
+          fileList: [],
+          // 缴费及自行恢复-自行恢复
+          compensationMethodChild: 2,
         },
       ],
-
+      // 当前文书数据
+      currentDocList: [],
 
       columns2: [
         { type: "seq", title: "序号", align: "center", width: 60 },
@@ -359,7 +426,10 @@ export default {
       let No = abbreviation + '-' + this.ruleForm.orgId + '-' + time + num
       return No
     },
+
+
   },
+
 
   mounted() {
     this.getData();
@@ -367,11 +437,70 @@ export default {
 
 
   methods: {
+
+    setDocList() {
+      let arr = this.documentList
+
+
+      if (this.ruleForm.isRecover == 0 || this.ruleForm.isRecover == 1) {
+        arr = this.documentList.filter(t => t.compensationMethodChild != 2 && t.isRecover)
+      }
+
+
+      if (this.ruleForm.compensationMethod == 3) {
+
+        // 缴费及自行恢复-缴费
+        if (this.ruleForm.compensationMethodChild == 1) {
+          arr = this.documentList.filter(t => t.compensationMethodChild != 2)
+        }
+
+        // 缴费及自行恢复-自行恢复
+        if (this.ruleForm.compensationMethodChild == 2) {
+          arr = this.documentList.filter(t => t.compensationMethodChild != 1)
+        }
+      }
+
+      this.currentDocList = arr
+    },
+
+    setLossesInfoData() {
+      let arr = []
+      arr = this.ruleForm.isRecover == 0 ? this.ruleForm.paymentLosses : this.ruleForm.isRecover == 1 ? this.ruleForm.selfRecoverLosses : []
+      this.lossesInfoData = JSON.parse(JSON.stringify(arr))
+      // this.$set(this,'lossesInfoData',JSON.parse(JSON.stringify(arr)))
+
+      let lossesDataList = this.ruleForm.compensationMethod != 3 ? this.ruleForm.lossesInfoList : this.lossesInfoData
+      //   处理清单总计
+      let num = 0;
+      lossesDataList?.map((t) => {
+        num += Number(t.subtotal);
+      });
+      this.footerData[0][6] = num + '元';
+
+    },
+
+    // 导航栏改变
+    handleClick(tab, e) {
+      this.ruleForm.compensationMethodChild = tab.name
+      let currentiIsRecover = '0'
+      // 缴费及自行恢复-缴费
+      if (tab.name == 1) {
+        currentiIsRecover = '0'
+      } else if (tab.name == 2) {
+        // 缴费及自行恢复-自行恢复
+        currentiIsRecover = '1'
+      }
+
+      this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
+
+      this.setDocList()
+      this.setLossesInfoData()
+    },
+
     // 验证提交
     verifySub() {
       let flag = true
-      // let arr = this.ruleForm.isRecover == '1' ? this.documentList : this.documentList.filter(t => t.type == 0)
-      this.documentList.map(t => {
+      this.currentDocList.map(t => {
         if (t.state == 0) {
           flag = false
         }
@@ -385,18 +514,20 @@ export default {
         this.$message.warning('请将文书填报完毕')
         return
       }
+
       this.loading = true
       let parmas = JSON.parse(JSON.stringify(this.ruleForm))
       parmas = {
         id: this.ruleForm.id,
         // 1-路赔办结、2-路赔缴费、3-路赔验收
-        type: 2,
+        type: 3,
         doc: this.ruleForm.doc,
-        claimAmount: this.ruleForm.claimAmount,
-        receivedAmount: this.ruleForm.receivedAmount,
-        unreceivedAmount: this.ruleForm.unreceivedAmount,
-        notPayoutReason: this.ruleForm.notPayoutReason,
+        isQualified: this.ruleForm.isQualified,
+        isRectifyAbility: this.ruleForm.isRecover == 1 ? this.ruleForm.isRectifyAbility : undefined,
+        compensationMethodChild: this.ruleForm.compensationMethodChild,
+        compensationMethod: this.ruleForm.compensationMethod,
         status,
+
       }
       submitDoc(parmas).then(res => {
         this.loading = false
@@ -470,12 +601,6 @@ export default {
     },
 
 
-    receivedAmountChange(e) {
-      this.ruleForm.unreceivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(this.ruleForm.claimAmount) - Number(e) : 0
-      // 限制实收金额不能大于应收金额
-      this.ruleForm.receivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(e) : Number(this.ruleForm.claimAmount)
-    },
-
     footerMethod() {
       // 接收二维数组
       return this.footerData;
@@ -488,9 +613,16 @@ export default {
       // 避免doc为null
       data.doc = data.doc || this.ruleForm.doc;
       this.ruleForm = data;
+      // 验收是否合格 默认否
+      this.ruleForm.isQualified = this.ruleForm.isQualified || '0'
+      // 是否自行恢复
+      this.ruleForm.isRecover = this.ruleForm.isRecover || '0'
+      this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
+      // 是否有能力整改 默认是
+      this.ruleForm.isRectifyAbility = this.ruleForm.isRectifyAbility || '1'
+      this.setLossesInfoData()
 
-      // 实收金额默认为0
-      this.ruleForm.receivedAmount = this.ruleForm.receivedAmount || 0
+      this.setDocList()
 
       if (data.doc) {
         let doc = data.doc
@@ -524,11 +656,12 @@ export default {
       }
 
       //   处理清单总计
-      let num = 0;
-      this.ruleForm.lossesInfoList?.map((t) => {
-        num += Number(t.subtotal);
-      });
-      this.footerData[0][5] = num;
+      // let num = 0;
+      // this.ruleForm.lossesInfoList?.map((t) => {
+      //   num += Number(t.subtotal);
+      // });
+      // this.footerData[0][6] = num;
+
       this.loading = false;
     },
 
@@ -631,6 +764,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.compensation_method_tabs ::v-deep .el-tabs__nav-scroll {
+  display: flex;
+  justify-content: center;
+}
+
 // 在线编辑弹窗样式
 .process_orders_dialog ::v-deep .el-dialog__body {
   padding: 15px 35px;
@@ -652,8 +790,8 @@ export default {
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
     margin-bottom: 25px;
-    font-size: 14px;
     padding-bottom: 15px;
+    font-size: 14px;
 
     .title {
       font-size: 14px;

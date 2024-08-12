@@ -5,7 +5,7 @@
     <el-tabs v-hasPermi="['clearanceRescue:query:monthReport']" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="清障信息" name="qzlb"></el-tab-pane>
       <el-tab-pane label="清障月报" name="qzyb"></el-tab-pane>
-      <el-tab-pane label="清障救援明细" name="qzmx"></el-tab-pane>
+      <!-- <el-tab-pane label="清障救援明细" name="qzmx"></el-tab-pane> -->
       <!-- <el-tab-pane label="清障统计" name="qzrb"></el-tab-pane> -->
     </el-tabs>
 
@@ -650,7 +650,8 @@ const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
 import moment from 'moment'
-import MonthReport from './MonthReport/newMothReport.vue'
+// import MonthReport from './MonthReport/newMothReport.vue'
+import MonthReport from './MonthReport/index.vue'
 import Daily from "./MonthReport/daily.vue";
 import ClearDetailed from "./MonthReport/clearDetailed.vue";
 
