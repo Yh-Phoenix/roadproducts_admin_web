@@ -16,6 +16,7 @@
                     v-model="xcdate[0]"
                     type="year"
                     format="yyyy"
+                    value-format="yyyy"
                     placeholder="选择年份">
                 </el-date-picker>
             </el-form-item>
@@ -35,7 +36,7 @@
             </el-form-item>
         </el-form>
         <div v-loading="loading">
-            <!-- <h2 style="text-align: center;">{{ tableTitle||'' }}</h2> -->
+            <h2 style="text-align: center;">{{ tableTitle||'' }}</h2>
             <el-table :data="tableData" style="width: 100%" :header-cell-style="headerStyle" @header-click="handleCellClick"
                 :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" row-key="id"  lazy :load="changeExpand" :indent="4"
                 >
@@ -322,13 +323,16 @@ export default {
             if(this.xcdate && this.xcdate.length >0){
                 if(this.xcdate[1] && this.xcdate[0]){
                     this.formInline.timeType = 'MONTH'
+                    this.tableTitle = `${this.xcdate[0]}年${this.xcdate[1]}月路网巡查总体情况报表`
                     this.formInline.statDateStr = moment(this.xcdate[0]).format('yyyy')+'-'+this.xcdate[1]
                 }else if(this.xcdate[0] && !this.xcdate[1]){
+                    this.tableTitle = `${this.xcdate[0]}年路网巡查总体情况报表`
                     this.formInline.timeType = 'YEAR'
                     this.formInline.statDateStr = moment(this.xcdate[0]).format('yyyy')
                 }else if(!this.xcdate[0] && this.xcdate[1]){
                     this.formInline.timeType = 'MONTH'
                     this.formInline.statDateStr = moment(new Date()).format('yyyy')+'-'+this.xcdate[1]
+                    this.tableTitle = `${moment(new Date()).format('yyyy')}年${this.xcdate[1]}月路网巡查总体情况报表`
                 }
             }
             this.loading = true
@@ -500,6 +504,9 @@ export default {
                 this.deplist = res.data
             }
         )
+        let time = moment(new Date()).format('yyyy-MM').split('-')
+        this.xcdate[0] = time[0]
+        this.xcdate[1] = time[1]
         this.getData()
     },
 }

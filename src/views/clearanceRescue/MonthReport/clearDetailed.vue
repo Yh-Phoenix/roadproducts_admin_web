@@ -2,7 +2,7 @@
     <div class="clear_detailed" v-loading="table.loading">
 
         <div class="params">
-            <el-form :inline="true" ref="ruleForm" :model="formInline">
+            <el-form :inline="true" ref="formInline" :model="formInline">
                 <el-row>
                     <el-col :span="21">
 
@@ -90,7 +90,7 @@
                                     <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
                                     <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-                                    <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
+                                    <el-date-picker :disabled=" formInline.timeType != 'CUSTOM'"
                                         value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
                                         style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime"
                                         type="datetime" placeholder="开始日期">
@@ -351,6 +351,11 @@ export default {
         // 重置筛选条件
         resetForm(formName) {
             this.$refs[formName].resetFields();
+            this.formInline.orderStartTime = null
+            this.formInline.orderEndTime = null
+            this.formInline.timeType = 'MONTH'
+            this.formInline.createBeginTime = null
+            this.formInline.createEndTime = null
             this.getData()
         },
 
