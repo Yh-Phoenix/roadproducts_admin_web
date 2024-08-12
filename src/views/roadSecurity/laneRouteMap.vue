@@ -200,13 +200,16 @@
       info.statusName }}
           </div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
-            1 ?
-            '巡查' :
-            '清障' }}人员：{{ info.usrName }}</div>
+    1 ?
+    '巡查' :
+    '清障' }}人员：{{ info.usrName }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
             1 ?
             '巡查' :
             '清障' }}开始时间：{{ info.startTime }}
+          </div>
+
+          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>设备平台：{{ info.devicePlatformDesc }}
           </div>
 
         </div>
@@ -238,7 +241,9 @@ import { getFindLatestGps, searchStory, searchNow, getInWorkVehicleList } from "
 import moment from "moment";
 import newPolyline from "@/components/Newpolyline";
 import VideoPreview from "@/components/VideoPreview/VideoPreview";
-
+import {
+  reqTVehicleInfoInfo,
+} from "@/api/organizationManagement";
 export default {
   watch: {},
   components: { VideoPreview, newPolyline },
@@ -392,6 +397,13 @@ export default {
           //     this.show = true
           //   }, 0)
           // })
+
+          // 通过车辆详情接口去获取该车的设备平台
+          reqTVehicleInfoInfo(res.data.patrolNubId).then(res2 => {
+            info.devicePlatform = res2.devicePlatform || ''
+            info.devicePlatformDesc = res2.devicePlatformDesc || ''
+          })
+
           info.id = data.id
           this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
           this.show = true
@@ -451,6 +463,12 @@ export default {
           //     this.show = true
           //   }, 0)
           // })
+          // 通过车辆详情接口去获取该车的设备平台
+          reqTVehicleInfoInfo(res.data.patrolNubId).then(res2 => {
+            info.devicePlatform = res2.devicePlatform || ''
+            info.devicePlatformDesc = res2.devicePlatformDesc || ''
+          })
+
           info.id = data.id
           this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
           this.show = true

@@ -2885,7 +2885,8 @@ export default {
             info.speed =data.speed || 0
             info.id = data.id
             // 设备平台 1-海康平台、2-平榆公司、3-车载监控平台
-            info.devicePlatform = data.devicePlatform
+            info.devicePlatform = data.devicePlatform || ''
+            info.devicePlatformDesc = data.devicePlatformDesc || ''
             this.info = info
 
 
@@ -2926,7 +2927,7 @@ export default {
                                     </li>
                                     <li>
                                         <div class="info_left">设备平台:</div>
-                                        <div class="info_right">${info.devicePlatform==1?'海康平台':info.devicePlatform==2?'平榆公司':info.devicePlatform==3?'车载监控平台':''}</div>
+                                        <div class="info_right">${info.devicePlatformDesc}</div>
                                     </li>
                                 </ul>
                             </div>
