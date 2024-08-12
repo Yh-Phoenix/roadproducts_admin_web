@@ -91,9 +91,152 @@
                     路产损失清单
                 </div>
 
-                <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns"
-                    :data="ruleForm.baseData.selfRecoverLosses" showFooter :footerMethod="footerMethod">
-                </vxe-grid>
+                <div class="add_table " @click="lossesInfoListAdd" style="margin: 8px 0;">添加</div>
+
+                <el-table :data="ruleForm.lossesInfoList" border stripe>
+                    <el-table-column label="路产名称" align="center">
+                        <!-- 自定义标题 -->
+                        <template slot-scope="scope" slot="header">
+                            <span class="star_required">
+                                {{ scope.column.label }}
+                            </span>
+                        </template>
+
+                        <!-- 自定义内容 -->
+                        <template slot-scope="scope">
+                            <el-form-item class="w_1" label-width="0px"
+                                :prop="'lossesInfoList.' + scope.$index + '.name'" :rules="[
+        {
+            required: true,
+            message: '路产名称不能为空',
+            trigger: 'change',
+        },
+    ]">
+
+                                <el-select @change="nameChange($event, scope.$index)" clearable class="mingcheng"
+                                    v-model="scope.row.name" placeholder="请选择">
+                                    <el-option v-for="(item, index) in keywordList" :key="item.id" :label="item.name"
+                                        :value="item.name"></el-option>
+                                </el-select>
+
+                            </el-form-item>
+                        </template>
+                    </el-table-column>
+
+
+                    <el-table-column label="单价" align="center" width="120">
+                        <!-- 自定义标题 -->
+                        <template slot-scope="scope" slot="header">
+                            <span class="">
+                                {{ scope.column.label }}
+                            </span>
+                        </template>
+
+                        <!-- 自定义内容 -->
+                        <template slot-scope="scope">
+                            <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.unitPrice'"
+                                :rules="[
+        {
+            required: false,
+            message: '单价不能为空',
+            trigger: 'blur',
+        },
+    ]">
+                                <el-input @change="changMoney" placeholder="请输入" v-model="scope.row.unitPrice">
+                                </el-input>
+                            </el-form-item>
+                        </template>
+                    </el-table-column>
+
+
+                    <el-table-column label="数量" align="center" width="120">
+                        <!-- 自定义标题 -->
+                        <template slot-scope="scope" slot="header">
+                            <span class="">
+                                {{ scope.column.label }}
+                            </span>
+                        </template>
+
+                        <!-- 自定义内容 -->
+                        <template slot-scope="scope">
+                            <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.count'" :rules="[
+        {
+            required: false,
+            message: '单价不能为空',
+            trigger: 'blur',
+        },
+    ]">
+                                <el-input @change="changMoney" placeholder="请输入" v-model="scope.row.count">
+                                </el-input>
+                            </el-form-item>
+                        </template>
+                    </el-table-column>
+
+                    <el-table-column label="单位" align="center" width="120">
+                        <!-- 自定义标题 -->
+                        <template slot-scope="scope" slot="header">
+                            <span class="">
+                                {{ scope.column.label }}
+                            </span>
+                        </template>
+
+                        <!-- 自定义内容 -->
+                        <template slot-scope="scope">
+                            <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.unit'" :rules="[
+        {
+            required: false,
+            message: '单位不能为空',
+            trigger: 'blur',
+        },
+    ]">
+                                <el-input placeholder="请输入" v-model="scope.row.unit">
+                                </el-input>
+                            </el-form-item>
+                        </template>
+                    </el-table-column>
+
+                    <el-table-column label="金额小计" align="center" width="120">
+                        <!-- 自定义内容 -->
+                        <template slot-scope="scope">
+                            <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.subtotal'">
+                                <el-input disabled placeholder="自动计算" v-model="scope.row.subtotal">
+                                </el-input>
+                            </el-form-item>
+                        </template>
+                    </el-table-column>
+
+                    <el-table-column label="备注" align="center" width="170">
+                        <!-- 自定义内容 -->
+                        <template slot-scope="scope">
+                            <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.remark'">
+                                <el-input placeholder="请输入" v-model="scope.row.remark">
+                                </el-input>
+                            </el-form-item>
+                        </template>
+                    </el-table-column>
+
+                    <el-table-column label="操作" align="center" width="120">
+                        <template slot-scope="scope">
+                            <el-button type="text" size="small" @click="lossesInfoListDel(scope.$index)">删除</el-button>
+                        </template>
+                    </el-table-column>
+
+                    <template v-slot:append>
+                        <el-row style="display: flex;background-color: #ededed;">
+                            <div
+                                style="width: 77.2%;height: 100%;display: flex;justify-content: center;align-items: center;padding: 15px 0;border-right: 2px solid #dfe6ec;">
+                                合计
+                            </div>
+                            <div
+                                style=" flex: 1;height: 100%; display: flex;justify-content: center;align-items: center;padding: 5px 0;margin: 10px;box-sizing: border-box;background-color: #f7f7f7;">
+
+                                {{ totalAmount || '自动计算' }}
+                            </div>
+
+                        </el-row>
+                    </template>
+                </el-table>
+
 
             </section>
 
@@ -138,6 +281,8 @@
 <script>
 import { docDetails, saveDoc } from "@/api/compensation/fileUpload.js";
 import { getUserList } from "@/api/common";
+import { uuid, deepClone } from '@/utils/utils'
+
 export default {
     dicts: ['accident_location_type'],
     props: {
@@ -213,7 +358,9 @@ export default {
             footerData: [
                 ['合计', '', '', '', '', '']
             ],
-            userInfoList: []
+            userInfoList: [],
+            keywordList: [],
+            totalAmount: 0,
         };
     },
 
@@ -226,6 +373,54 @@ export default {
 
     methods: {
 
+        // 路产名称选择
+        nameChange(name, index) {
+            let arr = deepClone(this.keywordList)
+            let obj = arr.find(t => t.name == name)
+            // 数量清空
+            obj.count = 0
+
+            this.ruleForm.lossesInfoList[index] = obj
+
+            this.$set(this.ruleForm.lossesInfoList, index, obj);
+
+
+
+        },
+
+        // 计算价格
+        changMoney() {
+            let totalAmount = 0
+            this.ruleForm.lossesInfoList.map(t => {
+                t.subtotal = Number(t.count || 0) * Number(t.unitPrice || 0)
+                totalAmount += t.subtotal || 0
+            })
+
+            this.totalAmount = totalAmount
+        },
+
+        lossesInfoListAdd() {
+            let obj = {
+                name: '',
+                unitPrice: '',
+                count: '',
+                unit: '',
+                subtotal: '',
+                remark: '',
+                id: uuid()
+            }
+
+            this.ruleForm.lossesInfoList = this.ruleForm.lossesInfoList || []
+            this.ruleForm.lossesInfoList.push(obj)
+        },
+
+        // 路产损失清单删除
+        lossesInfoListDel(index) {
+            this.ruleForm.lossesInfoList.splice(index, 1);
+            this.changMoney()
+        },
+
+
         // 提交方法
         submitForm(formName) {
             this.$refs[formName].validate(async (valid) => {
@@ -233,8 +428,12 @@ export default {
                     let params = JSON.parse(JSON.stringify(this.ruleForm));
 
                     let baseData = JSON.parse(JSON.stringify(params.baseData))
-                    params.sdrName = this.userInfoList.find(t => t.userId == params.sdrId).nickName
+                    params.sdrName = this.userInfoList.find(t => t.userId == params.sdrId)?.nickName
+
+                    params.selfRecoverLosses = params.lossesInfoList
+
                     delete params.baseData
+                    delete params.lossesInfoList
 
 
 
@@ -267,6 +466,21 @@ export default {
             }).then((res) => {
                 this.ruleForm = res.data.hftzd1 || this.ruleForm;
                 this.ruleForm.baseData = res.data.baseData
+
+                let lossesInfoList = this.ruleForm.selfRecoverLosses || this.ruleForm.baseData?.selfRecoverLosses || []
+
+                this.ruleForm.lossesInfoList = deepClone(lossesInfoList)
+
+                this.keywordList = this.ruleForm.lossesInfoList?.map(t => {
+                    // 深拷贝
+                    const clonedObj = deepClone(t);
+                    clonedObj.id = uuid()
+                    return clonedObj
+                })
+
+                // 计算价格
+                this.changMoney()
+
                 this.footerData[0][5] = res.data.baseData.totalAmount1
                 this.loading = false
 
