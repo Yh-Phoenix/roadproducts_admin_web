@@ -206,6 +206,41 @@ export default {
         pageSize: this.table.page.pageSize,
       };
       const res = await getRoadMileageReport(param);
+      let flag = false
+      res.data?.map(t => {
+        // 只要有部门 就需要显示单位名称
+        if (t.deptId) {
+          flag = true
+        }
+      })
+
+      if (flag) {
+        this.columns = [
+          { field: 'companyDesc', title: '所属公司', align: "center", },
+          { title: "单位名称", field: "deptDesc", align: "center", },
+          { field: 'total', title: '路段总长(km)', align: "center", },
+          { field: 'zxMileage', title: '主线路段里程(km)', align: "center", },
+          { field: 'fzxMileage', title: '匝道、连接线里程(km)', align: "center", },
+          { field: 'qlMileage', title: '桥梁里程(km)', align: "center", },
+          { field: 'sdMileage', title: '隧道里程(km)', align: "center", },
+          { field: 'qsRatio', title: '桥隧占比', align: "center", },
+          { title: '操作', align: "center", slots: { default: 'operation' }, width: 100 },
+        ]
+      } else {
+        this.columns = [
+          { type: 'seq', width: 50, title: "序号", align: "center", },
+
+          { field: 'companyDesc', title: '所属公司', align: "center", },
+          { field: 'total', title: '路段总长(km)', align: "center", },
+          { field: 'zxMileage', title: '主线路段里程(km)', align: "center", },
+          { field: 'fzxMileage', title: '匝道、连接线里程(km)', align: "center", },
+          { field: 'qlMileage', title: '桥梁里程(km)', align: "center", },
+          { field: 'sdMileage', title: '隧道里程(km)', align: "center", },
+          { field: 'qsRatio', title: '桥隧占比', align: "center", },
+          { title: '操作', align: "center", slots: { default: 'operation' }, width: 100 },
+        ]
+      }
+
       // console.log(res);
       // this.table.datas = res.rows;
       // this.table.page.total = res.total;
