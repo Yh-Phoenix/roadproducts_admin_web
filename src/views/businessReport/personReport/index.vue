@@ -38,13 +38,51 @@
     <!-- 表格数据 -->
     <div>
       <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-      <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="800"
+      <!-- <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="800"
         @page-change="handlePageChange" @cell-click="cellClickEvent" :columns="columns" :data="table.datas"
         class="mytable-scrollbar">
         <template #operation="{ row }">
           <span @click="goInformationView(row)" style="cursor: pointer;color: #1890ff;">详情</span>
         </template>
-      </vxe-grid>
+      </vxe-grid> -->
+      <el-table :data="table.datas"  row-key="id" border lazy :load="numLoad" max-height="700"  style="width: 100%; overflow-x: hidden;"
+          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"  class="mytable-scrollbar">
+          <el-table-column prop="deptDesc" label="公司名称" align="center">
+          </el-table-column>
+          <el-table-column prop="totalPersonCount" label="人员总数" align="center">
+          </el-table-column>
+          <el-table-column prop="qzPersonCount" label="清障人员数量" align="center">
+          </el-table-column>
+          <el-table-column prop="xcPersonCount" label="巡查人员数量" align="center">
+          </el-table-column>
+          <el-table-column  label="队长人员信息" align="center">
+            <el-table-column align="center" prop="ddCnt" label="大队长人数">
+            </el-table-column>
+            <el-table-column align="center" prop="fddCnt" label="副大队长人数">
+            </el-table-column>
+            <el-table-column align="center" prop="zdCnt" label="中队长人数">
+            </el-table-column>
+            <el-table-column align="center" prop="fzdCnt" label="副中队长人数">
+            </el-table-column>
+          </el-table-column>
+          <el-table-column  label="内勤人员信息" align="center">
+            <el-table-column align="center" prop="ddnqCnt" label="大队内勤人员人数">
+            </el-table-column>
+            <el-table-column align="center" prop="zdnqCnt" label="中队内勤人员人数">
+            </el-table-column>
+          </el-table-column>
+          <el-table-column  label="性别分布" align="center">
+            <el-table-column align="center" prop="man" label="男">
+            </el-table-column>
+            <el-table-column align="center" prop="women" label="女">
+            </el-table-column>
+          </el-table-column>
+          <el-table-column  label="操作" align="center" width="100">
+            <template slot-scope="scope">
+                <div v-if="scope.row.deptDesc != '总计'" @click="goInformationView(scope.row)" style="cursor: pointer;color: #1890ff;">详情</div>
+            </template>
+          </el-table-column>
+        </el-table>
     </div>
   </div>
 </template>
@@ -55,6 +93,7 @@ import { gerPersonReport } from '@/api/businessReport/index.js'
 import { getDeptList, getDeptListByOurSelf, getSystemDeptListsByAncest, getDeptListByUser } from "@/api/common.js";
 import { getDicts } from "@/api/system/dict/data.js";
 import { number } from 'echarts';
+import { uuid } from '@/utils/utils'
 export default {
   data() {
     return {
@@ -176,8 +215,8 @@ export default {
       this.$router.push({
         path: '/organizationManagement/information/details',
         query: {
-          companyId: data.companyId,
-          orgId: data.deptId || ''
+          companyId: data.companyId?data.companyId:data.deptId,
+          orgId: data.companyId?data.deptId:''
         }
       })
     },
@@ -416,13 +455,25 @@ export default {
         ]
 
       }
-
+      res.data.forEach(item=>{
+        if(item.deptDesc!='总计') {
+          item.hasChildren = true
+          item.id = uuid()
+        }
+      })
       // console.log(res);
       // this.table.datas = res.rows;
       // this.table.page.total = res.total;
       this.table.datas = res.data;
       // this.table.page.total = res.data.length;
       this.table.loading = false;
+    },
+    async numLoad(tree, treeNode, resolve){
+      const res = await gerPersonReport({companyId:tree.deptId});
+      res.data.forEach(i =>{
+         i.id = uuid()
+      })
+      resolve(res.data)
     },
   },
 };

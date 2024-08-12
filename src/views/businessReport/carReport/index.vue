@@ -10,7 +10,8 @@
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-form-item label="公司类型" prop="companyId" v-show="typeShow">
-            <el-select v-model="companyType" clearable placeholder="请选择" @change="value => companyChange(value, 'type')">
+            <el-select v-model="companyType" clearable placeholder="请选择"
+              @change="value => companyChange(value, 'type')">
               <!-- <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                 :value="item.deptId"></el-option> -->
               <el-option v-for="(item, index) in depList" :key="index" :label="item.dictLabel"
@@ -30,12 +31,12 @@
                 :value="item.deptId"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="车辆能源类型" prop="companyId">
+          <!-- <el-form-item label="车辆能源类型" prop="companyId">
             <el-select v-model="formInline.energyType" clearable placeholder="请选择">
               <el-option v-for="item in careEnergyTypeList" :key="item.dictValue" :label="item.dictLabel"
                 :value="item.dictValue"></el-option>
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item>
             <el-button type="primary" @click="getData">查询</el-button>
           </el-form-item>
@@ -50,13 +51,77 @@
       <!-- 表格数据 -->
       <div>
         <!-- :pager-config="table.page" 分页功能(暂时不要) -->
-        <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="700"
+        <!-- <vxe-grid border :cell-style="tableCellStyle" :span-method="colspanMethod" resizable auto-resize max-height="700"
           @page-change="handlePageChange" :loading="table.loading" :columns="columns" :data="table.datas"
           :row-config="{ isHover: true }" @cell-click="cellClickEvent" class="mytable-scrollbar">
           <template #operation="{ row }">
             <span v-if="row.companyDesc != '总计'" @click="goDetails(row)" style="cursor: pointer;color: #1890ff;">详情</span>
           </template>
-        </vxe-grid>
+</vxe-grid> -->
+        <el-table :data="table.datas"  row-key="id" border lazy :load="numLoad" max-height="700"  style="width: 100%; overflow-x: hidden;"
+          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"  class="mytable-scrollbar">
+          <el-table-column prop="deptDesc" label="所属公司" align="center">
+          </el-table-column>
+          <el-table-column prop="name" label="巡查车辆情况" align="center">
+            <el-table-column align="center" label="车辆数量(辆)">
+              <el-table-column align="center" prop="xcInUseCount" label="在用" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="xcMaintainCount" label="维修维保" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="xcDeactivateCount" label="停用" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="xcTotalCount" label="合计" width="74">
+              </el-table-column>
+            </el-table-column>
+            <el-table-column  align="center" label="车辆类型(辆)">
+              <el-table-column align="center" prop="xcJCCount" label="轿车" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="xcPKCCount" label="皮卡车" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="xcQTCount" label="其他" width="74">
+              </el-table-column>
+            </el-table-column>
+            <el-table-column align="center" label="车辆设备安装情况">
+              <el-table-column align="center" prop="xcDWDeviceCnt" label="定位设备个数" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="xcYTDeviceCnt" label="云台个数" width="74">
+              </el-table-column>
+            </el-table-column>
+          </el-table-column>
+          <el-table-column prop="name" label="清障车辆情况" align="center">
+            <el-table-column label="车辆数量(辆)" align="center">
+              <el-table-column align="center" prop="qzInUseCount" label="在用" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="qzMaintainCount" label="维修维保" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="qzDeactivateCount" label="停用" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="qzTotalCount" label="合计" width="74">
+              </el-table-column>
+            </el-table-column>
+            <el-table-column align="center" label="车辆类型(辆)">
+              <el-table-column align="center" prop="qzPBCCount" label="平板车" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="qzTDCCount" label="拖吊车" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="qzDCCount" label="旋转型（吊车）" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="qzQTCount" label="其他" width="74">
+              </el-table-column>
+            </el-table-column>
+            <el-table-column align="center" label="车辆设备安装情况">
+              <el-table-column align="center" prop="qzDWDeviceCnt" label="定位设备个数" width="74">
+              </el-table-column>
+              <el-table-column align="center" prop="qzYTDeviceCnt" label="云台个数" width="74">
+              </el-table-column>
+            </el-table-column>
+          </el-table-column>
+          <el-table-column  label="操作" align="center" width="100">
+            <template slot-scope="scope">
+                <div v-if="scope.row.deptDesc != '总计'" @click="goDetails(scope.row)" style="cursor: pointer;color: #1890ff;">详情</div>
+            </template>
+          </el-table-column>
+        </el-table>
       </div>
     </div>
     <div v-show="activeName == 'second'">
@@ -83,12 +148,12 @@
                 :value="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="车辆能源类型" prop="companyId">
+          <!-- <el-form-item label="车辆能源类型" prop="companyId">
             <el-select v-model="formInline.energyType" clearable placeholder="请选择">
               <el-option v-for="item in careEnergyTypeList" :key="item.dictValue" :label="item.dictLabel"
                 :value="item.dictValue"></el-option>
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item>
             <el-button type="primary" @click="getData1">查询</el-button>
           </el-form-item>
@@ -102,14 +167,69 @@
         </el-row>
       </div>
       <div>
-        <vxe-grid border :span-method="colspanMethod" resizable auto-resize max-height="700"
+        <!-- <vxe-grid border :span-method="colspanMethod" resizable auto-resize max-height="700"
           @page-change="handlePageChange" :loading="table1.loading" :columns="column1s" :data="table1.datas"
           @cell-click="cellClickEvent" class="mytable-scrollbar">
 
           <template #operation="{ row }">
-            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)" style="cursor: pointer;color: #1890ff;">详情</span>
+            <span v-if="row.companyDesc != '总计'" @click="goDetails(row)"
+              style="cursor: pointer;color: #1890ff;">详情</span>
           </template>
-        </vxe-grid>
+        </vxe-grid> -->
+        <el-table :data="table1.datas"  row-key="id" border lazy :load="yearLoad" max-height="700"  style="width: 100%; overflow-x: hidden;"
+          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"  class="mytable-scrollbar">
+          <el-table-column prop="deptDesc" label="所属公司" align="center" width="180">
+          </el-table-column>
+          <el-table-column  label="巡查车辆情况" align="center">
+            <el-table-column align="center" label="使用年限">
+              <el-table-column align="center" prop="xcVehicleLifeWithin3Years" label="3年以内" >
+              </el-table-column>
+              <el-table-column align="center" prop="xcVehicleLife3To5Years" label="3-5年" >
+              </el-table-column>
+              <el-table-column align="center" prop="xcVehicleLife6To10Years" label="6-10年" >
+              </el-table-column>
+              <el-table-column align="center" prop="xcVehicleLifeMoreThan10Years" label="10年以上" >
+              </el-table-column>
+            </el-table-column>
+            <el-table-column  align="center" label="行驶里程数">
+              <el-table-column align="center" prop="xcVehicleMileageWithin10" label="10万以内" >
+              </el-table-column>
+              <el-table-column align="center" prop="xcVehicleMileage10To20" label="10-20万" >
+              </el-table-column>
+              <el-table-column align="center" prop="xcVehicleMileage20To30" label="20-30万" >
+              </el-table-column>
+              <el-table-column align="center" prop="xcVehicleMileageThan30" label="30万以上" >
+              </el-table-column>
+            </el-table-column>
+          </el-table-column>
+          <el-table-column prop="name" label="清障车辆情况" align="center">
+            <el-table-column label="使用年限" align="center">
+              <el-table-column align="center" prop="qzVehicleLifeWithin3Years" label="3年以内" >
+              </el-table-column>
+              <el-table-column align="center" prop="qzVehicleLife3To5Years" label="3-5年" >
+              </el-table-column>
+              <el-table-column align="center" prop="qzVehicleLife6To10Years" label="6-10年" >
+              </el-table-column>
+              <el-table-column align="center" prop="qzVehicleLifeMoreThan10Years" label="10年以上">
+              </el-table-column>
+            </el-table-column>
+            <el-table-column align="center" label="行驶里程数">
+              <el-table-column align="center" prop="qzVehicleMileageWithin10" label="10万以内">
+              </el-table-column>
+              <el-table-column align="center" prop="qzVehicleMileage10To20" label="10-20万" >
+              </el-table-column>
+              <el-table-column align="center" prop="qzVehicleMileage20To30" label="20-30万">
+              </el-table-column>
+              <el-table-column align="center" prop="qzVehicleMileageThan30" label="30万以上">
+              </el-table-column>
+            </el-table-column>
+          </el-table-column>
+          <el-table-column  label="操作" align="center" width="100">
+            <template slot-scope="scope">
+                <div v-if="scope.row.deptDesc != '总计'" @click="goDetails(scope.row)" style="cursor: pointer;color: #1890ff;">详情</div>
+            </template>
+          </el-table-column>
+        </el-table>
       </div>
     </div>
   </div>
@@ -119,6 +239,7 @@
 import { getCarNumReport, getCarMileage } from '@/api/businessReport/index.js'
 import { getDeptList, getDeptListByOurSelf, getSystemDeptListsByAncest, getDeptListByUser } from "@/api/common.js";
 import { getDicts } from '@/api/system/dict/data'
+import { uuid } from '@/utils/utils'
 export default {
   data() {
     return {
@@ -186,219 +307,209 @@ export default {
         datas: [],
       },
       columns: [
-        {
-          title: "所属公司",
-          field: "companyDesc",
-          align: "center",
-        },
         // {
-        //   title: "单位名称",
-        //   field: "orgDesc",
+        //   title: "所属公司",
+        //   field: "companyDesc",
         //   align: "center",
         // },
-        {
-          title: "巡查车辆情况",
-          align: "center",
-          children: [{
-            title: "车辆数量(辆)",
-            align: "center",
-            children: [
-              { field: 'xcInUseCount', title: '在用', align: "center", },
-              { field: 'xcMaintainCount', title: '维修维保', align: "center", },
-              { field: 'xcDeactivateCount', title: '停用', align: "center", },
-              { field: 'xcTotalCount', title: '合计', align: "center", },
-            ]
-          },
-          {
-            title: "车辆类型(辆)",
-            align: "center",
-            children: [
-              { field: 'xcJCCount', title: '轿车', align: "center", },
-              { field: 'xcPKCCount', title: '皮卡车', align: "center", },
-              { field: 'xcQTCount', title: '其他', align: "center", },
-            ]
-          },
-          {
-            title: "车辆设备安装情况",
-            align: "center",
-            children: [
-              { field: 'xcDWDeviceCnt', title: '定位设备个数', align: "center", },
-              { field: 'xcYTDeviceCnt', title: '云台个数', align: "center", },
-            ]
-          }
-          ]
-        },
-        {
-          title: "清障车辆情况",
-          align: "center",
-          children: [{
-            title: "车辆数量(辆)",
-            align: "center",
-            children: [
-              { field: 'qzInUseCount', title: '在用', align: "center", },
-              { field: 'qzMaintainCount', title: '维修维保', align: "center", },
-              { field: 'qzDeactivateCount', title: '停用', align: "center", },
-              { field: 'qzTotalCount', title: '合计', align: "center", },
-            ]
-          },
-          {
-            title: "车辆类型(辆)",
-            align: "center",
-            children: [
-              { field: 'qzPBCCount', title: '平板车', align: "center", },
-              { field: 'qzTDCCount', title: '拖吊车', align: "center", },
-              { field: 'qzDCCount', title: '旋转型（吊车）', align: "center", },
-              { field: 'qzQTCount', title: '其他', align: "center", },
-            ]
-          },
-          {
-            title: "车辆设备安装情况",
-            align: "center",
-            children: [
-              { field: 'qzDWDeviceCnt', title: '定位设备个数', align: "center", },
-              { field: 'qzYTDeviceCnt', title: '云台个数', align: "center", },
-            ]
-          }
-          ]
-        },
-        {
-          title: "操作",
-          slots: { default: 'operation' },
-          align: "center",
-        },
+        // {
+        //   title: "巡查车辆情况",
+        //   align: "center",
+        //   children: [{
+        //     title: "车辆数量(辆)",
+        //     align: "center",
+        //     children: [
+        //       { field: 'xcInUseCount', title: '在用', align: "center", },
+        //       { field: 'xcMaintainCount', title: '维修维保', align: "center", },
+        //       { field: 'xcDeactivateCount', title: '停用', align: "center", },
+        //       { field: 'xcTotalCount', title: '合计', align: "center", },
+        //     ]
+        //   },
+        //   {
+        //     title: "车辆类型(辆)",
+        //     align: "center",
+        //     children: [
+        //       { field: 'xcJCCount', title: '轿车', align: "center", },
+        //       { field: 'xcPKCCount', title: '皮卡车', align: "center", },
+        //       { field: 'xcQTCount', title: '其他', align: "center", },
+        //     ]
+        //   },
+        //   {
+        //     title: "车辆设备安装情况",
+        //     align: "center",
+        //     children: [
+        //       { field: 'xcDWDeviceCnt', title: '定位设备个数', align: "center", },
+        //       { field: 'xcYTDeviceCnt', title: '云台个数', align: "center", },
+        //     ]
+        //   }
+        //   ]
+        // },
+        // {
+        //   title: "清障车辆情况",
+        //   align: "center",
+        //   children: [{
+        //     title: "车辆数量(辆)",
+        //     align: "center",
+        //     children: [
+        //       { field: 'qzInUseCount', title: '在用', align: "center", },
+        //       { field: 'qzMaintainCount', title: '维修维保', align: "center", },
+        //       { field: 'qzDeactivateCount', title: '停用', align: "center", },
+        //       { field: 'qzTotalCount', title: '合计', align: "center", },
+        //     ]
+        //   },
+        //   {
+        //     title: "车辆类型(辆)",
+        //     align: "center",
+        //     children: [
+        //       { field: 'qzPBCCount', title: '平板车', align: "center", },
+        //       { field: 'qzTDCCount', title: '拖吊车', align: "center", },
+        //       { field: 'qzDCCount', title: '旋转型（吊车）', align: "center", },
+        //       { field: 'qzQTCount', title: '其他', align: "center", },
+        //     ]
+        //   },
+        //   {
+        //     title: "车辆设备安装情况",
+        //     align: "center",
+        //     children: [
+        //       { field: 'qzDWDeviceCnt', title: '定位设备个数', align: "center", },
+        //       { field: 'qzYTDeviceCnt', title: '云台个数', align: "center", },
+        //     ]
+        //   }
+        //   ]
+        // },
+        // {
+        //   title: "操作",
+        //   slots: { default: 'operation' },
+        //   align: "center",
+        // },
       ],
       column1s: [
-        {
-          title: "所属公司",
-          field: "companyDesc",
-          align: "center",
-        },
         // {
-        //   title: "单位名称",
-        //   field: "orgDesc",
+        //   title: "所属公司",
+        //   field: "companyDesc",
         //   align: "center",
         // },
-        {
-          title: "巡查车辆情况",
-          align: "center",
-          children: [
-            {
-              title: "使用年限",
-              align: "center",
-              children: [
-                {
-                  title: "3年以内",
-                  field: "xcVehicleLifeWithin3Years",
-                  align: "center",
-                },
-                {
-                  title: "3-5年",
-                  field: "xcVehicleLife3To5Years",
-                  align: "center",
-                },
-                {
-                  title: "6-10年",
-                  field: "xcVehicleLife6To10Years",
-                  align: "center",
-                },
-                {
-                  title: "10年以上",
-                  field: "xcVehicleLifeMoreThan10Years",
-                  align: "center",
-                },
-              ]
-            },
-            {
-              title: "行驶里程数",
-              align: "center",
-              children: [
-                {
-                  title: "10万以内",
-                  field: "xcVehicleMileageWithin10",
-                  align: "center",
-                },
-                {
-                  title: "10-20万",
-                  field: "xcVehicleMileage10To20",
-                  align: "center",
-                },
-                {
-                  title: "20-30万",
-                  field: "xcVehicleMileage20To30",
-                  align: "center",
-                },
-                {
-                  title: "30万以上",
-                  field: "xcVehicleMileageThan30",
-                  align: "center",
-                },
-              ]
-            },
-          ]
-        },
-        {
-          title: "清障车辆情况",
-          align: "center",
-          children: [
-            {
-              title: "使用年限",
-              align: "center",
-              children: [
-                {
-                  title: "3年以内",
-                  field: "qzVehicleLifeWithin3Years",
-                  align: "center",
-                },
-                {
-                  title: "3-5年",
-                  field: "qzVehicleLife3To5Years",
-                  align: "center",
-                },
-                {
-                  title: "6-10年",
-                  field: "qzVehicleLife6To10Years",
-                  align: "center",
-                },
-                {
-                  title: "10年以上",
-                  field: "qzVehicleLifeMoreThan10Years",
-                  align: "center",
-                },
-              ]
-            },
-            {
-              title: "行驶里程数",
-              align: "center",
-              children: [
-                {
-                  title: "10万以内",
-                  field: "qzVehicleMileageWithin10",
-                  align: "center",
-                },
-                {
-                  title: "10-20万",
-                  field: "qzVehicleMileage10To20",
-                  align: "center",
-                },
-                {
-                  title: "20-30万",
-                  field: "qzVehicleMileage20To30",
-                  align: "center",
-                },
-                {
-                  title: "30万以上",
-                  field: "qzVehicleMileageThan30",
-                  align: "center",
-                },
-              ]
-            },
-          ]
-        },
-        {
-          title: "操作",
-          slots: { default: 'operation' },
-          align: "center",
-        },
+        // {
+        //   title: "巡查车辆情况",
+        //   align: "center",
+        //   children: [
+        //     {
+        //       title: "使用年限",
+        //       align: "center",
+        //       children: [
+        //         {
+        //           title: "3年以内",
+        //           field: "xcVehicleLifeWithin3Years",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "3-5年",
+        //           field: "xcVehicleLife3To5Years",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "6-10年",
+        //           field: "xcVehicleLife6To10Years",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "10年以上",
+        //           field: "xcVehicleLifeMoreThan10Years",
+        //           align: "center",
+        //         },
+        //       ]
+        //     },
+        //     {
+        //       title: "行驶里程数",
+        //       align: "center",
+        //       children: [
+        //         {
+        //           title: "10万以内",
+        //           field: "xcVehicleMileageWithin10",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "10-20万",
+        //           field: "xcVehicleMileage10To20",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "20-30万",
+        //           field: "xcVehicleMileage20To30",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "30万以上",
+        //           field: "xcVehicleMileageThan30",
+        //           align: "center",
+        //         },
+        //       ]
+        //     },
+        //   ]
+        // },
+        // {
+        //   title: "清障车辆情况",
+        //   align: "center",
+        //   children: [
+        //     {
+        //       title: "使用年限",
+        //       align: "center",
+        //       children: [
+        //         {
+        //           title: "3年以内",
+        //           field: "qzVehicleLifeWithin3Years",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "3-5年",
+        //           field: "qzVehicleLife3To5Years",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "6-10年",
+        //           field: "qzVehicleLife6To10Years",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "10年以上",
+        //           field: "qzVehicleLifeMoreThan10Years",
+        //           align: "center",
+        //         },
+        //       ]
+        //     },
+        //     {
+        //       title: "行驶里程数",
+        //       align: "center",
+        //       children: [
+        //         {
+        //           title: "10万以内",
+        //           field: "qzVehicleMileageWithin10",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "10-20万",
+        //           field: "qzVehicleMileage10To20",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "20-30万",
+        //           field: "qzVehicleMileage20To30",
+        //           align: "center",
+        //         },
+        //         {
+        //           title: "30万以上",
+        //           field: "qzVehicleMileageThan30",
+        //           align: "center",
+        //         },
+        //       ]
+        //     },
+        //   ]
+        // },
+        // {
+        //   title: "操作",
+        //   slots: { default: 'operation' },
+        //   align: "center",
+        // },
       ],
 
       // 判断是否是公司
@@ -448,12 +559,11 @@ export default {
   methods: {
 
     goDetails(data) {
-      console.log(data);
       this.$router.push({
         path: '/organizationManagement/information/vehicleDetails',
         query: {
-          companyId: data.companyId,
-          orgId: data.deptId || ''
+          companyId: data.companyId?data.companyId:data.deptId,
+          orgId: data.companyId?data.deptId:''
         }
       })
     },
@@ -846,12 +956,24 @@ export default {
         ]
 
       }
-
-
+      res.data.forEach(item=>{
+        if(item.deptDesc!='总计') {
+          item.hasChildren = true
+          item.id = uuid()
+        }
+      })
       this.table.datas = res.data;
       this.table.loading = false;
       // const res2 = await getDictList({ dictType: "vehicle_class" });
       // this.CLFLList = res2.rows;
+    },
+    // 下拉数据
+    async numLoad(tree, treeNode, resolve){
+      const res = await getCarNumReport({companyId:tree.deptId});
+      res.data.forEach(i =>{
+         i.id = uuid()
+      })
+      resolve(res.data)
     },
     async getData1() {
       this.table1.loading = true;
@@ -873,9 +995,21 @@ export default {
         ]
 
       }
-
+      res1.data.forEach(item=>{
+        if(item.deptDesc!='总计') {
+          item.hasChildren = true
+          item.id = uuid()
+        }
+      })
       this.table1.datas = res1.data;
       this.table1.loading = false;
+    },
+    async yearLoad(tree, treeNode, resolve){
+      const res = await getCarMileage({companyId:tree.deptId});
+      res.data.forEach(i =>{
+         i.id = uuid()
+      })
+      resolve(res.data)
     },
     returnData() {
       this.companyType = null
@@ -888,7 +1022,87 @@ export default {
       if (this.activeName == 'first') {
         this.typeShow = true
         this.deptShow = false
-        this.columns.splice(1, 1)
+        // this.columns.splice(1, 1)
+        this.columns = [{
+          title: "所属公司",
+          field: "companyDesc",
+          align: "center",
+        },
+        // {
+        //   title: "单位名称",
+        //   field: "orgDesc",
+        //   align: "center",
+        // },
+        {
+          title: "巡查车辆情况",
+          align: "center",
+          children: [{
+            title: "车辆数量(辆)",
+            align: "center",
+            children: [
+              { field: 'xcInUseCount', title: '在用', align: "center", },
+              { field: 'xcMaintainCount', title: '维修维保', align: "center", },
+              { field: 'xcDeactivateCount', title: '停用', align: "center", },
+              { field: 'xcTotalCount', title: '合计', align: "center", },
+            ]
+          },
+          {
+            title: "车辆类型(辆)",
+            align: "center",
+            children: [
+              { field: 'xcJCCount', title: '轿车', align: "center", },
+              { field: 'xcPKCCount', title: '皮卡车', align: "center", },
+              { field: 'xcQTCount', title: '其他', align: "center", },
+            ]
+          },
+          {
+            title: "车辆设备安装情况",
+            align: "center",
+            children: [
+              { field: 'xcDWDeviceCnt', title: '定位设备个数', align: "center", },
+              { field: 'xcYTDeviceCnt', title: '云台个数', align: "center", },
+            ]
+          }
+          ]
+        },
+        {
+          title: "清障车辆情况",
+          align: "center",
+          children: [{
+            title: "车辆数量(辆)",
+            align: "center",
+            children: [
+              { field: 'qzInUseCount', title: '在用', align: "center", },
+              { field: 'qzMaintainCount', title: '维修维保', align: "center", },
+              { field: 'qzDeactivateCount', title: '停用', align: "center", },
+              { field: 'qzTotalCount', title: '合计', align: "center", },
+            ]
+          },
+          {
+            title: "车辆类型(辆)",
+            align: "center",
+            children: [
+              { field: 'qzPBCCount', title: '平板车', align: "center", },
+              { field: 'qzTDCCount', title: '拖吊车', align: "center", },
+              { field: 'qzDCCount', title: '旋转型（吊车）', align: "center", },
+              { field: 'qzQTCount', title: '其他', align: "center", },
+            ]
+          },
+          {
+            title: "车辆设备安装情况",
+            align: "center",
+            children: [
+              { field: 'qzDWDeviceCnt', title: '定位设备个数', align: "center", },
+              { field: 'qzYTDeviceCnt', title: '云台个数', align: "center", },
+            ]
+          }
+          ]
+        },
+        {
+          title: "操作",
+          slots: { default: 'operation' },
+          align: "center",
+        },]
         this.getData()
       } else {
         this.mileageShow = true
