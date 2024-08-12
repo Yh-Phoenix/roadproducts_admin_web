@@ -2822,11 +2822,13 @@ export default {
                 query: {
                     type: this.info.type,
                     id: this.info.id,
+                    devicePlatform:this.info.devicePlatform,
+                    devicePlatformDesc:this.info.devicePlatformDesc,
                     status: true,
                     // 传过去给轨迹页面 用来做显示框数据
                     vehicleIndexCode,
                     lat,
-                    lng
+                    lng,
                 },
 
 
@@ -2885,7 +2887,8 @@ export default {
             info.speed =data.speed || 0
             info.id = data.id
             // 设备平台 1-海康平台、2-平榆公司、3-车载监控平台
-            info.devicePlatform = data.devicePlatform
+            info.devicePlatform = data.devicePlatform || ''
+            info.devicePlatformDesc = data.devicePlatformDesc || ''
             this.info = info
 
 
@@ -2923,6 +2926,10 @@ export default {
                                     <li>
                                         <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
                                         <div class="info_right">${info.startTime}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">设备平台:</div>
+                                        <div class="info_right">${info.devicePlatformDesc}</div>
                                     </li>
                                 </ul>
                             </div>

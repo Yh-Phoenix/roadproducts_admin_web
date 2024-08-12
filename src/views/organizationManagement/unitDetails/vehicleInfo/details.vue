@@ -213,14 +213,14 @@
               </el-input>
             </el-form-item>
           </el-col>
-          <!-- <el-col :span="9">
+          <el-col :span="9">
             <el-form-item label="设备平台：" prop="devicePlatform">
-              <el-select :disabled="hasDevicePlatform" v-model="ruleForm.devicePlatform" placeholder="请选择设备平台" clearable>
+              <el-select :disabled="!hasDevicePlatform" v-model="ruleForm.devicePlatform" placeholder="请选择设备平台" clearable>
                 <el-option v-for="dict in dict.type.vehicle_device_platform" :key="dict.value" :label="dict.label"
-                  :value="dict.label" />
+                  :value="dict.value" />
               </el-select>
             </el-form-item>
-          </el-col> -->
+          </el-col>
         </el-row>
 
         <el-row>
