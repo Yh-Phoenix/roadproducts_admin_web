@@ -210,7 +210,7 @@ export default {
 
                   } else {
                     localStorage.setItem('passwordNotModified',true)
-                    this.$message.warning('已三个月未修改密码，请重新修改密码！')
+                    this.$message.warning('3个月未修改密码，为保障账号的安全，请前往更新！')
                     this.$router.replace({ path: "/setpassword" });
                   }
                 })

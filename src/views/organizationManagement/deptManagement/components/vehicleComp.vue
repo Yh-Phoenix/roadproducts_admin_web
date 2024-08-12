@@ -125,6 +125,11 @@ export default {
                     align: "center",
                 },
                 {
+                    title: "设备平台",
+                    field: "devicePlatformDesc",
+                    align: "center",
+                },
+                {
                     title: "备注",
                     field: "remark",
                     align: "center",

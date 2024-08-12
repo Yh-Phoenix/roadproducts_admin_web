@@ -2924,6 +2924,10 @@ export default {
                                         <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
                                         <div class="info_right">${info.startTime}</div>
                                     </li>
+                                    <li>
+                                        <div class="info_left">设备平台:</div>
+                                        <div class="info_right">${info.devicePlatform==1?'海康平台':info.devicePlatform==2?'平榆公司':info.devicePlatform==3?'车载监控平台':''}</div>
+                                    </li>
                                 </ul>
                             </div>
 
