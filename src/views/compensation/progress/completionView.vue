@@ -27,7 +27,7 @@
             <el-col :span="6">
                 <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
                     @tab-click="handleClick">
-                    <el-tab-pane label="缴费" name="1"></el-tab-pane>
+                    <el-tab-pane :disabled="this.ruleForm.completeStatus == 2" label="缴费" name="1"></el-tab-pane>
                     <el-tab-pane label="自行恢复" name="2"></el-tab-pane>
                 </el-tabs>
             </el-col>
@@ -50,11 +50,7 @@
                     <el-table-column label="位置" align="center" prop="no" />
                     <el-table-column label="单位" align="center" prop="unit" />
                     <el-table-column label="恢复数量" align="center" prop="recoveryCount" />
-                    <el-table-column label="小计（元）" align="center" prop="subtotal">
-                        <!-- <template slot-scope="scope">
-                          {{  Number(scope.row.recoveryCount) * Number(scope.row.unitPrice)}}
-                        </template> -->
-                    </el-table-column>
+                    <el-table-column label="小计（元）" align="center" prop="subtotal" />
                     <el-table-column label="备注" align="center" prop="remark" />
                 </el-table>
             </div>
@@ -78,7 +74,7 @@
                                 <el-form-item label-width="0px" prop="name">
                                     <el-select clearable @change="lossesNameChange($event, scope.$index)"
                                         v-model="scope.row.name" placeholder="请选择">
-                                        <el-option v-for="(item, index) in currentLossesInfoList" :key="item.id"
+                                        <el-option v-for="(item, index) in currentLossesInfoList" :key="item.id + Date.now()"
                                             :label="item.name" :value="item.name">
                                         </el-option>
                                     </el-select>
@@ -171,7 +167,7 @@
                     </template>
 
                     <template #state="{ row }">
-                        <div v-if="!['lpqd', 'new_hfzz'].includes(row.code)">
+                        <div v-if="!['lpqd'].includes(row.code)">
                             <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
                             </i>
 
@@ -313,6 +309,7 @@ import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
 import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
+import { uuid, deepClone } from '@/utils/utils'
 
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -712,9 +709,8 @@ export default {
                 this.currentLossesInfoList = []
                 // console.log('ruleForm=>', this.ruleForm.lossesInfoList);
 
-                let arr = JSON.parse(JSON.stringify(this.ruleForm.lossesInfoList))
 
-                arr.map(t => {
+                this.currentLossesInfoList = this.ruleForm.lossesInfoList.map(t => {
                     // 在缴费阶段  要把自行恢复的路产数量给减掉
                     if (this.ruleForm.isRecover == 0) {
                         this.ruleForm.selfRecoverLosses?.map(item => {
@@ -738,12 +734,18 @@ export default {
                         return
                     }
 
-                    t.id = Math.random() * 1000 + Date.now()
-                    this.currentLossesInfoList.push({ ...t })
+                    // t.id = Math.random() * 1000 + Date.now()
+                    // this.currentLossesInfoList.push({ ...t })
+                    t.id = uuid()
 
-                })
+                    // 深拷贝
+                    const clonedObj = deepClone(t);
+                    return clonedObj
 
+                }).filter(t=>t)
+                
 
+             console.log(this.currentLossesInfoList);
 
             }
         },
@@ -752,7 +754,9 @@ export default {
 
 
             // 最大恢复数量
-            let obj = this.currentLossesInfoList.find(t => t.name == row.name)
+            let obj = deepClone(this.currentLossesInfoList.find(t => t.name == row.name))
+
+
 
             if (Number(obj.count) < Number(e)) {
                 this.$set(row, 'recoveryCount', obj.count)
@@ -797,14 +801,31 @@ export default {
         // 选择路产名称
         lossesNameChange(e, index) {
 
-            let obj = this.currentLossesInfoList.find(t => t.name == e)
+            let obj = deepClone(this.currentLossesInfoList.find(t => t.name == e))
+
+            // 恢复数量默认为最大数量
+            obj.recoveryCount = obj.count
+            // this.$set(obj,'recoveryCount',obj.count)
 
             if (this.ruleForm.isRecover == 0) {
-                this.lossesInfoListForm.paymentLosses[index] = obj
+                // this.lossesInfoListForm.paymentLosses[index] = obj
+                this.$set(this.lossesInfoListForm.paymentLosses, index, obj)
             } else if (this.ruleForm.isRecover == 1) {
-                this.lossesInfoListForm.selfRecoverLosses[index] = obj
-            }
+                // this.lossesInfoListForm.selfRecoverLosses[index] = obj
+                this.$set(this.lossesInfoListForm.selfRecoverLosses, index, obj)
 
+            }
+            // 更新费用
+            this.totalCount = 0
+            if (this.ruleForm.isRecover == 0) {
+                this.lossesInfoListForm.paymentLosses.map(t => {
+                    this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                })
+            } else if (this.ruleForm.isRecover == 1) {
+                this.lossesInfoListForm.selfRecoverLosses.map(t => {
+                    this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                })
+            }
             this.rendertable = !this.rendertable   //更新key的值
 
 
@@ -819,7 +840,7 @@ export default {
         },
         addLosses() {
             let obj = {
-                id: Math.random() * 1000 + Date.now(),
+                id: uuid(),
                 name: '',
                 count: 0,
                 recoveryCount: 0,
@@ -838,6 +859,7 @@ export default {
                 this.lossesInfoListForm.selfRecoverLosses = this.lossesInfoListForm.selfRecoverLosses || []
                 this.lossesInfoListForm.selfRecoverLosses.push(obj)
             }
+            
         },
 
         // 导航栏改变
@@ -870,13 +892,22 @@ export default {
 
         // 提交路产损失清单
         async submitlLossesInfoList() {
-            // 金额用的是自行恢复数量的金额
-            this.lossesInfoListForm?.paymentLosses.map(t => {
-                t.subtotal = Number(t.recoveryCount) * Number(t.unitPrice)
+
+
+            let arr = this.ruleForm.isRecover == 0 ? this.lossesInfoListForm.paymentLosses : this.ruleForm.isRecover == 1 ? this.lossesInfoListForm.selfRecoverLosses : []
+
+            let flag = false
+            // 如果有未填的恢复数量  需要提示
+            arr?.map(t => {
+                if (t.recoveryCount == '') {
+                    flag = true
+                }
             })
-            this.lossesInfoListForm?.selfRecoverLosses.map(t => {
-                t.subtotal = Number(t.recoveryCount) * Number(t.unitPrice)
-            })
+
+            if (flag) {
+                this.$message.warning('请输入恢复数量')
+                return
+            }
 
             let params = {
                 id: this.ruleForm.id,
@@ -1043,7 +1074,9 @@ export default {
 
                 this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
 
-
+                if (this.ruleForm.completeStatus == 2) {
+                    this.ruleForm.compensationMethodChild = '2'
+                }
 
 
 

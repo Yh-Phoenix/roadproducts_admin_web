@@ -82,7 +82,7 @@
                     <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
                         @tab-click="handleClick">
                         <el-tab-pane
-                            :disabled="![1, 2].includes(Number(ruleForm.completeStatus)) || (ruleForm.completeStatus == 2 && ![ 1, 2].includes(Number(ruleForm.acceptanceStatus)))"
+                            :disabled="!isInfo && (![1].includes(Number(ruleForm.completeStatus)) || (ruleForm.completeStatus == 2 && ![ 1].includes(Number(ruleForm.acceptanceStatus))))"
                             label="缴费" name="1"></el-tab-pane>
 
                         <el-tab-pane
@@ -864,6 +864,11 @@ export default {
             // 是否自行恢复
             this.ruleForm.isRecover = data.isRecover || '0'
             this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
+
+            if (this.ruleForm.completeStatus1==1 || this.ruleForm.acceptanceStatus1==1) {
+                this.ruleForm.compensationMethodChild  = '2'
+            }
+
             this.setLossesInfoData()
             if (data.doc) {
                 let doc = data.doc

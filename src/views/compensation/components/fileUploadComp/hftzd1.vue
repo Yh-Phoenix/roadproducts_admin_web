@@ -514,6 +514,22 @@ $width: 200px;
 
 
 .section_card {
+    .add_table {
+        width: 60px;
+        height: 100%;
+        font-family: Source Han Sans, Source Han Sans;
+        font-weight: 400;
+        font-size: 14px;
+        color: #2f7ef5;
+        line-height: 2;
+        text-align: center;
+        font-style: normal;
+        text-transform: none;
+        border-radius: 2px 2px 2px 2px;
+        border: 1px solid #2f7ef5;
+        cursor: pointer;
+    }
+
     .title {
         font-weight: bold;
         color: #000;

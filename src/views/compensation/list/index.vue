@@ -103,23 +103,6 @@
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
           class="mytable-scrollbar">
 
-
-
-
-
-
-          <template #claimAmount="{ row }">
-            {{ row.isRecover == 1 ? '0.00' : row.claimAmount }}
-          </template>
-          <template #receivedAmount="{ row }">
-            {{ row.isRecover == 1 ? '0.00' : row.receivedAmount }}
-          </template>
-          <template #unreceivedAmount="{ row }">
-            {{ row.isRecover == 1 ? '0.00' : row.unreceivedAmount }}
-          </template>
-
-
-
           <template #businessStatusDesc="{ row }">
             <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{
       row.statusDesc }}</el-tag>
@@ -558,21 +541,18 @@ export default {
         {
           title: "应收金额(元)",
           field: "claimAmount",
-          slots: { default: "claimAmount" },
           align: "center",
           width: 120,
         },
         {
           title: "实收金额(元)",
           field: "receivedAmount",
-          slots: { default: "receivedAmount" },
           align: "center",
           width: 120,
         },
         {
           title: "未收金额(元)",
           field: "unreceivedAmount",
-          slots: { default: "unreceivedAmount" },
           align: "center",
           width: 120,
         },
@@ -999,9 +979,23 @@ export default {
         t.isCompletion = false
         t.isPayment = false
         t.isAcceptance = false
-        // 是否可以办结
-        if ((t.compensationMethod != 3 && [0, 3].includes(Number(t.completeStatus))) || (t.compensationMethod == 3 && ([0, 3].includes(Number(t.completeStatus)) || [0, 3].includes(Number(t.completeStatus1))))) {
-          t.isCompletion = true
+        // 是否可以办结 办结状态 0-未办结、1-已办结、2-已审核、3-待改正
+        // if ((t.compensationMethod != 3 && [0, 3].includes(Number(t.completeStatus))) || (t.compensationMethod == 3 && ([0, 3].includes(Number(t.completeStatus)) || [0, 3].includes(Number(t.completeStatus1))))) {
+        //   t.isCompletion = true
+        // }
+
+        if (t.compensationMethod == 3) {
+
+          if ( [0, 3].includes(Number(t.completeStatus))  || [0, 3].includes(Number(t.completeStatus1))) {
+            t.isCompletion = true
+          }
+
+        } else {
+          // 不是【缴费及自行恢复】：未办结和待改正状态下可以进入办结   
+          if ([0, 3].includes(Number(t.completeStatus))) {
+            t.isCompletion = true
+          }
+
         }
 
 
@@ -1028,9 +1022,9 @@ export default {
       // 合计
       const sum = await getRoadClaimTotal(param)
       this.footerData[0][3] = sum.data.totalCnt + '起事件'
-      this.footerData[0][9] = sum.data.ysTotalAmt
-      this.footerData[0][10] = sum.data.ssTotalAmt
-      this.footerData[0][11] = sum.data.wsTotalAmt
+      this.footerData[0][8] = sum.data.ysTotalAmt
+      this.footerData[0][9] = sum.data.ssTotalAmt
+      this.footerData[0][10] = sum.data.wsTotalAmt
       this.table.loading = false;
 
       this.isMyView = false
