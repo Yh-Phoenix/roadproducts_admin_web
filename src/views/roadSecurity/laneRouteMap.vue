@@ -331,12 +331,22 @@ export default {
       // 新地图数据
       gpsNum: '',
       list: [],
-
+      xcDeptType:[],
+      qzDeptType:[],
     };
   },
   created() {
+
   },
   mounted() {
+
+    this.getConfigKey("sys.dept.deptType.xc").then(response => {
+      this.xcDeptType = response.data?.split(',')
+    });
+    this.getConfigKey("sys.dept.deptType.xc").then(response => {
+      this.qzDeptType = response.data?.split(',')
+    });
+
     this.getInWorkOrder();
     if (this.$route.query.status) {
       this.isShow = true
@@ -695,7 +705,8 @@ export default {
       // });
       let id = e?.id;
       // 101-巡查队、102-清障队、103-巡查清障队、104-大队  只有这四个中队才往数据里加车牌
-      if (['101', '102', '103', '104','106','107'].indexOf(e.deptType) != -1) {
+      // 24-08-13改成通过配置系统参数的方式存储部门筛选
+      if (this.xcDeptType.indexOf(e.deptType) != -1) {
         this.getcamera(id, 'tree', 1)
       }
 
@@ -716,10 +727,9 @@ export default {
 
         // 先获取全部监控点列表
         getInWorkVehicleList({}).then(({ data }) => {
-          console.log(data);
           // 再通过点击的车牌去找出对应的对象 查询巡查或者清障信息需要用到该对象的id
           let obj = data.find(t => t.vehicleNum == e.vehicleNo)
-          console.log(obj);
+          
 
           if (!obj) {
             return
@@ -740,8 +750,9 @@ export default {
       //   v: v,
       // });
       let id = e?.id;
+
       // 101-巡查队、102-清障队、103-巡查清障队、104-大队 只有这四个中队才往数据里加车牌
-      if (['101', '102', '103', '104','106','107'].indexOf(e.deptType) != -1) {
+      if (this.qzDeptType.indexOf(e.deptType) != -1) {
         this.getcamera(id, 'tree2', 2)
       }
 
