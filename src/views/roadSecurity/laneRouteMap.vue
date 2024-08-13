@@ -695,7 +695,7 @@ export default {
       // });
       let id = e?.id;
       // 101-巡查队、102-清障队、103-巡查清障队、104-大队  只有这四个中队才往数据里加车牌
-      if (['101', '102', '103', '104'].indexOf(e.deptType) != -1) {
+      if (['101', '102', '103', '104','106','107'].indexOf(e.deptType) != -1) {
         this.getcamera(id, 'tree', 1)
       }
 
@@ -741,7 +741,7 @@ export default {
       // });
       let id = e?.id;
       // 101-巡查队、102-清障队、103-巡查清障队、104-大队 只有这四个中队才往数据里加车牌
-      if (['101', '102', '103', '104'].indexOf(e.deptType) != -1) {
+      if (['101', '102', '103', '104','106','107'].indexOf(e.deptType) != -1) {
         this.getcamera(id, 'tree2', 2)
       }
 
