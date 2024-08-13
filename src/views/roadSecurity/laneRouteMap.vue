@@ -150,7 +150,7 @@
 
             <span style="margin-left: 3px; font-size: 14px;">{{ data.label }}</span>
 
-            <span v-if="!data.vehicleNo">({{ data.vehicleOnlineCnt }}/{{ data.vehicleTotalCnt }})</span>
+            <!-- <span v-if="!data.vehicleNo">({{ data.vehicleOnlineCnt }}/{{ data.vehicleTotalCnt }})</span> -->
           </p>
         </div>
       </el-tree>
@@ -166,7 +166,7 @@
 
             <span style="margin-left: 3px; font-size: 14px;">{{ data.label }}</span>
 
-            <span v-if="!data.vehicleNo">({{ data.vehicleOnlineCnt }}/{{ data.vehicleTotalCnt }})</span>
+            <!-- <span v-if="!data.vehicleNo">({{ data.vehicleOnlineCnt }}/{{ data.vehicleTotalCnt }})</span> -->
           </p>
         </div>
       </el-tree>
