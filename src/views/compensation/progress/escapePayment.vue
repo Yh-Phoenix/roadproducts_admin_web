@@ -1,6 +1,75 @@
 <!-- 逃逸-缴费 -->
 <template>
   <div class="completion_view" v-loading="loading">
+    <div class="card">
+      <div class="title">处理人信息</div>
+      <el-row style="padding: 0 35px;">
+        <el-col :span="6">
+          单位： {{ ruleForm.companyDesc }}
+        </el-col>
+        <el-col :span="6">
+          部门： {{ ruleForm.orgDesc }}
+        </el-col>
+        <el-col :span="6">
+          处理人： {{ ruleForm.handlerDesc }}
+        </el-col>
+        <el-col :span="6">
+          工单编号： {{ ruleForm.businessId }}
+        </el-col>
+      </el-row>
+
+    </div>
+
+    <div class="card">
+      <div class="title">事件信息</div>
+      <el-row style="margin: 0 35px 15px;">
+        <el-col :span="6">
+          发生时间： {{ ruleForm.accidentTime }}
+        </el-col>
+        <el-col :span="6">
+          路产损坏类型： {{ ruleForm.accidentTypeDesc }}
+        </el-col>
+        <el-col :span="6">
+          事件编号： {{ businessNo }}
+        </el-col>
+        <el-col :span="6">
+          赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
+    2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
+        </el-col>
+      </el-row>
+
+      <el-row style="margin: 0 35px 15px;">
+        <el-col :span="6">
+          路段及方向： {{ ruleForm.accidentRoad }}
+        </el-col>
+        <el-col :span="6">
+          位置类型： {{ ruleForm.accidentLocationTypeDesc }}
+        </el-col>
+        <el-col :span="6">
+          路段方向： {{ ruleForm.accidentDir }}
+        </el-col>
+        <el-col :span="6">
+          桩号： {{ 'k' + ruleForm.accidentLocationKm + '+' + ruleForm.accidentLocationM }}
+        </el-col>
+      </el-row>
+
+      <el-row style="margin: 0 35px 15px;">
+        <el-col :span="18">
+          <div :title="ruleForm.accidentDesc">事件描述： {{ ruleForm.accidentDesc }}</div>
+        </el-col>
+      </el-row>
+    </div>
+
+
+    <div class="card" v-if="ruleForm.compensationMethod != 3">
+      <div class="title">路产损失清单</div>
+      <div style="padding: 0 25px 25px">
+        <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns2"
+          :data="ruleForm.lossesInfoList" showFooter :footerMethod="footerMethod">
+        </vxe-grid>
+      </div>
+    </div>
+
 
     <div class="card" v-if="ruleForm.isEscape == 1">
       <div class="title">赔偿方式</div>
@@ -298,6 +367,7 @@ import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
 import { uuid, deepClone } from '@/utils/utils'
+import moment from 'moment';
 
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -384,8 +454,69 @@ export default {
 
         },
       ],
-
-
+      columns2: [
+        { type: "seq", title: "序号", align: "center", width: 60 },
+        {
+          title: "名字",
+          field: "name",
+          align: "center",
+        },
+        {
+          title: "单价",
+          field: "unitPrice",
+          align: "center",
+        },
+        {
+          title: "数量",
+          field: "count",
+          align: "center",
+        },
+        {
+          title: "位置",
+          field: "no",
+          align: "center",
+        },
+        {
+          title: "总价",
+          field: "subtotal",
+          align: "center",
+        },
+      ],
+      lossesColumns: [
+        { type: "seq", title: "序号", align: "center", width: 60 },
+        {
+          title: "名字",
+          field: "name",
+          align: "center",
+        },
+        {
+          title: "单位",
+          field: "unit",
+          align: "center",
+        },
+        {
+          title: "单价",
+          field: "unitPrice",
+          align: "center",
+        },
+        {
+          title: "数量",
+          field: "recoveryCount",
+          align: "center",
+        },
+        {
+          title: "位置",
+          field: "no",
+          align: "center",
+        },
+        {
+          title: "总价(元)",
+          field: "subtotal",
+          align: "center",
+        },
+      ],
+      footerData: [["", "合计", "", "", "", "", ""]],
+      lossesInfoData:[],
       // 缴费文书列表
       documentList: [
         {
@@ -552,7 +683,7 @@ export default {
           // 是否逃逸
           isEscape: true,
         },
-  
+
       ],
 
       // 下载文件对象
@@ -605,8 +736,8 @@ export default {
 
         this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
 
-        console.log(this.ruleForm.isRecover);
         this.setLossesInfoList()
+        this.setLossesInfoData()
 
       },
     },
@@ -617,7 +748,17 @@ export default {
 
   computed: {
 
-
+    // 编号
+    businessNo() {
+      // 去掉工单id的XC  然后再用正则匹配字母可得到 公司缩写
+      let abbreviation = this.ruleForm?.businessId?.substring(2).match(/[a-zA-Z]+/g);
+      //  时间
+      let time = moment(this.ruleForm.createTime).format('YYMMDD')
+      // 第几个工单  用时间去切割开  例："XCSTCS102892024061301".split('20240613') 得到 ['XCSTCS10289', '01']
+      let num = this.ruleForm?.businessId?.split(moment(this.ruleForm.createTime).format('YYYYMMDD'))[1]
+      let No = abbreviation + '-' + this.ruleForm.orgId + '-' + time + num
+      return No
+    },
 
     currentTabelData() {
       let arr = []
@@ -661,7 +802,25 @@ export default {
   },
 
   methods: {
+    setLossesInfoData() {
+      let arr = []
+      arr = this.ruleForm.isRecover == 0 ? this.ruleForm.paymentLosses : this.ruleForm.isRecover == 1 ? this.ruleForm.selfRecoverLosses : []
+      this.lossesInfoData = JSON.parse(JSON.stringify(arr))
+      // this.$set(this,'lossesInfoData',JSON.parse(JSON.stringify(arr)))
 
+      let lossesDataList = this.ruleForm.compensationMethod != 3 ? this.ruleForm.lossesInfoList : this.lossesInfoData
+      //   处理清单总计
+      let num = 0;
+      lossesDataList?.map((t) => {
+        num += Number(t.subtotal);
+      });
+      this.footerData[0][5] = num + '元';
+
+    },
+    footerMethod() {
+      // 接收二维数组
+      return this.footerData;
+    },
     // 设置下拉框所绑定的数据
     setLossesInfoList() {
 
@@ -840,6 +999,8 @@ export default {
 
       this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
       this.setLossesInfoList()
+      this.setLossesInfoData()
+
     },
 
     // 验证提交
@@ -1037,7 +1198,8 @@ export default {
 
       this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
 
- 
+      this.setLossesInfoData()
+
 
 
 
@@ -1335,7 +1497,8 @@ export default {
     box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
     margin-bottom: 15px;
-
+    padding-bottom: 15px;
+    font-size: 14px;
     .title {
       font-size: 14px;
       font-weight: bold;
