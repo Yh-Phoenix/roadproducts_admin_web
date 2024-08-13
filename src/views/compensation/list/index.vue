@@ -877,8 +877,9 @@ export default {
       if (!data.isPayment) {
         return
       }
+      let path = data.isEscape == 1 ? '/compensationManagement/escapePayment' : '/compensationManagement/paymentView'
       this.$router.push({
-        path: '/compensationManagement/paymentView',
+        path,
         query: {
           id: data.businessId,
         }
@@ -984,25 +985,12 @@ export default {
         //   t.isCompletion = true
         // }
 
-        if (t.compensationMethod == 3) {
-
-          if ( [0, 3].includes(Number(t.completeStatus))  || [0, 3].includes(Number(t.completeStatus1))) {
-            t.isCompletion = true
-          }
-
-        } else {
-          // 不是【缴费及自行恢复】：未办结和待改正状态下可以进入办结   
-          if ([0, 3].includes(Number(t.completeStatus))) {
-            t.isCompletion = true
-          }
-
-        }
 
 
         // 是否可以缴费
-        if ((t.isEscape != 1 && t.compensationMethod != 3 && t.completeStatus == 2 && [0, 3].includes(Number(t.payoutStatus))) || (t.isEscape != 1 && t.compensationMethod == 3 && t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.payoutStatus)) || [0, 3].includes(Number(t.payoutStatus1))))) {
-          t.isPayment = true
-        }
+        // if ((t.isEscape != 1 && t.compensationMethod != 3 && t.completeStatus == 2 && [0, 3].includes(Number(t.payoutStatus))) || (t.isEscape != 1 && t.compensationMethod == 3 && t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.payoutStatus)) || [0, 3].includes(Number(t.payoutStatus1))))) {
+        //   t.isPayment = true
+        // }
 
 
 
@@ -1011,6 +999,44 @@ export default {
           t.isAcceptance = true
 
         }
+
+
+
+        if (t.compensationMethod == 3) {
+          // 是否可以办结
+          if ([0, 3].includes(Number(t.completeStatus)) || [0, 3].includes(Number(t.completeStatus1))) {
+            t.isCompletion = true
+          }
+
+          // 是否可以缴费
+          if (t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.payoutStatus)) || [0, 3].includes(Number(t.payoutStatus1)))) {
+            t.isPayment = true
+          }
+
+          // 是否可以验收
+          if (t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1)))) {
+            t.isAcceptance = true
+          }
+
+
+        } else {
+          // 不是【缴费及自行恢复】：未办结和待改正状态下可以进入办结   
+          if ([0, 3].includes(Number(t.completeStatus))) {
+            t.isCompletion = true
+          }
+
+          if (t.completeStatus == 2 && [0, 3].includes(Number(t.payoutStatus))) {
+            t.isPayment = true
+          }
+
+          // 是否可以验收
+          if (t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) {
+            t.isAcceptance = true
+          }
+        }
+
+
+
 
 
 

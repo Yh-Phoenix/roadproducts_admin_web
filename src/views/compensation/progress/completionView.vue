@@ -745,7 +745,6 @@ export default {
                 }).filter(t=>t)
                 
 
-             console.log(this.currentLossesInfoList);
 
             }
         },

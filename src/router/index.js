@@ -120,6 +120,20 @@ export const constantRoutes = [
     ]
   },
 
+    // 赔补偿逃逸-缴费页面
+    {
+      path: '/compensationManagement/escapePayment',
+      component: Layout,
+      redirect: 'details',
+      children: [
+        {
+          path: '/compensationManagement/escapePayment',
+          component: () => import('@/views/compensation/progress/escapePayment'),
+        },
+      ]
+    },
+  
+
   // 赔补偿验收页面
   {
     path: '/compensationManagement/acceptanceView',
