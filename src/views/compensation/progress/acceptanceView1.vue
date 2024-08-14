@@ -63,8 +63,8 @@
     <el-row v-if="ruleForm.compensationMethod == 3" style="display: flex;justify-content: center;">
       <el-col :span="6">
         <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild" @tab-click="handleClick">
-          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus))" label="缴费" name="1"></el-tab-pane>
-          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.completeStatus1))" label="自行恢复"
+          <el-tab-pane :disabled="[2].includes(Number(ruleForm.acceptanceStatus))" label="缴费" name="1"></el-tab-pane>
+          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.acceptanceStatus))" label="自行恢复"
             name="2"></el-tab-pane>
         </el-tabs>
       </el-col>
@@ -618,6 +618,11 @@ export default {
       // 是否自行恢复
       this.ruleForm.isRecover = this.ruleForm.isRecover || '0'
       this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
+
+      if (this.ruleForm.acceptanceStatus==2) {
+      this.ruleForm.compensationMethodChild = '2'
+      }
+
       // 是否有能力整改 默认是
       this.ruleForm.isRectifyAbility = this.ruleForm.isRectifyAbility || '1'
       this.setLossesInfoData()

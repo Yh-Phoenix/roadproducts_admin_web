@@ -811,7 +811,8 @@ export default {
     },
     // 缴费页面
     toPaymentView(data) {
-      if (data.isEscape != 1 && ![0, 3, '0', '3'].includes(data.payoutStatus)) {
+
+      if (data.isEscape == 1 || data.completeStatus != 2 || ![0, 3, '0', '3'].includes(data.payoutStatus) || (data.isRecover == 1 && data.isRectifyAbility != 0) ) {
         return
       }
       this.$router.push({
@@ -823,7 +824,7 @@ export default {
     },
     // 验收页面
     toAcceptanceView(data) {
-      if (![0, 3, '0', '3'].includes(data.acceptanceStatus)) {
+      if (data.completeStatus != 2 || ![0, 3, '0', '3'].includes(data.acceptanceStatus)) {
         return
       }
       this.$router.push({
