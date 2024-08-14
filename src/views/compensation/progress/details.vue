@@ -689,30 +689,32 @@ export default {
             if (!this.isInfo) {
 
                 // tab切换的缴费
-                if (this.activeName == 'payment') {
-                    arr = this.documentList.filter(t => t.tabPay)
-                    return arr
-                }
-                // 验收审核
-                if (this.activeName == 'acceptance') {
-                    arr = this.documentList.filter(t => t.isAcceptance)
-                    return arr
-                }
+                // if (this.activeName == 'payment') {
+                //     arr = this.documentList.filter(t => t.tabPay)
+                //     return arr
+                // }
+                // // 验收审核
+                // if (this.activeName == 'acceptance') {
+                //     arr = this.documentList.filter(t => t.isAcceptance)
+                //     return arr
+                // }
+
                 // 逃逸且不是 【缴费及自行恢复】
                 if (this.ruleForm.isEscape == 1 & this.ruleForm.compensationMethod != 3) {
                     arr = this.documentList.filter(t => t.isEscape && !t.compensationMethod)
                     // 逃逸-缴费
                     if (this.ruleForm.compensationMethod == 1) {
-                        arr = this.documentList.filter(t => t.isEscape && t.compensationMethod.includes(1))
+                        arr = this.documentList.filter(t => t.isEscape && t.compensationMethod?.includes(1))
                     }
                     // 逃逸-自行恢复
                     if (this.ruleForm.compensationMethod == 2) {
-                        arr = this.documentList.filter(t => t.isEscape && t.compensationMethod.includes(2))
+                        arr = this.documentList.filter(t => t.isEscape && t.compensationMethod?.includes(2))
                     }
                     return arr
                 }
+
                 // 缴费
-                if (this.ruleForm.isRecover == 0) {
+                if (this.ruleForm.isRecover == 0 && this.ruleForm.isEscape != 1) {
                     arr = this.documentList.filter(t => t.isRecover)
 
                     // 如果是缴费及自行恢复 需要过滤掉票据   不然在 缴费及自行恢复-缴费阶段 中会出现
@@ -723,7 +725,7 @@ export default {
                     return arr
                 }
                 // 自行恢复
-                if (this.ruleForm.isRecover == 1) {
+                if (this.ruleForm.isRecover == 1 && this.ruleForm.isEscape != 1) {
                     arr = this.documentList.filter(t => t.isRecovery)
                     return arr
                 }
