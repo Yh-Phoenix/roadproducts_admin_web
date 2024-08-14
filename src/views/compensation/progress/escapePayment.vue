@@ -72,7 +72,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" v-if="ruleForm.compensationMethod==1 || ruleForm.compensationMethod==2">
         <div class="title">赔补偿义务人信息</div>
         <el-row>
           <el-col :span="5">
@@ -88,9 +88,9 @@
           <el-col :span="5">
             <el-form-item label-width="160px" label="车辆类型" prop="vehicleType">
               <el-select class="w_w" v-model="ruleForm.vehicleType" placeholder="请选择">
-              <el-option v-for="(item, index) in dict.type.vehicle_type" :key="item.value" :label="item.label"
-                :value="item.value"></el-option>
-            </el-select>
+                <el-option v-for="(item, index) in dict.type.vehicle_type" :key="item.value" :label="item.label"
+                  :value="item.value"></el-option>
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="5">
@@ -101,6 +101,29 @@
         </el-row>
 
       </div>
+
+      <div class="card">
+        <div class="title">事故情况</div>
+        <el-form-item label="事故描述" prop="accidentDesc">
+          <div style="display: flex; flex-direction: column">
+            <el-input class="w_w" type="textarea" style="width: 400px" :autosize="{ minRows: 4, maxRows: 4 }"
+              placeholder="请输入内容" v-model="ruleForm.accidentDesc">
+            </el-input>
+            <div style="
+                  width: 79px;
+                  height: 29px;
+                  background: #75c05f;
+                  border-radius: 2px;
+                  text-align: center;
+                  line-height: 29px;
+                  margin-top: 9px;
+                ">
+              <span style="font-size: 14px; color: #ffffff; cursor: pointer" @click="accidentDescription">点击生成</span>
+            </div>
+          </div>
+        </el-form-item>
+      </div>
+
 
 
       <div class="card" v-if="ruleForm.isEscape == 1">
@@ -330,6 +353,44 @@
         </el-row>
 
       </div>
+
+      <div class="card"  v-if="ruleForm.compensationMethod==1">
+        <div class="title">缴费信息</div>
+        <el-row style="padding: 0 25px 25px;">
+          <el-col :span="6">
+            <div style="display: flex;align-items: center;line-height: 36px;">
+              应收金额：
+              {{ ruleForm.claimAmount }}
+              元
+            </div>
+          </el-col>
+          <el-col :span="6">
+            <div style="display: flex;align-items: center;line-height: 36px;">
+
+              实收金额：
+              <el-input oninput="value=value.replace(/[^0-9]/g,'')" @input="receivedAmountChange"
+                style="width: 30%;margin-right: 8px;" v-model="ruleForm.receivedAmount"></el-input>
+              元
+            </div>
+          </el-col>
+          <el-col :span="6">
+            <div style="display: flex;align-items: center;line-height: 36px;">
+
+              未收金额：
+              {{ ruleForm.unreceivedAmount }}
+              元
+            </div>
+          </el-col>
+        </el-row>
+        <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
+          <el-col :span="6" style="display: flex;align-items: center;">
+            未缴费原因：
+            <el-input type="textarea" style="width: 70%;margin-right: 8px;"
+              v-model="ruleForm.notPayoutReason"></el-input>
+          </el-col>
+        </el-row>
+      </div>
+
     </el-form>
 
     <div style="display: flex;justify-content: center;margin: 25px 00;">
@@ -394,14 +455,13 @@
 
 <script>
 import { submitDoc } from '@/api/compensation/fileUpload';
-import { detailTReportClaimInfo } from '@/api/roadProducts/tReportAccidentInfo';
+import { addTReportClaimInfo, detailTReportClaimInfo, getMainRoadInfoList } from '@/api/roadProducts/tReportAccidentInfo';
 import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
 import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
 import { uuid, deepClone } from '@/utils/utils'
 import moment from 'moment';
-
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
 //引入相关样式
@@ -736,6 +796,7 @@ export default {
       perviewFile: false,
 
       rendertable: true,
+      sgldList: [],
     };
   },
   watch: {
@@ -836,6 +897,72 @@ export default {
   },
 
   methods: {
+
+    receivedAmountChange(e) {
+      this.ruleForm.unreceivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(this.ruleForm.claimAmount) - Number(e) : 0
+      // 限制实收金额不能大于应收金额
+      this.ruleForm.receivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(e) : Number(this.ruleForm.claimAmount)
+    },
+
+    // 获取路段集合
+    async getRoadInfo() {
+      // 路段获取
+      const res = await getMainRoadInfoList({ companyId: this.ruleForm.companyId, orgId: this.ruleForm.orgId, pageSize: 500 });
+      res.rows.forEach((e) => {
+        e.ldfxList = [
+          {
+            key: e.startDirection,
+            value: e.startDirection,
+          },
+          {
+            key: e.endDirection,
+            value: e.endDirection,
+          },
+        ];
+      });
+      this.sgldList = res.rows;
+    },
+
+    // 生成事故描述
+    accidentDescription() {
+      let vehicleTypeName = this.dict.type.vehicle_type.filter(
+        (e) => e.value == this.ruleForm.vehicleType
+      )[0]?.label;
+      let road = this.sgldList.filter(
+        (e) => e.id == this.ruleForm.accidentRoadId
+      )[0];
+      let str = `${this.ruleForm.accidentTime}许,${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum
+        }${this.ruleForm.vehicleBrand}${vehicleTypeName}行驶至（${road.roadCode + road.roadDesc
+        }-${this.ruleForm.accidentLocationTypeDesc}-`;
+
+      switch (this.ruleForm.accidentLocationType) {
+        case "1":
+          let str1 =
+            str +
+            `${this.ruleForm.accidentDir}方向-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${this.ruleForm.accidentTypeDesc}，造成公路路产损坏。`;
+          this.$set(this.ruleForm, "accidentDesc", str1);
+          break;
+        case "2":
+          let str2 =
+            str +
+            `${this.ruleForm.interflowDesc}-${this.ruleForm.rampDesc}-${this.ruleForm.rampCode || ''}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${this.ruleForm.accidentTypeDesc}，造成公路路产损坏。`;
+          this.$set(this.ruleForm, "accidentDesc", str2);
+          break;
+        case "3":
+          let str3 =
+            str +
+            `${this.ruleForm.linkDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${this.ruleForm.accidentTypeDesc}，造成公路路产损坏。`;
+          this.$set(this.ruleForm, "accidentDesc", str3);
+          break;
+        case "4":
+          let str4 =
+            str +
+            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${this.ruleForm.accidentTypeDesc}，造成公路路产损坏。`;
+          this.$set(this.ruleForm, "accidentDesc", str4);
+          break;
+      }
+    },
+
     setLossesInfoData() {
       let arr = []
       arr = this.ruleForm.isRecover == 0 ? this.ruleForm.paymentLosses : this.ruleForm.isRecover == 1 ? this.ruleForm.selfRecoverLosses : []
@@ -1022,6 +1149,7 @@ export default {
     // 导航栏改变
     handleClick(tab, e) {
       this.ruleForm.compensationMethodChild = tab.name
+
       let currentiIsRecover = '0'
       // 缴费及自行恢复-缴费
       if (tab.name == 1) {
@@ -1101,15 +1229,24 @@ export default {
       parmas = {
         id: this.ruleForm.id,
         // 1-路赔办结、2-路赔缴费、3-路赔验收
-        type: 1,
+        type: 2,
         doc: this.ruleForm.doc,
         compensationMethod: this.ruleForm.compensationMethod,
         compensationMethodChild: this.ruleForm.compensationMethodChild,
+        claimAmount: this.ruleForm.claimAmount,
+        receivedAmount: this.ruleForm.receivedAmount,
+        unreceivedAmount: this.ruleForm.unreceivedAmount,
+        notPayoutReason: this.ruleForm.notPayoutReason,
         status,
       }
-      submitDoc(parmas).then(res => {
-        this.loading = false
-        if (res.code == 200) {
+
+      this.ruleForm.lossesList = this.ruleForm.lossesInfoList || []
+      Promise.all([
+        addTReportClaimInfo(this.ruleForm,"edit"),
+        submitDoc(parmas)
+      ]).then(([claimInfoRes, docRes]) => {
+        this.loading = false  
+        if (docRes.code == 200) {
           this.$message.success('提交成功')
           // this.getData()
           this.$router.go(-1)
@@ -1117,6 +1254,9 @@ export default {
           this.$message.error('提交失败');
         }
       })
+
+
+
 
     },
 
@@ -1275,6 +1415,8 @@ export default {
           });
         }
       }
+
+      await this.getRoadInfo()
 
       if (this.ruleForm?.lossesInfoList?.length > 0) {
         // 清单的状态

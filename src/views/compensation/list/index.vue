@@ -215,7 +215,7 @@
 
               <el-col :span="6">
                 <span
-                  :style="{ color: (row.compensationMethod != 3 && row.completeStatus != 2) || (row.compensationMethod == 3 && (row.completeStatus != 2 && row.completeStatus1 != 2)) ? '#1d8abb' : undefined }"
+                  :style="{ color: isAdmin || (row.compensationMethod != 3 && row.completeStatus != 2) || (row.compensationMethod == 3 && (row.completeStatus != 2 && row.completeStatus1 != 2)) ? '#1d8abb' : undefined }"
                   @click="toPages(row, true)" class="click-sapn" v-hasPermi="['compensation:list:edit']">完善</span>
               </el-col>
 
@@ -994,11 +994,13 @@ export default {
 
 
 
+         
+        
         // 是否可以验收
-        if ((t.compensationMethod != 3 && t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) || (t.compensationMethod == 3 && t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1))))) {
-          t.isAcceptance = true
+        // if ((t.compensationMethod != 3 && t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) || (t.compensationMethod == 3 && t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1))))) {
+        //   t.isAcceptance = true
 
-        }
+        // }
 
 
 
