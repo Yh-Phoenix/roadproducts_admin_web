@@ -127,7 +127,7 @@ export default {
                         { field: "sumServiceAmount", title: "涉路施工协调服务费(万元)", align: "center" },
                         { field: "sumClaimAmount", title: "路产赔补偿费(万元)", align: "center" },
                         { field: "sumOccupyClaimAmount", title: "公路资源站(利)用补偿费(万元)", align: "center" },
-                        { field: "sumToliClaimAmount", title: "通行费损失补偿(万元)", align: "center" },
+                        { field: "sumTollClaimAmount", title: "通行费损失补偿(万元)", align: "center" },
                         { field: "sumTotalAmount", title: "总收入(万元)", align: "center" },
                     ]
                 },
