@@ -1241,6 +1241,8 @@ export default {
       }
 
       this.ruleForm.lossesList = this.ruleForm.lossesInfoList || []
+      // 赔付时间不需要传
+      delete this.ruleForm.payoutSubmitTime
       Promise.all([
         addTReportClaimInfo(this.ruleForm,"edit"),
         submitDoc(parmas)
