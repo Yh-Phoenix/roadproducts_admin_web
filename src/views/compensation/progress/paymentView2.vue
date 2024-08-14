@@ -33,6 +33,10 @@
         <el-col :span="6">
           事件编号： {{ businessNo }}
         </el-col>
+        <el-col :span="6">
+          赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
+    2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
+        </el-col>
       </el-row>
 
       <el-row style="margin: 0 35px 15px;">
