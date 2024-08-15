@@ -1262,7 +1262,7 @@ export default {
               singLssueId: user.userId,
               approver: user.userName
             };
-            addClearanceRescue(obj, "edit")
+            clearanceRescue_v1Edit(obj)
             .then((res) => {
               let { code, msg } = res;
               if (code == 200) {
