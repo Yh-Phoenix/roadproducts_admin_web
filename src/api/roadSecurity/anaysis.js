@@ -27,3 +27,21 @@ export function monthTotalList(data) {
     data: data
   })
 } 
+// 巡查异常情况统计表
+export function TotalAbnormalList(data){
+  return request({
+    url: '/statistics/xc/monthTotalAbnormalList',
+    method: 'post',
+    data: data
+  })
+}
+
+
+// 异常情况趋势图
+export function monthAbnormalTrendStat(data){
+  return request({
+    url: '/statistics/xc/monthAbnormalTrendStat',
+    method: 'post',
+    data: data
+  })
+}
