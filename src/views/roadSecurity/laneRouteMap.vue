@@ -331,8 +331,8 @@ export default {
       // 新地图数据
       gpsNum: '',
       list: [],
-      xcDeptType:[],
-      qzDeptType:[],
+      xcDeptType: [],
+      qzDeptType: [],
     };
   },
   created() {
@@ -346,6 +346,10 @@ export default {
     this.getConfigKey("sys.dept.deptType.xc").then(response => {
       this.qzDeptType = response.data?.split(',')
     });
+
+    this.info.devicePlatformDesc = this.$route.query?.devicePlatformDesc || ''
+    this.info.devicePlatform = this.$route.query?.devicePlatform || ''
+    
 
     this.getInWorkOrder();
     if (this.$route.query.status) {
@@ -377,7 +381,7 @@ export default {
 
 
     // 获取路网巡查详情
-    async getRwData(data, { indexCode = undefined, lng, lat }) {
+    async getRwData(data, { lng, lat }) {
       this.isShowTooltip = false
       await gettReportRoadInfo(data).then(
         res => {
@@ -410,20 +414,13 @@ export default {
           //   }, 0)
           // })
 
-          info.devicePlatform = this.$route.query?.devicePlatform || ''
-          info.devicePlatformDesc = this.$route.query?.devicePlatformDesc || ''
-          // 如果没有把车辆的设备平台传过来  就需要获取设备平台
-          if (!this.$route.query?.devicePlatform) {
-            // 通过车辆详情接口去获取该车的设备平台
-            reqTVehicleInfoInfo(res.data.patrolNubId).then(res2 => {
-              info.devicePlatform = res2.devicePlatform || ''
-              info.devicePlatformDesc = res2.devicePlatformDesc || ''
-            })
-          }
-
+          // devicePlatform 如果是通过首页的【查看进行中工单】按钮点击进来的  则不会传devicePlatform   只会在点击左边车辆列表时才获取  所以需要拿this.info.devicePlatform
+          info.devicePlatform =  this.info.devicePlatform || ''
+          info.devicePlatformDesc =  this.info.devicePlatformDesc || ''
           info.id = data.id
           this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
           this.show = true
+
           this.info = info
 
 
@@ -440,7 +437,7 @@ export default {
 
     },
     //   获取清障详情
-    async getQzData(data, { indexCode = undefined, lng, lat }) {
+    async getQzData(data, { lng, lat }) {
       this.isShowTooltip = false
 
       await getInfo(data).then(
@@ -481,18 +478,11 @@ export default {
           //   }, 0)
           // })
 
-          info.devicePlatform = this.$route.query?.devicePlatform || ''
-          info.devicePlatformDesc = this.$route.query?.devicePlatformDesc || ''
-          // 如果没有把车辆的设备平台传过来  就需要获取设备平台
-          if (!this.$route.query?.devicePlatform) {
-            // 通过车辆详情接口去获取该车的设备平台
-            reqTVehicleInfoInfo(res.data.patrolNubId).then(res2 => {
-              info.devicePlatform = res2.devicePlatform || ''
-              info.devicePlatformDesc = res2.devicePlatformDesc || ''
-            })
-          }
+          // devicePlatform 如果是通过首页的【查看进行中工单】按钮点击进来的  则不会传devicePlatform   只会在点击左边车辆列表时才获取  所以需要拿this.info.devicePlatform
+          info.devicePlatform =  this.info.devicePlatform || ''
+          info.devicePlatformDesc =  this.info.devicePlatformDesc || ''
 
-  
+
 
 
 
@@ -686,9 +676,10 @@ export default {
           }
           let lat = obj.inWorkVehicleList?.[0].latitude
           let lng = obj.inWorkVehicleList?.[0].longitude
-          let indexCode = obj.indexCode
+          this.info.devicePlatform = obj.devicePlatform || ''
+          this.info.devicePlatformDesc = obj.devicePlatformDesc || ''
           this.isShow = true
-          type == 1 ? this.getRwData(obj.id, { indexCode, lat, lng }) : type == 2 ? this.getQzData(obj.id, { indexCode, lat, lng }) : ''
+          type == 1 ? this.getRwData(obj.id, { lat, lng }) : type == 2 ? this.getQzData(obj.id, { lat, lng }) : ''
 
         })
 
@@ -729,12 +720,18 @@ export default {
         getInWorkVehicleList({}).then(({ data }) => {
           // 再通过点击的车牌去找出对应的对象 查询巡查或者清障信息需要用到该对象的id
           let obj = data.find(t => t.vehicleNum == e.vehicleNo)
-          
 
           if (!obj) {
+            this.$message.warning("当前工单不在线！")
             return
           }
-          type == 1 ? this.getRwData(obj.id, obj.indexCode) : type == 2 ? this.getQzData(obj.id, obj.indexCode) : ''
+          let lat = obj.inWorkVehicleList?.[0].latitude
+          let lng = obj.inWorkVehicleList?.[0].longitude
+          // 如果是通过点击左边车辆列表的 则需要拿devicePlatform
+          this.info.devicePlatform = obj.devicePlatform || ''
+          this.info.devicePlatformDesc = obj.devicePlatformDesc || ''
+          this.isShow = true
+          type == 1 ? this.getRwData(obj.id, { lat, lng }) : type == 2 ? this.getQzData(obj.id, { lat, lng }) : ''
 
         })
 
