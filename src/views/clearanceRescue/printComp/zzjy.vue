@@ -107,7 +107,8 @@
                                 </span>
 
                                 <span v-if="item.rescueCost && item.rescueCost.jycType == 1">
-                                    基价：10公里以内 {{ item.rescueCost && item.rescueCost.basePrice }} 元，超出10元/公里
+                                    基价：10公里以内 {{ item.rescueCost && item.rescueCost.basePrice }}
+                                    元，超出{{ item.towingFee || 10 }}元/公里
                                 </span>
                                 <span v-else>
                                     基价：单环节70%；一车多吊60%；两车配合不超180%；二次出动首次30%空驶费，再作业按标准收费。
@@ -116,11 +117,13 @@
                                     拖运： {{ item.rescueCost && item.rescueCost.trailerMileage }} 公里
                                 </span>
                                 <span v-if="item.rescueCost && item.rescueCost.exceedingKm">
-                                    超出基价费用： {{ item.rescueCost && item.rescueCost.exceedingKm }} ×10= {{ item.rescueCost
-            && item.rescueCost.exceedingKm * 10
+                                    超出基价费用： {{ item.rescueCost && item.rescueCost.exceedingKm }} × {{
+            item.towingFee || 10 }}= {{ item.rescueCost
+            && item.rescueCost.exceedingKm * (item.towingFee || 10)
                                     }} 元
                                 </span>
-                                <span>夜晚上浮20%： {{ item.rescueCost && item.rescueCost.weatherType == 1 ? 0 : currentBaseCost * 0.2 }} 元</span>
+                                <span>夜晚上浮20%： {{ item.rescueCost && item.rescueCost.weatherType == 1 ? 0 :
+            currentBaseCost * 0.2 }} 元</span>
                                 <span>其他救援费用：{{ item.rescueCost && item.rescueCost.otherCost }} 元 </span>
                                 <span>总计：{{ item.rescueCost && item.rescueCost.totalCost }}</span>
 
@@ -239,7 +242,8 @@
 
 <script>
 import moment from 'moment';
-import { getCostCount } from '@/api/clearanceRescue/index'
+import { getCostCount, getCostParams } from '@/api/clearanceRescue/index'
+
 export default {
     props: {
         dataInfo: {
@@ -329,7 +333,8 @@ export default {
         new Promise((res, rej) => {
             this.loadding = true
             this.detailInfo = JSON.parse(JSON.stringify(this.dataInfo))
-            res()
+            this.obtainCostParams(res)
+
 
         }).then(res => {
             if (this.detailInfo.rescueVehicleList && this.detailInfo.rescueVehicleList[0]) {
@@ -338,13 +343,32 @@ export default {
             this.loadding = false
         })
 
+
     },
 
     methods: {
+
+        // 获取超出里程的费用
+        async obtainCostParams(res) {
+
+            this.detailInfo?.rescueVehicleList?.map(async (t,i) => {
+                if (!t.rescueCost) {
+                    return
+                }
+                let { data } = await getCostParams({ jycType: t.rescueCost.jycType, bjycType: t.rescueCost.bjycType })
+                // t.towingFee = Number(data.towingFee)
+                this.$set(this.detailInfo.rescueVehicleList[i], 'towingFee', Number(data.towingFee))
+            })
+            
+            console.log(this.detailInfo.rescueVehicleList);
+            await res()
+        },
+
+
         // 从工单详情拿到的基础服务费用是已经加了 夜间浮动上升20%的  所以需要重新拿基础服务费去计算上升20%是多少
         async getCost(cost) {
             if (cost.rescueCost) {
-                let { data } = await getCostCount({jycType:cost.rescueCost.jycType,bjycType:cost.rescueCost.bjycType})
+                let { data } = await getCostCount({ jycType: cost.rescueCost.jycType, bjycType: cost.rescueCost.bjycType })
                 this.currentBaseCost = data
             }
 
