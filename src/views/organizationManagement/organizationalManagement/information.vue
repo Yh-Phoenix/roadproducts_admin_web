@@ -210,7 +210,7 @@ export default {
 
                     {
                         seq: 1,
-                        gsName: '路桥股份榆和公司',
+                        gsName: '高速股份榆和公司',
                         ddNum: 1,
                         lbNum: 1,
                         zdNum: 2,
@@ -220,7 +220,7 @@ export default {
                     },
                     {
                         seq: 2,
-                        gsName: '路桥股份平榆公司',
+                        gsName: '高速股份平榆公司',
                         ddNum: 1,
                         lbNum: 18,
                         zdNum: 0,
@@ -537,7 +537,7 @@ export default {
 
                     {
                         seq: 1,
-                        gsName: '路桥股份榆和公司',
+                        gsName: '高速股份榆和公司',
                         ddNum: 1,
                         lbNum: 1,
                         zdNum: 2,
@@ -547,7 +547,7 @@ export default {
                     },
                     {
                         seq: 2,
-                        gsName: '路桥股份平榆公司',
+                        gsName: '高速股份平榆公司',
                         ddNum: 1,
                         lbNum: 18,
                         zdNum: 0,
@@ -916,7 +916,7 @@ export default {
 
                     {
                         seq: 1,
-                        gsName: '路桥股份榆和公司',
+                        gsName: '高速股份榆和公司',
                         ddNum: 1,
                         lbNum: 1,
                         zdNum: 2,
@@ -926,7 +926,7 @@ export default {
                     },
                     {
                         seq: 2,
-                        gsName: '路桥股份平榆公司',
+                        gsName: '高速股份平榆公司',
                         ddNum: 1,
                         lbNum: 18,
                         zdNum: 0,

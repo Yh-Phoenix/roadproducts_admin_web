@@ -215,10 +215,19 @@
           </el-col>
           <el-col :span="9">
             <el-form-item label="设备平台：" prop="devicePlatform">
-              <el-select :disabled="!hasDevicePlatform" v-model="ruleForm.devicePlatform" placeholder="请选择设备平台" clearable>
+              <el-select :disabled="!hasDevicePlatform" v-model="ruleForm.devicePlatform" placeholder="请选择设备平台"
+                clearable>
                 <el-option v-for="dict in dict.type.vehicle_device_platform" :key="dict.value" :label="dict.label"
                   :value="dict.value" />
               </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row v-if="ruleForm.devicePlatform == 1 || ruleForm.devicePlatform == 3">
+          <el-col :span="9">
+            <el-form-item label="车载平台编号：" prop="vehicleIndexCode">
+              <el-input v-model="ruleForm.vehicleIndexCode" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -391,7 +400,7 @@ export default {
 
     this.$store.getters.permissions.map(t => {
       if (['*', '*:*:*', 'organizationManagement:vehicle:devicePlatform'].includes(t)) {
-         this.hasDevicePlatform = true
+        this.hasDevicePlatform = true
       }
     })
 
