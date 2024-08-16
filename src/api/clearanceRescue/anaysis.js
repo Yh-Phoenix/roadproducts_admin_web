@@ -2,6 +2,25 @@
 import request from '@/utils/request'
 
 
+//清障分析-清障救援基本情况、清障救援服务质效情况、各公司清障救援情况排名
+export function statAnalysis(data = {}) {
+  return request({
+    url: `/statistics/qz/statAnalysis`,
+    method: 'post',
+    data
+  })
+}
+
+//清障分析-趋势分析
+export function trendAnalysis(data = {}) {
+  return request({
+    url: `/statistics/qz/trendAnalysis`,
+    method: 'post',
+    data
+  })
+}
+
+
 
 //清障救援-故障服务情况分项表、事故处置情况分项表
 export function monthTotalStatByType(data = {}) {
