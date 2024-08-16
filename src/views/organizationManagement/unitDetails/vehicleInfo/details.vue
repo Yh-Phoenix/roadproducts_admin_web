@@ -312,6 +312,8 @@ export default {
       nylxList: [],
       crow: {},
       ruleForm: {
+        vehicleIndexCode:'',
+        devicePlatform:'',
         isInstallDevice: "2",
         isInstallCamera: "2",
         companyId: "",
