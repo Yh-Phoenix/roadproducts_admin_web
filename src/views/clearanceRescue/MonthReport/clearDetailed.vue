@@ -133,7 +133,7 @@
 
                 <!-- 不用分页前端排序 -->
                 <vxe-table border ref="xTable" :sort-config="{ sortMethod: handleTableChange }" highlight-hover-row
-                    stripe resizable auto-resize max-height="720" @page-change="handlePageChange"
+                    stripe resizable auto-resize max-height="720" @page-change="handlePageChange"  
                     :loading="table.loading" :data="table.datas">
 
                     <vxe-table-column title="单位名称" field="companyName" align="center" fixed="left" width='150' />
@@ -157,7 +157,16 @@
                             <el-button type="text" @click="handleDetail(row)">详情</el-button>
                         </template>
                     </vxe-table-column>
+                
                 </vxe-table>
+                <vxe-pager
+                    :loading="table.loading"
+                    :current-page="table.page.currentPage"
+                    :page-size="table.page.pageSize"
+                    :total="table.page.total"
+                    :layouts="table.page.layouts"
+                    @page-change="handlePageChange">
+                </vxe-pager>
 
 
                 <!-- 分页排序 -->
@@ -590,12 +599,14 @@ export default {
         async getData() {
             this.table.loading = true
             let params = JSON.parse(JSON.stringify(this.formInline))
+            params.pageNum = this.table.page.currentPage
+            params.pageSize = this.table.page.pageSize
             params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
-            let { data } = await monthTotalList(params)
+            let { rows,total } = await monthTotalList(params)
 
-            this.table.datas = data
-
+            this.table.datas = rows
+            this.table.page.total = total
             this.table.loading = false
 
             this.getQuantityAndAmountStat()
