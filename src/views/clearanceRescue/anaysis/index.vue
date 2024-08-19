@@ -319,9 +319,9 @@ import { getDeptList, getDeptListByUser, getDepartmentTree } from "@/api/common.
 import { statAnalysis, trendAnalysis } from "@/api/clearanceRescue/anaysis.js";
 import AnaysisTable from '@/components/AnaysisTable'
 import tChartOption from "@/views/echartsComponents/lineBarChart";
-import paramsCom from "./newComponents/paramsCom"
+import ParamsCom from "./newComponents/ParamsCom"
 export default {
-  components: { HeaderTitle, AnaysisTable,paramsCom },
+  components: { HeaderTitle, AnaysisTable,ParamsCom },
   data() {
     return {
       loading: false,

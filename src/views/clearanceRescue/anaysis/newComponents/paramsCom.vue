@@ -15,7 +15,8 @@
                         </el-col>
                         <el-col :span="3">
                             <el-form-item label="" prop="companyId">
-                                <el-select v-model="formInline.companyId" clearable placeholder="请选择所属公司">
+                                <el-select @change="companyChange" v-model="formInline.companyId" clearable
+                                    placeholder="请选择所属公司">
                                     <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                                         :value="item.deptId"></el-option>
                                 </el-select>
@@ -71,10 +72,10 @@
             </el-row>
 
         </el-form>
-        <el-tabs v-model="activeName">
-            <el-tab-pane label="全部" name="all"></el-tab-pane>
-            <el-tab-pane label="事故" name="sg"></el-tab-pane>
-            <el-tab-pane label="故障" name="gz"></el-tab-pane>
+        <el-tabs v-model="formInline.clearanceType" v-if="isShowClearanceType">
+            <el-tab-pane label="全部" name="0"></el-tab-pane>
+            <el-tab-pane label="事故" name="1"></el-tab-pane>
+            <el-tab-pane label="故障" name="2"></el-tab-pane>
         </el-tabs>
     </div>
 </template>
@@ -85,6 +86,10 @@ export default {
     props: {
         handerQuery: {
             type: Function,
+        },
+        isShowClearanceType: {
+            type: Boolean,
+            default:true,
         }
     },
     data() {
@@ -96,10 +101,15 @@ export default {
             companyTypeList: [],
             formInline: {
                 isDelayRescue: '2',
-                timeType: 'MONTH'
+                timeType: 'MONTH',
+                companyType: undefined,
+                companyId: undefined,
+                orgId: undefined,
+                createBeginTime: undefined,
+                createEndTime: undefined,
+                clearanceType: '0',
             },
             isPower: false,
-            activeName: 'all',
         };
     },
 
@@ -161,6 +171,24 @@ export default {
 };
 </script>
 
+<style>
+.cascader .el-cascader-panel .el-radio {
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+    visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+    top: 10px;
+}
+</style>
 
 <style lang="scss" scoped>
 .params {
