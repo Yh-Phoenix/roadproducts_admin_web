@@ -55,7 +55,10 @@
         <div class="top">
             <!-- 路网巡查基本情况 -->
             <div class="top_left">
-                <HeaderTitle title="路网巡查基本情况"></HeaderTitle>
+                <div class="c_header">
+                    <HeaderTitle title="路网巡查基本情况"></HeaderTitle>
+                    <span class="c_h_look"  @click="lookBaseData">查看详情</span>
+                </div>
                 <div class="t_l_box">
                     <div class="t_l_b_one">
                         <div class="little_title">调度任务信息</div>
@@ -170,7 +173,13 @@
                 <AnaysisTable  :tableHeader="companyRankHeader" :tableData="companyRank" @enterList="enterCompanyList1"/>
             </div>
         </div>
-
+        <el-dialog
+            title="路网巡查基本情况"
+            :visible.sync="dialogShow"
+            width="80%"
+            >
+            <BaseData/>
+        </el-dialog>
     </div>
 </template>
 
@@ -183,13 +192,17 @@ import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
 import * as echarts from 'echarts'
 import AnaysisTable from '@/components/AnaysisTable'
+import BaseData from './components/baseData'
 export default {
-    components: { ParamsCard, HeaderTitle,AnaysisTable },
+    components: { ParamsCard, HeaderTitle,AnaysisTable,BaseData },
     data() {
         return {
-            companyRankHeader: ['排名', '公司', '总次数'],
+            form:{
+                region:null
+            },
+            dialogShow:false,
+            companyRankHeader: ['排名', '公司', '巡查率(%)'],
             colorArr: ['#2F7EF5', '#14C9C9', '#FAC858', '#FA9466'],
-            footerMethod: [],
             param: {},
             isPower: false,
             roles: '', //admin公司角色 
@@ -201,16 +214,11 @@ export default {
                 // year: moment(new Date()).format("YYYY"),
                 // month: moment(new Date()).format('MM')
             },
-            form: {
-                resource: ''
-            },
             //公司类型数据 
             companyTypeList: null,
             // 单选框绑定数据
             radio: '1',
             depList: [],
-            analysisData: {},
-            circleList: []
 
         }
     },
@@ -236,6 +244,10 @@ export default {
     computed: {},
 
     methods: {
+        // 基本情况弹窗
+        lookBaseData(){
+            this.dialogShow = true
+        },
         // 旭日图
         drawSunEcharts() {
             let chartDom = document.getElementById('sunEcharts');
@@ -614,5 +626,46 @@ export default {
         background-color: #2F7EF5;
     }
 }
+
+.c_header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            margin-right: 16px;
+
+            .tabs {
+                width: 124px;
+                height: 30px;
+                background: #F2F3F8;
+                display: flex;
+                display: flex;
+                align-items: center;
+
+                .tab {
+                    text-align: center;
+                    flex: 1;
+                    font-size: 14px;
+                    color: #4E5969;
+                    cursor: pointer;
+                }
+
+                .tab_s {
+                    margin: 0 2px;
+                    height: 26px;
+                    line-height: 26px;
+                    text-align: center;
+                    background: #FFFFFF;
+                    font-weight: 600;
+                    color: #1664FF;
+                }
+            }
+            .c_h_look{
+                font-weight: 400;
+                font-size: 14px;
+                color: #2F7EF5;
+                cursor: pointer;
+            }
+        }
 
 </style>
