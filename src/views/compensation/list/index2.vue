@@ -98,7 +98,7 @@
       </div>
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid show-overflow highlight-hover-row stripe border max-height="600" @page-change="handlePageChange"
+        <vxe-grid show-overflow highlight-hover-row stripe border max-height="750" @page-change="handlePageChange"
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
           class="mytable-scrollbar">
@@ -836,7 +836,8 @@ export default {
     },
     // 缴费页面
     toPaymentView(data) {
-      if (data.isEscape == 1 || ![0, 3, '0', '3'].includes(data.payoutStatus)) {
+
+      if (data.isEscape == 1 || data.completeStatus != 2 || ![0, 3, '0', '3'].includes(data.payoutStatus) || (data.isRecover == 1 && data.isRectifyAbility != 0) ) {
         return
       }
       this.$router.push({
@@ -848,7 +849,7 @@ export default {
     },
     // 验收页面
     toAcceptanceView(data) {
-      if (![0, 3, '0', '3'].includes(data.acceptanceStatus)) {
+      if (data.completeStatus != 2 || ![0, 3, '0', '3'].includes(data.acceptanceStatus)) {
         return
       }
       this.$router.push({
