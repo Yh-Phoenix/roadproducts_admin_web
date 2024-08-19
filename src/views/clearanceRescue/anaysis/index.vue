@@ -1,81 +1,15 @@
 <template>
   <div class="clearance_anaysis" v-loding="loading">
-    <div class="params">
-      <el-form :inline="true" :model="formInline" ref="formInline">
-        <el-row>
-          <el-col :span="21">
-            <el-row>
-              <el-col :span="3">
-                <el-form-item label-width="" label="" prop="companyType" v-if="isPower">
-                  <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="请选择公司类型">
-                    <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
-                      :value="item.deptId"></el-option>
-                  </el-select>
-                </el-form-item>
-              </el-col>
-              <el-col :span="3">
-                <el-form-item label="" prop="companyId">
-                  <el-select v-model="formInline.companyId" clearable placeholder="请选择所属公司">
-                    <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                      :value="item.deptId"></el-option>
-                  </el-select>
-                </el-form-item>
-              </el-col>
 
-              <el-col :span="3">
-                <el-form-item label="" prop="orgId">
-                  <el-cascader clearable placeholder="请选择部门名称" v-model="formInline.orgId" popper-class="cascader"
-                    ref="cascader" :key="cascaderKey" :options="DWList"
-                    :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
-                </el-form-item>
-              </el-col>
+    <paramsCom :handerQuery="queryFn"></paramsCom>
 
-
-
-              <el-col :span="14">
-                <el-form-item label="统计时间" prop="timeType">
-                  <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
-                  <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
-                  <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
-                  <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
-                    format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;"
-                    v-model="formInline.createBeginTime" type="datetime" placeholder="开始日期">
-                  </el-date-picker>
-                  <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
-                    format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;"
-                    v-model="formInline.createEndTime" type="datetime" placeholder="结束日期">
-                  </el-date-picker>
-                </el-form-item>
-              </el-col>
-
-            </el-row>
-
-            <el-row>
-              <el-col :span="4">
-                <el-form-item label="延后救援" prop="isDelayRescue">
-                  <el-radio v-model="formInline.isDelayRescue" label="1">是</el-radio>
-                  <el-radio v-model="formInline.isDelayRescue" label="2">否</el-radio>
-                </el-form-item>
-              </el-col>
-            </el-row>
-          </el-col>
-
-          <el-col :span="3">
-            <el-button type="primary" @click="getData">查询</el-button>
-            <el-button @click="resetForm('formInline')">重置</el-button>
-          </el-col>
-
-        </el-row>
-
-      </el-form>
-      <el-tabs v-model="activeName" @tab-click="handleClick">
-        <el-tab-pane label="全部" name="all"></el-tab-pane>
-        <el-tab-pane label="事故" name="sg"></el-tab-pane>
-        <el-tab-pane label="故障" name="gz"></el-tab-pane>
-      </el-tabs>
-    </div>
     <div class="card">
-      <HeaderTitle title="清障救援基本情况" />
+      <HeaderTitle title="清障救援基本情况">
+
+        <div class="details_btn">
+          查看详情
+        </div>
+      </HeaderTitle>
       <div class="card_item_list">
 
         <div class="card_item" v-for="t in 4" :key="t">
@@ -155,10 +89,14 @@
       </div>
     </div>
 
-    <el-row :gutter="20">
-      <el-col :span="16">
+    <el-row :gutter="24" style="display: flex;height: auto;">
+      <el-col :span="16" style="flex: 1 1 66.66%;display: flex;flex-direction: column;">
         <div class="card">
-          <HeaderTitle title="清障救援服务质效情况" />
+          <HeaderTitle title="清障救援服务质效情况">
+            <div class="details_btn">
+              查看详情
+            </div>
+          </HeaderTitle>
 
           <el-row :gutter="24" class="card_item_list">
 
@@ -349,11 +287,23 @@
 
 
         </div>
+
+        <div class="card" style="flex: 1;display: flex;flex-direction: column;">
+          <HeaderTitle title="清障救援趋势分析" />
+          <div ref="tjChart" id="tjChart" style="margin-top:10px;flex: 1;"></div>
+        </div>
       </el-col>
 
-      <el-col :span="8">
+      <el-col :span="8" style="flex: 1 1 33.33%">
         <div class="card">
-          <HeaderTitle title="清障救援服务质效情况" />
+          <div class="c_header">
+            <HeaderTitle title="各公司清障救援情况排名" />
+            <div class="tabs">
+              <div @click="handleTabs(1)" :class="['tab', qzjytabs == 1 ? 'tab_s' : '']">工单数</div>
+              <div @click="handleTabs(2)" :class="['tab', qzjytabs == 2 ? 'tab_s' : '']">总金额</div>
+            </div>
+          </div>
+          <AnaysisTable style="height:645px" :tableHeader="companyRankHeader" :tableData="companyRank" />
         </div>
       </el-col>
 
@@ -367,20 +317,17 @@
 import HeaderTitle from '@/components/HeaderTitle'
 import { getDeptList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 import { statAnalysis, trendAnalysis } from "@/api/clearanceRescue/anaysis.js";
-
+import AnaysisTable from '@/components/AnaysisTable'
+import tChartOption from "@/views/echartsComponents/lineBarChart";
+import paramsCom from "./newComponents/paramsCom"
 export default {
-  components: { HeaderTitle },
+  components: { HeaderTitle, AnaysisTable,paramsCom },
   data() {
     return {
-      loading:false,
-      depList: [],
-      DWList: [],
-      cascaderKey: 0,
-      //公司类型数据 
-      companyTypeList: [],
+      loading: false,
       formInline: {
         isDelayRescue: '2',
-        timeType:'MONTH'
+        timeType: 'MONTH'
       },
       isPower: false,
       // 清障救援基本情况
@@ -390,7 +337,10 @@ export default {
           title: '调度任务',
         }
       ],
-      activeName: 'all',
+      qzjytabs: 1, //各公司清障救援情况排名 1总次数 2总金额
+      companyRank: [],//各公司清障救援情况排名
+      companyRankArr: [],
+      companyRankHeader: ['排名', '公司', '工单数(个)'],
     };
   },
 
@@ -399,61 +349,248 @@ export default {
     this.getData()
 
 
-    // 判断是否是中队账号
-    let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
-    if (flag == -1) {
-      this.getDptData();
-      this.isPower = true
-      return
-    }
-
-    getDeptListByUser().then(
-      res => {
-        this.depList = res.data
-      }
-    )
   },
 
   methods: {
-    handleClick(tab, e) {
-      // this.activeName = tab.name
-    },
-    // 重置筛选条件
-    resetForm(formName) {
-      this.$refs[formName].resetFields();
-      this.formInline.createBeginTime = ''
-      this.formInline.createEndTime = ''
-      this.formInline.statDateStr = null
+
+    // 条件查询方法
+    queryFn(data){
+      console.log(data);
       this.getData()
     },
 
-    // 公司选择
-    async companyChange(e) {
-      if (!e) {
-        this.formInline.companyId = undefined
-        this.formInline.orgId = undefined
-        this.DWList = []
-        return
-      }
-      const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
-      this.cascaderKey++
-      this.DWList = res1.data;
+    // 清障救援趋势分析折线柱状图
+    setTrendAnalysis() {
+      const el = document.getElementById('tjChart')
+      tChartOption.init(this.$refs["tjChart"]);
+      let data = [
+        {
+          "name": "大同公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 1
+        },
+        {
+          "name": "朔州公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 2
+        },
+        {
+          "name": "忻州公司",
+          "data": 107,
+          "ext1": "63108.00",
+          "ext2": null,
+          "orderNum": 3
+        },
+        {
+          "name": "吕梁北公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 4
+        },
+        {
+          "name": "吕梁南公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 5
+        },
+        {
+          "name": "中部公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 6
+        },
+        {
+          "name": "太旧公司",
+          "data": 12,
+          "ext1": "8844.00",
+          "ext2": null,
+          "orderNum": 7
+        },
+        {
+          "name": "临汾北公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 8
+        },
+        {
+          "name": "临汾南公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 9
+        },
+        {
+          "name": "长治公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 10
+        },
+        {
+          "name": "晋城公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 11
+        },
+        {
+          "name": "运城公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 12
+        },
+        {
+          "name": "路桥股份榆和公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 13
+        },
+        {
+          "name": "路桥股份平榆公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 14
+        },
+        {
+          "name": "路桥太佳东公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 15
+        },
+        {
+          "name": "路桥运营分公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 16
+        },
+        {
+          "name": "路桥阳蟒公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 17
+        },
+        {
+          "name": "路桥隰吉（离隰）公司  ",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 18
+        },
+        {
+          "name": "交投晋焦公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 20
+        },
+        {
+          "name": "路桥昔榆公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 20
+        },
+        {
+          "name": "交投忻阜公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 21
+        },
+        {
+          "name": "交投长晋公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 22
+        },
+        {
+          "name": "交投高新公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 23
+        },
+        {
+          "name": "交投太长公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 24
+        },
+        {
+          "name": "交投黎霍公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 25
+        },
+        {
+          "name": "高速朔神公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 26
+        },
+        {
+          "name": "高速大成公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 27
+        },
+        {
+          "name": "高速吕环公司",
+          "data": 0,
+          "ext1": 0,
+          "ext2": 0,
+          "orderNum": 28
+        }
+      ]
+      tChartOption.show(data);
     },
 
-    // 公司类型选择方法
-    async selectOrgType(v) {
-      this.formInline.companyId = null
-      const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
-      this.depList = data;
+    // 公司排名改变
+    handleTabs(type) {
+      this.qzjytabs = type
+      if (type == 1) {
+        this.companyRankHeader.splice(2, 1, '工单数(个)')
+        this.companyRank = this.companyRankArr.map(e => {
+          return {
+            name: e.name,
+            value: e.data
+          }
+        }).sort((a, b) => { return b.value - a.value })
+      } else {
+        this.companyRankHeader.splice(2, 1, '总金额')
+        this.companyRank = this.companyRankArr.map(e => {
+          return {
+            name: e.name,
+            value: e.ext1
+          }
+        }).sort((a, b) => { return b.value - a.value })
+      }
     },
-    async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 });
-      this.companyTypeList = res.data;
-    },
+
 
     async getData() {
       this.loading = true
       let params = this.formInline
+      this.setTrendAnalysis()
       let data = await statAnalysis(params)
       console.log(data);
       this.loading = false
@@ -470,15 +607,63 @@ export default {
   min-height: 100vh;
 
 
-  .params {
-    padding: 15px 15px 0;
-    background-color: #fff;
-  }
+
 
   .card {
     background-color: #fff;
     margin-top: 15px;
+    position: relative;
 
+    .details_btn {
+      position: absolute;
+      right: 0;
+      top: 0;
+      padding: 8px 15px;
+      font-family: Source Han Sans, Source Han Sans;
+      font-weight: 400;
+      font-size: 14px;
+      color: #2F7EF5;
+      line-height: 20px;
+      text-align: left;
+      font-style: normal;
+      text-transform: none;
+      cursor: pointer;
+    }
+
+    .c_header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      margin-right: 16px;
+
+      .tabs {
+        width: 124px;
+        height: 30px;
+        background: #F2F3F8;
+        display: flex;
+        display: flex;
+        align-items: center;
+
+        .tab {
+          text-align: center;
+          flex: 1;
+          font-size: 14px;
+          color: #4E5969;
+          cursor: pointer;
+        }
+
+        .tab_s {
+          margin: 0 2px;
+          height: 26px;
+          line-height: 26px;
+          text-align: center;
+          background: #FFFFFF;
+          font-weight: 600;
+          color: #1664FF;
+        }
+      }
+    }
 
     .card_item_list {
       padding: 15px;
