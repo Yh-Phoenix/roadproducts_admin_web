@@ -176,7 +176,7 @@
       <div>
         <!-- showFooter :footerMethod="footerMethod" -->
         <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
-          highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
+          highlight-hover-row stripe border max-height="750" @page-change="handlePageChange" :pager-config="table.page"
           :loading="table.loading" :columns="columns" :data="table.datas" 
           class="mytable-scrollbar">
           <template #clearanceTypeDesc="{ row }">
