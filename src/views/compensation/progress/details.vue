@@ -454,7 +454,7 @@ export default {
                     label: "高速公路路产赔（补）偿事件现场勘查记录",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -469,7 +469,7 @@ export default {
                     label: "赔偿义务人身份证及车辆证件照片",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -498,7 +498,7 @@ export default {
                     label: "高速公路事件现场照片",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -512,7 +512,7 @@ export default {
                     label: "高速公路路产赔（补）偿通知书",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -528,7 +528,7 @@ export default {
                     label: "高速公路路产赔偿协议",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -544,7 +544,7 @@ export default {
                     label: "高速公路恢复通知单",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -748,7 +748,7 @@ export default {
                     if (this.ruleForm.compensationMethod == 3) {
                         arr = arr.filter(t => t.code != 'new_pjfyj')
                     }
-
+                    
                     return arr
                 }
                 // 自行恢复
