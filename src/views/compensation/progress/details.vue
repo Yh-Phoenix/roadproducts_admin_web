@@ -5,7 +5,7 @@
                 <div class="tab_item" @click="tabClick(item)"
                     :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : !item.isClick ? '#d2cece' : '#fff' }"
                     v-for="(item, i) in tabsList" :key="item.id"
-                    v-show="(ruleForm.isRecover != 1) || item.label != '缴费' || (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0)">
+                    v-show="ruleForm.isEscape == 1 || (ruleForm.isRecover != 1) || item.label != '缴费' || (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0)">
                     {{
         item.label }}</div>
             </div>
@@ -88,6 +88,19 @@
                         <el-tab-pane
                             :disabled="![1, 2].includes(Number(ruleForm.completeStatus1)) || (ruleForm.completeStatus1 == 2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus1)))"
                             label="自行恢复" name="2"></el-tab-pane>
+                    </el-tabs>
+                </el-col>
+            </el-row>
+
+            <!-- 追逃 -->
+            <el-row v-if="ruleForm.isEscape == 1 && ruleForm.payoutStatus == 1 && ruleForm.compensationMethod == 3"
+                style="display: flex;justify-content: center;">
+                <el-col :span="6">
+                    <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
+                        @tab-click="handleClick">
+                        <el-tab-pane label="缴费" name="1"></el-tab-pane>
+
+                        <el-tab-pane label="自行恢复" name="2"></el-tab-pane>
                     </el-tabs>
                 </el-col>
             </el-row>
@@ -354,6 +367,7 @@ export default {
             activeName: 'completion',
             loading: false,
             ruleForm: {
+                isRecover:'0',
                 doc: {
                     new_kyjl: [],
                     new_zfyj: [],
@@ -440,7 +454,7 @@ export default {
                     label: "高速公路路产赔（补）偿事件现场勘查记录",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -448,14 +462,14 @@ export default {
                     // 验收审核
                     isAcceptance: false,
                     isShow: false,
-                    compensationMethod: [1, 2]
+                    compensationMethod: [1, 2],
                 },
                 {
                     code: "new_zfyj",
                     label: "赔偿义务人身份证及车辆证件照片",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -463,7 +477,7 @@ export default {
                     // 验收审核
                     isAcceptance: false,
                     isShow: false,
-                    compensationMethod: [1, 2]
+                    compensationMethod: [1, 2],
                 },
                 {
                     code: "new_tyjl",
@@ -484,7 +498,7 @@ export default {
                     label: "高速公路事件现场照片",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -498,7 +512,7 @@ export default {
                     label: "高速公路路产赔（补）偿通知书",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -506,7 +520,7 @@ export default {
                     // 验收审核
                     isAcceptance: false,
                     isShow: false,
-                    compensationMethod: [1, 2]
+                    compensationMethod: [1, 2],
 
                 },
                 {
@@ -514,7 +528,7 @@ export default {
                     label: "高速公路路产赔偿协议",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
@@ -522,7 +536,7 @@ export default {
                     // 验收审核
                     isAcceptance: false,
                     isShow: false,
-                    compensationMethod: [1, 2]
+                    compensationMethod: [1, 2],
 
                 },
                 {
@@ -530,14 +544,14 @@ export default {
                     label: "高速公路恢复通知单",
                     state: 0,
                     // 是否缴费
-                    isRecover: true,
+                    isRecover: false,
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
                     isEscape: true,
                     // 验收审核
                     isAcceptance: false,
-                    isShow: false
+                    isShow: false,
                 },
                 {
                     code: "new_hfsqs",
@@ -552,7 +566,7 @@ export default {
                     // 验收审核
                     isAcceptance: false,
                     isShow: false,
-                    compensationMethod: [2]
+                    compensationMethod: [2],
                 },
                 {
                     code: "new_hfzz",
@@ -567,7 +581,7 @@ export default {
                     // 验收审核
                     isAcceptance: false,
                     isShow: false,
-                    compensationMethod: [2]
+                    compensationMethod: [2],
 
                 },
                 {
@@ -599,7 +613,7 @@ export default {
                     // tab切换的缴费
                     tabPay: true,
                     isShow: false,
-                    compensationMethod: [1]
+                    compensationMethod: [1],
                 }
             ],
             columns2: [
@@ -698,9 +712,8 @@ export default {
                 //     arr = this.documentList.filter(t => t.isAcceptance)
                 //     return arr
                 // }
-
-                // 逃逸且不是 【缴费及自行恢复】
-                if (this.ruleForm.isEscape == 1 & this.ruleForm.compensationMethod != 3) {
+                // 缴费的审核-逃逸且不是 【缴费及自行恢复】
+                if (this.ruleForm.isEscape == 1 & this.ruleForm.compensationMethod != 3 && this.ruleForm.completeStatus == 2) {
                     arr = this.documentList.filter(t => t.isEscape && !t.compensationMethod)
                     // 逃逸-缴费
                     if (this.ruleForm.compensationMethod == 1) {
@@ -708,6 +721,20 @@ export default {
                     }
                     // 逃逸-自行恢复
                     if (this.ruleForm.compensationMethod == 2) {
+                        arr = this.documentList.filter(t => t.isEscape && t.compensationMethod?.includes(2))
+                    }
+                    return arr
+                }
+
+                // 缴费的审核-逃逸-【缴费及自行恢复】
+                if (this.ruleForm.isEscape == 1 & this.ruleForm.compensationMethod == 3 && this.ruleForm.completeStatus == 2) {
+                    arr = this.documentList.filter(t => t.isEscape && !t.compensationMethod)
+                    // 逃逸-缴费
+                    if (this.ruleForm.isRecover == 0) {
+                        arr = this.documentList.filter(t => t.isEscape && t.compensationMethod?.includes(1))
+                    }
+                    // 逃逸-自行恢复
+                    if (this.ruleForm.isRecover == 1) {
                         arr = this.documentList.filter(t => t.isEscape && t.compensationMethod?.includes(2))
                     }
                     return arr
@@ -721,7 +748,7 @@ export default {
                     if (this.ruleForm.compensationMethod == 3) {
                         arr = arr.filter(t => t.code != 'new_pjfyj')
                     }
-
+                    
                     return arr
                 }
                 // 自行恢复
@@ -784,6 +811,7 @@ export default {
             }
 
             this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
+            console.log(this.ruleForm);
             this.setLossesInfoData()
         },
         tabClick(e) {
@@ -884,7 +912,8 @@ export default {
             // 是否逃逸 默认否
             this.ruleForm.isEscape = data.isEscape || '0'
             // 是否自行恢复
-            this.ruleForm.isRecover = data.isRecover || '0'
+            // this.ruleForm.isRecover = 
+            this.$set(this.ruleForm,'isRecover',data.isRecover || '0')
             this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
             this.ruleForm.compensationMethod = this.ruleForm.compensationMethod || '1'
 

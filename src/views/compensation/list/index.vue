@@ -140,7 +140,7 @@
 
 
             <!-- 赔偿方式为缴费及自行恢复 -->
-            <div v-if="row.compensationMethod == 3">
+            <div v-if="row.compensationMethod == 3 && row.isEscape != 1">
               <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
               <div :style="{ color: [1, 2].includes(Number(row.completeStatus)) ? 'green' : 'red' }"
                 v-if="[1, 2].includes(Number(row.completeStatus))"
@@ -166,7 +166,7 @@
           <template #acceptanceStatus="{ row }">
 
             <!-- 赔偿方式为缴费及自行恢复 -->
-            <div v-if="row.compensationMethod == 3">
+            <div v-if="row.compensationMethod == 3 && row.isEscape != 1">
               <!-- 状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
               <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
                 v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
@@ -204,9 +204,7 @@
               :title="row.payoutStatus == 1 ? '待审核' : '已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">
               已赔付</span>
             <!-- 未赔付 没有标题 -->
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{
-      row.isEscape == 1 && row.isRectifyAbility != 1 ? '-' : '未赔付'
-    }}</span>
+            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>未赔付</span>
           </template>
 
 
@@ -980,6 +978,8 @@ export default {
         t.isCompletion = false
         t.isPayment = false
         t.isAcceptance = false
+        // 审核按钮是否高亮
+        t.toExamine = false
         // 是否可以办结 办结状态 0-未办结、1-已办结、2-已审核、3-待改正
         // if ((t.compensationMethod != 3 && [0, 3].includes(Number(t.completeStatus))) || (t.compensationMethod == 3 && ([0, 3].includes(Number(t.completeStatus)) || [0, 3].includes(Number(t.completeStatus1))))) {
         //   t.isCompletion = true
@@ -994,8 +994,8 @@ export default {
 
 
 
-         
-        
+
+
         // 是否可以验收
         // if ((t.compensationMethod != 3 && t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) || (t.compensationMethod == 3 && t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1))))) {
         //   t.isAcceptance = true
@@ -1004,7 +1004,7 @@ export default {
 
 
 
-        if (t.compensationMethod == 3) {
+        if (t.compensationMethod == 3 && t.isEscape != 1) {
           // 是否可以办结
           if ([0, 3].includes(Number(t.completeStatus)) || [0, 3].includes(Number(t.completeStatus1))) {
             t.isCompletion = true
@@ -1018,6 +1018,11 @@ export default {
           // 是否可以验收
           if (t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1)))) {
             t.isAcceptance = true
+          }
+
+          // 是否可以审核
+          if ((t.completeStatus == 1 || t.completeStatus1 == 1) || ((t.completeStatus == 2 && t.completeStatus1 == 2 && t.payoutStatus == 1)) || (t.completeStatus == 2 && t.completeStatus1 == 2 && (t.acceptanceStatus == 1 || t.acceptanceStatus1 == 1))) {
+            t.toExamine = true
           }
 
 
@@ -1035,6 +1040,13 @@ export default {
           if (t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) {
             t.isAcceptance = true
           }
+
+
+          // 是否可以审核
+          if (t.completeStatus == 1  || (t.completeStatus == 2 && t.payoutStatus == 1) || (t.completeStatus == 2 && t.acceptanceStatus == 1 )) {
+            t.toExamine = true
+          }
+
         }
 
 
