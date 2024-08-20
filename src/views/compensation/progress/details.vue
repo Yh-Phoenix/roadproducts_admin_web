@@ -708,10 +708,10 @@ export default {
                 //     return arr
                 // }
                 // // 验收审核
-                // if (this.activeName == 'acceptance') {
-                //     arr = this.documentList.filter(t => t.isAcceptance)
-                //     return arr
-                // }
+                if (this.activeName == 'acceptance') {
+                    arr = this.documentList.filter(t => t.isAcceptance)
+                    return arr
+                }
                 // 缴费的审核-逃逸且不是 【缴费及自行恢复】
                 if (this.ruleForm.isEscape == 1 & this.ruleForm.compensationMethod != 3 && this.ruleForm.completeStatus == 2) {
                     arr = this.documentList.filter(t => t.isEscape && !t.compensationMethod)
