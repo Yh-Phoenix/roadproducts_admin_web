@@ -102,7 +102,7 @@
 
       </div>
 
-      <div class="card">
+      <div class="card" v-if="ruleForm.compensationMethod==1 || ruleForm.compensationMethod==2">
         <div class="title">事故情况</div>
         <el-form-item label="事故描述" prop="accidentDesc">
           <div style="display: flex; flex-direction: column">
