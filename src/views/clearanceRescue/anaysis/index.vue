@@ -1,5 +1,5 @@
 <template>
-  <div class="clearance_anaysis" v-loding="loading">
+  <div class="clearance_anaysis" v-loading="loading">
 
     <paramsCom :handerQuery="queryFn"></paramsCom>
 
@@ -12,78 +12,52 @@
       </HeaderTitle>
       <div class="card_item_list">
 
-        <div class="card_item" v-for="t in 4" :key="t">
+        <div class="card_item" v-for="item in basicInfo" :key="item.id">
 
           <div class="item_title">
-            调度任务
+            {{ item.title }}
           </div>
 
           <el-row style="margin-top: 8px;height:calc(100% - 20px);">
-            <el-col :span="8" class="item_col">
+            <el-col :span="8" class="item_col" v-for="(t, i) in item.children" :key="t.id">
               <div class="item_label">
-                任务总数
+                {{ t.secondTitle }}
               </div>
               <div class="item_label_num">
-                <b>100</b> 个
+                <b>{{ t.num1 }}</b> {{ item.unit }}
               </div>
 
-            </el-col>
-
-            <el-col :span="8" class="item_col">
-              <div class="item_label">
-                故障任务数
-              </div>
-              <div class="item_label_num">
-                <b>78</b> 个
+              <div class="item_label_percentage" v-if="t.num2 && i == 0">
+                <span>完结率：</span>
+                <div class="">
+                  <span style="margin-right: 10px;">{{ t.num2 || '0' }}%</span>
+                </div>
               </div>
 
-              <div class="item_label_percentage">
+
+              <div class="item_label_percentage" v-if="t.num2 && i != 0">
                 <span>同比：</span>
                 <div class="text_red">
-                  <span>93.21%</span>
+                  <span style="margin-right: 10px;">{{ t.num2 || '0' }}%</span>
                   <span>↓</span>
                 </div>
               </div>
 
-              <div class="item_label_percentage">
+              <div class="item_label_percentage" v-if="t.num3">
                 <span>环比：</span>
                 <div class="text_green">
-                  <span>93.21%</span>
+                  <span style="margin-right: 10px;">{{ t.num3 || '0' }}%</span>
                   <span>↓</span>
                 </div>
               </div>
-
 
             </el-col>
 
-            <el-col :span="8" class="item_col">
-              <div class="item_label">
-                事故任务数
-              </div>
-              <div class="item_label_num">
-                <b>100</b> 个
-              </div>
-              <div class="item_label_percentage">
-                <span>同比：</span>
-                <div class="text_red">
-                  <span>93.21%</span>
-                  <span>↓</span>
-                </div>
-              </div>
 
-              <div class="item_label_percentage">
-                <span>环比：</span>
-                <div class="text_green">
-                  <span>93.21%</span>
-                  <span>↓</span>
-                </div>
-              </div>
-            </el-col>
           </el-row>
 
 
         </div>
-
 
 
       </div>
@@ -100,28 +74,36 @@
 
           <el-row :gutter="24" class="card_item_list">
 
-            <el-col :span="16">
+            <el-col :span="item.span" v-for="(item, index) in efficiency" :key="item.id">
               <div class="card_item">
 
 
 
                 <div class="item_title">
-                  自主救援
+                  {{ item.title }}
                 </div>
 
 
                 <el-row style="margin-top: 8px;height:calc(100% - 20px);">
-                  <el-col :span="6" class="item_col item_col2">
+                  <el-col :span="index == 0 ? 6 : 12" class="item_col item_col2" v-for="(t, i) in item.children"
+                    :key="t.id">
                     <div class="item_label">
-                      十分钟出发率
+                      {{ t.secondTitle }}
                     </div>
-                    <el-progress style="margin: 5px 8px;" :color="'#195afc'" :stroke-width="7" :width="60" type="circle"
-                      :percentage="60"></el-progress>
+                    <el-progress v-if="index == 0 && i == 0" style="margin: 5px 8px;" :color="'#195afc'"
+                      :stroke-width="7" :width="60" type="circle" :percentage="t.num1"></el-progress>
+
+                    <el-progress v-if="index == 0 && i == 1" style="margin: 5px 8px;" :color="'#16c6c1'"
+                      :stroke-width="7" :width="60" type="circle" :percentage="t.num1"></el-progress>
+
+                    <div class="item_label_num" v-if="index != 0 || ![0, 1].includes(i)">
+                      <b>{{ t.num1 }}</b> 分钟
+                    </div>
 
                     <div class="item_label_percentage">
                       <span>同比：</span>
                       <div class="text_red">
-                        <span>93.21%</span>
+                        <span style="margin-right: 10px;">{{ t.num1 }}%</span>
                         <span>↓</span>
                       </div>
                     </div>
@@ -129,150 +111,14 @@
                     <div class="item_label_percentage">
                       <span>环比：</span>
                       <div class="text_green">
-                        <span>93.21%</span>
+                        <span style="margin-right: 10px;"> {{ t.num2 }}%</span>
                         <span>↓</span>
                       </div>
                     </div>
 
                   </el-col>
 
-                  <el-col :span="6" class="item_col item_col2">
-                    <div class="item_label">
-                      40分钟到达率
-                    </div>
-                    <el-progress style="margin: 5px 8px;" :color="'#16c6c1'" :stroke-width="7" :width="60" type="circle"
-                      :percentage="80"></el-progress>
 
-                    <div class="item_label_percentage">
-                      <span>同比：</span>
-                      <div class="text_red">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-
-                    <div class="item_label_percentage">
-                      <span>环比：</span>
-                      <div class="text_green">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-
-
-                  </el-col>
-
-                  <el-col :span="6" class="item_col item_col2">
-                    <div class="item_label">
-                      事故任务数
-                    </div>
-                    <div class="item_label_num">
-                      <b>100</b> 个
-                    </div>
-                    <div class="item_label_percentage">
-                      <span>同比：</span>
-                      <div class="text_red">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-
-                    <div class="item_label_percentage">
-                      <span>环比：</span>
-                      <div class="text_green">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-                  </el-col>
-
-                  <el-col :span="6" class="item_col item_col2">
-                    <div class="item_label">
-                      事故任务数
-                    </div>
-                    <div class="item_label_num">
-                      <b>100</b> 个
-                    </div>
-                    <div class="item_label_percentage">
-                      <span>同比：</span>
-                      <div class="text_red">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-
-                    <div class="item_label_percentage">
-                      <span>环比：</span>
-                      <div class="text_green">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-                  </el-col>
-                </el-row>
-
-
-              </div>
-            </el-col>
-
-            <el-col :span="8">
-              <div class="card_item" style="height: 100%;">
-
-                <div class="item_title">
-                  社会救援
-                </div>
-
-                <el-row style="margin-top: 8px;height:calc(100% - 20px);">
-                  <el-col :span="12" class="item_col item_col2">
-                    <div class="item_label">
-                      任务总数
-                    </div>
-                    <div class="item_label_num">
-                      <b>100</b> 个
-                    </div>
-                    <div class="item_label_percentage">
-                      <span>同比：</span>
-                      <div class="text_red">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-
-                    <div class="item_label_percentage">
-                      <span>环比：</span>
-                      <div class="text_green">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-                  </el-col>
-
-                  <el-col :span="12" class="item_col item_col2">
-                    <div class="item_label">
-                      故障任务数
-                    </div>
-                    <div class="item_label_num">
-                      <b>78</b> 个
-                    </div>
-
-                    <div class="item_label_percentage">
-                      <span>同比：</span>
-                      <div class="text_red">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-
-                    <div class="item_label_percentage">
-                      <span>环比：</span>
-                      <div class="text_green">
-                        <span>93.21%</span>
-                        <span>↓</span>
-                      </div>
-                    </div>
-
-
-                  </el-col>
 
 
                 </el-row>
@@ -280,6 +126,7 @@
 
               </div>
             </el-col>
+
 
           </el-row>
 
@@ -290,7 +137,7 @@
 
         <div class="card" style="flex: 1;display: flex;flex-direction: column;">
           <HeaderTitle title="清障救援趋势分析" />
-          <div ref="tjChart" id="tjChart" style="margin-top:10px;flex: 1;"></div>
+          <div v-loading="chartLoading" ref="tjChart" id="tjChart" style="margin-top:10px;flex: 1;"></div>
         </div>
       </el-col>
 
@@ -321,26 +168,191 @@ import AnaysisTable from '@/components/AnaysisTable'
 import tChartOption from "@/views/echartsComponents/lineBarChart";
 import ParamsCom from "./newComponents/ParamsCom"
 export default {
-  components: { HeaderTitle, AnaysisTable,ParamsCom },
+  components: { HeaderTitle, AnaysisTable, ParamsCom },
   data() {
     return {
+      chartLoading: false,
       loading: false,
       formInline: {
         isDelayRescue: '2',
         timeType: 'MONTH'
       },
       isPower: false,
-      // 清障救援基本情况
-      basicInformationList: [
-        {
-          id: 'dd',
-          title: '调度任务',
-        }
-      ],
       qzjytabs: 1, //各公司清障救援情况排名 1总次数 2总金额
       companyRank: [],//各公司清障救援情况排名
       companyRankArr: [],
       companyRankHeader: ['排名', '公司', '工单数(个)'],
+      // 清障救援基本情况
+      basicInfo: [
+        {
+          title: '调度任务',
+          id: 'one',
+          // 单位
+          unit: '个',
+          children: [
+            {
+              secondTitle: '任务总数',
+              num1: 0,
+              id: 'one_1',
+            },
+            {
+              secondTitle: '故障任务数',
+              num1: 0,
+              num2: '0%',
+              num3: '0%',
+              id: 'one_2',
+            },
+            {
+              secondTitle: '事故任务数',
+              num1: 0,
+              num2: '0%',
+              num3: '0%',
+              id: 'one_3',
+            },
+          ]
+        },
+        {
+          title: '清障工单信息',
+          id: 'two',
+          unit: '个',
+
+          children: [
+            {
+              secondTitle: '工单总数',
+              num1: 0,
+              num2: '0%',
+              id: 'two_1',
+            },
+            {
+              secondTitle: '已完结工单数',
+              num1: 0,
+              num2: '0%',
+              num3: '0%',
+              id: 'two_2',
+            },
+            {
+              secondTitle: '未完结工单数',
+              num1: 0,
+              num2: '0%',
+              num3: '0%',
+              id: 'two_3',
+            },
+          ]
+        },
+        {
+          title: '清障金额信息',
+          id: 'three',
+          unit: '元',
+
+          children: [
+            {
+              secondTitle: '总金额',
+              num1: 0,
+              id: 'three_1',
+            },
+            {
+              secondTitle: '自主救援金额',
+              num1: 0,
+              num2: '0%',
+              num3: '0%',
+              id: 'three_2',
+            },
+            {
+              secondTitle: '社会救援金额',
+              num1: 0,
+              num2: '0%',
+              num3: '0%',
+              id: 'three_3',
+            },
+          ]
+        },
+        {
+          title: '清障里程信息',
+          id: 'four',
+          unit: '公里',
+
+          children: [
+            {
+              secondTitle: '总里程',
+              num1: 0,
+              id: 'four_1',
+            },
+            {
+              secondTitle: '自主救援里程',
+              num1: 0,
+              num2: '0%',
+              num3: '0%',
+              id: 'four_2',
+            },
+            {
+              secondTitle: '社会救援里程',
+              num1: 0,
+              num2: '0%',
+              num3: '0%',
+              id: 'four_3',
+            },
+          ]
+        },
+      ],
+      efficiency: [
+        {
+          title: '自主救援',
+          id: 'five',
+          span: 16,
+          children: [
+            {
+              secondTitle: '10分钟出发率',
+              num1: 0,
+              num2: 0,
+              num3: 0,
+              id: 'five_1',
+            },
+            {
+              secondTitle: '40分钟到达率',
+              num1: 0,
+              num2: '0',
+              num3: '0',
+              id: 'five_2',
+            },
+            {
+              secondTitle: '平均作业时长',
+              num1: 0,
+              num2: '0',
+              num3: '0',
+              id: 'five_3',
+            },
+            {
+              secondTitle: '平均审核时长',
+              num1: 0,
+              num2: '0',
+              num3: '0',
+              id: 'five_4',
+            },
+          ]
+        },
+        {
+          title: '社会救援',
+          id: 'six',
+          span: 8,
+          children: [
+            {
+              secondTitle: '平均作业时长',
+              num1: 0,
+              num2: 0,
+              num3: 0,
+              id: 'six_1',
+            },
+            {
+              secondTitle: '平均审核时长',
+              num1: 0,
+              num2: '0',
+              num3: '0',
+              id: 'six_2',
+            },
+          ]
+        },
+      ],
+
     };
   },
 
@@ -354,214 +366,222 @@ export default {
   methods: {
 
     // 条件查询方法
-    queryFn(data){
+    queryFn(data) {
       console.log(data);
       this.getData()
     },
 
     // 清障救援趋势分析折线柱状图
-    setTrendAnalysis() {
+    setTrendAnalysis(data = []) {
+      this.chartLoading = true
       const el = document.getElementById('tjChart')
       tChartOption.init(this.$refs["tjChart"]);
-      let data = [
-        {
-          "name": "大同公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 1
-        },
-        {
-          "name": "朔州公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 2
-        },
-        {
-          "name": "忻州公司",
-          "data": 107,
-          "ext1": "63108.00",
-          "ext2": null,
-          "orderNum": 3
-        },
-        {
-          "name": "吕梁北公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 4
-        },
-        {
-          "name": "吕梁南公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 5
-        },
-        {
-          "name": "中部公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 6
-        },
-        {
-          "name": "太旧公司",
-          "data": 12,
-          "ext1": "8844.00",
-          "ext2": null,
-          "orderNum": 7
-        },
-        {
-          "name": "临汾北公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 8
-        },
-        {
-          "name": "临汾南公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 9
-        },
-        {
-          "name": "长治公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 10
-        },
-        {
-          "name": "晋城公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 11
-        },
-        {
-          "name": "运城公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 12
-        },
-        {
-          "name": "路桥股份榆和公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 13
-        },
-        {
-          "name": "路桥股份平榆公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 14
-        },
-        {
-          "name": "路桥太佳东公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 15
-        },
-        {
-          "name": "路桥运营分公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 16
-        },
-        {
-          "name": "路桥阳蟒公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 17
-        },
-        {
-          "name": "路桥隰吉（离隰）公司  ",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 18
-        },
-        {
-          "name": "交投晋焦公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 20
-        },
-        {
-          "name": "路桥昔榆公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 20
-        },
-        {
-          "name": "交投忻阜公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 21
-        },
-        {
-          "name": "交投长晋公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 22
-        },
-        {
-          "name": "交投高新公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 23
-        },
-        {
-          "name": "交投太长公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 24
-        },
-        {
-          "name": "交投黎霍公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 25
-        },
-        {
-          "name": "高速朔神公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 26
-        },
-        {
-          "name": "高速大成公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 27
-        },
-        {
-          "name": "高速吕环公司",
-          "data": 0,
-          "ext1": 0,
-          "ext2": 0,
-          "orderNum": 28
-        }
-      ]
+      data.map(t => {
+        t.name = t.name
+        t.ext1 = t.count
+        t.ext2 = t.amount
+      })
+      // let data = [
+      //   {
+      //     "name": "大同公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 1
+      //   },
+      //   {
+      //     "name": "朔州公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 2
+      //   },
+      //   {
+      //     "name": "忻州公司",
+      //     "data": 107,
+      //     "ext1": "63108.00",
+      //     "ext2": null,
+      //     "orderNum": 3
+      //   },
+      //   {
+      //     "name": "吕梁北公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 4
+      //   },
+      //   {
+      //     "name": "吕梁南公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 5
+      //   },
+      //   {
+      //     "name": "中部公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 6
+      //   },
+      //   {
+      //     "name": "太旧公司",
+      //     "data": 12,
+      //     "ext1": "8844.00",
+      //     "ext2": null,
+      //     "orderNum": 7
+      //   },
+      //   {
+      //     "name": "临汾北公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 8
+      //   },
+      //   {
+      //     "name": "临汾南公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 9
+      //   },
+      //   {
+      //     "name": "长治公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 10
+      //   },
+      //   {
+      //     "name": "晋城公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 11
+      //   },
+      //   {
+      //     "name": "运城公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 12
+      //   },
+      //   {
+      //     "name": "路桥股份榆和公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 13
+      //   },
+      //   {
+      //     "name": "路桥股份平榆公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 14
+      //   },
+      //   {
+      //     "name": "路桥太佳东公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 15
+      //   },
+      //   {
+      //     "name": "路桥运营分公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 16
+      //   },
+      //   {
+      //     "name": "路桥阳蟒公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 17
+      //   },
+      //   {
+      //     "name": "路桥隰吉（离隰）公司  ",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 18
+      //   },
+      //   {
+      //     "name": "交投晋焦公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 20
+      //   },
+      //   {
+      //     "name": "路桥昔榆公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 20
+      //   },
+      //   {
+      //     "name": "交投忻阜公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 21
+      //   },
+      //   {
+      //     "name": "交投长晋公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 22
+      //   },
+      //   {
+      //     "name": "交投高新公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 23
+      //   },
+      //   {
+      //     "name": "交投太长公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 24
+      //   },
+      //   {
+      //     "name": "交投黎霍公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 25
+      //   },
+      //   {
+      //     "name": "高速朔神公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 26
+      //   },
+      //   {
+      //     "name": "高速大成公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 27
+      //   },
+      //   {
+      //     "name": "高速吕环公司",
+      //     "data": 0,
+      //     "ext1": 0,
+      //     "ext2": 0,
+      //     "orderNum": 28
+      //   }
+      // ]
+
       tChartOption.show(data);
+      this.chartLoading = false
     },
 
     // 公司排名改变
@@ -571,28 +591,109 @@ export default {
         this.companyRankHeader.splice(2, 1, '工单数(个)')
         this.companyRank = this.companyRankArr.map(e => {
           return {
-            name: e.name,
-            value: e.data
+            name: e.deptName,
+            value: e.count
           }
         }).sort((a, b) => { return b.value - a.value })
       } else {
         this.companyRankHeader.splice(2, 1, '总金额')
         this.companyRank = this.companyRankArr.map(e => {
           return {
-            name: e.name,
-            value: e.ext1
+            name: e.deptName,
+            value: e.amount
           }
         }).sort((a, b) => { return b.value - a.value })
       }
+
     },
 
 
     async getData() {
       this.loading = true
       let params = this.formInline
-      this.setTrendAnalysis()
-      let data = await statAnalysis(params)
-      console.log(data);
+      let { data } = await statAnalysis(params)
+      let res = await trendAnalysis(params)
+      this.setTrendAnalysis(res.data)
+
+      // 调度任务
+      this.basicInfo[0].children[0].num1 = data.basicInfo.ddTotalCount
+
+      this.basicInfo[0].children[1].num1 = data.basicInfo.ddGzCount
+      this.basicInfo[0].children[1].num2 = data.basicInfo.ddGzCountYOY
+      this.basicInfo[0].children[1].num3 = data.basicInfo.ddGzCountMOM
+
+      this.basicInfo[0].children[2].num1 = data.basicInfo.ddSgCount
+      this.basicInfo[0].children[2].num2 = data.basicInfo.ddSgCountYOY
+      this.basicInfo[0].children[2].num3 = data.basicInfo.ddSgCountMOM
+
+
+      // 清障工单信息
+      this.basicInfo[1].children[0].num1 = data.basicInfo.totalCount
+      this.basicInfo[1].children[0].num2 = data.basicInfo.completedRate
+
+      this.basicInfo[1].children[1].num1 = data.basicInfo.completedCount
+      this.basicInfo[1].children[1].num2 = data.basicInfo.completedCountYOY
+      this.basicInfo[1].children[1].num3 = data.basicInfo.completedCountMOM
+
+      this.basicInfo[1].children[2].num1 = data.basicInfo.notCompletedCount
+      this.basicInfo[1].children[2].num2 = data.basicInfo.notCompletedCountYOY
+      this.basicInfo[1].children[2].num3 = data.basicInfo.notCompletedCountMOM
+
+      // 清障金额信息
+      this.basicInfo[2].children[0].num1 = data.basicInfo.totalAmount
+
+      this.basicInfo[2].children[1].num1 = data.basicInfo.zzAmount
+      this.basicInfo[2].children[1].num2 = data.basicInfo.zzAmountYOY
+      this.basicInfo[0].children[1].num3 = data.basicInfo.zzAmountMOM
+
+      this.basicInfo[2].children[2].num1 = data.basicInfo.shAmount
+      this.basicInfo[2].children[2].num2 = data.basicInfo.shAmountYOY
+      this.basicInfo[2].children[2].num3 = data.basicInfo.shAmountMOM
+
+      // 清障里程信息
+      this.basicInfo[3].children[0].num1 = data.basicInfo.totalMileage
+
+      this.basicInfo[3].children[1].num1 = data.basicInfo.zzMileage
+      this.basicInfo[3].children[1].num2 = data.basicInfo.zzMileageYOY
+      this.basicInfo[3].children[1].num3 = data.basicInfo.zzMileageMOM
+
+      this.basicInfo[3].children[2].num1 = data.basicInfo.shMileage
+      this.basicInfo[3].children[2].num2 = data.basicInfo.shMileageYOY
+      this.basicInfo[3].children[2].num3 = data.basicInfo.shMileageMOM
+
+      // 清障救援服务质效情况-自主救援
+
+      this.efficiency[0].children[0].num1 = data.efficiency.zz10MinuteDepartureCount
+      this.efficiency[0].children[0].num2 = data.efficiency.zz10MinuteDepartureRateYOY
+      this.efficiency[0].children[0].num3 = data.efficiency.zz10MinuteDepartureRateMOM
+
+
+      this.efficiency[0].children[1].num1 = data.efficiency.zz40MinuteReachCount
+      this.efficiency[0].children[1].num2 = data.efficiency.zz40MinuteReachRateYOY
+      this.efficiency[0].children[1].num3 = data.efficiency.zz40MinuteReachRateMOM
+
+      this.efficiency[0].children[2].num1 = data.efficiency.zzAvgOperTime
+      this.efficiency[0].children[2].num2 = data.efficiency.zzAvgOperTimeYOY
+      this.efficiency[0].children[2].num3 = data.efficiency.zzAvgOperTimeMOM
+
+      this.efficiency[0].children[3].num1 = data.efficiency.zzAvgApproveTime
+      this.efficiency[0].children[3].num2 = data.efficiency.shAvgOperTimeYOY
+      this.efficiency[0].children[3].num3 = data.efficiency.shAvgOperTimeMOM
+
+      // 清障救援服务质效情况-社会救援
+      this.efficiency[1].children[0].num1 = data.efficiency.shAvgOperTime
+      this.efficiency[1].children[0].num2 = data.efficiency.shAvgOperTimeYOY
+      this.efficiency[1].children[0].num3 = data.efficiency.shAvgOperTimeMOM
+
+      this.efficiency[1].children[1].num1 = data.efficiency.shAvgApproveTime
+      this.efficiency[1].children[1].num2 = data.efficiency.shAvgApproveTimeYOY
+      this.efficiency[1].children[1].num3 = data.efficiency.shAvgApproveTimeMOM
+
+      this.companyRankArr = data.companyRankings
+
+      this.handleTabs(1)
+
+
       this.loading = false
 
     },
@@ -676,6 +777,7 @@ export default {
         flex: 1;
         margin-right: 15px;
         padding: 15px;
+        height: 100%;
         // height: 140px;
         box-sizing: border-box;
         border-radius: 4px 4px 4px 4px;
@@ -700,6 +802,7 @@ export default {
 
           .item_label_percentage {
             display: flex;
+            line-height: 20px;
 
             .text_red {
               color: #FF2E2E;
@@ -766,6 +869,7 @@ export default {
           text-align: left;
           font-style: normal;
           text-transform: none;
+          display: flex,
         }
       }
     }
