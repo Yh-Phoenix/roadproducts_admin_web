@@ -443,7 +443,7 @@ export default {
 
 
       if (this.ruleForm.isRecover == 0 || this.ruleForm.isRecover == 1) {
-        arr = this.documentList.filter(t => t.compensationMethodChild != 2 && t.isRecover)
+        arr = this.documentList.filter(t => t.compensationMethodChild != 2)
       }
 
 
