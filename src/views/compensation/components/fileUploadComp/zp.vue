@@ -60,7 +60,7 @@
           <div class='img_title' v-else>4、公路路产损坏特写照片（测量照片）</div>
           <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg" :filesList="ruleForm.images4"
             :different="'images4'" :isChange="true" :objParams="{ newStyle: true }"></upload>
-          <div class='img'>请上传到达照片，至少上传一张</div>
+          <div class='img'>请上传到达照片，至少上传三张</div>
         </div>
 
       </section>
