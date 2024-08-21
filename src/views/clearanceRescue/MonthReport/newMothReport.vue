@@ -83,9 +83,8 @@
         <div class="export_btn" style="float: right;margin-bottom: 10px;">
             <el-button type="primary" @click="handlerExport(0)">导出</el-button>
         </div>
-
         <el-table :data="table.datas" style="width: 100%;" lazy row-key="id" :load="loadFn"
-            :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
+            :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" v-loading="table.loading">
             <el-table-column prop="deptName" label="单位名称" align="left" width="170">
             </el-table-column>
 
@@ -277,6 +276,7 @@ export default {
 
     data() {
         return {
+            exportTimeType:null,
             isDelayRescueList: [
                 {
                     label: '是',
@@ -397,6 +397,7 @@ export default {
             this.$refs[formName].resetFields();
             this.params.createBeginTime = ''
             this.params.createEndTime = ''
+            this.exportTimeType = null
             this.params.statDateStr = null
             this.xcdate = []
             this.getData()
@@ -462,10 +463,14 @@ export default {
                 default:
                     break;
             }
-
-
-            this.download(`/statistics/qz/monthReportExportTemplate/${code}`, {
+            let exportParams = {
                 ...this.params
+            }
+            if(type == 1) exportParams.clearanceType = 2
+            if(type == 2) exportParams.clearanceType = 1
+            if(this.params.timeType == 'CUSTOM' && this.exportTimeType) exportParams.timeType = this.exportTimeType
+            this.download(`/statistics/qz/monthReportExportTemplate/${code}`, {
+                ...exportParams
             }, `${title}.xlsx`)
         },
 
@@ -520,6 +525,7 @@ export default {
 
 
         async getData() {
+            this.table.loading = true
             let timeType1 = null
             if(this.xcdate && this.xcdate[0] && !this.xcdate[1]){
                 timeType1 = 'YEAR'
@@ -536,18 +542,26 @@ export default {
                 this.params.statDateStr =this.xcdate[0]+'-'+this.xcdate[1]
                 this.title = `${this.xcdate[0]}年${this.xcdate[1]}月清障救援情况统计月报`
             }
+            if(this.params.timeType == 'MONTH'){
+                let time = moment(new Date()).format('yyyy-MM').split('-')
+                this.title = `${time[0]}年${time[1]}月清障救援情况统计月报`
+            }
             if(this.params.timeType =='YEAR' && !this.xcdate[0]) this.title=`${moment(new Date()).format('yyyy')}年清障救援情况统计月报`
             let bodyData = {
                 ...this.params,
                 groupByColumn: 'company_id'
             }
-            if(timeType1) bodyData.timeType = timeType1
+            if(timeType1) {
+                bodyData.timeType = timeType1
+                this.exportTimeType  = timeType1
+            }
             let { data } = await monthTotalStat(bodyData)
             data?.map(t => {
                 t.hasChildren = t.deptId ? true : false
                 t.id = uuid()
             })
             this.table.datas = data
+            this.table.loading = false
         }
 
     },

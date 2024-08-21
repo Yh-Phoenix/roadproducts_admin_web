@@ -302,8 +302,8 @@ export default {
 
 
         // 如果当事人名为空 那就用基础数据里面的
-        if (!this.ruleForm.inners[0].dsr || !this.ruleForm.inners[0].dsr.name) {
-          this.ruleForm.inners[0].dsr = res.data.baseData
+        if (!this.ruleForm.inners[0].dsr) {
+          // this.ruleForm.inners[0].dsr = res.data.baseData
 
 
           res.data.baseData?.dsrList?.map((t,i) => {
@@ -314,6 +314,7 @@ export default {
               xsz1: [],
               xsz2: [],
             }
+            
           })
         }
 

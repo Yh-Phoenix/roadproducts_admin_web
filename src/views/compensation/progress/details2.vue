@@ -5,7 +5,7 @@
                 <div class="tab_item" @click="tabClick(item)"
                     :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : !item.isClick ? '#d2cece' : '#fff' }"
                     v-for="(item, i) in tabsList" :key="item.id"
-                    v-show="(ruleForm.isRecover != 1) || item.label != '缴费' || (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0)">
+                    v-show="(ruleForm.isEscape == 0 && ruleForm.isRecover != 1) || item.label != '缴费' || (ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0)">
                     {{
         item.label }}</div>
             </div>
@@ -40,7 +40,6 @@
                     <el-col :span="6">
                         事件编号： {{ ruleForm.eventNumber }}
                     </el-col>
-
                 </el-row>
 
                 <el-row style="margin: 0 35px 15px;">
@@ -59,40 +58,13 @@
                 </el-row>
 
                 <el-row style="margin: 0 35px 15px;">
-                    <el-col :span="6">
-                        事件定性： {{ ruleForm.isEscape == 1 ? '逃逸' : '路赔' }}
-                    </el-col>
-                    <el-col :span="6">
-                        赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
-        2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ?
-            '逃逸' : '' }}
-                    </el-col>
-                </el-row>
-
-                <el-row style="margin: 0 35px 15px;">
                     <el-col :span="18">
                         <div :title="ruleForm.accidentDesc">事件描述： {{ ruleForm.accidentDesc }}</div>
                     </el-col>
                 </el-row>
             </div>
 
-            <el-row v-if="ruleForm.payoutStatus != 1 && ruleForm.compensationMethod == 3"
-                style="display: flex;justify-content: center;">
-                <el-col :span="6">
-                    <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
-                        @tab-click="handleClick">
-                        <el-tab-pane
-                            :disabled="!isInfo && (![1].includes(Number(ruleForm.completeStatus)) || (ruleForm.completeStatus == 2 && ![1].includes(Number(ruleForm.acceptanceStatus))))"
-                            label="缴费" name="1"></el-tab-pane>
-
-                        <el-tab-pane
-                            :disabled="![1, 2].includes(Number(ruleForm.completeStatus1)) || (ruleForm.completeStatus1 == 2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus1)))"
-                            label="自行恢复" name="2"></el-tab-pane>
-                    </el-tabs>
-                </el-col>
-            </el-row>
-
-            <!-- <div class="card" style="padding: 25px;" v-if="isInfo">
+            <div class="card" style="padding: 25px;" v-if="isInfo">
                 <el-form-item label="是否逃逸" prop="isEscape">
                     <el-radio v-model="ruleForm.isEscape" disabled label="1">是</el-radio>
                     <el-radio v-model="ruleForm.isEscape" disabled label="0">否</el-radio>
@@ -101,18 +73,9 @@
                     <el-radio v-model="ruleForm.isRecover" disabled label="0">缴费</el-radio>
                     <el-radio v-model="ruleForm.isRecover" disabled label="1">自行恢复</el-radio>
                 </el-form-item>
-            </div> -->
-
-            <div class="card" v-if="ruleForm.compensationMethod == 3">
-                <div class="title">路产损失清单</div>
-                <div style="padding: 0 25px 25px">
-                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
-                        :columns="lossesColumns" :data="lossesInfoData" showFooter :footerMethod="footerMethod">
-
-                    </vxe-grid>
-                </div>
             </div>
-            <div class="card" v-else>
+
+            <div class="card">
                 <div class="title">路产损失清单</div>
                 <div style="padding: 0 25px 25px">
                     <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns"
@@ -285,46 +248,8 @@ import pdf from 'vue-pdf'
 import moment from 'moment';
 export default {
     components: { VueOfficeDocx, VueOfficeExcel, pdf },
-    watch: {
-        'ruleForm.compensationMethod': {
-            deep: true,
-            handler(newValue, oldValue) {
-                // 由于isRecover字段已经删掉了  需要根据新增的compensationMethod(赔偿方式)去加一个isRecover
-                let currentiIsRecover = '0'
-                switch (newValue) {
-                    case '1':
-                        currentiIsRecover = '0'
-                        break;
-                    case '2':
-                        currentiIsRecover = '1'
-                        break;
-                    case '3':
-                        // 缴费及自行恢复-缴费
-                        if (this.ruleForm.compensationMethodChild == 1) {
-                            currentiIsRecover = '0'
-                        } else if (this.ruleForm.compensationMethodChild == 2) {
-                            // 缴费及自行恢复-自行恢复
-                            currentiIsRecover = '1'
-                        }
-
-                        break;
-
-                    default:
-                        break;
-                }
-
-                this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
-
-
-            },
-        },
-
-
-    },
-
     data() {
         return {
-            lossesInfoData: [],
             allDoc: {},
             parmas: {
                 id: '',
@@ -399,40 +324,7 @@ export default {
                     align: "center",
                 },
             ],
-            lossesColumns: [
-                { type: "seq", title: "序号", align: "center", width: 60 },
-                {
-                    title: "名字",
-                    field: "name",
-                    align: "center",
-                },
-                {
-                    title: "单位",
-                    field: "unit",
-                    align: "center",
-                },
-                {
-                    title: "单价",
-                    field: "unitPrice",
-                    align: "center",
-                },
-                {
-                    title: "数量",
-                    field: "recoveryCount",
-                    align: "center",
-                },
-                {
-                    title: "位置",
-                    field: "no",
-                    align: "center",
-                },
-                {
-                    title: "总价(元)",
-                    field: "subtotal",
-                    align: "center",
-                },
-            ],
-            footerData: [["", "合计", "", "", "", "", ""]],
+            footerData: [["合计", "", "", "", "", ""]],
             // 缴费文书列表
             documentList: [
                 {
@@ -444,11 +336,10 @@ export default {
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
-                    isEscape: true,
+                    isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow: false,
-                    compensationMethod: [1, 2]
+                    isShow: false
                 },
                 {
                     code: "new_zfyj",
@@ -459,11 +350,10 @@ export default {
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
-                    isEscape: true,
+                    isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow: false,
-                    compensationMethod: [1, 2]
+                    isShow: false
                 },
                 {
                     code: "new_tyjl",
@@ -502,12 +392,10 @@ export default {
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
-                    isEscape: true,
+                    isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow: false,
-                    compensationMethod: [1, 2]
-
+                    isShow: false
                 },
                 {
                     code: "new_pcxy",
@@ -518,12 +406,10 @@ export default {
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
-                    isEscape: true,
+                    isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow: false,
-                    compensationMethod: [1, 2]
-
+                    isShow: false
                 },
                 {
                     code: "new_hftzd",
@@ -548,11 +434,10 @@ export default {
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
-                    isEscape: true,
+                    isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow: false,
-                    compensationMethod: [2]
+                    isShow: false
                 },
                 {
                     code: "new_hfzz",
@@ -563,12 +448,10 @@ export default {
                     // 是否是自行恢复
                     isRecovery: true,
                     // 是否逃逸
-                    isEscape: true,
+                    isEscape: false,
                     // 验收审核
                     isAcceptance: false,
-                    isShow: false,
-                    compensationMethod: [2]
-
+                    isShow: false
                 },
                 {
                     code: "new_hfysd",
@@ -593,13 +476,12 @@ export default {
                     // 是否是自行恢复
                     isRecovery: false,
                     // 是否逃逸
-                    isEscape: true,
+                    isEscape: false,
                     // 验收审核
                     isAcceptance: false,
                     // tab切换的缴费
                     tabPay: true,
-                    isShow: false,
-                    compensationMethod: [1]
+                    isShow: false
                 }
             ],
             columns2: [
@@ -680,7 +562,6 @@ export default {
         };
     },
     computed: {
-
         // 处理文书显示问题
         currentDocList() {
             let arr = this.documentList.filter(t => t.isShow)
@@ -689,47 +570,34 @@ export default {
             if (!this.isInfo) {
 
                 // tab切换的缴费
-                // if (this.activeName == 'payment') {
-                //     arr = this.documentList.filter(t => t.tabPay)
-                //     return arr
-                // }
-                // // 验收审核
-                // if (this.activeName == 'acceptance') {
-                //     arr = this.documentList.filter(t => t.isAcceptance)
-                //     return arr
-                // }
-
-                // 逃逸且不是 【缴费及自行恢复】
-                if (this.ruleForm.isEscape == 1 & this.ruleForm.compensationMethod != 3) {
-                    arr = this.documentList.filter(t => t.isEscape && !t.compensationMethod)
-                    // 逃逸-缴费
-                    if (this.ruleForm.compensationMethod == 1) {
-                        arr = this.documentList.filter(t => t.isEscape && t.compensationMethod?.includes(1))
-                    }
-                    // 逃逸-自行恢复
-                    if (this.ruleForm.compensationMethod == 2) {
-                        arr = this.documentList.filter(t => t.isEscape && t.compensationMethod?.includes(2))
-                    }
+                if (this.activeName == 'payment') {
+                    arr = this.documentList.filter(t => t.tabPay)
                     return arr
                 }
-
+                // 验收审核
+                if (this.activeName == 'acceptance') {
+                    arr = this.documentList.filter(t => t.isAcceptance)
+                    return arr
+                }
+                // 逃逸
+                if (this.ruleForm.isEscape == 1) {
+                    arr = this.documentList.filter(t => t.isEscape)
+                    return arr
+                }
                 // 缴费
-                if (this.ruleForm.isRecover == 0 && this.ruleForm.isEscape != 1) {
+                if (this.ruleForm.isRecover == 0) {
                     arr = this.documentList.filter(t => t.isRecover)
-
-                    // 如果是缴费及自行恢复 需要过滤掉票据   不然在 缴费及自行恢复-缴费阶段 中会出现
-                    if (this.ruleForm.compensationMethod == 3) {
-                        arr = arr.filter(t => t.code != 'new_pjfyj')
+                      // 如果是办结的缴费 就不需要显示
+                      if (this.ruleForm.completeStatus==1) {
+                        arr = arr.filter(t=>t.code!='new_pjfyj')
                     }
-
                     return arr
                 }
                 // 自行恢复
-                if (this.ruleForm.isRecover == 1 && this.ruleForm.isEscape != 1) {
+                if (this.ruleForm.isRecover == 1) {
                     arr = this.documentList.filter(t => t.isRecovery)
                     return arr
                 }
-
             }
 
             return arr
@@ -754,38 +622,9 @@ export default {
             this.isInfo = true
         }
         this.getData()
-
     },
 
     methods: {
-        setLossesInfoData() {
-            let arr = []
-            arr = this.ruleForm.isRecover == 0 ? this.ruleForm.paymentLosses : this.ruleForm.isRecover == 1 ? this.ruleForm.selfRecoverLosses : []
-            this.lossesInfoData = JSON.parse(JSON.stringify(arr))
-
-            let lossesDataList = this.ruleForm.compensationMethod != 3 ? this.ruleForm.lossesInfoList : this.lossesInfoData
-            //   处理清单总计
-            let num = 0;
-            lossesDataList?.map((t) => {
-                num += Number(t.subtotal);
-            });
-            this.footerData[0][6] = num + '元';
-        },
-        // 导航栏改变
-        handleClick(tab, e) {
-            this.ruleForm.compensationMethodChild = tab.name
-            let currentiIsRecover = '0'
-            // 缴费及自行恢复-缴费
-            if (tab.name == 1) {
-                currentiIsRecover = '0'
-            } else if (tab.name == 2) {
-                // 缴费及自行恢复-自行恢复
-                currentiIsRecover = '1'
-            }
-
-            this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
-            this.setLossesInfoData()
-        },
         tabClick(e) {
             if (!e.isClick) return
             this.activeName = e.id
@@ -817,8 +656,6 @@ export default {
 
 
                     this.parmas.id = this.ruleForm.id;
-                    this.parmas.compensationMethodChild = this.ruleForm.compensationMethodChild;
-                    this.parmas.compensationMethod = this.ruleForm.compensationMethod;
 
 
                     // 1-路赔办结、2-路赔缴费、3-路赔验收
@@ -867,7 +704,7 @@ export default {
             if (data.completeStatus == 1) {
                 this.tabsList[0].isClick = true
             } else {
-                if (data.acceptanceStatus == 1 || data.acceptanceStatus1 == 1) {
+                if (data.acceptanceStatus == 1) {
                     this.activeName = 'acceptance'
                     this.tabsList[1].isClick = true
                 }
@@ -885,15 +722,7 @@ export default {
             this.ruleForm.isEscape = data.isEscape || '0'
             // 是否自行恢复
             this.ruleForm.isRecover = data.isRecover || '0'
-            this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
-            this.ruleForm.compensationMethod = this.ruleForm.compensationMethod || '1'
 
-            // 改变单选框
-            if (this.ruleForm.completeStatus1 == 1 || this.ruleForm.acceptanceStatus1 == 1) {
-                this.ruleForm.compensationMethodChild = '2'
-            }
-
-            this.setLossesInfoData()
             if (data.doc) {
                 let doc = data.doc
 
@@ -930,7 +759,12 @@ export default {
                 }
             }
 
-
+            //   处理清单总计
+            let num = 0;
+            this.ruleForm.lossesInfoList?.map((t) => {
+                num += Number(t.subtotal);
+            });
+            this.footerData[0][5] = num + '元';
             this.loading = false
 
         },
@@ -1014,11 +848,6 @@ export default {
 
 
 <style lang="scss" scoped>
-.compensation_method_tabs ::v-deep .el-tabs__nav-scroll {
-    display: flex;
-    justify-content: center;
-}
-
 // 在线编辑弹窗样式
 .process_orders_dialog ::v-deep .el-dialog__body {
     padding: 15px 35px;
