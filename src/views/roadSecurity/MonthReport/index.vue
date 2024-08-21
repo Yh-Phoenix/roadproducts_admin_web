@@ -1,9 +1,8 @@
-<!-- 路赔月报 -->
 <template>
     <div>
         <el-form :inline="true" ref="ruleForm" :model="formInline">
-            <el-form-item label="单位名称" prop="companyDesc">
-                <el-select v-model="formInline.companyId" placeholder="请选择单位名称" clearable>
+            <el-form-item label="单位名称">
+                <el-select v-model="formInline.companyId" placeholder="请选择单位名称" clearable @change="deptTreeChange">
                     <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
                     </el-option>
                 </el-select>
@@ -21,17 +20,20 @@
                     placeholder="选择年份">
                 </el-date-picker>
             </el-form-item>
-            <el-form-item label="月份" prop="companyDesc">
-                <el-date-picker v-model="month" type="month" value-format="yyyy-MM" placeholder="请选择" @change="monthChange"
-                    :picker-options="pickerOptions">
-                </el-date-picker>
+            <el-form-item label="月份">
+                <el-select v-model="xcdate[1]" placeholder="请选择月份">
+                    <el-option v-for="(item,index) in monthList" :label="item.label" :value="item.value"></el-option>
+                </el-select>
             </el-form-item>
             <el-form-item>
-                <el-button type="primary" @click="handleQuery">查询</el-button>
+                <el-button type="primary" @click="getData">查询</el-button>
             </el-form-item>
-            <!-- <el-form-item>
-            <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item> -->
+            <el-form-item>
+                <el-button @click="resetForm">重置</el-button>
+            </el-form-item>
+            <el-form-item>
+                <el-button type="primary" @click="exportDoc('xc_month_report')">导出</el-button>
+            </el-form-item>
         </el-form>
         <div v-loading="loading">
             <h2 style="text-align: center;">{{ tableTitle||'' }}</h2>
@@ -147,28 +149,113 @@
                 </el-table-column>
             </el-table>
         </div>
+        <!-- 弹窗 -->
+        <el-dialog :title="title" :visible.sync="dialogVisible" width="80%" :before-close="handleClose">
+            <!-- 常规+机动+专项 -->
+            <PatrolTable :Title="title" :TypeData="typeData" :partoltype="partolType" :formInLine="formInline" v-if="dialogType == 'xc'" />
+            <!-- 调度 -->
+            <div v-if="dialogType == 'ddxc'" v-loading="ddLoading">
+                <div style="display: flex;justify-content: flex-end;">
+                    <el-button type="primary" @click="exportDoc('xc_month_by_type')">导出</el-button>
+                </div>
+                <h2 class="header_title">{{ title || '' }}</h2>
+                <el-table :data="typeData" style="width: 100%" :header-cell-style="dispatchStyle" 
+                 :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+                  row-key="id"   lazy
+                  :load="changeExpandDd">
+                    <el-table-column prop="deptName"  align="center" width="180">
+                        <template slot="header">
+                            <div style="justify-content: center; align-items: center;display: flex;width: 100%;">单位名称</div>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="orderCount" label="调度任务数（项）" align="center">
+                    </el-table-column>
+                    <el-table-column label="巡查任务数（项）" align="center">
+                        <el-table-column prop="name" label="" align="center">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.totalCount }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="其中已开始巡查任务数">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.startedCount }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="其中未开始巡查任务数">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.notStartedCount }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="巡查率（%）">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.patrolRate }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="其中已完成巡查任务数（项）">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.completedCount }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="其中未完成巡查任务数（项）">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.notCompletedCount }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="完成率（%）">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.completedRate }}</span>
+                            </template>
+                        </el-table-column>
+                    </el-table-column>
+                    <el-table-column prop="date" label="巡查任务里程（公里）" align="center">
+                        <el-table-column prop="name" label="" align="center">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.totalMileage }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="其中已完成巡查任务里程">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.completedMileage }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column align="center" class="origin" label="其中未完成巡查任务里程">
+                            <template slot-scope="scope">
+                                <span>{{ scope.row.notCompletedMileage }}</span>
+                            </template>
+                        </el-table-column>
+                    </el-table-column>
+                </el-table>
+            </div>
+        </el-dialog>
     </div>
+
 </template>
 <script>
-import { getDeptListByUser } from '@/api/common.js'
+import PatrolTable from './patrolTable.vue'
+import { monthTotalStat, monthStatByType } from '@/api/roadSecurity/anaysis.js'
+import { getDeptListByUser, getDepartmentList } from '@/api/common.js'
 import moment from 'moment'
+import { uuid } from '@/utils/utils'
 export default {
     data() {
-        const that = this
         return {
-            // 获取日期选择 只能选择当前日期之前的年份数据
-            yearPickerOptions: {
-                disabledDate(date) {
-                    const currentDate = new Date(); // 获取当前日期
-                    return date.getTime() > currentDate.getTime(); // 返回是否禁用该日期
-                }
-            },
+            xcdate:[],
+            partolType:null,//巡查类型
+            ddLoading:false,
+            loading:false,
+            typeData:[],//分项表数据
+            // 联级选择器的key
+            cascaderKey: 0,
+            deplist: [],//公司列表
+            orgList: [],//部门列表
+            dialogType: '',//弹窗内容
+            tableData: [],//表格数据
             // 查询条件
             formInline: {
                 companyId: null,
-                timeType: null,
-                // statDateStr: moment(new Date().getTime() - (30 * 24 * 60 * 60 * 1000)).format('yyyy-MM'),
-                statDateStr: null,
+                deptId: null,
+                timeType: 'MONTH',
+                statDateStr: moment(new Date()).format('yyyy-MM'),
                 isReport: true
             },
             title: "",//弹窗标题
@@ -412,10 +499,6 @@ export default {
         }
     },
     mounted() {
-        console.log(this.$store.getters.userInfo);
-        // if (this.$store.getters.userInfo.dept.type == 0) {
-        //     this.formInline.companyId = this.$store.getters.userInfo.dept.deptId
-        // }
         getDeptListByUser().then(
             res => {
                 this.deplist = res.data
@@ -425,185 +508,17 @@ export default {
         this.xcdate[0] = time[0]
         this.xcdate[1] = time[1]
         this.getData()
-        this.formInline.timeType = 'MONTH'
     },
-    methods: {
-        async getData() {
-            this.table.loading = true
-            await getDeptListByUser({ deptId: this.formInline.companyId }).then(res => {
-                let arr = []
-                if (this.year) {
-                    this.timeType = 'year'
-                    this.formInline.statDateStr = this.year
-                    arr = [this.year, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-                }
-                if (this.month) {
-                    this.timeType = 'month'
-                    this.formInline.statDateStr = this.month
-                    arr = this.month.split('-')
-                }
-
-                // 如果是系统账号或者是交控集团账号 第一行展示集团信息
-                if (this.$store.getters.userInfo.dept.type == 0||this.$store.getters.userInfo.dept.deptId==99) {
-                    let dept = {
-                        ...res.data[0],
-                        // deptName: '山西交通控股集团有限公司',
-                        deptName: '集团',
-                        deptId: 0
-                    }
-                    res.data.unshift(dept)
-                }
-                // 选择年份总数组
-                let totalArr = []
-                let monthList = [
-                    {
-                        month: '一月',
-                        id: '01'
-                    },
-                    {
-                        month: '二月',
-                        id: '02'
-                    },
-                    {
-                        month: '三月',
-                        id: '03'
-                    },
-                    {
-                        month: '四月',
-                        id: '04'
-                    },
-                    {
-                        month: '五月',
-                        id: '05'
-                    },
-                    {
-                        month: '六月',
-                        id: '06'
-                    },
-                    {
-                        month: '七月',
-                        id: '07'
-                    },
-                    {
-                        month: '八月',
-                        id: '08'
-                    },
-                    {
-                        month: '九月',
-                        id: '09'
-                    },
-                    {
-                        month: '十月',
-                        id: '10'
-                    },
-                    {
-                        month: '十一月',
-                        id: '11'
-                    },
-                    {
-                        month: '十二月',
-                        id: '12'
-                    },
-                ]
-                    res.data.forEach((item, index) => {
-                        item.date = this.formInline.statDateStr
-                        if (this.year && !this.month) {
-                            let startArr = res.data.slice(index,index+1)
-                            monthList.map((item1,index1)=>{
-                                totalArr.push({...startArr[0],title:arr[0] + '年' + item1.id + '月巡查情况月报表'})
-                            })
-                        } else {
-                            item.title = arr[0] + '年' + arr[1] + '月巡查情况月报表'
-                        }
-                    })
-                    if(this.year && !this.month){
-                        this.table.datas = totalArr
-                    }else{
-                        this.table.datas = res.data
-                    }
-                    this.table.loading = false
-        }
-            )
-    },
-    handleQuery() {
-        this.getData()
-    },
-    // 操作查看
-    handleDetail(e) {
-        let date = null
-        if(this.year && !this.month){
-            let startStr = e.title.slice(0,4)
-            let endStr = e.title.slice(5,7)
-            date = startStr + '-' + endStr
-        }else{
-            date = e.date
-        }
-        this.$router.push({
-            path: `/roadSecurity/MonthReport/print?companyId=${e.deptId}&date=${date}&status=0&companyName=${e.deptName}`
-        })
-    },
-    // 操作打印
-    toPages(e) {
-        let date = null
-        if(this.year && !this.month){
-            let startStr = e.title.slice(0,4)
-            let endStr = e.title.slice(5,7)
-            date = startStr + '-' + endStr
-        }else{
-            date = e.date
-        }
-        this.$router.push({
-            path: `/roadSecurity/MonthReport/print?companyId=${e.deptId}&date=${date}&status=1&companyName=${e.deptName}`
-        })
-    },
-    // 操作导出
-    downloadDoc(e) {
-        const param = {
-            ...this.formInline,
-            companyId: e.deptId,
-
-        };
-        if(this.year && !this.month){
-            let startStr = e.title.slice(0,4)
-            let endStr = e.title.slice(5,7)
-            param.timeType = 'MONTH',
-            param.statDateStr = startStr + '-' + endStr
-        }
-        this.download('/roadProducts/tReportRoadInfo/export', {
-            ...param
-        }, `巡查信息.xlsx`)
-    },
-    // 操作月统计表查看
-    lookUp(e) {
-        let date = null
-        if(this.year && !this.month){
-            let startStr = e.title.slice(0,4)
-            let endStr = e.title.slice(5,7)
-            date = startStr + '-' + endStr
-        }else{
-            date = e.date
-        }
-        this.$router.push({
-            path: `/roadSecurity/MonthReport/monthStatist?companyId=${e.deptId}&date=${date}&companyName=${e.deptName}`
-        })
-    },
-    // 年份改变
-    yearChange(e) {
-        this.month = null
-        this.formInline.timeType ='YEAR'
-        this.formInline.statDateStr = e
-    },
-    // 月份改变
-    monthChange(e){
-        this.formInline.timeType ='MONTH'
-        this.formInline.statDateStr = e
-    }
-},
 }
 </script>
-<style scoped lang="scss">
-.click-sapn {
-    color: #3783F5;
-    cursor: pointer;
+<style lang="scss" scoped>
+.header_title {
+    text-align: center;
+}
+ ::v-deep .el-table--border .el-table__cell:first-child .cell{
+    display: flex;
+}
+::v-deep .el-date-editor.el-input{
+    width: 8vw;
 }
 </style>

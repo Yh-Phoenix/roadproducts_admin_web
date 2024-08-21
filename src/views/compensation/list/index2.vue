@@ -168,7 +168,6 @@
       row.isEscape == 1 || row.isRecover == 1 && row.isRectifyAbility == 1 ? '-' : [1, 2, '1',
         '2'].includes(row.payoutStatus) ? '已赔付' : '未赔付'
     }}</span>
-            </div>
           </template>
 
 
@@ -833,7 +832,7 @@ export default {
     // 缴费页面
     toPaymentView(data) {
 
-      if (data.isEscape == 1 || data.completeStatus != 2 || ![0, 3, '0', '3'].includes(data.payoutStatus) || (data.isRecover == 1 && data.isRectifyAbility != 0) ) {
+      if (data.isEscape == 1 || data.completeStatus != 2 || ![0, 3, '0', '3'].includes(data.payoutStatus) || (data.isRecover == 1 && data.isRectifyAbility != 0)) {
         return
       }
       this.$router.push({
@@ -982,7 +981,7 @@ export default {
 
 
     // 复选框选中方法
-    checkboxChange(e, row=undefined) {
+    checkboxChange(e, row = undefined) {
       // e.row = row
       if (e.checked) {
         this.deleteList.push(e.row.id)

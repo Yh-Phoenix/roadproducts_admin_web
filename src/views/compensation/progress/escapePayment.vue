@@ -1200,27 +1200,27 @@ export default {
 
 
 
-        // 否则只保存路产损失清单
-        let params = {
-          id: this.ruleForm.id,
-          type: 1,
-          paymentLosses: this.lossesInfoListForm.paymentLosses,
-          selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
-          compensationMethod: this.ruleForm.compensationMethod,
-          compensationMethodChild: this.ruleForm.compensationMethodChild,
-          doc: this.ruleForm.doc,
-          status: 0,
-          claimAmount: this.totalCount
+      // 否则只保存路产损失清单
+      let params = {
+        id: this.ruleForm.id,
+        type: 1,
+        paymentLosses: this.lossesInfoListForm.paymentLosses,
+        selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
+        compensationMethod: this.ruleForm.compensationMethod,
+        compensationMethodChild: this.ruleForm.compensationMethodChild,
+        doc: this.ruleForm.doc,
+        status: 0,
+        claimAmount: this.totalCount
+      }
+      submitDoc(params).then(res => {
+        if (res.code == 200) {
+          this.$message.success('提交成功')
+          this.getData()
+          this.lossesInfoListDialog = false
+        } else {
+          this.$message.error('提交失败');
         }
-        submitDoc(params).then(res => {
-          if (res.code == 200) {
-            this.$message.success('提交成功')
-            this.getData()
-            this.lossesInfoListDialog = false
-          } else {
-            this.$message.error('提交失败');
-          }
-        })
+      })
 
     },
 
@@ -1239,7 +1239,8 @@ export default {
         type: 2,
         doc: this.ruleForm.doc,
         compensationMethod: this.ruleForm.compensationMethod,
-        compensationMethodChild: this.ruleForm.compensationMethodChild,
+        // 如果是逃逸-验收  且是缴费及自行恢复 只改一个状态(因为都放一起填报了)
+        compensationMethodChild: this.ruleForm.isEscape == 1 && this.ruleForm.compensationMethod == 3 ? 1 : this.ruleForm.compensationMethodChild,
         claimAmount: this.ruleForm.claimAmount,
         receivedAmount: this.ruleForm.receivedAmount,
         unreceivedAmount: this.ruleForm.unreceivedAmount,

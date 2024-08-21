@@ -82,7 +82,7 @@
         <h2 style="text-align: center;">{{title || ''}}</h2>
         <div class="export_btn" style="float: right;margin-bottom: 10px;">
             <el-button type="primary" @click="handlerExport(0)">导出</el-button>
-        </div>>
+        </div>
         <el-table :data="table.datas" style="width: 100%;" lazy row-key="id" :load="loadFn"
             :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" v-loading="table.loading">
             <el-table-column prop="deptName" label="单位名称" align="left" width="170">
