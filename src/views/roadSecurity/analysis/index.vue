@@ -57,7 +57,7 @@
             <div class="top_left">
                 <div class="c_header">
                     <HeaderTitle title="路网巡查基本情况"></HeaderTitle>
-                    <span class="c_h_look"  @click="lookBaseData">查看详情</span>
+                    <span class="c_h_look" @click="lookBaseData">查看详情</span>
                 </div>
                 <div class="t_l_box">
                     <div class="t_l_b_one">
@@ -65,73 +65,92 @@
                         <div class="dispatch_Order">
                             <div class="d_o_box">
                                 <h4 style="margin: 0;">总调度任务数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
-                                <div class="num_box">同比：<span class="num_compare" style="color:red;">93.21%<img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;"/></span></div>
-                                <div class="num_box">环比：<span class="num_compare" style="color:green;">93.21%<img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;"/></span></div>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.ddCount || 0}}</span>个</div>
+                                <div class="num_box">同比：<span class="num_compare" style="color:red;">{{baseData.ddCountYOY  || 0}}%<img
+                                            src="@/assets/icons/to-top-red.png"
+                                            style="width: 16px;height: 16px;" /></span></div>
+                                <div class="num_box">环比：<span class="num_compare" style="color:green;">{{baseData.ddCountMOM || 0}}%<img
+                                            src="@/assets/icons/to-top-green.png"
+                                            style="width: 16px;height: 16px;" /></span></div>
                             </div>
                             <div class="d_o_box">
                                 <h4 style="margin: 0;">调度巡查总工单数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
-                                <div class="num_box">同比：<span class="num_compare" style="color:red;">93.21%<img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;"/></span></div>
-                                <div class="num_box">环比：<span class="num_compare" style="color:green;">93.21%<img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;"/></span></div>
-                            </div>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.ddXcCount || 0 }}</span>个</div>
+                                <div class="num_box">同比：<span class="num_compare" style="color:red;">{{baseData.ddXcCountYOY|| 0}}%<img
+                                            src="@/assets/icons/to-top-red.png"
+                                            style="width: 16px;height: 16px;" /></span></div>
+                                <div class="num_box">环比：<span class="num_compare" style="color:green;">{{baseData.ddXcCountMOM|| 0}}%<img
+                                            src="@/assets/icons/to-top-green.png"
+                                            style="width: 16px;height: 16px;" /></span></div>
+                            </div>  
                         </div>
                         <div class="dispatch_Num">
+                            <div class="arrow"></div>
                             <div class="d_n_order">
                                 <h4 style="margin: 0;">未完结调度巡查工单数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.ddXcWwjCount || 0 }}</span>个</div>
                             </div>
                             <div class="d_n_order">
                                 <h4 style="margin: 0;">已完结调度巡查工单数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.ddXcYwjCount || 0 }}</span>个</div>
                             </div>
                         </div>
                     </div>
-                    <div class="t_l_b_one t_l_b_two">   
+                    <div class="t_l_b_one t_l_b_two">
                         <div class="little_title">巡查工单信息</div>
                         <div class="dispatch_Order">
                             <div class="d_o_box" style="width: 40%; padding:10px 8px;">
                                 <h4 style="margin: 0;">总巡查任务数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
-                                <div class="num_box">同比：<span class="num_compare" style="color:red;">93.21%<img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;"/></span></div>
-                                <div class="num_box">环比：<span class="num_compare" style="color:green;">93.21%<img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;"/></span></div>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.totalCount || 0}}</span>个</div>
+                                <div class="num_box">同比：<span class="num_compare" style="color:red;">{{baseData.totalCountYOY  || 0}}%<img
+                                            src="@/assets/icons/to-top-red.png"
+                                            style="width: 16px;height: 16px;" /></span></div>
+                                <div class="num_box">环比：<span class="num_compare" style="color:green;">{{baseData.totalCountMOM || 0}}%<img
+                                            src="@/assets/icons/to-top-green.png"
+                                            style="width: 16px;height: 16px;" /></span></div>
                             </div>
                             <div class="d_o_l_box">
                                 <h4 style="margin: 0;">完成率</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">52.36</span>%</div>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.completedRate || 0}}</span>%</div>
                             </div>
                             <div class="d_o_l_box">
                                 <h4 style="margin: 0;">巡查率</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">52.36</span>%</div>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.patrolRate || 0}}</span>%</div>
                             </div>
                         </div>
                         <div class="dispatch_Num">
+                            <div class="arrow"></div>
                             <div class="d_n_order">
-                                <h4 style="margin: 0;">未完成巡查任务数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
+                                <h4 style="margin: 0;">未开始巡查任务数</h4>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.wksCount || 0}}</span>个</div>
                             </div>
                             <div class="d_n_order">
-                                <h4 style="margin: 0;">已完成巡查任务数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
+                                <h4 style="margin: 0;">已开始巡查任务数</h4>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.yksCount || 0}}</span>个</div>
                             </div>
                         </div>
                     </div>
                     <div class="t_l_b_one">
                         <div class="little_title">巡查里程信息</div>
                         <div class="dispatch_Total">
-                            <h4 style="margin: 0;">调度巡查总工单数</h4>
-                            <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
-                            <div class="num_box">同比：<span class="num_compare" style="color:red;">93.21%<img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;"/></span></div>
-                            <div class="num_box">环比：<span class="num_compare" style="color:green;">93.21%<img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;"/></span></div>
+                            <h4 style="margin: 0;">总巡查里程数</h4>
+                            <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.totalMileage || 0}}</span>公里</div>
+                            <div class="num_box">同比：<span class="num_compare" style="color:red;">{{baseData.totalMileageYOY || 0}}%<img
+                                        src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" /></span>
+                            </div>
+                            <div class="num_box">环比：<span class="num_compare" style="color:green;">{{baseData.totalMileageMOM || 0}}%<img
+                                        src="@/assets/icons/to-top-green.png"
+                                        style="width: 16px;height: 16px;" /></span></div>
                         </div>
                         <div class="dispatch_Num">
-                            <div class="d_n_order" >
+                            <div class="arrow" style="left:20%"></div>
+                            <div class="d_n_order">
                                 <h4 style="margin: 0;">未完成巡查里程数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.wwcMileage || 0}}</span>公里</div>
                             </div>
                             <div class="d_n_order">
                                 <h4 style="margin: 0;">已完成巡查里程数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">120</span>个</div>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.ywcMileage || 0}}</span>公里</div>
                             </div>
                         </div>
                     </div>
@@ -139,7 +158,7 @@
             </div>
             <!-- 路网巡查各类型占比 -->
             <div class="top_right">
-                <HeaderTitle title="路网巡查各类型占比"></HeaderTitle>
+                <HeaderTitle title="路网巡查发现问题情况明细"></HeaderTitle>
                 <div id="sunEcharts"></div>
             </div>
         </div>
@@ -152,7 +171,8 @@
                     <div style="height: 100%;margin-right: 16px;">统计时间</div>
                     <el-radio v-model="radio" label="1">按月</el-radio>
                     <el-radio v-model="radio" label="2">按年</el-radio>
-                    <el-date-picker style="width: 100px;margin-right: 10px;" v-model="value3" type="year" placeholder="选择年">
+                    <el-date-picker style="width: 100px;margin-right: 10px;" v-model="value3" type="year"
+                        placeholder="选择年">
                     </el-date-picker>
                     <el-select v-model="form.region" placeholder="请选择月" style="width: 100px;margin-right: 10px;">
                         <el-option label="区域一" value="shanghai"></el-option>
@@ -170,15 +190,12 @@
                         <div @click="handleTabs(2)" :class="['tab', qzjytabs == 2 ? 'tab_s' : '']">总金额</div>
                     </div>
                 </div>
-                <AnaysisTable  :tableHeader="companyRankHeader" :tableData="companyRank" @enterList="enterCompanyList1"/>
+                <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
+                    @enterList="enterCompanyList1" />
             </div>
         </div>
-        <el-dialog
-            title="路网巡查基本情况"
-            :visible.sync="dialogShow"
-            width="80%"
-            >
-            <BaseData/>
+        <el-dialog title="路网巡查基本情况" :visible.sync="dialogShow" width="80%">
+            <BaseData />
         </el-dialog>
     </div>
 </template>
@@ -186,21 +203,21 @@
 <script>
 import moment from 'moment';
 import { getDeptList, getDeptListByUser } from '@/api/common.js'
-import { getStatList } from '@/api/roadSecurity/index.js'
-import { statTotal, statList } from '@/api/roadSecurity/anaysis.js'
+import { statAnalysis } from '@/api/roadSecurity/anaysis.js'
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
 import * as echarts from 'echarts'
 import AnaysisTable from '@/components/AnaysisTable'
 import BaseData from './components/baseData'
 export default {
-    components: { ParamsCard, HeaderTitle,AnaysisTable,BaseData },
+    components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData },
     data() {
         return {
-            form:{
-                region:null
+            baseData:{},//路网巡查基本情况
+            form: {
+                region: null
             },
-            dialogShow:false,
+            dialogShow: false,
             companyRankHeader: ['排名', '公司', '巡查率(%)'],
             colorArr: ['#2F7EF5', '#14C9C9', '#FAC858', '#FA9466'],
             param: {},
@@ -211,8 +228,6 @@ export default {
                 timeType: 'MONTH',
                 companyId: '', //公司id
                 orgId: '', //中队id
-                // year: moment(new Date()).format("YYYY"),
-                // month: moment(new Date()).format('MM')
             },
             //公司类型数据 
             companyTypeList: null,
@@ -228,7 +243,6 @@ export default {
     mounted() {
         this.getDptData()
         this.getData()
-        this.drawSunEcharts()
         this.drawBarEcharts()
         let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
         if (flag == -1) {
@@ -245,118 +259,75 @@ export default {
 
     methods: {
         // 基本情况弹窗
-        lookBaseData(){
+        lookBaseData() {
             this.dialogShow = true
         },
-        // 旭日图
-        drawSunEcharts() {
+        // 路网巡查发现问题情况明细
+        drawSunEcharts(data) {
+            let overOrderArr = [
+                { 
+                    name:'未完结工单',
+                    value:data.notCompletedCount
+                },
+                {
+                    name:'已完结工单',
+                    value:data.completedCount
+                }
+            ]
+            let positionOrderArr = [
+                {
+                    name:'发现问题工单',
+                    value:data.abnormalCount
+                },
+                {
+                    name:'未发现问题工单',
+                    value:data.normalCount
+                }
+            ]
             let chartDom = document.getElementById('sunEcharts');
             let myChart = echarts.init(chartDom);
-
-            let data = [
-                {
-                    name: '常规巡查',
-                    children: [
-                        {
-                            name: '已完结工单',
-                            value: 15,
-                            children: [
-                                {
-                                    name: '发现问题工单数',
-                                    value: 2
-                                },
-                                {
-                                    name: '未发现问题工单数',
-                                    value: 5,
-                                },
-                            ]
-                        },
-                        {
-                            name: '未完结工单',
-                            value: 15,
-                        },
-                    ]
-                },
-                {
-                    name: '调度巡查',
-                    children: [
-                        {
-                            name: '已完结工单',
-                            value: 15,
-                            children: [
-                                {
-                                    name: '发现问题工单数',
-                                    value: 2
-                                },
-                                {
-                                    name: '未发现问题工单数',
-                                    value: 5,
-                                },
-                            ]
-                        },
-                        {
-                            name: '未完结工单',
-                            value: 15,
-                        },
-                    ]
-                },
-                {
-                    name: '机动巡查',
-                    children: [
-                        {
-                            name: '已完结工单',
-                            value: 15,
-                            children: [
-                                {
-                                    name: '发现问题工单数',
-                                    value: 2
-                                },
-                                {
-                                    name: '未发现问题工单数',
-                                    value: 5,
-                                },
-                            ]
-                        },
-                        {
-                            name: '未完结工单',
-                            value: 15,
-                        },
-                    ]
-                },
-                {
-                    name: '专项巡查',
-                    children: [
-                        {
-                            name: '已完结工单',
-                            value: 15,
-                            children: [
-                                {
-                                    name: '发现问题工单数',
-                                    value: 2
-                                },
-                                {
-                                    name: '未发现问题工单数',
-                                    value: 5,
-                                },
-                            ]
-                        },
-                        {
-                            name: '未完结工单',
-                            value: 15,
-                        },
-                    ]
-                },
-            ];
             let option = {
-                series: {
-                    type: 'sunburst',
-                    data: data,
-                    radius: [0, '100%'],
-                    label: {
-                        rotate: 'radial',
-                        fontSize: 14, // 设置字体大小
+                tooltip: {
+                    trigger: 'item',
+                    formatter: '{a} <br/>{b}: {c} ({d}%)'
+                },
+                legend: {
+                    data: [
+                        '未完结工单',
+                        '已完结工单',
+                        '发现问题工单',
+                        '未发现问题工单'
+                    ],
+                    bottom:0,
+                },
+                series: [
+                    {
+                        type: 'pie',
+                        selectedMode: 'single',
+                        radius: [0, '50%'],
+                        center:['50%','40%'],
+                        label: {
+                            show:false,
+                            position: 'inner',
+                            fontSize: 14
+                        },
+                        labelLine: {
+                            show: false
+                        },
+                        data: overOrderArr,
+                        color: ['#FA9466','#14C9C9' ] // 按顺序设置颜色
+                    },
+                    {
+                        type: 'pie',
+                        radius: ['60%', '70%'],
+                        center:['50%','40%'],
+                        labelLine: {
+                            length: 30
+                        },
+                        data:positionOrderArr,
+                        color: ['#FAC858', '#2F7EF5'] // 按顺序设置颜色
                     }
-                }
+                ]
             };
             option && myChart.setOption(option);
         },
@@ -444,6 +415,11 @@ export default {
 
             this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
             this.param = param
+            const res = await statAnalysis({timeType:'YEAR',statDateStr:'2024'})
+            console.log(res,'@@@');
+            const {basicInfo,issues,companyRankings} = res.data
+            this.baseData = basicInfo
+            this.drawSunEcharts(issues)
         },
         handlePageChange({ currentPage, pageSize }) {
             this.table.page.currentPage = currentPage
@@ -493,7 +469,7 @@ export default {
                             border: 1px solid #E4E4E4;
                             width: 48%;
                             height: 130px;
-                            padding:10px 16px;
+                            padding: 10px 16px;
                         }
 
                         .d_o_l_box {
@@ -501,24 +477,42 @@ export default {
                             border: 1px solid #E4E4E4;
                             width: 28%;
                             height: 130px;
-                            padding:10px 8px;
+                            padding: 10px 8px;
                         }
                     }
 
                     .dispatch_Num {
+                        position: relative;
                         display: flex;
                         align-items: center;
-                        justify-content:space-evenly;
+                        justify-content: space-evenly;
                         padding: 10px 8px;
                         margin-top: 18px;
                         width: 100%;
                         height: 78px;
                         border-radius: 4px 4px 4px 4px;
                         border: 1px solid #E4E4E4;
+                        background-color: #fff;
+                        z-index:100;
+                        .arrow{
+                            display: inline-block;
+                            content: "";
+                            position: absolute;
+                            top: -8px; /* 箭头位置 */
+                            left: 80%; 
+                            width: 16px;
+                            height: 16px;
+                            transform: rotate(45deg);
+                            background-color: #fff;
+                            border:1px solid #E4E4E4;
+                            border-right: 1px solid transparent;
+                            border-bottom: 1px solid transparent;
+                            z-index: 0;
+                            }
                     }
 
                     .dispatch_Total {
-                        padding:10px 16px;
+                        padding: 10px 16px;
                         margin-top: 16px;
                         width: 100%;
                         height: 130px;
@@ -531,20 +525,23 @@ export default {
                     margin: 0 14px;
                 }
             }
-            .num_box{
+
+            .num_box {
                 display: flex;
                 align-items: center;
                 font-weight: 400;
                 font-size: 14px;
                 color: #999999;
                 margin: 6px 0;
-                .num{
+
+                .num {
                     font-weight: 700;
                     font-size: 20px;
                     color: #222222;
                     margin-right: 6px;
                 }
-                .num_compare{
+
+                .num_compare {
                     display: flex;
                     align-items: center;
                 }
@@ -628,44 +625,44 @@ export default {
 }
 
 .c_header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            margin-right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    margin-right: 16px;
 
-            .tabs {
-                width: 124px;
-                height: 30px;
-                background: #F2F3F8;
-                display: flex;
-                display: flex;
-                align-items: center;
+    .tabs {
+        width: 124px;
+        height: 30px;
+        background: #F2F3F8;
+        display: flex;
+        display: flex;
+        align-items: center;
 
-                .tab {
-                    text-align: center;
-                    flex: 1;
-                    font-size: 14px;
-                    color: #4E5969;
-                    cursor: pointer;
-                }
-
-                .tab_s {
-                    margin: 0 2px;
-                    height: 26px;
-                    line-height: 26px;
-                    text-align: center;
-                    background: #FFFFFF;
-                    font-weight: 600;
-                    color: #1664FF;
-                }
-            }
-            .c_h_look{
-                font-weight: 400;
-                font-size: 14px;
-                color: #2F7EF5;
-                cursor: pointer;
-            }
+        .tab {
+            text-align: center;
+            flex: 1;
+            font-size: 14px;
+            color: #4E5969;
+            cursor: pointer;
         }
 
+        .tab_s {
+            margin: 0 2px;
+            height: 26px;
+            line-height: 26px;
+            text-align: center;
+            background: #FFFFFF;
+            font-weight: 600;
+            color: #1664FF;
+        }
+    }
+
+    .c_h_look {
+        font-weight: 400;
+        font-size: 14px;
+        color: #2F7EF5;
+        cursor: pointer;
+    }
+}
 </style>

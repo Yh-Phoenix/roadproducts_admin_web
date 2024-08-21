@@ -76,3 +76,11 @@ export function monthAbnormalTrendStat(data){
   })
 }
 
+// 巡查分析-巡查基本情况、巡查工单信息、巡查里程信息、发现问题明细、各公司巡查情况排名
+export function statAnalysis(data){
+  return request({
+    url: '/statistics/xc/statAnalysis',
+    method: 'post',
+    data: data
+  })
+}

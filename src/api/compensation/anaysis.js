@@ -134,3 +134,21 @@ export function companyConfrim(data){
     data
   })
 }
+
+// 路赔分析-路赔基本情况、路赔事故类型占比、路赔路产类型占比、各公司路赔排名
+export function statAnalysis(data){
+  return request({
+    url:`/statistics/lp/statAnalysis`,
+    method:'post',
+    data
+  })
+}
+
+// 路赔分析-趋势分析
+export function trendAnalysis(data,type){
+  return request({
+    url:`/statistics/lp/trendAnalysis/${type}`,
+    method:'post',
+    data
+  })
+}
