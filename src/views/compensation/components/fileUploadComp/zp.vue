@@ -40,19 +40,19 @@
           <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"
                 :filesList="ruleForm.images1" :different="'images1'" :isChange="true"
                 :objParams="{ newStyle: true }"></upload>
-          <div class='img'>请上传到达照片，至少上传三张</div>
+          <div class='img'>请上传到达照片，至少上传一张</div>
 
           <div class='img_title'>2、事故现场车辆左/右后45°全景照片</div>
           <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"
                 :filesList="ruleForm.images2" :different="'images2'" :isChange="true"
                 :objParams="{ newStyle: true }"></upload>
-          <div class='img'>请上传到达照片，至少上传三张</div>
+          <div class='img'>请上传到达照片，至少上传一张</div>
 
           <div class='img_title'>3、事故现场公路路产损坏全景照片</div>
           <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"
                 :filesList="ruleForm.images3" :different="'images3'"  :isChange="true"
                 :objParams="{ newStyle: true }"></upload>
-          <div class='img'>请上传到达照片，至少上传三张</div>
+          <div class='img'>请上传到达照片，至少上传一张</div>
 
           <div class='img_title'>4、公路路产损坏特写照片（测量照片）</div>
           <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg"

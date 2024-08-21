@@ -549,7 +549,7 @@ export default {
 
       // this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
 
-      this.checkfy = this.info.isChargeFees == 1 ? [1] : this.info.isChargeFees == 2 ? [0] : []
+      // this.checkfy = this.info.isChargeFees == 1 ? [1] : this.info.isChargeFees == 2 ? [0] : []
 
       let arr = []
       this.info.nodeList.map(e => {
@@ -633,12 +633,12 @@ export default {
           }
 
           // 加个条件判断 避免rescueCostList也传了isChargeFees
-          if (t.isChargeFees == 1 && this.isOptNotDrive != 1) {
-            this.checkfy = [1]
-          }
-          if (t.isChargeFees == 2 && this.isOptNotDrive != 1) {
-            this.checkfy = [0]
-          }
+          // if (t.isChargeFees == 1 && this.isOptNotDrive != 1) {
+          //   this.checkfy = [1]
+          // }
+          // if (t.isChargeFees == 2 && this.isOptNotDrive != 1) {
+          //   this.checkfy = [0]
+          // }
 
         })
 
