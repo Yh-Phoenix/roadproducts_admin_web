@@ -60,12 +60,14 @@
         </el-col>
       </el-row>
     </div>
+
     <el-row v-if="ruleForm.compensationMethod == 3" style="display: flex;justify-content: center;">
       <el-col :span="6">
         <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild" @tab-click="handleClick">
-          <el-tab-pane :disabled="[2].includes(Number(ruleForm.acceptanceStatus))" label="缴费" name="1"></el-tab-pane>
-          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.acceptanceStatus))" label="自行恢复"
-            name="2"></el-tab-pane>
+          <el-tab-pane :disabled="[2].includes(Number(ruleForm.acceptanceStatus)) && ruleForm.isEscape != 1" label="缴费"
+            name="1"></el-tab-pane>
+          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.acceptanceStatus)) && ruleForm.isEscape != 1"
+            label="自行恢复" name="2"></el-tab-pane>
         </el-tabs>
       </el-col>
     </el-row>
@@ -443,7 +445,7 @@ export default {
 
 
       if (this.ruleForm.isRecover == 0 || this.ruleForm.isRecover == 1) {
-        arr = this.documentList.filter(t => t.compensationMethodChild != 2 && t.isRecover)
+        arr = this.documentList.filter(t => t.compensationMethodChild != 2)
       }
 
 
@@ -524,11 +526,13 @@ export default {
         doc: this.ruleForm.doc,
         isQualified: this.ruleForm.isQualified,
         isRectifyAbility: this.ruleForm.isRecover == 1 ? this.ruleForm.isRectifyAbility : undefined,
-        compensationMethodChild: this.ruleForm.compensationMethodChild,
+        // 如果是逃逸-验收  且是缴费及自行恢复 只改一个状态(因为都放一起填报了)
+        compensationMethodChild: this.ruleForm.isEscape == 1 && this.ruleForm.compensationMethod==3 ? 1 : this.ruleForm.compensationMethodChild,
         compensationMethod: this.ruleForm.compensationMethod,
         status,
 
       }
+
       submitDoc(parmas).then(res => {
         this.loading = false
         if (res.code == 200) {
@@ -619,8 +623,8 @@ export default {
       this.ruleForm.isRecover = this.ruleForm.isRecover || '0'
       this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
 
-      if (this.ruleForm.acceptanceStatus==2) {
-      this.ruleForm.compensationMethodChild = '2'
+      if (this.ruleForm.acceptanceStatus == 2) {
+        this.ruleForm.compensationMethodChild = '2'
       }
 
       // 是否有能力整改 默认是

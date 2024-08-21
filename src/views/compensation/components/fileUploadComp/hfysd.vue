@@ -157,11 +157,11 @@
 
                     <el-col :span="6">
                         <el-form-item class="w_200" label="路产恢复负责人" prop="recoveryLeader">
-                            <!-- <el-input v-model="ruleForm.recoveryLeader" placeholder="请输入内容"></el-input> -->
-                            <el-select v-model="ruleForm.recoveryLeader" placeholder="请选择">
+                            <el-input v-model="ruleForm.recoveryLeader" placeholder="请输入内容"></el-input>
+                            <!-- <el-select v-model="ruleForm.recoveryLeader" placeholder="请选择">
                                 <el-option v-for="(item, index) in userInfoList" :key="index" :label="item.nickName"
                                     :value="item.nickName"></el-option>
-                            </el-select>
+                            </el-select> -->
                         </el-form-item>
                     </el-col>
 

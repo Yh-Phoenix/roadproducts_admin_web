@@ -791,6 +791,7 @@ export default {
           let baseData = JSON.parse(JSON.stringify(params.baseData))
           baseData.accidentLocation = params.address
           baseData.accidentTime = params.fsTime
+          baseData.eventDesc = params.eventDesc
 
           // 处理承办人
           delete params.cbrPerson;
@@ -845,7 +846,7 @@ export default {
         // 事件地点
         this.ruleForm.address = (res.data.baseData && res.data.baseData.accidentLocation) || ''
         // 事件描述
-        this.ruleForm.eventDesc = this.ruleForm.eventDesc || (res.data.baseData && res.data.baseData.eventDesc)
+        this.ruleForm.eventDesc =  (res.data.baseData && res.data.baseData.eventDesc) ||this.ruleForm.eventDesc 
 
 
         // 承办人
