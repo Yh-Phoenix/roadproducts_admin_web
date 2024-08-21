@@ -790,6 +790,7 @@ export default {
           let baseData = JSON.parse(JSON.stringify(params.baseData))
           baseData.accidentLocation = params.address
           baseData.accidentTime = params.fsTime
+          baseData.eventDesc = params.eventDesc
 
           params.ywrPersonList.map((t, i) => {
             t.selfRecoverLosses = JSON.parse(JSON.stringify(t.lossesInfoList))
@@ -849,7 +850,7 @@ export default {
         // 事件地点
         this.ruleForm.address = (res.data.baseData && res.data.baseData.accidentLocation) || ''
         // 事件描述
-        this.ruleForm.eventDesc = this.ruleForm.eventDesc || (res.data.baseData && res.data.baseData.eventDesc)
+        this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) ||this.ruleForm.eventDesc
 
 
         // 承办人

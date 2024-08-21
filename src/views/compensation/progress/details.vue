@@ -76,7 +76,7 @@
                 </el-row>
             </div>
 
-            <el-row v-if="ruleForm.payoutStatus != 1 && ruleForm.compensationMethod == 3"
+            <el-row v-if="ruleForm.isEscape != 1 && ruleForm.compensationMethod == 3"
                 style="display: flex;justify-content: center;">
                 <el-col :span="6">
                     <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
@@ -86,14 +86,27 @@
                             label="缴费" name="1"></el-tab-pane>
 
                         <el-tab-pane
-                            :disabled="![1, 2].includes(Number(ruleForm.completeStatus1)) || (ruleForm.completeStatus1 == 2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus1)))"
+                            :disabled="!isInfo && ![1, 2].includes(Number(ruleForm.completeStatus1)) || (ruleForm.completeStatus1 == 2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus1)))"
                             label="自行恢复" name="2"></el-tab-pane>
                     </el-tabs>
                 </el-col>
             </el-row>
 
-            <!-- 追逃 -->
+            <!-- 逃逸-缴费审核 -->
             <el-row v-if="ruleForm.isEscape == 1 && ruleForm.payoutStatus == 1 && ruleForm.compensationMethod == 3"
+                style="display: flex;justify-content: center;">
+                <el-col :span="6">
+                    <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
+                        @tab-click="handleClick">
+                        <el-tab-pane label="缴费" name="1"></el-tab-pane>
+
+                        <el-tab-pane label="自行恢复" name="2"></el-tab-pane>
+                    </el-tabs>
+                </el-col>
+            </el-row>
+
+            <!-- 逃逸-验收审核 -->
+            <el-row v-if="ruleForm.isEscape == 1 && ruleForm.acceptanceStatus == 1 && ruleForm.compensationMethod == 3"
                 style="display: flex;justify-content: center;">
                 <el-col :span="6">
                     <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
@@ -367,7 +380,7 @@ export default {
             activeName: 'completion',
             loading: false,
             ruleForm: {
-                isRecover:'0',
+                isRecover: '0',
                 doc: {
                     new_kyjl: [],
                     new_zfyj: [],
@@ -748,7 +761,7 @@ export default {
                     if (this.ruleForm.compensationMethod == 3) {
                         arr = arr.filter(t => t.code != 'new_pjfyj')
                     }
-                    
+
                     return arr
                 }
                 // 自行恢复
@@ -845,7 +858,8 @@ export default {
 
 
                     this.parmas.id = this.ruleForm.id;
-                    this.parmas.compensationMethodChild = this.ruleForm.compensationMethodChild;
+                     // 如果是逃逸-验收  且是缴费及自行恢复 只改一个状态(因为都放一起填报了)
+                    this.parmas.compensationMethodChild = this.ruleForm.isEscape == 1 && this.ruleForm.compensationMethod==3 ? 1 :this.ruleForm.compensationMethodChild;
                     this.parmas.compensationMethod = this.ruleForm.compensationMethod;
 
 
@@ -913,7 +927,7 @@ export default {
             this.ruleForm.isEscape = data.isEscape || '0'
             // 是否自行恢复
             // this.ruleForm.isRecover = 
-            this.$set(this.ruleForm,'isRecover',data.isRecover || '0')
+            this.$set(this.ruleForm, 'isRecover', data.isRecover || '0')
             this.ruleForm.compensationMethodChild = this.ruleForm.compensationMethodChild || '1'
             this.ruleForm.compensationMethod = this.ruleForm.compensationMethod || '1'
 

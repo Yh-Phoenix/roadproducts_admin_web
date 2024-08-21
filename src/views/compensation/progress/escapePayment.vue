@@ -72,7 +72,7 @@
         </div>
       </div>
 
-      <div class="card" v-if="ruleForm.compensationMethod==1 || ruleForm.compensationMethod==2">
+      <div class="card" v-if="ruleForm.compensationMethod == 1 || ruleForm.compensationMethod == 2">
         <div class="title">赔补偿义务人信息</div>
         <el-row>
           <el-col :span="5">
@@ -102,7 +102,7 @@
 
       </div>
 
-      <div class="card" v-if="ruleForm.compensationMethod==1 || ruleForm.compensationMethod==2">
+      <div class="card" v-if="ruleForm.compensationMethod == 1 || ruleForm.compensationMethod == 2">
         <div class="title">事故情况</div>
         <el-form-item label="事故描述" prop="accidentDesc">
           <div style="display: flex; flex-direction: column">
@@ -354,7 +354,7 @@
 
       </div>
 
-      <div class="card"  v-if="ruleForm.compensationMethod==1">
+      <div class="card" v-if="ruleForm.compensationMethod == 1">
         <div class="title">缴费信息</div>
         <el-row style="padding: 0 25px 25px;">
           <el-col :span="6">
@@ -1196,25 +1196,32 @@ export default {
         return
       }
 
-      let params = {
-        id: this.ruleForm.id,
-        type: 1,
-        paymentLosses: this.lossesInfoListForm.paymentLosses,
-        selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
-        compensationMethod: this.ruleForm.compensationMethod,
-        compensationMethodChild: this.ruleForm.compensationMethodChild,
-        status: 0,
-        claimAmount: this.totalCount
-      }
-      submitDoc(params).then(res => {
-        if (res.code == 200) {
-          this.$message.success('提交成功')
-          this.getData()
-          this.lossesInfoListDialog = false
-        } else {
-          this.$message.error('提交失败');
+
+
+
+
+        // 否则只保存路产损失清单
+        let params = {
+          id: this.ruleForm.id,
+          type: 1,
+          paymentLosses: this.lossesInfoListForm.paymentLosses,
+          selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
+          compensationMethod: this.ruleForm.compensationMethod,
+          compensationMethodChild: this.ruleForm.compensationMethodChild,
+          doc: this.ruleForm.doc,
+          status: 0,
+          claimAmount: this.totalCount
         }
-      })
+        submitDoc(params).then(res => {
+          if (res.code == 200) {
+            this.$message.success('提交成功')
+            this.getData()
+            this.lossesInfoListDialog = false
+          } else {
+            this.$message.error('提交失败');
+          }
+        })
+
     },
 
     // 提交
@@ -1244,10 +1251,10 @@ export default {
       // 赔付时间不需要传
       delete this.ruleForm.payoutSubmitTime
       Promise.all([
-        addTReportClaimInfo(this.ruleForm,"edit"),
+        addTReportClaimInfo(this.ruleForm, "edit"),
         submitDoc(parmas)
       ]).then(([claimInfoRes, docRes]) => {
-        this.loading = false  
+        this.loading = false
         if (docRes.code == 200) {
           this.$message.success('提交成功')
           // this.getData()
@@ -1279,16 +1286,41 @@ export default {
         compensationMethodChild: this.ruleForm.compensationMethodChild,
         status: 0,
       }
-      submitDoc(params).then(res => {
+
+      let bodyData = deepClone(this.ruleForm)
+      bodyData.lossesList = bodyData.lossesInfoList || []
+
+      // 赔付时间不需要传
+      delete bodyData.payoutSubmitTime
+      addTReportClaimInfo(bodyData, "edit").then(res => {
         if (res.code == 200) {
-          this.title = label;
-          this.isComp = code.replace('_', '-');
-          this.dialogVisible = true;
-          this.loading = false
+          submitDoc(params).then(res2 => {
+            if (res2.code == 200) {
+              this.title = label;
+              this.isComp = code.replace('_', '-');
+              this.dialogVisible = true;
+              this.loading = false
+            }
+          }).catch(err => {
+            this.$message.error('请求失败');
+
+          })
         }
       }).catch(err => {
-        this.$message.error(err);
+        this.$message.error('请求失败');
+
       })
+
+      // submitDoc(params).then(res => {
+      //   if (res.code == 200) {
+      //     this.title = label;
+      //     this.isComp = code.replace('_', '-');
+      //     this.dialogVisible = true;
+      //     this.loading = false
+      //   }
+      // }).catch(err => {
+      //   this.$message.error(err);
+      // })
 
 
       // this.title = label;
@@ -1395,6 +1427,7 @@ export default {
           if (doc[t.code] && doc[t.code].length > 0) {
             t.state = 1;
             t.fileList = doc[t.code]
+
             // 用来发请求的数据
           } else {
             t.fileList = []
@@ -1420,10 +1453,10 @@ export default {
 
       await this.getRoadInfo()
 
-      if (this.ruleForm?.lossesInfoList?.length > 0) {
-        // 清单的状态
-        this.documentList[this.documentList.length - 2].state = 1;
-      }
+      // if (this.ruleForm?.lossesInfoList?.length > 0) {
+      //   // 清单的状态
+      //   this.documentList[this.documentList.length - 2].state = 1;
+      // }
 
       this.loading = false
 
