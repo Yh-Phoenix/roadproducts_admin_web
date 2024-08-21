@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import ParamsCom from "./ParamsCom"
+import ParamsCom from "./paramsCom"
 export default {
     components: { ParamsCom },
     data() {
