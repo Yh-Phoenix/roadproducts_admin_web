@@ -84,3 +84,12 @@ export function statAnalysis(data){
     data: data
   })
 }
+
+// 路赔分析-趋势分析
+export function trendAnalysis(data){
+  return request({
+    url: `/statistics/xc/trendAnalysis`,
+    method: 'post',
+    data: data
+  })
+}

@@ -19,7 +19,7 @@
 
                     <el-col :span="3">
                         <el-form-item label="">
-                            <el-select v-model="formInline.companyId" clearable placeholder="请所属选择公司">
+                            <el-select v-model="formInline.companyId" clearable placeholder="请所属选择公司" @change="selectcompany">
                                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
                             </el-select>
@@ -27,10 +27,9 @@
                     </el-col>
                     <el-col :span="3">
                         <el-form-item label="">
-                            <el-select v-model="formInline.companyId" clearable placeholder="请选择部门">
-                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                                    :value="item.deptId"></el-option>
-                            </el-select>
+                            <el-cascader v-model="formInline.deptId" placeholder="请选择部门名称" popper-class="cascader" ref="cascader"
+                                :key="cascaderKey" :options="deptmentList" 
+                            :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
                         </el-form-item>
                     </el-col>
                     <el-col :span="14">
@@ -42,17 +41,17 @@
                 <el-row>
                     <el-col>
                         <span class="order_type">处理方式</span>
-                        <el-button type="primary" size="small">全部</el-button>
-                        <el-button type="" size="small">缴费</el-button>
-                        <el-button type="" size="small">逃逸</el-button>
-                        <el-button type="" size="small">自行恢复</el-button>
-                        <el-button type="" size="small">缴费及自行恢复</el-button>
+                        <el-button :type="!formInline.compensationMethod?'primary':''" size="small" @click="changeDeal('')">全部</el-button>
+                        <el-button :type="formInline.compensationMethod.split(',').includes('1')?'primary':''" size="small" @click="changeDeal('1')">缴费</el-button>
+                        <el-button :type="formInline.compensationMethod.split(',').includes('4')?'primary':''" size="small" @click="changeDeal('4')">逃逸</el-button>
+                        <el-button :type="formInline.compensationMethod.split(',').includes('2')?'primary':''" size="small" @click="changeDeal('2')">自行恢复</el-button>
+                        <el-button :type="formInline.compensationMethod.split(',').includes('3')?'primary':''" size="small" @click="changeDeal('3')">缴费及自行恢复</el-button>
                     </el-col>
 
                 </el-row>
             </el-form>
         </div>
-        <div class="content">
+        <div class="content" v-loading="loading">
             <div class="top">
                 <div class="top_left">
                     <div class="c_header">
@@ -61,7 +60,7 @@
                     </div>
                     <div class="base_position">
                         <div class="b_p_top">
-                            <div class="b_p_item" v-for="(item, index) in baseList" :key="item.id">
+                            <div class="b_p_item" v-for="(item, index) in baseList" :key="item.id" :style="{width:index ==1||index == 3?'52%':'47%'}">
                                 <h4 class="b_p_i_h4">{{ item.title }}</h4>
                                 <div class="b_p_i_content">
                                     <div class="fitst">
@@ -91,7 +90,7 @@
                 item.unFinishedCircleRatio }}<img src="@/assets/icons/to-top-green.png"
                                                     style="width: 16px;height: 16px;" /></span></div>
                                     </div>
-                                    <div class="fitst last">
+                                    <div class="fitst last" style="width: 20%;">
                                         <div style="text-align: center;">{{ item.lastTitle }}</div>
                                         <el-progress type="circle" :percentage="item.ratio"
                                             :stroke-width="16"></el-progress>
@@ -101,7 +100,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="mileage_left">
+                <div class="mileage_left" v-loading="trendLoading">
                     <div class="c_header">
                         <HeaderTitle title="路产赔补偿事件趋势分析"></HeaderTitle>
                         <div class="tabs" style="width: 200px;">
@@ -114,17 +113,15 @@
                     <div class="daytime">
                         <div>
                             <div style="height: 100%;margin-right: 16px;">统计时间</div>
-                            <el-radio v-model="radio" label="1">按月</el-radio>
-                            <el-radio v-model="radio" label="2">按年</el-radio>
-                            <!-- <el-date-picker style="width: 100px;margin-right: 10px;" v-model="value3" type="year"
-                                placeholder="选择年">
-                            </el-date-picker> -->
-                            <el-select v-model="form.region" placeholder="请选择月"
-                                style="width: 100px;margin-right: 10px;">
-                                <el-option label="区域一" value="shanghai"></el-option>
-                                <el-option label="区域二" value="beijing"></el-option>
+                            <el-radio v-model="orderParams.timeType" label="MONTH">按月</el-radio>
+                            <el-radio v-model="orderParams.timeType" label="YEAR">按年</el-radio>
+                            <el-date-picker style="width: 100px;margin-right: 10px;" v-model="year" type="year"
+                                 placeholder="选择年" value-format="yyyy">
+                            </el-date-picker>
+                            <el-select v-model="month" placeholder="请选择月" style="width: 100px;margin-right: 10px;" v-if="orderParams.timeType =='MONTH'">
+                                <el-option v-for="(item,index) in monthList" :key="item.value" :label="item.label" :value="item.value"></el-option>
                             </el-select>
-                            <el-button type="primary" size="small">查询</el-button>
+                            <el-button type="primary" size="small" @click="barSearch">查询</el-button>
                         </div>
                         <div class="c_h_look" @click="lookBaseData">查看详情</div>
                     </div>
@@ -150,10 +147,11 @@
                 </div>
                 <div class="mileage_right">
                     <div class="c_header">
-                        <HeaderTitle title="各公司路网巡查情况排名"></HeaderTitle>
-                        <div class="tabs">
-                            <div @click="handleTabs(1)" :class="['tab', qzjytabs == 1 ? 'tab_s' : '']">总次数</div>
-                            <div @click="handleTabs(2)" :class="['tab', qzjytabs == 2 ? 'tab_s' : '']">总金额</div>
+                        <HeaderTitle title="各公司路产赔补偿事件办理情况排名"></HeaderTitle>
+                        <div class="tabs" style="width: 200px;">
+                            <div @click="handleQkpmTabs(1)" :class="['tab', qkpmtabs == 1 ? 'tab_s' : '']">办结率</div>
+                            <div @click="handleQkpmTabs(2)" :class="['tab', qkpmtabs == 2 ? 'tab_s' : '']">赔付率</div>
+                            <div @click="handleQkpmTabs(3)" :class="['tab', qkpmtabs == 3 ? 'tab_s' : '']">恢复率</div>
                         </div>
                     </div>
                     <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
@@ -162,7 +160,7 @@
             </div>
 
         </div>
-        <el-dialog title="路网巡查基本情况" :visible.sync="dialogShow" width="80%">
+        <el-dialog title="路产赔补偿基本情况详情" :visible.sync="dialogShow" width="80%">
             <BaseData />
         </el-dialog>
     </div>
@@ -170,26 +168,26 @@
 
 <script>
 import moment from 'moment';
-import { getDeptList, getDeptListByUser } from '@/api/common.js'
+import { getDeptList, getDeptListByUser,getDepartmentList } from '@/api/common.js'
 import { statAnalysis, trendAnalysis } from '@/api/compensation/anaysis'
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
 import * as echarts from 'echarts'
 import AnaysisTable from '@/components/AnaysisTable'
-import BaseData from '../../roadSecurity/analysis/components/baseData'
+import BaseData from './dialog/baseData.vue'
 export default {
     components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData },
     data() {
         return {
-            form: {
-                region: null
-            },
+            loading:false,
+            trendLoading:false,
+            cascaderKey:1,
             companyRank: [],
             myChart: null,//
             qsfxtabs: 1,//趋势分析tab值
-            qzjytabs: 1,
+            qkpmtabs: 1,
             dialogShow: false,
-            companyRankHeader: ['排名', '公司', '巡查率(%)'],
+            companyRankHeader: ['排名', '公司', '办结率(%)'],
             colorArr: ['#2F7EF5', '#A2C7FF', '#5D9654', '#AFDCA9'],
             param: {},
             isPower: false,
@@ -198,8 +196,66 @@ export default {
                 companyType: '',//公司类型id
                 timeType: 'MONTH',
                 companyId: '', //公司id
-                orgId: '', //中队id
+                deptId: '', //中队id
+                compensationMethod:'',
             },
+            orderParams:{
+                timeType:'MONTH',
+                statDateStr:null
+            },//工单分析时间查询参数
+            year:null,
+            month:null,
+            monthList:[
+                {
+                    label:'一月',
+                    value:'01'
+                },
+                {
+                    label:'二月',
+                    value:'02'
+                },
+                {
+                    label:'三月',
+                    value:'03'
+                },
+                {
+                    label:'四月',
+                    value:'04'
+                },
+                {
+                    label:'五月',
+                    value:'05'
+                },
+                {
+                    label:'六月',
+                    value:'06'
+                },
+                {
+                    label:'七月',
+                    value:'07'
+                },
+                {
+                    label:'八月',
+                    value:'08'
+                },
+                {
+                    label:'九月',
+                    value:'09'
+                },
+                {
+                    label:'十月',
+                    value:'10'
+                },
+                {
+                    label:'十一月',
+                    value:'11'
+                },
+                {
+                    label:'十二月',
+                    value:'12'
+                }
+            ],
+            deptmentList:[],
             //公司类型数据 
             companyTypeList: null,
             // 单选框绑定数据
@@ -293,10 +349,46 @@ export default {
     computed: {},
 
     methods: {
+        // 处理方式
+        changeDeal(e){
+            if(!e){
+                this.formInline.compensationMethod = ''
+            }else{
+                !this.formInline.compensationMethod ? this.formInline.compensationMethod= e : this.formInline.compensationMethod.split(',').includes(e)?this.formInline.compensationMethod = this.formInline.compensationMethod.split(',').filter(i =>i!=e).join(',') : this.formInline.compensationMethod =this.formInline.compensationMethod+','+e
+            }
+        },
+        async barSearch(){
+            this.trendLoading = true
+            if(this.orderParams.timeType =='MONTH' && this.month && !this.year) this.orderParams.statDateStr = moment(new Date()).format('yyyy')+'-'+this.month
+            if(this.orderParams.timeType =='MONTH' && this.month && this.year) this.orderParams.statDateStr = this.year+'-'+this.month
+            if(this.orderParams.timeType =='YEAR' && this.year) this.orderParams.statDateStr = this.year
+            const barRes = await trendAnalysis({...this.formInline,...this.orderParams},this.qsfxtabs)
+            switch (this.qsfxtabs) {
+                case 1:
+                    this.drawBarEcharts(barRes.data)
+                    break;
+                case 2:
+                    this.drawBarMoney(barRes.data)
+                    break;
+                case 3:
+                    this.drawLineEcharts(barRes.data)
+                    break;
+                default:
+                    break;
+            }
+            this.trendLoading = false
+        },
+        // 公司改变
+        async selectcompany(e){
+            const res = await getDepartmentList(e)
+            console.log(res);
+            this.deptmentList = res.data
+        },
         // 趋势分析切换tab值
         async handleTabs(e) {
             // 相同不触发
             if (this.qsfxtabs == e) return
+            this.trendLoading = true
             this.qsfxtabs = e
             this.myChart.dispose(); // 销毁 ECharts 实例
             this.myChart = null
@@ -314,6 +406,35 @@ export default {
                 default:
                     break;
             }
+            this.trendLoading = false
+        },
+        // 情况排名tabs切换
+        handleQkpmTabs(e){
+            if(this.qkpmtabs == e) return
+            this.qkpmtabs = e
+            switch (e) {
+                case 1:
+                    this.companyRankHeader =  ['排名', '公司', '办结率(%)']
+                    this.companyRank.map((item)=>{
+                        item.vlaue = item.completedRate
+                    })
+                    break;
+                case 2:
+                    this.companyRankHeader =  ['排名', '公司', '赔付率(%)']
+                    this.companyRank.map((item)=>{
+                        item.vlaue = item.payoutRate
+                    })
+                    break;
+                case 3:
+                    this.companyRankHeader =  ['排名', '公司', '恢复率(%)']
+                    this.companyRank.map((item)=>{
+                    item.vlaue = item.recoveryRate
+                    })
+                    break;
+                default:
+                    break;
+            }
+            this.companyRank.sort((a,b) =>b.value - a.value)
         },
         enterCompanyList1() {
 
@@ -635,10 +756,11 @@ export default {
         },
         // 传的值是筛选数据 只做筛选
         async getData(propsObj) {
+            this.loading = true
             const param = { ...this.formInline }
             if (propsObj && propsObj.timeType == 'CUSTOM') {
                 param.timeType = propsObj.timeType
-                param.startTime = propsObj.startTime + ' 00:00:00'
+                param.beginTime = propsObj.startTime + ' 00:00:00'
                 param.endTime = propsObj.endTime + ' 23:59:59'
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
                 param.timeType = propsObj.timeType
@@ -646,9 +768,8 @@ export default {
             param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
 
             this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
-            this.param = param
-            const res = await statAnalysis({ timeType: 'YEAR', statDateStr: '2024' })
-            const barRes = await trendAnalysis({ timeType: 'YEAR', statDateStr: '2024' }, 1)
+            const res = await statAnalysis({...param })
+            const barRes = await trendAnalysis({...param,...this.orderParams}, this.qsfxtabs)
             const { basicInfo, accidentTypeList, companyRankings, roadCategoryList } = res.data
             // 事件完结情况
             this.baseList[0].total = basicInfo.wjCount
@@ -691,6 +812,13 @@ export default {
             // 赔补偿路产类型占比
             this.getTypeRatio(roadCategoryList)
             this.drawBarEcharts(barRes.data)
+            companyRankings.map((item)=>{
+                item.name = item.companyName
+                item.vlaue = item.completedRate
+            })
+            companyRankings.sort((a,b) =>b.value - a.value)
+            this.companyRank = companyRankings
+            this.loading = false
         },
         handlePageChange({ currentPage, pageSize }) {
             this.table.page.currentPage = currentPage
@@ -746,7 +874,7 @@ export default {
 
                                 .fitst {
                                     width: 25%;
-                                    padding: 0 14px;
+                                    padding-left:14px;
 
                                     .first_num {
                                         margin: 4px 0;
@@ -824,6 +952,7 @@ export default {
             }
 
             .mileage_right {
+                height: 322px;
                 margin-left: 16px;
                 flex: 1;
                 background: #FFFFFF;
@@ -923,5 +1052,23 @@ export default {
 ::v-deep .el-progress .el-progress-circle {
     width: 70px !important;
     height: 70px !important;
+}
+</style>
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
 }
 </style>
