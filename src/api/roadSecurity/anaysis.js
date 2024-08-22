@@ -25,6 +25,7 @@ export function monthTotalList(data) {
     url: '/statistics/xc/monthTotalList',
     method: 'post',
     data: data
+  })
 }
 
 // 路网巡查-统计分析-头部
@@ -34,7 +35,7 @@ export function statTotal(data) {
     method: 'post',
     data: data
   })
-} 
+}
 
 // 路网巡查-统计分析-巡查详情
 export function statList(data) {
@@ -43,11 +44,11 @@ export function statList(data) {
     method: 'post',
     data: data
   })
-} 
+}
 
 
 // 路网巡查月报统计：常规巡查分项表、机动巡查分项表、专项巡查分项表、调度巡查分项表
-export function monthStatByType(data){
+export function monthStatByType(data) {
   return request({
     url: '/statistics/xc/monthTotalStatByType',
     method: 'post',
@@ -57,7 +58,7 @@ export function monthStatByType(data){
 
 
 // 巡查异常情况统计表
-export function TotalAbnormalList(data){
+export function TotalAbnormalList(data) {
   return request({
     url: '/statistics/xc/monthTotalAbnormalList',
     method: 'post',
@@ -67,7 +68,7 @@ export function TotalAbnormalList(data){
 
 
 // 异常情况趋势图
-export function monthAbnormalTrendStat(data){
+export function monthAbnormalTrendStat(data) {
   return request({
     url: '/statistics/xc/monthAbnormalTrendStat',
     method: 'post',

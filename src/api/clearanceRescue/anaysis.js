@@ -69,31 +69,9 @@ export function monthTotalList(data) {
   })
 }
 
-//清障救援-清障救援明细-清障救援数量金额统计
-export function monthQuantityAndAmountStat(data) {
-  return request({
-    url: `/statistics/qz/monthQuantityAndAmountStat`,
-    method: 'post',
-    data
-  })
-}
 
-//清障救援-清障救援明细-清障救援效率统计
-export function monthEfficiencyStat(data) {
-  return request({
-    url: `/statistics/qz/monthEfficiencyStat`,
-    method: 'post',
-    data
-  })
-}
-//清障救援-故障服务情况分项表、事故处置情况分项表
-export function monthTotalStatByType(data = {}) {
-  return request({
-    url: `/statistics/qz/monthTotalStatByType`,
-    method: 'post',
-    data
-  })
-}
+
+
 
 
 //清障救援-清障救援统计-日期统计
