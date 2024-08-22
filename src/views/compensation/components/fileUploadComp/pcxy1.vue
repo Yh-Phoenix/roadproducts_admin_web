@@ -346,7 +346,7 @@
 
       </section>
 
-
+<!-- 
       <section class="section_card" style="margin-top: 15px;">
         <el-row>
           <el-col :span="24">
@@ -362,7 +362,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-      </section>
+      </section> -->
 
 
       <section style="display: flex; justify-content: center; padding: 25px 0">
