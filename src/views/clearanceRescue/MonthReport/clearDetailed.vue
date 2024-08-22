@@ -48,10 +48,10 @@
                             </el-col>
 
                             <el-col :span="4">
-                                <el-form-item label="" prop="clearanceType">
-                                    <el-select multiple v-model="formInline.clearanceType" clearable
+                                <el-form-item label="" prop="rescueType">
+                                    <el-select  v-model="formInline.rescueType" clearable
                                         placeholder="请选择救援形式">
-                                        <el-option v-for="item in clearanceTypeList" :key="item.value"
+                                        <el-option v-for="item in rescueTypeList" :key="item.value"
                                             :label="item.label" :value="item.value">
                                         </el-option>
                                     </el-select>
@@ -158,7 +158,14 @@
                         </template>
                     </vxe-table-column>
                 </vxe-table>
-
+                <vxe-pager
+                    :loading="table.loading"
+                    :current-page="table.page.currentPage"
+                    :page-size="table.page.pageSize"
+                    :total="table.page.total"
+                    :layouts="table.page.layouts"
+                    @page-change="handlePageChange">
+                </vxe-pager>    
 
                 <!-- 分页排序 -->
                 <!-- <vxe-grid border ref="xTable" @sort-change="handleSortChange" highlight-hover-row stripe resizable
@@ -202,13 +209,13 @@ export default {
                 timeType: 'YEAR',
             },
             cascaderKey: 0,
-            clearanceTypeList: [
+            rescueTypeList: [
                 {
-                    label: '事故',
+                    label: '自主救援',
                     value: 1
                 },
                 {
-                    label: '故障',
+                    label: '社会救援',
                     value: 2
                 },
             ],
@@ -345,7 +352,7 @@ export default {
         handlePageChange({ currentPage, pageSize }) {
             this.table.page.currentPage = currentPage
             this.table.page.pageSize = pageSize
-            this.getData()
+            this.getData('page')
         },
 
         // 重置筛选条件
@@ -587,20 +594,21 @@ export default {
 
         },
 
-        async getData() {
+        async getData(data) {
             this.table.loading = true
             let params = JSON.parse(JSON.stringify(this.formInline))
             params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
+            params.pageNum = this.table.page.currentPage
+            params.pageSize = this.table.page.pageSize
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
-            let { data } = await monthTotalList(params)
+            let { rows,total } = await monthTotalList(params)
 
-            this.table.datas = data
-
+            this.table.datas = rows
+            this.table.page.total = total
             this.table.loading = false
-
+            if(data =='page') return
             this.getQuantityAndAmountStat()
             this.getMonthEfficiencyStat()
-
             // console.log(data);
         },
         // 导出
