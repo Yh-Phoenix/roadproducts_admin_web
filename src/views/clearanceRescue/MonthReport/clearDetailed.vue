@@ -47,7 +47,7 @@
                                 </el-form-item>
                             </el-col>
 
-                            <el-col :span="4">
+                            <!-- <el-col :span="4">
                                 <el-form-item label="" prop="clearanceType">
                                     <el-select multiple v-model="formInline.clearanceType" clearable
                                         placeholder="请选择救援形式">
@@ -56,7 +56,7 @@
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
-                            </el-col>
+                            </el-col> -->
 
                             <el-col :span="4">
                                 <el-form-item label="" prop="isChargeFees">
@@ -140,7 +140,7 @@
                     <vxe-table-column title="部门名称" field="deptName" align="center" fixed="left" width='150' />
                     <vxe-table-column title="清障类型" field="clearanceType" align="center" fixed="left" width='150' />
                     <vxe-table-column title="信息来源" field="informationSource" align="center" width='150' />
-                    <vxe-table-column title="清障救援形式" field="rescueType" align="center" width='150' />
+                    <!-- <vxe-table-column title="清障救援形式" field="rescueType" align="center" width='150' /> -->
                     <vxe-table-column title="清障救援位置" field="location" align="center" width='150' />
                     <vxe-table-column title="清障人员及车辆" field="clearanceVehicleInfo" align="center" width='150' />
                     <vxe-table-column title="被救援车" field="rescuedVehicleInfo" align="center" width='150' />
