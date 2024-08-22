@@ -2923,7 +2923,7 @@ export default {
                                 <ul>
                                     <li>
                                         <div class="info_left">车牌号码:</div>
-                                        <div class="info_right" title="${info.vehcli}">${info.vehcli}</div>
+                                        <div class="info_right" style="background-color: #2f7ef5;padding:0px 5px;line-height:25px;" title="${info.vehcli}">${info.vehcli}</div>
                                     </li>
                                     <li>
                                         <div class="info_left">任务类型:</div>
