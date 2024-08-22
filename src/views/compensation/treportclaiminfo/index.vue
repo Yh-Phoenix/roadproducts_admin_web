@@ -1,6 +1,6 @@
 <!-- 赔补偿上报 -->
 <template>
-  <div class="app-container">
+  <div class="app-container" v-loading="loading">
     <div class="header">
       <div>
         <p>1</p>
@@ -72,8 +72,8 @@
           <div class="title">位置信息</div>
 
 
-          <el-form-item label="事故路段" prop="accidentRoad">
-            <el-select class="w_w" @change="changesgld" v-model="ruleForm.accidentRoad" placeholder="请选择">
+          <el-form-item label="事故路段" prop="accidentRoad" >
+            <el-select class="w_w" @change="changesgld" clearable v-model="ruleForm.accidentRoad" placeholder="请选择">
               <el-option v-for="(item, index) in sgldList" :key="index" :label="item.roadDesc"
                 :value="item.id"></el-option>
             </el-select>
@@ -100,11 +100,10 @@
 
           <div v-if="ruleForm.accidentLocationType == 2">
             <br />
-            <el-form-item label="匝道名称(方向)" prop="rampCode">
+            <el-form-item label="匝道名称(方向)" prop="rampCodeId">
               <div style="display: flex">
-                <div class="fiexArr">{{ rampList.find(t => t.id == ruleForm.rampCode) ?
-        rampList.find(t => t.id == ruleForm.rampCode).rampCode : '' }}</div>
-                <el-select class="w_w" v-model="ruleForm.rampCode" placeholder="请选择">
+                <div class="fiexArr">{{  ruleForm.rampCode }}</div>
+                <el-select @change="rampCodeChange" class="w_w" v-model="ruleForm.rampCodeId" placeholder="请选择">
                   <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
                     :value="item.id"></el-option>
                 </el-select>
@@ -114,8 +113,7 @@
               <div style="display: flex">
                 <div class="accident-position">
                   <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px">
-                    <template slot="prepend">{{ rampList.find(t => t.id == ruleForm.rampCode) ?
-        rampList.find(t => t.id == ruleForm.rampCode).rampCode : '' }}K</template>
+                    <template slot="prepend">{{ ruleForm.rampCode }}K</template>
                   </el-input>
                 </div>
                 <el-input placeholder="米" v-model="ruleForm.accidentLocationM" style="width: 140px">
@@ -246,10 +244,10 @@
               icon="el-icon-plus" @click="addDomain">新增清单</el-button></el-row>
           <div v-for="(domain, index) in ruleForm.lossesList" :key="index">
             <el-form-item label-width="100px" label="名称" :prop="'lossesList.' + index + '.name'" :rules="{
-        required: true,
-        message: '请选择',
-        trigger: 'change',
-      }">
+    required: true,
+    message: '请选择',
+    trigger: 'change',
+  }">
               <el-select :disabled="isDisabled" style="width: 200px" class="mingcheng" v-model="domain.name"
                 placeholder="请选择" filterable remote :remote-method="remotekeywordItemList" @change="changeName(domain)">
                 <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
@@ -259,29 +257,29 @@
 
             <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="单价"
               :prop="'lossesList.' + index + '.unitPrice'" :rules="{
-        required: true,
-        message: '不能为空',
-        trigger: 'blur',
-      }">
+    required: true,
+    message: '不能为空',
+    trigger: 'blur',
+  }">
               <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2"
                 v-model="domain.unitPrice" :min="0" @change="changgeMoney"></el-input-number>
             </el-form-item>
 
             <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="单位"
               :prop="'lossesList.' + index + '.unit'" :rules="{
-        required: true,
-        message: '不能为空',
-        trigger: 'blur',
-      }">
+    required: true,
+    message: '不能为空',
+    trigger: 'blur',
+  }">
               <el-input class="w_w" :min="0" v-model="domain.unit" disabled></el-input>
             </el-form-item>
 
             <el-form-item :label-width="isMainLoad ? '50px' : '100px'" label="数量"
               :prop="'lossesList.' + index + '.count'" :rules="{
-        required: true,
-        message: '不能为空',
-        trigger: 'blur',
-      }">
+    required: true,
+    message: '不能为空',
+    trigger: 'blur',
+  }">
               <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :min="0" v-model="domain.count"
                 @change="changgeMoney"></el-input-number>
             </el-form-item>
@@ -326,10 +324,10 @@
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
                   <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.name'" :rules="{
-        required: true,
-        message: '请选择',
-        trigger: 'change',
-      }">
+    required: true,
+    message: '请选择',
+    trigger: 'change',
+  }">
                     <el-select :disabled="isDisabled" style="width: 200px" class="mingcheng" v-model="scope.row.name"
                       placeholder="请选择" filterable remote :remote-method="remotekeywordItemList"
                       @change="changeName(scope.row)">
@@ -351,10 +349,10 @@
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
                   <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.count'" :rules="{
-        required: true,
-        message: '不能为空',
-        trigger: 'blur',
-      }">
+    required: true,
+    message: '不能为空',
+    trigger: 'blur',
+  }">
                     <el-input-number :disabled="isDisabled" style="width: 152px" :min="0" v-model="scope.row.count"
                       @change="changgeMoney"></el-input-number>
                   </el-form-item>
@@ -372,10 +370,10 @@
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
                   <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.unitPrice'" :rules="{
-        required: scope.row.name != '其他路产设施' ? true : false,
-        message: '不能为空',
-        trigger: 'blur',
-      }">
+    required: scope.row.name != '其他路产设施' ? true : false,
+    message: '不能为空',
+    trigger: 'blur',
+  }">
                     <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2"
                       v-model="scope.row.unitPrice" :min="0" @change="changgeMoney"></el-input-number>
                   </el-form-item>
@@ -413,10 +411,10 @@
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
                   <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.unit'" :rules="{
-        required: scope.row.name != '其他路产设施' ? true : false,
-        message: '不能为空',
-        trigger: 'blur',
-      }">
+    required: scope.row.name != '其他路产设施' ? true : false,
+    message: '不能为空',
+    trigger: 'blur',
+  }">
                     <el-input :min="0" v-model="scope.row.unit" :disabled="scope.row.name != '其他路产设施'"></el-input>
                   </el-form-item>
                 </template>
@@ -442,10 +440,10 @@
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
                   <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.remark'" :rules="{
-        required: scope.row.name == '其他路产设施' ? true : false,
-        message: '不能为空',
-        trigger: 'blur',
-      }">
+    required: scope.row.name == '其他路产设施' ? true : false,
+    message: '不能为空',
+    trigger: 'blur',
+  }">
                     <el-input class="w_w" :disabled="scope.row.name != '其他路产设施'" v-model="scope.row.remark"></el-input>
                   </el-form-item>
                 </template>
@@ -543,6 +541,7 @@ export default {
   components: { upload },
   data() {
     return {
+      loading: false,
       // 2024.04.28 路产补录是否开放 单位名称 部门名称 记录人 选择
       isHasPermi: false,
       // 公司列表
@@ -598,6 +597,7 @@ export default {
         attachDocList: [],
         accidentDir: "",
         rampCode: "",
+        rampCodeId: "",
         accidentLocationKm: "",
         accidentLocationM: "",
         // accidentLoactionM:'',
@@ -636,6 +636,7 @@ export default {
         ],
         accidentDir: [{ required: true, message: "请选择", trigger: "change" }],
         rampCode: [{ required: true, message: "请选择", trigger: "change" }],
+        rampCodeId: [{ required: true, message: "请选择", trigger: "change" }],
         interflowDesc: [
           { required: true, message: "请选择", trigger: "change" },
         ],
@@ -720,6 +721,11 @@ export default {
     // }, 10)
   },
   methods: {
+
+    rampCodeChange(e) {
+      this.ruleForm.rampCode = this.rampList.find(t => t.id == e)?.rampCode
+      this.ruleForm.rampDesc = this.rampList.find(t => t.id == e)?.rampDesc
+    },
 
     setLossesInfoList(time) {
       // 当前时间日期
@@ -879,11 +885,8 @@ export default {
     // 选择所属互通
     changessht() {
       // this.rampList = this.roadTypeList.filter(e => e.interflowDesc == this.ruleForm.interflowDesc)[0]?.rampList
-      //  判断是否是从修改按钮进来 如果是 那数据第一次初始化就不要清空 匝道方向数据
-      if (!this.ruleForm.isEdit) {
-        this.ruleForm.rampCode = "";
-      }
-      this.ruleForm.isEdit = false;
+
+
 
       this.roadTypeList.map((e) => {
         if (e.interflowDesc == this.ruleForm.interflowDesc) {
@@ -891,6 +894,19 @@ export default {
           return;
         }
       });
+
+      //  判断是否是从修改按钮进来 如果是 那数据第一次初始化就不要清空 匝道方向数据
+      if (this.ruleForm.isEdit) {
+        // 如果是第一次从修改按钮进来 需要给rampCodeId赋值 对应匝道的id
+        let rampCodeId = this.rampList.find(t => t.rampCode ==  this.ruleForm.rampCode && t.rampDesc ==  this.ruleForm.rampDesc)?.id
+        this.$set( this.ruleForm, 'rampCodeId', rampCodeId)
+        this.rampCodeChange(this.ruleForm.rampCodeId)
+      } else {
+        this.ruleForm.rampCode = "";
+        this.ruleForm.rampCodeId = "";
+      }
+      this.ruleForm.isEdit = false;
+
     },
     // 选择事故位置类型
     changesgwzlx(value) {
@@ -984,6 +1000,7 @@ export default {
       }
     },
     async getEditData() {
+      this.loading = true
       const res = await detailTReportClaimInfo(this.$route.query.id);
       // console.log(res.data);
 
@@ -1002,6 +1019,7 @@ export default {
 
 
       this.$nextTick(() => {
+
         // 如果lossesInfoList为null 就用默认的
         res.data.lossesList =
           res.data.lossesInfoList || this.ruleForm.lossesList;
@@ -1046,6 +1064,8 @@ export default {
         )[0]?.ldfxList;
         this.getlistRoadInfoByTypeData(res.data.accidentLocationType);
       });
+      this.loading = false
+
     },
     async getCdList() {
       const res1 = await getDictList({ dictType: "accident_location_type" });
@@ -1197,11 +1217,15 @@ export default {
             this.$message.warning("请填写好事故情况再生成！");
             return false;
           }
-          const rampDesc = this.rampList.filter(
-            (e) => e.id == this.ruleForm.rampCode
-          )[0]?.rampDesc;
+          // const rampDesc = this.rampList.filter(
+          //   (e) => e.id == this.ruleForm.rampCode
+          // )[0]?.rampDesc;
 
-          let rampCode = this.rampList.find(t => { t.id == this.ruleForm.rampCode }) ? this.rampList.find(t => { t.id == this.ruleForm.rampCode }).rampCode : ''
+          // let rampCode = this.rampList.find(t => { t.id == this.ruleForm.rampCode }) ? this.rampList.find(t => { t.id == this.ruleForm.rampCode }).rampCode : ''
+
+          const rampDesc = this.ruleForm.rampDesc
+          const rampCode = this.ruleForm.rampCode
+
 
           let str2 =
             str +
@@ -1246,10 +1270,12 @@ export default {
         url = "edit";
       }
       // 因为rampCode有些没填的会为 ''  所以改用id
-      params.rampDesc = this.rampList.filter(
-        (e) => e.id == params.rampCode
-      )[0]?.rampDesc;
-      params.rampCode = this.rampList.find(t => t.id == params.rampCode) ? this.rampList.find(t => t.id == params.rampCode).rampCode : ''
+      // params.rampDesc = this.rampList.filter(
+      //   (e) => e.id == params.rampCode
+      // )[0]?.rampDesc;
+      // params.rampCode = this.rampList.find(t => t.id == params.rampCode) ? this.rampList.find(t => t.id == params.rampCode).rampCode : ''
+      delete params.rampCodeId
+      delete params.payoutSubmitTime
 
       params.accidentRoad = this.sgldList.filter(
         (e) => e.id == params.accidentRoad
