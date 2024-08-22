@@ -99,7 +99,7 @@
       </div>
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid show-overflow highlight-hover-row stripe border max-height="750" @page-change="handlePageChange"
+        <vxe-grid show-overflow highlight-hover-row height="680" stripe border max-height="750" @page-change="handlePageChange"
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
           class="mytable-scrollbar">
