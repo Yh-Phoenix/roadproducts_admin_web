@@ -48,10 +48,10 @@
                             </el-col>
 
                             <el-col :span="4">
-                                <el-form-item label="" prop="clearanceType">
-                                    <el-select multiple v-model="formInline.clearanceType" clearable
+                                <el-form-item label="" prop="rescueType">
+                                    <el-select  v-model="formInline.rescueType" clearable
                                         placeholder="请选择救援形式">
-                                        <el-option v-for="item in clearanceTypeList" :key="item.value"
+                                        <el-option v-for="item in rescueTypeList" :key="item.value"
                                             :label="item.label" :value="item.value">
                                         </el-option>
                                     </el-select>
@@ -209,13 +209,13 @@ export default {
                 timeType: 'YEAR',
             },
             cascaderKey: 0,
-            clearanceTypeList: [
+            rescueTypeList: [
                 {
-                    label: '事故',
+                    label: '自主救援',
                     value: 1
                 },
                 {
-                    label: '故障',
+                    label: '社会救援',
                     value: 2
                 },
             ],
