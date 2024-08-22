@@ -1,4 +1,4 @@
-<!-- 路网巡查分析 -->
+<!-- 路网巡查分析 (24-08-22新分析页)-->
 <template>
   <div class="app-container">
 
@@ -161,16 +161,15 @@
                 <!-- 统计时间 -->
                 <div class="daytime">
                     <div style="height: 100%;margin-right: 16px;">统计时间</div>
-                    <el-radio v-model="radio" label="1">按月</el-radio>
-                    <el-radio v-model="radio" label="2">按年</el-radio>
-                    <el-date-picker style="width: 100px;margin-right: 10px;" v-model="value3" type="year"
-                        placeholder="选择年">
+                    <el-radio v-model="orderParams.timeType" label="MONTH">按月</el-radio>
+                    <el-radio v-model="orderParams.timeType" label="YEAR">按年</el-radio>
+                    <el-date-picker style="width: 100px;margin-right: 10px;" v-model="year" type="year"
+                        placeholder="选择年" value-format="yyyy">
                     </el-date-picker>
-                    <el-select v-model="form.region" placeholder="请选择月" style="width: 100px;margin-right: 10px;">
-                        <el-option label="区域一" value="shanghai"></el-option>
-                        <el-option label="区域二" value="beijing"></el-option>
+                    <el-select v-model="month" placeholder="请选择月" style="width: 100px;margin-right: 10px;" v-if="orderParams.timeType =='MONTH'">
+                        <el-option v-for="(item,index) in monthList" :key="item.value" :label="item.label" :value="item.value"></el-option>
                     </el-select>
-                    <el-button type="primary" size="small">查询</el-button>
+                    <el-button type="primary" size="small" @click="barSearch">查询</el-button>
                 </div>
                 <div style="width: 100%;height: 400px;" id="mileage_echart"></div>
             </div>
@@ -178,8 +177,8 @@
                 <div class="c_header">
                     <HeaderTitle title="各公司路网巡查情况排名"></HeaderTitle>
                     <div class="tabs">
-                        <div @click="handleTabs(1)" :class="['tab', qzjytabs == 1 ? 'tab_s' : '']">总次数</div>
-                        <div @click="handleTabs(2)" :class="['tab', qzjytabs == 2 ? 'tab_s' : '']">总金额</div>
+                        <div @click="handleTabs(1)" :class="['tab', lwxctabs == 1 ? 'tab_s' : '']">巡查率</div>
+                        <div @click="handleTabs(2)" :class="['tab', lwxctabs == 2 ? 'tab_s' : '']">完成率</div>
                     </div>
                 </div>
                 <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
@@ -194,8 +193,8 @@
 
 <script>
 import moment from 'moment';
-import { getDeptList, getDeptListByUser } from '@/api/common.js'
-import { statAnalysis } from '@/api/roadSecurity/anaysis.js'
+import { getDeptList, getDeptListByUser,getDepartmentList } from '@/api/common.js'
+import { statAnalysis,trendAnalysis } from '@/api/roadSecurity/anaysis.js'
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
 import * as echarts from 'echarts'
@@ -204,11 +203,14 @@ export default {
     data() {
         return {
             baseData:{},//路网巡查基本情况
+            lwxctabs:1,
             form: {
                 region: null
             },
+            cascaderKey:1,
             dialogShow: false,
             companyRankHeader: ['排名', '公司', '巡查率(%)'],
+            companyRank:[],
             colorArr: ['#2F7EF5', '#14C9C9', '#FAC858', '#FA9466'],
             param: {},
             isPower: false,
@@ -217,14 +219,70 @@ export default {
                 companyType: '',//公司类型id
                 timeType: 'MONTH',
                 companyId: '', //公司id
-                orgId: '', //中队id
+                deptId: '', //中队id
             },
+            orderParams:{
+                timeType:'MONTH',
+                statDateStr:null
+            },//工单分析时间查询参数
+            year:null,
+            month:null,
+            monthList:[
+                {
+                    label:'一月',
+                    value:'01'
+                },
+                {
+                    label:'二月',
+                    value:'02'
+                },
+                {
+                    label:'三月',
+                    value:'03'
+                },
+                {
+                    label:'四月',
+                    value:'04'
+                },
+                {
+                    label:'五月',
+                    value:'05'
+                },
+                {
+                    label:'六月',
+                    value:'06'
+                },
+                {
+                    label:'七月',
+                    value:'07'
+                },
+                {
+                    label:'八月',
+                    value:'08'
+                },
+                {
+                    label:'九月',
+                    value:'09'
+                },
+                {
+                    label:'十月',
+                    value:'10'
+                },
+                {
+                    label:'十一月',
+                    value:'11'
+                },
+                {
+                    label:'十二月',
+                    value:'12'
+                }
+            ],
             //公司类型数据 
             companyTypeList: null,
             // 单选框绑定数据
             radio: '1',
             depList: [],
-
+            deptmentList:[]
         }
     },
     created() {
@@ -233,7 +291,6 @@ export default {
     mounted() {
         this.getDptData()
         this.getData()
-        this.drawBarEcharts()
         let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
         if (flag == -1) {
             this.isPower = true
@@ -248,6 +305,44 @@ export default {
     computed: {},
 
     methods: {
+        enterCompanyList1(){
+
+        },
+        // 公司改变
+        async selectcompany(e){
+            const res = await getDepartmentList(e)
+            console.log(res);
+            this.deptmentList = res.data
+        },
+        //工单分析单独查询
+        async barSearch(){
+            if(this.orderParams.timeType =='MONTH' && this.month && !this.year) this.orderParams.statDateStr = moment(new Date()).format('yyyy')+'-'+this.month
+            if(this.orderParams.timeType =='MONTH' && this.month && this.year) this.orderParams.statDateStr = this.year+'-'+this.month
+            if(this.orderParams.timeType =='YEAR' && this.year) this.orderParams.statDateStr = this.year
+            const barRes = await trendAnalysis({...this.formInline,...this.orderParams})
+            this.drawBarEcharts(barRes.data)
+        },
+        // 排名情况tab页切换
+        handleTabs(e){
+            if(e == this.lwxctabs) return
+            this.lwxctabs = e
+            switch (e) {
+                case 1:
+                this.companyRank.forEach((item) =>{
+                item.value = item.patrolRate
+                })
+                this.companyRankHeader = ['排名', '公司', '巡查率(%)']
+                    break;
+                case 2:
+                this.companyRank.forEach((item) =>{
+                item.value = item.completedRate
+                })
+                this.companyRankHeader = ['排名', '公司', '完成率(%)'] 
+                default:
+                    break;
+            }
+            this.companyRank.sort((a,b) =>b.value - a.value)   
+        },
         // 基本情况弹窗
         lookBaseData() {
             this.dialogShow = true
@@ -278,8 +373,7 @@ export default {
             let myChart = echarts.init(chartDom);
             let option = {
                 tooltip: {
-                    trigger: 'item',
-                    formatter: '{a} <br/>{b}: {c} ({d}%)'
+                    formatter: '{b}: {c} ({d}%)'
                 },
                 legend: {
                     data: [
@@ -297,9 +391,11 @@ export default {
                         radius: [0, '50%'],
                         center:['50%','40%'],
                         label: {
-                            show:false,
+                            show:true,
                             position: 'inner',
-                            fontSize: 14
+                            fontSize: 12,
+                            formatter: '{b}: \n{c}个 {d}%',
+                            color: '#fff'
                         },
                         labelLine: {
                             show: false
@@ -314,6 +410,12 @@ export default {
                         labelLine: {
                             length: 30
                         },
+                        label: {
+                            show:true,
+                            fontSize: 12,
+                            formatter: '{b}: \n{c}个 {d}%',
+                            color: '#333333'
+                        },
                         data:positionOrderArr,
                         color: ['#FAC858', '#2F7EF5'] // 按顺序设置颜色
                     }
@@ -322,23 +424,24 @@ export default {
             option && myChart.setOption(option);
         },
         // 柱状图
-        drawBarEcharts() {
+        drawBarEcharts(data) {
+            let barX = []
+            let barCg = []
+            let barZx = []
+            let barJd = []
+            let barDd = []
+            if(data && data.length>0){
+                data.map((item)=>{
+                    barX.push(item.name)
+                    barCg.push(item.cgCount)
+                    barZx.push(item.zxCount)
+                    barJd.push(item.jdCount)
+                    barDd.push(item.ddCount)
+                })
+            }
             let chartDom = document.getElementById('mileage_echart');
             let myChart = echarts.init(chartDom);
-            const rawData = [
-                [100, 302, 301, 334, 390, 330, 320],
-                [320, 132, 101, 134, 90, 230, 210],
-                [220, 182, 191, 234, 290, 330, 310],
-                [150, 212, 201, 154, 190, 330, 410],
-            ];
-            const totalData = [];
-            for (let i = 0; i < rawData[0].length; ++i) {
-                let sum = 0;
-                for (let j = 0; j < rawData.length; ++j) {
-                    sum += rawData[j][i];
-                }
-                totalData.push(sum);
-            }
+            const rawData = [barCg,barZx,barJd,barDd];
             const grid = {
                 left: 100,
                 right: 100,
@@ -359,14 +462,15 @@ export default {
                     itemStyle: {
                         color: this.colorArr[sid] // 设置柱子的颜色
                     },
-                    data: rawData[sid].map((d, did) =>
-                        totalData[did] <= 0 ? 0 : d / totalData[did]
-                    )
+                    data: rawData[sid]
                 };
             });
             let option = {
                 legend: {
                     selectedMode: false
+                },
+                tooltip: {
+                    formatter: '{a}: {c}'
                 },
                 grid,
                 yAxis: {
@@ -374,7 +478,7 @@ export default {
                 },
                 xAxis: {
                     type: 'category',
-                    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+                    data: barX
                 },
                 series
             };
@@ -396,7 +500,7 @@ export default {
             const param = { ...this.formInline }
             if (propsObj && propsObj.timeType == 'CUSTOM') {
                 param.timeType = propsObj.timeType
-                param.startTime = propsObj.startTime + ' 00:00:00'
+                param.beginTime = propsObj.startTime + ' 00:00:00'
                 param.endTime = propsObj.endTime + ' 23:59:59'
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
                 param.timeType = propsObj.timeType
@@ -404,12 +508,18 @@ export default {
             param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
 
             this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
-            this.param = param
-            const res = await statAnalysis({timeType:'YEAR',statDateStr:'2024'})
-            console.log(res,'@@@');
+            const res = await statAnalysis({...param})
             const {basicInfo,issues,companyRankings} = res.data
             this.baseData = basicInfo
             this.drawSunEcharts(issues)
+            companyRankings.forEach((item) =>{
+                item.name = item.companyName
+                item.value = item.patrolRate
+            })
+            companyRankings.sort((a,b) =>b.value - a.value)
+            this.companyRank = companyRankings
+            const barRes = await trendAnalysis({...param,...this.orderParams})
+            this.drawBarEcharts(barRes.data)
         },
         handlePageChange({ currentPage, pageSize }) {
             this.table.page.currentPage = currentPage
@@ -648,5 +758,23 @@ export default {
         color: #2F7EF5;
         cursor: pointer;
     }
+}
+</style>
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
 }
 </style>
