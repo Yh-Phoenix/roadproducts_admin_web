@@ -1,1139 +1,927 @@
-<!-- 赔补偿分析 -->
+<!-- 路网巡查分析 -->
 <template>
-  <div class="app-container">
-    <div class="params">
-      <el-form :inline="true" :model="formInline">
+    <div class="app-container">
 
-        <el-col :span="5" v-if="isPower">
-          <el-form-item label="公司类型">
-            <el-select @change="changCompanyType" v-model="formInline.companyType" clearable placeholder="请选择公司类型">
-              <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
-                :value="item.deptId"></el-option>
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="5">
-          <el-form-item label="所属公司">
-            <el-select v-model="formInline.companyId" clearable placeholder="请选择所属公司">
-              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                :value="item.deptId"></el-option>
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <!-- 筛选组件 -->
-        <el-col :span="14">
-          <el-form-item label="">
-            <ParamsCard @parentQueryFn="getData"></ParamsCard>
-          </el-form-item>
-        </el-col>
+        <div class="params">
 
-      </el-form>
+            <el-form :inline="true" :model="formInline">
+                <el-row>
+
+                    <el-col :span="3" v-if="isPower">
+                        <el-form-item label-width="100px" label="" prop="companyType">
+                            <el-select @change="selectOrgType" v-model="formInline.companyType" clearable
+                                placeholder="请选择公司类型">
+                                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+
+                    <el-col :span="3">
+                        <el-form-item label="">
+                            <el-select v-model="formInline.companyId" clearable placeholder="请所属选择公司">
+                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="3">
+                        <el-form-item label="">
+                            <el-select v-model="formInline.companyId" clearable placeholder="请选择部门">
+                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="14">
+
+                        <ParamsCard @parentQueryFn="getData"></ParamsCard>
+                    </el-col>
+
+                </el-row>
+                <el-row>
+                    <el-col>
+                        <span class="order_type">处理方式</span>
+                        <el-button type="primary" size="small">全部</el-button>
+                        <el-button type="" size="small">缴费</el-button>
+                        <el-button type="" size="small">逃逸</el-button>
+                        <el-button type="" size="small">自行恢复</el-button>
+                        <el-button type="" size="small">缴费及自行恢复</el-button>
+                    </el-col>
+
+                </el-row>
+            </el-form>
+        </div>
+        <div class="content">
+            <div class="top">
+                <div class="top_left">
+                    <div class="c_header">
+                        <HeaderTitle title="路产赔补偿基本情况"></HeaderTitle>
+                        <span class="c_h_look" @click="lookBaseData">查看详情</span>
+                    </div>
+                    <div class="base_position">
+                        <div class="b_p_top">
+                            <div class="b_p_item" v-for="(item, index) in baseList" :key="item.id">
+                                <h4 class="b_p_i_h4">{{ item.title }}</h4>
+                                <div class="b_p_i_content">
+                                    <div class="fitst">
+                                        <div>{{ item.firstTitle }}</div>
+                                        <div class="first_num"><span class="first_span">{{ item.total
+                                                }}</span>{{ index > 2 ? '万元' : '个' }}</div>
+                                    </div>
+                                    <div class="fitst last">
+                                        <div>{{ item.secondTitle }}</div>
+                                        <div class="first_num"><span class="first_span"> {{ item.finishNum
+                                                }}</span>{{ index > 2 ? '万元' : '个' }}</div>
+                                        <div class="num_box">同比：<span class="num_compare" style="color:red;">{{
+                item.finishCompareRatio }}<img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;" /></span></div>
+                                        <div class="num_box">环比：<span class="num_compare" style="color:green;">{{
+                item.finishCircleRatio }}<img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" /></span></div>
+                                    </div>
+                                    <div class="fitst last">
+                                        <div>{{ item.thirdTitle }}</div>
+                                        <div class="first_num"><span class="first_span"> {{ item.unFinishedNum
+                                                }}</span>{{ index > 2 ? '万元' : '个' }}</div>
+                                        <div class="num_box">同比：<span class="num_compare" style="color:red;">{{
+                item.unFinishedCompareRatio }}<img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;" /></span></div>
+                                        <div class="num_box">环比：<span class="num_compare" style="color:green;">{{
+                item.unFinishedCircleRatio }}<img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" /></span></div>
+                                    </div>
+                                    <div class="fitst last">
+                                        <div style="text-align: center;">{{ item.lastTitle }}</div>
+                                        <el-progress type="circle" :percentage="item.ratio"
+                                            :stroke-width="16"></el-progress>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mileage_left">
+                    <div class="c_header">
+                        <HeaderTitle title="路产赔补偿事件趋势分析"></HeaderTitle>
+                        <div class="tabs" style="width: 200px;">
+                            <div @click="handleTabs(1)" :class="['tab', qsfxtabs == 1 ? 'tab_s' : '']">事件数</div>
+                            <div @click="handleTabs(2)" :class="['tab', qsfxtabs == 2 ? 'tab_s' : '']">赔付金额</div>
+                            <div @click="handleTabs(3)" :class="['tab', qsfxtabs == 3 ? 'tab_s' : '']">比率</div>
+                        </div>
+                    </div>
+                    <!-- 统计时间 -->
+                    <div class="daytime">
+                        <div>
+                            <div style="height: 100%;margin-right: 16px;">统计时间</div>
+                            <el-radio v-model="radio" label="1">按月</el-radio>
+                            <el-radio v-model="radio" label="2">按年</el-radio>
+                            <!-- <el-date-picker style="width: 100px;margin-right: 10px;" v-model="value3" type="year"
+                                placeholder="选择年">
+                            </el-date-picker> -->
+                            <el-select v-model="form.region" placeholder="请选择月"
+                                style="width: 100px;margin-right: 10px;">
+                                <el-option label="区域一" value="shanghai"></el-option>
+                                <el-option label="区域二" value="beijing"></el-option>
+                            </el-select>
+                            <el-button type="primary" size="small">查询</el-button>
+                        </div>
+                        <div class="c_h_look" @click="lookBaseData">查看详情</div>
+                    </div>
+                    <div style="width: 100%;height: 400px;" id="mileage_echart"></div>
+                </div>
+            </div>
+
+            <div class="mileage" style="margin-top: 16px;">
+                <!-- 赔补偿事故类型占比(TOP5) -->
+                <div class="top_right">
+                    <div class="c_header">
+                        <HeaderTitle title="赔补偿事故类型占比(TOP5)"></HeaderTitle>
+                        <span class="c_h_look" @click="lookBaseData">查看详情</span>
+                    </div>
+                    <div id="sunEcharts"></div>
+                </div>
+                <div class="top_right">
+                    <div class="c_header">
+                        <HeaderTitle title="赔补偿路产类型占比"></HeaderTitle>
+                        <span class="c_h_look" @click="lookBaseData">查看详情</span>
+                    </div>
+                    <div id="typeRatio"></div>
+                </div>
+                <div class="mileage_right">
+                    <div class="c_header">
+                        <HeaderTitle title="各公司路网巡查情况排名"></HeaderTitle>
+                        <div class="tabs">
+                            <div @click="handleTabs(1)" :class="['tab', qzjytabs == 1 ? 'tab_s' : '']">总次数</div>
+                            <div @click="handleTabs(2)" :class="['tab', qzjytabs == 2 ? 'tab_s' : '']">总金额</div>
+                        </div>
+                    </div>
+                    <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
+                        @enterList="enterCompanyList1" />
+                </div>
+            </div>
+
+        </div>
+        <el-dialog title="路网巡查基本情况" :visible.sync="dialogShow" width="80%">
+            <BaseData />
+        </el-dialog>
     </div>
-
-    <div class="anaysis_content">
-      <div class="top_cards">
-
-        <div class="card" v-for="t in topCardData" :key="t.id" @click="openDialog(t.title)">
-          <HeaderTitle :title="t.title"></HeaderTitle>
-
-          <div class="card_content">
-            <div class="left_text">
-              <div class="text" v-for="(l, i) in t.leftText" :key="i">
-                <p>{{ l.num }} <span>{{ l.unit }}</span></p>
-                <p @click="enterQuery('total', l.label)">{{ l.label }}</p>
-              </div>
-            </div>
-
-            <div class="right_annular">
-
-              <div class="progress_div" @click.stop="openDialog(t.progressLabel)">
-
-
-                <el-progress :color="t.progressColor" :stroke-width="10" :width="112" type="circle"
-                  :percentage="t.progressVal" :show-text="false">
-                </el-progress>
-                <div class="progress_text">
-                  <span>{{ t.progressVal }}%</span>
-                  <span>{{ t.progressLabel }}</span>
-                </div>
-              </div>
-
-              <!-- <div class="proportion">
-                <p class="y_proportion">
-                  年同比:{{ t.yearTb }}%
-                  <svg style="transform: rotate(-90deg);" t="1704794263757" class="icon" viewBox="0 0 1025 1024"
-                    version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12760" width="12" height="12">
-                    <path
-                      d="M516.22268 160.461856l418.045361 347.315464-418.045361 348.371134zM89.731959 376.874227h426.490721V633.402062H89.731959z"
-                      fill="#FF2E2E" p-id="12761"></path>
-                  </svg>
-                </p>
-                <p class="m_proportion">
-                  月环比:{{ t.monthHb }}%
-                  <svg style="transform: rotate(90deg);" t="1704794263757" class="icon" viewBox="0 0 1025 1024"
-                    version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12760" width="12" height="12">
-                    <path
-                      d="M516.22268 160.461856l418.045361 347.315464-418.045361 348.371134zM89.731959 376.874227h426.490721V633.402062H89.731959z"
-                      fill="#1AB74A" p-id="12761"></path>
-                  </svg>
-                </p>
-              </div> -->
-
-            </div>
-          </div>
-
-        </div>
-
-
-      </div>
-
-      <div class="bottom_statistics">
-
-        <div class="left">
-
-          <div class="left_top">
-            <div class="left_top_one">
-              <HeaderTitle :title="'赔补偿事故类型占比（TOP5）'"></HeaderTitle>
-              <div class="left_top_content">
-
-                <div class="chart">
-                  <div ref="type_proportion" id="type_proportion" style="width: 100%; height: 330px;"></div>
-                </div>
-
-                <!-- <div class="chart_data">
-                <div class="chart_data_item" :style="{
-                  borderBottomColor: c.color,
-                  borderLeftColor: c.color
-                }" v-for="(c, i) in pieData" :key="i">
-                  <div class="item_btn" :style="{ '--color': c.color, backgroundColor: c.bgColor }">
-
-                  </div>
-
-                  <span>{{ c.name }}</span>
-                  <span @click="enterQuery('accidentType', c.name)">{{ c.value }}次（{{ c.percent }}%）</span>
-                </div>
-              </div> -->
-
-              </div>
-            </div>
-            <div class="left_top_two">
-              <HeaderTitle :title="'赔补偿路产类型占比'"></HeaderTitle>
-              <div ref="type_roadType" id="type_roadType" style="width: 100%; height: 330px;"></div>
-            </div>
-          </div>
-
-          <div class="left_bottom">
-            <HeaderTitle :title="'各公司路产赔补偿情况统计'"></HeaderTitle>
-            <div class="chart">
-              <div v-loading="loading" ref="situation_statistics" id="situation_statistics"
-                style="width: 100%; height: 330px;"></div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="right">
-          <HeaderTitle :title="'各公司路产赔补偿事件办理情况排名'"></HeaderTitle>
-          <div class="tab">
-            <span v-for="t in tabsList" @click="activeTab = t.id" :key="t.id"
-              :class="{ 'tab_active': activeTab == t.id }">{{ t.label }}</span>
-          </div>
-          <div class="anaysis_table_div">
-            <AnaysisTable :tableHeader="tableHeader" :tableData="tableData"></AnaysisTable>
-          </div>
-        </div>
-      </div>
-
-
-
-    </div>
-    <!-- 弹窗 -->
-    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="70%">
-      <!-- 折线图 -->
-      <div v-if="diaShow == 'line'" v-loading="lineLoading">
-        <div id="line-charts" ref="line-charts" style="width: 100%;height: 600px;"></div>
-      </div>
-      <!-- 表格数据 -->
-      <div style="width: 100%;" v-if="diaShow == 'table'">
-        <vxe-grid highlight-hover-row stripe border max-height="600" :loading="table.loading" :columns="columns"
-          :data="table.datas">
-        </vxe-grid>
-      </div>
-    </el-dialog>
-  </div>
 </template>
 
 <script>
-import { getClaimTotalInfo, getCompensationStatistics, getCompensationEventHandlingRanking } from "@/api/compensation/anaysis.js";
-import { getDeptList, getDeptListByUser } from "@/api/common.js";
-import * as echarts from 'echarts';
+import moment from 'moment';
+import { getDeptList, getDeptListByUser } from '@/api/common.js'
+import { statAnalysis, trendAnalysis } from '@/api/compensation/anaysis'
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
+import * as echarts from 'echarts'
 import AnaysisTable from '@/components/AnaysisTable'
-import lineBarChart from "../../echartsComponents/lineBarChart";
-import { getDicts } from '@/api/system/dict/data'
-import { getComplateRateTable, getcompanyLine, getAccidentPosition } from '@/api/compensationStatistics'
-import moment from 'moment'
+import BaseData from '../../roadSecurity/analysis/components/baseData'
 export default {
-  components: {
-    ParamsCard,
-    HeaderTitle,
-    AnaysisTable
-  },
-  watch: {
-    activeTab(n, o) {
-      if (n != o) {
-        this.tableHeader = ['排名', '公司', this.tabsList[n - 1].label]
-        getCompensationEventHandlingRanking({ ...this.param, type: n }).then(res => {
-          this.tableData = []
-          res.data.map(t => {
-            this.tableData.push({
-              name: t.orgDesc,
-              value: t.rate
-            })
-          })
-
-        })
-
-      }
-    },
-  },
-  data() {
-    return {
-      dialogTitle: '',
-      lineLoading: false,
-      // 所有公司的列表数据
-      allCompanyList: [],
-      diaShow: null,
-      // 表格配置
-      table: {
-        loading: true,
-        datas: [],
-      },
-      columns: [],
-      dialogVisible: false,//弹窗
-      accidentTypeList: [],//事故类型字典数据
-      param: {},
-      // 是否显示公司类型
-      isPower: false,
-      loading: true,
-      topCardData: [
-        {
-          id: 0,
-          title: '路赔事件数',
-          progressVal: 60,
-          progressLabel: '办结率',
-          progressColor: '#165dff',
-          yearTb: 93.21,
-          monthHb: 93.21,
-          leftText: [
-            {
-              num: '6,000',
-              unit: '次',
-              label: '总次数'
+    components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData },
+    data() {
+        return {
+            form: {
+                region: null
             },
-            {
-              num: '5,800',
-              unit: '次',
-              label: '已办结次数'
+            companyRank: [],
+            myChart: null,//
+            qsfxtabs: 1,//趋势分析tab值
+            qzjytabs: 1,
+            dialogShow: false,
+            companyRankHeader: ['排名', '公司', '巡查率(%)'],
+            colorArr: ['#2F7EF5', '#A2C7FF', '#5D9654', '#AFDCA9'],
+            param: {},
+            isPower: false,
+            roles: '', //admin公司角色 
+            formInline: {
+                companyType: '',//公司类型id
+                timeType: 'MONTH',
+                companyId: '', //公司id
+                orgId: '', //中队id
             },
-          ]
-
-        },
-
-        {
-          id: 1,
-          title: '路赔补偿金额',
-          progressVal: 0,
-          progressLabel: '赔付率',
-          progressColor: '#fa9466',
-          yearTb: 93.21,
-          monthHb: 93.21,
-          leftText: [
-            {
-              num: '30,000.00',
-              unit: '元',
-              label: '路赔补偿总金额'
-            },
-            {
-              num: '5,461.12',
-              unit: '元',
-              label: '已收金额'
-            },
-            {
-              num: '35,461.12',
-              unit: '元',
-              label: '未收金额'
-            },
-          ]
-
-        },
-
-      ],
-
-      // 饼图数据
-      pieData: [
-        // { value: 40, name: '撞护栏', percent: 40, bgColor: '#b9efef', color: '#14c9c9' },
-        // { value: 20, name: '追尾刮擦', percent: 20, bgColor: '#c1d9fd', color: '#2f7ef5' },
-        // { value: 20, name: '刚蹭', percent: 20.25, bgColor: '#feefcd', color: '#fac858' },
-        // { value: 20, name: '多车追尾事故', percent: 19.75, bgColor: '#fedfd2', color: '#fa9466' },
-      ],
-
-      pieDataColor: [
-        { bgColor: '#b9efef', color: '#14c9c9' },
-        { bgColor: '#c1d9fd', color: '#2f7ef5' },
-        { bgColor: '#feefcd', color: '#fac858' },
-        { bgColor: '#fedfd2', color: '#fa9466' },
-        { bgColor: '#9AFF9A', color: '#00FF00' },
-        { bgColor: '#97FFFF', color: '#00FFFF' },
-        { bgColor: '#fedfd2', color: '#FFD39B' },
-        { bgColor: '#FF69B4', color: '#FF1493' },
-        { bgColor: '#DDA0DD', color: '#FF00FF' },
-        { bgColor: '#CD96CD', color: '#8B008B' },
-        { bgColor: '#87CEFF', color: '#00BFFF' },
-        { bgColor: '#FFBBFF', color: '#FF83FA' },
-        { bgColor: '#AB82FF', color: '#9B30FF' },
-      ],
-      // 表头
-      tableHeader: ['排名', '公司', '办结率'],
-      // 表格数据
-      tableData: [
-        // {
-        //   name: '太长公司',
-        //   value: '33.12%'
-        // },
-        // {
-        //   name: '长治公司',
-        //   value: '33.12%'
-        // },
-      ],
-
-      activeTab: 1,
-      tabsList: [
-        {
-          label: '办结率',
-          id: 1
-        },
-        {
-          label: '赔付率',
-          id: 2
-        },
-      ],
-
-      // 公司类型列表
-      companyTypeList: [],
-      // 公司列表
-      depList: [],
-      formInline: {
-        companyId: '',
-        companyType: "",
-        timeType: 'MONTH'
-        // year: moment(new Date()).format("YYYY"),
-        // month: moment(new Date()).format('MM')
-      },
-
-      // 单选框绑定数据
-      radio: '1',
-
-
-
-    };
-  },
-
-
-
-  computed: {
-    // 当前是按本月查询 还是本年查询
-    queryType() {
-      let str = this.formInline.timeType == 'MONTH' ? '(本月)' : '(本年)'
-      if (this.formInline.timeType == 'CUSTOM') str = ''
-      return str
-    },
-
-
-
-  },
-
-  mounted() {
-    this.getDptData();
-    this.getData();
-    // 获取事故类型字典数据
-    getDicts('accident_type').then(res => {
-      this.accidentTypeList = res.data
-    })
-    // 获取所有公司的数据
-    getDeptListByUser().then(
-      res => {
-        this.allCompanyList = res.data
-      }
-    )
-    // 判断是否有选择公司类型的权限
-    let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
-    if (flag == -1) {
-      this.isPower = true
-      return
-    }
-    getDeptListByUser().then(
-      res => {
-        this.depList = res.data
-      }
-    )
-  },
-  methods: {
-    // 获取一个月有多少天 返回的就是最后一天
-    getMonthDay(year, month) {
-      // console.log(new Date(year, month , 0));
-      let days = new Date(year, month, 0).getDate()
-      return days
-    },
-
-    // 计算开始时间和结束时间 用于跳转页面
-    getBusinessTime() {
-      let startTime = undefined
-      let endTime = undefined
-      let Y = moment(new Date).format('yyyy')
-      let M = moment(new Date).format('MM')
-
-      // 判断本月、本年、自定义时间
-      switch (this.param.timeType) {
-        case 'MONTH':
-          startTime = `${Y}-${M}-01 00:00:00`
-          endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
-          break;
-        case 'YEAR':
-          startTime = `${Y}-01-01 00:00:00`
-          endTime = `${Y}-12-31 00:00:00`
-          break;
-        case 'CUSTOM':
-          startTime = this.param.startTime
-          endTime = this.param.endTime
-          break;
-        default:
-          break;
-      }
-      return { startTime, endTime }
-    },
-    // 赔补偿类型占比跳转列表
-    enterQuery(type, name) {
-      let { startTime, endTime } = this.getBusinessTime()
-      if (type == 'accidentType') {
-        let arr = this.accidentTypeList.filter(item => item.dictLabel == name)
-        this.$router.push({ path: `/compensationManagement/list`, query: { ...this.param, accidentType: arr[0].dictValue, anaysis: 1, startTime, endTime, status: '4' } })
-        // accidentType=${arr[0].dictValue}
-      }
-      if (type == 'total') {
-        if (name == '总次数') {
-          this.$router.push({ path: `/compensationManagement/list`, query: { ...this.param, anaysis: 1, startTime, endTime, status: '4' } })
-        } else if (name == '已办结次数') {
-          this.$router.push({ path: `/compensationManagement/list`, query: { ...this.param, completeStatus: 1, anaysis: 1, startTime, endTime, status: '4' } })
-          // completeStatus=1
-        }
-      }
-    },
-    async openDialog(name) {
-      if (name == '路赔补偿金额' || name == '办结率') {
-        this.columns = [
-          {
-            title: "路产赔补偿情况",
-            align: "center",
-            children: [
-              {
-                title: "公司名称",
-                align: "center",
-                field: 'companyDesc'
-              },
-              {
-                title: "路产赔补偿事件(起)",
-                align: "center",
-                field: 'thisClaimCnt'
-              },
-              {
-                title: "已办结事件(起)",
-                align: "center",
-                field: 'thisHandleCnt'
-              },
-              {
-                title: "办结率",
-                align: "center",
-                field: 'thisHandleRate'
-              },
-              // {
-              //   title: "路产赔补偿收入(元)",
-              //   align: "center",
-              //   field: 'sumReceivedAmount'
-              // },
-              {
-                title: "应收金额(元)",
-                align: "center",
-                field: 'thisTotalAmount'
-              },
-              {
-                title: "已收金额(元)",
-                align: "center",
-                field: 'thisReceivedAmount'
-              },
-              {
-                title: "未收金额(元)",
-                align: "center",
-                field: 'thisUnReceivedAmount'
-              },
-              {
-                title: "赔付率",
-                align: "center",
-                field: 'thisRate'
-              },
+            //公司类型数据 
+            companyTypeList: null,
+            // 单选框绑定数据
+            radio: '1',
+            depList: [],
+            baseList: [
+                {
+                    id: 0,
+                    title: '事件完结情况',
+                    firstTitle: '事件总数',
+                    secondTitle: '已完结事件数',
+                    thirdTitle: '未完结事件数',
+                    lastTitle: '完结率',
+                    total: 0,
+                    finishNum: 0,
+                    unFinishedNum: 0,
+                    finishCompareRatio: 0,
+                    finishCircleRatio: 0,
+                    unFinishedCompareRatio: 0,
+                    unFinishedCircleRatio: 0,
+                    ratio: 0
+                },
+                {
+                    id: 1,
+                    title: '事件办结情况',
+                    firstTitle: '事件总数',
+                    secondTitle: '已完结事件数',
+                    thirdTitle: '未完结事件数',
+                    lastTitle: '办结率',
+                    total: 0,
+                    finishNum: 0,
+                    unFinishedNum: 0,
+                    finishCompareRatio: 0,
+                    finishCircleRatio: 0,
+                    unFinishedCompareRatio: 0,
+                    unFinishedCircleRatio: 0,
+                    ratio: 0
+                },
+                {
+                    id: 2,
+                    title: '事件恢复情况',
+                    firstTitle: '事件总数',
+                    secondTitle: '已恢复(验收)数',
+                    thirdTitle: '未恢复(验收)数',
+                    lastTitle: '路产恢复率',
+                    total: 0,
+                    finishNum: 0,
+                    unFinishedNum: 0,
+                    finishCompareRatio: 0,
+                    finishCircleRatio: 0,
+                    unFinishedCompareRatio: 0,
+                    unFinishedCircleRatio: 0,
+                    ratio: 0
+                },
+                {
+                    id: 3,
+                    title: '事件赔付情况',
+                    firstTitle: '应收总金额',
+                    secondTitle: '已赔付(验收)数',
+                    thirdTitle: '未赔付金额',
+                    lastTitle: '赔付率',
+                    total: 0,
+                    finishNum: 0,
+                    unFinishedNum: 0,
+                    finishCompareRatio: 0,
+                    finishCircleRatio: 0,
+                    unFinishedCompareRatio: 0,
+                    unFinishedCircleRatio: 0,
+                    ratio: 0
+                },
             ]
-          },
-        ],
-          this.diaShow = 'table'
-        this.dialogVisible = true
-        this.dialogTitle = '路产赔补偿情况'
-        let companyId = null
-        if (this.$store.getters.userInfo.dept.type == 0 || this.$store.getters.userInfo.dept.deptId == 99) {
-          companyId = this.param.companyId
-        } else {
-          companyId = this.$store.getters.userInfo.dept.deptId
         }
-        await getComplateRateTable({ ...this.param, companyId }).then(res => {
-          this.table.datas = res.data
-        })
-        this.table.loading = false
-      } else {
-        return
-      }
     },
-    // 赔补偿事故类型占比图
-    typeProportionFn(data, that) {
-
-      let typeProportion = echarts.init(document.getElementById('type_proportion'));
-
-      typeProportion.setOption({
-        tooltip: {
-          trigger: 'item'
-        },
-        legend: {
-          icon: 'circle',
-          top: '5%',
-          right: '0%',
-          orient: 'vertical',
-          textStyle: {
-            rich: {
-              name: {
-                width: 80,
-                padding: [0, 0, 0, 10],
-              },
-              value: {
-                width: 40,
-                padding: [0, 20, 0, 10],
-              },
-              percent: {
-              },
-            }
-          },
-          formatter: function (name) {
-            let i = data.filter((item) => item.name == name)[0]
-            return `{name|${i.name}}{value|${i.value}}{percent|${i.percent}}`
-          }
-        },
-        series: [
-          {
-            type: 'pie',
-            center: ['28%', '50%'],
-            // radius: ['10%', '15%'],  
-            avoidLabelOverlap: false,
-            emphasis: {
-              label: {
-                show: false,
-                fontSize: 40,
-                fontWeight: 'bold'
-              }
-            },
-            label: {
-              show: false,
-              formatter: function (pram) {
-                return `{a|${pram.data.name} \n ${pram.percent}% }`
-              },
-              padding: [10, -80, 10, -80],
-              rich: {
-                a: {
-                  fontSize: 14,
-                  color: '#000',
-                  fontWeight: 500,
-                  lineHeight: 24,
-                  align: "right",
-                },
-              },
-            },
-            labelLine: {
-              length: 15,
-              length2: 100,
-            },
-
-            itemStyle: {
-              normal: {
-                color: function (colors) {
-                  return data[colors.dataIndex].color;
-                }
-              },
-            },
-
-            data: data || this.pieData
-          }
-        ]
-      })
-      // 饼图绑定点击事件
-      typeProportion.off('click')
-      typeProportion.on('click', async function (params) {
-        await getAccidentPosition({ ...that.param }).then(res => {
-          const data1 = res.data.data
-          // 转换数据结构
-          const transformedData = [];
-          data1.forEach(item => {
-            const rowData = { companyName: item.companyName };
-            item.data.forEach(subItem => {
-              rowData[subItem.name] = subItem.data;
-            });
-            transformedData.push(rowData);
-          });
-          that.columns = [
-            {
-              title: "路产赔补偿事故类型情况(TOP5)",
-              align: "center",
-              children: [
-                {
-                  title: "公司名称",
-                  align: "center",
-                  field: 'companyName'
-                },
-                {
-                  title: Object.keys(transformedData[0])[1],
-                  align: "center",
-                  field: Object.keys(transformedData[0])[1]
-                },
-                {
-                  title: Object.keys(transformedData[0])[2],
-                  align: "center",
-                  field: Object.keys(transformedData[0])[2]
-                },
-                {
-                  title: Object.keys(transformedData[0])[3],
-                  align: "center",
-                  field: Object.keys(transformedData[0])[3]
-                },
-                {
-                  title: Object.keys(transformedData[0])[4],
-                  align: "center",
-                  field: Object.keys(transformedData[0])[4]
-                },
-                {
-                  title: Object.keys(transformedData[0])[5],
-                  align: "center",
-                  field: Object.keys(transformedData[0])[5]
-                },
-                {
-                  title: Object.keys(transformedData[0])[6],
-                  align: "center",
-                  field: Object.keys(transformedData[0])[6]
-                },
-              ]
-            }
-          ]
-          that.table.datas = transformedData
-        })
-        that.table.loading = false
-        that.diaShow = 'table'
-        that.dialogVisible = true
-        that.dialogTitle = '路产赔补偿事故类型情况(TOP5)'
-      })
+    created() {
+        // this.roles = this.$store.getters.roles[0]
     },
-
-    // 各公司路产赔补偿情况统计
-    situationStatisticsFn(data, that) {
-      let dataArr = []
-      data.map(t => {
-        dataArr.push({
-          name: t.orgDesc,
-          ext1: t.claimCnt,
-          ext2: t.claimAmount,
-        })
-      })
-      const el = document.getElementById('situation_statistics')
-      lineBarChart.init(document.getElementById('situation_statistics'))
-      lineBarChart.show(dataArr)
-      echarts.getInstanceByDom(el).off('click')
-      echarts.getInstanceByDom(el).on('click', function (event) {
-        if (event.event.target.type === 'tspan') {
-          const { text } = event.event.target.style
-          const arr = that.allCompanyList.filter(item => item.deptName == text)
-          that.diaShow = 'line'
-          that.dialogVisible = true
-          that.getLine(arr[0])
+    mounted() {
+        this.getDptData()
+        this.getData()
+        let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
+        if (flag == -1) {
+            this.isPower = true
+            return
         }
-      })
+        getDeptListByUser().then(
+            res => {
+                this.depList = res.data
+            }
+        )
     },
-    // 各公司路产赔补偿情况统计折线图
-    async getLine(data) {
-      this.dialogTitle = data.deptName + '路产赔补偿情况统计折线图'
-      this.lineLoading = true
-      const res = await getcompanyLine({ ...this.param, companyId: data.deptId })
-      let dataArr = []
-      res.data.map(t => {
-        dataArr.push({
-          name: t.orgDesc,
-          ext1: t.claimCnt,
-          ext2: t.claimAmount,
-        })
-      })
-      this.$nextTick(() => {
-        let chartDom = document.getElementById('line-charts');
-        lineBarChart.init(chartDom)
-        lineBarChart.show(dataArr)
-        this.lineLoading = false
-      })
-    },
-    // 公司类型选择
-    async changCompanyType(e) {
-      this.formInline.companyId = ''
-      if (!e) {
-        return
-      }
-      // 公司列表获取
-      let { data } = await getDeptList({ ancestors: e, status: 0, type: 1 })
-      this.depList = data
-    },
+    computed: {},
 
-    // 公司类型
-    async getDptData() {
-      const res = await getDeptList({ parentId: 100, status: 0 });
-      this.companyTypeList = res.data;
-    },
-    // 获取路产赔补偿类型占比
-    async getTypeRatio(data) {
-      let color = ["#14c9c9", "#2f7ef5", "#fac858", "#FF007F", "#fa9466", "#00FF00", "#00FFFF", "#FF99CC", "FFFF00", "#FFFACD", "BC8F8F"]
-      let chartDom = document.getElementById('type_roadType');
-      let myChart = echarts.init(chartDom);
-      let option = {
-        tooltip: {
-          trigger: 'item',
-          formatter: '{b}<br/>({d}%)'
+    methods: {
+        // 趋势分析切换tab值
+        async handleTabs(e) {
+            // 相同不触发
+            if (this.qsfxtabs == e) return
+            this.qsfxtabs = e
+            this.myChart.dispose(); // 销毁 ECharts 实例
+            this.myChart = null
+            const barRes = await trendAnalysis({ timeType: 'YEAR', statDateStr: '2024' }, e)
+            switch (e) {
+                case 1:
+                    this.drawBarEcharts(barRes.data)
+                    break;
+                case 2:
+                    this.drawBarMoney(barRes.data)
+                    break;
+                case 3:
+                    this.drawLineEcharts(barRes.data)
+                    break;
+                default:
+                    break;
+            }
         },
-        legend: {
-          icon: 'circle',
-          bottom: '0%',
-          // textStyle: {
-          //   rich: {
-          //     name: {
-          //       width: 80,
-          //       padding: [0, 0, 0, 10],
-          //     },
-          //     value: {
-          //       width: 40,
-          //       padding: [0, 20, 0, 10],
-          //     },
-          //     percent: {
-          //     },
-          //   }
-          // },
-          // formatter: 
+        enterCompanyList1() {
+
         },
-        series: [
-          {
-            type: 'pie',
-            radius: ['45%', '60%'],
-            labelLine: {
-              length: 30
-            },
-            label: {
-              formatter: '{b|{b}\n\n}{d}%  ',
-              rich: {
+        // 基本情况弹窗
+        lookBaseData() {
+            this.dialogShow = true
+        },
+        // 赔补偿路产类型占比
+        getTypeRatio(data) {
+            data.forEach(i => i.value = i.data)
+            let chartDom = document.getElementById('typeRatio');
+            let myChart = echarts.init(chartDom);
+            let option = {
+                color: ['#2F7EF5', '#14C9C9', '#FAC858', '#FA9466', '#FF6C76', '#A458FA'],
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function (params) {
+                        // 自定义提示框内容
+                        return `${params.name}<br/>(${params.percent}%)`;
+                    }
+                },
+                legend: {
+                    bottom: '5%',
+                    icon: 'pin',
+                },
+                series: [
+                    {
+                        type: 'pie',
+                        radius: ['40%', '50%'],
+                        center: ['50%', '35%'],
+                        label: {
+                            formatter: `{b}：{d}%`,
 
-              }
-            },
-            itemStyle: {
-              normal: {
-                color: function (colors) {
-                  return color[colors.dataIndex];
-                }
-              },
-            },
-            data: data
-          }
-        ]
-      };
+                        },
+                        data: data
+                    }
+                ]
+            };
 
-      option && myChart.setOption(option);
-    },
-    async getData(propsObj) {
-      this.loading = true
-      const param = {
-        ...this.formInline,
-        // endTime: "2024-02-29",
-        // startTime: "2023-01-01",
-        // timeType: 'CUSTOM'
-      };
-      if (propsObj && propsObj.timeType == 'CUSTOM') {
-        param.timeType = propsObj.timeType
-        param.startTime = propsObj.startTime + ' 00:00:00'
-        param.endTime = propsObj.endTime + ' 23:59:59'
-      } else if (propsObj && propsObj.timeType != 'CUSTOM') {
-        param.timeType = propsObj.timeType || 'MONTH'
-      }
-      param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
+            option && myChart.setOption(option);
+        },
+        // 赔补偿事故类型占比(TOP5)
+        drawSunEcharts(data) {
+            data.forEach(i => {
+                i.value = i.data
+            })
+            let chartDom = document.getElementById('sunEcharts');
+            let myChart = echarts.init(chartDom);
+            let option = {
+                color: ['#2F7EF5', '#14C9C9', '#FAC858', '#FA9466', '#FF6C76', '#A458FA'],
+                legend: {
+                    orient: 'vertical',
+                    left: 200,
+                    top: 40,
+                    icon: 'pin',
+                    textStyle: {
+                        rich: {
+                            one: {
+                                width: 100,
+                                color: '#444444',
+                                // fontWeight: 'bolder'
+                            },
+                            two: {
+                                width: 40,
+                                color: '#666666',
+                                fontSize: 12
+                            }
+                        },
+                    },
+                    formatter: function (name) {
+                        // 获取所有系列数据
+                        const seriesData = option.series[0].data;
+                        // 查找与当前图例名称匹配的数据项
+                        const dataItem = seriesData.find(item => item.name === name);
+                        if (!dataItem) {
+                            return name; // 如果没有找到数据项，则仅返回名称
+                        }
+                        // 返回格式化的字符串
+                        return `{one|${name}}{two|${dataItem.value}}{two|${dataItem.ratio + '%'}}`;
+                    },
+                },
+                series: [
+                    {
+                        type: 'pie',
+                        radius: '50%',
+                        center: ['20%', '50%'],
+                        data: data,
+                        label: {
+                            show: false // 隐藏标签文字
+                        },
+                    }
+                ]
+            };
+            option && myChart.setOption(option);
+        },
+        // 路产赔补偿事件趋势分析(事件数)
+        drawBarEcharts(data) {
+            let barX = []
+            let barY1 = []
+            let barY2 = []
+            let barY3 = []
+            let barY4 = []
+            data.map((item) => {
+                barX.push(item.name)
+                barY1.push(item.ybjCount)
+                barY2.push(item.wbjCount)
+                barY3.push(item.yysCount)
+                barY4.push(item.wysCount)
+            })
+            let nameList = ['已办结事件数', '未办结事件数', '已验收事件数', '未验收事件数']
+            let chartDom = document.getElementById('mileage_echart');
+            this.myChart = echarts.init(chartDom);
+            const grid = {
+                left: 100,
+                right: 100,
+                top: 60,
+                bottom: 50
+            };
+            const series = [
+                {
+                    name: nameList[0],
+                    type: 'bar',
+                    stack: 'Bd',
+                    emphasis: {
+                        focus: 'series'
+                    },
+                    itemStyle: {
+                        color: '#A2C7FF'
+                    },
+                    data: barY1
+                },
+                {
+                    name: nameList[1],
+                    type: 'bar',
+                    stack: 'Bd',
+                    emphasis: {
+                        focus: 'series'
+                    },
+                    itemStyle: {
+                        color: '#2F7EF5'
+                    },
+                    data: barY2
+                },
+                {
+                    name: nameList[2],
+                    type: 'bar',
+                    stack: 'Ad',
+                    emphasis: {
+                        focus: 'series'
+                    },
+                    itemStyle: {
+                        color: '#AFDCA9'
+                    },
+                    data: barY3
+                },
+                {
+                    name: nameList[3],
+                    type: 'bar',
+                    stack: 'Ad',
+                    emphasis: {
+                        focus: 'series'
+                    },
+                    itemStyle: {
+                        color: '#5D9654'
+                    },
+                    data: barY4
+                },
 
-      this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
-      //  用来做表格切换的请求参数
-      this.param = param
+            ]
+            let option = {
+                legend: {
+                    selectedMode: false
+                },
+                grid,
+                yAxis: {
+                    type: 'value'
+                },
+                xAxis: {
+                    type: 'category',
+                    data: barX
+                },
+                series
+            };
 
-      const res = await getClaimTotalInfo(param);
-      
-      // 赔补偿路产类型占比
-      res.data.roadCategoryList.forEach((item) => {
-        item.value = item.data
-      })
-      this.getTypeRatio(res.data.roadCategoryList)
+            option && this.myChart.setOption(option);
+        },
+        // 路产赔补偿事件趋势分析(赔付金额)
+        drawBarMoney(data) {
+            let barX = []
+            let barY1 = []
+            let barY2 = []
+            if (data && data.length > 0) {
+                data.map((item) => {
+                    barX.push(item.name)
+                    barY1.push(item.ypfAmount)
+                    barY2.push(item.wpfAmount)
+                })
+            }
+            let chartDom = document.getElementById('mileage_echart');
+            this.myChart = echarts.init(chartDom);
+            const grid = {
+                left: 100,
+                right: 100,
+                top: 60,
+                bottom: 50
+            };
+            const series = [
+                {
+                    name: '已赔付金额',
+                    type: 'bar',
+                    stack: 'Ad',
+                    emphasis: {
+                        focus: 'series'
+                    },
+                    itemStyle: {
+                        color: '#FF9A36'
+                    },
+                    data: barY1
+                },
+                {
+                    name: '未赔付金额',
+                    type: 'bar',
+                    stack: 'Ad',
+                    emphasis: {
+                        focus: 'series'
+                    },
+                    itemStyle: {
+                        color: '#FFD7AC'
+                    },
+                    data: barY2
+                },
 
-      // console.log(res.data);
-      let statClaimSummary = res.data.statClaimSummary
-      // 总次数
-      this.topCardData[0].leftText[0].num = statClaimSummary.claimCnt
-      // 已办结次数
-      this.topCardData[0].leftText[1].num = statClaimSummary.endHandleCnt
-      // 办结率
-      this.topCardData[0].progressVal = statClaimSummary.completedRatio ? Number(statClaimSummary.completedRatio) : ''
-      // 年同比
-      this.topCardData[0].yearTb = statClaimSummary.claimYearRatio
-      // 月环比
-      this.topCardData[0].monthHb = statClaimSummary.completedRatio
+            ]
+            let option = {
+                legend: {
+                    data:['已赔付金额','未赔付金额']
+                },
+                grid,
+                yAxis: {
+                    type: 'value'
+                },
+                xAxis: {
+                    type: 'category',
+                    data: barX
+                },
+                series
+            };
 
-      // 总金额
-      this.topCardData[1].leftText[0].num = statClaimSummary.claimAmount
-      // 已收金额
-      this.topCardData[1].leftText[1].num = statClaimSummary.receivedAmount
-      // 赔付率
-      this.topCardData[1].progressVal = statClaimSummary.claimRatio ? Number(statClaimSummary.claimRatio) : ''
-      // 未收金额
-      this.topCardData[1].leftText[2].num = statClaimSummary.unreceivedAmount
+            option && this.myChart.setOption(option);
+        },
+        // 路产赔补偿事件趋势分析(比率)
+        drawLineEcharts(data) {
+            let lineX = []
+            let lineY1 = []
+            let lineY2 = []
+            let lineY3 = []
+            if (data && data.length > 0) {
+                data.map((item) => {
+                    lineX.push(item.name)
+                    lineY1.push(item.bjRate)
+                    lineY2.push(item.pfRate)
+                    lineY3.push(item.hfRate)
+                })
+            }
+            let chartDom = document.getElementById('mileage_echart');
+            this.myChart = echarts.init(chartDom);
+            let option = {
+                legend: {
+                    data:['办结率','赔付率','路产恢复率'],
+                    icon:'roundRect'
+                },
+                xAxis: {
+                    type: 'category',
+                    data: lineX
+                },
+                yAxis: {
+                    type: 'value'
+                },
+                series: [
+                    {
+                        name:'办结率',
+                        data: lineY1,
+                        type: 'line',
+                        itemStyle: {
+                        color: '#2F7EF5'
+                        },
+                    },
+                    {
+                        name:'赔付率',
+                        data: lineY2,
+                        type: 'line',
+                        itemStyle: {
+                        color: '#FF920D'
+                        },
+                    },
+                    {
+                        name:'路产恢复率',
+                        data: lineY3,
+                        type: 'line',
+                        itemStyle: {
+                        color: '#75C388'
+                        },
+                    },
+                ]
+            };
 
-      this.pieData = []
-      res.data.accidentTypeList.map((t, i) => {
-        this.pieData.push({
-          value: t.data,
-          name: t.name,
-          color: this.pieDataColor[i % this.pieDataColor.length].color,
-          bgColor: this.pieDataColor[i % this.pieDataColor.length].bgColor,
-          percent: t.ext1
-        })
-      })
-      // console.log(this.pieData);
-      this.typeProportionFn(this.pieData, this)
+            option && this.myChart.setOption(option);
+        },
+        // 公司类型选择方法
+        async selectOrgType(v) {
+            this.formInline.companyId = null
+            const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
+            this.depList = data;
+        },
+        async getDptData() {
+            const res = await getDeptList({ parentId: 100, status: 0 })
+            this.companyTypeList = res.data
+        },
+        // 传的值是筛选数据 只做筛选
+        async getData(propsObj) {
+            const param = { ...this.formInline }
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                param.timeType = propsObj.timeType
+                param.startTime = propsObj.startTime + ' 00:00:00'
+                param.endTime = propsObj.endTime + ' 23:59:59'
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                param.timeType = propsObj.timeType
+            }
+            param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
 
-
-      const res2 = await getCompensationStatistics(param)
-      // console.log(res2);
-      this.situationStatisticsFn(res2.data, this)
-
-      const res3 = await getCompensationEventHandlingRanking({ ...param, type: this.activeTab })
-      this.tableData = []
-      res3.data.map(t => {
-        this.tableData.push({
-          name: t.orgDesc,
-          value: t.rate
-        })
-      })
-
-      // console.log(res3);
-      this.loading = false
-
-    },
-  },
-};
+            this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
+            this.param = param
+            const res = await statAnalysis({ timeType: 'YEAR', statDateStr: '2024' })
+            const barRes = await trendAnalysis({ timeType: 'YEAR', statDateStr: '2024' }, 1)
+            const { basicInfo, accidentTypeList, companyRankings, roadCategoryList } = res.data
+            // 事件完结情况
+            this.baseList[0].total = basicInfo.wjCount
+            this.baseList[0].finishNum = basicInfo.ywjCount
+            this.baseList[0].unFinishedNum = basicInfo.wwjCount
+            this.baseList[0].finishCompareRatio = basicInfo.ywjCountMOM
+            this.baseList[0].finishCircleRatio = basicInfo.ywjCountYOY
+            this.baseList[0].unFinishedCompareRatio = basicInfo.wwjCountMOM
+            this.baseList[0].unFinishedCircleRatio = basicInfo.wwjCountYOY
+            this.baseList[0].ratio = Number(basicInfo.wjRate)
+            // 事件办结情况
+            this.baseList[1].total = basicInfo.bjCount
+            this.baseList[1].finishNum = basicInfo.ybjCount
+            this.baseList[1].unFinishedNum = basicInfo.wbjCount
+            this.baseList[1].finishCompareRatio = basicInfo.ybjCountMOM
+            this.baseList[1].finishCircleRatio = basicInfo.ybjCountYOY
+            this.baseList[1].unFinishedCompareRatio = basicInfo.wbjCountMOM
+            this.baseList[1].unFinishedCircleRatio = basicInfo.wbjCountYOY
+            this.baseList[1].ratio = Number(basicInfo.bjRate)
+            // 事件恢复情况
+            this.baseList[2].total = basicInfo.hfCount
+            this.baseList[2].finishNum = basicInfo.yhfCount
+            this.baseList[2].unFinishedNum = basicInfo.whfCount
+            this.baseList[2].finishCompareRatio = basicInfo.yhfCountMOM
+            this.baseList[2].finishCircleRatio = basicInfo.yhfCountYOY
+            this.baseList[2].unFinishedCompareRatio = basicInfo.whfCountMOM
+            this.baseList[2].unFinishedCircleRatio = basicInfo.whfCountYOY
+            this.baseList[0].ratio = Number(basicInfo.hfRate)
+            // 事件赔付情况
+            this.baseList[3].total = basicInfo.pfAmount
+            this.baseList[3].finishNum = basicInfo.ypfAmount
+            this.baseList[3].unFinishedNum = basicInfo.wpfAmount
+            this.baseList[3].finishCompareRatio = basicInfo.ypfAmountMOM
+            this.baseList[3].finishCircleRatio = basicInfo.ypfAmountYOY
+            this.baseList[3].unFinishedCompareRatio = basicInfo.wpfAmountMOM
+            this.baseList[3].unFinishedCircleRatio = basicInfo.wpfAmountYOY
+            this.baseList[0].ratio = Number(basicInfo.pfRate)
+            // 赔补偿事故类型占比(TOP5)
+            this.drawSunEcharts(accidentTypeList)
+            // 赔补偿路产类型占比
+            this.getTypeRatio(roadCategoryList)
+            this.drawBarEcharts(barRes.data)
+        },
+        handlePageChange({ currentPage, pageSize }) {
+            this.table.page.currentPage = currentPage
+            this.table.page.pageSize = pageSize
+            this.getData()
+        },
+    }
+}
 </script>
 
 <style lang="scss" scoped>
 .app-container {
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden;
+    background-color: #eef2f6;
+    min-height: 100vh;
+
+    .content {
+        display: flex;
+
+        .top {
+            margin-top: 16px;
+            width: 70%;
+
+            .top_left {
+                background: #FFFFFF;
+                margin-bottom: 16px;
+                height: 360px;
+
+                .base_position {
+                    margin: 16px;
+                    margin-bottom: 0;
+
+                    .b_p_top {
+                        display: flex;
+                        justify-content: space-between;
+                        flex-wrap: wrap;
+
+                        .b_p_item {
+                            width: 49%;
+                            height: 140px;
+                            border-radius: 4px 4px 4px 4px;
+                            border: 1px solid #E4E4E4;
+                            margin-bottom: 16px;
+
+                            .b_p_i_h4 {
+                                margin: 10px 16px;
+                                font-weight: 700;
+                                font-size: 14px;
+                                color: #333333;
+                            }
+
+                            .b_p_i_content {
+                                display: flex;
+
+                                .fitst {
+                                    width: 25%;
+                                    padding: 0 14px;
+
+                                    .first_num {
+                                        margin: 4px 0;
+                                        font-weight: 400;
+                                        font-size: 14px;
+                                        color: #999999;
+                                    }
+
+                                    .first_span {
+                                        font-weight: 700;
+                                        font-size: 20px;
+                                        color: #222222;
+                                        margin-right: 6px;
+                                    }
+
+                                    .num_box {
+                                        display: flex;
+
+                                        .num_compare {
+                                            display: flex;
+                                            align-items: center;
+                                        }
+                                    }
+                                }
+
+                                .last {
+                                    position: relative;
+
+                                    &::before {
+                                        content: '';
+                                        position: absolute;
+                                        left: 0;
+                                        background-color: #E4E4E4;
+                                        height: 80px;
+                                        width: 1px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .mileage_left {
+                background: #FFFFFF;
+
+                .daytime {
+                    margin: 0 30px;
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 12px;
+                    justify-content: space-between;
+                }
+            }
+        }
+
+        .mileage {
+            flex: 1;
+
+            .top_right {
+                margin-left: 16px;
+                background: #FFFFFF;
+
+                #sunEcharts {
+                    width: 94%;
+                    margin: 15px;
+                    height: 220px;
+                }
+
+                #typeRatio {
+                    width: 94%;
+                    margin: 15px;
+                    height: 220px;
+                }
+            }
+
+            .mileage_right {
+                margin-left: 16px;
+                flex: 1;
+                background: #FFFFFF;
+            }
+        }
+    }
 }
 
 .params {
-  background-color: #fff;
-  height: 65px;
-  padding: 15px;
-  box-sizing: border-box;
+    background-color: #fff;
+    padding: 15px;
+    height: 120px;
+    box-sizing: border-box;
 
-  .el-radio {
-    margin-right: 10px;
-  }
+    .order_type {
+        margin-right: 13px;
+        font-weight: 400;
+        font-size: 14px;
+        color: #333333;
+    }
+
+    .el-radio {
+        margin-right: 10px;
+    }
 }
 
-// echarts图例样式
-.legend_name {
-  width: 100px;
+.little_title {
+    width: 94px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #333333;
+    position: relative;
+
+    &::before {
+        position: absolute;
+        left: 0;
+        content: '';
+        width: 3px;
+        height: 14px;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background-color: #2F7EF5;
+    }
 }
 
-.anaysis_content {
-  width: 100%;
-  padding: 5px 0 15px;
-  box-sizing: border-box;
-  overflow: hidden;
-  font-size: 16px;
-  color: #000;
-
-  .top_cards {
+.c_header {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    margin-right: 16px;
 
-    .card {
-      flex: 1;
-      // height: 178px;
-      background-color: #fff;
-      border-radius: 0px 0px 0px 0px;
-
-      &:first-child {
-        margin-right: 15px;
-      }
-
-      .card_content {
+    .tabs {
+        width: 124px;
+        height: 30px;
+        background: #F2F3F8;
         display: flex;
-        margin: 15px 0;
+        display: flex;
         align-items: center;
 
-        .left_text {
-          flex: 0 0 65%;
-          display: flex;
-          height: 112px;
-
-
-          .text {
+        .tab {
+            text-align: center;
             flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-
-            p {
-              font-size: 22px;
-              font-family: Source Han Sans, Source Han Sans;
-              font-weight: 700;
-              color: #222222;
-              line-height: 22px;
-              -webkit-background-clip: text;
-              text-align: center;
-              margin: 3px 0 8px;
-
-
-              span {
-                // width: 16px;
-                // height: 23px;
-                font-size: 16px;
-                font-family: Source Han Sans, Source Han Sans;
-                font-weight: 400;
-                color: #B5B5B5;
-                line-height: 16px;
-                -webkit-background-clip: text;
-              }
-
-              &:last-child {
-                font-size: 16px;
-                margin: 0px;
-
-              }
-            }
-          }
+            font-size: 14px;
+            color: #4E5969;
+            cursor: pointer;
         }
 
-        .right_annular {
-          flex: 0 0 35%;
-          display: flex;
-
-          .progress_div {
-            position: relative;
-            width: 112px;
-            height: 112px;
-
-            .progress_text {
-              position: absolute;
-              left: 50%;
-              top: 50%;
-              transform: translate(-50%, -50%);
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-
-              span {
-                font-weight: bold;
-
-                &:first-child {
-                  font-size: 20px;
-                }
-              }
-            }
-          }
-
-          .proportion {
-
-            margin: 0 8px;
-
-            .m_proportion,
-            .y_proportion {
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              height: 28px;
-              border-radius: 255px 255px 255px 255px;
-              opacity: 1;
-              font-size: 12px;
-              padding: 3px 8px;
-              box-sizing: border-box;
-
-              svg {
-                margin-left: 3px;
-              }
-            }
-
-            .y_proportion {
-              color: #FF2E2E;
-              background: #FFF6F6;
-            }
-
-            .m_proportion {
-              color: #1AB74A;
-              background: #F7FFF9;
-
-            }
-
-
-
-          }
-
-        }
-      }
-    }
-  }
-
-  .bottom_statistics {
-    display: flex;
-    margin-top: 15px;
-
-    .left {
-      flex: 1;
-      // height: 500px;
-      margin-right: 15px;
-
-      .left_top {
-        display: flex;
-        justify-content: space-between;
-
-        .left_top_one {
-          width: 49%;
-          background-color: #fff;
-
-          .left_top_content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            .chart {
-              flex: 1;
-              padding: 15px;
-            }
-
-            .chart_data {
-              flex: 1;
-
-              .chart_data_item {
-                position: relative;
-                width: 60%;
-                display: flex;
-                justify-content: space-between;
-                padding: 0 25px 10px;
-                border: 2px solid transparent;
-                margin-bottom: 25px;
-
-                .item_btn {
-                  width: 20px;
-                  height: 20px;
-                  position: absolute;
-                  left: 0;
-                  top: -2px;
-                  background-color: #b9efef;
-                  transform: translateX(-50%);
-
-                  &::after {
-                    display: block;
-                    width: 10px;
-                    height: 10px;
-                    content: "";
-                    position: absolute;
-                    left: 50%;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    background-color: var(--color);
-                    border-radius: 50%;
-                  }
-                }
-
-              }
-
-            }
-          }
-        }
-
-        .left_top_two {
-          width: 49%;
-          background-color: #fff;
-        }
-      }
-
-      .left_bottom {
-        margin-top: 15px;
-        background-color: #fff;
-      }
-
-
-    }
-
-    .right {
-      flex: 0 0 35%;
-      background-color: #fff;
-
-      position: relative;
-
-      .tab {
-        position: absolute;
-        right: 15px;
-        top: 15px;
-        font-size: 14px;
-        font-weight: 400;
-        color: #4E5969;
-        padding: 3px;
-        background-color: #F2F3F8;
-        cursor: pointer;
-
-        span {
-          display: inline-block;
-          height: 26px;
-          opacity: 1;
-          padding: 3px 8px;
-
-          &.tab_active {
-            background: #fff;
+        .tab_s {
+            margin: 0 2px;
+            height: 26px;
+            line-height: 26px;
+            text-align: center;
+            background: #FFFFFF;
+            font-weight: 600;
             color: #1664FF;
-          }
         }
-      }
-
-      .anaysis_table_div {
-        flex: 1;
-        margin-top: 25px;
-        max-height: 717px;
-        overflow-y: auto;
-      }
     }
-  }
 }
 
-::v-deep .el-dialog__header {
-  border-bottom: 1px solid #d3d6df;
+.c_h_look {
+    font-weight: 400;
+    font-size: 14px;
+    color: #2F7EF5;
+    cursor: pointer;
+}
+
+::v-deep .el-progress {
+    width: 100px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+::v-deep .el-progress .el-progress-circle {
+    width: 70px !important;
+    height: 70px !important;
 }
 </style>
