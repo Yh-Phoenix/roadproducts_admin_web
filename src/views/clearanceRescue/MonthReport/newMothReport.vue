@@ -99,18 +99,18 @@
                 <el-table-column width="160px" prop="overallStatus" label="" align="center">
                     <template slot-scope="scope">
                         <el-row style="background-color: #D0E3FF;width: 140px;">
-                            <el-col :span="12">
-                                {{ scope.row.overallStatus.split('/')[0] }} 个
+                            <el-col :span="12" :title="'总体清障救援任务数'">
+                               {{ scope.row.overallStatus.split('/')[0] }} 个
                             </el-col>
-                            <el-col :span="12">
+                            <el-col :span="12" :title="'平均作业时间'">
                                 {{ scope.row.overallStatus.split('/')[3] }} 分钟
                             </el-col>
                         </el-row>
                         <el-row style="background-color: #FFF6E1; margin-top: 3px; width: 140px;">
-                            <el-col :span="12">
+                            <el-col :span="12" :title="'10分钟出发率'">
                                 {{ scope.row.overallStatus.split('/')[1] }}
                             </el-col>
-                            <el-col :span="12">
+                            <el-col :span="12" :title="'40分钟到达率'">
                                 {{ scope.row.overallStatus.split('/')[2] }}
                             </el-col>
                         </el-row>
@@ -118,15 +118,15 @@
                 </el-table-column>
                 <el-table-column label="其中故障服务情况" align="center" label-class-name="top_border">
                     <template slot="header">
-                        <span @click="openDialog(1)" style="cursor: pointer;">其中故障服务情况</span>
+                        <span @click="openDialog(1)" style="cursor: pointer;color: #278dda;">其中故障服务情况</span>
                     </template>
                     <el-table-column label="任务数/完成率" align="center" label-class-name="no_border">
                         <el-table-column prop="" label="" align="center">
                             <template slot-scope="scope">
-                                <div style="background-color: #D0E3FF;width: 100%;">
+                                <div :title="'任务数'" style="background-color: #D0E3FF;width: 100%;">
                                     {{ scope.row.gzCount }} 个
                                 </div>
-                                <div style="background-color: #FFF6E1;width: 100%;margin-top: 3px;">
+                                <div :title="'完成率'" style="background-color: #FFF6E1;width: 100%;margin-top: 3px;">
                                     {{ scope.row.gzCompletedRate }}
                                 </div>
                             </template>
@@ -134,10 +134,10 @@
                         <el-table-column prop="companyName" label="已完成/未完成任务数" align="center"
                             label-class-name="top_border">
                             <template slot-scope="scope">
-                                <div style="background-color: #E4FFFB;width: 100%;">
+                                <div :title="'已完成'" style="background-color: #E4FFFB;width: 100%;">
                                     {{ scope.row.gzCompletedCount }} 
                                 </div>
-                                <div style="background-color: #FFE8E8;width: 100%;margin-top: 3px;">
+                                <div :title="'未完成任务数'" style="background-color: #FFE8E8;width: 100%;margin-top: 3px;">
                                     {{ scope.row.gzUnfinishedCount }}
                                 </div>
                             </template>
@@ -152,15 +152,15 @@
                 </el-table-column>
                 <el-table-column label="其中事故处置情况" align="center" label-class-name="top_border">
                     <template slot="header">
-                        <span @click="openDialog(2)" style="cursor: pointer;">其中事故处置情况</span>
+                        <span @click="openDialog(2)" style="cursor: pointer;color: #278dda;">其中事故处置情况</span>
                     </template>
                     <el-table-column label="任务数/完成率" align="center" label-class-name="no_border">
                         <el-table-column prop="" label="" align="center">
                             <template slot-scope="scope">
-                                <div style="background-color: #D0E3FF;width: 100%;">
+                                <div :title="'任务数'" style="background-color: #D0E3FF;width: 100%;">
                                     {{ scope.row.sgCount }} 个
                                 </div>
-                                <div style="background-color: #FFF6E1;width: 100%;margin-top: 3px;">
+                                <div :title="'完成率'" style="background-color: #FFF6E1;width: 100%;margin-top: 3px;">
                                     {{ scope.row.sgCompletedRate }}
                                 </div>
                             </template>
@@ -168,10 +168,10 @@
                         <el-table-column prop="companyName" label="已完成/未完成任务数" align="center"
                             label-class-name="top_border">
                             <template slot-scope="scope">
-                                <div style="background-color: #E4FFFB;width: 100%;">
+                                <div :title="'已完成'" style="background-color: #E4FFFB;width: 100%;">
                                     {{ scope.row.sgCompletedCount }} 
                                 </div>
-                                <div style="background-color: #FFE8E8;width: 100%;margin-top: 3px;">
+                                <div :title="'未完成任务数'" style="background-color: #FFE8E8;width: 100%;margin-top: 3px;">
                                     {{ scope.row.sgUnfinishedCount }}
                                 </div>
                             </template>
