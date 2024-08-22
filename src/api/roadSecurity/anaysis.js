@@ -25,7 +25,6 @@ export function monthTotalList(data) {
     url: '/statistics/xc/monthTotalList',
     method: 'post',
     data: data
-  })
 }
 
 // 路网巡查-统计分析-头部

@@ -8,8 +8,8 @@ import router from "../router";
 export const login = () => {
     // 点记住密码存储 密码
     Cookies.set("username", '大屏演示', { expires: 120 });
-    Cookies.set("rememberPassword", 'Aa123456.', { expires: 120, });
-    Cookies.set("password", encrypt('Aa123456.'), { expires: 120 });
+    Cookies.set("rememberPassword", 'Szjk@2024@', { expires: 120, });
+    Cookies.set("password", encrypt('Szjk@2024@'), { expires: 120 });
     Cookies.set("rememberMe", true, {
         expires: 120,
     });
@@ -23,7 +23,7 @@ export const login = () => {
             const encryptor = new JSEncrypt();
             encryptor.setPublicKey(res.data); // 设置公钥
             // 加密
-            let encryptPwd = encryptor.encrypt('Aa123456.');
+            let encryptPwd = encryptor.encrypt('Szjk@2024@');
 
             // 登录
             store.dispatch("Login", { username: '大屏演示', password: encryptPwd, uuid }).then(res => {

@@ -162,7 +162,7 @@
                             <div class="p_list">
                                 <p class="first-p">完成总里程（公里）</p>
                                 <p class="second-p" style="cursor: pointer;" @click="tableDialog('xc')">{{
-                                    roadData.completedMile | formatNum }} <span class="first-p">公里</span>
+                roadData.completedMile | formatNum }} <span class="first-p">公里</span>
                                 </p>
                             </div>
                         </div>
@@ -190,7 +190,7 @@
                                 <span class="clearTop_span">总次数(次)</span>
                                 <!-- @click="tableDialog('qz', '总次数(次)')" -->
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;">{{
-                                    qzData.totalCnt | formatNum }}</p>
+                qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
 
@@ -211,7 +211,7 @@
                                 <span class="clearTop_span">总金额(元)</span>
                                 <!--  @click="tableDialog('qz', '总金额(元)')" -->
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;">{{ qzData.totalAmt |
-                                    formatNum }}</p>
+                formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
@@ -243,7 +243,7 @@
                                         <span>10分钟出发率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within10MinutesSetOut ?
-                                                qzData.within10MinutesSetOut * 1 : 0 }}</span>%
+                qzData.within10MinutesSetOut * 1 : 0 }}</span>%
                                         </div>
                                     </div>
 
@@ -284,7 +284,7 @@
                                         <span>40分钟到达率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within30To40MinutesReach ?
-                                                qzData.within30To40MinutesReach * 1 : 0 }}</span>%
+                qzData.within30To40MinutesReach * 1 : 0 }}</span>%
                                         </div>
                                     </div>
 
@@ -319,10 +319,10 @@
             <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
                 <div class="car-tip">
                     <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum
-                        || 0 }}</p>辆
+                || 0 }}</p>辆
                     </div>
                     <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum ||
-                        0
+                0
                             }}</p>辆
                     </div>
                 </div>
@@ -339,7 +339,7 @@
                         <!-- <el-amap-marker vid="hunan-amap" v-for="marker in pList" :position="marker.position"
                             :key="marker.id" :icon="marker.imgUrl"></el-amap-marker> -->
 
-                            <!-- :position="positionx" (窗口位置换成了anchor)  -->
+                        <!-- :position="positionx" (窗口位置换成了anchor)  -->
                         <el-amap-info-window v-if="pList.length > 0" anchor='center' :visible="show"
                             :offset="{ width: 0, height: 0 }">
                             <div class="map_tooltip">
@@ -674,7 +674,7 @@
             </div>
 
             <template v-if="isVideoPreview">
-                <video-preview :show.sync="isVideoPreview" :videoMap='videoMap' ></video-preview>
+                <video-preview :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
             </template>
 
             <!-- 发送弹窗 (废弃)-->
@@ -1100,6 +1100,11 @@ export default {
             switch (type) {
 
                 case 'close':
+                    // 去掉车标的高亮类
+                    let amap_icon_list = document.querySelectorAll('.amap-icon')
+                    amap_icon_list.forEach(t => {
+                        t.className = 'amap-icon'
+                    })
                     this.infoWindow && this.infoWindow.close();
                     break;
                 case 'video':
@@ -1220,13 +1225,13 @@ export default {
             // console.log(this.map)
 
             new Promise((resolve, reject) => {
-                    // 先渲染图层
-                    this.drawBounds(this.map, resolve)
+                // 先渲染图层
+                this.drawBounds(this.map, resolve)
 
-                }).then(() => {
-                    // 后发请求拿车坐标
-                    this.getinWorkOrderData()
-                })
+            }).then(() => {
+                // 后发请求拿车坐标
+                this.getinWorkOrderData()
+            })
 
             this.$nextTick(() => {
                 // 监听地图加载完成事件
@@ -1234,7 +1239,7 @@ export default {
                     // 设置地图中心点
                     // this.map.setCenter([112, 37.33610]);
                 }.bind(this));
-          
+
 
             })
         },
@@ -1441,7 +1446,7 @@ export default {
                 //     // ]
                 // });
 
-                
+
                 //添加高度面
                 var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
                 map.add(object3Dlayer)
@@ -2686,14 +2691,14 @@ export default {
                 //     this.clearNum++
                 // }
 
-                   if (e.type == '1'  && roadVehicleNum.indexOf(e.vehicleNum) == -1) {
+                if (e.type == '1' && roadVehicleNum.indexOf(e.vehicleNum) == -1) {
                     roadVehicleNum.push(e.vehicleNum)
                     this.roadNum++
-                } else if (e.type == '2'  && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                } else if (e.type == '2' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
                     clearVehicleNum.push(e.vehicleNum)
                     this.clearNum++
-                } 
-                else if (e.type == '3'  && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
+                }
+                else if (e.type == '3' && clearVehicleNum.indexOf(e.vehicleNum) == -1) {
                     return
                     clearVehicleNum.push(e.vehicleNum)
                     this.clearNum++
@@ -2717,7 +2722,7 @@ export default {
                 arr.push(obj)
             })
 
-                // 24-08-09 已删除最外层的status字段
+            // 24-08-09 已删除最外层的status字段
             // this.pList = res.data.filter(t => t.status == 1)
             this.pList = res.data
 
@@ -2768,6 +2773,12 @@ export default {
 
                     // 给高德地图图标点绑定点击事件
                     marker.on("click", function (event) {
+                        // 给车标加上高亮类
+                        let amap_icon_list = document.querySelectorAll('.amap-icon')
+                        amap_icon_list.forEach(t => {
+                            t.className = 'amap-icon'
+                        })
+                        event.originEvent.target.parentElement.className = 'amap-icon active_icon'
                         this.handlePoint(e, event)
                     }.bind(this));
 
@@ -2790,7 +2801,7 @@ export default {
             // this.initMap()
         },
         markerClick(e) {
-            console.log('e=>',e);
+            console.log('e=>', e);
         },
         handleSP(v) {
             // console.log(v);
@@ -2822,8 +2833,8 @@ export default {
                 query: {
                     type: this.info.type,
                     id: this.info.id,
-                    devicePlatform:this.info.devicePlatform,
-                    devicePlatformDesc:this.info.devicePlatformDesc,
+                    devicePlatform: this.info.devicePlatform,
+                    devicePlatformDesc: this.info.devicePlatformDesc,
                     status: true,
                     // 传过去给轨迹页面 用来做显示框数据
                     vehicleIndexCode,
@@ -2884,7 +2895,7 @@ export default {
             // const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
             // info.speed =data[0].speed
 
-            info.speed =data.speed || 0
+            info.speed = data.speed || 0
             info.id = data.id
             // 设备平台 1-海康平台、2-平榆公司、3-车载监控平台
             info.devicePlatform = data.devicePlatform || ''
@@ -2902,7 +2913,6 @@ export default {
                             </div>
                             <div class="tooltip_title">
                                 <div class="tooltip_title_name" title="${info.title}">${info.title}</div>
-                                <div class="tooltip_title_vehcli" title="${info.vehcli}">${info.vehcli}</div>
                             </div>
                             <div class="tooltip_location">
                                 <span class="tooltip_title_item" title="${info.location}">${info.location}</span>
@@ -2911,6 +2921,10 @@ export default {
 
                             <div class="tooltip_info">
                                 <ul>
+                                    <li>
+                                        <div class="info_left">车牌号码:</div>
+                                        <div class="info_right" style="background-color: #2f7ef5;padding:0px 5px;line-height:25px;" title="${info.vehcli}">${info.vehcli}</div>
+                                    </li>
                                     <li>
                                         <div class="info_left">任务类型:</div>
                                         <div class="info_right">${info.typeName}</div>
@@ -2944,10 +2958,12 @@ export default {
                 this.infoWindow = new AMap.InfoWindow({
                     content: infoWindowContent,
                     isCustom: true, //自定义窗体，设置为false为默认弹窗
-                    offset: new AMap.Pixel(25, -35), // 设置弹窗的位置
+                    // offset: new AMap.Pixel(25, -35), // 设置弹窗的位置
+                    offset: new AMap.Pixel(0, 0), // 设置弹窗的位置
 
                 })
-                this.infoWindow.open(this.map, event.target.getPosition());
+                // this.infoWindow.open(this.map, event.target.getPosition());
+                this.infoWindow.open(this.map, this.map.getCenter());
             }
 
 
@@ -3884,7 +3900,7 @@ export default {
         background-size: 100% 100%;
         background-repeat: no-repeat;
         color: #fff;
-        width: 325px;
+        width: 360px;
         height: 100%;
         padding: 20px;
         padding-top: 25px;
@@ -4128,6 +4144,37 @@ export default {
 }
 
 
+
+// 给高亮车标加动画
+@keyframes upDown {
+    0%{
+        transform: translateY(-30%);
+    };
+
+    100% {
+        transform: translateY(0%);
+
+    }
+}
+
+::v-deep .amap-box .amap-marker {
+    .amap-icon.active_icon {
+        &::before {
+            display: inline-block;
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: -5px;
+            border: 10px solid #06cdc2;
+            border-right-color: transparent;
+            border-left-color: transparent;
+            border-bottom-color: transparent;
+            animation: upDown 1s infinite alternate;
+
+        }
+    }
+}
+
 // 高德地图的tooltip
 ::v-deep .amap-info-contentContainer {
 
@@ -4138,7 +4185,7 @@ export default {
         background-size: 100% 100%;
         background-repeat: no-repeat;
         color: #fff;
-        width: 325px;
+        width: 360px;
         height: 100%;
         padding: 20px;
         padding-top: 25px;
@@ -4303,6 +4350,8 @@ export default {
             }
         }
     }
+
+
 
 }
 

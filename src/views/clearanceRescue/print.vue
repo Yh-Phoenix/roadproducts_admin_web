@@ -128,7 +128,7 @@ export default {
 
       // this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
 
-      this.checkfy = this.info.isChargeFees == 1 ? [1] : this.info.isChargeFees == 2 ? [0] : []
+      // this.checkfy = this.info.isChargeFees == 1 ? [1] : this.info.isChargeFees == 2 ? [0] : []
 
       let arr = []
       this.info.nodeList.map(e => {
