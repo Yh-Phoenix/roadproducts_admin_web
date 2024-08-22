@@ -31,7 +31,7 @@
           路产损坏类型： {{ ruleForm.accidentTypeDesc }}
         </el-col>
         <el-col :span="6">
-          事件编号： {{ businessNo }}
+          事件编号： {{ ruleForm.eventNumber }}
         </el-col>
         <el-col :span="6">
           赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==

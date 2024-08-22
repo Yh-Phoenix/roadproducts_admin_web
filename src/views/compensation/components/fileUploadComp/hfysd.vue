@@ -285,7 +285,7 @@ export default {
                     let params = JSON.parse(JSON.stringify(this.ruleForm));
 
                     let baseData = JSON.parse(JSON.stringify(params.baseData))
-                    params.squadronLeaderName = this.userInfoList.find(t => t.userId == params.squadronLeaderId).nickName
+                    params.squadronLeaderName = this.userInfoList.find(t => t.userId == params.squadronLeaderId)?.nickName
                     delete params.baseData
 
 
