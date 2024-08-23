@@ -23,6 +23,7 @@
 <script>
 import { getToken } from "@/utils/auth";
 import { number } from 'echarts';
+import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.entry' //别注释 注释报错
 import { getDocument } from 'pdfjs-dist';
 export default {
   name: "upload",
@@ -48,8 +49,8 @@ export default {
       imgList: [], // 组装后的图片顺序
       selectId: '',
       loading: false,
-      companyId1:null,
-      successObj:null
+      companyId1: null,
+      successObj: null
     };
   },
   props: {
@@ -162,26 +163,36 @@ export default {
       //     });
       //     return false;
       //   }
-      if(file.type =='application/pdf'){
-       return new Promise((resolve,reject)=>{
-        this.checkPdfContent(file).then(res=>{
-          if(!res) {
-            reject('检测到潜在恶意内容')
-          }else{
-            resolve()
-          }
-        })
 
-      })
+      if (this.atmParams.atmAcceptsList && this.atmParams.atmAcceptsList.length > 0) {
+
+        if (!this.atmParams.atmAcceptsList.includes(fileType)) {
+          this.$message.warning("请上传后缀为 " + this.atmParams.atmAcceptsList.map(t => t).join('、') + " 类型的文件",)
+          return false;
+        }
+
+      }
+
+      if (file.type == 'application/pdf') {
+        return new Promise((resolve, reject) => {
+          this.checkPdfContent(file).then(res => {
+            if (!res) {
+              reject('检测到潜在恶意内容')
+            } else {
+              resolve()
+            }
+          })
+
+        })
       }
     },
     // 循环检测pdf内容
     async checkPdfContent(file) {
-      let bool =true
+      let bool = true
       try {
         const fileContent = await this.readFile(file);
         // Load the PDF document using pdfjs-dist
-        const pdf = await getDocument({ data: fileContent }).promise; 
+        const pdf = await getDocument({ data: fileContent }).promise;
         const numPages = pdf.numPages;
         for (let i = 1; i <= numPages; i++) {
           const page = await pdf.getPage(i);
@@ -210,20 +221,10 @@ export default {
       const maliciousPatterns = /alart|<script|javascript:|data:text\/html/i;
       return maliciousPatterns.test(text);
 
-      if (this.atmParams.atmAcceptsList && this.atmParams.atmAcceptsList.length > 0) {
-
-        if (!this.atmParams.atmAcceptsList.includes(fileType)) {
-          this.$message.warning("请上传后缀为 " + this.atmParams.atmAcceptsList.map(t=>t).join('、') + " 类型的文件",)
-          return false;
-        }
-
-      }
-
-
     },
     // 删除图片后的操作
     removeImage(file, fileList) {
-      if(!file.response) return
+      if (!file.response) return
       if (this.objKey)
         this.$emit("returnResDel", file, this.objKey);
       else this.$emit("returnResDel", file);
