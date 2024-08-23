@@ -2669,6 +2669,9 @@ export default {
             const res = await getInWorkVehicleList(obj)
 
 
+            // 没经纬度的过滤
+            res.data = res.data.filter(t => t.inWorkVehicleList && t.inWorkVehicleList[0] && t.inWorkVehicleList[0].latitude && t.inWorkVehicleList[0].longitude)
+
             // 清障车牌 如果一辆车执行多个工单时 坐标会相同 但地图上只会显示一个图标 会导致数量对不上 需要去重
             let clearVehicleNum = []
             let roadVehicleNum = []
@@ -2676,6 +2679,7 @@ export default {
             this.roadNum = 0
             let arr = []
             res.data.map(e => {
+
 
                 // 24-08-09 已删除最外层的status字段
                 // if (e.type == '1' && e.status == '1' && roadVehicleNum.indexOf(e.vehicleNum) == -1) {
@@ -4147,9 +4151,11 @@ export default {
 
 // 给高亮车标加动画
 @keyframes upDown {
-    0%{
+    0% {
         transform: translateY(-30%);
-    };
+    }
+
+    ;
 
     100% {
         transform: translateY(0%);

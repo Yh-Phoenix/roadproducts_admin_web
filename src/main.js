@@ -1,5 +1,5 @@
 import Vue from 'vue'
-import BaiduMap from 'vue-baidu-map'
+import BaiduMap from 'vue-baidu-map' //百度地图组件
 import Cookies from 'js-cookie'
 
 import Element from 'element-ui'
@@ -109,11 +109,24 @@ Vue.filter('formatNum', function (value) {
   }
   return numFormat
 })
+
 Vue.config.productionTip = false
-Vue.use(BaiduMap, {
-  // ak 是在百度地图开发者平台申请的密钥 详见 http://lbsyun.baidu.com/apiconsole/key */
-  ak: 'ZLYk8hGoXN8nI9UEL2AlTUze8H4gsjyV'
-})
+// Vue.use(BaiduMap, {
+//   // ak 是在百度地图开发者平台申请的密钥 详见 http://lbsyun.baidu.com/apiconsole/key */
+//   ak: 'ZLYk8hGoXN8nI9UEL2AlTUze8H4gsjyV'
+// })
+
+let dom = document.querySelector('body')
+let script = document.createElement('script')
+script.src = 'https://webapi.amap.com/maps?v=1.4.15&key=0163d3aea02ff95b982d619e6217db19&plugin=AMap.Geolocation,AMap.Autocomplete,AMap.PlaceSearch,AMap.Scale,AMap.OverView,AMap.ToolBar,AMap.MapType,AMap.PolyEditor,AMap.CircleEditor,AMap.DistrictSearch,AMap.Object3DLayer,Map3D'
+let script2 = document.createElement('script')
+script2.innerHTML = `
+window._AMapSecurityConfig = {
+  securityJsCode: '629d08f774dda1409003d4abb8eda3ee',  //密钥
+}
+` 
+dom.append(script)
+dom.append(script2)
 
 // 初始化vue-amap
 VueAMap.initAMapApiLoader({

@@ -23,6 +23,7 @@
 <script>
 import { getToken } from "@/utils/auth";
 import { number } from 'echarts';
+import { getDocument } from 'pdfjs-dist';
 export default {
   name: "upload",
   data() {
@@ -47,7 +48,8 @@ export default {
       imgList: [], // 组装后的图片顺序
       selectId: '',
       loading: false,
-      companyId1: null
+      companyId1:null,
+      successObj:null
     };
   },
   props: {
@@ -160,6 +162,53 @@ export default {
       //     });
       //     return false;
       //   }
+      if(file.type =='application/pdf'){
+       return new Promise((resolve,reject)=>{
+        this.checkPdfContent(file).then(res=>{
+          if(!res) {
+            reject('检测到潜在恶意内容')
+          }else{
+            resolve()
+          }
+        })
+
+      })
+      }
+    },
+    // 循环检测pdf内容
+    async checkPdfContent(file) {
+      let bool =true
+      try {
+        const fileContent = await this.readFile(file);
+        // Load the PDF document using pdfjs-dist
+        const pdf = await getDocument({ data: fileContent }).promise; 
+        const numPages = pdf.numPages;
+        for (let i = 1; i <= numPages; i++) {
+          const page = await pdf.getPage(i);
+          const textContent = await page.getTextContent();
+          const text = textContent.items.map(item => item.str).join('');
+          if (this.containsMaliciousContent(text)) {
+            this.$message.error('检测到潜在恶意内容!');
+            bool = false
+          }
+        }
+      } catch (error) {
+        this.$message.error('处理PDF文件时出错。');
+      }
+      return bool
+    },
+    // 读取pdf文件内容
+    readFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsArrayBuffer(file);
+      });
+    },
+    containsMaliciousContent(text) {
+      const maliciousPatterns = /alart|<script|javascript:|data:text\/html/i;
+      return maliciousPatterns.test(text);
 
       if (this.atmParams.atmAcceptsList && this.atmParams.atmAcceptsList.length > 0) {
 
@@ -174,14 +223,13 @@ export default {
     },
     // 删除图片后的操作
     removeImage(file, fileList) {
-      console.log(file);
+      if(!file.response) return
       if (this.objKey)
         this.$emit("returnResDel", file, this.objKey);
       else this.$emit("returnResDel", file);
     },
     // 上传成功后操作
     isSuccess(result) {
-
       // console.log(result.data);
       // console.log(this.$refs[this.keyId]);
       //   this.atmId = result.data;
