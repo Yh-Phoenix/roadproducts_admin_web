@@ -814,7 +814,7 @@ export default {
                             id: Date.now(),
                             rStatus: 2,
                             fileList: [],
-                            rId: res.data.id,
+                            rId: params.id,
                             status: 1,
                             isTrailer: params.isTrailer,
                             isCrane: params.isCrane,
@@ -829,7 +829,7 @@ export default {
                             id: Date.now(),
                             rStatus: 1,
                             fileList: [],
-                            rId: res.data.id,
+                            rId: params.id,
                             remark: params.csRemark,
                         }
                         params.nodeList.push(obj)
