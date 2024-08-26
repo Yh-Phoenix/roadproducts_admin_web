@@ -1,6 +1,6 @@
 <template>
     <div>
-        <ParamsCom :handerQuery="queryFn"></ParamsCom>
+        <ParamsCom :hasDelayRescue="false" :handerQuery="queryFn"></ParamsCom>
     </div>
 </template>
 

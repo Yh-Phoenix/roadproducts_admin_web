@@ -1,11 +1,11 @@
 <template>
     <div class="params">
-        <el-form :inline="true" :model="formInline" ref="formInline">
+        <el-form label-width="0" :inline="true" :model="formInline" ref="formInline">
             <el-row>
                 <el-col :span="21">
                     <el-row>
                         <el-col :span="3">
-                            <el-form-item label-width="" label="" prop="companyType" v-if="isPower">
+                            <el-form-item label-width="0" label="" prop="companyType" v-if="isPower">
                                 <el-select @change="selectOrgType" v-model="formInline.companyType" clearable
                                     placeholder="请选择公司类型">
                                     <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
@@ -14,7 +14,7 @@
                             </el-form-item>
                         </el-col>
                         <el-col :span="3">
-                            <el-form-item label="" prop="companyId">
+                            <el-form-item label-width="0" label="" prop="companyId">
                                 <el-select @change="companyChange" v-model="formInline.companyId" clearable
                                     placeholder="请选择所属公司">
                                     <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
@@ -24,7 +24,7 @@
                         </el-col>
 
                         <el-col :span="3">
-                            <el-form-item label="" prop="orgId">
+                            <el-form-item label-width="0" label="" prop="orgId">
                                 <el-cascader clearable placeholder="请选择部门名称" v-model="formInline.orgId"
                                     popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList"
                                     :props="{ value: 'id', checkStrictly: true, emitPath: false }"
@@ -35,7 +35,7 @@
 
 
                         <el-col :span="14">
-                            <el-form-item label="统计时间" prop="timeType">
+                            <el-form-item label-width="70px" label="统计时间" prop="timeType">
                                 <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
                                 <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
                                 <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
@@ -54,9 +54,9 @@
 
                     </el-row>
 
-                    <el-row>
+                    <el-row v-if="hasDelayRescue">
                         <el-col :span="4">
-                            <el-form-item label="延后救援" prop="isDelayRescue">
+                            <el-form-item :label-width="!hasDelayRescue ? '0' : '70px'" label="延后救援" prop="isDelayRescue">
                                 <el-radio v-model="formInline.isDelayRescue" label="1">是</el-radio>
                                 <el-radio v-model="formInline.isDelayRescue" label="2">否</el-radio>
                             </el-form-item>
@@ -89,7 +89,12 @@ export default {
         },
         isShowClearanceType: {
             type: Boolean,
-            default:true,
+            default: true,
+        },
+        // 是否显示延后救援
+        hasDelayRescue: {
+            type: Boolean,
+            default: true
         }
     },
     data() {
@@ -164,7 +169,9 @@ export default {
         },
 
         getData() {
-            this.handerQuery(this.formInline)
+            let params = { ...this.formInline }
+            !this.hasDelayRescue && delete params.isDelayRescue
+            this.handerQuery(params)
         },
 
     },

@@ -7,7 +7,7 @@
     <div class="card">
       <HeaderTitle title="清障救援基本情况">
 
-        <div class="details_btn">
+        <div class="details_btn" @click="handleDetails">
           查看详情
         </div>
       </HeaderTitle>
@@ -157,6 +157,15 @@
 
     </el-row>
 
+
+    <el-dialog class="process_orders_dialog" title="提示" :visible.sync="dialogVisible" width="80%">
+      <DialogDetailed />
+      <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="dialogVisible = false">提交</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 
 </template>
@@ -168,10 +177,12 @@ import { statAnalysis, trendAnalysis } from "@/api/clearanceRescue/anaysis.js";
 import AnaysisTable from '@/components/AnaysisTable'
 import tChartOption from "@/views/echartsComponents/lineBarChart";
 import ParamsCom from "./newComponents/paramsCom"
+import DialogDetailed from "./newComponents/DialogDetailed"
 export default {
-  components: { HeaderTitle, AnaysisTable, ParamsCom },
+  components: { HeaderTitle, AnaysisTable, ParamsCom, DialogDetailed },
   data() {
     return {
+      dialogVisible: false,
       chartLoading: false,
       loading: false,
       formInline: {
@@ -365,6 +376,10 @@ export default {
   },
 
   methods: {
+
+    handleDetails() {
+      this.dialogVisible = true
+    },
 
     // 条件查询方法
     queryFn(data) {
@@ -703,6 +718,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+
+.process_orders_dialog ::v-deep .el-dialog__body {
+  padding: 15px 35px;
+  border-top: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.process_orders_dialog ::v-deep .el-form-item {
+  margin-bottom: 15px;
+
+
+}
+
+
 .clearance_anaysis {
   padding: 15px;
   background-color: #f8f8f8;
