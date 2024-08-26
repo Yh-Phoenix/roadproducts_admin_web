@@ -1,11 +1,12 @@
 <template>
   <div class="form" style="padding: 15px;">
     <el-button size="small" type="primary" style="margin-bottom: 16px" @click="$router.go(-1)">返回</el-button>
-    <el-button style="float: right;margin-right: 35px;" size="small" type="warning" @click="downloadZip" v-if="detailInfo.isRecover == 0 && detailInfo.isEscape == 0">下载封皮、首页、目录</el-button>
+    <el-button style="float: right;margin-right: 35px;" size="small" type="warning" @click="downloadZip"
+      v-if="detailInfo.isRecover == 0 && detailInfo.isEscape == 0">下载封皮、首页、目录</el-button>
     <div class="title">文书填报预览：</div>
     <el-form :model="ruleForm1" label-width="140px" ref="ruleForm1" class="demo-ruleForm">
 
-      <el-tabs v-if="!loading" v-model="activeIndex" tab-position="left" style="padding:10px">
+      <el-tabs v-if=" false && !loading" v-model="activeIndex" tab-position="left" style="padding:10px">
         <el-tab-pane v-if="detailInfo.isEscape == 0" name='new_kyjl'>
           <div slot="label" class="div">
             <p class="p">1</p>
@@ -185,7 +186,7 @@
             </el-row>
 
             <div class="doc-com">
-              <jftzdCom :data="{ ...ruleForm1.hftzd, baseData: ruleForm1.baseData }"></jftzdCom>
+              <hftzdCom :data="{ ...ruleForm1.hftzd, baseData: ruleForm1.baseData }"></hftzdCom>
             </div>
 
           </div>
@@ -294,6 +295,40 @@
         </el-tab-pane>
       </el-tabs>
 
+      <el-tabs v-if="!loading" v-model="activeIndex" tab-position="left" style="padding:10px">
+        <el-tab-pane v-if="detailInfo.isEscape == 0" :name='t.code' v-for="(t,index) in docList" :key="t.code">
+          <div slot="label" class="div">
+            <p class="p">{{index+1}}</p>
+            <p class="label-text">{{ t.label }}</p> <i class="el-icon-caret-right"></i>
+          </div>
+          <div class="box">
+            <el-row>
+              <el-col :span="6">
+                <div class="second-title"><span>{{ t.label }}</span></div>
+              </el-col>
+              <el-col :span="6">
+                <el-button style="margin-left: 10px" size="small" type="warning" icon="el-icon-download"
+                  @click="downloadFn(t.code,t.label)">下载文书</el-button>
+
+              </el-col>
+
+
+              <el-col :span="12" style="display: flex;justify-content: end;">
+                <el-button v-print="print" style="margin-left: 10px" size="small" type="warning" icon="el-icon-printer"
+                  @click="printTitle = t.label">打印文书</el-button>
+              </el-col>
+            </el-row>
+
+
+            <div id="print">
+              <!-- 去掉前面的new_ -->
+              <component :is="t.comp" :data="{ ...ruleForm1[t.code.replace('new_','')], baseData: ruleForm1.baseData }"></component>
+            </div>
+
+          </div>
+        </el-tab-pane>
+      </el-tabs>
+
 
 
     </el-form>
@@ -318,14 +353,14 @@ import tzsCgCom from './components/newDocumentsList/tzsCgCom.vue'
 import zpCom from './components/newDocumentsList/zpCom.vue'
 import pjfyjCom from './components/newDocumentsList/pjfyjCom.vue'
 import pcxyCom from './components/newDocumentsList/pcxyCom.vue'
-import jftzdCom from './components/newDocumentsList/hftzdCom.vue'
+import hftzdCom from './components/newDocumentsList/hftzdCom.vue'
 import hfysdCom from './components/newDocumentsList/hfysdCom.vue'
 import hfsqsCom from './components/newDocumentsList/hfsqsCom.vue'
 import tyjlCom from './components/newDocumentsList/tyjlCom.vue'
 
 
 export default {
-  components: { pcxyCom, pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom, jftzdCom, hfysdCom, hfsqsCom, tyjlCom },
+  components: { pcxyCom, pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom, hftzdCom, hfysdCom, hfsqsCom, tyjlCom },
   data() {
     return {
       detailInfo: {},
@@ -668,7 +703,7 @@ export default {
             chineseAmount: ''
           }]
         }
-      }
+      },
     }
   },
 
@@ -677,7 +712,16 @@ export default {
     this.getData()
 
     this.activeIndex = this.$route.query.code || this.activeIndex
+
+    
   },
+
+  computed: {
+    docList(){
+      return this.$route.query.docList
+    }
+  },
+
   methods: {
     async getData() {
       getAllDocData(this.$route.query.id).then(
@@ -685,7 +729,6 @@ export default {
           this.ruleForm1 = res.data
 
 
-          console.log(res);
           for (const key in this.ruleForm1) {
             if (!this.ruleForm1[key]) {
               this.ruleForm1[key] = {}

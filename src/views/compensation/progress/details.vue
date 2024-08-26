@@ -832,12 +832,44 @@ export default {
             this.activeName = e.id
         },
         toShowView(row) {
+            // 用来判断显示预览页的组件
+            let codeData = {
+                new_kyjl: 'kybgCom',
+                new_tzs: 'tzsCom',
+                new_zfyj: 'zfyjCom',
+                new_tyjl: 'tyjlCom',
+                new_xczp: 'zpCom',
+                new_hftzd: 'hftzdCom',
+                new_hfysd: 'hfysdCom',
+                new_hfsqs: 'hfsqsCom',
+                new_pcxy: 'pcxyCom',
+                new_pjfyj: 'pjfyjCom',
+            }
+
+
+
+            let docList = []
+            let unShowDoc = ['new_hfzz']
+            this.currentDocList.map((t, index) => {
+                // 过滤掉不需要在文书预览页面显示的
+                if (unShowDoc.includes(t.code)) {
+                    return
+                }
+                docList.push({
+                    code: t.code,
+                    label: t.label,
+                    index,
+                    comp: codeData[t.code]
+                })
+            })
             this.$router.push({
                 path: '/compensationManagement/showDoc',
                 query: {
                     id: this.ruleForm.businessId,
-                    code: row.code
-                }
+                    // 如果点的是不需要在预览页面显示的文书  那就传第一个 默认显示第一个文书
+                    code: unShowDoc.includes(row.code) ? docList[0].code : row.code,
+                    docList
+                },
             })
         },
 
@@ -858,8 +890,8 @@ export default {
 
 
                     this.parmas.id = this.ruleForm.id;
-                     // 如果是逃逸-验收  且是缴费及自行恢复 只改一个状态(因为都放一起填报了)
-                    this.parmas.compensationMethodChild = this.ruleForm.isEscape == 1 && this.ruleForm.compensationMethod==3 ? 1 :this.ruleForm.compensationMethodChild;
+                    // 如果是逃逸-验收  且是缴费及自行恢复 只改一个状态(因为都放一起填报了)
+                    this.parmas.compensationMethodChild = this.ruleForm.isEscape == 1 && this.ruleForm.compensationMethod == 3 ? 1 : this.ruleForm.compensationMethodChild;
                     this.parmas.compensationMethod = this.ruleForm.compensationMethod;
 
 

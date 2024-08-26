@@ -164,7 +164,7 @@
                             <div class="span-list"
                                 style="width: 80%; margin: 0 auto;display: flex;justify-content: end;">
                                 <div style="width: 65%;">
-                                    （签名）：{{ data && data.unitOperator }}
+                                    （签名）：
                                 </div>
                                 <div class="list" style="width: 35%; display: flex;justify-content: space-around;">
                                     <span>
@@ -205,7 +205,7 @@
                             <div class="span-list"
                                 style="width: 80%; margin: 0 auto;display: flex;justify-content: end;">
                                 <div style="width: 65%;">
-                                    （签名）：{{ data && data.unitLeader }}
+                                    （签名）：
                                 </div>
                                 <div class="list" style="width: 35%; display: flex;justify-content: space-around;">
                                     <span>
