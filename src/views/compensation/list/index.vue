@@ -98,10 +98,10 @@
       </div>
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid show-overflow highlight-hover-row height="680" stripe border max-height="750" @page-change="handlePageChange"
-          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
-          :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
-          class="mytable-scrollbar">
+        <vxe-grid show-overflow highlight-hover-row height="680" stripe border max-height="750"
+          @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading" :columns="columns"
+          :data="table.datas" showFooter :footerMethod="footerMethod" @checkbox-change="checkboxChange"
+          @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
 
           <template #businessStatusDesc="{ row }">
             <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{
@@ -201,10 +201,11 @@
           <template #payoutStatus="{ row }">
             <!-- 办结状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
             <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }"
-              :title="row.payoutStatus == 1 ? '待审核' : '已审核'" v-if="[1, 2, '1', '2'].includes(row.payoutStatus)">
+              :title="row.payoutStatus == 1 ? '待审核' : '已审核'"
+              v-if="[1, 2, '1', '2'].includes(row.payoutStatus) && row.compensationMethod != 2">
               已赔付</span>
             <!-- 未赔付 没有标题 -->
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>未赔付</span>
+            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{row.compensationMethod == 2 ? '-':'未赔付'}} </span>
           </template>
 
 
@@ -1032,7 +1033,7 @@ export default {
             t.isCompletion = true
           }
 
-          if (t.completeStatus == 2 && [0, 3].includes(Number(t.payoutStatus))) {
+          if (t.compensationMethod != 2 && t.completeStatus == 2 && [0, 3].includes(Number(t.payoutStatus))) {
             t.isPayment = true
           }
 
@@ -1043,7 +1044,7 @@ export default {
 
 
           // 是否可以审核
-          if (t.completeStatus == 1  || (t.completeStatus == 2 && t.payoutStatus == 1) || (t.completeStatus == 2 && t.acceptanceStatus == 1 )) {
+          if (t.completeStatus == 1 || (t.completeStatus == 2 && t.payoutStatus == 1) || (t.completeStatus == 2 && t.acceptanceStatus == 1)) {
             t.toExamine = true
           }
 
