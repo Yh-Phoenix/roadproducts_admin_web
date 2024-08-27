@@ -186,7 +186,7 @@ export default {
       chartLoading: false,
       loading: false,
       formInline: {
-        isDelayRescue: '2',
+        isDelayRescue: '0',
         timeType: 'MONTH'
       },
       isPower: false,
@@ -384,6 +384,7 @@ export default {
     // 条件查询方法
     queryFn(data) {
       console.log(data);
+      this.formInline = data
       this.getData()
     },
 

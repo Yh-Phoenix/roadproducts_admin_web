@@ -1,7 +1,6 @@
 // 清障救援管理-月报
 import request from '@/utils/request'
 
-
 //清障分析-清障救援基本情况、清障救援服务质效情况、各公司清障救援情况排名
 export function statAnalysis(data = {}) {
   return request({
@@ -126,6 +125,24 @@ export function dateStatListExport(data) {
   })
 }
 
+
+// 清障分析-基本情况明细
+export function basicInfoAnalysis(data) {
+  return request({
+    url: `/statistics/qz/basicInfoAnalysis`,
+    method: 'post',
+    data
+  })
+}
+
+// 清障分析-服务质效情况详情
+export function efficiencyInfo(data) {
+  return request({
+    url: `/statistics/qz/efficiencyInfo`,
+    method: 'post',
+    data
+  })
+}
 
 
 

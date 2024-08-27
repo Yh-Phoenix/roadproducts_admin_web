@@ -58,7 +58,7 @@
                         <el-col :span="4">
                             <el-form-item :label-width="!hasDelayRescue ? '0' : '70px'" label="延后救援" prop="isDelayRescue">
                                 <el-radio v-model="formInline.isDelayRescue" label="1">是</el-radio>
-                                <el-radio v-model="formInline.isDelayRescue" label="2">否</el-radio>
+                                <el-radio v-model="formInline.isDelayRescue" label="0">否</el-radio>
                             </el-form-item>
                         </el-col>
                     </el-row>
@@ -105,7 +105,7 @@ export default {
             //公司类型数据 
             companyTypeList: [],
             formInline: {
-                isDelayRescue: '2',
+                isDelayRescue: '0',
                 timeType: 'MONTH',
                 companyType: undefined,
                 companyId: undefined,
