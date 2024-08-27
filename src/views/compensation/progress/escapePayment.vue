@@ -1167,9 +1167,11 @@ export default {
 
     // 验证提交
     verifySub() {
-      let flag = true
-      this.currentDocList.map(t => {
-        if (t.state == 0) {
+        let flag = true
+        this.currentDocList.map(t => {
+        // 非必填的文书
+        let arr = ['new_hftzd','new_hftzd1']
+        if (t.state == 0 && !arr.includes(t.code)) {
           flag = false
         }
       })

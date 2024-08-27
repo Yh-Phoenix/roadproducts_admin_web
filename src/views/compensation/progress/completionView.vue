@@ -74,8 +74,8 @@
                                 <el-form-item label-width="0px" prop="name">
                                     <el-select clearable @change="lossesNameChange($event, scope.$index)"
                                         v-model="scope.row.name" placeholder="请选择">
-                                        <el-option v-for="(item, index) in currentLossesInfoList" :key="item.id + Date.now()"
-                                            :label="item.name" :value="item.name">
+                                        <el-option v-for="(item, index) in currentLossesInfoList"
+                                            :key="item.id + Date.now()" :label="item.name" :value="item.name">
                                         </el-option>
                                     </el-select>
 
@@ -742,8 +742,8 @@ export default {
                     const clonedObj = deepClone(t);
                     return clonedObj
 
-                }).filter(t=>t)
-                
+                }).filter(t => t)
+
 
 
             }
@@ -858,7 +858,7 @@ export default {
                 this.lossesInfoListForm.selfRecoverLosses = this.lossesInfoListForm.selfRecoverLosses || []
                 this.lossesInfoListForm.selfRecoverLosses.push(obj)
             }
-            
+
         },
 
         // 导航栏改变
@@ -880,8 +880,10 @@ export default {
         // 验证提交
         verifySub() {
             let flag = true
+            // 非必填的文书
+            let arr = ['new_hftzd', 'new_hftzd1']
             this.currentDocList.map(t => {
-                if (t.state == 0) {
+                if (t.state == 0 && !arr.includes(t.code)) {
                     flag = false
                 }
             })
