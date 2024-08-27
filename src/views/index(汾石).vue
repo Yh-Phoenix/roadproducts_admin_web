@@ -2,6 +2,7 @@
     <div class="container">
         <img src="@/assets/images/index.png" />
         <img src="@/assets/images/v1.6_home/qz_car2.png" alt="" class="car_img" @click="enterTip">
+        <img src="@/assets/images/v1.6_home/qz_car2.png" alt="" class="car_img" @click="enterTip"  style="top:52%;left:43%">
         <div class="map_tooltip" v-if="showTip">
             <div class="close_btn" @click="icon_click">×</div>
             <div class="tooltip_title">
@@ -45,6 +46,7 @@
             <div class="icon-list">
                 <div class="icon video"></div>
                 <div class="icon trajectory"></div>
+                <div class="icon detail" @click="enterDetail"></div>
             </div>
 
         </div>
@@ -63,6 +65,9 @@ export default{
         },
         icon_click(){
             this.showTip = false
+        },
+        enterDetail(){
+            this.$router.push(`/clearanceRescue/clearanceDetails?id=98f932eec41343be92da161d4895ae3a`)
         }
     },
 }
@@ -237,11 +242,11 @@ export default{
                     }
                 }
 
-                // &:nth-child(3) {
-                //     &::after {
-                //         background-image: url('../assets/images/v1.6_home/发送.png');
-                //     }
-                // }
+                &:nth-child(3) {
+                    &::after {
+                        background-image: url('../assets/images/v1.6_home/detail.png');
+                    }
+                }
             }
         }
     }
