@@ -45,7 +45,7 @@
                     </div>
 
                     <vxe-table :span-method="colspanMethod" border height="460" :data="tableData" align="center">
-                        <vxe-column title="序号" type="seq" width="60"></vxe-column>
+                        <vxe-column title="序号" field="index" width="60"></vxe-column>
                         <vxe-column title="公司名称" field="companyName"></vxe-column>
 
                         <vxe-colgroup title="调度任务数(个)">
@@ -245,25 +245,28 @@ export default {
     },
 
     methods: {
-        // 表格合并方法
-        colspanMethod({ row, $rowIndex, column, data }) {
-            let fields = ['companyName'];
-            // 将合计和小计合并序列
-            let companyName = ['合计', '小计']
-            console.log(row);
-            let cellValue = row[column.property];
-            if (cellValue && fields.includes(column.property) && row.companyName) {
-                let countColspan = 1;
-                while (data[$rowIndex][column.property] == cellValue) {
-                    countColspan++;
-                    column = data[$rowIndex + countColspan];
-                    if (!column || column[column.property] !== cellValue) break;
-                }
-                if (countColspan > 1) {
-                    return { rowspan: 1, colspan: countColspan };
+
+        colspanMethod({ row, column, $rowIndex }) {
+            if (column.property === 'index') {
+                // 判断当前行的 'companyName' 是否是 '总计' 或 '小计'
+                if (row.companyName === '总计' || row.companyName === '小计') {
+                    // 计算合并后的列数
+                    // console.log(column);
+                    // for (let i = column.$index + 1; i < column.$table.columns.length; i++) {
+                    //     if (column.$table.columns[i].property === 'index') {
+                    //         colspan++;
+                    //     } else {
+                    //         break;
+                    //     }
+                    // }
+                    return { rowspan: 1, colspan: 2 };
                 }
             }
+
+            // 默认配置
+            return {};
         },
+
 
 
         handleDetail() { },
@@ -272,7 +275,11 @@ export default {
             this.loading = true
             let parmas = { ...this.formInline }
             let { data } = await basicInfoAnalysis(parmas)
-            this.tableData = data
+            this.tableData = data.map((t, i) => {
+                t.index = i + 1
+                return t
+            })
+            console.log(this.tableData);
             this.loading = false
 
         }
