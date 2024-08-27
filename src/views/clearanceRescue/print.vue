@@ -177,8 +177,8 @@
               <span style="height:30px;line-height:30px;flex: 1;">费用收取情况</span>
               <span style="height:30px;line-height:30px;flex: 1;">
                 <el-checkbox-group v-model="checkfy">
-                  <el-checkbox :label="1">是</el-checkbox>
-                  <el-checkbox :label="0">否</el-checkbox>
+                  <el-checkbox disabled :label="1">是</el-checkbox>
+                  <el-checkbox disabled :label="0">否</el-checkbox>
                 </el-checkbox-group>
               </span>
               <span style="height:30px;line-height:30px;flex: 1.5;text-align: left;"> 备注：</span>
@@ -354,43 +354,39 @@
             </div>
             <div v-else>
               <div class="th1">
-                <span style="flex:8">到达照片</span>
-                <span style="flex:8.5">现场作业照片</span>
+                <span >到达照片</span>
+                <span >现场作业照片</span>
               </div>
-              <div class="th1 th10">
-                <div class="imgx" style="flex:8">
-                  <img :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', }" :key="img.id"
+              <div class="th1 ">
+                <div style="flex:3;border-right: 1px solid #000;height: 250px; padding: 40px;">
+                  <img :style="{ width: info.ddimg.length > 1 ? '49%' : '80%', }" height="100%" :key="img.id"
                     v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-                  <!-- <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt="">
-                                                                                              <img v-for="img in info.ddimg" :src="imgUrl + img.fileUrl" alt=""> -->
                 </div>
 
-                <div class="imgx" style="flex:8.5">
-                  <img :style="{ width: info.xcimg.length > 1 ? '49%' : '80%', }" v-for="img in info.xcimg"
+                <div style="flex:3;height: 250px; padding: 40px;">
+                  <img :style="{ width: info.xcimg.length > 1 ? '49%' : '80%', }" height="100%" v-for="img in info.xcimg"
                     :src="imgUrl + img.fileUrl" alt="">
                 </div>
 
               </div>
               <div class="th1">
-                <span style="flex:8">被清车辆拖至目的地照片</span>
-                <span style="flex:8.5">收费凭证照片</span>
+                <span>被清车辆拖至目的地照片</span>
+                <span>收费凭证照片</span>
               </div>
-              <div class="th1 th10" style="border-bottom: 1px solid #000;">
-                <div class="imgx" style="flex:8">
-                  <!-- <img :src="imgUrl + info.jsimg" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                                                                                      alt=""> -->
-                  <img :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', }" v-for="img in info.jsimg"
+              <div class="th1 " style="border-bottom: 1px solid #000;">
+                <div  style="flex:3;border-right: 1px solid #000;height: 250px; padding: 40px;">
+                  <img :style="{ width: info.jsimg.length > 1 ? '49%' : '80%', }" height="100%" v-for="img in info.jsimg"
                     :src="imgUrl + img.fileUrl" alt="">
                 </div>
-                <div class="imgx" style="flex:8.5">
-                  <!-- <img v-if="item.picList" :src="imgUrl + item.picList[0].fileUrl" style="height:auto;max-height: 80%;max-width: 200px;object-fit: cover;"
-                                                                                                      alt=""> -->
-
-                  <img :style="{ width: item.picList.length > 1 ? '49%' : '80%', }" v-for="img in item.picList"
+                <div style="flex:3;height: 250px; padding: 40px;">
+                  <img :style="{ width: item.picList.length > 1 ? '49%' : '80%', }" height="100%" v-for="img in item.picList"
                     :src="imgUrl + img.fileUrl" alt="">
                 </div>
               </div>
             </div>
+
+
+
           </div>
         </div>
       </div>
@@ -549,7 +545,7 @@ export default {
 
       // this.checkfy.push(this.info.rescueCostList.length > 0 ? 1 : 0)
 
-      // this.checkfy = this.info.isChargeFees == 1 ? [1] : this.info.isChargeFees == 2 ? [0] : []
+      this.checkfy = this.info.isChargeFees == 1 ? [1] : this.info.isChargeFees == 2 ? [0] : []
 
       let arr = []
       this.info.nodeList.map(e => {
@@ -633,12 +629,12 @@ export default {
           }
 
           // 加个条件判断 避免rescueCostList也传了isChargeFees
-          // if (t.isChargeFees == 1 && this.isOptNotDrive != 1) {
-          //   this.checkfy = [1]
-          // }
-          // if (t.isChargeFees == 2 && this.isOptNotDrive != 1) {
-          //   this.checkfy = [0]
-          // }
+          if (t.isChargeFees == 1 && this.isOptNotDrive != 1) {
+            this.checkfy = [1]
+          }
+          if (t.isChargeFees == 2 && this.isOptNotDrive != 1) {
+            this.checkfy = [0]
+          }
 
         })
 
