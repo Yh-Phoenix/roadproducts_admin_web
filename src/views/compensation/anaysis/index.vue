@@ -134,14 +134,14 @@
                 <div class="top_right">
                     <div class="c_header">
                         <HeaderTitle title="赔补偿事故类型占比(TOP5)"></HeaderTitle>
-                        <span class="c_h_look" @click="lookBaseData">查看详情</span>
+                        <span class="c_h_look" @click="lookAccidentType">查看详情</span>
                     </div>
                     <div id="sunEcharts"></div>
                 </div>
                 <div class="top_right">
                     <div class="c_header">
                         <HeaderTitle title="赔补偿路产类型占比"></HeaderTitle>
-                        <span class="c_h_look" @click="lookBaseData">查看详情</span>
+                        <span class="c_h_look" @click="lookLossList">查看详情</span>
                     </div>
                     <div id="typeRatio"></div>
                 </div>
@@ -163,6 +163,12 @@
         <el-dialog title="路产赔补偿基本情况详情" :visible.sync="dialogShow" width="80%">
             <BaseData />
         </el-dialog>
+        <el-dialog title="赔补偿事故类型清单" :visible.sync="dialogAccident" width="70%">
+            <AccidentType />
+        </el-dialog>
+        <el-dialog title="赔补偿路产损失清单" :visible.sync="dialogLoss" width="70%">
+            <LossList />
+        </el-dialog>
     </div>
 </template>
 
@@ -175,10 +181,13 @@ import HeaderTitle from '@/components/HeaderTitle';
 import * as echarts from 'echarts'
 import AnaysisTable from '@/components/AnaysisTable'
 import BaseData from './dialog/baseData.vue'
+import AccidentType from './dialog/accidentType.vue'
+import LossList from './dialog/lossList.vue'
 export default {
-    components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData },
+    components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData, AccidentType,LossList},
     data() {
         return {
+
             loading:false,
             trendLoading:false,
             cascaderKey:1,
@@ -187,6 +196,8 @@ export default {
             qsfxtabs: 1,//趋势分析tab值
             qkpmtabs: 1,
             dialogShow: false,
+            dialogAccident:false,
+            dialogLoss:false,
             companyRankHeader: ['排名', '公司', '办结率(%)'],
             colorArr: ['#2F7EF5', '#A2C7FF', '#5D9654', '#AFDCA9'],
             param: {},
@@ -442,6 +453,13 @@ export default {
         // 基本情况弹窗
         lookBaseData() {
             this.dialogShow = true
+        },
+        // 事故类型弹窗
+        lookAccidentType(){
+            this.dialogAccident = true
+        },
+        lookLossList(){
+            this.dialogLoss = true
         },
         // 赔补偿路产类型占比
         getTypeRatio(data) {
