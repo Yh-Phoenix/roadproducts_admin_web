@@ -1297,6 +1297,7 @@ export default {
 
       this.param.childList = this.param.childList || []
       this.param.childList.push(param)
+      this.param.childList = this.param.childList.filter(i =>i.status != 0)
       let res = await addInvoice(this.param)
       if (res.code == 200) {
         this.$message.success('操作成功！')
