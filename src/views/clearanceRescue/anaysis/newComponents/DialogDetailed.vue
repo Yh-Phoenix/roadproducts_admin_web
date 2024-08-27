@@ -81,9 +81,9 @@ export default {
                 display: inline-block;
                 content: '';
                 position: absolute;
-                left:0;
-                top:0;
-                transform:translateY(20%);
+                left: 0;
+                top: 0;
+                transform: translateY(20%);
                 width: 4px;
                 height: 14px;
                 background: #2F7EF5;
@@ -94,12 +94,32 @@ export default {
         .type_list {
             ul {
                 list-style: none;
-                margin:0;
-                padding-left:15px;
-                
+                padding: 0;
+                background-color: #F6F7F8;
+
 
                 li {
                     list-style: none;
+                    padding: 15px 10px 10px 25px;
+                    font-family: Source Han Sans, Source Han Sans;
+                    font-weight: 400;
+                    font-size: 14px;
+                    color: #999999;
+                    text-align: left;
+                    font-style: normal;
+                    text-transform: none;
+
+                    &.second_title {
+                        padding-left: 10px;
+                        font-family: Source Han Sans, Source Han Sans;
+                        font-weight: 400;
+                        font-size: 14px;
+                        color: #333333;
+                        text-align: left;
+                        font-style: normal;
+                        text-transform: none;
+
+                    }
                 }
             }
         }
