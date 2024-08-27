@@ -72,7 +72,7 @@
         </div>
       </div>
 
-      <div class="card" v-if="ruleForm.compensationMethod == 1 || ruleForm.compensationMethod == 2">
+      <div class="card">
         <div class="title">赔补偿义务人信息</div>
         <el-row>
           <el-col :span="5">
@@ -102,7 +102,7 @@
 
       </div>
 
-      <div class="card" v-if="ruleForm.compensationMethod == 1 || ruleForm.compensationMethod == 2">
+      <div class="card">
         <div class="title">事故情况</div>
         <el-form-item label="事故描述" prop="accidentDesc">
           <div style="display: flex; flex-direction: column">
@@ -354,7 +354,7 @@
 
       </div>
 
-      <div class="card" v-if="ruleForm.compensationMethod == 1">
+      <div class="card" v-if="ruleForm.compensationMethod == 1 || ruleForm.compensationMethodChild==1">
         <div class="title">缴费信息</div>
         <el-row style="padding: 0 25px 25px;">
           <el-col :span="6">
@@ -1167,9 +1167,11 @@ export default {
 
     // 验证提交
     verifySub() {
-      let flag = true
-      this.currentDocList.map(t => {
-        if (t.state == 0) {
+        let flag = true
+        this.currentDocList.map(t => {
+        // 非必填的文书
+        let arr = ['new_hftzd','new_hftzd1']
+        if (t.state == 0 && !arr.includes(t.code)) {
           flag = false
         }
       })
