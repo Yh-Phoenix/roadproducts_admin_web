@@ -605,8 +605,8 @@ export default {
         if (t.optNotDrive == 1 && t.rStatus == 1) {
           this.kongShiCost = 0
           this.kongShiRemark = t.remark
-          // 出发空驶没有收费情况
-          this.checkfy = []
+          // 出发空驶默认收费情况为否
+          this.checkfy = [0]
           this.isOptNotDrive = 1
 
         } else if (t.optNotDrive == 1 && t.rStatus == 2) {
