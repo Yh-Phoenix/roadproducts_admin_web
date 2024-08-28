@@ -7,7 +7,7 @@
     <div class="card">
       <HeaderTitle title="清障救援基本情况">
 
-        <div class="details_btn" @click="handleDetails">
+        <div class="details_btn" @click="handleDetails(1)">
           查看详情
         </div>
       </HeaderTitle>
@@ -68,7 +68,7 @@
       <el-col :span="16" style="flex: 1 1 66.66%;display: flex;flex-direction: column;">
         <div class="card">
           <HeaderTitle title="清障救援服务质效情况">
-            <div class="details_btn">
+            <div class="details_btn" @click="handleDetails(2)">
               查看详情
             </div>
           </HeaderTitle>
@@ -159,7 +159,7 @@
 
 
     <el-dialog class="process_orders_dialog" title="提示" :visible.sync="dialogVisible" width="80%">
-      <DialogDetailed />
+      <DialogDetailed :dialogType="dialogType" />
       <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
         <el-button @click="dialogVisible = false">取消</el-button>
         <el-button type="primary" @click="dialogVisible = false">提交</el-button>
@@ -364,7 +364,7 @@ export default {
           ]
         },
       ],
-
+      dialogType:1,
     };
   },
 
@@ -377,7 +377,8 @@ export default {
 
   methods: {
 
-    handleDetails() {
+    handleDetails(type) {
+      this.dialogType = type
       this.dialogVisible = true
     },
 

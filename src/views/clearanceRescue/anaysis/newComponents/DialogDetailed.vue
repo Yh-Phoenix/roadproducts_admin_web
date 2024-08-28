@@ -1,10 +1,10 @@
 <template>
     <div class="dialog_detailed">
-        <ParamsCom :hasDelayRescue="false" :handerQuery="queryFn"></ParamsCom>
+        <ParamsCom :hasDelayRescue="currentDialogType == 2 ? true : false" :handerQuery="queryFn"></ParamsCom>
 
         <div class="content" v-loading="loading">
 
-            <el-row :gutter="24">
+            <el-row :gutter="24" v-if="currentDialogType == 1">
                 <el-col :span="3">
                     <div class="title">
                         清障救援形式
@@ -44,54 +44,75 @@
                         具体明细
                     </div>
 
-                    <vxe-table :span-method="colspanMethod" border height="460" :data="tableData" align="center">
-                        <vxe-column title="序号" field="index" width="60"></vxe-column>
-                        <vxe-column title="公司名称" field="companyName"></vxe-column>
 
-                        <vxe-colgroup title="调度任务数(个)">
-                            <vxe-column field="ddCount" title="任务总数"></vxe-column>
-                            <vxe-column field="ddYwjCount" title="已完结任务数"></vxe-column>
-                            <vxe-column field="ddWwjCount" title="未完结任务数"></vxe-column>
-                        </vxe-colgroup>
 
-                        <vxe-colgroup title="清障救援工单数(个)">
-                            <vxe-column field="totalDelayTime" title="工单总数/挂起时长">
-                                <template #default="{ row }">
-                                    {{ row.totalCount }} / {{ row.totalDelayTime }}
-                                </template>
-                            </vxe-column>
-                            <vxe-column field="completedCount" title="已完结工单数/挂起时长">
-                                <template #default="{ row }">
-                                    {{ row.completedCount }} / {{ row.completedDelayTime }}
-                                </template>
-                            </vxe-column>
-                            <vxe-column field="notCompletedCount" title="未完结工单数/挂起时长">
-                                <template #default="{ row }">
-                                    {{ row.notCompletedCount }} / {{ row.notCompletedDelayTime }}
-                                </template>
-                            </vxe-column>
-                            <vxe-column field="completedRate" title="完结率"></vxe-column>
-                        </vxe-colgroup>
-
-                        <vxe-colgroup title="清障救援金额(元)">
-                            <vxe-column field="totalAmount" title="总金额"></vxe-column>
-                            <vxe-column field="receivedAmount" title="已收总金额"></vxe-column>
-                            <vxe-column field="notReceivedAmount" title="未收总金额"></vxe-column>
-                        </vxe-colgroup>
-
-                        <vxe-colgroup title="清障救援里程(公里)">
-                            <vxe-column field="totalMileage" title="清障救援工单里程"></vxe-column>
-                            <vxe-column field="trailerMileage" title="清障救援拖行里程"></vxe-column>
-                        </vxe-colgroup>
-                        <vxe-column field="cz" width="80" title="操作">
-                            <template #default="{ row }">
-                                <el-button type="text" @click="handleDetail(row)">详情</el-button>
-                            </template>
-                        </vxe-column>
-
-                    </vxe-table>
+                    <table class="el-table" border="1" cellspacing="0" cellpadding="5"
+                        style="border-collapse: collapse; width: 100%; ">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" style="width: 60px;">序号</th>
+                                <th rowspan="2">公司名称</th>
+                                <th colspan="3">调度任务数(个)</th>
+                                <th colspan="4">清障救援工单数(个)</th>
+                                <th colspan="3">清障救援金额(元)</th>
+                                <th colspan="2">清障救援里程(公里)</th>
+                                <th rowspan="2" style="width: 80px;">操作</th>
+                            </tr>
+                            <tr>
+                                <th>任务总数</th>
+                                <th>已完结任务数</th>
+                                <th>未完结任务数</th>
+                                <th>工单总数/挂起时长</th>
+                                <th>已完结工单数/挂起时长</th>
+                                <th>未完结工单数/挂起时长</th>
+                                <th>完结率</th>
+                                <th>总金额</th>
+                                <th>已收总金额</th>
+                                <th>未收总金额</th>
+                                <th>清障救援工单里程</th>
+                                <th>清障救援拖行里程</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 这里是数据行 -->
+                            <tr v-for="(t, i) in tableData" :key="i">
+                                <td v-if="!['总计', '合计'].includes(t.companyName)">{{ index }}</td>
+                                <td :colspan="['总计', '合计'].includes(t.companyName) ? 2 : 1">{{ t.companyName }}</td>
+                                <td>{{ t.ddCount }}</td>
+                                <td>{{ t.ddYwjCount }}</td>
+                                <td>{{ t.ddWwjCount }}</td>
+                                <td>{{ t.totalCount }} / {{ t.totalDelayTime }}</td>
+                                <td>{{ t.completedCount }} / {{ t.completedDelayTime }}</td>
+                                <td>{{ t.notCompletedCount }} / {{ t.notCompletedDelayTime }}</td>
+                                <td>{{ t.completedRate }}</td>
+                                <td>{{ t.totalAmount }}</td>
+                                <td>{{ t.receivedAmount }}</td>
+                                <td>{{ t.notReceivedAmount }}</td>
+                                <td>{{ t.totalMileage }}</td>
+                                <td>{{ t.trailerMileage }}</td>
+                                <td>
+                                    <el-button type="text" @click="handleDetail(t)">详情</el-button>
+                                </td>
+                            </tr>
+                            <!-- 更多数据行 -->
+                        </tbody>
+                    </table>
                 </el-col>
             </el-row>
+
+            <div class="charts_list" style="margin-top: 15px;">
+
+                <span class="h_title">自主救援</span>
+                <div class="zz_chart" ref="zzChart" style="height: 400px; width: 100%;">
+
+                </div>
+
+                <span class="h_title">社会救援</span>
+                <div class="sh_chart" style="height: 400px; width: 100%;">
+
+                </div>
+
+            </div>
 
         </div>
     </div>
@@ -100,9 +121,17 @@
 <script>
 import ParamsCom from "./paramsCom"
 import { basicInfoAnalysis, efficiencyInfo } from "@/api/clearanceRescue/anaysis.js";
-
+import * as echarts from 'echarts'
+import tChartOption from "@/views/echartsComponents/lineBarCharThree";
 export default {
     components: { ParamsCom },
+    props: {
+        // 基本情况详情弹窗-1 质效服务详情-2
+        dialogType: {
+            type: Number
+        }
+    },
+
     watch: {
         activeType: {
             handler(n, o) {
@@ -168,13 +197,24 @@ export default {
                         break;
                 }
 
-                this.getBasicInfoAnalysis()
+                this.getData()
 
             },
             deep: true,
-            immediate: true,
 
         },
+
+        dialogType: {
+            deep: true,
+            immediate: true,
+            handler(newValue, oldValue) {
+                console.log(newValue);
+                this.currentDialogType = newValue
+                this.getData()
+            },
+        },
+
+
     },
     data() {
         return {
@@ -235,8 +275,13 @@ export default {
                 },
             ],
             activeType: 'all',
-            formInline: {},
-            tableData: []
+            formInline: {
+                // 默认值
+                isDelayRescue: '0',
+                timeType: 'MONTH'
+            },
+            tableData: [],
+            currentDialogType: 1
         };
     },
 
@@ -246,42 +291,327 @@ export default {
 
     methods: {
 
-        colspanMethod({ row, column, $rowIndex }) {
-            if (column.property === 'index') {
-                // 判断当前行的 'companyName' 是否是 '总计' 或 '小计'
-                if (row.companyName === '总计' || row.companyName === '小计') {
-                    // 计算合并后的列数
-                    // console.log(column);
-                    // for (let i = column.$index + 1; i < column.$table.columns.length; i++) {
-                    //     if (column.$table.columns[i].property === 'index') {
-                    //         colspan++;
-                    //     } else {
-                    //         break;
-                    //     }
-                    // }
-                    return { rowspan: 1, colspan: 2 };
-                }
-            }
-
-            // 默认配置
-            return {};
-        },
-
-
 
         handleDetail() { },
-        queryFn() { },
-        async getBasicInfoAnalysis() {
+        queryFn(data) {
+            this.getData(data)
+        },
+        // 质效详情
+        async getEfficiencyInfo(parmas) {
+            let data = await efficiencyInfo(parmas)
+            let dataArr = [
+                {
+                    "name": "大同公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 1
+                },
+                {
+                    "name": "朔州公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 2
+                },
+                {
+                    "name": "忻州公司",
+                    "data": 107,
+                    "ext1": "63108.00",
+                    "ext2": null,
+                    "orderNum": 3
+                },
+                {
+                    "name": "吕梁北公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 4
+                },
+                {
+                    "name": "吕梁南公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 5
+                },
+                {
+                    "name": "中部公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 6
+                },
+                {
+                    "name": "太旧公司",
+                    "data": 12,
+                    "ext1": "8844.00",
+                    "ext2": null,
+                    "orderNum": 7
+                },
+                {
+                    "name": "临汾北公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 8
+                },
+                {
+                    "name": "临汾南公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 9
+                },
+                {
+                    "name": "长治公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 10
+                },
+                {
+                    "name": "晋城公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 11
+                },
+                {
+                    "name": "运城公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 12
+                },
+                {
+                    "name": "路桥股份榆和公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 13
+                },
+                {
+                    "name": "路桥股份平榆公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 14
+                },
+                {
+                    "name": "路桥太佳东公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 15
+                },
+                {
+                    "name": "路桥运营分公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 16
+                },
+                {
+                    "name": "路桥阳蟒公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 17
+                },
+                {
+                    "name": "路桥隰吉（离隰）公司  ",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 18
+                },
+                {
+                    "name": "交投晋焦公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 20
+                },
+                {
+                    "name": "路桥昔榆公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 20
+                },
+                {
+                    "name": "交投忻阜公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 21
+                },
+                {
+                    "name": "交投长晋公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 22
+                },
+                {
+                    "name": "交投高新公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 23
+                },
+                {
+                    "name": "交投太长公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 24
+                },
+                {
+                    "name": "交投黎霍公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 25
+                },
+                {
+                    "name": "高速朔神公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 26
+                },
+                {
+                    "name": "高速大成公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 27
+                },
+                {
+                    "name": "高速吕环公司",
+                    "data": 0,
+                    "ext1": 0,
+                    "ext2": 0,
+                    "orderNum": 28
+                }
+            ]
+            let x = dataArr?.map(e => e.name)
+            let y1 = dataArr?.map(e => e.ext1 || 0)
+            let y2 = dataArr?.map(e => e.ext2 || 0)
+
+            let option = {
+                xAxis: [
+                    {
+                        type: 'category',
+                        data: [
+                            '1月',
+                            '2月',
+                            '3月',
+                            '4月',
+                            '5月',
+                            '6月'
+                        ],
+                        axisPointer: {
+                            type: 'shadow'
+                        },
+                        axisTick: false,
+                        axisLine: {
+                            lineStyle: {
+                                color: '#eee'
+                            }
+                        },
+                        axisLabel: {
+                            color: '#aaa'
+                        }
+                    }
+                ],
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '分钟',
+                        splitLine: {
+                            show: true,
+                            lineStyle: {
+                                color: 'rgba(52,78,130,0.2)',
+                                width: 1,
+                                type: 'dashed'
+                            }
+                        }
+                    },
+                    {
+                        type: 'value',
+                        name: '%',
+                        splitLine: {
+                            show: false
+                        }
+                    }
+                ],
+                series: [
+                    {
+                        name: '纳税金额',
+                        type: 'bar',
+                        barWidth: 14,
+                        data: [30000, 20000, 11600, 22200, 44400, 28000],
+                        itemStyle: {
+
+                            color: '#00A7E7'
+                        }
+                    },
+                    {
+                        name: '注册资本',
+                        type: 'bar',
+                        barWidth: 14,
+                        itemStyle: {
+
+                            color: '#8EC21F'
+                        },
+                        data: [10000, 20000, 10000, 10000, 50000, 17000]
+                    },
+                    {
+                        name: '现存企业',
+                        type: 'line',
+                        color: 'rgba(255, 154, 63, 1)',
+                        yAxisIndex: 1,
+                        data: [30000, 30000, 40000, 30000, 28000, 32000]
+                    },
+                    {
+                        name: '平均作业',
+                        type: 'line',
+                        color: '#fc0',
+                        yAxisIndex: 1,
+
+                        data: [22222, 11111, 40000, 30000, 28000, 32000]
+                    }
+                ]
+            }
+
+
+            tChartOption.init(this.$refs["zzChart"])
+            tChartOption.setNewOption(option);
+            tChartOption.show()
+        },
+        // 基础数据详情
+        async getBasicInfoAnalysis(parmas) {
             this.loading = true
-            let parmas = { ...this.formInline }
             let { data } = await basicInfoAnalysis(parmas)
-            this.tableData = data.map((t, i) => {
-                t.index = i + 1
-                return t
+            this.tableData = data
+            let count = 1
+            // 如果不是总计、小计 就给他加一个序列号
+            this.tableData.map((t, i) => {
+                if (!['总计', '小计'].includes(t.companyName)) {
+                    t.index = i + 1
+                    count++
+                }
             })
-            console.log(this.tableData);
             this.loading = false
 
+        },
+
+        getData(data = {}) {
+            let parmas = { ...this.formInline, ...data }
+            this.currentDialogType == 1 ? this.getBasicInfoAnalysis(parmas) : this.currentDialogType == 2 ? this.getEfficiencyInfo(parmas) : ''
         }
     },
 };
@@ -290,8 +620,53 @@ export default {
 <style lang="scss" scoped>
 .dialog_detailed {
 
+    /* 表格样式 */
+    .el-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: Arial, sans-serif;
+        border-collapse: collapse;
+        /* 合并单元格边框 */
+        border: 1px solid #E4E4E4;
+        /* 设置边框样式和颜色 */
+    }
+
+    /* 内容居中样式 */
+    .center {
+        text-align: center;
+    }
+
+    /* 表头样式 */
+    .el-table th {
+        padding: 14px;
+        text-align: center;
+        font-weight: bold;
+        border-bottom: 1px solid #ebeef5;
+        background-color: #f5f7fa;
+    }
+
+    // /* 表格内容样式 */
+    .el-table td {
+        padding: 14px;
+        text-align: center;
+
+    }
+
+
 
     .content {
+
+        .h_title {
+            font-family: Source Han Sans, Source Han Sans;
+            font-weight: 700;
+            font-size: 16px;
+            color: #333333;
+            line-height: 20px;
+            text-align: left;
+            font-style: normal;
+            text-transform: none;
+            padding-left: 15px;
+        }
 
         .title {
             font-family: Source Han Sans, Source Han Sans;
