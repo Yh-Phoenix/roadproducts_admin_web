@@ -431,7 +431,7 @@ export default {
       // 导航栏
       activeName: 'lpxx',
       footerData: [
-        ['', '合计', '数量', '', '', '', '', '', '', '', '', '万元']
+        ['', '合计', '数量', '', '', '', '', '', '', '', '', '', '', '万元']
       ],
       formInline: {
         companyId: null,
@@ -1063,10 +1063,11 @@ export default {
       this.table.page.total = res.total;
       // 合计
       const sum = await getRoadClaimTotal(param)
+     
       this.footerData[0][3] = sum.data.totalCnt + '起事件'
-      this.footerData[0][8] = sum.data.ysTotalAmt
-      this.footerData[0][9] = sum.data.ssTotalAmt
-      this.footerData[0][10] = sum.data.wsTotalAmt
+      this.footerData[0][10] = sum.data.ysTotalAmt
+      this.footerData[0][11] = sum.data.ssTotalAmt
+      this.footerData[0][12] = sum.data.wsTotalAmt
       this.table.loading = false;
 
       this.isMyView = false
