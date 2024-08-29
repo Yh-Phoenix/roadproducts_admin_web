@@ -1,6 +1,8 @@
 <template>
     <div class="dialog_detailed">
-        <ParamsCom :hasDelayRescue="currentDialogType == 2 ? true : false" :handerQuery="queryFn"></ParamsCom>
+        <ParamsCom ref="paramsCom" :hasDelayRescue="currentDialogType == 2 ? true : false" :handerQuery="queryFn">
+            <el-button size="small" type="info" plain v-if="isShowTable" @click="blackChart">返回</el-button>
+        </ParamsCom>
 
         <div class="content" v-loading="loading">
 
@@ -76,8 +78,9 @@
                         <tbody>
                             <!-- 这里是数据行 -->
                             <tr v-for="(t, i) in tableData" :key="i">
-                                <td v-if="!['总计', '合计'].includes(t.companyName)">{{ index }}</td>
-                                <td :colspan="['总计', '合计'].includes(t.companyName) ? 2 : 1">{{ t.companyName }}</td>
+                                <td v-if="!['总计', '还贷性小计', '经营性小计'].includes(t.companyName)">{{ t.index }}</td>
+                                <td :colspan="['总计', '还贷性小计', '经营性小计'].includes(t.companyName) ? 2 : 1">{{ t.companyName
+                                    }}</td>
                                 <td>{{ t.ddCount }}</td>
                                 <td>{{ t.ddYwjCount }}</td>
                                 <td>{{ t.ddWwjCount }}</td>
@@ -100,17 +103,41 @@
                 </el-col>
             </el-row>
 
-            <div class="charts_list" style="margin-top: 15px;">
+            <div class="charts_list" style="margin-top: 15px;" v-if="currentDialogType == 2">
 
-                <span class="h_title">自主救援</span>
-                <div class="zz_chart" ref="zzChart" style="height: 400px; width: 100%;">
+                <div v-if="tableType == 'zz' || !isShowTable">
+                    <span class="h_title">自主救援</span>
+                    <div class="zz_chart" ref="zzChart" style="height: 400px; width: 100%;">
+
+                    </div>
+                </div>
+
+                <div v-if="tableType == 'sh' || !isShowTable">
+
+                    <span class="h_title">社会救援</span>
+                    <div class="sh_chart" ref="shChart" style="height: 400px; width: 100%;">
+                    </div>
 
                 </div>
 
-                <span class="h_title">社会救援</span>
-                <div class="sh_chart" style="height: 400px; width: 100%;">
+                <vxe-grid v-if="isShowTable" ref="table" highlight-hover-row stripe border max-height="700"
+                    @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading"
+                    :columns="columns" :data="table.datas" class="mytable-scrollbar">
 
-                </div>
+                    <template #clearanceTypeDesc="{ row }">
+                        <div class="qzlx_type" :class="'qzlx_type' + (row.clearanceType == '事故' ? 1 : 2)">{{
+            row.clearanceType
+        }}
+                        </div>
+                    </template>
+
+                    <template #option="{ row }">
+                        <el-button type="text" @click="handleDetail(row)">详情</el-button>
+                    </template>
+
+
+
+                </vxe-grid>
 
             </div>
 
@@ -120,9 +147,11 @@
 
 <script>
 import ParamsCom from "./paramsCom"
-import { basicInfoAnalysis, efficiencyInfo } from "@/api/clearanceRescue/anaysis.js";
+import { basicInfoAnalysis, efficiencyInfo, monthTotalList } from "@/api/clearanceRescue/anaysis.js";
 import * as echarts from 'echarts'
 import tChartOption from "@/views/echartsComponents/lineBarCharThree";
+import moment from "moment";
+import { deepClone } from '@/utils/utils'
 export default {
     components: { ParamsCom },
     props: {
@@ -208,8 +237,8 @@ export default {
             deep: true,
             immediate: true,
             handler(newValue, oldValue) {
-                console.log(newValue);
                 this.currentDialogType = newValue
+                this.resetForm()
                 this.getData()
             },
         },
@@ -277,242 +306,224 @@ export default {
             activeType: 'all',
             formInline: {
                 // 默认值
-                isDelayRescue: '0',
+                isDelayedRescue: '0',
                 timeType: 'MONTH'
             },
             tableData: [],
-            currentDialogType: 1
+            currentDialogType: 1,
+            // 表格配置
+            table: {
+                loading: true,
+                page: {
+                    total: 0,
+                    currentPage: 1,
+                    pageSize: 10,
+                    align: "left",
+                    pageSizes: [10, 20, 50],
+                    layouts: [
+                        "Sizes",
+                        "PrevJump",
+                        "PrevPage",
+                        "Number",
+                        "NextPage",
+                        "NextJump",
+                        "FullJump",
+                        "Total",
+                    ],
+                    perfect: true,
+                },
+                datas: [],
+            },
+            columns: [
+                { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+                {
+                    title: "单位名称",
+                    field: "companyName",
+                    align: "center",
+                    fixed: "left",
+                    width: 150,
+                },
+                {
+                    title: "部门名称",
+                    field: "deptName",
+                    align: "center",
+                    fixed: "left",
+                    width: 120,
+                },
+                {
+                    title: "清障类型",
+                    slots: { default: 'clearanceTypeDesc' },
+                    align: "center",
+                    width: 120,
+                },
+
+                {
+                    title: "清障救援位置",
+                    field: "location",
+                    align: "center",
+                    width: 200,
+                },
+                {
+                    title: "清障人员及车辆",
+                    field: "clearanceVehicleInfo",
+                    align: "center",
+                    width: 180,
+                },
+                {
+                    title: "被救援车",
+                    field: "rescuedVehicleInfo",
+                    align: "center",
+                    width: 120,
+                },
+
+                {
+                    title: "清障救援工单签发时长",
+                    field: "issuingTimeStr",
+                    align: "center",
+                },
+                {
+                    title: "清障车辆出车时长",
+                    field: "departureTimeStr",
+                    align: "center",
+                },
+
+                {
+                    title: "清障服务用时/事故清障时长",
+                    field: "workingTimeStr",
+                    align: "center",
+                },
+                {
+                    title: "工单审核时间/耗时",
+                    field: "approvalTimeStr",
+                    align: "center",
+                },
+
+                {
+                    title: "操作",
+                    slots: { default: "option" },
+                    align: "center",
+                    fixed: "right",
+                    width: 200
+                },
+            ],
+
+            // 图表点击的日期
+            currentDate: undefined,
+            // 是否通过点击图表显示表格
+            isShowTable: false,
+            // 显示的是哪个表格  zz-自主救援  sh-社会救援
+            tableType: ''
         };
     },
 
     mounted() {
-
     },
 
     methods: {
 
+        // 重置
+        resetForm() {
+            // this.$refs.paramsCom.resetForm()
+            this.formInline = {
+                isDelayedRescue: '0',
+                timeType: 'MONTH'
+            }
+            // 更换弹窗类型需要重置
+            this.isShowTable = false
+            this.tableType = ''
 
-        handleDetail() { },
-        queryFn(data) {
-            this.getData(data)
+            this.$nextTick(()=>{
+                this.$refs.paramsCom.resetForm('formInline')
+            })
         },
-        // 质效详情
-        async getEfficiencyInfo(parmas) {
-            let data = await efficiencyInfo(parmas)
-            let dataArr = [
-                {
-                    "name": "大同公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 1
-                },
-                {
-                    "name": "朔州公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 2
-                },
-                {
-                    "name": "忻州公司",
-                    "data": 107,
-                    "ext1": "63108.00",
-                    "ext2": null,
-                    "orderNum": 3
-                },
-                {
-                    "name": "吕梁北公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 4
-                },
-                {
-                    "name": "吕梁南公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 5
-                },
-                {
-                    "name": "中部公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 6
-                },
-                {
-                    "name": "太旧公司",
-                    "data": 12,
-                    "ext1": "8844.00",
-                    "ext2": null,
-                    "orderNum": 7
-                },
-                {
-                    "name": "临汾北公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 8
-                },
-                {
-                    "name": "临汾南公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 9
-                },
-                {
-                    "name": "长治公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 10
-                },
-                {
-                    "name": "晋城公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 11
-                },
-                {
-                    "name": "运城公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 12
-                },
-                {
-                    "name": "路桥股份榆和公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 13
-                },
-                {
-                    "name": "路桥股份平榆公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 14
-                },
-                {
-                    "name": "路桥太佳东公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 15
-                },
-                {
-                    "name": "路桥运营分公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 16
-                },
-                {
-                    "name": "路桥阳蟒公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 17
-                },
-                {
-                    "name": "路桥隰吉（离隰）公司  ",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 18
-                },
-                {
-                    "name": "交投晋焦公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 20
-                },
-                {
-                    "name": "路桥昔榆公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 20
-                },
-                {
-                    "name": "交投忻阜公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 21
-                },
-                {
-                    "name": "交投长晋公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 22
-                },
-                {
-                    "name": "交投高新公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 23
-                },
-                {
-                    "name": "交投太长公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 24
-                },
-                {
-                    "name": "交投黎霍公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 25
-                },
-                {
-                    "name": "高速朔神公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 26
-                },
-                {
-                    "name": "高速大成公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 27
-                },
-                {
-                    "name": "高速吕环公司",
-                    "data": 0,
-                    "ext1": 0,
-                    "ext2": 0,
-                    "orderNum": 28
-                }
-            ]
-            let x = dataArr?.map(e => e.name)
-            let y1 = dataArr?.map(e => e.ext1 || 0)
-            let y2 = dataArr?.map(e => e.ext2 || 0)
 
+        blackChart() {
+            this.tableType = ''
+            this.isShowTable = false
+            this.getData()
+        },
+        handleDetail(data) {
+            this.$router.push({
+                path: '/clearanceRescue/clearanceDetails',
+                query: {
+                    id: data.id,
+                }
+            })
+        },
+
+        // 页码改变
+        handlePageChange({ currentPage, pageSize }) {
+            this.table.page.currentPage = currentPage;
+            this.table.page.pageSize = pageSize;
+            this.getMonthTotalStat(this.currentDate);
+        },
+
+        // 获取表格数据
+        async getMonthTotalStat(date) {
+            let parmas = deepClone(this.formInline)
+            switch (this.formInline.timeType) {
+                case 'MONTH':
+                    let YY = moment(new Date()).format('YYYY')
+                    let MM = moment(new Date()).format('MM')
+                    let DD = date >= 10 ? date : '0' + date
+                    parmas.beginTime = YY + '-' + MM + '-' + DD + ' 00:00:00'
+                    parmas.endTime = YY + '-' + MM + '-' + DD + ' 23:59:59'
+                    break;
+                case 'YEAR':
+                    let YY2 = moment(new Date()).format('YYYY')
+                    let MM2 = date >= 10 ? date : '0' + date
+                    //    传最后一个参数获取该月有多少天
+                    let DD2 = new Date(YY2, date, 0).getDate()
+                    parmas.beginTime = YY2 + '-' + MM2 + '-01 00:00:00'
+                    parmas.endTime = YY2 + '-' + MM2 + '-' + DD2 + ' 23:59:59'
+                    break;
+                case 'CUSTOM':
+
+                    parmas.beginTime = this.formInline.createBeginTime
+                    parmas.endTime = this.formInline.createEndTime
+                    break;
+
+                default:
+
+                    break;
+            }
+            parmas.timeType = 'CUSTOM'
+            parmas.rescueType = this.tableType == 'zz' ? 1 : this.tableType == 'sh' ? 2 : undefined
+            parmas.pageNum = this.table.page.currentPage
+            parmas.pageSize = this.table.page.pageSize
+            delete parmas.createBeginTime
+            delete parmas.createEndTime
+            this.table.loading = true
+            let data = await monthTotalList(parmas)
+            this.table.datas = data.rows
+            this.table.total = data.total
+            this.table.loading = false
+            console.log(data);
+        },
+
+        // 设置自主救援图表
+        setZZChart(data) {
+            if (this.isShowTable && this.tableType == 'sh') {
+                return
+            }
+            let xArr = []
+            let y1Arr = []
+            let y2Arr = []
+            let y3Arr = []
+            let y4Arr = []
+
+            data?.map(t => {
+                xArr.push(t.name)
+                y1Arr.push(t.zzAvgOperTime)
+                y2Arr.push(t.zzAvgApproveTime)
+                y3Arr.push(t.zz10MinuteDepartureCount)
+                y4Arr.push(t.zz40MinuteReachCount)
+            })
             let option = {
                 xAxis: [
                     {
                         type: 'category',
-                        data: [
-                            '1月',
-                            '2月',
-                            '3月',
-                            '4月',
-                            '5月',
-                            '6月'
-                        ],
+                        data: xArr,
                         axisPointer: {
                             type: 'shadow'
                         },
@@ -550,39 +561,39 @@ export default {
                 ],
                 series: [
                     {
-                        name: '纳税金额',
+                        name: '平均作业时长',
                         type: 'bar',
                         barWidth: 14,
-                        data: [30000, 20000, 11600, 22200, 44400, 28000],
+                        data: y1Arr,
                         itemStyle: {
 
-                            color: '#00A7E7'
+                            color: '#2F7EF5'
                         }
                     },
                     {
-                        name: '注册资本',
+                        name: '平均审核时长',
                         type: 'bar',
                         barWidth: 14,
                         itemStyle: {
 
-                            color: '#8EC21F'
+                            color: '#FFAE60'
                         },
-                        data: [10000, 20000, 10000, 10000, 50000, 17000]
+                        data: y2Arr
                     },
                     {
-                        name: '现存企业',
+                        name: '10分钟出发率',
                         type: 'line',
-                        color: 'rgba(255, 154, 63, 1)',
+                        color: '#A844FF',
                         yAxisIndex: 1,
-                        data: [30000, 30000, 40000, 30000, 28000, 32000]
+                        data: y3Arr
                     },
                     {
-                        name: '平均作业',
+                        name: '40分钟到达率',
                         type: 'line',
-                        color: '#fc0',
+                        color: '#75C388',
                         yAxisIndex: 1,
 
-                        data: [22222, 11111, 40000, 30000, 28000, 32000]
+                        data: y4Arr
                     }
                 ]
             }
@@ -591,6 +602,129 @@ export default {
             tChartOption.init(this.$refs["zzChart"])
             tChartOption.setNewOption(option);
             tChartOption.show()
+
+            // 解绑之前的 click 事件
+            echarts.init(this.$refs["zzChart"]).off('click');
+            echarts.init(this.$refs["zzChart"]).on('click', function (e) {
+                this.currentDate = e.name
+                this.isShowTable = true
+                this.tableType = 'zz'
+                this.getMonthTotalStat(this.currentDate)
+                this.getEfficiencyInfo(this.formInline)
+            }.bind(this))
+        },
+        // 设置社会救援图表
+        setSHChart(data) {
+            if (this.isShowTable && this.tableType == 'zz') {
+                return
+            }
+            let xArr = []
+            let y1Arr = []
+            let y2Arr = []
+
+            data?.map(t => {
+                xArr.push(t.name)
+                y1Arr.push(t.shAvgOperTime)
+                y2Arr.push(t.shAvgApproveTime)
+            })
+            let option = {
+                xAxis: [
+                    {
+                        type: 'category',
+                        data: xArr,
+                        axisPointer: {
+                            type: 'shadow'
+                        },
+                        axisTick: false,
+                        axisLine: {
+                            lineStyle: {
+                                color: '#eee'
+                            }
+                        },
+                        axisLabel: {
+                            color: '#aaa'
+                        }
+                    }
+                ],
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '分钟',
+                        splitLine: {
+                            show: true,
+                            lineStyle: {
+                                color: 'rgba(52,78,130,0.2)',
+                                width: 1,
+                                type: 'dashed'
+                            }
+                        }
+                    },
+                    {
+                        type: 'value',
+                        name: '%',
+                        splitLine: {
+                            show: false
+                        }
+                    }
+                ],
+                series: [
+                    {
+                        name: '平均作业时长',
+                        type: 'bar',
+                        barWidth: 14,
+                        data: y1Arr,
+                        itemStyle: {
+
+                            color: '#2F7EF5'
+                        }
+                    },
+                    {
+                        name: '平均审核时长',
+                        type: 'bar',
+                        barWidth: 14,
+                        itemStyle: {
+
+                            color: '#FFAE60'
+                        },
+                        data: y2Arr
+                    },
+                ]
+            }
+
+
+            tChartOption.init(this.$refs["shChart"])
+            tChartOption.setNewOption(option);
+            tChartOption.show()
+
+            // 解绑之前的 click 事件
+            echarts.init(this.$refs["shChart"]).off('click');
+            echarts.init(this.$refs["shChart"]).on('click', function (e) {
+                this.currentDate = e.name
+                this.isShowTable = true
+                this.tableType = 'sh'
+                this.getMonthTotalStat(this.currentDate)
+                this.getEfficiencyInfo(this.formInline)
+            }.bind(this))
+
+        },
+        // 查询组件返回的参数
+        queryFn(data) {
+            this.formInline = { ...this.formInline, ...data }
+            this.getData()
+        },
+        // 质效详情
+        async getEfficiencyInfo(parmas) {
+            if (parmas.timeType && parmas.timeType == "CUSTOM") {
+                parmas.beginTime = parmas.createBeginTime
+                parmas.endTime = parmas.createEndTime
+                delete parmas.createBeginTime
+                delete parmas.createEndTime
+            }
+            this.loading = true
+            let { data } = await efficiencyInfo(parmas)
+            this.setZZChart(data)
+            this.setSHChart(data)
+            this.loading = false
         },
         // 基础数据详情
         async getBasicInfoAnalysis(parmas) {
@@ -600,7 +734,7 @@ export default {
             let count = 1
             // 如果不是总计、小计 就给他加一个序列号
             this.tableData.map((t, i) => {
-                if (!['总计', '小计'].includes(t.companyName)) {
+                if (!['总计', '还贷性小计', '经营性小计'].includes(t.companyName)) {
                     t.index = i + 1
                     count++
                 }
@@ -609,8 +743,8 @@ export default {
 
         },
 
-        getData(data = {}) {
-            let parmas = { ...this.formInline, ...data }
+        getData() {
+            let parmas = deepClone(this.formInline)
             this.currentDialogType == 1 ? this.getBasicInfoAnalysis(parmas) : this.currentDialogType == 2 ? this.getEfficiencyInfo(parmas) : ''
         }
     },
@@ -655,6 +789,30 @@ export default {
 
 
     .content {
+        .qzlx_type {
+            color: #fff;
+            border-radius: 255px 255px 255px 255px;
+            padding: 4px 12px;
+            display: inline-block;
+
+            &.qzlx_typenull {
+                background-color: #66b1ff;
+            }
+
+            &.qzlx_type1 {
+                background-color: #d01d1d;
+            }
+
+            &.qzlx_type2 {
+                background-color: #ff7d00;
+            }
+
+            &.qzlx_type3 {
+                background-color: #67c23a;
+            }
+
+        }
+
 
         .h_title {
             font-family: Source Han Sans, Source Han Sans;

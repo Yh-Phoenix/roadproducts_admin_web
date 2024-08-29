@@ -158,12 +158,8 @@
     </el-row>
 
 
-    <el-dialog class="process_orders_dialog" title="提示" :visible.sync="dialogVisible" width="80%">
+    <el-dialog class="process_orders_dialog" :title="dialogType==1?'清障救援详情':'质效服务详情'" :visible.sync="dialogVisible" width="83%">
       <DialogDetailed :dialogType="dialogType" />
-      <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="dialogVisible = false">提交</el-button>
-      </div>
     </el-dialog>
 
   </div>
@@ -186,7 +182,7 @@ export default {
       chartLoading: false,
       loading: false,
       formInline: {
-        isDelayRescue: '0',
+        isDelayedRescue: '0',
         timeType: 'MONTH'
       },
       isPower: false,
