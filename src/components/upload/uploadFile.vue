@@ -214,6 +214,11 @@ export default {
     },
     // 上传成功后操作
     isSuccess(result) {
+      if(result.code == 500){
+        this.$message.error(result.msg);
+        this.fileList = []
+        return
+      }
       // console.log(result.data);
       // console.log(this.$refs[this.keyId]);
       //   this.atmId = result.data;

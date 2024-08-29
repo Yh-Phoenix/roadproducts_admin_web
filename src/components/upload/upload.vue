@@ -205,7 +205,11 @@ export default {
     },
     // 上传成功后操作
     isSuccess(result) {
-      console.log(result)
+      if(result.code == 500){
+        this.$message.error(result.msg);
+        this.fileList = []
+        return
+      }
       //   this.atmId = result.data;
       //   this.uploadStatus = result.status;
       if (this.isChange) {
