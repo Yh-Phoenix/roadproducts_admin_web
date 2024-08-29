@@ -41,13 +41,12 @@
                 <el-row>
                     <el-col>
                         <span class="order_type">工单类型</span>
-                        <el-button type="primary" size="small">全部</el-button>
-                        <el-button type="" size="small">常规巡查</el-button>
-                        <el-button type="" size="small">专项巡查</el-button>
-                        <el-button type="" size="small">机动巡查</el-button>
-                        <el-button type="" size="small">调度巡查</el-button>
+                        <el-button :type="!formInline.patrolType?'primary':''" size="small" @click="changeDeal('')">全部</el-button>
+                        <el-button :type="formInline.patrolType.split(',').includes('0')?'primary':''" size="small" @click="changeDeal('0')">常规巡查</el-button>
+                        <el-button :type="formInline.patrolType.split(',').includes('2')?'primary':''" size="small" @click="changeDeal('2')">专项巡查</el-button>
+                        <el-button :type="formInline.patrolType.split(',').includes('1')?'primary':''" size="small" @click="changeDeal('1')">机动巡查</el-button>
+                        <el-button :type="formInline.patrolType.split(',').includes('3')?'primary':''" size="small" @click="changeDeal('3')">调度巡查</el-button>
                     </el-col>
-
                 </el-row>
             </el-form>
         </div>
@@ -65,22 +64,39 @@
                             <div class="d_o_box">
                                 <h4 style="margin: 0;">总调度任务数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.ddCount || 0}}</span>个</div>
-                                <div class="num_box">同比：<span class="num_compare" style="color:red;">{{baseData.ddCountYOY  || 0}}%<img
-                                            src="@/assets/icons/to-top-red.png"
-                                            style="width: 16px;height: 16px;" /></span></div>
-                                <div class="num_box">环比：<span class="num_compare" style="color:green;">{{baseData.ddCountMOM || 0}}%<img
-                                            src="@/assets/icons/to-top-green.png"
-                                            style="width: 16px;height: 16px;" /></span></div>
+                                <div class="num_box">同比：<span class="num_compare"  :style="{ color: baseData.ddCountYOY > 0 ? 'red' : 'green' }">{{baseData.ddCountYOY  || 0}}%
+                                    <img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;"
+                                                    v-if="baseData.ddCountYOY > 0" />
+                                                <img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" v-else />
+                                </span></div>
+                                <div class="num_box">环比：<span class="num_compare" :style="{ color: baseData.ddCountMOM > 0 ? 'red' : 'green' }">{{baseData.ddCountMOM || 0}}%
+                                    <img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;"
+                                                    v-if="baseData.ddCountMOM > 0" />
+                                                <img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" v-else />
+                                </span></div>
                             </div>
                             <div class="d_o_box">
                                 <h4 style="margin: 0;">调度巡查总工单数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.ddXcCount || 0 }}</span>个</div>
-                                <div class="num_box">同比：<span class="num_compare" style="color:red;">{{baseData.ddXcCountYOY|| 0}}%<img
-                                            src="@/assets/icons/to-top-red.png"
-                                            style="width: 16px;height: 16px;" /></span></div>
-                                <div class="num_box">环比：<span class="num_compare" style="color:green;">{{baseData.ddXcCountMOM|| 0}}%<img
-                                            src="@/assets/icons/to-top-green.png"
-                                            style="width: 16px;height: 16px;" /></span></div>
+                                <div class="num_box">同比：<span class="num_compare" :style="{ color: baseData.ddXcCountYOY > 0 ? 'red' : 'green' }">{{baseData.ddXcCountYOY|| 0}}%
+                                    <img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;"
+                                                    v-if="baseData.ddXcCountYOY > 0" />
+                                                <img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" v-else />
+                                </span></div>
+                                <div class="num_box">环比：<span class="num_compare" :style="{ color: baseData.ddXcCountMOM > 0 ? 'red' : 'green' }">{{baseData.ddXcCountMOM|| 0}}%
+                                    <img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;"
+                                                    v-if="baseData.ddXcCountMOM > 0" />
+                                                <img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" v-else />
+                                
+                                </span></div>
                             </div>  
                         </div>
                         <div class="dispatch_Num">
@@ -101,12 +117,22 @@
                             <div class="d_o_box" style="width: 40%; padding:10px 8px;">
                                 <h4 style="margin: 0;">总巡查任务数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.totalCount || 0}}</span>个</div>
-                                <div class="num_box">同比：<span class="num_compare" style="color:red;">{{baseData.totalCountYOY  || 0}}%<img
-                                            src="@/assets/icons/to-top-red.png"
-                                            style="width: 16px;height: 16px;" /></span></div>
-                                <div class="num_box">环比：<span class="num_compare" style="color:green;">{{baseData.totalCountMOM || 0}}%<img
-                                            src="@/assets/icons/to-top-green.png"
-                                            style="width: 16px;height: 16px;" /></span></div>
+                                <div class="num_box">同比：<span class="num_compare" :style="{ color: baseData.totalCountYOY > 0 ? 'red' : 'green' }">{{baseData.totalCountYOY  || 0}}%
+                                    <img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;"
+                                                    v-if="baseData.totalCountYOY > 0" />
+                                                <img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" v-else />
+                                
+                                </span></div>
+                                <div class="num_box">环比：<span class="num_compare" :style="{ color: baseData.totalCountMOM > 0 ? 'red' : 'green' }">{{baseData.totalCountMOM || 0}}%
+                                    <img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;"
+                                                    v-if="baseData.totalCountMOM > 0" />
+                                                <img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" v-else />
+                                
+                                </span></div>
                             </div>
                             <div class="d_o_l_box">
                                 <h4 style="margin: 0;">完成率</h4>
@@ -134,12 +160,23 @@
                         <div class="dispatch_Total">
                             <h4 style="margin: 0;">总巡查里程数</h4>
                             <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.totalMileage || 0}}</span>公里</div>
-                            <div class="num_box">同比：<span class="num_compare" style="color:red;">{{baseData.totalMileageYOY || 0}}%<img
-                                        src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" /></span>
+                            <div class="num_box">同比：<span class="num_compare" :style="{ color: baseData.totalMileageYOY > 0 ? 'red' : 'green' }">{{baseData.totalMileageYOY || 0}}%
+                                <img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;"
+                                                    v-if="baseData.totalMileageYOY > 0" />
+                                                <img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" v-else />
+                            
+                            </span>
                             </div>
-                            <div class="num_box">环比：<span class="num_compare" style="color:green;">{{baseData.totalMileageMOM || 0}}%<img
-                                        src="@/assets/icons/to-top-green.png"
-                                        style="width: 16px;height: 16px;" /></span></div>
+                            <div class="num_box">环比：<span class="num_compare" :style="{ color: baseData.totalMileageMOM > 0 ? 'red' : 'green' }">{{baseData.totalMileageMOM || 0}}%
+                                <img src="@/assets/icons/to-top-red.png"
+                                                    style="width: 16px;height: 16px;"
+                                                    v-if="baseData.totalMileageMOM > 0" />
+                                                <img src="@/assets/icons/to-top-green.png"
+                                                    style="width: 16px;height: 16px;" v-else />
+                            
+                            </span></div>
                         </div>
                         <div class="dispatch_Num">
                             <div class="arrow" style="left:20%"></div>
@@ -229,6 +266,7 @@ export default {
                 timeType: 'MONTH',
                 companyId: '', //公司id
                 deptId: '', //中队id
+                patrolType:''
             },
             orderParams:{
                 timeType:'MONTH',
@@ -317,10 +355,17 @@ export default {
         enterCompanyList1(){
 
         },
+            // 处理方式
+        changeDeal(e){
+            if(!e){
+                this.formInline.patrolType = ''
+            }else{
+                !this.formInline.patrolType ? this.formInline.patrolType= e : this.formInline.patrolType.split(',').includes(e)?this.formInline.patrolType = this.formInline.patrolType.split(',').filter(i =>i!=e).join(',') : this.formInline.patrolType =this.formInline.patrolType+','+e
+            }
+        },
         // 公司改变
         async selectcompany(e){
             const res = await getDepartmentList(e)
-            console.log(res);
             this.deptmentList = res.data
         },
         //工单分析单独查询

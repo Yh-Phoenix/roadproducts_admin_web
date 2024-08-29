@@ -85,10 +85,19 @@ export function statAnalysis(data){
   })
 }
 
-// 路赔分析-趋势分析
+// 巡查分析-趋势分析
 export function trendAnalysis(data){
   return request({
     url: `/statistics/xc/trendAnalysis`,
+    method: 'post',
+    data: data
+  })
+}
+
+// 巡查分析-基本情况明细
+export function basicInfoAnalysis(data){
+  return request({
+    url: `/statistics/xc/basicInfoAnalysis`,
     method: 'post',
     data: data
   })

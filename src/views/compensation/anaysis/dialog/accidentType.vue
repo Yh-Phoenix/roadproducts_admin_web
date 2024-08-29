@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div v-loading="loading">
         <div class="params">
 
             <el-form :inline="true" :model="formInline">
@@ -17,7 +17,8 @@
 
                     <el-col :span="3">
                         <el-form-item label="">
-                            <el-select v-model="formInline.companyId" clearable placeholder="请所属选择公司">
+                            <el-select v-model="formInline.companyId" clearable placeholder="请所属选择公司"
+                                @change="selectcompany">
                                 <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                                     :value="item.deptId"></el-option>
                             </el-select>
@@ -25,16 +26,17 @@
                     </el-col>
                     <el-col :span="3">
                         <el-form-item label="">
-                            <el-select v-model="formInline.companyId" clearable placeholder="请选择部门">
-                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                                    :value="item.deptId"></el-option>
-                            </el-select>
+                            <el-cascader v-model="formInline.deptId" placeholder="请选择部门名称" popper-class="cascader"
+                                ref="cascader" :key="cascaderKey" :options="deptmentList"
+                                :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                                expand-trigger="hover"></el-cascader>
                         </el-form-item>
                     </el-col>
                     <el-col :span="14">
 
                         <ParamsCard @parentQueryFn="getData"></ParamsCard>
                     </el-col>
+
                 </el-row>
                 <el-row>
                     <el-col>
@@ -55,81 +57,43 @@
             </el-form>
         </div>
         <el-table :data="tableData" style="width: 100%;margin-top: 20px;">
-            <el-table-column prop="date" label="排名" align="center" width="120">
+            <el-table-column type="index" label="排名" align="center" width="120">
             </el-table-column>
-            <el-table-column prop="date" label="事故类型" align="center">
+            <el-table-column prop="name" label="事故类型" align="center">
             </el-table-column>
-            <el-table-column prop="date" label="事件总数" align="center">
+            <el-table-column prop="count" label="事件总数" align="center">
             </el-table-column>
-            <el-table-column prop="date" label="赔偿应收金额(元)" align="center">
+            <el-table-column prop="receivableAmount" label="赔偿应收金额(元)" align="center">
             </el-table-column>
-            <el-table-column prop="date" label="赔偿实收金额(元)" align="center">
+            <el-table-column prop="receivedAmount" label="赔偿实收金额(元)" align="center">
             </el-table-column>
         </el-table>
     </div>
 </template>
 <script>
 import ParamsCard from '@/components/ParamsCard';
+import { accidentTypeList } from '@/api/compensation/anaysis'
+import { getDeptList, getDeptListByUser, getDepartmentList } from '@/api/common.js'
 export default {
     components: { ParamsCard },
     data() {
         return {
+            cascaderKey: 1,
             isPower: true,
             formInline: {
-                companyType: null,
-                type: 1,
+                companyType: '',//公司类型id
+                timeType: 'MONTH',
+                companyId: '', //公司id
+                deptId: '', //中队id
                 compensationMethod: '',
             },
-            tableData: [{
-                date: '2016-05-03',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-02',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-01',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-08',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-06',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-07',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }]
+            deptmentList: [],
+            //公司类型数据 
+            companyTypeList: null,
+            depList: [],
+            tableData: [],
+            loading:false,
+            tableData: []
         }
     },
     methods: {
@@ -141,6 +105,49 @@ export default {
                 !this.formInline.compensationMethod ? this.formInline.compensationMethod = e : this.formInline.compensationMethod.split(',').includes(e) ? this.formInline.compensationMethod = this.formInline.compensationMethod.split(',').filter(i => i != e).join(',') : this.formInline.compensationMethod = this.formInline.compensationMethod + ',' + e
             }
         },
+                // 公司改变
+                async selectcompany(e) {
+            const res = await getDepartmentList(e)
+            this.deptmentList = res.data
+        },
+        // 公司类型选择方法
+        async selectOrgType(v) {
+            this.formInline.companyId = null
+            const { data } = await getDeptList({ ancestors: v, status: 0, type: 1 });
+            this.depList = data;
+        },
+        async getDptData() {
+            const res = await getDeptList({ parentId: 100, status: 0 })
+            this.companyTypeList = res.data
+        },
+        // 传的值是筛选数据 只做筛选
+        async getData(propsObj) {
+            this.loading = true
+            const param = { ...this.formInline }
+            if (propsObj && propsObj.timeType == 'CUSTOM') {
+                param.timeType = propsObj.timeType
+                param.beginTime = propsObj.startTime + ' 00:00:00'
+                param.endTime = propsObj.endTime + ' 23:59:59'
+            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+                param.timeType = propsObj.timeType
+            }
+            param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
+
+            this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
+            const res = await accidentTypeList({ ...param })
+            res.data = res.data.sort((a,b) =>b.count - a.count)
+            this.tableData = res.data
+            this.loading = false
+        },
+    },
+    mounted() {
+        this.getDptData()
+        this.getData()
+        getDeptListByUser().then(
+            res => {
+                this.depList = res.data
+            }
+        )
     },
 }
 </script>
