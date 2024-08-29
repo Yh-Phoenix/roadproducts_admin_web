@@ -116,23 +116,7 @@ Vue.config.productionTip = false
 //   ak: 'ZLYk8hGoXN8nI9UEL2AlTUze8H4gsjyV'
 // })
 
-// 等地图的资源引入完成 再执行页面
-new Promise((resolve, reject) => {
-  let dom = document.querySelector('body')
-  let script = document.createElement('script')
-  script.src = 'https://webapi.amap.com/maps?v=1.4.15&key=0163d3aea02ff95b982d619e6217db19&plugin=AMap.Geolocation,AMap.Autocomplete,AMap.PlaceSearch,AMap.Scale,AMap.OverView,AMap.ToolBar,AMap.MapType,AMap.PolyEditor,AMap.CircleEditor,AMap.DistrictSearch,AMap.Object3DLayer,Map3D'
-  let script2 = document.createElement('script')
-  script2.innerHTML = `
-window._AMapSecurityConfig = {
-  securityJsCode: '629d08f774dda1409003d4abb8eda3ee',  //密钥
-}
-`
-  dom.append(script)
-  dom.append(script2)
 
-  resolve()
-
-}).then(res => {
   // 初始化vue-amap
   VueAMap.initAMapApiLoader({
     // 高德的key
@@ -148,7 +132,6 @@ window._AMapSecurityConfig = {
     store,
     render: h => h(App)
   })
-})
 
 
 
