@@ -623,7 +623,7 @@ export default {
 
 
     async getData() {
-      // this.loading = true
+      this.loading = true
       let params = this.formInline
       let { data } = await statAnalysis(params)
       let res = await trendAnalysis(params)
