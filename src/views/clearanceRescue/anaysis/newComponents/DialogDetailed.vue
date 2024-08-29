@@ -132,7 +132,7 @@
                     </template>
 
                     <template #option="{ row }">
-                        <el-button type="text" @click="handleDetail(row)">详情</el-button>
+                        <el-button type="text" @click="handleDetail1(row)">详情</el-button>
                     </template>
 
 
@@ -444,13 +444,22 @@ export default {
         },
         handleDetail(data) {
             this.$router.push({
+                path: '/clearanceRescue/query',
+                query: {
+                    companyId: data.companyId,
+                    label:'qzmx',
+                    clearanceType:this.clearanceType
+                }
+            })
+        },
+        handleDetail1(data) {
+            this.$router.push({
                 path: '/clearanceRescue/clearanceDetails',
                 query: {
                     id: data.id,
                 }
             })
         },
-
         // 页码改变
         handlePageChange({ currentPage, pageSize }) {
             this.table.page.currentPage = currentPage;
