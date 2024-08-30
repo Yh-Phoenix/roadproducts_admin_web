@@ -31,32 +31,26 @@
               <div class="item_label_percentage" v-if="t.num2 && i == 0">
                 <span>完结率：</span>
                 <div class="">
-                  <span >{{ t.num2 || '0' }}%</span>
+                  <span>{{ t.num2 || '0' }}%</span>
                 </div>
               </div>
 
 
               <div class="item_label_percentage" v-if="t.num2 && i != 0">
                 <span>同比：</span>
-                <div :class="t.num2>0 ?'text_red':'text_green'">
-                  <span >{{ t.num2 || '0' }}%</span>
-                  <img src="@/assets/icons/to-top-red.png"
-                            style="width: 16px;height: 16px;"
-                            v-if="t.num2 > 0" />
-                        <img src="@/assets/icons/to-top-green.png"
-                            style="width: 16px;height: 16px;" v-else />
+                <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
+                  <span>{{ t.num2 || '0' }}%</span>
+                  <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
+                  <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
                 </div>
               </div>
 
               <div class="item_label_percentage" v-if="t.num3">
                 <span>环比：</span>
-                <div :class="t.num3>0 ?'text_red':'text_green'">
-                  <span >{{ t.num3 || '0' }}%</span>
-                  <img src="@/assets/icons/to-top-red.png"
-                            style="width: 16px;height: 16px;"
-                            v-if="t.num3 > 0" />
-                        <img src="@/assets/icons/to-top-green.png"
-                            style="width: 16px;height: 16px;" v-else />
+                <div :class="t.num3 > 0 ? 'text_red' : 'text_green'">
+                  <span>{{ t.num3 || '0' }}%</span>
+                  <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num3 > 0" />
+                  <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
                 </div>
               </div>
 
@@ -100,10 +94,10 @@
                       {{ t.secondTitle }}
                     </div>
                     <el-progress v-if="index == 0 && i == 0" style="margin: 5px 8px;" :color="'#195afc'"
-                      :stroke-width="7" :width="60" type="circle" :percentage="t.num1"></el-progress>
+                      :stroke-width="7" :width="60" type="circle" :percentage="Number(t.num1)"></el-progress>
 
                     <el-progress v-if="index == 0 && i == 1" style="margin: 5px 8px;" :color="'#16c6c1'"
-                      :stroke-width="7" :width="60" type="circle" :percentage="t.num1"></el-progress>
+                      :stroke-width="7" :width="60" type="circle" :percentage="Number(t.num1)"></el-progress>
 
                     <div class="item_label_num" v-if="index != 0 || ![0, 1].includes(i)">
                       <b>{{ t.num1 }}</b> 分钟
@@ -111,25 +105,19 @@
 
                     <div class="item_label_percentage">
                       <span>同比：</span>
-                      <div :class="t.num1>0 ?'text_red':'text_green'">
-                        <span >{{ t.num1 }}%</span>
-                        <img src="@/assets/icons/to-top-red.png"
-                            style="width: 16px;height: 16px;"
-                            v-if="t.num1 > 0" />
-                        <img src="@/assets/icons/to-top-green.png"
-                            style="width: 16px;height: 16px;" v-else />
+                      <div :class="t.num1 > 0 ? 'text_red' : 'text_green'">
+                        <span>{{ t.num1 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num1 > 0" />
+                        <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
                       </div>
                     </div>
 
                     <div class="item_label_percentage">
                       <span>环比：</span>
-                      <div :class="t.num2>0 ?'text_red':'text_green'">
-                        <span > {{ t.num2 }}%</span>
-                        <img src="@/assets/icons/to-top-red.png"
-                            style="width: 16px;height: 16px;"
-                            v-if="t.num2 > 0" />
-                        <img src="@/assets/icons/to-top-green.png"
-                            style="width: 16px;height: 16px;" v-else />
+                      <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
+                        <span> {{ t.num2 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
+                        <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
                       </div>
                     </div>
 
@@ -153,7 +141,26 @@
         </div>
 
         <div class="card" style="flex: 1;display: flex;flex-direction: column;">
-          <HeaderTitle title="清障救援趋势分析" />
+          <HeaderTitle title="清障救援趋势分析">
+            <!-- 统计时间 -->
+            <div class="daytime" style=" 
+           ">
+              <div>
+                <span style="height: 100%;margin-right: 16px;">统计时间</span>
+                <el-radio v-model="orderParams.timeType" label="MONTH">按月</el-radio>
+                <el-radio v-model="orderParams.timeType" label="YEAR">按年</el-radio>
+                <el-date-picker style="width: 100px;margin-right: 10px;" v-model="year" type="year" placeholder="选择年"
+                  value-format="yyyy">
+                </el-date-picker>
+                <el-select clearable v-model="month" placeholder="请选择月" style="width: 100px;margin-right: 10px;"
+                  v-if="orderParams.timeType == 'MONTH'">
+                  <el-option v-for="(item, index) in monthList" :key="item.value" :label="item.label"
+                    :value="item.value"></el-option>
+                </el-select>
+                <el-button type="primary" size="small" @click="barSearch">查询</el-button>
+              </div>
+            </div>
+          </HeaderTitle>
           <div v-loading="chartLoading" ref="tjChart" id="tjChart" style="margin-top:10px;flex: 1;"></div>
         </div>
       </el-col>
@@ -174,7 +181,8 @@
     </el-row>
 
 
-    <el-dialog class="process_orders_dialog" :title="dialogType==1?'清障救援详情':'质效服务详情'" :visible.sync="dialogVisible" width="83%">
+    <el-dialog class="process_orders_dialog" :title="dialogType == 1 ? '清障救援详情' : '质效服务详情'"
+      :visible.sync="dialogVisible" width="83%">
       <DialogDetailed :dialogType="dialogType" />
     </el-dialog>
 
@@ -183,6 +191,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import HeaderTitle from '@/components/HeaderTitle'
 import { getDeptList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 import { statAnalysis, trendAnalysis } from "@/api/clearanceRescue/anaysis.js";
@@ -376,7 +385,63 @@ export default {
           ]
         },
       ],
-      dialogType:1,
+      dialogType: 1,
+      orderParams: {
+        timeType: 'MONTH',
+        statDateStr: null
+      },//工单分析时间查询参数
+      year: null,
+      month: null,
+      monthList: [
+        {
+          label: '一月',
+          value: '01'
+        },
+        {
+          label: '二月',
+          value: '02'
+        },
+        {
+          label: '三月',
+          value: '03'
+        },
+        {
+          label: '四月',
+          value: '04'
+        },
+        {
+          label: '五月',
+          value: '05'
+        },
+        {
+          label: '六月',
+          value: '06'
+        },
+        {
+          label: '七月',
+          value: '07'
+        },
+        {
+          label: '八月',
+          value: '08'
+        },
+        {
+          label: '九月',
+          value: '09'
+        },
+        {
+          label: '十月',
+          value: '10'
+        },
+        {
+          label: '十一月',
+          value: '11'
+        },
+        {
+          label: '十二月',
+          value: '12'
+        }
+      ],
     };
   },
 
@@ -401,6 +466,14 @@ export default {
       this.getData()
     },
 
+    async barSearch() {
+      if (this.orderParams.timeType == 'MONTH' && this.month && !this.year) this.orderParams.statDateStr = moment(new Date()).format('yyyy') + '-' + this.month
+      if (this.orderParams.timeType == 'MONTH' && this.month && this.year) this.orderParams.statDateStr = this.year + '-' + this.month
+      if (this.orderParams.timeType == 'YEAR' && this.year) this.orderParams.statDateStr = this.year
+      let params = { ...this.formInline, ...this.orderParams }
+      let res = await trendAnalysis(params)
+      this.setTrendAnalysis(res.data)
+    },
     // 清障救援趋势分析折线柱状图
     setTrendAnalysis(data = []) {
       this.chartLoading = true
@@ -610,17 +683,18 @@ export default {
       //   }
       // ]
 
-      tChartOption.show(data,{
-        yAxis:[
-            {
-                type: 'value',
-                name: '次'
-            },
-            {
-                type: 'value',
-                name: '万元',
-            }
-        ]});
+      tChartOption.show(data, {
+        yAxis: [
+          {
+            type: 'value',
+            name: '次'
+          },
+          {
+            type: 'value',
+            name: '元',
+          }
+        ]
+      });
       this.chartLoading = false
     },
 
@@ -703,12 +777,12 @@ export default {
 
       // 清障救援服务质效情况-自主救援
 
-      this.efficiency[0].children[0].num1 = data.efficiency.zz10MinuteDepartureCount
+      this.efficiency[0].children[0].num1 = data.efficiency.zz10MinuteDepartureRate
       this.efficiency[0].children[0].num2 = data.efficiency.zz10MinuteDepartureRateYOY
       this.efficiency[0].children[0].num3 = data.efficiency.zz10MinuteDepartureRateMOM
 
 
-      this.efficiency[0].children[1].num1 = data.efficiency.zz40MinuteReachCount
+      this.efficiency[0].children[1].num1 = data.efficiency.zz40MinuteReachRate
       this.efficiency[0].children[1].num2 = data.efficiency.zz40MinuteReachRateYOY
       this.efficiency[0].children[1].num3 = data.efficiency.zz40MinuteReachRateMOM
 
@@ -742,7 +816,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 .process_orders_dialog ::v-deep .el-dialog__body {
   padding: 15px 35px;
   border-top: 1px solid #ccc;
@@ -768,6 +841,17 @@ export default {
     background-color: #fff;
     margin-top: 15px;
     position: relative;
+
+    .daytime {
+      position: absolute;
+      right: 0;
+      top: 5px;
+      margin: 0 30px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      justify-content: space-between;
+    }
 
     .details_btn {
       position: absolute;
@@ -842,7 +926,7 @@ export default {
         }
 
         .item_col {
-          padding-left:4px;
+          padding-left: 4px;
           height: 100%;
 
           &:nth-child(2) {

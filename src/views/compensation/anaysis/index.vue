@@ -82,8 +82,9 @@
                                                 }}</span>{{ index > 2 ? '万元' : '个' }}</div>
                                         <div class="num_box">同比：
                                             <span class="num_compare"
-                                                :style="{ color: item.finishCompareRatio > 0 ? 'red' : 'green' }">{{ item.finishCompareRatio
-                                                }}
+                                                :style="{ color: item.finishCompareRatio > 0 ? 'red' : 'green' }">{{
+                item.finishCompareRatio
+            }}
                                                 <img src="@/assets/icons/to-top-red.png"
                                                     style="width: 16px;height: 16px;"
                                                     v-if="item.finishCompareRatio > 0" />
@@ -95,7 +96,8 @@
                                                 :style="{ color: item.finishCircleRatio > 0 ? 'red' : 'green' }">{{
                 item.finishCircleRatio }}
                                                 <img src="@/assets/icons/to-top-red.png"
-                                                    style="width: 16px;height: 16px;" v-if="item.finishCircleRatio > 0" />
+                                                    style="width: 16px;height: 16px;"
+                                                    v-if="item.finishCircleRatio > 0" />
                                                 <img src="@/assets/icons/to-top-green.png"
                                                     style="width: 16px;height: 16px;" v-else /></span></div>
                                     </div>
@@ -657,6 +659,9 @@ export default {
 
             ]
             let option = {
+                tooltip: {
+                 show:true
+                },
                 legend: {
                     selectedMode: false
                 },
@@ -721,6 +726,9 @@ export default {
 
             ]
             let option = {
+                tooltip: {
+                 show:true
+                },
                 legend: {
                     data: ['已赔付金额', '未赔付金额']
                 },
@@ -754,6 +762,9 @@ export default {
             let chartDom = document.getElementById('mileage_echart');
             this.myChart = echarts.init(chartDom);
             let option = {
+                tooltip: {
+                 show:true
+                },
                 legend: {
                     data: ['办结率', '赔付率', '路产恢复率'],
                     icon: 'roundRect'
