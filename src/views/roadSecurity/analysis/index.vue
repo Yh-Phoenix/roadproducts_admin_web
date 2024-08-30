@@ -1,34 +1,41 @@
 <!-- 路网巡查分析 (24-08-22新分析页)-->
 <template>
-  <div class="app-container">
+    <div class="app-container">
 
-    <div class="params">
+        <div class="params">
 
-      <el-form :inline="true" :model="formInline">
-        <el-row>
+            <el-form :inline="true" :model="formInline">
+                <el-row>
 
-          <el-col :span="5" v-if="isPower">
-            <el-form-item label-width="100px" label="公司类型" prop="companyType">
-              <el-select @change="selectOrgType" v-model="formInline.companyType" clearable placeholder="选择公司">
-                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
-                  :value="item.deptId"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
+                    <el-col :span="3" v-if="isPower">
+                        <el-form-item label-width="100px" label="" prop="companyType">
+                            <el-select @change="selectOrgType" v-model="formInline.companyType" clearable
+                                placeholder="请选择公司类型">
+                                <el-option v-for="item in companyTypeList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
 
-          <el-col :span="5">
-            <el-form-item label="所属公司">
-              <el-select v-model="formInline.companyId" clearable placeholder="请选择">
-                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                  :value="item.deptId"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
+                    <el-col :span="3">
+                        <el-form-item label="">
+                            <el-select v-model="formInline.companyId" clearable placeholder="请所属选择公司" @change="selectcompany">
+                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="3">
+                        <el-form-item label="">
+                            <el-cascader v-model="formInline.deptId" placeholder="请选择部门名称" popper-class="cascader" ref="cascader"
+                                :key="cascaderKey" :options="deptmentList" 
+                            :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="14">
 
-          <el-col :span="14">
-
-            <ParamsCard @parentQueryFn="getData"></ParamsCard>
-          </el-col>
+                        <ParamsCard @parentQueryFn="getData"></ParamsCard>
+                    </el-col>
 
                 </el-row>
                 <el-row>
@@ -235,6 +242,8 @@ import { statAnalysis,trendAnalysis } from '@/api/roadSecurity/anaysis.js'
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
 import * as echarts from 'echarts'
+import AnaysisTable from '@/components/AnaysisTable'
+import BaseData from './components/baseData'
 export default {
     components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData },
     data() {
@@ -577,8 +586,8 @@ export default {
 
 <style lang="scss" scoped>
 .app-container {
-  background-color: #eef2f6;
-  min-height: 100vh;
+    background-color: #eef2f6;
+    min-height: 100vh;
 
     .top {
         display: flex;
@@ -732,15 +741,21 @@ export default {
 }
 
 .params {
-  background-color: #fff;
-  padding: 15px;
-  height: 65px;
-  box-sizing: border-box;
+    background-color: #fff;
+    padding: 15px;
+    height: 120px;
+    box-sizing: border-box;
 
+    .order_type {
+        margin-right: 13px;
+        font-weight: 400;
+        font-size: 14px;
+        color: #333333;
+    }
 
-  .el-radio {
-    margin-right: 10px;
-  }
+    .el-radio {
+        margin-right: 10px;
+    }
 }
 
 .little_title {
