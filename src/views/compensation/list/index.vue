@@ -674,7 +674,9 @@ export default {
           }
           return acc;
         }, {});
-
+        if(this.$route.query.isStatistics){
+          this.$route.query.isStatistics = Boolean(this.$route.query.isStatistics)
+        }
         if (this.$route.query.completeStatus) {
           this.$route.query.completeStatus = Number(this.$route.query.completeStatus)
         }

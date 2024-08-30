@@ -154,7 +154,7 @@ export default {
     },
     methods: {
         handleDetail(e){
-            this.$router.push(`/compensationManagement/list?companyId=${e.companyId}`)
+            this.$router.push(`/compensationManagement/list?companyId=${e.companyId}&isStatistics=true`)
         },
         objectSpanMethod({ row, column, rowIndex, columnIndex }) {
             if(columnIndex ==0){

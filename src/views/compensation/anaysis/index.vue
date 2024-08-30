@@ -460,19 +460,19 @@ export default {
                 case 1:
                     this.companyRankHeader = ['排名', '公司', '办结率(%)']
                     this.companyRank.map((item) => {
-                        item.vlaue = item.completedRate
+                        item.value = item.completedRate
                     })
                     break;
                 case 2:
                     this.companyRankHeader = ['排名', '公司', '赔付率(%)']
                     this.companyRank.map((item) => {
-                        item.vlaue = item.payoutRate
+                        item.value = item.payoutRate
                     })
                     break;
                 case 3:
                     this.companyRankHeader = ['排名', '公司', '恢复率(%)']
                     this.companyRank.map((item) => {
-                        item.vlaue = item.recoveryRate
+                        item.value = item.recoveryRate
                     })
                     break;
                 default:
@@ -823,7 +823,7 @@ export default {
             const barRes = await trendAnalysis({ ...param, ...this.orderParams }, this.qsfxtabs)
             const { basicInfo, accidentTypeList, companyRankings, roadCategoryList } = res.data
             // 事件完结情况
-            this.baseList[0].total = basicInfo.wjCount
+            this.baseList[0].total = basicInfo.totalCount
             this.baseList[0].finishNum = basicInfo.ywjCount
             this.baseList[0].unFinishedNum = basicInfo.wwjCount
             this.baseList[0].finishCompareRatio = basicInfo.ywjCountMOM
@@ -832,7 +832,7 @@ export default {
             this.baseList[0].unFinishedCircleRatio = basicInfo.wwjCountYOY
             this.baseList[0].ratio = Number(basicInfo.wjRate)
             // 事件办结情况
-            this.baseList[1].total = basicInfo.bjCount
+            this.baseList[1].total = basicInfo.totalCount
             this.baseList[1].finishNum = basicInfo.ybjCount
             this.baseList[1].unFinishedNum = basicInfo.wbjCount
             this.baseList[1].finishCompareRatio = basicInfo.ybjCountMOM
@@ -841,14 +841,14 @@ export default {
             this.baseList[1].unFinishedCircleRatio = basicInfo.wbjCountYOY
             this.baseList[1].ratio = Number(basicInfo.bjRate)
             // 事件恢复情况
-            this.baseList[2].total = basicInfo.hfCount
+            this.baseList[2].total = basicInfo.totalCount
             this.baseList[2].finishNum = basicInfo.yhfCount
             this.baseList[2].unFinishedNum = basicInfo.whfCount
             this.baseList[2].finishCompareRatio = basicInfo.yhfCountMOM
             this.baseList[2].finishCircleRatio = basicInfo.yhfCountYOY
             this.baseList[2].unFinishedCompareRatio = basicInfo.whfCountMOM
             this.baseList[2].unFinishedCircleRatio = basicInfo.whfCountYOY
-            this.baseList[0].ratio = Number(basicInfo.hfRate)
+            this.baseList[2].ratio = Number(basicInfo.hfRate)
             // 事件赔付情况
             this.baseList[3].total = basicInfo.pfAmount
             this.baseList[3].finishNum = basicInfo.ypfAmount
@@ -857,7 +857,7 @@ export default {
             this.baseList[3].finishCircleRatio = basicInfo.ypfAmountYOY
             this.baseList[3].unFinishedCompareRatio = basicInfo.wpfAmountMOM
             this.baseList[3].unFinishedCircleRatio = basicInfo.wpfAmountYOY
-            this.baseList[0].ratio = Number(basicInfo.pfRate)
+            this.baseList[3].ratio = Number(basicInfo.pfRate)
             // 赔补偿事故类型占比(TOP5)
             this.drawSunEcharts(accidentTypeList)
             // 赔补偿路产类型占比
@@ -865,7 +865,7 @@ export default {
             this.drawBarEcharts(barRes.data)
             companyRankings.map((item) => {
                 item.name = item.companyName
-                item.vlaue = item.completedRate
+                item.value = item.completedRate
             })
             companyRankings.sort((a, b) => b.value - a.value)
             this.companyRank = companyRankings

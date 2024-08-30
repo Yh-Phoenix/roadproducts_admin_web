@@ -31,24 +31,32 @@
               <div class="item_label_percentage" v-if="t.num2 && i == 0">
                 <span>完结率：</span>
                 <div class="">
-                  <span style="margin-right: 10px;">{{ t.num2 || '0' }}%</span>
+                  <span >{{ t.num2 || '0' }}%</span>
                 </div>
               </div>
 
 
               <div class="item_label_percentage" v-if="t.num2 && i != 0">
                 <span>同比：</span>
-                <div class="text_red">
-                  <span style="margin-right: 10px;">{{ t.num2 || '0' }}%</span>
-                  <span>↓</span>
+                <div :class="t.num2>0 ?'text_red':'text_green'">
+                  <span >{{ t.num2 || '0' }}%</span>
+                  <img src="@/assets/icons/to-top-red.png"
+                            style="width: 16px;height: 16px;"
+                            v-if="t.num2 > 0" />
+                        <img src="@/assets/icons/to-top-green.png"
+                            style="width: 16px;height: 16px;" v-else />
                 </div>
               </div>
 
               <div class="item_label_percentage" v-if="t.num3">
                 <span>环比：</span>
-                <div class="text_green">
-                  <span style="margin-right: 10px;">{{ t.num3 || '0' }}%</span>
-                  <span>↓</span>
+                <div :class="t.num3>0 ?'text_red':'text_green'">
+                  <span >{{ t.num3 || '0' }}%</span>
+                  <img src="@/assets/icons/to-top-red.png"
+                            style="width: 16px;height: 16px;"
+                            v-if="t.num3 > 0" />
+                        <img src="@/assets/icons/to-top-green.png"
+                            style="width: 16px;height: 16px;" v-else />
                 </div>
               </div>
 
@@ -103,17 +111,25 @@
 
                     <div class="item_label_percentage">
                       <span>同比：</span>
-                      <div class="text_red">
-                        <span style="margin-right: 10px;">{{ t.num1 }}%</span>
-                        <span>↓</span>
+                      <div :class="t.num1>0 ?'text_red':'text_green'">
+                        <span >{{ t.num1 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png"
+                            style="width: 16px;height: 16px;"
+                            v-if="t.num1 > 0" />
+                        <img src="@/assets/icons/to-top-green.png"
+                            style="width: 16px;height: 16px;" v-else />
                       </div>
                     </div>
 
                     <div class="item_label_percentage">
                       <span>环比：</span>
-                      <div class="text_green">
-                        <span style="margin-right: 10px;"> {{ t.num2 }}%</span>
-                        <span>↓</span>
+                      <div :class="t.num2>0 ?'text_red':'text_green'">
+                        <span > {{ t.num2 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png"
+                            style="width: 16px;height: 16px;"
+                            v-if="t.num2 > 0" />
+                        <img src="@/assets/icons/to-top-green.png"
+                            style="width: 16px;height: 16px;" v-else />
                       </div>
                     </div>
 
@@ -594,7 +610,17 @@ export default {
       //   }
       // ]
 
-      tChartOption.show(data);
+      tChartOption.show(data,{
+        yAxis:[
+            {
+                type: 'value',
+                name: '次'
+            },
+            {
+                type: 'value',
+                name: '万元',
+            }
+        ]});
       this.chartLoading = false
     },
 
@@ -804,7 +830,7 @@ export default {
       .card_item {
         flex: 1;
         margin-right: 15px;
-        padding: 15px;
+        padding: 10px;
         height: 100%;
         // height: 140px;
         box-sizing: border-box;
@@ -816,7 +842,7 @@ export default {
         }
 
         .item_col {
-          padding: 0 10px;
+          padding-left:4px;
           height: 100%;
 
           &:nth-child(2) {
@@ -835,11 +861,15 @@ export default {
             .text_red {
               color: #FF2E2E;
               font-size: 14px;
+              display: flex;
+              align-items: center;
             }
 
             .text_green {
               color: #1AB74A;
               font-size: 14px;
+              display: flex;
+              align-items: center;
             }
           }
         }
