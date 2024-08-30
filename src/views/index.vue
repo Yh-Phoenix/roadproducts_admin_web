@@ -330,11 +330,11 @@
                     查看进行中工单
                 </div>
                 <div class="amapBox">
-                    <!-- <div id="container" style="position: relative;width: 100%;height: 100%;"></div> -->
+                    <div id="container" style="position: relative;width: 100%;height: 100%;"></div>
 
-                    <el-amap id="container" class="amap-box" :vid="'hunan-amap'" style="width: 100%; height: 95%"
-                        :zooms="[7, 8]" :events="events" ref="map" mapStyle="light">
-
+                    <el-amap id="container2" class="amap-box" :vid="'hunan-amap'" style="width: 100%; height: 95%"
+                        :zooms="[7, 8]"  ref="map" mapStyle="light">
+                        <!-- :events="events" -->
                         <!--坐标点-->
                         <!-- <el-amap-marker vid="hunan-amap" v-for="marker in pList" :position="marker.position"
                             :key="marker.id" :icon="marker.imgUrl"></el-amap-marker> -->
@@ -809,6 +809,7 @@ import axios from 'axios';
 
 import cityBoundaryData2 from '@/utils/map/cityBoundaryData.json'
 import provinceBoundaryData from '@/utils/map/provinceBoundaryData.json'
+import AMapLoader from "@amap/amap-jsapi-loader";
 
 
 
@@ -842,7 +843,7 @@ export default {
             mapCenter: [112, 37.01610],//地图中心
             mapZoom: 7.3,
             events: {
-                init: this.mapInit
+                // init: this.mapInit
             },//地图事件
             map: null,//地图实例
 
@@ -1155,6 +1156,36 @@ export default {
         }
 
 
+    this.$nextTick(()=>{
+        window._AMapSecurityConfig = {
+            securityJsCode: "629d08f774dda1409003d4abb8eda3ee",
+        };
+        AMapLoader.load({
+            key: "0163d3aea02ff95b982d619e6217db19", //申请好的 Web 端开发者 Key，首次调用 load 时必填
+            version: "1.4.15", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
+            plugins: [
+                "AMap.Geolocation",
+                "AMap.Autocomplete",
+                "AMap.PlaceSearch",
+                "AMap.Scale",
+                "AMap.OverView",
+                "AMap.ToolBar",
+                "AMap.MapType",
+                "AMap.PolyEditor",
+                "AMap.CircleEditor",
+                "AMap.DistrictSearch",
+                "AMap.Object3DLayer",
+                "Map3D"
+            ], //需要使用的的插件列表，如比例尺'AMap.Scale'，支持添加多个如：['AMap.Scale','...','...']
+        })
+            .then((AMap) => {
+               this.mapInit(AMap)
+            })
+            .catch((e) => {
+                console.log(e);
+            });
+
+    })
 
         // let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
         // if (flag == -1) {
@@ -1183,7 +1214,7 @@ export default {
         },
 
         // 地图初始化函数
-        mapInit(o) {
+        mapInit(AMap) {
 
             this.map = new AMap.Map('container', {
                 // mask: bounds,
