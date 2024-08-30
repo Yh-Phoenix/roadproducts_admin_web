@@ -589,7 +589,7 @@ export default {
             // 路段从主线列表接口拿
             this.dataList.map(t => {
                 this.roadNameList.push({
-                    label: t.roadDesc + (t.startEndPointName || ''),
+                    label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})`: ''),
                     value: t.id,
                 })
             })
@@ -610,7 +610,7 @@ export default {
             // 路段从主线列表接口拿
             this.dataList.map(t => {
                 this.roadNameList.push({
-                    label: t.roadDesc + (t.startEndPointName || ''),
+                    label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})`: ''),
                     value: t.id,
                 })
             })
@@ -761,7 +761,7 @@ export default {
                 // 路段从主线列表接口拿
                 response.rows.map(t => {
                     this.roadNameList.push({
-                        label: t.roadDesc + (t.startEndPointName || ''),
+                        label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})`: ''),
                         value: t.id,
                     })
                 })
