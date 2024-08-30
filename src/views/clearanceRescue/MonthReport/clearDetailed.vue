@@ -282,9 +282,28 @@ export default {
             type:String||Number
         }
     },
+    watch: {
+        CompanyId: {
+          deep: true,
+          immediate: true,
+          handler(newValue, oldValue) {
+            this.formInline.companyId = Number(newValue)
+            !this.table.loading && this.getData()
+          },
+        },
+        ClearanceType: {
+          deep: true,
+          immediate: true,
+          handler(newValue, oldValue) {
+            this.formInline.clearanceType = newValue
+            !this.table.loading && this.getData()
+          },
+        },
+        
+    },
     mounted() {
-        if(this.ClearanceType) this.formInline.clearanceType = this.ClearanceType
-        if(this.CompanyId) this.formInline.companyId = Number(this.CompanyId)
+        // if(this.ClearanceType) this.formInline.clearanceType = this.ClearanceType
+        // if(this.CompanyId) this.formInline.companyId = Number(this.CompanyId)
         this.getDptData()
         this.getData()
     },

@@ -505,9 +505,8 @@ export default {
             this.table.loading = true
             let data = await monthTotalList(parmas)
             this.table.datas = data.rows
-            this.table.total = data.total
+            this.table.page.total = data.total
             this.table.loading = false
-            console.log(data);
         },
 
         // 设置自主救援图表

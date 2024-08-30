@@ -59,7 +59,7 @@ export default {
                 yAxisIndex: 1,
                 tooltip: {
                     valueFormatter: function (value) {
-                        return value + ' 万元';
+                        return value + ' 元';
                     }
                 },
                 itemStyle: {
