@@ -5,7 +5,7 @@
             <p style="padding: 15px;">
                 <span
                     style="background-color: #ffae00;color: #fff;border-radius: 50%;padding: 2px 8px;font-size: 14px;">!</span>
-                注意：全部文书材料必须上传，否则审核可能不通过。
+                注意：标红星的文书材料必须上传，否则审核可能不通过。
             </p>
         </div>
 
@@ -148,6 +148,13 @@
             <el-row style="padding: 0 25px 25px;">
                 <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize max-height="600"
                     :columns="columns" :data="currentDocList">
+
+                    <template #label="{row}">
+                     <div class="doc_label" >
+                        <span :class="{'required':!['lpqd','new_hftzd','new_hftzd1'].includes(row.code)}">{{ row.label }}</span>
+                     </div>
+                    </template>
+
                     <template #fileList="{ row }">
                         <p v-for="p in row.fileList" :key="p.id"
                             style="display: flex;align-items: center;justify-content: center">
@@ -373,7 +380,8 @@ export default {
                 { type: "seq", title: "序号", align: "center", width: 60 },
                 {
                     title: "文书标题",
-                    field: "label",
+                    // field: "label",
+                    slots: { default: "label" },
                     align: "center",
                 },
                 {
@@ -938,6 +946,17 @@ export default {
                 return
             }
 
+            // 如果没上传恢复通知单 就不需要验收 
+            let isAcceptance  = undefined
+            if (status == 1) {
+                this.currentDocList.map(t=>{
+                if (["new_hftzd","new_hftzd1"].includes(t.code)) {
+                    isAcceptance = t.state
+                }
+            })
+            }
+       
+
             this.loading = true
             let parmas = JSON.parse(JSON.stringify(this.ruleForm))
             parmas = {
@@ -947,6 +966,8 @@ export default {
                 doc: this.ruleForm.doc,
                 compensationMethod: this.ruleForm.compensationMethod,
                 compensationMethodChild: this.ruleForm.compensationMethodChild,
+                // isAcceptance 0-不需要验收 1-需要验收
+                isAcceptance,
                 status,
             }
             submitDoc(parmas).then(res => {
@@ -1377,6 +1398,22 @@ export default {
         box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
         border-radius: 4px;
         margin-bottom: 15px;
+
+        .doc_label {
+            .required {
+                position: relative;
+
+                &::before {
+                    display: inline-block;
+                    content: '*';
+                    position:absolute;
+                    right: -9px;
+                    top:-2px;
+                    color: red;
+                    font-size: 22px;
+                }
+            }
+        }
 
         .title {
             font-size: 14px;

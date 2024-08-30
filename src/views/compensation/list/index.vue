@@ -166,36 +166,41 @@
           <!-- 验收 -->
           <template #acceptanceStatus="{ row }">
 
-            <!-- 赔偿方式为缴费及自行恢复 -->
-            <div v-if="row.compensationMethod == 3 && row.isEscape != 1">
-              <!-- 状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
-              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
-                v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
-                :title="'缴费：' + (row.acceptanceStatus == 1 ? '待审核' : '已审核')">
-                已验收</div>
-              <!-- 未验收 没有标题 -->
-              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>未验收
-              </div>
-
-              <!-- 状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
-              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus1) ? 'green' : 'red' }"
-                v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus1)"
-                :title="'自行恢复：' + (row.acceptanceStatus1 == 1 ? '待审核' : '已审核')">
-                已验收</div>
-              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus1) ? 'green' : 'red' }" v-else>未验收
-              </div>
+            <!-- 是否上传验收单 -->
+            <div v-if="row.isAcceptance == 0">
+              -
             </div>
-
             <div v-else>
-              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
-                v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
-                :title="(row.acceptanceStatus == 1 ? '待审核' : '已审核')">
-                已验收</div>
-              <!-- 未验收 没有标题 -->
-              <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>未验收
+              <!-- 赔偿方式为缴费及自行恢复 -->
+              <div v-if="row.compensationMethod == 3 && row.isEscape != 1">
+                <!-- 状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
+                <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
+                  v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
+                  :title="'缴费：' + (row.acceptanceStatus == 1 ? '待审核' : '已审核')">
+                  已验收</div>
+                <!-- 未验收 没有标题 -->
+                <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>未验收
+                </div>
+
+                <!-- 状态 0-未办结、1-已办结、2-已审核、3-待改正 -->
+                <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus1) ? 'green' : 'red' }"
+                  v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus1)"
+                  :title="'自行恢复：' + (row.acceptanceStatus1 == 1 ? '待审核' : '已审核')">
+                  已验收</div>
+                <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus1) ? 'green' : 'red' }" v-else>未验收
+                </div>
+              </div>
+
+              <div v-else>
+                <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }"
+                  v-if="[1, 2, '1', '2'].includes(row.acceptanceStatus)"
+                  :title="(row.acceptanceStatus == 1 ? '待审核' : '已审核')">
+                  已验收</div>
+                <!-- 未验收 没有标题 -->
+                <div :style="{ color: [1, 2, '1', '2'].includes(row.acceptanceStatus) ? 'green' : 'red' }" v-else>未验收
+                </div>
               </div>
             </div>
-
           </template>
 
           <!-- 赔付 -->
@@ -206,7 +211,8 @@
               v-if="[1, 2, '1', '2'].includes(row.payoutStatus) && row.compensationMethod != 2">
               已赔付</span>
             <!-- 未赔付 没有标题 -->
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{row.compensationMethod == 2 ? '-':'未赔付'}} </span>
+            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }"
+              v-else>{{ row.compensationMethod == 2 ? '-' : '未赔付' }} </span>
           </template>
 
 
@@ -232,7 +238,7 @@
               </el-col>
 
               <el-col :span="6">
-                <span @click="toAcceptanceView(row)" :style="{ color: row.isAcceptance ? '#1d8abb' : undefined }"
+                <span @click="toAcceptanceView(row)" :style="{ color: row.isAcceptanceBtn ? '#1d8abb' : undefined }"
                   class="click-sapn">验收 </span>
               </el-col>
 
@@ -891,7 +897,7 @@ export default {
     toAcceptanceView(data) {
 
       // 办结之后才能进
-      if (!data.isAcceptance) {
+      if (!data.isAcceptanceBtn) {
         return
       }
       this.$router.push({
@@ -981,7 +987,7 @@ export default {
 
         t.isCompletion = false
         t.isPayment = false
-        t.isAcceptance = false
+        t.isAcceptanceBtn = false
         // 审核按钮是否高亮
         t.toExamine = false
         // 是否可以办结 办结状态 0-未办结、1-已办结、2-已审核、3-待改正
@@ -1002,7 +1008,7 @@ export default {
 
         // 是否可以验收
         // if ((t.compensationMethod != 3 && t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) || (t.compensationMethod == 3 && t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1))))) {
-        //   t.isAcceptance = true
+        //   t.isAcceptanceBtn = true
 
         // }
 
@@ -1021,7 +1027,7 @@ export default {
 
           // 是否可以验收
           if (t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1)))) {
-            t.isAcceptance = true
+            t.isAcceptanceBtn = true
           }
 
           // 是否可以审核
@@ -1042,7 +1048,7 @@ export default {
 
           // 是否可以验收
           if (t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) {
-            t.isAcceptance = true
+            t.isAcceptanceBtn = true
           }
 
 
@@ -1056,6 +1062,10 @@ export default {
 
 
 
+        if (t.isAcceptance == 0) {
+          t.isAcceptanceBtn = false
+        }
+
 
 
 
@@ -1065,7 +1075,7 @@ export default {
       this.table.page.total = res.total;
       // 合计
       const sum = await getRoadClaimTotal(param)
-     
+
       this.footerData[0][3] = sum.data.totalCnt + '起事件'
       this.footerData[0][10] = sum.data.ysTotalAmt
       this.footerData[0][11] = sum.data.ssTotalAmt
