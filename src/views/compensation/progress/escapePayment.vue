@@ -262,6 +262,14 @@
         <el-row style="padding: 0 25px 25px;">
           <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize max-height="600"
             :columns="columns" :data="currentDocList">
+
+            <template #label="{ row }">
+              <div class="doc_label">
+                <span :class="{ 'required': !['lpqd', 'new_hftzd', 'new_hftzd1'].includes(row.code) }">{{ row.label
+                  }}</span>
+              </div>
+            </template>
+
             <template #fileList="{ row }">
               <p v-for="p in row.fileList" :key="p.id"
                 style="display: flex;align-items: center;justify-content: center">
@@ -354,7 +362,7 @@
 
       </div>
 
-      <div class="card" v-if="ruleForm.compensationMethod == 1 || ruleForm.compensationMethodChild==1">
+      <div class="card" v-if="ruleForm.compensationMethod == 1 || ruleForm.compensationMethodChild == 1">
         <div class="title">缴费信息</div>
         <el-row style="padding: 0 25px 25px;">
           <el-col :span="6">
@@ -525,7 +533,8 @@ export default {
         { type: "seq", title: "序号", align: "center", width: 60 },
         {
           title: "文书标题",
-          field: "label",
+          // field: "label",
+          slots: { default: "label" },
           align: "center",
         },
         {
@@ -1167,10 +1176,10 @@ export default {
 
     // 验证提交
     verifySub() {
-        let flag = true
-        this.currentDocList.map(t => {
+      let flag = true
+      this.currentDocList.map(t => {
         // 非必填的文书
-        let arr = ['new_hftzd','new_hftzd1']
+        let arr = ['new_hftzd', 'new_hftzd1']
         if (t.state == 0 && !arr.includes(t.code)) {
           flag = false
         }
@@ -1202,27 +1211,27 @@ export default {
 
 
 
-        // 否则只保存路产损失清单
-        let params = {
-          id: this.ruleForm.id,
-          type: 1,
-          paymentLosses: this.lossesInfoListForm.paymentLosses,
-          selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
-          compensationMethod: this.ruleForm.compensationMethod,
-          compensationMethodChild: this.ruleForm.compensationMethodChild,
-          doc: this.ruleForm.doc,
-          status: 0,
-          claimAmount: this.totalCount
+      // 否则只保存路产损失清单
+      let params = {
+        id: this.ruleForm.id,
+        type: 1,
+        paymentLosses: this.lossesInfoListForm.paymentLosses,
+        selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
+        compensationMethod: this.ruleForm.compensationMethod,
+        compensationMethodChild: this.ruleForm.compensationMethodChild,
+        doc: this.ruleForm.doc,
+        status: 0,
+        claimAmount: this.totalCount
+      }
+      submitDoc(params).then(res => {
+        if (res.code == 200) {
+          this.$message.success('提交成功')
+          this.getData()
+          this.lossesInfoListDialog = false
+        } else {
+          this.$message.error('提交失败');
         }
-        submitDoc(params).then(res => {
-          if (res.code == 200) {
-            this.$message.success('提交成功')
-            this.getData()
-            this.lossesInfoListDialog = false
-          } else {
-            this.$message.error('提交失败');
-          }
-        })
+      })
 
     },
 
@@ -1232,6 +1241,17 @@ export default {
         this.$message.warning('请将文书填报完毕')
         return
       }
+
+      // 如果没上传恢复通知单 就不需要验收 
+      let isAcceptance = undefined
+      if (status == 1) {
+      this.currentDocList.map(t => {
+        if (["new_hftzd", "new_hftzd1"].includes(t.code)) {
+          isAcceptance = t.state
+        }
+      })
+    }
+
 
       this.loading = true
       let parmas = JSON.parse(JSON.stringify(this.ruleForm))
@@ -1246,8 +1266,10 @@ export default {
         receivedAmount: this.ruleForm.receivedAmount,
         unreceivedAmount: this.ruleForm.unreceivedAmount,
         notPayoutReason: this.ruleForm.notPayoutReason,
+        isAcceptance,
         status,
       }
+
 
       this.ruleForm.lossesList = this.ruleForm.lossesInfoList || []
       // 赔付时间不需要传
@@ -1712,6 +1734,22 @@ export default {
     margin-bottom: 15px;
     padding-bottom: 15px;
     font-size: 14px;
+
+    .doc_label {
+      .required {
+        position: relative;
+
+        &::before {
+          display: inline-block;
+          content: '*';
+          position: absolute;
+          right: -9px;
+          top: -2px;
+          color: red;
+          font-size: 22px;
+        }
+      }
+    }
 
     .title {
       font-size: 14px;
