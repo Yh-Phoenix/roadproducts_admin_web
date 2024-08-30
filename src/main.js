@@ -116,30 +116,22 @@ Vue.config.productionTip = false
 //   ak: 'ZLYk8hGoXN8nI9UEL2AlTUze8H4gsjyV'
 // })
 
-let dom = document.querySelector('body')
-let script = document.createElement('script')
-script.src = 'https://webapi.amap.com/maps?v=1.4.15&key=0163d3aea02ff95b982d619e6217db19&plugin=AMap.Geolocation,AMap.Autocomplete,AMap.PlaceSearch,AMap.Scale,AMap.OverView,AMap.ToolBar,AMap.MapType,AMap.PolyEditor,AMap.CircleEditor,AMap.DistrictSearch,AMap.Object3DLayer,Map3D'
-let script2 = document.createElement('script')
-script2.innerHTML = `
-window._AMapSecurityConfig = {
-  securityJsCode: '629d08f774dda1409003d4abb8eda3ee',  //密钥
-}
-` 
-dom.append(script)
-dom.append(script2)
 
-// 初始化vue-amap
-VueAMap.initAMapApiLoader({
-  // 高德的key
-  key: '0163d3aea02ff95b982d619e6217db19',
-  // 插件集合
-  plugin: ['AMap.Object3DLayer','AMap.Autocomplete', 'AMap.PlaceSearch', 'AMap.Scale', 'AMap.OverView', 'AMap.ToolBar', 'AMap.MapType', 'AMap.PolyEditor', 'AMap.CircleEditor', 'AMap.Geolocation', 'AMap.DistrictSearch'],
-  // 高德 sdk 版本，默认为 1.4.4
-  v: '1.4.15'
-});
-new Vue({
-  el: '#app',
-  router,
-  store,
-  render: h => h(App)
-})
+  // 初始化vue-amap
+  VueAMap.initAMapApiLoader({
+    // 高德的key
+    key: '0163d3aea02ff95b982d619e6217db19',
+    // 插件集合
+    plugin: ['AMap.Object3DLayer', 'AMap.Autocomplete', 'AMap.PlaceSearch', 'AMap.Scale', 'AMap.OverView', 'AMap.ToolBar', 'AMap.MapType', 'AMap.PolyEditor', 'AMap.CircleEditor', 'AMap.Geolocation', 'AMap.DistrictSearch'],
+    // 高德 sdk 版本，默认为 1.4.4
+    v: '1.4.15'
+  });
+  new Vue({
+    el: '#app',
+    router,
+    store,
+    render: h => h(App)
+  })
+
+
+
