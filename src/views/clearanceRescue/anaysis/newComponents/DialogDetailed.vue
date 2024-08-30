@@ -172,55 +172,55 @@ export default {
                     case 'all':
                         this.formInline.rescueType = undefined
                         this.formInline.isDelayedRescue = undefined
-                        this.formInline.isAbnormal = undefined
+                        this.formInline.isEmptyDriving = undefined
                         break;
                     case 'zz_zc':
                         // 自主救援-正常
                         this.formInline.rescueType = 1
                         this.formInline.isDelayedRescue = 0
-                        this.formInline.isAbnormal = 0
+                        this.formInline.isEmptyDriving = 0
                         break;
                     case 'zz_cfks':
                         // 自主救援-出发空驶
                         this.formInline.rescueType = 1
                         this.formInline.isDelayedRescue = undefined
-                        this.formInline.isAbnormal = 1
+                        this.formInline.isEmptyDriving = 1
                         break;
                     case 'zz_zcxj':
                         // 自主救援-正常+空驶小计
                         this.formInline.rescueType = 1
                         this.formInline.isDelayedRescue = 0
-                        this.formInline.isAbnormal = 1
+                        this.formInline.isEmptyDriving = 1
                         break;
                     case 'zz_yhjy':
                         // 自主救援-延后救援
                         this.formInline.rescueType = 1
                         this.formInline.isDelayedRescue = 1
-                        this.formInline.isAbnormal = undefined
+                        this.formInline.isEmptyDriving = undefined
                         break;
                     case 'zz_zj':
                         // 自主救援-总计
                         this.formInline.rescueType = 1
                         this.formInline.isDelayedRescue = undefined
-                        this.formInline.isAbnormal = undefined
+                        this.formInline.isEmptyDriving = undefined
                         break;
                     case 'sh_zc':
                         // 社会救援-正常
                         this.formInline.rescueType = 2
                         this.formInline.isDelayedRescue = undefined
-                        this.formInline.isAbnormal = 0
+                        this.formInline.isEmptyDriving = 0
                         break;
                     case 'sh_cfks':
                         // 社会救援-出发空驶
                         this.formInline.rescueType = 2
                         this.formInline.isDelayedRescue = undefined
-                        this.formInline.isAbnormal = 1
+                        this.formInline.isEmptyDriving = 1
                         break;
                     case 'sh_zj':
                         // 社会救援-总计
                         this.formInline.rescueType = 2
                         this.formInline.isDelayedRescue = undefined
-                        this.formInline.isAbnormal = undefined
+                        this.formInline.isEmptyDriving = undefined
                         break;
                     default:
                         break;
@@ -432,7 +432,7 @@ export default {
             this.isShowTable = false
             this.tableType = ''
 
-            this.$nextTick(()=>{
+            this.$nextTick(() => {
                 this.$refs.paramsCom.resetForm('formInline')
             })
         },
@@ -447,8 +447,8 @@ export default {
                 path: '/clearanceRescue/query',
                 query: {
                     companyId: data.companyId,
-                    label:'qzmx',
-                    clearanceType:this.clearanceType
+                    label: 'qzmx',
+                    clearanceType: this.clearanceType
                 }
             })
         },
@@ -737,7 +737,12 @@ export default {
         // 基础数据详情
         async getBasicInfoAnalysis(parmas) {
             this.loading = true
-            let { data } = await basicInfoAnalysis(parmas)
+            let parmasData = { ...parmas }
+            parmasData.beginTime = parmasData.createBeginTime
+            parmasData.endTime = parmasData.createEndTime
+            delete parmasData.createBeginTime
+            delete parmasData.createEndTime
+            let { data } = await basicInfoAnalysis(parmasData)
             this.tableData = data
             let count = 1
             // 如果不是总计、小计 就给他加一个序列号
