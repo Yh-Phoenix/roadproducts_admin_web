@@ -16,156 +16,157 @@
 
 
         <el-dialog class="road_dialog" :visible.sync="isShowAdd" size="full" width="68.5%" :title="title" top="20vh">
+            <div v-loading="roadLoading">
+                <el-form ref="form" :model="form" :rules="rules" label-width="100px">
 
-            <el-form ref="form" :model="form" :rules="rules" label-width="100px">
-
-                <div class="title">
-                    基本信息
-                </div>
-                <el-row>
-                    <el-col :span="8">
-                        <el-form-item label="单位名称：" prop="companyId">
-                            <el-select v-model="form.companyId" clearable placeholder="请选择" @change="setZDID">
-                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                                    :value="item.deptId"></el-option>
-                            </el-select>
-                        </el-form-item>
-                    </el-col>
-
-
-                    <el-col :span="8">
-                        <el-form-item label="负责部门" prop="deptId">
-                            <el-cascader v-model="form.deptId" ref="cascader" popper-class="cascader" :key="cascaderKey"
-                                :options="DWList" @change="handleChange"
-                                :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                                expand-trigger="hover"></el-cascader>
-                        </el-form-item>
-                    </el-col>
-
-
-
-                </el-row>
-
-
-                <div class="title">
-                    负责路段
-                </div>
-
-                <el-button type="primary" plain @click="handleAdd()">添加</el-button>
-                <el-row style="padding: 15px 0;">
-                    <el-table :data="form.roadList" border>
-
-                        <el-table-column prop="rId" label="名称" width="200" align="center">
-                            <template slot-scope="scope">
-                                <el-select @change="roadIdChang($event, scope.row.id)" v-model="scope.row.rId" clearable
-                                    placeholder="请选择">
-                                    <el-option v-for="(item, index) in roadNameList" :key="index" :label="item.label"
-                                        :value="item.value"></el-option>
+                    <div class="title">
+                        基本信息
+                    </div>
+                    <el-row>
+                        <el-col :span="8">
+                            <el-form-item label="单位名称：" prop="companyId">
+                                <el-select v-model="form.companyId" clearable placeholder="请选择" @change="setZDID">
+                                    <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                        :value="item.deptId"></el-option>
                                 </el-select>
-                            </template>
-                        </el-table-column>
+                            </el-form-item>
+                        </el-col>
 
-                        <el-table-column prop="direction" label="方向" width="150" align="center">
-                            <template slot-scope="scope">
-                                <el-select v-model="scope.row.direction" clearable placeholder="请选择">
-                                    <el-option v-for="(item, index) in scope.row.directionList" :key="index"
-                                        :label="item.label" :value="item.label"></el-option>
-                                </el-select>
-                            </template>
-                        </el-table-column>
 
-                        <el-table-column prop="startLocationKm" label="起点桩号" align="center">
-                            <template slot-scope="scope">
-                                <el-row>
-                                    <el-col :span="12">
-                                        <el-input @change="changeLocation($event, scope.$index)" placeholder="请输入"
-                                            oninput="value=value.replace(/[^0-9]/g,'')"
-                                            v-model="scope.row.startLocationKm" class="x_w_l">
-                                            <template slot="prepend">k</template>
-                                        </el-input>
-                                    </el-col>
-                                    <el-col :span="12">
-                                        <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
-                                            placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
-                                            v-model="scope.row.startLocationM">
-                                            <template slot="prepend">+</template>
-                                        </el-input>
-                                    </el-col>
-                                </el-row>
-                            </template>
+                        <el-col :span="8">
+                            <el-form-item label="负责部门" prop="deptId">
+                                <el-cascader v-model="form.deptId" ref="cascader" popper-class="cascader"
+                                    :key="cascaderKey" :options="DWList" @change="handleChange"
+                                    :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                                    expand-trigger="hover"></el-cascader>
+                            </el-form-item>
+                        </el-col>
 
-                        </el-table-column>
 
-                        <el-table-column prop="endLocationKm" label="终点桩号" align="center">
-                            <template slot-scope="scope">
-                                <el-row>
-                                    <el-col :span="12">
-                                        <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
-                                            placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                                            v-model="scope.row.endLocationKm">
-                                            <template slot="prepend">k</template>
-                                        </el-input>
-                                    </el-col>
-                                    <el-col :span="12">
-                                        <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
-                                            placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
-                                            v-model="scope.row.endLocationM">
-                                            <template slot="prepend">+</template>
-                                        </el-input>
-                                    </el-col>
-                                </el-row>
-                            </template>
-                        </el-table-column>
 
-                        <el-table-column prop="startLocationName" label="起终点名称" width="200" align="center">
-                            <template slot-scope="scope">
-                                <el-row>
-                                    <el-col :span="12">
-                                        <el-input class="x_w_l" placeholder="请输入"
-                                            v-model="scope.row.startLocationName">-
+                    </el-row>
 
-                                        </el-input>
-                                    </el-col>
-                                    <el-col :span="12">
-                                        <el-input class="x_w_l" placeholder="请输入" v-model="scope.row.endLocationName">
 
-                                        </el-input>
-                                    </el-col>
-                                </el-row>
-                            </template>
-                        </el-table-column>
+                    <div class="title">
+                        负责路段
+                    </div>
 
-                        <!-- <el-table-column fixed prop="centerLocation" label="中心桩号" width="100" align="center">
+                    <el-button type="primary" plain @click="handleAdd()">添加</el-button>
+                    <el-row style="padding: 15px 0;">
+                        <el-table :data="form.roadList" border>
+
+                            <el-table-column prop="rId" label="名称" width="200" align="center">
+                                <template slot-scope="scope">
+                                    <el-select @change="roadIdChang($event, scope.row.id)" v-model="scope.row.rId"
+                                        clearable placeholder="请选择">
+                                        <el-option v-for="(item, index) in roadNameList" :key="index"
+                                            :label="item.label" :value="item.value"></el-option>
+                                    </el-select>
+                                </template>
+                            </el-table-column>
+
+                            <el-table-column prop="direction" label="方向" width="150" align="center">
+                                <template slot-scope="scope">
+                                    <el-select v-model="scope.row.direction" clearable placeholder="请选择">
+                                        <el-option v-for="(item, index) in scope.row.directionList" :key="index"
+                                            :label="item.label" :value="item.label"></el-option>
+                                    </el-select>
+                                </template>
+                            </el-table-column>
+
+                            <el-table-column prop="startLocationKm" label="起点桩号" align="center">
+                                <template slot-scope="scope">
+                                    <el-row>
+                                        <el-col :span="12">
+                                            <el-input @change="changeLocation($event, scope.$index)" placeholder="请输入"
+                                                oninput="value=value.replace(/[^0-9]/g,'')"
+                                                v-model="scope.row.startLocationKm" class="x_w_l">
+                                                <template slot="prepend">k</template>
+                                            </el-input>
+                                        </el-col>
+                                        <el-col :span="12">
+                                            <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
+                                                placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
+                                                v-model="scope.row.startLocationM">
+                                                <template slot="prepend">+</template>
+                                            </el-input>
+                                        </el-col>
+                                    </el-row>
+                                </template>
+
+                            </el-table-column>
+
+                            <el-table-column prop="endLocationKm" label="终点桩号" align="center">
+                                <template slot-scope="scope">
+                                    <el-row>
+                                        <el-col :span="12">
+                                            <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
+                                                placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                                                v-model="scope.row.endLocationKm">
+                                                <template slot="prepend">k</template>
+                                            </el-input>
+                                        </el-col>
+                                        <el-col :span="12">
+                                            <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
+                                                placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
+                                                v-model="scope.row.endLocationM">
+                                                <template slot="prepend">+</template>
+                                            </el-input>
+                                        </el-col>
+                                    </el-row>
+                                </template>
+                            </el-table-column>
+
+                            <el-table-column prop="startLocationName" label="起终点名称" width="200" align="center">
+                                <template slot-scope="scope">
+                                    <el-row>
+                                        <el-col :span="12">
+                                            <el-input class="x_w_l" placeholder="请输入"
+                                                v-model="scope.row.startLocationName">-
+
+                                            </el-input>
+                                        </el-col>
+                                        <el-col :span="12">
+                                            <el-input class="x_w_l" placeholder="请输入"
+                                                v-model="scope.row.endLocationName">
+
+                                            </el-input>
+                                        </el-col>
+                                    </el-row>
+                                </template>
+                            </el-table-column>
+
+                            <!-- <el-table-column fixed prop="centerLocation" label="中心桩号" width="100" align="center">
                             <template slot-scope="scope">
                                 <el-input v-model="scope.row.centerLocation"></el-input>
                             </template>
                         </el-table-column> -->
 
-                        <el-table-column prop="totalMileage" label="里程数(km)" width="130" align="center">
-                            <template slot-scope="scope">
-                                <el-input v-model="scope.row.totalMileage"></el-input>
-                            </template>
-                        </el-table-column>
+                            <el-table-column prop="totalMileage" label="里程数(km)" width="130" align="center">
+                                <template slot-scope="scope">
+                                    <el-input v-model="scope.row.totalMileage"></el-input>
+                                </template>
+                            </el-table-column>
 
 
 
-                        <el-table-column label="操作" width="90" align="center">
-                            <template slot-scope="scope">
-                                <el-button @click="handleDelRamp(scope.row)" type="text" size="small">删除</el-button>
-                            </template>
-                        </el-table-column>
-                    </el-table>
+                            <el-table-column label="操作" width="90" align="center">
+                                <template slot-scope="scope">
+                                    <el-button @click="handleDelRamp(scope.row)" type="text" size="small">删除</el-button>
+                                </template>
+                            </el-table-column>
+                        </el-table>
 
 
-                </el-row>
+                    </el-row>
 
-                <div class="btn-group" style="display: flex; justify-content: center;">
-                    <el-button @click="isShowAdd = false">取消</el-button>
-                    <el-button type="primary" @click="handleSubmit('form')">确定</el-button>
-                </div>
+                    <div class="btn-group" style="display: flex; justify-content: center;">
+                        <el-button @click="isShowAdd = false">取消</el-button>
+                        <el-button type="primary" @click="handleSubmit('form')">确定</el-button>
+                    </div>
 
-            </el-form>
-
+                </el-form>
+            </div>
         </el-dialog>
     </div>
 </template>
@@ -203,6 +204,7 @@ export default {
     },
     data() {
         return {
+            roadLoading: false,
             table: {
                 loading: true,
                 page: {
@@ -587,7 +589,7 @@ export default {
             // 路段从主线列表接口拿
             this.dataList.map(t => {
                 this.roadNameList.push({
-                    label: t.roadDesc,
+                    label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})`: ''),
                     value: t.id,
                 })
             })
@@ -608,7 +610,7 @@ export default {
             // 路段从主线列表接口拿
             this.dataList.map(t => {
                 this.roadNameList.push({
-                    label: t.roadDesc,
+                    label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})`: ''),
                     value: t.id,
                 })
             })
@@ -657,6 +659,7 @@ export default {
             this.reset()
             this.isShowAdd = true;
             this.title = '修改'
+            this.roadLoading = true
             getDeptRoadInfoByDeptId(row.orgId).then(async (res) => {
                 this.form = res.data
                 const res1 = await getDepartmentList(this.form.companyId);
@@ -695,11 +698,20 @@ export default {
                         ].filter(item => item.label) //过滤掉lable为null的
 
 
+                        let obj = this.dataList.find(item => item.id == t.rId)
+
+                        if (obj) {
+                            t.startLocationKm = obj.startLineKmLevel
+                            t.startLocationM = obj.startLineMLevel
+                            t.endLocationKm = obj.endLineKmLevel
+                            t.endLocationM = obj.endLineMLevel
+                        }
+
                         // 设置开始桩号和结束桩号
-                        t.startLocationKm = this.dataList[i].startLineKmLevel
-                        t.startLocationM = this.dataList[i].startLineMLevel
-                        t.endLocationKm = this.dataList[i].endLineKmLevel
-                        t.endLocationM = this.dataList[i].endLineMLevel
+                        // t.startLocationKm =  this.dataList[i].startLineKmLevel
+                        // t.startLocationM = this.dataList[i].startLineMLevel
+                        // t.endLocationKm = this.dataList[i].endLineKmLevel
+                        // t.endLocationM = this.dataList[i].endLineMLevel
 
                         // 设置里程数
                         t.totalMileage = t.totalMileage || this.mainRoadDistance(t)
@@ -708,6 +720,7 @@ export default {
                 })
 
 
+                this.roadLoading = false
 
 
             })
@@ -748,7 +761,7 @@ export default {
                 // 路段从主线列表接口拿
                 response.rows.map(t => {
                     this.roadNameList.push({
-                        label: t.roadDesc,
+                        label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})`: ''),
                         value: t.id,
                     })
                 })
