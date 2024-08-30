@@ -105,18 +105,18 @@
 
                     <div class="item_label_percentage">
                       <span>同比：</span>
-                      <div :class="t.num1 > 0 ? 'text_red' : 'text_green'">
-                        <span>{{ t.num1 }}%</span>
-                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num1 > 0" />
+                      <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
+                        <span>{{ t.num2 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
                         <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
                       </div>
                     </div>
 
                     <div class="item_label_percentage">
                       <span>环比：</span>
-                      <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
-                        <span> {{ t.num2 }}%</span>
-                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
+                      <div :class="t.num3 > 0 ? 'text_red' : 'text_green'">
+                        <span> {{ t.num3 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num3 > 0" />
                         <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
                       </div>
                     </div>
@@ -749,6 +749,7 @@ export default {
       this.basicInfo[1].children[1].num2 = data.basicInfo.completedCountYOY
       this.basicInfo[1].children[1].num3 = data.basicInfo.completedCountMOM
 
+
       this.basicInfo[1].children[2].num1 = data.basicInfo.notCompletedCount
       this.basicInfo[1].children[2].num2 = data.basicInfo.notCompletedCountYOY
       this.basicInfo[1].children[2].num3 = data.basicInfo.notCompletedCountMOM
@@ -758,7 +759,7 @@ export default {
 
       this.basicInfo[2].children[1].num1 = data.basicInfo.zzAmount
       this.basicInfo[2].children[1].num2 = data.basicInfo.zzAmountYOY
-      this.basicInfo[0].children[1].num3 = data.basicInfo.zzAmountMOM
+      this.basicInfo[2].children[1].num3 = data.basicInfo.zzAmountMOM
 
       this.basicInfo[2].children[2].num1 = data.basicInfo.shAmount
       this.basicInfo[2].children[2].num2 = data.basicInfo.shAmountYOY
