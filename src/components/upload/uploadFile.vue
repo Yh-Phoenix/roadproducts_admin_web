@@ -23,7 +23,6 @@
 <script>
 import { getToken } from "@/utils/auth";
 import { number } from 'echarts';
-import { getDocument } from 'pdfjs-dist';
 export default {
   name: "upload",
   data() {
@@ -157,18 +156,18 @@ export default {
       //     });
       //     return false;
       //   }
-      if(file.type =='application/pdf'){
-       return new Promise((resolve,reject)=>{
-        this.checkPdfContent(file).then(res=>{
-          if(!res) {
-            reject('检测到潜在恶意内容')
-          }else{
-            resolve()
-          }
-        })
+      // if(file.type =='application/pdf'){
+      //  return new Promise((resolve,reject)=>{
+      //   this.checkPdfContent(file).then(res=>{
+      //     if(!res) {
+      //       reject('检测到潜在恶意内容')
+      //     }else{
+      //       resolve()
+      //     }
+      //   })
 
-      })
-      }
+      // })
+      // }
     },
     // 循环检测pdf内容
     async checkPdfContent(file) {
@@ -207,7 +206,6 @@ export default {
     },
     // 删除图片后的操作
     removeImage(file, fileList) {
-      if(!file.response) return
       if (this.objKey)
         this.$emit("returnResDel", file, this.objKey);
       else this.$emit("returnResDel", file);
