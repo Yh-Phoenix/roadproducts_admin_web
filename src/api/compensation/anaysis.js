@@ -152,3 +152,28 @@ export function trendAnalysis(data,type){
     data
   })
 }
+// 路赔分析-基本情况明细
+export function basicInfoAnalysis(data){
+  return request({
+    url:`/statistics/lp/basicInfoAnalysis`,
+    method:'post',
+    data
+  })
+}
+
+// 路赔分析-事故类型清单
+export function accidentTypeList(data){
+  return request({
+    url:`/statistics/lp/accidentTypeList`,
+    method:'post',
+    data
+  })
+}
+// 路赔分析-路产损失清单
+export function roadLossList(data){
+  return request({
+    url:`/statistics/lp/roadLossList`,
+    method:'post',
+    data
+  })
+}

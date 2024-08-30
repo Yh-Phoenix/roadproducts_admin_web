@@ -620,7 +620,7 @@
     </div>
 
     <div v-if="activeName == 'qzmx'">
-      <ClearDetailed />
+      <ClearDetailed :ClearanceType="clearanceType" :CompanyId="companyId"/>
     </div>
 
   </div>
@@ -715,6 +715,9 @@ export default {
     // }
     '$route.query': {
       handler(n, o) {
+        if(n.label) this.activeName = n.label
+        if(n.clearanceType)  this.clearanceType = n.clearanceType
+        if(n.companyId)  this.companyId = n.companyId
         if (n.anaysis) {
           this.analsis = n.anaysis
         } else {
@@ -726,6 +729,8 @@ export default {
   },
   data() {
     return {
+      clearanceType:null,
+      companyId:null,
       footerData: [
         ['', '合计', '', '', '', '', '', '', '', '', '', '']
       ],

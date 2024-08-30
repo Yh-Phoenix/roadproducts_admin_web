@@ -207,6 +207,7 @@ export default {
             DWList: [],
             formInline: {
                 timeType: 'YEAR',
+                companyId:null
             },
             cascaderKey: 0,
             rescueTypeList: [
@@ -273,8 +274,17 @@ export default {
             loading2:false,
         };
     },
-
+    props:{
+        ClearanceType:{
+            type:String
+        },
+        CompanyId:{
+            type:String||Number
+        }
+    },
     mounted() {
+        if(this.ClearanceType) this.formInline.clearanceType = this.ClearanceType
+        if(this.CompanyId) this.formInline.companyId = Number(this.CompanyId)
         this.getDptData()
         this.getData()
     },

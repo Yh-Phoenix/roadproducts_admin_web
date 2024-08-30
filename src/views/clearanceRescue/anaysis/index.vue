@@ -7,7 +7,7 @@
     <div class="card">
       <HeaderTitle title="清障救援基本情况">
 
-        <div class="details_btn">
+        <div class="details_btn" @click="handleDetails(1)">
           查看详情
         </div>
       </HeaderTitle>
@@ -31,24 +31,32 @@
               <div class="item_label_percentage" v-if="t.num2 && i == 0">
                 <span>完结率：</span>
                 <div class="">
-                  <span style="margin-right: 10px;">{{ t.num2 || '0' }}%</span>
+                  <span >{{ t.num2 || '0' }}%</span>
                 </div>
               </div>
 
 
               <div class="item_label_percentage" v-if="t.num2 && i != 0">
                 <span>同比：</span>
-                <div class="text_red">
-                  <span style="margin-right: 10px;">{{ t.num2 || '0' }}%</span>
-                  <span>↓</span>
+                <div :class="t.num2>0 ?'text_red':'text_green'">
+                  <span >{{ t.num2 || '0' }}%</span>
+                  <img src="@/assets/icons/to-top-red.png"
+                            style="width: 16px;height: 16px;"
+                            v-if="t.num2 > 0" />
+                        <img src="@/assets/icons/to-top-green.png"
+                            style="width: 16px;height: 16px;" v-else />
                 </div>
               </div>
 
               <div class="item_label_percentage" v-if="t.num3">
                 <span>环比：</span>
-                <div class="text_green">
-                  <span style="margin-right: 10px;">{{ t.num3 || '0' }}%</span>
-                  <span>↓</span>
+                <div :class="t.num3>0 ?'text_red':'text_green'">
+                  <span >{{ t.num3 || '0' }}%</span>
+                  <img src="@/assets/icons/to-top-red.png"
+                            style="width: 16px;height: 16px;"
+                            v-if="t.num3 > 0" />
+                        <img src="@/assets/icons/to-top-green.png"
+                            style="width: 16px;height: 16px;" v-else />
                 </div>
               </div>
 
@@ -68,7 +76,7 @@
       <el-col :span="16" style="flex: 1 1 66.66%;display: flex;flex-direction: column;">
         <div class="card">
           <HeaderTitle title="清障救援服务质效情况">
-            <div class="details_btn">
+            <div class="details_btn" @click="handleDetails(2)">
               查看详情
             </div>
           </HeaderTitle>
@@ -103,17 +111,25 @@
 
                     <div class="item_label_percentage">
                       <span>同比：</span>
-                      <div class="text_red">
-                        <span style="margin-right: 10px;">{{ t.num1 }}%</span>
-                        <span>↓</span>
+                      <div :class="t.num1>0 ?'text_red':'text_green'">
+                        <span >{{ t.num1 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png"
+                            style="width: 16px;height: 16px;"
+                            v-if="t.num1 > 0" />
+                        <img src="@/assets/icons/to-top-green.png"
+                            style="width: 16px;height: 16px;" v-else />
                       </div>
                     </div>
 
                     <div class="item_label_percentage">
                       <span>环比：</span>
-                      <div class="text_green">
-                        <span style="margin-right: 10px;"> {{ t.num2 }}%</span>
-                        <span>↓</span>
+                      <div :class="t.num2>0 ?'text_red':'text_green'">
+                        <span > {{ t.num2 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png"
+                            style="width: 16px;height: 16px;"
+                            v-if="t.num2 > 0" />
+                        <img src="@/assets/icons/to-top-green.png"
+                            style="width: 16px;height: 16px;" v-else />
                       </div>
                     </div>
 
@@ -157,6 +173,11 @@
 
     </el-row>
 
+
+    <el-dialog class="process_orders_dialog" :title="dialogType==1?'清障救援详情':'质效服务详情'" :visible.sync="dialogVisible" width="83%">
+      <DialogDetailed :dialogType="dialogType" />
+    </el-dialog>
+
   </div>
 
 </template>
@@ -168,14 +189,16 @@ import { statAnalysis, trendAnalysis } from "@/api/clearanceRescue/anaysis.js";
 import AnaysisTable from '@/components/AnaysisTable'
 import tChartOption from "@/views/echartsComponents/lineBarChart";
 import ParamsCom from "./newComponents/paramsCom"
+import DialogDetailed from "./newComponents/DialogDetailed"
 export default {
-  components: { HeaderTitle, AnaysisTable, ParamsCom },
+  components: { HeaderTitle, AnaysisTable, ParamsCom, DialogDetailed },
   data() {
     return {
+      dialogVisible: false,
       chartLoading: false,
       loading: false,
       formInline: {
-        isDelayRescue: '2',
+        isDelayedRescue: '0',
         timeType: 'MONTH'
       },
       isPower: false,
@@ -353,7 +376,7 @@ export default {
           ]
         },
       ],
-
+      dialogType:1,
     };
   },
 
@@ -366,9 +389,15 @@ export default {
 
   methods: {
 
+    handleDetails(type) {
+      this.dialogType = type
+      this.dialogVisible = true
+    },
+
     // 条件查询方法
     queryFn(data) {
       console.log(data);
+      this.formInline = data
       this.getData()
     },
 
@@ -581,7 +610,17 @@ export default {
       //   }
       // ]
 
-      tChartOption.show(data);
+      tChartOption.show(data,{
+        yAxis:[
+            {
+                type: 'value',
+                name: '次'
+            },
+            {
+                type: 'value',
+                name: '万元',
+            }
+        ]});
       this.chartLoading = false
     },
 
@@ -703,6 +742,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+
+.process_orders_dialog ::v-deep .el-dialog__body {
+  padding: 15px 35px;
+  border-top: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.process_orders_dialog ::v-deep .el-form-item {
+  margin-bottom: 15px;
+
+
+}
+
+
 .clearance_anaysis {
   padding: 15px;
   background-color: #f8f8f8;
@@ -777,7 +830,7 @@ export default {
       .card_item {
         flex: 1;
         margin-right: 15px;
-        padding: 15px;
+        padding: 10px;
         height: 100%;
         // height: 140px;
         box-sizing: border-box;
@@ -789,7 +842,7 @@ export default {
         }
 
         .item_col {
-          padding: 0 10px;
+          padding-left:4px;
           height: 100%;
 
           &:nth-child(2) {
@@ -808,11 +861,15 @@ export default {
             .text_red {
               color: #FF2E2E;
               font-size: 14px;
+              display: flex;
+              align-items: center;
             }
 
             .text_green {
               color: #1AB74A;
               font-size: 14px;
+              display: flex;
+              align-items: center;
             }
           }
         }

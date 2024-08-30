@@ -35,7 +35,7 @@ export default {
             },
             {
                 type: 'value',
-                name: '元',
+                name: '万元',
             }
         ],
         series: [
@@ -59,7 +59,7 @@ export default {
                 yAxisIndex: 1,
                 tooltip: {
                     valueFormatter: function (value) {
-                        return value + ' 元';
+                        return value + ' 万元';
                     }
                 },
                 itemStyle: {
@@ -82,6 +82,9 @@ export default {
         curOption.xAxis[0].data = x;
         curOption.series[0].data = y1;
         curOption.series[1].data = y2;
+        if(params.yAxis){
+            curOption.yAxis = params.yAxis
+        }
         echarts.init(this.$el).clear()
         echarts.init(this.$el).setOption(curOption);
     },
