@@ -118,14 +118,14 @@ Vue.config.productionTip = false
 
 
   // 初始化vue-amap
-  VueAMap.initAMapApiLoader({
-    // 高德的key
-    key: '0163d3aea02ff95b982d619e6217db19',
-    // 插件集合
-    plugin: ['AMap.Object3DLayer', 'AMap.Autocomplete', 'AMap.PlaceSearch', 'AMap.Scale', 'AMap.OverView', 'AMap.ToolBar', 'AMap.MapType', 'AMap.PolyEditor', 'AMap.CircleEditor', 'AMap.Geolocation', 'AMap.DistrictSearch'],
-    // 高德 sdk 版本，默认为 1.4.4
-    v: '1.4.15'
-  });
+  // VueAMap.initAMapApiLoader({
+  //   // 高德的key
+  //   key: '0163d3aea02ff95b982d619e6217db19',
+  //   // 插件集合
+  //   plugin: ['AMap.Object3DLayer', 'AMap.Autocomplete', 'AMap.PlaceSearch', 'AMap.Scale', 'AMap.OverView', 'AMap.ToolBar', 'AMap.MapType', 'AMap.PolyEditor', 'AMap.CircleEditor', 'AMap.Geolocation', 'AMap.DistrictSearch'],
+  //   // 高德 sdk 版本，默认为 1.4.4
+  //   v: '1.4.15'
+  // });
   new Vue({
     el: '#app',
     router,
