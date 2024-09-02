@@ -130,7 +130,7 @@
     <div class="materials">
       <div class="title">相关材料文件</div>
 
-      <div class="tab_list" v-if="info">
+      <div class="tab_list">
         <div @click="clickTab(t)" :class="{ 'active_tab': currentStatus >= t.phaseType }" class="tab"
           v-for="t in tabList" :key="t.id">
           {{ t.label }}
