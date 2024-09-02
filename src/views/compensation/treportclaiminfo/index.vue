@@ -669,10 +669,20 @@ export default {
       this.isHasPermi = true;
     }
 
-    // 如果有补录权限
-    if (this.isHasPermi) {
-      this.getDataList();
-    }
+    // 加个参数权限 0-不开启  1-开启
+    this.getConfigKey("compensation:supplementary").then(response => {
+
+      if (response.data==1) {
+      this.isHasPermi = true;
+      }
+
+      // 如果有补录权限
+      if (this.isHasPermi) {
+        this.getDataList();
+      }
+    });
+    
+
 
     // setTimeout(() => {
     //   if (this.$route.query.type) this.getEditData();
