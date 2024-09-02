@@ -99,7 +99,7 @@
           style="width: 100%; object-fit: cover;"></div>
       <div class='dialogDiv' v-show="tabPosition == 'pbc'"><img src="@/assets/images/flow/new_lp.jpg" alt=""
           style="width: 100%; object-fit: cover;"></div>
-      <div class='dialogDiv' v-show="tabPosition == 'sg'"><img src="@/assets/images/flow/new_sg.jpg" alt=""
+      <div class='dialogDiv' v-show="tabPosition == 'sg'"><img src="@/assets/images/flow/new_sg.png" alt=""
           style="width: 100%; object-fit: cover; "></div>
       <!-- <div class='dialogDiv' v-show="tabPosition == 'yg'"><img src="@/assets/images/flow/ygjj.jpg" alt=""
           style="width: 100%; object-fit: cover;"></div> -->
