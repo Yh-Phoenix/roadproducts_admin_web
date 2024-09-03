@@ -64,6 +64,9 @@
             <el-table-column prop="ywcMileage" label="已完成巡查里程 (公里)" align="center">
             </el-table-column>
             <el-table-column prop="wwcMileage" label="未完成巡查里程 (公里)" align="center">
+                <template slot-scope="scope" >
+                    <div>{{ scope.row.wwcMileage>0?scope.row.wwcMileage:0 }}</div>
+                </template>
             </el-table-column>
         </el-table>
     </div>
