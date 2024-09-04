@@ -129,7 +129,7 @@
                     <div class="t_l_b_one t_l_b_two">
                         <div class="little_title">巡查工单信息</div>
                         <div class="dispatch_Order">
-                            <div class="d_o_box" style="width: 40%; padding:10px 8px;">
+                            <div class="d_o_box" style="width: 40%; padding:10px 5px;">
                                 <h4 style="margin: 0;">总巡查任务数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.totalCount
                 || 0 }}</span>个</div>
@@ -656,7 +656,7 @@ export default {
                             border: 1px solid #E4E4E4;
                             width: 48%;
                             height: 130px;
-                            padding: 10px 16px;
+                            padding: 10px 12px;
                         }
 
                         .d_o_l_box {
