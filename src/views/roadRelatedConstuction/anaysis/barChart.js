@@ -7,8 +7,9 @@ export default {
             formatter: function (params) {
                 let tooltipContent = '';
                 // 自定义 tooltip 显示的顺序
-                tooltipContent += params[1].marker + params[1].seriesName + ': ' + params[1].value + '<br/>'; // 第二个系列
-                tooltipContent += params[0].marker + params[0].seriesName + ': ' + params[0].value + '<br/>'; // 第一个系列
+                params.map(t=>{
+                    tooltipContent += t.marker +t.seriesName + ': ' +t.value + '<br/>';
+                })
                 return tooltipContent;
             }
         },
@@ -38,7 +39,7 @@ export default {
             {
                 name: '办理中',
                 type: 'bar',
-                stack: 'one',
+                // stack: 'one',  //是否叠加在一起
                 barWidth: 30,
                 itemStyle: {
                     color: '#165DFF'
@@ -47,10 +48,19 @@ export default {
             {
                 name: '已办理',
                 type: 'bar',
-                stack: 'one',
+                // stack: 'one',
                 barWidth: 30,
                 itemStyle: {
                     color: '#14C9C9'
+                }
+            },
+            {
+                name: '已完结',
+                type: 'bar',
+                // stack: 'one',
+                barWidth: 30,
+                itemStyle: {
+                    color: '#58a55c'
                 }
             }
         ]
@@ -64,6 +74,7 @@ export default {
         curOption.xAxis.data = data.x
         curOption.series[0].data = data.arr1;
         curOption.series[1].data = data.arr2;
+        curOption.series[2].data = data.arr3;
         echarts.init(this.$el).clear()
         echarts.init(this.$el).setOption(curOption);
     }
