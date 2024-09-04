@@ -1,11 +1,12 @@
 <template>
   <div class="uploadStyle" v-if="loading">
     <!-- hideList 是否显示已上传文件列表 -->
-    <el-upload :ref="objKey || ''" :class="{ 'new_style_class': atmParams.newStyleClass }" class="upload-demo"
-      :show-file-list="!atmParams || !atmParams.hideList" :action="actionUrl" :headers="headersToken" name="file"
-      multiple enctype="multipart/form-data" :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData"
-      :accept="atmAccepts" :before-upload="beforeUpload" :on-preview="imagePreview" :on-remove="removeImage"
-      :on-success="isSuccess" :on-exceed="handleExceed">
+    <el-upload :drag="atmParams.drag" :ref="objKey || ''" :class="{ 'new_style_class': atmParams.newStyleClass }"
+      class="upload-demo" :show-file-list="!atmParams || !atmParams.hideList" :action="actionUrl"
+      :headers="headersToken" name="file" multiple enctype="multipart/form-data" :disabled="isEdit"
+      :file-list="fileList" :limit="atmLimit" :data="atmData" :accept="atmAccepts" :before-upload="beforeUpload"
+      :on-preview="imagePreview" :on-remove="removeImage" :on-success="isSuccess" :on-exceed="handleExceed"
+      :on-progress="handleProgress">
       <slot v-if="atmParams && atmParams.replaceBtn"></slot>
       <el-button v-else size="small" type="primary">点击上传</el-button>
     </el-upload>
@@ -58,6 +59,7 @@ export default {
     // newStyleClass:改变已上传列表的样式
     // atmAcceptsList:限制上传的类型(数组)
     // />
+    // showProgress:返回上传文件中的进度
     objParams: {
       type: Object,
     },
@@ -123,6 +125,16 @@ export default {
     })
   },
   methods: {
+
+    // 上传的进度
+    handleProgress(event, file, fileList) {
+      if (!this.atmParams || !this.atmParams.showProgress) {
+        return
+      }
+
+      this.$emit("returnProgress", event.percent,file);
+    },
+
     download() {
       let v = this.fileList.filter(e => e.id == this.selectId)[0];
       this.downloadGet(`/roadProducts/attach/download/${v.response.data.id}`, v.response.data.fileName)
@@ -162,6 +174,8 @@ export default {
       //     return false;
       //   }
 
+      this.atmData = {...this.atmData,fileSize:file.size}
+
       if (this.atmParams.atmAcceptsList && this.atmParams.atmAcceptsList.length > 0) {
 
         if (!this.atmParams.atmAcceptsList.includes(fileType)) {
@@ -170,6 +184,8 @@ export default {
         }
 
       }
+
+      return true
 
       // if (file.type == 'application/pdf') {
       //   return new Promise((resolve, reject) => {
@@ -227,16 +243,19 @@ export default {
       else this.$emit("returnResDel", file);
     },
     // 上传成功后操作
-    isSuccess(result) {
-      if(result.code == 500){
+    isSuccess(result, file) {
+      if (result.code == 500) {
         this.$message.error(result.msg);
         this.fileList = []
         return
       }
-      // console.log(result.data);
       // console.log(this.$refs[this.keyId]);
       //   this.atmId = result.data;
       //   this.uploadStatus = result.status;
+      // 文件大小
+      result.data.size = file.size
+      // 用来识别上传文件的uid  因为需要判断文件是否上传完毕(没有上传完毕是不会返回id的  所以需要用到el组件提供的uid)
+      result.data.uid = file.uid
       if (this.objKey) this.$emit("returnRes", result.data, this.objKey);
       else this.$emit("returnRes", result.data);
     },
