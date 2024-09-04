@@ -669,10 +669,20 @@ export default {
       this.isHasPermi = true;
     }
 
-    // 如果有补录权限
-    if (this.isHasPermi) {
-      this.getDataList();
-    }
+    // 加个参数权限 0-不开启  1-开启
+    this.getConfigKey("compensation:supplementary").then(response => {
+
+      if (response.data == 1) {
+        this.isHasPermi = true;
+      }
+
+      // 如果有补录权限
+      if (this.isHasPermi) {
+        this.getDataList();
+      }
+    });
+
+
 
     // setTimeout(() => {
     //   if (this.$route.query.type) this.getEditData();
@@ -683,10 +693,10 @@ export default {
 
     setLossesInfoList(time) {
       // 如果有补录权限 就不需要判断 直接放开可选
-    if (this.isHasPermi) {
-      this.isDisabled = false
-      return
-    }
+      if (this.isHasPermi) {
+        this.isDisabled = false
+        return
+      }
       // 当前时间日期
       let currentTime = new Date()
       // 工单事故日期
@@ -1159,10 +1169,7 @@ export default {
         arr.push(this.imgsList[i].id);
       }
       params.picUrl = arr.join(",");
-      if (this.edit) {
-        delete params.status;
-        url = "edit";
-      }
+   
       // 因为rampCode有些没填的会为 ''  所以改用id
       params.rampDesc = this.rampList.filter(
         (e) => e.id == params.rampCode
@@ -1176,12 +1183,20 @@ export default {
       // 处理人
       params.handler = params.handler.join(',')
 
+      let num = 0
       //路产损失
       params.lossesList.map(t => {
+        num += Number(t.subtotal)
         if (t.name == '其他路产设施' && t.remark) {
           t.name = t.remark
         }
       })
+      if (this.edit) {
+        params.claimAmount = num
+        delete params.status;
+        url = "edit";
+      }
+
       addTReportClaimInfo(params, url)
         .then((res) => {
           let { code } = res;
