@@ -297,10 +297,15 @@
                                     trigger: 'blur',
                                 },
                             ]">
-                                <el-input v-model="formInline.thirdPartyOrgName" placeholder="请输入清障机构" />
+                                <!-- <el-input v-model="formInline.thirdPartyOrgName" placeholder="请输入清障机构" /> -->
+                                <el-select v-model="formInline.thirdPartyOrgName" clearable placeholder="请选择">
+                                    <el-option v-for="item in socialData" :key="item.orgCode" :label="item.orgName"
+                                        :value="item.orgName"></el-option>
+                                </el-select>
+                                
                             </el-form-item>
                         </el-col>
-                        <el-col :span="12">
+                        <!-- <el-col :span="12">
                             <el-form-item label-width="100px" label="联系方式" prop="thirdPartyOrgPhone" :rules="[
                                 {
                                     required: true,
@@ -310,7 +315,7 @@
                             ]">
                                 <el-input v-model="formInline.thirdPartyOrgPhone" placeholder="请输入联系方式" />
                             </el-form-item>
-                        </el-col>
+                        </el-col> -->
                     </el-row>
 
 
@@ -350,6 +355,9 @@
 <script>
 import { noFilterPersonnelVehicles, noFilterDepartmentList, reqRoadProductsList } from '@/api/common'
 import { availableResource, transferOrder, editOrder } from '../../api/index'
+
+import {socialList} from '@/views/organizationManagement/thirdPartyOrganizations/api.js'
+
 export default {
     props: {
         dataList: {
@@ -522,7 +530,10 @@ export default {
             userInfo: {},
             // 部门数据
             orgList: [],
-            loading:false
+            loading:false,
+
+            // 机构集合
+            socialData:[]
 
         };
     },
@@ -926,6 +937,13 @@ export default {
             })
             this.userList2.map(t => {
                 t.isDisabled = false
+            })
+
+            let res4 = await socialList({serveCompanyId:this.userInfo.companyId,serveDeptId:this.userInfo.deptId})
+
+            this.socialData = res4.rows.map(t=>{
+                t.orgName = t.orgName + '-' + (t.orgPhone || '')
+                return t
             })
         },
     },
