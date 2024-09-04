@@ -49,8 +49,8 @@
           </div>
           <div class="tb_item">
             <div class="left">赔补偿总金额</div>
-            <div class="right right1" :title="detailInfo.totalAmount">
-              {{ detailInfo.totalAmount }}元
+            <div class="right right1" :title="detailInfo.claimAmount">
+              {{ detailInfo.claimAmount }}元
               <!-- {{ (detailInfo.totalAmount / 10000).toFixed(2) }}万元 -->
             </div>
           </div>
