@@ -317,13 +317,20 @@
 
 
             <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
-                <div class="car-tip">
+                <div class="image.png" :style="{ justifyContent : isPower?'space-between':'space-around' }">
                     <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum
                 || 0 }}</p>辆
                     </div>
-                    <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum ||
-                0
-                            }}</p>辆
+                    <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum
+                || 0 }}</p>辆
+                    </div>
+                    <div class="tip-select" v-if='isPower'>
+                        <el-select v-model="companyId" placeholder="请选择公司" popper-class="home_cascader1"
+                            @change='changeComapny' clearable @clear="clearCompany">
+                            <el-option v-for="item in companyList" :key="item.deptId" :label="item.deptName"
+                                :value="item.deptId">
+                            </el-option>
+                        </el-select>
                     </div>
                 </div>
                 <div class="btn_x" @click="toLaneRouteMap()">
@@ -333,7 +340,7 @@
                     <div id="container" style="position: relative;width: 100%;height: 100%;"></div>
 
                     <el-amap id="container2" class="amap-box" :vid="'hunan-amap'" style="width: 100%; height: 95%"
-                        :zooms="[7, 8]"  ref="map" mapStyle="light">
+                        :zooms="[7, 8]" ref="map" mapStyle="light">
                         <!-- :events="events" -->
                         <!--坐标点-->
                         <!-- <el-amap-marker vid="hunan-amap" v-for="marker in pList" :position="marker.position"
@@ -810,10 +817,11 @@ import axios from 'axios';
 import cityBoundaryData2 from '@/utils/map/cityBoundaryData.json'
 import provinceBoundaryData from '@/utils/map/provinceBoundaryData.json'
 import AMapLoader from "@amap/amap-jsapi-loader";
-
+import Arrmap from './map'
 
 
 export default {
+
     dicts: ['vehicle_clean'],
     components: { VideoPreview, MyOverlay, HomeCard, ParamsCard, HeaderTitle, AnaysisTable },
     watch: {
@@ -1073,12 +1081,11 @@ export default {
             // BMap: null,
 
             series: {},
-            routeName: ''
-
+            routeName: '',
+            companyList: [],//公司列表
+            companyId: null,//地图选中的公司id
         };
     },
-
-
     created() {
         if (localStorage.getItem('passwordNotModified')) {
             this.$message.warning('已三个月未修改密码，请重新修改密码！')
@@ -1126,83 +1133,90 @@ export default {
             }
             // this.handleSP(data)
         }.bind(this)
-        // this.getinWorkOrderData()
-        // this.getData();
-        // this.getCountData();
-        // 业务数据查询集中到filterQueryFn
-        // this.getRoadPie()
-        // this.getClearPie()
-        // this.getRoadconstructionPie()
-        // this.getPbcData()
-        // this.getPbcTableData()
-
         this.filterQueryFn()
-
         // 获取公司类型
         this.getDptData()
-
         this.webSocketFn()
-
-        // console.log(this.$store.getters.userInfo);
-
         // 是admin才可以选公司
-        if (this.$store.getters.userInfo.admin) {
+        // 判断是否是集团账号
+        let isJt = this.$store.getters.userInfo.roleKey.split(',').includes('jtld') || this.$store.getters.userInfo.roleKey.split(',').includes('jyxjtld')
+        if (this.$store.getters.userInfo.admin || isJt) {
             this.isPower = true
             getDepartmentList2({ ancestors: 100 }).then(res => {
                 this.cascaderKey = 0
                 this.DWList = res.data
 
             })
+            this.mapOnload(null)
+        }else{
+            // 公司账号直接显示本公司的地图
+            this.changeComapny(this.$store.getters.userInfo.companyId)
         }
 
 
-    this.$nextTick(()=>{
-        window._AMapSecurityConfig = {
-            securityJsCode: "629d08f774dda1409003d4abb8eda3ee",
-        };
-        AMapLoader.load({
-            key: "0163d3aea02ff95b982d619e6217db19", //申请好的 Web 端开发者 Key，首次调用 load 时必填
-            version: "1.4.15", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
-            plugins: [
-                "AMap.Geolocation",
-                "AMap.Autocomplete",
-                "AMap.PlaceSearch",
-                "AMap.Scale",
-                "AMap.OverView",
-                "AMap.ToolBar",
-                "AMap.MapType",
-                "AMap.PolyEditor",
-                "AMap.CircleEditor",
-                "AMap.DistrictSearch",
-                "AMap.Object3DLayer",
-                "Map3D"
-            ], //需要使用的的插件列表，如比例尺'AMap.Scale'，支持添加多个如：['AMap.Scale','...','...']
-        })
-            .then((AMap) => {
-               this.mapInit(AMap)
-            })
-            .catch((e) => {
-                console.log(e);
-            });
-
-    })
 
         // let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
         // if (flag == -1) {
         //     this.isPower = true
         //     return
         // }
-        // getDeptListByUser().then(
-        //     res => {
-        //         this.depList = res.data
-        //     }
-        // )
+        getDeptListByUser().then(
+            res => {
+                this.companyList = res.data
+            }
+        )
     },
     destroyed() {
         clearInterval(this.timer)
     },
     methods: {
+       //清除地图的公司选择
+       clearCompany(){
+        this.mapOnload(null)
+       },
+        changeComapny(e) {
+            let arr = Arrmap.find(i =>i.id == e)
+            if(!arr) return
+            this.mapOnload({
+                center: arr.center,
+                zoom: 8,
+                citys: arr.city,
+                id:arr.id
+                })
+        },
+        //地图的onload方法
+        mapOnload(mapObj){
+            this.$nextTick(() => {
+            window._AMapSecurityConfig = {
+                securityJsCode: "629d08f774dda1409003d4abb8eda3ee",
+            };
+            AMapLoader.load({
+                key: "0163d3aea02ff95b982d619e6217db19", //申请好的 Web 端开发者 Key，首次调用 load 时必填
+                version: "1.4.15", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
+                plugins: [
+                    "AMap.Geolocation",
+                    "AMap.Autocomplete",
+                    "AMap.PlaceSearch",
+                    "AMap.Scale",
+                    "AMap.OverView",
+                    "AMap.ToolBar",
+                    "AMap.MapType",
+                    "AMap.PolyEditor",
+                    "AMap.CircleEditor",
+                    "AMap.DistrictSearch",
+                    "AMap.Object3DLayer",
+                    "Map3D"
+                ], //需要使用的的插件列表，如比例尺'AMap.Scale'，支持添加多个如：['AMap.Scale','...','...']
+            })
+                .then((AMap) => {
+                    this.mapInit(AMap,mapObj)
+                })
+                .catch((e) => {
+                    console.log(e);
+                });
 
+        })
+        },
         // 跳转清障日报
         goAnalysis() {
             this.$router.push({
@@ -1214,239 +1228,41 @@ export default {
         },
 
         // 地图初始化函数
-        mapInit(AMap) {
-
+        mapInit(AMap, obj = null) {
             this.map = new AMap.Map('container', {
                 // mask: bounds,
-                center: [111.8, 36.62],
+                center: obj ? obj.center : [111.8, 36.62],
                 disableSocket: true,
                 viewMode: '3D',
                 // showLabel: false,
                 labelzIndex: 100,
                 pitch: 40,
-                zoom: 7.4,
+                zoom: obj ? obj.zoom : 7.4,
                 mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02",
                 // 禁止旋转
                 rotateEnable: false,
                 pitchEnable: false,
-                // layers: [
-                // new AMap.TileLayer.RoadNet({
-                //     //rejectMapMask:true
-                // }),
-                // new AMap.TileLayer.Satellite()
-                // ]
             });
-
-            // this.map = new AMap.Map('container', {
-            //     pitch: 30, // 地图俯仰角度，有效范围 0 度- 83 度
-            //     viewMode: '3D', // 地图模式
-            //     resizeEnable: true, //是否监控地图容器尺寸变化
-            //     //小 右 上
-            //     center: this.mapCenter,//地图中心点
-            //     zoom: this.mapZoom,//级别
-            //     expandZoomRange: true,
-            //     zooms: [7, 20],
-            //     showLabel: true,
-            //     showIndoorMap: true,
-            //     disableSocket: true,
-            //     // 获取当前地图标注的显示顺序 130 以上省外文字会显示
-            //     labelzIndex: 100,
-            //     mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02", //自定义地图样式
-            // });
-            // console.log(this.map)
-
             new Promise((resolve, reject) => {
                 // 先渲染图层
-                this.drawBounds(this.map, resolve)
+                this.drawBounds(this.map, resolve, obj ? obj.citys : ['山西省'])
 
             }).then(() => {
                 // 后发请求拿车坐标
-                this.getinWorkOrderData()
+                this.getinWorkOrderData(obj)
             })
 
             this.$nextTick(() => {
                 // 监听地图加载完成事件
                 AMap.event.addListener(this.map, 'complete', function () {
-                    // 设置地图中心点
-                    // this.map.setCenter([112, 37.33610]);
                 }.bind(this));
 
 
             })
         },
 
-        //绘制遮罩，显示某个省
-        drawBounds2(map) {
 
-            //加载行政区划插件
-            let opts = {
-                subdistrict: 1,   //获取边界不需要返回下级行政区
-                extensions: 'all',  //返回行政区边界坐标组等具体信息
-                level: 'city'  //province:省 city：市
-            }
-            let district = new AMap.DistrictSearch(opts)
-            let polygons = []
-            district.setLevel('山西省')
-            district.setSubdistrict(1)
-
-
-            district.search("山西省", (status, result) => {
-                map.remove(polygons)//清除上次结果
-                polygons = [];
-                let bounds = result.districtList[0].boundaries;
-                var provinceBoundaryData = result.districtList[0].boundaries;  // 省级边界数据
-                let cityBoundaryData = result.districtList[0].districtList;     // 市级边界数据数组
-
-                if (bounds) {
-                    // for (let i = 0, l = bounds.length; i < l; i++) {
-                    //     //生成行政区划polygon
-                    //     let polygon = new AMap.Polygon({
-                    //         strokeWeight: 1,
-                    //         path: bounds[i],
-                    //         fillColor: '#2070ed',
-                    //         strokeColor: '#2070ed',
-                    //         fillOpacity: 1,
-
-
-                    //     });
-                    //     polygons.push(polygon);
-                    //     polygon.setMap(map);
-
-                    // }
-                }
-                // map.add(polygons)
-                map.setFitView(polygons);//视口自适应
-                //那遥远的四个点在这
-                let outer = [
-                    new AMap.LngLat(-360, 90, true),
-                    new AMap.LngLat(-360, -90, true),
-                    new AMap.LngLat(360, -90, true),
-                    new AMap.LngLat(360, 90, true),
-                ]
-                let holes = result.districtList[0].boundaries
-                let pathArray = [
-                    outer
-                ]
-                pathArray.push.apply(pathArray, holes)
-                // 遮罩层
-                let polygon2 = new AMap.Polygon({
-                    pathL: pathArray,
-                    strokeColor: '#069DED',
-                    strokeWeight: 1,
-                    fillColor: '#013aa6',
-                    fillOpacity: 1
-                });
-                polygon2.setPath(pathArray)
-                polygon2.setMap(map);
-
-                // map.add(polygon2)
-
-                // 把市级的中心点拿出来 方便修改
-                var dataArr = [
-                    {
-                        "name": '太原市',
-                        "cp": [112.209248, 37.757014]
-                    },
-                    {
-                        "name": "大同市",
-                        "cp": [113.595259, 39.89331]
-                    },
-                    {
-                        "name": "阳泉市",
-                        "cp": [113.583285, 37.961188]
-                    },
-                    {
-                        "name": "长治市",
-                        "cp": [113.013556, 36.491112]
-                    },
-                    {
-                        "name": "晋城市",
-                        "cp": [112.851274, 35.497553]
-                    },
-                    {
-                        "name": "朔州市",
-                        "cp": [112.633387, 39.331261]
-                    },
-                    {
-                        "name": "晋中市",
-                        "cp": [113.106465, 37.396495]
-                    },
-                    {
-                        "name": "运城市",
-                        "cp": [111.003957, 35.022778]
-                    },
-                    {
-                        "name": "忻州市",
-                        "cp": [112.333538, 38.51769]
-                    },
-                    {
-                        "name": "临汾市",
-                        "cp": [111.517973, 36.08415]
-                    },
-                    {
-                        "name": "吕梁市",
-                        "cp": [111.134335, 37.524366]
-                    },
-                ];
-
-
-                // 遍历各市级行政区数据，为每个市级行政区添加填充色
-                cityBoundaryData.map(function (cityData, i) {
-
-                    // 由于 拿不到市级城市的boundaries  所以需要重新搜索一下 一个个去查询  
-                    new AMap.DistrictSearch(opts).search(cityData.name, (status, res) => {
-                        let boundaries = res.districtList[0].boundaries
-                        // 然后给每个市级模块填充颜色
-                        var cityPolygon = new AMap.Polygon({
-                            path: boundaries, // 市级行政区边界数据
-                            strokeColor: '#1951be',
-                            strokeWeight: 1,
-                            fillColor: '#2070ed',
-                            fillOpacity: 0
-                        });
-                        cityPolygon.setMap(map);
-
-
-
-
-                    })
-
-                    // // 添加市名标签
-                    var cityName = new AMap.Text({
-                        text: cityData.name,  // 市名
-                        position: dataArr.find(t => t.name == cityData.name)?.cp,  // 标签位置为市级行政区中心点
-                        offset: new AMap.Pixel(0, -20),  // 偏移量使标签显示在多边形上方
-                        style: {
-                            color: '#fff',
-                            fontSize: 10,
-                            backgroundColor: 'rgba(255,255,255,0)',
-                            border: 'none',
-                            // zIndex: 11,
-                            padding: 0,
-
-                        }
-                    });
-                    cityName.setMap(map);
-                    //     }
-                    // });
-                    // cityName.setMap(map);
-
-                });
-                // map.setFitView(polygons);//视口自适应
-
-            })
-            this.$nextTick(() => {
-                setTimeout(() => {
-
-                    this.getinWorkOrderData()
-
-
-
-                }, 20);
-            })
-        },
-
-        drawBounds(map, resolve) {
+        drawBounds(map, resolve, citys = ['山西省']) {
             var opts = {
                 subdistrict: 0,
                 extensions: 'all',
@@ -1456,80 +1272,55 @@ export default {
             //也可以直接通过经纬度构建mask路径
             var district = new AMap.DistrictSearch(opts);
             let that = this
-            district.search('山西省', function (status, result) {
-                var bounds = result.districtList[0].boundaries;
-
-                // var map = new AMap.Map('container', {
-                //     mask: bounds,
-                //     center: [111.8, 36.62],
-                //     disableSocket: true,
-                //     viewMode: '3D',
-                //     // showLabel: false,
-                //     labelzIndex: 130,
-                //     pitch: 40,
-                //     zoom: 7.4,
-                //     mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02",
-                //     // layers: [
-                //     // new AMap.TileLayer.RoadNet({
-                //     //     //rejectMapMask:true
-                //     // }),
-                //     // new AMap.TileLayer.Satellite()
-                //     // ]
-                // });
+            let totalHotel = []
+            let totalArr = []
+            citys.forEach(function (city, index) {
+                district.search(city, function (status, result) {
+                    var bounds = result.districtList[0].boundaries;
+                    //添加高度面
+                    var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
+                    map.add(object3Dlayer)
+                    var height = -15000;
+                    var color = '#c7cdf5';//rgba
+                    var wall = new AMap.Object3D.Wall({
+                        path: bounds,
+                        height: height,
+                        color: color,
+                    });
+                    wall.transparent = true
+                    object3Dlayer.add(wall)
 
 
-                //添加高度面
-                var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
-                map.add(object3Dlayer)
-                var height = -150000;
-                var color = '#c7cdf5';//rgba
-                var wall = new AMap.Object3D.Wall({
-                    path: bounds,
-                    height: height,
-                    color: color,
+                    //那遥远的四个点在这
+                    let outer = [
+                        new AMap.LngLat(-360, 90, true),
+                        new AMap.LngLat(-360, -90, true),
+                        new AMap.LngLat(360, -90, true),
+                        new AMap.LngLat(360, 90, true),
+                    ]
+                    let holes = result.districtList[0].boundaries
+                    let pathArray = [
+                        outer
+                    ]
+                    totalHotel = [...totalHotel, ...holes]
+                    pathArray.push.apply(pathArray, totalHotel)
+                    if (index === citys.length - 1) {
+                        setTimeout(() => {
+                            // 遮罩层
+                            let polygon2 = new AMap.Polygon({
+                                pathL: pathArray,
+                                strokeColor: '#069DED',
+                                strokeWeight: 1,
+                                fillColor: '#013aa6',
+                                fillOpacity: 1,
+                                zIndex: 140 + index
+                            });
+                            polygon2.setPath(pathArray)
+                            polygon2.setMap(map);
+                        }, 0)
+                    }
                 });
-                wall.transparent = true
-                object3Dlayer.add(wall)
-
-
-                //那遥远的四个点在这
-                let outer = [
-                    new AMap.LngLat(-360, 90, true),
-                    new AMap.LngLat(-360, -90, true),
-                    new AMap.LngLat(360, -90, true),
-                    new AMap.LngLat(360, 90, true),
-                ]
-                let holes = result.districtList[0].boundaries
-                let pathArray = [
-                    outer
-                ]
-                pathArray.push.apply(pathArray, holes)
-                // 遮罩层
-                let polygon2 = new AMap.Polygon({
-                    pathL: pathArray,
-                    strokeColor: '#069DED',
-                    strokeWeight: 1,
-                    fillColor: '#013aa6',
-                    fillOpacity: 1,
-                    zIndex: 140
-                });
-                polygon2.setPath(pathArray)
-                polygon2.setMap(map);
-
-
-
-                //添加描边
-                // for (var i = 0; i < bounds.length; i += 1) {
-                //     new AMap.Polyline({
-                //     path: bounds[i],
-                //     strokeColor: '#fff',
-                //     strokeWeight: 4,
-                //     map: map
-                //     })
-                // }
-                // that.map = map
-            });
-
+            })
 
 
             resolve()
@@ -2686,16 +2477,18 @@ export default {
 
         // 获取车标列表
         async getinWorkOrderData(propsObj) {
-
             // 自定义就都传
             let obj = {}
-            if (propsObj && propsObj.timeType == 'CUSTOM') {
-                obj.timeType = propsObj.timeType
-                obj.startTime = propsObj.startTime
-                obj.endTime = propsObj.endTime
-            } else if (propsObj && propsObj.timeType != 'CUSTOM') {
-                obj.timeType = propsObj.timeType || 'MONTH'
+            if(propsObj && propsObj.id){
+                obj.companyId = propsObj.id
             }
+            // if (propsObj && propsObj.timeType == 'CUSTOM') {
+            //     obj.timeType = propsObj.timeType
+            //     obj.startTime = propsObj.startTime
+            //     obj.endTime = propsObj.endTime
+            // } else if (propsObj && propsObj.timeType != 'CUSTOM') {
+            //     obj.timeType = propsObj.timeType || 'MONTH'
+            // }
 
             const res = await getInWorkVehicleList(obj)
 
@@ -3512,14 +3305,14 @@ export default {
                 });
             });
 
-            this.$nextTick(function () {
-                setTimeout(() => {
-                    // 地图渲染完后才展示图标点
-                    this.getinWorkOrderData()
-                }, 1000);
+            // this.$nextTick(function () {
+            //     setTimeout(() => {
+            //         // 地图渲染完后才展示图标点
+            //         this.getinWorkOrderData()
+            //     }, 1000);
 
 
-            });
+            // });
         },
 
         citySetLabel(cityCenter, cityName) {
@@ -3579,6 +3372,19 @@ export default {
     background-color: #74c0ff;
 }
 
+.home_cascader1 .el-scrollbar .el-scrollbar__view {
+    background-color: #013baa;
+    border-color: #013baa;
+}
+
+.home_cascader1 .el-scrollbar .el-scrollbar__view .el-select-dropdown__item {
+    color: #fff;
+}
+
+/* 鼠标悬停颜色 */
+.home_cascader1 .el-scrollbar .el-scrollbar__view .el-select-dropdown__item:not(.is-disabled):hover {
+    background-color: #74c0ff;
+}
 
 /* 去掉高德地图logo */
 .amap-logo {
@@ -4447,6 +4253,17 @@ export default {
 
 }
 
+::v-deep .tip-select .el-input__inner {
+    background-color: #124fbc;
+    color: rgba(47, 126, 245, 1);
+    border-color: rgba(47, 126, 245, 1);
+    border-radius: 8px;
+
+    &::placeholder {
+        color: #36bcf9;
+    }
+}
+
 // 路网进度条
 .roadTop_p ::v-deep .el-progress .el-progress-bar .el-progress-bar__outer {
     // 修改进度条背景色 
@@ -4941,13 +4758,13 @@ export default {
             font-size: 20px;
             font-weight: 900;
             height: 48px;
-            padding: 0 45px;
-            justify-content: space-around;
+            // padding: 0 45px;
+            justify-content: space-between;
             color: #aec6e6;
 
             .tip-road {
                 position: relative;
-                width: 40%;
+                width: 30%;
                 display: flex;
                 justify-content: center;
                 align-items: center;
@@ -4957,6 +4774,11 @@ export default {
 
             }
 
+            .tip-select {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
 
 
             .tip-p {
