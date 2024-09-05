@@ -98,7 +98,7 @@
       </div>
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid show-overflow highlight-hover-row height="680" stripe border max-height="750"
+        <vxe-grid  highlight-hover-row height="680" stripe border max-height="750"
           @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading" :columns="columns"
           :data="table.datas" showFooter :footerMethod="footerMethod" @checkbox-change="checkboxChange"
           @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
@@ -491,14 +491,15 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 50, align: "center", fixed: "left" },
-        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left" },
+        { type: 'checkbox', width: 50, align: "center", fixed: "left" ,showOverflow:true},
+        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left",showOverflow:true },
         {
           title: "单位名称",
           field: "companyDesc",
           align: "center",
           width: 150,
           fixed: "left",
+          showOverflow:true
         },
         {
           title: "部门名称",
@@ -506,72 +507,84 @@ export default {
           align: "center",
           fixed: "left",
           width: 150,
+          showOverflow:true
         },
         {
           title: "路线名称",
           field: "accidentRoad",
           align: "center",
           width: 120,
+          showOverflow:true
         },
         {
           title: "发生时间",
           field: "accidentTime",
           align: "center",
           width: 140,
+          showOverflow:true
         },
         {
           title: "桩号",
           slots: { default: "mark" },
           align: "center",
           width: 80,
+          showOverflow:true
         },
         {
           title: "事件定性",
           slots: { default: "isEscape" },
           align: "center",
           width: 140,
+          showOverflow:true
         },
         {
           title: "赔偿方式",
           slots: { default: "compensationMethod" },
           align: "center",
           width: 140,
+          showOverflow:true
         },
         {
           title: "事件描述",
           field: "accidentDesc",
           align: "center",
-          width: 340
+          width: 340,
+          showOverflow:true
         },
         {
           title: "应收金额(元)",
           field: "claimAmount",
           align: "center",
           width: 120,
+          showOverflow:true
         },
         {
           title: "实收金额(元)",
           field: "receivedAmount",
           align: "center",
           width: 120,
+          showOverflow:true
         },
         {
           title: "未收金额(元)",
           field: "unreceivedAmount",
           align: "center",
           width: 120,
+          showOverflow:true
         },
         {
           title: "审核时长",
           field: "approvalTime",
           align: "center",
-          width: 120
+          width: 120,
+          showOverflow:true
         },
         {
           title: "办结情况",
           slots: { default: "completeStatus" },
           align: "center",
           width: 120,
+          showOverflow:true
         },
 
 
@@ -581,6 +594,7 @@ export default {
           slots: { default: "payoutStatus" },
           align: "center",
           width: 120,
+          showOverflow:true
         },
 
         {
@@ -588,6 +602,7 @@ export default {
           slots: { default: "acceptanceStatus" },
           align: "center",
           width: 120,
+          showOverflow:true
         },
 
         {
@@ -597,13 +612,15 @@ export default {
           align: "center",
           fixed: "right",
           width: 120,
+          showOverflow:true
         },
         {
           title: "操作",
           slots: { default: "option" },
           align: "center",
           fixed: "right",
-          width: 200
+          width: 200,
+          showOverflow:true
         },
       ],
       deplist: [],
