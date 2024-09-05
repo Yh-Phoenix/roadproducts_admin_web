@@ -317,7 +317,7 @@
 
 
             <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
-                <div class="image.png" :style="{ justifyContent : isPower?'space-between':'space-around' }">
+                <div class="car-tip" :style="{ justifyContent : isPower?'space-between':'space-around' }">
                     <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum
                 || 0 }}</p>辆
                     </div>
