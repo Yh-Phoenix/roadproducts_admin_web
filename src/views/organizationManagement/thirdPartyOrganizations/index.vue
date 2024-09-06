@@ -46,7 +46,7 @@
                             <el-button type="primary" @click="openDialog">新增机构</el-button>
                             <el-button type="primary" @click="headerExport">导出</el-button>
                             <el-button type="primary" @click="getData">筛选</el-button>
-                            <el-button type="info" @click="resetForm('formInline')">重置</el-button>
+                            <el-button type="info" @click="resetForm('formInline',true)">重置</el-button>
                         </el-col>
 
                         <el-col :span="6" style="margin-left: 30px;">
@@ -508,7 +508,10 @@ export default {
             this.currentFilesList = this.currentFilesList.filter(t => t.id != file.id)
         },
         openDialog() {
+
             this.resetForm('ruleForm')
+            console.log(this.ruleForm);
+            this.methodType = 'POST'
 
             this.detailsDialog = true
         },
@@ -523,13 +526,17 @@ export default {
                 ...param
             }, `第三方机构信息.xlsx`)
         },
-        resetForm(formName) {
+        resetForm(formName, flag) {
 
             this.$nextTick(() => {
                 this.filesList = []
                 this.currentFilesList = []
                 this.$refs[formName].resetFields();
-                this.getData()
+                // 重置表单 
+                this.ruleForm = {
+                    status: '1'
+                }
+                flag && this.getData()
             })
         },
 
