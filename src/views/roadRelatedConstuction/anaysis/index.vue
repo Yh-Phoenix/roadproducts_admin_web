@@ -427,7 +427,7 @@ export default {
       const res = await statistiStatTypeRatio({ ...this.param })
       res.data.forEach((item) => {
         item.value = item.data
-        item.percent = item.ratio
+        item.percent = item.ratio ||  0
         this.colorKey.map((item1) => {
           if (item.name == item1.name) item.color = item1.color
         })
