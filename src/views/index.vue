@@ -1280,8 +1280,8 @@ export default {
                     //添加高度面
                     var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
                     map.add(object3Dlayer)
-                    var height = -15000;
-                    var color = '#c7cdf5';//rgba
+                    var height = 15000;
+                    var color = 'red';//rgba
                     var wall = new AMap.Object3D.Wall({
                         path: bounds,
                         height: height,
@@ -1303,22 +1303,23 @@ export default {
                         outer
                     ]
                     totalHotel = [...totalHotel, ...holes]
-                    pathArray.push.apply(pathArray, totalHotel)
-                    if (index === citys.length - 1) {
-                        setTimeout(() => {
-                            // 遮罩层
-                            let polygon2 = new AMap.Polygon({
-                                pathL: pathArray,
-                                strokeColor: '#069DED',
-                                strokeWeight: 1,
-                                fillColor: '#013aa6',
-                                fillOpacity: 1,
-                                zIndex: 140 + index
-                            });
-                            polygon2.setPath(pathArray)
-                            polygon2.setMap(map);
-                        }, 0)
-                    }
+                    totalArr.push.apply(pathArray, totalHotel)
+
+                    // if (index === citys.length - 1) {
+                    //     setTimeout(() => {
+                    //         // 遮罩层
+                    //         let polygon2 = new AMap.Polygon({
+                    //             pathL: totalArr,
+                    //             strokeColor: '#069DED',
+                    //             strokeWeight: 1,
+                    //             fillColor: '#013aa6',
+                    //             fillOpacity: 1,
+                    //             zIndex: 140 + index
+                    //         });
+                    //         polygon2.setPath(pathArray)
+                    //         polygon2.setMap(map);
+                    //     }, 0)
+                    // }
                 });
             })
 
