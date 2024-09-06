@@ -317,14 +317,14 @@
 
 
             <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
-                <div class="car-tip" :style="{ justifyContent : isPower?'space-between':'space-around' }">
+                <div class="car-tip" :style="{ justifyContent: isPower ? 'space-between' : 'space-around' }">
                     <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum
                 || 0 }}</p>辆
                     </div>
                     <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum
                 || 0 }}</p>辆
                     </div>
-                    <div class="tip-select" v-if='isPower'>
+                    <div class="tip-select tip-road" v-if='isPower' id="kuang" style="padding: 0 10px;">
                         <el-select v-model="companyId" placeholder="请选择公司" popper-class="home_cascader1"
                             @change='changeComapny' clearable @clear="clearCompany">
                             <el-option v-for="item in companyList" :key="item.deptId" :label="item.deptName"
@@ -1148,7 +1148,7 @@ export default {
 
             })
             this.mapOnload(null)
-        }else{
+        } else {
             // 公司账号直接显示本公司的地图
             this.changeComapny(this.$store.getters.userInfo.companyId)
         }
@@ -1170,52 +1170,52 @@ export default {
         clearInterval(this.timer)
     },
     methods: {
-       //清除地图的公司选择
-       clearCompany(){
-        this.mapOnload(null)
-       },
+        //清除地图的公司选择
+        clearCompany() {
+            this.mapOnload(null)
+        },
         changeComapny(e) {
-            let arr = Arrmap.find(i =>i.id == e)
-            if(!arr) return
+            let arr = Arrmap.find(i => i.id == e)
+            if (!arr) return
             this.mapOnload({
                 center: arr.center,
                 zoom: 8,
                 citys: arr.city,
-                id:arr.id
-                })
+                id: arr.id
+            })
         },
         //地图的onload方法
-        mapOnload(mapObj){
+        mapOnload(mapObj) {
             this.$nextTick(() => {
-            window._AMapSecurityConfig = {
-                securityJsCode: "629d08f774dda1409003d4abb8eda3ee",
-            };
-            AMapLoader.load({
-                key: "0163d3aea02ff95b982d619e6217db19", //申请好的 Web 端开发者 Key，首次调用 load 时必填
-                version: "1.4.15", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
-                plugins: [
-                    "AMap.Geolocation",
-                    "AMap.Autocomplete",
-                    "AMap.PlaceSearch",
-                    "AMap.Scale",
-                    "AMap.OverView",
-                    "AMap.ToolBar",
-                    "AMap.MapType",
-                    "AMap.PolyEditor",
-                    "AMap.CircleEditor",
-                    "AMap.DistrictSearch",
-                    "AMap.Object3DLayer",
-                    "Map3D"
-                ], //需要使用的的插件列表，如比例尺'AMap.Scale'，支持添加多个如：['AMap.Scale','...','...']
-            })
-                .then((AMap) => {
-                    this.mapInit(AMap,mapObj)
+                window._AMapSecurityConfig = {
+                    securityJsCode: "629d08f774dda1409003d4abb8eda3ee",
+                };
+                AMapLoader.load({
+                    key: "0163d3aea02ff95b982d619e6217db19", //申请好的 Web 端开发者 Key，首次调用 load 时必填
+                    version: "1.4.15", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
+                    plugins: [
+                        "AMap.Geolocation",
+                        "AMap.Autocomplete",
+                        "AMap.PlaceSearch",
+                        "AMap.Scale",
+                        "AMap.OverView",
+                        "AMap.ToolBar",
+                        "AMap.MapType",
+                        "AMap.PolyEditor",
+                        "AMap.CircleEditor",
+                        "AMap.DistrictSearch",
+                        "AMap.Object3DLayer",
+                        "Map3D"
+                    ], //需要使用的的插件列表，如比例尺'AMap.Scale'，支持添加多个如：['AMap.Scale','...','...']
                 })
-                .catch((e) => {
-                    console.log(e);
-                });
+                    .then((AMap) => {
+                        this.mapInit(AMap, mapObj)
+                    })
+                    .catch((e) => {
+                        console.log(e);
+                    });
 
-        })
+            })
         },
         // 跳转清障日报
         goAnalysis() {
@@ -1238,6 +1238,7 @@ export default {
                 labelzIndex: 100,
                 pitch: 40,
                 zoom: obj ? obj.zoom : 7.4,
+                zooms: [7, 10], // 设置最小缩放级别和最大缩放级别
                 mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02",
                 // 禁止旋转
                 rotateEnable: false,
@@ -1278,17 +1279,17 @@ export default {
                 district.search(city, function (status, result) {
                     var bounds = result.districtList[0].boundaries;
                     //添加高度面
-                    var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
-                    map.add(object3Dlayer)
-                    var height = 15000;
-                    var color = 'red';//rgba
-                    var wall = new AMap.Object3D.Wall({
-                        path: bounds,
-                        height: height,
-                        color: color,
-                    });
-                    wall.transparent = true
-                    object3Dlayer.add(wall)
+                    // var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
+                    // map.add(object3Dlayer)
+                    // var height = 15000; 
+                    // var color = 'red';//rgba
+                    // var wall = new AMap.Object3D.Wall({
+                    //     path: bounds,
+                    //     height: height,
+                    //     color: color,
+                    // });
+                    // wall.transparent = true
+                    // object3Dlayer.add(wall)
 
 
                     //那遥远的四个点在这
@@ -1305,29 +1306,41 @@ export default {
                     totalHotel = [...totalHotel, ...holes]
                     totalArr.push.apply(pathArray, totalHotel)
 
-                    // if (index === citys.length - 1) {
-                    //     setTimeout(() => {
-                    //         // 遮罩层
-                    //         let polygon2 = new AMap.Polygon({
-                    //             pathL: totalArr,
-                    //             strokeColor: '#069DED',
-                    //             strokeWeight: 1,
-                    //             fillColor: '#013aa6',
-                    //             fillOpacity: 1,
-                    //             zIndex: 140 + index
-                    //         });
-                    //         polygon2.setPath(pathArray)
-                    //         polygon2.setMap(map);
-                    //     }, 0)
-                    // }
+                    if (index === citys.length - 1) {
+                        setTimeout(() => {
+                            // 转换为经纬度数组
+                            // 遮罩层
+                            let polygon2 = new AMap.Polygon({
+                                pathL: totalArr,
+                                strokeColor: '#fff',
+                                strokeWeight: 4,
+                                fillColor: '#013aa6',
+                                fillOpacity: 0.3,
+                                zIndex: 140 + index
+                            });
+                            polygon2.setPath(pathArray)
+                            polygon2.setMap(map);
+                        }, 0)
+                        // 监听地图移动事件，限制视角在山西省内
+                        // that.lockMapBounds(map)
+                    }
                 });
             })
+
 
 
             resolve()
 
 
 
+        },
+
+
+ 
+        lockMapBounds(map) {
+            var bounds = map.getBounds();
+            console.log(bounds);
+            map.setLimitBounds(bounds);
         },
 
 
@@ -2480,7 +2493,7 @@ export default {
         async getinWorkOrderData(propsObj) {
             // 自定义就都传
             let obj = {}
-            if(propsObj && propsObj.id){
+            if (propsObj && propsObj.id) {
                 obj.companyId = propsObj.id
             }
             // if (propsObj && propsObj.timeType == 'CUSTOM') {
