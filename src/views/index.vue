@@ -337,7 +337,7 @@
                     查看进行中工单
                 </div>
                 <div class="amapBox">
-                    <div id="container" style="position: relative;width: 100%;height: 100%;"></div>
+                    <div id="container" class="amap-box" style="position: relative;width: 100%;height: 100%;"></div>
 
                     <el-amap id="container2" class="amap-box" :vid="'hunan-amap'" style="width: 100%; height: 95%"
                         :zooms="[7, 8]" ref="map" mapStyle="light">
