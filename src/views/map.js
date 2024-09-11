@@ -81,7 +81,7 @@ export default [
         company:'高速股份平榆公司',
         city:['晋中市'],
         center:[112.7534, 37.6884],
-        id:10188
+        id:10216
     },
     {
         company:'路桥太佳东公司',
@@ -93,7 +93,7 @@ export default [
         company:'路桥运营分公司',
         city:['忻州市'],
         center:[112.7330, 38.4176],
-        id:10187
+        id:10202
     },
     {
         company:'路桥阳蟒公司',
@@ -147,7 +147,7 @@ export default [
         company:'交投黎霍公司',
         city:['长治市'],
         center:[113.1200, 36.1950],
-        id:10293
+        id:10283
     },
     {
         company:'高速吕环公司',

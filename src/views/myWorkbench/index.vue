@@ -212,27 +212,26 @@
                     <el-button type="primary" v-else v-print="print">
                         打印
                     </el-button>
-                    <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+                    <!-- <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
                         v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
                     <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
-                            class="el-icon-arrow-right el-icon--right"></i></el-button>
+                            class="el-icon-arrow-right el-icon--right"></i></el-button> -->
                     <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
                         顺时针</el-button>
                     <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
                         逆时针</el-button>
                     <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
                     <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
-                    <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
+                    <!-- <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
                         pageTotalNum }}
-                    </div>
+                    </div> -->
                 </div>
                 <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
                     <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
                         :src="fileUrl" style="height: auto;" />
                     <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
                         style="height: 100%;" />
-                    <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
-                        @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
+                    <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i,index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
                         :style="{ transform: `scale(${pdfscale})` }">
                     </pdf>
                     <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
@@ -399,11 +398,11 @@
                     <el-button type="primary" v-else v-print="print">
                         打印
                     </el-button>
-                    <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+                    <!-- <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
                         v-if="documentFileUrl.split('.')[1] == 'pdf'">上一页</el-button>
                     <el-button type="primary" size="mini" @click="nextPage"
                         v-if="documentFileUrl.split('.')[1] == 'pdf'">下一页<i
-                            class="el-icon-arrow-right el-icon--right"></i></el-button>
+                            class="el-icon-arrow-right el-icon--right"></i></el-button> -->
                     <el-button type="primary" @click.stop="clock" class="mr10"
                         v-if="documentFileUrl.split('.')[1] == 'pdf'">
                         顺时针</el-button>
@@ -412,10 +411,10 @@
                         逆时针</el-button>
                     <el-button type="primary" @click="zoomIn" v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
                     <el-button type="primary" @click="zoomOut" v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
-                    <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
+                    <!-- <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
                     }} / {{
     pageTotalNum }}
-                    </div>
+                    </div> -->
                 </div>
                 <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll" ref="scrollBootmContainer">
                     <vue-office-docx id="print-hz" ref="wordContent"
@@ -423,8 +422,7 @@
                         style="height: auto;" />
                     <vue-office-excel id="print-hz" v-if="documentFileUrl.split('.')[1] == 'xlsx'" :src="documentFileUrl"
                         style="height: 100%;" />
-                    <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'" :page="pageNum"
-                        @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="documentFileUrl"
+                    <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'" v-for="(i,index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="documentFileUrl"
                         :style="{ transform: `scale(${pdfscale})` }">
                     </pdf>
                     <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileUrl.split('.')[1])"
@@ -616,8 +614,19 @@ export default {
     },
 
     methods: {
+        getNumPages(url) {
+            let loadingTask = pdf.createLoadingTask(url);
+            loadingTask.promise
+                .then((pdf) => {
+                this.pageTotalNum = pdf.numPages;
+                })
+                .catch((err) => {
+                console.error("pdf 加载失败", err);
+                });
+        },
         // 上方滚动翻页
         handleScroll(e) {
+            return
             if (this.fileUrl.split('.')[1] != 'pdf') return
             const scrollContainer = this.$refs.scrollContainer;
             if (e.target.scrollTop === 0 && this.pageNum > 1) {
@@ -633,6 +642,7 @@ export default {
         },
         // 下方滚动翻页
         handleBottomScroll(e) {
+            return
             if (this.documentFileUrl.split('.')[1] != 'pdf') return
             const scrollContainer = this.$refs.scrollBootmContainer;
             if (e.target.scrollTop === 0 && this.pageNum > 1) {
@@ -701,21 +711,20 @@ export default {
             this.pageNum = page
         },
 
-        handleDownLoad(data) {
-            this.$confirm('是否下载文件?', '提示', {
-                confirmButtonText: '确定',
-                cancelButtonText: '取消',
-                type: 'warning'
-            }).then(async () => {
-                // await downLoadDocument({ id })
+        async handleDownLoad(data) {
+            // this.$confirm('是否下载文件?', '提示', {
+            //     confirmButtonText: '确定',
+            //     cancelButtonText: '取消',
+            //     type: 'warning'
+            // }).then(async () => {
                 await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
 
-            }).catch(() => {
-                // this.$message({
-                //   type: 'info',
-                //   message: '已取消删除'
-                // });
-            });
+            // }).catch(() => {
+            //     // this.$message({
+            //     //   type: 'info',
+            //     //   message: '已取消删除'
+            //     // });
+            // });
         },
         // 权限处理 如果没有权限就过滤掉
         ermissionJudgment() {
@@ -1039,6 +1048,7 @@ export default {
             this.relationId = data.relationId
             this.pdfscale = 1
             this.documentFileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
+            this.getNumPages(this.documentFileUrl)
             this.documentManageDialog = true
         },
 
@@ -1060,6 +1070,7 @@ export default {
             this.fileName = data.fileName
             this.relationId = data.id
             this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
+            this.getNumPages(this.fileUrl)
             // 判断是直接点查看打开的 还是在消息详情窗口点文件名打开的
             type ? this.perviewFile2 = true : this.perviewFile = true
 

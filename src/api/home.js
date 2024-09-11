@@ -75,11 +75,11 @@ export function getinWorkOrder(data) {
   })
 }
 // 获取进行中任务中的车辆
-export function getInWorkVehicleList(data) {
+export function getInWorkVehicleList(obj) {
   return request({
-    url: `/index/count/getInWorkVehicle`,
+    url: `/index/count/getInWorkVehicle?companyId=${obj.companyId?obj.companyId:""}`,
     method: 'get',
-    data: data
+    // data: data
   })
 }
 // 实时定位查询-查询指定车辆编号的最新定位（去掉-只有laneRouteMap轨迹页中获取速度用到) 
