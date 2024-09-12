@@ -1178,12 +1178,12 @@ export default {
             let obj = Arrmap.find(i => i.id == e)
             if (!obj) {
                 this.mapOnload(null)
-            }else{
+            } else {
                 this.mapOnload({
-                center: obj.center,
-                zoom: 8,
-                citys: obj.city,
-                id: obj.id
+                    center: obj.center,
+                    zoom: 8,
+                    citys: obj.city,
+                    id: obj.id
                 })
             }
         },
@@ -1339,7 +1339,7 @@ export default {
         },
 
 
- 
+
         lockMapBounds(map) {
             var bounds = map.getBounds();
             console.log(bounds);
@@ -2508,6 +2508,8 @@ export default {
             // }
 
             const res = await getInWorkVehicleList(obj)
+
+      
 
 
             // 没经纬度的过滤
@@ -4058,8 +4060,8 @@ export default {
 
         .close_btn {
             position: absolute;
-            right: -10px;
-            top: -5px;
+            right: 6px;
+            top: 16px;
             padding: 6px;
             color: #ccc;
             font-size: 16px;

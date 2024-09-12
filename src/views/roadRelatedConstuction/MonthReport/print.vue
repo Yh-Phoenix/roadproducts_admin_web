@@ -6,7 +6,7 @@
         <div id="printWrap">
 
             <div class="title">
-                <h3 style="text-align: center;">集团辖区高速公路涉路施工情况统计表</h3>
+                <h3 style="text-align: center;">集团辖区高速公路涉路施工月明细统计表</h3>
                 <span>单位名称：{{ parmas.companyName }}</span>
             </div>
 

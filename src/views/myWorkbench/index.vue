@@ -30,6 +30,9 @@
                                     <span class="message_text" style="font-weight: 900;" :title="t.title"
                                         @click="messageDetails(t)">{{ t.title
                                         }}</span>
+                                    <span class="message_text" style="font-weight: 900;" :title="t.title"
+                                        @click="messageDetails(t)">{{ t.title
+                                        }}</span>
                                     <div style="height: 28px;"><el-tag
                                             :type="t.businessTypeDesc == '管理文件' ? '' : 'warning'">{{ t.businessTypeDesc
                                             }}</el-tag>
@@ -240,7 +243,8 @@
                         v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
                     <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
                         style="height: 100%;" />
-                    <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i,index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
+                    <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'"
+                        v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
                         :style="{ transform: `scale(${pdfscale})` }">
                     </pdf>
                     <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
@@ -423,8 +427,10 @@
                     <el-button type="primary" @click.stop="counterClock" class="mr10"
                         v-if="documentFileUrl.split('.')[1] == 'pdf'">
                         逆时针</el-button>
-                    <el-button type="primary" @click="zoomIn" v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
-                    <el-button type="primary" @click="zoomOut" v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+                    <el-button type="primary" @click="zoomIn"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
+                    <el-button type="primary" @click="zoomOut"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
                     <!-- <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
                     }} / {{
     pageTotalNum }}
@@ -435,10 +441,11 @@
                     <vue-office-docx id="print-hz" ref="wordContent"
                         v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
                         style="height: auto;" />
-                    <vue-office-excel id="print-hz" v-if="documentFileUrl.split('.')[1] == 'xlsx'" :src="documentFileUrl"
-                        style="height: 100%;" />
-                    <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'" v-for="(i,index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="documentFileUrl"
-                        :style="{ transform: `scale(${pdfscale})` }">
+                    <vue-office-excel id="print-hz" v-if="documentFileUrl.split('.')[1] == 'xlsx'"
+                        :src="documentFileUrl" style="height: 100%;" />
+                    <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'"
+                        v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate"
+                        :src="documentFileUrl" :style="{ transform: `scale(${pdfscale})` }">
                     </pdf>
                     <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileUrl.split('.')[1])"
                         style="display: flex;justify-content: center;align-items: center;">
@@ -595,6 +602,7 @@ export default {
             pageRotate: 0,
             relationId: '',
             fileName: '',
+            loadingFile:false,
         };
     },
 
@@ -638,13 +646,15 @@ export default {
 
     methods: {
         getNumPages(url) {
+            this.loadingFile = true
             let loadingTask = pdf.createLoadingTask(url);
             loadingTask.promise
                 .then((pdf) => {
-                this.pageTotalNum = pdf.numPages;
+                    this.pageTotalNum = pdf.numPages;
+                    this.loadingFile = false
                 })
                 .catch((err) => {
-                console.error("pdf 加载失败", err);
+                    console.error("pdf 加载失败", err);
                 });
         },
         // 上方滚动翻页
@@ -740,7 +750,7 @@ export default {
             //     cancelButtonText: '取消',
             //     type: 'warning'
             // }).then(async () => {
-                await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
+            await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
 
             // }).catch(() => {
             //     // this.$message({
