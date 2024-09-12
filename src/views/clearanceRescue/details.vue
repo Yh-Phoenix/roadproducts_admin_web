@@ -1415,7 +1415,7 @@ export default {
 
       })
       // 判断该车辆是否有轨迹
-      const trackList = await searchStory({ relationId: res.data.id, type: "2", pageSize: 100 })
+      const trackList = await searchStory({vehicleNum: this.carData.wreckerNumber, relationId: res.data.id, type: "2", pageSize: 100 })
       if (trackList.rows.length > 0) this.hasTrack = true
 
       // console.log(this.clearRecord);

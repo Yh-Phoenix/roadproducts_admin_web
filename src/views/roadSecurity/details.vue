@@ -47,8 +47,6 @@
           <el-button style="margin-right: 10px" type="warning" size="mini"
             v-if="(detailInfo.status == 3 || detailInfo.status == 4) && hasTrack"
             @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
-            v-if="(detailInfo.status == 3 || detailInfo.status == 4) && hasTrack"
-            @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
         </div>
       </div>
 
