@@ -679,13 +679,13 @@ import { getDictList } from '@/api/common.js'
 import { editAttachment, getInfo, addClearanceRescue, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
-import {  searchStory} from "@/api/home.js";
+import { searchStory } from "@/api/home.js";
 
 export default {
   components: { VideoPreview, upload },
   data() {
     return {
-      hasTrack:false,//判断车辆是否有轨迹
+      hasTrack: false,//判断车辆是否有轨迹
       //<发票操作>
       // 车牌列表
       bRescueLicensePlateList: [],
@@ -1131,26 +1131,26 @@ export default {
               approver: user.userName
             };
             addClearanceRescue(obj, "edit")
-            .then((res) => {
-              let { code, msg } = res;
-              if (code == 200) {
-                this.$message({
-                  message: msg,
-                  type: "success",
-                });
+              .then((res) => {
+                let { code, msg } = res;
+                if (code == 200) {
+                  this.$message({
+                    message: msg,
+                    type: "success",
+                  });
+                  instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
+                  this.goBack();
+                }
+              })
+              .catch((err) => {
                 instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
-                this.goBack();
-              }
-            })
-            .catch((err) => {
-              instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
-            });
-              done(); // 关闭 confirm 弹窗
+              });
+            done(); // 关闭 confirm 弹窗
           } else {
             done(); // 关闭 confirm 弹窗
           }
         }
-      }).then(() => {}).catch(() => { });
+      }).then(() => { }).catch(() => { });
     },
     toLaneVideoMap(row) {
       // this.visible = !this.visible
@@ -1261,8 +1261,8 @@ export default {
 
       })
       // 判断该车辆是否有轨迹
-      const trackList = await searchStory({relationId:res.data.id,type:"2",pageSize:100})
-      if(trackList.rows.length>0) this.hasTrack = true
+      const trackList = await searchStory({ vehicleNum: res.data.wreckerNumber , relationId: res.data.id, type: "2", pageSize: 100 })
+      if (trackList.rows.length > 0) this.hasTrack = true
 
       // console.log(this.clearRecord);
 
