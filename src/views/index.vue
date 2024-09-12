@@ -1175,14 +1175,17 @@ export default {
             this.mapOnload(null)
         },
         changeComapny(e) {
-            let arr = Arrmap.find(i => i.id == e)
-            if (!arr) return
-            this.mapOnload({
-                center: arr.center,
+            let obj = Arrmap.find(i => i.id == e)
+            if (!obj) {
+                this.mapOnload(null)
+            }else{
+                this.mapOnload({
+                center: obj.center,
                 zoom: 8,
-                citys: arr.city,
-                id: arr.id
-            })
+                citys: obj.city,
+                id: obj.id
+                })
+            }
         },
         //地图的onload方法
         mapOnload(mapObj) {
