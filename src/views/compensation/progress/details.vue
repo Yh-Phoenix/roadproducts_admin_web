@@ -76,7 +76,7 @@
                 </el-row>
             </div>
 
-            <el-row v-if="ruleForm.isEscape != 1 && ruleForm.compensationMethod == 3"
+            <el-row v-if="ruleForm.isEscape != 1 && ruleForm.compensationMethod == 3 && ruleForm.payoutStatus != 1"
                 style="display: flex;justify-content: center;">
                 <el-col :span="6">
                     <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
@@ -753,19 +753,20 @@ export default {
                     return arr
                 }
 
-                // 缴费
-                if (this.ruleForm.isRecover == 0 && this.ruleForm.isEscape != 1) {
+                // 缴费审核-普通缴费审核
+                if (this.ruleForm.isRecover == 0 && this.ruleForm.isEscape != 1 && this.ruleForm.compensationMethodChild == 1 && this.ruleForm.payoutStatus == 1) {
                     arr = this.documentList.filter(t => t.isRecover)
 
                     // 如果是缴费及自行恢复 需要过滤掉票据   不然在 缴费及自行恢复-缴费阶段 中会出现
-                    if (this.ruleForm.compensationMethod == 3) {
-                        arr = arr.filter(t => t.code != 'new_pjfyj')
-                    }
+                    // if (this.ruleForm.compensationMethod == 3) {
+                    //     arr = arr.filter(t => t.code != 'new_pjfyj')
+                    // }
 
                     return arr
                 }
-                // 自行恢复
-                if (this.ruleForm.isRecover == 1 && this.ruleForm.isEscape != 1) {
+
+                //  缴费审核-普通自行恢复审核
+                if (this.ruleForm.isRecover == 1 && this.ruleForm.isEscape != 1 && this.ruleForm.compensationMethodChild == 2 && this.ruleForm.payoutStatus == 1) {
                     arr = this.documentList.filter(t => t.isRecovery)
                     return arr
                 }

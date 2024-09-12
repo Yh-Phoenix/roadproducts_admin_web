@@ -40,7 +40,7 @@ module.exports = {
 
         // target: `http://10.0.202.56:1181/prod-api`,
         target: `https://sxlc.yicheyilu.com:1181/prod-api`,
-        // target: `http://testluchan.sxjkszjt.com:8088/prod-api`,
+        // target: `https://testluchan.sxjkszjt.com:25443/prod-api`,
 
         // target: `http://localhost:9901`,
         // target: `http://10.0.202.56:1181/prod-api`,
