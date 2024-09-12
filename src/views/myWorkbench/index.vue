@@ -27,8 +27,9 @@
                                         <img src="@/assets/message.png" style="margin-right: 6px;" />
                                     </div>
                                     <!-- <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span> -->
-                                    <span class="message_text" style="font-weight: 900;" :title="t.title" @click="messageDetails(t)">{{ t.title
-                                    }}</span>
+                                    <span class="message_text" style="font-weight: 900;" :title="t.title"
+                                        @click="messageDetails(t)">{{ t.title
+                                        }}</span>
                                     <div style="height: 28px;"><el-tag
                                             :type="t.businessTypeDesc == '管理文件' ? '' : 'warning'">{{ t.businessTypeDesc
                                             }}</el-tag>
@@ -82,7 +83,8 @@
 
                             <div class="item_list">
                                 <div class="item" v-for="(t, i) in createData" :key="i + Date.now() * 10">
-                                    <p @click="inProgressTopage(t)" style="color: #25a275;">{{ t.cntInProgress || 0 }}</p>
+                                    <p @click="inProgressTopage(t)" style="color: #25a275;">{{ t.cntInProgress || 0 }}
+                                    </p>
                                     <span>{{ t.title }}</span>
                                 </div>
 
@@ -156,23 +158,28 @@
                         </el-button>
                         <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
                             v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
-                        <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
+                        <el-button type="primary" size="mini" @click="nextPage"
+                            v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
                                 class="el-icon-arrow-right el-icon--right"></i></el-button>
-                        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+                        <el-button type="primary" @click.stop="clock" class="mr10"
+                            v-if="fileUrl.split('.')[1] == 'pdf'">
                             顺时针</el-button>
                         <el-button type="primary" @click.stop="counterClock" class="mr10"
                             v-if="fileUrl.split('.')[1] == 'pdf'">
                             逆时针</el-button>
                         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
                         <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
-                        <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} /
+                        <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum
+                            }} /
                             {{
-                                pageTotalNum }}
+                pageTotalNum }}
                         </div>
                     </div>
-                    <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll" ref="scrollDiaContainer">
+                    <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll"
+                        ref="scrollDiaContainer">
                         <vue-office-docx id="print-hz" ref="wordContent"
-                            v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
+                            v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl"
+                            style="height: auto;" />
                         <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
                             style="height: 100%;" />
                         <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
@@ -218,7 +225,8 @@
                             class="el-icon-arrow-right el-icon--right"></i></el-button> -->
                     <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
                         顺时针</el-button>
-                    <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+                    <el-button type="primary" @click.stop="counterClock" class="mr10"
+                        v-if="fileUrl.split('.')[1] == 'pdf'">
                         逆时针</el-button>
                     <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
                     <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
@@ -227,11 +235,12 @@
                     </div> -->
                 </div>
                 <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
-                    <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
-                        :src="fileUrl" style="height: auto;" />
+                    <vue-office-docx id="print-hz" ref="wordContent"
+                        v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
                     <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
                         style="height: 100%;" />
-                    <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i,index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
+                    <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'"
+                        v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
                         :style="{ transform: `scale(${pdfscale})` }">
                     </pdf>
                     <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
@@ -274,9 +283,11 @@
                             <div class="message_content_left">
                                 <div class="top_message">
                                     <svg-icon class-name="doc-icon" :icon-class="`myWorkbench_${d.fileType}`" />
-                                    <span class="message_text" :title="d.fileName" @click="documentPreview(d)">{{ d.fileName }}
-                                        <i class="message_label" :class="'message_label_' + d.attchType">{{ d.attchTypeName
-                                        }}</i>
+                                    <span class="message_text" :title="d.fileName" @click="documentPreview(d)">{{
+                d.fileName }}
+                                        <i class="message_label" :class="'message_label_' + d.attchType">{{
+                d.attchTypeName
+            }}</i>
                                     </span>
                                 </div>
                                 <div class="bottom_message_information">
@@ -308,12 +319,14 @@
                             <div class="item_list">
                                 <div class="item item_created" v-for="(c, i) in createData" :key="i">
                                     <div class="item_title">{{ c.title }}</div>
-                                    <div class="t_label"> <span>全部创建</span> <span class="t_text1" @click="createAll(c)">{{
-                                        c.totalCnt || 0 }}</span>
+                                    <div class="t_label"> <span>全部创建</span> <span class="t_text1"
+                                            @click="createAll(c)">{{
+                c.totalCnt || 0 }}</span>
                                     </div>
-                                    <div class="t_label"> <span>已完结</span> <span class="t_text2" @click="completedAll(c)">{{
-                                        c.completedCnt || 0
-                                    }}</span>
+                                    <div class="t_label"> <span>已完结</span> <span class="t_text2"
+                                            @click="completedAll(c)">{{
+                c.completedCnt || 0
+            }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -347,17 +360,17 @@
                                     <div class="t_label">
                                         <span>回退在办</span>
                                         <span class="t_text1" @click="fallbackToView(f, 1)">{{ f.data.inProgress || 0
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                     <div class="t_label">
                                         <span>回退待审</span>
                                         <span class="t_text2" @click="fallbackToView(f, 2)">{{ f.data.toBeReviewed || 0
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                     <div class="t_label">
                                         <span>回退办结</span>
                                         <span class="t_text2" @click="fallbackToView(f, 3)">{{ f.data.completed || 0
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -409,21 +422,25 @@
                     <el-button type="primary" @click.stop="counterClock" class="mr10"
                         v-if="documentFileUrl.split('.')[1] == 'pdf'">
                         逆时针</el-button>
-                    <el-button type="primary" @click="zoomIn" v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
-                    <el-button type="primary" @click="zoomOut" v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+                    <el-button type="primary" @click="zoomIn"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
+                    <el-button type="primary" @click="zoomOut"
+                        v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
                     <!-- <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
                     }} / {{
     pageTotalNum }}
                     </div> -->
                 </div>
-                <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll" ref="scrollBootmContainer">
+                <div v-loading="loadingFile" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll"
+                    ref="scrollBootmContainer">
                     <vue-office-docx id="print-hz" ref="wordContent"
                         v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
                         style="height: auto;" />
-                    <vue-office-excel id="print-hz" v-if="documentFileUrl.split('.')[1] == 'xlsx'" :src="documentFileUrl"
-                        style="height: 100%;" />
-                    <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'" v-for="(i,index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="documentFileUrl"
-                        :style="{ transform: `scale(${pdfscale})` }">
+                    <vue-office-excel id="print-hz" v-if="documentFileUrl.split('.')[1] == 'xlsx'"
+                        :src="documentFileUrl" style="height: 100%;" />
+                    <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'"
+                        v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate"
+                        :src="documentFileUrl" :style="{ transform: `scale(${pdfscale})` }">
                     </pdf>
                     <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileUrl.split('.')[1])"
                         style="display: flex;justify-content: center;align-items: center;">
@@ -440,7 +457,7 @@
 <script>
 import HeaderTitle from '@/components/HeaderTitle';
 import ParamsCard from '@/components/ParamsCard';
-import { reqMessageNoticeList,setMessageNoticeState } from "@/api/common.js";
+import { reqMessageNoticeList, setMessageNoticeState } from "@/api/common.js";
 import { getStandardizationList } from '@/api/documentManage/index.js'
 import { businessToDo } from '@/api/myWorkbench/index.js'
 import moment from 'moment';
@@ -572,6 +589,7 @@ export default {
             pageRotate: 0,
             relationId: '',
             fileName: '',
+            loadingFile:false,
         };
     },
 
@@ -615,13 +633,15 @@ export default {
 
     methods: {
         getNumPages(url) {
+            this.loadingFile = true
             let loadingTask = pdf.createLoadingTask(url);
             loadingTask.promise
                 .then((pdf) => {
-                this.pageTotalNum = pdf.numPages;
+                    this.pageTotalNum = pdf.numPages;
+                    this.loadingFile = false
                 })
                 .catch((err) => {
-                console.error("pdf 加载失败", err);
+                    console.error("pdf 加载失败", err);
                 });
         },
         // 上方滚动翻页
@@ -717,7 +737,7 @@ export default {
             //     cancelButtonText: '取消',
             //     type: 'warning'
             // }).then(async () => {
-                await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
+            await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
 
             // }).catch(() => {
             //     // this.$message({
@@ -1077,7 +1097,7 @@ export default {
         },
 
         // 消息已读
-        readFn(id){
+        readFn(id) {
             setMessageNoticeState(id)
         },
 
@@ -1446,6 +1466,7 @@ export default {
                                     position: relative;
                                     padding-right: 70px;
                                     cursor: pointer;
+
                                     .message_label {
                                         font-style: normal;
                                         position: absolute;

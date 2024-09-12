@@ -165,6 +165,7 @@ export default {
   components: { uploadFile, VueOfficeDocx, VueOfficeExcel, pdf },
   data() {
     return {
+      loadingFile:false,
       // 是否显示置顶开关
       isTop: false,
       print: {
@@ -423,10 +424,12 @@ export default {
       this.pageNum = page
     },
     getNumPages(url) {
+      this.loadingFile = true
         let loadingTask = pdf.createLoadingTask(url);
         loadingTask.promise
             .then((pdf) => {
             this.pageTotalNum = pdf.numPages;
+            this.loadingFile = false
             })
             .catch((err) => {
             console.error("pdf 加载失败", err);

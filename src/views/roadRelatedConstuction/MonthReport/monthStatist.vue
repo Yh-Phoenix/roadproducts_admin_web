@@ -2,7 +2,7 @@
 <template>
     <div class="container">
         <el-button @click="$router.go(-1)">返回</el-button>
-        <h1 style="text-align: center;">集团辖区高速公路涉路施工情况统计表</h1>
+        <h1 style="text-align: center;">集团辖区高速公路涉路施工月情况统计表</h1>
         <div style="margin: 10px 0;font-size: 14px;font-weight: 700;">单位名称: &nbsp;{{ CompanyName }}</div>
         <el-form :inline="true" :model="formInline" class="demo-form-inline">
             <!-- <el-form-item label="单位名称" prop="companyDesc">
