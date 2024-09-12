@@ -236,7 +236,6 @@ var _BMap,
   _time;
 import {
   gettReportRoadInfo,
-  reqTRoadProductsGpsLs,
   getVehicleTreeSelect,
   getVehicleInfoList
 } from "@/api/roadSecurity/index.js";
@@ -427,7 +426,7 @@ export default {
         }
       )
       if (!this.isShow) {
-        this.getPoition({ relationId: data, pageSize: 5000 })
+        this.getPoition({vehicleNum: this.carData.patrolNub, relationId: data, pageSize: 5000 })
       } else {
         this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
       }
@@ -492,7 +491,7 @@ export default {
           this.info = info
 
           if (!this.isShow) {
-            this.getPoition({ relationId: data, pageSize: 5000 })
+            this.getPoition({vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000 })
           } else {
             this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000 })
           }
