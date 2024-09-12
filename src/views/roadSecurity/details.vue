@@ -47,6 +47,8 @@
           <el-button style="margin-right: 10px" type="warning" size="mini"
             v-if="(detailInfo.status == 3 || detailInfo.status == 4) && hasTrack"
             @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
+            v-if="(detailInfo.status == 3 || detailInfo.status == 4) && hasTrack"
+            @click="toLaneRouteMap(detailInfo)">查看轨迹</el-button>
         </div>
       </div>
 
@@ -302,7 +304,7 @@
               <div v-else class="right" :title="renXcli(detailInfo)">
                 {{ renXcli(detailInfo) }}
               </div> -->
-              <div  class="right" :title="renXcli(detailInfo)">
+              <div class="right" :title="renXcli(detailInfo)">
                 {{ renXcli(detailInfo) }}
               </div>
             </div>
@@ -320,7 +322,7 @@
 
               <div class="right" :title="detailInfo.endMileage || item.endMileage">
                 {{ detailInfo.endMileage || item.endMileage || '-' }}
-              </div> 
+              </div>
 
             </div>
           </el-col>
@@ -837,8 +839,8 @@ export default {
   components: { VideoPreview },
   data() {
     return {
-      submitLoading:false,//提交审核按钮loading
-      hasTrack:false,//是否有轨迹
+      submitLoading: false,//提交审核按钮loading
+      hasTrack: false,//是否有轨迹
       // 回退记录
       fallbackInfoData: [],
       // 旧系统导入数据
@@ -999,12 +1001,12 @@ export default {
         beforeClose: (action, instance, done) => {
           if (action === 'confirm') {
             instance.confirmButtonLoading = true; // 开启确定按钮的 loading 状态
-          let obj = {
-            id: this.$route.query.id,
-            status: this.param.status,
-            spyj: this.param.spyj,
-          };
-          reqjt(obj).then((res) => {
+            let obj = {
+              id: this.$route.query.id,
+              status: this.param.status,
+              spyj: this.param.spyj,
+            };
+            reqjt(obj).then((res) => {
               let { code, msg } = res;
               if (code == 200) {
                 this.$message({
@@ -1014,15 +1016,15 @@ export default {
                 this.goBack();
                 instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
               }
-            }).catch(reason=>{
+            }).catch(reason => {
               instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
             })
-              done(); // 关闭 confirm 弹窗
+            done(); // 关闭 confirm 弹窗
           } else {
             done(); // 关闭 confirm 弹窗
           }
         }
-      }).then(res=>{}).catch(reason=>{})
+      }).then(res => { }).catch(reason => { })
     },
     async getData() {
       const user = this.$store.getters.userInfo;
@@ -1069,7 +1071,7 @@ export default {
 
 
       // 判断该车辆是否有轨迹
-      const trackList = await searchStory({ relationId: res.data.id, type: "1", pageSize: 100 })
+      const trackList = await searchStory({ vehicleNum: res.data.patrolNub, relationId: res.data.id, type: "1", pageSize: 100 })
       if (trackList.rows.length > 0) this.hasTrack = true
 
       // <存在的问题:工单回退了重新跑 有时候nodelist里面的数据没有清空 所以需要根据childList外层字段判断有没有该类型

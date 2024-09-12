@@ -1282,7 +1282,7 @@ export default {
             done(); // 关闭 confirm 弹窗
           }
         }
-      }).then(() => {}).catch(() => { });
+      }).then(() => { }).catch(() => { });
     },
     toLaneVideoMap(row) {
       // this.visible = !this.visible

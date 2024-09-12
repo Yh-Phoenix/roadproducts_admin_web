@@ -53,7 +53,7 @@
 
                     <el-button type="primary" plain @click="handleAdd()">添加</el-button>
                     <el-row style="padding: 15px 0;">
-                        <el-table :data="form.roadList" border>
+                        <el-table :data="form.roadList" border :span-method="spanMethod">
 
                             <el-table-column prop="rId" label="名称" width="200" align="center">
                                 <template slot-scope="scope">
@@ -114,6 +114,7 @@
                                             </el-input>
                                         </el-col>
                                     </el-row>
+
                                 </template>
                             </el-table-column>
 
@@ -133,6 +134,7 @@
                                             </el-input>
                                         </el-col>
                                     </el-row>
+
                                 </template>
                             </el-table-column>
 
@@ -145,6 +147,8 @@
                             <el-table-column prop="totalMileage" label="里程数(km)" width="130" align="center">
                                 <template slot-scope="scope">
                                     <el-input v-model="scope.row.totalMileage"></el-input>
+
+
                                 </template>
                             </el-table-column>
 
@@ -177,6 +181,7 @@ import { saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel, mainRoad
 import {
     reqTVehicleInfoDel,
 } from '@/api/organizationManagement'
+import { deepCopy } from '@/utils/utils'
 const detailsDialog = () => import("../../unitDetails/vehicleInfo/details.vue");
 export default {
     components: { detailsDialog },
@@ -345,6 +350,25 @@ export default {
     },
 
     methods: {
+        // 合并行
+        spanMethod({ row, column, rowIndex, columnIndex }) {
+            if (columnIndex === 0) { // Only for the rId column
+                if (rowIndex > 0 && this.form.roadList[rowIndex].rId === this.form.roadList[rowIndex - 1].rId) {
+                    return { rowspan: 0, colspan: 0 }; // Hide this cell
+                }
+                // Calculate rowspan
+                let rowspan = 1;
+                for (let i = rowIndex + 1; i < this.form.roadList.length; i++) {
+                    if (this.form.roadList[i].rId === row.rId) {
+                        rowspan++;
+                    } else {
+                        break;
+                    }
+                }
+                return { rowspan, colspan: 1 };
+            }
+            return { rowspan: 1, colspan: 1 };
+        },
         // 桩号位置改变-计算里程
         changeLocation(e, index) {
             this.form.roadList[index].totalMileage = this.mainRoadDistance(this.form.roadList[index])
@@ -438,6 +462,15 @@ export default {
                     this.form.roadList[index].totalMileage = t.totalMileage || t.mainRoadDistance || this.mainRoadDistance(this.form.roadList[index])
                 }
             })
+
+
+            let obj = this.form.roadList.find(t => t.rId == e)
+
+            if (obj) {
+                let data = deepCopy(obj)
+                data.id = Date.now()
+                this.form.roadList.push(data);
+            }
 
 
         },
@@ -589,7 +622,7 @@ export default {
             // 路段从主线列表接口拿
             this.dataList.map(t => {
                 this.roadNameList.push({
-                    label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})`: ''),
+                    label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})` : ''),
                     value: t.id,
                 })
             })
@@ -610,7 +643,7 @@ export default {
             // 路段从主线列表接口拿
             this.dataList.map(t => {
                 this.roadNameList.push({
-                    label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})`: ''),
+                    label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})` : ''),
                     value: t.id,
                 })
             })
@@ -761,7 +794,7 @@ export default {
                 // 路段从主线列表接口拿
                 response.rows.map(t => {
                     this.roadNameList.push({
-                        label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})`: ''),
+                        label: t.roadDesc + (t.startEndPointName ? `(${t.startEndPointName})` : ''),
                         value: t.id,
                     })
                 })

@@ -236,7 +236,6 @@ var _BMap,
   _time;
 import {
   gettReportRoadInfo,
-  reqTRoadProductsGpsLs,
   getVehicleTreeSelect,
   getVehicleInfoList
 } from "@/api/roadSecurity/index.js";
@@ -427,7 +426,7 @@ export default {
         }
       )
       if (!this.isShow) {
-        this.getPoition({ relationId: data, pageSize: 5000,type:1})
+        this.getPoition({vehicleNum: this.carData.patrolNub, relationId: data, pageSize: 5000,type:1})
       } else {
         this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
       }
@@ -493,7 +492,7 @@ export default {
 
           if (!this.isShow) {
             // type  1-巡查 2-清障
-            this.getPoition({ relationId: data, pageSize: 5000 ,type:2})
+            this.getPoition({vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000 ,type:2})
           } else {
             this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000 })
           }

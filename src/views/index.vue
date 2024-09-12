@@ -1315,7 +1315,7 @@ export default {
                             // 遮罩层
                             let polygon2 = new AMap.Polygon({
                                 pathL: totalArr,
-                                strokeColor: '#fff',
+                                strokeColor: '#04f9c2',
                                 strokeWeight: 4,
                                 fillColor: '#013aa6',
                                 fillOpacity: 0.3,
