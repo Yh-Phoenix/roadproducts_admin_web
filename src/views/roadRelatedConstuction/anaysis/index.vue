@@ -112,8 +112,12 @@
             <div ref="lxzbChart" style="height: 300px; width: 100%"></div>
           </div>
         </div>
-        <div class="card">
-          <HeaderTitle title="涉路施工项目办理情况统计"></HeaderTitle>
+        <div class="card" style="position: relative;">
+          <HeaderTitle title="涉路施工项目办理情况统计" >
+            <div @click="getHandleRatio(true)" style="position: absolute;right: 20px;top: 5px;" >
+              <el-button size="small">截止当前</el-button>
+            </div>
+          </HeaderTitle>
           <div class="card_content">
             <div ref="xmChart" style="height: 300px; width: 100%"></div>
           </div>
@@ -134,6 +138,7 @@ import pieChartOption from "./pieChart";
 import barChartOption from "./barChart";
 import { tatisticsTotal, statisticsCompanyStat, statisticscompanyRank, statistiStatTypeRatio, statistiStatTypeCount } from '@/api/roadRelatedConstuction'
 import * as echarts from 'echarts';
+import moment from "moment";
 const colorList = Object.freeze([
   { name: '立交枢纽', color: '#165DFF' },
   { name: '电力上跨', color: '#9FDB1D' },
@@ -427,7 +432,7 @@ export default {
       const res = await statistiStatTypeRatio({ ...this.param })
       res.data.forEach((item) => {
         item.value = item.data
-        item.percent = item.ratio ||  0
+        item.percent = item.ratio || 0
         this.colorKey.map((item1) => {
           if (item.name == item1.name) item.color = item1.color
         })
@@ -437,21 +442,37 @@ export default {
       pieChartOption.show(this.pieData);
     },
     // 涉路施工已办理未办理占比
-    async getHandleRatio() {
-      const res = await statistiStatTypeCount({ ...this.param })
+    async getHandleRatio(falg = false) {
+
+      let bodyData = { ...this.param }
+
+      if (falg) {
+        bodyData = {
+          timeType: 'CUSTOM',
+          startTime: '2023-01-01 00:00:00',
+          endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'),
+        }
+      }
+
+
+      const res = await statistiStatTypeCount(bodyData)
+
       let x = []
       let arr1 = []
       let arr2 = []
+      let arr3 = []
       console.log(res);
       res.data.map((item) => {
         x.push(item.name)
         arr1.push(item.ext1)
         arr2.push(item.data)
+        arr3.push(item.ext2)
       })
       barChartOption.init(this.$refs["xmChart"]);
       barChartOption.show({
         arr1,
         arr2,
+        arr3,
         x
       });
     }

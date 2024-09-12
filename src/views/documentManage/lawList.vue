@@ -121,25 +121,24 @@
         <el-button type="primary" v-else v-print="print">
           打印
         </el-button>
-        <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+        <!-- <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
           v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
         <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
-            class="el-icon-arrow-right el-icon--right"></i></el-button>
+            class="el-icon-arrow-right el-icon--right"></i></el-button> -->
         <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'"> 顺时针</el-button>
         <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
           逆时针</el-button>
         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
         <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
-        <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
+        <!-- <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
           pageTotalNum }}
-        </div>
+        </div> -->
       </div>
       <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
         <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
           :src="fileUrl" style="height: auto;" />
         <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 100%;" />
-        <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
-          @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
+        <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i,index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
           :style="{ transform: `scale(${pdfscale})` }">
         </pdf>
       </div>
@@ -367,6 +366,7 @@ export default {
 
     // 滚动翻页
     handleScroll(e) {
+      return
       if (this.fileUrl.split('.')[1] != 'pdf') return
       if (e.target.scrollTop === 0 && this.pageNum > 1) {
         this.pageNum = this.pageNum - 1
@@ -422,9 +422,20 @@ export default {
       page = page < this.pageTotalNum ? page + 1 : 1
       this.pageNum = page
     },
+    getNumPages(url) {
+        let loadingTask = pdf.createLoadingTask(url);
+        loadingTask.promise
+            .then((pdf) => {
+            this.pageTotalNum = pdf.numPages;
+            })
+            .catch((err) => {
+            console.error("pdf 加载失败", err);
+            });
+        },
     handlePreview(data) {
       this.pdfscale = 1
       this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
+      this.getNumPages(this.fileUrl)
       this.perviewFile = true
       this.fileName = data.fileName
       this.relationId = data.relationId
@@ -506,22 +517,22 @@ export default {
       });
     },
 
-    handleDownLoad(data) {
+    async handleDownLoad(data) {
 
-      this.$confirm('是否下载文件?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(async () => {
+      // this.$confirm('是否下载文件?', '提示', {
+      //   confirmButtonText: '确定',
+      //   cancelButtonText: '取消',
+      //   type: 'warning'
+      // }).then(async () => {
         // await downLoadDocument({ id })
         await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
 
-      }).catch(() => {
+      // }).catch(() => {
         // this.$message({
         //   type: 'info',
         //   message: '已取消删除'
         // });
-      });
+      // });
     },
 
     async getTypeList() {
