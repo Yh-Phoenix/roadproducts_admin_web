@@ -208,7 +208,7 @@
 
 
             </el-dialog>
-            <el-dialog :title="fileName" :visible.sync="perviewFile2" width="50vw">
+            <el-dialog :title="fileName" :visible.sync="perviewFile2" width="50vw" >
                 <div style="text-align: center;margin-bottom: 10px;">
                     <el-button type="primary" @click="handleDownLoad({ relationId, fileName })">
                         下载
@@ -234,7 +234,7 @@
                         pageTotalNum }}
                     </div> -->
                 </div>
-                <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
+                <div v-loading="loadingFile" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
                     <vue-office-docx id="print-hz" ref="wordContent"
                         v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
                     <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
