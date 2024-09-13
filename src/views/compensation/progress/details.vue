@@ -625,7 +625,7 @@ export default {
             // 详情页-办结-缴费及自行恢复切换
             tableCompensationMethodChild: '1',
             // 详情页-缴费(逃逸)-缴费及自行恢复切换
-            tablePaymentMethodChild:'1',
+            tablePaymentMethodChild: '1',
             // 详情页用于展示
             infoDoc: {
                 completion: [],
@@ -1290,7 +1290,7 @@ export default {
                 }
             }
 
-            this.setInfoDoc(this.ruleForm)
+            this.isInfo && this.setInfoDoc(this.ruleForm)
 
             this.loading = false
 
@@ -1328,10 +1328,10 @@ export default {
                 if (data.compensationMethod == 3) {
 
                     // 办结-缴费及自行恢复-缴费
-                        this.infoDoc.completion = this.documentList.filter(t => arr1.includes(t.code))
+                    this.infoDoc.completion = this.documentList.filter(t => arr1.includes(t.code))
 
                     // 办结-缴费及自行恢复-自行恢复
-                        this.infoDoc.completion2 = this.documentList.filter(t => arr2.includes(t.code))
+                    this.infoDoc.completion2 = this.documentList.filter(t => arr2.includes(t.code))
                 }
 
 
@@ -1345,13 +1345,13 @@ export default {
 
             } else if (data.isEscape == 1) { //逃逸
                 // 逃逸-办结
-                let arr5 = ['new_tyjl','new_xczp','new_hftzd']
+                let arr5 = ['new_tyjl', 'new_xczp', 'new_hftzd']
                 this.infoDoc.completion = this.documentList.filter(t => arr5.includes(t.code))
 
 
 
                 // 缴费-缴费
-                let arr6 = ['new_kyjl', 'new_zfyj',  'new_tzs', 'new_pcxy', 'new_pjfyj',]
+                let arr6 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_pjfyj',]
                 if (data.compensationMethod == 1) {
                     this.infoDoc.payment = this.documentList.filter(t => arr6.includes(t.code))
                 }
