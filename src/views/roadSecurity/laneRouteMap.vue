@@ -451,7 +451,7 @@ export default {
           info.title = res.data.company + res.data.orgDesc
           info.vehcli = res.data.wreckerNumber
           info.typeName = '清障救援'
-          info.saveType = res.data.rescueVehicleList[0].qzLxName
+          info.saveType = res.data.clearanceTypeDesc || res.data.rescueVehicleList?.[0]?.qzLxName
           info.bsaveCar = []
           res.data.rescueVehicleList.map((item) => {
             info.bsaveCar.push(item.rescuedWreckerNumber)

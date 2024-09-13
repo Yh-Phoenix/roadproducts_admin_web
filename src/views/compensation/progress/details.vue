@@ -147,8 +147,8 @@
                 </div>
             </div>
 
-            <!-- 文书填报 -->
-            <div class="card">
+            <!-- 文书填报（审核页面） -->
+            <div class="card" v-if="!isInfo">
                 <div class="title">文书填报</div>
 
                 <el-row style="padding: 0 25px 25px;">
@@ -192,12 +192,284 @@
                 </el-row>
             </div>
 
+            <!-- 文书填报-办结（详情页面） -->
+            <div class="card" v-if="isInfo">
+                <div class="title">文书填报-办结</div>
+
+                <el-row style="display: flex;justify-content: center;"
+                    v-if="ruleForm.isEscape == 0 && ruleForm.compensationMethod == 3">
+                    <el-col :span="6">
+                        <el-tabs class="compensation_method_tabs" v-model="tableCompensationMethodChild"
+                            @tab-click="handleClick">
+                            <el-tab-pane label="缴费" name="1"></el-tab-pane>
+                            <el-tab-pane label="自行恢复" name="2"></el-tab-pane>
+                        </el-tabs>
+                    </el-col>
+                </el-row>
+
+                <el-row style="padding: 0 25px 25px;" v-if="tableCompensationMethodChild == 1">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="columns2" :data="infoDoc.completion">
+                        <template #fileList="{ row }">
+                            <p v-for="p in row.fileList" :key="p.id"
+                                style="display: flex;align-items: center;justify-content: center">
+                                <span style="color: #1890ff; cursor: pointer;margin-right: 5px;"
+                                    @click="handlePreviewDoc(p)">{{
+        p.fileName }}</span>
+                                <svg style="cursor: pointer;" t="1712814361650" class="icon" viewBox="0 0 1024 1024"
+                                    version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20" height="20">
+                                    <path
+                                        d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                                        fill="#888" p-id="2977"></path>
+                                    <path
+                                        d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                                        fill="#888" p-id="2978"></path>
+                                </svg>
+                            </p>
+                        </template>
+
+                        <template #state="{ row }">
+                            <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
+                            </i>
+
+                            <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px">
+                            </i>
+                        </template>
+
+                        <template #option="{ row }">
+                            <el-row>
+                                <span @click="toShowView(row)" style="color: #087cd4;cursor: pointer;">预览</span>
+                            </el-row>
+
+
+                        </template>
+
+                    </vxe-grid>
+                </el-row>
+
+                <el-row style="padding: 0 25px 25px;" v-if="tableCompensationMethodChild == 2">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="columns2" :data="infoDoc.completion2">
+                        <template #fileList="{ row }">
+                            <p v-for="p in row.fileList" :key="p.id"
+                                style="display: flex;align-items: center;justify-content: center">
+                                <span style="color: #1890ff; cursor: pointer;margin-right: 5px;"
+                                    @click="handlePreviewDoc(p)">{{
+        p.fileName }}</span>
+                                <svg style="cursor: pointer;" t="1712814361650" class="icon" viewBox="0 0 1024 1024"
+                                    version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20" height="20">
+                                    <path
+                                        d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                                        fill="#888" p-id="2977"></path>
+                                    <path
+                                        d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                                        fill="#888" p-id="2978"></path>
+                                </svg>
+                            </p>
+                        </template>
+
+                        <template #state="{ row }">
+                            <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
+                            </i>
+
+                            <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px">
+                            </i>
+                        </template>
+
+                        <template #option="{ row }">
+                            <el-row>
+                                <span @click="toShowView(row)" style="color: #087cd4;cursor: pointer;">预览</span>
+                            </el-row>
+
+
+                        </template>
+
+                    </vxe-grid>
+                </el-row>
+
+                <el-row style="padding:0 25px 15px;">
+                    <el-col :span="6">
+                        办结时间: {{ ruleForm.completeSubmitTime }}
+                    </el-col>
+                </el-row>
+
+            </div>
+
+            <!-- 文书填报-缴费（详情页面） -->
+            <div class="card" v-if="isInfo">
+                <div class="title">文书填报-缴费</div>
+                <el-row style="display: flex;justify-content: center;"
+                    v-if="ruleForm.isEscape == 1 && ruleForm.compensationMethod == 3">
+                    <el-col :span="6">
+                        <el-tabs class="compensation_method_tabs" v-model="tablePaymentMethodChild"
+                            @tab-click="handleClick">
+                            <el-tab-pane label="缴费" name="1"></el-tab-pane>
+                            <el-tab-pane label="自行恢复" name="2"></el-tab-pane>
+                        </el-tabs>
+                    </el-col>
+                </el-row>
+
+                <el-row style="padding: 0 25px 25px;" v-if="tablePaymentMethodChild == 1">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="columns2" :data="infoDoc.payment">
+                        <template #fileList="{ row }">
+                            <p v-for="p in row.fileList" :key="p.id"
+                                style="display: flex;align-items: center;justify-content: center">
+                                <span style="color: #1890ff; cursor: pointer;margin-right: 5px;"
+                                    @click="handlePreviewDoc(p)">{{
+        p.fileName }}</span>
+                                <svg style="cursor: pointer;" t="1712814361650" class="icon" viewBox="0 0 1024 1024"
+                                    version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20" height="20">
+                                    <path
+                                        d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                                        fill="#888" p-id="2977"></path>
+                                    <path
+                                        d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                                        fill="#888" p-id="2978"></path>
+                                </svg>
+                            </p>
+                        </template>
+
+                        <template #state="{ row }">
+                            <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
+                            </i>
+
+                            <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px">
+                            </i>
+                        </template>
+
+                        <template #option="{ row }">
+                            <el-row>
+                                <span @click="toShowView(row)" style="color: #087cd4;cursor: pointer;">预览</span>
+                            </el-row>
+
+
+                        </template>
+
+                    </vxe-grid>
+                </el-row>
+                <el-row style="padding: 0 25px 25px;" v-if="tablePaymentMethodChild == 2">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="columns2" :data="infoDoc.payment2">
+                        <template #fileList="{ row }">
+                            <p v-for="p in row.fileList" :key="p.id"
+                                style="display: flex;align-items: center;justify-content: center">
+                                <span style="color: #1890ff; cursor: pointer;margin-right: 5px;"
+                                    @click="handlePreviewDoc(p)">{{
+        p.fileName }}</span>
+                                <svg style="cursor: pointer;" t="1712814361650" class="icon" viewBox="0 0 1024 1024"
+                                    version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20" height="20">
+                                    <path
+                                        d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                                        fill="#888" p-id="2977"></path>
+                                    <path
+                                        d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                                        fill="#888" p-id="2978"></path>
+                                </svg>
+                            </p>
+                        </template>
+
+                        <template #state="{ row }">
+                            <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
+                            </i>
+
+                            <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px">
+                            </i>
+                        </template>
+
+                        <template #option="{ row }">
+                            <el-row>
+                                <span @click="toShowView(row)" style="color: #087cd4;cursor: pointer;">预览</span>
+                            </el-row>
+
+
+                        </template>
+
+                    </vxe-grid>
+                </el-row>
+
+                <el-row style="padding:0 25px 15px;">
+                    <el-col :span="6">
+                        应收金额：{{ ruleForm.claimAmount }}元
+                    </el-col>
+                    <el-col :span="6">
+                        实收金额：{{ ruleForm.receivedAmount }}元
+                    </el-col>
+                    <el-col :span="6">
+                        未收金额：{{ ruleForm.unreceivedAmount }}元
+                    </el-col>
+                    <el-col :span="6" v-if="isInfo">
+                        缴费时间：{{ ruleForm.payoutSubmitTime }}
+                    </el-col>
+                </el-row>
+
+            </div>
+
+            <!-- 文书填报-审核（详情页面） -->
+            <div class="card" v-if="isInfo">
+                <div class="title">文书填报-验收</div>
+
+                <el-row style="padding: 0 25px 25px;">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="columns2" :data="infoDoc.acceptance">
+                        <template #fileList="{ row }">
+                            <p v-for="p in row.fileList" :key="p.id"
+                                style="display: flex;align-items: center;justify-content: center">
+                                <span style="color: #1890ff; cursor: pointer;margin-right: 5px;"
+                                    @click="handlePreviewDoc(p)">{{
+        p.fileName }}</span>
+                                <svg style="cursor: pointer;" t="1712814361650" class="icon" viewBox="0 0 1024 1024"
+                                    version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20" height="20">
+                                    <path
+                                        d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                                        fill="#888" p-id="2977"></path>
+                                    <path
+                                        d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                                        fill="#888" p-id="2978"></path>
+                                </svg>
+                            </p>
+                        </template>
+
+                        <template #state="{ row }">
+                            <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
+                            </i>
+
+                            <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px">
+                            </i>
+                        </template>
+
+                        <template #option="{ row }">
+                            <el-row>
+                                <span @click="toShowView(row)" style="color: #087cd4;cursor: pointer;">预览</span>
+                            </el-row>
+
+
+                        </template>
+
+                    </vxe-grid>
+                </el-row>
+
+                <el-row style="padding:0 25px 15px;">
+                    <el-col :span="6">
+                        验收是否合格: {{ ruleForm.isQualified == 1 ? '合格' : ruleForm.isQualified == 0 ? '不合格' : '' }}
+                    </el-col>
+                    <el-col :span="6" v-if="isInfo">
+                        验收时间: {{ ruleForm.acceptanceSubmitTime }}
+                    </el-col>
+                </el-row>
+
+            </div>
+
+
             <!-- 验收结果 -->
-            <div class="card" v-if="activeName == 'acceptance'">
+            <div class="card" v-if="activeName == 'acceptance' && !isInfo">
                 <div class="title">验收结果</div>
                 <el-row style="padding:0 25px 15px;">
-                    <el-col>
-                        验收是否合格: {{ ruleForm.isQualified == 1 ? '合格' : '不合格' }}
+                    <el-col :span="6">
+                        验收是否合格: {{ ruleForm.isQualified == 1 ? '合格' : ruleForm.isQualified == 0 ? '不合格' : '' }}
+                    </el-col>
+                    <el-col :span="6" v-if="isInfo">
+                        验收时间: {{ ruleForm.acceptanceSubmitTime }}
                     </el-col>
                 </el-row>
             </div>
@@ -205,7 +477,7 @@
 
 
             <!-- 缴费信息 -->
-            <div class="card" v-if="activeName == 'payment'">
+            <div class="card" v-if="activeName == 'payment' && !isInfo">
                 <div class="title">缴费信息</div>
                 <el-row style="padding:0 25px 15px;">
                     <el-col :span="6">
@@ -350,6 +622,18 @@ export default {
 
     data() {
         return {
+            // 详情页-办结-缴费及自行恢复切换
+            tableCompensationMethodChild: '1',
+            // 详情页-缴费(逃逸)-缴费及自行恢复切换
+            tablePaymentMethodChild:'1',
+            // 详情页用于展示
+            infoDoc: {
+                completion: [],
+                completion2: [],
+                payment: [],
+                payment2: [],
+                acceptance: [],
+            },
             lossesInfoData: [],
             allDoc: {},
             parmas: {
@@ -1006,9 +1290,94 @@ export default {
                 }
             }
 
+            this.setInfoDoc(this.ruleForm)
 
             this.loading = false
 
+        },
+
+        setInfoDoc(data) {
+            let arr = [
+                'new_kyjl',
+                'new_zfyj',
+                'new_tyjl',
+                'new_xczp',
+                'new_tzs',
+                'new_pcxy',
+                'new_hftzd',
+                'new_hfsqs',
+                'new_hfzz',
+                'new_hfysd',
+                'new_pjfyj',]
+            // 未逃逸
+            if (data.isEscape == 0) {
+
+                let arr1 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy', 'new_hftzd',]
+                // 办结-缴费
+                if (data.compensationMethod == 1) {
+                    this.infoDoc.completion = this.documentList.filter(t => arr1.includes(t.code))
+                }
+
+                let arr2 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy', 'new_hftzd', 'new_hfsqs', 'new_hfzz']
+                // 办结-自行恢复
+                if (data.compensationMethod == 2) {
+                    this.infoDoc.completion = this.documentList.filter(t => arr2.includes(t.code))
+                }
+
+                // 办结-缴费及自行恢复
+                if (data.compensationMethod == 3) {
+
+                    // 办结-缴费及自行恢复-缴费
+                        this.infoDoc.completion = this.documentList.filter(t => arr1.includes(t.code))
+
+                    // 办结-缴费及自行恢复-自行恢复
+                        this.infoDoc.completion2 = this.documentList.filter(t => arr2.includes(t.code))
+                }
+
+
+                // 普通缴费
+                let arr3 = ['new_pjfyj']
+                this.infoDoc.payment = this.documentList.filter(t => arr3.includes(t.code))
+
+                // 普通验收
+                let arr4 = ['new_hfysd']
+                this.infoDoc.acceptance = this.documentList.filter(t => arr4.includes(t.code))
+
+            } else if (data.isEscape == 1) { //逃逸
+                // 逃逸-办结
+                let arr5 = ['new_tyjl','new_xczp','new_hftzd']
+                this.infoDoc.completion = this.documentList.filter(t => arr5.includes(t.code))
+
+
+
+                // 缴费-缴费
+                let arr6 = ['new_kyjl', 'new_zfyj',  'new_tzs', 'new_pcxy', 'new_pjfyj',]
+                if (data.compensationMethod == 1) {
+                    this.infoDoc.payment = this.documentList.filter(t => arr6.includes(t.code))
+                }
+
+                // 缴费-自行恢复
+                let arr7 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_hfsqs', 'new_hfzz']
+                if (data.compensationMethod == 2) {
+                    this.infoDoc.payment = this.documentList.filter(t => arr7.includes(t.code))
+                }
+                // 缴费-缴费及自行恢复
+                if (data.compensationMethod == 3) {
+
+                    // 缴费-缴费及自行恢复-缴费
+                    this.infoDoc.payment = this.documentList.filter(t => arr6.includes(t.code))
+
+                    // 缴费-缴费及自行恢复-自行恢复
+                    this.infoDoc.payment2 = this.documentList.filter(t => arr7.includes(t.code))
+
+                }
+
+                // 逃逸-验收
+                let arr8 = ['new_hfysd',]
+                this.infoDoc.acceptance = this.documentList.filter(t => arr8.includes(t.code))
+
+
+            }
         },
 
         // 在线预览
