@@ -186,7 +186,8 @@
           <el-row style="padding: 15px 25px;">
             <vxe-grid stripe border resizable auto-resize max-height="730" :columns="columns" :data="table.datas">
               <template #operation="{ row }">
-                <div style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
+                <div
+                  style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
                   <upload :ref="`${row.key}_ref`" :keyId="row.key" :objParams="{ replaceBtn: true, hideList: true }"
                     :atmLimit="999" :filesList="fileKey.doc[row.key]" @returnRes="_returnRes"
                     @returnResDel="_returnResDel">
@@ -231,7 +232,7 @@
 
             </vxe-grid>
 
-            <el-dialog :title="fileName" :visible.sync="documentManageDialog" width="50vw">
+            <el-dialog v-loading="loadingFile" :title="fileName" :visible.sync="documentManageDialog" width="50vw">
               <div style="text-align: center;margin-bottom: 10px;">
                 <el-button type="primary" @click="downloadFn({ id: relationId, fileName })">
                   下载
@@ -247,7 +248,8 @@
                 <el-button type="primary" size="mini" @click="nextPage"
                   v-if="documentFileUrl.split('.')[1] == 'pdf'">下一页<i
                     class="el-icon-arrow-right el-icon--right"></i></el-button>
-                <el-button type="primary" @click.stop="clock" class="mr10" v-if="documentFileUrl.split('.')[1] == 'pdf'">
+                <el-button type="primary" @click.stop="clock" class="mr10"
+                  v-if="documentFileUrl.split('.')[1] == 'pdf'">
                   顺时针</el-button>
                 <el-button type="primary" @click.stop="counterClock" class="mr10"
                   v-if="documentFileUrl.split('.')[1] == 'pdf'">
@@ -255,10 +257,11 @@
                 <el-button type="primary" @click="zoomIn" v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
                 <el-button type="primary" @click="zoomOut" v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
                 <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
-                }} / {{ pageTotalNum }}
+                  }} / {{ pageTotalNum }}
                 </div>
               </div>
-              <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll" ref="scrollBootmContainer">
+              <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll"
+                ref="scrollBootmContainer">
                 <vue-office-docx id="print-hz" ref="wordContent"
                   v-if="['docx', 'doc'].includes(documentFileUrl.split('.')[1])" :src="documentFileUrl"
                   style="height: auto;" />
@@ -287,8 +290,8 @@
 
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
-              <upload :objParams="{ replaceBtn: true ,newStyleClass:true}" :atmLimit="999" :filesList="ruleForm.attachList"
-                @returnRes="_returnRes" @returnResDel="_returnResDel">
+              <upload :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999"
+                :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
                 <div class="attach_btn">
                   上传附件
                 </div>
@@ -510,7 +513,7 @@ export default {
       pageRotate: 0,
       relationId: '',
       fileName: '',
-
+      loadingFile: false,
 
     };
   },
@@ -518,7 +521,20 @@ export default {
     if (this.$route.query.id) this.getEditData();
   },
   methods: {
-
+    getNumPages(url) {
+      this.loadingFile = true
+      let loadingTask = pdf.createLoadingTask(url);
+      loadingTask.promise
+        .then((pdf) => {
+          this.pageTotalNum = pdf.numPages;
+          setTimeout(() => {
+            this.loadingFile = false
+          }, 1000)
+        })
+        .catch((err) => {
+          console.error("pdf 加载失败", err);
+        });
+    },
     // 下方滚动翻页
     handleBottomScroll(e) {
       if (this.documentFileUrl.split('.')[1] != 'pdf') return
@@ -592,6 +608,8 @@ export default {
       this.relationId = data.id || data.attachId
       this.pdfscale = 1
       this.documentFileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
+      let isPdf = this.documentFileUrl.split('.')[1] == 'pdf' ? true : false
+      if (isPdf) this.getNumPages(this.documentFileUrl)
       this.documentManageDialog = true
     },
 
@@ -613,7 +631,7 @@ export default {
           const obj = {
             attachId: t.id,
             name: t.fileName,
-            fileUrl:t.fileUrl
+            fileUrl: t.fileUrl
           };
 
           this.ruleForm.attachList.push(obj);
@@ -704,7 +722,7 @@ export default {
 
       if (!key) {
         this.ruleForm.attachList = this.ruleForm.attachList.filter(t => t.attachId != obj.attachId);
-  
+
         // const ls = this.ruleForm.attachList;
         // for (let i = 0; i < ls.length; i++) {
         //   if (ls[i].attachId == obj.attachId) {
