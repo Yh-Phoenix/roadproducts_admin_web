@@ -571,17 +571,19 @@ export default {
           align: "center",
           width: 160,
         },
-        {
-          title: "所属阶段",
-          field: "phaseTypeDesc",
-          align: "center",
-          width: 120,
-        },
+
 
         {
           title: "状态",
           field: "statusDesc",
           slots: { default: "status" },
+          align: "center",
+          fixed: "right",
+          width: 120,
+        },
+        {
+          title: "所属阶段",
+          field: "phaseTypeDesc",
           align: "center",
           fixed: "right",
           width: 120,

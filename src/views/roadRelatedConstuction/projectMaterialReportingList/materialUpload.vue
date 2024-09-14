@@ -102,7 +102,12 @@
 
         <div class="base">
           <div class="title">材料上传</div>
-
+          <div class="tab_list">
+            <div  :class="{ 'active_tab': currentStatus >= t.phaseType }" class="tab"
+              v-for="t in tabList" :key="t.id">
+              {{ t.label }}
+            </div>
+          </div>
 
 
           <!-- 待完善(立项阶段才填报) -->
@@ -219,7 +224,7 @@
             <el-form-item label="附属文件上传" prop="name">
               <upload
                 :objParams="{ replaceBtn: true, newStyleClass: true, rId: `${$route.query.id}_lx_qt`, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
-                :atmLimit="999"  :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
+                :atmLimit="999" :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
                 <div class="attach_btn">
                   上传附件
                 </div>
@@ -235,7 +240,7 @@
           <div class="doc-container">
             <el-form-item label="附属文件上传" prop="name">
               <upload
-                :objParams="{ replaceBtn: true, newStyleClass: true,rId: `${$route.query.id}_ps_qt`, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
+                :objParams="{ replaceBtn: true, newStyleClass: true, rId: `${$route.query.id}_ps_qt`, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
                 :atmLimit="999" :filesList="ruleForm.attachList" @returnRes="_returnRes" @returnResDel="_returnResDel">
                 <div class="attach_btn">
                   上传附件
@@ -318,6 +323,24 @@ export default {
   },
   data() {
     return {
+      tabList: [
+        {
+          label: '立项阶段',
+          id: 1,
+          phaseType: 1,
+        },
+        {
+          label: '评审阶段',
+          id: 2,
+          phaseType: 2,
+        },
+        {
+          label: '许可上传阶段',
+          id: 3,
+          phaseType: 3,
+        },
+      ],
+      currentStatus: 1,
       statusColorArr: ['#ee2626', '#1890ff', '#ffc656', '#ffc656', '#1890ff', '#ffc656', '#ffc656', '#33b388', '#ffc656', '#ffc656', '#33b388'],
       // 是否显示审核按钮
       isShowAuditingBtn: true,
@@ -585,6 +608,7 @@ export default {
       this.ruleForm.servicesAmount = res.data.servicesAmount;
       this.ruleForm.status = res.data.status;
       this.ruleForm.phaseType = res.data.phaseType;
+      this.currentStatus = res.data.phaseType
 
       // 立项阶段
       if (res.data.phaseType == 1) {
@@ -687,7 +711,7 @@ export default {
 
           delete param.attachList
 
-    
+
           const res = await materialSubmit(param);
           if (res.code == 200) {
             this.$message.success("提交成功！");
@@ -1052,6 +1076,57 @@ export default {
   }
 }
 
+.tab_list {
+    width: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    .tab {
+      border-radius: 999px;
+      width: 135px;
+      text-align: center;
+      padding: 4px 0;
+      border: 1px solid #ccc;
+      color: #ccc;
+      position: relative;
+      cursor: pointer;
+
+      &::before {
+        display: inline-block;
+        content: '';
+        width: 95%;
+        height: 2px;
+        background-color: #ccc;
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translate(-111%, -50%);
+      }
+
+      &:first-child {
+        &::before {
+          width: 0px;
+        }
+      }
+
+
+
+
+      &.active_tab {
+        color: #2a82f0;
+        border-color: #2a82f0;
+
+        &::before {
+          background-color: #2a82f0;
+        }
+      }
+
+
+    }
+  }
+
 .title {
   font-size: 14px;
   font-weight: bold;
@@ -1079,6 +1154,8 @@ export default {
     top: 50%;
     transform: translateY(-50%);
   }
+
+
 }
 
 .btn {
