@@ -103,8 +103,7 @@
         <div class="base">
           <div class="title">材料上传</div>
           <div class="tab_list">
-            <div  :class="{ 'active_tab': currentStatus >= t.phaseType }" class="tab"
-              v-for="t in tabList" :key="t.id">
+            <div :class="{ 'active_tab': currentStatus >= t.phaseType }" class="tab" v-for="t in tabList" :key="t.id">
               {{ t.label }}
             </div>
           </div>
@@ -112,9 +111,10 @@
 
           <!-- 待完善(立项阶段才填报) -->
           <el-row style="padding: 15px 25px;">
-            <vxe-grid stripe border resizable auto-resize max-height="730" :columns="columns" :data="table.datas">
-              <template #operation="{ row }">
-                <div style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
+            <vxe-grid stripe border resizable auto-resize max-height="730" :columns="columns" :data="currentDoc">
+              <!-- <template #operation="{ row }">
+                <div
+                  style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
                   <upload :ref="`${row.key}_ref`" :keyId="row.key" :objParams="{ replaceBtn: true, hideList: true }"
                     :atmLimit="999" :filesList="fileKey.doc[row.key]" @returnRes="_returnRes"
                     @returnResDel="_returnResDel">
@@ -122,7 +122,7 @@
                   </upload>
                 </div>
 
-              </template>
+              </template> -->
 
               <template #materialName="{ row }">
                 <p style="display: flex;align-items: center;justify-content: center;"
@@ -325,6 +325,7 @@ export default {
         arr = this.table.datas.filter(t => t.isReview)
         return arr
       }
+      console.log(arr);
       return arr
     }
   },
@@ -587,7 +588,7 @@ export default {
       pageRotate: 0,
       relationId: '',
       fileName: '',
-      detailInfo: {},     
+      detailInfo: {},
       loadingFile: false,
 
     };
@@ -1174,55 +1175,55 @@ export default {
 }
 
 .tab_list {
-    width: 50%;
-    margin: 0 auto 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
+  width: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
 
-    .tab {
-      border-radius: 999px;
-      width: 135px;
-      text-align: center;
-      padding: 4px 0;
-      border: 1px solid #ccc;
-      color: #ccc;
-      position: relative;
-      cursor: pointer;
+  .tab {
+    border-radius: 999px;
+    width: 135px;
+    text-align: center;
+    padding: 4px 0;
+    border: 1px solid #ccc;
+    color: #ccc;
+    position: relative;
+    cursor: pointer;
+
+    &::before {
+      display: inline-block;
+      content: '';
+      width: 95%;
+      height: 2px;
+      background-color: #ccc;
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translate(-111%, -50%);
+    }
+
+    &:first-child {
+      &::before {
+        width: 0px;
+      }
+    }
+
+
+
+
+    &.active_tab {
+      color: #2a82f0;
+      border-color: #2a82f0;
 
       &::before {
-        display: inline-block;
-        content: '';
-        width: 95%;
-        height: 2px;
-        background-color: #ccc;
-        position: absolute;
-        right: 0;
-        top: 50%;
-        transform: translate(-111%, -50%);
+        background-color: #2a82f0;
       }
-
-      &:first-child {
-        &::before {
-          width: 0px;
-        }
-      }
-
-
-
-
-      &.active_tab {
-        color: #2a82f0;
-        border-color: #2a82f0;
-
-        &::before {
-          background-color: #2a82f0;
-        }
-      }
-
-
     }
+
+
   }
+}
 
 .title {
   font-size: 14px;
