@@ -98,7 +98,10 @@ export const connectSocket = () => {
 export const initWebSocket = (host = '') => {
 
     // let currentOrigin = location.origin == 'http://localhost:8088' || location.origin == 'https://sxlc.yicheyilu.com:1181' ? 'wss://sxlc.yicheyilu.com:1181' : 'wss://luchanxcx.sxjkszjt.com:9090'
-    let currentOrigin = location.origin == 'https://luchanxcx.sxjkszjt.com:9090' ? 'wss://luchanxcx.sxjkszjt.com:9090' : 'wss://sxlc.yicheyilu.com:1181'
+
+    let currentOrigin = process.env.NODE_ENV == 'development' ? 'wss://sxlc.yicheyilu.com:1181' : location.origin.replace(/https?/g, 'wss')
+
+    // let currentOrigin = location.origin == 'https://luchanxcx.sxjkszjt.com:9090' ? 'wss://luchanxcx.sxjkszjt.com:9090' : 'wss://sxlc.yicheyilu.com:1181'
     let token = Cookies.get('Admin-Token')
     let url = `${currentOrigin}/prod-api/ws-connect?Authorization=Bearer ${token}`
 
