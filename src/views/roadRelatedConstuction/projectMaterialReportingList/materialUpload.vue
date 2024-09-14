@@ -112,8 +112,17 @@
 
           <!-- 待完善(立项阶段才填报) -->
           <el-row style="padding: 15px 25px;">
-            <vxe-grid stripe border resizable auto-resize :columns="columns" :data="currentDoc">
+            <vxe-grid stripe border resizable auto-resize max-height="730" :columns="columns" :data="table.datas">
+              <template #operation="{ row }">
+                <div style="text-align: center; height: 30px;display: flex;justify-content: center;align-items: center;">
+                  <upload :ref="`${row.key}_ref`" :keyId="row.key" :objParams="{ replaceBtn: true, hideList: true }"
+                    :atmLimit="999" :filesList="fileKey.doc[row.key]" @returnRes="_returnRes"
+                    @returnResDel="_returnResDel">
+                    <el-button type="text">上传</el-button>
+                  </upload>
+                </div>
 
+              </template>
 
               <template #materialName="{ row }">
                 <p style="display: flex;align-items: center;justify-content: center;"
@@ -162,9 +171,7 @@
 
             </vxe-grid>
 
-
-
-            <el-dialog :title="fileName" :visible.sync="documentManageDialog" width="50vw">
+            <el-dialog v-loading="loadingFile" :title="fileName" :visible.sync="documentManageDialog" width="50vw">
               <div style="text-align: center;margin-bottom: 10px;">
                 <el-button type="primary" @click="downloadFn({ id: relationId, fileName })">
                   下载
@@ -580,7 +587,8 @@ export default {
       pageRotate: 0,
       relationId: '',
       fileName: '',
-      detailInfo: {},
+      detailInfo: {},     
+      loadingFile: false,
 
     };
   },
@@ -588,8 +596,97 @@ export default {
     if (this.$route.query.id) this.getEditData();
   },
   methods: {
+    getNumPages(url) {
+      this.loadingFile = true
+      let loadingTask = pdf.createLoadingTask(url);
+      loadingTask.promise
+        .then((pdf) => {
+          this.pageTotalNum = pdf.numPages;
+          setTimeout(() => {
+            this.loadingFile = false
+          }, 1000)
+        })
+        .catch((err) => {
+          console.error("pdf 加载失败", err);
+        });
+    },
+    // 下方滚动翻页
+    handleBottomScroll(e) {
+      if (this.documentFileUrl.split('.')[1] != 'pdf') return
+      const scrollContainer = this.$refs.scrollBootmContainer;
+      if (e.target.scrollTop === 0 && this.pageNum > 1) {
+        this.pageNum = this.pageNum - 1
+        scrollContainer.scrollTo(0, 50);
+      }
+      if (this.pageNum >= this.pageTotalNum) return
+      const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
+      if (bottomOfContainer) {
+        this.pageNum = this.pageNum + 1
+        scrollContainer.scrollTo(0, 50);
+      }
+    },
 
+    // 打印
+    pdfPrintAll() {
+      if (this.documentFileUrl.split('.')[1] == 'pdf') {
+        this.$nextTick(() => {
+          this.$refs.pdf.print()
+        })
+      }
+    },
+    // 放大
+    zoomIn() {
+      if (this.pdfscale > 1.7) return
+      this.pdfscale += 0.1
+    },
+    // 缩小
+    zoomOut() {
+      if (this.pdfscale < 0.7) return
+      this.pdfscale -= 0.1
+    },
+    // 页面顺时针翻转90度。
+    clock() {
+      this.pageRotate += 90
+    },
+    // 页面逆时针翻转90度。
+    counterClock() {
+      this.pageRotate -= 90
+    },
+    // 上一页
+    prePage() {
+      let page = this.pageNum
+      page = page > 1 ? page - 1 : this.pageTotalNum
+      this.pageNum = page
+    },
 
+    // 下一页
+    nextPage() {
+      let page = this.pageNum
+      page = page < this.pageTotalNum ? page + 1 : 1
+      this.pageNum = page
+    },
+
+    // 文档在线预览
+    documentPreview(data) {
+      let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1].toLowerCase())
+      this.pageNum = 1
+      // 除去以上几种文件格式 其他的点击就下载
+      if (!flag) {
+        this.downloadGet(
+          `/roadProducts/attach/download/${data.id || data.attachId}`,
+          (data.fileName || data.name).split('.')[0] + '.' + (data.fileName || data.name).split('.')[1],
+
+        );
+        return
+      }
+      this.fileName = data.fileName || data.name
+      this.relationId = data.id || data.attachId
+      this.pdfscale = 1
+      this.documentFileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
+      let isPdf = this.documentFileUrl.split('.')[1] == 'pdf' ? true : false
+      if (isPdf) this.getNumPages(this.documentFileUrl)
+      this.documentManageDialog = true
+    },
 
     // 点击下载icon 下载文件
     downloadFn(file) {

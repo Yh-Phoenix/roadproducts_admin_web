@@ -1702,10 +1702,16 @@ export default {
 
         webSocketFn() {
 
+            // 不能用window.webSocket 去判断是否有多个  因为是异步的  如果另一个在连接中 也会走下面的连接websocket
+            // if (!window.webSocket) {
 
-            if (!window.webSocket) {
-                this.$connectSocket();
-            }
+                if (!window.isInitWebSocket) {//判断是否已经初始化了
+                    window.isInitWebSocket = true
+                    this.$initWebSocket()
+                } else {
+                    window.isInitWebSocket = undefined
+                }
+            // }
 
 
         },
@@ -2509,7 +2515,7 @@ export default {
 
             const res = await getInWorkVehicleList(obj)
 
-      
+
 
 
             // 没经纬度的过滤

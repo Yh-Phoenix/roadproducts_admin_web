@@ -221,17 +221,26 @@ export default {
     let token = Cookies.get('Admin-Token')
     // let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
     if (token) {
+
+      window.reconnectionNum = 0
       // 初始化推送消息websocket
-      this.$connectSocket();
+      if (!window.isInitWebSocket) {//判断是否已经初始化了
+        window.isInitWebSocket = true
+        this.$initWebSocket()
+      } else {
+        window.isInitWebSocket = undefined
+      }
       this.getUnreadMessages()
 
     }
 
   },
   beforeDestroy() {
+    window.isInitWebSocket = undefined
     window.webSocket.onclose()
   },
   destroyed() {
+    window.isInitWebSocket = undefined
     window.webSocket.onclose()
   },
 

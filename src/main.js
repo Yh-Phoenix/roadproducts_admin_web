@@ -59,7 +59,7 @@ import Print from 'vue-print-nb'
 // 封装消息推送的websocket
 import { initWebSocket } from '@/utils/webSocket/pushMessage'
 // 全局绑定
-Vue.prototype.$connectSocket = initWebSocket;
+Vue.prototype.$initWebSocket = initWebSocket;
 // 引入vue-amap
 import VueAMap from 'vue-amap';
 Vue.use(VueAMap);
