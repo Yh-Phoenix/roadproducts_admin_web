@@ -339,7 +339,7 @@
         <vue-office-pdf v-if="fileUrl.split('.')[1] == 'pdf'" style="height: 80vh;" :src="fileUrl" />
       </div>
     </el-dialog> -->
-    <el-dialog :title="fileObj.name" :visible.sync="perviewFile" width="50vw">
+    <el-dialog v-loading="loadingFile" :title="fileObj.name" :visible.sync="perviewFile" width="50vw">
       <div style="text-align: center;margin-bottom: 10px;">
         <el-button type="primary" @click="downloadFn">
           下载
@@ -364,7 +364,7 @@
           pageTotalNum }}
         </div>
       </div>
-      <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
+      <div  :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
         <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
           :src="fileUrl" style="height: auto;" />
         <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx' || fileUrl.split('.')[1] == 'xls'"
@@ -408,6 +408,7 @@ export default {
       pageNum: 1,
       pageTotalNum: 1,
       pageRotate: 0,
+      loadingFile:false,
       // 下载文件对象
       fileObj: {
         id: null,
@@ -675,13 +676,28 @@ export default {
     // },
     // 在线预览
     handlePreviewDoc(id, url, name) {
-      console.log(id);
       this.pageNum = 1
       this.fileObj.id = id
       this.fileObj.name = name
       this.fileUrl = process.env.VUE_APP_BASE_API + url
       this.pdfscale = 1
       this.perviewFile = true
+      let isPdf = this.fileUrl.split('.')[1] == 'pdf' ? true : false
+      if (isPdf) this.getNumPages(this.fileUrl)
+    },
+    getNumPages(url) {
+      this.loadingFile = true
+      let loadingTask = pdf.createLoadingTask(url);
+      loadingTask.promise
+        .then((pdf) => {
+          this.pageTotalNum = pdf.numPages;
+          setTimeout(() => {
+            this.loadingFile = false
+          }, 1000)
+        })
+        .catch((err) => {
+          console.error("pdf 加载失败", err);
+        });
     },
     async getData() {
       this.attachDocList = []
@@ -754,7 +770,7 @@ export default {
       })
       //  许可材料编号改为索引值
       if (this.active >= 4) {
-        this.licenseList.map((item, i) => {
+        this.licenseList?.map((item, i) => {
           item.index = i + 1
         })
       }
