@@ -1896,7 +1896,7 @@ export default {
 
 
             if (!window.webSocket) {
-                this.$connectSocket();
+                this.$initWebSocket();
             }
 
 

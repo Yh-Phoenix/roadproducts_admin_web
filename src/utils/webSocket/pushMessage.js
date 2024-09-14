@@ -1,7 +1,5 @@
 import Cookies from "js-cookie";
 import store from "@/store";
-import { Notification } from 'element-ui';
-import vue from 'vue'
 import { getMessageNoticeNum } from '@/api/common'
 
 //创建websocket连接
@@ -10,7 +8,6 @@ export const connectSocket = () => {
     /*建立连接*/
     pushMessageWebSocket.onopen = evt => {
         // console.log("webSocket连接成功");
-
 
         let json = JSON.stringify({ type: 'ping' });
 
@@ -34,6 +31,10 @@ export const connectSocket = () => {
         store.commit('setSendTimer', null)
         if (evt && evt.code != 1000) {
             // console.log("webSocket连接异常关闭,evt=>", evt);
+            // 重连超过三次就不继续连接
+            if (window.reconnectionNum > 3) {
+                return
+            }
             reconnection()
             return
         }
@@ -55,7 +56,7 @@ export const connectSocket = () => {
             console.log(store.state.user);
 
             // 如果发布人是当前账号就不推送弹窗
-            if (data.data.fromUser.userId==store.state.user.userInfo.userId) {
+            if (data.data.fromUser.userId == store.state.user.userInfo.userId) {
                 return
             }
 
@@ -98,7 +99,10 @@ export const connectSocket = () => {
 export const initWebSocket = (host = '') => {
 
     // let currentOrigin = location.origin == 'http://localhost:8088' || location.origin == 'https://sxlc.yicheyilu.com:1181' ? 'wss://sxlc.yicheyilu.com:1181' : 'wss://luchanxcx.sxjkszjt.com:9090'
-    let currentOrigin = location.origin == 'https://luchanxcx.sxjkszjt.com:9090' ? 'wss://luchanxcx.sxjkszjt.com:9090' : 'wss://sxlc.yicheyilu.com:1181'
+
+    let currentOrigin = process.env.NODE_ENV == 'development' ? 'wss://sxlc.yicheyilu.com:1181' : location.origin.replace(/https?/g, 'wss')
+
+    // let currentOrigin = location.origin == 'https://luchanxcx.sxjkszjt.com:9090' ? 'wss://luchanxcx.sxjkszjt.com:9090' : 'wss://sxlc.yicheyilu.com:1181'
     let token = Cookies.get('Admin-Token')
     let url = `${currentOrigin}/prod-api/ws-connect?Authorization=Bearer ${token}`
 
@@ -116,17 +120,22 @@ export const initWebSocket = (host = '') => {
 
 // 异常断开连接方法
 const reconnection = () => {
+    window.reconnectionNum += 1
 
     if (window.pushMessageWebSocket) {
         pushMessageWebSocket.onclose()
         window.pushMessageWebSocket == undefined
     }
-    // console.log('webSocket重连中');
 
     let timeout = 5000
-    let timeoutObj = null
-    timeoutObj = setTimeout(function () {
+    // let timeoutObj = null
+    // timeoutObj = setTimeout(function () {
+    //     initWebSocket() //这里重新创建 websocket 对象并赋值
+    //     timeoutObj = null
+    // }, timeout)
+
+    console.log('重连中');
+    setTimeout(function () {
         initWebSocket() //这里重新创建 websocket 对象并赋值
-        timeoutObj = null
     }, timeout)
 }
