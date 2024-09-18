@@ -242,7 +242,7 @@
           </div>
         </el-col>
 
-        
+
       </el-row>
 
       <div v-for="item in detailInfo.childList" :key="item.id">
@@ -542,7 +542,7 @@
         </ul>
       </div>
 
-      <el-table v-if="detailInfo.patrolType != 1 && oldData.remark != '导入'" :data="detailInfo.childList"
+      <!-- <el-table v-if="detailInfo.patrolType != 1 && oldData.remark != '导入'" :data="detailInfo.childList"
         style="width: 96%; margin: 0 30px">
         <el-table-column label="基础信息" align="center">
           <el-table-column prop="name" label="巡查内容" align="center">
@@ -589,6 +589,17 @@
           <el-table-column prop="troubleCarHandling" label="故障车情况" align="center">
             <template slot-scope="scope">
               <span>{{ isAbnormal(scope.row.nodeList, 3) }}</span>
+            </template>
+          </el-table-column>
+        </el-table-column>
+      </el-table> -->
+
+      <el-table v-if="detailInfo.patrolType != 1 && oldData.remark != '导入'" :data="detailInfo.childList"
+        style="width: 96%; margin: 0 30px">
+        <el-table-column label="基础信息" align="center">
+          <el-table-column :label="t.label" align="center" v-for="(t, i) in basicsData" :key="i">
+            <template slot-scope="scope">
+              {{ t.text }}
             </template>
           </el-table-column>
         </el-table-column>
@@ -662,7 +673,7 @@
 
             <el-table-column label="处理前照片" align="center">
               <template slot-scope="scope">
-                <el-image v-for="(item, index) in scope.row.fileList.filter(t=>t.remark=='before')" :key="index"
+                <el-image v-for="(item, index) in scope.row.fileList.filter(t => t.remark == 'before')" :key="index"
                   style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl"
                   :preview-src-list="[...(src + item.fileUrl)]">
                 </el-image>
@@ -671,7 +682,7 @@
 
             <el-table-column label="处理后照片" align="center">
               <template slot-scope="scope">
-                <el-image v-for="(item, index) in scope.row.fileList.filter(t=>t.remark=='after')" :key="index"
+                <el-image v-for="(item, index) in scope.row.fileList.filter(t => t.remark == 'after')" :key="index"
                   style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl"
                   :preview-src-list="[...(src + item.fileUrl)]">
                 </el-image>
@@ -834,6 +845,7 @@ import { fallbackInformation } from '@/api/clearanceRescue/index.js'
 import { searchStory } from "@/api/home.js";
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 export default {
+  dicts: ['patrol_type_v1'],
   components: { VideoPreview },
   data() {
     return {
@@ -899,12 +911,20 @@ export default {
         status: 4,
         spyj: "",
       },
+      // 巡查基础数据表格
+      basicsData: [
+        {
+          label: '基础信息',
+          text: '状态'
+        }
+      ],
     };
   },
   mounted() {
     this.edit = this.$route.query.type == "edit" ? true : false;
     this.info = this.$route.query.type == "info" ? true : false;
     this.getData();
+    console.log(this.dict.type.patrol_type_v1);
   },
   methods: {
 
@@ -1032,11 +1052,35 @@ export default {
       const id = this.$route.query.id;
 
       const res = await gettReportRoadInfo(id);
+   
+
       // console.log(res);
       res.data.childList?.forEach((item) => {
         item.name = "状态";
       });
       res.data.childList?.[0].nodeList?.forEach((item, index) => {
+
+        // <处理 巡查记事-基础信息表格 (2024.09.18)
+        this.dict.type.patrol_type_v1.forEach((t) => {
+          let text = '正常'
+          // 天气单独处理-默认值
+          if (t.value == 11) {
+            text = res.data.childList?.[0]?.weatherName
+          }
+          if (item.patrolType == t.value) {
+            text = '有异常'
+            // 天气单独处理
+            if (t.value == 11) {
+              text = item.weatherName
+            }
+
+          }
+          this.basicsData.push({
+            label: t.label,
+            text
+          })
+        })
+        // />
 
         let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + '-k' + item.endLocationKm + '+' + item.endLocationM : item.mileageDesc
 
