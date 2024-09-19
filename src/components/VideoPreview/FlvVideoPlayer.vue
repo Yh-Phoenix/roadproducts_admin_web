@@ -79,7 +79,8 @@ export default {
           referrerPolicy: 'Unsafe URL',
           enableWorker: true, // 启用 Web Worker
           enableStashBuffer: true, // 启用缓存策略
-          lazyLoad: true
+          lazyLoad: true,
+          hasAudio:true
       });
       flvPlayer.attachMediaElement(videoElement);
       flvPlayer.load();
