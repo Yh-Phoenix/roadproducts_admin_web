@@ -1,4 +1,4 @@
-  <!-- 桥梁列表 -->
+<!-- 桥梁列表 -->
 <template>
   <div>
     <!-- 表格数据 -->
@@ -27,16 +27,19 @@
 
       <slot></slot>
       <el-row style="padding: 40px 0 20px;">
-        <el-button  @click="setAdd" icon="el-icon-plus" type="primary" v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
-        </el-row>
+        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
+          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+      </el-row>
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
-        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas" class="mytable-scrollbar">
-        <template #optionMidLineKmLevel="{ row }" >
+        :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas"
+        class="mytable-scrollbar">
+        <template #optionMidLineKmLevel="{ row }">
           {{ renText(row.midLineKmLevel, row.midLineMLevel) }}
         </template>
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
+          <el-button type="text" @click="handleDetail(row)"
+            v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
           <el-button type="text" @click="handleDel(row)" v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
         </template>
@@ -377,8 +380,13 @@ export default {
     }
     this.typeList = this.list
     // 二级列表默认选择第一个
-    // this.roadTypeName = this.list[0]?.label
-    // this.roadTypeCode = this.list[0]?.id
+    this.roadTypeName = this.list?.[0]?.label
+    this.roadTypeCode = this.list?.[0]?.id
+
+    // 三级列表默认选第一个
+    this.levelLabel = this.list?.[0].children?.[0].label
+    this.levelLabel && this.setThirdLabel(this.levelLabel)
+
     // this.formInline.relationId = this.list[0]?.id
 
     // console.log(this.list);
@@ -434,6 +442,9 @@ export default {
       ]
 
     })
+  },
+  mounted() {
+
   },
   methods: {
 
@@ -598,5 +609,4 @@ export default {
     background-color: #fff;
   }
 }
-
 </style>

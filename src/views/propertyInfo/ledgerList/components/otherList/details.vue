@@ -57,18 +57,18 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <!-- <el-col :span="9">
+            <el-col :span="9">
               <el-form-item label="路产保护中队：" prop="orgId">
                 <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="otherCascader" :key="cascaderKey"
                   :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                  expand-trigger="hover"></el-cascader> -->
+                  expand-trigger="hover"></el-cascader> 
                 <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
 
                 <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select>  -->
-              <!-- </el-form-item></el-col> -->
+          </el-form-item></el-col>
           </el-row>
         </div>
 
