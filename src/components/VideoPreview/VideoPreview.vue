@@ -231,6 +231,7 @@ export default {
 
       // 获取监控点的indexCode
       let res = await getChannels(this.rowMap.vehcli);
+
       // console.log(res);
       // let ls = res?.data?.list;
       this.indexCodeList = res?.data;
@@ -249,6 +250,32 @@ export default {
       if (ls.length <= 0) {
         return
       }
+
+
+      // 迭代监控点列表
+      ls.forEach((cameraIndexCode, index) => {
+        let streamMode = 0; // 主子码流标识：0-主码流，1-子码流
+        let ezvizDirect = 0; // 主子码流标识：0-主码流，1-子码流
+        let transMode = 1; // 传输协议：0-UDP，1-TCP
+        let cascade = 1; // 传输协议：0-UDP，1-TCP
+        let gpuMode = 0; // 是否启用GPU硬解，0-不启用，1-启用
+        let wndId = index; // 播放窗口序号，根据索引设置
+
+        oWebControl.JS_RequestInterface({
+          funcName: "startPreview",
+          argument: JSON.stringify({
+            cameraIndexCode: cameraIndexCode.trim(), // 监控点编号，去除多余空格
+            streamMode: streamMode, // 主子码流标识
+            transMode: transMode, // 传输协议
+            gpuMode: gpuMode, // 是否开启GPU硬解
+            wndId: wndId + 1, // 窗口序号
+            ezvizDirect: ezvizDirect, // 可指定播放窗口
+            cascade: cascade, // 可指定播放窗口
+          }),
+        });
+      })
+
+      return
       // console.log("实时");
       let cameraIndexCode = ls[0]; //获取输入的监控点编号值，必填
 
@@ -441,6 +468,55 @@ export default {
     cbIntegrationCallBack(oData) {
       // showCBInfo(JSON.stringify(oData.responseMsg));
       console.log(oData.responseMsg);
+
+      // 改变视频布局时
+      if (oData.responseMsg.msg.layout == "2x2") {
+
+        new Promise((res, rej) => {
+          // 停止当前播放的视频
+          this.indexCodeList.forEach((cameraIndexCode, index) => {
+            let wndId = index + 1; // 假设窗口序号从 1 开始
+            oWebControl.JS_RequestInterface({
+              funcName: "stopPreview",
+              argument: JSON.stringify({
+                cameraIndexCode: cameraIndexCode.trim(), // 监控点编号
+                wndId: wndId, // 窗口序号
+              }),
+            });
+
+            if (index == this.indexCodeList.length - 1) {
+              res()
+            }
+
+          });
+        }).then(res => {
+          // 重新播放视频
+          this.indexCodeList.forEach((cameraIndexCode, index) => {
+            let streamMode = 0; // 主子码流标识：0-主码流，1-子码流
+            let ezvizDirect = 0; // 主子码流标识：0-主码流，1-子码流
+            let transMode = 1; // 传输协议：0-UDP，1-TCP
+            let cascade = 1; // 传输协议：0-UDP，1-TCP
+            let gpuMode = 0; // 是否启用GPU硬解，0-不启用，1-启用
+            let wndId = index; // 播放窗口序号，根据索引设置
+
+            oWebControl.JS_RequestInterface({
+              funcName: "startPreview",
+              argument: JSON.stringify({
+                cameraIndexCode: cameraIndexCode.trim(), // 监控点编号，去除多余空格
+                streamMode: streamMode, // 主子码流标识
+                transMode: transMode, // 传输协议
+                gpuMode: gpuMode, // 是否开启GPU硬解
+                wndId: wndId + 1, // 窗口序号
+                ezvizDirect: ezvizDirect, // 可指定播放窗口
+                cascade: cascade, // 可指定播放窗口
+              }),
+            });
+          })
+        })
+
+
+
+      }
     },
     // 初始化
     init(callback) {
