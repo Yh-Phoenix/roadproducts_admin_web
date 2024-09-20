@@ -216,7 +216,7 @@ import {
     getDeptListByUser,
     getDepartmentList,
 } from "@/api/common.js";
-import { getOrderList, orderCancel, getOrderDatails,removeOrder } from "../api/index"
+import { getOrderList, orderCancel, getOrderDatails, removeOrder } from "../api/index"
 const ClearanceRescueOrder = () => import("../components/clearanceRescueOrder/index.vue");
 const RoadSecurityOrder = () => import("../components/roadSecurityOrder/index.vue");
 const RoadSecurityNoIssuance = () => import("../components/roadSecurityOrder/noIssuance.vue");
@@ -228,7 +228,7 @@ export default {
     components: { ClearanceRescueOrder, RoadSecurityOrder, RoadSecurityNoIssuance, AddClearanceRescue, AddroadSecurity },
     data() {
         return {
-            user:{},
+            user: {},
             // 状态 1-待签发、2-执行中、3-已完结（所有工单提交审核）、4-已撤单、5-撤单待确认（等待TIMS确认）
             statusList: [
                 {
@@ -396,7 +396,9 @@ export default {
             detailInfo: {}
         };
     },
-
+    activated() {
+        this.getData();
+    },
     mounted() {
         this.user = this.$store.getters.userInfo;
         this.getDptData()
@@ -409,22 +411,22 @@ export default {
 
     methods: {
         // 取消调度任务
-        cancelOrder(e){
+        cancelOrder(e) {
             this.$confirm('确定要取消该调度任务吗', "提示", {
                 confirmButtonText: "确定",
                 cancelButtonText: "取消",
                 type: "warning",
-            }).then(res=>{
-               removeOrder({orderId:e.orderId}).then(i =>{
-                if(i.code ==200) {
-                this.$message({
-                  message: i.msg,
-                  type: "success",
-                });
-                this.getData()
-               }
-               })
-            }).catch(reason=>{})
+            }).then(res => {
+                removeOrder({ orderId: e.orderId }).then(i => {
+                    if (i.code == 200) {
+                        this.$message({
+                            message: i.msg,
+                            type: "success",
+                        });
+                        this.getData()
+                    }
+                })
+            }).catch(reason => { })
         },
         // 部门级联选择器
         handleChange(ids) {

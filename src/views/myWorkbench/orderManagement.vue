@@ -13,6 +13,7 @@
 import OrderList from './components/orderList.vue';
 import ActiveName from './components/addressBook.vue'
 export default {
+    name: 'OrderManagement',
     components: { OrderList, ActiveName },
     data() {
         return {

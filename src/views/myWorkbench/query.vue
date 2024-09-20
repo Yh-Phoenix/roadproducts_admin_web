@@ -157,6 +157,7 @@ import { listParentOrder, orderCancel, getOrderDatails } from "./api/index"
 
 
 export default {
+    name: 'OrderQuery',
     dicts: ["qzjy_qzlx", "source_type"],
     data() {
         return {
@@ -326,6 +327,11 @@ export default {
             onDuty: false,
             detailInfo: {}
         };
+    },
+
+    activated() {
+
+        this.getData();
     },
 
     mounted() {

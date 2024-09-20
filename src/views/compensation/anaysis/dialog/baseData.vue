@@ -66,7 +66,7 @@
             <div class="content_right">
                 <div class="content_title">具体明细</div>
                 <el-table :data="tableData" style="width: 100%" :span-method="objectSpanMethod">
-                    <el-table-column prop="order" label="序号" align="center">
+                    <el-table-column prop="order" label="序号" align="center" width="50">
                     </el-table-column>
                     <el-table-column prop="companyName" label="公司名称" align="center">
                     </el-table-column>
@@ -89,7 +89,9 @@
                         </el-table-column>
                     </el-table-column>
                     <el-table-column label="赔付情况" align="center">
-                        <el-table-column prop="totalAmount" label="应收总金额 (万元)" align="center">
+                        <el-table-column prop="totalAmount" label="路产损失总金额 (万元)" align="center">
+                        </el-table-column>
+                        <el-table-column prop="ysAmount" label="应收总金额 (万元)" align="center">
                         </el-table-column>
                         <el-table-column prop="ssAmount" label="已赔付总金额 (万元)" align="center">
                         </el-table-column>
@@ -106,7 +108,7 @@
                         <el-table-column prop="hfRate" label="路产恢复率 (%)" align="center">
                         </el-table-column>
                     </el-table-column>
-                    <el-table-column prop="" label="操作" align="center">
+                    <el-table-column prop="" label="操作" align="center" width="50">
                         <template slot-scope="scope" >
                             <el-button @click="handleDetail(scope.row)" type="text" size="small" v-if="scope.row.order !='还贷性小计' && scope.row.order !='还贷性小计'&& scope.row.order !='总计'">详情</el-button>
                         </template>
@@ -275,6 +277,7 @@ export default {
 
     .content_right {
         margin-left: 16px;
+        flex: 1;
     }
 
     .content_title {
