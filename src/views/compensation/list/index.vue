@@ -553,8 +553,15 @@ export default {
           showOverflow:true
         },
         {
-          title: "应收金额(元)",
+          title: "路产损失总金额(元)",
           field: "claimAmount",
+          align: "center",
+          width: 120,
+          showOverflow:true
+        },
+        {
+          title: "应收金额(元)",
+          field: "receivableAmount",
           align: "center",
           width: 120,
           showOverflow:true
@@ -1095,9 +1102,10 @@ export default {
       const sum = await getRoadClaimTotal(param)
 
       this.footerData[0][3] = sum.data.totalCnt + '起事件'
-      this.footerData[0][10] = sum.data.ysTotalAmt
-      this.footerData[0][11] = sum.data.ssTotalAmt
-      this.footerData[0][12] = sum.data.wsTotalAmt
+      this.footerData[0][10] = sum.data.totalAmt
+      this.footerData[0][11] = sum.data.ysTotalAmt
+      this.footerData[0][12] = sum.data.ssTotalAmt
+      this.footerData[0][13] = sum.data.wsTotalAmt
       this.table.loading = false;
 
       this.isMyView = false

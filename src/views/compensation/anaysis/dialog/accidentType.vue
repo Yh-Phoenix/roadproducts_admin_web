@@ -135,7 +135,7 @@ export default {
 
             this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
             const res = await accidentTypeList({ ...param })
-            res.data = res.data.sort((a,b) =>b.count - a.count)
+            // res.data = res.data.sort((a,b) =>b.count - a.count)
             this.tableData = res.data
             this.loading = false
         },
