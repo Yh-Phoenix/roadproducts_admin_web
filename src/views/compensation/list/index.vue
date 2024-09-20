@@ -686,9 +686,9 @@ export default {
   },
   activated() {
     this.getParams()
-    if (!this.flag) {
+    // if (!this.flag) {
       this.getData();
-    }
+    // }
   },
   methods: {
     getParams() {
@@ -713,24 +713,25 @@ export default {
           this.year = null
         }
         this.formInline = { ...filteredObj, ...this.$route.query, statusList: this.$route.query?.statusList?.split(',') || [this.$route.query.status] }
-      } else if (!['compensationDetails'].includes(this.fromRouterName)) {
-        this.formInline = {
-          companyId: null,
-          orgId: null,
-          accidentRoadId: null,
-          reviewStatus: null,
-          completeStatus: null,
-          timeType: null,
-          statDateStr: null,
-          statusList: null,
-          accidentType: null,
-          createBy: undefined,
-          optReturn: undefined,
-          beginTime: undefined,
-          endTime: undefined
-        }
-        this.year = moment(new Date()).format('yyyy')
-      }
+      } 
+      // else if (!['compensationDetails'].includes(this.fromRouterName)) {
+      //   this.formInline = {
+      //     companyId: null,
+      //     orgId: null,
+      //     accidentRoadId: null,
+      //     reviewStatus: null,
+      //     completeStatus: null,
+      //     timeType: null,
+      //     statDateStr: null,
+      //     statusList: null,
+      //     accidentType: null,
+      //     createBy: undefined,
+      //     optReturn: undefined,
+      //     beginTime: undefined,
+      //     endTime: undefined
+      //   }
+      //   this.year = moment(new Date()).format('yyyy')
+      // }
     },
     // 工单状态改变
     changeStatus(v) {

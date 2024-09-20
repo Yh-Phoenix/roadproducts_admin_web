@@ -528,9 +528,9 @@ export default {
   },
   activated() {
     this.getParams()
-    if (!this.flag) {
+    // if (!this.flag) {
       this.getData();
-    }
+    // }
   },
   methods: {
 
@@ -558,28 +558,29 @@ export default {
         }
 
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
-      } else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
-        this.formInline = {
-          timeType: 'MONTH',
-          companyId: "",
-          orgId: "",
-          status: "",
-          isComplete: null,
-          patrolRoadId: "",
-          beginCreateTime: undefined,
-          endCreateTime: undefined,
-          // 巡查日期-开始
-          patrolBeginTime: undefined,
-          // 巡查日期-结束
-          patrolEndTime: undefined,
-          patrolNub: "",
-          createBy: undefined,
-          optReturn: undefined,
-          createBeginTime: undefined,
-          createEndTime: undefined,
-          statusList: undefined
-        }
       }
+      //  else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
+      //   this.formInline = {
+      //     timeType: 'MONTH',
+      //     companyId: "",
+      //     orgId: "",
+      //     status: "",
+      //     isComplete: null,
+      //     patrolRoadId: "",
+      //     beginCreateTime: undefined,
+      //     endCreateTime: undefined,
+      //     // 巡查日期-开始
+      //     patrolBeginTime: undefined,
+      //     // 巡查日期-结束
+      //     patrolEndTime: undefined,
+      //     patrolNub: "",
+      //     createBy: undefined,
+      //     optReturn: undefined,
+      //     createBeginTime: undefined,
+      //     createEndTime: undefined,
+      //     statusList: undefined
+      //   }
+      // }
     },
     // 任务状态改变
     statusChange() {

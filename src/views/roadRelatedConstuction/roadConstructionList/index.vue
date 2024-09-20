@@ -601,6 +601,10 @@ export default {
       fallbackAuthority: false
     };
   },
+  // 路由被keep-alive缓存时 返回该页面触发
+  activated() {
+      this.getData();
+  },
   mounted() {
     // admin或者大队长显示回退按钮
     this.$store.state.user.roles.map(t => {

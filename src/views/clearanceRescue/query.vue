@@ -1063,9 +1063,9 @@ export default {
     //   this.formInline.status =  undefined
     //   this.getData()
     // }
-    if (!this.flag) {
+    // if (!this.flag) {
       this.getData();
-    }
+    // }
   },
   methods: {
 
@@ -1115,29 +1115,30 @@ export default {
         }
 
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
-      } else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
-        this.formInline = {
-          timeType: 'MONTH',
-          companyId: "",
-          orgId: "",
-          roadId: "",
-          wreckerNumber: "",
-          clearingVehicle: "",
-          qzdate: "",
-          status: "",
-          isEmptyDriving: "",
-          isChargeFees: "",
-          departureBeginTime: null,
-          departureEndTime: null,
-          createBy: undefined,
-          optReturn: undefined,
-          createBeginTime: undefined,
-          createEndTime: undefined,
-          statusList: [],
-          qzlxType: undefined,
-          isMendData: undefined,
-        }
       }
+      //  else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
+      //   this.formInline = {
+      //     timeType: 'MONTH',
+      //     companyId: "",
+      //     orgId: "",
+      //     roadId: "",
+      //     wreckerNumber: "",
+      //     clearingVehicle: "",
+      //     qzdate: "",
+      //     status: "",
+      //     isEmptyDriving: "",
+      //     isChargeFees: "",
+      //     departureBeginTime: null,
+      //     departureEndTime: null,
+      //     createBy: undefined,
+      //     optReturn: undefined,
+      //     createBeginTime: undefined,
+      //     createEndTime: undefined,
+      //     statusList: [],
+      //     qzlxType: undefined,
+      //     isMendData: undefined,
+      //   }
+      // }
     },
     // 取消修改清障救援费用
     cancelChangeFree() {
