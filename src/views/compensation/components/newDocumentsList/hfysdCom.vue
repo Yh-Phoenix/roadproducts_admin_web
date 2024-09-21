@@ -41,7 +41,7 @@
                     <td colspan="2">质量</td>
                     <td colspan="2">备注</td>
                 </tr>
-                <tr v-if="dataObj.baseData && !dataObj.baseData.lossesInfoList">
+                <tr v-if="!dataObj.acceptanceList">
                     <td colspan="3"></td>
                     <td colspan="1"></td>
                     <td colspan="1"></td>
@@ -50,7 +50,7 @@
                     <td colspan="2"></td>
                     <td colspan="2"></td>
                 </tr>
-                    <tr v-else v-for="(item, index) in lossesInfoList" :key="index" >
+                    <tr v-else v-for="(item, index) in dataObj.acceptanceList" :key="index" >
                         <td colspan="3">{{ item.name || '' }}</td>
                         <td colspan="1">{{ item.unit || '' }}</td>
                         <td colspan="1">{{ item.count || '' }}</td>
