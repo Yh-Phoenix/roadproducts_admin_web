@@ -979,6 +979,7 @@ export default {
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
       this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
+      this.setZDID(this.ruleForm.companyId )
     },
   },
 };
