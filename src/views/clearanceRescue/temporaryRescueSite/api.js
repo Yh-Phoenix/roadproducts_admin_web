@@ -46,8 +46,8 @@ export function inertRescuePointHoliday(data = {}) {
     })
 }
 
-//新增清障救援点假期
-export function inertRescuePointHoliday(data = {}) {
+//修改清障救援点假期
+export function updateRescuePointHoliday(data = {}) {
     return request({
         url: `/roadProducts/rescuePointHoliday/updateRescuePointHoliday`,
         method: 'PUT',
