@@ -13,8 +13,10 @@
     size: { width: 40, height: 50 },
   }" :offset="{ width: 2, height: -18 }"></bm-marker>
 
-      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition"
-        :show="(carPosition || Boolean(endPosition.lng)) && isShowTooltip">
+      <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition"
+        :show="(carPosition || Boolean(endPosition.lng)) && isShowTooltip"> -->
+      <bm-info-window :offset="{ width: 0, height: -28 }" :position="baiduMap.center"
+        :show="info.type">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
@@ -348,7 +350,7 @@ export default {
 
     this.info.devicePlatformDesc = this.$route.query?.devicePlatformDesc || ''
     this.info.devicePlatform = this.$route.query?.devicePlatform || ''
-    
+
 
     this.getInWorkOrder();
     if (this.$route.query.status) {
@@ -414,8 +416,8 @@ export default {
           // })
 
           // devicePlatform 如果是通过首页的【查看进行中工单】按钮点击进来的  则不会传devicePlatform   只会在点击左边车辆列表时才获取  所以需要拿this.info.devicePlatform
-          info.devicePlatform =  this.info.devicePlatform || ''
-          info.devicePlatformDesc =  this.info.devicePlatformDesc || ''
+          info.devicePlatform = this.info.devicePlatform || ''
+          info.devicePlatformDesc = this.info.devicePlatformDesc || ''
           info.id = data.id
           this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
           this.show = true
@@ -426,7 +428,7 @@ export default {
         }
       )
       if (!this.isShow) {
-        this.getPoition({vehicleNum: this.carData.patrolNub, relationId: data, pageSize: 5000 })
+        this.getPoition({ vehicleNum: this.carData.patrolNub, relationId: data, pageSize: 5000 })
       } else {
         this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
       }
@@ -478,8 +480,8 @@ export default {
           // })
 
           // devicePlatform 如果是通过首页的【查看进行中工单】按钮点击进来的  则不会传devicePlatform   只会在点击左边车辆列表时才获取  所以需要拿this.info.devicePlatform
-          info.devicePlatform =  this.info.devicePlatform || ''
-          info.devicePlatformDesc =  this.info.devicePlatformDesc || ''
+          info.devicePlatform = this.info.devicePlatform || ''
+          info.devicePlatformDesc = this.info.devicePlatformDesc || ''
 
 
 
@@ -491,7 +493,7 @@ export default {
           this.info = info
 
           if (!this.isShow) {
-            this.getPoition({vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000 })
+            this.getPoition({ vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000 })
           } else {
             this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000 })
           }
