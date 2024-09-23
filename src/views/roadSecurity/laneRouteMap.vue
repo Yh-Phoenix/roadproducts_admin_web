@@ -15,7 +15,7 @@
 
       <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition"
         :show="(carPosition || Boolean(endPosition.lng)) && isShowTooltip"> -->
-      <bm-info-window :offset="{ width: 0, height: -28 }" :position="baiduMap.center"
+      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition || baiduMap.center"
         :show="info.type">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
