@@ -24,7 +24,8 @@
             :columns="columns" :data="table.datas">
             <template #statusStr="{ row }">
                 <span v-if="row.status == 1">已提交</span>
-                <span v-else @click="changeCompanyHoliday(row)" style="color: #1890ff;cursor: pointer;">未提交</span>
+                <span v-else-if="row.status == 0 && isHasSubmit" @click="changeCompanyHoliday(row)" style="color: #1890ff;cursor: pointer;">未提交</span>
+                <span v-else-if="row.status == 0 && !isHasSubmit">未提交</span>
             </template>
 
             <template #option="{ row }">
@@ -38,9 +39,10 @@
 import { listCompanyHoliday, submitCompanyHoliday } from "./api.js"
 import { deepClone } from '@/utils/utils.js'
 export default {
-    name:'CompanyList',
+    name: 'CompanyList',
     data() {
         return {
+            isHasSubmit:false,
             formInline: {
                 companyId: undefined,
                 status: undefined,
@@ -109,8 +111,12 @@ export default {
     },
 
     mounted() {
-
         this.getData()
+        let permissions = this.$store.state.user.permissions
+        if (permissions.includes("*:*:*") || permissions.includes("*") || permissions.includes('clearanceRescue:temporaryRescueSite:companyList')) {
+            // 是否有提交权限
+            this.isHasSubmit = true
+        }
     },
 
     methods: {
