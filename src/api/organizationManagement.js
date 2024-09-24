@@ -235,4 +235,12 @@ export function getStatPerson(data) {
   })
 }
 
+// 组织机构管理-机构管理-机构信息统计
+export function statCompanyInfo(data) {
+  return request({
+    url: `/orgManager/count/statCompanyInfo`,
+    method: 'post',
+    data: data
+  })
+}
 
