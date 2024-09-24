@@ -190,6 +190,13 @@
 
           </el-row>
 
+          <el-row v-if="ruleForm.type == 6">
+            <el-col :span="12">
+              <el-form-item label="具体类型：" prop="typeDesc">
+                <el-input style="width: 217px !important;" v-model="ruleForm.typeDesc" placeholder="请输入"></el-input>
+              </el-form-item>
+            </el-col>
+          </el-row>
 
           <el-row>
             <el-col :span="12">
@@ -380,6 +387,7 @@ export default {
         projectName: [{ required: true, message: "请填写", trigger: "blur" }],
         buildOrgName: [{ required: true, message: "请填写", trigger: "blur" }],
         place: [{ required: true, message: "请填写", trigger: "blur" }],
+        typeDesc: [{ required: true, message: "请填写", trigger: "blur" }],
         constructOrgName: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
