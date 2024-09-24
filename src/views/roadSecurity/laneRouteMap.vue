@@ -15,8 +15,8 @@
 
       <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition"
         :show="(carPosition || Boolean(endPosition.lng)) && isShowTooltip"> -->
-      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition || baiduMap.center"
-        :show="info.type">
+      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || (endPosition.lng && endPosition.lat) || baiduMap.center"
+        :show="[1,2].includes(Number(info.type))">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
@@ -65,7 +65,8 @@
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>设备平台：{{
       info.devicePlatformDesc }}
           </div>
-          <div style="padding:0 12px 4px;text-align:left;" v-if="carPosition && carPosition.lng">
+          <!-- v-if="carPosition && carPosition.lng" -->
+          <div style="padding:0 12px 4px;text-align:left;" >
             <img src="@/assets/shipin.png" @click="openVideoView(info)"
               style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
           </div>
