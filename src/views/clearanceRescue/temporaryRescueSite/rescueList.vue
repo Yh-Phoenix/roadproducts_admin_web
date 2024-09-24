@@ -50,14 +50,14 @@
                 :rules="rules">
 
                 <el-row>
-                    <el-col :span="12">
+                    <!-- <el-col :span="12">
                         <el-form-item label="部门名称" prop="deptId">
                             <el-cascader placeholder="请选择部门名称" v-model="ruleForm.deptId" popper-class="cascader"
                                 ref="cascader" :key="cascaderKey" :options="DWList" @change="deptChange"
                                 :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                                 expand-trigger="hover"></el-cascader>
                         </el-form-item>
-                    </el-col>
+                    </el-col> -->
 
                     <el-col :span="12">
                         <el-form-item label="路段名称" prop="routeId">
@@ -69,23 +69,16 @@
                             </el-select>
                         </el-form-item>
                     </el-col>
-
-
-
-                </el-row>
-
-                <el-row>
-                    <el-col :span="12">
-                        <el-form-item label="救援点桩号" prop="stakeNumber">
-                            <el-input v-model="ruleForm.stakeNumber" placeholder="请输入救援点桩号"></el-input>
-                        </el-form-item>
-                    </el-col>
                     <el-col :span="12">
                         <el-form-item label="路线编码" prop="routeCode">
                             <el-input v-model="ruleForm.routeCode" placeholder="请输入路线编码"></el-input>
                         </el-form-item>
                     </el-col>
+
+
                 </el-row>
+
+
 
                 <el-row>
                     <el-col :span="12">
@@ -100,7 +93,13 @@
                     </el-col>
 
                 </el-row>
-
+                <el-row>
+                    <el-col :span="12">
+                        <el-form-item label="救援点桩号" prop="stakeNumber">
+                            <el-input v-model="ruleForm.stakeNumber" placeholder="请输入救援点桩号"></el-input>
+                        </el-form-item>
+                    </el-col>
+                </el-row>
 
 
             </el-form>
