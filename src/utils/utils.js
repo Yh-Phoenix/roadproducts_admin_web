@@ -34,6 +34,22 @@ export function truncateDecimal(number) {
   }
 }
 
+export function deepClone(obj) {
+  if (typeof obj !== 'object' || obj === null) {
+      return obj;
+  }
+
+  let clone = Array.isArray(obj) ? [] : {};
+
+  for (let key in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, key)) {
+          clone[key] = deepClone(obj[key]);
+      }
+  }
+
+  return clone;
+}
+
 function S4() {
   return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
 }
@@ -42,6 +58,7 @@ function S4() {
 export const uuid = () => {
   return (S4() + S4() + S4() + S4() + S4() + S4() + S4() + S4()).toUpperCase();
 };
+
 
 export function deepCopy(target) {
   if (typeof target == 'object') {

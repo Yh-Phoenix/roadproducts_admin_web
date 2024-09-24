@@ -174,6 +174,38 @@ export const constantRoutes = [
     ]
   },
 
+    // 清障救援-假期临时清障救援点-公司列表
+    {
+      path: '/clearanceRescue/temporaryRescueSite/companyList',
+      component: Layout,
+      redirect: 'details',
+      children: [
+        {
+          hidden: true,    
+          name: 'CompanyList',
+          path: '/clearanceRescue/temporaryRescueSite/companyList',
+          component: () => import('@/views/clearanceRescue/temporaryRescueSite/companyList.vue'),
+          meta: { title: '提交公司假期救援点' } // 添加子路由的 title
+        },
+      ]
+    },
+  
+    // 清障救援-假期临时清障救援点-救援点列表
+    {
+      path: '/clearanceRescue/temporaryRescueSite/rescueList',
+      component: Layout,
+      redirect: 'details',
+      children: [
+        {
+          hidden: true,    
+          name: 'RescueList',
+          path: '/clearanceRescue/temporaryRescueSite/rescueList',
+          component: () => import('@/views/clearanceRescue/temporaryRescueSite/rescueList.vue'),
+          meta: { title: '清障救援点假期列表' } // 添加子路由的 title
+        },
+      ]
+    },
+
   // 涉路施工月报表页
   {
     path: '/roadRelatedConstuction/MonthReport/monthStatist',
