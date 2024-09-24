@@ -365,6 +365,7 @@ export const constantRoutes = [
   // 清障社会救援修改
   {
     path: '/clearanceRescue/socialAssistanceEdit',
+    hidden: true,
     component: Layout,
     redirect: 'details',
     children: [
@@ -375,6 +376,8 @@ export const constantRoutes = [
     ]
   },
 
+
+
   // 清障救援-假期临时清障救援点-公司列表
   {
     path: '/clearanceRescue/temporaryRescueSite/companyList',
@@ -382,8 +385,11 @@ export const constantRoutes = [
     redirect: 'details',
     children: [
       {
+        hidden: true,    
+        name: 'CompanyList',
         path: '/clearanceRescue/temporaryRescueSite/companyList',
         component: () => import('@/views/clearanceRescue/temporaryRescueSite/companyList.vue'),
+        meta: { title: '提交公司假期救援点' } // 添加子路由的 title
       },
     ]
   },
@@ -395,8 +401,11 @@ export const constantRoutes = [
     redirect: 'details',
     children: [
       {
+        hidden: true,    
+        name: 'RescueList',
         path: '/clearanceRescue/temporaryRescueSite/rescueList',
         component: () => import('@/views/clearanceRescue/temporaryRescueSite/rescueList.vue'),
+        meta: { title: '清障救援点假期列表' } // 添加子路由的 title
       },
     ]
   },

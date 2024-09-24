@@ -26,7 +26,7 @@
                 <el-col :span="4">
                     <el-button @click="getData()" type="primary">查询</el-button>
                     <el-button @click="resetForm('formInline')">重置</el-button>
-                    <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
+                    <!-- <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button> -->
                 </el-col>
             </el-row>
         </div>
@@ -47,7 +47,7 @@ import {
 import { listHoliday } from "./api.js"
 import moment from 'moment'
 export default {
-
+    name: 'TemporaryRescueSite',
     data() {
         return {
             formInline: {},
@@ -102,6 +102,10 @@ export default {
             // 日期集合 
             dateList: [],
         };
+    },
+
+    activated() {
+        this.getData()
     },
 
     created() {

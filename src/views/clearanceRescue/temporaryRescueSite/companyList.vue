@@ -35,11 +35,10 @@
 </template>
 
 <script>
-import moment from 'moment'
 import { listCompanyHoliday, submitCompanyHoliday } from "./api.js"
 import { deepClone } from '@/utils/utils.js'
 export default {
-
+    name:'CompanyList',
     data() {
         return {
             formInline: {
@@ -102,6 +101,9 @@ export default {
             ],
         };
     },
+    activated() {
+        this.getData()
+    },
 
     created() {
     },
@@ -113,7 +115,12 @@ export default {
 
     methods: {
         handleExport() {
-            this.downloadGet(`/roadProducts/rescuePointHoliday/exportCompanyHoliday/${this.$route.query.id}`, `公司假期提交列表.xlsx`)
+            const param = {
+                holidayId: this.$route.query.id,
+            };
+            this.download('/roadProducts/rescuePointHoliday/exportRescuePointHoliday', {
+                ...param
+            }, `清障救援点假期列表.xlsx`)
         },
         // 公司选择
         async companyChange(e) {

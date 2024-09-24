@@ -46,9 +46,18 @@
         </vxe-grid>
 
         <el-dialog :title="'新增'" :visible.sync="addDialog">
-            <el-form v-loading="dialogLoading" :inline="true" ref="ruleForm" :model="ruleForm" label-width="120px">
+            <el-form v-loading="dialogLoading" :inline="true" ref="ruleForm" :model="ruleForm" label-width="120px"
+                :rules="rules">
 
                 <el-row>
+                    <el-col :span="12">
+                        <el-form-item label="部门名称" prop="deptId">
+                            <el-cascader placeholder="请选择部门名称" v-model="ruleForm.deptId" popper-class="cascader"
+                                ref="cascader" :key="cascaderKey" :options="DWList" @change="deptChange"
+                                :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                                expand-trigger="hover"></el-cascader>
+                        </el-form-item>
+                    </el-col>
 
                     <el-col :span="12">
                         <el-form-item label="路段名称" prop="routeId">
@@ -61,12 +70,21 @@
                         </el-form-item>
                     </el-col>
 
+
+
+                </el-row>
+
+                <el-row>
+                    <el-col :span="12">
+                        <el-form-item label="救援点桩号" prop="stakeNumber">
+                            <el-input v-model="ruleForm.stakeNumber" placeholder="请输入救援点桩号"></el-input>
+                        </el-form-item>
+                    </el-col>
                     <el-col :span="12">
                         <el-form-item label="路线编码" prop="routeCode">
                             <el-input v-model="ruleForm.routeCode" placeholder="请输入路线编码"></el-input>
                         </el-form-item>
                     </el-col>
-
                 </el-row>
 
                 <el-row>
@@ -83,20 +101,14 @@
 
                 </el-row>
 
-                <el-row>
-                    <el-col :span="12">
-                        <el-form-item label="救援点桩号" prop="stakeNumber">
-                            <el-input v-model="ruleForm.stakeNumber" placeholder="请输入救援点桩号"></el-input>
-                        </el-form-item>
-                    </el-col>
-                </el-row>
+
 
             </el-form>
 
             <div slot="footer" class="dialog-footer">
                 <div style="display: flex;justify-content: center;align-items: center;">
                     <el-button @click="addDialog = false">取 消</el-button>
-                    <el-button type="primary" @click="addPointHoliday">确 定</el-button>
+                    <el-button type="primary" @click="addPointHoliday('ruleForm')">确 定</el-button>
                 </div>
             </div>
         </el-dialog>
@@ -106,13 +118,13 @@
 <script>
 import {
     getDeptListByUser,
-    getMainRoadInfoList
+    getMainRoadInfoList,
+    getDepartmentTree
 } from "@/api/common.js";
-import moment from 'moment'
 import { deleteRescuePointHoliday, listRescuePointHoliday, inertRescuePointHoliday, updateRescuePointHoliday } from "./api.js"
 import { deepClone } from '@/utils/utils.js'
 export default {
-
+    name: 'RescueList',
     data() {
         return {
             formInline: {
@@ -120,6 +132,8 @@ export default {
                 rescuePointUnit: undefined,
             },
             depList: [],
+            DWList: [],
+            cascaderKey: 0,
             // 表格配置
             table: {
                 loading: true,
@@ -173,6 +187,14 @@ export default {
                     width: 200,
                 },
             ],
+            rules: {
+                stakeNumber: [{ required: true, message: "请输入", trigger: "blur" }],
+                routeCode: [{ required: true, message: "请输入", trigger: "blur" }],
+                rescuePointName: [{ required: true, message: "请输入", trigger: "blur" }],
+                rescuePointUnit: [{ required: true, message: "请输入", trigger: "blur" }],
+                deptId: [{ required: true, message: "请选择", trigger: "blur" }],
+                routeId: [{ required: true, message: "请选择", trigger: "blur" }],
+            },
             // 弹窗绑定的数据
             ruleForm: {
                 routeId: undefined,
@@ -190,10 +212,12 @@ export default {
             isEdit: false,
         };
     },
-
+    activated() {
+        this.initData()
+        this.getData()
+    },
     created() {
-        this.getDptData()
-        this.getMainRoadList()
+        this.initData()
     },
 
     mounted() {
@@ -202,6 +226,13 @@ export default {
     },
 
     methods: {
+
+        // 获取初始化数据
+        initData() {
+            this.getDptData()
+            this.getMainRoadList()
+            this.getOrginList()
+        },
 
         // 页码改变
         handlePageChange({ currentPage, pageSize }) {
@@ -273,7 +304,12 @@ export default {
             this.ruleForm.routeName = undefined
 
         },
-
+        // 部门改变
+        deptChange(e) {
+            getMainRoadInfoList({ orgId: e }).then(res => {
+                this.mainRoadList = res.rows
+            })
+        },
         // 公司选择
         async companyChange(e) {
             // if (!e) {
@@ -292,7 +328,14 @@ export default {
             this.depList = res.data;
         },
 
-        async getMainRoadList(){
+        // 获取部门
+        async getOrginList() {
+            const res1 = await getDepartmentTree({ ancestors: this.$route.query.companyId, isFilter: true })
+            this.cascaderKey++
+            this.DWList = res1.data;
+        },
+
+        async getMainRoadList() {
             // 获取路段名称
             let res = await getMainRoadInfoList({ companyId: this.$route.query.companyId })
             this.mainRoadList = res.rows
@@ -323,46 +366,53 @@ export default {
         },
 
         // 新增救援点提交
-        addPointHoliday() {
+        addPointHoliday(formName) {
 
-            let params = {
-                ...this.ruleForm,
-                holidayId: this.$route.query.id,
-                companyId: this.$route.query.companyId,
-                routeId: undefined,
-            }
+            this.$refs[formName].validate(async (valid) => {
+                if (valid) {
 
 
-
-            this.dialogLoading = true
-
-            // 判断是修改还是新增
-            if (this.isEdit) {
-                updateRescuePointHoliday(params).then(res => {
-                    if (res.code == 200) {
-                        this.$message.success('修改成功')
-                        this.dialogLoading = false
-                        this.addDialog = false
-                        this.getData()
+                    let params = {
+                        ...this.ruleForm,
+                        holidayId: this.$route.query.id,
+                        companyId: this.$route.query.companyId,
+                        routeId: undefined,
                     }
-                }).catch((err) => {
-                    console.error(err)
-                    this.dialogLoading = false
-                });
-            } else {
 
-                inertRescuePointHoliday(params).then(res => {
-                    if (res.code == 200) {
-                        this.$message.success('新增成功')
-                        this.dialogLoading = false
-                        this.addDialog = false
-                        this.getData()
+
+
+                    this.dialogLoading = true
+
+                    // 判断是修改还是新增
+                    if (this.isEdit) {
+                        updateRescuePointHoliday(params).then(res => {
+                            if (res.code == 200) {
+                                this.$message.success('修改成功')
+                                this.dialogLoading = false
+                                this.addDialog = false
+                                this.getData()
+                            }
+                        }).catch((err) => {
+                            console.error(err)
+                            this.dialogLoading = false
+                        });
+                    } else {
+
+                        inertRescuePointHoliday(params).then(res => {
+                            if (res.code == 200) {
+                                this.$message.success('新增成功')
+                                this.dialogLoading = false
+                                this.addDialog = false
+                                this.getData()
+                            }
+                        }).catch((err) => {
+                            console.error(err)
+                            this.dialogLoading = false
+                        });
                     }
-                }).catch((err) => {
-                    console.error(err)
-                    this.dialogLoading = false
-                });
-            }
+                }
+            })
+
 
         },
 
@@ -399,5 +449,24 @@ export default {
 <style lang="scss" scoped>
 .temporary_rescue {
     padding: 15px 25px;
+}
+</style>
+
+<style>
+.cascader .el-cascader-panel .el-radio {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.cascader .el-cascader-panel .el-radio__input {
+  visibility: hidden;
+}
+
+.cascader .el-cascader-panel .el-cascader-node__postfix {
+  top: 10px;
 }
 </style>
