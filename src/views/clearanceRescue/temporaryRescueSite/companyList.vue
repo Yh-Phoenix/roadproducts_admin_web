@@ -8,6 +8,15 @@
                             :value="item.companyId"></el-option>
                     </el-select>
                 </el-form-item>
+                <el-form-item label="" prop="status">
+                    <el-select v-model="formInline.status" clearable placeholder="请选择状态" @change="statusChange">
+                        <el-option v-for="item in statusList" :key="item.value" :label="item.label"
+                            :value="item.value"></el-option>
+                    </el-select>
+                </el-form-item>
+                <el-button @click="$router.go(-1)">返回</el-button>
+                <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
+
             </el-form>
         </div>
 
@@ -33,8 +42,21 @@ export default {
 
     data() {
         return {
-            formInline: {},
+            formInline: {
+                companyId: undefined,
+                status: undefined,
+            },
             depList: [],
+            statusList: [
+                {
+                    label: '未提交',
+                    value: '0',
+                },
+                {
+                    label: '已提交',
+                    value: '1',
+                },
+            ],
             // 表格配置
             table: {
                 loading: true,
@@ -90,13 +112,42 @@ export default {
     },
 
     methods: {
+        handleExport() {
+            this.downloadGet(`/roadProducts/rescuePointHoliday/exportCompanyHoliday/${this.$route.query.id}`, `公司假期提交列表.xlsx`)
+        },
         // 公司选择
         async companyChange(e) {
             if (e) {
                 let arr = deepClone(this.depList)
-                this.table.datas = arr.filter(t => t.companyId == e)
+                this.table.datas = arr.filter(t => t.companyId == e).filter(t => {
+                    // 判断有没有选了状态 如果选了则需要根据状态过滤
+                    return Boolean(this.formInline.status) ? t.status == this.formInline.status : t
+                })
                 return
             }
+            // 如果清除了公司选择  而又选了状态 就需要根据状态去过滤
+            if (Boolean(this.formInline.status)) {
+                this.statusChange(this.formInline.status)
+                return
+            }
+            // 如果清除了公司 没有选择状态 那就恢复初始值
+            this.table.datas = deepClone(this.depList)
+        },
+        // 状态选择
+        statusChange(e) {
+            if (e) {
+                let arr = deepClone(this.depList)
+                this.table.datas = arr.filter(t => t.status == e).filter(t => {
+                    return Boolean(this.formInline.companyId) ? t.companyId == this.formInline.companyId : t
+                })
+                return
+            }
+
+            if (Boolean(this.formInline.companyId)) {
+                this.companyChange(this.formInline.companyId)
+                return
+            }
+
             this.table.datas = deepClone(this.depList)
         },
 

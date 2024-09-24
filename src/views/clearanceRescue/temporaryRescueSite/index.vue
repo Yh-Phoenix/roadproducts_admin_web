@@ -1,16 +1,35 @@
 <template>
     <div class="temporary_rescue">
         <div class="params">
-            <el-form :inline="true" ref="ruleForm" :model="formInline">
-                <el-form-item label="" prop="companyId">
-                    <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司" @change="companyChange">
-                        <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                            :value="item.deptId"></el-option>
-                    </el-select>
-                </el-form-item>
-            </el-form>
-        </div>
+            <el-row :gutter="24">
+                <el-col :span="20">
+                    <el-form :inline="true" ref="formInline" :model="formInline">
+                        <el-row>
+                            <el-col :span="4">
+                                <el-form-item label="" prop="year">
+                                    <el-select v-model="formInline.year" clearable placeholder="请选择年份"
+                                        @change="companyChange">
+                                        <el-option v-for="item in dateList" :key="item" :label="item"
+                                            :value="item"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                            </el-col>
+                            <el-col :span="4">
+                                <el-form-item label="" prop="name">
+                                    <el-input v-model="formInline.name" placeholder="请输入节假日名称" clearable />
+                                </el-form-item>
+                            </el-col>
+                        </el-row>
+                    </el-form>
+                </el-col>
 
+                <el-col :span="4">
+                    <el-button @click="getData()" type="primary">查询</el-button>
+                    <el-button @click="resetForm('formInline')">重置</el-button>
+                    <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
+                </el-col>
+            </el-row>
+        </div>
         <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
             :columns="columns" :data="table.datas">
 
@@ -80,6 +99,8 @@ export default {
                     width: 200,
                 },
             ],
+            // 日期集合 
+            dateList: [],
         };
     },
 
@@ -93,6 +114,22 @@ export default {
     },
 
     methods: {
+        // 导出
+        handleExport() {
+            const param = {
+                ...this.formInline,
+            };
+            this.download('/roadProducts/rescuePointHoliday/exportHoliday', {
+                ...param
+            }, `假期列表.xlsx`)
+        },
+        // 重置
+        resetForm(formName) {
+            this.$nextTick(() => {
+                this.$refs[formName].resetFields()
+                this.getData()
+            })
+        },
         // 公司选择
         async companyChange(e) {
             // if (!e) {
@@ -113,9 +150,9 @@ export default {
 
         handleDetail(row) {
             this.$router.push({
-                path:'/clearanceRescue/temporaryRescueSite/companyList',
-                query:{
-                    id:row.id
+                path: '/clearanceRescue/temporaryRescueSite/companyList',
+                query: {
+                    id: row.id
                 }
             })
 
@@ -123,10 +160,16 @@ export default {
 
         async getData() {
             this.table.loading = true
-            let { data } = await listHoliday()
-            this.table.datas = data?.map(t=>{
-             t.dateStr = moment(t.startDate).format('YYYY-MM-DD') + ' 至 ' + moment(t.endDate).format('YYYY-MM-DD')
-             return t
+            let params = {
+                ...this.formInline
+            }
+            let { data } = await listHoliday(params)
+            this.table.datas = data?.map(t => {
+                t.dateStr = moment(t.startDate).format('YYYY-MM-DD') + ' 至 ' + moment(t.endDate).format('YYYY-MM-DD')
+                if (!this.dateList.includes(t.year)) {
+                    this.dateList.push(t.year)
+                }
+                return t
             })
 
             this.table.loading = false

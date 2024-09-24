@@ -1,24 +1,46 @@
 <template>
     <div class="temporary_rescue">
         <div class="params">
-            <el-form :inline="true" ref="formInline" :model="formInline">
-                <el-form-item label="" prop="companyId">
-                    <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司" @change="companyChange">
-                        <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                            :value="item.deptId"></el-option>
-                    </el-select>
-                </el-form-item>
-            </el-form>
+            <el-row :gutter="24">
+                <el-col :span="20">
+                    <el-row>
+                        <el-form :inline="true" ref="formInline" :model="formInline">
+                            <el-col :span="4">
+                                <el-form-item label="" prop="rescuePointName">
+                                    <!-- <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司"
+                                        @change="companyChange">
+                                        <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                            :value="item.deptId"></el-option>
+                                    </el-select> -->
+                                    <el-input v-model="formInline.rescuePointName" placeholder="请输入救援点名称" clearable />
+                                </el-form-item>
+                            </el-col>
+                            <el-col :span="4">
+                                <el-form-item label="" prop="rescuePointUnit">
+                                    <el-input v-model="formInline.rescuePointUnit" placeholder="请输入救援点单位" clearable />
+                                </el-form-item>
+                            </el-col>
+
+                        </el-form>
+                    </el-row>
+                </el-col>
+                <el-col :span="4">
+                    <el-button @click="getData()" type="primary">查询</el-button>
+                    <el-button @click="resetForm('formInline')">重置</el-button>
+                </el-col>
+            </el-row>
         </div>
         <el-row style="margin-bottom: 10px;">
             <el-button @click="showDialog(undefined)" type="primary">新增</el-button>
+            <el-button @click="$router.go(-1)">返回</el-button>
+            <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
         </el-row>
-        <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
-            :columns="columns" :data="table.datas">
+        <vxe-grid @page-change="handlePageChange" :pager-config="table.page" ref="table" highlight-hover-row stripe
+            border max-height="700" :loading="table.loading" :columns="columns" :data="table.datas">
 
             <template #option="{ row }">
                 <el-button type="text" @click="showDialog(row)">修改</el-button>
-                <el-button type="text" @click="handleDetail(row)">删除</el-button>
+                <el-button type="text" @click="delPointHoliday(row)">删除</el-button>
             </template>
 
         </vxe-grid>
@@ -30,7 +52,8 @@
 
                     <el-col :span="12">
                         <el-form-item label="路段名称" prop="routeId">
-                            <el-select @change="changeRouteName" v-model="ruleForm.routeId" clearable placeholder="请选择路段名称">
+                            <el-select @change="changeRouteName" v-model="ruleForm.routeId" clearable
+                                placeholder="请选择路段名称">
                                 <el-option v-for="item in mainRoadList" :key="item.id + Date.now()"
                                     :label="item.roadDesc" :value="item.id">
                                 </el-option>
@@ -73,7 +96,7 @@
             <div slot="footer" class="dialog-footer">
                 <div style="display: flex;justify-content: center;align-items: center;">
                     <el-button @click="addDialog = false">取 消</el-button>
-                    <el-button type="primary" @click="addHoliday">确 定</el-button>
+                    <el-button type="primary" @click="addPointHoliday">确 定</el-button>
                 </div>
             </div>
         </el-dialog>
@@ -86,13 +109,16 @@ import {
     getMainRoadInfoList
 } from "@/api/common.js";
 import moment from 'moment'
-import { listRescuePointHoliday, inertRescuePointHoliday } from "./api.js"
-
+import { deleteRescuePointHoliday, listRescuePointHoliday, inertRescuePointHoliday, updateRescuePointHoliday } from "./api.js"
+import { deepClone } from '@/utils/utils.js'
 export default {
 
     data() {
         return {
-            formInline: {},
+            formInline: {
+                rescuePointName: undefined,
+                rescuePointUnit: undefined,
+            },
             depList: [],
             // 表格配置
             table: {
@@ -161,12 +187,13 @@ export default {
             dialogLoading: false,
             // 路段集合
             mainRoadList: [],
-            isEdit:false,
+            isEdit: false,
         };
     },
 
     created() {
         this.getDptData()
+        this.getMainRoadList()
     },
 
     mounted() {
@@ -176,9 +203,56 @@ export default {
 
     methods: {
 
-        resetForm(formName) {
+        // 页码改变
+        handlePageChange({ currentPage, pageSize }) {
+            this.table.page.currentPage = currentPage;
+            this.table.page.pageSize = pageSize;
+            this.getData();
+        },
+
+        // 删除救援点
+        delPointHoliday(row) {
+            this.$confirm(`是否删除${row.rescuePointName}该救援点?`, '提示', {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning',
+            }).then(() => {
+                deleteRescuePointHoliday(row.id).then(res => {
+                    if (res.code == 200) {
+                        this.$message.success('已删除')
+                        this.getData()
+                    }
+                }).catch((err) => {
+                    console.error(err)
+                });
+            })
+        },
+        // 导出
+        handleExport() {
+            const param = {
+                ...this.formInline,
+                pageNum: this.table.page.currentPage,
+                pageSize: this.table.page.pageSize,
+                holidayId: this.$route.query.id,
+                companyId: this.$route.query.companyId,
+            };
+            this.download('/roadProducts/rescuePointHoliday/exportRescuePointHoliday', {
+                ...param
+            }, `清障救援点假期列表.xlsx`)
+        },
+        // 重置
+        resetForm(formName, resolve) {
             this.$nextTick(() => {
                 this.$refs[formName].resetFields()
+                this.ruleForm = {
+                    routeId: undefined,
+                    routeCode: undefined,
+                    rescuePointName: undefined,
+                    rescuePointUnit: undefined,
+                    stakeNumber: undefined,
+                }
+                resolve && resolve()
+                formName == 'formInline' && this.getData()
             })
         },
 
@@ -218,31 +292,38 @@ export default {
             this.depList = res.data;
         },
 
+        async getMainRoadList(){
+            // 获取路段名称
+            let res = await getMainRoadInfoList({ companyId: this.$route.query.companyId })
+            this.mainRoadList = res.rows
+        },
+
         // 显示弹窗
         async showDialog(row) {
             this.addDialog = true
-            this.resetForm('ruleForm')
-            row && this.getDetails(row)
+            this.isEdit = false
+            new Promise((resolve, reject) => {
+                this.resetForm('ruleForm', resolve)
+            }).then(res => {
+                row && this.getDetails(row)
+            })
         },
 
         getDetails(row) {
             this.dialogLoading = true
-            this.mainRoadList.map(t=>{
-                if (t.roadDesc==row.routeName) {
+            this.isEdit = true
+            this.mainRoadList.map(t => {
+                if (t.roadDesc == row.routeName) {
                     row.routeId = t.id
                 }
             })
-            this.ruleForm = row
+            this.ruleForm = deepClone(row)
             this.dialogLoading = false
 
         },
 
         // 新增救援点提交
-        addHoliday() {
-
-            if (this.isEdit) {
-                return
-            }
+        addPointHoliday() {
 
             let params = {
                 ...this.ruleForm,
@@ -255,17 +336,34 @@ export default {
 
             this.dialogLoading = true
 
-            inertRescuePointHoliday(params).then(res => {
-                if (res.code == 200) {
-                    this.$message.success('新增成功')
+            // 判断是修改还是新增
+            if (this.isEdit) {
+                updateRescuePointHoliday(params).then(res => {
+                    if (res.code == 200) {
+                        this.$message.success('修改成功')
+                        this.dialogLoading = false
+                        this.addDialog = false
+                        this.getData()
+                    }
+                }).catch((err) => {
+                    console.error(err)
                     this.dialogLoading = false
-                    this.addDialog = false
-                    this.getData()
-                }
-            }).catch((err) => {
-                console.error(err)
-                this.dialogLoading = false
-            });
+                });
+            } else {
+
+                inertRescuePointHoliday(params).then(res => {
+                    if (res.code == 200) {
+                        this.$message.success('新增成功')
+                        this.dialogLoading = false
+                        this.addDialog = false
+                        this.getData()
+                    }
+                }).catch((err) => {
+                    console.error(err)
+                    this.dialogLoading = false
+                });
+            }
+
         },
 
         handleDetail() {
@@ -276,19 +374,20 @@ export default {
             this.table.loading = true
 
             let parmas = {
+                ...this.formInline,
+                pageNum: this.table.page.currentPage,
+                pageSize: this.table.page.pageSize,
                 holidayId: this.$route.query.id,
                 companyId: this.$route.query.companyId,
             }
 
-            let { rows } = await listRescuePointHoliday(parmas)
+            let { rows, total } = await listRescuePointHoliday(parmas)
             this.table.datas = rows.map(t => {
                 t.routeCode = t.routeCode + '-' + t.routeName
                 return t
             })
+            this.table.page.total = total;
 
-            // 获取路段名称
-            let res = await getMainRoadInfoList({ companyId: this.$route.query.companyId })
-            this.mainRoadList = res.rows
 
             this.table.loading = false
         },

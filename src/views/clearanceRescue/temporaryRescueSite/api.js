@@ -55,4 +55,13 @@ export function updateRescuePointHoliday(data = {}) {
     })
 }
 
+//删除清障救援点假期
+export function deleteRescuePointHoliday(id) {
+    return request({
+        url: `/roadProducts/rescuePointHoliday/deleteRescuePointHoliday/${id}`,
+        method: 'DELETE',
+    })
+}
+
+
 
