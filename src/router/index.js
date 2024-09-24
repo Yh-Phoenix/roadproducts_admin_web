@@ -120,19 +120,19 @@ export const constantRoutes = [
     ]
   },
 
-    // 赔补偿逃逸-缴费页面
-    {
-      path: '/compensationManagement/escapePayment',
-      component: Layout,
-      redirect: 'details',
-      children: [
-        {
-          path: '/compensationManagement/escapePayment',
-          component: () => import('@/views/compensation/progress/escapePayment'),
-        },
-      ]
-    },
-  
+  // 赔补偿逃逸-缴费页面
+  {
+    path: '/compensationManagement/escapePayment',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/escapePayment',
+        component: () => import('@/views/compensation/progress/escapePayment'),
+      },
+    ]
+  },
+
 
   // 赔补偿验收页面
   {
@@ -159,19 +159,19 @@ export const constantRoutes = [
     ]
   },
 
-    // 文书预览页
-    {
-      path: '/compensationManagement/showDoc',
-      component: Layout,
-      redirect: 'details',
-      children: [
-        {
-          path: '/compensationManagement/showDoc',
-          component: () => import('@/views/compensation/showDoc'),
-        },
-      ]
-    },
-  
+  // 文书预览页
+  {
+    path: '/compensationManagement/showDoc',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/compensationManagement/showDoc',
+        component: () => import('@/views/compensation/showDoc'),
+      },
+    ]
+  },
+
 
 
 
@@ -375,6 +375,32 @@ export const constantRoutes = [
     ]
   },
 
+  // 清障救援-假期临时清障救援点-公司列表
+  {
+    path: '/clearanceRescue/temporaryRescueSite/companyList',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/clearanceRescue/temporaryRescueSite/companyList',
+        component: () => import('@/views/clearanceRescue/temporaryRescueSite/companyList.vue'),
+      },
+    ]
+  },
+
+  // 清障救援-假期临时清障救援点-救援点列表
+  {
+    path: '/clearanceRescue/temporaryRescueSite/rescueList',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/clearanceRescue/temporaryRescueSite/rescueList',
+        component: () => import('@/views/clearanceRescue/temporaryRescueSite/rescueList.vue'),
+      },
+    ]
+  },
+
   //我的工作-调度任务详情
   {
     path: '/orderList/datails',
@@ -387,6 +413,8 @@ export const constantRoutes = [
       },
     ]
   },
+
+
 
 
   //   {
