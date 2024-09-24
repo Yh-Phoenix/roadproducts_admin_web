@@ -13,8 +13,10 @@
     size: { width: 40, height: 50 },
   }" :offset="{ width: 2, height: -18 }"></bm-marker>
 
-      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition"
-        :show="(carPosition || Boolean(endPosition.lng)) && isShowTooltip">
+      <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition"
+        :show="(carPosition || Boolean(endPosition.lng)) && isShowTooltip"> -->
+      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || (endPosition.lng && endPosition.lat) || baiduMap.center"
+        :show="[1,2].includes(Number(info.type))">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
@@ -63,7 +65,8 @@
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>设备平台：{{
       info.devicePlatformDesc }}
           </div>
-          <div style="padding:0 12px 4px;text-align:left;" v-if="carPosition && carPosition.lng">
+          <!-- v-if="carPosition && carPosition.lng" -->
+          <div style="padding:0 12px 4px;text-align:left;" >
             <img src="@/assets/shipin.png" @click="openVideoView(info)"
               style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
           </div>
@@ -348,7 +351,7 @@ export default {
 
     this.info.devicePlatformDesc = this.$route.query?.devicePlatformDesc || ''
     this.info.devicePlatform = this.$route.query?.devicePlatform || ''
-    
+
 
     this.getInWorkOrder();
     if (this.$route.query.status) {
@@ -414,8 +417,8 @@ export default {
           // })
 
           // devicePlatform 如果是通过首页的【查看进行中工单】按钮点击进来的  则不会传devicePlatform   只会在点击左边车辆列表时才获取  所以需要拿this.info.devicePlatform
-          info.devicePlatform =  this.info.devicePlatform || ''
-          info.devicePlatformDesc =  this.info.devicePlatformDesc || ''
+          info.devicePlatform = this.info.devicePlatform || ''
+          info.devicePlatformDesc = this.info.devicePlatformDesc || ''
           info.id = data.id
           this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
           this.show = true
@@ -478,8 +481,8 @@ export default {
           // })
 
           // devicePlatform 如果是通过首页的【查看进行中工单】按钮点击进来的  则不会传devicePlatform   只会在点击左边车辆列表时才获取  所以需要拿this.info.devicePlatform
-          info.devicePlatform =  this.info.devicePlatform || ''
-          info.devicePlatformDesc =  this.info.devicePlatformDesc || ''
+          info.devicePlatform = this.info.devicePlatform || ''
+          info.devicePlatformDesc = this.info.devicePlatformDesc || ''
 
 
 

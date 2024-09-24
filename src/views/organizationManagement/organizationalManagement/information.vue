@@ -25,6 +25,7 @@
 
 <script>
 import { deepCopy } from '@/utils/utils'
+import { statCompanyInfo } from '@/api/organizationManagement.js'
 export default {
 
     data() {
@@ -64,6 +65,11 @@ export default {
                     align: "center",
                 },
                 {
+                    title: "清障救援队/中心数",
+                    field: "qzDeptCount",
+                    align: "center",
+                },
+                {
                     title: "在编清障人员",
                     field: "qzNum",
                     align: "center",
@@ -85,6 +91,7 @@ export default {
                         lbNum: 21,
                         zdNum: 13,
                         zdzbNum: 191,
+                        qzDeptCount: 0,
                         qzNum: 79,
                         id: 10030
                     },
@@ -95,6 +102,7 @@ export default {
                         lbNum: 7,
                         zdNum: 7,
                         zdzbNum: 120,
+                        qzDeptCount: 0,
                         qzNum: 25,
                         id: 10031
 
@@ -106,6 +114,7 @@ export default {
                         lbNum: 4,
                         zdNum: 10,
                         zdzbNum: 216,
+                        qzDeptCount: 0,
                         qzNum: 49,
                         id: 10008
                     },
@@ -116,6 +125,7 @@ export default {
                         lbNum: 5,
                         zdNum: 6,
                         zdzbNum: 76,
+                        qzDeptCount: 0,
                         qzNum: 10,
                         id: 10032
                     },
@@ -126,6 +136,7 @@ export default {
                         lbNum: 7,
                         zdNum: 3,
                         zdzbNum: 71,
+                        qzDeptCount: 0,
                         qzNum: 9,
                         id: 10033
                     },
@@ -136,6 +147,7 @@ export default {
                         lbNum: 25,
                         zdNum: 11,
                         zdzbNum: 155,
+                        qzDeptCount: 0,
                         qzNum: 22,
                         id: 10002
                     },
@@ -146,6 +158,7 @@ export default {
                         lbNum: 8,
                         zdNum: 7,
                         zdzbNum: 138,
+                        qzDeptCount: 0,
                         qzNum: 0,
                         id: 10034
                     },
@@ -156,6 +169,7 @@ export default {
                         lbNum: 10,
                         zdNum: 5,
                         zdzbNum: 57,
+                        qzDeptCount: 0,
                         qzNum: 6,
                         id: 10035
                     },
@@ -166,6 +180,7 @@ export default {
                         lbNum: 6,
                         zdNum: 5,
                         zdzbNum: 62,
+                        qzDeptCount: 0,
                         qzNum: 20,
                         id: 10036
                     },
@@ -176,6 +191,7 @@ export default {
                         lbNum: 5,
                         zdNum: 5,
                         zdzbNum: 84,
+                        qzDeptCount: 0,
                         qzNum: 15,
                         id: 203
                     },
@@ -186,6 +202,7 @@ export default {
                         lbNum: 6,
                         zdNum: 6,
                         zdzbNum: 81,
+                        qzDeptCount: 0,
                         qzNum: 19,
                         id: 10038
                     },
@@ -196,6 +213,7 @@ export default {
                         lbNum: 6,
                         zdNum: 13,
                         zdzbNum: 244,
+                        qzDeptCount: 0,
                         qzNum: 40,
                         id: 10040
                     },
@@ -205,8 +223,10 @@ export default {
                         lbNum: 110,
                         zdNum: 91,
                         zdzbNum: 1495,
+                        qzDeptCount: 0,
                         qzNum: 294,
-                        type: 2
+                        type: 2,
+                        id: 'xj1'
                     },
 
                     {
@@ -216,6 +236,7 @@ export default {
                         lbNum: 1,
                         zdNum: 2,
                         zdzbNum: 26,
+                        qzDeptCount: 0,
                         qzNum: 0,
                         id: 10191
                     },
@@ -226,6 +247,7 @@ export default {
                         lbNum: 18,
                         zdNum: 0,
                         zdzbNum: 0,
+                        qzDeptCount: 0,
                         qzNum: 4,
                         id: 10216
                     },
@@ -236,6 +258,7 @@ export default {
                         lbNum: 5,
                         zdNum: 2,
                         zdzbNum: 31,
+                        qzDeptCount: 0,
                         qzNum: 9,
                         id: 10193
                     },
@@ -246,6 +269,7 @@ export default {
                         lbNum: 11,
                         zdNum: 0,
                         zdzbNum: 0,
+                        qzDeptCount: 0,
                         qzNum: 3,
                         id: 10202
                     },
@@ -256,6 +280,7 @@ export default {
                         lbNum: 0,
                         zdNum: 1,
                         zdzbNum: 8,
+                        qzDeptCount: 0,
                         qzNum: 11,
                         id: 10200
                     },
@@ -266,6 +291,7 @@ export default {
                         lbNum: 0,
                         zdNum: 2,
                         zdzbNum: 19,
+                        qzDeptCount: 0,
                         qzNum: 7,
                         id: 10197
                     },
@@ -276,6 +302,7 @@ export default {
                         lbNum: 0,
                         zdNum: 2,
                         zdzbNum: 0,
+                        qzDeptCount: 0,
                         qzNum: 0,
                         id: 10270
                     },
@@ -286,6 +313,7 @@ export default {
                         lbNum: 22,
                         zdNum: 0,
                         zdzbNum: 0,
+                        qzDeptCount: 0,
                         qzNum: 17,
                         id: 10207
                     },
@@ -296,6 +324,7 @@ export default {
                         lbNum: 9,
                         zdNum: 3,
                         zdzbNum: 56,
+                        qzDeptCount: 0,
                         qzNum: 7,
                         id: 10209
                     },
@@ -306,6 +335,7 @@ export default {
                         lbNum: 14,
                         zdNum: 2,
                         zdzbNum: 24,
+                        qzDeptCount: 0,
                         qzNum: 19,
                         id: 10205
                     },
@@ -316,6 +346,7 @@ export default {
                         lbNum: 13,
                         zdNum: 0,
                         zdzbNum: 0,
+                        qzDeptCount: 0,
                         qzNum: 10,
                         id: 10214
                     },
@@ -326,6 +357,7 @@ export default {
                         lbNum: 9,
                         zdNum: 3,
                         zdzbNum: 59,
+                        qzDeptCount: 0,
                         qzNum: 21,
                         id: 10149
                     },
@@ -336,6 +368,7 @@ export default {
                         lbNum: 0,
                         zdNum: 2,
                         zdzbNum: 0,
+                        qzDeptCount: 0,
                         qzNum: 0,
                         id: 10283
                     },
@@ -346,6 +379,7 @@ export default {
                         lbNum: 12,
                         zdNum: 0,
                         zdzbNum: 0,
+                        qzDeptCount: 0,
                         qzNum: 0,
                         id: 10248
                     },
@@ -356,6 +390,7 @@ export default {
                         lbNum: 0,
                         zdNum: 1,
                         zdzbNum: 8,
+                        qzDeptCount: 0,
                         qzNum: 8,
                         id: 10247
                     },
@@ -366,6 +401,7 @@ export default {
                         lbNum: 11,
                         zdNum: 0,
                         zdzbNum: 0,
+                        qzDeptCount: 0,
                         qzNum: 4,
                         id: 10189
                     },
@@ -375,8 +411,10 @@ export default {
                         lbNum: 125,
                         zdNum: 20,
                         zdzbNum: 231,
+                        qzDeptCount: 0,
                         qzNum: 120,
-                        type: 2
+                        type: 2,
+                        id: 'xj2'
 
                     },
                     {
@@ -385,8 +423,10 @@ export default {
                         lbNum: 237,
                         zdNum: 111,
                         zdzbNum: 1726,
+                        qzDeptCount: 0,
                         qzNum: 414,
-                        type: 2
+                        type: 2,
+                        id: 'hj'
                     },
                 ]
                 ,
@@ -403,18 +443,50 @@ export default {
 
     mounted() {
 
-        this.selectData = this.table.datas.filter(t => t.type != 2)
- 
-        this.datas2 = deepCopy(this.table.datas)
+        let num = 0
+        statCompanyInfo({}).then(res => {
+            this.table.datas.map(t => {
+                res.data.map(item => {
+                    if (t.id == item.companyId) {
+                        t.qzDeptCount = item.qzDeptCount
+                    }
+                    // "还贷性小计"
+                    if (t.id == 'xj1' && item.companyName == '还贷性小计') {
+                        t.qzDeptCount = item.qzDeptCount
+                        num += item.qzDeptCount
+                    }
+
+                    // "经营性小计"
+                    if (t.id == 'xj2' && item.companyName == '经营性小计') {
+                        t.qzDeptCount = item.qzDeptCount
+                        num += item.qzDeptCount
+                    }
+                })
+            })
+
+            
+        }).then(res => {
+            // 总计 清障救援队/中心数
+            this.table.datas[this.table.datas.length-1].qzDeptCount = num
+            this.selectData = this.table.datas.filter(t => t.type != 2)
+
+            this.datas2 = deepCopy(this.table.datas)
+
+
+            // 判断登录账号的公司
+            this.selectData.map(t => {
+                if (t.id == this.$store.getters.userInfo.companyId) {
+                    this.companyName = t.gsName
+                    this.changeCompany(this.companyName)
+                }
+            })
+        })
+
+
+
 
         // console.log(this.$store.getters.userInfo);
-        // 判断登录账号的公司
-        this.selectData.map(t => {
-            if (t.id == this.$store.getters.userInfo.companyId) {
-                this.companyName = t.gsName
-                this.changeCompany(this.companyName)
-            }
-        })
+
 
 
     },
@@ -478,7 +550,7 @@ export default {
                 return
             }
             // console.log(this.datas2);
-            this.table.datas = [deepCopy(this.datas2.find(t => t.gsName == e))] 
+            this.table.datas = [deepCopy(this.datas2.find(t => t.gsName == e))]
             this.table.datas[0].seq = 1
         }
     },
