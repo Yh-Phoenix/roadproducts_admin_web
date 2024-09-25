@@ -42,6 +42,17 @@
                 </el-select>
               </el-form-item>
             </el-col> -->
+
+            <el-col :span="3">
+
+<el-form-item label="" prop="completeStatus">
+  <el-select v-model="formInline.completeStatus" placeholder="请选择办结情况" clearable>
+    <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
+    </el-option>
+  </el-select>
+</el-form-item>
+</el-col>
+
             <el-col :span="3">
               <el-form-item label="" prop="status">
                 <el-select @change="changeStatus" v-model="formInline.status" placeholder="请选择工单状态" clearable>
@@ -52,15 +63,9 @@
               </el-form-item>
             </el-col>
 
-            <el-col :span="3">
 
-              <el-form-item label="" prop="completeStatus">
-                <el-select v-model="formInline.completeStatus" placeholder="请选择办结情况" clearable>
-                  <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
-                  </el-option>
-                </el-select>
-              </el-form-item>
-            </el-col>
+
+
 
             <el-col :span="4">
 

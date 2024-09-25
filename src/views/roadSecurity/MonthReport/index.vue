@@ -28,6 +28,7 @@
             </el-form-item>
             <el-form-item>
                 <el-button type="primary" @click="exportDoc('xc_month_report')">导出</el-button>
+                <el-button type="primary" @click="exportDoc('xc_month_report')">导出</el-button>
             </el-form-item>
         </el-form>
         <div v-loading="loading">

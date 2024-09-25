@@ -3,20 +3,55 @@
     <div class="head-item-list">
       <!-- <ItemCard v-if="listItem" :list="listItem"></ItemCard> -->
       <div class="item-left">
-        <img src="@/assets/person.png" class="item-image" />
-        <div>
-          <p class="item-p">{{ olineNumber || totalLoginPerson }}</p>
-          <span class="item-span">在线人数</span>
+        <div class="item_box">
+          <img src="@/assets/person.png" class="item-image" />
+          <div>
+            <p class="item-p">{{ olineNumber || totalLoginPerson }}</p>
+            <span class="item-span">在线人数</span>
+          </div>
         </div>
-        <div id="left-echarts" style="width: 65%;height: 200px;"></div>
+
+        <div class="item_box">
+          <img src="@/assets/person.png" class="item-image" />
+          <div>
+            <p class="item-p">{{ itemList.dayLoginUserCount }}</p>
+            <span class="item-span">当日登录人数</span>
+          </div>
+        </div>
+
+        <div class="item_box">
+          <img src="@/assets/person.png" class="item-image" />
+          <div>
+            <p class="item-p">{{ itemList.sumLoginUserCount }}</p>
+            <span class="item-span">总登录人数</span>
+          </div>
+        </div>
+
+        <!-- <div id="left-echarts" style="width: 65%;height: 200px;"></div> -->
       </div>
       <div class="item-left item-right">
-        <img src="@/assets/home.png" class="item-image" />
-        <div>
-          <p class="item-p">{{ totalLoginNum }}</p>
-          <span class="item-span">总登录次数</span>
+        <div class="item_box">
+          <img src="@/assets/home.png" class="item-image" />
+          <div>
+            <p class="item-p">{{ itemList.sumLoginCount }}</p>
+            <span class="item-span">总登录次数</span>
+          </div>
         </div>
-        <div id="right-echarts" style="width: 65%;height: 200px;"></div>
+        <div class="item_box">
+          <img src="@/assets/home.png" class="item-image" />
+          <div>
+            <p class="item-p">{{ itemList.dayLoginCount }}</p>
+            <span class="item-span">当日登录次数</span>
+          </div>
+        </div>
+        <div class="item_box">
+          <img src="@/assets/home.png" class="item-image" />
+          <div>
+            <p class="item-p">{{ itemList.systemRunDays }}</p>
+            <span class="item-span">系统运行天数</span>
+          </div>
+        </div>
+        <!-- <div id="right-echarts" style="width: 65%;height: 200px;"></div> -->
       </div>
     </div>
     <div style="margin-top: 16px;">
@@ -46,9 +81,9 @@
                   expand-trigger="hover"></el-cascader>
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <!-- <el-col :span="12">
               <ParamsCard @parentQueryFn="filterQueryFn" :Datetimerange="true"></ParamsCard>
-            </el-col>
+            </el-col> -->
           </el-row>
         </el-form>
         <div class='export-btn'>
@@ -56,7 +91,7 @@
           <el-button type="primary" @click="exportDoc">导出</el-button>
         </div>
       </div>
-      <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" :loading="table.loading"
+      <vxe-grid border highlight-hover-row stripe resizable auto-resize max-height="600" :loading="table.loading"
         :columns="columns" :data="table.datas">
         <template #option="{ row }">
           <span style="color:#1980FF;cursor: pointer;" @click="getDetail(row)">详情</span>
@@ -68,6 +103,13 @@
         <template #total="{ row }">
           <div style="color:#1980FF;cursor: pointer;" @click="getDetail(row)">{{ row.totalPerson }}</div>
         </template>
+        <template #dayLoginCount="{ row }">
+          {{row.dayLoginUserCount}} / {{row.dayLoginCount}}
+        </template>
+        <template #sumLoginCount="{ row }">
+          {{row.sumLoginUserCount}} / {{row.sumLoginCount}}
+        </template>
+        
       </vxe-grid>
     </div>
   </div>
@@ -121,7 +163,7 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'seq', width: 50, title: "序号", align: "center", },
+        { type: 'seq', width: 70, title: "序号", align: "center", },
         {
           title: "公司名称",
           field: "companyName",
@@ -140,11 +182,31 @@ export default {
           sortable: true
         },
         {
+          title: "当日累计登录人数/当日累计登录次数",
+          field: "dayLoginCount",
+          slots: { default: "dayLoginCount" },
+          align: "center",
+        },
+        {
+          title: "总累计登录人数/总累计登录次数",
+          slots: { default: "sumLoginCount" },
+          field: "sumLoginCount",
+          align: "center",
+        },
+        {
           title: "操作",
           slots: { default: "option" },
           align: "center",
         },
       ],
+      itemList: {
+        onlineUserCount: 0,
+        dayLoginUserCount: 0,
+        sumLoginUserCount: 0,
+        sumLoginCount: 0,
+        dayLoginCount: 0,
+        systemRunDays: 0,
+      },
     };
   },
   computed: {
@@ -155,7 +217,7 @@ export default {
   },
   mounted() {
     this.getJournalList();
-    this.getLineData()
+    // this.getLineData()
     this.getDptData()
     this.getOnlinePerson()
     let flag = [101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
@@ -166,6 +228,7 @@ export default {
   },
 
   methods: {
+
     // 公司选择
     async companyChange(e) {
       if (!e) {
@@ -177,8 +240,10 @@ export default {
     // 返回
     returnHome() {
       this.homePage = true
+
+
       this.columns = [
-        { type: 'seq', width: 50, title: "序号", align: "center", },
+        { type: 'seq', width: 70, title: "序号", align: "center", },
         {
           title: "公司名称",
           field: "companyName",
@@ -191,19 +256,32 @@ export default {
           align: "center",
         },
         {
-          title: "登录账号人数",
+          title: "当前在线人数",
           field: "loginPerson",
           align: "center",
           sortable: true
+        },
+        {
+          title: "当日累计登录人数/当日累计登录次数",
+          field: "dayLoginCount",
+          slots: { default: "dayLoginCount" },
+          align: "center",
+        },
+        {
+          title: "总累计登录人数/总累计登录次数",
+          slots: { default: "sumLoginCount" },
+          field: "sumLoginCount",
+          align: "center",
         },
         {
           title: "操作",
           slots: { default: "option" },
           align: "center",
         },
-      ]
-      // this.formInline.deptId =null
-      this.formInline.companyId = null
+      ],
+
+        // this.formInline.deptId =null
+        this.formInline.companyId = null
       this.formInline.ancestors = null
       this.formInline.deptId = null
       this.getOnlinePerson()
@@ -445,39 +523,43 @@ export default {
     },
     // 获取登录人数和次数数据
     async getJournalList() {
-      let { data } = await getStat(this.queryParams);
+      let data = await getStat(this.queryParams);
+      // this.listItem = [
+      //   {
+      //     label: "登录总人数",
+      //     field: "onlineUserCount",
+      //     id: 0,
+      //   },
+      //   {
+      //     label: "登录总次数",
+      //     field: "loginTotal",
+      //     id: 1,
+      //   },
+      //   {
+      //     label: "登录成功总次数",
+      //     field: "successTotal",
+      //     id: 2,
+      //   },
+      //   {
+      //     label: "登录失败总次数",
+      //     field: "failTotal",
+      //     id: 3,
+      //   },
+      // ];
+      // this.listItem.map((t) => {
+      //   t.val = data[t.field];
+      // });
 
-      this.listItem = [
-        {
-          label: "登录总人数",
-          field: "loginPersonTotal",
-          id: 0,
-        },
-        {
-          label: "登录总次数",
-          field: "loginTotal",
-          id: 1,
-        },
-        {
-          label: "登录成功总次数",
-          field: "successTotal",
-          id: 2,
-        },
-        {
-          label: "登录失败总次数",
-          field: "failTotal",
-          id: 3,
-        },
-      ];
-      this.listItem.map((t) => {
-        t.val = data[t.field];
-      });
-      this.totalLoginPerson = data['loginPersonTotal']
+      for (const key in this.itemList) {
+        this.itemList[key] = data[key]
+      }
+
 
       // 重新设置登录人数
-      this.$store.commit('settings/setOlineNumber', data['loginPersonTotal'])
+      this.$store.commit('settings/setOlineNumber', data['onlineUserCount'])
+      // this.totalLoginPerson = data['onlineUserCount']
 
-      this.totalLoginNum = data['loginTotal']
+      // this.totalLoginNum = data['loginTotal']
     },
 
   },
@@ -500,8 +582,13 @@ export default {
     // justify-content: center;
     align-items: center;
 
+    .item_box {
+      display: flex;
+      flex: 1;
+    }
+
     .item-p {
-      font-size: 48px;
+      font-size: 40px;
       font-weight: 700;
       color: #222222;
       margin: 0;

@@ -22,7 +22,8 @@ export default {
       axisLabel: {
         textStyle: {
           color: '#999999', //坐标值得具体的颜色                   
-        }
+        },
+        rotate: 45
       },
       axisTick: { // 去除坐标轴上的刻度线
         show: false

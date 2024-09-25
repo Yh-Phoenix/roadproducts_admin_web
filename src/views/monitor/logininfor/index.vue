@@ -361,36 +361,36 @@ export default {
       this.loading = false;
       // console.log(rows);
 
-      let { data } = await getStat(this.queryParams);
+      let  data  = await getStat(this.queryParams);
 
-      this.listItem = [
-        {
-          label: "登录总人数",
-          field: "loginPersonTotal",
-          id: 0,
-        },
-        {
-          label: "登录总次数",
-          field: "loginTotal",
-          id: 1,
-        },
-        {
-          label: "登录成功总次数",
-          field: "successTotal",
-          id: 2,
-        },
-        {
-          label: "登录失败总次数",
-          field: "failTotal",
-          id: 3,
-        },
-      ];
-      this.listItem.map((t) => {
-        t.val = data[t.field];
-      });
+      // this.listItem = [
+      //   {
+      //     label: "登录总人数",
+      //     field: "onlineUserCount",
+      //     id: 0,
+      //   },
+      //   {
+      //     label: "登录总次数",
+      //     field: "sumLoginUserCount",
+      //     id: 1,
+      //   },
+      //   {
+      //     label: "登录成功总次数",
+      //     field: "successTotal",
+      //     id: 2,
+      //   },
+      //   {
+      //     label: "登录失败总次数",
+      //     field: "failTotal",
+      //     id: 3,
+      //   },
+      // ];
+      // this.listItem.map((t) => {
+      //   t.val = data[t.field];
+      // });
       // console.log(data);
-      this.totalLoginPerson = data['loginPersonTotal']
-      this.totalLoginNum = data['loginTotal']
+      this.totalLoginPerson = data['onlineUserCount']
+      this.totalLoginNum = data['sumLoginUserCount']
     },
 
     /** 查询部门下拉树结构 */

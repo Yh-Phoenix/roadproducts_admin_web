@@ -49,7 +49,7 @@
             <el-button type="primary" @click="exportDoc">导出</el-button>
         </div> -->
         <div class="content_box">
-            <div id="main" style="width: 800px; height: 300px;"></div>
+            <div id="main" style="width: 1400px; height: 300px;"></div>
         </div>
         <!-- <h2 style="text-align: center;">巡查异常情况统计表</h2> -->
         <el-table :data="tableData" style="width: 100%" :span-method="objectSpanMethod" border>
@@ -242,7 +242,7 @@ export default {
             let option = {
                 title: {
                     text: '异常情况趋势图',
-                    left: '40%'
+                    left: '45%'
                 },
                 legend: {
                     data: ['常规巡查', '专项巡查', '机动巡查'],
@@ -265,6 +265,7 @@ export default {
                     axisLabel: {
                         interval: 0, // 0 表示强制显示所有标签
                         // 其他属性设置
+                        rotate: 45 // 标签倾斜 45 度
                     },
                     boundaryGap: false,
                     data: lineX

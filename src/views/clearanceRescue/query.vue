@@ -913,12 +913,12 @@ export default {
           width: 120,
         },
 
-        {
-          title: "清障形式",
-          slots: { default: 'rescueTypeDesc' },
-          align: "center",
-          width: 120,
-        },
+        // {
+        //   title: "清障形式",
+        //   slots: { default: 'rescueTypeDesc' },
+        //   align: "center",
+        //   width: 120,
+        // },
 
         {
           title: "清障路段",

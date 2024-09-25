@@ -64,6 +64,18 @@
                                         :value="item.value"></el-option>
                                 </el-select>
                             </el-col>
+                            <el-col :span="3">
+                                <el-date-picker :disabled="params.timeType != 'CUSTOM'" v-model="xcdate[0]" type="year"
+                                    format="yyyy" value-format="yyyy" placeholder="选择年份">
+                                </el-date-picker>
+                            </el-col>
+                            <el-col :span="3">
+                                <el-select v-model="xcdate[1]" placeholder="选择月份"
+                                    :disabled="params.timeType != 'CUSTOM'">
+                                    <el-option v-for="(item, index) in monthList" :label="item.label"
+                                        :value="item.value"></el-option>
+                                </el-select>
+                            </el-col>
 
 
                         </el-row>
@@ -156,6 +168,7 @@
                 <el-table-column label="其中事故处置情况" align="center" label-class-name="top_border">
                     <template slot="header">
                         <span @click="openDialog(2)" style="cursor: pointer;color: #278dda;">其中事故处置情况</span>
+                        <span @click="openDialog(2)" style="cursor: pointer;color: #278dda;">其中事故处置情况</span>
                     </template>
                     <el-table-column label="任务数/完成率" align="center" label-class-name="no_border">
                         <el-table-column prop="" label="" align="center">
@@ -215,40 +228,40 @@
                         <el-table-column prop="zzTotalCount" label="" align="center">
                         </el-table-column>
 
-                        <el-table-column prop="" label="其中正常清障救援任务数（项）" align="center"
-                            label-class-name="no_border top_border">
+                    <el-table-column prop="" label="其中正常清障救援任务数（项）" align="center"
+                        label-class-name="no_border top_border">
 
-                            <el-table-column prop="zzNormalCount" label="" align="center">
-                            </el-table-column>
-                            <el-table-column prop="zzNormalCompletedCount" label="已完成任务数（项）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
+                        <el-table-column prop="zzNormalCount" label="" align="center">
+                        </el-table-column>
+                        <el-table-column prop="zzNormalCompletedCount" label="已完成任务数（项）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
 
-                            <el-table-column prop="zzNormalUnfinishedCount" label="未完成任务数（项）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
-                            <el-table-column prop="zzNormalCompletedRate" label="完成率（%）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
+                        <el-table-column prop="zzNormalUnfinishedCount" label="未完成任务数（项）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
+                        <el-table-column prop="zzNormalCompletedRate" label="完成率（%）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
 
 
                         </el-table-column>
 
 
-                        <el-table-column prop="" label="其中空驶清障救援任务数（项）" align="center"
-                            label-class-name="no_border top_border">
-                            <el-table-column prop="zzAbnormalCount" label="" align="center">
-                            </el-table-column>
-                            <el-table-column prop="zzAbnormalDepartureCount" label="出发空驶任务数（项）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
-                            <el-table-column prop="zzAbnormalArriveCount" label="到达空驶任务数（项）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
-
-
-
+                    <el-table-column prop="" label="其中空驶清障救援任务数（项）" align="center"
+                        label-class-name="no_border top_border">
+                        <el-table-column prop="zzAbnormalCount" label="" align="center">
                         </el-table-column>
+                        <el-table-column prop="zzAbnormalDepartureCount" label="出发空驶任务数（项）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
+                        <el-table-column prop="zzAbnormalArriveCount" label="到达空驶任务数（项）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
+
+
+
+                    </el-table-column>
 
                         <el-table-column prop="zzDelayRescueCount" label="其中延后救援任务数（项）" align="center"
                             label-class-name="top_border">

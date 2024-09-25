@@ -67,7 +67,7 @@
           </el-row>
 
         </template>
-        <template #top="{row}" v-hasPermi="['roadProducts:attchManager:add']">
+        <template #top="{ row }" v-hasPermi="['roadProducts:attchManager:add']">
           <!-- <el-switch
             v-model="row.isTop"
             on-text="是"
@@ -126,7 +126,8 @@
             v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
           <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
               class="el-icon-arrow-right el-icon--right"></i></el-button> -->
-          <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'"> 顺时针</el-button>
+          <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+            顺时针</el-button>
           <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
             逆时针</el-button>
           <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
@@ -135,12 +136,13 @@
             pageTotalNum }}
           </div> -->
         </div>
-        <div  v-if="perviewFile" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
+        <div v-if="perviewFile" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll"
+          ref="scrollContainer">
           <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
             :src="fileUrl" style="height: auto;" />
           <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 100%;" />
-          <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i,index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
-            :style="{ transform: `scale(${pdfscale})` }">
+          <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum"
+            :page="i" :key="i" :rotate="pageRotate" :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
           </pdf>
         </div>
       </div>
@@ -168,7 +170,7 @@ export default {
   components: { uploadFile, VueOfficeDocx, VueOfficeExcel, pdf },
   data() {
     return {
-      loadingFile:false,
+      loadingFile: false,
       // 是否显示置顶开关
       isTop: false,
       print: {
@@ -427,24 +429,40 @@ export default {
       this.pageNum = page
     },
     getNumPages(url) {
+      const scrollContainer = this.$refs.scrollContainer;
+      scrollContainer && scrollContainer.scrollTo(0, 50)
       this.loadingFile = true
-        let loadingTask = pdf.createLoadingTask(url);
-        loadingTask.promise
-            .then((pdf) => {
-            this.pageTotalNum = pdf.numPages;
-            setTimeout(()=>{
-                        this.loadingFile = false
-                  },1000)
-            })
-            .catch((err) => {
-            console.error("pdf 加载失败", err);
-            });
-        },
+      let loadingTask = pdf.createLoadingTask(url);
+      loadingTask.promise
+        .then((pdf) => {
+          this.pageTotalNum = pdf.numPages;
+          // setTimeout(() => {
+          //     this.loadingFile = false
+          // }, 1000)
+
+          const pagePromises = [];
+          for (let i = 1; i <= this.pageTotalNum; i++) {
+            pagePromises.push(pdf.getPage(i));
+          }
+
+          return Promise.all(pagePromises);
+
+        })
+        .then(() => {
+
+          this.loadingFile = false; // 所有页面加载完成，更新状态
+          console.log(`PDF加载完成，总页数: ${this.pageTotalNum}`);
+        })
+        .catch((err) => {
+          // this.loadingFile = false;
+          console.error("pdf 加载失败", err);
+        });
+    },
     handlePreview(data) {
       this.pdfscale = 1
       this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
-      let isPdf = this.fileUrl.split('.')[1] =='pdf' ? true :false
-      if(isPdf)   this.getNumPages(this.fileUrl)
+      let isPdf = this.fileUrl.split('.')[1] == 'pdf' ? true : false
+      if (isPdf) this.getNumPages(this.fileUrl)
       this.perviewFile = true
       this.fileName = data.fileName
       this.relationId = data.relationId
@@ -533,14 +551,14 @@ export default {
       //   cancelButtonText: '取消',
       //   type: 'warning'
       // }).then(async () => {
-        // await downLoadDocument({ id })
-        await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
+      // await downLoadDocument({ id })
+      await this.downloadGet(`/roadProducts/attach/download/${data.relationId}`, data.fileName)
 
       // }).catch(() => {
-        // this.$message({
-        //   type: 'info',
-        //   message: '已取消删除'
-        // });
+      // this.$message({
+      //   type: 'info',
+      //   message: '已取消删除'
+      // });
       // });
     },
 

@@ -56,7 +56,7 @@
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
-                            </el-col>
+                            </el-col> 
 
                             <el-col :span="4">
                                 <el-form-item label="" prop="isChargeFees">
@@ -133,14 +133,14 @@
 
                 <!-- 不用分页前端排序 -->
                 <vxe-table border ref="xTable" :sort-config="{ sortMethod: handleTableChange }" highlight-hover-row
-                    stripe resizable auto-resize max-height="720" @page-change="handlePageChange"
+                    stripe resizable auto-resize max-height="720" @page-change="handlePageChange"  
                     :loading="table.loading" :data="table.datas">
 
                     <vxe-table-column title="单位名称" field="companyName" align="center" fixed="left" width='150' />
                     <vxe-table-column title="部门名称" field="deptName" align="center" fixed="left" width='150' />
                     <vxe-table-column title="清障类型" field="clearanceType" align="center" fixed="left" width='150' />
                     <vxe-table-column title="信息来源" field="informationSource" align="center" width='150' />
-                    <vxe-table-column title="清障救援形式" field="rescueType" align="center" width='150' />
+                    <!-- <vxe-table-column title="清障救援形式" field="rescueType" align="center" width='150' /> -->
                     <vxe-table-column title="清障救援位置" field="location" align="center" width='150' />
                     <vxe-table-column title="清障人员及车辆" field="clearanceVehicleInfo" align="center" width='150' />
                     <vxe-table-column title="被救援车" field="rescuedVehicleInfo" align="center" width='150' />
@@ -157,6 +157,7 @@
                             <el-button type="text" @click="handleDetail(row)">详情</el-button>
                         </template>
                     </vxe-table-column>
+                
                 </vxe-table>
                 <vxe-pager
                     :loading="table.loading"
@@ -626,6 +627,8 @@ export default {
         async getData(data) {
             this.table.loading = true
             let params = JSON.parse(JSON.stringify(this.formInline))
+            params.pageNum = this.table.page.currentPage
+            params.pageSize = this.table.page.pageSize
             params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
             params.pageNum = this.table.page.currentPage
             params.pageSize = this.table.page.pageSize

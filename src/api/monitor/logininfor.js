@@ -20,7 +20,8 @@ export function listStat(query) {
 // 统计操作记录
 export function getStat(query) {
   return request({
-    url: '/monitor/logininfor/stat',
+    // url: '/monitor/logininfor/stat',
+    url:'/monitor/logininfor/statLoginTotal',
     method: 'get',
     params: query
   })
@@ -57,4 +58,5 @@ export function getTodayLogin(){
     method:'get'
   })
 }
+
 

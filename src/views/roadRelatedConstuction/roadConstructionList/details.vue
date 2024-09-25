@@ -374,14 +374,14 @@
           pageTotalNum }}
         </div> -->
       </div>
-      <div  :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer" v-loading="loadingFile">
+      <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer"
+        v-loading="loadingFile">
         <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
           :src="fileUrl" style="height: auto;" />
         <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx' || fileUrl.split('.')[1] == 'xls'"
           :src="fileUrl" style="height: 100%;" />
-        <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" 
-          v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
-          :style="{ transform: `scale(${pdfscale})` }">
+        <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum" :page="i"
+          :key="i" :rotate="pageRotate" :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
         </pdf>
         <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
           style="display: flex;justify-content: center;align-items: center;">
@@ -439,7 +439,7 @@ export default {
       pageNum: 1,
       pageTotalNum: 1,
       pageRotate: 0,
-      loadingFile:false,
+      loadingFile: false,
       // 下载文件对象
       fileObj: {
         id: null,
@@ -926,16 +926,32 @@ export default {
       if (isPdf) this.getNumPages(this.fileUrl)
     },
     getNumPages(url) {
+      const scrollContainer = this.$refs.scrollContainer;
+      scrollContainer && scrollContainer.scrollTo(0, 50)
       this.loadingFile = true
       let loadingTask = pdf.createLoadingTask(url);
       loadingTask.promise
         .then((pdf) => {
           this.pageTotalNum = pdf.numPages;
-          setTimeout(() => {
-            this.loadingFile = false
-          }, 1000)
+          // setTimeout(() => {
+          //     this.loadingFile = false
+          // }, 1000)
+
+          const pagePromises = [];
+          for (let i = 1; i <= this.pageTotalNum; i++) {
+            pagePromises.push(pdf.getPage(i));
+          }
+
+          return Promise.all(pagePromises);
+
+        })
+        .then(() => {
+
+          this.loadingFile = false; // 所有页面加载完成，更新状态
+          console.log(`PDF加载完成，总页数: ${this.pageTotalNum}`);
         })
         .catch((err) => {
+          // this.loadingFile = false;
           console.error("pdf 加载失败", err);
         });
     },

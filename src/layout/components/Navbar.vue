@@ -205,6 +205,7 @@ export default {
     },
     openBusiness() {
       window.location.href = 'http://211.142.13.49:8099/indexumw/#/userindexpage'
+      // window.location.href = 'http://tunnelmid.natapp1.cc/indexumw/#/home'
     },
     toOnline() {
       let isEnter = false
