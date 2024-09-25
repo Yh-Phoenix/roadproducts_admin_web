@@ -590,8 +590,8 @@ export default {
     // 搜索
     async searchData(){
       this.loading = true
-      this.getData();
-      this.getData2();
+     await this.getData();
+     await this.getData2();
       this.year = this.formInline.year
       if(this.formInline.month) this.month = this.formInline.month
       if(this.formInline.typeDept){
