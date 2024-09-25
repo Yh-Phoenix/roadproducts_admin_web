@@ -22,7 +22,7 @@
         <div class="item_box">
           <img src="@/assets/person.png" class="item-image" />
           <div>
-            <p class="item-p">{{itemList.sumLoginUserCount }}</p>
+            <p class="item-p">{{ itemList.sumLoginUserCount }}</p>
             <span class="item-span">总登录人数</span>
           </div>
         </div>
@@ -33,14 +33,14 @@
         <div class="item_box">
           <img src="@/assets/home.png" class="item-image" />
           <div>
-            <p class="item-p">{{itemList.sumLoginCount }}</p>
+            <p class="item-p">{{ itemList.sumLoginCount }}</p>
             <span class="item-span">总登录次数</span>
           </div>
         </div>
         <div class="item_box">
           <img src="@/assets/home.png" class="item-image" />
           <div>
-            <p class="item-p">{{itemList.dayLoginCount }}</p>
+            <p class="item-p">{{ itemList.dayLoginCount }}</p>
             <span class="item-span">当日登录次数</span>
           </div>
         </div>
@@ -103,6 +103,13 @@
         <template #total="{ row }">
           <div style="color:#1980FF;cursor: pointer;" @click="getDetail(row)">{{ row.totalPerson }}</div>
         </template>
+        <template #dayLoginCount="{ row }">
+          {{row.dayLoginUserCount}} / {{row.dayLoginCount}}
+        </template>
+        <template #sumLoginCount="{ row }">
+          {{row.sumLoginUserCount}} / {{row.sumLoginCount}}
+        </template>
+        
       </vxe-grid>
     </div>
   </div>
@@ -175,12 +182,14 @@ export default {
           sortable: true
         },
         {
-          title: "当日累计登录人次",
+          title: "当日累计登录人数/当日累计登录次数",
           field: "dayLoginCount",
+          slots: { default: "dayLoginCount" },
           align: "center",
         },
         {
-          title: "总累计登录人次",
+          title: "总累计登录人数/总累计登录次数",
+          slots: { default: "sumLoginCount" },
           field: "sumLoginCount",
           align: "center",
         },
@@ -253,12 +262,14 @@ export default {
           sortable: true
         },
         {
-          title: "当日累计登录人次",
+          title: "当日累计登录人数/当日累计登录次数",
           field: "dayLoginCount",
+          slots: { default: "dayLoginCount" },
           align: "center",
         },
         {
-          title: "总累计登录人次",
+          title: "总累计登录人数/总累计登录次数",
+          slots: { default: "sumLoginCount" },
           field: "sumLoginCount",
           align: "center",
         },
@@ -512,7 +523,7 @@ export default {
     },
     // 获取登录人数和次数数据
     async getJournalList() {
-      let  data  = await getStat(this.queryParams);
+      let data = await getStat(this.queryParams);
       // this.listItem = [
       //   {
       //     label: "登录总人数",
@@ -538,12 +549,12 @@ export default {
       // this.listItem.map((t) => {
       //   t.val = data[t.field];
       // });
-      
+
       for (const key in this.itemList) {
         this.itemList[key] = data[key]
       }
-      
-      
+
+
       // 重新设置登录人数
       this.$store.commit('settings/setOlineNumber', data['onlineUserCount'])
       // this.totalLoginPerson = data['onlineUserCount']
