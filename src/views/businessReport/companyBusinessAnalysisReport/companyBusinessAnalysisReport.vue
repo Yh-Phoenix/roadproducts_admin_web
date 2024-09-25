@@ -57,8 +57,10 @@
       <!-- 路赔 -->
       <div v-if="typeDept && typeDept.split(',').includes('1')">
         <p class="title1 sj">{{ year }} 年路赔收入情况</p>
-        <p class="txt sj">路产保护管理系统本月产生各类路产赔补偿案件工单共计{{lp.totalCount || ''}}起，其中完成文书办结的案件共计{{lp.bjCount || ''}}起，文书办结率{{lp.bjRate || ''}}%，完成赔补偿缴费的案件共计{{lp.jfCount || ''}}起，案件缴费率{{lp.jfRate || ''}}%。完成路产恢复的案件共计{{lp.hfCount || ''}}起，路产恢复率{{lp.hfRate || ''}}%，路产赔补偿案件造成损失共计{{lp.totalAmount || ''}}万元，应收共计{{lp.ysAmount || ''}}万元，实收共计{{lp.ssAmount || ''}}万元，金额赔付率{{lp.pfRate || ''}}%</p>
-        <p class="txt sj">{{ year }}年截止至{{ month }}月底，各类路产赔补偿案件工单累计{{lpTotal.totalCount || ''}}起，其中完成文书办结的案件累计{{lpTotal.bjCount || ''}}起，文书办结率{{lpTotal.bjRate || ''}}%，完成赔补偿缴费的案件累计{{lpTotal.jfCount || ''}}起，案件缴费率{{lpTotal.jfRate || ''}}%，完成路产恢复的案件累计{{lpTotal.hfCount || ''}}起，路产恢复率{{lpTotal.hfRate || ''}}%，路产赔补偿案件造成损失共计{{lpTotal.totalAmount || ''}}万元，应收共计{{lpTotal.ysAmount || ''}}万元，实收累计{{lpTotal.ssAmount|| ''}}万元，金额赔付率{{lpTotal.pfRate || ''}}%，总体路产赔补偿案件数量同比{{lpTotal.totalCountYOY>0?'增加':'减少'}}{{lpTotal.totalCountYOY || ''}}%，环比{{lpTotal.totalCountMOM>0?'增加':'减少'}}{{lpTotal.totalCountMOM || ''}}%，案件应收金额{{lpTotal.ysAmountYOY>0?'增加':'减少'}}{{lpTotal.ysAmountYOY || ''}}%，环比{{lpTotal.ysAmountMOM>0?'增加':'减少'}}{{lpTotal.ysAmountMOM || ''}}%，案件实收金额{{lpTotal.ssAmountYOY>0?'增加':'减少'}}{{lpTotal.ssAmountYOY || ''}}%，环比{{lpTotal.ssAmountMOM>0?'增加':'减少'}}{{lpTotal.ssAmountMOM || ''}}%。</p>
+        <p class="txt sj">路产保护管理系统本月产生各类路产赔补偿案件工单共计{{lp.totalCount || ''}}起，其中完成文书办结的案件共计{{lp.bjCount || ''}}起，文书办结率{{lp.bjRate || ''}}%。</p>
+        <!-- <p class="txt sj">路产保护管理系统本月产生各类路产赔补偿案件工单共计{{lp.totalCount || ''}}起，其中完成文书办结的案件共计{{lp.bjCount || ''}}起，文书办结率{{lp.bjRate || ''}}%，完成赔补偿缴费的案件共计{{lp.jfCount || ''}}起，案件缴费率{{lp.jfRate || ''}}%。完成路产恢复的案件共计{{lp.hfCount || ''}}起，路产恢复率{{lp.hfRate || ''}}%，路产赔补偿案件造成损失共计{{lp.totalAmount || ''}}万元，应收共计{{lp.ysAmount || ''}}万元，实收共计{{lp.ssAmount || ''}}万元，金额赔付率{{lp.pfRate || ''}}%</p> -->
+        <!-- <p class="txt sj">{{ year }}年截止至{{ month }}月底，各类路产赔补偿案件工单累计{{lpTotal.totalCount || ''}}起，其中完成文书办结的案件累计{{lpTotal.bjCount || ''}}起，文书办结率{{lpTotal.bjRate || ''}}%，完成赔补偿缴费的案件累计{{lpTotal.jfCount || ''}}起，案件缴费率{{lpTotal.jfRate || ''}}%，完成路产恢复的案件累计{{lpTotal.hfCount || ''}}起，路产恢复率{{lpTotal.hfRate || ''}}%，路产赔补偿案件造成损失共计{{lpTotal.totalAmount || ''}}万元，应收共计{{lpTotal.ysAmount || ''}}万元，实收累计{{lpTotal.ssAmount|| ''}}万元，金额赔付率{{lpTotal.pfRate || ''}}%，总体路产赔补偿案件数量同比{{lpTotal.totalCountYOY>0?'增加':'减少'}}{{lpTotal.totalCountYOY || ''}}%，环比{{lpTotal.totalCountMOM>0?'增加':'减少'}}{{lpTotal.totalCountMOM || ''}}%，案件应收金额{{lpTotal.ysAmountYOY>0?'增加':'减少'}}{{lpTotal.ysAmountYOY || ''}}%，环比{{lpTotal.ysAmountMOM>0?'增加':'减少'}}{{lpTotal.ysAmountMOM || ''}}%，案件实收金额{{lpTotal.ssAmountYOY>0?'增加':'减少'}}{{lpTotal.ssAmountYOY || ''}}%，环比{{lpTotal.ssAmountMOM>0?'增加':'减少'}}{{lpTotal.ssAmountMOM || ''}}%。</p> -->
+        <p class="txt sj">{{ year }}年截止至{{ month }}月底，各类路产赔补偿案件工单累计{{lpTotal.totalCount || ''}}起，其中完成文书办结的案件累计{{lpTotal.bjCount || ''}}起，文书办结率{{lpTotal.bjRate || ''}}%。</p>
         <p class="title2 sj">(一)总体情况</p>
         <div class="item">
           <p class="title3 sj">1. {{ year }}年路赔事件总体情况</p>
@@ -329,7 +331,7 @@
             {{ year }}年月平均收入{{
           item.total10.totalPJ
         }}万元，收入最高的月份分别为
-            <span v-for="(item, index) in item.total10.totalList.slice(0, 3)"
+            <span v-for="(item, index) in item.total10.totalList.slice(0, 1)"
               :key="(index + Math.random() * 100) * Math.random() * 100">{{ item.time }}月份</span>
             <!-- 。主要收入集中在第二、第三季度。 -->
           </p>
@@ -346,7 +348,7 @@
           <p class="txt">
             {{ year }}年清障收入排名前三的公司分别为，<span v-for="(item, index) in item.total11.totalHBList"
               :key="(index + Math.random() * 100) * Math.random() * 100">{{ item.orgName }},共计收入
-              {{ item.totalAmount   }}万元;</span>经营性路段公司中清障收入最多的公司分别是<span
+              {{ item.totalAmount   }}万元;</span>经营性路段公司中清障收入最多的公司是<span
               v-for="(item, index) in item.total11.totalList"
               :key="(index + Math.random() * 100) * Math.random() * 100">{{
               item.orgName }}、</span>。
@@ -669,11 +671,11 @@ export default {
       }
       let arr = JSON.parse(JSON.stringify(qzjyOrgList));
 
-      let arr2 = arr.经营性路段.sort(this.compare("totalAmount"));
+      let arr2 = arr.经营性路段.sort(this.compare("totalAmount")).slice(0, 1);
       if (arr.经营性路段) {
         arr.还贷性路段 = arr.还贷性路段 || [{}]
         let hb = arr.经营性路段.concat(arr.还贷性路段);
-        let hbA = hb.sort(this.compare("totalAmount"));
+        let hbA = hb.sort(this.compare("totalAmount")).slice(0, 3);
 
         this.item.total11.totalHBList = hbA;
         this.item.total11.totalList = arr2;
@@ -715,30 +717,38 @@ export default {
         sumA += ls1[i].totalAmount;
         let obj2 = {};
         obj2.value = parseFloat(ls1[i].totalAmount);
-        obj2.name = ls1[i].time + "月";
+        if(this.formInline.month){
+          obj2.name = ls1[i].time + "日";
+        }else{
+          obj2.name = ls1[i].time + "月";
+        }
         ls2s.push(obj2);
       }
-      this.item.total10.totalPJ = sumA / ls1.length;
+      this.item.total10.totalPJ = (sumA / ls1.length).toFixed(6);
       ChartBar.init(this.$refs["Chart16"]);
       ChartBar.show(ls2s);
     },
     setData8(res) {
-      console.log(111111);
+      this.item.total9.total = 0
+      this.item.total9.totalGS = 0
+      this.item.total9.totalGZ = 0
+      this.item.total9.totalJS = 0
+      this.item.total9.totalJZ = 0
       const { qzjyOrgTypeList } = res.data;
       let ls1 = qzjyOrgTypeList || [],
         ls1s = [],
         ls2s = [];
 
       for (let i = 0; i < ls1.length; i++) {
-        this.item.total9.total += ls1[i].totalAmount;
+        this.item.total9.total += Number(ls1[i].totalAmount);
 
         if (ls1[i].orgType == "还贷性路段") {
-          this.item.total9.totalGS += ls1[i].totalAmount;
-          this.item.total9.totalGZ += ls1[i].totalAmountRatio;
+          this.item.total9.totalGS += Number(ls1[i].totalAmount);
+          this.item.total9.totalGZ += Number(ls1[i].totalAmountRatio);
         }
         if (ls1[i].orgType == "经营性路段") {
-          this.item.total9.totalJS += ls1[i].totalAmount;
-          this.item.total9.totalJZ += ls1[i].totalAmountRatio;
+          this.item.total9.totalJS += Number(ls1[i].totalAmount);
+          this.item.total9.totalJZ += Number(ls1[i].totalAmountRatio);
         }
         let obj2 = {};
         obj2.value = parseFloat(ls1[i].totalAmount);
@@ -749,6 +759,9 @@ export default {
       ChartBarAmount.show(ls2s);
     },
     setData7(res) {
+      this.item.total8.total = 0
+      this.item.total8.totalGS = 0
+      this.item.total8.totalJS = 0
       const { slsgOrgList } = res.data;
       let ls1 = slsgOrgList || [],
         ls1s = [],
@@ -761,13 +774,13 @@ export default {
       this.item.total8.SRList = arr2;
 
       for (let i = 0; i < ls1.length; i++) {
-        this.item.total8.total += ls1[i].totalCount;
+        this.item.total8.total += Number(ls1[i].totalCount);
 
         if (ls1[i].orgType == "还贷性公司") {
-          this.item.total8.totalGS += ls1[i].totalCount;
+          this.item.total8.totalGS += Number(ls1[i].totalCount);
         }
         if (ls1[i].orgType == "经营性路段") {
-          this.item.total8.totalJS += ls1[i].totalCount;
+          this.item.total8.totalJS += Number(ls1[i].totalCount);
         }
 
         let obj = {};
@@ -791,18 +804,23 @@ export default {
       for (let i = 0; i < ls1.length; i++) {
         let obj = {};
         obj.value = parseFloat(ls1[i].totalAmount);
-        obj.name = ls1[i].time + "月";
+        if(this.formInline.month){
+          obj.name = ls1[i].time + "日";
+        }else{
+          obj.name = ls1[i].time + "月";
+        }
         ls1s.push(obj);
       }
       ChartBar.init(this.$refs["Chart12"]);
       ChartBar.show(ls1s);
     },
     setData5(res) {
+      this.item.total7.total = 0
       const { slsgTypeList } = res.data;
       let ls1 = slsgTypeList || [],
         ls1s = [];
       for (let i = 0; i < ls1.length; i++) {
-        this.item.total7.total += ls1[i].totalCount;
+        this.item.total7.total += Number(ls1[i].totalCount);
         let obj = {};
         obj.value = parseFloat(ls1[i].totalCount);
         obj.name = ls1[i].type;
@@ -813,13 +831,15 @@ export default {
       this.item.total7List = slsgTypeList;
     },
     setData4(res) {
+      this.item.total5.total = 0
+      this.item.total6.total = 0
       const { slsgOrgTypeList } = res.data;
       let ls1 = slsgOrgTypeList || [],
         ls1s = [],
         ls2s = [];
       for (let i = 0; i < ls1.length; i++) {
-        this.item.total5.total += ls1[i].totalCount;
-        this.item.total6.total += ls1[i].totalAmount;
+        this.item.total5.total += Number(ls1[i].totalCount);
+        this.item.total6.total += Number(ls1[i].totalAmount);
 
         if (ls1[i].orgType == "经营性路段") {
           this.item.total6.totalJQ = ls1[i].totalAmount
@@ -872,7 +892,6 @@ export default {
         ls1gs = [],
         ls2gs = [];
       let arr = JSON.parse(JSON.stringify(pbcOrgList));
-      console.log(arr,'@@@@@@');
       if (arr.经营性路段) {
         let arr1 = arr.经营性路段.sort(this.compare("totalCount"));
         this.item.total4CList = arr1;
@@ -884,8 +903,8 @@ export default {
       arr.还贷性路段 = arr.还贷性路段 || [{}]
       if (arr.经营性路段) {
         let hb = arr.经营性路段.concat(arr.还贷性路段);
-        let hbA = hb.sort(this.compare("totalAmount"));
-        let hbC = hb.sort(this.compare("totalCount"));
+        let hbA = hb.sort(this.compare("totalAmount")).slice(0, 3);
+        let hbC = hb.sort(this.compare("totalCount")).slice(0, 3);
         this.item.total4zCList = hbC;
         this.item.total4zJList = hbA;
       }
@@ -939,22 +958,31 @@ export default {
         sumA += Number(ls1[i].totalAmount);
         let obj = {};
         obj.value = parseFloat(ls1[i].totalCount);
-        obj.name = ls1[i].time + "月";
+        if(this.formInline.month){
+          obj.name = ls1[i].time + "日";
+        }else{
+          obj.name = ls1[i].time + "月";
+        }
         ls1s.push(obj);
         let obj2 = {};
         obj2.value = parseFloat(ls1[i].totalAmount);
-        obj2.name = ls1[i].time + "月";
+        if(this.formInline.month){
+          obj2.name = ls1[i].time + "日";
+        }else{
+          obj2.name = ls1[i].time + "月";
+        }
         ls2s.push(obj2);
       }
-      this.item.total3.totalPJ = sumC / ls1.length;
-      this.item.total4.totalPJ = sumA / ls1.length;
+      this.item.total3.totalPJ = (sumC / ls1.length).toFixed(6);
+      this.item.total4.totalPJ = (sumA / ls1.length).toFixed(6);
       ChartBar.init(this.$refs["Chart3"]);
       ChartBar.show(ls1s);
       ChartBar.init(this.$refs["Chart4"]);
       ChartBar.show(ls2s);
     },
     setData1(res) {
-      console.log(res,'@');
+      this.item.total1.total = 0
+      this.item.total2.total = 0
       const { pbcOrgTypeList } = res.data;
       let ls1 = pbcOrgTypeList || [],
         ls1s = [],
