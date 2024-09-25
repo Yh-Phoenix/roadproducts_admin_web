@@ -801,6 +801,7 @@ import {
     pbTotal,
     slTotal,
 } from "@/api/home.js";
+import { getUser } from '@/api/system/user.js'
 import { getDeptList, getDeptListByUser, getDepartmentList2 } from '@/api/common.js'
 import { getInfo, reqGetCount, clearRescuePosition, getAverageTime } from '@/api/clearanceRescue/index.js'
 import { getStatTotalList, getStatCompanyByType } from '@/api/roadRelatedConstuction/index.js'
@@ -1095,6 +1096,36 @@ export default {
     },
     mounted() {
 
+        // const userPromises = '5655,5661'.split(',').map(async (t) => {
+        //     return await getUser(t);
+        // });
+        // let patrolUserNameList = "测试大队人员,TIMS".split(',') || []
+        // let arrStr = []
+        // Promise.all(userPromises)
+        //     .then((results) => {
+        //         // 所有请求完成后处理结果
+        //         // 在这里执行后续操作
+        //         results.map(item => {
+        //             patrolUserNameList.map(t => {
+        //                 if (item.data.nickName == t) {
+        //                     console.log(item);
+        //                     let str = t + (item.data.phonenumber ? `-${item.data.phonenumber}` : '')
+        //                     arrStr.push(str)
+        //                 }
+
+        //             })
+        //         })
+        //         // info.usrName = arrStr
+
+        //     }).then(res => {
+        //         console.log(arrStr);
+
+        //     })
+        //     .catch((error) => {
+        //         console.error('请求失败:', error);
+        //     });
+
+
 
         if (this.$store.getters.roles.includes("ycxch")) {
             // 运城现场会账号就需要改成运城(永济市)中心点
@@ -1237,7 +1268,7 @@ export default {
                 center: obj ? obj.center : [111.8, 36.62],
                 disableSocket: true,
                 viewMode: '3D',
-                // showLabel: false,
+                showLabel: false,
                 labelzIndex: 100,
                 pitch: 40,
                 zoom: obj ? obj.zoom : 7.4,
@@ -1268,7 +1299,7 @@ export default {
 
         drawBounds(map, resolve, citys = ['山西省']) {
             var opts = {
-                subdistrict: 0,
+                subdistrict: 1,
                 extensions: 'all',
                 level: 'city'
             };
@@ -1278,9 +1309,11 @@ export default {
             let that = this
             let totalHotel = []
             let totalArr = []
+
             citys.forEach(function (city, index) {
                 district.search(city, function (status, result) {
                     var bounds = result.districtList[0].boundaries;
+                    let cityBoundaryData = result.districtList[0].districtList;     // 市级边界数据数组
                     //添加高度面
                     // var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
                     // map.add(object3Dlayer)
@@ -1323,6 +1356,28 @@ export default {
                             });
                             polygon2.setPath(pathArray)
                             polygon2.setMap(map);
+
+                            cityBoundaryData?.map((cityData) => {
+                                let y = cityData.name == '晋中市' ? 10 : 0
+                                // // 添加市名标签
+                                var cityName = new AMap.Text({
+                                    text: cityData.name,  // 市名
+                                    position: cityData.center,  // 标签位置为市级行政区中心点
+                                    offset: new AMap.Pixel(0, y),  // 偏移量使标签显示在多边形上方
+                                    style: {
+                                        color: '#fff',
+                                        fontSize: 10,
+                                        backgroundColor: 'rgba(255,255,255,0)',
+                                        border: 'none',
+                                        // zIndex: 11,
+                                        padding: 0,
+
+                                    }
+                                });
+                                cityName.setMap(map);
+                            })
+
+
                         }, 0)
                         // 监听地图移动事件，限制视角在山西省内
                         // that.lockMapBounds(map)
@@ -1705,12 +1760,12 @@ export default {
             // 不能用window.webSocket 去判断是否有多个  因为是异步的  如果另一个在连接中 也会走下面的连接websocket
             // if (!window.webSocket) {
 
-                if (!window.isInitWebSocket) {//判断是否已经初始化了
-                    window.isInitWebSocket = true
-                    this.$initWebSocket()
-                } else {
-                    window.isInitWebSocket = undefined
-                }
+            if (!window.isInitWebSocket) {//判断是否已经初始化了
+                window.isInitWebSocket = true
+                this.$initWebSocket()
+            } else {
+                window.isInitWebSocket = undefined
+            }
             // }
 
 
@@ -2718,6 +2773,38 @@ export default {
                 // console.log(res.data.childList[0]);
                 info.location = res.data?.patrolRoadName
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
+
+
+                let patrolUserNameList = res.data?.patrolUserName?.split(',') || []
+                let arrStr = []
+                const userPromises = res.data?.patrolUserId?.split(',').map(async (t) => {
+                    return await getUser(t);
+                });
+
+                Promise.all(userPromises)
+                    .then((results) => {
+                        // 所有请求完成后处理结果
+                        // 在这里执行后续操作
+                        results.map(item => {
+                            patrolUserNameList.map(t => {
+                                if (item.data.nickName == t) {
+                                    let str = t + (item.data.phonenumber ? `-${item.data.phonenumber}` : '')
+                                    arrStr.push(str)
+                                }
+
+                            })
+                        })
+
+                    }).then(res => {
+                        info.usrName = arrStr
+
+                    })
+                    .catch((error) => {
+                        console.error('请求失败:', error);
+                    });
+
+
+
             } else {
                 if (data.id) {
                     res = await getInfo(data.id)
@@ -2743,6 +2830,8 @@ export default {
                     info.startTime = '-'
                 }
             }
+
+
 
             // 获取速度的  24-08-09改成从车标列表中获取
             // const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
