@@ -59,7 +59,7 @@
                         </el-form-item>
                     </el-col> -->
 
-                    <el-col :span="12">
+                    <!-- <el-col :span="12">
                         <el-form-item label="路段名称" prop="routeId">
                             <el-select @change="changeRouteName" v-model="ruleForm.routeId" clearable
                                 placeholder="请选择路段名称">
@@ -68,16 +68,24 @@
                                 </el-option>
                             </el-select>
                         </el-form-item>
-                    </el-col>
+                    </el-col> -->
+ 
 
+
+                </el-row>
+
+                <el-row>
                     <el-col :span="12">
                         <el-form-item label="路线编码" prop="routeCode">
                             <el-input v-model="ruleForm.routeCode" placeholder="请输入路线编码"></el-input>
                         </el-form-item>
                     </el-col>
-
+                    <el-col :span="12">
+                        <el-form-item label="救援点桩号" prop="stakeNumber">
+                            <el-input v-model="ruleForm.stakeNumber" placeholder="请输入救援点桩号"></el-input>
+                        </el-form-item>
+                    </el-col>
                 </el-row>
-
 
 
                 <el-row>
@@ -93,15 +101,6 @@
                     </el-col>
 
                 </el-row>
-
-                <el-row>
-                    <el-col :span="12">
-                        <el-form-item label="救援点桩号" prop="stakeNumber">
-                            <el-input v-model="ruleForm.stakeNumber" placeholder="请输入救援点桩号"></el-input>
-                        </el-form-item>
-                    </el-col>
-                </el-row>
-
 
 
             </el-form>
@@ -433,10 +432,7 @@ export default {
             }
 
             let { rows, total } = await listRescuePointHoliday(parmas)
-            this.table.datas = rows.map(t => {
-                t.routeCode = t.routeCode + '-' + t.routeName
-                return t
-            })
+            this.table.datas = rows
             this.table.page.total = total;
 
 
