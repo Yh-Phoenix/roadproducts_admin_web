@@ -2775,33 +2775,7 @@ export default {
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
 
 
-                let patrolUserNameList = res.data?.patrolUserName?.split(',') || []
-                let arrStr = []
-                const userPromises = res.data?.patrolUserId?.split(',').map(async (t) => {
-                    return await getUser(t);
-                });
 
-                Promise.all(userPromises)
-                    .then((results) => {
-                        // 所有请求完成后处理结果
-                        // 在这里执行后续操作
-                        results.map(item => {
-                            patrolUserNameList.map(t => {
-                                if (item.data.nickName == t) {
-                                    let str = t + (item.data.phonenumber ? `-${item.data.phonenumber}` : '')
-                                    arrStr.push(str)
-                                }
-
-                            })
-                        })
-
-                    }).then(res => {
-                        info.usrName = arrStr
-
-                    })
-                    .catch((error) => {
-                        console.error('请求失败:', error);
-                    });
 
 
 
@@ -2832,10 +2806,120 @@ export default {
             }
 
 
+            // 如果是巡查工单 需要等待获取电话
+            if (data.type == 1) {
+                let patrolUserNameList = res.data?.patrolUserName?.split(',') || []
+                let arrStr = []
+                const userPromises = res.data?.patrolUserId?.split(',').map(async (t) => {
+                    return await getUser(t);
+                });
 
-            // 获取速度的  24-08-09改成从车标列表中获取
-            // const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
-            // info.speed =data[0].speed
+                Promise.all(userPromises)
+                    .then((results) => {
+                        // 所有请求完成后处理结果
+                        // 在这里执行后续操作
+                        results.map(item => {
+                            patrolUserNameList.map(t => {
+                                if (item.data.nickName == t) {
+                                    let str = t + (item.data.phonenumber ? `-${item.data.phonenumber}` : '')
+                                    arrStr.push(str)
+                                }
+
+                            })
+                        })
+
+                    }).then(res => {
+                        info.usrName = arrStr
+                        info.speed = data.speed || 0
+                        info.id = data.id
+                        // 设备平台 1-海康平台、2-平榆公司、3-车载监控平台
+                        info.devicePlatform = data.devicePlatform || ''
+                        info.devicePlatformDesc = data.devicePlatformDesc || ''
+                        this.info = info
+
+
+                        if (event) {
+
+                            // 设置高德地图弹窗
+                            let infoWindowContent = `
+            <div class="map_tooltip">
+                              <div class="close_btn" onClick="icon_click('close')">
+                                ×
+                            </div>
+                            <div class="tooltip_title">
+                                <div class="tooltip_title_name" title="${info.title}">${info.title}</div>
+                            </div>
+                            <div class="tooltip_location">
+                                <span class="tooltip_title_item" title="${info.location}">${info.location}</span>
+                                <span class="tooltip_start">${info.statusName}</span>
+                            </div>
+
+                            <div class="tooltip_info">
+                                <ul>
+                                    <li>
+                                        <div class="info_left">车牌号码:</div>
+                                        <div class="info_right" style="background-color: #2f7ef5;padding:0px 5px;line-height:25px;" title="${info.vehcli}">${info.vehcli}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">任务类型:</div>
+                                        <div class="info_right">${info.typeName}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">速度:</div>
+                                        <div class="info_right">${info.speed || 0}km/h</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
+                                        <div class="info_right">${info.usrName}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
+                                        <div class="info_right">${info.startTime}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">设备平台:</div>
+                                        <div class="info_right">${info.devicePlatformDesc}</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="icon-list">
+                                <div class="icon video" onClick="icon_click('video')"></div>
+                                <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
+                            </div>
+
+                        </div>
+            `
+                            this.infoWindow = new AMap.InfoWindow({
+                                content: infoWindowContent,
+                                isCustom: true, //自定义窗体，设置为false为默认弹窗
+                                // offset: new AMap.Pixel(25, -35), // 设置弹窗的位置
+                                offset: new AMap.Pixel(0, 0), // 设置弹窗的位置
+
+                            })
+                            // this.infoWindow.open(this.map, event.target.getPosition());
+                            this.infoWindow.open(this.map, this.map.getCenter());
+                        }
+
+
+
+                        setTimeout(() => {
+                            this.positionx = { lat: data.lat, lng: data.lng }
+                            this.show = true
+                            // console.log('data=>',data);
+                            // console.log('e=>',event);
+                            // console.log(this.positionx);
+
+                        }, 0)
+                    })
+                    .catch((error) => {
+                        console.error('请求失败:', error);
+                    });
+
+                return
+            }
+
+
 
             info.speed = data.speed || 0
             info.id = data.id
