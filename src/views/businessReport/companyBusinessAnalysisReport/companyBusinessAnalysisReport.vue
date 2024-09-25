@@ -57,12 +57,12 @@
       <!-- 路网 -->
       <div v-if="typeDept && typeDept.split(',').includes('4')">
         <p class="title1 sj">{{ year }} 年路网巡查情况</p>
-        <p class="txt sj">{{month}}月，巡查里程共计{{xc.totalMileage ||''}}公里，较去年同期同比{{xc.totalMileageYOY>0?'增加':'减少'}}{{xc.totalMileageYOY ||''}}%，较上月环比{{xc.totalMileageMOM>0?'增加':'减少'}}{{xc.totalMileageMOM ||''}}%，总体巡查完成率为{{xc.wcRate||''}}%，同比{{xc.wcRateYOY>0?'增加':'减少'}}{{xc.wcRateYOY ||''}}%，环比增加(减少){{xc.wcRateMOM>0?'增加':'减少'}}{{xc.wcRateMOM ||''}}%，其中巡查完成率排名前三的公司为{{ xc.topThreeName.join(',')||''}}，巡查完成率分别为{{ xc.topThreeRatio.join(',')||''}}。巡查完成率排名后三的公司为{{ xc.bottomThreeName.join(',')||''}}，巡查完成率分别为{{ xc.bottomThreeName.join(',')||''}}。</p>
+        <p class="txt sj">{{month}}月，巡查里程共计{{xc.totalMileage ||''}}公里，较去年同期同比{{xc.totalMileageYOY>0?'增加':'减少'}}{{xc.totalMileageYOY ||''}}%，较上月环比{{xc.totalMileageMOM>0?'增加':'减少'}}{{xc.totalMileageMOM ||''}}%，总体巡查完成率为{{xc.wcRate||''}}%，同比{{xc.wcRateYOY>0?'增加':'减少'}}{{xc.wcRateYOY ||''}}%，环比增加(减少){{xc.wcRateMOM>0?'增加':'减少'}}{{xc.wcRateMOM ||''}}%，其中巡查完成率排名前三的公司为{{(xc.topThreeName.length>0 &&  xc.topThreeName.join(','))||''}}，巡查完成率分别为{{ (xc.topThreeRatio.length>0 && xc.topThreeRatio.join(','))||''}}。巡查完成率排名后三的公司为{{ (xc.bottomThreeName.length>0 &&xc.bottomThreeName.join(','))||''}}，巡查完成率分别为{{ (xc.bottomThreeRatio.length>0 && xc.bottomThreeRatio.join(','))||''}}。</p>
       </div>
       <!-- 清障 -->
       <div v-if="typeDept && typeDept.split(',').includes('3')">
         <p class="title1 sj">{{ year }} 年清障收入情况</p>
-        <p class="txt sj">本月清障任务共计{{qz.totalCount}}个，较去年同期同比{{qz.totalCountYOY>0?'上涨':'下降'}}{{qz.totalCountYOY}}%,较上月环比{{qz.totalCountMOM>0?'上涨':'下降'}}{{qz.totalCountMOM}}%。其中，故障任务数{{qz.gzCount}}个，同比{{qz.gzCountYOY>0?'上涨':'下降'}}{{qz.gzCountYOY}}%，环比{{qz.gzCountMOM>0?'上涨':'下降'}}{{qz.gzCountMOM}}%；事故任务数为{{qz.sgCount}}个，同比{{qz.sgCountYOY>0?'上涨':'下降'}}{{qz.sgCountYOY}}%，环比{{qz.sgCountMOM>0?'上涨':'下降'}}{{qz.sgCountMOM}}%。</p>
+        <p class="txt sj">清障任务共计{{qz.totalCount}}个，较去年同期同比{{qz.totalCountYOY>0?'上涨':'下降'}}{{qz.totalCountYOY}}%,较上月环比{{qz.totalCountMOM>0?'上涨':'下降'}}{{qz.totalCountMOM}}%。其中，故障任务数{{qz.gzCount}}个，同比{{qz.gzCountYOY>0?'上涨':'下降'}}{{qz.gzCountYOY}}%，环比{{qz.gzCountMOM>0?'上涨':'下降'}}{{qz.gzCountMOM}}%；事故任务数为{{qz.sgCount}}个，同比{{qz.sgCountYOY>0?'上涨':'下降'}}{{qz.sgCountYOY}}%，环比{{qz.sgCountMOM>0?'上涨':'下降'}}{{qz.sgCountMOM}}%。</p>
 
         <p class="title2 sj">1.总体情况</p>
         <div class="item">
@@ -617,11 +617,11 @@ export default {
       xc.bottomThreeRatio = []
       xc.top3Companys.map((item)=>{
         xc.topThreeName.push(item.name)
-        xc.topThreeRatio.push(item.ratio)
+        xc.topThreeRatio.push(item.ratio+'%')
       })
       xc.last3Companys.map((item)=>{
         xc.bottomThreeName.push(item.name)
-        xc.bottomThreeRatio.push(item.ratio)
+        xc.bottomThreeRatio.push(item.ratio+'%')
       })
       this.xc = xc
       this.qz = qz
