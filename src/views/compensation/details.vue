@@ -1006,7 +1006,7 @@ export default {
           console.log(`PDF加载完成，总页数: ${this.pageTotalNum}`);
         })
         .catch((err) => {
-          this.loadingFile = false;
+          // this.loadingFile = false;
           console.error("pdf 加载失败", err);
         });
     },
