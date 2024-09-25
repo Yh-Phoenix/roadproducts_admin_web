@@ -2775,39 +2775,7 @@ export default {
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
 
 
-
-
-
-
-            } else {
-                if (data.id) {
-                    res = await getInfo(data.id)
-                    info.title = '[' + res.data.company + res.data.orgDesc + ']'
-                    info.vehcli = res.data.wreckerNumber
-                    info.typeName = '清障救援'
-                    info.type = data.type
-                    info.statusName = res.data.statusName
-                    info.usrName = res.data.personnel
-                    info.startTime = res.data.yksTime
-                    info.location = res.data.section || '-' // res.data?.nodeList[0]?.locationName
-                    info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
-
-                }
-                else {
-                    info.title = '[平榆高速]'
-                    info.vehcli = data.plateNo
-                    info.typeName = '清障救援'
-                    info.type = data.type
-                    info.location = '平榆高速'
-                    info.statusName = '在线'
-                    info.usrName = '未记录'
-                    info.startTime = '-'
-                }
-            }
-
-
-            // 如果是巡查工单 需要等待获取电话
-            if (data.type == 1) {
+                // 如果是巡查工单 需要等待获取电话
                 let patrolUserNameList = res.data?.patrolUserName?.split(',') || []
                 let arrStr = []
                 const userPromises = res.data?.patrolUserId?.split(',').map(async (t) => {
@@ -2917,7 +2885,36 @@ export default {
                     });
 
                 return
+
+
+
+            } else {
+                if (data.id) {
+                    res = await getInfo(data.id)
+                    info.title = '[' + res.data.company + res.data.orgDesc + ']'
+                    info.vehcli = res.data.wreckerNumber
+                    info.typeName = '清障救援'
+                    info.type = data.type
+                    info.statusName = res.data.statusName
+                    info.usrName = res.data.personnel
+                    info.startTime = res.data.yksTime
+                    info.location = res.data.section || '-' // res.data?.nodeList[0]?.locationName
+                    info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
+
+                }
+                else {
+                    info.title = '[平榆高速]'
+                    info.vehcli = data.plateNo
+                    info.typeName = '清障救援'
+                    info.type = data.type
+                    info.location = '平榆高速'
+                    info.statusName = '在线'
+                    info.usrName = '未记录'
+                    info.startTime = '-'
+                }
             }
+
+
 
 
 
