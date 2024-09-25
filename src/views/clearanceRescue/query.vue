@@ -5,6 +5,7 @@
     <el-tabs v-hasPermi="['clearanceRescue:query:monthReport']" v-model="activeName" @tab-click="handleClick">
       <el-tab-pane label="清障信息" name="qzlb"></el-tab-pane>
       <el-tab-pane label="清障月报" name="qzyb"></el-tab-pane>
+      <el-tab-pane label="清障明细" name="qzmx"></el-tab-pane>
       <!-- <el-tab-pane label="清障统计" name="qzrb"></el-tab-pane> -->
     </el-tabs>
 
@@ -601,7 +602,10 @@
       <Daily></Daily>
     </div>
 
-    
+    <div  v-if="activeName == 'qzmx'">
+      <ClearDetailed></ClearDetailed>
+    </div>
+
 
   </div>
 </template>
@@ -630,14 +634,15 @@ const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import ParamsCard from '@/components/ParamsCard';
 import moment from 'moment'
-import MonthReport from './MonthReport/index.vue'
+import MonthReport from './MonthReport/newMothReport.vue'
 import Daily from "./MonthReport/daily.vue";
+import ClearDetailed from './MonthReport/clearDetailed.vue'
 
 export default {
 
   // dicts: ["qzjy_qzlx"],
 
-  components: { VideoPreview, upload, ParamsCard, MonthReport, Daily },
+  components: { VideoPreview, upload, ParamsCard, MonthReport, Daily,ClearDetailed },
   name: 'Query',
   watch: {
     'formInline.timeType': {
@@ -885,12 +890,12 @@ export default {
           width: 120,
         },
 
-        {
-          title: "清障形式",
-          slots: { default: 'rescueTypeDesc' },
-          align: "center",
-          width: 120,
-        },
+        // {
+        //   title: "清障形式",
+        //   slots: { default: 'rescueTypeDesc' },
+        //   align: "center",
+        //   width: 120,
+        // },
 
         {
           title: "清障路段",

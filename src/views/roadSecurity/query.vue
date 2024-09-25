@@ -7,6 +7,7 @@
       <!-- <el-tab-pane label="专项巡查" name="zxxc"></el-tab-pane>
       <el-tab-pane label="机动巡查" name="jdxc"></el-tab-pane> -->
       <el-tab-pane label="巡查月报" name="xcyb"></el-tab-pane>
+      <el-tab-pane label="巡查异常情况明细" name="ycmx"></el-tab-pane>
     </el-tabs>
 
     <div v-show="activeName == 'xclb'">
@@ -176,6 +177,9 @@
     <div v-if="activeName == 'xcyb'">
       <MonthReport></MonthReport>
     </div>
+    <div v-if="activeName == 'ycmx'">
+      <AbnormalDetail></AbnormalDetail>
+    </div>
 
   </div>
 </template>
@@ -200,8 +204,9 @@ import DeptTree from "@/components/DeptTree/index.vue";
 import MonthReport from './MonthReport/index.vue'
 import FlexiblePatrol from "./patrolType/flexiblePatrol.vue";
 import SpecialPatrol from "./patrolType/specialPatrol.vue";
+import AbnormalDetail from './MonthReport/abnormalDetail/index.vue'
 export default {
-  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol, },
+  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol, AbnormalDetail },
   name: 'RoadSecurityQuery',
   watch: {
     '$route.query': {

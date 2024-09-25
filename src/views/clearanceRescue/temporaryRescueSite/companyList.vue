@@ -1,0 +1,229 @@
+<template>
+    <div class="temporary_rescue">
+        <div class="params">
+            <el-form :inline="true" ref="ruleForm" :model="formInline">
+                <el-form-item label="" prop="companyId">
+                    <el-select v-model="formInline.companyId" clearable placeholder="请选择公司" @change="companyChange">
+                        <el-option v-for="item in depList" :key="item.companyId" :label="item.companyName"
+                            :value="item.companyId"></el-option>
+                    </el-select>
+                </el-form-item>
+                <el-form-item label="" prop="status">
+                    <el-select v-model="formInline.status" clearable placeholder="请选择状态" @change="statusChange">
+                        <el-option v-for="item in statusList" :key="item.value" :label="item.label"
+                            :value="item.value"></el-option>
+                    </el-select>
+                </el-form-item>
+                <el-button @click="$router.go(-1)">返回</el-button>
+                <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
+                <el-button  type="text" style="float: right;font-size: 18px;">{{ $route.query.name }} </el-button>
+
+            </el-form>
+        </div>
+     
+
+        <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
+            :columns="columns" :data="table.datas">
+            <template #statusStr="{ row }">
+                <span v-if="row.status == 1">已提交</span>
+                <span v-else-if="row.status == 0 && isHasSubmit" @click="changeCompanyHoliday(row)"
+                    style="color: #1890ff;cursor: pointer;">未提交</span>
+                <span v-else-if="row.status == 0 && !isHasSubmit">未提交</span>
+            </template>
+
+            <template #option="{ row }">
+                <el-button type="text" @click="handleDetail(row)">查看</el-button>
+            </template>
+        </vxe-grid>
+    </div>
+</template>
+
+<script>
+import { listCompanyHoliday, submitCompanyHoliday } from "./api.js"
+import { deepClone } from '@/utils/utils.js'
+export default {
+    name: 'CompanyList',
+    data() {
+        return {
+            isHasSubmit: false,
+            formInline: {
+                companyId: undefined,
+                status: undefined,
+            },
+            depList: [],
+            statusList: [
+                {
+                    label: '未提交',
+                    value: '0',
+                },
+                {
+                    label: '已提交',
+                    value: '1',
+                },
+            ],
+            // 表格配置
+            table: {
+                loading: true,
+                page: {
+                    total: 0,
+                    currentPage: 1,
+                    pageSize: 10,
+                    align: "left",
+                    pageSizes: [10, 20, 50],
+                    layouts: [
+                        "Sizes",
+                        "PrevJump",
+                        "PrevPage",
+                        "Number",
+                        "NextPage",
+                        "NextJump",
+                        "FullJump",
+                        "Total",
+                    ],
+                    perfect: true,
+                },
+                datas: [],
+            },
+            columns: [
+                { type: 'seq', width: 100, title: "序号", align: "center", fixed: "left", },
+                {
+                    title: "公司名称",
+                    field: "companyName",
+                    align: "center",
+                },
+                {
+                    title: "状态",
+                    field: "statusStr",
+                    slots: { default: "statusStr" },
+                    align: "center",
+                },
+                {
+                    title: "清障救援点",
+                    slots: { default: "option" },
+                    align: "center",
+                    width: 200,
+                },
+            ],
+        };
+    },
+    activated() {
+    },
+
+    created() {
+    },
+
+    mounted() {
+        this.getData()
+        let permissions = this.$store.state.user.permissions
+        if (permissions.includes("*:*:*") || permissions.includes("*") || permissions.includes('clearanceRescue:temporaryRescueSite:companyList')) {
+            // 是否有提交权限
+            this.isHasSubmit = true
+        }
+    },
+
+    methods: {
+        handleExport() {
+            const param = {
+                holidayId: this.$route.query.id,
+            };
+            this.download('/roadProducts/rescuePointHoliday/exportRescuePointHoliday', {
+                ...param
+            }, `清障救援点假期列表.xlsx`)
+        },
+        // 公司选择
+        async companyChange(e) {
+            if (e) {
+                let arr = deepClone(this.depList)
+                this.table.datas = arr.filter(t => t.companyId == e).filter(t => {
+                    // 判断有没有选了状态 如果选了则需要根据状态过滤
+                    return Boolean(this.formInline.status) ? t.status == this.formInline.status : t
+                })
+                return
+            }
+            // 如果清除了公司选择  而又选了状态 就需要根据状态去过滤
+            if (Boolean(this.formInline.status)) {
+                this.statusChange(this.formInline.status)
+                return
+            }
+            // 如果清除了公司 没有选择状态 那就恢复初始值
+            this.table.datas = deepClone(this.depList)
+        },
+        // 状态选择
+        statusChange(e) {
+            if (e) {
+                let arr = deepClone(this.depList)
+                this.table.datas = arr.filter(t => t.status == e).filter(t => {
+                    return Boolean(this.formInline.companyId) ? t.companyId == this.formInline.companyId : t
+                })
+                return
+            }
+
+            if (Boolean(this.formInline.companyId)) {
+                this.companyChange(this.formInline.companyId)
+                return
+            }
+
+            this.table.datas = deepClone(this.depList)
+        },
+
+        // 改变状态
+        changeCompanyHoliday(row) {
+
+            this.$confirm(`是否修改${row.companyName}的状态?`, '提示', {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning',
+            }).then(() => {
+
+                let parmas = {
+                    holidayId: this.$route.query.id,
+                    companyId: row.companyId,
+                    companyName: row.companyName,
+                    status: 1
+                }
+                submitCompanyHoliday(parmas).then((result) => {
+                    if (result.code == 200) {
+                        this.$message.success('已修改')
+                        this.getData()
+                    }
+                }).catch((err) => {
+                    console.error(err)
+                });
+
+            })
+
+
+        },
+
+        // 查看按钮
+        handleDetail(row) {
+            this.$router.push({
+                path: '/clearanceRescue/temporaryRescueSite/rescueList',
+                query: {
+                    id: this.$route.query.id,
+                    companyId: row.companyId,
+                    companyName: row.companyName,
+                    name: this.$route.query.name 
+                }
+            })
+        },
+
+        async getData() {
+            this.table.loading = true
+
+            let { data } = await listCompanyHoliday(this.$route.query.id)
+            this.table.datas = data
+            this.depList = deepClone(data)
+
+            this.table.loading = false
+        },
+    },
+};
+</script>
+
+
+<style lang="scss" scoped>
+.temporary_rescue {
+    padding: 15px 25px;
+}
+</style>

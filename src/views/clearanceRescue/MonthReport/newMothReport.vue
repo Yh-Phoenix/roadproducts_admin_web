@@ -42,7 +42,7 @@
                                     <el-radio v-model="params.timeType" label="CUSTOM">自定义</el-radio>
                                 </el-form-item>
                             </el-col>
-                                    <!-- <el-date-picker :disabled="params.timeType != 'CUSTOM'"
+                            <!-- <el-date-picker :disabled="params.timeType != 'CUSTOM'"
                                         value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
                                         style="width: 150px;margin-right: 8px;" v-model="params.createBeginTime"
                                         type="datetime" placeholder="开始日期">
@@ -52,21 +52,18 @@
                                         style="width: 150px;margin-right: 8px;" v-model="params.createEndTime"
                                         type="datetime" placeholder="结束日期">
                                     </el-date-picker> -->
-                                    <el-col :span="3">
-                                        <el-date-picker
-                                            :disabled="params.timeType != 'CUSTOM'"
-                                            v-model="xcdate[0]"
-                                            type="year"
-                                            format="yyyy"
-                                            value-format="yyyy"
-                                            placeholder="选择年份">
-                                        </el-date-picker>
-                                    </el-col>
-                                    <el-col :span="3">
-                                        <el-select v-model="xcdate[1]" placeholder="选择月份" :disabled="params.timeType != 'CUSTOM'">
-                                            <el-option v-for="(item,index) in monthList" :label="item.label" :value="item.value" ></el-option>
-                                        </el-select>
-                                    </el-col>
+                            <el-col :span="3">
+                                <el-date-picker :disabled="params.timeType != 'CUSTOM'" v-model="xcdate[0]" type="year"
+                                    format="yyyy" value-format="yyyy" placeholder="选择年份">
+                                </el-date-picker>
+                            </el-col>
+                            <el-col :span="3">
+                                <el-select v-model="xcdate[1]" placeholder="选择月份"
+                                    :disabled="params.timeType != 'CUSTOM'">
+                                    <el-option v-for="(item, index) in monthList" :label="item.label"
+                                        :value="item.value"></el-option>
+                                </el-select>
+                            </el-col>
 
 
                         </el-row>
@@ -79,7 +76,7 @@
                 </el-row>
             </el-form>
         </div>
-        <h2 style="text-align: center;">{{title || ''}}</h2>
+        <h2 style="text-align: center;">{{ title || '' }}</h2>
         <div class="export_btn" style="float: right;margin-bottom: 10px;">
             <el-button type="primary" @click="handlerExport(0)">导出</el-button>
         </div>
@@ -98,22 +95,51 @@
             </el-table-column> -->
 
             <el-table-column label="总体清障救援任务数/10分钟出发率/40分钟到达率/平均作业时间" align="center" label-class-name="no_border">
-                <el-table-column prop="overallStatus" label="" align="center">
+
+                <el-table-column width="160px" prop="overallStatus" label="" align="center">
+                    <template slot-scope="scope">
+                        <el-row style="background-color: #D0E3FF;width: 140px;">
+                            <el-col :span="12" :title="'总体清障救援任务数'">
+                               {{ scope.row.overallStatus.split('/')[0] }} 个
+                            </el-col>
+                            <el-col :span="12" :title="'平均作业时间'">
+                                {{ scope.row.overallStatus.split('/')[3] }} 分钟
+                            </el-col>
+                        </el-row>
+                        <el-row style="background-color: #FFF6E1; margin-top: 3px; width: 140px;">
+                            <el-col :span="12" :title="'10分钟出发率'">
+                                {{ scope.row.overallStatus.split('/')[1] }}
+                            </el-col>
+                            <el-col :span="12" :title="'40分钟到达率'">
+                                {{ scope.row.overallStatus.split('/')[2] }}
+                            </el-col>
+                        </el-row>
+                    </template>
                 </el-table-column>
                 <el-table-column label="其中故障服务情况" align="center" label-class-name="top_border">
                     <template slot="header">
-                        <span @click="openDialog(1)" style="cursor: pointer;">其中故障服务情况</span>
+                        <span @click="openDialog(1)" style="cursor: pointer;color: #278dda;">其中故障服务情况</span>
                     </template>
                     <el-table-column label="任务数/完成率" align="center" label-class-name="no_border">
                         <el-table-column prop="" label="" align="center">
                             <template slot-scope="scope">
-                                {{ scope.row.gzCount }}/{{ scope.row.gzCompletedRate }}
+                                <div :title="'任务数'" style="background-color: #D0E3FF;width: 100%;">
+                                    {{ scope.row.gzCount }} 个
+                                </div>
+                                <div :title="'完成率'" style="background-color: #FFF6E1;width: 100%;margin-top: 3px;">
+                                    {{ scope.row.gzCompletedRate }}
+                                </div>
                             </template>
                         </el-table-column>
                         <el-table-column prop="companyName" label="已完成/未完成任务数" align="center"
                             label-class-name="top_border">
                             <template slot-scope="scope">
-                                {{ scope.row.gzCompletedCount }}/{{ scope.row.gzUnfinishedCount }}
+                                <div :title="'已完成'" style="background-color: #E4FFFB;width: 100%;">
+                                    {{ scope.row.gzCompletedCount }} 
+                                </div>
+                                <div :title="'未完成任务数'" style="background-color: #FFE8E8;width: 100%;margin-top: 3px;">
+                                    {{ scope.row.gzUnfinishedCount }}
+                                </div>
                             </template>
                         </el-table-column>
                     </el-table-column>
@@ -126,18 +152,28 @@
                 </el-table-column>
                 <el-table-column label="其中事故处置情况" align="center" label-class-name="top_border">
                     <template slot="header">
-                        <span @click="openDialog(2)" style="cursor: pointer;">其中事故处置情况</span>
+                        <span @click="openDialog(2)" style="cursor: pointer;color: #278dda;">其中事故处置情况</span>
                     </template>
                     <el-table-column label="任务数/完成率" align="center" label-class-name="no_border">
                         <el-table-column prop="" label="" align="center">
                             <template slot-scope="scope">
-                                {{ scope.row.sgCount }}/{{ scope.row.sgCompletedRate }}
+                                <div :title="'任务数'" style="background-color: #D0E3FF;width: 100%;">
+                                    {{ scope.row.sgCount }} 个
+                                </div>
+                                <div :title="'完成率'" style="background-color: #FFF6E1;width: 100%;margin-top: 3px;">
+                                    {{ scope.row.sgCompletedRate }}
+                                </div>
                             </template>
                         </el-table-column>
                         <el-table-column prop="companyName" label="已完成/未完成任务数" align="center"
                             label-class-name="top_border">
                             <template slot-scope="scope">
-                                {{ scope.row.sgCompletedCount }}/{{ scope.row.sgUnfinishedCount }}
+                                <div :title="'已完成'" style="background-color: #E4FFFB;width: 100%;">
+                                    {{ scope.row.sgCompletedCount }} 
+                                </div>
+                                <div :title="'未完成任务数'" style="background-color: #FFE8E8;width: 100%;margin-top: 3px;">
+                                    {{ scope.row.sgUnfinishedCount }}
+                                </div>
                             </template>
                         </el-table-column>
                     </el-table-column>
@@ -168,49 +204,49 @@
                     <el-table-column prop="totalCount" label="" align="center">
                     </el-table-column>
 
-                
 
-                        <el-table-column prop="" label="其中正常清障救援任务数（项）" align="center"
-                            label-class-name="no_border top_border">
 
-                            <el-table-column prop="zzNormalCount" label="" align="center">
-                            </el-table-column>
-                            <el-table-column prop="zzNormalCompletedCount" label="已完成任务数（项）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
+                    <el-table-column prop="" label="其中正常清障救援任务数（项）" align="center"
+                        label-class-name="no_border top_border">
 
-                            <el-table-column prop="zzNormalUnfinishedCount" label="未完成任务数（项）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
-                            <el-table-column prop="zzNormalCompletedRate" label="完成率（%）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
+                        <el-table-column prop="zzNormalCount" label="" align="center">
+                        </el-table-column>
+                        <el-table-column prop="zzNormalCompletedCount" label="已完成任务数（项）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
 
+                        <el-table-column prop="zzNormalUnfinishedCount" label="未完成任务数（项）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
+                        <el-table-column prop="zzNormalCompletedRate" label="完成率（%）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
+
+                    </el-table-column>
+
+
+
+                    <el-table-column prop="" label="其中空驶清障救援任务数（项）" align="center"
+                        label-class-name="no_border top_border">
+                        <el-table-column prop="zzAbnormalCount" label="" align="center">
+                        </el-table-column>
+                        <el-table-column prop="zzAbnormalDepartureCount" label="出发空驶任务数（项）" align="center"
+                            label-class-name="top_border">
+                        </el-table-column>
+                        <el-table-column prop="zzAbnormalArriveCount" label="到达空驶任务数（项）" align="center"
+                            label-class-name="top_border">
                         </el-table-column>
 
 
 
-                        <el-table-column prop="" label="其中空驶清障救援任务数（项）" align="center"
-                            label-class-name="no_border top_border">
-                            <el-table-column prop="zzAbnormalCount" label="" align="center">
-                            </el-table-column>
-                            <el-table-column prop="zzAbnormalDepartureCount" label="出发空驶任务数（项）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
-                            <el-table-column prop="zzAbnormalArriveCount" label="到达空驶任务数（项）" align="center"
-                                label-class-name="top_border">
-                            </el-table-column>
-
-
-
-                        </el-table-column>
-
-            
+                    </el-table-column>
 
 
 
 
-    
+
+
+
 
 
                 </el-table-column>
@@ -238,7 +274,7 @@ export default {
 
     data() {
         return {
-            exportTimeType:null,
+            exportTimeType: null,
             isDelayRescueList: [
                 {
                     label: '是',
@@ -285,59 +321,59 @@ export default {
                 beginTime: '',
                 endTime: '',
             },
-            monthList:[
+            monthList: [
                 {
-                    label:'一月',
-                    value:'01'
+                    label: '一月',
+                    value: '01'
                 },
                 {
-                    label:'二月',
-                    value:'02'
+                    label: '二月',
+                    value: '02'
                 },
                 {
-                    label:'三月',
-                    value:'03'
+                    label: '三月',
+                    value: '03'
                 },
                 {
-                    label:'四月',
-                    value:'04'
+                    label: '四月',
+                    value: '04'
                 },
                 {
-                    label:'五月',
-                    value:'05'
+                    label: '五月',
+                    value: '05'
                 },
                 {
-                    label:'六月',
-                    value:'06'
+                    label: '六月',
+                    value: '06'
                 },
                 {
-                    label:'七月',
-                    value:'07'
+                    label: '七月',
+                    value: '07'
                 },
                 {
-                    label:'八月',
-                    value:'08'
+                    label: '八月',
+                    value: '08'
                 },
                 {
-                    label:'九月',
-                    value:'09'
+                    label: '九月',
+                    value: '09'
                 },
                 {
-                    label:'十月',
-                    value:'10'
+                    label: '十月',
+                    value: '10'
                 },
                 {
-                    label:'十一月',
-                    value:'11'
+                    label: '十一月',
+                    value: '11'
                 },
                 {
-                    label:'十二月',
-                    value:'12'
+                    label: '十二月',
+                    value: '12'
                 },
 
             ],
-            xcdate:[],
-            title:''
+            xcdate: [],
+            title: ''
         };
     },
 
@@ -428,9 +464,9 @@ export default {
             let exportParams = {
                 ...this.params
             }
-            if(type == 1) exportParams.clearanceType = 2
-            if(type == 2) exportParams.clearanceType = 1
-            if(this.params.timeType == 'CUSTOM' && this.exportTimeType) exportParams.timeType = this.exportTimeType
+            if (type == 1) exportParams.clearanceType = 2
+            if (type == 2) exportParams.clearanceType = 1
+            if (this.params.timeType == 'CUSTOM' && this.exportTimeType) exportParams.timeType = this.exportTimeType
             this.download(`/statistics/qz/monthReportExportTemplate/${code}`, {
                 ...exportParams
             }, `${title}.xlsx`)
@@ -476,7 +512,7 @@ export default {
             let bodyData = {
                 ...this.params,
                 companyId: tree.deptId,
-                isTotal:false
+                isTotal: false
             }
             let { data } = await monthTotalStat(bodyData)
             data?.map(t => {
@@ -489,33 +525,33 @@ export default {
         async getData() {
             this.table.loading = true
             let timeType1 = null
-            if(this.xcdate && this.xcdate[0] && !this.xcdate[1]){
+            if (this.xcdate && this.xcdate[0] && !this.xcdate[1]) {
                 timeType1 = 'YEAR'
                 this.params.statDateStr = this.xcdate[0]
                 this.title = `${this.xcdate[0]}年清障救援情况统计月报`
             }
-            if(this.xcdate && !this.xcdate[0] && this.xcdate[1]){
+            if (this.xcdate && !this.xcdate[0] && this.xcdate[1]) {
                 timeType1 = 'MONTH'
-                this.params.statDateStr = moment(new Date()).format('yyyy')+'-'+this.xcdate[1]
+                this.params.statDateStr = moment(new Date()).format('yyyy') + '-' + this.xcdate[1]
                 this.title = `${this.xcdate[1]}月清障救援情况统计月报`
             }
-            if(this.xcdate && this.xcdate[0] && this.xcdate[1]){
+            if (this.xcdate && this.xcdate[0] && this.xcdate[1]) {
                 timeType1 = 'MONTH'
-                this.params.statDateStr =this.xcdate[0]+'-'+this.xcdate[1]
+                this.params.statDateStr = this.xcdate[0] + '-' + this.xcdate[1]
                 this.title = `${this.xcdate[0]}年${this.xcdate[1]}月清障救援情况统计月报`
             }
-            if(this.params.timeType == 'MONTH'){
+            if (this.params.timeType == 'MONTH') {
                 let time = moment(new Date()).format('yyyy-MM').split('-')
                 this.title = `${time[0]}年${time[1]}月清障救援情况统计月报`
             }
-            if(this.params.timeType =='YEAR' && !this.xcdate[0]) this.title=`${moment(new Date()).format('yyyy')}年清障救援情况统计月报`
+            if (this.params.timeType == 'YEAR' && !this.xcdate[0]) this.title = `${moment(new Date()).format('yyyy')}年清障救援情况统计月报`
             let bodyData = {
                 ...this.params,
                 groupByColumn: 'company_id'
             }
-            if(timeType1) {
+            if (timeType1) {
                 bodyData.timeType = timeType1
-                this.exportTimeType  = timeType1
+                this.exportTimeType = timeType1
             }
             let { data } = await monthTotalStat(bodyData)
             data?.map(t => {
@@ -538,7 +574,8 @@ export default {
 ::v-deep .el-table--border th.el-table__cell.top_border {
     border-top: 1px solid #dfe6ec !important;
 }
-::v-deep .el-date-editor.el-input{
+
+::v-deep .el-date-editor.el-input {
     width: 8.5vw;
 }
 </style>
