@@ -589,6 +589,7 @@ export default {
     },
     // 搜索
     async searchData(){
+      this.loading = true
       this.getData();
       this.getData2();
       this.year = this.formInline.year
@@ -598,6 +599,9 @@ export default {
       }else{
         this.typeDept = '1,2,3,4'
       }
+      setTimeout(()=>{
+        this.loading = false
+      },500)
     },
     async getData2() {
       const obj = {};
@@ -636,7 +640,6 @@ export default {
       this.total = total
     },
     async getData() {
-      this.loading = true
       const obj = {};
       if(this.formInline.year && !this.formInline.month){
         obj.timeType = 'YEAR',
@@ -670,7 +673,6 @@ export default {
           this.setData8(res);
           this.setData9(res);
           this.setData10(res);
-          this.loading = false
       },500)
     },
     setData10(res) {
