@@ -6,7 +6,7 @@
         <el-date-picker v-model="formInline.year" type="year" placeholder="选择年" value-format="yyyy">
         </el-date-picker>
         <el-form-item label="月份">
-          <el-select v-model="formInline.month" placeholder="月份" @change="changeMonth">
+          <el-select v-model="formInline.month" placeholder="月份" @change="changeMonth" clearable @clear="clearMonth">
             <el-option v-for="(item,index) in monthList" :label="item.label" :value="item.value"></el-option>
           </el-select>
         </el-form-item>
@@ -27,7 +27,7 @@
       <!-- <pdf v-for="currentPage in pageCount" :key="currentPage" :src="src" :page="currentPage" @loaded="loadPdfHandler"> 
     </pdf>-->
     </div>
-    <div class="r_info">
+    <div class="r_info" v-loading='loading'>
       <p class="title1 sj">概述</p>
       <p class="txt sj"> 集团公司所辖高速公路运营单位共{{dept.totalGSCount||''}}家，其中{{dept.hdxGSCount||''}}家政府还贷路段公司与{{dept.jyxGSCount||''}}家经营性路段公司。</p>
       <p class="txt sj">其中，政府还贷路段公司设有{{dept.hdxDDCount||''}}个路网运行保障部，{{dept.hdxXCCount||''}}个路网运行保障队和{{dept.hdxQZCount||''}}个清障服务中队/中心；
@@ -57,12 +57,12 @@
       <!-- 路网 -->
       <div v-if="typeDept && typeDept.split(',').includes('4')">
         <p class="title1 sj">{{ year }} 年路网巡查情况</p>
-        <p class="txt sj">{{month}}月，巡查里程共计{{xc.totalMileage ||''}}公里，较去年同期同比{{xc.totalMileageYOY>0?'增加':'减少'}}{{xc.totalMileageYOY ||''}}%，较上月环比{{xc.totalMileageMOM>0?'增加':'减少'}}{{xc.totalMileageMOM ||''}}%，总体巡查完成率为{{xc.wcRate||''}}%，同比{{xc.wcRateYOY>0?'增加':'减少'}}{{xc.wcRateYOY ||''}}%，环比增加(减少){{xc.wcRateMOM>0?'增加':'减少'}}{{xc.wcRateMOM ||''}}%，其中巡查完成率排名前三的公司为{{ xc.topThreeName.join(',')||''}}，巡查完成率分别为{{ xc.topThreeRatio.join(',')||''}}。巡查完成率排名后三的公司为{{ xc.bottomThreeName.join(',')||''}}，巡查完成率分别为{{ xc.bottomThreeName.join(',')||''}}。</p>
+        <p class="txt sj">{{month}}月，巡查里程共计{{xc.totalMileage ||''}}公里，较去年同期同比{{xc.totalMileageYOY>0?'增加':'减少'}}{{xc.totalMileageYOY ||''}}%，较上月环比{{xc.totalMileageMOM>0?'增加':'减少'}}{{xc.totalMileageMOM ||''}}%，总体巡查完成率为{{xc.wcRate||''}}%，同比{{xc.wcRateYOY>0?'增加':'减少'}}{{xc.wcRateYOY ||''}}%，环比增加(减少){{xc.wcRateMOM>0?'增加':'减少'}}{{xc.wcRateMOM ||''}}%，其中巡查完成率排名前三的公司为{{(xc.topThreeName.length>0 &&  xc.topThreeName.join(','))||''}}，巡查完成率分别为{{ (xc.topThreeRatio.length>0 && xc.topThreeRatio.join(','))||''}}。巡查完成率排名后三的公司为{{ (xc.bottomThreeName.length>0 &&xc.bottomThreeName.join(','))||''}}，巡查完成率分别为{{ (xc.bottomThreeRatio.length>0 && xc.bottomThreeRatio.join(','))||''}}。</p>
       </div>
       <!-- 清障 -->
       <div v-if="typeDept && typeDept.split(',').includes('3')">
         <p class="title1 sj">{{ year }} 年清障收入情况</p>
-        <p class="txt sj">本月清障任务共计{{qz.totalCount}}个，较去年同期同比{{qz.totalCountYOY>0?'上涨':'下降'}}{{qz.totalCountYOY}}%,较上月环比{{qz.totalCountMOM>0?'上涨':'下降'}}{{qz.totalCountMOM}}%。其中，故障任务数{{qz.gzCount}}个，同比{{qz.gzCountYOY>0?'上涨':'下降'}}{{qz.gzCountYOY}}%，环比{{qz.gzCountMOM>0?'上涨':'下降'}}{{qz.gzCountMOM}}%；事故任务数为{{qz.sgCount}}个，同比{{qz.sgCountYOY>0?'上涨':'下降'}}{{qz.sgCountYOY}}%，环比{{qz.sgCountMOM>0?'上涨':'下降'}}{{qz.sgCountMOM}}%。</p>
+        <p class="txt sj">清障任务共计{{qz.totalCount}}个，较去年同期同比{{qz.totalCountYOY>0?'上涨':'下降'}}{{qz.totalCountYOY}}%,较上月环比{{qz.totalCountMOM>0?'上涨':'下降'}}{{qz.totalCountMOM}}%。其中，故障任务数{{qz.gzCount}}个，同比{{qz.gzCountYOY>0?'上涨':'下降'}}{{qz.gzCountYOY}}%，环比{{qz.gzCountMOM>0?'上涨':'下降'}}{{qz.gzCountMOM}}%；事故任务数为{{qz.sgCount}}个，同比{{qz.sgCountYOY>0?'上涨':'下降'}}{{qz.sgCountYOY}}%，环比{{qz.sgCountMOM>0?'上涨':'下降'}}{{qz.sgCountMOM}}%。</p>
 
         <p class="title2 sj">1.总体情况</p>
         <div class="item">
@@ -113,7 +113,7 @@
               {{ item.totalAmount   }}万元;</span>经营性路段公司中清障收入最多的公司是<span
               v-for="(item, index) in item.total11.totalList"
               :key="(index + Math.random() * 100) * Math.random() * 100">{{
-              item.orgName }}、</span>。
+              item.orgName }}</span>。
           </p>
         </div>
         <div class="item fljcc">
@@ -387,6 +387,7 @@ export default {
   },
   data() {
     return {
+      loading:false,
       formInline: { 
         year: moment(new Date()).format("YYYY"),
         month:null,
@@ -564,6 +565,10 @@ export default {
     },
   },
   methods: {
+    clearMonth(){
+      this.formInline.month = null
+      this.month = moment(new Date()).format("MM")
+    },
     // 业务类型修改
     changeTypeDept(e){
       this.formInline.typeDept = String(e)
@@ -612,11 +617,11 @@ export default {
       xc.bottomThreeRatio = []
       xc.top3Companys.map((item)=>{
         xc.topThreeName.push(item.name)
-        xc.topThreeRatio.push(item.ratio)
+        xc.topThreeRatio.push(item.ratio+'%')
       })
       xc.last3Companys.map((item)=>{
         xc.bottomThreeName.push(item.name)
-        xc.bottomThreeRatio.push(item.ratio)
+        xc.bottomThreeRatio.push(item.ratio+'%')
       })
       this.xc = xc
       this.qz = qz
@@ -626,6 +631,7 @@ export default {
       this.total = total
     },
     async getData() {
+      this.loading = true
       const obj = {};
       if(this.formInline.year && !this.formInline.month){
         obj.timeType = 'YEAR',
@@ -636,7 +642,19 @@ export default {
       }
 
       const res = await reqCompanyReport(obj);
-      this.$nextTick(()=>{
+      // this.$nextTick(()=>{
+      //     this.setData1(res);
+      //     this.setData2(res);
+      //     this.setData3(res);
+      //     this.setData4(res);
+      //     this.setData5(res);
+      //     this.setData6(res);
+      //     this.setData7(res);
+      //     this.setData8(res);
+      //     this.setData9(res);
+      //     this.setData10(res);
+      // })
+      setTimeout(()=>{
           this.setData1(res);
           this.setData2(res);
           this.setData3(res);
@@ -647,7 +665,8 @@ export default {
           this.setData8(res);
           this.setData9(res);
           this.setData10(res);
-      })
+          this.loading = false
+      },500)
     },
     setData10(res) {
       const { qzjyOrgList } = res.data;
@@ -671,12 +690,13 @@ export default {
       }
       let arr = JSON.parse(JSON.stringify(qzjyOrgList));
 
-      let arr2 = arr.经营性路段.sort(this.compare("totalAmount")).slice(0, 1);
+      // let arr2 = arr.经营性路段.sort(this.compare("totalAmount")).slice(0, 1);
+      let arr2 = arr.经营性路段.sort((a,b) =>b.totalAmount - a.totalAmount).slice(0, 1);
       if (arr.经营性路段) {
         arr.还贷性路段 = arr.还贷性路段 || [{}]
         let hb = arr.经营性路段.concat(arr.还贷性路段);
-        let hbA = hb.sort(this.compare("totalAmount")).slice(0, 3);
-
+        // let hbA = hb.sort(this.compare("totalAmount")).slice(0, 3);
+        let hbA = hb.sort((a,b) =>b.totalAmount - a.totalAmount).slice(0, 3);
         this.item.total11.totalHBList = hbA;
         this.item.total11.totalList = arr2;
       }
@@ -710,11 +730,12 @@ export default {
       let ls1 = qzjyTimeList || [],
         ls2s = [];
       let arr = JSON.parse(JSON.stringify(qzjyTimeList));
-      let arr2 = arr.sort(this.compare("totalAmount"));
+      // let arr2 = arr.sort(this.compare("totalAmount"));
+      let arr2 = arr.sort((a,b) =>b.totalAmount - a.totalAmount);
       let sumA = 0;
       this.item.total10.totalList = arr2;
       for (let i = 0; i < ls1.length; i++) {
-        sumA += ls1[i].totalAmount;
+        sumA += Number(ls1[i].totalAmount);
         let obj2 = {};
         obj2.value = parseFloat(ls1[i].totalAmount);
         if(this.formInline.month){
@@ -895,11 +916,13 @@ export default {
         ls2gs = [];
       let arr = JSON.parse(JSON.stringify(pbcOrgList));
       if (arr.经营性路段) {
-        let arr1 = arr.经营性路段.sort(this.compare("totalCount"));
+        // let arr1 = arr.经营性路段.sort(this.compare("totalCount"));
+        let arr1 = arr.经营性路段.sort((a,b) =>b.totalCount - a.totalCount);
         this.item.total4CList = arr1;
       }
       if (arr.经营性路段) {
-        let arr2 = arr.经营性路段.sort(this.compare("totalAmount"));
+        // let arr2 = arr.经营性路段.sort(this.compare("totalAmount"));
+        let arr2 = arr.经营性路段.sort((a,b) =>b.totalAmount - a.totalAmount);
         this.item.total4JList = arr2;
       }
       arr.还贷性路段 = arr.还贷性路段 || [{}]
@@ -993,7 +1016,7 @@ export default {
         ls2s = [];
       for (let i = 0; i < ls1.length; i++) {
         this.item.total1.total += Number(ls1[i].totalCount);
-        this.item.total2.total += Number(ls1[i].totalAmount).toFixed(6);
+        this.item.total2.total += Number(ls1[i].totalAmount);
 
         if (ls1[i].orgType == "经营性路段") {
           this.item.total2.totalJQ = ls1[i].totalAmount
