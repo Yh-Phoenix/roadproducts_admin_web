@@ -474,7 +474,12 @@ export default {
       dept:{},
       total:{},
       summary:{},
-      xc:{},
+      xc:{
+        topThreeName:[],
+        topThreeRatio:[],
+        bottomThreeName:[],
+        bottomThreeRatio:[]
+      },
       qz:{},
       lp:{},
       lpTotal:{},
