@@ -807,7 +807,7 @@ export default {
       for (let i = 0; i < ls1.length; i++) {
         this.item.total8.total += Number(ls1[i].totalCount);
 
-        if (ls1[i].orgType == "还贷性公司") {
+        if (ls1[i].orgType == "还贷性路段") {
           this.item.total8.totalGS += Number(ls1[i].totalCount);
         }
         if (ls1[i].orgType == "经营性路段") {
@@ -1064,6 +1064,7 @@ export default {
         obj2.name = ls1[i].orgType;
         ls2s.push(obj2);
       }
+      this.item.total2.total = this.item.total2.total.toFixed(6)
       ChartBarCount.init(this.$refs["Chart1"]);
       ChartBarCount.show(ls1s);
       ChartBarAmount.init(this.$refs["Chart2"]);
