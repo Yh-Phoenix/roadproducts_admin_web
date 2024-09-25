@@ -687,6 +687,8 @@ export default {
       if (isPdf) this.getNumPages(this.fileUrl)
     },
     getNumPages(url) {
+      const scrollContainer = this.$refs.scrollContainer;
+      scrollContainer && scrollContainer.scrollTo(0, 50)
       this.loadingFile = true
       let loadingTask = pdf.createLoadingTask(url);
       loadingTask.promise
@@ -705,8 +707,7 @@ export default {
 
         })
         .then(() => {
-          const scrollContainer = this.$refs.scrollContainer;
-          scrollContainer && scrollContainer.scrollTo(0, 50)
+
           this.loadingFile = false; // 所有页面加载完成，更新状态
           console.log(`PDF加载完成，总页数: ${this.pageTotalNum}`);
         })

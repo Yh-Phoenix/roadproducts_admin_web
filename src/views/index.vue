@@ -801,6 +801,7 @@ import {
     pbTotal,
     slTotal,
 } from "@/api/home.js";
+import { getUser } from '@/api/system/user.js'
 import { getDeptList, getDeptListByUser, getDepartmentList2 } from '@/api/common.js'
 import { getInfo, reqGetCount, clearRescuePosition, getAverageTime } from '@/api/clearanceRescue/index.js'
 import { getStatTotalList, getStatCompanyByType } from '@/api/roadRelatedConstuction/index.js'
@@ -1095,6 +1096,36 @@ export default {
     },
     mounted() {
 
+        // const userPromises = '5655,5661'.split(',').map(async (t) => {
+        //     return await getUser(t);
+        // });
+        // let patrolUserNameList = "测试大队人员,TIMS".split(',') || []
+        // let arrStr = []
+        // Promise.all(userPromises)
+        //     .then((results) => {
+        //         // 所有请求完成后处理结果
+        //         // 在这里执行后续操作
+        //         results.map(item => {
+        //             patrolUserNameList.map(t => {
+        //                 if (item.data.nickName == t) {
+        //                     console.log(item);
+        //                     let str = t + (item.data.phonenumber ? `-${item.data.phonenumber}` : '')
+        //                     arrStr.push(str)
+        //                 }
+
+        //             })
+        //         })
+        //         // info.usrName = arrStr
+
+        //     }).then(res => {
+        //         console.log(arrStr);
+
+        //     })
+        //     .catch((error) => {
+        //         console.error('请求失败:', error);
+        //     });
+
+
 
         if (this.$store.getters.roles.includes("ycxch")) {
             // 运城现场会账号就需要改成运城(永济市)中心点
@@ -1237,7 +1268,7 @@ export default {
                 center: obj ? obj.center : [111.8, 36.62],
                 disableSocket: true,
                 viewMode: '3D',
-                // showLabel: false,
+                showLabel: false,
                 labelzIndex: 100,
                 pitch: 40,
                 zoom: obj ? obj.zoom : 7.4,
@@ -1268,7 +1299,7 @@ export default {
 
         drawBounds(map, resolve, citys = ['山西省']) {
             var opts = {
-                subdistrict: 0,
+                subdistrict: 1,
                 extensions: 'all',
                 level: 'city'
             };
@@ -1278,9 +1309,11 @@ export default {
             let that = this
             let totalHotel = []
             let totalArr = []
+
             citys.forEach(function (city, index) {
                 district.search(city, function (status, result) {
                     var bounds = result.districtList[0].boundaries;
+                    let cityBoundaryData = result.districtList[0].districtList;     // 市级边界数据数组
                     //添加高度面
                     // var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
                     // map.add(object3Dlayer)
@@ -1323,6 +1356,28 @@ export default {
                             });
                             polygon2.setPath(pathArray)
                             polygon2.setMap(map);
+
+                            cityBoundaryData?.map((cityData) => {
+                                let y = cityData.name == '晋中市' ? 10 : 0
+                                // // 添加市名标签
+                                var cityName = new AMap.Text({
+                                    text: cityData.name,  // 市名
+                                    position: cityData.center,  // 标签位置为市级行政区中心点
+                                    offset: new AMap.Pixel(0, y),  // 偏移量使标签显示在多边形上方
+                                    style: {
+                                        color: '#fff',
+                                        fontSize: 10,
+                                        backgroundColor: 'rgba(255,255,255,0)',
+                                        border: 'none',
+                                        // zIndex: 11,
+                                        padding: 0,
+
+                                    }
+                                });
+                                cityName.setMap(map);
+                            })
+
+
                         }, 0)
                         // 监听地图移动事件，限制视角在山西省内
                         // that.lockMapBounds(map)
@@ -1705,12 +1760,12 @@ export default {
             // 不能用window.webSocket 去判断是否有多个  因为是异步的  如果另一个在连接中 也会走下面的连接websocket
             // if (!window.webSocket) {
 
-                if (!window.isInitWebSocket) {//判断是否已经初始化了
-                    window.isInitWebSocket = true
-                    this.$initWebSocket()
-                } else {
-                    window.isInitWebSocket = undefined
-                }
+            if (!window.isInitWebSocket) {//判断是否已经初始化了
+                window.isInitWebSocket = true
+                this.$initWebSocket()
+            } else {
+                window.isInitWebSocket = undefined
+            }
             // }
 
 
@@ -2718,6 +2773,12 @@ export default {
                 // console.log(res.data.childList[0]);
                 info.location = res.data?.patrolRoadName
                 info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
+
+
+
+
+
+
             } else {
                 if (data.id) {
                     res = await getInfo(data.id)
@@ -2744,9 +2805,121 @@ export default {
                 }
             }
 
-            // 获取速度的  24-08-09改成从车标列表中获取
-            // const res2 = await getFindLatestGps(data?.inWorkVehicleList[0]?.vehicleIndexCode)
-            // info.speed =data[0].speed
+
+            // 如果是巡查工单 需要等待获取电话
+            if (data.type == 1) {
+                let patrolUserNameList = res.data?.patrolUserName?.split(',') || []
+                let arrStr = []
+                const userPromises = res.data?.patrolUserId?.split(',').map(async (t) => {
+                    return await getUser(t);
+                });
+
+                Promise.all(userPromises)
+                    .then((results) => {
+                        // 所有请求完成后处理结果
+                        // 在这里执行后续操作
+                        results.map(item => {
+                            patrolUserNameList.map(t => {
+                                if (item.data.nickName == t) {
+                                    let str = t + (item.data.phonenumber ? `-${item.data.phonenumber}` : '')
+                                    arrStr.push(str)
+                                }
+
+                            })
+                        })
+
+                    }).then(res => {
+                        info.usrName = arrStr
+                        info.speed = data.speed || 0
+                        info.id = data.id
+                        // 设备平台 1-海康平台、2-平榆公司、3-车载监控平台
+                        info.devicePlatform = data.devicePlatform || ''
+                        info.devicePlatformDesc = data.devicePlatformDesc || ''
+                        this.info = info
+
+
+                        if (event) {
+
+                            // 设置高德地图弹窗
+                            let infoWindowContent = `
+            <div class="map_tooltip">
+                              <div class="close_btn" onClick="icon_click('close')">
+                                ×
+                            </div>
+                            <div class="tooltip_title">
+                                <div class="tooltip_title_name" title="${info.title}">${info.title}</div>
+                            </div>
+                            <div class="tooltip_location">
+                                <span class="tooltip_title_item" title="${info.location}">${info.location}</span>
+                                <span class="tooltip_start">${info.statusName}</span>
+                            </div>
+
+                            <div class="tooltip_info">
+                                <ul>
+                                    <li>
+                                        <div class="info_left">车牌号码:</div>
+                                        <div class="info_right" style="background-color: #2f7ef5;padding:0px 5px;line-height:25px;" title="${info.vehcli}">${info.vehcli}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">任务类型:</div>
+                                        <div class="info_right">${info.typeName}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">速度:</div>
+                                        <div class="info_right">${info.speed || 0}km/h</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">${info.type == 1 ? '巡查人员' : '清障人员'}:</div>
+                                        <div class="info_right">${info.usrName}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
+                                        <div class="info_right">${info.startTime}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">设备平台:</div>
+                                        <div class="info_right">${info.devicePlatformDesc}</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="icon-list">
+                                <div class="icon video" onClick="icon_click('video')"></div>
+                                <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
+                            </div>
+
+                        </div>
+            `
+                            this.infoWindow = new AMap.InfoWindow({
+                                content: infoWindowContent,
+                                isCustom: true, //自定义窗体，设置为false为默认弹窗
+                                // offset: new AMap.Pixel(25, -35), // 设置弹窗的位置
+                                offset: new AMap.Pixel(0, 0), // 设置弹窗的位置
+
+                            })
+                            // this.infoWindow.open(this.map, event.target.getPosition());
+                            this.infoWindow.open(this.map, this.map.getCenter());
+                        }
+
+
+
+                        setTimeout(() => {
+                            this.positionx = { lat: data.lat, lng: data.lng }
+                            this.show = true
+                            // console.log('data=>',data);
+                            // console.log('e=>',event);
+                            // console.log(this.positionx);
+
+                        }, 0)
+                    })
+                    .catch((error) => {
+                        console.error('请求失败:', error);
+                    });
+
+                return
+            }
+
+
 
             info.speed = data.speed || 0
             info.id = data.id

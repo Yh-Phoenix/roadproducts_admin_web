@@ -141,8 +141,8 @@
           <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
             :src="fileUrl" style="height: auto;" />
           <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 100%;" />
-          <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum" :page="i"
-            :key="i" :rotate="pageRotate" :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
+          <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum"
+            :page="i" :key="i" :rotate="pageRotate" :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
           </pdf>
         </div>
       </div>
@@ -429,6 +429,8 @@ export default {
       this.pageNum = page
     },
     getNumPages(url) {
+      const scrollContainer = this.$refs.scrollContainer;
+      scrollContainer && scrollContainer.scrollTo(0, 50)
       this.loadingFile = true
       let loadingTask = pdf.createLoadingTask(url);
       loadingTask.promise
@@ -447,8 +449,7 @@ export default {
 
         })
         .then(() => {
-          const scrollContainer = this.$refs.scrollContainer;
-          scrollContainer && scrollContainer.scrollTo(0, 50)
+
           this.loadingFile = false; // 所有页面加载完成，更新状态
           console.log(`PDF加载完成，总页数: ${this.pageTotalNum}`);
         })
