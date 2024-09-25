@@ -2,7 +2,7 @@
     <div class="temporary_rescue">
         <div class="params">
             <el-row :gutter="24">
-                <el-col :span="20">
+                <el-col :span="18">
                     <el-row>
                         <el-form :inline="true" ref="formInline" :model="formInline">
                             <el-col :span="4">
@@ -24,9 +24,10 @@
                         </el-form>
                     </el-row>
                 </el-col>
-                <el-col :span="4">
+                <el-col :span="5" style="float: right;display: flex;justify-content: flex-end">
                     <el-button @click="getData()" type="primary">查询</el-button>
                     <el-button @click="resetForm('formInline')">重置</el-button>
+                    <el-button  type="text" style="max-width: 200px;font-size: 18px;">{{ $route.query.name }}-{{ $route.query.companyName }} </el-button>
                 </el-col>
             </el-row>
         </div>
@@ -35,6 +36,7 @@
             <el-button @click="$router.go(-1)">返回</el-button>
             <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
         </el-row>
+   
         <vxe-grid @page-change="handlePageChange" :pager-config="table.page" ref="table" highlight-hover-row stripe
             border max-height="700" :loading="table.loading" :columns="columns" :data="table.datas">
 
@@ -69,7 +71,7 @@
                             </el-select>
                         </el-form-item>
                     </el-col> -->
- 
+
 
 
                 </el-row>
@@ -230,7 +232,7 @@ export default {
         // 获取初始化数据
         initData() {
             this.getDptData()
-            this.getMainRoadList()
+            // this.getMainRoadList()
             this.getOrginList()
         },
 
@@ -451,19 +453,19 @@ export default {
 
 <style>
 .cascader .el-cascader-panel .el-radio {
-  width: 100%;
-  height: 100%;
-  z-index: 10;
-  position: absolute;
-  top: 10px;
-  right: 10px;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    position: absolute;
+    top: 10px;
+    right: 10px;
 }
 
 .cascader .el-cascader-panel .el-radio__input {
-  visibility: hidden;
+    visibility: hidden;
 }
 
 .cascader .el-cascader-panel .el-cascader-node__postfix {
-  top: 10px;
+    top: 10px;
 }
 </style>

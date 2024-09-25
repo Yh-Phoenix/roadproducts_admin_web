@@ -29,9 +29,17 @@ export function submitCompanyHoliday(data = {}) {
 }
 
 //获取清障救援点假期列表
-export function listRescuePointHoliday(data = {}) {
+export function listRescuePointHoliday(bodyData = {}) {
+    let data = {
+        ...bodyData,
+        // 先把body页码数转成路径参数
+        pageNum: undefined,
+        pageSize: undefined,
+    }
+    let pageNum = bodyData && bodyData.pageNum ? bodyData.pageNum : undefined
+    let pageSize = bodyData && bodyData.pageSize ? bodyData.pageSize : undefined
     return request({
-        url: `/roadProducts/rescuePointHoliday/listRescuePointHoliday`,
+        url: `/roadProducts/rescuePointHoliday/listRescuePointHoliday?pageNum=${pageNum}&pageSize=${pageSize}`,
         method: 'POST',
         data
     })
