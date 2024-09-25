@@ -105,7 +105,7 @@ export default {
     },
 
     activated() {
-        this.getData()
+        !this.table.loading && this.getData()
     },
 
     created() {
@@ -156,7 +156,8 @@ export default {
             this.$router.push({
                 path: '/clearanceRescue/temporaryRescueSite/companyList',
                 query: {
-                    id: row.id
+                    id: row.id,
+                    name:row.name
                 }
             })
 

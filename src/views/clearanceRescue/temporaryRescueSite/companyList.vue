@@ -16,15 +16,18 @@
                 </el-form-item>
                 <el-button @click="$router.go(-1)">返回</el-button>
                 <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
+                <el-button  type="text" style="float: right;font-size: 18px;">{{ $route.query.name }} </el-button>
 
             </el-form>
         </div>
+     
 
         <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
             :columns="columns" :data="table.datas">
             <template #statusStr="{ row }">
                 <span v-if="row.status == 1">已提交</span>
-                <span v-else-if="row.status == 0 && isHasSubmit" @click="changeCompanyHoliday(row)" style="color: #1890ff;cursor: pointer;">未提交</span>
+                <span v-else-if="row.status == 0 && isHasSubmit" @click="changeCompanyHoliday(row)"
+                    style="color: #1890ff;cursor: pointer;">未提交</span>
                 <span v-else-if="row.status == 0 && !isHasSubmit">未提交</span>
             </template>
 
@@ -42,7 +45,7 @@ export default {
     name: 'CompanyList',
     data() {
         return {
-            isHasSubmit:false,
+            isHasSubmit: false,
             formInline: {
                 companyId: undefined,
                 status: undefined,
@@ -104,7 +107,6 @@ export default {
         };
     },
     activated() {
-        this.getData()
     },
 
     created() {
@@ -199,7 +201,9 @@ export default {
                 path: '/clearanceRescue/temporaryRescueSite/rescueList',
                 query: {
                     id: this.$route.query.id,
-                    companyId: row.companyId
+                    companyId: row.companyId,
+                    companyName: row.companyName,
+                    name: this.$route.query.name 
                 }
             })
         },
