@@ -55,12 +55,12 @@
       }}倍。现将各项具体情况分析如下:
       </p>
       <!-- 路网 -->
-      <div v-if="typeDept && typeDept.split(',').includes('4')">
+      <div v-show="typeDept && typeDept.split(',').includes('4')">
         <p class="title1 sj">{{ year }} 年路网巡查情况</p>
         <p class="txt sj">{{month}}月，巡查里程共计{{xc.totalMileage ||''}}公里，较去年同期同比{{xc.totalMileageYOY>0?'增加':'减少'}}{{xc.totalMileageYOY ||''}}%，较上月环比{{xc.totalMileageMOM>0?'增加':'减少'}}{{xc.totalMileageMOM ||''}}%，总体巡查完成率为{{xc.wcRate||''}}%，同比{{xc.wcRateYOY>0?'增加':'减少'}}{{xc.wcRateYOY ||''}}%，环比增加(减少){{xc.wcRateMOM>0?'增加':'减少'}}{{xc.wcRateMOM ||''}}%，其中巡查完成率排名前三的公司为{{(xc.topThreeName.length>0 &&  xc.topThreeName.join(','))||''}}，巡查完成率分别为{{ (xc.topThreeRatio.length>0 && xc.topThreeRatio.join(','))||''}}。巡查完成率排名后三的公司为{{ (xc.bottomThreeName.length>0 &&xc.bottomThreeName.join(','))||''}}，巡查完成率分别为{{ (xc.bottomThreeRatio.length>0 && xc.bottomThreeRatio.join(','))||''}}。</p>
       </div>
       <!-- 清障 -->
-      <div v-if="typeDept && typeDept.split(',').includes('3')">
+      <div v-show="typeDept && typeDept.split(',').includes('3')">
         <p class="title1 sj">{{ year }} 年清障收入情况</p>
         <p class="txt sj">清障任务共计{{qz.totalCount}}个，较去年同期同比{{qz.totalCountYOY>0?'上涨':'下降'}}{{qz.totalCountYOY}}%,较上月环比{{qz.totalCountMOM>0?'上涨':'下降'}}{{qz.totalCountMOM}}%。其中，故障任务数{{qz.gzCount}}个，同比{{qz.gzCountYOY>0?'上涨':'下降'}}{{qz.gzCountYOY}}%，环比{{qz.gzCountMOM>0?'上涨':'下降'}}{{qz.gzCountMOM}}%；事故任务数为{{qz.sgCount}}个，同比{{qz.sgCountYOY>0?'上涨':'下降'}}{{qz.sgCountYOY}}%，环比{{qz.sgCountMOM>0?'上涨':'下降'}}{{qz.sgCountMOM}}%。</p>
 
@@ -129,7 +129,7 @@
         </div>
       </div>
       <!-- 路赔 -->
-      <div v-if="typeDept && typeDept.split(',').includes('1')">
+      <div v-show="typeDept && typeDept.split(',').includes('1')">
         <p class="title1 sj">{{ year }} 年路赔收入情况</p>
         <p class="txt sj">路产保护管理系统{{this.formInline.month?'本月':'本年'}}产生各类路产赔补偿案件工单共计{{lp.totalCount || ''}}起，其中完成文书办结的案件共计{{lp.bjCount || ''}}起，文书办结率{{lp.bjRate || ''}}%。</p>
         <!-- <p class="txt sj">路产保护管理系统本月产生各类路产赔补偿案件工单共计{{lp.totalCount || ''}}起，其中完成文书办结的案件共计{{lp.bjCount || ''}}起，文书办结率{{lp.bjRate || ''}}%，完成赔补偿缴费的案件共计{{lp.jfCount || ''}}起，案件缴费率{{lp.jfRate || ''}}%。完成路产恢复的案件共计{{lp.hfCount || ''}}起，路产恢复率{{lp.hfRate || ''}}%，路产赔补偿案件造成损失共计{{lp.totalAmount || ''}}万元，应收共计{{lp.ysAmount || ''}}万元，实收共计{{lp.ssAmount || ''}}万元，金额赔付率{{lp.pfRate || ''}}%</p> -->
@@ -254,7 +254,7 @@
 
       </div>
       <!-- 涉路施工 -->
-      <div v-if="typeDept && typeDept.split(',').includes('2')">
+      <div v-show="typeDept && typeDept.split(',').includes('2')">
         <p class="title1 sj">
           {{ year }} 年涉路施工赔补偿收入情况
         </p>
@@ -608,6 +608,7 @@ export default {
       if(this.formInline.year && !this.formInline.month){
         obj.timeType = 'YEAR',
         obj.statDateStr = this.formInline.year
+
       }else if(this.formInline.year && this.formInline.month){
         obj.timeType = 'MONTH',
         obj.statDateStr = this.formInline.year+'-'+this.formInline.month
@@ -780,7 +781,7 @@ export default {
         }
         let obj2 = {};
         obj2.value = parseFloat(ls1[i].totalAmount);
-        obj2.name = ls1[i].orgName;
+        obj2.name = ls1[i].orgType;
         ls2s.push(obj2);
       }
       ChartBarAmount.init(this.$refs["Chart15"]);
