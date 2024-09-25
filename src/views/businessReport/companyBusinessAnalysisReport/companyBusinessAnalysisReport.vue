@@ -655,7 +655,7 @@ export default {
       //     this.setData10(res);
       // })
       setTimeout(()=>{
-        this.setData1(res);
+          this.setData1(res);
           this.setData2(res);
           this.setData3(res);
           this.setData4(res);
