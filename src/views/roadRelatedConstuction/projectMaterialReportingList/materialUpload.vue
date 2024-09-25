@@ -527,11 +527,26 @@ export default {
       loadingTask.promise
         .then((pdf) => {
           this.pageTotalNum = pdf.numPages;
-          setTimeout(() => {
-            this.loadingFile = false
-          }, 1000)
+          // setTimeout(() => {
+          //     this.loadingFile = false
+          // }, 1000)
+
+          const pagePromises = [];
+          for (let i = 1; i <= this.pageTotalNum; i++) {
+            pagePromises.push(pdf.getPage(i));
+          }
+
+          return Promise.all(pagePromises);
+
+        })
+        .then(() => {
+          const scrollContainer = this.$refs.scrollContainer;
+          scrollContainer && scrollContainer.scrollTo(0, 50)
+          this.loadingFile = false; // 所有页面加载完成，更新状态
+          console.log(`PDF加载完成，总页数: ${this.pageTotalNum}`);
         })
         .catch((err) => {
+          this.loadingFile = false;
           console.error("pdf 加载失败", err);
         });
     },

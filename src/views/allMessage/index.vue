@@ -8,11 +8,7 @@
             <el-form-item label="" prop="wreckerNumber">
               <!-- <el-input v-model="formInlineData.businessType" placeholder="请输入" clearable /> -->
               <el-select v-model="formInlineData.businessType" placeholder="请选择分类">
-              <el-option
-                v-for="item in options"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value">
+                <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -21,22 +17,14 @@
               </el-input>
             </el-form-item>
             <el-form-item label="发布时间" prop="companyId">
-              <el-date-picker
-              format="yyyy-MM-DD hh:mm:ss"
-              value-format="yyyy-MM-DD hh:mm:ss"
-              style="width: 150px;margin-right: 8px;"
-                v-model="formInlineData.startTime"
-                type="datetime"
+              <el-date-picker format="yyyy-MM-DD hh:mm:ss" value-format="yyyy-MM-DD hh:mm:ss"
+                style="width: 150px;margin-right: 8px;" v-model="formInlineData.startTime" type="datetime"
                 placeholder="开始时间">
               </el-date-picker>
             </el-form-item>
             <el-form-item label="" prop="companyId">
-              <el-date-picker
-              format="yyyy-MM-DD hh:mm:ss"
-              value-format="yyyy-MM-DD hh:mm:ss"
-              style="width: 150px;margin-right: 8px;"
-                v-model="formInlineData.endTime"
-                type="datetime"
+              <el-date-picker format="yyyy-MM-DD hh:mm:ss" value-format="yyyy-MM-DD hh:mm:ss"
+                style="width: 150px;margin-right: 8px;" v-model="formInlineData.endTime" type="datetime"
                 placeholder="结束时间">
               </el-date-picker>
             </el-form-item>
@@ -58,12 +46,12 @@
             highlight-hover-row border show-overflow show-header-overflow sync-resize auto-resize
             class="vxe-table-element" :max-height="800" :loading="tableData.loading" :columns="tableData.tableColumns"
             :data="announcementMessageList" @checkbox-all="({ selection }) => {
-              selections = selection;
-            }
-              " @checkbox-change="({ selection }) => {
-    selections = selection;
-  }
-    ">
+            selections = selection;
+          }
+            " @checkbox-change="({ selection }) => {
+            selections = selection;
+          }
+            ">
             <template #attachName="{ row }">
               <div style="display: flex;flex-wrap: wrap;justify-content: center;">
                 <span @click="documentPreview(a)" style="color: #1890ff; cursor: pointer; margin-right: 10px"
@@ -75,17 +63,13 @@
               <div> {{ row.businessType == 'NEW_FILE' ? '文件' : '文本' }}</div>
             </template>
             <template #top1="{ row }">
-              <div  v-if="isTOtop">
-                <el-switch
-                 v-model="row.isTop" 
-                 :active-text="row.isTop=='1' ? '是' : '否'"
-                  active-value="1"
-                  inactive-value="0"
-                   @change="topChange($event,row)">
+              <div v-if="isTOtop">
+                <el-switch v-model="row.isTop" :active-text="row.isTop == '1' ? '是' : '否'" active-value="1"
+                  inactive-value="0" @change="topChange($event, row)">
                 </el-switch>
               </div>
               <div v-else>
-                {{ row.isTop=='1' ? '是' : '否' }}
+                {{ row.isTop == '1' ? '是' : '否' }}
               </div>
             </template>
             <template #readCnt="{ row }" v-if="isTOtop">
@@ -210,7 +194,8 @@
           <el-row>
             <el-col :span="24">
               <el-form-item label="内容" prop="content">
-                <el-input style="width: 650px" :rows="5" v-model="formInline.content" type="textarea" placeholder="请输入" />
+                <el-input style="width: 650px" :rows="5" v-model="formInline.content" type="textarea"
+                  placeholder="请输入" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -387,7 +372,8 @@
             <el-button type="primary" @click="downLoadDocument">
               下载
             </el-button>
-            <el-button type="primary" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+            <el-button type="primary" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
+              @click="pdfPrintAll">
               打印
             </el-button>
             <el-button type="primary" v-else v-print="print">
@@ -414,16 +400,17 @@
                 pageTotalNum }}
             </div> -->
           </div>
-          <div  v-if="documentManageDialog" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
+          <div v-if="documentManageDialog" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll"
+            ref="scrollContainer">
             <vue-office-docx id="print-hz" ref="wordContent"
               v-if="['docx', 'doc'].includes(documentFileData.documentFileUrl.split('.')[1])"
               :src="documentFileData.documentFileUrl" style="height: auto;" />
             <vue-office-excel id="print-hz" v-if="documentFileData.documentFileUrl.split('.')[1] == 'xlsx'"
               :src="documentFileData.documentFileUrl" style="height: 100%;" />
 
-            <pdf ref="pdf" id="print-hz" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum" :page="i" :key="i"
-            :rotate="pageRotate" :src="documentFileData.documentFileUrl"
-              :style="{ transform: `scale(${pdfscale})` }">
+            <pdf ref="pdf" id="print-hz" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
+              v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate"
+              :src="documentFileData.documentFileUrl" :style="{ transform: `scale(${pdfscale})` }">
             </pdf>
 
             <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileData.documentFileUrl.split('.')[1])"
@@ -468,7 +455,7 @@ import {
   editMessageNotice,
   setMessageAllRead,
 } from "@/api/common.js";
-import {changeTop} from '@/api/system/notice'
+import { changeTop } from '@/api/system/notice'
 import pdf from 'vue-pdf'
 
 export default {
@@ -479,11 +466,11 @@ export default {
       isTOtop: false,
       // 用户信息
       user: [],
-      formInlineData:{
-        businessType:null,
-        startTime:null,
-        endTime:null,
-        title:null
+      formInlineData: {
+        businessType: null,
+        startTime: null,
+        endTime: null,
+        title: null
       },
       isSpecialDialog: false,
       selections: [],
@@ -576,16 +563,16 @@ export default {
         },
       },
       // 分类下拉
-      options:[
+      options: [
         {
-        label:'管理文件',
-        value:'NEW_FILE'
-      },
-      {
-        label:'集团通知',
-        value:'XT'
-      },
-    ],
+          label: '管理文件',
+          value: 'NEW_FILE'
+        },
+        {
+          label: '集团通知',
+          value: 'XT'
+        },
+      ],
       // 业务消息表格数据
       tableData2: {
         loading: false,
@@ -646,7 +633,7 @@ export default {
           perfect: true,
         },
       },
-      loadingFile:false,
+      loadingFile: false,
       // 单选框选中的内容
       recipientType: "1",
 
@@ -807,147 +794,162 @@ export default {
           this.fallbackAuthority = true;
         }
       });
-      if (this.$store.state.user.roles.includes('admin')  || this.$store.state.user.permissions.includes('add:btn')) {
-      this.isTOtop = true
-      this.tableData.tableColumns = [
+      if (this.$store.state.user.roles.includes('admin') || this.$store.state.user.permissions.includes('add:btn')) {
+        this.isTOtop = true
+        this.tableData.tableColumns = [
 
-        { type: "seq", title: "序号", align: "center", width: 100 },
-        {
-          title: "类型",
-          slots: { default: "type" },
-          align: "center",
-          width: 120
-        },
-        {
-          title: "分类",
-          field: "businessTypeDesc",
-          align: "center",
-          width: 120
-        },
-        {
-          title: "标题",
-          field: "title",
-          align: "left",
-          headerAlign: "center"
-        },
-        {
-          title: "发送人",
-          field: "senderName",
-          align: "center",
-          width: 100
-        },
-        {
-          title: "发布时间",
-          field: "createTime",
-          slots: { default: "optionChargeSituationTime" },
-          align: "center",
-          width: 300
-        },
-        {
-          title: "是否置顶",
-          slots: { default: "top1" },
-          align: "center",
-        },
-        {
-          title: "已阅人数",
-          slots: { default: "readCnt" },
-          align: "center",
-          width: 100
-        },
-        {
-          title: "操作",
-          align: "center",
-          slots: { default: "operation" },
-          width: 150
+          { type: "seq", title: "序号", align: "center", width: 100 },
+          {
+            title: "类型",
+            slots: { default: "type" },
+            align: "center",
+            width: 120
+          },
+          {
+            title: "分类",
+            field: "businessTypeDesc",
+            align: "center",
+            width: 120
+          },
+          {
+            title: "标题",
+            field: "title",
+            align: "left",
+            headerAlign: "center"
+          },
+          {
+            title: "发送人",
+            field: "senderName",
+            align: "center",
+            width: 100
+          },
+          {
+            title: "发布时间",
+            field: "createTime",
+            slots: { default: "optionChargeSituationTime" },
+            align: "center",
+            width: 300
+          },
+          {
+            title: "是否置顶",
+            slots: { default: "top1" },
+            align: "center",
+          },
+          {
+            title: "已阅人数",
+            slots: { default: "readCnt" },
+            align: "center",
+            width: 100
+          },
+          {
+            title: "操作",
+            align: "center",
+            slots: { default: "operation" },
+            width: 150
 
-        },
-      ]
-    } else {
-      this.tableData.tableColumns = [
+          },
+        ]
+      } else {
+        this.tableData.tableColumns = [
 
-        { type: "seq", title: "序号", align: "center", width: 100 },
-        {
-          title: "类型",
-          slots: { default: "type" },
-          align: "center",
-          width: 120
-        },
-        {
-          title: "分类",
-          field: "businessTypeDesc",
-          align: "center",
-          width: 120
-        },
-        {
-          title: "标题",
-          field: "title",
-          align: "left",
-          headerAlign: "center"
-        },
-        {
-          title: "发送人",
-          field: "senderName",
-          align: "center",
-          width: 100
-        },
-        {
-          title: "发布时间",
-          field: "createTime",
-          slots: { default: "optionChargeSituationTime" },
-          align: "center",
-          width: 300
-        },
+          { type: "seq", title: "序号", align: "center", width: 100 },
+          {
+            title: "类型",
+            slots: { default: "type" },
+            align: "center",
+            width: 120
+          },
+          {
+            title: "分类",
+            field: "businessTypeDesc",
+            align: "center",
+            width: 120
+          },
+          {
+            title: "标题",
+            field: "title",
+            align: "left",
+            headerAlign: "center"
+          },
+          {
+            title: "发送人",
+            field: "senderName",
+            align: "center",
+            width: 100
+          },
+          {
+            title: "发布时间",
+            field: "createTime",
+            slots: { default: "optionChargeSituationTime" },
+            align: "center",
+            width: 300
+          },
 
-        {
-          title: "是否置顶",
-          slots: { default: "top1" },
-          align: "center",
-        },
+          {
+            title: "是否置顶",
+            slots: { default: "top1" },
+            align: "center",
+          },
 
-        {
-          title: "阅读状态",
-          slots: { default: "status" },
-          align: "center",
-          width: 100
-        },
-        {
-          title: "操作",
-          align: "center",
-          slots: { default: "operation" },
-          width: 150
+          {
+            title: "阅读状态",
+            slots: { default: "status" },
+            align: "center",
+            width: 100
+          },
+          {
+            title: "操作",
+            align: "center",
+            slots: { default: "operation" },
+            width: 150
 
-        },
-      ]
-    }
-
-    new Promise((res,rej)=>{
-      this.getData(res);
-    }).then(res=>{
-      if (this.$route.query.id) {
-        this.getInfo(this.$route.query.id, true)
+          },
+        ]
       }
-    })
 
-    
-  
+      new Promise((res, rej) => {
+        this.getData(res);
+      }).then(res => {
+        if (this.$route.query.id) {
+          this.getInfo(this.$route.query.id, true)
+        }
+      })
+
+
+
     });
   },
   methods: {
     ...mapMutations(['modifyMessageNoticeNum']),
     getNumPages(url) {
-            this.loadingFile = true
-            let loadingTask = pdf.createLoadingTask(url);
-            loadingTask.promise
-                .then((pdf) => {
-                    this.pageTotalNum = pdf.numPages;
-                    setTimeout(()=>{
-                        this.loadingFile = false
-                    },1000)
-                })
-                .catch((err) => {
-                    console.error("pdf 加载失败", err);
-                });
-        },
+      this.loadingFile = true
+      let loadingTask = pdf.createLoadingTask(url);
+      loadingTask.promise
+        .then((pdf) => {
+          this.pageTotalNum = pdf.numPages;
+          // setTimeout(() => {
+          //     this.loadingFile = false
+          // }, 1000)
+
+          const pagePromises = [];
+          for (let i = 1; i <= this.pageTotalNum; i++) {
+            pagePromises.push(pdf.getPage(i));
+          }
+
+          return Promise.all(pagePromises);
+
+        })
+        .then(() => {
+          const scrollContainer = this.$refs.scrollContainer;
+          scrollContainer && scrollContainer.scrollTo(0, 50)
+          this.loadingFile = false; // 所有页面加载完成，更新状态
+          console.log(`PDF加载完成，总页数: ${this.pageTotalNum}`);
+        })
+        .catch((err) => {
+          this.loadingFile = false;
+          console.error("pdf 加载失败", err);
+        });
+    },
     // 滚动翻页
     handleScroll(e) {
       return
@@ -1101,8 +1103,8 @@ export default {
       this.pdfscale = 1
       this.documentFileData = { ...data }
       this.documentFileData.documentFileUrl = process.env.VUE_APP_BASE_API + this.documentFileData.fileUrl
-      let isPdf = this.documentFileData.documentFileUrl.split('.')[1] =='pdf' ? true :false
-      if(isPdf) this.getNumPages(this.documentFileData.documentFileUrl)
+      let isPdf = this.documentFileData.documentFileUrl.split('.')[1] == 'pdf' ? true : false
+      if (isPdf) this.getNumPages(this.documentFileData.documentFileUrl)
       this.documentManageDialog = true
     },
 
@@ -1335,27 +1337,27 @@ export default {
       }));
     },
     // 置顶改变
-    topChange(value,e){
+    topChange(value, e) {
       changeTop({
-        id:e.id,
-        isTop:value
+        id: e.id,
+        isTop: value
       }).then(
-        res=>{
+        res => {
           this.$message({
-            type:'success',
-            message:'修改成功'
+            type: 'success',
+            message: '修改成功'
           })
         }
       )
     },
-    resetForm(){
+    resetForm() {
       this.formInlineData = {
-        businessType:null,
-        startTime:null,
-        endTime:null,
-        title:null
+        businessType: null,
+        startTime: null,
+        endTime: null,
+        title: null
       }
-      
+
     },
     async getData(cb) {
       this.tableData.loading = true;
