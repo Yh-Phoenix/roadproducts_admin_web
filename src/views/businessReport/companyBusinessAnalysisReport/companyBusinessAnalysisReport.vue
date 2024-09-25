@@ -54,10 +54,84 @@
           total.pbcMultiple
       }}倍。现将各项具体情况分析如下:
       </p>
+      <!-- 路网 -->
+      <div v-if="typeDept && typeDept.split(',').includes('4')">
+        <p class="title1 sj">{{ year }} 年路网巡查情况</p>
+        <p class="txt sj">{{month}}月，巡查里程共计{{xc.totalMileage ||''}}公里，较去年同期同比{{xc.totalMileageYOY>0?'增加':'减少'}}{{xc.totalMileageYOY ||''}}%，较上月环比{{xc.totalMileageMOM>0?'增加':'减少'}}{{xc.totalMileageMOM ||''}}%，总体巡查完成率为{{xc.wcRate||''}}%，同比{{xc.wcRateYOY>0?'增加':'减少'}}{{xc.wcRateYOY ||''}}%，环比增加(减少){{xc.wcRateMOM>0?'增加':'减少'}}{{xc.wcRateMOM ||''}}%，其中巡查完成率排名前三的公司为{{ xc.topThreeName.join(',')||''}}，巡查完成率分别为{{ xc.topThreeRatio.join(',')||''}}。巡查完成率排名后三的公司为{{ xc.bottomThreeName.join(',')||''}}，巡查完成率分别为{{ xc.bottomThreeName.join(',')||''}}。</p>
+      </div>
+      <!-- 清障 -->
+      <div v-if="typeDept && typeDept.split(',').includes('3')">
+        <p class="title1 sj">{{ year }} 年清障收入情况</p>
+        <p class="txt sj">本月清障任务共计{{qz.totalCount}}个，较去年同期同比{{qz.totalCountYOY>0?'上涨':'下降'}}{{qz.totalCountYOY}}%,较上月环比{{qz.totalCountMOM>0?'上涨':'下降'}}{{qz.totalCountMOM}}%。其中，故障任务数{{qz.gzCount}}个，同比{{qz.gzCountYOY>0?'上涨':'下降'}}{{qz.gzCountYOY}}%，环比{{qz.gzCountMOM>0?'上涨':'下降'}}{{qz.gzCountMOM}}%；事故任务数为{{qz.sgCount}}个，同比{{qz.sgCountYOY>0?'上涨':'下降'}}{{qz.sgCountYOY}}%，环比{{qz.sgCountMOM>0?'上涨':'下降'}}{{qz.sgCountMOM}}%。</p>
+
+        <p class="title2 sj">1.总体情况</p>
+        <div class="item">
+          <p class="txt">
+            {{
+          year
+        }}年1月20日起启用新的清障收费标准，集团公司全年累计完成清障收入{{
+            item.total9.total
+          }}万元,是{{
+            year - 1
+          }}年的2.18倍。其中，高速公路管理公司年累计收入{{
+            item.total9.totalGS
+          }}万元，占比{{ item.total9.totalGZ }}%;经营性路段公司年累计收入{{
+          item.total9.totalJS
+        }}万元，占比{{ item.total9.totalJZ }}%。
+          </p>
+        </div>
+        <div class="item fljcc">
+          <!-- 图数据 -->
+          <div style="width: 100%; text-align: center">
+            <p>{{ year }}年度清障收入占比情况<br />(单位：万元)</p>
+            <div ref="Chart15" style="height: 314px; width: 100%"></div>
+          </div>
+        </div>
+        <p class="title2 sj">2.各月份清障收入情况比较</p>
+        <div class="item">
+          <p class="txt">
+            {{ year }}年月平均收入{{
+          item.total10.totalPJ
+        }}万元，收入最高的月份分别为
+            <span v-for="(item, index) in item.total10.totalList.slice(0, 1)"
+              :key="(index + Math.random() * 100) * Math.random() * 100">{{ item.time }}月份</span>
+            <!-- 。主要收入集中在第二、第三季度。 -->
+          </p>
+        </div>
+        <div class="item fljcc">
+          <!-- 图数据 -->
+          <div style="width: 100%; text-align: center">
+            <p>各月清障收入情况<br />(单位：万元)</p>
+            <div ref="Chart16" style="height: 314px; width: 100%"></div>
+          </div>
+        </div>
+        <p class="title2 sj">3.各公司清障收入情况比较</p>
+        <div class="item">
+          <p class="txt">
+            {{ year }}年清障收入排名前三的公司分别为，<span v-for="(item, index) in item.total11.totalHBList"
+              :key="(index + Math.random() * 100) * Math.random() * 100">{{ item.orgName }},共计收入
+              {{ item.totalAmount   }}万元;</span>经营性路段公司中清障收入最多的公司是<span
+              v-for="(item, index) in item.total11.totalList"
+              :key="(index + Math.random() * 100) * Math.random() * 100">{{
+              item.orgName }}、</span>。
+          </p>
+        </div>
+        <div class="item fljcc">
+          <!-- 图数据 -->
+          <div style="width: 100%; text-align: center">
+            <p>高速公路管理公司清障收入情况<br />(单位：万元)</p>
+            <div ref="Chart17" style="height: 314px; width: 100%"></div>
+          </div>
+          <div style="width: 100%; text-align: center">
+            <p>经营性路段公司清障收入情况<br />(单位：万元)</p>
+            <div ref="Chart18" style="height: 314px; width: 100%"></div>
+          </div>
+        </div>
+      </div>
       <!-- 路赔 -->
       <div v-if="typeDept && typeDept.split(',').includes('1')">
         <p class="title1 sj">{{ year }} 年路赔收入情况</p>
-        <p class="txt sj">路产保护管理系统本月产生各类路产赔补偿案件工单共计{{lp.totalCount || ''}}起，其中完成文书办结的案件共计{{lp.bjCount || ''}}起，文书办结率{{lp.bjRate || ''}}%。</p>
+        <p class="txt sj">路产保护管理系统{{this.formInline.month?'本月':'本年'}}产生各类路产赔补偿案件工单共计{{lp.totalCount || ''}}起，其中完成文书办结的案件共计{{lp.bjCount || ''}}起，文书办结率{{lp.bjRate || ''}}%。</p>
         <!-- <p class="txt sj">路产保护管理系统本月产生各类路产赔补偿案件工单共计{{lp.totalCount || ''}}起，其中完成文书办结的案件共计{{lp.bjCount || ''}}起，文书办结率{{lp.bjRate || ''}}%，完成赔补偿缴费的案件共计{{lp.jfCount || ''}}起，案件缴费率{{lp.jfRate || ''}}%。完成路产恢复的案件共计{{lp.hfCount || ''}}起，路产恢复率{{lp.hfRate || ''}}%，路产赔补偿案件造成损失共计{{lp.totalAmount || ''}}万元，应收共计{{lp.ysAmount || ''}}万元，实收共计{{lp.ssAmount || ''}}万元，金额赔付率{{lp.pfRate || ''}}%</p> -->
         <!-- <p class="txt sj">{{ year }}年截止至{{ month }}月底，各类路产赔补偿案件工单累计{{lpTotal.totalCount || ''}}起，其中完成文书办结的案件累计{{lpTotal.bjCount || ''}}起，文书办结率{{lpTotal.bjRate || ''}}%，完成赔补偿缴费的案件累计{{lpTotal.jfCount || ''}}起，案件缴费率{{lpTotal.jfRate || ''}}%，完成路产恢复的案件累计{{lpTotal.hfCount || ''}}起，路产恢复率{{lpTotal.hfRate || ''}}%，路产赔补偿案件造成损失共计{{lpTotal.totalAmount || ''}}万元，应收共计{{lpTotal.ysAmount || ''}}万元，实收累计{{lpTotal.ssAmount|| ''}}万元，金额赔付率{{lpTotal.pfRate || ''}}%，总体路产赔补偿案件数量同比{{lpTotal.totalCountYOY>0?'增加':'减少'}}{{lpTotal.totalCountYOY || ''}}%，环比{{lpTotal.totalCountMOM>0?'增加':'减少'}}{{lpTotal.totalCountMOM || ''}}%，案件应收金额{{lpTotal.ysAmountYOY>0?'增加':'减少'}}{{lpTotal.ysAmountYOY || ''}}%，环比{{lpTotal.ysAmountMOM>0?'增加':'减少'}}{{lpTotal.ysAmountMOM || ''}}%，案件实收金额{{lpTotal.ssAmountYOY>0?'增加':'减少'}}{{lpTotal.ssAmountYOY || ''}}%，环比{{lpTotal.ssAmountMOM>0?'增加':'减少'}}{{lpTotal.ssAmountMOM || ''}}%。</p> -->
         <p class="txt sj">{{ year }}年截止至{{ month }}月底，各类路产赔补偿案件工单累计{{lpTotal.totalCount || ''}}起，其中完成文书办结的案件累计{{lpTotal.bjCount || ''}}起，文书办结率{{lpTotal.bjRate || ''}}%。</p>
@@ -179,14 +253,12 @@
       </div>
 
       </div>
-
-
       <!-- 涉路施工 -->
       <div v-if="typeDept && typeDept.split(',').includes('2')">
         <p class="title1 sj">
           {{ year }} 年涉路施工赔补偿收入情况
         </p>
-        <p class="txt sj">本月涉路施工项目共有{{sl.totalCount}}起，同比上涨(下降){{sl.totalCountYOY}}%，环比上涨(下降){{sl.totalCountMOM}}%。其中，{{sl.bjCount}}起已办结项目，{{sl.wcCount}}起已完成项目，{{sl.blzCount}}起办理中的项目。</p>
+        <p class="txt sj">本月涉路施工项目共有{{sl.totalCount}}起，同比{{sl.totalCountYOY>0?"上涨":'下降'}}{{sl.totalCountYOY}}%，环比{{sl.totalCountMOM>0?"上涨":'下降'}}{{sl.totalCountMOM}}%。其中，{{sl.bjCount}}起已办结项目，{{sl.wcCount}}起已完成项目，{{sl.blzCount}}起办理中的项目。</p>
         <p class="title2 sj">(一)总体情况</p>
         <div class="item">
           <p class="title3 sj">1.{{ year }}年涉路施工项目总体情况.</p>
@@ -297,81 +369,7 @@
         </div>
       </div>
 
-      <!-- 清障 -->
-      <div v-if="typeDept && typeDept.split(',').includes('3')">
-        <p class="title1 sj">{{ year }} 年清障收入情况</p>
-        <p class="txt sj">本月调度任务共计{{qz.totalCount}}个，较去年同期同比上涨(下降){{qz.totalCountYOY}}%,较上月环比上涨(下降){{qz.totalCountMOM}}%。其中，故障任务数{{qz.gzCount}}个，同比上涨(下降){{qz.gzCountYOY}}%，环比上涨(下降){{qz.gzCountMOM}}%；事故任务数为{{qz.sgCount}}个，同比上涨(下降){{qz.sgCountYOY}}%，环比上涨(下降){{qz.sgCountMOM}}%。</p>
 
-        <p class="title2 sj">1.总体情况</p>
-        <div class="item">
-          <p class="txt">
-            {{
-          year
-        }}年1月20日起启用新的清障收费标准，集团公司全年累计完成清障收入{{
-            item.total9.total
-          }}万元,是{{
-            year - 1
-          }}年的2.18倍。其中，高速公路管理公司年累计收入{{
-            item.total9.totalGS
-          }}万元，占比{{ item.total9.totalGZ }}%;经营性路段公司年累计收入{{
-          item.total9.totalJS
-        }}万元，占比{{ item.total9.totalJZ }}%。
-          </p>
-        </div>
-        <div class="item fljcc">
-          <!-- 图数据 -->
-          <div style="width: 100%; text-align: center">
-            <p>{{ year }}年度清障收入占比情况<br />(单位：万元)</p>
-            <div ref="Chart15" style="height: 314px; width: 100%"></div>
-          </div>
-        </div>
-        <p class="title2 sj">2.各月份清障收入情况比较</p>
-        <div class="item">
-          <p class="txt">
-            {{ year }}年月平均收入{{
-          item.total10.totalPJ
-        }}万元，收入最高的月份分别为
-            <span v-for="(item, index) in item.total10.totalList.slice(0, 1)"
-              :key="(index + Math.random() * 100) * Math.random() * 100">{{ item.time }}月份</span>
-            <!-- 。主要收入集中在第二、第三季度。 -->
-          </p>
-        </div>
-        <div class="item fljcc">
-          <!-- 图数据 -->
-          <div style="width: 100%; text-align: center">
-            <p>各月清障收入情况<br />(单位：万元)</p>
-            <div ref="Chart16" style="height: 314px; width: 100%"></div>
-          </div>
-        </div>
-        <p class="title2 sj">3.各公司清障收入情况比较</p>
-        <div class="item">
-          <p class="txt">
-            {{ year }}年清障收入排名前三的公司分别为，<span v-for="(item, index) in item.total11.totalHBList"
-              :key="(index + Math.random() * 100) * Math.random() * 100">{{ item.orgName }},共计收入
-              {{ item.totalAmount   }}万元;</span>经营性路段公司中清障收入最多的公司是<span
-              v-for="(item, index) in item.total11.totalList"
-              :key="(index + Math.random() * 100) * Math.random() * 100">{{
-              item.orgName }}、</span>。
-          </p>
-        </div>
-        <div class="item fljcc">
-          <!-- 图数据 -->
-          <div style="width: 100%; text-align: center">
-            <p>高速公路管理公司清障收入情况<br />(单位：万元)</p>
-            <div ref="Chart17" style="height: 314px; width: 100%"></div>
-          </div>
-          <div style="width: 100%; text-align: center">
-            <p>经营性路段公司清障收入情况<br />(单位：万元)</p>
-            <div ref="Chart18" style="height: 314px; width: 100%"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 路网 -->
-      <div v-if="typeDept && typeDept.split(',').includes('4')">
-        <p class="title1 sj">{{ year }} 年路网巡查情况</p>
-        <p class="txt sj">{{month}}月，巡查里程共计{{xc.totalMileage ||''}}公里，较去年同期同比{{xc.totalMileageYOY>0?'增加':'减少'}}{{xc.totalMileageYOY ||''}}%，较上月环比{{xc.totalMileageMOM>0?'增加':'减少'}}{{xc.totalMileageMOM ||''}}%，总体巡查完成率为{{xc.wcRate||''}}%，同比{{xc.wcRateYOY>0?'增加':'减少'}}{{xc.wcRateYOY ||''}}%，环比增加(减少){{xc.wcRateMOM>0?'增加':'减少'}}{{xc.wcRateMOM ||''}}%，其中巡查完成率排名前三的公司为{{ xc.topThreeName.join(',')||''}}，巡查完成率分别为{{ xc.topThreeRatio.join(',')||''}}。巡查完成率排名后三的公司为{{ xc.bottomThreeName.join(',')||''}}，巡查完成率分别为{{ xc.bottomThreeName.join(',')||''}}。</p>
-      </div>
     </div>
   </div>
 </template>
@@ -532,6 +530,14 @@ export default {
       ],
       typeList:[
         {
+          label:'路网巡查',
+          value:'4'
+        },
+        {
+          label:'清障救援',
+          value:'3'
+        },
+        {
           label:'路产赔补偿',
           value:'1'
         },
@@ -539,14 +545,6 @@ export default {
           label:'涉路施工',
           value:'2'
         },
-        {
-          label:'清障救援',
-          value:'3'
-        },
-        {
-          label:'路网巡查',
-          value:'4'
-        }
       ]
     };
   },
@@ -638,16 +636,18 @@ export default {
       }
 
       const res = await reqCompanyReport(obj);
-      this.setData1(res);
-      this.setData2(res);
-      this.setData3(res);
-      this.setData4(res);
-      this.setData5(res);
-      this.setData6(res);
-      this.setData7(res);
-      this.setData8(res);
-      this.setData9(res);
-      this.setData10(res);
+      this.$nextTick(()=>{
+          this.setData1(res);
+          this.setData2(res);
+          this.setData3(res);
+          this.setData4(res);
+          this.setData5(res);
+          this.setData6(res);
+          this.setData7(res);
+          this.setData8(res);
+          this.setData9(res);
+          this.setData10(res);
+      })
     },
     setData10(res) {
       const { qzjyOrgList } = res.data;
@@ -768,8 +768,10 @@ export default {
         ls2s = [];
 
       let arr = JSON.parse(JSON.stringify(slsgOrgList));
-      let arr1 = arr.sort(this.compare("totalCount"));
-      let arr2 = arr.sort(this.compare("totalAmount"));
+      // let arr1 = arr.sort(this.compare("totalCount"));
+      let arr1 = arr.sort((a,b) =>b.totalCount - a.totalCount).slice(0,3)
+      // let arr2 = arr.sort(this.compare("totalAmount"));
+      let arr2 = arr.sort((a,b) =>b.totalAmount - a.totalAmount).slice(0,3)
       this.item.total8.PXList = arr1;
       this.item.total8.SRList = arr2;
 
@@ -903,8 +905,8 @@ export default {
       arr.还贷性路段 = arr.还贷性路段 || [{}]
       if (arr.经营性路段) {
         let hb = arr.经营性路段.concat(arr.还贷性路段);
-        let hbA = hb.sort(this.compare("totalAmount")).slice(0, 3);
-        let hbC = hb.sort(this.compare("totalCount")).slice(0, 3);
+        let hbA = hb.sort((a, b) => b.totalAmount - a.totalAmount).slice(0, 3);
+        let hbC = hb.sort((a, b) => b.totalCount - a.totalCount).slice(0, 3);
         this.item.total4zCList = hbC;
         this.item.total4zJList = hbA;
       }
@@ -947,8 +949,10 @@ export default {
         ls1s = [],
         ls2s = [];
       let arr = JSON.parse(JSON.stringify(pbcTimeList));
-      let arr1 = arr.sort(this.compare("totalCount"));
-      let arr2 = arr.sort(this.compare("totalAmount"));
+      // let arr1 = arr.sort(this.compare("totalCount"));
+      let arr1 =  arr.sort((a, b) => b.totalCount - a.totalCount)
+      // let arr2 = arr.sort(this.compare("totalAmount"));
+      let arr2 =  arr.sort((a, b) => b.totalAmount - a.totalAmount)
       let sumC = 0;
       let sumA = 0;
       this.item.total3CList = arr1;
@@ -973,7 +977,7 @@ export default {
         }
         ls2s.push(obj2);
       }
-      this.item.total3.totalPJ = (sumC / ls1.length).toFixed(6);
+      this.item.total3.totalPJ = (sumC / ls1.length).toFixed(0);
       this.item.total4.totalPJ = (sumA / ls1.length).toFixed(6);
       ChartBar.init(this.$refs["Chart3"]);
       ChartBar.show(ls1s);
@@ -989,7 +993,7 @@ export default {
         ls2s = [];
       for (let i = 0; i < ls1.length; i++) {
         this.item.total1.total += Number(ls1[i].totalCount);
-        this.item.total2.total += Number(ls1[i].totalAmount);
+        this.item.total2.total += Number(ls1[i].totalAmount).toFixed(6);
 
         if (ls1[i].orgType == "经营性路段") {
           this.item.total2.totalJQ = ls1[i].totalAmount
