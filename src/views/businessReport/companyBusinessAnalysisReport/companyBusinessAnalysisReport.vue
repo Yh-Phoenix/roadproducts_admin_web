@@ -29,9 +29,9 @@
     </div>
     <div class="r_info" v-loading='loading'>
       <p class="title1 sj">概述</p>
-      <p class="txt sj"> 集团公司所辖高速公路运营单位共{{dept.totalGSCount||''}}家，其中{{dept.hdxGSCount||''}}家政府还贷路段公司与{{dept.jyxGSCount||''}}家经营性路段公司。</p>
-      <p class="txt sj">其中，政府还贷路段公司设有{{dept.hdxDDCount||''}}个路网运行保障部，{{dept.hdxXCCount||''}}个路网运行保障队和{{dept.hdxQZCount||''}}个清障服务中队/中心；
-        经营性路段公司设有{{dept.jyxDDCount||''}}个路网运行保障大队、{{dept.jyxXCCount||''}}个路网运行保障队和{{dept.jyxQZCount||''}}个清障服务中队。在役巡查车辆共计{{dept.xcVehicleCount||''}}辆，在役清障车辆共计{{dept.qzVehicleCount||''}}辆。
+      <p class="txt sj"> 集团公司所辖高速公路运营单位共27家，其中12家政府还贷路段公司与15家经营性路段公司。</p>
+      <p class="txt sj">其中，政府还贷路段公司设有12个路网运行保障部，91个路网运行保障队和46个清障服务中队/中心；
+        经营性路段公司设有12个路网运行保障大队、20个路网运行保障队和26个清障服务中队。在役巡查车辆共计{{dept.xcVehicleCount||''}}辆，在役清障车辆共计{{dept.qzVehicleCount||''}}辆。
         12月份，集团公司共执行路网巡查任务计{{summary.xcCount||''}}次，巡查率{{summary.xcRate||''}}%，任务完成率{{summary.xcWCRate||''}}%；实施清障任务共计{{summary.qzCount||''}}次，10分钟出发率{{summary.qz10MinuteDepartureRate||''}}%，40分钟到达率{{summary.qz40MinuteArrivalRate||''}}%，平均作业时间{{summary.qzAvgWorkTime||''}}分钟；办理路产赔偿事件共{{summary.lpCount||''}}件，应收金额{{summary.lpYSAmount||''}}万元，实收金额{{summary.lpSSAmount||''}}万元，办结率为{{summary.lpBJRate||''}}%，赔付率为{{summary.lpPFRate||''}}%；办理涉路施工业务共{{summary.slCount||''}}起，已办结{{summary.slBJCount||''}}起，总收入{{summary.slTotalAmount||''}}万元，已办理收入{{summary.slYBLAmount||''}}万元。</p>
       <p class="txt sj">
         {{
