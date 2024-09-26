@@ -1,7 +1,7 @@
 <template>
     <div class="homepage">
 
-        <div class="params" @click="isVideoPreview=true">
+        <div class="params">
             <el-form :inline="true" :model="formInline">
 
 
@@ -1050,10 +1050,10 @@ export default {
             timer: null,
             positionx: {},
             videoMap: {
-                devicePlatform:3,
-                vehcli:'晋MDA5738',
-                title:'测试',
-                typeName:'路网'
+                // devicePlatform:3,
+                // vehcli:'晋MDA5738',
+                // title:'测试',
+                // typeName:'路网'
             },
             show: false,
             pList: [],
