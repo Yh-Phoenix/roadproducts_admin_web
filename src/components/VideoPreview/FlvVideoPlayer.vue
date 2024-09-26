@@ -36,7 +36,7 @@ export default {
   },
   data() {
     return {
-      flvPlayer:null,
+      flvPlayer: null,
       url: null,
       // 传给控制云台组件
       videoMap: {
@@ -68,12 +68,14 @@ export default {
       let res = await getPlayStart({ vehiclePlate: this.currentPlate, channelCode: e })
 
       this.url = res.data
+      // this.url = "https://www.sxjkyjzh.com:8777/rtp/14010200492000000629_14080000041320000001.live.flv"
+
 
       if (!this.url) {
         return;
       }
+      
       this.flvPlayer && this.flvPlayer.destroy();
-
       this.$nextTick(() => {
         if (flvjs.isSupported()) {
           this.playVideo()
@@ -87,24 +89,26 @@ export default {
       // 监控平台  监控平台的得先获取通道编号
       if (this.devicePlatform == 3) {
         let res2 = await getChannels(plate)
-        //         let res2 = {data:[
+        // let res2 = {
+        //   data: [
         //     {
-        //       channelId:"14080000041320000001",
-        //       name:'云台'
+        //       "channelId": "14080000041320000001",
+        //       "name": "云台"
         //     },
         //     {
-        //       channelId:"14080000041320000002",
-        //       name:'车内'
+        //       "channelId": "14080000041320000002",
+        //       "name": "车内"
         //     },
         //     {
-        //       channelId:"14080000041320000003",
-        //       name:'车前'
+        //       "channelId": "14080000041320000003",
+        //       "name": "车前"
         //     },
         //     {
-        //       channelId:"14080000041320000004",
-        //       name:'车后'
-        //     },
-        // ]}
+        //       "channelId": "14080000041320000004",
+        //       "name": "车后"
+        //     }
+        //   ]
+        // }
 
         this.channelIdList = res2.data
         channelCode = res2.data?.[0]?.channelId
@@ -113,8 +117,8 @@ export default {
       }
 
       let res = await getPlayStart({ vehiclePlate: plate, channelCode })
-
       this.url = res.data
+
 
 
 
@@ -145,11 +149,12 @@ export default {
         referrerPolicy: 'Unsafe URL',
         enableWorker: true, // 启用 Web Worker
         enableStashBuffer: true, // 启用缓存策略
-        lazyLoad: true
+        lazyLoad: true,
+        isLive: true, 
       });
-      flvPlayer.attachMediaElement(videoElement);
-      flvPlayer.load();
-      flvPlayer.play();
+      this.flvPlayer.attachMediaElement(videoElement);
+      this.flvPlayer.load();
+      this.flvPlayer.play();
     },
 
     async vedioStop() {
