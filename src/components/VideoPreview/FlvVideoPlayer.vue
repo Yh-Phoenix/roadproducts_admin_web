@@ -36,6 +36,7 @@ export default {
   },
   data() {
     return {
+      flvPlayer:null,
       url: null,
       // 传给控制云台组件
       videoMap: {
@@ -71,6 +72,7 @@ export default {
       if (!this.url) {
         return;
       }
+      this.flvPlayer && this.flvPlayer.destroy();
 
       this.$nextTick(() => {
         if (flvjs.isSupported()) {
@@ -136,7 +138,7 @@ export default {
       if (!videoElement) {
         return
       }
-      const flvPlayer = flvjs.createPlayer({
+      this.flvPlayer = flvjs.createPlayer({
         type: 'flv',
         url: this.url,
         enableStashBuffer: false,
