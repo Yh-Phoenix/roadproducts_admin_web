@@ -197,6 +197,15 @@ export function getPlayStart(data) {
   })
 }
 
+// 控制云台
+export function ptzControl(url,data) {
+  return request({
+    method: 'post',
+    url,
+    data
+  })
+}
+
 // 路网月报
 export function getMonthStat(data){
   return request({

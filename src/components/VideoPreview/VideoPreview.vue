@@ -38,7 +38,7 @@
       <div v-if="videoMap.devicePlatform == 1" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;">
       </div>
       <div v-else class="playWnd">
-        <FlvVideoPlayer ref="VideoPlayerPY" :devicePlatform="videoMap.devicePlatform" :plate="rowMap.vehcli" />
+        <FlvVideoPlayer ref="VideoPlayerPY"  :devicePlatform="rowMap.devicePlatform" :plate="rowMap.vehcli" />
       </div>
 
     </el-dialog>
@@ -234,7 +234,7 @@ export default {
 
       // console.log(res);
       // let ls = res?.data?.list;
-      this.indexCodeList = res?.data;
+      this.indexCodeList = res?.data?.map(t=>t.channelId);
 
       // 根据设备编号获取流
       // let res3 = await getFindUrl(this.indexCodeList[0].indexCode)

@@ -3,15 +3,27 @@
   <div class="VideoPlayer">
     <div v-if="url == null">无信号</div>
     <video v-else ref="videoElement" controls autoplay class="videoElement"></video>
+    <div class="controller_box" v-if="this.devicePlatform == 3 && url">
+      <el-select @change="changeChannelId" style="margin-bottom: 15px;" ref="searchSelect" v-model="videoMap.channelId"
+        placeholder="请选择播放通道" filterable clearable>
+        <el-option v-for="t in channelIdList" :key="t.channelId" :label="t.name" :value="t.channelId" />
+      </el-select>
+      <Controller :videoMap="videoMap" />
+
+    </div>
   </div>
 </template>
 
 <script>
 import flvjs from 'flv.js';
 import { getChannels, getPlayStart } from "@/api/roadSecurity/index";
+import Controller from './controller.vue'
 
 export default {
   name: 'VideoPlayer',
+  components: {
+    Controller
+  },
   props: {
     plate: {
       type: String,
@@ -25,11 +37,22 @@ export default {
   data() {
     return {
       url: null,
+      // 传给控制云台组件
+      videoMap: {
+        channelId: '',
+        licensePlate: '',
+      },
+      channelIdList: [],
+      currentPlate: '',
     }
   },
   watch: {
     plate: {
       handler(newName, oldName) {
+        this.videoMap = {
+          licensePlate: newName
+        }
+        this.currentPlate = newName
         this.vedioStart(newName)
       },
       immediate: true,
@@ -38,13 +61,53 @@ export default {
   mounted() {
   },
   methods: {
+
+    // 改变通道
+    async changeChannelId(e) {
+      let res = await getPlayStart({ vehiclePlate: this.currentPlate, channelCode: e })
+
+      this.url = res.data
+
+      if (!this.url) {
+        return;
+      }
+
+      this.$nextTick(() => {
+        if (flvjs.isSupported()) {
+          this.playVideo()
+        }
+      })
+    },
+
     async vedioStart(plate) {
 
       let channelCode = undefined
       // 监控平台  监控平台的得先获取通道编号
       if (this.devicePlatform == 3) {
         let res2 = await getChannels(plate)
-        channelCode = res2.data[0]
+        //         let res2 = {data:[
+        //     {
+        //       channelId:"14080000041320000001",
+        //       name:'云台'
+        //     },
+        //     {
+        //       channelId:"14080000041320000002",
+        //       name:'车内'
+        //     },
+        //     {
+        //       channelId:"14080000041320000003",
+        //       name:'车前'
+        //     },
+        //     {
+        //       channelId:"14080000041320000004",
+        //       name:'车后'
+        //     },
+        // ]}
+
+        this.channelIdList = res2.data
+        channelCode = res2.data?.[0]?.channelId
+        // 把通道id传过去
+        this.videoMap.channelId = channelCode
       }
 
       let res = await getPlayStart({ vehiclePlate: plate, channelCode })
@@ -54,16 +117,17 @@ export default {
 
 
 
+
       if (!this.url) {
         return;
         // this.url = 'https://zhdd.sxsihe.com:10002/sms/34020000002020000001/flv/hls/34020000002000000201_34020000002000000201.flv'
       }
 
-      this.$nextTick(()=>{
-      if (flvjs.isSupported()) {
-         this.playVideo()
-      }
-    })
+      this.$nextTick(() => {
+        if (flvjs.isSupported()) {
+          this.playVideo()
+        }
+      })
 
     },
 
@@ -76,10 +140,10 @@ export default {
         type: 'flv',
         url: this.url,
         enableStashBuffer: false,
-          referrerPolicy: 'Unsafe URL',
-          enableWorker: true, // 启用 Web Worker
-          enableStashBuffer: true, // 启用缓存策略
-          lazyLoad: true
+        referrerPolicy: 'Unsafe URL',
+        enableWorker: true, // 启用 Web Worker
+        enableStashBuffer: true, // 启用缓存策略
+        lazyLoad: true
       });
       flvPlayer.attachMediaElement(videoElement);
       flvPlayer.load();
@@ -115,5 +179,11 @@ export default {
   width: 98%;
   height: 575px;
   object-fit: fill;
+}
+
+.controller_box {
+  position: absolute;
+  left: 105%;
+  top: 0;
 }
 </style>

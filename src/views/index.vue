@@ -1,7 +1,7 @@
 <template>
     <div class="homepage">
 
-        <div class="params">
+        <div class="params" @click="isVideoPreview=true">
             <el-form :inline="true" :model="formInline">
 
 
@@ -1049,7 +1049,12 @@ export default {
             isVideoPreview: false,
             timer: null,
             positionx: {},
-            videoMap: {},
+            videoMap: {
+                devicePlatform:3,
+                vehcli:'晋MDA5738',
+                title:'测试',
+                typeName:'路网'
+            },
             show: false,
             pList: [],
             qzinfo: {},
@@ -2803,7 +2808,10 @@ export default {
                         // 设备平台 1-海康平台、2-平榆公司、3-车载监控平台
                         info.devicePlatform = data.devicePlatform || ''
                         info.devicePlatformDesc = data.devicePlatformDesc || ''
+                        // 
+                        info.vehicleIndexCode = data.vehicleIndexCode
                         this.info = info
+                        console.log(data);
 
 
                         if (event) {
