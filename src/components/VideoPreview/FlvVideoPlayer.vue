@@ -2,7 +2,9 @@
 <template>
   <div class="VideoPlayer">
     <div v-if="url == null">无信号</div>
-    <video v-else ref="videoElement" controls autoplay class="videoElement"></video>
+    <!-- <video v-else ref="videoElement" controls muted class="videoElement"></video> -->
+    <JessibucaPlayer v-else class="video" ref="player" :videoUrl="url" @videoClose="onVideoClose" />
+
     <div class="controller_box" v-if="this.devicePlatform == 3 && url">
       <el-select @change="changeChannelId" style="margin-bottom: 15px;" ref="searchSelect" v-model="videoMap.channelId"
         placeholder="请选择播放通道" filterable clearable>
@@ -18,11 +20,12 @@
 import flvjs from 'flv.js';
 import { getChannels, getPlayStart } from "@/api/roadSecurity/index";
 import Controller from './controller.vue'
-
+import JessibucaPlayer from './jessibucaPlayer.vue'
 export default {
   name: 'VideoPlayer',
   components: {
-    Controller
+    Controller,
+    JessibucaPlayer
   },
   props: {
     plate: {
@@ -62,25 +65,29 @@ export default {
   mounted() {
   },
   methods: {
-
+    onVideoClose() {
+      console.log('111');
+      this.$set(this.url, "");
+    },
     // 改变通道
     async changeChannelId(e) {
       let res = await getPlayStart({ vehiclePlate: this.currentPlate, channelCode: e })
 
       this.url = res.data
-      // this.url = "https://www.sxjkyjzh.com:8777/rtp/14010200492000000629_14080000041320000001.live.flv"
+      // this.url = "https://www.sxjkyjzh.com:8777/rtp/14010200492000000549_14100000041320000001.live.flv"
+
 
 
       if (!this.url) {
         return;
       }
-      
-      this.flvPlayer && this.flvPlayer.destroy();
-      this.$nextTick(() => {
-        if (flvjs.isSupported()) {
-          this.playVideo()
-        }
-      })
+
+      // this.flvPlayer && this.flvPlayer.destroy();
+      // this.$nextTick(() => {
+      //   if (flvjs.isSupported()) {
+      //     this.playVideo()
+      //   }
+      // })
     },
 
     async vedioStart(plate) {
@@ -118,6 +125,8 @@ export default {
 
       let res = await getPlayStart({ vehiclePlate: plate, channelCode })
       this.url = res.data
+      // this.url = "https://www.sxjkyjzh.com:8777/rtp/14010200492000000549_14100000041320000002.live.flv"
+
 
 
 
@@ -129,11 +138,12 @@ export default {
         // this.url = 'https://zhdd.sxsihe.com:10002/sms/34020000002020000001/flv/hls/34020000002000000201_34020000002000000201.flv'
       }
 
-      this.$nextTick(() => {
-        if (flvjs.isSupported()) {
-          this.playVideo()
-        }
-      })
+      // flv.js插件播放
+      // this.$nextTick(() => {
+      //   if (flvjs.isSupported()) {
+      //     this.playVideo()
+      //   }
+      // })
 
     },
 
@@ -150,7 +160,8 @@ export default {
         enableWorker: true, // 启用 Web Worker
         enableStashBuffer: true, // 启用缓存策略
         lazyLoad: true,
-        isLive: true, 
+        // hasAudio:false
+        // isLive: true, 
       });
       this.flvPlayer.attachMediaElement(videoElement);
       this.flvPlayer.load();
@@ -175,8 +186,7 @@ export default {
 .VideoPlayer {
   position: relative;
   width: 100%;
-  height: 0;
-  padding-bottom: 40%;
+    height: 570px;
 }
 
 .videoElement {

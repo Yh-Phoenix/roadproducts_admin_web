@@ -37,7 +37,8 @@
 
       <div v-if="videoMap.devicePlatform == 1" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;">
       </div>
-      <div v-else class="playWnd">
+      <div v-else class="playWnd" style="margin-top: 15px; width: 900px;
+    ">
         <FlvVideoPlayer ref="VideoPlayerPY"  :devicePlatform="rowMap.devicePlatform" :plate="rowMap.vehcli" />
       </div>
 
@@ -780,8 +781,8 @@ export default {
 
   .playWnd {
     margin: 0;
-    // width: 900px;
-    // height: 600px;
+    width: 900px;
+    height: 600px;
 
   }
 }
