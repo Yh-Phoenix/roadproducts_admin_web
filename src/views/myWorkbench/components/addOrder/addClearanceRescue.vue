@@ -98,6 +98,20 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
+            <el-form-item label-width="100px" label="签发时间" prop="">
+              <el-date-picker
+                v-model="formInline.createTime"
+                type="datetime"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                placeholder="选择日期时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
+        </el-row>
+
+        <el-row>
+          <el-col :span="12">
             <el-form-item label-width="120px" label="联络人" prop="deptContact" :rules="[
     {
       required: true,
@@ -111,9 +125,6 @@
               </el-select>
             </el-form-item>
           </el-col>
-        </el-row>
-
-        <el-row>
           <el-col :span="12">
             <el-form-item label-width="100px" label="清障机构" prop="thirdPartyOrgName" :rules="[
     {
@@ -186,6 +197,7 @@ export default {
   },
   data() {
     return {
+      socialData:[],
       formInline: {
         rescueType: '1',
         // 清障人员和车辆信息
@@ -197,7 +209,8 @@ export default {
             clearancePerson: undefined,
             id: Date.now(),
           }
-        ]
+        ],
+        createTime:null
       },
       // 父组件传过来的表格行数据
       propList: {},
@@ -355,7 +368,8 @@ export default {
               // 是否是增派
               isAdditional: 1,
               // 是否有可用资源
-              isAvailable: true
+              isAvailable: true,
+              createTime:params.createTime
 
             }
           }

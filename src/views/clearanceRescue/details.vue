@@ -25,7 +25,7 @@
             <div class="base_t_message">
               <div>信息来源:{{ setRenTxt(detailInfo.sourceId, xxlyList) }}</div>
               <div>单位名称:{{ detailInfo.company }} {{ detailInfo.orgDesc }}</div>
-              <div>{{ detailInfo.rescueType == 2 ? '通知时间' : '创建时间' }} :{{ detailInfo.createTime }}</div>
+              <div>{{ detailInfo.rescueType == 2 ? '签发时间' : '创建时间' }} :{{ detailInfo.createTime }}</div>
               <div>签发人:{{ detailInfo.singLssue }}</div>
               <div>审核人员:{{ detailInfo.approvalUserNames }}</div>
             </div>

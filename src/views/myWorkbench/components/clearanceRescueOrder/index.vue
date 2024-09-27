@@ -273,6 +273,19 @@
                             </el-form-item>
                         </el-col>
                         <el-col :span="12">
+                            <el-form-item label-width="100px" label="签发时间" prop="">
+                            <el-date-picker
+                                v-model="formInline.createTime"
+                                type="datetime"
+                                value-format="yyyy-MM-dd HH:mm:ss"
+                                placeholder="选择日期时间">
+                            </el-date-picker>
+                            </el-form-item>
+                        </el-col>
+                    </el-row>
+
+                    <el-row>
+                        <el-col :span="12">
                             <el-form-item label-width="120px" label="联络人" prop="deptContact" :rules="[
                                 {
                                     required: true,
@@ -286,9 +299,6 @@
                                 </el-select>
                             </el-form-item>
                         </el-col>
-                    </el-row>
-
-                    <el-row>
                         <el-col :span="12">
                             <el-form-item label-width="100px" label="清障机构" prop="thirdPartyOrgName" :rules="[
                                 {
@@ -749,7 +759,7 @@ export default {
                                 // 联络人
                                 deptContact: params.deptContact,
                                 deptContactName: params.deptContactName,
-
+                                createTime:params.createTime,
                                 // 清障机构
                                 thirdPartyOrgName: params.thirdPartyOrgName,
                                 // 联系方式
@@ -840,8 +850,6 @@ export default {
 
 
                     }
-
-
                     availableResource(newParams).then(res => {
                         if (res.code == 200) {
                             this.$message.success('提交成功')
