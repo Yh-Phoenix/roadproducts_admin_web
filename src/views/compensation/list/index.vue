@@ -540,7 +540,7 @@ export default {
   activated() {
     this.getParams()
     if (!this.flag) {
-      this.getData();
+      !this.table.loading && this.getData();
     }
   },
   methods: {

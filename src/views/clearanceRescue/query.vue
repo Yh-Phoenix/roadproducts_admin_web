@@ -1032,7 +1032,7 @@ export default {
     //   this.getData()
     // }
     if (!this.flag) {
-      this.getData();
+      !this.table.loading && this.getData();
     }
   },
   methods: {
