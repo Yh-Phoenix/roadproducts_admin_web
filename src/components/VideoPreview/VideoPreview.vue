@@ -35,11 +35,11 @@
 
       </div>
 
-      <div v-if="videoMap.devicePlatform == 1" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;">
+      <div v-if="isShow && videoMap.devicePlatform == 1" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;">
       </div>
-      <div v-else class="playWnd" style="margin-top: 15px; width: 900px;
+      <div v-else-if="isShow && videoMap.devicePlatform != 1" class="playWnd" style="margin-top: 15px; width: 900px;
     ">
-        <FlvVideoPlayer ref="VideoPlayerPY"  :devicePlatform="rowMap.devicePlatform" :plate="rowMap.vehcli" />
+        <FlvVideoPlayer ref="VideoPlayerPY" :devicePlatform="rowMap.devicePlatform" :plate="rowMap.vehcli" />
       </div>
 
     </el-dialog>
@@ -90,6 +90,8 @@ export default {
       default: 600
     },
   },
+
+
 
   // 自定义指令
   directive: {

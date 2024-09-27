@@ -1,3 +1,4 @@
+<!-- 借鉴链接https://blog.csdn.net/weixin_43787651/article/details/140692234 -->
 <template>
     <div class="video_container" ref="container" @dblclick="fullscreenSwich"
         style=" background-color: #000000; margin: 0 auto; position: relative">
@@ -73,7 +74,7 @@
 </template>
 
 <script>
-let jessibucaPlayer = {};
+let jessibucaPlayer = null;
 export default {
     name: "wkVideoPlayer",
     data() {
@@ -87,7 +88,7 @@ export default {
             performance: "", // 工作情况
             kBps: 0,
             btnDom: null,
-            newVideoUrl: null
+            newVideoUrl: null,
         };
     },
     props: ["videoUrl", "error", "hasAudio", "height"],
@@ -107,11 +108,14 @@ export default {
         });
     },
     watch: {
-        videoUrl(newData) {
-            this.newVideoUrl = newData
-            this.play(this.newVideoUrl);
+        videoUrl: {
+            deep: true,
+            handler(newData, oldValue) {
+                this.newVideoUrl = newData
+                this.play(this.newVideoUrl);
+            },
         },
-        immediate: true,
+
     },
     methods: {
         updatePlayerDomSize() {
@@ -133,7 +137,7 @@ export default {
         },
         create() {
             let options = {};
-            jessibucaPlayer[this._uid] = new window.Jessibuca(
+            jessibucaPlayer = new window.Jessibuca(
                 Object.assign(
                     {
                         container: this.$refs.container,
@@ -181,7 +185,7 @@ export default {
                     options
                 )
             );
-            let jessibuca = jessibucaPlayer[this._uid];
+            let jessibuca = jessibucaPlayer;
             let _this = this;
 
             // 监听 jessibuca 初始化事件。
@@ -294,32 +298,35 @@ export default {
             this.play(this.newVideoUrl);
         },
         play: function (url) {
-            if (jessibucaPlayer[this._uid]) {
+            if (jessibucaPlayer) {
 
                 new Promise((res, rej) => {
-                    if (jessibucaPlayer[this._uid]) {
-                        jessibucaPlayer[this._uid].destroy().then(res2 => res());
+                    if (jessibucaPlayer) {
+                        jessibucaPlayer.destroy().then(res2 => {
+                            if (document.getElementById("buttonsBox") == null) {
+                                this.$refs.container.appendChild(this.btnDom);
+                            }
+                            jessibucaPlayer = null;
+                            this.playing = false;
+                            this.err = "";
+                            this.performance = "";
+                            res()
+                        });
                     }
-                    if (document.getElementById("buttonsBox") == null) {
-                        this.$refs.container.appendChild(this.btnDom);
-                    }
-                    jessibucaPlayer[this._uid] = null;
-                    this.playing = false;
-                    this.err = "";
-                    this.performance = "";
+
                 }).then(res => {
                     this.create();
-                    jessibucaPlayer[this._uid].on("play", () => {
+                    jessibucaPlayer.on("play", () => {
                         this.playing = true;
                         this.loaded = true;
                         this.quieting = jessibuca.quieting;
                     });
-                    if (jessibucaPlayer[this._uid].hasLoaded()) {
-                        jessibucaPlayer[this._uid].play(url);
+                    if (jessibucaPlayer.hasLoaded()) {
+                        jessibucaPlayer.play(url);
                     } else {
-                        jessibucaPlayer[this._uid].on("load", () => {
+                        jessibucaPlayer.on("load", () => {
                             console.log("load 播放");
-                            jessibucaPlayer[this._uid].play(url);
+                            jessibucaPlayer.play(url);
                         });
                     }
                 })
@@ -330,51 +337,51 @@ export default {
 
 
             this.create();
-            jessibucaPlayer[this._uid].on("play", () => {
+            jessibucaPlayer.on("play", () => {
                 this.playing = true;
                 this.loaded = true;
                 this.quieting = jessibuca.quieting;
             });
-            if (jessibucaPlayer[this._uid].hasLoaded()) {
-                jessibucaPlayer[this._uid].play(url);
+            if (jessibucaPlayer.hasLoaded()) {
+                jessibucaPlayer.play(url);
             } else {
-                jessibucaPlayer[this._uid].on("load", () => {
+                jessibucaPlayer.on("load", () => {
                     console.log("load 播放");
-                    jessibucaPlayer[this._uid].play(url);
+                    jessibucaPlayer.play(url);
                 });
             }
         },
         pause: function () {
-            if (jessibucaPlayer[this._uid]) {
-                jessibucaPlayer[this._uid].pause();
+            if (jessibucaPlayer) {
+                jessibucaPlayer.pause();
             }
             this.playing = false;
             this.err = "";
             this.performance = "";
         },
         screenshot: function () {
-            if (jessibucaPlayer[this._uid]) {
-                jessibucaPlayer[this._uid].screenshot();
+            if (jessibucaPlayer) {
+                jessibucaPlayer.screenshot();
             }
         },
         mute: function () {
-            if (jessibucaPlayer[this._uid]) {
-                jessibucaPlayer[this._uid].mute();
+            if (jessibucaPlayer) {
+                jessibucaPlayer.mute();
             }
         },
         cancelMute: function () {
-            if (jessibucaPlayer[this._uid]) {
-                jessibucaPlayer[this._uid].cancelMute();
+            if (jessibucaPlayer) {
+                jessibucaPlayer.cancelMute();
             }
         },
         destroy: function (res) {
-            if (jessibucaPlayer[this._uid]) {
-                jessibucaPlayer[this._uid].destroy();
+            if (jessibucaPlayer) {
+                jessibucaPlayer.destroy();
             }
             if (document.getElementById("buttonsBox") == null) {
                 this.$refs.container.appendChild(this.btnDom);
             }
-            jessibucaPlayer[this._uid] = null;
+            jessibucaPlayer = null;
             this.playing = false;
             this.err = "";
             this.performance = "";
@@ -383,7 +390,7 @@ export default {
         eventcallbacK: function (type, message) { },
         fullscreenSwich: function () {
             let isFull = this.isFullscreen();
-            jessibucaPlayer[this._uid].setFullscreen(!isFull);
+            jessibucaPlayer.setFullscreen(!isFull);
             this.fullscreen = !isFull;
         },
         isFullscreen: function () {
@@ -399,7 +406,15 @@ export default {
             this.destroy();
             this.$emit("videoClose");
         },
+
     },
+
+    beforeDestroy() {
+        if (jessibucaPlayer) {
+            jessibucaPlayer.destroy();
+            jessibucaPlayer = null
+        }
+    }
 };
 </script>
 

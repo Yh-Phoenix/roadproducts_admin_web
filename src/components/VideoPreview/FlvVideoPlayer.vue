@@ -8,7 +8,7 @@
 
     <div class="controller_box" v-if="this.devicePlatform == 3 && url">
       <el-select @change="changeChannelId" style="margin-bottom: 15px;" ref="searchSelect" v-model="videoMap.channelId"
-        placeholder="请选择播放通道" filterable clearable>
+        placeholder="请选择播放通道" filterable>
         <el-option v-for="t in channelIdList" :key="t.channelId" :label="t.name" :value="t.channelId" />
       </el-select>
       <Controller :videoMap="videoMap" />
@@ -72,10 +72,12 @@ export default {
     },
     // 改变通道
     async changeChannelId(e) {
+      this.loading = true
       let res = await getPlayStart({ vehiclePlate: this.currentPlate, channelCode: e })
 
       this.url = res.data
       // this.url = "https://www.sxjkyjzh.com:8777/rtp/14010200492000000549_14100000041320000001.live.flv"
+      this.loading = false
 
 
 
@@ -99,21 +101,21 @@ export default {
       if (this.devicePlatform == 3) {
         let res2 = await getChannels(plate)
 //         let res2 = {
-//           data: [
+//           data:[
 //     {
-//         "channelId": "14080000041320000001",
+//         "channelId": "14100000041320000001",
 //         "name": "云台"
 //     },
 //     {
-//         "channelId": "14080000041320000002",
+//         "channelId": "14100000041320000002",
 //         "name": "车内"
 //     },
 //     {
-//         "channelId": "14080000041320000003",
+//         "channelId": "14100000041320000003",
 //         "name": "车前"
 //     },
 //     {
-//         "channelId": "14080000041320000004",
+//         "channelId": "14100000041320000004",
 //         "name": "车后"
 //     }
 // ]
