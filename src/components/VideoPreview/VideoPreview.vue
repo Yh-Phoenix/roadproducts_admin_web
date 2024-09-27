@@ -36,10 +36,11 @@
 
       </div>
 
-      <div v-if="videoMap.devicePlatform == 1" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;">
+      <div v-if="isShow && videoMap.devicePlatform == 1" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;">
       </div>
-      <div v-else class="playWnd">
-        <FlvVideoPlayer ref="VideoPlayerPY" :devicePlatform="videoMap.devicePlatform" :plate="rowMap.vehcli" />
+      <div v-else-if="isShow && videoMap.devicePlatform != 1" class="playWnd" style="margin-top: 15px; width: 900px;
+    ">
+        <FlvVideoPlayer ref="VideoPlayerPY" :devicePlatform="rowMap.devicePlatform" :plate="rowMap.vehcli" />
       </div>
 
     </el-dialog>
@@ -90,6 +91,8 @@ export default {
       default: 600
     },
   },
+
+
 
   // 自定义指令
   directive: {
@@ -253,7 +256,7 @@ export default {
 
       // console.log(res);
       // let ls = res?.data?.list;
-      this.indexCodeList = res?.data;
+      this.indexCodeList = res?.data?.map(t=>t.channelId);
 
       // 根据设备编号获取流
       // let res3 = await getFindUrl(this.indexCodeList[0].indexCode)
@@ -799,8 +802,8 @@ export default {
 
   .playWnd {
     margin: 0;
-    // width: 900px;
-    // height: 600px;
+    width: 900px;
+    height: 600px;
 
   }
 }

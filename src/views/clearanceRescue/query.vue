@@ -1063,9 +1063,9 @@ export default {
     //   this.formInline.status =  undefined
     //   this.getData()
     // }
-    // if (!this.flag) {
-      this.getData();
-    // }
+    if (!this.flag) {
+      !this.table.loading && this.getData();
+    }
   },
   methods: {
 

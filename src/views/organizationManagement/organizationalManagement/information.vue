@@ -12,6 +12,35 @@
         </el-row>
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="800" :columns="columns"
             class="mytable-scrollbar" :data="table.datas">
+            gsName
+
+            <template #gsName="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.gsName }}</span>
+            </template>
+            <template #ddNum="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.ddNum }}</span>
+            </template>
+            <template #lbNum="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.lbNum }}</span>
+            </template>
+            <template #zdNum="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.zdNum }}</span>
+            </template>
+            <template #zdzbNum="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.zdzbNum }}</span>
+            </template>
+            <template #qzDeptCount="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.qzDeptCount }}</span>
+            </template>
+
+            <template #qzNum="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.qzNum }}</span>
+            </template>
+
+
+
+
+
 
             <template #option="{ row }">
 
@@ -42,36 +71,43 @@ export default {
                 {
                     title: "公司名称",
                     field: "gsName",
+                    slots: { default: 'gsName' },
                     align: "center",
                 },
                 {
                     title: "路网运行保障部/大队数",
                     field: "ddNum",
+                    slots: { default: 'ddNum' },
                     align: "center",
                 },
                 {
                     title: "路保大队/部在编人员",
+                    slots: { default: 'lbNum' },
                     field: "lbNum",
                     align: "center",
                 },
                 {
                     title: "路网运行保障队数",
                     field: "zdNum",
+                    slots: { default: 'zdNum' },
                     align: "center",
                 },
                 {
                     title: "中队在编人员",
                     field: "zdzbNum",
+                    slots: { default: 'zdzbNum' },
                     align: "center",
                 },
                 {
                     title: "清障救援队/中心数",
                     field: "qzDeptCount",
+                    slots: { default: 'qzDeptCount' },
                     align: "center",
                 },
                 {
                     title: "在编清障人员",
                     field: "qzNum",
+                    slots: { default: 'qzNum' },
                     align: "center",
                 },
                 {
@@ -464,10 +500,10 @@ export default {
                 })
             })
 
-            
+
         }).then(res => {
             // 总计 清障救援队/中心数
-            this.table.datas[this.table.datas.length-1].qzDeptCount = num
+            this.table.datas[this.table.datas.length - 1].qzDeptCount = num
             this.selectData = this.table.datas.filter(t => t.type != 2)
 
             this.datas2 = deepCopy(this.table.datas)

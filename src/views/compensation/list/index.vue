@@ -698,9 +698,9 @@ export default {
   },
   activated() {
     this.getParams()
-    // if (!this.flag) {
-      this.getData();
-    // }
+    if (!this.flag) {
+      !this.table.loading && this.getData();
+    }
   },
   methods: {
     getParams() {
