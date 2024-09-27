@@ -1,9 +1,10 @@
 <!-- 监控平台和平榆公司获取流播放 -->
 <template>
-  <div class="VideoPlayer">
-    <div v-if="url == null">无信号</div>
+  <div class="VideoPlayer" v-loading="loading">
+    <div v-if="!loading && url == null">无信号</div>
     <!-- <video v-else ref="videoElement" controls muted class="videoElement"></video> -->
-    <JessibucaPlayer v-else class="video" ref="player" :videoUrl="url" @videoClose="onVideoClose" />
+    <JessibucaPlayer v-else-if="!loading && url" class="video" ref="player" :videoUrl="url"
+      @videoClose="onVideoClose" />
 
     <div class="controller_box" v-if="this.devicePlatform == 3 && url">
       <el-select @change="changeChannelId" style="margin-bottom: 15px;" ref="searchSelect" v-model="videoMap.channelId"
@@ -39,6 +40,7 @@ export default {
   },
   data() {
     return {
+      loading: false,
       flvPlayer: null,
       url: null,
       // 传给控制云台组件
@@ -66,7 +68,6 @@ export default {
   },
   methods: {
     onVideoClose() {
-      console.log('111');
       this.$set(this.url, "");
     },
     // 改变通道
@@ -92,30 +93,31 @@ export default {
 
     async vedioStart(plate) {
 
+      this.loading = true
       let channelCode = undefined
       // 监控平台  监控平台的得先获取通道编号
       if (this.devicePlatform == 3) {
         let res2 = await getChannels(plate)
-        // let res2 = {
-        //   data: [
-        //     {
-        //       "channelId": "14080000041320000001",
-        //       "name": "云台"
-        //     },
-        //     {
-        //       "channelId": "14080000041320000002",
-        //       "name": "车内"
-        //     },
-        //     {
-        //       "channelId": "14080000041320000003",
-        //       "name": "车前"
-        //     },
-        //     {
-        //       "channelId": "14080000041320000004",
-        //       "name": "车后"
-        //     }
-        //   ]
-        // }
+//         let res2 = {
+//           data: [
+//     {
+//         "channelId": "14080000041320000001",
+//         "name": "云台"
+//     },
+//     {
+//         "channelId": "14080000041320000002",
+//         "name": "车内"
+//     },
+//     {
+//         "channelId": "14080000041320000003",
+//         "name": "车前"
+//     },
+//     {
+//         "channelId": "14080000041320000004",
+//         "name": "车后"
+//     }
+// ]
+//         }
 
         this.channelIdList = res2.data
         channelCode = res2.data?.[0]?.channelId
@@ -130,13 +132,14 @@ export default {
 
 
 
+      this.loading = false
 
 
 
-      if (!this.url) {
-        return;
-        // this.url = 'https://zhdd.sxsihe.com:10002/sms/34020000002020000001/flv/hls/34020000002000000201_34020000002000000201.flv'
-      }
+      // if (!this.url) {
+      //   return;
+      //   // this.url = 'https://zhdd.sxsihe.com:10002/sms/34020000002020000001/flv/hls/34020000002000000201_34020000002000000201.flv'
+      // }
 
       // flv.js插件播放
       // this.$nextTick(() => {
@@ -186,7 +189,7 @@ export default {
 .VideoPlayer {
   position: relative;
   width: 100%;
-    height: 570px;
+  height: 570px;
 }
 
 .videoElement {
