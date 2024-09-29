@@ -24,8 +24,8 @@
               :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
           </el-form-item>
 
-          <el-form-item label="" prop="qzlxType">
-            <el-select v-model="formInline.qzlxType" clearable placeholder="请选择清障类型">
+          <el-form-item label="" prop="clearanceType">
+            <el-select v-model="formInline.clearanceType" clearable placeholder="请选择清障类型">
               <el-option v-for="item in qzlxTypeList" :key="item.dictValue" :label="item.dictLabel"
                 :value="item.dictValue">
               </el-option>
