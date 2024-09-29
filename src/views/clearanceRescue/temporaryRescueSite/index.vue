@@ -50,7 +50,9 @@ export default {
     name: 'TemporaryRescueSite',
     data() {
         return {
-            formInline: {},
+            formInline: {
+                year:moment(new Date()).format('yyyy')
+            },
             depList: [],
             // 表格配置
             table: {
@@ -100,7 +102,7 @@ export default {
                 },
             ],
             // 日期集合 
-            dateList: [],
+            dateList: [2023,2024,2025],
         };
     },
 
@@ -157,7 +159,8 @@ export default {
                 path: '/clearanceRescue/temporaryRescueSite/companyList',
                 query: {
                     id: row.id,
-                    name:row.name
+                    name:row.name,
+                    year:this.formInline.year
                 }
             })
 
@@ -171,9 +174,9 @@ export default {
             let { data } = await listHoliday(params)
             this.table.datas = data?.map(t => {
                 t.dateStr = moment(t.startDate).format('YYYY-MM-DD') + ' 至 ' + moment(t.endDate).format('YYYY-MM-DD')
-                if (!this.dateList.includes(t.year)) {
-                    this.dateList.push(t.year)
-                }
+                // if (!this.dateList.includes(t.year)) {
+                //     this.dateList.push(t.year)
+                // }
                 return t
             })
 

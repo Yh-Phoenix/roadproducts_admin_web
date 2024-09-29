@@ -14,10 +14,9 @@
                             :value="item.value"></el-option>
                     </el-select>
                 </el-form-item>
-                <el-button @click="$router.go(-1)">返回</el-button>
-                <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
-                <el-button  type="text" style="float: right;font-size: 18px;">{{ $route.query.name }} </el-button>
-
+                <el-button style="float: right;margin-left: 12px;" @click="$router.go(-1)">返回</el-button>
+                <el-button style="float: right;margin-left: 12px;" @click="handleExport" type="primary">导出</el-button>
+                <el-button  type="text" style="float: right;font-size: 18px;">{{$route.query.year }}-{{ $route.query.name  }} </el-button>
             </el-form>
         </div>
      
@@ -41,6 +40,7 @@
 <script>
 import { listCompanyHoliday, submitCompanyHoliday } from "./api.js"
 import { deepClone } from '@/utils/utils.js'
+import { mapState } from 'vuex'
 export default {
     name: 'CompanyList',
     data() {
@@ -119,6 +119,11 @@ export default {
             // 是否有提交权限
             this.isHasSubmit = true
         }
+    },
+    computed: {
+        ...mapState({
+        userInfo: (state) => state.user.userInfo,
+        }),
     },
 
     methods: {
@@ -203,7 +208,8 @@ export default {
                     id: this.$route.query.id,
                     companyId: row.companyId,
                     companyName: row.companyName,
-                    name: this.$route.query.name 
+                    name: this.$route.query.name,
+                    year:this.$route.query.year
                 }
             })
         },
@@ -214,7 +220,13 @@ export default {
             let { data } = await listCompanyHoliday(this.$route.query.id)
             this.table.datas = data
             this.depList = deepClone(data)
-
+            if(this.userInfo.deptId == 100){
+                this.table.datas.unshift({
+                    holidayId:this.$route.query.id,
+                    companyName:'集团',
+                    status:0
+                })
+            }
             this.table.loading = false
         },
     },
