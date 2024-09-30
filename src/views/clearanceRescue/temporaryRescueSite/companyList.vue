@@ -107,13 +107,14 @@ export default {
         };
     },
     activated() {
+        this.getData()
     },
 
     created() {
     },
 
     mounted() {
-        this.getData()
+        // this.getData()
         let permissions = this.$store.state.user.permissions
         if (permissions.includes("*:*:*") || permissions.includes("*") || permissions.includes('clearanceRescue:temporaryRescueSite:companyList')) {
             // 是否有提交权限
