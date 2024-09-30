@@ -38,7 +38,7 @@
 </template>
 
 <script>
-import { listCompanyHoliday, submitCompanyHoliday } from "./api.js"
+import { listCompanyHoliday, submitCompanyHoliday,listRescuePointHoliday } from "./api.js"
 import { deepClone } from '@/utils/utils.js'
 import { mapState } from 'vuex'
 export default {
@@ -186,14 +186,25 @@ export default {
                     companyName: row.companyName,
                     status: 1
                 }
-                submitCompanyHoliday(parmas).then((result) => {
-                    if (result.code == 200) {
-                        this.$message.success('已修改')
-                        this.getData()
-                    }
-                }).catch((err) => {
-                    console.error(err)
-                });
+                listRescuePointHoliday({
+                    companyId:row.companyId,
+                    holidayId:this.$route.query.id,
+                    pageNum:1,
+                    pageSize:10
+                }).then(res=>{
+                    if(res.rows.length>0){
+                        submitCompanyHoliday(parmas).then((result) => {
+                            if (result.code == 200) {
+                                this.$message.success('已修改')
+                                this.getData()
+                            }
+                            }).catch((err) => {
+                                console.error(err)
+                        });
+                        }else{
+                            this.$message.error('没有清障救援点数据')
+                        }
+                })
 
             })
 
@@ -220,10 +231,13 @@ export default {
             let { data } = await listCompanyHoliday(this.$route.query.id)
             this.table.datas = data
             this.depList = deepClone(data)
-            if(this.userInfo.deptId == 100){
+            let orgList = null
+            orgList = this.table.datas.find((item)=>item.companyId == 100)
+            if((this.userInfo.deptId == 100 || this.userInfo.admin) && !orgList){
                 this.table.datas.unshift({
                     holidayId:this.$route.query.id,
-                    companyName:'集团',
+                    companyId:100,
+                    companyName:'集团总部',
                     status:0
                 })
             }

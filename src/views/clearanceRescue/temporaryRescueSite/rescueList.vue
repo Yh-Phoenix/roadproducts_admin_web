@@ -33,7 +33,7 @@
         <el-row style="margin-bottom: 10px;">
             <el-button @click="getData()" type="primary">查询</el-button>
                     <el-button @click="resetForm('formInline')" >重置</el-button>
-            <el-button @click="showDialog(undefined)" type="primary">新增</el-button>
+            <el-button @click="showDialog(undefined)" type="primary" v-if="$route.query.companyId!=100">新增</el-button>
             <el-button  @click="handleExport" type="primary">导出</el-button>
         </el-row>
    
