@@ -25,16 +25,16 @@
                     </el-row>
                 </el-col>
                 <el-col :span="5" style="float: right;display: flex;justify-content: flex-end">
-                    <el-button @click="getData()" type="primary">查询</el-button>
-                    <el-button @click="resetForm('formInline')">重置</el-button>
-                    <el-button  type="text" style="max-width: 200px;font-size: 18px;">{{ $route.query.name }}-{{ $route.query.companyName }} </el-button>
+                    <el-button  type="text" style="max-width: 200px;font-size: 18px;">{{$route.query.year}}{{ $route.query.name }}-{{ $route.query.companyName }} </el-button>
+                    <el-button @click="$router.go(-1)">返回</el-button>
                 </el-col>
             </el-row>
         </div>
         <el-row style="margin-bottom: 10px;">
-            <el-button @click="showDialog(undefined)" type="primary">新增</el-button>
-            <el-button @click="$router.go(-1)">返回</el-button>
-            <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
+            <el-button @click="getData()" type="primary">查询</el-button>
+                    <el-button @click="resetForm('formInline')" >重置</el-button>
+            <el-button @click="showDialog(undefined)" type="primary" v-if="$route.query.companyId!=100">新增</el-button>
+            <el-button  @click="handleExport" type="primary">导出</el-button>
         </el-row>
    
         <vxe-grid @page-change="handlePageChange" :pager-config="table.page" ref="table" highlight-hover-row stripe

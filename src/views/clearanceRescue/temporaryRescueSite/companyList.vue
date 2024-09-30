@@ -14,10 +14,9 @@
                             :value="item.value"></el-option>
                     </el-select>
                 </el-form-item>
-                <el-button @click="$router.go(-1)">返回</el-button>
-                <el-button style="float: right;" @click="handleExport" type="primary">导出</el-button>
-                <el-button  type="text" style="float: right;font-size: 18px;">{{ $route.query.name }} </el-button>
-
+                <el-button style="float: right;margin-left: 12px;" @click="$router.go(-1)">返回</el-button>
+                <el-button style="float: right;margin-left: 12px;" @click="handleExport" type="primary">导出</el-button>
+                <el-button  type="text" style="float: right;font-size: 18px;">{{$route.query.year }}-{{ $route.query.name  }} </el-button>
             </el-form>
         </div>
      
@@ -39,8 +38,9 @@
 </template>
 
 <script>
-import { listCompanyHoliday, submitCompanyHoliday } from "./api.js"
+import { listCompanyHoliday, submitCompanyHoliday,listRescuePointHoliday } from "./api.js"
 import { deepClone } from '@/utils/utils.js'
+import { mapState } from 'vuex'
 export default {
     name: 'CompanyList',
     data() {
@@ -120,6 +120,11 @@ export default {
             this.isHasSubmit = true
         }
     },
+    computed: {
+        ...mapState({
+        userInfo: (state) => state.user.userInfo,
+        }),
+    },
 
     methods: {
         handleExport() {
@@ -181,14 +186,25 @@ export default {
                     companyName: row.companyName,
                     status: 1
                 }
-                submitCompanyHoliday(parmas).then((result) => {
-                    if (result.code == 200) {
-                        this.$message.success('已修改')
-                        this.getData()
-                    }
-                }).catch((err) => {
-                    console.error(err)
-                });
+                listRescuePointHoliday({
+                    companyId:row.companyId,
+                    holidayId:this.$route.query.id,
+                    pageNum:1,
+                    pageSize:10
+                }).then(res=>{
+                    if(res.rows.length>0){
+                        submitCompanyHoliday(parmas).then((result) => {
+                            if (result.code == 200) {
+                                this.$message.success('已修改')
+                                this.getData()
+                            }
+                            }).catch((err) => {
+                                console.error(err)
+                        });
+                        }else{
+                            this.$message.error('没有清障救援点数据')
+                        }
+                })
 
             })
 
@@ -203,7 +219,8 @@ export default {
                     id: this.$route.query.id,
                     companyId: row.companyId,
                     companyName: row.companyName,
-                    name: this.$route.query.name 
+                    name: this.$route.query.name,
+                    year:this.$route.query.year
                 }
             })
         },
@@ -214,7 +231,16 @@ export default {
             let { data } = await listCompanyHoliday(this.$route.query.id)
             this.table.datas = data
             this.depList = deepClone(data)
-
+            let orgList = null
+            orgList = this.table.datas.find((item)=>item.companyId == 100)
+            if((this.userInfo.deptId == 100 || this.userInfo.admin) && !orgList){
+                this.table.datas.unshift({
+                    holidayId:this.$route.query.id,
+                    companyId:100,
+                    companyName:'集团总部',
+                    status:0
+                })
+            }
             this.table.loading = false
         },
     },
