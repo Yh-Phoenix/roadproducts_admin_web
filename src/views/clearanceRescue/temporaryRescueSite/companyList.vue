@@ -16,7 +16,7 @@
                 </el-form-item>
                 <el-button style="float: right;margin-left: 12px;" @click="$router.go(-1)">返回</el-button>
                 <el-button style="float: right;margin-left: 12px;" @click="handleExport" type="primary">导出</el-button>
-                <el-button  type="text" style="float: right;font-size: 18px;">{{$route.query.year }}-{{ $route.query.name  }} </el-button>
+                <el-button  type="text" style="float: right;font-size: 18px;margin-right: 20px;">{{$route.query.year }}-{{ $route.query.name  }} </el-button>
             </el-form>
         </div>
      
@@ -187,7 +187,7 @@ export default {
                     status: 1
                 }
                 listRescuePointHoliday({
-                    companyId:row.companyId,
+                    companyId:row.companyId == 100 ? null :row.companyId,
                     holidayId:this.$route.query.id,
                     pageNum:1,
                     pageSize:10
