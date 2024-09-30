@@ -321,27 +321,27 @@ export default {
                         id: 10200
                     },
                     {
-                        seq: 6,
+                        seq: 13,
                         gsName: '路桥隰吉公司',
                         ddNum: 0,
                         lbNum: 0,
-                        zdNum: 2,
+                        zdNum: 4,
                         zdzbNum: 19,
                         qzDeptCount: 0,
                         qzNum: 7,
                         id: 10197
                     },
-                    {
-                        seq: 7,
-                        gsName: '路桥离隰公司',
-                        ddNum: 0,
-                        lbNum: 0,
-                        zdNum: 2,
-                        zdzbNum: 0,
-                        qzDeptCount: 0,
-                        qzNum: 0,
-                        id: 10270
-                    },
+                    // {
+                    //     seq: 7,
+                    //     gsName: '路桥离隰公司',
+                    //     ddNum: 0,
+                    //     lbNum: 0,
+                    //     zdNum: 2,
+                    //     zdzbNum: 0,
+                    //     qzDeptCount: 0,
+                    //     qzNum: 0,
+                    //     id: 10270
+                    // },
                     {
                         seq: 8,
                         gsName: '交投集团晋焦公司',

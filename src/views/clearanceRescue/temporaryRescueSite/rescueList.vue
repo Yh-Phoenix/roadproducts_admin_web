@@ -25,7 +25,7 @@
                     </el-row>
                 </el-col>
                 <el-col :span="5" style="float: right;display: flex;justify-content: flex-end">
-                    <el-button  type="text" style="max-width: 200px;font-size: 18px;">{{$route.query.year}}{{ $route.query.name }}-{{ $route.query.companyName }} </el-button>
+                    <el-button  type="text" style="max-width: 200px;font-size: 18px;margin-right: 20px">{{$route.query.year}}{{ $route.query.name }}-{{ $route.query.companyName }} </el-button>
                     <el-button @click="$router.go(-1)">返回</el-button>
                 </el-col>
             </el-row>
@@ -424,13 +424,12 @@ export default {
 
         async getData() {
             this.table.loading = true
-
             let parmas = {
                 ...this.formInline,
                 pageNum: this.table.page.currentPage,
                 pageSize: this.table.page.pageSize,
                 holidayId: this.$route.query.id,
-                companyId: this.$route.query.companyId,
+                companyId: this.$route.query.companyId == 100 ? null:this.$route.query.companyId,
             }
 
             let { rows, total } = await listRescuePointHoliday(parmas)
