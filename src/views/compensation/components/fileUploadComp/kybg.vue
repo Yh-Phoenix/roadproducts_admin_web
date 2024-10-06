@@ -793,6 +793,33 @@ export default {
           baseData.accidentTime = params.fsTime
           baseData.eventDesc = params.eventDesc
 
+          // params.cbrPersonList = [];
+          // params.cbrPerson.map((t) => {
+          //   // 从用户列表找到对应的用户
+          //   let findObj = this.userInfoList.find((item) => t == item.nickName);
+
+          //   if (findObj) {
+          //     let newObj = {
+          //       id: findObj.userId,
+          //       name: findObj.nickName,
+          //       gender: findObj.sex == 0 ? "男" : findObj.sex == 1 ? "女" : "",
+          //       // age:findObj.age,
+          //       // idNumber:findObj.idNumber,
+          //       // occupation:findObj.occupation,
+          //       phone: findObj.phonenumber,
+          //       deptName: findObj.dept.deptName,
+          //     };
+
+          //     // 添加到承办人列表
+          //     params.cbrPersonList.push(newObj);
+
+          //     // console.log(this.ruleForm.cbrPerson);
+          //   }
+          // });
+
+
+          // params.cbrPersonList = params.cbrPerson.split(',')
+
           // 处理承办人
           delete params.cbrPerson;
 
@@ -846,8 +873,9 @@ export default {
         // 事件地点
         this.ruleForm.address = (res.data.baseData && res.data.baseData.accidentLocation) || ''
         // 事件描述
-        this.ruleForm.eventDesc =  (res.data.baseData && res.data.baseData.eventDesc) ||this.ruleForm.eventDesc 
+        this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) || this.ruleForm.eventDesc
 
+        console.log(this.ruleForm);
 
         // 承办人
         if (this.ruleForm.cbrPersonList && this.ruleForm.cbrPersonList.length > 0) {
@@ -862,7 +890,6 @@ export default {
 
         }
 
-        console.log();
 
 
         // 如果没有义务人
