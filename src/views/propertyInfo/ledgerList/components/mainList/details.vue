@@ -394,13 +394,13 @@ export default {
       this.reqUrl = v;
     },
     async getInfo(id) {
-      this.isShow = true;
       const res = await reqMainRoadInfoInfo(id);
       this.ruleForm = res.data;
       console.log(res.data)
       // const res3 = await noFilterDepartmentList(this.ruleForm.companyId)
       this.cascaderKey++
       // this.DWList = res3.data;
+      this.isShow = true;
 
 
     },

@@ -882,7 +882,6 @@ export default {
       this.reqUrl = v;
     },
     async getInfo(id) {
-      this.isShow = true;
       const res = await reqRoadAccessoryInfoInfo(id);
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
@@ -975,6 +974,7 @@ export default {
       }
 
 
+      this.isShow = true;
 
       // console.log(this.filesList1)
       // console.log(this.imgsList1)
