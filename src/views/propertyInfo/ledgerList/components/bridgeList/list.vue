@@ -41,7 +41,7 @@
           <el-button type="text" @click="handleDetail(row)"
             v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)" v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          <el-button type="text" @click="handleDel(row)" v-if="removeList.includes('4')" v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
         </template>
       </vxe-grid>
     </div>
@@ -57,6 +57,13 @@ import {
 } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 export default {
+  inject: ['showRemoveList'],
+  computed: {
+    // 是否显示删除按钮
+    removeList() {
+      return this.showRemoveList()
+    }
+  },
   components: { detailsDialog },
   props: {
     search: {

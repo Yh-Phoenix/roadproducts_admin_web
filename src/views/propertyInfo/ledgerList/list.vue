@@ -1,4 +1,4 @@
-  <!-- 路产台账列表 -->
+<!-- 路产台账列表 -->
 <template>
   <div class="ledgerList">
     <div>
@@ -37,10 +37,10 @@
               </el-select>
             </el-form-item>
 
-            <el-form-item label="路产保护中队" prop="orgId" v-if="!['主线路段','非主线路段','附属设施'].includes(formInline.roadTypeCode)">
+            <el-form-item label="路产保护中队" prop="orgId" v-if="!['主线路段', '非主线路段', '附属设施'].includes(formInline.roadTypeCode)">
               <el-cascader v-model="formInline.orgId" ref="cascader" popper-class="cascader" :key="cascaderKey"
                 :disabled="!DWList" :options="DWList" @change="handleChange"
-                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader> 
+                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
 
               <!-- <el-select @focus="setOrgIsNull" @change="setGetList" v-model="formInline.orgId" clearable
                 placeholder="请选择">
@@ -48,18 +48,17 @@
                   :value="item.deptId"></el-option>
                       </el-select> -->
 
-           </el-form-item>
+            </el-form-item>
 
             <el-form-item label="路线名称：" prop="roadId" v-if="formInline.roadTypeCode == '非主线路段' ||
-              formInline.roadTypeCode == '隧道' ||
-              formInline.roadTypeCode == '桥梁' ||
-              formInline.roadTypeCode == '涵洞通道' ||
-              formInline.roadTypeCode == '其他'
-              ">
+          formInline.roadTypeCode == '隧道' ||
+          formInline.roadTypeCode == '桥梁' ||
+          formInline.roadTypeCode == '涵洞通道' ||
+          formInline.roadTypeCode == '其他'
+          ">
               <!-- @focus="setRoadIsNull" -->
-              <el-select  v-model="formInline.roadId" clearable placeholder="请选择">
-                <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc"
-                  :value="item.id"></el-option>
+              <el-select v-model="formInline.roadId" clearable placeholder="请选择">
+                <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
             <el-form-item label="长度分类：" prop="tunnelLengthTypeId" v-if="formInline.roadTypeCode == '隧道'">
@@ -136,8 +135,8 @@
             </div>
           </culvert-passage-list>
 
-          <ancillary-facilities-list :list="typeList[5].children || ''" ref="ancillaryFacilitiesList" :search="formInline"
-            v-if="formInline.roadTypeCode == '附属设施'">
+          <ancillary-facilities-list :list="typeList[5].children || ''" ref="ancillaryFacilitiesList"
+            :search="formInline" v-if="formInline.roadTypeCode == '附属设施'">
 
             <div class="divider-line">
 
@@ -241,6 +240,7 @@ export default {
       upAndDownList: [],
       KJLXList: [],
       WZLXList: [],
+      showRemoveList:'',
     };
   },
 
@@ -267,6 +267,21 @@ export default {
     this.INITDATA();
     this.getRoadType()
 
+    this.getConfigKey("propertyInfo.ledgerList.list.remove").then(response => {
+      // 列表删除按钮参数权限字符
+      this.showRemoveList = response.data?.split(',')
+      // 第一个参数 *-开启 #-关闭
+      if (this.showRemoveList[0] && this.showRemoveList[0]=='#' ) {
+        // 如果是关闭状态 就默认给全部
+        this.showRemoveList = ['1','2','3','4','5','6','7']
+      }
+    });
+
+  },
+  provide() {
+    return {
+      showRemoveList: () => this.showRemoveList,
+    };
   },
   methods: {
 
@@ -353,7 +368,7 @@ export default {
       this.DWList = res1.data || [];
       if (v) {
         this.setGetList(v)
-        
+
       }
     },
     async onSubmit() {
