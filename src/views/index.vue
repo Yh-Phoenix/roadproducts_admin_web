@@ -1051,7 +1051,7 @@ export default {
             positionx: {},
             videoMap: {
                 // devicePlatform:3,
-                // vehcli:'晋MDA5738',
+                // vehcli:'晋ADC9778',
                 // title:'测试',
                 // typeName:'路网'
             },

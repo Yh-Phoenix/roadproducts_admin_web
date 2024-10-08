@@ -829,7 +829,6 @@ export default {
       this.reqUrl = v;
     },
     async getInfo(id) {
-      this.isShow = true;
       const res = await reqRoadBridgeInfoInfo(id);
       // this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
@@ -927,6 +926,9 @@ export default {
 
 
       }
+
+      this.isShow = true;
+
 
     },
     async setZDID(e) {

@@ -743,7 +743,6 @@ export default {
       this.reqUrl = v;
     },
     async getInfo(id) {
-      this.isShow = true;
       // 清空图片
       this.imgsList = [];
       this.filesList = [];
@@ -801,6 +800,7 @@ export default {
 
       }
 
+      this.isShow = true;
 
 
 

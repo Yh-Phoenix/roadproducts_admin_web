@@ -616,7 +616,6 @@ export default {
       this.reqUrl = v;
     },
     async getInfo(id) {
-      this.isShow = true;
       const res = await reqUnMainLinkInfoInfo(id);
       // this.setZDID(res.data.companyId);
       if (res.data.rampList.length == 0) {
@@ -639,6 +638,7 @@ export default {
       this.ruleForm = res.data;
       // this.ruleForm.roadSectionClassId = typeof (this.ruleForm.roadSectionClassId) == 'number' ? String(this.ruleForm.roadSectionClassId) : ''
       // console.log(res)
+      this.isShow = true;
 
       const param = {
         // orgId: this.$store.getters.userInfo.dept.deptId,

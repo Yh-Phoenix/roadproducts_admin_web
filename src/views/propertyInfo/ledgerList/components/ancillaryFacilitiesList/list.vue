@@ -94,8 +94,10 @@
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)"
             v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
-          <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:extraedit']">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)" v-hasPermi="['propertyInfo:ledgerList:extraremove']">删除</el-button>
+          <el-button type="text" @click="handleEdit(row)"
+            v-hasPermi="['propertyInfo:ledgerList:extraedit']">编辑</el-button>
+          <el-button v-if="removeList.includes('6')" type="text" @click="handleDel(row)"
+            v-hasPermi="['propertyInfo:ledgerList:extraremove']">删除</el-button>
         </template>
       </vxe-grid>
     </div>
@@ -114,6 +116,13 @@ import {
 import { getDeptList, getDictList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 const detailsDialog = () => import("./details");
 export default {
+  inject: ['showRemoveList'],
+  computed: {
+    // 是否显示删除按钮
+    removeList() {
+      return this.showRemoveList()
+    }
+  },
   components: { detailsDialog },
   props: ['list'],
   data() {
@@ -441,7 +450,6 @@ export default {
       cascaderKey: 0
     };
   },
-
   created() {
 
     if (this.$route.query.companyId) {
@@ -699,7 +707,7 @@ export default {
         this.$refs.details.setIsShowBtn(true);
         this.isShowAdd = true;
         res()
-      }).then(res=>{
+      }).then(res => {
         this.$refs.details.resetForm("ruleForm");
         this.$refs.details.setRelationId(this.formInline.relationId);
       })

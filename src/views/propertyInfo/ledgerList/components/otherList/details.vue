@@ -541,7 +541,6 @@ export default {
       this.reqUrl = v;
     },
     async getInfo(id) {
-      this.isShow = true;
       const res = await reqRoadOtherInfoInfo(id);
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
@@ -610,6 +609,8 @@ export default {
           return obj;
         });
       }
+      this.isShow = true;
+
     },
     async setZDID(e) {
       this.DWList = [];

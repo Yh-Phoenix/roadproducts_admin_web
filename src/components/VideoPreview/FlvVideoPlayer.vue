@@ -50,6 +50,8 @@ export default {
       },
       channelIdList: [],
       currentPlate: '',
+      // 当前播放的摄像头 默认云台
+      currentPlayIndex: 0,
     }
   },
   watch: {
@@ -59,6 +61,7 @@ export default {
           licensePlate: newName
         }
         this.currentPlate = newName
+        this.currentPlayIndex = 0
         this.vedioStart(newName)
       },
       immediate: true,
@@ -73,17 +76,73 @@ export default {
     // 改变通道
     async changeChannelId(e) {
       this.loading = true
-      let res = await getPlayStart({ vehiclePlate: this.currentPlate, channelCode: e })
+      // 识别当前选的是哪个通道
+      this.channelIdList.map((t, i) => {
+        if (t.channelId == e) {
+          this.currentPlayIndex = i
+          // console.log(this.currentPlayIndex);
+        }
+      })
 
-      this.url = res.data
-      // this.url = "https://www.sxjkyjzh.com:8777/rtp/14010200492000000549_14100000041320000001.live.flv"
-      this.loading = false
 
 
+      try {
+        await getPlayStart({ vehiclePlate: this.currentPlate, channelCode: e }).then(res => {
+          if (res.code == 200) {
+            this.url = res.data
+            this.loading = false
+          } else {
+            if (this.devicePlatform != 3) {
+              return
+            }
+            // 2秒后重新获取流
+            setTimeout(() => {
+              // 用一个字段去识别当前播放的通道没有流 避免重复请求
+              this.channelIdList[this.currentPlayIndex].unHasVideo = true
+              this.$message.warning('正在切换通道')
+              this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+              // 重新获取流
+              this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
+              this.videoMap.channelId = this.channelIdList[this.currentPlayIndex].channelId
 
-      if (!this.url) {
-        return;
+            }, 2000);
+
+          }
+        })
+      } catch (err) {
+        if (this.devicePlatform != 3) {
+          return
+        }
+        // 2秒后重新获取流
+        setTimeout(() => {
+          // 如果已经切换完全部通道还是播放不了就不在继续切换
+          if (this.channelIdList[this.currentPlayIndex].unHasVideo) {
+            return
+          }
+          // 用一个字段去识别当前播放的通道没有流 避免重复请求
+          this.channelIdList[this.currentPlayIndex].unHasVideo = true
+          this.$message.warning('正在切换通道')
+          this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+          // 重新获取流
+          this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
+          this.videoMap.channelId = this.channelIdList[this.currentPlayIndex].channelId
+
+        }, 2000);
+
+
       }
+
+
+
+
+      // this.url = res.data
+      // this.loading = false
+
+
+
+      // if (!this.url) {
+      //   return;
+      // }
 
       // this.flvPlayer && this.flvPlayer.destroy();
       // this.$nextTick(() => {
@@ -100,26 +159,26 @@ export default {
       // 监控平台  监控平台的得先获取通道编号
       if (this.devicePlatform == 3) {
         let res2 = await getChannels(plate)
-//         let res2 = {
-//           data:[
-//     {
-//         "channelId": "14100000041320000001",
-//         "name": "云台"
-//     },
-//     {
-//         "channelId": "14100000041320000002",
-//         "name": "车内"
-//     },
-//     {
-//         "channelId": "14100000041320000003",
-//         "name": "车前"
-//     },
-//     {
-//         "channelId": "14100000041320000004",
-//         "name": "车后"
-//     }
-// ]
-//         }
+        //         let res2 = {
+        //           data:[
+        //     {
+        //         "channelId": "14100000041320000001",
+        //         "name": "云台"
+        //     },
+        //     {
+        //         "channelId": "14100000041320000002",
+        //         "name": "车内"
+        //     },
+        //     {
+        //         "channelId": "14100000041320000003",
+        //         "name": "车前"
+        //     },
+        //     {
+        //         "channelId": "14100000041320000004",
+        //         "name": "车后"
+        //     }
+        // ]
+        //         }
 
         this.channelIdList = res2.data
         channelCode = res2.data?.[0]?.channelId
@@ -127,21 +186,51 @@ export default {
         this.videoMap.channelId = channelCode
       }
 
-      let res = await getPlayStart({ vehiclePlate: plate, channelCode })
-      this.url = res.data
-      // this.url = "https://www.sxjkyjzh.com:8777/rtp/14010200492000000549_14100000041320000002.live.flv"
+
+      // 由于请求是封装过的 有拦截器  如果状态返回500就直接抛出异常了  不会走else  所以需要用try去监听
+      try {
+        let res = await getPlayStart({ vehiclePlate: plate, channelCode }).then(res => {
+          if (res.code == 200) {
+            this.url = res.data
+            this.loading = false
+          } else {
+            if (this.devicePlatform != 3) {
+              return
+            }
+            // 2秒后重新获取流
+            setTimeout(() => {
+              // 用一个字段去识别当前播放的通道没有流 避免重复请求
+              this.channelIdList[this.currentPlayIndex].unHasVideo = true
+              this.$message.warning('正在切换通道')
+              this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+              // 重新获取流
+              this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
+              this.videoMap.channelId = this.channelIdList[this.currentPlayIndex].channelId
+
+            }, 2000);
+          }
+        })
+      } catch (err) {
+        if (this.devicePlatform != 3) {
+          return
+        }
+        // 2秒后重新获取流
+        setTimeout(() => {
+          // 用一个字段去识别当前播放的通道没有流 避免重复请求
+          this.channelIdList[this.currentPlayIndex].unHasVideo = true
+          this.$message.warning('正在切换通道')
+          // 当前播放通道的索引
+          this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+          // 重新获取流
+          this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
+          // 传给播放器的通道id 用于控制云台
+          this.videoMap.channelId = this.channelIdList[this.currentPlayIndex].channelId
+
+        }, 2000);
+      }
 
 
 
-
-      this.loading = false
-
-
-
-      // if (!this.url) {
-      //   return;
-      //   // this.url = 'https://zhdd.sxsihe.com:10002/sms/34020000002020000001/flv/hls/34020000002000000201_34020000002000000201.flv'
-      // }
 
       // flv.js插件播放
       // this.$nextTick(() => {
