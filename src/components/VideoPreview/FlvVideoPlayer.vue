@@ -51,7 +51,7 @@ export default {
       channelIdList: [],
       currentPlate: '',
       // 当前播放的摄像头 默认云台
-      currentPlayIndex: 0
+      currentPlayIndex: 0,
     }
   },
   watch: {
@@ -97,6 +97,8 @@ export default {
             }
             // 2秒后重新获取流
             setTimeout(() => {
+              // 用一个字段去识别当前播放的通道没有流 避免重复请求
+              this.channelIdList[this.currentPlayIndex].unHasVideo = true
               this.$message.warning('正在切换通道')
               this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
               // 重新获取流
@@ -114,9 +116,11 @@ export default {
         // 2秒后重新获取流
         setTimeout(() => {
           // 如果已经切换完全部通道还是播放不了就不在继续切换
-          // if (this.currentPlayIndex >= this.channelIdList.length) {
-          //   return
-          // }
+          if (this.channelIdList[this.currentPlayIndex].unHasVideo) {
+            return
+          }
+          // 用一个字段去识别当前播放的通道没有流 避免重复请求
+          this.channelIdList[this.currentPlayIndex].unHasVideo = true
           this.$message.warning('正在切换通道')
           this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
           // 重新获取流
@@ -195,6 +199,8 @@ export default {
             }
             // 2秒后重新获取流
             setTimeout(() => {
+              // 用一个字段去识别当前播放的通道没有流 避免重复请求
+              this.channelIdList[this.currentPlayIndex].unHasVideo = true
               this.$message.warning('正在切换通道')
               this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
               // 重新获取流
@@ -210,6 +216,8 @@ export default {
         }
         // 2秒后重新获取流
         setTimeout(() => {
+          // 用一个字段去识别当前播放的通道没有流 避免重复请求
+          this.channelIdList[this.currentPlayIndex].unHasVideo = true
           this.$message.warning('正在切换通道')
           // 当前播放通道的索引
           this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
