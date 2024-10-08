@@ -6,12 +6,12 @@
     <JessibucaPlayer v-else-if="!loading && url" class="video" ref="player" :videoUrl="url"
       @videoClose="onVideoClose" />
 
-    <div class="controller_box" v-if="this.devicePlatform == 3 && url">
+    <div class="controller_box" v-if="this.devicePlatform == 3" style="min-width: 145px">
       <el-select @change="changeChannelId" style="margin-bottom: 15px;" ref="searchSelect" v-model="videoMap.channelId"
         placeholder="请选择播放通道" filterable>
         <el-option v-for="t in channelIdList" :key="t.channelId" :label="t.name" :value="t.channelId" />
       </el-select>
-      <Controller :videoMap="videoMap" />
+      <Controller v-if="this.devicePlatform == 3 && url" :videoMap="videoMap" />
 
     </div>
   </div>
@@ -52,14 +52,16 @@ export default {
       currentPlate: '',
       // 当前播放的摄像头 默认云台
       currentPlayIndex: 0,
+      timer: null
     }
   },
   watch: {
     plate: {
       handler(newName, oldName) {
-        this.videoMap = {
-          licensePlate: newName
-        }
+        // this.videoMap = {
+        //   licensePlate: newName
+        // }
+        this.videoMap.licensePlate = newName
         this.currentPlate = newName
         this.currentPlayIndex = 0
         this.vedioStart(newName)
@@ -76,6 +78,9 @@ export default {
     // 改变通道
     async changeChannelId(e) {
       this.loading = true
+      // 每次调用都先清空延时器
+      clearTimeout(this.timer)
+      this.timer = null
       // 识别当前选的是哪个通道
       this.channelIdList.map((t, i) => {
         if (t.channelId == e) {
@@ -101,9 +106,9 @@ export default {
               this.channelIdList[this.currentPlayIndex].unHasVideo = true
               this.$message.warning('正在切换通道')
               this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+              this.videoMap.channelId = this.channelIdList?.[this.currentPlayIndex]?.channelId
               // 重新获取流
               this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
-              this.videoMap.channelId = this.channelIdList[this.currentPlayIndex].channelId
 
             }, 2000);
 
@@ -113,8 +118,9 @@ export default {
         if (this.devicePlatform != 3) {
           return
         }
+
         // 2秒后重新获取流
-        setTimeout(() => {
+        this.timer = setTimeout(() => {
           // 如果已经切换完全部通道还是播放不了就不在继续切换
           if (this.channelIdList[this.currentPlayIndex].unHasVideo) {
             return
@@ -123,9 +129,11 @@ export default {
           this.channelIdList[this.currentPlayIndex].unHasVideo = true
           this.$message.warning('正在切换通道')
           this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+          // this.videoMap.channelId = this.channelIdList?.[this.currentPlayIndex]?.channelId
+          this.$set(this.videoMap, 'channelId', this.channelIdList?.[this.currentPlayIndex]?.channelId)
+
           // 重新获取流
           this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
-          this.videoMap.channelId = this.channelIdList[this.currentPlayIndex].channelId
 
         }, 2000);
 
@@ -203,9 +211,12 @@ export default {
               this.channelIdList[this.currentPlayIndex].unHasVideo = true
               this.$message.warning('正在切换通道')
               this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+              // this.videoMap.channelId = this.channelIdList?.[this.currentPlayIndex]?.channelId
+              this.$set(this.videoMap, 'channelId', this.channelIdList?.[this.currentPlayIndex]?.channelId)
+
               // 重新获取流
               this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
-              this.videoMap.channelId = this.channelIdList[this.currentPlayIndex].channelId
+
 
             }, 2000);
           }
@@ -221,10 +232,12 @@ export default {
           this.$message.warning('正在切换通道')
           // 当前播放通道的索引
           this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+          // 传给播放器的通道id 用于控制云台
+          // this.videoMap.channelId = this.channelIdList?.[this.currentPlayIndex]?.channelId
+          this.$set(this.videoMap, 'channelId', this.channelIdList?.[this.currentPlayIndex]?.channelId)
+
           // 重新获取流
           this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
-          // 传给播放器的通道id 用于控制云台
-          this.videoMap.channelId = this.channelIdList[this.currentPlayIndex].channelId
 
         }, 2000);
       }
