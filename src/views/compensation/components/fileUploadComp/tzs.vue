@@ -128,7 +128,7 @@
               <el-col :span="24">
                 <el-form-item class="w_1" label="事件认定" :prop="'inners.' + index + '.dsr.eventDesc'"
                   style="width: 100%;">
-                  <el-input :rows="4" type="textarea" placeholder="请输入" v-model="item.dsr.eventDesc">
+                  <el-input disabled :rows="4" type="textarea" placeholder="请输入" v-model="item.dsr.eventDesc">
                   </el-input>
                 </el-form-item>
               </el-col>
