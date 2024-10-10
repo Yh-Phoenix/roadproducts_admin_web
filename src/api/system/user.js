@@ -151,3 +151,10 @@ export function deptTreeSelect(data) {
     params:data
   })
 }
+// 获取角色选择框列表
+export function optionselect(data) {
+  return request({
+    url: `/system/role/optionselect?roleIds=${data}`,
+    method: 'get',
+  })
+}

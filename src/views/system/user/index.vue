@@ -16,7 +16,8 @@
       <!--用户数据-->
       <el-col :span="20" :xs="24">
 
-        <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+        <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch"
+          label-width="68px">
 
           <el-form-item label="用户账号" prop="userName">
             <el-input v-model="queryParams.userName" placeholder="请输入用户账号" clearable style="width: 240px"
@@ -91,7 +92,8 @@
             :show-overflow-tooltip="true" />
           <el-table-column label="用户姓名" align="center" key="nickName" prop="nickName" v-if="columns[2].visible"
             :show-overflow-tooltip="true" />
-          <el-table-column label="公司" align="center" key="companyName" prop="companyName" :show-overflow-tooltip="true" />
+          <el-table-column label="公司" align="center" key="companyName" prop="companyName"
+            :show-overflow-tooltip="true" />
           <el-table-column label="部门" align="center" key="deptName" prop="dept.deptName" v-if="columns[3].visible"
             :show-overflow-tooltip="true" />
           <el-table-column label="手机号码" align="center" key="phonenumber" prop="phonenumber" v-if="columns[4].visible"
@@ -127,8 +129,8 @@
           </el-table-column>
         </el-table>
 
-        <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize"
-          @pagination="getList" />
+        <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNum"
+          :limit.sync="queryParams.pageSize" @pagination="getList" />
       </el-col>
     </el-row>
 
@@ -333,7 +335,7 @@
 </template>
 
 <script>
-import { listUser, getUser, delUser, addUser, updateUser, resetUserPwd, changeUserStatus, deptTreeSelect, getPost } from "@/api/system/user";
+import { listUser, getUser, delUser, addUser, updateUser, resetUserPwd, changeUserStatus, deptTreeSelect, getPost, optionselect } from "@/api/system/user";
 import { getToken } from "@/utils/auth";
 import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
@@ -349,6 +351,10 @@ export default {
   components: { Treeselect, upload },
   data() {
     return {
+      // 中队可配置角色key
+      Zdres: null,
+      // 大队可配置角色key
+      Ddres: null,
       // 上传图片列表
       imgsList: [],
       filesList: [],
@@ -485,6 +491,12 @@ export default {
     this.getConfigKey("sys.user.initPassword").then(response => {
       // this.initPassword = response.msg;
     });
+    this.getConfigKey("sys.role.zdz").then(res => {
+      this.Zdres = res
+    })
+    this.getConfigKey("sys.role.ddz").then(res => {
+      this.Ddres = res
+    })
   },
   methods: {
 
@@ -643,11 +655,27 @@ export default {
       }
     },
     /** 新增按钮操作 */
-    handleAdd() {
+    async handleAdd() {
       this.reset();
+      const loginUser = this.$store.state.user.roles
+      // 登录账号是否属于中队
+      let isZd = loginUser.some(value => new Set(this.Zdres.data.split(',')).has(value))
+      // 登录账号是否属于大队
+      let isDd = loginUser.some(value => new Set(this.Ddres.data.split(',')).has(value))
+      // 非中队也非大队
+      let isJt = false
+      if (isZd && !isDd) {
+        const zdUserId = await this.getConfigKey("sys.role.zdz.dataScope")
+        this.getUserRoleList(zdUserId.data)
+      } else if (!isZd && isDd) {
+        const DdUserId = await this.getConfigKey("sys.role.ddz.dataScope")
+        this.getUserRoleList(DdUserId.data)
+      } else {
+        isJt = true
+      }
       getUser().then(response => {
         this.postOptions = response.posts;
-        this.roleOptions = response.roles;
+        if(isJt) this.roleOptions = response.roles;
         this.open = true;
         this.title = "添加用户";
         this.form.password = this.initPassword;
@@ -656,11 +684,28 @@ export default {
       });
     },
     /** 修改按钮操作 */
-    handleUpdate(row) {
+    async handleUpdate(row) {
       this.reset();
+      const loginUser = this.$store.state.user.roles
+      // 登录账号是否属于中队
+      let isZd = loginUser.some(value => new Set(this.Zdres.data.split(',')).has(value))
+      // 登录账号是否属于大队
+      let isDd = loginUser.some(value => new Set(this.Ddres.data.split(',')).has(value))
+      // 非中队也非大队
+      let isJt = false
+      if (isZd && !isDd) {
+        const zdUserId = await this.getConfigKey("sys.role.zdz.dataScope")
+        this.getUserRoleList(zdUserId.data)
+      } else if (!isZd && isDd) {
+        const DdUserId = await this.getConfigKey("sys.role.ddz.dataScope")
+        this.getUserRoleList(DdUserId.data)
+      } else {
+        isJt = true
+      }
+
       const userId = row.userId || this.ids;
       getUser(userId).then(response => {
-        // console.log(response.data);
+        // console.log(response.data);  
         this.form = response.data;
 
         // 如果为空字符串的话 其他所属部门树就会显示unknown  所以需要转成undefined
@@ -670,7 +715,7 @@ export default {
         this.form.secondDeptId = this.form.secondDeptId ? this.form.secondDeptId.split(',') : undefined
 
         // this.postOptions = response.posts;
-        this.roleOptions = response.roles;
+        if (isJt) this.roleOptions = response.roles;
         this.$set(this.form, "postIds", response.postIds);
         this.$set(this.form, "roleIds", response.roleIds);
         this.open = true;
@@ -679,6 +724,11 @@ export default {
         this.getPostData()
 
       });
+    },
+    // 获取中队和大队下的用户角色列表
+    async getUserRoleList(id) {
+      const res = await optionselect(id)
+      this.roleOptions = res.data;
     },
     /** 重置密码按钮操作 */
     handleResetPwd(row) {
