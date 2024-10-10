@@ -263,7 +263,7 @@ export default {
         type: "warning",
       })
         .then(() => {
-          window.pushMessageWebSocket.onclose()
+          window.pushMessageWebSocket && window.pushMessageWebSocket.onclose()
           window.pushMessageWebSocket = undefined
           this.$store.dispatch("LogOut").then(() => {
             // location.href = "/index";
