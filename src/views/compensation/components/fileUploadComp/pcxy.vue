@@ -335,7 +335,7 @@
         <el-row style="margin-top: 15px;">
           <el-col :span="24">
             <el-form-item class="w_1" label="事件认定" :prop="'ywrPersonList.' + index + '.eventDesc'" style="width: 100%;">
-              <el-input type="textarea" placeholder="请输入" v-model="t.eventDesc">
+              <el-input disabled type="textarea" :rows="4" placeholder="请输入" v-model="t.eventDesc">
               </el-input>
             </el-form-item>
           </el-col>

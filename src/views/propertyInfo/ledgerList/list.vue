@@ -37,7 +37,8 @@
               </el-select>
             </el-form-item>
 
-            <el-form-item label="路产保护中队" prop="orgId" v-if="!['主线路段', '非主线路段', '附属设施'].includes(formInline.roadTypeCode)">
+            <el-form-item label="路产保护中队" prop="orgId"
+              v-if="!['主线路段', '非主线路段', '附属设施'].includes(formInline.roadTypeCode)">
               <el-cascader v-model="formInline.orgId" ref="cascader" popper-class="cascader" :key="cascaderKey"
                 :disabled="!DWList" :options="DWList" @change="handleChange"
                 :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
@@ -240,7 +241,7 @@ export default {
       upAndDownList: [],
       KJLXList: [],
       WZLXList: [],
-      showRemoveList:'',
+      showRemoveList: '',
     };
   },
 
@@ -271,9 +272,9 @@ export default {
       // 列表删除按钮参数权限字符
       this.showRemoveList = response.data?.split(',')
       // 第一个参数 *-开启 #-关闭
-      if (this.showRemoveList[0] && this.showRemoveList[0]=='#' ) {
+      if (this.showRemoveList[0] && this.showRemoveList[0] == '#') {
         // 如果是关闭状态 就默认给全部
-        this.showRemoveList = ['1','2','3','4','5','6','7']
+        this.showRemoveList = ['1', '2', '3', '4', '5', '6', '7']
       }
     });
 
@@ -286,12 +287,24 @@ export default {
   methods: {
 
     // 部门级联选择器
-    handleChange(ids) {
+   async handleChange(ids) {
       // this.formInline.orgId = ids ? ids[ids.length - 1] : ''
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
       }
-      this.setGetList()
+      // this.setGetList()
+
+      const param = {
+        // companyId: e,
+        orgId: ids,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      const res = await getRoadLineOrgList(param);
+
+
+      this.XLList = res.rows;
+
     },
 
     // 获取路产类型
