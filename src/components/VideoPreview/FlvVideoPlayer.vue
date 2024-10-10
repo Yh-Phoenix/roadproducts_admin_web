@@ -52,12 +52,14 @@ export default {
       currentPlate: '',
       // 当前播放的摄像头 默认云台
       currentPlayIndex: 0,
-      timer: null
+      timer: null,
+      closeVideo: false,
     }
   },
   watch: {
     plate: {
       handler(newName, oldName) {
+        // 用于获取流接口（判断是否中断请求 如果弹窗关闭则中断）
         // this.videoMap = {
         //   licensePlate: newName
         // }
@@ -68,6 +70,7 @@ export default {
       },
       immediate: true,
     },
+
   },
   mounted() {
   },
@@ -97,7 +100,8 @@ export default {
             this.url = res.data
             this.loading = false
           } else {
-            if (this.devicePlatform != 3) {
+            this.closeVideo = JSON.parse(sessionStorage.getItem('closeVideo')) 
+            if (this.devicePlatform != 3 || this.closeVideo) {
               return
             }
             // 2秒后重新获取流
@@ -115,7 +119,8 @@ export default {
           }
         })
       } catch (err) {
-        if (this.devicePlatform != 3) {
+        this.closeVideo = JSON.parse(sessionStorage.getItem('closeVideo')) 
+        if (this.devicePlatform != 3 || this.closeVideo) {
           return
         }
 
@@ -202,7 +207,8 @@ export default {
             this.url = res.data
             this.loading = false
           } else {
-            if (this.devicePlatform != 3) {
+            this.closeVideo = JSON.parse(sessionStorage.getItem('closeVideo')) 
+            if (this.devicePlatform != 3 || this.closeVideo) {
               return
             }
             // 2秒后重新获取流
@@ -222,7 +228,9 @@ export default {
           }
         })
       } catch (err) {
-        if (this.devicePlatform != 3) {
+        this.closeVideo = JSON.parse(sessionStorage.getItem('closeVideo')) 
+       
+        if (this.devicePlatform != 3 || this.closeVideo) {
           return
         }
         // 2秒后重新获取流

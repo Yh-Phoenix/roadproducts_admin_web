@@ -1,7 +1,8 @@
 <template>
   <div class="container">
-    <el-dialog :show-close="false" :visible.sync="isShow" :isShow="show" @close="setCloseDialog" top="10vh"
-      class="xVideoDia" append-to-body :close-on-click-modal="false" :close-on-press-escape="false">
+    <el-dialog :show-close="false" :visible.sync="isShow" :isShow="show" @before-close="beforeClose"
+      @close="setCloseDialog" top="10vh" class="xVideoDia" append-to-body :close-on-click-modal="false"
+      :close-on-press-escape="false">
 
 
 
@@ -35,7 +36,8 @@
 
       </div>
 
-      <div v-if="isShow && videoMap.devicePlatform == 1" id="playWnd" class="playWnd" style="position: absolute; z-index: 998;">
+      <div v-if="isShow && videoMap.devicePlatform == 1" id="playWnd" class="playWnd"
+        style="position: absolute; z-index: 998;">
       </div>
       <div v-else-if="isShow && videoMap.devicePlatform != 1" class="playWnd" style="margin-top: 15px; width: 900px;
     ">
@@ -115,7 +117,10 @@ export default {
         oWebControl.JS_HideWnd();
 
         oWebControl = undefined
+        return
       }
+      // 用于获取流接口（判断是否中断请求 如果弹窗关闭则中断）
+      sessionStorage.setItem('closeVideo', false)
     },
     videoMap: {
       handler(newName, oldName) {
@@ -141,6 +146,8 @@ export default {
   mounted() {
     // 只有海康视频才走下面
     if (this.rowMap && this.rowMap.devicePlatform != 1) {
+      // 用于获取流接口（判断是否中断请求 如果弹窗关闭则中断）
+      sessionStorage.setItem('closeVideo', false)
       return
     }
 
@@ -237,7 +244,7 @@ export default {
 
       // console.log(res);
       // let ls = res?.data?.list;
-      this.indexCodeList = res?.data?.map(t=>t.channelId);
+      this.indexCodeList = res?.data?.map(t => t.channelId);
 
       // 根据设备编号获取流
       // let res3 = await getFindUrl(this.indexCodeList[0].indexCode)
@@ -601,8 +608,13 @@ export default {
       encrypt.setPublicKey(pubKey);
       return encrypt.encrypt(value);
     },
+    beforeClose() {
+    },
     setCloseDialog() {
       this.$emit("update:show", false);
+      // this.isShow = false
+      this.$set(this, 'isShow', false)
+      sessionStorage.setItem('closeVideo', true)
       oWebControl?.JS_RequestInterface({
         funcName: "stopAllPreview",
       });
