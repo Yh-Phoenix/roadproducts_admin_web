@@ -317,7 +317,10 @@
 
 
             <div class="home home_middle" style="margin: 0 15px;position: relative;width: 38%">
-                <div class="car-tip" :style="{ justifyContent: isPower ? 'space-between' : 'space-around' }">
+                <div class="car-tip" :style="{ justifyContent: isPower ? 'space-between' : 'space-around' }"
+                    style="align-items: center">
+
+
                     <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum
                 || 0 }}</p>辆
                     </div>
@@ -326,7 +329,7 @@
                     </div>
                     <div class="tip-select tip-road" v-if='isPower' id="kuang" style="padding: 0 10px;">
                         <el-select v-model="companyId" placeholder="请选择公司" popper-class="home_cascader1"
-                            @change='changeComapny' clearable @clear="clearCompany">
+                            @change='changeComapny' clearable>
                             <el-option v-for="item in companyList" :key="item.deptId" :label="item.deptName"
                                 :value="item.deptId">
                             </el-option>
@@ -336,11 +339,12 @@
                 <div class="btn_x" @click="toLaneRouteMap()">
                     查看进行中工单
                 </div>
+
                 <div class="amapBox">
                     <div id="container" class="amap-box" style="position: relative;width: 100%;height: 100%;"></div>
 
-                    <el-amap id="container2" class="amap-box" :vid="'hunan-amap'" style="width: 100%; height: 95%"
-                        :zooms="[7, 8]" ref="map" mapStyle="light">
+                    <el-amap v-if="false" id="container2" class="amap-box" :vid="'hunan-amap'"
+                        style="width: 100%; height: 95%" :zooms="[7, 8]" ref="map" mapStyle="light">
                         <!-- :events="events" -->
                         <!--坐标点-->
                         <!-- <el-amap-marker vid="hunan-amap" v-for="marker in pList" :position="marker.position"
@@ -389,7 +393,9 @@
                         </el-amap-info-window>
 
                     </el-amap>
-
+                    <div class="default_btn"  @click="setMapMode">
+                        默认
+                    </div>
                 </div>
 
                 <!-- <baidu-map id="map_div" class="map" style="width: 100%; height: 94%" :zoom="8" :min-zoom='7'
@@ -1173,23 +1179,9 @@ export default {
         // 获取公司类型
         this.getDptData()
         this.webSocketFn()
-        // 是admin才可以选公司
-        // 判断是否是集团账号
-        let isJt = this.$store.getters.userInfo.roleKey.split(',').includes('jtld') || this.$store.getters.userInfo.roleKey.split(',').includes('jyxjtld')
-        if (this.$store.getters.userInfo.admin || isJt) {
-            this.isPower = true
-            getDepartmentList2({ ancestors: 100 }).then(res => {
-                this.cascaderKey = 0
-                this.DWList = res.data
-
-            })
-            this.mapOnload(null)
-        } else {
-            // 公司账号直接显示本公司的地图
-            this.changeComapny(this.$store.getters.userInfo.companyId)
-        }
 
 
+        this.setMapMode()
 
         // let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
         // if (flag == -1) {
@@ -1206,10 +1198,30 @@ export default {
         clearInterval(this.timer)
     },
     methods: {
-        //清除地图的公司选择
-        clearCompany() {
-            this.mapOnload(null)
+
+        // 根据账号显示不同地图模块
+        setMapMode() {
+            // 是admin才可以选公司
+            // 判断是否是集团账号
+            let isJt = this.$store.getters.userInfo.roleKey.split(',').includes('jtld') || this.$store.getters.userInfo.roleKey.split(',').includes('jyxjtld')
+            if (this.$store.getters.userInfo.admin || isJt) {
+                this.isPower = true
+                getDepartmentList2({ ancestors: 100 }).then(res => {
+                    this.cascaderKey = 0
+                    this.DWList = res.data
+                })
+                this.mapOnload(null)
+            } else {
+                // 公司账号直接显示本公司的地图
+                this.changeComapny(this.$store.getters.userInfo.companyId)
+            }
+
         },
+
+        //清除地图的公司选择
+        // clearCompany() {
+        //     this.mapOnload(null)
+        // },
         changeComapny(e) {
             let obj = Arrmap.find(i => i.id == e)
             if (!obj) {
@@ -3743,7 +3755,27 @@ export default {
 <style lang="scss" scoped>
 .amapBox {
     width: 100%;
-    height: 100%;
+    height: calc(100% - 48px);
+    position: relative;
+
+    .default_btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 999;
+        padding: 0px 10px;
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        color: #85E1FF;
+        font-size: 14px;
+        cursor: pointer;
+        background: rgba(6, 77, 148, .3);
+        border-radius: 999px;
+        opacity: 1;
+        border: 1px solid #85E1FF;
+    }
+
 }
 
 
@@ -4656,6 +4688,7 @@ export default {
     .content {
         display: flex;
         justify-content: space-between;
+        align-items: center;
 
     }
 
@@ -4695,7 +4728,8 @@ export default {
         flex-shrink: 0;
 
         .left-top {
-            height: 49%;
+            // height: 49%;
+            flex: 1;
             // background-color: #001837;
             display: flex;
             flex-direction: column;
@@ -4883,11 +4917,13 @@ export default {
         }
 
         .left-bottom {
-            height: 49%;
+            // height: 49%;
+            flex: 1;
             // background-color: #fff;
             display: flex;
             flex-direction: column;
             position: relative;
+            margin-top: 15px;
 
             .clear-top {
                 padding: 10px;
@@ -5079,6 +5115,7 @@ export default {
             .tip-road {
                 position: relative;
                 width: 30%;
+                height: 100%;
                 display: flex;
                 justify-content: center;
                 align-items: center;
@@ -5104,6 +5141,7 @@ export default {
                 color: transparent;
             }
         }
+
 
         .btn_x {
             z-index: 999;
