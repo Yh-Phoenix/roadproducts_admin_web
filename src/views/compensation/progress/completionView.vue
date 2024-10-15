@@ -50,7 +50,12 @@
                     <el-table-column label="位置" align="center" prop="no" />
                     <el-table-column label="单位" align="center" prop="unit" />
                     <el-table-column label="恢复数量" align="center" prop="recoveryCount" />
-                    <el-table-column label="小计（元）" align="center" prop="subtotal" />
+                    <el-table-column label="小计（元）" align="center" prop="subtotal">
+                        <template slot-scope="scope">
+                         {{ Number(scope.row.recoveryCount) *  Number(scope.row.unitPrice) }}
+                        </template>
+
+                    </el-table-column>
                     <el-table-column label="备注" align="center" prop="remark" />
                 </el-table>
             </div>
@@ -90,7 +95,7 @@
                             <template slot-scope="scope">
                                 <el-form-item label-width="0px">
                                     <el-input oninput="value=value.replace(/[^0-9]/g,'')"
-                                        @change="changErecoveryCount($event, scope.row)" placeholder="请输入"
+                                        @input="changErecoveryCount($event, scope.row)" placeholder="请输入"
                                         v-model="scope.row.recoveryCount">
                                     </el-input>
                                 </el-form-item>
@@ -149,10 +154,11 @@
                 <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize max-height="600"
                     :columns="columns" :data="currentDocList">
 
-                    <template #label="{row}">
-                     <div class="doc_label" >
-                        <span :class="{'required':!['lpqd','new_hftzd','new_hftzd1'].includes(row.code)}">{{ row.label }}</span>
-                     </div>
+                    <template #label="{ row }">
+                        <div class="doc_label">
+                            <span :class="{ 'required': !['lpqd', 'new_hftzd', 'new_hftzd1'].includes(row.code) }">{{
+        row.label }}</span>
+                        </div>
                     </template>
 
                     <template #fileList="{ row }">
@@ -773,14 +779,15 @@ export default {
             if (this.ruleForm.isRecover == 0) {
                 this.lossesInfoListForm.paymentLosses.map(t => {
                     this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
-                    t.subtotal =  Number(t.recoveryCount) * Number(t.unitPrice)
+
                 })
             } else if (this.ruleForm.isRecover == 1) {
                 this.lossesInfoListForm.selfRecoverLosses.map(t => {
                     this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
-                    t.subtotal =  Number(t.recoveryCount) * Number(t.unitPrice)
+
                 })
             }
+
 
 
             this.rendertable = !this.rendertable   //更新key的值
@@ -829,13 +836,10 @@ export default {
             if (this.ruleForm.isRecover == 0) {
                 this.lossesInfoListForm.paymentLosses.map(t => {
                     this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
-                    t.subtotal =  Number(t.recoveryCount) * Number(t.unitPrice)
-
                 })
             } else if (this.ruleForm.isRecover == 1) {
                 this.lossesInfoListForm.selfRecoverLosses.map(t => {
                     this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
-                    t.subtotal =  Number(t.recoveryCount) * Number(t.unitPrice)
                 })
             }
             this.rendertable = !this.rendertable   //更新key的值
@@ -952,15 +956,15 @@ export default {
             }
 
             // 如果没上传恢复通知单 就不需要验收 
-            let isAcceptance  = undefined
+            let isAcceptance = undefined
             if (status == 1) {
-                this.currentDocList.map(t=>{
-                if (["new_hftzd","new_hftzd1"].includes(t.code)) {
-                    isAcceptance = t.state
-                }
-            })
+                this.currentDocList.map(t => {
+                    if (["new_hftzd", "new_hftzd1"].includes(t.code)) {
+                        isAcceptance = t.state
+                    }
+                })
             }
-       
+
 
             this.loading = true
             let parmas = JSON.parse(JSON.stringify(this.ruleForm))
@@ -1201,7 +1205,10 @@ export default {
                     sums[index] = '合计（元）';
                     return;
                 }
-                const values = data?.map(item => Number(item[column.property]));
+                const values = data?.map(item => {
+                    // 计算合计 用恢复数量计算
+                    return Number(item.recoveryCount) * Number(item.unitPrice)
+                });
                 if (column.label == "小计（元）") {
                     if (!values.every(value => isNaN(value))) {
                         sums[index] = values.reduce((prev, curr) => {
@@ -1411,9 +1418,9 @@ export default {
                 &::before {
                     display: inline-block;
                     content: '*';
-                    position:absolute;
+                    position: absolute;
                     right: -9px;
-                    top:-2px;
+                    top: -2px;
                     color: red;
                     font-size: 22px;
                 }
