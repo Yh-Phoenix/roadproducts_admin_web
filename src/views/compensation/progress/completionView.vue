@@ -773,10 +773,12 @@ export default {
             if (this.ruleForm.isRecover == 0) {
                 this.lossesInfoListForm.paymentLosses.map(t => {
                     this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                    t.subtotal =  Number(t.recoveryCount) * Number(t.unitPrice)
                 })
             } else if (this.ruleForm.isRecover == 1) {
                 this.lossesInfoListForm.selfRecoverLosses.map(t => {
                     this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                    t.subtotal =  Number(t.recoveryCount) * Number(t.unitPrice)
                 })
             }
 
@@ -827,10 +829,13 @@ export default {
             if (this.ruleForm.isRecover == 0) {
                 this.lossesInfoListForm.paymentLosses.map(t => {
                     this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                    t.subtotal =  Number(t.recoveryCount) * Number(t.unitPrice)
+
                 })
             } else if (this.ruleForm.isRecover == 1) {
                 this.lossesInfoListForm.selfRecoverLosses.map(t => {
                     this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                    t.subtotal =  Number(t.recoveryCount) * Number(t.unitPrice)
                 })
             }
             this.rendertable = !this.rendertable   //更新key的值
