@@ -67,6 +67,19 @@
 </div> -->
 
         <div style="width: 100%;">
+
+            <!-- 下方填报说明 -->
+            <div class="write-tip" style="margin-bottom: 15px">
+                <div class="tip-div">填报说明:</div>
+                <p class="tip-p">1、各单位对于发生的路赔事件，应实时录入系统</p>
+                <p class="tip-p">2、各单位按照路产发生事件，按次录入信息，录入完成后需及时审核上报</p>
+                <P class="tip-p">3、如果当下“进入办结”，在办结后，及时点击[进入办结]后，进行办结信息录入；</P>
+                <P class="tip-p">4、办结后，数据不可修改，如需修改，需联系上级单位进行处理；</P>
+                <P class="tip-p">5、系统会按月生成月报，各单位需及时审核确认月报信息。</P>
+            </div>
+
+
+
             <vxe-table :tree-config="{ rowField: 'id', parentField: 'parentId' }" highlight-hover-row border stripe
                 :auto-resize="true" max-height="700" :loading="table.loading" :data="table.datas">
 
@@ -228,7 +241,7 @@ export default {
     methods: {
         async getData() {
             this.table.loading = true
-            await listGroupCompany({deptId:this.formInline.companyId}).then(res => {
+            await listGroupCompany({ deptId: this.formInline.companyId }).then(res => {
                 let arr = []
                 if (this.year) {
                     this.timeType = 'year'
@@ -520,6 +533,18 @@ export default {
         cursor: pointer;
     }
 }
+
+.write-tip {
+    width: 100%;
+    padding: 10px;
+    background-color: #FFF1F0;
+    color: #e01313;
+    font-weight: 700;
+
+    .tip-p {
+      margin: 3px 10px;
+    }
+  }
 
 .vxe-table--render-default .vxe-cell {
     text-align: center !important;

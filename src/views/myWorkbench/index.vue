@@ -731,11 +731,9 @@ export default {
         },
         // 打印
         pdfPrintAll() {
-            if (this.fileUrl.split('.')[1] == 'pdf') {
                 this.$nextTick(() => {
-                    this.$refs.pdf.print()
+                    this.$refs.pdf[0].print()
                 })
-            }
         },
         // 放大
         zoomIn() {
