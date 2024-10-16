@@ -67,7 +67,10 @@ export default {
   },
   data() {
     return {
-      formInline: {},
+      formInline: {
+        // 无需签发默认原因
+        patrolNotAddReason:'巡查车已在现场'
+      },
       userList: [],
 
       propList: {},

@@ -193,8 +193,20 @@
           </el-col>
         </el-row>
 
+
+
         <el-row>
-          <el-col :span="6" v-if="!this.$route.query.type">
+
+          <el-col :span="6" v-if="$route.query.type == 'CG'">
+            <el-form-item label-width="100px" label="巡查方向" prop="patrolDirection">
+              <el-select v-model="ruleForm.patrolDirection" placeholder="请选择">
+                <el-option v-for="(item, index) in patrolDirectionList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictLabel"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="6" v-if="!$route.query.type || $route.query.type == 'CG'">
             <el-form-item label-width="100px" label="签发次数" prop="signNum">
               <el-select :disabled="isModify" @change="setEmpty" v-model="ruleForm.signNum" placeholder="请选择">
                 <el-option v-for="item in qfcsList" :key="item.userId" :label="item.nickName"
@@ -285,6 +297,7 @@ import {
   reqPatrolTimesNameList,
 } from "@/api/organizationManagement.js";
 import {
+  getDictList,
   getDeptList,
   getUserList,
   gettVehicleInfo,
@@ -314,6 +327,7 @@ export default {
       lxList: [],
       // 路段方向
       ldfx: [],
+      patrolDirectionList: [],
       cllist: [],
       depList: [],
       // 部门列表
@@ -479,7 +493,14 @@ export default {
 
     }
 
+    // 常规巡查创建
+    if (!this.$route.query.type || this.$route.query.type == 'CG') {
+      getDictList({ dictType: "patrol_direction" }).then(res => {
+        this.patrolDirectionList = res.rows
+      });
+      this.ruleForm.patrolDirection = '上行+下行'
 
+    }
 
   },
   methods: {
