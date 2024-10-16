@@ -98,6 +98,17 @@
         <el-button @click="exportList" type="primary">导出</el-button>
         <el-button type="primary" @click="$router.back()" v-if="anaysis">返回</el-button>
       </div>
+
+      <!-- 下方填报说明 -->
+      <div class="write-tip" style="margin-bottom: 15px" >
+        <div class="tip-div">填报说明:</div>
+        <p class="tip-p">1、各单位对于发生的路赔事件，应实时录入系统</p>
+        <p class="tip-p">2、各单位按照路产发生事件，按次录入信息，录入完成后需及时审核上报</p>
+        <P class="tip-p">3、如果当下“进入办结”，在办结后，及时点击[进入办结]后，进行办结信息录入；</P>
+        <P class="tip-p">4、办结后，数据不可修改，如需修改，需联系上级单位进行处理；</P>
+        <P class="tip-p">5、系统会按月生成月报，各单位需及时审核确认月报信息。</P>
+      </div>
+
       <!-- 表格数据 -->
       <div style="width: 100%;">
         <vxe-grid show-overflow highlight-hover-row stripe border max-height="750" @page-change="handlePageChange"
@@ -156,15 +167,7 @@
           </template>
         </vxe-grid>
       </div>
-      <!-- 下方填报说明 -->
-      <div class="write-tip">
-        <div class="tip-div">填报说明:</div>
-        <p class="tip-p">1、各单位对于发生的路赔事件，应实时录入系统</p>
-        <p class="tip-p">2、各单位按照路产发生事件，按次录入信息，录入完成后需及时审核上报</p>
-        <P class="tip-p">3、如果当下“进入办结”，在办结后，及时点击[进入办结]后，进行办结信息录入；</P>
-        <P class="tip-p">4、办结后，数据不可修改，如需修改，需联系上级单位进行处理；</P>
-        <P class="tip-p">5、系统会按月生成月报，各单位需及时审核确认月报信息。</P>
-      </div>
+
     </div>
     <!-- 路赔月报展示 -->
     <div v-if="activeName == 'lpyb'">
