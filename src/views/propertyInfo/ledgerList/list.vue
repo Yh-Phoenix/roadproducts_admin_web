@@ -57,8 +57,8 @@
           formInline.roadTypeCode == '涵洞通道' ||
           formInline.roadTypeCode == '其他'
           ">
-              <!-- @focus="setRoadIsNull" -->
-              <el-select v-model="formInline.roadId" clearable placeholder="请选择">
+              <!-- @focus="setRoadIsNull" @change="roadIdchange" -->
+              <el-select  v-model="formInline.roadId" clearable placeholder="请选择">
                 <el-option v-for="item in XLList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
               </el-select>
             </el-form-item>
@@ -80,12 +80,12 @@
                   :value="item.dictValue"></el-option>
               </el-select>
             </el-form-item> -->
-            <el-form-item label="匝道方向：" prop="rampDir" v-if="formInline.roadTypeCode == '非主线路段'">
+            <!-- <el-form-item label="匝道方向：" prop="rampDir" v-if="formInline.roadTypeCode == '非主线路段'">
               <el-select @focus="setRoadTypeIsNull" v-model="formInline.rampDir" clearable placeholder="请选择">
                 <el-option v-for="item in dirList" :key="item.roadCode" :label="item.roadDesc"
-                  :value="item.roadCode"></el-option>
+                  :value="item.roadDesc"></el-option>
               </el-select>
-            </el-form-item>
+            </el-form-item> -->
             <el-form-item label="位置类型：" prop="locationTypeId" v-if="formInline.roadTypeCode == '涵洞通道'">
               <el-select v-model="formInline.locationTypeId" clearable placeholder="请选择">
                 <el-option v-for="item in WZLXList" :key="item.dictValue" :label="item.dictLabel"
@@ -159,7 +159,7 @@
 
 <script>
 
-import { reqUnMainLinkInfoList, reqMainLineRampList, reqRoadTypeTreeList, getRoadLineOrgList, reqRoadTypeList } from "@/api/propertyInfo";
+import { reqUnMainLinkInfoList, reqMainLineRampList, reqRoadTypeTreeList, getRoadLineOrgList, reqRoadTypeList, reqlistRoadInfoByType, } from "@/api/propertyInfo";
 import { getDeptList, getDictList, getDepartmentList, getDeptListByUser } from "@/api/common.js";
 import mainList from "./components/mainList/list.vue";
 import noMain from "./components/noMainList/list.vue";
@@ -286,8 +286,31 @@ export default {
   },
   methods: {
 
+    // 路段id改变 获取匝道方向
+    async roadIdchange(id) {
+      if (!id) {
+        this.dirList = []
+        this.formInline.rampDir = ''
+        return
+      }
+      let data = await reqlistRoadInfoByType({ id, lineType: 2 })
+      data.rows?.map(t => {
+        t.rampList?.map(item => {
+          let obj = {
+            roadDesc: item.rampDesc,
+            roadCode: item.rampCode,
+            id: item.id
+          }
+          this.dirList.push(obj)
+        })
+
+      })
+      console.log(this.dirList);
+
+    },
+
     // 部门级联选择器
-   async handleChange(ids) {
+    async handleChange(ids) {
       // this.formInline.orgId = ids ? ids[ids.length - 1] : ''
       if (this.$refs.cascader) {
         this.$refs.cascader.dropDownVisible = false
@@ -347,7 +370,7 @@ export default {
       }
     },
     setRoadTypeIsNull(e) {
-      if (!this.formInline.roadCode) {
+      if (!this.formInline.roadId) {
         this.$message({
           message: "请选择路线!",
           type: "warning",
