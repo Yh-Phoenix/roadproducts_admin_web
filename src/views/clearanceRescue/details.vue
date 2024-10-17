@@ -140,13 +140,20 @@
                       </div>
                     </div>
                   </el-col>
-
-                  <el-col :span="12" v-else-if="detailInfo.rescueType == 2">
-                    <div class="tb_list" style="margin-top: 0">
-                      <div class="tb_item">
-                        <div class="left">清障机构名称:</div>
-                        <div class="right"> {{ detailInfo.thirdPartyOrgName }} </div>
-                      </div>
+                </el-row>
+                <el-row v-if="detailInfo.departureDelayTimeDesc">
+                  <el-col>
+                    <div class="tb_item" >
+                      <div class="left">出发延误时间说明:</div>
+                      <div class="right" :title="detailInfo.departureDelayTimeDesc">{{ detailInfo.departureDelayTimeDesc }}</div>
+                    </div>
+                  </el-col>
+                </el-row>
+                <el-row>
+                  <el-col>
+                    <div class="tb_item">
+                      <div class="left">事件描述:</div>
+                      <div class="right">{{ detailInfo.note }}</div>
                     </div>
                   </el-col>
                   <el-col :span="12" v-if="detailInfo.rescueType == 2">
