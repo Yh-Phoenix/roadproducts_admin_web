@@ -523,7 +523,7 @@ export default {
     },
     // 获取登录人数和次数数据
     async getJournalList() {
-      let data = await getStat(this.queryParams);
+      let {data} = await getStat(this.queryParams);
       // this.listItem = [
       //   {
       //     label: "登录总人数",
