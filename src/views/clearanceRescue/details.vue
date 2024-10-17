@@ -126,6 +126,14 @@
                     </div>
                   </el-col>
                 </el-row>
+                <el-row v-if="detailInfo.departureDelayTimeDesc">
+                  <el-col>
+                    <div class="tb_item" >
+                      <div class="left">出发延误时间说明:</div>
+                      <div class="right" :title="detailInfo.departureDelayTimeDesc">{{ detailInfo.departureDelayTimeDesc }}</div>
+                    </div>
+                  </el-col>
+                </el-row>
                 <el-row>
                   <el-col>
                     <div class="tb_item">
