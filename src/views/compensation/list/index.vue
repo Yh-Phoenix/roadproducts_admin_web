@@ -268,6 +268,11 @@
                   class="click-sapn" @click="handleAuditDetail(row)">审核</span>
               </el-col>
 
+              <el-col :span="6">
+                <span @click="submitLegal(row)" class="click-sapn"
+                  :style="{ color: row.submitLegalDept == 1 || row.status == 4 ? undefined : '#1d8abb' }">已提交法务</span>
+              </el-col>
+
 
 
             </el-row>
@@ -285,6 +290,7 @@
 </template>
 
 <script>
+import { edittReportAccident } from "@/api/roadProducts/tReportAccidentInfo";
 import { removeWorkOrder, getRoadClaimInfo, getRoadClaimTotal } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
 import MonthReport from './MonthReport.vue'
@@ -707,6 +713,51 @@ export default {
     }
   },
   methods: {
+
+    // 提交法务按钮
+    submitLegal(row) {
+      if (row.submitLegalDept == 1 || row.status == 4) {
+        return
+      }
+
+      this.$confirm(`是否将此工单的状态改为<已提交法务>?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(() => {
+
+
+        this.table.loading = true;
+
+        let params = {
+          id: row.id,
+          submitLegalDept: 1,
+        }
+
+        try {
+          edittReportAccident(params).then(res => {
+
+            if (res.code == 200) {
+              this.$message.success('已提交')
+              this.table.loading = false;
+              this.getData()
+              return
+            }
+            this.table.loading = false;
+          })
+        } catch (error) {
+          // 如果异常报错 需要把loading给关掉
+          this.table.loading = false;
+        }
+
+      })
+
+
+
+
+
+    },
+
     getParams() {
       if (Object.keys(this.$route.query).length > 0) {
         const filteredObj = Object.entries(this.formInline).reduce((acc, [key, value]) => {
@@ -715,7 +766,7 @@ export default {
           }
           return acc;
         }, {});
-        if(this.$route.query.isStatistics){
+        if (this.$route.query.isStatistics) {
           this.$route.query.isStatistics = Boolean(this.$route.query.isStatistics)
         }
         if (this.$route.query.completeStatus) {

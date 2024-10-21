@@ -153,3 +153,12 @@ export function getDocTemplate(docCode){
     method:'get',
   })
 }
+
+// 修改路赔工单
+export function edittReportAccident(data){
+  return request({
+    url:`/roadProducts/tReportClaimInfo/edit`,
+    method:'post',
+    data
+  })
+}
