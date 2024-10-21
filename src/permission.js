@@ -15,6 +15,11 @@ const whiteList = ['/login', '/register']
 router.beforeEach((to, from, next) => {
   NProgress.start()
 
+  if (to.query.isLogin) {
+    // 加个判断 是否之前已经登录过账号  如果有就清空token 退出登录
+    document.cookie = "Admin-Token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  }
+
   if (getToken()) {
     to.meta.title && store.dispatch('settings/setTitle', to.meta.title)
     /* has token*/
