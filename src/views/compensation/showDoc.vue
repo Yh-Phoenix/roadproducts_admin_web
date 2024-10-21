@@ -296,7 +296,8 @@
       </el-tabs>
 
       <el-tabs v-if="!loading" v-model="activeIndex" tab-position="left" style="padding:10px">
-        <el-tab-pane v-if="detailInfo.isEscape == 0" :name='t.code' v-for="(t,index) in docList" :key="t.code">
+        <!-- v-if="detailInfo.isEscape == 0" -->
+        <el-tab-pane  :name='t.code' v-for="(t,index) in docList" :key="t.code">
           <div slot="label" class="div">
             <p class="p">{{index+1}}</p>
             <p class="label-text">{{ t.label }}</p> <i class="el-icon-caret-right"></i>
