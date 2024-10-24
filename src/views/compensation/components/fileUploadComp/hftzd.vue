@@ -473,12 +473,21 @@ export default {
 
                 this.ruleForm.lossesInfoList = deepClone(lossesInfoList)
 
-                this.keywordList = this.ruleForm.lossesInfoList?.map(t => {
+                // this.keywordList = this.ruleForm.lossesInfoList?.map(t => {
+                //     // 深拷贝
+                //     const clonedObj = deepClone(t);
+                //     clonedObj.id = uuid()
+                //     return clonedObj
+                // })
+
+                // 选择框数据源改成用baseData的
+                this.keywordList = this.ruleForm.baseData?.lossesInfoList?.map(t => {
                     // 深拷贝
                     const clonedObj = deepClone(t);
                     clonedObj.id = uuid()
                     return clonedObj
                 })
+
 
                 // 计算价格
                 this.changMoney()
