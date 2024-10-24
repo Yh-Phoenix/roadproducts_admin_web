@@ -24,8 +24,8 @@
                         </el-col>
 
                         <el-col :span="3">
-                            <el-form-item label-width="0" label="" prop="orgId">
-                                <el-cascader clearable placeholder="请选择部门名称" v-model="formInline.orgId"
+                            <el-form-item label-width="0" label="" prop="deptId">
+                                <el-cascader clearable placeholder="请选择部门名称" v-model="formInline.deptId"
                                     popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList"
                                     :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                                     expand-trigger="hover"></el-cascader>
@@ -110,7 +110,7 @@ export default {
                 timeType: 'MONTH',
                 companyType: undefined,
                 companyId: undefined,
-                orgId: undefined,
+                deptId: undefined,
                 createBeginTime: undefined,
                 createEndTime: undefined,
                 clearanceType: '0',
@@ -164,7 +164,7 @@ export default {
         async companyChange(e) {
             if (!e) {
                 this.formInline.companyId = undefined
-                this.formInline.orgId = undefined
+                this.formInline.deptId = undefined
                 this.DWList = []
                 return
             }
