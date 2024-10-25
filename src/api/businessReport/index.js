@@ -106,3 +106,13 @@ export function getRoadList(data){
     data
   })
 }
+
+// 月度分析报表列表
+export function monthAnalysisReportList(data={}){
+  return request({
+    url:'/statistics/monthAnalysisReport/list',
+    method:'post',
+    data
+  })
+}
+
