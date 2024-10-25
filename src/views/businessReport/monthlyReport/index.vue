@@ -20,7 +20,7 @@
             </el-form-item>
 
             <el-form-item>
-                <el-button type="primary" @click="handleQuery">查询</el-button>
+                <el-button type="primary" @click="getData">查询</el-button>
             </el-form-item>
         </el-form>
 
@@ -43,9 +43,6 @@
                                 <span @click="handleDetail(row)" class="click-sapn">预览</span>
                             </el-col>
                             <el-col :span="8">
-                                <span @click="toPages(row)" class="click-sapn">打印</span>
-                            </el-col>
-                            <el-col :span="8">
                                 <span @click="downloadDoc(row)" class="click-sapn">导出</span>
                             </el-col>
                         </el-row>
@@ -56,10 +53,12 @@
 
         <el-dialog append-to-body :title="fileName" :visible.sync="perviewFile" width="80vw">
             <div style="text-align: center;margin-bottom: 10px;">
-                <!-- <el-button type="primary"  @click="pdfPrintAll">
-                            打印
-                        </el-button> -->
-
+                <el-button type="primary" @click="pdfPrintAll">
+                    打印
+                </el-button>
+                <el-button type="primary" @click="downloadDoc({ id: fileId, fileName })">
+                    下载
+                </el-button>
                 <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage">上一页</el-button>
                 <el-button type="primary" size="mini" @click="nextPage">下一页<i
                         class="el-icon-arrow-right el-icon--right"></i></el-button>
@@ -75,7 +74,8 @@
             pageTotalNum }}
                 </div>
             </div>
-            <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll" ref="scrollDiaContainer">
+            <div v-loading="loadingFile" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll"
+                ref="scrollDiaContainer">
                 <pdf ref="pdf" id="print-hz" :page="pageNum" @num-pages="pageTotalNum = $event" :rotate="pageRotate"
                     :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
                 </pdf>
@@ -87,10 +87,9 @@
 </template>
 <script>
 import { monthAnalysisReportList } from '@/api/businessReport/index.js'
-import { companyConfrim, } from '@/api/compensation/anaysis'
 import moment from 'moment'
 import pdf from 'vue-pdf'
-
+// https://blog.csdn.net/heavenz19/article/details/135345457 pdf打印乱码问题
 export default {
     dicts: ["business_report_monthly"],
     components: { pdf },
@@ -106,9 +105,8 @@ export default {
             },
             // 查询条件
             formInline: {
-                timeType: null,
+                timeType: 'YEAR',
                 statDateStr: null,
-                isReport: true
             },
             // 表格配置
             table: {
@@ -165,16 +163,25 @@ export default {
             pageRotate: 0,
             fileName: '',
             fileUrl: '',
+            fileId: '',
+            loadingFile: false,
         }
     },
     mounted() {
         this.getData()
-        this.formInline.timeType = 'MONTH'
     },
     methods: {
         async getData() {
             this.table.loading = true
-            await monthAnalysisReportList({ timeType: 'YEAR' }).then(res => {
+            let parmas = {...this.formInline}
+            if (this.month) {
+                parmas.timeType = 'MONTH'
+                parmas.statDateStr = this.month
+            } else if (this.year) {
+                parmas.timeType = 'YEAR'
+                parmas.statDateStr = this.year
+            } 
+            await monthAnalysisReportList({ ...parmas }).then(res => {
                 this.table.datas = res.data.map(t => {
                     t.dateStr = moment(t.date).format('YYYY-MM-DD')
                     return t
@@ -184,33 +191,19 @@ export default {
             // console.log(this.table.datas);
             this.table.loading = false
         },
-        handleQuery() {
-            this.getData()
-        },
         // 操作预览
         handleDetail(row) {
 
             this.perviewFile = true
-            this.fileUrl = row.filePath
+            this.fileUrl = process.env.VUE_APP_BASE_API + row.filePath
             this.fileName = row.fileName
+            this.fileId = row.id
+            this.getNumPages(this.fileUrl)
 
         },
         // 操作导出
-        downloadDoc(e) {
-            const param = {
-                ...this.formInline,
-                companyId: e.deptId,
-
-            };
-            if (this.year && !this.month) {
-                let startStr = e.title.slice(0, 4)
-                let endStr = e.title.slice(5, 7)
-                param.timeType = 'MONTH',
-                    param.statDateStr = startStr + '-' + endStr
-            }
-            this.download('/roadProducts/tReportClaimInfo/queryExport', {
-                ...param
-            }, `路产赔偿信息.xlsx`)
+        downloadDoc(row) {
+            this.downloadGet(`/statistics/monthAnalysisReport/downloadReport/${row.id}`, row.fileName)
         },
         // 年份改变
         yearChange(e) {
@@ -222,6 +215,36 @@ export default {
         monthChange(e) {
             this.formInline.timeType = 'MONTH'
             this.formInline.statDateStr = e
+        },
+
+        // 切片获取pdf 并加loading
+        getNumPages(url) {
+            if (!url) return
+            const scrollContainer = this.$refs.scrollContainer;
+            scrollContainer && scrollContainer.scrollTo(0, 50)
+            this.loadingFile = true
+            let loadingTask = pdf.createLoadingTask(url);
+            loadingTask.promise
+                .then((pdf) => {
+                    this.pageTotalNum = pdf.numPages;
+
+                    const pagePromises = [];
+                    for (let i = 1; i <= this.pageTotalNum; i++) {
+                        pagePromises.push(pdf.getPage(i));
+                    }
+
+                    return Promise.all(pagePromises);
+
+                })
+                .then(() => {
+
+                    this.loadingFile = false; // 所有页面加载完成，更新状态
+                    console.log(`PDF加载完成，总页数: ${this.pageTotalNum}`);
+                })
+                .catch((err) => {
+                    // this.loadingFile = false;
+                    console.error("pdf 加载失败", err);
+                });
         },
 
         // 弹窗滚动翻页
@@ -245,6 +268,8 @@ export default {
                 this.$refs.pdf.print()
             })
         },
+
+
 
         // 放大
         zoomIn() {
