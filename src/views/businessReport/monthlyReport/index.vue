@@ -11,8 +11,8 @@
                     @change="monthChange" :picker-options="pickerOptions">
                 </el-date-picker>
             </el-form-item>
-            <el-form-item label="业务类型" prop="type">
-                <el-select v-model="formInline.type" clearable placeholder="请选择业务类型">
+            <el-form-item label="业务类型" prop="businessType">
+                <el-select v-model="formInline.businessType" clearable placeholder="请选择业务类型">
                     <el-option v-for="item in dict.type.business_report_monthly" :key="item.value" :label="item.label"
                         :value="item.value">
                     </el-option>
@@ -53,31 +53,36 @@
 
         <el-dialog append-to-body :title="fileName" :visible.sync="perviewFile" width="80vw">
             <div style="text-align: center;margin-bottom: 10px;">
-                <el-button type="primary" @click="pdfPrintAll">
+                <!-- <el-button type="primary" @click="pdfPrintAll">
                     打印
-                </el-button>
-                <el-button type="primary" @click="downloadDoc({ id: fileId, fileName })">
+                </el-button> -->
+                <!-- <el-button type="primary" @click="downloadDoc({ id: fileId, fileName })">
                     下载
                 </el-button>
                 <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage">上一页</el-button>
                 <el-button type="primary" size="mini" @click="nextPage">下一页<i
-                        class="el-icon-arrow-right el-icon--right"></i></el-button>
+                        class="el-icon-arrow-right el-icon--right"></i></el-button> -->
                 <el-button type="primary" @click.stop="clock" class="mr10">
                     顺时针</el-button>
                 <el-button type="primary" @click.stop="counterClock" class="mr10">
                     逆时针</el-button>
                 <el-button type="primary" @click="zoomIn">放大</el-button>
                 <el-button type="primary" @click="zoomOut">缩小</el-button>
-                <div style="margin-top: 10px; color: #409EFF">{{ pageNum
+                <!-- <div style="margin-top: 10px; color: #409EFF">{{ pageNum
                     }} /
                     {{
             pageTotalNum }}
-                </div>
+                </div> -->
             </div>
             <div v-loading="loadingFile" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll"
                 ref="scrollDiaContainer">
-                <pdf ref="pdf" id="print-hz" :page="pageNum" @num-pages="pageTotalNum = $event" :rotate="pageRotate"
+                <!-- <pdf ref="pdf" id="print-hz" :page="pageNum" @num-pages="pageTotalNum = $event" :rotate="pageRotate"
                     :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
+                </pdf> -->
+
+                <pdf ref="pdf" id="print-hz" 
+                    v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
+                    :style="{ transform: `scale(${pdfscale})` }">
                 </pdf>
 
             </div>
@@ -173,14 +178,14 @@ export default {
     methods: {
         async getData() {
             this.table.loading = true
-            let parmas = {...this.formInline}
+            let parmas = { ...this.formInline }
             if (this.month) {
                 parmas.timeType = 'MONTH'
                 parmas.statDateStr = this.month
             } else if (this.year) {
                 parmas.timeType = 'YEAR'
                 parmas.statDateStr = this.year
-            } 
+            }
             await monthAnalysisReportList({ ...parmas }).then(res => {
                 this.table.datas = res.data.map(t => {
                     t.dateStr = moment(t.date).format('YYYY-MM-DD')
@@ -265,7 +270,7 @@ export default {
         // 打印
         pdfPrintAll() {
             this.$nextTick(() => {
-                this.$refs.pdf.print()
+                this.$refs.pdf[0].print()
             })
         },
 
