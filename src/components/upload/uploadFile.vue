@@ -30,7 +30,7 @@ export default {
     return {
       isEdit: false,
       isShowBtn: false,
-      actionUrl: process.env.VUE_APP_BASE_API + "/roadProducts/attach/upload/",
+      actionUrl: process.env.VUE_APP_BASE_API + "/roadProducts/attach/upload",
       headersToken: {
         Authorization: 'Bearer ' + getToken(),
       },
