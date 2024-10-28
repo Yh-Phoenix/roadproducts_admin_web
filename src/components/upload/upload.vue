@@ -44,7 +44,7 @@ export default {
       isEdit: false,
       isuploadHide: false, // 图片上传按钮显示状态
       imgDialogVisible: false, // 图片预览弹出框禁用
-      actionUrl: process.env.VUE_APP_BASE_API + "/roadProducts/attach/upload/",
+      actionUrl: process.env.VUE_APP_BASE_API + "/roadProducts/attach/upload",
       headersToken: {
         Authorization: 'Bearer ' + getToken(),
       },
