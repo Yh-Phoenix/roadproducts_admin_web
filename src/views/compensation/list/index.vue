@@ -270,7 +270,7 @@
 
               <el-col :span="6">
                 <span @click="submitLegal(row)" class="click-sapn"
-                  :style="{ color: row.submitLegalDept == 1 || row.status == 4 ? undefined : '#1d8abb' }">已提交法务</span>
+                  :style="{ color: row.submitLegalDept == 1 || row.status == 4 ? undefined : '#1d8abb' }">提交法务</span>
               </el-col>
 
 
