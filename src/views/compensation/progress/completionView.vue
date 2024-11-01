@@ -52,7 +52,7 @@
                     <el-table-column label="恢复数量" align="center" prop="recoveryCount" />
                     <el-table-column label="小计（元）" align="center" prop="subtotal">
                         <template slot-scope="scope">
-                         {{ Number(scope.row.recoveryCount) *  Number(scope.row.unitPrice) }}
+                            {{ Number(scope.row.recoveryCount) * Number(scope.row.unitPrice) }}
                         </template>
 
                     </el-table-column>
@@ -723,8 +723,9 @@ export default {
                 this.currentLossesInfoList = []
                 // console.log('ruleForm=>', this.ruleForm.lossesInfoList);
 
+                let lossesInfoList = deepClone(this.ruleForm.lossesInfoList)
 
-                this.currentLossesInfoList = this.ruleForm.lossesInfoList.map(t => {
+                this.currentLossesInfoList = lossesInfoList.map(t => {
                     // 在缴费阶段  要把自行恢复的路产数量给减掉
                     if (this.ruleForm.isRecover == 0) {
                         this.ruleForm.selfRecoverLosses?.map(item => {
@@ -745,6 +746,7 @@ export default {
 
                     //如果数量小于0 就不用显示
                     if (t.count <= 0) {
+
                         return
                     }
 
@@ -768,7 +770,6 @@ export default {
 
             // 最大恢复数量
             let obj = deepClone(this.currentLossesInfoList.find(t => t.name == row.name))
-
 
 
             if (Number(obj.count) < Number(e)) {
@@ -811,6 +812,17 @@ export default {
 
             this.lossesInfoListForm.paymentLosses = arr1 && arr1.length > 0 ? JSON.parse(JSON.stringify(arr1)) : []
             this.lossesInfoListForm.selfRecoverLosses = arr2 && arr2.length > 0 ? JSON.parse(JSON.stringify(arr2)) : []
+            // 更新费用
+            this.totalCount = 0
+            if (this.ruleForm.isRecover == 0) {
+                this.lossesInfoListForm.paymentLosses.map(t => {
+                    this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                })
+            } else if (this.ruleForm.isRecover == 1) {
+                this.lossesInfoListForm.selfRecoverLosses.map(t => {
+                    this.totalCount += Number(t.recoveryCount) * Number(t.unitPrice)
+                })
+            }
 
         },
 

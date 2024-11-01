@@ -159,14 +159,14 @@
 
                         <!-- 自定义内容 -->
                         <template slot-scope="scope">
-                            <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.count'" :rules="[
+                            <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.repairCount'" :rules="[
         {
             required: false,
             message: '单价不能为空',
             trigger: 'blur',
         },
     ]">
-                                <el-input @change="changMoney" placeholder="请输入" v-model="scope.row.count">
+                                <el-input @change="changMoney" placeholder="请输入" v-model="scope.row.repairCount">
                                 </el-input>
                             </el-form-item>
                         </template>
@@ -381,7 +381,7 @@ export default {
             let arr = deepClone(this.keywordList)
             let obj = arr.find(t => t.name == name)
             // 数量清空
-            obj.count = 0
+            obj.repairCount = 0
 
             this.ruleForm.lossesInfoList[index] = obj
 
@@ -395,7 +395,7 @@ export default {
         changMoney() {
             let totalAmount = 0
             this.ruleForm.lossesInfoList.map(t => {
-                t.subtotal = Number(t.count || 0) * Number(t.unitPrice || 0)
+                t.subtotal = Number(t.repairCount || 0) * Number(t.unitPrice || 0)
                 totalAmount += t.subtotal || 0
             })
 
@@ -407,6 +407,7 @@ export default {
                 name: '',
                 unitPrice: '',
                 count: '',
+                repairCount:'',
                 unit: '',
                 subtotal: '',
                 remark: '',

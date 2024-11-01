@@ -338,14 +338,14 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope">
               <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.count'" :rules="[
+                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.repairCount'" :rules="[
     {
       required: true,
       message: '单价不能为空',
       trigger: 'blur',
     },
   ]">
-                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" v-model="scope.row.count">
+                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" v-model="scope.row.repairCount">
                 </el-input>
               </el-form-item>
             </template>
@@ -628,7 +628,7 @@ export default {
       // 单价
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unitPrice = obj.unitPrice
       // 数量
-      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].count = 1
+      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].repairCount = 1
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unit = obj.unit
       // 小计
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].subtotal = obj.subtotal
@@ -642,7 +642,7 @@ export default {
     changMoney(v, ywrIndex, ssqdIndex) {
 
       let currentObj = this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex]
-      currentObj.subtotal = Number(currentObj.count) * Number(currentObj.unitPrice)
+      currentObj.subtotal = Number(currentObj.repairCount) * Number(currentObj.unitPrice)
 
       let num = 0
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList.map(t => {
@@ -660,7 +660,7 @@ export default {
       let obj = {
         name: undefined,
         unitPrice: undefined,
-        count: undefined,
+        repairCount: undefined,
         unit: undefined,
         subtotal: undefined,
         remark: undefined,
@@ -730,6 +730,7 @@ export default {
             name: undefined,
             unitPrice: undefined,
             count: undefined,
+            repairCount:undefined,
             unit: undefined,
             subtotal: undefined,
             remark: undefined,
@@ -885,6 +886,7 @@ export default {
                 name: undefined,
                 unitPrice: undefined,
                 count: undefined,
+                repairCount:undefined,
                 unit: undefined,
                 subtotal: undefined,
                 remark: undefined,
