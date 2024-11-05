@@ -350,6 +350,8 @@ export default {
     components: { newTyjl, newHfsqs, newHftzd, newHftzd1, newKyjl, newKyjl1, newPcxy, newPcxy1, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
     data() {
         return {
+            // 是否保存数据 用于切换路赔方式后点在线编辑是否先保存数据
+            isSubmitDoc: false,
             totalCount: 0,
             currentLossesInfoList: [],
             lossesInfoListForm: {
@@ -615,9 +617,11 @@ export default {
                         break;
                 }
 
+                this.isSubmitDoc = true
                 this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
 
                 this.setLossesInfoList()
+
 
             },
         },
@@ -1012,31 +1016,39 @@ export default {
         },
         // 在线编辑函数
         async openDialog({ code, label }) {
-            this.loading = true
-            // 调在线编辑之前  要根据现在选择的赔偿方式去判断是否先保存数据
-            let params = {
-                id: this.ruleForm.id,
-                type: 1,
-                compensationMethod: this.ruleForm.compensationMethod,
-                compensationMethodChild: this.ruleForm.compensationMethodChild,
-                status: 0,
-            }
-            submitDoc(params).then(res => {
-                if (res.code == 200) {
-                    this.title = label;
-                    this.isComp = code.replace('_', '-');
-                    this.dialogVisible = true;
-                    this.loading = false
+            if (this.isSubmitDoc) {
+                this.loading = true
+                // 调在线编辑之前  要根据现在选择的赔偿方式去判断是否先保存数据
+                let params = {
+                    id: this.ruleForm.id,
+                    type: 1,
+                    compensationMethod: this.ruleForm.compensationMethod,
+                    compensationMethodChild: this.ruleForm.compensationMethodChild,
+                    status: 0,
                 }
-            }).catch(err => {
-                this.$message.error(err);
-            })
+                submitDoc(params).then(res => {
+                    if (res.code == 200) {
+                        this.title = label;
+                        this.isComp = code.replace('_', '-');
+                        this.dialogVisible = true;
+                        this.loading = false
+                        this.isSubmitDoc = false
+                    }
+                }).catch(err => {
+                    this.loading = false
+                    this.isSubmitDoc = false
+                    this.$message.error(err);
+                })
+
+                return
+            }
 
 
-            // this.title = label;
-            // this.isComp = code.replace('_', '-');
-            // this.dialogVisible = true;
-            // this.loading = false
+
+            this.title = label;
+            this.isComp = code.replace('_', '-');
+            this.dialogVisible = true;
+            this.loading = false
 
         },
 

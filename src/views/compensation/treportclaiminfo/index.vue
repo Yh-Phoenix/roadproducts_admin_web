@@ -72,7 +72,7 @@
           <div class="title">位置信息</div>
 
 
-          <el-form-item label="事故路段" prop="accidentRoad" >
+          <el-form-item label="事故路段" prop="accidentRoad">
             <el-select class="w_w" @change="changesgld" clearable v-model="ruleForm.accidentRoad" placeholder="请选择">
               <el-option v-for="(item, index) in sgldList" :key="index" :label="item.roadDesc"
                 :value="item.id"></el-option>
@@ -102,7 +102,7 @@
             <br />
             <el-form-item label="匝道名称(方向)" prop="rampCodeId">
               <div style="display: flex">
-                <div class="fiexArr">{{  ruleForm.rampCode }}</div>
+                <div class="fiexArr">{{ ruleForm.rampCode }}</div>
                 <el-select @change="rampCodeChange" class="w_w" v-model="ruleForm.rampCodeId" placeholder="请选择">
                   <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
                     :value="item.id"></el-option>
@@ -240,7 +240,7 @@
 
         <div class="list">
           <div class="title">路产损失清单</div>
-         <!-- <el-row v-if="!isDisabled" style="margin: 0 20px 20px 0; text-align: right"><el-button type="primary"
+          <!-- <el-row v-if="!isDisabled" style="margin: 0 20px 20px 0; text-align: right"><el-button type="primary"
               icon="el-icon-plus" @click="addDomain">新增清单</el-button></el-row>
           <div v-for="(domain, index) in ruleForm.lossesList" :key="index">
             <el-form-item label-width="100px" label="名称" :prop="'lossesList.' + index + '.name'" :rules="{
@@ -910,8 +910,8 @@ export default {
       //  判断是否是从修改按钮进来 如果是 那数据第一次初始化就不要清空 匝道方向数据
       if (this.ruleForm.isEdit) {
         // 如果是第一次从修改按钮进来 需要给rampCodeId赋值 对应匝道的id
-        let rampCodeId = this.rampList.find(t => t.rampCode ==  this.ruleForm.rampCode && t.rampDesc ==  this.ruleForm.rampDesc)?.id
-        this.$set( this.ruleForm, 'rampCodeId', rampCodeId)
+        let rampCodeId = this.rampList.find(t => t.rampCode == this.ruleForm.rampCode && t.rampDesc == this.ruleForm.rampDesc)?.id
+        this.$set(this.ruleForm, 'rampCodeId', rampCodeId)
         this.rampCodeChange(this.ruleForm.rampCodeId)
       } else {
         this.ruleForm.rampCode = "";
@@ -1205,8 +1205,8 @@ export default {
 
       let str = '';
       if (this.ruleForm.isEscape == 0) {
-        str = `${this.ruleForm.accidentTime}许,${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum
-          }${this.ruleForm.vehicleBrand}${vehicleTypeName}行驶至（${road.roadCode + road.roadDesc
+        str = `${this.ruleForm.accidentTime}许,${this.ruleForm.driverName}驾驶${this.ruleForm.vehicleNum || ''
+          }${this.ruleForm.vehicleBrand || ''}${vehicleTypeName || ''}行驶至（${road.roadCode + road.roadDesc
           }-${sgwz}-`;
       } else {
         str = `${this.ruleForm.accidentTime}许,在（${road.roadCode + road.roadDesc
@@ -1277,7 +1277,7 @@ export default {
         arr.push(this.imgsList[i].id);
       }
       params.picUrl = arr.join(",");
-   
+
       // 因为rampCode有些没填的会为 ''  所以改用id
       // params.rampDesc = this.rampList.filter(
       //   (e) => e.id == params.rampCode
