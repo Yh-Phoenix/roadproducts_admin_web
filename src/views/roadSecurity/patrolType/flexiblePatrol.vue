@@ -5,59 +5,95 @@
             <el-form style="width: 90%;" :inline="true" ref="ruleForm" :model="formInline">
                 <el-row>
 
-                    <el-form-item label="" prop="companyId">
-                        <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称"
-                            @change="deptTreeChange">
-                            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                                :value="item.deptId"></el-option>
-                        </el-select>
-                    </el-form-item>
-                    <el-form-item label="" prop="orgId">
-                        <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey"
-                            :options="orgList" @change="handleChange" :props="{ value: 'id' }"
-                            ref="cascader"></el-cascader>
-                    </el-form-item>
+                    <el-col :span="3">
 
-                    <el-form-item label="" prop="patrolRoadId">
-                        <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择巡查路段">
-                            <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc"
-                                :value="item.id"></el-option>
-                        </el-select>
-                    </el-form-item>
+                        <el-form-item label="" prop="companyId">
+                            <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称"
+                                @change="deptTreeChange">
+                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                    :value="item.deptId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
 
-                    <el-form-item label="" prop="optReturn">
-                        <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
-                    </el-form-item>
+                    <el-col :span="3">
 
-                    <el-form-item label="" prop="status">
-                        <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
-                            <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
-                                :value="item.dictValue"></el-option>
-                        </el-select>
-                    </el-form-item>
+                        <el-form-item label="" prop="orgId">
+                            <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey"
+                                :options="orgList" @change="handleChange" :props="{ value: 'id' }"
+                                ref="cascader"></el-cascader>
+                        </el-form-item>
+                    </el-col>
+
+                    <el-col :span="3">
+
+                        <el-form-item label="" prop="patrolRoadId">
+                            <el-select v-model="formInline.patrolRoadId" clearable placeholder="请选择巡查路段">
+                                <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc"
+                                    :value="item.id"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+
+                    <el-col :span="3">
+                        <el-form-item label="" prop="optReturn">
+                            <el-input v-model="formInline.patrolNub" placeholder="请输入巡查车号"></el-input>
+                        </el-form-item>
+                    </el-col>
+
+                    <el-col :span="3">
+
+                        <el-form-item label="" prop="status">
+                            <el-select v-model="formInline.status" clearable placeholder="请选择任务状态"
+                                @change="statusChange">
+                                <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
+                                    :value="item.dictValue"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+
+                    <el-col :span="3">
+
+                        <el-form-item label="" prop="userId">
+                            <el-select v-model="formInline.userId" clearable placeholder="请选择巡查人员"
+                                @change="statusChange">
+                                <el-option v-for="item in userInfoList" :key="item.nickName" :label="item.nickName"
+                                    :value="item.userId"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+
+                    <!-- <el-form-item label="创建时间" prop="">
+
+    <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+        style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime" type="datetime"
+        placeholder="开始日期">
+    </el-date-picker>
+    <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+        style="width: 150px;margin-right: 8px;" v-model="formInline.createEndTime" type="datetime"
+        placeholder="结束日期">
+    </el-date-picker>
+
+</el-form-item> -->
 
 
-                    <el-form-item label="" prop="userId">
-                        <el-select v-model="formInline.userId" clearable placeholder="请选择巡查人员" @change="statusChange">
-                            <el-option v-for="item in userInfoList" :key="item.nickName" :label="item.nickName"
-                                :value="item.userId"></el-option>
-                        </el-select>
-                    </el-form-item>
+                    <el-col :span="12">
+                        <el-form-item label="巡查时间" prop="xcdate">
+                            <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
+                            <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
+                            <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-                    <el-form-item label="创建时间" prop="">
+                            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
+                                style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="date"
+                                placeholder="开始日期">
+                            </el-date-picker>
+                            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
+                                style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="date"
+                                placeholder="结束日期">
+                            </el-date-picker>
 
-                        <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-                            style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime" type="datetime"
-                            placeholder="开始日期">
-                        </el-date-picker>
-                        <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-                            style="width: 150px;margin-right: 8px;" v-model="formInline.createEndTime" type="datetime"
-                            placeholder="结束日期">
-                        </el-date-picker>
-
-                    </el-form-item>
-
-
+                        </el-form-item>
+                    </el-col>
 
 
                 </el-row>
@@ -155,6 +191,7 @@
 
 </template>
 <script>
+import moment from "moment";
 import {
     gettVehicleInfo,
     getMainRoadInfoList,
