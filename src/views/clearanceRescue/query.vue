@@ -297,42 +297,78 @@
         <!-- 发票弹窗 -->
         <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
 
-          <el-form ref="form" style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;"
-            :model="form" label-width="120px">
+          <div style="display: flex;justify-content: flex-end">
+            <el-button type="primary" size="mini" @click="addInvoiceFn">添加</el-button>
+          </div>
 
-            <el-form-item label="被清障车牌号" prop="bRescueLicensePlate" :rules="rules.bRescueLicensePlate">
-              <el-select v-model="form.bRescueLicensePlate" placeholder="请选择车牌号">
-                <el-option v-for="item in bRescueLicensePlateList" :key="item" :label="item" :value="item">
-                </el-option>
-              </el-select>
-            </el-form-item>
+          <el-form ref="formList" :model="formList" label-width="120px">
 
-            <el-form-item label="发票号" prop="invoiceNum" :rules="rules.invoiceNum">
-              <el-input v-model="form.invoiceNum" placeholder="请输入发票号"></el-input>
-            </el-form-item>
-            <el-form-item label="开票时间" prop="invoiceTime" :rules="rules.invoiceTime">
-              <el-date-picker v-model="form.invoiceTime" type="datetime" placeholder="请选择开票时间"
-                value-format="yyyy-MM-dd HH:mm" />
-            </el-form-item>
-            <el-form-item label="发票金额" prop="invoiceAmount" :rules="rules.invoiceAmount">
-              <el-input v-model="form.invoiceAmount" placeholder="请输入金额"></el-input>
-            </el-form-item>
+            <div
+              style="box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px 15px; margin-top: 15px;position: relative;"
+              v-for="(form, index) in formList.childList" :key="form.fpId">
 
-            <el-form-item label="状态" prop="status">
-              <el-radio :disabled="form.disabledRadio" v-model="form.status" label="0">未开票</el-radio>
-              <el-radio :disabled="form.disabledRadio" v-model="form.status" label="1">已开票</el-radio>
-            </el-form-item>
+              <div v-if="formList.childList.length != 1" class="del_invoice"
+                style="position: absolute;right: 8px;top: 8px;cursor: pointer;">
+                <i class="el-icon-close" @click="delInvoice(form)"></i>
+              </div>
 
-            <el-form-item v-show="form.status == 1" label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
-              <upload v-model="form.invoicePic" :filesList="filesList" @returnRes="_returnRes($event)"
-                @returnResDel="_returnResDel($event)" />
-            </el-form-item>
+              <el-form-item label="被清障车牌号" :prop="'childList.' + index + '.bRescueLicensePlate'" :rules="[
+      {
+        required: true,
+        message: '被清障车牌号不能为空',
+        trigger: 'blur',
+      },
+    ]">
+                <el-select v-model="form.bRescueLicensePlate" placeholder="请选择车牌号">
+                  <el-option v-for="item in bRescueLicensePlateList" :key="item" :label="item" :value="item">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+
+              <el-form-item label="发票号" :prop="'childList.' + index + '.invoiceNum'" :rules="[
+      {
+        required: true,
+        message: '发票号不能为空',
+        trigger: 'blur',
+      },
+    ]">
+                <el-input v-model="form.invoiceNum" placeholder="请输入发票号"></el-input>
+              </el-form-item>
+              <el-form-item label="开票时间" :prop="'childList.' + index + '.invoiceTime'" :rules="[
+      {
+        required: true,
+        message: '开票时间不能为空',
+        trigger: 'blur',
+      },
+    ]">
+                <el-date-picker v-model="form.invoiceTime" type="datetime" placeholder="请选择开票时间"
+                  value-format="yyyy-MM-dd HH:mm" />
+              </el-form-item>
+              <el-form-item label="发票金额" :prop="'childList.' + index + '.invoiceAmount'" :rules="[
+      {
+        required: true,
+        message: '发票金额不能为空',
+        trigger: 'blur',
+      },
+    ]">
+                <el-input v-model="form.invoiceAmount" placeholder="请输入金额"></el-input>
+              </el-form-item>
+
+              <el-form-item label="状态" prop="status">
+                <el-radio :disabled="form.disabledRadio" v-model="form.status" label="0">未开票</el-radio>
+                <el-radio :disabled="form.disabledRadio" v-model="form.status" label="1">已开票</el-radio>
+              </el-form-item>
+
+              <el-form-item v-show="form.status == 1" label="发票照片" prop="invoicePic" :rules="rules.invoicePic">
+                <upload :isChange="true" :different="form.fpId" v-model="form.invoicePic" :filesList="form.filesList"
+                  @returnRes="_returnRes($event)" @returnResDel="_returnResDel($event)" />
+              </el-form-item>
 
 
-            <el-form-item label="备注：" prop="remark">
-              <el-input v-model="form.remark" type="textarea" placeholder="请输入" />
-            </el-form-item>
-
+              <el-form-item label="备注：" prop="remark">
+                <el-input v-model="form.remark" type="textarea" placeholder="请输入" />
+              </el-form-item>
+            </div>
 
           </el-form>
 
@@ -653,8 +689,8 @@ import moment from 'moment'
 import MonthReport from './MonthReport/newMothReport.vue'
 // import MonthReport from './MonthReport/index.vue'
 import Daily from "./MonthReport/daily.vue";
-import ClearDetailed from "./MonthReport/clearDetailed.vue";
-
+import ClearDetailed from './MonthReport/clearDetailed.vue'
+import { uuid, deepClone } from '@/utils/utils';
 export default {
 
   // dicts: ["qzjy_qzlx"],
@@ -787,15 +823,20 @@ export default {
       // 是否展示窗口
       dialogFormVisible: false,
       // 发票数据
-      form: {
-        status: "1",
-        bRescueLicensePlate: '',
-        invoiceNum: '',
-        invoiceTime: '',
-        invoiceAmount: '',
-        remark: '',
-        // 单选框是否禁用
-        disabledRadio: false,
+      formList: {
+        childList: [{
+          status: "1",
+          bRescueLicensePlate: '',
+          invoiceNum: '',
+          invoiceTime: '',
+          invoiceAmount: '',
+          remark: '',
+          // 单选框是否禁用
+          disabledRadio: false,
+          fpId: Date.now(),
+          imgsList: [],
+          filesList: []
+        }]
       },
       imgsList: [],
       filesList: [],
@@ -1069,6 +1110,29 @@ export default {
   },
   methods: {
 
+    // 添加多个发票
+    addInvoiceFn() {
+      let obj = {
+        status: "1",
+        bRescueLicensePlate: '',
+        invoiceNum: '',
+        invoiceTime: '',
+        invoiceAmount: '',
+        remark: '',
+        // 单选框是否禁用
+        disabledRadio: false,
+        fpId: uuid(),
+        imgsList: [],
+        filesList: []
+      }
+      this.formList.childList.push(obj)
+    },
+
+    // 删除某个发票
+    delInvoice(row) {
+      this.formList.childList = this.formList.childList.filter(t => t.fpId != row.fpId)
+    },
+
     footerMethod() {
       // 接收二维数组
       return this.footerData
@@ -1270,11 +1334,23 @@ export default {
         name: row.fileName,
         attachId: row.id,
         fileUrl: row.fileUrl,
+        id: row.id
       };
-      this.imgsList.push(obj);
+      // this.imgsList.push(obj);
+      this.formList.childList.map(t => {
+        if (t.fpId == row.different) {
+          t.imgsList.push(obj)
+        }
+      })
     },
-    _returnResDel(items) {
-      this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
+    _returnResDel(row) {
+      let items = { ...row, ...row.response?.data }
+      this.formList.childList.map(t => {
+        if (t.fpId == items.different) {
+          t.imgsList = t.imgsList.filter(img => img.id != items.id)
+        }
+      })
+      // this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
     },
     // 取消
     toDel(row) {
@@ -1314,39 +1390,55 @@ export default {
     },
     // 添加发票
     async handleSave() {
-      let param = { ...this.form }
-      // let { data } = await invoiceInfo(param.id)
-      // console.log(data);
-      // return
+      this.$refs['formList'].validate(async (valid) => {
+        if (valid) {
+          this.param.childList = []
+
+          this.formList.childList.map(invoice => {
+            let param = deepClone(invoice)
+
+            // let { data } = await invoiceInfo(param.id)
+            // console.log(data);
+            // return
 
 
-      // 处理图片和图片id
-      if (this.imgsList.length > 0) {
-        param.invoicePic = this.imgsList.map(t => t.attachId).join(',')
-        // 由于传id后端不处理了 所以也得传图片列表
-        param.picList = this.imgsList.map(t => {
-          t.fileName = t.name
-          t.id = t.attachId
-          t.fileUrl = t.fileUrl
-          return t
-        })
+            // 处理图片和图片id
+            if (param.imgsList?.length > 0) {
+              param.invoicePic = param.imgsList.map(t => t.attachId).join(',')
 
-      }
+              // 由于传id后端不处理了 所以也得传图片列表
+              param.picList = param.imgsList.map(t => {
+                t.fileName = t.name
+                t.id = t.attachId
+                t.fileUrl = t.fileUrl
+                return t
+              })
 
-      this.param.childList = this.param.childList || []
-      this.param.childList.push(param)
-      this.param.childList = this.param.childList.filter(i =>i.status != 0)
-      let res = await addInvoice(this.param)
-      if (res.code == 200) {
-        this.$message.success('操作成功！')
-        this.dialogFormVisible = false
-        this.resetForm('form')
-        this.imgsList = []
-        this.filesList = []
-        setTimeout(() => {
-          this.getData()
-        }, 1000)
-      }
+
+            }
+
+            delete param.fpId
+            delete param.imgsList
+
+            this.param.childList.push(param)
+            // this.param.childList = this.param.childList.filter(i => i.status != 0)
+          })
+
+          let res = await addInvoice(this.param)
+          if (res.code == 200) {
+            this.$message.success('操作成功！')
+            this.dialogFormVisible = false
+            // this.resetForm('formList')
+            this.imgsList = []
+            this.filesList = []
+
+            this.getData()
+            // setTimeout(() => {
+            //   this.getData()
+            // }, 1000)
+          }
+        }
+      })
     },
     // 回访
     toEdit(data) {
@@ -1362,6 +1454,43 @@ export default {
     handleInvoicing(data) {
       // 存储开票详情
       this.param = data.clearanceRescueInvoice
+      if (this.param?.childList?.length > 0) {
+        this.formList.childList = this.param.childList.map(t => {
+          t.fpId = uuid()
+          // 默认值
+          t.imgsList = []
+          t.filesList = []
+          t.imgsList = t?.picList?.map(img => {
+            img.url = process.env.VUE_APP_BASE_API + img.fileUrl
+            img.attachId = img.id
+            return img
+          })
+          t.filesList = t?.picList?.map(img => {
+            img.url = process.env.VUE_APP_BASE_API + img.fileUrl
+            img.attachId = img.id
+            return img
+          })
+          t.status = t.status ? String(t.status) : '0'
+          return t
+        })
+
+      } else {
+        this.formList = {
+          childList: [{
+            status: "1",
+            bRescueLicensePlate: '',
+            invoiceNum: '',
+            invoiceTime: '',
+            invoiceAmount: '',
+            remark: '',
+            // 单选框是否禁用
+            disabledRadio: false,
+            fpId: Date.now(),
+            imgsList: [],
+            filesList: []
+          }]
+        }
+      }
       this.dialogFormVisible = true
       this.bRescueLicensePlateList = data?.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
     },
