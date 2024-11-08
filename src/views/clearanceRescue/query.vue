@@ -1402,6 +1402,8 @@ export default {
             // return
 
 
+            param.invoicePic = ''
+            param.picList = []
             // 处理图片和图片id
             if (param.imgsList?.length > 0) {
               param.invoicePic = param.imgsList.map(t => t.attachId).join(',')
@@ -1411,14 +1413,14 @@ export default {
                 t.fileName = t.name
                 t.id = t.attachId
                 t.fileUrl = t.fileUrl
-                return t
+                return deepClone(t)
               })
 
 
             }
 
-            delete param.fpId
-            delete param.imgsList
+            // delete param.fpId
+            // delete param.imgsList
 
             this.param.childList.push(param)
             // this.param.childList = this.param.childList.filter(i => i.status != 0)
