@@ -759,11 +759,7 @@ export default {
     //事故时间-如果当前日期超过2号 就不能选之前的时间
     disabledDate(date) {
       let today = new Date();
-      if (this.ruleForm.status == 1) {
-        today = new Date(this.ruleForm);
-      }
       today.setHours(0, 0, 0, 0); // 去掉时间部分，只比较日期
-
       // 获取当月2号
       const secondDayOfCurrentMonth = new Date(today.getFullYear(), today.getMonth(), 2);
       //禁用5月

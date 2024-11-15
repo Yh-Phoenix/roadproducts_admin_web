@@ -1118,9 +1118,7 @@ export default {
       this.detailInfo = res.data;
 
 
-      // 判断该车辆是否有轨迹
-      const trackList = await searchStory({ vehicleNum: res.data.patrolNub, relationId: res.data.id, type: "1", pageSize: 100 })
-      if (trackList.rows.length > 0) this.hasTrack = true
+
 
       // <存在的问题:工单回退了重新跑 有时候nodelist里面的数据没有清空 所以需要根据childList外层字段判断有没有该类型
       // 要展示的数据集合
@@ -1239,6 +1237,13 @@ export default {
       this.detailInfo.patrolRoad = arr.join(",");
 
       this.oldData = this.detailInfo?.childList?.[0];
+
+      if (this.detailInfo.status == 3 || this.detailInfo.status == 4) {
+        // 判断该车辆是否有轨迹
+        const trackList = await searchStory({ vehicleNum: res.data.patrolNub, relationId: res.data.id, type: "1", pageSize: 100 })
+        if (trackList.rows.length > 0) this.hasTrack = true
+      }
+
     },
     handleType(type) {
       this.param.status = type;
