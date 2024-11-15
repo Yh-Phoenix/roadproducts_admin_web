@@ -156,7 +156,9 @@
 
                     <template #label="{ row }">
                         <div class="doc_label">
-                            <span :class="{ 'required': !['lpqd', 'new_hftzd', 'new_hftzd1'].includes(row.code) }">{{
+                            <!-- 2024-11-15 自行恢复文书都改成非必填 -->
+                            <span
+                                :class="{ 'required': (ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd', 'new_hftzd1'].includes(row.code) }">{{
         row.label }}</span>
                         </div>
                     </template>
@@ -966,7 +968,8 @@ export default {
 
         // 提交
         async submitFn(status = undefined) {
-            if (status == 1 && !this.verifySub()) {
+            // <!-- 2024-11-15 自行恢复文书都改成非必填 -->
+            if (this.ruleForm.compensationMethod != 2 && this.ruleForm.compensationMethodChild != 2 && status == 1 && !this.verifySub()) {
                 this.$message.warning('请将文书填报完毕')
                 return
             }
