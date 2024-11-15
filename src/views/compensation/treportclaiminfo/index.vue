@@ -691,6 +691,7 @@ export default {
   },
   methods: {
 
+    // 路产损失清单是否可修改
     setLossesInfoList(time) {
       // 如果有补录权限 就不需要判断 直接放开可选
       if (this.isHasPermi) {
@@ -711,7 +712,10 @@ export default {
 
     //事故时间-如果当前日期超过2号 就不能选之前的时间
     disabledDate(date) {
-      const today = new Date();
+      let today = new Date();
+      if (this.ruleForm.status == 1) {
+        today = new Date(this.ruleForm);
+      }
       today.setHours(0, 0, 0, 0); // 去掉时间部分，只比较日期
 
       // 获取当月2号
@@ -721,10 +725,17 @@ export default {
       //   return true
       // }
 
-      // isHasPermi：是否有补录权限   当天日期是否小于3号
+      // 2024-11-15新增:如果工单是待修改状态就不能用isHasPermi来判断是否有权限
+      if (this.ruleForm.status == 1) {
+        // 只能修改本月的数据
+        return date.getMonth() != new Date(this.ruleForm.accidentTime).getMonth()
+      }
+
+      // isHasPermi：是否有补录权限   当天日期是否小于3号   
       if (this.isHasPermi || today.getDate() < 3) {
         return false
       }
+
 
       // 如果今天是每月2号及以后，则禁用今天之前的所有日期
       if (today.getFullYear() > date.getFullYear() || today.getMonth() > date.getMonth()) {
@@ -747,7 +758,7 @@ export default {
 
       let obj = this.companyList.find(t => t.deptId == v)
 
-      this.ruleForm.companyDesc = obj.deptName
+      this.ruleForm.companyDesc = obj?.deptName || ''
 
       const res1 = await getDepartmentList(v);
       this.DWList = res1.data || [];
@@ -956,6 +967,12 @@ export default {
     async getEditData() {
       const res = await detailTReportClaimInfo(this.$route.query.id);
       // console.log(res.data);
+      // 如果工单是待改正的 需要放开给他们修改
+      if (res.data.status == 1) {
+        this.isHasPermi = true;
+        // 需要请求公司列表数据
+        this.getDataList();
+      }
 
       // 判断是否可以修改路产损失清单
       this.setLossesInfoList(res.data.accidentTime)
@@ -969,6 +986,8 @@ export default {
       res.data.companyId = res.data.companyId && Number(res.data.companyId)
       res.data.orgId = res.data.orgId && Number(res.data.orgId)
       res.data.accidentLocationType = res.data.accidentLocationType && String(res.data.accidentLocationType)
+
+
 
 
       this.$nextTick(() => {
@@ -1169,7 +1188,7 @@ export default {
         arr.push(this.imgsList[i].id);
       }
       params.picUrl = arr.join(",");
-   
+
       // 因为rampCode有些没填的会为 ''  所以改用id
       params.rampDesc = this.rampList.filter(
         (e) => e.id == params.rampCode
