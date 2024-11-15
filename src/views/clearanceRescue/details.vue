@@ -128,9 +128,10 @@
                 </el-row>
                 <el-row v-if="detailInfo.departureDelayTimeDesc">
                   <el-col>
-                    <div class="tb_item" >
+                    <div class="tb_item">
                       <div class="left">出发延误时间说明:</div>
-                      <div class="right" :title="detailInfo.departureDelayTimeDesc">{{ detailInfo.departureDelayTimeDesc }}</div>
+                      <div class="right" :title="detailInfo.departureDelayTimeDesc">{{ detailInfo.departureDelayTimeDesc
+                        }}</div>
                     </div>
                   </el-col>
                 </el-row>
@@ -1268,9 +1269,7 @@ export default {
         }
 
       })
-      // 判断该车辆是否有轨迹
-      const trackList = await searchStory({ vehicleNum: res.data.wreckerNumber , relationId: res.data.id, type: "2", pageSize: 100 })
-      if (trackList.rows.length > 0) this.hasTrack = true
+
 
       // console.log(this.clearRecord);
 
@@ -1359,6 +1358,9 @@ export default {
         this.stepList[5 + sss].status = 'finish'
         this.active = 6
       }
+      // 判断该车辆是否有轨迹
+      const trackList = await searchStory({ vehicleNum: res.data.wreckerNumber, relationId: res.data.id, type: "2", pageSize: 100 })
+      if (trackList.rows.length > 0) this.hasTrack = true
     },
     setRenTxt(v, ls) {
       // console.log(v, ls)
