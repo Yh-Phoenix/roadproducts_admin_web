@@ -1,4 +1,4 @@
-  <!-- 主要线路列表 -->
+<!-- 主要线路列表 -->
 <template>
   <div>
     <!-- 表格数据 -->
@@ -11,17 +11,19 @@
 
       <slot></slot>
       <el-row style="padding: 40px 0 20px;">
-        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
-          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+        <el-button v-if="$store.state.user.userInfo.admin" @click="setAdd" icon="el-icon-plus" type="primary"
+          >新增</el-button>
       </el-row>
       <!-- <el-divider></el-divider> -->
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
         class="mytable-scrollbar">
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
+          <el-button type="text" @click="handleDetail(row)"
+            v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)" v-if="removeList.includes('1')" v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          <el-button type="text" @click="handleDel(row)" v-if="removeList.includes('1')"
+            v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
         </template>
       </vxe-grid>
     </div>
@@ -31,7 +33,7 @@
 </template>
 
 <script>
-import { reqRoadTypeList, reqMainRoadInfoDel,mainRoadInfoQuery } from "@/api/propertyInfo";
+import { reqRoadTypeList, reqMainRoadInfoDel, mainRoadInfoQuery } from "@/api/propertyInfo";
 const detailsDialog = () => import("./details");
 export default {
   inject: ['showRemoveList'],
@@ -39,7 +41,7 @@ export default {
     // 是否显示删除按钮
     removeList() {
       return this.showRemoveList()
-    }
+    },
   },
   components: { detailsDialog },
   props: {
@@ -140,10 +142,9 @@ export default {
           align: "center",
         },
       ],
-      typeList: []
+      typeList: [],
     };
   },
-
   created() {
     this.typeList = this.list
     this.roadTypeName = this.list[0]?.label
@@ -152,6 +153,7 @@ export default {
     this.formInline.relationId = this.list[0]?.id
     // console.log(this.list);
     this.getData();
+
 
   },
   methods: {
