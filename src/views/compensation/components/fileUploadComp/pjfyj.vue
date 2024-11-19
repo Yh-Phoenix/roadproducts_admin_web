@@ -4,7 +4,7 @@
     <section class="section_card">
       <div class="title">
         <span>当事人证件信息</span>
-        <div class="add_table" @click="innersAdd">添加</div>
+        <!-- <div class="add_table" @click="innersAdd">添加</div> -->
       </div>
 
       <el-form :model="ruleForm" :rules="rules" label-width="120px" ref="ruleForm">

@@ -120,8 +120,8 @@
       <section class="section_card" v-for="(t, index) in ruleForm.ywrPersonList" :key="t.lossesInfoId">
         <div class="title table_title">
           <span>赔偿义务人{{ index + 1 }}</span>
-          <div v-if="index == 0" class="add_table " style="width: 80px;" @click="ywrPersonListAdd">新增义务人</div>
-          <div v-else class="add_table " @click="ywrPersonListDel(t.lossesInfoId)">删除</div>
+          <!-- <div v-if="index == 0" class="add_table " style="width: 80px;" @click="ywrPersonListAdd">新增义务人</div>
+          <div v-else class="add_table " @click="ywrPersonListDel(t.lossesInfoId)">删除</div> -->
 
         </div>
 

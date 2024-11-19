@@ -28,8 +28,8 @@
         <div v-for="(item, index) in ruleForm.inners" :key="item.dsr.id + index">
           <div class="title second_title">
             <span>当事人</span>
-            <div v-if="index == 0" class="add_table" @click="dsrAdd">添加</div>
-            <div v-else class="add_table" @click="dsrDel(item.dsr.id)">删除</div>
+            <!-- <div v-if="index == 0" class="add_table" @click="dsrAdd">添加</div>
+            <div v-else class="add_table" @click="dsrDel(item.dsr.id)">删除</div> -->
           </div>
 
           <div class="card" style="padding-right: 15px;">
