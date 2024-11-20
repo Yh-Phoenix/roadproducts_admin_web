@@ -21,7 +21,7 @@
 
             <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadId">
-                <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                <el-select filterable v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
                   <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
                     :value="item.id"></el-option>
                 </el-select>
@@ -509,7 +509,7 @@ export default {
       let mod = this.reqUrl == "add" ? "post" : "put";
 
       for (let i = 0; i < this.roadList.length; i++) {
-        if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
+        if (this.ruleForm.roadId == this.roadList[i].id) {
           this.ruleForm.roadDesc = this.roadList[i].roadDesc;
           break;
         }

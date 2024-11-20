@@ -13,7 +13,7 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadDesc">
-                <el-select v-model="ruleForm.roadDesc" clearable placeholder="请选择" @change="setInitPage">
+                <el-select filterable v-model="ruleForm.roadDesc" clearable placeholder="请选择" @change="setInitPage">
                   <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
                     :value="item.id"></el-option>
                 </el-select>
