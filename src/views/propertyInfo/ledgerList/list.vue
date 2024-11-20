@@ -38,7 +38,7 @@
             </el-form-item>
 
             <el-form-item label="路产保护中队" prop="orgId"
-              v-if="!['主线路段', '非主线路段', '附属设施'].includes(formInline.roadTypeCode)">
+              v-if="!['主线路段', '附属设施'].includes(formInline.roadTypeCode)">
               <el-cascader v-model="formInline.orgId" ref="cascader" popper-class="cascader" :key="cascaderKey"
                 :disabled="!DWList" :options="DWList" @change="handleChange"
                 :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
