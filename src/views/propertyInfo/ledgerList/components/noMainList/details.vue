@@ -509,7 +509,7 @@ export default {
       let mod = this.reqUrl == "add" ? "post" : "put";
 
       for (let i = 0; i < this.roadList.length; i++) {
-        if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
+        if (this.ruleForm.roadId == this.roadList[i].id) {
           this.ruleForm.roadDesc = this.roadList[i].roadDesc;
           break;
         }
