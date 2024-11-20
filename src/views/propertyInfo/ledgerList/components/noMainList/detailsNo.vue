@@ -110,7 +110,7 @@
 import { getDeptList, getDictList, getDeptListByUser, getDepartmentTree } from "@/api/common.js";
 import {
   reqUnMainLinkInfoAdd,
-  reqRoadTypeList,
+  mainRoadInfoQuery,
   reqUnMainLinkInfoInfo,
   getUnMainLinkInfo
 } from "@/api/propertyInfo";
@@ -299,7 +299,7 @@ export default {
         pageSize: 99,
         // relationId: this.ruleForm.relationId
       };
-      const res = await reqRoadTypeList(param);
+      const res = await mainRoadInfoQuery(param);
       this.roadList = res.rows;
       // console.log(res.rows);
 
@@ -408,7 +408,7 @@ export default {
         // relationId: this.ruleForm.relationId
 
       };
-      const res1 = await reqRoadTypeList(param);
+      const res1 = await mainRoadInfoQuery(param);
       this.roadList = res1.rows;
 
       this.roadList.map(t => {
@@ -435,7 +435,7 @@ export default {
         pageSize: 99,
         companyId: e,
       };
-      const res2 = await reqRoadTypeList(param);
+      const res2 = await mainRoadInfoQuery(param);
       this.roadList = res2.rows;
 
     },
