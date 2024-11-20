@@ -72,7 +72,7 @@
 
               <el-col :span="9">
                 <el-form-item label="路段名称">
-                  <el-select v-model="ruleForm.roadId" clearable placeholder="选择路段" @change="ldSelect">
+                  <el-select filterable v-model="ruleForm.roadId" clearable placeholder="选择路段" @change="ldSelect">
                     <el-option v-for="(item, index) in roadList" :key="item.id + index" :label="item.roadDesc"
                       :value="item.id"></el-option>
                   </el-select>

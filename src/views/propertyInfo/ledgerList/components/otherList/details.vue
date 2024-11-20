@@ -28,7 +28,7 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadId">
-                <el-select v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                <el-select filterable v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
                   <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
                     :value="item.id"></el-option>
                 </el-select>
