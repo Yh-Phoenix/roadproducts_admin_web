@@ -132,6 +132,10 @@
             <div class="card" v-if="ruleForm.compensationMethod == 3">
                 <div class="title">路产损失清单</div>
                 <div style="padding: 0 25px 25px">
+                    <el-row>
+                        <el-button style="margin: 10px 0" size="small" type="primary" @click="handleDC">导出清单
+                        </el-button>
+                    </el-row>
                     <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
                         :columns="lossesColumns" :data="lossesInfoData" showFooter :footerMethod="footerMethod">
 
@@ -141,6 +145,10 @@
             <div class="card" v-else>
                 <div class="title">路产损失清单</div>
                 <div style="padding: 0 25px 25px">
+                    <el-row>
+                        <el-button style="margin: 10px 0" size="small" type="primary" @click="handleDC">导出清单
+                        </el-button>
+                    </el-row>
                     <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns"
                         :data="ruleForm.lossesInfoList" showFooter :footerMethod="footerMethod">
                     </vxe-grid>
@@ -1083,6 +1091,14 @@ export default {
     },
 
     methods: {
+
+        async handleDC() {
+            this.downloadGet(
+                `/roadProducts/tReportClaimInfo/exportLossesInfo/${this.$route.query.id}`,
+                `路产损失清单_${new Date().getTime()}.xlsx`
+            );
+        },
+
         setLossesInfoData() {
             let arr = []
             arr = this.ruleForm.isRecover == 0 ? this.ruleForm.paymentLosses : this.ruleForm.isRecover == 1 ? this.ruleForm.selfRecoverLosses : []

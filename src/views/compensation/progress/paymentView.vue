@@ -2,9 +2,9 @@
 <template>
   <div class="completion_view" v-loading="loading">
 
-    <div class="push_notifications_btn">
+    <!-- <div class="push_notifications_btn">
       <el-button type="primary" size="small" @click="pushWorkOrder">推送</el-button>
-    </div>
+    </div> -->
 
     <div class="card">
       <div class="title">处理人信息</div>
@@ -101,14 +101,14 @@
             元
           </div>
         </el-col>
-        <el-col :span="6">
+        <!-- <el-col :span="6">
           辖区对应执法队:
           <el-select v-model="currentLawEnforcementAgency" @change="lawEnforcementAgencyChange" clearable
             placeholder="请选择辖区对应执法队">
             <el-option v-for="(item, index) in lawEnforcementAgencyList" :key="index" :label="item.label"
               :value="item.value"></el-option>
           </el-select>
-        </el-col>
+        </el-col> -->
 
       </el-row>
       <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
@@ -161,7 +161,7 @@
               </el-col>
 
               <el-col :span="8">
-                <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)">在线编辑</span>
+                <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)" v-if="!['new_wts'].includes(row.code)">在线编辑</span>
               </el-col>
 
               <el-col :span="8">
@@ -229,7 +229,7 @@
 
     <el-dialog class="process_orders_dialog" :title="title" :visible.sync="dialogVisible" width="70%"
       :close-on-click-modal="false">
-      <component :show="dialogVisible" @close="closeDialog" :deptId="currentCompanyId" :is="isComp"></component>
+      <component  :show="dialogVisible" @close="closeDialog" :deptId="currentCompanyId" :is="isComp"></component>
     </el-dialog>
 
   </div>
@@ -318,6 +318,12 @@ export default {
           state: 0,
           fileList: []
         },
+        // {
+        //   code: "new_wts",
+        //   label: "委托文书",
+        //   state: 0,
+        //   fileList: []
+        // },
       ],
 
 
@@ -604,7 +610,7 @@ export default {
           });
         }
       }
-      this.getLawEnforcementAgency(this.ruleForm.orgId)
+      // this.getLawEnforcementAgency(this.ruleForm.orgId)
 
       //   处理清单总计
       let num = 0;
@@ -733,8 +739,8 @@ export default {
 
   .push_notifications_btn {
     position: fixed;
-    right: 15px;
-    top: 100px;
+    right: 20px;
+    top: 105px;
     z-index: 999;
   }
 
