@@ -2,9 +2,9 @@
 <template>
   <div class="completion_view" v-loading="loading">
 
-    <!-- <div class="push_notifications_btn">
+    <div class="push_notifications_btn">
       <el-button type="primary" size="small" @click="pushWorkOrder">推送</el-button>
-    </div> -->
+    </div>
 
     <div class="card">
       <div class="title">处理人信息</div>
@@ -101,13 +101,14 @@
             元
           </div>
         </el-col>
-        <!-- <el-col :span="6">
+        <el-col :span="6">
           辖区对应执法队:
-          <el-select v-model="currentLawEnforcementAgency" @change="lawEnforcementAgencyChange"  clearable placeholder="请选择辖区对应执法队">
-            <el-option v-for="(item,index) in lawEnforcementAgencyList" :key="index" :label="item.label"
+          <el-select v-model="currentLawEnforcementAgency" @change="lawEnforcementAgencyChange" clearable
+            placeholder="请选择辖区对应执法队">
+            <el-option v-for="(item, index) in lawEnforcementAgencyList" :key="index" :label="item.label"
               :value="item.value"></el-option>
           </el-select>
-        </el-col> -->
+        </el-col>
 
       </el-row>
       <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
@@ -259,7 +260,7 @@ export default {
   components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
-      currentLawEnforcementAgency:'',
+      currentLawEnforcementAgency: '',
       lawEnforcementAgencyList: [],
       // 在线编辑用来展示的组件
       isComp: '',
@@ -388,13 +389,14 @@ export default {
   methods: {
 
     // 选择执法机构
-    lawEnforcementAgencyChange(e){
+    lawEnforcementAgencyChange(e) {
       this.ruleForm.jfzd = ''
       this.ruleForm.jfdd = ''
       if (e) {
-       this.ruleForm.jfzd = e.split('支队')[0] + '支队'
-       this.ruleForm.jfdd = e.split('支队')[1]
+        this.ruleForm.jfzd = e.split('支队')[0] + '支队'
+        this.ruleForm.jfdd = e.split('支队')[1]
       }
+
     },
 
     // 获取执法机构
@@ -411,20 +413,39 @@ export default {
           }
         })
       }
-      console.log(this.lawEnforcementAgencyList);
 
     },
 
     // 推送工单
     pushWorkOrder() {
-      axios({
-        method: "get",
-        headers: { Authorization: "Bearer " + getToken() },
-        url:
-          process.env.VUE_APP_BASE_API +
-          `/roadProducts/tReportClaimInfo/pushWorkOrder/${this.ruleForm.businessId}`,
+      if (!this.currentLawEnforcementAgency) {
+        this.$message.warning('请选择辖区对应执法队')
+        return
+      }
+      this.loading = true
+      submitDoc({
+        id: this.ruleForm.id,
+        // 1-路赔办结、2-路赔缴费、3-路赔验收
+        type: 2,
+        status:'0',
+        doc: this.ruleForm.doc,
+        claimAmount: this.ruleForm.claimAmount,
+        receivedAmount: this.ruleForm.receivedAmount,
+        unreceivedAmount: this.ruleForm.unreceivedAmount,
+        notPayoutReason: this.ruleForm.notPayoutReason,
+        jfdd: this.ruleForm.jfdd || '',
+        jfzd: this.ruleForm.jfzd || '',
       }).then(res => {
-        console.log(res);
+        this.loading = false
+        axios({
+          method: "get",
+          headers: { Authorization: "Bearer " + getToken() },
+          url:
+            process.env.VUE_APP_BASE_API +
+            `/roadProducts/tReportClaimInfo/pushWorkOrder/${this.ruleForm.businessId}`,
+        }).then(res => {
+          console.log(res);
+        })
       })
     },
 
@@ -552,7 +573,7 @@ export default {
 
       // 实收金额默认为0
       this.ruleForm.receivedAmount = this.ruleForm.receivedAmount || 0
-
+      this.currentLawEnforcementAgency = this.ruleForm.jfzd + this.ruleForm.jfdd
       if (data.doc) {
         let doc = data.doc
 
@@ -583,7 +604,7 @@ export default {
           });
         }
       }
-      // this.getLawEnforcementAgency(this.ruleForm.orgId)
+      this.getLawEnforcementAgency(this.ruleForm.orgId)
 
       //   处理清单总计
       let num = 0;
