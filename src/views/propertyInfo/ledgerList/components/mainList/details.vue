@@ -19,6 +19,12 @@
                 </el-select>
               </el-form-item>
             </el-col>
+            <el-col :span="12">
+              <el-form-item label="路段id：" style="width: 347px;">
+                <el-input v-model="ruleForm.timsRoadId" placeholder="请输入路段id"></el-input>
+                <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
+              </el-form-item>
+            </el-col>
             <!-- <el-col :span="12">
               <el-form-item label="中队：" style="width: 347px;" prop="deptIds">
 

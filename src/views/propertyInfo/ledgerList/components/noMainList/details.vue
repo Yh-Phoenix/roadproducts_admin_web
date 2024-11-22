@@ -134,8 +134,13 @@
                 </el-input>
               </el-form-item>
             </el-col>
+            <el-col :span="9">
+            <el-form-item label="枢纽id：" prop="rampDistance">
+              <el-input placeholder="请输入枢纽id" v-model="ruleForm.timsHubId">
+              </el-input>
+            </el-form-item>
+          </el-col>
           </el-row>
-
         </div>
 
         <div class="card">
