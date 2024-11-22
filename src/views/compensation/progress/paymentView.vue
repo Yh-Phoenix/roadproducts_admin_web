@@ -2,6 +2,10 @@
 <template>
   <div class="completion_view" v-loading="loading">
 
+    <!-- <div class="push_notifications_btn">
+      <el-button type="primary" size="small" @click="pushWorkOrder">推送</el-button>
+    </div> -->
+
     <div class="card">
       <div class="title">处理人信息</div>
       <el-row style="padding: 0 35px;">
@@ -97,6 +101,14 @@
             元
           </div>
         </el-col>
+        <!-- <el-col :span="6">
+          辖区对应执法队:
+          <el-select v-model="currentLawEnforcementAgency" @change="lawEnforcementAgencyChange"  clearable placeholder="请选择辖区对应执法队">
+            <el-option v-for="(item,index) in lawEnforcementAgencyList" :key="index" :label="item.label"
+              :value="item.value"></el-option>
+          </el-select>
+        </el-col> -->
+
       </el-row>
       <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
         <el-col :span="6" style="display: flex;align-items: center;">
@@ -226,6 +238,7 @@
 import { detailTReportClaimInfo } from "@/api/roadProducts/tReportAccidentInfo";
 import UploadFile from "@/components/upload/uploadFile";
 import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
+import { getDeptList } from "@/api/system/dept";
 import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
@@ -246,6 +259,8 @@ export default {
   components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
+      currentLawEnforcementAgency:'',
+      lawEnforcementAgencyList: [],
       // 在线编辑用来展示的组件
       isComp: '',
       title: "",
@@ -371,6 +386,48 @@ export default {
 
 
   methods: {
+
+    // 选择执法机构
+    lawEnforcementAgencyChange(e){
+      this.ruleForm.jfzd = ''
+      this.ruleForm.jfdd = ''
+      if (e) {
+       this.ruleForm.jfzd = e.split('支队')[0] + '支队'
+       this.ruleForm.jfdd = e.split('支队')[1]
+      }
+    },
+
+    // 获取执法机构
+    async getLawEnforcementAgency(orgId) {
+      let data = await getDeptList({ ancestors: orgId })
+      if (data.rows.length > 0) {
+        this.lawEnforcementAgencyList = []
+        data.rows[0].lawEnforcementAgency.split('、').map(t => {
+          if (t.split('总队').length > 0 && t.split('总队')[1]) {
+            this.lawEnforcementAgencyList.push({
+              label: t.split('总队')[1],
+              value: t.split('总队')[1]
+            })
+          }
+        })
+      }
+      console.log(this.lawEnforcementAgencyList);
+
+    },
+
+    // 推送工单
+    pushWorkOrder() {
+      axios({
+        method: "get",
+        headers: { Authorization: "Bearer " + getToken() },
+        url:
+          process.env.VUE_APP_BASE_API +
+          `/roadProducts/tReportClaimInfo/pushWorkOrder/${this.ruleForm.businessId}`,
+      }).then(res => {
+        console.log(res);
+      })
+    },
+
     // 验证提交
     verifySub() {
       let flag = true
@@ -526,6 +583,7 @@ export default {
           });
         }
       }
+      // this.getLawEnforcementAgency(this.ruleForm.orgId)
 
       //   处理清单总计
       let num = 0;
@@ -650,6 +708,14 @@ export default {
   padding: 15px;
   background-color: #ecf0f4;
   min-height: 100vh;
+  position: relative;
+
+  .push_notifications_btn {
+    position: fixed;
+    right: 15px;
+    top: 100px;
+    z-index: 999;
+  }
 
   .card {
     background: #ffffff;
