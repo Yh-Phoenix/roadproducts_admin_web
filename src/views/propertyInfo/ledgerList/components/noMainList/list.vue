@@ -1,4 +1,5 @@
 <!-- 非主要线路列表 -->
+<!-- 非主要线路列表 -->
 <template>
   <div>
     <!-- 表格数据 -->
@@ -55,11 +56,21 @@
         </template>
 
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)"
-            v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
-          <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)" v-if="removeList.includes('2')"
-            v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          <div v-if="roadTypeName == '互通'">
+            <el-button v-if="$store.state.user.userInfo.admin" type="text" @click="handleDetail(row)"
+              v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
+            <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
+              <el-button v-if="$store.state.user.userInfo.admin" type="text" @click="handleDel(row)"
+              v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          </div>
+          <div v-else>
+            <el-button  type="text" @click="handleDetail(row)"
+              v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
+            <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
+            <el-button type="text" @click="handleDel(row)"
+              v-if="removeList.includes('2')"
+              v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          </div>
         </template>
       </vxe-grid>
     </div>
