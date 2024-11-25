@@ -1,4 +1,4 @@
-  <!-- 非主要线路列表 -->
+<!-- 非主要线路列表 -->
 <template>
   <div>
     <!-- 表格数据 -->
@@ -31,13 +31,14 @@
         </template>
 
         <template #startLineMileage="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.startLineKmLevel ? 'k' + r.startLineKmLevel : r.startLineKmLevel }}{{
-            r.startLineMLevel ? '+' + r.startLineMLevel : r.startLineMLevel }}</p>
+          <p v-for="r in row.rampList" :key="r.id">{{ r.startLineKmLevel ? 'k' + r.startLineKmLevel : r.startLineKmLevel
+            }}{{
+          r.startLineMLevel ? '+' + r.startLineMLevel : r.startLineMLevel }}</p>
         </template>
 
         <template #endLineMileage="{ row }">
           <p v-for="r in row.rampList" :key="r.id">{{ r.endLineKmLevel ? 'k' + r.endLineKmLevel : r.endLineKmLevel }}{{
-            r.endLineMLevel ? '+' + r.endLineMLevel : r.endLineMLevel }}</p>
+          r.endLineMLevel ? '+' + r.endLineMLevel : r.endLineMLevel }}</p>
         </template>
 
         <template #highWayWidth="{ row }">
@@ -49,16 +50,29 @@
         </template>
 
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
-          <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)" v-if="removeList.includes('2')"  v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          <div v-if="roadTypeName == '互通'">
+            <el-button v-if="$store.state.user.userInfo.admin" type="text" @click="handleDetail(row)"
+              v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
+            <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
+              <el-button v-if="$store.state.user.userInfo.admin" type="text" @click="handleDel(row)"
+              v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          </div>
+          <div v-else>
+            <el-button  type="text" @click="handleDetail(row)"
+              v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
+            <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
+            <el-button type="text" @click="handleDel(row)"
+              v-if="removeList.includes('2')"
+              v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          </div>
         </template>
       </vxe-grid>
     </div>
     <!--  -->
     <details-dialog ref="details" v-if="roadTypeName == '互通'" :search="search" @notice="_notice"
       :show.sync="isShowAdd"></details-dialog>
-    <details-no-dialog v-else ref="details" :search="search" @notice="_notice" :show.sync="isShowAdd"></details-no-dialog>
+    <details-no-dialog v-else ref="details" :search="search" @notice="_notice"
+      :show.sync="isShowAdd"></details-no-dialog>
   </div>
 </template>
 

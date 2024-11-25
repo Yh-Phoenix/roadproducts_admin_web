@@ -21,7 +21,7 @@
 
             <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadId">
-                <el-select filterable v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                <el-select :disabled="isEdit" filterable v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
                   <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
                     :value="item.id"></el-option>
                 </el-select>
@@ -30,7 +30,7 @@
 
             <el-col :span="9">
               <el-form-item label="路线编码：">
-                <el-input v-model="ruleForm.roadCode" disabled></el-input>
+                <el-input :disabled="isEdit" v-model="ruleForm.roadCode" disabled></el-input>
               </el-form-item>
             </el-col>
             <!-- <el-col :span="12">
@@ -44,7 +44,7 @@
             <el-col :span="9">
               <el-form-item label="单位名称：" prop="companyId">
                 <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
-                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
+                <el-select :disabled="isEdit" v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select>
@@ -53,19 +53,19 @@
             <el-col :span="9">
               <el-form-item label="路产保护中队：" prop="orgId">
                 <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="myCascader" :key="cascaderKey"
-                  :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                  expand-trigger="hover"></el-cascader>
-            <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
-            <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
+                  :options="DWList" @change="handleChange"
+                  :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+                <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
+                <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select> -->
-            </el-form-item></el-col>
+              </el-form-item></el-col>
           </el-row>
           <el-row>
             <el-col :span="9">
               <el-form-item label="路段分类：" prop="roadSectionClassId">
-                <el-select v-model="ruleForm.roadSectionClassId" clearable placeholder="请选择">
+                <el-select :disabled="isEdit" v-model="ruleForm.roadSectionClassId" clearable placeholder="请选择">
                   <el-option v-for="item in typeList" :key="item.value" :label="item.label"
                     :value="item.value"></el-option>
                 </el-select>
@@ -76,7 +76,7 @@
               <el-form-item label="互通桩号：" prop="startLineKmLevel">
                 <el-row>
                   <el-col :span="12">
-                    <el-input placeholder="请输入" v-model="ruleForm.startLineKmLevel"
+                    <el-input :disabled="isEdit" placeholder="请输入" v-model="ruleForm.startLineKmLevel"
                       oninput="value=value.replace(/[^0-9]/g,'')">
                       <template slot="prepend">k</template>
                     </el-input>
@@ -84,7 +84,7 @@
 
                   <el-col :span="12">
                     <el-form-item label="" prop="endLineMLevel">
-                      <el-input placeholder="请输入" v-model="ruleForm.endLineMLevel"
+                      <el-input :disabled="isEdit" placeholder="请输入" v-model="ruleForm.endLineMLevel"
                         oninput="value=value.replace(/[^0-9]/g,'')">
                         <template slot="prepend">+</template>
                       </el-input>
@@ -98,12 +98,12 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="互通名称：" prop="interFlowDesc">
-                <el-input v-model="ruleForm.interFlowDesc"></el-input>
+                <el-input :disabled="isEdit" v-model="ruleForm.interFlowDesc"></el-input>
               </el-form-item>
             </el-col>
             <el-col :span="12">
               <el-form-item label="互通类型：" prop="interFlowTypeId">
-                <el-select v-model="ruleForm.interFlowTypeId" clearable placeholder="请选择">
+                <el-select :disabled="isEdit" v-model="ruleForm.interFlowTypeId" clearable placeholder="请选择">
                   <el-option v-for="item in interFlowTypeList" :key="item.dictValue" :label="item.dictLabel"
                     :value="item.dictValue"></el-option>
                 </el-select>
@@ -113,7 +113,7 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="互通形式：" prop="interFlowFormId">
-                <el-select v-model="ruleForm.interFlowFormId" clearable placeholder="请选择">
+                <el-select :disabled="isEdit" v-model="ruleForm.interFlowFormId" clearable placeholder="请选择">
                   <el-option v-for="item in interFlowXSList" :key="item.dictValue" :label="item.dictLabel"
                     :value="item.dictValue"></el-option>
                 </el-select>
@@ -121,7 +121,7 @@
             </el-col>
             <el-col :span="9">
               <el-form-item label="匝道数量：" prop="rampCount">
-                <el-input v-model="ruleForm.rampCount" disabled></el-input>
+                <el-input :disabled="isEdit" v-model="ruleForm.rampCount" disabled></el-input>
               </el-form-item>
             </el-col>
           </el-row>
@@ -129,17 +129,17 @@
           <el-row>
             <el-col :span="9">
               <el-form-item label="匝道总长：" prop="rampDistance">
-                <el-input placeholder="请输入内容" v-model="ruleForm.rampDistance">
+                <el-input :disabled="isEdit" placeholder="请输入内容" v-model="ruleForm.rampDistance">
                   <template slot="append">m</template>
                 </el-input>
               </el-form-item>
             </el-col>
             <el-col :span="9">
-            <el-form-item label="枢纽id：" prop="rampDistance">
-              <el-input placeholder="请输入枢纽id" v-model="ruleForm.timsHubId">
-              </el-input>
-            </el-form-item>
-          </el-col>
+              <el-form-item label="枢纽id：" prop="rampDistance">
+                <el-input :disabled="isEdit" placeholder="请输入枢纽id" v-model="ruleForm.timsHubId">
+                </el-input>
+              </el-form-item>
+            </el-col>
           </el-row>
         </div>
 
@@ -153,12 +153,12 @@
             <el-table :data="ruleForm.rampList" border style="width: 100%">
               <el-table-column fixed prop="date" label="匝道编号" width="100">
                 <template slot-scope="scope">
-                  <el-input v-model="scope.row.rampCode"></el-input>
+                  <el-input :disabled="isEdit" v-model="scope.row.rampCode"></el-input>
                 </template>
               </el-table-column>
               <el-table-column fixed prop="date" label="匝道名称(方向)" width="100">
                 <template slot-scope="scope">
-                  <el-input v-model="scope.row.rampDesc"></el-input>
+                  <el-input :disabled="isEdit" v-model="scope.row.rampDesc"></el-input>
                 </template>
               </el-table-column>
 
@@ -166,13 +166,13 @@
                 <template slot-scope="scope">
                   <el-row>
                     <el-col :span="12">
-                      <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                      <el-input :disabled="isEdit" placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
                         v-model="scope.row.startLineKmLevel" class="x_w_l">
                         <template slot="prepend">{{ scope.row.rampCode }}k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
+                      <el-input :disabled="isEdit" class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
                         v-model="scope.row.startLineMLevel">
                         <template slot="prepend">+</template>
                       </el-input>
@@ -184,13 +184,13 @@
                 <template slot-scope="scope">
                   <el-row>
                     <el-col :span="12">
-                      <el-input class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
+                      <el-input :disabled="isEdit" class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
                         v-model="scope.row.endLineKmLevel">
                         <template slot="prepend">{{ scope.row.rampCode }}k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
+                      <el-input :disabled="isEdit" class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
                         v-model="scope.row.endLineMLevel">
                         <template slot="prepend">+</template>
                       </el-input>
@@ -200,16 +200,16 @@
               </el-table-column>
               <el-table-column fixed prop="date" label="路面长度(m)" width="100">
                 <template slot-scope="scope">
-                  <el-input v-model="scope.row.highWayLength" @blur='setNums()'
+                  <el-input :disabled="isEdit" v-model="scope.row.highWayLength" @blur='setNums()'
                     oninput="value=value.replace(/[^0-9]\./g,'')"></el-input>
                 </template>
               </el-table-column>
               <el-table-column fixed prop="date" label="路面宽度(m)" width="100">
                 <template slot-scope="scope">
-                  <el-input v-model="scope.row.highWayWidth" oninput="value=value.replace(/[^0-9]\./g,'')"></el-input>
+                  <el-input :disabled="isEdit" v-model="scope.row.highWayWidth" oninput="value=value.replace(/[^0-9]\./g,'')"></el-input>
                 </template>
               </el-table-column>
-              <el-table-column v-if="isBtn" fixed="right" label="操作" width="90">
+              <el-table-column v-if="isBtn && !isEdit" fixed="right" label="操作" width="90">
                 <template slot-scope="scope">
                   <el-button @click="handleAdd(scope.row)" type="text" size="small">添加</el-button>
                   <el-button @click="handleDel(scope.row)" type="text" size="small">删除</el-button>
@@ -222,7 +222,7 @@
 
           <el-row style="padding: 15px;">
             <el-form-item label="备注：" prop="remark">
-              <el-input type="textarea" v-model="ruleForm.remark"></el-input>
+              <el-input :disabled="isEdit" type="textarea" v-model="ruleForm.remark"></el-input>
             </el-form-item>
           </el-row>
 
@@ -278,6 +278,7 @@ export default {
   components: {},
   data() {
     return {
+      isEdit: true,
       // 是否显示公司和中队默认选择
       isShowInformation: true,
       cascaderKey: 0,
@@ -619,6 +620,12 @@ export default {
     },
     setUrl(v) {
       this.reqUrl = v;
+
+      // 表单是否可修改
+      this.isEdit = true
+      if (v == 'edit' && this.$store.state.user.userInfo.admin) {
+        this.isEdit = false
+      }
     },
     async getInfo(id) {
       const res = await reqUnMainLinkInfoInfo(id);
