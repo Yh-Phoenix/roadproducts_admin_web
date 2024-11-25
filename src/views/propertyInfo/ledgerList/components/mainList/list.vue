@@ -11,7 +11,7 @@
 
       <slot></slot>
       <el-row style="padding: 40px 0 20px;">
-        <el-button @click="setAdd" icon="el-icon-plus" type="primary"
+        <el-button v-if="$store.state.user.userInfo.admin" @click="setAdd" icon="el-icon-plus" type="primary"
           v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
       </el-row>
       <!-- <el-divider></el-divider> -->
