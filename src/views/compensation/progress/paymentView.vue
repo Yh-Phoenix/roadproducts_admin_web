@@ -102,9 +102,9 @@
           </div>
         </el-col>
         <!-- <el-col :span="6">
-          辖区对应执法队:
+          辖区对应执法机构:
           <el-select v-model="currentLawEnforcementAgency" @change="lawEnforcementAgencyChange" clearable
-            placeholder="请选择辖区对应执法队">
+            placeholder="请选择辖区对应执法机构">
             <el-option v-for="(item, index) in lawEnforcementAgencyList" :key="index" :label="item.label"
               :value="item.value"></el-option>
           </el-select>
@@ -161,7 +161,8 @@
               </el-col>
 
               <el-col :span="8">
-                <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)" v-if="!['new_wts'].includes(row.code)">在线编辑</span>
+                <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)"
+                  v-if="!['new_wts'].includes(row.code)">在线编辑</span>
               </el-col>
 
               <el-col :span="8">
@@ -229,7 +230,7 @@
 
     <el-dialog class="process_orders_dialog" :title="title" :visible.sync="dialogVisible" width="70%"
       :close-on-click-modal="false">
-      <component  :show="dialogVisible" @close="closeDialog" :deptId="currentCompanyId" :is="isComp"></component>
+      <component :show="dialogVisible" @close="closeDialog" :deptId="currentCompanyId" :is="isComp"></component>
     </el-dialog>
 
   </div>
@@ -429,11 +430,12 @@ export default {
         return
       }
       this.loading = true
+      // 先保存辖区对应执法机构
       submitDoc({
         id: this.ruleForm.id,
         // 1-路赔办结、2-路赔缴费、3-路赔验收
         type: 2,
-        status:'0',
+        status: '0',
         doc: this.ruleForm.doc,
         claimAmount: this.ruleForm.claimAmount,
         receivedAmount: this.ruleForm.receivedAmount,
@@ -450,7 +452,11 @@ export default {
             process.env.VUE_APP_BASE_API +
             `/roadProducts/tReportClaimInfo/pushWorkOrder/${this.ruleForm.businessId}`,
         }).then(res => {
-          console.log(res);
+          if (res.data.code == 200) {
+            console.log(res);
+            return
+          }
+          this.$message.error(res.data.msg)
         })
       })
     },
@@ -579,7 +585,9 @@ export default {
 
       // 实收金额默认为0
       this.ruleForm.receivedAmount = this.ruleForm.receivedAmount || 0
-      this.currentLawEnforcementAgency = this.ruleForm.jfzd + this.ruleForm.jfdd
+      if (this.ruleForm.jfzd && this.ruleForm.jfdd) {
+        this.currentLawEnforcementAgency = this.ruleForm.jfzd + this.ruleForm.jfdd
+      }
       if (data.doc) {
         let doc = data.doc
 

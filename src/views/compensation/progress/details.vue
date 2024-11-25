@@ -919,6 +919,23 @@ export default {
                     tabPay: true,
                     isShow: false,
                     compensationMethod: [1],
+                },
+                {
+                    code: "new_wts",
+                    label: "委托书",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: false,
+                    // 是否逃逸
+                    isEscape: true,
+                    // 验收审核
+                    isAcceptance: false,
+                    // tab切换的缴费
+                    tabPay: true,
+                    isShow: false,
+                    compensationMethod: [1],
                 }
             ],
             columns2: [
@@ -1352,7 +1369,7 @@ export default {
 
 
                 // 普通缴费
-                let arr3 = ['new_pjfyj']
+                let arr3 = ['new_pjfyj','new_wts']
                 this.infoDoc.payment = this.documentList.filter(t => arr3.includes(t.code))
 
                 // 普通验收
@@ -1367,7 +1384,7 @@ export default {
 
 
                 // 缴费-缴费
-                let arr6 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_pjfyj',]
+                let arr6 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_pjfyj','new_wts']
                 if (data.compensationMethod == 1) {
                     this.infoDoc.payment = this.documentList.filter(t => arr6.includes(t.code))
                 }
