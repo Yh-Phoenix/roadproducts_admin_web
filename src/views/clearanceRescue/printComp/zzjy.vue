@@ -122,7 +122,7 @@
             && item.rescueCost.exceedingKm * (item.towingFee || 10)
                                     }} 元
                                 </span>
-                                <span>夜晚上浮20%： {{ item.rescueCost && item.rescueCost.weatherType == 1 ? 0 :
+                                <span> {{ item.rescueCost && item.rescueCost.weatherType == 4 ? '积雪天（夜间）上浮20%': '夜晚上浮20%'}} ： {{ item.rescueCost && item.rescueCost.weatherType == 1 ? 0 :
             currentBaseCost * 0.2 }} 元</span>
                                 <span>其他救援费用：{{ item.rescueCost && item.rescueCost.otherCost }} 元 </span>
                                 <span>总计：{{ item.rescueCost && item.rescueCost.totalCost }}</span>
