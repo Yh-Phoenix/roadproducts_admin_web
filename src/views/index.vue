@@ -393,7 +393,7 @@
                         </el-amap-info-window>
 
                     </el-amap>
-                    <div class="default_btn"  @click="setMapMode">
+                    <div class="default_btn" @click="setMapMode">
                         默认
                     </div>
                 </div>
@@ -1593,7 +1593,7 @@ export default {
                 // 有些接口开始时间字段是 startTime 有些是beginTime
                 propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
                 propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
-                propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+                propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
             }
             propsObj = { ...this.formInline, ...propsObj }
 
@@ -1878,7 +1878,7 @@ export default {
                             // 有些接口开始时间字段是 startTime 有些是beginTime
                             propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
                             propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
-                            propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+                            propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
                         }
                         propsObj = { ...this.formInline, ...propsObj }
 
@@ -1941,7 +1941,7 @@ export default {
                         // 有些接口开始时间字段是 startTime 有些是beginTime
                         propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
                         propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
-                        propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+                        propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
                     }
                     propsObj = { ...this.formInline, ...propsObj }
 
@@ -2491,7 +2491,7 @@ export default {
                             // 有些接口开始时间字段是 startTime 有些是beginTime
                             propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
                             propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
-                            propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+                            propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
                         }
                         propsObj = { ...this.formInline, ...propsObj }
 
@@ -2548,7 +2548,7 @@ export default {
                 // 有些接口开始时间字段是 startTime 有些是beginTime
                 propsObj.beginTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
                 propsObj.endTime = this.paramsEndTime ? moment(this.paramsEndTime).format("YYYY-MM-DD") + ' 23:59:59' : undefined
-                propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") : undefined
+                propsObj.startTime = this.paramsStartTime ? moment(this.paramsStartTime).format("YYYY-MM-DD") + ' 00:00:00' : undefined
 
 
             }
