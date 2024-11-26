@@ -69,7 +69,7 @@ export default {
     computed: {
         // 异议申诉列表
         list() {
-            return store.state.websocketState.showAppealList
+            return store.state.websocketState.appealList
         },
 
     },
@@ -82,10 +82,16 @@ export default {
 
         close() {
             // 关闭列表弹窗
-            store.commit('websocketState/changeShowAppealList', false)
+            store.commit('changeShowAppealList', false)
 
         },
         goDetails() {
+            router.push({
+                path:`/clearanceRescue/query`,
+                query:{
+                    appealStatus:1
+                }
+            })
             this.close()
         },
     },
@@ -98,7 +104,7 @@ export default {
     padding: 0;
     border-radius: 0;
     width: 400px;
-    min-height: 140px;
+    min-height: 100px;
 
 }
 
@@ -113,7 +119,7 @@ export default {
 
 <style lang="scss" scoped>
 .bottom_content {
-    transition: all 0.4s ease-out;
+    transition: all 0.3s ease-out;
 }
 
 .fade-enter-active,
@@ -135,7 +141,7 @@ export default {
 
 .push-message {
     width: 400px;
-    min-height: 140px;
+    min-height: 100px;
     overflow-y: auto;
     overflow-x: hidden;
 
@@ -176,6 +182,7 @@ export default {
 
     .message_content_list {
         margin-top: 50px;
+        display: flex;
     }
 
     .bottom_content {
@@ -193,10 +200,9 @@ export default {
                 display: flex;
                 align-items: center;
                 flex: 1;
-
+                flex-wrap: wrap;
                 span {
                     flex: 1;
-
                 }
 
             }

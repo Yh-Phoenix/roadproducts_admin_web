@@ -6,6 +6,7 @@ import user from './modules/user'
 import tagsView from './modules/tagsView'
 import permission from './modules/permission'
 import settings from './modules/settings'
+import websocketState from './modules/websocketState'
 import getters from './getters'
 import animation from './animation'
 import compose from './compose'
@@ -25,7 +26,8 @@ const store = new Vuex.Store({
     user,
     tagsView,
     permission,
-    settings
+    settings,
+    websocketState
   },
   getters,
   state: {

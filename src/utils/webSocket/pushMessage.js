@@ -80,9 +80,8 @@ export const connectSocket = () => {
 
         // 3-申诉异议推送 2024-11-26新增
         if (data.type==3) {
-            // store.commit('模块名/mutations方法', data) 
-            store.commit('websocketState/changeShowAppealList', true)
-            store.commit('websocketState/addAppealList', data)
+            store.commit('changeShowAppealList', true)
+            store.commit('addAppealList', data)
         }
 
 

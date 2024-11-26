@@ -293,3 +293,12 @@ export function trendAnalysis(data) {
     data: data
   })
 }
+
+// 清障救援获取待申诉数量
+export function toAppeal() {
+  return request({
+    url: `/roadProducts/clearanceRescue/toAppeal`,
+    method: 'get',
+  })
+}
+

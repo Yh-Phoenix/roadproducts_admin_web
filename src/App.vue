@@ -10,6 +10,7 @@ import ThemePicker from "@/components/ThemePicker";
 import Cookies from "js-cookie";
 import pushMessage from '@/components/PushMessage'
 import pushMessageList from '@/components/PushMessage/list'
+import appealList from '@/components/PushMessage/appeal/appealList'
 import { mapMutations } from "vuex";
 import { reqMessageNoticeList } from '@/api/common'
 export default {
@@ -22,11 +23,12 @@ export default {
     }
   },
   name: "App",
-  components: { ThemePicker, pushMessage, pushMessageList },
+  components: { ThemePicker, pushMessage, pushMessageList,appealList },
   data() {
     return {
       notifyInstance: [],
-      listNotifyInstance: null
+      listNotifyInstance: null,
+      appealListNotifyInstance:null
     }
   },
   watch: {
@@ -83,6 +85,15 @@ export default {
       },
       immediate: true,  //刷新加载 立马触发一次handler
       deep: true  // 可以深度检测到 obj 对象的属性值的变化
+    },
+
+    showAppealList: {
+      handler(n) {
+        n && this.showAppealListNotify()
+       !n && this.appealListNotifyInstance && this.appealListNotifyInstance.close()
+      },
+      immediate: true,  //刷新加载 立马触发一次handler
+      deep: true  // 可以深度检测到 obj 对象的属性值的变化
     }
 
 
@@ -102,9 +113,15 @@ export default {
       return this.$store.state.user.isShowMessageList
     },
 
+    // 
+    showAppealList() {
+      return this.$store.state.websocketState.showAppealList
+    },
+
   },
   methods: {
     ...mapMutations(['setIsPushMessage', 'setPushMessageList', 'changeIsShowMessageList']),
+
 
     // 获取当前未读消息 
     async getUnreadMessages() {
@@ -203,6 +220,27 @@ export default {
 
 
     },
+
+
+    // 展示异议申诉列表
+    showAppealListNotify() {
+      const h = this.$createElement
+      this.appealListNotifyInstance = this.$notify({
+        title: '',
+        duration: 0,
+        position: 'bottom-right',
+        dangerouslyUseHTMLString: true,
+        showClose: false,
+        customClass: 'push_message_notify_list',
+        message: h('appealList', { // 使用自定义组件
+          ref: 'appealList',
+        }),
+      })
+
+    },
+
+    getUnreadAppeal(){},
+
   },
 
 
@@ -231,10 +269,12 @@ export default {
         window.isInitWebSocket = undefined
       }
       this.getUnreadMessages()
-
+      // 获取未读的异议申诉回复数量
+      this.$store.dispatch('GetToAppeal')
     }
 
   },
+
   beforeDestroy() {
     window.isInitWebSocket = undefined
     window.webSocket.onclose()
