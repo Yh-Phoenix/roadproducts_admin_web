@@ -894,9 +894,11 @@ export default {
           if (bool) return
           // 
           const param = { ...this.ruleForm };
-          param.roadList = this.lxList.filter((e) =>
-            param.roadType.includes(e.id)
-          );
+          if (this.$route.query.type != 'JD') {
+            param.roadList = this.lxList.filter((e) =>
+              param.roadType.includes(e.id)
+            );
+          }
 
           if (this.$route.query.type == 'JD') {
             // 机动巡查 路段id用的是sectionId 且是单选
