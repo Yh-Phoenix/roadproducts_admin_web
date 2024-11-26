@@ -390,7 +390,7 @@
                 <el-radio v-model="item.isChargeFees" :label="Number(1)">是</el-radio>
                 <el-radio v-model="item.isChargeFees" :label="Number(2)">否</el-radio>
               </el-form-item>
-              <el-form-item label="未收取费用原因：" prop="notChargeFeesReason"
+              <el-form-item label="未收取费用原因："  :prop="'rescueCostList[' + index + '].notChargeFeesReason'" 
                 :rules="{ required: true, message: '请输入未收取费用原因', trigger: 'blur' }" v-if="item.isChargeFees == 2"
                 key="notChargeFeesReason">
                 <el-input v-model="item.notChargeFeesReason" type="textarea" placeholder="请输入" />
