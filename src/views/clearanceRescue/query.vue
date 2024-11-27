@@ -206,7 +206,7 @@
               </el-col>
 
               <el-col :span="8">
-                <el-button type="text" @click="handleDetail(row)">查看</el-button>
+                <el-button type="text" @click="handleDetail(row,'info')">查看</el-button>
               </el-col>
               <el-col :span="8">
                 <el-button v-if="[6].includes(Number(row.status))" type="text" @click="handlePrint(row)">打印</el-button>
@@ -249,7 +249,10 @@
                 <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
               </el-col>
               <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
-                <el-button @click="toEdit(row)" type="text">回访</el-button>
+                <el-button @click="toEdit(row,'hf')" type="text">回访</el-button>
+              </el-col>
+              <el-col :span="8" v-if="row.appealStatus == 1 ">
+                <el-button @click="toEdit(row,'yy')" type="text">异议回复</el-button>
               </el-col>
             </el-row>
           </template>
@@ -1404,12 +1407,12 @@ export default {
       })
     },
     // 回访
-    toEdit(data) {
+    toEdit(data,type) {
       this.$router.push({
         path: `/clearanceRescue/clearanceDetails`,
         query: {
           id: data.id,
-          type: 'hf'
+          type
         },
       });
     },

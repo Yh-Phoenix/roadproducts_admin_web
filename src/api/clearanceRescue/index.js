@@ -302,3 +302,13 @@ export function toAppeal() {
   })
 }
 
+// 清障救援提交申诉反馈
+export function submitFeedback(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/submitFeedback`,
+    method: 'post',
+    data
+  })
+}
+
+
