@@ -92,10 +92,15 @@
 
                     <td colspan="8" rowspan="4" style="position: relative;">
                         <!-- <p v-for="(t, i) in data.inners" :key="i">{{ t.record }}</p> -->
-                        <div>{{ data && data.inners && data.inners[0] && data.inners[0].dsr &&
+                        <!-- <div>{{ data && data.inners && data.inners[0] && data.inners[0].dsr &&
                             data.inners[0].dsr.eventDesc && (data.inners[0].dsr.eventDesc.split('如下：')[0] + '如下：') }}</div>
 
-                        <div v-html="formattedLossesRecord"></div>
+                        <div v-html="formattedLossesRecord"></div> -->
+
+
+                        <div style="text-align: left;" v-html="formattedLossesRecord"></div>
+
+
 
 
                         <div class="bottom" style=" position: absolute; bottom: 10px;right: 40px; width: 80%; text-align: right; padding: 0 15px;">
@@ -284,9 +289,9 @@ export default {
                 this.data.inners &&
                 this.data.inners[0] &&
                 this.data.inners[0].dsr &&
-                this.data.inners[0].dsr.lossesRecord
+                (this.data.inners[0].dsr.lossesRecord||this.data.inners[0].dsr.eventDesc)
             ) {
-                const lossesRecord = this.data.inners[0].dsr.lossesRecord;
+                const lossesRecord = this.data.inners[0].dsr.eventDesc;
                 const formattedRecord = lossesRecord.replace(/\n/g, "<br />");
                 return formattedRecord;
             }
