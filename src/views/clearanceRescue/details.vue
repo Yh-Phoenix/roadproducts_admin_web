@@ -892,7 +892,7 @@ export default {
       // 异议评价内容
       appealObj: {},
       // 异议评价回复信息
-      appealFeedback: [],
+      appealFeedback: {},
 
       selectLoading: false,
     }
@@ -1255,7 +1255,7 @@ export default {
       // 被清车牌号集合
       this.bRescueLicensePlateList = this.detailInfo.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
 
-      this.appealFeedback = this.detailInfo.appealFeedback || []
+      this.appealFeedback = this.detailInfo.appealFeedback || {}
       
       if (res.data.clearanceRescueInvoice && res.data.clearanceRescueInvoice.childList) {
         // 手动给发票子项加id
