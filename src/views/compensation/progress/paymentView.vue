@@ -261,6 +261,8 @@ export default {
   components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
+      // 上次缴费
+      lastReceivedAmount: 0,
       currentLawEnforcementAgency: '',
       lawEnforcementAgencyList: [],
       // 在线编辑用来展示的组件
@@ -404,6 +406,20 @@ export default {
         this.ruleForm.jfdd = e.split('支队')[1]
       }
 
+      submitDoc({
+        id: this.ruleForm.id,
+        // 1-路赔办结、2-路赔缴费、3-路赔验收
+        type: 2,
+        status: '0',
+        doc: this.ruleForm.doc,
+        claimAmount: this.ruleForm.claimAmount,
+        receivedAmount: this.ruleForm.receivedAmount,
+        unreceivedAmount: this.ruleForm.unreceivedAmount,
+        notPayoutReason: this.ruleForm.notPayoutReason,
+        jfdd: this.ruleForm.jfdd || '',
+        jfzd: this.ruleForm.jfzd || '',
+      })
+
     },
 
     // 获取执法机构
@@ -429,35 +445,25 @@ export default {
         this.$message.warning('请选择辖区对应执法队')
         return
       }
+      // 先传差价  用本次实收-上次实收
+      let receivedAmount = Number(this.ruleForm.receivedAmount) - Number(this.lastReceivedAmount)
+      if (receivedAmount <= 0) {
+        this.$message.warning('本次提交金额不能小于上次')
+        return
+      }
       this.loading = true
-      // 先保存辖区对应执法机构
-      submitDoc({
-        id: this.ruleForm.id,
-        // 1-路赔办结、2-路赔缴费、3-路赔验收
-        type: 2,
-        status: '0',
-        doc: this.ruleForm.doc,
-        claimAmount: this.ruleForm.claimAmount,
-        receivedAmount: this.ruleForm.receivedAmount,
-        unreceivedAmount: this.ruleForm.unreceivedAmount,
-        notPayoutReason: this.ruleForm.notPayoutReason,
-        jfdd: this.ruleForm.jfdd || '',
-        jfzd: this.ruleForm.jfzd || '',
+      axios({
+        method: "POST",
+        headers: { Authorization: "Bearer " + getToken() },
+        url: process.env.VUE_APP_BASE_API + `/roadProducts/tReportClaimInfo/pushWorkOrder`,
+        data: {
+          id: this.ruleForm.id,
+          receivedAmount
+        }
       }).then(res => {
         this.loading = false
-        axios({
-          method: "get",
-          headers: { Authorization: "Bearer " + getToken() },
-          url:
-            process.env.VUE_APP_BASE_API +
-            `/roadProducts/tReportClaimInfo/pushWorkOrder/${this.ruleForm.businessId}`,
-        }).then(res => {
-          if (res.data.code == 200) {
-            console.log(res);
-            return
-          }
-          this.$message.error(res.data.msg)
-        })
+        res.data.code == 500 && this.$message.error(res.data.msg)
+        res.data.code == 200 && this.$message.success('推送成功')
       })
     },
 
@@ -585,6 +591,8 @@ export default {
 
       // 实收金额默认为0
       this.ruleForm.receivedAmount = this.ruleForm.receivedAmount || 0
+      // 上次实收金额
+      this.lastReceivedAmount = this.ruleForm.receivedAmount
       if (this.ruleForm.jfzd && this.ruleForm.jfdd) {
         this.currentLawEnforcementAgency = this.ruleForm.jfzd + this.ruleForm.jfdd
       }
