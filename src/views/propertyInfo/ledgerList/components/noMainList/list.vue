@@ -14,11 +14,11 @@
       <el-row style="padding: 40px 0 20px;">
         <el-col v-if="roadTypeName == '互通'">
           <el-button v-if="$store.state.user.userInfo.admin"  @click="setAdd" icon="el-icon-plus" type="primary"
-            v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+            v-hasPermi="['propertyInfo:noMainList:interconnection:add']">新增</el-button>
         </el-col>
         <el-col v-else>
           <el-button @click="setAdd" icon="el-icon-plus" type="primary"
-            v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+            v-hasPermi="['propertyInfo:noMainList:connectingLine:add']">新增</el-button>
         </el-col>
       </el-row>
       <!-- <el-divider></el-divider> -->
@@ -57,18 +57,15 @@
 
         <template #option="{ row }">
           <div v-if="roadTypeName == '互通'">
-            <el-button v-if="$store.state.user.userInfo.admin" type="text" @click="handleDetail(row)"
-              v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
-            <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
-            <el-button v-if="$store.state.user.userInfo.admin" type="text" @click="handleDel(row)"
-              v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+            <el-button  type="text" @click="handleDetail(row)">详情</el-button>
+            <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:noMainList:interconnection:edit']">编辑</el-button>
+            <el-button  type="text" @click="handleDel(row)"
+              v-hasPermi="['propertyInfo:noMainList:interconnection:remove']">删除</el-button>
           </div>
           <div v-else>
-            <el-button type="text" @click="handleDetail(row)"
-              v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
-            <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
-            <el-button type="text" @click="handleDel(row)" v-if="removeList.includes('2')"
-              v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+            <el-button type="text" @click="handleDetail(row)">详情</el-button>
+            <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:noMainList:connectingLine:edit']">编辑</el-button>
+            <el-button type="text" @click="handleDel(row)" v-hasPermi="['propertyInfo:noMainList:connectingLine:remove']">删除</el-button>
           </div>
         </template>
       </vxe-grid>

@@ -32,7 +32,7 @@
         @click="setAdd"
         icon="el-icon-plus"
         type="primary"
-        v-hasPermi="['propertyInfo:ledgerList:add']"
+        v-hasPermi="['propertyInfo:otherList:add']"
         >新增</el-button
       >
         </el-row>
@@ -57,9 +57,9 @@
          </template>
 
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
-          <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)" v-if="removeList.includes('7')" v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          <el-button type="text" @click="handleDetail(row)" >详情</el-button>
+          <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:otherList:edit']">编辑</el-button>
+          <el-button type="text" @click="handleDel(row)"  v-hasPermi="['propertyInfo:otherList:remove']">删除</el-button>
         </template>
       </vxe-grid>
     </div>

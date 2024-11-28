@@ -8,7 +8,7 @@
       <slot></slot>
       <el-row style="padding: 40px 0 20px;">
         <el-button @click="setAdd" icon="el-icon-plus" type="primary"
-          v-hasPermi="['propertyInfo:ledgerList:add']">新增</el-button>
+          v-hasPermi="['propertyInfo:tunnelList:add']">新增</el-button>
       </el-row>
       <!-- <el-divider></el-divider> -->
 
@@ -19,9 +19,9 @@
           {{ renText(row.lineKmLevel, row.lineMLevel) }}
         </template>
         <template #option="{ row }">
-          <el-button type="text" @click="handleDetail(row)" v-hasPermi="['propertyInfo:ledgerList:detail']">详情</el-button>
-          <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:ledgerList:edit']">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)" v-if="removeList.includes('3')" v-hasPermi="['propertyInfo:ledgerList:remove']">删除</el-button>
+          <el-button type="text" @click="handleDetail(row)">详情</el-button>
+          <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:tunnelList:edit']">编辑</el-button>
+          <el-button type="text" @click="handleDel(row)"  v-hasPermi="['propertyInfo:tunnelList:remove']">删除</el-button>
         </template>
       </vxe-grid>
     </div>
