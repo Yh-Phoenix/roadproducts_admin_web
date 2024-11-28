@@ -685,6 +685,38 @@
 
       </div>
 
+
+      <!-- 异议评价回复 -->
+      <div class="title_wrap" style="margin-top: 25px;" v-if="$route.query.type == 'yy'">
+        <div class="title">异议评价回复</div>
+        <div style="padding:15px;display: flex;align-items: flex-start;">
+          <div style="margin-right: 15px;"> 回复内容：</div>
+          <div style="width:50%">
+            <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="appealObj.content">
+            </el-input>
+          </div>
+        </div>
+      </div>
+      <!-- 异议评价列表 -->
+      <div class="title_wrap" style="margin-top: 25px;" v-if="info && appealFeedback">
+        <div class="title">异议评价记录</div>
+        <div style="padding: 0 20px 20px 20px;">
+          <el-table border :data="[appealFeedback]" style="width: 100%" :header-cell-style="{ 'text-align': 'center' }">
+            <el-table-column prop="title" label="反馈标题" align="center">
+            </el-table-column>
+            <el-table-column prop="content" label="反馈内容" align="center">
+            </el-table-column>
+            <el-table-column prop="createTime" label="反馈时间" align="center">
+            </el-table-column>
+            <el-table-column prop="phone" label="联系电话" align="center">
+            </el-table-column>
+            <el-table-column prop="replyContent" label="回复内容" align="center">
+            </el-table-column>
+          </el-table>
+        </div>
+
+      </div>
+
       <!-- 延后救援流程进度 -->
       <div class="card" v-if="edit && detailInfo.isDelayedRescue == 1">
         <div class="title">流程信息</div>
@@ -779,10 +811,14 @@
         <div class="btn">
           <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
           <el-button @click="handleHF" type="primary" v-if="hf == 1">回访提交</el-button>
+          <el-button @click="handleAppeal" type="primary" v-if="$route.query.type == 'yy'">异议回复提交</el-button>
           <el-button @click="goBack">返回</el-button>
         </div>
 
       </div>
+
+
+
       <!--  -->
       <template v-if="isVideoPreview">
         <video-preview :type="1" :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
@@ -793,7 +829,7 @@
 <script>
 import moment from "moment";
 import { getDictList } from '@/api/common.js'
-import { editAttachment, getInfo, clearanceRescue_v1Edit, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo } from '@/api/clearanceRescue/index.js'
+import { editAttachment, getInfo, clearanceRescue_v1Edit, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo, submitFeedback } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import { searchStory } from "@/api/home.js";
@@ -963,6 +999,10 @@ export default {
       homeObj: {},
       // 回退信息
       fallbackInfoData: [],
+      // 异议评价内容
+      appealObj: {},
+      // 异议评价回复信息
+      appealFeedback: {},
 
       selectLoading: false,
     }
@@ -1023,6 +1063,18 @@ export default {
     this.getCdList()
   },
   methods: {
+
+    async handleAppeal() {
+      try {
+        submitFeedback({ content: this.appealObj.content, id: this.$route.query.id }).then(res => {
+          this.$message.success('提交成功')
+          this.$router.go(-1)
+        })
+      } catch (error) {
+        this.$message.error(error)
+      }
+
+    },
 
     // 选择照片
     selectPhoto(id, index, flag) {
@@ -1335,6 +1387,8 @@ export default {
       // 被清车牌号集合
       this.bRescueLicensePlateList = this.detailInfo.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
 
+      this.appealFeedback = this.detailInfo.appealFeedback || {}
+      
       if (res.data.clearanceRescueInvoice && res.data.clearanceRescueInvoice.childList) {
         // 手动给发票子项加id
         res.data.clearanceRescueInvoice.childList.map(t => {
@@ -1357,7 +1411,7 @@ export default {
       // }
 
       // 清障记事
-      res.data.clearanceRecordList.map((item) => {
+      res.data.clearanceRecordList?.map((item) => {
         res.data.nodeList.map((item1) => {
           if (item.processStatus == item1.rStatus) {
             item.nodeObj = item1

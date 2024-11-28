@@ -317,3 +317,23 @@ export function addNode(data) {
   })
 }
 
+
+
+// 清障救援获取待申诉数量
+export function toAppeal() {
+  return request({
+    url: `/roadProducts/clearanceRescue/toAppeal`,
+    method: 'get',
+  })
+}
+
+// 清障救援提交申诉反馈
+export function submitFeedback(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/submitFeedback`,
+    method: 'post',
+    data
+  })
+}
+
+

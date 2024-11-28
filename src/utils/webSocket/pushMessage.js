@@ -78,6 +78,12 @@ export const connectSocket = () => {
 
         }
 
+        // 3-申诉异议推送 2024-11-26新增
+        if (data.type==3) {
+            store.commit('changeShowAppealList', true)
+            store.commit('addAppealList', data)
+        }
+
 
     };
     /*连接发生错误时*/
@@ -100,7 +106,8 @@ export const initWebSocket = (host = '') => {
 
     // let currentOrigin = location.origin == 'http://localhost:8088' || location.origin == 'https://sxlc.yicheyilu.com:1181' ? 'wss://sxlc.yicheyilu.com:1181' : 'wss://luchanxcx.sxjkszjt.com:9090'
 
-    let currentOrigin = process.env.NODE_ENV == 'development' ? 'wss://sxlc.yicheyilu.com:1181' : location.origin.replace(/https?/g, 'wss')
+    // 开发环境没有域名了 暂时改成ws协议
+    let currentOrigin = process.env.NODE_ENV == 'development' ? 'ws://1.71.13.234:1181' : location.origin.replace(/https?/g, 'wss')
 
     // let currentOrigin = location.origin == 'https://luchanxcx.sxjkszjt.com:9090' ? 'wss://luchanxcx.sxjkszjt.com:9090' : 'wss://sxlc.yicheyilu.com:1181'
     let token = Cookies.get('Admin-Token')

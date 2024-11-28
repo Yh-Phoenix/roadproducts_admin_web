@@ -110,7 +110,7 @@ export default {
     padding: 0;
     border-radius: 0;
     width: 400px;
-    background-color: rgba(255,255,255, 0.1);
+    /* background-color: rgba(255,255,255, 0.1); */
     /* max-height: 70vh; */
     /* overflow: auto; */
 
@@ -133,7 +133,7 @@ export default {
     flex-direction: column;
     // justify-content: flex-end;
     width: 100%;
-    max-height: 70vh;
+    max-height: 45vh;
     overflow-y: auto;
     overflow-x: hidden;
 
