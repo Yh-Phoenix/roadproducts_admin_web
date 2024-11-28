@@ -1279,7 +1279,7 @@ export default {
       // }
 
       // 清障记事
-      res.data.clearanceRecordList.map((item) => {
+      res.data.clearanceRecordList?.map((item) => {
         res.data.nodeList.map((item1) => {
           if (item.processStatus == item1.rStatus) {
             item.nodeObj = item1
