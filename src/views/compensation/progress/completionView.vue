@@ -264,7 +264,7 @@
                             </el-col>
 
                             <el-col :span="8">
-                                <span style="color: #087cd4;cursor: pointer;" @click="handleDC">文书下载</span>
+                                <span style="color: #b3b3b3;">文书下载</span>
                             </el-col>
 
                         </el-row>
