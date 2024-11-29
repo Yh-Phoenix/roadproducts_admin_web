@@ -158,7 +158,7 @@
                         <div class="doc_label">
                             <!-- 2024-11-15 自行恢复文书都改成非必填 -->
                             <span
-                                :class="{ 'required': (ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd', 'new_hftzd1'].includes(row.code) }">{{
+                                :class="{ 'required': (ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd', 'new_hftzd1','new_wts'].includes(row.code) }">{{
         row.label }}</span>
                         </div>
                     </template>
@@ -192,7 +192,7 @@
                     </template>
 
                     <template #option="{ row }">
-                        <el-row v-if="!['lpqd', 'new_hfzz'].includes(row.code)">
+                        <el-row v-if="!['lpqd', 'new_hfzz','new_wts'].includes(row.code)">
                             <el-col :span="8">
                                 <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
                                     @returnRes="_returnRes" @returnResDel="_returnResDel"
@@ -245,6 +245,26 @@
 
                             <el-col :span="8">
                                 <span style="color: #b3b3b3;">文书下载</span>
+                            </el-col>
+
+                        </el-row>
+
+                        <!-- 委托书 -->
+                        <el-row v-else-if="row.code == 'new_wts'">
+                            <el-col :span="8">
+                                <upload-file v-if="!loading" :keyId="row.code" :filesList="ruleForm.doc[row.code]"
+                                    @returnRes="_returnRes" @returnResDel="_returnResDel"
+                                    :objParams="{ replaceBtn: true, hideList: true }">
+                                    <span style="color: #087cd4;">上传附件</span>
+                                </upload-file>
+                            </el-col>
+
+                            <el-col :span="8">
+                                <span style="color: #b3b3b3;">在线编辑</span>
+                            </el-col>
+
+                            <el-col :span="8">
+                                <span style="color: #087cd4;cursor: pointer;" @click="handleDC">文书下载</span>
                             </el-col>
 
                         </el-row>
@@ -381,7 +401,7 @@ export default {
                     new_hftzd1: [],
                     new_hfsqs: [],
                     new_hfzz: [],
-
+                    new_wts: [],
                 }
             },
             loading: true,
@@ -550,6 +570,19 @@ export default {
                     isEscape: false,
                 },
                 {
+                    code: "new_wts",
+                    label: "委托书",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
+                    // 缴费及自行恢复-缴费
+                    compensationMethodChild: 1,
+                },
+                {
                     code: "lpqd",
                     label: "路赔清单",
                     state: 1,
@@ -570,7 +603,8 @@ export default {
                     isRecovery: true,
                     // 是否逃逸
                     isEscape: false,
-                }
+                },
+
             ],
 
             // 下载文件对象
@@ -916,7 +950,7 @@ export default {
         verifySub() {
             let flag = true
             // 非必填的文书
-            let arr = ['new_hftzd', 'new_hftzd1']
+            let arr = ['new_hftzd', 'new_hftzd1','new_wts']
             this.currentDocList.map(t => {
                 if (t.state == 0 && !arr.includes(t.code)) {
                     flag = false

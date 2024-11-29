@@ -179,9 +179,7 @@
               </el-col>
 
               <el-col :span="8">
-                <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)"
-                  v-if="!['new_wts'].includes(row.code)">在线编辑</span>
-                <span v-else>在线编辑</span>
+                <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)">在线编辑</span>
               </el-col>
 
               <el-col :span="8">
@@ -340,12 +338,6 @@ export default {
           state: 0,
           fileList: []
         },
-        {
-          code: "new_wts",
-          label: "委托文书",
-          state: 0,
-          fileList: []
-        },
       ],
 
 
@@ -495,10 +487,9 @@ export default {
     // 验证提交
     verifySub() {
       let flag = true
-      let arr = ['new_wts']
       // let arr = this.ruleForm.isRecover == '1' ? this.documentList : this.documentList.filter(t => t.type == 0)
       this.documentList.map(t => {
-        if (t.state == 0 && !arr.includes(t.code)) {
+        if (t.state == 0) {
           flag = false
         }
       })
