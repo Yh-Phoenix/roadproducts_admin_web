@@ -81,14 +81,14 @@
       <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
         <el-col :span="6">
           <div style="display: flex;align-items: center;line-height: 36px;">
-          <el-checkbox @change="changePaymentCode" v-model="t.status" style="margin-right: 15px"></el-checkbox>
+            <el-checkbox @change="changePaymentCode" v-model="t.status" style="margin-right: 15px"></el-checkbox>
             缴款码：
             {{ t.paymentCode }}
           </div>
         </el-col>
         <el-col :span="6">
           <div style="display: flex;align-items: center;line-height: 36px;">
-           缴款金额：
+            缴款金额：
             {{ t.paymentAmount }}
             元
           </div>
@@ -181,7 +181,7 @@
               <el-col :span="8">
                 <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)"
                   v-if="!['new_wts'].includes(row.code)">在线编辑</span>
-                  <span v-else >在线编辑</span>
+                <span v-else>在线编辑</span>
               </el-col>
 
               <el-col :span="8">
@@ -263,7 +263,7 @@ import { getDeptList } from "@/api/system/dept";
 import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
-import { submitDoc,changePaymentCodeStatus } from '@/api/compensation/fileUpload';
+import { submitDoc, changePaymentCodeStatus } from '@/api/compensation/fileUpload';
 import moment from 'moment';
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -415,11 +415,11 @@ export default {
 
 
   methods: {
-    changePaymentCode(){
-      let arr = this.ruleForm.paymentCodeList.map(t=>{
-       return {...t,status:t.status==true?'1':'0'}
+    changePaymentCode() {
+      let arr = this.ruleForm.paymentCodeList.map(t => {
+        return { ...t, status: t.status == true ? '1' : '0' }
       })
-      changePaymentCodeStatus(arr,this.ruleForm.id)
+      changePaymentCodeStatus(arr, this.ruleForm.id)
     },
 
     // 选择执法机构
@@ -495,9 +495,10 @@ export default {
     // 验证提交
     verifySub() {
       let flag = true
+      let arr = ['new_wts']
       // let arr = this.ruleForm.isRecover == '1' ? this.documentList : this.documentList.filter(t => t.type == 0)
       this.documentList.map(t => {
-        if (t.state == 0) {
+        if (t.state == 0 && !arr.includes(t.code)) {
           flag = false
         }
       })
@@ -621,8 +622,8 @@ export default {
       // 缴费信息
       this.ruleForm.paymentCodeList = this.ruleForm.paymentCodeList || []
       // 处理成布尔值  方便选择框选
-      this.ruleForm.paymentCodeList?.map(t=>{
-        t.status = t.status == 1? true : false
+      this.ruleForm.paymentCodeList?.map(t => {
+        t.status = t.status == 1 ? true : false
       })
 
       if (this.ruleForm.jfzd && this.ruleForm.jfdd) {
