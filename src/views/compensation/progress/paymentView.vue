@@ -2,9 +2,11 @@
 <template>
   <div class="completion_view" v-loading="loading">
 
-    <!-- <div class="push_notifications_btn">
-      <el-button type="primary" size="small" @click="pushWorkOrder">推送</el-button>
-    </div> -->
+    <div class="push_notifications_btn">
+      <el-button type="primary" size="small" v-if="ruleForm.submitEnforcementDept == 1">已推送</el-button>
+      <el-button type="primary" size="small" @click="pushWorkOrder" v-else>推送</el-button>
+
+    </div>
 
     <div class="card">
       <div class="title">处理人信息</div>
@@ -76,6 +78,22 @@
 
     <div class="card">
       <div class="title">缴费信息</div>
+      <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
+        <el-col :span="6">
+          <div style="display: flex;align-items: center;line-height: 36px;">
+          <el-checkbox @change="changePaymentCode" v-model="t.status" style="margin-right: 15px"></el-checkbox>
+            缴款码：
+            {{ t.paymentCode }}
+          </div>
+        </el-col>
+        <el-col :span="6">
+          <div style="display: flex;align-items: center;line-height: 36px;">
+           缴款金额：
+            {{ t.paymentAmount }}
+            元
+          </div>
+        </el-col>
+      </el-row>
       <el-row style="padding: 0 25px 25px;">
         <el-col :span="6">
           <div style="display: flex;align-items: center;line-height: 36px;">
@@ -101,14 +119,14 @@
             元
           </div>
         </el-col>
-        <!-- <el-col :span="6">
+        <el-col :span="6">
           辖区对应执法机构:
           <el-select v-model="currentLawEnforcementAgency" @change="lawEnforcementAgencyChange" clearable
             placeholder="请选择辖区对应执法机构">
             <el-option v-for="(item, index) in lawEnforcementAgencyList" :key="index" :label="item.label"
               :value="item.value"></el-option>
           </el-select>
-        </el-col> -->
+        </el-col>
 
       </el-row>
       <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
@@ -163,6 +181,7 @@
               <el-col :span="8">
                 <span style="color: #087cd4;cursor: pointer;" @click="openDialog(row)"
                   v-if="!['new_wts'].includes(row.code)">在线编辑</span>
+                  <span v-else >在线编辑</span>
               </el-col>
 
               <el-col :span="8">
@@ -244,7 +263,7 @@ import { getDeptList } from "@/api/system/dept";
 import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
-import { submitDoc } from '@/api/compensation/fileUpload';
+import { submitDoc,changePaymentCodeStatus } from '@/api/compensation/fileUpload';
 import moment from 'moment';
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -321,12 +340,12 @@ export default {
           state: 0,
           fileList: []
         },
-        // {
-        //   code: "new_wts",
-        //   label: "委托文书",
-        //   state: 0,
-        //   fileList: []
-        // },
+        {
+          code: "new_wts",
+          label: "委托文书",
+          state: 0,
+          fileList: []
+        },
       ],
 
 
@@ -396,6 +415,12 @@ export default {
 
 
   methods: {
+    changePaymentCode(){
+      let arr = this.ruleForm.paymentCodeList.map(t=>{
+       return {...t,status:t.status==true?'1':'0'}
+      })
+      changePaymentCodeStatus(arr,this.ruleForm.id)
+    },
 
     // 选择执法机构
     lawEnforcementAgencyChange(e) {
@@ -446,11 +471,11 @@ export default {
         return
       }
       // 先传差价  用本次实收-上次实收
-      let receivedAmount = Number(this.ruleForm.receivedAmount) - Number(this.lastReceivedAmount)
-      if (receivedAmount <= 0) {
-        this.$message.warning('本次提交金额不能小于上次')
-        return
-      }
+      // let receivedAmount = Number(this.ruleForm.receivedAmount) - Number(this.lastReceivedAmount)
+      // if (receivedAmount <= 0) {
+      //   this.$message.warning('本次提交金额不能小于上次')
+      //   return
+      // }
       this.loading = true
       axios({
         method: "POST",
@@ -458,7 +483,7 @@ export default {
         url: process.env.VUE_APP_BASE_API + `/roadProducts/tReportClaimInfo/pushWorkOrder`,
         data: {
           id: this.ruleForm.id,
-          receivedAmount
+          // receivedAmount
         }
       }).then(res => {
         this.loading = false
@@ -588,11 +613,18 @@ export default {
       // 避免doc为null
       data.doc = data.doc || this.ruleForm.doc;
       this.ruleForm = data;
-
       // 实收金额默认为0
       this.ruleForm.receivedAmount = this.ruleForm.receivedAmount || 0
       // 上次实收金额
       this.lastReceivedAmount = this.ruleForm.receivedAmount
+
+      // 缴费信息
+      this.ruleForm.paymentCodeList = this.ruleForm.paymentCodeList || []
+      // 处理成布尔值  方便选择框选
+      this.ruleForm.paymentCodeList?.map(t=>{
+        t.status = t.status == 1? true : false
+      })
+
       if (this.ruleForm.jfzd && this.ruleForm.jfdd) {
         this.currentLawEnforcementAgency = this.ruleForm.jfzd + this.ruleForm.jfdd
       }
@@ -626,7 +658,7 @@ export default {
           });
         }
       }
-      // this.getLawEnforcementAgency(this.ruleForm.orgId)
+      this.getLawEnforcementAgency(this.ruleForm.orgId)
 
       //   处理清单总计
       let num = 0;

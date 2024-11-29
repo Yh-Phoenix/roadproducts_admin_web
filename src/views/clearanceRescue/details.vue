@@ -698,7 +698,7 @@
         </div>
       </div>
       <!-- 异议评价列表 -->
-      <div class="title_wrap" style="margin-top: 25px;" v-if="info && appealFeedback">
+      <div class="title_wrap" style="margin-top: 25px;" v-if="info && appealFeedback && appealFeedback.id">
         <div class="title">异议评价记录</div>
         <div style="padding: 0 20px 20px 20px;">
           <el-table border :data="[appealFeedback]" style="width: 100%" :header-cell-style="{ 'text-align': 'center' }">
@@ -712,6 +712,30 @@
             </el-table-column>
             <el-table-column prop="replyContent" label="回复内容" align="center">
             </el-table-column>
+            <el-table-column prop="" label="评价分数" align="center">
+              <el-table-column width="230px" prop="evaluateScoreForService" label="服务质量" align="center">
+                <template slot-scope="scope">
+                  <el-rate style="height: 100%;" v-model="scope.row.evaluateScoreForService" disabled
+                    score-template="{value}">
+                  </el-rate>
+                </template>
+              </el-table-column>
+              <el-table-column width="230px" prop="evaluateScoreForSpeed" label="救援速度" align="center">
+                <template slot-scope="scope">
+                  <el-rate style="height: 100%;" v-model="scope.row.evaluateScoreForSpeed" disabled
+                    score-template="{value}">
+                  </el-rate>
+                </template>
+              </el-table-column>
+              <el-table-column width="230px" prop="evaluateScoreForRate" label="救援效率" align="center">
+                <template slot-scope="scope">
+                  <el-rate style="height: 100%;" v-model="scope.row.evaluateScoreForRate" disabled
+                    score-template="{value}">
+                  </el-rate>
+                </template>
+              </el-table-column>
+            </el-table-column>
+
           </el-table>
         </div>
 
@@ -1323,21 +1347,21 @@ export default {
               approver: user.userName
             };
             clearanceRescue_v1Edit(obj)
-            .then((res) => {
-              let { code, msg } = res;
-              if (code == 200) {
-                this.$message({
-                  message: msg,
-                  type: "success",
-                });
+              .then((res) => {
+                let { code, msg } = res;
+                if (code == 200) {
+                  this.$message({
+                    message: msg,
+                    type: "success",
+                  });
+                  instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
+                  this.goBack();
+                }
+              })
+              .catch((err) => {
                 instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
-                this.goBack();
-              }
-            })
-            .catch((err) => {
-              instance.confirmButtonLoading = false; // 关闭确定按钮的 loading 状态
-            });
-              done(); // 关闭 confirm 弹窗
+              });
+            done(); // 关闭 confirm 弹窗
           } else {
             done(); // 关闭 confirm 弹窗
           }
@@ -1388,7 +1412,7 @@ export default {
       this.bRescueLicensePlateList = this.detailInfo.rescueVehicleList?.map(t => t.rescuedWreckerNumber)
 
       this.appealFeedback = this.detailInfo.appealFeedback || {}
-      
+
       if (res.data.clearanceRescueInvoice && res.data.clearanceRescueInvoice.childList) {
         // 手动给发票子项加id
         res.data.clearanceRescueInvoice.childList.map(t => {

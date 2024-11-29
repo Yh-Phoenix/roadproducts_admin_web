@@ -26,4 +26,15 @@ export function submitDoc(data) {
     })
 }
 
+//更新缴费码状态
+export function changePaymentCodeStatus(data,id){
+    return request({
+      url:`/roadProducts/tReportClaimInfo/changePaymentCodeStatus/${id}`,
+      method:'PUT',
+      data
+    })
+  }
+  
+  
+
 
