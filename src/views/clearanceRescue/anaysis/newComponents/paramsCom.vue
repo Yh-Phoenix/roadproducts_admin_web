@@ -39,15 +39,13 @@
                                 <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
                                 <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
                                 <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
-                                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
-                                    value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-                                    style="width: 125px;margin-right: 4px;" v-model="formInline.createBeginTime"
-                                    type="datetime" placeholder="开始日期">
+                                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd"
+                                    format="yyyy-MM-dd" style="width: 125px;margin-right: 4px;"
+                                    v-model="formInline.beginTime" placeholder="开始日期">
                                 </el-date-picker>
-                                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
-                                    value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-                                    style="width: 125px;margin-right: 4px;" v-model="formInline.createEndTime"
-                                    type="datetime" placeholder="结束日期">
+                                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd"
+                                    format="yyyy-MM-dd" style="width: 125px;margin-right: 4px;"
+                                    v-model="formInline.endTime" placeholder="结束日期">
                                 </el-date-picker>
                             </el-form-item>
                         </el-col>
@@ -111,8 +109,8 @@ export default {
                 companyType: undefined,
                 companyId: undefined,
                 deptId: undefined,
-                createBeginTime: undefined,
-                createEndTime: undefined,
+                beginTime: undefined,
+                endTime: undefined,
                 clearanceType: '0',
             },
             isPower: false,
@@ -139,8 +137,8 @@ export default {
         resetForm(formName) {
             this.$nextTick(() => {
                 this.$refs[formName].resetFields();
-                this.formInline.createBeginTime = ''
-                this.formInline.createEndTime = ''
+                this.formInline.beginTime = ''
+                this.formInline.endTime = ''
                 this.formInline.statDateStr = null
                 this.formInline.clearanceType = '0'
                 this.getData()
@@ -174,9 +172,11 @@ export default {
         },
 
         getData() {
+            this.formInline.beginTime = this.formInline.beginTime + ' 00:00:00'
+            this.formInline.endTime =  this.formInline.endTime + ' 23:59:59'
             if (this.formInline.timeType != 'CUSTOM') {
-                this.formInline.createBeginTime = ''
-                this.formInline.createEndTime = ''
+                this.formInline.beginTime = ''
+                this.formInline.endTime = ''
             }
             let params = { ...this.formInline }
             params.clearanceType = params.clearanceType == 0 ? undefined : params.clearanceType
