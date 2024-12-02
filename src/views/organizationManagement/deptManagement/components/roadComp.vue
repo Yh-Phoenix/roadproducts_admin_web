@@ -718,7 +718,6 @@ export default {
 
                 }
 
-
                 // 拿到的路段列表判断一下 是否选择了路段 如果选择了路段 那方向列表需要对应赋值
                 this.form.roadList.map((t, i) => {
                     this.dataList.map(item => {
@@ -726,11 +725,11 @@ export default {
 
                             let arr = [
                                 {
-                                    label: item.endLocationDesc
+                                    label: item.endDirection
                                 },
 
                                 {
-                                    label: item.startLocationDesc
+                                    label: item.startDirection
                                 }
                             ]
 
