@@ -526,6 +526,15 @@
                 </el-row>
             </div>
 
+            <div class="card" v-if="isInfo">
+                <div class="title">路产损失照片</div>
+                <el-row style="margin: 0 35px 15px;">
+                    <el-image style="width: 200px;height: 200px;margin: 10px" v-for="img in ruleForm.picUrlList"
+                        :src="baseUrl + img.fileUrl" :key="img.id" fit="cover" :preview-src-list="[baseUrl + img.fileUrl]">
+                    </el-image>
+                </el-row>
+            </div>
+
             <div class="btn" style="display: flex;justify-content: center;">
                 <el-button @click="$router.go(-1)"> {{ isInfo ? '返回' : '取消' }} </el-button>
                 <el-button v-if="!isInfo" @click="submitFn" type="primary">确定</el-button>
@@ -630,6 +639,7 @@ export default {
 
     data() {
         return {
+            baseUrl: process.env.VUE_APP_BASE_API,
             // 详情页-办结-缴费及自行恢复切换
             tableCompensationMethodChild: '1',
             // 详情页-缴费(逃逸)-缴费及自行恢复切换
@@ -1369,7 +1379,7 @@ export default {
 
 
                 // 普通缴费
-                let arr3 = ['new_pjfyj','new_wts']
+                let arr3 = ['new_pjfyj', 'new_wts']
                 this.infoDoc.payment = this.documentList.filter(t => arr3.includes(t.code))
 
                 // 普通验收
@@ -1384,7 +1394,7 @@ export default {
 
 
                 // 缴费-缴费
-                let arr6 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_pjfyj','new_wts']
+                let arr6 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_pjfyj', 'new_wts']
                 if (data.compensationMethod == 1) {
                     this.infoDoc.payment = this.documentList.filter(t => arr6.includes(t.code))
                 }

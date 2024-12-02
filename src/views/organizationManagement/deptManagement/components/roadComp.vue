@@ -499,7 +499,7 @@ export default {
                         t.deptId = this.form.deptId;
                         // 存在问题  t.roadName 有可能传{}
                         if (!t.roadName || typeof t.roadName === 'object') {
-                            t.roadName =  undefined
+                            t.roadName = undefined
                         }
                         // 表单验证
                         if (!t.rId) {
@@ -721,38 +721,42 @@ export default {
 
                 // 拿到的路段列表判断一下 是否选择了路段 如果选择了路段 那方向列表需要对应赋值
                 this.form.roadList.map((t, i) => {
-                    if (t.rId) {
-                        t.directionList = [
-                            {
-                                label: this.dataList[i]?.endDirection
-                            },
+                    this.dataList.map(item => {
+                        if (t.rId == item.id) {
 
-                            {
-                                label: this.dataList[i]?.startDirection
-                            }
+                            let arr = [
+                                {
+                                    label: item.endLocationDesc
+                                },
 
-                        ].filter(item => item.label) //过滤掉lable为null的
+                                {
+                                    label: item.startLocationDesc
+                                }
+                            ]
+
+                            this.$set(t, 'directionList', arr)
 
 
-                        let obj = this.dataList.find(item => item.id == t.rId)
-
-                        if (obj) {
-                            t.startLocationKm = obj.startLineKmLevel
-                            t.startLocationM = obj.startLineMLevel
-                            t.endLocationKm = obj.endLineKmLevel
-                            t.endLocationM = obj.endLineMLevel
+                            t.startLocationKm = item.startLineKmLevel
+                            t.startLocationM = item.startLineMLevel
+                            t.endLocationKm = item.endLineKmLevel
+                            t.endLocationM = item.endLineMLevel
                         }
 
-                        // 设置开始桩号和结束桩号
-                        // t.startLocationKm =  this.dataList[i].startLineKmLevel
-                        // t.startLocationM = this.dataList[i].startLineMLevel
-                        // t.endLocationKm = this.dataList[i].endLineKmLevel
-                        // t.endLocationM = this.dataList[i].endLineMLevel
+                    })
 
-                        // 设置里程数
-                        t.totalMileage = t.totalMileage || this.mainRoadDistance(t)
 
-                    }
+
+                    // 设置开始桩号和结束桩号
+                    // t.startLocationKm =  this.dataList[i].startLineKmLevel
+                    // t.startLocationM = this.dataList[i].startLineMLevel
+                    // t.endLocationKm = this.dataList[i].endLineKmLevel
+                    // t.endLocationM = this.dataList[i].endLineMLevel
+
+                    // 设置里程数
+                    t.totalMileage = t.totalMileage || this.mainRoadDistance(t)
+
+
                 })
 
 
