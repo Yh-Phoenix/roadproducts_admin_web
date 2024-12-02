@@ -497,7 +497,10 @@ export default {
                     // 所有路段集合都需要加一个部门id去关联
                     this.form.roadList = this.form.roadList.map(t => {
                         t.deptId = this.form.deptId;
-
+                        // 存在问题  t.roadName 有可能传{}
+                        if (!t.roadName || typeof t.roadName === 'object') {
+                            t.roadName =  undefined
+                        }
                         // 表单验证
                         if (!t.rId) {
                             flag = '请选择名称'
@@ -711,7 +714,7 @@ export default {
 
                 if (this.form.companyId) {
                     // 更新this.dataList
-                   await this.getMainRoadInfoList(this.form.companyId)
+                    await this.getMainRoadInfoList(this.form.companyId)
 
                 }
 
@@ -721,11 +724,11 @@ export default {
                     if (t.rId) {
                         t.directionList = [
                             {
-                                label: this.dataList[i].endDirection
+                                label: this.dataList[i]?.endDirection
                             },
 
                             {
-                                label: this.dataList[i].startDirection
+                                label: this.dataList[i]?.startDirection
                             }
 
                         ].filter(item => item.label) //过滤掉lable为null的

@@ -27,9 +27,9 @@
                                         <img src="@/assets/message.png" style="margin-right: 6px;" />
                                     </div>
                                     <!-- <span class="message_text" :style="{fontWeight:t.isRead?'400':'900'}" :title="t.content">{{ t.content }}</span> -->
-                                    <span class="message_text" style="font-weight: 900;" :title="t.title"
+                                    <!-- <span class="message_text" style="font-weight: 900;" :title="t.title"
                                         @click="messageDetails(t)">{{ t.title
-                                        }}</span>
+                                        }}</span> -->
                                     <span class="message_text" style="font-weight: 900;" :title="t.title"
                                         @click="messageDetails(t)">{{ t.title
                                         }}</span>
@@ -1390,11 +1390,11 @@ export default {
 
         .row_content {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap:nowrap;
 
             .card {
-                flex: 1;
-                //width: 49.5%;
+                // flex:  0 0 50%;
+                width: 49.5%;
                 background-color: #fff;
                 margin-top: 15px;
                 height: 420px;
