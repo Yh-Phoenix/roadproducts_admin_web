@@ -1092,7 +1092,7 @@ export default {
 
 
         // 具体情况
-        item.patrolDesc = '-'
+        item.patrolDesc = item.patrolDesc || '-'
 
         // 事故和故障只能用这个判断 eventType 1-事故 2-故障 5 3
         if (item.eventType == 1) {

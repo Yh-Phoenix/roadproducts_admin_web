@@ -177,10 +177,10 @@
             <el-form :model="fallbackForm" ref="fallbackForm" label-width="100px">
                 <el-row>
                     <el-col :span="24">
-                        <el-form-item label="退单原因：" prop="cancelType" :rules="[
+                        <el-form-item label="退单类型：" prop="cancelType" :rules="[
                 {
                     required: true,
-                    message: '退单原因不能为空',
+                    message: '退单类型不能为空',
                     trigger: 'change',
                 },
             ]">
@@ -194,7 +194,7 @@
 
                 <el-row>
                     <el-col :span="24">
-                        <el-input type="textarea" placeholder="请输入情况说明" v-model="fallbackForm.cancelReason">
+                        <el-input type="textarea" placeholder="请输入退单原因" v-model="fallbackForm.cancelReason">
                         </el-input>
                     </el-col>
                 </el-row>
