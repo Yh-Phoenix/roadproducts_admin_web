@@ -1030,7 +1030,7 @@ export default {
       }
 
       // 判断是否可以修改路产损失清单
-      this.setLossesInfoList(res.data.accidentTime)
+      // this.setLossesInfoList(res.data.accidentTime)
 
 
 
