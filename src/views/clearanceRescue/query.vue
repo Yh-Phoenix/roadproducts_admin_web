@@ -150,10 +150,10 @@
             <!-- <el-col :span="3">
               <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
             </el-col> -->
-            <!-- <el-col :span="3">
+            <el-col :span="3" v-if="$store.state.user.userInfo.admin">
               <el-button type="primary" @click="handleDelete(deleteList)"
                 v-hasPermi="['clearanceRescue:query:remove']">删除</el-button>
-            </el-col> -->
+            </el-col>
             <el-col :span="3">
               <el-button type="primary" @click="exportDoc" v-hasPermi="['clearanceRescue:query:export']">导出</el-button>
             </el-col>
@@ -179,9 +179,9 @@
           highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
           :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
 
-          <template #checkbox="{ row }">
-            <input style="cursor: pointer;border-color: #ccc;" :disabled="row.orderId"
-              @change="checkboxChange($event, row)" type="checkbox" v-model="row._XID" />
+          <template #checkbox="{ row }" v-if="$store.state.user.userInfo.admin">
+            <input style="cursor: pointer;border-color: #ccc;" @change="checkboxChange($event, row)" type="checkbox"
+              v-model="row._XID" />
           </template>
 
           <template #clearanceTypeDesc="{ row }">
@@ -212,7 +212,7 @@
               </el-col>
 
               <el-col :span="8">
-                <el-button type="text" @click="handleDetail(row,'info')">查看</el-button>
+                <el-button type="text" @click="handleDetail(row, 'info')">查看</el-button>
               </el-col>
               <el-col :span="8">
                 <el-button v-if="[6].includes(Number(row.status))" type="text" @click="handlePrint(row)">打印</el-button>
@@ -251,7 +251,7 @@
 
 
               <el-col :span="8"
-                v-if="row.status == '6' && row.rescueType != 2 && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
+                v-if="row.status == '6' && row.rescueType != 2 && row.clearanceRescueInvoice && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
                 <el-button type="text" @click="handleInvoicing(row)"
                   v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
               </el-col>
@@ -260,10 +260,10 @@
                 <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
               </el-col>
               <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
-                <el-button @click="toEdit(row,'hf')" type="text">回访</el-button>
+                <el-button @click="toEdit(row, 'hf')" type="text">回访</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.appealStatus == 1 ">
-                <el-button @click="toEdit(row,'yy')" type="text">异议回复</el-button>
+              <el-col :span="8" v-if="row.appealStatus == 1">
+                <el-button @click="toEdit(row, 'yy')" type="text">异议回复</el-button>
               </el-col>
             </el-row>
           </template>
@@ -393,7 +393,7 @@
                 <el-radio v-model="item.isChargeFees" :label="Number(1)">是</el-radio>
                 <el-radio v-model="item.isChargeFees" :label="Number(2)">否</el-radio>
               </el-form-item>
-              <el-form-item label="未收取费用原因："  :prop="'rescueCostList[' + index + '].notChargeFeesReason'" 
+              <el-form-item label="未收取费用原因：" :prop="'rescueCostList[' + index + '].notChargeFeesReason'"
                 :rules="{ required: true, message: '请输入未收取费用原因', trigger: 'blur' }" v-if="item.isChargeFees == 2"
                 key="notChargeFeesReason">
                 <el-input v-model="item.notChargeFeesReason" type="textarea" placeholder="请输入" />
@@ -659,7 +659,7 @@
     </div>
 
     <div v-if="activeName == 'qzmx'">
-      <ClearDetailed :ClearanceType="clearanceType" :CompanyId="companyId"/>
+      <ClearDetailed :ClearanceType="clearanceType" :CompanyId="companyId" />
     </div>
 
   </div>
@@ -754,9 +754,9 @@ export default {
     // }
     '$route.query': {
       handler(n, o) {
-        if(n.label) this.activeName = n.label
-        if(n.clearanceType)  this.clearanceType = n.clearanceType
-        if(n.companyId)  this.companyId = n.companyId
+        if (n.label) this.activeName = n.label
+        if (n.clearanceType) this.clearanceType = n.clearanceType
+        if (n.companyId) this.companyId = n.companyId
         if (n.anaysis) {
           this.analsis = n.anaysis
         } else {
@@ -768,8 +768,8 @@ export default {
   },
   data() {
     return {
-      clearanceType:null,
-      companyId:null,
+      clearanceType: null,
+      companyId: null,
       footerData: [
         ['', '合计', '', '', '', '', '', '', '', '', '', '']
       ],
@@ -934,7 +934,7 @@ export default {
         datas: [],
       },
       columns: [
-        // { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
+        // { width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } },
         { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
         {
           title: "单位名称",
@@ -1072,6 +1072,10 @@ export default {
     // if(this.$route.query.qzlxType){
     //   this.formInline.qzlxType = this.$route.query.qzlxType
     // }
+
+    if (this.$store.state.user.userInfo.admin) {
+      this.columns.unshift({ width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } })
+    }
 
 
 
@@ -1446,7 +1450,7 @@ export default {
       })
     },
     // 回访
-    toEdit(data,type) {
+    toEdit(data, type) {
       this.$router.push({
         path: `/clearanceRescue/clearanceDetails`,
         query: {
