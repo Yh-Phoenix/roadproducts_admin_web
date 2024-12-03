@@ -771,6 +771,10 @@ export default {
             margin-left: 16px;
             flex: 1;
             background: #FFFFFF;
+
+            .b_table {
+                height: calc(482px - 36px - 15px);
+            }
         }
     }
 }

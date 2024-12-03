@@ -104,7 +104,7 @@
 
                                 <span>
                                     <!-- 天气：{{ item.rescueCost && item.rescueCost.weatherTypeName }} -->
-                                    天气：{{ currentCostList[index] && currentCostList[index].weatherTypeName }}
+                                    费用上浮：{{ currentCostList[index] && currentCostList[index].weatherTypeName }}
                                     
                                 </span>
 
