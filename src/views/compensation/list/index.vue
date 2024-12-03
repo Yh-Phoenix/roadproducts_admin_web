@@ -182,7 +182,7 @@
           <!-- 验收 -->
           <template #acceptanceStatus="{ row }">
 
-            <!-- 是否上传验收单 -->
+            <!-- 如果没有上传恢复通知单 就不需要验收  -->
             <div v-if="row.isAcceptance == 0">
               -
             </div>

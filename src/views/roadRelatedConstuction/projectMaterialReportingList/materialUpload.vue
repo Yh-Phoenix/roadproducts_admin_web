@@ -125,11 +125,13 @@
               </template> -->
 
               <template #materialName="{ row }">
+                <i v-if="ruleForm.doc[row.key].fileLoading" class="el-icon-loading"></i>
                 <p style="display: flex;align-items: center;justify-content: center;"
                   v-for="(item, index) in ruleForm.doc[row.key]" :key="item.attachId">
                   <span style="color: #2F7EF5;" v-if="ruleForm.doc[row.key].length > 1">{{ index + 1 }}.</span>
                   <span style="color: #2F7EF5;cursor: pointer;" @click="documentPreview(item)"> {{ item.name }}</span>
-
+                  
+                  
                   <svg @click="downloadFn(item)" style="margin: 0 3px 0 20px;cursor: pointer;" t="1712814249787"
                     class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1857"
                     width="20" height="20">
@@ -163,7 +165,7 @@
                     :objParams="{ replaceBtn: true, hideList: true, rId: `${$route.query.id}_${row.key}`, atmAcceptsList: ['pdf', 'PDF', 'jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'] }"
                     :atmLimit="999" :filesList="fileKey.doc[row.key]" @returnRes="_returnRes"
                     @returnResDel="_returnResDel">
-                    <el-button type="text">上传</el-button>
+                    <el-button type="text" @click="filesUp(row.key)">上传</el-button>
                   </upload>
                 </div>
 
@@ -597,6 +599,11 @@ export default {
     if (this.$route.query.id) this.getEditData();
   },
   methods: {
+
+    filesUp(key){
+      this.$set(this.ruleForm.doc[key],'fileLoading',true)
+    },
+
     getNumPages(url) {
       const scrollContainer = this.$refs.scrollContainer;
       scrollContainer && scrollContainer.scrollTo(0, 50)
@@ -855,6 +862,8 @@ export default {
         this.ruleForm.attachList.push(obj);
         return;
       }
+      this.ruleForm.doc[key].fileLoading = true
+
       // console.log(key);
       // console.log(obj);
       // console.log(this.ruleForm.doc);
