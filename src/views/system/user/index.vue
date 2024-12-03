@@ -191,7 +191,7 @@
           <el-col :span="12">
             <el-form-item label="其他所属部门：" prop="secondDeptId">
 
-              <treeselect :multiple="true" v-model="form.secondDeptId" :options="deptOptions2" :show-count="true"
+              <treeselect :flat="true"  :multiple="true" v-model="form.secondDeptId" :options="deptOptions2" :show-count="true"
                 placeholder="请选择其他所属部门" />
 
             </el-form-item>
