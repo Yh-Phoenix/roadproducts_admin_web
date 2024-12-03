@@ -161,7 +161,7 @@
             :title="'调度任务处理'">
             <h3 style="font-weight: 800;color: #000;">调度任务处理选择</h3>
             <div class="select_list" style="margin-bottom: 15px;width: 50%;">
-                <div class="select_list_item" @click="selectType2 = t.id"
+                <div v-show="!t.hide" class="select_list_item" @click="selectType2 = t.id"
                     :class="{ 'select_active': t.id == selectType2 }" v-for="t in selectList2" :key="t.id">
                     {{ t.label }}
                 </div>
@@ -382,10 +382,12 @@ export default {
                 {
                     label: '调度巡查增派工单',
                     id: 'AddroadSecurity',
+                    hide: false
                 },
                 {
                     label: '清障救援增派工单',
                     id: 'AddClearanceRescue',
+                    hide: false
                 },
             ],
             selectType2: 'AddroadSecurity',
@@ -446,10 +448,10 @@ export default {
             // 先打开弹窗 后重置弹窗数据
             new Promise((reslove, rej) => {
                 this.popsList = e
+                let abilityArr = e.ability?.split('@')
 
                 // 待签发状态
                 if (e.status == 1) {
-                    let abilityArr = e.ability.split('@')
 
                     this.processOrdersDialog = true
 
@@ -478,6 +480,22 @@ export default {
                 } else if (e.status == 2) {//处理中状态(打开增派弹窗)
                     this.selectType2 = 'AddroadSecurity'
                     this.addOrdersDialog = true
+
+                    // 先全部隐藏
+                    this.selectList2.map(t => {
+                        t.hide = true
+                    })
+                    // 防止重复签发(工单数大于0) 如果有该能力 就显示对应的签发模块  
+                    if (abilityArr.includes('qz')) {
+                        this.selectList2[1].hide = false
+                        this.selectType2 = 'AddClearanceRescue'
+
+                    }
+
+                    if (abilityArr.includes('xc')) {
+                        this.selectList2[0].hide = false
+                        this.selectType2 = 'AddroadSecurity'
+                    }
                 }
 
                 getOrderDatails(e.orderId).then(res => {
