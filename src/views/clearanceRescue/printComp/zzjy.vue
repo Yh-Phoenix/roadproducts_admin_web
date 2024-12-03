@@ -291,11 +291,11 @@ export default {
     computed: {
         // 结束时间
         collectionDate() {
-            return moment(this.detailInfo.collectionDate).format('hh 时 mm 分')
+            return moment(this.detailInfo.collectionDate).format('HH 时 mm 分')
         },
         // 出车时间
         departureDate() {
-            return moment(this.detailInfo.departureDate).format('hh 时 mm 分')
+            return moment(this.detailInfo.departureDate).format('HH 时 mm 分')
         },
 
         // 清障时间  拿的是出车时间
