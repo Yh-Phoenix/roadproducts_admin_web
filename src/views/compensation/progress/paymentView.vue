@@ -420,8 +420,9 @@ export default {
       this.ruleForm.jfdd = ''
       if (e) {
         this.ruleForm.jfzd = e.split('支队')[0] + '支队'
-        this.ruleForm.jfdd = e.split('支队')[1]
+        this.ruleForm.jfdd = e.split('支队')[1] || ''
       }
+
 
       submitDoc({
         id: this.ruleForm.id,
@@ -444,11 +445,16 @@ export default {
       let data = await getDeptList({ ancestors: orgId })
       if (data.rows.length > 0) {
         this.lawEnforcementAgencyList = []
-        data.rows[0].lawEnforcementAgency.split('、').map(t => {
+        data.rows[0].lawEnforcementAgency?.split('、').map(t => {
           if (t.split('总队').length > 0 && t.split('总队')[1]) {
             this.lawEnforcementAgencyList.push({
               label: t.split('总队')[1],
               value: t.split('总队')[1]
+            })
+          } else if (t && !t.split('总队')[1]) {  //如果切不开 就按原值显示
+            this.lawEnforcementAgencyList.push({
+              label: t,
+              value: t
             })
           }
         })
@@ -650,6 +656,7 @@ export default {
           });
         }
       }
+
       this.getLawEnforcementAgency(this.ruleForm.orgId)
 
       //   处理清单总计
