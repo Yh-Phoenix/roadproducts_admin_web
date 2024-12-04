@@ -327,7 +327,7 @@
 
         <el-dialog class="process_orders_dialog" :title="title" :visible.sync="dialogVisible" width="70%"
             :close-on-click-modal="false">
-            <component :isEscape="ruleForm.isEscape" :show="dialogVisible" @close="closeDialog"
+            <component :compensationMethod="ruleForm.compensationMethod" :isEscape="ruleForm.isEscape" :show="dialogVisible" @close="closeDialog"
                 :deptId="currentCompanyId" :is="isComp"></component>
         </el-dialog>
 

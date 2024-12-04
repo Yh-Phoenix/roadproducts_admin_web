@@ -130,8 +130,8 @@
                   v-for="(item, index) in ruleForm.doc[row.key]" :key="item.attachId">
                   <span style="color: #2F7EF5;" v-if="ruleForm.doc[row.key].length > 1">{{ index + 1 }}.</span>
                   <span style="color: #2F7EF5;cursor: pointer;" @click="documentPreview(item)"> {{ item.name }}</span>
-                  
-                  
+
+
                   <svg @click="downloadFn(item)" style="margin: 0 3px 0 20px;cursor: pointer;" t="1712814249787"
                     class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1857"
                     width="20" height="20">
@@ -184,11 +184,11 @@
                 <el-button type="primary" v-else v-print="print">
                   打印
                 </el-button>
-                <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
+                <!-- <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
                   v-if="documentFileUrl.split('.')[1] == 'pdf'">上一页</el-button>
                 <el-button type="primary" size="mini" @click="nextPage"
                   v-if="documentFileUrl.split('.')[1] == 'pdf'">下一页<i
-                    class="el-icon-arrow-right el-icon--right"></i></el-button>
+                    class="el-icon-arrow-right el-icon--right"></i></el-button> -->
                 <el-button type="primary" @click.stop="clock" class="mr10"
                   v-if="documentFileUrl.split('.')[1] == 'pdf'">
                   顺时针</el-button>
@@ -197,9 +197,9 @@
                   逆时针</el-button>
                 <el-button type="primary" @click="zoomIn" v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
                 <el-button type="primary" @click="zoomOut" v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
-                <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
+                <!-- <div style="margin-top: 10px; color: #409EFF" v-if="documentFileUrl.split('.')[1] == 'pdf'">{{ pageNum
                   }} / {{ pageTotalNum }}
-                </div>
+                </div> -->
               </div>
               <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleBottomScroll"
                 ref="scrollBootmContainer">
@@ -208,10 +208,15 @@
                   style="height: auto;" />
                 <vue-office-excel id="print-hz" v-if="documentFileUrl.split('.')[1] == 'xlsx'" :src="documentFileUrl"
                   style="height: 100%;" />
-                <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'" :page="pageNum"
+                <!-- <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'" :page="pageNum"
                   @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="documentFileUrl"
                   :style="{ transform: `scale(${pdfscale})` }">
+                </pdf> -->
+
+                <pdf ref="pdf" id="print-hz" v-if="documentFileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum"
+                  :page="i" :key="i" :rotate="pageRotate" :src="documentFileUrl" :style="{ transform: `scale(${pdfscale})` }">
                 </pdf>
+
                 <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileUrl.split('.')[1])"
                   style="display: flex;justify-content: center;align-items: center;">
                   <el-image style="width: 200px; height: 200px;" :src="documentFileUrl"
@@ -600,8 +605,8 @@ export default {
   },
   methods: {
 
-    filesUp(key){
-      this.$set(this.ruleForm.doc[key],'fileLoading',true)
+    filesUp(key) {
+      this.$set(this.ruleForm.doc[key], 'fileLoading', true)
     },
 
     getNumPages(url) {
@@ -636,6 +641,7 @@ export default {
     },
     // 下方滚动翻页
     handleBottomScroll(e) {
+      return
       if (this.documentFileUrl.split('.')[1] != 'pdf') return
       const scrollContainer = this.$refs.scrollBootmContainer;
       if (e.target.scrollTop === 0 && this.pageNum > 1) {
@@ -654,7 +660,7 @@ export default {
     pdfPrintAll() {
       if (this.documentFileUrl.split('.')[1] == 'pdf') {
         this.$nextTick(() => {
-          this.$refs.pdf.print()
+          this.$refs.pdf[0].print()
         })
       }
     },
@@ -903,81 +909,8 @@ export default {
     },
 
 
-    // 下方滚动翻页
-    handleBottomScroll(e) {
-      if (this.documentFileUrl.split('.')[1] != 'pdf') return
-      const scrollContainer = this.$refs.scrollBootmContainer;
-      if (e.target.scrollTop === 0 && this.pageNum > 1) {
-        this.pageNum = this.pageNum - 1
-        scrollContainer.scrollTo(0, 50);
-      }
-      if (this.pageNum >= this.pageTotalNum) return
-      const bottomOfContainer = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) <= 1
-      if (bottomOfContainer) {
-        this.pageNum = this.pageNum + 1
-        scrollContainer.scrollTo(0, 50);
-      }
-    },
 
-    // 打印
-    pdfPrintAll() {
-      if (this.documentFileUrl.split('.')[1] == 'pdf') {
-        this.$nextTick(() => {
-          this.$refs.pdf.print()
-        })
-      }
-    },
-    // 放大
-    zoomIn() {
-      if (this.pdfscale > 1.7) return
-      this.pdfscale += 0.1
-    },
-    // 缩小
-    zoomOut() {
-      if (this.pdfscale < 0.7) return
-      this.pdfscale -= 0.1
-    },
-    // 页面顺时针翻转90度。
-    clock() {
-      this.pageRotate += 90
-    },
-    // 页面逆时针翻转90度。
-    counterClock() {
-      this.pageRotate -= 90
-    },
-    // 上一页
-    prePage() {
-      let page = this.pageNum
-      page = page > 1 ? page - 1 : this.pageTotalNum
-      this.pageNum = page
-    },
-
-    // 下一页
-    nextPage() {
-      let page = this.pageNum
-      page = page < this.pageTotalNum ? page + 1 : 1
-      this.pageNum = page
-    },
-
-    // 文档在线预览
-    documentPreview(data) {
-      let flag = ['jpg', 'jpeg', 'png', 'pdf', 'xlsx', 'xls', 'doc', 'docx'].includes(data.fileUrl.split('.')[1].toLowerCase())
-      this.pageNum = 1
-      // 除去以上几种文件格式 其他的点击就下载
-      if (!flag) {
-        this.downloadGet(
-          `/roadProducts/attach/download/${data.id || data.attachId}`,
-          (data.fileName || data.name).split('.')[0] + '.' + (data.fileName || data.name).split('.')[1],
-
-        );
-        return
-      }
-      this.fileName = data.fileName || data.name
-      this.relationId = data.id || data.attachId
-      this.pdfscale = 1
-      this.documentFileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
-      this.documentManageDialog = true
-    },
+   
   },
 };
 </script>

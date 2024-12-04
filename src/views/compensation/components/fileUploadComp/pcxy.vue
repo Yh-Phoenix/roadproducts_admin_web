@@ -248,12 +248,12 @@
             </template>
 
             <!-- 自定义内容 -->
-            <template slot-scope="scope">
-              <el-form-item label-width="0px"
+            <template slot-scope="scope" >
+              <el-form-item v-if="compensationMethod == 3" label-width="0px"
                 :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.repairCount'" :rules="[
     {
       required: true,
-      message: '单价不能为空',
+      message: '数量不能为空',
       trigger: 'blur',
     },
   ]">
@@ -261,6 +261,19 @@
                   v-model="scope.row.repairCount">
                 </el-input>
               </el-form-item>
+
+              <el-form-item v-else label-width="0px"
+                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.count'" :rules="[
+    {
+      required: true,
+      message: '数量不能为空',
+      trigger: 'blur',
+    },
+  ]">
+                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" v-model="scope.row.count">
+                </el-input>
+              </el-form-item>
+
             </template>
           </el-table-column>
 
@@ -390,7 +403,10 @@ export default {
     },
     show: {
       type: Boolean
-    }
+    },
+    compensationMethod: {
+      type: [String, Number]
+    },
   },
 
   watch: {
@@ -467,6 +483,7 @@ export default {
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unitPrice = obj.unitPrice
       // 数量
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].repairCount = 1
+      this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].count = 1
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].unit = obj.unit
       // 小计
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex].subtotal = obj.subtotal
@@ -480,7 +497,14 @@ export default {
     changMoney(v, ywrIndex, ssqdIndex) {
 
       let currentObj = this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex]
-      currentObj.subtotal = Number(currentObj.repairCount) * Number(currentObj.unitPrice)
+
+      let count = currentObj.count
+      if (this.compensationMethod == 3) {
+        count = currentObj.repairCount
+      }
+
+
+      currentObj.subtotal = Number(count) * Number(currentObj.unitPrice)
 
       let num = 0
       this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList.map(t => {
@@ -595,6 +619,8 @@ export default {
             params.inners[i] = { dsr: {} }
 
             params.inners[i].dsr = t
+
+
           })
 
           // 处理承办人
