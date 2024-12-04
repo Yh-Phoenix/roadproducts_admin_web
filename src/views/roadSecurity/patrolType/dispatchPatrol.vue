@@ -100,8 +100,8 @@
 
                 <el-row style="margin-bottom: 10px;">
                     <!-- <el-button type="primary" @click="addNew">添加</el-button> -->
-                    <!-- <el-button type="primary" @click="handleDelete(deleteList)"
-                        v-hasPermi="['roadSecurity:query:delete']">删除</el-button> -->
+                    <el-button type="primary" @click="handleDelete(deleteList)"
+                        v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
                     <el-button type="primary" @click="exportDoc"
                         v-hasPermi="['roadSecurity:query:export']">导出</el-button>
                 </el-row>
@@ -122,10 +122,10 @@
                 @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
                 @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
 
-                <template #checkbox="{ row }">
+                <!-- <template #checkbox="{ row }">
                     <input style="cursor: pointer;border-color: #ccc;" :disabled="row.orderId"
                         @change="checkboxChange($event, row)" type="checkbox" v-model="row._XID" />
-                </template>
+                </template> -->
 
                 <template #endMileage="{ row }">
                     {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
@@ -295,6 +295,7 @@ export default {
                 datas: [],
             },
             columns: [
+            { type: 'checkbox', width: 50, align: "center", fixed: "left", },
                 // { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
                 { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
                 {
@@ -577,9 +578,9 @@ export default {
 
         },
         // 复选框选中方法
-        checkboxChange(event, row) {
-            let e = event.target
-            e.row = row
+        checkboxChange(e) {
+            // let e = event.target
+            // e.row = row
             if (e.checked) {
                 this.deleteList.push(e.row.id)
             } else {
