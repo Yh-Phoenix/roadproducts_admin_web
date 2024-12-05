@@ -689,7 +689,22 @@
       <!-- 异议评价回复 -->
       <div class="title_wrap" style="margin-top: 25px;" v-if="$route.query.type == 'yy'">
         <div class="title">异议评价回复</div>
-        <div style="padding:15px;display: flex;align-items: flex-start;">
+
+        <el-row style="padding:15px;">
+          <el-table border :data="[appealFeedback]" style="width: 100%" :header-cell-style="{ 'text-align': 'center' }">
+            <el-table-column prop="title" label="反馈标题" align="center">
+            </el-table-column>
+            <el-table-column prop="content" label="反馈内容" align="center">
+            </el-table-column>
+            <el-table-column prop="createTime" label="反馈时间" align="center">
+            </el-table-column>
+            <el-table-column prop="phone" label="联系电话" align="center">
+            </el-table-column>
+          </el-table>
+        </el-row>
+
+        <div style="padding:15px;display: flex;align-items: center;">
+
           <div style="margin-right: 15px;"> 回复内容：</div>
           <div style="width:50%">
             <el-input type="textarea" :rows="2" placeholder="请输入内容" v-model="appealObj.content">

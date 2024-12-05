@@ -253,8 +253,9 @@
               </el-col>
 
 
+              <!-- v-if="row.status == '6' && row.rescueType != 2 && row.clearanceRescueInvoice && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0" -->
               <el-col :span="8"
-                v-if="row.status == '6' && row.rescueType != 2 && row.clearanceRescueInvoice && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
+               >
                 <el-button type="text" @click="handleInvoicing(row)"
                   v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
               </el-col>
