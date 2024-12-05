@@ -6,6 +6,13 @@
                 <el-row>
 
                     <el-col :span="3">
+                        <el-form-item label="" prop="businessId" v-if="$store.state.user.userInfo.admin">
+                            <el-input v-model="formInline.businessId" placeholder="请输入工单编号" clearable />
+                        </el-form-item>
+                    </el-col>
+
+
+                    <el-col :span="3">
 
                         <el-form-item label="" prop="companyId">
                             <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称"
@@ -295,7 +302,7 @@ export default {
                 datas: [],
             },
             columns: [
-            { type: 'checkbox', width: 50, align: "center", fixed: "left", },
+                { type: 'checkbox', width: 50, align: "center", fixed: "left", },
                 // { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
                 { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
                 {

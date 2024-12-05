@@ -17,6 +17,12 @@
           <el-row>
 
             <el-col :span="3">
+              <el-form-item label="" prop="businessId" v-if="$store.state.user.userInfo.admin">
+                <el-input v-model="formInline.businessId" placeholder="请输入工单编号" clearable />
+              </el-form-item>
+            </el-col>
+
+            <el-col :span="3">
               <el-form-item label="" prop="companyId">
                 <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称" @change="deptTreeChange">
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
@@ -210,7 +216,7 @@ const DispatchPatrol = () => import("./patrolType/dispatchPatrol.vue");
 const MonthReport = () => import("./MonthReport/index.vue");
 const AbnormalDetail = () => import("./abnormalDetail/index.vue")
 export default {
-  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol,DispatchPatrol,AbnormalDetail },
+  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol, DispatchPatrol, AbnormalDetail },
   name: 'RoadSecurityQuery',
   watch: {
     '$route.query': {

@@ -12,6 +12,9 @@
     <div v-show="activeName == 'qzlb'">
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
+          <el-form-item label="" prop="workNumber" v-if="$store.state.user.userInfo.admin">
+            <el-input v-model="formInline.workNumber" placeholder="请输入工单编号" clearable />
+          </el-form-item>
           <el-form-item label="" prop="companyId">
             <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司" @change="companyChange">
               <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
@@ -1749,7 +1752,8 @@ export default {
         optReturn: undefined,
         createBeginTime: undefined,
         createEndTime: undefined,
-        isMendData: undefined
+        isMendData: undefined,
+        workNumber:undefined,
       }
       this.getData()
     },

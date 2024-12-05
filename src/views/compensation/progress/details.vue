@@ -51,7 +51,18 @@
                         位置类型： {{ ruleForm.accidentLocationTypeDesc }}
                     </el-col>
                     <el-col :span="6">
-                        路段方向： {{ ruleForm.accidentDir }}
+                        <span v-if="ruleForm.accidentLocationType == 1">
+                            路段方向： {{ ruleForm.accidentDir }}
+                        </span>
+                        <span v-if="ruleForm.accidentLocationType == 2">
+                            匝道名称(方向)： {{ ruleForm.rampDesc }}
+                        </span>
+                        <span v-if="ruleForm.accidentLocationType == 3">
+                            所属连接线： {{ ruleForm.linkDesc }}
+                        </span>
+                        <span v-if="ruleForm.accidentLocationType == 4">
+                            位置描述： {{ ruleForm.locationDesc }}
+                        </span>
                     </el-col>
                     <el-col :span="6">
                         桩号： {{ 'k' + ruleForm.accidentLocationKm + '+' + ruleForm.accidentLocationM }}
@@ -530,7 +541,8 @@
                 <div class="title">路产损失照片</div>
                 <el-row style="margin: 0 35px 15px;">
                     <el-image style="width: 200px;height: 200px;margin: 10px" v-for="img in ruleForm.picUrlList"
-                        :src="baseUrl + img.fileUrl" :key="img.id" fit="cover" :preview-src-list="[baseUrl + img.fileUrl]">
+                        :src="baseUrl + img.fileUrl" :key="img.id" fit="cover"
+                        :preview-src-list="[baseUrl + img.fileUrl]">
                     </el-image>
                 </el-row>
             </div>
