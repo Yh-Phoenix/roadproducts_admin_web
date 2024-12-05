@@ -712,6 +712,8 @@
             </el-table-column>
             <el-table-column prop="replyContent" label="回复内容" align="center">
             </el-table-column>
+            <el-table-column prop="evaluateScore" label="评估分数" align="center">
+            </el-table-column>
           </el-table>
         </div>
 

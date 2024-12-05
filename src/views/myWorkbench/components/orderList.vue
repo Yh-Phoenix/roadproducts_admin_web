@@ -194,8 +194,16 @@
 
                 <el-row>
                     <el-col :span="24">
-                        <el-input type="textarea" placeholder="请输入退单原因" v-model="fallbackForm.cancelReason">
-                        </el-input>
+                        <el-form-item style="width: 100%;"label-width="0" label="" prop="cancelReason" :rules="[
+                {
+                    required: true,
+                    message: '退单原因不能为空',
+                    trigger: 'blur',
+                },
+            ]">
+                            <el-input type="textarea" placeholder="请输入退单原因" v-model="fallbackForm.cancelReason">
+                            </el-input>
+                        </el-form-item>
                     </el-col>
                 </el-row>
 
