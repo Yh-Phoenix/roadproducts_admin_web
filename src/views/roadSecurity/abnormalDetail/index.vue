@@ -72,14 +72,14 @@
             </el-table-column>
             <el-table-column prop="abnormalType" label="异常类型" align="center">
             </el-table-column>
-            <el-table-column prop="abnormalDesc" label="异常情况说明" align="center">
+            <el-table-column  label="异常情况说明" align="center">
             </el-table-column>
-            <el-table-column label="关联工单" align="center">
-                <template slot-scope="scope">
+            <el-table-column prop="relatedWorkOrderDesc" label="关联工单" align="center">
+                <!-- <template slot-scope="scope">
                     <div>调度任务<span class="click_item" @click="enterDd(scope.row)">{{ scope.row.orderCount || 0
                             }}</span>条<br />赔补偿工单<span class="click_item" @click="enterPbc(scope.row)">{{
         scope.row.claimCount ||0 }}</span>条</div>
-                </template>
+                </template> -->
             </el-table-column>
             <el-table-column label="操作" align="center">
                 <template slot-scope="scope">

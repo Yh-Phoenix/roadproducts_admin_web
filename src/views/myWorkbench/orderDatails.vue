@@ -147,7 +147,17 @@
                 调度巡查工单
             </div>
 
-            <el-row style="padding: 10px 20px;" v-if="detailInfo.patrolCount != -1">
+            <div v-for="(t,index) in detailInfo.childList" :key="index">
+
+            <el-row style="padding: 10px 20px 20px;" v-if="t.patrolCount == -1">
+                <div>
+                    {{ t.patrolNotAddTime }} {{t.orgName}} 该调度任务无需派发调度巡查工单- {{ t.patrolNotAddReason }}
+
+                </div>
+            </el-row>
+            </div>
+
+            <el-row style="padding: 10px 20px;">
                 <el-table v-if="!loading" border stripe :data="detailInfo.patrolList">
                     <el-table-column type="index" width="70" label="序号" align="center" />
                     <el-table-column label="公司" prop="companyDesc" align="center" />
@@ -194,13 +204,6 @@
                         </template>
                     </el-table-column>
                 </el-table>
-            </el-row>
-
-            <el-row style="padding: 10px 20px 20px;" v-else>
-                <div>
-                    {{ detailInfo.patrolNotAddTime }} 该调度任务无需派发调度巡查工单- {{ detailInfo.patrolNotAddReason }}
-
-                </div>
             </el-row>
 
         </div>
@@ -371,6 +374,7 @@ export default {
             this.loading = true
             let { data } = this.$route.query.isParentId ? await getByParentId(this.$route.query.id) : await getOrderDatails(this.$route.query.id)
             this.detailInfo = data
+
             // console.log(data.rescuedVehicleList);
             this.loading = false
 

@@ -278,7 +278,7 @@ export default {
   components: {},
   data() {
     return {
-      isEdit: true,
+      isEdit: false,
       // 是否显示公司和中队默认选择
       isShowInformation: true,
       cascaderKey: 0,
@@ -622,10 +622,10 @@ export default {
       this.reqUrl = v;
 
       // 表单是否可修改
-      this.isEdit = true
-      if (v == 'edit' && this.$store.state.user.userInfo.admin) {
-        this.isEdit = false
-      }
+      // this.isEdit = true
+      // if (v == 'edit' && this.$store.state.user.userInfo.admin) {
+      //   this.isEdit = false
+      // }
     },
     async getInfo(id) {
       const res = await reqUnMainLinkInfoInfo(id);
