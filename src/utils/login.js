@@ -29,7 +29,7 @@ export const login = () => {
             const encryptor = new JSEncrypt();
             encryptor.setPublicKey(res.data); // 设置公钥
             // 加密
-            let encryptPwd = encryptor.encrypt('Szjk@2024@-!@#$%^&*()');
+            let encryptPwd = encryptor.encrypt('3*G$TL^h@2im');
 
             // 登录
             store.dispatch("Login", { username: '大屏演示', password: encryptPwd, uuid }).then(res => {
