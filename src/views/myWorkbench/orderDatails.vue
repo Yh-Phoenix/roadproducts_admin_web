@@ -142,19 +142,20 @@
 
         </div>
 
-        <div class="model_card">
+        <!-- 父订单详情页 -->
+        <div class="model_card" v-if="$route.query.isParentId">
             <div class="title">
                 调度巡查工单
             </div>
 
-            <div v-for="(t,index) in detailInfo.childList" :key="index">
+            <div v-for="(t, index) in detailInfo.childList" :key="index">
 
-            <el-row style="padding: 10px 20px 20px;" v-if="t.patrolCount == -1">
-                <div>
-                    {{ t.patrolNotAddTime }} {{t.orgName}} 该调度任务无需派发调度巡查工单- {{ t.patrolNotAddReason }}
+                <el-row style="padding: 10px 20px 20px;" v-if="t.patrolCount == -1">
+                    <div>
+                        {{ t.patrolNotAddTime }} {{ t.orgName }} 该调度任务无需派发调度巡查工单- {{ t.patrolNotAddReason }}
 
-                </div>
-            </el-row>
+                    </div>
+                </el-row>
             </div>
 
             <el-row style="padding: 10px 20px;">
@@ -205,6 +206,73 @@
                     </el-table-column>
                 </el-table>
             </el-row>
+
+        </div>
+
+        <!--订单详情页 -->
+        <div class="model_card" v-else>
+            <div class="title">
+                调度巡查工单
+            </div>
+
+            <el-row style="padding: 10px 20px;" v-if="detailInfo.patrolCount != -1">
+                <el-table v-if="!loading" border stripe :data="detailInfo.patrolList">
+                    <el-table-column type="index" width="70" label="序号" align="center" />
+                    <el-table-column label="公司" prop="companyDesc" align="center" />
+                    <el-table-column label="部门" prop="orgDesc" align="center" />
+                    <el-table-column width="120" label="巡查车" prop="patrolNub" align="center" />
+                    <el-table-column width="120" label="巡查人员" prop="patrolUserName" align="center" />
+                    <el-table-column width="120" label="路产损坏" prop="isRoadLoss" align="center">
+                        <template slot-scope="scope">
+                            <span @click="toListView(scope.row.childList[0].nodeList, 'lp')"
+                                style="color: #2F7EF5;cursor: pointer;" v-if="(scope.row.childList && scope.row.childList[0] && scope.row.childList[0].nodeList &&
+        scope.row.childList[0].nodeList.length > 0 &&
+        scope.row.childList[0].nodeList.find(t => t.roadClaimId))">
+                                有
+                            </span>
+                            <span v-else>无</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column width="140" label="恢复通行时间(分钟)" prop="resumptionTraffic" align="center" />
+                    <el-table-column width="140" label="本次巡查里程(公里)" prop="endMileage" align="center">
+                        <template slot-scope="scope">
+                            {{ scope.row.endMileage - scope.row.startMileage > 0 ? scope.row.endMileage -
+        scope.row.startMileage : 0 }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column width="120" label="工单状态" prop="statusName" align="center">
+                        <template slot-scope="scope">
+                            <el-tag :color="statusColorArr2[scope.row.status]"
+                                style="line-height: 28px; border: none;border-radius: 255px;" effect="dark">{{
+        scope.row.statusName
+    }}</el-tag>
+                        </template>
+                    </el-table-column>
+                    <el-table-column width="120" label="是否增派" prop="" align="center">
+                        <template slot-scope="scope">
+                            <img v-if="scope.row.isAdditional" src="~@/assets/order_list_images/zengpai.png" alt="">
+                            <span v-else>无</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column width="150" label="签发时间" prop="qfrqTime" align="center" />
+                    <el-table-column width="120" label="操作" prop="time" align="center">
+                        <template slot-scope="scope">
+                            <el-button type="text" @click="toDetailView(scope.row.id, 1)">详情</el-button>
+                            <el-button type="text" @click="toListView(scope.row.id, 'xc')">跳转</el-button>
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </el-row>
+
+            <el-row style="padding: 10px 20px 20px;" v-else>
+                <div>
+                    {{ detailInfo.patrolNotAddTime }} {{ detailInfo.orgName }} 该调度任务无需派发调度巡查工单- {{
+        detailInfo.patrolNotAddReason
+    }}
+                </div>
+            </el-row>
+
+
 
         </div>
 
