@@ -23,12 +23,12 @@ export default {
     }
   },
   name: "App",
-  components: { ThemePicker, pushMessage, pushMessageList,appealList },
+  components: { ThemePicker, pushMessage, pushMessageList, appealList },
   data() {
     return {
       notifyInstance: [],
       listNotifyInstance: null,
-      appealListNotifyInstance:null
+      appealListNotifyInstance: null
     }
   },
   watch: {
@@ -90,7 +90,7 @@ export default {
     showAppealList: {
       handler(n) {
         n && this.showAppealListNotify()
-       !n && this.appealListNotifyInstance && this.appealListNotifyInstance.close()
+        !n && this.appealListNotifyInstance && this.appealListNotifyInstance.close()
       },
       immediate: true,  //刷新加载 立马触发一次handler
       deep: true  // 可以深度检测到 obj 对象的属性值的变化
@@ -239,7 +239,7 @@ export default {
 
     },
 
-    getUnreadAppeal(){},
+    getUnreadAppeal() { },
 
   },
 
@@ -271,6 +271,10 @@ export default {
       this.getUnreadMessages()
       // 获取未读的异议申诉回复数量
       this.$store.dispatch('GetToAppeal')
+
+      this.getConfigKey("sys.user.passwordComplexity").then(response => {
+          sessionStorage.setItem('passwordComplexity', response.data|| '')
+      });
     }
 
   },

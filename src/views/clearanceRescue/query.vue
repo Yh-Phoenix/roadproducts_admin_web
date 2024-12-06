@@ -1012,7 +1012,7 @@ export default {
 
         {
           title: "清障出车时间",
-          field: "yksTime",
+          field: "departureDate",
           align: "center",
           width: 150,
         },

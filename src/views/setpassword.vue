@@ -65,9 +65,20 @@ export default {
                     // { required: true, message: "密码包括字母大小写（区分大小写）、数字、符号，最少8位数！", trigger: "blur" },
                     {
                         required: true,
-                        pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/,
-                        message: '密码包括字母大小写（区分大小写）、数字、符号，最少8位数！',
-                        trigger: 'change'
+                        pattern: sessionStorage.getItem('passwordComplexity') || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{12,}$/,
+                        message: (() => {
+                            try {
+                                const complexity = String(sessionStorage.getItem('passwordComplexity'));
+                                // 切割出最小位数 如: {12}
+                                const minLengthMatch = complexity.match(/\{(\d+),\}/)[1];
+                                console.log(minLengthMatch);
+                                return `密码包括字母大小写（区分大小写）、数字、符号，最少 ${minLengthMatch || 12} 位数！`;
+                            } catch (e) {
+                                // 如果发生错误，则回退到默认值 12
+                                return `密码包括字母大小写（区分大小写）、数字、符号，最少 12 位数！`;
+                            }
+                        })(),
+                        trigger: 'blur'
                     }
                 ],
 

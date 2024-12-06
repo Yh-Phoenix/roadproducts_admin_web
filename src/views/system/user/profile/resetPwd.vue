@@ -41,11 +41,22 @@ export default {
           { required: true, message: "旧密码不能为空", trigger: "blur" }
         ],
         newPassword: [
-          { required: true, message: "密码包括字母大小写（区分大小写）、数字、符号，最少8位数！", trigger: "blur" },
-          { min: 8, max: 20, message: "长度在 8 到 20 个字符", trigger: "blur" },
+          // { required: true, message: "密码包括字母大小写（区分大小写）、数字、符号，最少12位数！", trigger: "blur" },
+          // { min: 12, max: 20, message: "长度在 12 到 20 个字符", trigger: "blur" },
           {
-            pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/,
-            message: '密码包括字母大小写（区分大小写）、数字、符号，最少8位数！',
+            required: true,
+            pattern: sessionStorage.getItem('passwordComplexity') || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{12,}$/,
+            message: (() => {
+              try {
+                const complexity = String(sessionStorage.getItem('passwordComplexity'));
+                // 切割出最小位数 如: {12}
+                const minLengthMatch = complexity.match(/\{(\d+),\}/)[1];
+                return `密码包括字母大小写（区分大小写）、数字、符号，最少 ${minLengthMatch || 12} 位数！`;
+              } catch (e) {
+                // 如果发生错误，则回退到默认值 12
+                return `密码包括字母大小写（区分大小写）、数字、符号，最少 12 位数！`;
+              }
+            })(),
             trigger: 'blur'
           }
         ],
@@ -69,8 +80,8 @@ export default {
             const encryptor = new JSEncrypt();
             encryptor.setPublicKey(res.data); // 设置公钥
             console.log(this.user);
-           let oldPassword = encryptor.encrypt(this.user.oldPassword);
-           let newPassword = encryptor.encrypt(this.user.newPassword);
+            let oldPassword = encryptor.encrypt(this.user.oldPassword);
+            let newPassword = encryptor.encrypt(this.user.newPassword);
             updateUserPwd(oldPassword, newPassword).then(response => {
               this.$modal.msgSuccess("修改成功");
               this.$store.dispatch("LogOut").then(() => {

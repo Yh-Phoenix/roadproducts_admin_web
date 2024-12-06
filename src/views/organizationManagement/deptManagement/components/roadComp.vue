@@ -176,7 +176,7 @@
 </template>
 
 <script>
-import { deptManagementRoadList, getDeptListByUser, getDepartmentList, getMainRoadInfoList } from "@/api/common";
+import { deptManagementRoadList, getDeptListByUser, getDepartmentList } from "@/api/common";
 import { saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel, mainRoadInfoQuery } from "@/api/propertyInfo";
 import {
     reqTVehicleInfoDel,
