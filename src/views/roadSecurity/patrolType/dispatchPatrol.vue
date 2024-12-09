@@ -60,6 +60,12 @@
                     </el-col>
 
                     <el-col :span="3">
+                        <el-form-item label="" prop="patrolPerson">
+                            <el-input v-model="formInline.patrolPerson" placeholder="请输入巡查人员"></el-input>
+                        </el-form-item>
+                    </el-col>
+
+                    <!-- <el-col :span="3">
 
                         <el-form-item label="" prop="userId">
                             <el-select v-model="formInline.userId" clearable placeholder="请选择巡查人员"
@@ -68,7 +74,7 @@
                                     :value="item.userId"></el-option>
                             </el-select>
                         </el-form-item>
-                    </el-col>
+                    </el-col> -->
 
                     <!-- <el-form-item label="创建时间" prop="">
 
@@ -630,7 +636,7 @@ export default {
         // 单位名称选择方法
         async deptTreeChange(e) {
             // 用户列表查询
-            this.userList()
+            // this.userList()
             if (!e) {
                 this.orgList = []
                 this.formInline.orgId = ''
@@ -698,14 +704,14 @@ export default {
             // console.log(ids);
             this.formInline.orgId = ids[ids.length - 1];
             // 用户列表查询
-            this.userList()
+            // this.userList()
             this.getMainRoadInfoData(this.formInline.orgId)
 
         },
     },
     mounted() {
         this.getDptData();
-        this.userList()
+        // this.userList()
         getDicts('report_road_info_status').then(res => {
             this.statusOpt = res.data
         })
