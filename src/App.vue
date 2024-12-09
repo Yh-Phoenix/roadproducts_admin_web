@@ -10,7 +10,8 @@ import ThemePicker from "@/components/ThemePicker";
 import Cookies from "js-cookie";
 import pushMessage from '@/components/PushMessage'
 import pushMessageList from '@/components/PushMessage/list'
-import appealList from '@/components/PushMessage/appeal/appealList'
+import appealList from '@/components/PushMessage/appeal/list'
+import codelList from '@/components/PushMessage/paymentCode/list'
 import { mapMutations } from "vuex";
 import { reqMessageNoticeList } from '@/api/common'
 export default {
@@ -23,12 +24,13 @@ export default {
     }
   },
   name: "App",
-  components: { ThemePicker, pushMessage, pushMessageList, appealList },
+  components: { ThemePicker, pushMessage, pushMessageList, appealList, codelList },
   data() {
     return {
       notifyInstance: [],
       listNotifyInstance: null,
-      appealListNotifyInstance: null
+      appealListNotifyInstance: null,
+      codeListNotifyInstance: null,
     }
   },
   watch: {
@@ -87,6 +89,7 @@ export default {
       deep: true  // 可以深度检测到 obj 对象的属性值的变化
     },
 
+    // 异议申诉列表
     showAppealList: {
       handler(n) {
         n && this.showAppealListNotify()
@@ -94,7 +97,16 @@ export default {
       },
       immediate: true,  //刷新加载 立马触发一次handler
       deep: true  // 可以深度检测到 obj 对象的属性值的变化
-    }
+    },
+
+    showCodeList: {
+      handler(n) {
+        n && this.showCodeListNotify()
+        !n && this.codeListNotifyInstance && this.codeListNotifyInstance.close()
+      },
+      immediate: true,  //刷新加载 立马触发一次handler
+      deep: true  // 可以深度检测到 obj 对象的属性值的变化
+    },
 
 
   },
@@ -113,9 +125,14 @@ export default {
       return this.$store.state.user.isShowMessageList
     },
 
-    // 
+    // 异议申诉列表是否展示
     showAppealList() {
       return this.$store.state.websocketState.showAppealList
+    },
+
+    // 缴款码列表是否展示
+    showCodeList() {
+      return this.$store.state.websocketState.showCodeList
     },
 
   },
@@ -137,11 +154,13 @@ export default {
 
 
       data.rows.map(t => {
-        // 系统-2 文档-1
+        //缴款码-4 系统-2 文档-1
         if (t.businessType == 'XT') {
           t.type = 2
         } else if (t.businessType == "NEW_FILE") {
           t.type = 1
+        } else if (t.businessType == 'LP_PUSH_PAYMENT_CODE') {
+          t.type = 4
         }
       })
 
@@ -239,6 +258,24 @@ export default {
 
     },
 
+    // 展示缴款码
+    showCodeListNotify() {
+      // 弃用  已加到消息文件列表中
+      const h = this.$createElement
+      this.codeListNotifyInstance = this.$notify({
+        title: '',
+        duration: 0,
+        position: 'bottom-right',
+        dangerouslyUseHTMLString: true,
+        showClose: false,
+        customClass: 'push_message_notify_list',
+        message: h('codelList', { // 使用自定义组件
+          ref: 'codelList',
+        }),
+      })
+
+    },
+
     getUnreadAppeal() { },
 
   },
@@ -259,22 +296,25 @@ export default {
     let token = Cookies.get('Admin-Token')
     // let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
     if (token) {
-
-      window.reconnectionNum = 0
-      // 初始化推送消息websocket
-      if (!window.isInitWebSocket) {//判断是否已经初始化了
-        window.isInitWebSocket = true
-        this.$initWebSocket()
-      } else {
-        window.isInitWebSocket = undefined
-      }
+      this.getConfigKey("sys.websocket.url").then(response => {
+        sessionStorage.setItem('webSocketUrl', response.data || '')
+        window.reconnectionNum = 0
+        // 初始化推送消息websocket
+        if (!window.isInitWebSocket) {//判断是否已经初始化了
+          window.isInitWebSocket = true
+          this.$initWebSocket()
+        } else {
+          window.isInitWebSocket = undefined
+        }
+      });
       this.getUnreadMessages()
       // 获取未读的异议申诉回复数量
       this.$store.dispatch('GetToAppeal')
 
       this.getConfigKey("sys.user.passwordComplexity").then(response => {
-          sessionStorage.setItem('passwordComplexity', response.data|| '')
+        sessionStorage.setItem('passwordComplexity', response.data || '')
       });
+
     }
 
   },

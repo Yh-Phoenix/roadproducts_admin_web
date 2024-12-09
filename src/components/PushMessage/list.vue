@@ -133,7 +133,7 @@ export default {
     flex-direction: column;
     // justify-content: flex-end;
     width: 100%;
-    max-height: 45vh;
+    max-height: 40vh;
     overflow-y: auto;
     overflow-x: hidden;
 

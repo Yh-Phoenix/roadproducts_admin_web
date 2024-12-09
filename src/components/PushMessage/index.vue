@@ -23,8 +23,8 @@
                 <div class="bottom_top">
                     <div class="left_content" @click="goDetails(t)">
                         <svg style="transform: rotate(-30deg);margin-right: 3px;" t="1705312120959" class="icon"
-                            viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7330" width="22"
-                            height="18">
+                            viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7330"
+                            width="22" height="18">
                             <path
                                 d="M512 960c49.6 0 88-38.4 88-88H424c0 49.6 38.4 88 88 88z m288.8-286.4V444.8c0-137.6-97.6-252.8-224.8-283.2v-28.8c0-32-17.6-60.8-48-67.2-44-10.4-80 23.2-80 66.4v30.4C320.8 192 223.2 307.2 223.2 444.8v228.8L136 763.2v44.8h752v-44.8l-87.2-89.6z"
                                 p-id="7331" data-spm-anchor-id="a313x.search_index.0.i6.61dc3a81NEpDnd" class="selected"
@@ -44,7 +44,7 @@
                 </div>
 
                 <div class="bottom_bottom">
-                    <div>发送人:{{ t.content?t.senderName:t.fromUser.nickname}}</div>
+                    <div>发送人:{{ t.content ? t.senderName : (t.fromUser && t.fromUser.nickname) ? t.fromUser.nickname : '' }}</div>
                     <div>系统提醒:{{ t.sendTime || t.updateTime || t.createTime }}</div>
                 </div>
 
@@ -145,6 +145,15 @@ export default {
             // 消息新增
             if (data.type == 2) {
                 router.push(`/allMessage/allMessage?id=${data.id}`)
+            }
+
+            if (data.type == 4) {
+                router.push({
+                path:`/compensationManagement/paymentView`,
+                query:{
+                    id: data.businessId,
+                }
+            })
             }
 
             // 读完消息后去掉

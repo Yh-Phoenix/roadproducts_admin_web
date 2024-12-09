@@ -49,14 +49,14 @@ export const connectSocket = () => {
 
         let data = JSON.parse(evt.data) || evt.data
         // 1:文档新增  2:消息新增
-        if (data.type == 1 || data.type == 2) {
+        if (data.type == 1 || data.type == 2 || data.type == 4) {
             data.data.isShow = true
             data.data.id = data.data.businessId
             data.data.type = data.type
-            console.log(store.state.user);
+            // console.log(store.state.user);
 
             // 如果发布人是当前账号就不推送弹窗
-            if (data.data.fromUser.userId == store.state.user.userInfo.userId) {
+            if (data.type != 4 && data.data.fromUser.userId == store.state.user.userInfo.userId) {
                 return
             }
 
@@ -79,11 +79,18 @@ export const connectSocket = () => {
         }
 
         // 3-申诉异议推送 2024-11-26新增
-        if (data.type==3) {
+        if (data.type == 3) {
             store.commit('changeShowAppealList', true)
             store.commit('addAppealList', data)
         }
 
+        // 4-缴款码推送 2024-12-09新增
+        // if (data.type==4) {
+
+        //     store.commit('changeShowCodeList', true)
+        //     store.commit('addCodeList', data.data)
+
+        // }
 
     };
     /*连接发生错误时*/
@@ -104,19 +111,16 @@ export const connectSocket = () => {
 // 初始化
 export const initWebSocket = (host = '') => {
 
-    // let currentOrigin = location.origin == 'http://localhost:8088' || location.origin == 'https://sxlc.yicheyilu.com:1181' ? 'wss://sxlc.yicheyilu.com:1181' : 'wss://luchanxcx.sxjkszjt.com:9090'
 
     // 开发环境没有域名了 暂时改成ws协议
-    let currentOrigin = process.env.NODE_ENV == 'development' ? 'ws://1.71.13.234:1181' : location.origin.replace(/https?/g, 'wss')
+    // let currentOrigin = process.env.NODE_ENV == 'development' ? 'ws://1.71.13.234:1181' : location.origin.replace(/https?/g, 'wss')
 
-    // let currentOrigin = location.origin == 'https://luchanxcx.sxjkszjt.com:9090' ? 'wss://luchanxcx.sxjkszjt.com:9090' : 'wss://sxlc.yicheyilu.com:1181'
+    let currentOrigin = sessionStorage.getItem('webSocketUrl')
+
     let token = Cookies.get('Admin-Token')
     let url = `${currentOrigin}/prod-api/ws-connect?Authorization=Bearer ${token}`
 
-    // const env = process.env.NODE_ENV
-    // const wsUrl = env === 'development' ? process.env.VUE_APP_BASE_API_WEBSOCKET : `ws://${window.document.location.host}`
 
-    // console.log(url);
     // 清空定时器
     store.commit('setSendTimer', null)
 

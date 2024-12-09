@@ -36,8 +36,9 @@ export default {
     width: 400px;
     margin-bottom: 25px;
     /* background-color: rgba(255,255,255, 0.1); */
-    /* max-height: 70vh; */
-    /* overflow: auto; */
+    /* max-height: 25vh;
+    overflow: auto; */
+    
 
 }
 
@@ -58,7 +59,7 @@ export default {
     flex-direction: column;
     // justify-content: flex-end;
     width: 100%;
-    max-height: 45vh;
+    max-height: 20vh;
     overflow-y: auto;
     overflow-x: hidden;
 

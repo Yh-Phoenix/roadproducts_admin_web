@@ -183,6 +183,7 @@ export default {
     .message_content_list {
         margin-top: 50px;
         display: flex;
+        flex-direction: column;
     }
 
     .bottom_content {
