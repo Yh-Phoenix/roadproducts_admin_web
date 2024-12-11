@@ -65,7 +65,7 @@
                         }">{{ dataObj && dataObj.baseData &&
                             dataObj.baseData.accidentLocation }}</div>
                         处发生事故，造成公路路产损失如下：
-                        <span v-if="t.dsr.record"  style="text-decoration: underline;min-height: 24px;display: inline-block;" >{{ t.dsr.record}}
+                        <span v-if="t.dsr.lossesRecord"  style="text-decoration: underline;min-height: 24px;display: inline-block;" >{{ t.dsr.lossesRecord}}
                         </span>
                         <div v-else class="border_b" style="min-width: 840px;display: inline-block;">
 
