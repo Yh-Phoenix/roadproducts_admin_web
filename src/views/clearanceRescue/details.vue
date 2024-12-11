@@ -285,7 +285,7 @@
         v-if="detailInfo.rescueType != 2 && (!edit || !detailInfo.isDelayedRescue || detailInfo.isDelayedRescue == 0)">
         <div class="title">流程进度</div>
         <!-- 基础信息 -->
-        <div style="padding: 0 20px 20px 20px;">
+        <div style="padding: 0 20px 20px 20px;" v-if="$route.query.id && (!detailInfo.rescueCostList || detailInfo.rescueCostList.length == 0)">
           <div class="l_title" style="width: 96px;">基础信息</div>
           <table class="el-table" border>
             <thead>
@@ -534,6 +534,48 @@
           <table class="el-table" border>
             <thead>
               <tr>
+                <th>出车里程(km)</th>
+                <th>到达里程{{ detailInfo.isDelayedRescue == 1 ? '(延后救援)' : '' }}(km)</th>
+                <th v-if="detailInfo.isDelayedRescue == 1">延后救援挂起时长(h)</th>
+                <th>结束里程(km)</th>
+                <th>收车里程(km)</th>
+                <th>行驶里程(km)</th>
+                <th>拖行里程(km)</th>
+                <th>超出里程(km)</th>
+                <th>费用上浮</th>
+                <th>加油情况</th>
+                <th>通行费(元)</th>
+              </tr>
+            </thead>
+            <tbody v-if="detailInfo.id">
+              <tr>
+                <td class='center'>{{ detailInfo.departureMileage || '-' }}</td>
+                <td class='center'>{{ detailInfo.arrivedMileage || '-' }}</td>
+                <!-- 挂起时长 -->
+                <td class='center' v-if="detailInfo.isDelayedRescue == 1">{{ gqTime }}</td>
+                <td class='center'>{{ detailInfo.endMileage || '-' }}</td>
+                <td class='center'>{{ detailInfo.collectionMileage || '-' }}</td>
+                <td class='center'>{{ detailInfo.totalMileage || '-' }}</td>
+                <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
+              detailInfo.rescueCostList[0].trailerMileage) || '-'
+                  }}</td>
+                <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
+              detailInfo.rescueCostList[0].exceedingKm) || '-' }}
+                </td>
+                <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
+              detailInfo.rescueCostList[0].weatherTypeName) ||
+              '-' }}</td>
+                <td class='center'> {{ detailInfo.isRefuel == '1' ? detailInfo.refuel + '升' : '0' }}</td>
+                <td class='center'>{{ detailInfo.tollFee || 0 }}</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+        <div style="padding: 0 20px 20px 20px;">
+          <table class="el-table" border>
+            <thead>
+              <tr>
                 <th>被救援车牌号</th>
                 <th>基本救援费用(元)</th>
                 <th>其他救援服务</th>
@@ -735,26 +777,28 @@
       </div>
 
       <!-- 用户评价 -->
-      <div class="title_wrap" style="margin-top: 25px;" v-if="info && detailInfo.userReview && detailInfo.userReview.id">
+      <div class="title_wrap" style="margin-top: 25px;"
+        v-if="info && detailInfo.userReview && detailInfo.userReview.id">
         <div class="title">用户评价</div>
         <div style="padding: 0 20px 20px 20px;">
-          <el-table border :data="[detailInfo.userReview]" style="width: 100%" :header-cell-style="{ 'text-align': 'center' }">
+          <el-table border :data="[detailInfo.userReview]" style="width: 100%"
+            :header-cell-style="{ 'text-align': 'center' }">
             <el-table-column prop="" label="评价分数" align="center">
-              <el-table-column  prop="evaluateScoreForService" label="服务质量" align="center">
+              <el-table-column prop="evaluateScoreForService" label="服务质量" align="center">
                 <template slot-scope="scope">
                   <el-rate style="height: 100%;" v-model="scope.row.evaluateScoreForService" disabled
                     score-template="{value}">
                   </el-rate>
                 </template>
               </el-table-column>
-              <el-table-column  prop="evaluateScoreForSpeed" label="救援速度" align="center">
+              <el-table-column prop="evaluateScoreForSpeed" label="救援速度" align="center">
                 <template slot-scope="scope">
                   <el-rate style="height: 100%;" v-model="scope.row.evaluateScoreForSpeed" disabled
                     score-template="{value}">
                   </el-rate>
                 </template>
               </el-table-column>
-              <el-table-column  prop="evaluateScoreForRate" label="救援效率" align="center">
+              <el-table-column prop="evaluateScoreForRate" label="救援效率" align="center">
                 <template slot-scope="scope">
                   <el-rate style="height: 100%;" v-model="scope.row.evaluateScoreForRate" disabled
                     score-template="{value}">

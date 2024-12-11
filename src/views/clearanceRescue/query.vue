@@ -12,7 +12,7 @@
     <div v-show="activeName == 'qzlb'">
       <div class="params">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
-          <el-form-item label="" prop="workNumber" v-if="$store.state.user.userInfo.admin">
+          <el-form-item label="" prop="workNumber">
             <el-input v-model="formInline.workNumber" placeholder="请输入工单编号" clearable />
           </el-form-item>
           <el-form-item label="" prop="companyId">

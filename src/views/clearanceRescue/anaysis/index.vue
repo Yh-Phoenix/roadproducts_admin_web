@@ -275,7 +275,7 @@ export default {
         {
           title: '清障金额信息',
           id: 'three',
-          unit: '元',
+          unit: '万元',
 
           children: [
             {
