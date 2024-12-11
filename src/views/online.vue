@@ -6,7 +6,7 @@
         <div class="item_box">
           <img src="@/assets/person.png" class="item-image" />
           <div>
-            <p class="item-p">{{ olineNumber || totalLoginPerson }}</p>
+            <p class="item-p">{{ onlineNumber || totalLoginPerson }}</p>
             <span class="item-span">在线人数</span>
           </div>
         </div>
@@ -212,7 +212,7 @@ export default {
   computed: {
     // 在线人数
     ...mapState('settings', {
-      olineNumber: state => state.olineNumber
+      onlineNumber: state => state.onlineNumber
     })
   },
   mounted() {
@@ -556,7 +556,7 @@ export default {
 
 
       // 重新设置登录人数
-      this.$store.commit('settings/setOlineNumber', data['onlineUserCount'])
+      this.$store.commit('settings/setOnlineNumber', data['onlineUserCount'])
       // this.totalLoginPerson = data['onlineUserCount']
 
       // this.totalLoginNum = data['loginTotal']

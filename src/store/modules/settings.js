@@ -14,7 +14,7 @@ const state = {
   sidebarLogo: storageSetting.sidebarLogo === undefined ? sidebarLogo : storageSetting.sidebarLogo,
   dynamicTitle: storageSetting.dynamicTitle === undefined ? dynamicTitle : storageSetting.dynamicTitle,
   // 顶部在线人数
-  olineNumber: ''
+  onlineNumber: ''
 }
 const mutations = {
   CHANGE_SETTING: (state, { key, value }) => {
@@ -23,8 +23,8 @@ const mutations = {
     }
   },
 
-  setOlineNumber(state, val) {
-    state.olineNumber = val
+  setOnlineNumber(state, val) {
+    state.onlineNumber = val
   }
 
 }

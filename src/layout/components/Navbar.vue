@@ -31,8 +31,8 @@
         <div class="r_m_name">消息</div>
       </div>
     </div>
-    <div class="login-person" v-if="olineNumber" @click="toOnline" style="cursor: pointer;">
-      <p class="people-p">在线人数:{{ olineNumber | formatNum }}</p>
+    <div class="login-person" v-if="onlineNumber" @click="toOnline" style="cursor: pointer;">
+      <p class="people-p">在线人数:{{ onlineNumber | formatNum }}</p>
       <!-- <P class="people-p num-p">
         <img src="@/assets/text.png" style="margin-right:10px;">
         总登录次数: {{ loginNumber | formatNum }}</P> -->
@@ -127,7 +127,7 @@ export default {
       dialogVisible: false,
       // messageNoticeNum: '',
       timer: null,
-      // olineNumber: null,
+      // onlineNumber: null,
       loginNumber: null,
       isLargeScreenUser:false,
     };
@@ -154,7 +154,7 @@ export default {
     ...mapState(['messageNoticeNum', 'isPushMessage']),
     // 在线人数
     ...mapState('settings', {
-      olineNumber: state => state.olineNumber
+      onlineNumber: state => state.onlineNumber
     }),
     setting: {
       get() {
@@ -187,9 +187,9 @@ export default {
       this.modifyMessageNoticeNum(data)
     })
     onlineAndLoginNumber().then(res => {
-      // this.olineNumber = res.data.olineNumber
+      // this.onlineNumber = res.data.onlineNumber
       this.loginNumber = res.data.loginNumber
-      this.$store.commit('settings/setOlineNumber',res.data.olineNumber)
+      this.$store.commit('settings/setOnlineNumber',res.data.onlineNumber)
     })
   },
 
