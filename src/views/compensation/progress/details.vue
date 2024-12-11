@@ -211,8 +211,8 @@
                 </el-row>
             </div>
 
-            <!-- 文书填报-办结（详情页面） -->
-            <div class="card" v-if="isInfo">
+            <!-- 文书填报-新办结（详情页面） -->
+            <div class="card" v-if="isInfo && !isOldDocument">
                 <div class="title">文书填报-办结</div>
 
                 <el-row style="display: flex;justify-content: center;"
@@ -305,6 +305,71 @@
 
                     </vxe-grid>
                 </el-row>
+
+                <el-row style="padding:0 25px 15px;">
+                    <el-col :span="6">
+                        办结时间: {{ ruleForm.completeSubmitTime }}
+                    </el-col>
+                </el-row>
+
+            </div>
+
+            <!-- 文书填报-旧文书办结（详情页面） -->
+            <div class="card" v-if="isInfo && isOldDocument">
+                <div class="title">文书填报-办结</div>
+
+                <el-row style="display: flex;justify-content: center;"
+                    v-if="ruleForm.isEscape == 0 && ruleForm.compensationMethod == 3">
+                    <el-col :span="6">
+                        <el-tabs class="compensation_method_tabs" v-model="tableCompensationMethodChild"
+                            @tab-click="handleClick">
+                            <el-tab-pane label="缴费" name="1"></el-tab-pane>
+                            <el-tab-pane label="自行恢复" name="2"></el-tab-pane>
+                        </el-tabs>
+                    </el-col>
+                </el-row>
+
+                <el-row style="padding: 0 25px 25px;">
+                    <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize
+                        :columns="columns2" :data="oldDocumentList">
+                        <template #fileList="{ row }">
+                            <p v-for="p in row.fileList" :key="p.id"
+                                style="display: flex;align-items: center;justify-content: center">
+                                <span style="color: #1890ff; cursor: pointer;margin-right: 5px;"
+                                    @click="handlePreviewDoc(p)">{{
+        p.fileName }}</span>
+                                <svg style="cursor: pointer;" t="1712814361650" class="icon" viewBox="0 0 1024 1024"
+                                    version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20" height="20">
+                                    <path
+                                        d="M803.4 262.1H657.7v-62.4c0-11.6-9.3-20.9-20.9-20.9H387.1c-11.5 0-20.8 9.3-20.8 20.8V262H220.5c-11.5 0-20.8 9.3-20.8 20.8s9.3 20.8 20.8 20.8h20.8v499.7c0 23 18.6 41.6 41.6 41.6h455.4c23 0 41.6-18.6 41.7-41.6V303.8h23.4v0.1c11.5 0 20.9-9.3 20.9-20.9 0-11.5-9.3-20.9-20.9-20.9z m-395.5-41.6h208.2v41.6H407.9v-41.6zM741 345.4v437.2c0 11.5-9.3 20.8-20.8 20.9H303.8c-11.5 0-20.8-9.3-20.9-20.8V303.8H741v41.6z"
+                                        fill="#888" p-id="2977"></path>
+                                    <path
+                                        d="M636.9 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9zM512 397.5c11.5 0 20.8 9.3 20.8 20.8v265.4c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V418.3c-0.1-11.5 9.3-20.8 20.8-20.8zM387.1 439.1c11.5 0 20.8 9.3 20.8 20.8v223.8c0 11.5-9.3 20.8-20.8 20.8s-20.8-9.3-20.8-20.8V460c0-11.5 9.3-20.9 20.8-20.9z"
+                                        fill="#888" p-id="2978"></path>
+                                </svg>
+                            </p>
+                        </template>
+
+                        <template #state="{ row }">
+                            <i v-if="row.state == 1" class="el-icon-success" style="color: #a2ef4d; font-size: 20px">
+                            </i>
+
+                            <i v-else class="el-icon-error" style="color: #bc3023; font-size: 20px">
+                            </i>
+                        </template>
+
+                        <template #option="{ row }">
+                            <el-row>
+                                <span @click="toShowView(row)" style="color: #087cd4;cursor: pointer;">预览</span>
+                            </el-row>
+
+
+                        </template>
+
+                    </vxe-grid>
+                </el-row>
+
+
 
                 <el-row style="padding:0 25px 15px;">
                     <el-col :span="6">
@@ -664,6 +729,8 @@ export default {
                 payment2: [],
                 acceptance: [],
             },
+            // 是否是旧文书
+            isOldDocument: false,
             lossesInfoData: [],
             allDoc: {},
             parmas: {
@@ -959,6 +1026,67 @@ export default {
                     isShow: false,
                     compensationMethod: [1],
                 }
+            ],
+            // 赔补偿文书上传的数据(旧文书)
+            oldDocumentList: [
+                {
+                    code: "kybg",
+                    label: "高速公路赔（补）偿事件现场勘察报告",
+                    state: 0,
+                },
+                {
+                    code: "kcpmt",
+                    label: "高速公路现场勘察平面图",
+                    state: 0,
+                },
+
+                {
+                    code: "tzs",
+                    label: "高速公路赔（补）偿通知书",
+                    state: 0,
+                },
+                {
+                    code: "tzs_cg",
+                    label: "高速公路赔（补）偿通知书（存根）",
+                    state: 0,
+                },
+                {
+                    code: "fyj",
+                    label: "高速公路驾驶证行车证复印件",
+                    state: 0,
+                },
+                {
+                    code: "zp",
+                    label: "高速公路事件现场照片",
+                    state: 0,
+                },
+                {
+                    code: "pjfyj",
+                    label: "高速公路票据复印件",
+                    state: 0,
+                },
+                {
+                    code: "hz",
+                    label: "高速公路赔（补）偿通知书送达回证",
+                    state: 0,
+                },
+                {
+                    code: "jabg",
+                    label: "高速公路赔（补）偿事件办结报告",
+                    state: 0,
+                },
+                {
+                    code: "pcxy",
+                    label: "高速公路路产赔（补）偿协议",
+                    state: 0,
+                },
+
+                {
+                    code: "dcb",
+                    label: "高速公路路产损坏调查表",
+                    state: 1,
+                },
+
             ],
             columns2: [
                 { type: "seq", title: "序号", align: "center", width: 60 },
@@ -1311,22 +1439,38 @@ export default {
             this.setLossesInfoData()
             if (data.doc) {
                 let doc = data.doc
+                // 判断是新文书 还是旧文书(2024-05-06 之后都是新文书)
+                let oldDate = new Date('2024-05-06 00:00:00').getTime()
+                let newDate = new Date(data.createTime).getTime()
+                this.isOldDocument = newDate <= oldDate ? true : false
 
-                this.documentList.map(t => {
-
-
-
-                    // 如果有该文书  就改变状态
-                    if (doc[t.code] && doc[t.code].length > 0) {
-                        t.state = 1;
-                        t.fileList = doc[t.code]
-                        t.isShow = true
-                        // 用来发请求的数据
-                    } else {
-                        t.fileList = []
-                    }
-                })
-
+                if (this.isOldDocument) {
+                    // 旧文书
+                    this.oldDocumentList.map(t => {
+                        // 如果有该文书  就改变状态
+                        if (doc[t.code] && doc[t.code].length > 0) {
+                            t.state = 1;
+                            t.fileList = doc[t.code]
+                            t.isShow = true
+                            // 用来发请求的数据
+                        } else {
+                            t.fileList = []
+                        }
+                    })
+                } else {
+                    // 新文书
+                    this.documentList.map(t => {
+                        // 如果有该文书  就改变状态
+                        if (doc[t.code] && doc[t.code].length > 0) {
+                            t.state = 1;
+                            t.fileList = doc[t.code]
+                            t.isShow = true
+                            // 用来发请求的数据
+                        } else {
+                            t.fileList = []
+                        }
+                    })
+                }
 
 
             }
