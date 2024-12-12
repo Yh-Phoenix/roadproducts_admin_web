@@ -226,8 +226,8 @@
                             </div>
                             <div class="clearTop_one clearTop_three">
                                 <span class="clearTop_span">平均作业时间</span>
-                                <p class="clearTop_p" style="cursor: pointer;"
-                                    @click="tableDialog('qz_pjzy', '平均作业时间')">
+                                <!-- @click="tableDialog('qz_pjzy', '平均作业时间')" -->
+                                <p class="clearTop_p" style="cursor: pointer;">
                                     <span id="home_num_font">{{ qzData.avgJobTime || 0 }}</span>分钟
                                 </p>
                                 <!-- <div class="clearTop-div"></div> -->
@@ -238,8 +238,8 @@
                             <div class="clearMiddle-div">
                                 <div class="rate-div" id="kuang">
 
-                                    <div class="rate_title" style="cursor: pointer;"
-                                        @click="tableDialog('qz_cfl', '10分钟出发率')">
+                                    <!-- @click="tableDialog('qz_cfl', '10分钟出发率')" -->
+                                    <div class="rate_title" style="cursor: pointer;">
                                         <span>10分钟出发率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within10MinutesSetOut ?
@@ -279,8 +279,8 @@
 
                                 </div>
                                 <div class="rate-div" id="kuang">
-                                    <div class="rate_title" style="cursor: pointer;"
-                                        @click="tableDialog('qz_ddl', '40分钟到达率')">
+                                    <!-- @click="tableDialog('qz_ddl', '40分钟到达率')" -->
+                                    <div class="rate_title" style="cursor: pointer;">
                                         <span>40分钟到达率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within30To40MinutesReach ?
