@@ -627,12 +627,12 @@ export default {
   },
 
   created() {
-    this.userList();
   },
 
   mounted() {
-    this.$nextTick(() => {
-      this.getData();
+    this.$nextTick(async () => {
+      await this.userList();
+      await this.getData();
     });
   },
 
@@ -782,7 +782,6 @@ export default {
 
       // this.ruleForm.cbrPerson = e
       // this.$set(this.ruleForm,'cbrPerson',e)
-
       let arr = [];
       e.map((t) => {
         // 从用户列表找到对应的用户
@@ -809,7 +808,6 @@ export default {
       // 添加到承办人列表
       this.ruleForm.cbrPersonList = arr;
       // this.$forceUpdate()
-
     },
 
     // 提交方法
@@ -905,7 +903,6 @@ export default {
         // 事件描述
         this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) || this.ruleForm.eventDesc
 
-        console.log(this.ruleForm);
 
         // 承办人
         if (this.ruleForm.cbrPersonList && this.ruleForm.cbrPersonList.length > 0) {

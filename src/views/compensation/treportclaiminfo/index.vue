@@ -1018,6 +1018,18 @@ export default {
         }
       }
     },
+    setSandler(str) {
+      const maxSafeIntegerLength = String(Number.MAX_SAFE_INTEGER).length; 
+      return str.split(',').map(t => {
+        // 根据 Number.MAX_SAFE_INTEGER 的长度判断
+        if (t.length > maxSafeIntegerLength) {
+          //一般超过15位就用BigInt
+          return BigInt(t).toString();  // 超过安全范围，使用 BigInt
+        } else {
+          return Number(t);   // 否则使用 Number
+        }
+      });
+    },
     async getEditData() {
       this.loading = true
       const res = await detailTReportClaimInfo(this.$route.query.id);
@@ -1080,7 +1092,7 @@ export default {
         this.filesList = ls;
         this.ruleForm = res.data;
         // this.ruleForm.handler = Number(this.ruleForm.handler);
-        this.ruleForm.handler = this.ruleForm.handler ? this.ruleForm.handler.split(',').map(t => Number(t)) : this.ruleForm.handler;
+        this.ruleForm.handler = this.ruleForm.handler ? this.setSandler(this.ruleForm.handler) : this.ruleForm.handler;
         this.ruleForm.isEdit = true;
         this.ruleForm.accidentRoad = this.sgldList.filter(
           (e) => e.roadDesc == this.ruleForm.accidentRoad
