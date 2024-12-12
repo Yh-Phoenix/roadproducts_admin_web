@@ -6,6 +6,12 @@
                 <el-row>
 
                     <el-col :span="3">
+                        <el-form-item label="" prop="id" >
+                            <el-input v-model="formInline.id" placeholder="请输入工单ID" clearable />
+                        </el-form-item>
+                    </el-col>
+
+                    <el-col :span="3">
                         <el-form-item label="" prop="businessId" >
                             <el-input v-model="formInline.businessId" placeholder="请输入工单编号" clearable />
                         </el-form-item>
