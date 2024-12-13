@@ -98,7 +98,7 @@
         <el-col :span="6">
           <div style="display: flex;align-items: center;line-height: 36px;">
             应收金额：
-            {{ ruleForm.claimAmount }}
+            {{ ruleForm.receivableAmount }}
             元
           </div>
         </el-col>
@@ -129,7 +129,7 @@
         </el-col>
 
       </el-row>
-      <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
+      <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.receivableAmount) != Number(ruleForm.receivedAmount)">
         <el-col :span="6" style="display: flex;align-items: center;">
           未缴费原因：
           <el-input type="textarea" style="width: 70%;margin-right: 8px;" v-model="ruleForm.notPayoutReason"></el-input>
@@ -430,7 +430,7 @@ export default {
         type: 2,
         status: '0',
         doc: this.ruleForm.doc,
-        claimAmount: this.ruleForm.claimAmount,
+        claimAmount: this.ruleForm.receivableAmount,
         receivedAmount: this.ruleForm.receivedAmount,
         unreceivedAmount: this.ruleForm.unreceivedAmount,
         notPayoutReason: this.ruleForm.notPayoutReason,
@@ -515,7 +515,7 @@ export default {
         // 1-路赔办结、2-路赔缴费、3-路赔验收
         type: 2,
         doc: this.ruleForm.doc,
-        claimAmount: this.ruleForm.claimAmount,
+        claimAmount: this.ruleForm.receivableAmount,
         receivedAmount: this.ruleForm.receivedAmount,
         unreceivedAmount: this.ruleForm.unreceivedAmount,
         notPayoutReason: this.ruleForm.notPayoutReason,
@@ -594,9 +594,9 @@ export default {
 
 
     receivedAmountChange(e) {
-      this.ruleForm.unreceivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(this.ruleForm.claimAmount) - Number(e) : 0
+      this.ruleForm.unreceivedAmount = Number(this.ruleForm.receivableAmount) - Number(e) > 0 ? Number(this.ruleForm.receivableAmount) - Number(e) : 0
       // 限制实收金额不能大于应收金额
-      this.ruleForm.receivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(e) : Number(this.ruleForm.claimAmount)
+      this.ruleForm.receivedAmount = Number(this.ruleForm.receivableAmount) - Number(e) > 0 ? Number(e) : Number(this.ruleForm.receivableAmount)
     },
 
     footerMethod() {

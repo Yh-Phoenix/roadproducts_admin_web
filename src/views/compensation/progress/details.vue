@@ -565,7 +565,7 @@
                 <div class="title">缴费信息</div>
                 <el-row style="padding:0 25px 15px;">
                     <el-col :span="6">
-                        应收金额：{{ ruleForm.claimAmount }}元
+                        应收金额：{{ ruleForm.receivableAmount }}元
                     </el-col>
                     <el-col :span="6">
                         实收金额：{{ ruleForm.receivedAmount }}元

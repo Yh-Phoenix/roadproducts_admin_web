@@ -1312,6 +1312,7 @@ export default {
       // params.rampCode = this.rampList.find(t => t.id == params.rampCode) ? this.rampList.find(t => t.id == params.rampCode).rampCode : ''
       delete params.rampCodeId
       delete params.payoutSubmitTime
+      delete params.payoutTime
 
       params.accidentRoad = this.sgldList.filter(
         (e) => e.id == params.accidentRoad

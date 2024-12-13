@@ -370,7 +370,7 @@
           <el-col :span="6">
             <div style="display: flex;align-items: center;line-height: 36px;">
               应收金额：
-              {{ ruleForm.claimAmount }}
+              {{ ruleForm.receivableAmount }}
               元
             </div>
           </el-col>
@@ -392,7 +392,7 @@
             </div>
           </el-col>
         </el-row>
-        <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.claimAmount) != Number(ruleForm.receivedAmount)">
+        <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.receivableAmount) != Number(ruleForm.receivedAmount)">
           <el-col :span="6" style="display: flex;align-items: center;">
             未缴费原因：
             <el-input type="textarea" style="width: 70%;margin-right: 8px;"
@@ -910,9 +910,9 @@ export default {
   methods: {
 
     receivedAmountChange(e) {
-      this.ruleForm.unreceivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(this.ruleForm.claimAmount) - Number(e) : 0
+      this.ruleForm.unreceivedAmount = Number(this.ruleForm.receivableAmount) - Number(e) > 0 ? Number(this.ruleForm.receivableAmount) - Number(e) : 0
       // 限制实收金额不能大于应收金额
-      this.ruleForm.receivedAmount = Number(this.ruleForm.claimAmount) - Number(e) > 0 ? Number(e) : Number(this.ruleForm.claimAmount)
+      this.ruleForm.receivedAmount = Number(this.ruleForm.receivableAmount) - Number(e) > 0 ? Number(e) : Number(this.ruleForm.receivableAmount)
     },
 
     // 获取路段集合
@@ -1266,7 +1266,7 @@ export default {
         compensationMethod: this.ruleForm.compensationMethod,
         // 如果是逃逸-验收  且是缴费及自行恢复 只改一个状态(因为都放一起填报了)
         compensationMethodChild: this.ruleForm.isEscape == 1 && this.ruleForm.compensationMethod == 3 ? 1 : this.ruleForm.compensationMethodChild,
-        claimAmount: this.ruleForm.claimAmount,
+        claimAmount: this.ruleForm.receivableAmount,
         receivedAmount: this.ruleForm.receivedAmount,
         unreceivedAmount: this.ruleForm.unreceivedAmount,
         notPayoutReason: this.ruleForm.notPayoutReason,
@@ -1309,7 +1309,7 @@ export default {
       // 调在线编辑之前  要根据现在选择的赔偿方式去判断是否先保存数据
       let params = {
         id: this.ruleForm.id,
-        type: 1,
+        type: 2,
         compensationMethod: this.ruleForm.compensationMethod,
         compensationMethodChild: this.ruleForm.compensationMethodChild,
         status: 0,
