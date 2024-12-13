@@ -78,22 +78,36 @@
 
     <div class="card">
       <div class="title">缴费信息</div>
-      <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
-        <el-col :span="6">
-          <div style="display: flex;align-items: center;line-height: 36px;">
-            <el-checkbox @change="changePaymentCode" v-model="t.status" style="margin-right: 15px"></el-checkbox>
-            缴款码：
-            {{ t.paymentCode }}
-          </div>
-        </el-col>
-        <el-col :span="6">
-          <div style="display: flex;align-items: center;line-height: 36px;">
-            缴款金额：
-            {{ t.paymentAmount }}
-            元
-          </div>
-        </el-col>
-      </el-row>
+      <div>
+        <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
+          <el-col :span="6">
+            <div style="display: flex;align-items: center;line-height: 36px;">
+              <el-checkbox @change="changePaymentCode" v-model="t.status" style="margin-right: 15px"></el-checkbox>
+              缴款码：
+              {{ t.paymentCode }}
+            </div>
+          </el-col>
+          <el-col :span="6">
+            <div style="display: flex;align-items: center;line-height: 36px;">
+              缴款金额：
+              {{ t.paymentAmount }}
+              元
+            </div>
+          </el-col>
+          <!-- <el-col :span="24" v-if="t.paymentNoticeList">
+            <el-table :data="t.paymentNoticeList" style="width: 50%">
+              <el-table-column prop="fileName" label="路赔缴费单" align="center">
+              </el-table-column>
+              <el-table-column prop="" label="操作" width="200" align="center">
+                <template slot-scope="scope">
+                  <el-button type="text" @click="handlePreviewDoc(scope.row)">预览</el-button>
+                  <el-button type="text" @click="handlePreviewDoc(scope.row)">下载</el-button>
+                </template>
+              </el-table-column>
+            </el-table>
+          </el-col> -->
+        </el-row>
+      </div>
       <el-row style="padding: 0 25px 25px;">
         <el-col :span="6">
           <div style="display: flex;align-items: center;line-height: 36px;">
@@ -135,6 +149,14 @@
           <el-input type="textarea" style="width: 70%;margin-right: 8px;" v-model="ruleForm.notPayoutReason"></el-input>
         </el-col>
       </el-row>
+
+
+
+      <!-- <el-row style="padding: 0 25px 25px;">
+        <el-button type="primary" size="small">更多</el-button>
+      </el-row> -->
+
+
     </div>
 
     <div class="card">
@@ -281,6 +303,7 @@ export default {
       // 上次缴费
       lastReceivedAmount: 0,
       currentLawEnforcementAgency: '',
+      // 执法机构集合
       lawEnforcementAgencyList: [],
       // 在线编辑用来展示的组件
       isComp: '',

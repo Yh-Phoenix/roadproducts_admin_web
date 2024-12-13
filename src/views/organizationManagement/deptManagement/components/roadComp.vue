@@ -9,7 +9,7 @@
 
             <template #operation="{ row }">
                 <el-button type="text" @click="handleEdit(row)">修改</el-button>
-                <el-button type="text" @click="handleDel(row)">删除</el-button>
+                <!-- <el-button type="text" @click="handleDel(row)">删除</el-button> -->
             </template>
 
         </vxe-grid>
