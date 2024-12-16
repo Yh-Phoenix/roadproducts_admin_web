@@ -94,18 +94,18 @@
               元
             </div>
           </el-col>
-          <!-- <el-col :span="24" v-if="t.paymentNoticeList">
+          <el-col :span="24" v-if="t.paymentNoticeList">
             <el-table :data="t.paymentNoticeList" style="width: 50%">
               <el-table-column prop="fileName" label="路赔缴费单" align="center">
               </el-table-column>
               <el-table-column prop="" label="操作" width="200" align="center">
                 <template slot-scope="scope">
                   <el-button type="text" @click="handlePreviewDoc(scope.row)">预览</el-button>
-                  <el-button type="text" @click="handlePreviewDoc(scope.row)">下载</el-button>
+                  <el-button type="text" @click="downloadFn($event, scope.row)">下载</el-button>
                 </template>
               </el-table-column>
             </el-table>
-          </el-col> -->
+          </el-col>
         </el-row>
       </div>
       <el-row style="padding: 0 25px 25px;">
@@ -152,10 +152,40 @@
 
 
 
-      <!-- <el-row style="padding: 0 25px 25px;">
-        <el-button type="primary" size="small">更多</el-button>
-      </el-row> -->
+      <el-row style="padding: 0 25px 25px;">
+        <el-button type="primary" size="small" @click="moreFn">更多</el-button>
+      </el-row>
 
+      <el-dialog class="process_orders_dialog" title="更多" :visible.sync="showMoreDialogVisible" width="50%"
+        :close-on-click-modal="false">
+        <el-row style="padding: 0 25px 25px;">
+          <el-col :span="8">
+            <div style="display: flex;align-items: center;line-height: 36px;">
+
+              实收金额：
+              {{ ruleForm.receivedAmount }}
+            </div>
+          </el-col>
+          <el-col :span="8">
+            <div style="display: flex;align-items: center;line-height: 36px;">
+
+              当事人：
+              <el-input oninput="value=value.replace(/[^0-9]/g,'')" style="width: 50%;margin-right: 8px;"
+                v-model="ruleForm.partyPaymentAmount"></el-input>
+            </div>
+          </el-col>
+          <el-col :span="8">
+            公司及其他：
+            <el-input oninput="value=value.replace(/[^0-9]/g,'')" style="width: 50%;margin-right: 8px;"
+              v-model="ruleForm.otherPaymentAmount"></el-input>
+          </el-col>
+
+        </el-row>
+        <span slot="footer" class="dialog-footer" style="display: flex;justify-content: center">
+          <el-button size="small" @click="showMoreDialogVisible = false">取 消</el-button>
+          <el-button size="small" type="primary" @click="submitMoreAmount">确 定</el-button>
+        </span>
+      </el-dialog>
 
     </div>
 
@@ -276,7 +306,7 @@
 </template>
 
 <script>
-import { detailTReportClaimInfo } from "@/api/roadProducts/tReportAccidentInfo";
+import { detailTReportClaimInfo,addTReportClaimInfo } from "@/api/roadProducts/tReportAccidentInfo";
 import UploadFile from "@/components/upload/uploadFile";
 import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
 import { getDeptList } from "@/api/system/dept";
@@ -300,6 +330,8 @@ export default {
   components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
+      // 更多按钮弹窗显示
+      showMoreDialogVisible: false,
       // 上次缴费
       lastReceivedAmount: 0,
       currentLawEnforcementAgency: '',
@@ -430,6 +462,33 @@ export default {
 
 
   methods: {
+
+    // 提交更多按钮弹窗金额
+    submitMoreAmount() {
+      try {
+        addTReportClaimInfo({
+          id: this.ruleForm.id,
+          otherPaymentAmount: this.ruleForm.otherPaymentAmount,
+          partyPaymentAmount: this.ruleForm.partyPaymentAmount,
+        },'edit').then(res => {
+          if (res.code) {
+            this.showMoreDialogVisible = false
+            return
+          }
+          this.$message.error(res.message)
+        })
+      } catch (error) {
+        this.showMoreDialogVisible = false
+        this.$message.error(error)
+      }
+
+    },
+
+    // 点击更多按钮
+    moreFn() {
+      this.showMoreDialogVisible = true
+    },
+    // 改变缴款码状态
     changePaymentCode() {
       let arr = this.ruleForm.paymentCodeList.map(t => {
         return { ...t, status: t.status == true ? '1' : '0' }
@@ -723,8 +782,9 @@ export default {
     },
 
     // 附件下载
-    downloadFn() {
-      this.downloadGet(`/roadProducts/attach/download/count/${this.fileObj.id}`, this.fileObj.name);
+    downloadFn($event, row = undefined) {
+      let file = row || this.fileObj
+      this.downloadGet(`/roadProducts/attach/download/count/${file.id}`, file.name || file.fileName);
     },
 
     // 滚动翻页

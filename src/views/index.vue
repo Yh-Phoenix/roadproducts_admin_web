@@ -481,7 +481,7 @@
                             <div class="pbcTop_one pbcTop_two">
                                 <span class="pbcTop_span">应收总金额(元)</span>
                                 <p class="pbcTop_p" id="home_num_font" style="cursor: pointer;"
-                                    @click="tableDialog('pbc_ysje')">{{ newPbcData.totalAmt | formatNum }}</p>
+                                    @click="tableDialog('pbc_ysje')">{{ newPbcData.receivableAmount | formatNum }}</p>
                                 <!-- <div style="background-color: #F7FFF9;color: #1AB74A;" class="pbcTop-div">同比：93.21% <i
                                     class="el-icon-bottom"></i></div> -->
 
