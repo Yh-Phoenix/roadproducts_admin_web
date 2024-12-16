@@ -884,9 +884,9 @@ export default {
         name: items.fileName || items.name || (items.response && items.response.data && items.response.data.fileName),
         attachId: items.id || items.attachId || (items.response && items.response.data && items.response.data.id),
       };
-
+      
       if (!key) {
-        this.ruleForm.attachList = this.ruleForm.attachList.filter(t => t.attachId != obj.attachId);
+        this.ruleForm.attachList = this.ruleForm.attachList.filter(t => t.attachId ||t.id  != obj.attachId);
 
         // const ls = this.ruleForm.attachList;
         // for (let i = 0; i < ls.length; i++) {
