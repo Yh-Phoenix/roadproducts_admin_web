@@ -94,7 +94,7 @@
               元
             </div>
           </el-col>
-          <el-col :span="24" v-if="t.paymentNoticeList">
+          <!-- <el-col :span="24" v-if="t.paymentNoticeList">
             <el-table :data="t.paymentNoticeList" style="width: 50%">
               <el-table-column prop="fileName" label="路赔缴费单" align="center">
               </el-table-column>
@@ -105,7 +105,7 @@
                 </template>
               </el-table-column>
             </el-table>
-          </el-col>
+          </el-col> -->
         </el-row>
       </div>
       <el-row style="padding: 0 25px 25px;">
@@ -152,9 +152,9 @@
 
 
 
-      <el-row style="padding: 0 25px 25px;">
+      <!-- <el-row style="padding: 0 25px 25px;">
         <el-button type="primary" size="small" @click="moreFn">更多</el-button>
-      </el-row>
+      </el-row> -->
 
       <el-dialog class="process_orders_dialog" title="更多" :visible.sync="showMoreDialogVisible" width="50%"
         :close-on-click-modal="false">
@@ -467,7 +467,7 @@ export default {
     submitMoreAmount() {
       try {
         addTReportClaimInfo({
-          id: this.ruleForm.id,
+          id: this.ruleForm.id, 
           otherPaymentAmount: this.ruleForm.otherPaymentAmount,
           partyPaymentAmount: this.ruleForm.partyPaymentAmount,
         },'edit').then(res => {

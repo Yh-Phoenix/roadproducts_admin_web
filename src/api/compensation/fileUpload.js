@@ -9,7 +9,7 @@ export function docDetails({ businessId, docCode }) {
 }
 
 // 保存文档数据(文书在线编辑保存)
-export function saveDoc(data,{ businessId, docCode }) {
+export function saveDoc(data, { businessId, docCode }) {
     return request({
         url: `/roadProducts/roadDoc/saveDoc/${businessId}/${docCode}`,
         method: 'post',
@@ -27,14 +27,22 @@ export function submitDoc(data) {
 }
 
 //更新缴费码状态
-export function changePaymentCodeStatus(data,id){
+export function changePaymentCodeStatus(data, id) {
     return request({
-      url:`/roadProducts/tReportClaimInfo/changePaymentCodeStatus/${id}`,
-      method:'PUT',
-      data
+        url: `/roadProducts/tReportClaimInfo/changePaymentCodeStatus/${id}`,
+        method: 'PUT',
+        data
     })
-  }
-  
-  
+}
+
+//推送缴费完成信息
+export function pushPaymentCompleted(data) {
+    return request({
+        url: `/roadProducts/tReportClaimInfo/pushPaymentCompleted`,
+        method: 'POST',
+        data
+    })
+}
+
 
 
