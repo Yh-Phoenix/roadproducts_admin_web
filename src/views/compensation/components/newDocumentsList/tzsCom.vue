@@ -60,22 +60,25 @@
                         <div class="border_b">{{ t.dsr.carPlate }}{{ t.dsr.carBrand }}{{ t.dsr.carModel }}</div>
                         行驶至
                         <div class="border_b" :style="{
-                            minWidth: dataObj && dataObj.baseData &&
-                                dataObj.baseData.accidentLocation ? '100px' : '300px'
-                        }">{{ dataObj && dataObj.baseData &&
-                            dataObj.baseData.accidentLocation }}</div>
+            minWidth: dataObj && dataObj.baseData &&
+                dataObj.baseData.accidentLocation ? '100px' : '300px'
+        }">{{ dataObj && dataObj.baseData &&
+            dataObj.baseData.accidentLocation }}</div>
                         处发生事故，造成公路路产损失如下：
-                        <span v-if="t.dsr.lossesRecord"  style="text-decoration: underline;min-height: 24px;display: inline-block;" >{{ t.dsr.lossesRecord}}
+                        <span v-if="t.dsr.lossesRecord"
+                            style="text-decoration: underline;min-height: 24px;display: inline-block;">{{
+            t.dsr.lossesRecord }}
                         </span>
                         <div v-else class="border_b" style="min-width: 840px;display: inline-block;">
 
                         </div>
                         事件,
-                        由高速公路现场勘查记录及现场照片予以佐证。本单位认为，赔偿义务人<div class="border_b" :style="{ lineHeight: t.dsr.name ? 1.5 : 2 }">{{
-                            t.dsr.name }}
+                        由高速公路现场勘查记录及现场照片予以佐证。本单位认为，赔偿义务人<div class="border_b"
+                            :style="{ lineHeight: t.dsr.name ? 1.5 : 2 }">{{
+            t.dsr.name }}
                         </div>
                         违反了<div class="border_b"> 《中华人民共和国公路法》第 <span style="padding: 0 4px;">{{ dataObj &&
-                            dataObj.flfg1
+            dataObj.flfg1
                                 }}</span> 条、《公路安全保护条例》第
                             <span style="padding: 0 4px;">{{ dataObj && dataObj.flfg2 }}</span> 条。
                         </div>
@@ -113,7 +116,7 @@
 
                     <tr>
                         <td>（指印）</td>
-                        <td></td>
+                        <td>{{ dataObj && dataObj.ysTime }}</td>
                         <td></td>
                     </tr>
 
@@ -129,19 +132,22 @@
                 <div class="row">
                     <div class="right">
                         山西交控集团 <div class="border_b">{{ (dataObj && dataObj.baseData && dataObj.baseData.companyName) ||
-                            '公司' }}</div>
+            '公司' }}</div>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="right">
                         路网运行保障 <div class="border_b">{{ (dataObj && dataObj.baseData && dataObj.baseData.deptName) ||
-                            '队' }}</div>(印章)
+            '队' }}</div>(印章)
                     </div>
                 </div>
 
                 <div class="row">
-                    <div class="right">
+                    <div class="right" v-if="ysTime">
+                        <span style="display: inline-block;margin: 0  15px;">{{ ysTime}}</span>
+                    </div>
+                    <div class="right" v-else>
                         <span style="display: inline-block;margin: 0  15px;">年</span>
                         <span style="display: inline-block;margin: 0  15px;">月</span>
                         <span style="display: inline-block;margin: 0 15px;">日</span>
@@ -187,7 +193,10 @@ export default {
     },
 
     computed: {
-
+        ysTime() {
+            let time = (this.dataObj && this.dataObj.ysTime) ? moment(this.dataObj.ysTime).format('YYYY年MM月DD日') : ''
+            return time
+        },
         YYYY() {
             let y = (this.dataObj && this.dataObj.baseData && this.dataObj.baseData.accidentTime) ? moment(this.dataObj.baseData.accidentTime).format('YYYY') : ''
             return y

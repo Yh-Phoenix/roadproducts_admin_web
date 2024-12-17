@@ -82,7 +82,7 @@
         <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
           <el-col :span="6">
             <div style="display: flex;align-items: center;line-height: 36px;">
-              <el-checkbox @change="changePaymentCode" v-model="t.status" style="margin-right: 15px"></el-checkbox>
+              <el-checkbox :disabled="t.status" @change="changePaymentCode(t)" v-model="t.status" style="margin-right: 15px"></el-checkbox>
               缴款码：
               {{ t.paymentCode }}
             </div>
@@ -313,7 +313,7 @@ import { getDeptList } from "@/api/system/dept";
 import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
-import { submitDoc, changePaymentCodeStatus } from '@/api/compensation/fileUpload';
+import { submitDoc, changePaymentCodeStatus ,pushPaymentCompleted} from '@/api/compensation/fileUpload';
 import moment from 'moment';
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -489,11 +489,12 @@ export default {
       this.showMoreDialogVisible = true
     },
     // 改变缴款码状态
-    changePaymentCode() {
+    changePaymentCode(item) {
       let arr = this.ruleForm.paymentCodeList.map(t => {
         return { ...t, status: t.status == true ? '1' : '0' }
       })
       changePaymentCodeStatus(arr, this.ruleForm.id)
+      // pushPaymentCompleted({gdbh:this.$route.query.id,jkm:item.paymentCode})
     },
 
     // 选择执法机构
