@@ -14,7 +14,7 @@
       <slot></slot>
       <el-row style="padding: 40px 0 20px;">
         <el-col v-if="roadTypeName == '互通'">
-          <el-button v-if="$store.state.user.userInfo.admin"  @click="setAdd" icon="el-icon-plus" type="primary"
+          <el-button  @click="setAdd" icon="el-icon-plus" type="primary"
             v-hasPermi="['propertyInfo:noMainList:interconnection:add']">新增</el-button>
         </el-col>
         <el-col v-else>
