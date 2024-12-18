@@ -124,7 +124,9 @@ export default {
 
         async handleExport() {
             this.download('/statistics/qz/abnormalDataListExport', {
-                ...this.formInline
+                ...this.formInline,
+                pageNum: this.table.page.currentPage,
+                pageSize: this.table.page.pageSize
             }, `巡查异常数据列表_${new Date().getTime()}.xlsx`)
         },
         handlePageChange({ currentPage, pageSize }) {
@@ -155,8 +157,9 @@ export default {
 
         async getData() {
             this.table.loading = true
-            let { rows } = await abnormalDataList(this.formInline)
-            this.table.datas = rows
+            let res = await abnormalDataList({ ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize })
+            this.table.datas = res.rows
+            this.table.page.total = res.total
             this.table.loading = false
         },
     },
