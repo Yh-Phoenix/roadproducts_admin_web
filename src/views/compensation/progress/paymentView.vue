@@ -82,7 +82,8 @@
         <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
           <el-col :span="6">
             <div style="display: flex;align-items: center;line-height: 36px;">
-              <el-checkbox :disabled="t.status" @change="changePaymentCode(t)" v-model="t.status" style="margin-right: 15px"></el-checkbox>
+              <el-checkbox :disabled="t.status" @change="changePaymentCode(t)" v-model="t.status"
+                style="margin-right: 15px"></el-checkbox>
               缴款码：
               {{ t.paymentCode }}
             </div>
@@ -103,9 +104,9 @@
                   <el-button type="text" @click="handlePreviewDoc(scope.row)">预览</el-button>
                   <el-button type="text" @click="downloadFn($event, scope.row)">下载</el-button>
                 </template>
-              </el-table-column>
-            </el-table>
-          </el-col> -->
+</el-table-column>
+</el-table>
+</el-col> -->
         </el-row>
       </div>
       <el-row style="padding: 0 25px 25px;">
@@ -306,14 +307,14 @@
 </template>
 
 <script>
-import { detailTReportClaimInfo,addTReportClaimInfo } from "@/api/roadProducts/tReportAccidentInfo";
+import { detailTReportClaimInfo, addTReportClaimInfo } from "@/api/roadProducts/tReportAccidentInfo";
 import UploadFile from "@/components/upload/uploadFile";
 import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
 import { getDeptList } from "@/api/system/dept";
 import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
-import { submitDoc, changePaymentCodeStatus ,pushPaymentCompleted} from '@/api/compensation/fileUpload';
+import { submitDoc, changePaymentCodeStatus, pushPaymentCompleted } from '@/api/compensation/fileUpload';
 import moment from 'moment';
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -467,10 +468,10 @@ export default {
     submitMoreAmount() {
       try {
         addTReportClaimInfo({
-          id: this.ruleForm.id, 
+          id: this.ruleForm.id,
           otherPaymentAmount: this.ruleForm.otherPaymentAmount,
           partyPaymentAmount: this.ruleForm.partyPaymentAmount,
-        },'edit').then(res => {
+        }, 'edit').then(res => {
           if (res.code) {
             this.showMoreDialogVisible = false
             return
@@ -493,8 +494,15 @@ export default {
       let arr = this.ruleForm.paymentCodeList.map(t => {
         return { ...t, status: t.status == true ? '1' : '0' }
       })
+      // 如果推送给执法局接口报错了  就不需要再调我们这边环境的接口
+      // try {
+      //   pushPaymentCompleted({ gdbh: this.ruleForm.id, jkm: item.paymentCode })
+      // } catch (error) {
+      //   console.error('报错信息:', error);
+      //   return
+      // }
       changePaymentCodeStatus(arr, this.ruleForm.id)
-      // pushPaymentCompleted({gdbh:this.$route.query.id,jkm:item.paymentCode})
+
     },
 
     // 选择执法机构
