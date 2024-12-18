@@ -1,6 +1,15 @@
 // 清障救援管理
 import request from '@/utils/request'
 
+//获取计算清障服务费
+export function getCalculateCosts(data) {
+  return request({
+    url: `/roadProducts/clearanceRescueCost/getCalculateCosts`,
+    method: 'POST',
+    data
+  })
+}
+
 //根据被救援车辆类型和救援车辆类型获取超出里程费用
 export function getCostParams(data) {
   return request({

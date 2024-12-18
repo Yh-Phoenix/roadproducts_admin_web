@@ -105,27 +105,31 @@
                                 <span>
                                     <!-- 天气：{{ item.rescueCost && item.rescueCost.weatherTypeName }} -->
                                     费用上浮：{{ currentCostList[index] && currentCostList[index].weatherTypeName }}
-                                    
+
                                 </span>
 
                                 <span v-if="currentCostList[index] && currentCostList[index].jycType == 1">
-                                    基价：10公里以内 {{ currentCostList[index] && currentCostList[index].basePrice }}
-                                    元，超出{{ item.towingFee || 10 }}元/公里
+                                    <!-- 基价：10公里以内 {{ currentCostList[index] && currentCostList[index].basePrice }}
+                                    元，超出{{ item.towingFee || 10 }}元/公里 -->
+                                    基价：{{ currentCostList[index] && currentCostList[index].priceStandards }}
                                 </span>
                                 <span v-else>
                                     基价：单环节70%；一车多吊60%；两车配合不超180%；二次出动首次30%空驶费，再作业按标准收费。
                                 </span>
                                 <span>
-                                    拖运： {{ currentCostList[index] && currentCostList[index].trailerMileage }} 公里
+                                    拖运： {{ currentCostList[index] && currentCostList[index].exceedingMileageFee }} 公里
                                 </span>
                                 <span v-if="currentCostList[index] && currentCostList[index].exceedingKm">
                                     超出基价费用： {{ currentCostList[index] && currentCostList[index].exceedingKm }} × {{
-            item.towingFee || 10 }}= {{ currentCostList[index].exceedingKm * (item.towingFee || 10)
+            item.towingFee || 10 }}= {{ currentCostList[index].exceedingKm * (item.towingFee ||
+            10)
                                     }} 元
                                 </span>
-                                <span> {{ currentCostList[index] && currentCostList[index].weatherType == 4 ? '积雪天（夜间）上浮20%' :
-            '夜晚上浮20%' }} ： {{ currentCostList[index] && currentCostList[index].weatherType == 1 ? 0 :
-            currentBaseCost * 0.2 }} 元</span>
+                                <span> {{ currentCostList[index] && currentCostList[index].weatherType == 4 ?
+            '积雪天（夜间）上浮20%' :
+            '夜晚上浮20%' }} ： {{ currentCostList[index] && currentCostList[index].weatherType == 1
+            ? 0 : currentCostList[index] && currentCostList[index].floatingPrice ? currentCostList[index].floatingPrice
+                : '' }} 元</span>
                                 <span>其他救援费用：{{ currentCostList[index] && currentCostList[index].otherCost }} 元 </span>
                                 <span>总计：{{ currentCostList[index] && currentCostList[index].totalCost }}</span>
 
@@ -244,7 +248,7 @@
 
 <script>
 import moment from 'moment';
-import { getCostCount, getCostParams } from '@/api/clearanceRescue/index'
+import { getCostCount, getCostParams, getCalculateCosts } from '@/api/clearanceRescue/index'
 
 export default {
     props: {
@@ -263,7 +267,7 @@ export default {
     },
     data() {
         return {
-            currentCostList:[],
+            currentCostList: [],
             currentBaseCost: '',
             detailInfo: {},
             imgUrl: process.env.VUE_APP_BASE_API,
@@ -336,21 +340,21 @@ export default {
         new Promise((res, rej) => {
             this.loadding = true
             this.detailInfo = JSON.parse(JSON.stringify(this.dataInfo))
-            this.obtainCostParams(res)
-
-
-        }).then(res => {
+            res()
+        }).then(response => {
             if (this.detailInfo.rescueVehicleList && this.detailInfo.rescueVehicleList[0]) {
                 this.detailInfo.rescueVehicleList.map(item => {
 
                     this.detailInfo.rescueCostList?.map(t => {
                         if (item.rescuedWreckerNumber == t.carOwnerPlate) {
-                           this.currentCostList.push(t)
+                            getCalculateCosts(t).then(res => {
+                                this.currentCostList.push({ ...t, ...res.data })
+                            })
                         }
                     })
 
                 })
-                this.getCost(this.detailInfo.rescueVehicleList[0])
+                // this.getCost(this.detailInfo.rescueVehicleList[0])
             }
             this.loadding = false
         })

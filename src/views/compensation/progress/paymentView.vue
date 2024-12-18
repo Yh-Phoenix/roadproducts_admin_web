@@ -82,8 +82,7 @@
         <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
           <el-col :span="6">
             <div style="display: flex;align-items: center;line-height: 36px;">
-              <el-checkbox :disabled="t.status" @change="changePaymentCode(t)" v-model="t.status"
-                style="margin-right: 15px"></el-checkbox>
+              <el-checkbox :disabled="t.status" @change="changePaymentCode(t)" v-model="t.status" style="margin-right: 15px"></el-checkbox>
               缴款码：
               {{ t.paymentCode }}
             </div>
@@ -95,8 +94,8 @@
               元
             </div>
           </el-col>
-          <!-- <el-col :span="24" v-if="t.paymentNoticeList">
-            <el-table :data="t.paymentNoticeList" style="width: 50%">
+          <el-col :span="24" v-if="t.paymentNoticeList">
+            <el-table border :data="t.paymentNoticeList" style="width: 50%">
               <el-table-column prop="fileName" label="路赔缴费单" align="center">
               </el-table-column>
               <el-table-column prop="" label="操作" width="200" align="center">
@@ -104,9 +103,9 @@
                   <el-button type="text" @click="handlePreviewDoc(scope.row)">预览</el-button>
                   <el-button type="text" @click="downloadFn($event, scope.row)">下载</el-button>
                 </template>
-</el-table-column>
-</el-table>
-</el-col> -->
+              </el-table-column>
+            </el-table>
+          </el-col>
         </el-row>
       </div>
       <el-row style="padding: 0 25px 25px;">
@@ -153,9 +152,9 @@
 
 
 
-      <!-- <el-row style="padding: 0 25px 25px;">
+      <el-row style="padding: 0 25px 25px;">
         <el-button type="primary" size="small" @click="moreFn">更多</el-button>
-      </el-row> -->
+      </el-row>
 
       <el-dialog class="process_orders_dialog" title="更多" :visible.sync="showMoreDialogVisible" width="50%"
         :close-on-click-modal="false">
@@ -490,19 +489,31 @@ export default {
       this.showMoreDialogVisible = true
     },
     // 改变缴款码状态
-    changePaymentCode(item) {
-      let arr = this.ruleForm.paymentCodeList.map(t => {
-        return { ...t, status: t.status == true ? '1' : '0' }
-      })
-      // 如果推送给执法局接口报错了  就不需要再调我们这边环境的接口
-      // try {
-      //   pushPaymentCompleted({ gdbh: this.ruleForm.id, jkm: item.paymentCode })
-      // } catch (error) {
-      //   console.error('报错信息:', error);
-      //   return
-      // }
-      changePaymentCodeStatus(arr, this.ruleForm.id)
+    async changePaymentCode(item) {
+      try {
+        await this.$confirm(`是否提交${item.paymentCode}该缴款码?`, '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(res => {
+          // 如果推送给执法局接口报错了  就不需要再调我们这边环境的接口
+          pushPaymentCompleted({ gdbh: this.ruleForm.id, jkm: item.paymentCode }).then(response => {
+            if (response.code != 200) {
+              return
+            }
+            let arr = this.ruleForm.paymentCodeList.map(t => {
+              return { ...t, status: t.status == true ? '1' : '0' }
+            })
+            changePaymentCodeStatus(arr, this.ruleForm.id)
+          })
 
+        }).catch(res => {
+          // 用户点击取消 恢复状态值
+          item.status = !item.status
+        })
+      } catch (error) {
+        console.error('报错信息:', error);
+      }
     },
 
     // 选择执法机构
@@ -719,7 +730,7 @@ export default {
       }
       if (data.doc) {
         let doc = data.doc
-
+ 
         this.documentList.map(t => {
 
           // 如果有该文书  就改变状态
