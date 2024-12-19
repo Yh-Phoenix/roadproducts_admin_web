@@ -251,7 +251,7 @@ export default {
         item.patrolType = 18
         item.patrolTypeDesc = '事故'
         // 备注(对应小程序的异常说明)
-        item.patrolAnomalyDesc = `${moment(item.time).format('HH:mm')}${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故,${item.clearanceRescueId ? '有' : '未'}造成路产损坏。`
+        item.patrolAnomalyDesc = `${moment(item.time).format('HH:mm')}${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故,${item.roadClaimId ? '有' : '未'}造成路产损坏。`
       }
       // if (item.eventType == 2) {
       //   item.patrolType = 3

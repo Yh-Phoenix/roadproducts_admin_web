@@ -49,7 +49,7 @@
         <div style="width: 100%;">
             <div class="title">业务收入</div>
             <vxe-grid show-overflow highlight-hover-row stripe border max-height="600" :loading="table.loading"
-                :columns="columns" :data="table.datas"  class="mytable-scrollbar">
+                :columns="columns" :data="table.datas" class="mytable-scrollbar">
                 <template #businessStatusDesc="{ row }">
                     <el-row>
                         <el-col :span="12">
@@ -80,8 +80,9 @@
                 <template #businessStatusDesc="{ row }">
                     <el-row>
                         <el-col :span="8" style="text-align: center;">
-                            <upload-file keyId="files" :objParams="{replaceBtn:true,rId:row.rId}" :filesList="files"  @returnRes="_returnRes" :companyId="row.companyId" style="width: 100%;">
-                                <span  class="click-sapn">上传</span>
+                            <upload-file keyId="files" :objParams="{ replaceBtn: true, rId: row.rId }" :filesList="files"
+                                @returnRes="_returnRes" :companyId="row.companyId" style="width: 100%;">
+                                <span class="click-sapn">上传</span>
                             </upload-file>
                         </el-col>
                         <el-col :span="6">
@@ -118,17 +119,19 @@
                     <el-button type="primary" @click="zoomIn">放大</el-button>
                     <el-button type="primary" @click="zoomOut">缩小</el-button>
                 </div>
-      <div :style="{ height: '70vh', overflow: 'auto' }">
-        <img v-if="['jpg', 'png','jpeg','webp'].includes(fileUrl.split('.')[1])" :src="baseUrl+fileUrl" class="pic_img" :style="{ transform: `scale(${pdfscale})` }"></img>
-        <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
-          :src="fileUrl" style="height: auto;" />
-        <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 100%;" />
-        <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
-          @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
-          :style="{ transform: `scale(${pdfscale})` }">
-        </pdf>
-      </div>
-    </el-dialog>
+                <div :style="{ height: '70vh', overflow: 'auto' }">
+                    <img v-if="['jpg', 'png', 'jpeg', 'webp'].includes(fileUrl.split('.')[1])" :src="baseUrl + fileUrl"
+                        class="pic_img" :style="{ transform: `scale(${pdfscale})` }"></img>
+                    <vue-office-docx id="print-hz" ref="wordContent"
+                        v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
+                    <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl"
+                        style="height: 100%;" />
+                    <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" :page="pageNum"
+                        @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
+                        :style="{ transform: `scale(${pdfscale})` }">
+                    </pdf>
+                </div>
+            </el-dialog>
         </div>
     </div>
 </template>
@@ -137,7 +140,7 @@
 import { removeWorkOrder, getRoadClaimInfo, getRoadClaimTotal } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
 import uploadFile from "@/components/upload/uploadFile";
-import {listCompanyMonthAttach} from '@/api/income'
+import { listCompanyMonthAttach } from '@/api/income'
 import moment from 'moment'
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -167,12 +170,12 @@ export default {
         const that = this
         return {
             pdfscale: 1,
-            baseUrl:process.env.VUE_APP_BASE_API,
-            fileUrl:'',
+            baseUrl: process.env.VUE_APP_BASE_API,
+            fileUrl: '',
             fileName: '',
             perviewFile: false,
-            companyId:null,
-            files:[],
+            companyId: null,
+            files: [],
             monthList: [
                 {
                     month: '一月',
@@ -369,38 +372,42 @@ export default {
         getDeptListByUser().then(
             res => {
                 let time = moment(new Date()).format('yyyy-MM').split('-')
-                time[1] = '0'+Number(time[1]-1)
+                time[1] = this.padZero(time[1] - 1)
                 this.deplist = res.data
                 this.getData()
             }
         )
     },
     methods: {
+        // 补零函数
+        padZero(number) {
+            return number.toString().padStart(2, '0');
+        },
         // 放大
         zoomIn() {
-        if (this.pdfscale > 1.7) return
-        this.pdfscale += 0.1
+            if (this.pdfscale > 1.7) return
+            this.pdfscale += 0.1
         },
         // 缩小
         zoomOut() {
-        if (this.pdfscale < 0.7) return
-        this.pdfscale -= 0.1
+            if (this.pdfscale < 0.7) return
+            this.pdfscale -= 0.1
         },
         // 页面顺时针翻转90度。
         clock() {
-        this.pageRotate += 90
+            this.pageRotate += 90
         },
         // 页面逆时针翻转90度。
         counterClock() {
-        this.pageRotate -= 90
+            this.pageRotate -= 90
         },
-        handleDetail(row){
-            if(!row.attach){
+        handleDetail(row) {
+            if (!row.attach) {
                 this.$message({
                     message: '无月报扫描件',
                 });
                 return
-            }else{
+            } else {
                 this.fileName = row.attach.fileName
                 this.fileUrl = row.attach.fileUrl
                 this.perviewFile = true
@@ -410,45 +417,45 @@ export default {
             this.$message({
                 message: '上传成功',
                 type: 'success'
-                });
-            },
-        // 导出列表数据
-        exportList(id,type) {
-        if (this.month) {
-            this.formInline.timeType = 'MONTH'
-            this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
-        } else if (this.year && !this.month) {
-            // this.formInline.timeType = 'YEAR'
-            // this.formInline.statDateStr = this.year
-            let time = moment(new Date()).format('yyyy-MM').split('-')
-            time[1] = '0'+Number(time[1]-1)
-            this.formInline.timeType = 'MONTH'
-            this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + time[1]
-        } else {
-            this.formInline.timeType = null
-            this.formInline.statDateStr = null
-        }
-        if(type =='total'){
-            this.download('/statistics/businessIncome/companySummaryStatExport', {
-                ...this.formInline,
-                isReport:true,
-                companyId:id
-            }, `分公司总统计表.xlsx`)
-        }else if(type =='part'){
-            this.download('/statistics/businessIncome/monthStatExport', {
-                ...this.formInline,
-                isReport:true,
-                companyId:id
-            }, `月统计表.xlsx`)
-        }
+            });
         },
-        lookUpTotal(){
+        // 导出列表数据
+        exportList(id, type) {
+            if (this.month) {
+                this.formInline.timeType = 'MONTH'
+                this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
+            } else if (this.year && !this.month) {
+                // this.formInline.timeType = 'YEAR'
+                // this.formInline.statDateStr = this.year
+                let time = moment(new Date()).format('yyyy-MM').split('-')
+                time[1] = this.padZero(time[1] - 1)
+                this.formInline.timeType = 'MONTH'
+                this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + time[1]
+            } else {
+                this.formInline.timeType = null
+                this.formInline.statDateStr = null
+            }
+            if (type == 'total') {
+                this.download('/statistics/businessIncome/companySummaryStatExport', {
+                    ...this.formInline,
+                    isReport: true,
+                    companyId: id
+                }, `分公司总统计表.xlsx`)
+            } else if (type == 'part') {
+                this.download('/statistics/businessIncome/monthStatExport', {
+                    ...this.formInline,
+                    isReport: true,
+                    companyId: id
+                }, `月统计表.xlsx`)
+            }
+        },
+        lookUpTotal() {
             this.$router.push(`/statistic/income/summary?year=${this.year}&month=${this.month}`)
         },
-        lookUpMonth(id){
+        lookUpMonth(id) {
             let deptName = '山西交通控股集团有限公司'
-            if(id!=0){
-                deptName = this.deplist.find(item=>item.deptId ==id).deptName
+            if (id != 0) {
+                deptName = this.deplist.find(item => item.deptId == id).deptName
             }
             this.$router.push(`/statistic/income/monthSummary?year=${this.year}&month=${this.month}&companyId=${id}&companyName=${deptName}`)
         },
@@ -491,44 +498,44 @@ export default {
             this.table.loading = true
             this.deptTable.loading = true
             let time = moment(new Date()).format('yyyy-MM').split('-')
-            if(this.year) time[0] = this.year
-            if(this.month){ 
+            if (this.year) time[0] = this.year
+            if (this.month) {
                 time[1] = this.month
-            }else{
-                time[1] = '0'+Number(time[1]-1)
+            } else {
+                time[1] = this.padZero(time[1] - 1)
             }
-            const res = await listCompanyMonthAttach({timeType:'MONTH',statDateStr: time[0]+'-'+time[1]})
+            const res = await listCompanyMonthAttach({ timeType: 'MONTH', statDateStr: time[0] + '-' + time[1] })
             // 过滤出所选公司
             this.table.datas = [{
-                companyDesc:'山西交控',
-                title:time[0]+'年'+time[1]+'月清障业务、路赔及涉路施工赔补偿收入',
+                companyDesc: '山西交控',
+                title: time[0] + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入',
             }]
-            if(this.formInline.companyId){
+            if (this.formInline.companyId) {
                 let companyList = this.deplist.find(item => item.deptId == this.formInline.companyId)
-                let attach_type =  res.data.find(item =>item.companyId == this.formInline.companyId)
+                let attach_type = res.data.find(item => item.companyId == this.formInline.companyId)
                 this.deptTable.datas = [
                     {
-                        companyDesc:companyList.deptName,
-                        title:time[0]+'年'+time[1]+'月清障业务、路赔及涉路施工赔补偿收入',
-                        companyId:companyList.deptId,
-                        rId:`YW_SR${time[0]}${time[1]}${companyList.deptId}`,
-                        time:attach_type.attach?attach_type.attach.createTime:'',
-                        attach:attach_type.attach
+                        companyDesc: companyList.deptName,
+                        title: time[0] + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入',
+                        companyId: companyList.deptId,
+                        rId: `YW_SR${time[0]}${time[1]}${companyList.deptId}`,
+                        time: attach_type.attach ? attach_type.attach.createTime : '',
+                        attach: attach_type.attach
                     }
                 ]
-            }else{
+            } else {
                 this.deptTable.datas = []
-                this.deplist.map(item=>{
-                    res.data.map((item1)=>{
-                        if(item1.companyId == item.deptId){
+                this.deplist.map(item => {
+                    res.data.map((item1) => {
+                        if (item1.companyId == item.deptId) {
                             this.deptTable.datas.push({
-                                companyDesc:item.deptName,
-                                title:time[0]+'年'+time[1]+'月清障业务、路赔及涉路施工赔补偿收入',
-                                companyId:item.deptId,
-                                rId:`YW_SR${time[0]}${time[1]}${item.deptId}`,
-                                time:item1.attach?item1.attach.createTime:'',
-                                attach:item1.attach
-                    })
+                                companyDesc: item.deptName,
+                                title: time[0] + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入',
+                                companyId: item.deptId,
+                                rId: `YW_SR${time[0]}${time[1]}${item.deptId}`,
+                                time: item1.attach ? item1.attach.createTime : '',
+                                attach: item1.attach
+                            })
                         }
                     })
                 })
@@ -536,14 +543,14 @@ export default {
             this.table.loading = false
             this.deptTable.loading = false
         },
-        exportMonth(row){
+        exportMonth(row) {
             console.log(row);
-            if(!row.attach){
+            if (!row.attach) {
                 this.$message({
                     message: '无月报扫描件',
                 });
                 return
-            }else{
+            } else {
                 this.$confirm('是否下载文件?', '提示', {
                     confirmButtonText: '确定',
                     cancelButtonText: '取消',
@@ -561,7 +568,7 @@ export default {
             }
         }
     },
-    components: { uploadFile,VueOfficeDocx, VueOfficeExcel, pdf},
+    components: { uploadFile, VueOfficeDocx, VueOfficeExcel, pdf },
     computed: {
     }
 };
@@ -594,7 +601,8 @@ export default {
             background-color: #0087ff;
         }
     }
-    .pic_img{
+
+    .pic_img {
         width: 100%;
         height: 85%;
     }

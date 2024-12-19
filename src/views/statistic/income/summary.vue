@@ -37,19 +37,19 @@
                     <td>累计补偿收入</td>
                 </tr>
                 <tr v-for="(t, i) in tableData" :key="i">
-                    <td>{{  i + 1 }}</td>
-                    <td>{{  t.companyName }}</td>
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ t.companyName }}</td>
 
                     <td>{{ t.qzMonthAmount }}</td>
                     <td>{{ t.qzYearTargetTask }}</td>
                     <td>{{ t.qzTotalAmount }}</td>
-                    <td>{{ t.qzRatio  }}</td>
+                    <td>{{ t.qzRatio }}</td>
 
                     <td>{{ t.lpMonthAmount }}</td>
                     <td>{{ t.lpYearTargetTask }}</td>
                     <td>{{ t.lpTotalAmount }}</td>
-                    <td>{{ t.lpRatio  }}</td>
-                    
+                    <td>{{ t.lpRatio }}</td>
+
                     <td>{{ t.slMonthLossAmount }}</td>
                     <td>{{ t.slTotalLossAmount }}</td>
                     <td>{{ t.slMonthClaimAmount }}</td>
@@ -77,7 +77,7 @@ export default {
 
     data() {
         return {
-            title:'',
+            title: '',
             print: {
                 id: "printWrap",
                 popTitle: " ", // 打印配置页上方标题
@@ -105,7 +105,7 @@ export default {
             },
 
             tableData: [],
-            desc:'',
+            desc: '',
             status: 0
 
 
@@ -113,28 +113,32 @@ export default {
     },
 
     mounted() {
-        const {year,month} = this.$route.query
-        if(year !='null' && month != 'null'){
-            this.parmas.statDateStr = year +'-'+ month
-            this.title = '交控集团'+year+'年'+month+'月清障业务、路赔及涉路施工赔补偿收入'
-        }else if(year && month == 'null'){
+        const { year, month } = this.$route.query
+        if (year != 'null' && month != 'null') {
+            this.parmas.statDateStr = year + '-' + month
+            this.title = '交控集团' + year + '年' + month + '月清障业务、路赔及涉路施工赔补偿收入'
+        } else if (year && month == 'null') {
             let time = moment(new Date()).format('yyyy-MM').split('-')
-            time[1] = '0'+Number(time[1]-1)
-            this.parmas.statDateStr = year +'-'+  time[1]
-            this.title = '交控集团'+year+'年'+time[1]+'月清障业务、路赔及涉路施工赔补偿收入'
-        }else{
+            time[1] = this.padZero(time[1] - 1)
+            this.parmas.statDateStr = year + '-' + time[1]
+            this.title = '交控集团' + year + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入'
+        } else {
             let time = moment(new Date()).format('yyyy-MM').split('-')
-            time[1] = '0'+Number(time[1]-1)
-            this.parmas.statDateStr = time[0] +'-'+  time[1]
-            this.title = '交控集团'+time[0]+'年'+time[1]+'月清障业务、路赔及涉路施工赔补偿收入'
+            time[1] = this.padZero(time[1] - 1)
+            this.parmas.statDateStr = time[0] + '-' + time[1]
+            this.title = '交控集团' + time[0] + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入'
         }
         this.getData()
     },
 
     methods: {
+        // 补零函数
+        padZero(number) {
+            return number.toString().padStart(2, '0');
+        },
         async getData() {
             this.loadding = true
-            let { data } = await companySummaryStat({...this.parmas,isReport:true,})
+            let { data } = await companySummaryStat({ ...this.parmas, isReport: true, })
             this.tableData = data.list
             this.desc = data.desc
             this.loadding = false

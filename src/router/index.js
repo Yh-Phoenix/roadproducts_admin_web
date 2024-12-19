@@ -68,6 +68,44 @@ export const constantRoutes = [
     component: () => import('@/views/error/401'),
     hidden: true
   },
+
+  // 月度考核详情
+  {
+    path: '/assessment/monthAssessmentDetails',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/assessment/monthAssessmentDetails',
+        component: () => import('@/views/assessment/monthAssessmentDetails.vue'),
+      },
+    ]
+  },
+  // 季度考核详情
+  {
+    path: '/assessment/quarterlyAssessmentDetails',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/assessment/quarterlyAssessmentDetails',
+        component: () => import('@/views/assessment/quarterlyAssessmentDetails.vue'),
+      },
+    ]
+  },
+  // 年度考核详情
+  {
+    path: '/assessment/yearAssessmentDetails',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        path: '/assessment/yearAssessmentDetails',
+        component: () => import('@/views/assessment/yearAssessmentDetails.vue'),
+      },
+    ]
+  },
+
   // 人员信息表格详情页
   {
     path: '/organizationManagement/information/details',
@@ -256,37 +294,37 @@ export const constantRoutes = [
     ]
   },
 
-    // 清障救援-假期临时清障救援点-公司列表
-    {
-      path: '/clearanceRescue/temporaryRescueSite/companyList',
-      component: Layout,
-      redirect: 'details',
-      children: [
-        {
-          hidden: true,    
-          name: 'CompanyList',
-          path: '/clearanceRescue/temporaryRescueSite/companyList',
-          component: () => import('@/views/clearanceRescue/temporaryRescueSite/companyList.vue'),
-          meta: { title: '提交公司假期救援点' } // 添加子路由的 title
-        },
-      ]
-    },
-  
-    // 清障救援-假期临时清障救援点-救援点列表
-    {
-      path: '/clearanceRescue/temporaryRescueSite/rescueList',
-      component: Layout,
-      redirect: 'details',
-      children: [
-        {
-          hidden: true,    
-          name: 'RescueList',
-          path: '/clearanceRescue/temporaryRescueSite/rescueList',
-          component: () => import('@/views/clearanceRescue/temporaryRescueSite/rescueList.vue'),
-          meta: { title: '清障救援点假期列表' } // 添加子路由的 title
-        },
-      ]
-    },
+  // 清障救援-假期临时清障救援点-公司列表
+  {
+    path: '/clearanceRescue/temporaryRescueSite/companyList',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        hidden: true,
+        name: 'CompanyList',
+        path: '/clearanceRescue/temporaryRescueSite/companyList',
+        component: () => import('@/views/clearanceRescue/temporaryRescueSite/companyList.vue'),
+        meta: { title: '提交公司假期救援点' } // 添加子路由的 title
+      },
+    ]
+  },
+
+  // 清障救援-假期临时清障救援点-救援点列表
+  {
+    path: '/clearanceRescue/temporaryRescueSite/rescueList',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        hidden: true,
+        name: 'RescueList',
+        path: '/clearanceRescue/temporaryRescueSite/rescueList',
+        component: () => import('@/views/clearanceRescue/temporaryRescueSite/rescueList.vue'),
+        meta: { title: '清障救援点假期列表' } // 添加子路由的 title
+      },
+    ]
+  },
 
   // 涉路施工月报表页
   {
@@ -417,7 +455,7 @@ export const constantRoutes = [
     redirect: 'details',
     children: [
       {
-        hidden: true,    
+        hidden: true,
         name: 'CompanyList',
         path: '/clearanceRescue/temporaryRescueSite/companyList',
         component: () => import('@/views/clearanceRescue/temporaryRescueSite/companyList.vue'),
@@ -433,7 +471,7 @@ export const constantRoutes = [
     redirect: 'details',
     children: [
       {
-        hidden: true,    
+        hidden: true,
         name: 'RescueList',
         path: '/clearanceRescue/temporaryRescueSite/rescueList',
         component: () => import('@/views/clearanceRescue/temporaryRescueSite/rescueList.vue'),
