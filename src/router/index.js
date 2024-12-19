@@ -69,42 +69,19 @@ export const constantRoutes = [
     hidden: true
   },
 
-  // 月度考核详情
+  // 考核统计详情
   {
-    path: '/assessment/monthAssessmentDetails',
+    path: '/assessment/assessmentDetails',
     component: Layout,
     redirect: 'details',
     children: [
       {
-        path: '/assessment/monthAssessmentDetails',
-        component: () => import('@/views/assessment/monthAssessmentDetails.vue'),
+        path: '/assessment/assessmentDetails',
+        component: () => import('@/views/assessment/assessmentDetails.vue'),
       },
     ]
   },
-  // 季度考核详情
-  {
-    path: '/assessment/quarterlyAssessmentDetails',
-    component: Layout,
-    redirect: 'details',
-    children: [
-      {
-        path: '/assessment/quarterlyAssessmentDetails',
-        component: () => import('@/views/assessment/quarterlyAssessmentDetails.vue'),
-      },
-    ]
-  },
-  // 年度考核详情
-  {
-    path: '/assessment/yearAssessmentDetails',
-    component: Layout,
-    redirect: 'details',
-    children: [
-      {
-        path: '/assessment/yearAssessmentDetails',
-        component: () => import('@/views/assessment/yearAssessmentDetails.vue'),
-      },
-    ]
-  },
+
 
   // 人员信息表格详情页
   {

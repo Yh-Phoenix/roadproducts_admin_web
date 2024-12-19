@@ -17,14 +17,14 @@
                     <el-col :span="4">
                         <el-form-item label="" prop="year">
                             <el-date-picker v-model="formInline.year" type="year" value-format="yyyy"
-                                placeholder="请选择年份" @change="yearChange">
+                                placeholder="请选择年份">
                             </el-date-picker>
                         </el-form-item>
                     </el-col>
 
                     <el-col :span="4">
                         <el-form-item label="" prop="month">
-                            <el-select v-model="formInline.month" placeholder="请选择月份">
+                            <el-select v-model="formInline.month" placeholder="请选择季度">
                                 <el-option v-for="item in monthList" :key="item.id" :label="item.month"
                                     :value="item.id">
                                 </el-option>
@@ -41,27 +41,27 @@
         </div>
 
         <section>
-            <el-row style="padding: 0 0 8px;font-size: 20px;">集团</el-row>
-            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
+            <div class="title">集团</div>
+            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" 
+                 :loading="table.loading" :columns="columns" :data="table.datas"
                 class="mytable-scrollbar">
                 <template #option="{ row }">
                     <el-row>
-                        <el-button type="text" @click="handleDetails">查看</el-button>
-                        <el-button type="text" @click="handleExport">导出</el-button>
+                        <el-button type="text" @click="handleDetails(row)">查看</el-button>
+                        <el-button type="text" @click="handleExport(row)">导出</el-button>
                     </el-row>
                 </template>
             </vxe-grid>
         </section>
         <section>
-            <el-row style="padding: 0 0 8px;font-size: 20px;">各单位考核统计</el-row>
-            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
+            <div class="title">各单位考核统计</div>
+            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" 
+                 :loading="table.loading" :columns="columns" :data="table.datas2"
                 class="mytable-scrollbar">
                 <template #option="{ row }">
                     <el-row>
-                        <el-button type="text" @click="handleDetails">查看</el-button>
-                        <el-button type="text" @click="handleExport">导出</el-button>
+                        <el-button type="text" @click="handleDetails(row)">查看</el-button>
+                        <el-button type="text" @click="handleExport(row)">导出</el-button>
                     </el-row>
                 </template>
             </vxe-grid>
@@ -73,67 +73,35 @@
 import {
     getDeptListByUser,
 } from "@/api/common.js";
-import { abnormalDataList } from '@/api/roadSecurity/abnormalList.js'
+import { assessmentList } from '@/api/assessment/index.js'
 import moment from 'moment'
 export default {
-
+    name: 'MonthAssessment',
     data() {
         return {
             formInline: {
                 // 月份
                 month: null,
                 // 年份
-                year: moment(new Date()).format('yyyy'),
+                year: moment(new Date()).format('YYYY'),
             },
-
+            quarterlyName: '',
             monthList: [
                 {
-                    month: '一月',
+                    month: '第一季度',
                     id: '01'
                 },
                 {
-                    month: '二月',
-                    id: '02'
-                },
-                {
-                    month: '三月',
-                    id: '03'
-                },
-                {
-                    month: '四月',
+                    month: '第二季度',
                     id: '04'
                 },
                 {
-                    month: '五月',
-                    id: '05'
-                },
-                {
-                    month: '六月',
-                    id: '06'
-                },
-                {
-                    month: '七月',
+                    month: '第三季度',
                     id: '07'
                 },
                 {
-                    month: '八月',
-                    id: '08'
-                },
-                {
-                    month: '九月',
-                    id: '09'
-                },
-                {
-                    month: '十月',
+                    month: '第四季度',
                     id: '10'
-                },
-                {
-                    month: '十一月',
-                    id: '11'
-                },
-                {
-                    month: '十二月',
-                    id: '12'
                 },
             ],
             depList: [],
@@ -159,18 +127,19 @@ export default {
                     perfect: true,
                 },
                 datas: [],
+                datas2: [],
             },
             columns: [
                 { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
                 {
                     title: "单位名称",
-                    field: "companyName",
+                    field: "deptName",
                     align: "center",
                     width: 350
                 },
                 {
                     title: "标题",
-                    field: "orgName",
+                    field: "title",
                     align: "center",
                 },
                 {
@@ -183,32 +152,38 @@ export default {
         };
     },
 
-    mounted() {
-        this.getDptData()
-        this.getData()
+    async mounted() {
+        // 选择当前季度
+        let currentMonth = new Date().getMonth() + 1
+        this.monthList.forEach(t => {
+            if (currentMonth > Number(t.id)) {
+                this.formInline.month = t.id
+            }
+        })
+
+        await this.getDptData()
+        await this.getData()
     },
 
     methods: {
 
-        yearChange() {
-            this.month = null
-        },
-        handleDetails() {
+        handleDetails(row) {
             this.$router.push({
-                path: '/assessment/quarterlyAssessmentDetails'
+                path: '/assessment/assessmentDetails',
+                query: {
+                    time: row.time,
+                    deptName: row.deptName,
+                    deptId: row.deptId,
+                    quarterlyName:this.quarterlyName
+                }
             })
         },
-        async handleExport() {
-            this.download('/statistics/xc/abnormalDataListExport', {
-                ...this.formInline,
-                pageNum: this.table.page.currentPage,
-                pageSize: this.table.page.pageSize
-            }, `巡查异常数据列表_${new Date().getTime()}.xlsx`)
-        },                           
-        handlePageChange({ currentPage, pageSize }) {
-            this.table.page.currentPage = currentPage
-            this.table.page.pageSize = pageSize
-            this.getData()
+        async handleExport(row) {
+            this.download('/statistics/assessment/export', {
+                timeType: 'QUARTER',
+                statDateStr: row.time,
+                companyId:row.deptId
+            }, `${row.deptName}${row.title}_${new Date().getTime()}.xlsx`)
         },
         resetForm(formName) {
             this.$refs[formName].resetFields();
@@ -221,9 +196,21 @@ export default {
 
         async getData() {
             this.table.loading = true
-            let res = await abnormalDataList({ ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize })
-            this.table.datas = res.rows
-            this.table.page.total = res.total
+            this.quarterlyName = this.monthList.find(t => t.id == this.formInline.month).month
+            this.table.datas = [
+                {
+                    deptName: '山西交控',
+                    title: `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年${this.quarterlyName}山西交控集团公司考核统计表`,
+                    time: (this.formInline.year ? this.formInline.year : new Date().getFullYear()) + (this.formInline.month ? '-' + this.formInline.month : '')
+                }
+            ]
+            this.table.datas2 = this.formInline.companyId ? this.depList.filter(t => t.deptId == this.formInline.companyId) : this.depList
+            this.table.datas2.map(t => {
+                t.title = `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年${this.quarterlyName}考核统计表`
+                t.time = (this.formInline.year ? this.formInline.year : new Date().getFullYear()) + (this.formInline.month ? '-' + this.formInline.month : '')
+                return t
+            })
+
             this.table.loading = false
         },
     },
@@ -237,8 +224,27 @@ export default {
     min-height: 100vh;
     box-sizing: border-box;
 
+    .title {
+        padding: 12px;
+        position: relative;
+        font-weight: 700;
+
+        &::before {
+            display: block;
+            content: '';
+            width: 3px;
+            height: 30%;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #0087ff;
+        }
+    }
+
+
     section {
-        min-height: 300px;
+        margin-bottom: 50px;
     }
 }
 </style>

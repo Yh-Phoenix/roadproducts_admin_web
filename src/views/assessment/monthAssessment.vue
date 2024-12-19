@@ -17,7 +17,7 @@
                     <el-col :span="4">
                         <el-form-item label="" prop="year">
                             <el-date-picker v-model="formInline.year" type="year" value-format="yyyy"
-                                placeholder="请选择年份" @change="yearChange">
+                                placeholder="请选择年份">
                             </el-date-picker>
                         </el-form-item>
                     </el-col>
@@ -41,27 +41,25 @@
         </div>
 
         <section>
-            <el-row style="padding: 0 0 8px;font-size: 20px;">集团</el-row>
-            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
-                class="mytable-scrollbar">
+            <div class="title">集团</div>
+            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
+                :columns="columns" :data="table.datas" class="mytable-scrollbar">
                 <template #option="{ row }">
                     <el-row>
-                        <el-button type="text" @click="handleDetails">查看</el-button>
+                        <el-button type="text" @click="handleDetails(row)">查看</el-button>
                         <el-button type="text" @click="handleExport">导出</el-button>
                     </el-row>
                 </template>
             </vxe-grid>
         </section>
         <section>
-            <el-row style="padding: 0 0 8px;font-size: 20px;">各单位考核统计</el-row>
-            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
-                class="mytable-scrollbar">
+            <div class="title">各单位考核统计</div>
+            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
+                :columns="columns" :data="table.datas2" class="mytable-scrollbar">
                 <template #option="{ row }">
                     <el-row>
-                        <el-button type="text" @click="handleDetails">查看</el-button>
-                        <el-button type="text" @click="handleExport">导出</el-button>
+                        <el-button type="text" @click="handleDetails(row)">查看</el-button>
+                        <el-button type="text" @click="handleExport(row)">导出</el-button>
                     </el-row>
                 </template>
             </vxe-grid>
@@ -73,17 +71,17 @@
 import {
     getDeptListByUser,
 } from "@/api/common.js";
-import { abnormalDataList } from '@/api/roadSecurity/abnormalList.js'
+import { assessmentList } from '@/api/assessment/index.js'
 import moment from 'moment'
 export default {
-
+    name: 'MonthAssessment',
     data() {
         return {
             formInline: {
                 // 月份
-                month: null,
+                month: moment(new Date()).format('MM'),
                 // 年份
-                year: moment(new Date()).format('yyyy'),
+                year: moment(new Date()).format('YYYY'),
             },
 
             monthList: [
@@ -159,18 +157,19 @@ export default {
                     perfect: true,
                 },
                 datas: [],
+                datas2: [],
             },
             columns: [
                 { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
                 {
                     title: "单位名称",
-                    field: "companyName",
+                    field: "deptName",
                     align: "center",
                     width: 350
                 },
                 {
                     title: "标题",
-                    field: "orgName",
+                    field: "title",
                     align: "center",
                 },
                 {
@@ -183,32 +182,27 @@ export default {
         };
     },
 
-    mounted() {
-        this.getDptData()
-        this.getData()
+    async mounted() {
+        await this.getDptData()
+        await this.getData()
     },
 
     methods: {
-
-        yearChange() {
-            this.month = null
-        },
-        handleDetails() {
+        handleDetails(row) {
             this.$router.push({
-                path: '/assessment/monthAssessmentDetails'
+                path: '/assessment/assessmentDetails',
+                query: {
+                    time: row.time,
+                    deptName: row.deptName,
+                    deptId: row.deptId,
+                }
             })
         },
-        async handleExport() {
-            this.download('/statistics/xc/abnormalDataListExport', {
-                ...this.formInline,
-                pageNum: this.table.page.currentPage,
-                pageSize: this.table.page.pageSize
-            }, `巡查异常数据列表_${new Date().getTime()}.xlsx`)
-        },
-        handlePageChange({ currentPage, pageSize }) {
-            this.table.page.currentPage = currentPage
-            this.table.page.pageSize = pageSize
-            this.getData()
+        async handleExport(row) {
+            this.download('/statistics/assessment/export', {
+                statDateStr: row.time,
+                companyId:row.deptId
+            }, `${row.deptName}${row.title}_${new Date().getTime()}.xlsx`)
         },
         resetForm(formName) {
             this.$refs[formName].resetFields();
@@ -219,11 +213,48 @@ export default {
             this.depList = res.data;
         },
 
+        setParams(data) {
+            let currentYear = new Date().getFullYear()
+            let params = {
+                timeType: 'YEAR',
+                beginTime: currentYear + '-01-01 00:00:00',
+                endTime: currentYear + '-12-31 23:59:59',
+            }
+
+            if (currentYear != data.year && data.year && !data.month) {
+                params.timeType = 'CUSTOM'
+                params.beginTime = data.year + '-01-01 00:00:00'
+                params.endTime = data.year + '-12-31 23:59:59'
+            } else if (data.year && data.month) {
+                params.timeType = 'CUSTOM'
+                // 选中月份的最后一天
+                let dateNum = new Date(data.year, data.month, 0).getDate()
+                params.beginTime = data.year + '-' + data.month + '-01 00:00:00'
+                params.endTime = data.year + '-' + data.month + '-' + dateNum + ' 23:59:59'
+            }
+
+            return { ...data, year: undefined, month: undefined, ...params }
+        },
         async getData() {
             this.table.loading = true
-            let res = await abnormalDataList({ ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize })
-            this.table.datas = res.rows
-            this.table.page.total = res.total
+            // 处理请求参数
+            // let params = this.setParams(this.formInline)
+
+            // let res = await assessmentList(params)
+            this.table.datas = [
+                {
+                    deptName: '山西交控',
+                    title: `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年${this.formInline.month ? this.formInline.month + '月' : ''}山西交控集团公司月度考核统计表`,
+                    time: (this.formInline.year ? this.formInline.year : new Date().getFullYear()) + (this.formInline.month ? '-' + this.formInline.month : '')
+                }
+            ]
+            this.table.datas2 = this.formInline.companyId ? this.depList.filter(t => t.deptId == this.formInline.companyId) : this.depList
+            this.table.datas2.map(t => {
+                t.title = `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年${this.formInline.month ? this.formInline.month + '月' : ''}月度考核统计表`
+                t.time = (this.formInline.year ? this.formInline.year : new Date().getFullYear()) + (this.formInline.month ? '-' + this.formInline.month : '')
+                return t
+            })
+
             this.table.loading = false
         },
     },
@@ -237,8 +268,27 @@ export default {
     min-height: 100vh;
     box-sizing: border-box;
 
+    .title {
+        padding: 12px;
+        position: relative;
+        font-weight: 700;
+
+        &::before {
+            display: block;
+            content: '';
+            width: 3px;
+            height: 30%;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #0087ff;
+        }
+    }
+
+
     section {
-        min-height: 300px;
+        margin-bottom: 50px;
     }
 }
 </style>
