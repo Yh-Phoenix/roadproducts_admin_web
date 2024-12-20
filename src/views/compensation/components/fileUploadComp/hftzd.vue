@@ -105,7 +105,7 @@
                     路产损失清单
                 </div>
 
-                <div class="add_table " @click="lossesInfoListAdd" style="margin: 8px 0;">添加</div>
+                <!-- <div class="add_table " @click="lossesInfoListAdd" style="margin: 8px 0;">添加</div> -->
 
                 <el-table :data="ruleForm.lossesInfoList" border stripe>
                     <el-table-column label="路产名称" align="center">
@@ -245,7 +245,7 @@
 
                     <el-table-column label="操作" align="center" width="120">
                         <template slot-scope="scope">
-                            <el-button type="text" size="small" @click="lossesInfoListDel(scope.$index)">删除</el-button>
+                            <!-- <el-button type="text" size="small" @click="lossesInfoListDel(scope.$index)">删除</el-button> -->
                         </template>
                     </el-table-column>
 

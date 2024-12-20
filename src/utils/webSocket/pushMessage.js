@@ -47,11 +47,21 @@ export const connectSocket = () => {
         // let data = typeof evt.data == 'string' ? data = evt.data : data = JSON.parse(evt.data);
         // console.log(evt);
 
+        // {
+        //     "type": 4,
+        //     "desc": "推送缴费码",
+        //     "data": {
+        //         "businessId": "LPSTCS102892024111902",
+        //         "fromUser": null,
+        //         "message": "你有一条工单缴款码已接收",
+        //         "sendTime": "2024-12-20 17:34:56"
+        //     }
+        // }
         let data = JSON.parse(evt.data) || evt.data
         // 1:文档新增  2:消息新增
         if (data.type == 1 || data.type == 2 || data.type == 4) {
             data.data.isShow = true
-            data.data.id = data.data.businessId
+            data.data.id = data.data.businessId + Date.now()
             data.data.type = data.type
             // console.log(store.state.user);
 
@@ -61,7 +71,7 @@ export const connectSocket = () => {
             }
 
             // data.id = Date.now()
-            store.commit('setIsPushMessage', { id: data.data.businessId, isShow: true })
+            store.commit('setIsPushMessage', { id: data.data.businessId + Date.now() , isShow: true })
             store.commit('setCurrentData', data)
             // 加到列表中
             store.commit('addPushMessageList', data.data)
@@ -113,12 +123,12 @@ export const initWebSocket = (host = '') => {
 
 
     // 开发环境没有域名了 暂时改成ws协议
-    // let currentOrigin = process.env.NODE_ENV == 'development' ? 'ws://1.71.13.234:1181' : location.origin.replace(/https?/g, 'wss')
+    let currentOrigin2 = process.env.NODE_ENV == 'development' ? 'ws://1.71.13.234:1181' : location.origin.replace(/https?/g, 'wss')
 
     let currentOrigin = sessionStorage.getItem('webSocketUrl')
 
     let token = Cookies.get('Admin-Token')
-    let url = `${currentOrigin}/prod-api/ws-connect?Authorization=Bearer ${token}`
+    let url = `${currentOrigin || currentOrigin2}/prod-api/ws-connect?Authorization=Bearer ${token}`
 
 
     // 清空定时器

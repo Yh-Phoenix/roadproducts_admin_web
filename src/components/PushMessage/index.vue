@@ -94,7 +94,7 @@ export default {
             let data = await setMessageAllRead()
             if (data.code == 200) {
                 // 清空消息
-                store.commit('setPushMessageList', {})
+                store.commit('setPushMessageList', [])
                 store.commit('changeIsShowMessageList', false)
                 this.$message.success('已全部已读')
             }

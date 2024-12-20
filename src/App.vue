@@ -285,7 +285,7 @@ export default {
 
 
 
-  created() {
+  async created() {
 
     if (localStorage.getItem('passwordNotModified')) {
       this.$message.warning('已三个月未修改密码，请重新修改密码！')
@@ -296,7 +296,7 @@ export default {
     let token = Cookies.get('Admin-Token')
     // let url = `wss://sxlc.yicheyilu.com:1181/prod-api/ws-connect?Authorization=Bearer ${token}`
     if (token) {
-      this.getConfigKey("sys.websocket.url").then(response => {
+      await this.getConfigKey("sys.websocket.url").then(response => {
         sessionStorage.setItem('webSocketUrl', response.data || '')
         window.reconnectionNum = 0
         // 初始化推送消息websocket
@@ -307,11 +307,11 @@ export default {
           window.isInitWebSocket = undefined
         }
       });
-      this.getUnreadMessages()
+      await this.getUnreadMessages()
       // 获取未读的异议申诉回复数量
-      this.$store.dispatch('GetToAppeal')
+      await this.$store.dispatch('GetToAppeal')
 
-      this.getConfigKey("sys.user.passwordComplexity").then(response => {
+      await this.getConfigKey("sys.user.passwordComplexity").then(response => {
         sessionStorage.setItem('passwordComplexity', response.data || '')
       });
 

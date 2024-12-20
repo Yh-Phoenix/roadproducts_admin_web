@@ -140,14 +140,14 @@ export default {
     mounted() {
 
         this.dataObj = { ...this.data }
-        console.log(this.dataObj, '@@@');
-        if (this.dataObj.baseData.lossesInfoList && this.dataObj.baseData.lossesInfoList.length > 0) {
-            this.dataObj.line = this.dataObj.baseData.lossesInfoList[0].no.split('线')[0]
+        // console.log(this.dataObj, '@@@');
+        if (this.dataObj.lossesInfoList && this.dataObj.lossesInfoList.length > 0) {
+            this.dataObj.line = this.dataObj.lossesInfoList[0].no.split('线')[0]
             this.dataObj.msg = '损坏：'
-            this.dataObj.baseData.lossesInfoList.map((item, index) => {
+            this.dataObj.lossesInfoList.map((item, index) => {
 
                 let message = item.name + item.count + item.unit
-                if (index < this.dataObj.baseData.lossesInfoList.length - 1) {
+                if (index < this.dataObj.lossesInfoList.length - 1) {
                     message += '、'
                 } else {
                     message += '。'
