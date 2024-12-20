@@ -410,7 +410,7 @@
 
             <el-table-column prop="yddTime" align="center" label="到达时间">
             </el-table-column>
-            <el-table-column prop="yjsTime" align="center" label="结束时间" width="180">
+            <el-table-column prop="endWorkTime" align="center" label="结束时间" width="180">
             </el-table-column>
             <el-table-column prop="consignmentLocation" align="center" label="托运目的地">
             </el-table-column>
@@ -1532,6 +1532,8 @@ export default {
             yksTime: res.data.yksTime,
             yddTime: res.data.yddTime,
             yjsTime: res.data.yjsTime,
+            // 目前用这个已结束时间-2024.12.20
+            endWorkTime:res.data.endWorkTime,
             consignmentLocation: t?.consignmentLocation,
             isTrailer: ddNode && ddNode.isTrailer ? '是' : '否',
             isCrane: ddNode && ddNode.isCrane ? '是' : '否',

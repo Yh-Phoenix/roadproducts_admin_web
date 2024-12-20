@@ -35,6 +35,20 @@
                     </el-col>
 
                 </el-row>
+                <el-row>
+                    <el-col :span="6">
+                        <el-form-item class="w_200" label="恢复通知单编号" prop="baseData.notificationNumber" :rules="[
+        {
+            required: true,
+            message: '恢复通知单编号不能为空',
+            trigger: 'blur',
+        },
+    ]">
+                            <el-input @input="$forceUpdate()" v-model="ruleForm.baseData.notificationNumber"
+                                placeholder="请输入内容"></el-input>
+                        </el-form-item>
+                    </el-col>
+                </el-row>
             </section>
 
             <section class="section_card">
@@ -171,8 +185,8 @@
                                 </el-input>
                             </el-form-item>
 
-                            <el-form-item v-else label-width="0px"
-                                :prop="'lossesInfoList.' + scope.$index + '.count'" :rules="[
+                            <el-form-item v-else label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.count'"
+                                :rules="[
         {
             required: true,
             message: '数量不能为空',
@@ -312,7 +326,7 @@ export default {
         show: {
             type: Boolean
         },
-        compensationMethod:{
+        compensationMethod: {
             type: [String, Number]
         }
     },
@@ -346,7 +360,9 @@ export default {
                     lossesInfoList: [],
                 }
             },
-            rules: {},
+            rules: {
+
+            },
             columns: [
                 { type: "seq", title: "序号", align: "center", width: 60 },
                 {

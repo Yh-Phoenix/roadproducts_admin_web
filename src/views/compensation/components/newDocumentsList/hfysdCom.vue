@@ -8,7 +8,8 @@
             <div class="title">高速公路路产恢复验收单</div>
             <div class="row">
                 <div class="right">
-                    编号：<div class="border_b">{{ dataObj && dataObj.baseData && dataObj.baseData.protocolNumber }}</div>
+                    编号：<div class="border_b">{{ dataObj && dataObj.baseData &&
+            (dataObj.baseData.notificationNumber || dataObj.baseData.protocolNumber) }}</div>
                 </div>
             </div>
             <table border="1" cellspacing="0px" align="center" width="800px">
@@ -22,7 +23,7 @@
                 <tr>
                     <td colspan="2">损坏部位</td>
                     <td colspan="10">{{ dataObj.baseData && dataObj.baseData.lossesInfoList[0] ?
-                    dataObj.baseData.accidentLocation + '第' + dataObj.baseData.lossesInfoList[0].no : '' }}</td>
+            dataObj.baseData.accidentLocation + '第' + dataObj.baseData.lossesInfoList[0].no : '' }}</td>
                 </tr>
                 <tr>
                     <td colspan="2">验收时间</td>
@@ -50,15 +51,15 @@
                     <td colspan="2"></td>
                     <td colspan="2"></td>
                 </tr>
-                    <tr v-else v-for="(item, index) in dataObj.acceptanceList" :key="index" >
-                        <td colspan="3">{{ item.name || '' }}</td>
-                        <td colspan="1">{{ item.unit || '' }}</td>
-                        <td colspan="1">{{ item.count || '' }}</td>
-                        <td colspan="1">{{ item.replaceCount || '' }}</td>
-                        <td colspan="1">{{ item.repairCount || '' }}</td>
-                        <td colspan="2">{{ item.quality || '良' }}</td>
-                        <td colspan="2">{{ item.remark || '' }}</td>
-                    </tr>
+                <tr v-else v-for="(item, index) in dataObj.acceptanceList" :key="index">
+                    <td colspan="3">{{ item.name || '' }}</td>
+                    <td colspan="1">{{ item.unit || '' }}</td>
+                    <td colspan="1">{{ item.count || '' }}</td>
+                    <td colspan="1">{{ item.replaceCount || '' }}</td>
+                    <td colspan="1">{{ item.repairCount || '' }}</td>
+                    <td colspan="2">{{ item.quality || '良' }}</td>
+                    <td colspan="2">{{ item.remark || '' }}</td>
+                </tr>
                 <tr>
                     <td colspan="12" style="text-align: left;padding-left: 12px">验收人签字:</td>
                 </tr>
@@ -162,13 +163,13 @@ export default {
                 extraCss: "",
 
             },
-            lossesInfoList:[]
+            lossesInfoList: []
         }
     },
     mounted() {
         this.dataObj = { ...this.data }
         this.lossesInfoList = this.data.baseData.lossesInfoList
-       
+
     },
 
 }

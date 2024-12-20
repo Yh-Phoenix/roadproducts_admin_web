@@ -35,6 +35,20 @@
                     </el-col>
 
                 </el-row>
+                <el-row>
+                    <el-col :span="6">
+                        <el-form-item class="w_200" label="恢复通知单编号" prop="baseData.notificationNumber" :rules="[
+        {
+            required: true,
+            message: '恢复通知单编号不能为空',
+            trigger: 'blur',
+        },
+    ]">
+                            <el-input @input="$forceUpdate()" v-model="ruleForm.baseData.notificationNumber"
+                                placeholder="请输入内容"></el-input>
+                        </el-form-item>
+                    </el-col>
+                </el-row>
             </section>
 
             <section class="section_card">
@@ -159,7 +173,8 @@
 
                         <!-- 自定义内容 -->
                         <template slot-scope="scope">
-                            <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.repairCount'" :rules="[
+                            <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.repairCount'"
+                                :rules="[
         {
             required: false,
             message: '单价不能为空',
@@ -404,7 +419,7 @@ export default {
                 name: '',
                 unitPrice: '',
                 count: '',
-                repairCount:'',
+                repairCount: '',
                 unit: '',
                 subtotal: '',
                 remark: '',
