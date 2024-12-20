@@ -71,7 +71,6 @@
 import {
     getDeptListByUser,
 } from "@/api/common.js";
-import { assessmentList } from '@/api/assessment/index.js'
 import moment from 'moment'
 export default {
     name: 'MonthAssessment',
@@ -237,10 +236,6 @@ export default {
         },
         async getData() {
             this.table.loading = true
-            // 处理请求参数
-            // let params = this.setParams(this.formInline)
-
-            // let res = await assessmentList(params)
             this.table.datas = [
                 {
                     deptName: '山西交控',

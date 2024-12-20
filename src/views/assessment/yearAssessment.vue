@@ -62,7 +62,6 @@
 import {
     getDeptListByUser,
 } from "@/api/common.js";
-import { assessmentList } from '@/api/assessment/index.js'
 import moment from 'moment'
 export default {
     name: 'MonthAssessment',
