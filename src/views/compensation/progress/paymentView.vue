@@ -95,7 +95,7 @@
               元
             </div>
           </el-col>
-          <!-- <el-col :span="24" v-if="t.paymentNoticeList">
+          <el-col :span="24" v-if="t.paymentNoticeList">
             <el-table border :data="t.paymentNoticeList" style="width: 50%">
               <el-table-column prop="fileName" label="路赔缴费单" align="center">
               </el-table-column>
@@ -106,7 +106,7 @@
                 </template>
               </el-table-column>
             </el-table>
-          </el-col> -->
+          </el-col>
         </el-row>
       </div>
       <el-row style="padding: 0 25px 25px;">
@@ -153,9 +153,9 @@
 
 
 
-      <!-- <el-row style="padding: 0 25px 25px;">
+      <el-row style="padding: 0 25px 25px;">
         <el-button type="primary" size="small" @click="moreFn">更多</el-button>
-      </el-row> -->
+      </el-row>
 
       <el-dialog class="process_orders_dialog" title="更多" :visible.sync="showMoreDialogVisible" width="50%"
         :close-on-click-modal="false">
@@ -497,22 +497,16 @@ export default {
           cancelButtonText: '取消',
           type: 'warning',
         }).then(res => {
-
-          let arr = this.ruleForm.paymentCodeList.map(t => {
-            return { ...t, status: t.status == true ? '1' : '0' }
-          })
-          changePaymentCodeStatus(arr, this.ruleForm.id)
-
           // 如果推送给执法局接口报错了  就不需要再调我们这边环境的接口
-          // pushPaymentCompleted({ gdbh: this.ruleForm.id, jkm: item.paymentCode }).then(response => {
-          //   if (response.code != 200) {
-          //     return
-          //   }
-          //   let arr = this.ruleForm.paymentCodeList.map(t => {
-          //     return { ...t, status: t.status == true ? '1' : '0' }
-          //   })
-          //   changePaymentCodeStatus(arr, this.ruleForm.id)
-          // })
+          pushPaymentCompleted({ gdbh: this.ruleForm.id, jkm: item.paymentCode }).then(response => {
+            if (response.code != 200) {
+              return
+            }
+            let arr = this.ruleForm.paymentCodeList.map(t => {
+              return { ...t, status: t.status == true ? '1' : '0' }
+            })
+            changePaymentCodeStatus(arr, this.ruleForm.id)
+          })
 
         }).catch(res => {
           // 用户点击取消 恢复状态值
