@@ -4,7 +4,9 @@ import { getMessageNoticeNum } from '@/api/common'
 
 //创建websocket连接
 export const connectSocket = () => {
-
+    // 初始化ping计数器
+    let pingCount = 0;
+    const maxPingCount = 10; // 最大ping次数
     /*建立连接*/
     pushMessageWebSocket.onopen = evt => {
         // console.log("webSocket连接成功");
@@ -21,7 +23,16 @@ export const connectSocket = () => {
         // 定时给服务器发送消息 避免断开
         store.commit('setSendTimer', setInterval(() => {
             pushMessageWebSocket.send(json)
-        }, 15000))
+            pingCount++; // 每次发送ping就增加计数
+            // 如果发送了10次ping且没有收到响应，则断开并重连
+            if (pingCount >= maxPingCount) {
+                console.log("10次ping未收到pong，重新连接...");
+                window.reconnectionNum = 0
+                // 关闭重连
+                pushMessageWebSocket.close(); // 关闭连接
+                reconnection()
+            }
+        }, 5000))
 
     };
 
@@ -29,6 +40,7 @@ export const connectSocket = () => {
     pushMessageWebSocket.onclose = evt => {
         clearInterval(store.state.user.sendTimer)
         store.commit('setSendTimer', null)
+        // code == 1000 是代码调的关闭方法  不是异常断开
         if (evt && evt.code != 1000) {
             // console.log("webSocket连接异常关闭,evt=>", evt);
             // 重连超过三次就不继续连接
@@ -57,7 +69,14 @@ export const connectSocket = () => {
         //         "sendTime": "2024-12-20 17:34:56"
         //     }
         // }
+      
         let data = JSON.parse(evt.data) || evt.data
+
+        if (data.type == 'pong') {
+            // 收到pong时重置ping计数器
+            pingCount = 0;
+        }
+
         // 1:文档新增  2:消息新增
         if (data.type == 1 || data.type == 2 || data.type == 4) {
             data.data.isShow = true
@@ -71,7 +90,7 @@ export const connectSocket = () => {
             }
 
             // data.id = Date.now()
-            store.commit('setIsPushMessage', { id: data.data.businessId + Date.now() , isShow: true })
+            store.commit('setIsPushMessage', { id: data.data.businessId + Date.now(), isShow: true })
             store.commit('setCurrentData', data)
             // 加到列表中
             store.commit('addPushMessageList', data.data)
