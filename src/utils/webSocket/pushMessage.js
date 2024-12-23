@@ -32,7 +32,7 @@ export const connectSocket = () => {
                 pushMessageWebSocket.close(); // 关闭连接
                 reconnection()
             }
-        }, 5000))
+        }, 15000))
 
     };
 
@@ -69,10 +69,10 @@ export const connectSocket = () => {
         //         "sendTime": "2024-12-20 17:34:56"
         //     }
         // }
-      
+
         let data = JSON.parse(evt.data) || evt.data
 
-        if (data.type == 'pong') {
+        if (data.type == 'pong' || data.type == 'ping') { //后端反的是ping
             // 收到pong时重置ping计数器
             pingCount = 0;
         }
