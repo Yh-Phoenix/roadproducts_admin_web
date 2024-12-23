@@ -85,7 +85,7 @@ export default {
     methods: {
         async getData() {
             this.loadding = true
-            let { data } = await assessmentList({ statDateStr: this.$route.query.time, companyId: this.$route.query.deptId, timeType: this.$route.query.quarterlyName ? 'QUARTER' : undefined })
+            let { data } = await assessmentList({ statDateStr: this.$route.query.time, companyId: this.$route.query.deptId, timeType: this.$route.query.timeType })
             this.tableData = data
             this.loadding = false
 

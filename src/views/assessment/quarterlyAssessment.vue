@@ -173,7 +173,8 @@ export default {
                     time: row.time,
                     deptName: row.deptName,
                     deptId: row.deptId,
-                    quarterlyName:this.quarterlyName
+                    quarterlyName:this.quarterlyName,
+                    timeType:'QUARTER',
                 }
             })
         },

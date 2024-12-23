@@ -133,6 +133,7 @@ export default {
                     time: row.time,
                     deptName: row.deptName,
                     deptId: row.deptId,
+                    timeType:'YEAR',
                 }
             })
         },
