@@ -116,10 +116,7 @@ html {
 
     .title {
         margin-bottom: 8px;
-
-        span {
-            margin: 3px 45px;
-        }
+     
     }
 
 

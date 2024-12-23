@@ -422,7 +422,7 @@ export default {
                             let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
                             let node = {
                                 time: t.createTime,
-                                text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生路产损坏，已创建路产赔补偿工单，请前往补充完善。`
+                                text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生事故，已创建调度任务，请前往补充完善。`
                             }
                             this.jdNodeList.push(node)
 
@@ -433,7 +433,7 @@ export default {
                             let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
                             let node = {
                                 time: t.createTime,
-                                text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生事故，已创建调度任务，请前往补充完善。`
+                                text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生路产损坏，已创建路产赔补偿工单，请前往补充完善。`
 
                             }
                             this.jdNodeList.push(node)
