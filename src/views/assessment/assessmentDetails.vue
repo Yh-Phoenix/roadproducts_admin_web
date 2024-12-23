@@ -17,9 +17,11 @@
                     <td>巡查率</td>
                     <td>巡查完成率</td>
 
-                    <td>清障次数</td>
-                    <td>10分钟出发率</td>
-                    <td>40分钟到达率</td>
+                    <td>清障总数</td>
+                    <td>故障类任务数</td>
+                    <td>事故类任务数</td>
+                    <td>10分钟出发率（总数/故障/事故）</td>
+                    <td>40分钟到达率（总数/故障/事故）</td>
 
                     <td>路赔案件数</td>
                     <td>文书已办结案件数</td>
@@ -38,8 +40,10 @@
                     <td>{{ t.xcWjRate }}</td>
 
                     <td>{{ t.qzCount }}</td>
-                    <td>{{ t.qzCf10Rate }}</td>
-                    <td>{{ t.qzDd40Rate }}</td>
+                    <td>{{ t.qzGzCount }}</td>
+                    <td>{{ t.qzSgCount }}</td>
+                    <td>{{ t.qzCf10Rate }}/{{ t.qzCfGz10Rate }}/{{ t.qzCfSg10Rate }}</td>
+                    <td>{{ t.qzDd40Rate }}/{{ t.qzDdGz40Rate }}/{{ t.qzDdSg40Rate }}</td>
 
                     <td>{{ t.lpCount }}</td>
                     <td>{{ t.lpBjCount }}</td>
@@ -121,7 +125,7 @@ html {
 
     table {
         // margin: 20px auto;
-        width: 1600px;
+        width: 100%;
 
         td {
             padding: 3px;
