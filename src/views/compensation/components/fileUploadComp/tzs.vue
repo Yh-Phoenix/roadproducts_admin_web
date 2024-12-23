@@ -363,8 +363,8 @@ export default {
           this.ruleForm.inners.map(item => {
             if (t.name == item.dsr.name || t.id == item.dsr.id) {
               item.dsr.eventDesc = t.eventDesc
-              item.lossesInfoList = t.lossesInfoList
-              item.lossesRecord = t.lossesRecord
+              item.dsr.lossesInfoList = t.lossesInfoList
+              item.dsr.lossesRecord = t.lossesRecord
             }
           })
 
