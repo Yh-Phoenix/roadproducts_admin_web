@@ -45,13 +45,13 @@
                 <div class="left_text">
                   <div class="text">
                     <p>{{ projectNum.endCnt }} <span>起</span></p>
-                    <p>已办结项目</p>
+                    <p>集团已办结项目</p>
                   </div>
                 </div>
                 <div class="left_text">
                   <div class="text">
                     <p>{{ projectNum.completedCnt }} <span>起</span></p>
-                    <p>已完成项目</p>
+                    <p>已完结项目</p>
                   </div>
                 </div>
                 <div class="left_text">

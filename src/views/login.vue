@@ -116,7 +116,7 @@ export default {
         pageSize: 1000,
         isRead: 0,
         // businessType: 'NEW_FILE'
-        queryType:1
+        queryType: 1
       })
 
       // console.log(data.rows);
@@ -208,8 +208,25 @@ export default {
                     this.getUnreadMessages()
                     localStorage.clear('passwordNotModified')
 
+
+                    if (!sessionStorage.getItem('webSocketUrl')) {
+                      this.getConfigKey("sys.websocket.url").then(response => {
+                        sessionStorage.setItem('webSocketUrl', response.data || '')
+                        window.reconnectionNum = 0
+                        // 初始化推送消息websocket
+                        if (!window.isInitWebSocket) {//判断是否已经初始化了
+                          window.isInitWebSocket = true
+                          this.$initWebSocket()
+                        } else {
+                          window.isInitWebSocket = undefined
+                        }
+                      });
+                    }
+
+
+
                   } else {
-                    localStorage.setItem('passwordNotModified',true)
+                    localStorage.setItem('passwordNotModified', true)
                     this.$message.warning('3个月未修改密码，为保障账号的安全，请前往更新！')
                     this.$router.replace({ path: "/setpassword" });
                   }
