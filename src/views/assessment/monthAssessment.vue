@@ -47,7 +47,7 @@
                 <template #option="{ row }">
                     <el-row>
                         <el-button type="text" @click="handleDetails(row)">查看</el-button>
-                        <el-button type="text" @click="handleExport">导出</el-button>
+                        <el-button type="text" @click="handleExport(row)">导出</el-button>
                     </el-row>
                 </template>
             </vxe-grid>
