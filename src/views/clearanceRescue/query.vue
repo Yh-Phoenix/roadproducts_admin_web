@@ -203,7 +203,7 @@
           </template>
           <template #sumConsumeTime="{ row }">
             <span>
-              {{ timeToMinutes(row.yjsTime, row.yddTime) }}
+              {{ timeToMinutes(row.endWorkTime, row.inWorkTime) }}
               <!-- {{ row.sumConsumeTime ? row.sumConsumeTime  : '0' }} -->
             </span>
           </template>
