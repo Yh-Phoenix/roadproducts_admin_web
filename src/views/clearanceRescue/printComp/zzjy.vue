@@ -117,7 +117,7 @@
                                     基价：单环节70%；一车多吊60%；两车配合不超180%；二次出动首次30%空驶费，再作业按标准收费。
                                 </span>
                                 <span>
-                                    拖运： {{ currentCostList[index] && currentCostList[index].exceedingMileageFee }} 公里
+                                    拖运： {{ currentCostList[index] && currentCostList[index].exceedingKm }} 公里
                                 </span>
                                 <span v-if="currentCostList[index] && currentCostList[index].exceedingKm">
                                     超出基价费用： {{ currentCostList[index] && currentCostList[index].exceedingKm }} × {{
