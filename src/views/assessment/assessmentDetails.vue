@@ -32,7 +32,7 @@
 
                 </tr>
                 <tr v-for="(t, i) in tableData" :key="i">
-                    <td>{{ i + 1 }}</td>
+                    <td>{{ t.serialNumber }}</td>
                     <td>{{ t.deptName }}</td>
 
                     <td>{{ t.xcCount }}</td>
