@@ -2,7 +2,7 @@
 <template>
   <div class="completion_view" v-loading="loading">
 
-    <div class="push_notifications_btn">
+    <div class="push_notifications_btn" v-if="isHasPermi">
       <el-button type="primary" size="small" v-if="ruleForm.submitEnforcementDept == 1">已推送</el-button>
       <el-button type="primary" size="small" @click="pushWorkOrder" v-else>推送</el-button>
 
@@ -78,7 +78,7 @@
 
     <div class="card">
       <div class="title">缴费信息</div>
-      <div>
+      <div v-if="isHasPermi">
         <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
           <el-col :span="6">
             <div style="display: flex;align-items: center;line-height: 36px;">
@@ -134,7 +134,7 @@
             元
           </div>
         </el-col>
-        <el-col :span="6">
+        <el-col v-if="isHasPermi" :span="6">
           辖区对应执法机构:
           <el-select v-model="currentLawEnforcementAgency" @change="lawEnforcementAgencyChange" clearable
             placeholder="请选择辖区对应执法机构">
@@ -153,7 +153,7 @@
 
 
 
-      <el-row style="padding: 0 25px 25px;">
+      <el-row style="padding: 0 25px 25px;" v-if="isHasPermi">
         <el-button type="primary" size="small" @click="moreFn">更多</el-button>
       </el-row>
 
@@ -331,6 +331,7 @@ export default {
   components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
+      isHasPermi:false,
       // 更多按钮弹窗显示
       showMoreDialogVisible: false,
       // 上次缴费
@@ -459,6 +460,11 @@ export default {
 
   mounted() {
     this.getData();
+    let userInfo = this.$store.state.user.userInfo
+    let idArr = [10287, 10076, 10077]
+    if (userInfo.admin || idArr.includes(userInfo.companyId) || idArr.includes(userInfo.dept.deptId)) {
+      this.isHasPermi = true
+    }
   },
 
 

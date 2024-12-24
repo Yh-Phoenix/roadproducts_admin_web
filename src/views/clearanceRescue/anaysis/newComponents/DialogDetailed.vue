@@ -127,7 +127,7 @@
                     <template #clearanceTypeDesc="{ row }">
                         <div class="qzlx_type" :class="'qzlx_type' + (row.clearanceType == '事故' ? 1 : 2)">{{
             row.clearanceType
-        }}
+                            }}
                         </div>
                     </template>
 
@@ -524,8 +524,8 @@ export default {
                 xArr.push(t.name)
                 y1Arr.push(t.zzAvgOperTime)
                 y2Arr.push(t.zzAvgApproveTime)
-                y3Arr.push(t.zz10MinuteDepartureCount)
-                y4Arr.push(t.zz40MinuteReachCount)
+                y3Arr.push(t.zz10MinuteDepartureRate)
+                y4Arr.push(t.zz40MinuteReachRate)
             })
             let option = {
                 xAxis: [

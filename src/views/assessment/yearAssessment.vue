@@ -140,7 +140,8 @@ export default {
         async handleExport(row) {
             this.download('/statistics/assessment/export', {
                 statDateStr: row.time,
-                companyId: row.deptId
+                companyId: row.deptId,
+                timeType:'YEAR',
             }, `${row.deptName}${row.title}_${new Date().getTime()}.xlsx`)
         },
         resetForm(formName) {
