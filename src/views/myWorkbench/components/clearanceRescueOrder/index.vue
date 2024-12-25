@@ -19,12 +19,12 @@
             <el-row v-if="formInline.isDelayed == 1">
                 <el-col :span="24">
                     <el-form-item label-width="120px" label="延后救援原因" prop="delayedReason" :rules="[
-                        {
-                            required: true,
-                            message: '请输入',
-                            trigger: 'blur',
-                        },
-                    ]">
+        {
+            required: true,
+            message: '请输入',
+            trigger: 'blur',
+        },
+    ]">
 
                         <el-select v-model="formInline.delayedReason" clearable placeholder="请选择">
                             <el-option v-for="item in delayedReasonList" :key="item.value" :label="item.label"
@@ -50,12 +50,12 @@
             <div v-else>
                 <el-row>
                     <el-form-item label="清障资源：" prop="isAvailable" :rules="[
-                        {
-                            required: true,
-                            message: '请选择',
-                            trigger: 'change',
-                        },
-                    ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                         <el-radio v-model="formInline.isAvailable" label="1">有</el-radio>
                         <el-radio v-model="formInline.isAvailable" label="0">无</el-radio>
                     </el-form-item>
@@ -64,12 +64,12 @@
                 <!-- 有资源 -->
                 <el-row v-if="formInline.isAvailable == 1">
                     <el-form-item label="救援形式：" prop="rescueType" :rules="[
-                        {
-                            required: true,
-                            message: '请选择',
-                            trigger: 'change',
-                        },
-                    ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                         <el-radio v-model="formInline.rescueType" label="1">自主救援</el-radio>
                         <el-radio v-model="formInline.rescueType" label="2">社会救援</el-radio>
                     </el-form-item>
@@ -78,12 +78,12 @@
                 <!-- 无资源 -->
                 <el-row v-if="formInline.isAvailable == 0">
                     <el-form-item label="救援形式：" prop="rescueType" :rules="[
-                        {
-                            required: true,
-                            message: '请选择',
-                            trigger: 'change',
-                        },
-                    ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                         <el-radio v-model="formInline.rescueType" label="1">等待救援</el-radio>
                         <el-radio v-model="formInline.rescueType" label="2">转派至临近中队</el-radio>
                     </el-form-item>
@@ -92,12 +92,12 @@
                 <!-- 无资源 且 等待救援-->
                 <el-row v-if="formInline.isAvailable == 0 && formInline.rescueType == 1">
                     <el-form-item label-width="120px" label="预计等待时间" prop="expectWaitTime" :rules="[
-                        {
-                            required: true,
-                            message: '请输入',
-                            trigger: 'blur',
-                        },
-                    ]">
+        {
+            required: true,
+            message: '请输入',
+            trigger: 'blur',
+        },
+    ]">
                         <div style="width: 38%" :data-unit="'分钟'" class="after_unit">
                             <el-input placeholder="请输入" :maxlength="3" oninput="value=value.replace(/[^0-9]/g,'')"
                                 v-model="formInline.expectWaitTime" />
@@ -107,12 +107,12 @@
                 <!-- 无资源 且 等待救援-->
                 <el-row v-if="formInline.isAvailable == 0 && formInline.rescueType == 1">
                     <el-form-item label-width="120px" label="等待原因" prop="expectWaitTime" :rules="[
-                        {
-                            required: true,
-                            message: '请输入',
-                            trigger: 'blur',
-                        },
-                    ]">
+        {
+            required: true,
+            message: '请输入',
+            trigger: 'blur',
+        },
+    ]">
                         <el-input placeholder="请输入" v-model="formInline.waitReason" />
                     </el-form-item>
                 </el-row>
@@ -135,12 +135,12 @@
                                 <el-col :span="12">
                                     <el-form-item label="清障车辆"
                                         :prop="'clearanceResourceList.' + index + '.clearanceVehicle'" :rules="[
-                                            {
-                                                required: true,
-                                                message: '请选择',
-                                                trigger: 'change',
-                                            },
-                                        ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                                         <el-select @change="vehicleChange2($event, index)" v-model="t.clearanceVehicle"
                                             clearable placeholder="请选择">
                                             <el-option :disabled="item.isDisabled" v-for="item in vehiclesList2"
@@ -152,12 +152,12 @@
                                 <el-col :span="12">
                                     <el-form-item label="清障司机"
                                         :prop="'clearanceResourceList.' + index + '.clearanceDriverId'" :rules="[
-                                            {
-                                                required: true,
-                                                message: '请选择',
-                                                trigger: 'change',
-                                            },
-                                        ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                                         <el-select @change="patrolUserChange2($event, index, 1)"
                                             v-model="t.clearanceDriverId" clearable placeholder="请选择">
                                             <el-option :disabled="item.isDisabled" v-for="item in userList2"
@@ -172,12 +172,12 @@
                                 <el-col :span="12">
                                     <el-form-item label="清障人员"
                                         :prop="'clearanceResourceList.' + index + '.clearancePerson'" :rules="[
-                                            {
-                                                required: true,
-                                                message: '请选择',
-                                                trigger: 'change',
-                                            },
-                                        ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                                         <el-select multiple @change="clearancePersonChange($event, index, 1)"
                                             v-model="t.clearancePerson" clearable placeholder="请选择">
                                             <el-option :disabled="item.isDisabled" v-for=" item
@@ -193,12 +193,12 @@
                                 <el-col :span="12">
                                     <el-form-item label="清障车辆 "
                                         :prop="'clearanceResourceList.' + index + '.clearanceVehicle'" :rules="[
-                                            {
-                                                required: true,
-                                                message: '请选择',
-                                                trigger: 'change',
-                                            },
-                                        ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                                         <el-select @change="vehicleChange($event, index)" v-model="t.clearanceVehicle"
                                             clearable placeholder="请选择">
                                             <el-option :disabled="item.isDisabled && formInline.isAvailable != 0"
@@ -210,12 +210,12 @@
                                 <el-col :span="12">
                                     <el-form-item label="清障司机"
                                         :prop="'clearanceResourceList.' + index + '.clearanceDriverId'" :rules="[
-                                            {
-                                                required: true,
-                                                message: '请选择',
-                                                trigger: 'change',
-                                            },
-                                        ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                                         <el-select @change="patrolUserChange($event, index, 1)"
                                             v-model="t.clearanceDriverId" clearable placeholder="请选择">
                                             <el-option :disabled="item.isDisabled && formInline.isAvailable != 0" v-for="
@@ -230,17 +230,17 @@
                                 <el-col :span="12">
                                     <el-form-item label="清障人员"
                                         :prop="'clearanceResourceList.' + index + '.clearancePerson'" :rules="[
-                                            {
-                                                required: true,
-                                                message: '请选择',
-                                                trigger: 'change',
-                                            },
-                                        ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                                         <el-select multiple @change="clearancePersonChange($event, index)"
                                             v-model="t.clearancePerson" clearable placeholder="请选择">
                                             <el-option
                                                 :disabled="item.isDisabled && formInline.isAvailable != 0"" v-for=" item
-                                                    in userList" :key="item.userId" :label="item.nickName"
+                                                in userList" :key="item.userId" :label="item.nickName"
                                                 :value="item.userId"></el-option>
                                         </el-select>
                                     </el-form-item>
@@ -274,12 +274,9 @@
                         </el-col>
                         <el-col :span="12">
                             <el-form-item label-width="100px" label="签发时间" prop="">
-                            <el-date-picker
-                                v-model="formInline.createTime"
-                                type="datetime"
-                                value-format="yyyy-MM-dd HH:mm:ss"
-                                placeholder="选择日期时间">
-                            </el-date-picker>
+                                <el-date-picker v-model="formInline.createTime" type="datetime"
+                                    value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
+                                </el-date-picker>
                             </el-form-item>
                         </el-col>
                     </el-row>
@@ -287,12 +284,12 @@
                     <el-row>
                         <el-col :span="12">
                             <el-form-item label-width="120px" label="联络人" prop="deptContact" :rules="[
-                                {
-                                    required: true,
-                                    message: '请选择',
-                                    trigger: 'change',
-                                },
-                            ]">
+        {
+            required: true,
+            message: '请选择',
+            trigger: 'change',
+        },
+    ]">
                                 <el-select v-model="formInline.deptContact" clearable placeholder="请选择">
                                     <el-option v-for="item in userList3" :key="item.userId" :label="item.nickName"
                                         :value="item.userId"></el-option>
@@ -300,19 +297,19 @@
                             </el-form-item>
                         </el-col>
                         <el-col :span="12">
-                            <el-form-item label-width="100px" label="清障机构" prop="thirdPartyOrgName" :rules="[
-                                {
-                                    required: true,
-                                    message: '请输入',
-                                    trigger: 'blur',
-                                },
-                            ]">
+                            <el-form-item label-width="100px" label="清障机构" prop="thirdPartyOrgId" :rules="[
+        {
+            required: true,
+            message: '请输入',
+            trigger: 'blur',
+        },
+    ]">
                                 <!-- <el-input v-model="formInline.thirdPartyOrgName" placeholder="请输入清障机构" /> -->
-                                <el-select v-model="formInline.thirdPartyOrgName" clearable placeholder="请选择">
+                                <el-select v-model="formInline.thirdPartyOrgId" clearable placeholder="请选择">
                                     <el-option v-for="item in socialData" :key="item.orgCode" :label="item.orgName"
-                                        :value="item.orgName"></el-option>
+                                        :value="item.id"></el-option>
                                 </el-select>
-                                
+
                             </el-form-item>
                         </el-col>
                         <!-- <el-col :span="12">
@@ -355,8 +352,8 @@
                 <el-button @click="handlerClose">取消</el-button>
                 <el-button type="primary" @click="submitForm('formInline')">
                     {{ (formInline.isDelayed == 0 && formInline.isAvailable == 0 &&
-                        formInline.rescueType == 1) ? '预签发' : (formInline.isDelayed == 0 && formInline.isAvailable == 0 &&
-                            formInline.rescueType == 2) ? '转单' : '签发' }}</el-button>
+        formInline.rescueType == 1) ? '预签发' : (formInline.isDelayed == 0 && formInline.isAvailable == 0 &&
+            formInline.rescueType == 2) ? '转单' : '签发' }}</el-button>
             </el-row>
         </el-form>
     </div>
@@ -366,7 +363,7 @@
 import { noFilterPersonnelVehicles, noFilterDepartmentList, reqRoadProductsList } from '@/api/common'
 import { availableResource, transferOrder, editOrder } from '../../api/index'
 
-import {socialList} from '@/views/organizationManagement/thirdPartyOrganizations/api.js'
+import { socialList } from '@/views/organizationManagement/thirdPartyOrganizations/api.js'
 
 export default {
     props: {
@@ -540,10 +537,10 @@ export default {
             userInfo: {},
             // 部门数据
             orgList: [],
-            loading:false,
+            loading: false,
 
             // 机构集合
-            socialData:[]
+            socialData: []
 
         };
     },
@@ -748,7 +745,7 @@ export default {
                             params.signerId = this.userInfo.userId
                             params.signerName = this.userInfo.nickName
                             params.deptContactName = this.userList3.find(t => t.userId == params.deptContact).nickName
-
+                            params.thirdPartyOrgName = this.socialData.find(t => t.id == params.thirdPartyOrgId).orgName
                             newParams = {
                                 orderId: this.propList.orderId,
                                 isAvailable: params.isAvailable == 1 ? true : false,
@@ -759,9 +756,10 @@ export default {
                                 // 联络人
                                 deptContact: params.deptContact,
                                 deptContactName: params.deptContactName,
-                                createTime:params.createTime,
+                                createTime: params.createTime,
                                 // 清障机构
                                 thirdPartyOrgName: params.thirdPartyOrgName,
+                                thirdPartyOrgId: params.thirdPartyOrgId,
                                 // 联系方式
                                 thirdPartyOrgPhone: params.thirdPartyOrgPhone,
                             }
@@ -815,7 +813,7 @@ export default {
                                 waitReason: params.waitReason,
                                 signerId: this.userInfo.userId,
                                 signerName: this.userInfo.nickName,
-                                rescueType:1
+                                rescueType: 1
                             }
 
 
@@ -947,9 +945,9 @@ export default {
                 t.isDisabled = false
             })
 
-            let res4 = await socialList({serveCompanyId:this.userInfo.companyId,serveDeptId:this.userInfo.deptId})
+            let res4 = await socialList({ serveCompanyId: this.userInfo.companyId, serveDeptId: this.userInfo.deptId })
 
-            this.socialData = res4.rows.map(t=>{
+            this.socialData = res4.rows.map(t => {
                 t.orgName = t.orgName + '-' + (t.orgPhone || '')
                 return t
             })

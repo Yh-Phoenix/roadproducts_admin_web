@@ -1210,7 +1210,7 @@ export default {
         this.active = 2;
       }
       if (this.detailInfo.xczTime) {
-        // this.stepList[2 + sss].time = this.detailInfo.xczTime;
+        this.stepList[2 + sss].time = this.detailInfo.xczTime;
         this.stepList[2 + sss].status = "finish";
         this.active = 3;
       }

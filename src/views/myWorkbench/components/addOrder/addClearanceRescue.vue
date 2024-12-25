@@ -126,7 +126,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label-width="100px" label="清障机构" prop="thirdPartyOrgName" :rules="[
+            <el-form-item label-width="100px" label="清障机构" prop="thirdPartyOrgId" :rules="[
     {
       required: true,
       message: '请输入',
@@ -134,9 +134,9 @@
     },
   ]">
               <!-- <el-input v-model="formInline.thirdPartyOrgName" placeholder="请输入清障机构" /> -->
-              <el-select v-model="formInline.thirdPartyOrgName" clearable placeholder="请选择">
+              <el-select v-model="formInline.thirdPartyOrgId" clearable placeholder="请选择">
                 <el-option v-for="item in socialData" :key="item.orgCode" :label="item.orgName"
-                  :value="item.orgName"></el-option>
+                  :value="item.id"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -353,6 +353,7 @@ export default {
             params.signerId = this.userInfo.userId
             params.signerName = this.userInfo.nickName
             params.deptContactName = this.userList3.find(t => t.userId == params.deptContact).nickName
+            params.thirdPartyOrgName = this.socialData.find(t => t.id == params.thirdPartyOrgId).orgName
             newParams = {
               orderId: this.propList.orderId,
               rescueType: params.rescueType,
@@ -363,6 +364,7 @@ export default {
               deptContactName: params.deptContactName,
               // 清障机构
               thirdPartyOrgName: params.thirdPartyOrgName,
+              thirdPartyOrgId: params.thirdPartyOrgId,
               // 联系方式
               thirdPartyOrgPhone: params.thirdPartyOrgPhone,
               // 是否是增派
