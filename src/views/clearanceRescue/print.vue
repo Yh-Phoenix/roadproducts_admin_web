@@ -94,6 +94,7 @@ export default {
       // let {data} = await messageNoticeInfo(id)
       // console.log(data);
       const res = await getInfo(id);
+
       this.info = res.data
 
 
@@ -184,35 +185,35 @@ export default {
       this.info.bydd = this.info.section + '-' + this.info.roadSectionTypeDesc + '-' + this.info.direction + location
       this.info.jsArr = arr
 
-      this.info.nodeList.map(t => {
-        if (t.optNotDrive == 1 && t.rStatus == 1) {
-          this.kongShiCost = 0
-          this.kongShiRemark = t.remark
-          // 出发空驶默认收费情况为否
-          this.checkfy = [0]
-          this.isOptNotDrive = 1
+      // this.info.nodeList.map(t => {
+      //   if (t.optNotDrive == 1 && t.rStatus == 1) {
+      //     this.kongShiCost = 0
+      //     this.kongShiRemark = t.remark
+      //     // 出发空驶默认收费情况为否
+      //     this.checkfy = [0]
+      //     this.isOptNotDrive = 1
 
-        } else if (t.optNotDrive == 1 && t.rStatus == 2) {
-          this.kongShiRemark = t.remark
-          this.isOptNotDrive = 2
+      //   } else if (t.optNotDrive == 1 && t.rStatus == 2) {
+      //     this.kongShiRemark = t.remark
+      //     this.isOptNotDrive = 2
 
-        } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
-          this.kongShiCost = this.info.qzfwf
-        } else {
-          this.zhongShiCost = this.info.qzfwf || ''
-        }
-      })
+      //   } else if (t.optNotDrive == 1 && t.rStatus == 2 && this.info.qzfwf) {
+      //     this.kongShiCost = this.info.qzfwf
+      //   } else {
+      //     this.zhongShiCost = this.info.qzfwf || ''
+      //   }
+      // })
 
       // 计算吊车总价
-      if (this.info.rescueCostList.length > 0) {
-        this.info.rescueCostList.map(t => {
-          if (t.jycType == 2) {
-            // *1 将字符串转成数字
-            this.craneCost += totalCost * 1
-          }
-        })
+      // if (this.info.rescueCostList.length > 0) {
+      //   this.info.rescueCostList.map(t => {
+      //     if (t.jycType == 2) {
+      //       // *1 将字符串转成数字
+      //       this.craneCost += totalCost * 1
+      //     }
+      //   })
 
-      }
+      // }
 
 
       // 清障救援类型 1-自主救援、2-社会救援
