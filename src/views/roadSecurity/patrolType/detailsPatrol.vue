@@ -403,11 +403,11 @@ export default {
                     text: '到达'
                 }
 
-                obj?.childList[0]?.nodeList?.map(t => {
-                    if (t.fileList && t.fileList.length > 0) {
-                        node.fileList = t.fileList
-                    }
-                })
+                // obj?.childList[0]?.nodeList?.map(t => {
+                //     if (t.fileList && t.fileList.length > 0) {
+                //         node.fileList = t.fileList
+                //     }
+                // })
 
                 this.jdNodeList.push(node)
             }
