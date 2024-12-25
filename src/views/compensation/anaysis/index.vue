@@ -468,7 +468,7 @@ export default {
                 case 2:
                     this.companyRankHeader = ['排名', '公司', '赔付率(%)']
                     this.companyRank.map((item) => {
-                        item.value = item.payoutRate
+                        item.value = item.payoutAmountRate
                     })
                     break;
                 case 3:
