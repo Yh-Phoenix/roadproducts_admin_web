@@ -4,28 +4,37 @@
             <el-row>
                 <el-form :inline="true" ref="ruleForm" :model="formInline">
 
-                    <el-col :span="4">
-                        <el-form-item label="" prop="companyId">
-                            <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司"
-                                @change="companyChange">
-                                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                                    :value="item.deptId"></el-option>
-                            </el-select>
-                        </el-form-item>
-                    </el-col>
-                    <el-col :span="4">
-                        <el-form-item label="" prop="deptId">
-                            <el-cascader clearable placeholder="请选择部门名称" v-model="formInline.deptId"
-                                popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList"
-                                :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                                expand-trigger="hover"></el-cascader>
-                        </el-form-item>
-                    </el-col>
+                    <el-form-item label="" prop="companyId">
+                        <el-select v-model="formInline.companyId" clearable placeholder="请选择运营公司"
+                            @change="companyChange">
+                            <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                                :value="item.deptId"></el-option>
+                        </el-select>
+                    </el-form-item>
+                    <el-form-item label="" prop="deptId">
+                        <el-cascader clearable placeholder="请选择部门名称" v-model="formInline.deptId" popper-class="cascader"
+                            ref="cascader" :key="cascaderKey" :options="DWList"
+                            :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                            expand-trigger="hover"></el-cascader>
+                    </el-form-item>
+                    <el-form-item label="查询时间" prop="timeType">
+                        <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
+                        <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
+                        <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-                    <el-col :span="4">
+                        <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
+                            format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;"
+                            v-model="formInline.beginTime" type="datetime" placeholder="开始日期">
+                        </el-date-picker>
+                        <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
+                            format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;"
+                            v-model="formInline.endTime" type="datetime" placeholder="结束日期">
+                        </el-date-picker>
+                    </el-form-item>
+                    <el-form-item label="" prop="">
                         <el-button type="primary" @click="getData">查询</el-button>
                         <el-button @click="resetForm('ruleForm')">重置</el-button>
-                    </el-col>
+                    </el-form-item>
                 </el-form>
             </el-row>
         </div>
@@ -52,7 +61,9 @@ export default {
 
     data() {
         return {
-            formInline: {},
+            formInline: {
+                timeType: 'MONTH'
+            },
             cascaderKey: 0,
             DWList: [],
             depList: [],
@@ -125,8 +136,8 @@ export default {
         async handleExport() {
             this.download('/statistics/xc/abnormalDataListExport', {
                 ...this.formInline,
-                pageNum: this.table.page.currentPage, 
-                pageSize: this.table.page.pageSize 
+                pageNum: this.table.page.currentPage,
+                pageSize: this.table.page.pageSize
             }, `巡查异常数据列表_${new Date().getTime()}.xlsx`)
         },
         handlePageChange({ currentPage, pageSize }) {
@@ -136,6 +147,8 @@ export default {
         },
         resetForm(formName) {
             this.$refs[formName].resetFields();
+            this.formInline.beginTime = undefined
+            this.formInline.endTime = undefined
             this.getData()
         },
         async getDptData() {
@@ -156,6 +169,14 @@ export default {
         },
 
         async getData() {
+            if (this.formInline.endTime && !this.formInline.beginTime) {
+                this.$message.warning('请选择开始时间')
+                return
+            }
+            if (this.formInline.beginTime && !this.formInline.endTime) {
+                this.$message.warning('请选择结束时间')
+                return
+            }
             this.table.loading = true
             let res = await abnormalDataList({ ...this.formInline, pageNum: this.table.page.currentPage, pageSize: this.table.page.pageSize })
             this.table.datas = res.rows
