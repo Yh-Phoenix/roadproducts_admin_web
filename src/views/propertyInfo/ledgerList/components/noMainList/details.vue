@@ -21,7 +21,8 @@
             <el-col :span="9">
               <el-form-item label="单位名称：" prop="companyId">
                 <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
-                <el-select :disabled="isEdit" v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
+                <el-select :disabled="isEdit" v-model="ruleForm.companyId" clearable placeholder="请选择"
+                  @change="setZDID">
                   <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select>
@@ -43,7 +44,8 @@
 
             <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadId">
-                <el-select :disabled="isEdit" filterable v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                <el-select :disabled="isEdit" filterable v-model="ruleForm.roadId" clearable placeholder="请选择"
+                  @change="setInitPage">
                   <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
                     :value="item.id"></el-option>
                 </el-select>
@@ -173,8 +175,8 @@
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input :disabled="isEdit" class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
-                        v-model="scope.row.startLineMLevel">
+                      <el-input :disabled="isEdit" class="x_w_l" placeholder="请输入"
+                        oninput="value=value.replace(/[^0-9\.]/g,'')" v-model="scope.row.startLineMLevel">
                         <template slot="prepend">+</template>
                       </el-input>
                     </el-col>
@@ -185,14 +187,14 @@
                 <template slot-scope="scope">
                   <el-row>
                     <el-col :span="12">
-                      <el-input :disabled="isEdit" class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
-                        v-model="scope.row.endLineKmLevel">
+                      <el-input :disabled="isEdit" class="x_w_l" placeholder="请输入"
+                        oninput="value=value.replace(/[^0-9]/g,'')" v-model="scope.row.endLineKmLevel">
                         <template slot="prepend">{{ scope.row.rampCode }}k</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
-                      <el-input :disabled="isEdit" class="x_w_l" placeholder="请输入" oninput="value=value.replace(/[^0-9\.]/g,'')"
-                        v-model="scope.row.endLineMLevel">
+                      <el-input :disabled="isEdit" class="x_w_l" placeholder="请输入"
+                        oninput="value=value.replace(/[^0-9\.]/g,'')" v-model="scope.row.endLineMLevel">
                         <template slot="prepend">+</template>
                       </el-input>
                     </el-col>
@@ -207,7 +209,8 @@
               </el-table-column>
               <el-table-column fixed prop="date" label="路面宽度(m)" width="100">
                 <template slot-scope="scope">
-                  <el-input :disabled="isEdit" v-model="scope.row.highWayWidth" oninput="value=value.replace(/[^0-9]\./g,'')"></el-input>
+                  <el-input :disabled="isEdit" v-model="scope.row.highWayWidth"
+                    oninput="value=value.replace(/[^0-9]\./g,'')"></el-input>
                 </template>
               </el-table-column>
               <el-table-column v-if="isBtn && !isEdit" fixed="right" label="操作" width="90">
@@ -458,23 +461,20 @@ export default {
       const user = this.$store.getters.userInfo;
       let companyId = '', orgId = '';
       if (!user.admin) {
-        if (user.gly) {
-          companyId = user.companyId;
-        } else {
-          orgId = user.orgId;
-        }
+        companyId = user.companyId;
       }
-      const formInline = {
-        // relationId: "105",
-        // companyId: companyId,
-        // orgId: orgId,
-        // roadDesc: "",
-        // technicalLevel: "",
-      };
+      // const formInline = {
+      //   relationId: "105",
+      //   companyId: companyId,
+      //   orgId: orgId,
+      //   roadDesc: "",
+      //   technicalLevel: "",
+      // };
       const param = {
+        companyId,
         // ...formInline,
         pageNum: 1,
-        pageSize: 99,
+        pageSize: 500,
         // relationId:this.ruleForm.relationId
       };
       const res = await mainRoadInfoQuery(param);
@@ -652,11 +652,16 @@ export default {
       // this.ruleForm.roadSectionClassId = typeof (this.ruleForm.roadSectionClassId) == 'number' ? String(this.ruleForm.roadSectionClassId) : ''
       // console.log(res)
       this.isShow = true;
-
+      const user = this.$store.getters.userInfo;
+      let companyId = '', orgId = '';
+      if (!user.admin) {
+        companyId = user.companyId;
+      }
       const param = {
+        companyId,
         // orgId: this.$store.getters.userInfo.dept.deptId,
         pageNum: 1,
-        pageSize: 99,
+        pageSize: 500,
         // relationId:this.ruleForm.relationId
       };
       const res1 = await mainRoadInfoQuery(param);
@@ -684,7 +689,7 @@ export default {
 
       const param = {
         pageNum: 1,
-        pageSize: 99,
+        pageSize: 500,
         companyId: e,
       };
       const res = await mainRoadInfoQuery(param);

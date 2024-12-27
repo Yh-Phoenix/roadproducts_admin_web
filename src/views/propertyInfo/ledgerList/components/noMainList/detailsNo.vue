@@ -279,25 +279,22 @@ export default {
       let companyId = '', orgId = '';
       // console.log(user)
 
-      if (user.userName != 'admin') {
-        if (user.gly) {
+      if (!user.admin) {
           companyId = user.companyId;
-        } else {
-          orgId = user.dept.deptId;
-        }
       }
 
-      const formInline = {
-        // relationId: "105",
-        // companyId: companyId,
-        orgId: orgId,
-        // roadDesc: "",
-        // technicalLevel: "",
-      };
+      // const formInline = {
+      //   relationId: "105",
+      //   companyId: companyId,
+      //   orgId: orgId,
+      //   roadDesc: "",
+      //   technicalLevel: "",
+      // };
       const param = {
+        companyId,
         // ...formInline,
         pageNum: 1,
-        pageSize: 99,
+        pageSize: 500,
         // relationId: this.ruleForm.relationId
       };
       const res = await mainRoadInfoQuery(param);
@@ -402,10 +399,19 @@ export default {
       // console.log(res);
       this.isShow = true;
 
+      const user = this.$store.getters.userInfo;
+      let companyId = '', orgId = '';
+      // console.log(user)
+
+      if (!user.admin) {
+          companyId = user.companyId;
+      }
+
       const param = {
+        companyId,
         // orgId: this.$store.getters.userInfo.dept.deptId,
         pageNum: 1,
-        pageSize: 99,
+        pageSize: 500,
         // relationId: this.ruleForm.relationId
 
       };
@@ -433,7 +439,7 @@ export default {
 
       const param = {
         pageNum: 1,
-        pageSize: 99,
+        pageSize: 500,
         companyId: e,
       };
       const res2 = await mainRoadInfoQuery(param);
