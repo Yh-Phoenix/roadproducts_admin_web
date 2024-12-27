@@ -10,3 +10,11 @@ export function upload(data) {
     data: data
   })
 }
+// 删除附件
+export function attachRemove(ids) {
+  return request({
+    url: `/roadProducts/attach/remove/${ids}`,
+    method: 'DELETE',
+  })
+}
+

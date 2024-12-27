@@ -507,6 +507,12 @@
             <upload :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel"
               :objParams="{ newStyle: true }" />
           </el-form-item>
+          <el-form-item label="视频" prop="region">
+            <uploadPhotoVIdeo style="margin-left:15px;" :filesList="filesList2"
+              :objParams="{ rId: '2', fileType: 'file', type: 2,  newStyle: true, beforeContent: '上传视频' }"
+              @returnRes="_returnRes" @returnResDel="_returnResDel" />
+          </el-form-item>
+
         </div>
         <el-divider></el-divider>
         <div class="btn">
@@ -536,9 +542,10 @@ import {
   getDepartmentList,
 } from "@/api/common.js";
 import upload from "@/components/upload/upload";
+import uploadPhotoVIdeo from "@/components/upload/uploadPhotoVIdeo";
 import { debounce } from "@/utils/utils.js";
 export default {
-  components: { upload },
+  components: { upload, uploadPhotoVIdeo },
   data() {
     return {
       loading: false,
@@ -651,6 +658,8 @@ export default {
       accidentTypeList: [],
       imgsList: [],
       filesList: [],
+      filesList2: [],
+      videoList: [],
       // 用户列表
       handlerList: [],
       sgldList: [],
@@ -1003,6 +1012,13 @@ export default {
       //   name: row.fileName,
       //   id: row.id,
       // };
+
+      // 视频
+      if (row.type == 2) {
+        this.videoList.push(row)
+        return
+      }
+
       this.imgsList.push(row);
     },
     _returnResDel(items) {
@@ -1010,6 +1026,11 @@ export default {
         name: items.fileName,
         id: items.id,
       };
+      // 视频
+      if (items.type == 2) {
+        this.videoList = this.videoList.filter(t => t.id != obj.id)
+        return
+      }
       const ls = this.imgsList;
       for (let i = 0; i < ls.length; i++) {
         if (ls[i].id == obj.id) {
@@ -1019,7 +1040,7 @@ export default {
       }
     },
     setSandler(str) {
-      const maxSafeIntegerLength = String(Number.MAX_SAFE_INTEGER).length; 
+      const maxSafeIntegerLength = String(Number.MAX_SAFE_INTEGER).length;
       return str.split(',').map(t => {
         // 根据 Number.MAX_SAFE_INTEGER 的长度判断
         if (t.length > maxSafeIntegerLength) {
@@ -1060,8 +1081,7 @@ export default {
       this.$nextTick(() => {
 
         // 如果lossesInfoList为null 就用默认的
-        res.data.lossesList =
-          res.data.lossesInfoList || this.ruleForm.lossesList;
+        res.data.lossesList = res.data.lossesInfoList || this.ruleForm.lossesList;
         const ig = res.data.picUrlList || [],
           ls = [];
         for (let i = 0; i < ig.length; i++) {
@@ -1074,6 +1094,7 @@ export default {
           obj.name = ig[i].fileName;
           obj.fileName = ig[i].fileName;
           obj.id = ig[i].id;
+          obj.rid = ig[i].rid;
           obj.fileUrl = ig[i].fileUrl;
           obj.url = process.env.VUE_APP_BASE_API + ig[i].fileUrl;
 
@@ -1086,10 +1107,12 @@ export default {
           row.name = ig[i].fileName;
           row.id = ig[i].id;
           ls.push(obj);
-          this.imgsList.push(row);
+          // 由于后端没有返回文件类型  只能通过上传文件传的rid去判断类型  不传就是照片  2-视频
+          ig[i].rid == '2' ? this.videoList.push(row) : this.imgsList.push(row);
         }
 
-        this.filesList = ls;
+        this.filesList = ls.filter(t=>t.rid != '2');
+        this.filesList2 = ls.filter(t=>t.rid == '2');
         this.ruleForm = res.data;
         // this.ruleForm.handler = Number(this.ruleForm.handler);
         this.ruleForm.handler = this.ruleForm.handler ? this.setSandler(this.ruleForm.handler) : this.ruleForm.handler;
@@ -1303,6 +1326,10 @@ export default {
       for (let i = 0; i < this.imgsList.length; i++) {
         arr.push(this.imgsList[i].id);
       }
+      for (let i = 0; i < this.videoList.length; i++) {
+        arr.push(this.videoList[i].id);
+      }
+
       params.picUrl = arr.join(",");
 
       // 因为rampCode有些没填的会为 ''  所以改用id

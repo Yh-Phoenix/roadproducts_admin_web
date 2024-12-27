@@ -3,10 +3,10 @@
   <div class="uploadStyle new_upload">
 
     <el-upload :class="{ uploadHide: isuploadHide, 'new_style': atmParams.newStyle }" :action="actionUrl"
-      :headers="headersToken" name="files" enctype="multipart/form-data" :list-type="listType" class="companyLogo-img"
-      :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData" :accept="atmAccepts"
-      :before-upload="beforeUpload" :before-remove="removeFn" :on-preview="imagePreview" :on-remove="removeImage"
-      :on-success="isSuccess" :on-exceed="handleExceed">
+      :headers="headersToken" :name="atmParams.fileType" enctype="multipart/form-data" :list-type="listType"
+      class="companyLogo-img" :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData"
+      :accept="atmAccepts" :before-upload="beforeUpload" :before-remove="removeFn" :on-preview="imagePreview"
+      :on-remove="removeImage" :on-success="isSuccess" :on-exceed="handleExceed">
 
       <template v-if="objParams.type == 2" #file="{ file }">
         <div class="video_item">
@@ -43,7 +43,7 @@
       <div class="content_text"> {{ atmParams.beforeContent || '' }}</div>
 
       <div :style="{ color: atmParams.describeColor }" v-if="atmParams.describe" slot="tip" class="el-upload__tip">{{
-        atmParams.describe }}</div>
+      atmParams.describe }}</div>
 
     </el-upload>
 
@@ -56,6 +56,7 @@
 <script type="text/ecmascript-6">
 import { getToken } from "@/utils/auth";
 import { reqRoadAreaFacilitiesRemove } from "@/api/propertyInfo"
+import { attachRemove } from "./uploadApi"
 export default {
   name: "upload",
   computed: {
@@ -84,10 +85,10 @@ export default {
         // 附件上传额外参数
         // jobTypeCode: "",
         // objectId: "",
-        type: this.objParams.type,
-        rId: this.objParams.rId,
-        modelName: this.objParams.modelName,
-        remark: this.objParams.remark
+        type: this.objParams.type || null,
+        rId: this.objParams.rId || null,
+        modelName: this.objParams.modelName || null,
+        remark: this.objParams.remark || null
       },
       atmParams: this.objParams,
       atmLimit: 999,
@@ -99,6 +100,7 @@ export default {
     };
   },
   props: {
+    // type：1-照片 2-视频；fileType:默认 file-单文件上传 files-多文件上传 
     objParams: {
       type: Object,
       default: () => {
@@ -132,6 +134,8 @@ export default {
     objParams: function (newVal, oldVal) {
       this.atmParams = newVal;
       this.atmLimit = newVal.atmLimit;
+      this.atmParams.fileType = newVal.fileType || 'files'
+      this.actionUrl = newVal.fileType == 'file' ? process.env.VUE_APP_BASE_API + '/roadProducts/attach/upload' : this.actionUrl
     },
     filesList: {
       handler(newVal, oldVal) {
@@ -207,14 +211,15 @@ export default {
       if (this.isChange) {
         this.$emit("returnResDel", { ...file, different: this.different, subscript: this.subscript, Index: this.Index });
       } else {
-        this.$emit("returnResDel", file);
+        this.$emit("returnResDel", { ...file, type: this.atmParams.type });
       }
 
 
     },
     // 上传成功后操作
     isSuccess(result) {
-      result.data = result.data[0]
+      // 多文件上传 返回的是数组   单文件上传返回的是对象
+      result.data = this.atmParams.fileType == 'files' ? result.data[0] : result.data
       //   this.atmId = result.data;
       //   this.uploadStatus = result.status;
       if (this.isChange) {
@@ -251,6 +256,19 @@ export default {
       if (file.response) {
         file = { ...file, ...file.response.data }
       }
+
+      // 单文件删除
+      if (this.atmParams.fileType == 'file') {
+        attachRemove(file.id).then(res => {
+          if (res.code == 200) {
+            this.fileList = this.fileList.filter(t => t.id != file.id)
+            this.removeImage(file, this.fileList)
+          }
+        })
+        return
+      }
+
+      // 多文件删除
       reqRoadAreaFacilitiesRemove(file.id).then(res => {
         if (res.code == 200) {
           this.fileList = this.fileList.filter(t => t.id != file.id)
