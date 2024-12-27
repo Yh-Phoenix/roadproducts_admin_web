@@ -1216,7 +1216,7 @@ export default {
       // 否则只保存路产损失清单
       let params = {
         id: this.ruleForm.id,
-        type: 1,
+        type: 2,
         paymentLosses: this.lossesInfoListForm.paymentLosses,
         selfRecoverLosses: this.lossesInfoListForm.selfRecoverLosses,
         compensationMethod: this.ruleForm.compensationMethod,
