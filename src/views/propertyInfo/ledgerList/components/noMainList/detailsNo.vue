@@ -4,29 +4,6 @@
       :close-on-click-modal="false" :close-on-press-escape="false">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
         :disabled="!isBtn">
-
-        <el-row>
-          <el-col :span="9">
-            <el-form-item label="路线名称：" prop="roadId">
-              <el-select filterable v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
-                <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
-                  :value="item.id"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-
-          <el-col :span="9">
-            <el-form-item label="路线编码：">
-              <el-input v-model="ruleForm.roadCode" disabled></el-input>
-            </el-form-item>
-          </el-col>
-          <!-- <el-col :span="9">
-            <el-form-item label="技术等级：">
-              <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择" disabled>
-                <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
-                  :value="item.dictValue"></el-option>
-              </el-select> </el-form-item></el-col> -->
-        </el-row>
         <el-row>
           <el-col :span="9">
             <el-form-item label="单位名称：" prop="companyId">
@@ -61,9 +38,33 @@
         </el-row>
         <el-row>
           <el-col :span="9">
+            <el-form-item label="路线名称：" prop="roadId">
+              <el-select filterable v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
+                  :value="item.id"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+
+          <el-col :span="9">
+            <el-form-item label="路线编码：">
+              <el-input v-model="ruleForm.roadCode" disabled></el-input>
+            </el-form-item>
+          </el-col>
+          <!-- <el-col :span="9">
+            <el-form-item label="技术等级：">
+              <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择" disabled>
+                <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
+                  :value="item.dictValue"></el-option>
+              </el-select> </el-form-item></el-col> -->
+        </el-row>
+
+        <el-row>
+          <el-col :span="9">
             <el-form-item label="路段分类：" prop="roadSectionClassId">
               <el-select v-model="ruleForm.roadSectionClassId" clearable placeholder="请选择">
-                <el-option v-for="item in typeList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                <el-option v-for="item in typeList" :key="item.value" :label="item.label"
+                  :value="item.value"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -278,7 +279,7 @@ export default {
       let companyId = '', orgId = '';
       // console.log(user)
 
-      if (user.userName!='admin') {
+      if (user.userName != 'admin') {
         if (user.gly) {
           companyId = user.companyId;
         } else {

@@ -507,11 +507,11 @@
             <upload :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel"
               :objParams="{ newStyle: true }" />
           </el-form-item>
-          <el-form-item label="视频" prop="region">
+          <!-- <el-form-item label="视频" prop="region">
             <uploadPhotoVIdeo style="margin-left:15px;" :filesList="filesList2"
               :objParams="{ rId: '2', fileType: 'file', type: 2,  newStyle: true, beforeContent: '上传视频' }"
               @returnRes="_returnRes" @returnResDel="_returnResDel" />
-          </el-form-item>
+          </el-form-item> -->
 
         </div>
         <el-divider></el-divider>

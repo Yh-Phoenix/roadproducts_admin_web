@@ -339,7 +339,7 @@
                             <img v-if="scope.row.isAdditional" src="~@/assets/order_list_images/zengpai.png" alt="">
                             <span v-else>无</span>
                         </template> </el-table-column>
-                    <el-table-column width="150" label="签发时间" prop="singDate" align="center" />
+                    <el-table-column width="150" label="签发时间" prop="schedulingTaskTime" align="center" />
                     <el-table-column width="120" label="操作" prop="time" align="center">
                         <template slot-scope="scope">
                             <el-button type="text" @click="toDetailView(scope.row.id)">详情</el-button>

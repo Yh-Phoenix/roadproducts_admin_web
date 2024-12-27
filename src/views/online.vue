@@ -181,18 +181,18 @@ export default {
           align: "center",
           sortable: true
         },
-        {
-          title: "当日累计登录人数/当日累计登录次数",
-          field: "dayLoginCount",
-          slots: { default: "dayLoginCount" },
-          align: "center",
-        },
-        {
-          title: "总累计登录人数/总累计登录次数",
-          slots: { default: "sumLoginCount" },
-          field: "sumLoginCount",
-          align: "center",
-        },
+        // {
+        //   title: "当日累计登录人数/当日累计登录次数",
+        //   field: "dayLoginCount",
+        //   slots: { default: "dayLoginCount" },
+        //   align: "center",
+        // },
+        // {
+        //   title: "总累计登录人数/总累计登录次数",
+        //   slots: { default: "sumLoginCount" },
+        //   field: "sumLoginCount",
+        //   align: "center",
+        // },
         {
           title: "操作",
           slots: { default: "option" },
@@ -261,18 +261,18 @@ export default {
           align: "center",
           sortable: true
         },
-        {
-          title: "当日累计登录人数/当日累计登录次数",
-          field: "dayLoginCount",
-          slots: { default: "dayLoginCount" },
-          align: "center",
-        },
-        {
-          title: "总累计登录人数/总累计登录次数",
-          slots: { default: "sumLoginCount" },
-          field: "sumLoginCount",
-          align: "center",
-        },
+        // {
+        //   title: "当日累计登录人数/当日累计登录次数",
+        //   field: "dayLoginCount",
+        //   slots: { default: "dayLoginCount" },
+        //   align: "center",
+        // },
+        // {
+        //   title: "总累计登录人数/总累计登录次数",
+        //   slots: { default: "sumLoginCount" },
+        //   field: "sumLoginCount",
+        //   align: "center",
+        // },
         {
           title: "操作",
           slots: { default: "option" },

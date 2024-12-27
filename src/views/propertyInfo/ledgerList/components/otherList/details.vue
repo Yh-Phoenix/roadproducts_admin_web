@@ -24,28 +24,6 @@
               </el-form-item>
             </el-col>
           </el-row>
-
-          <el-row>
-            <el-col :span="9">
-              <el-form-item label="路线名称：" prop="roadId">
-                <el-select filterable v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
-                  <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
-                    :value="item.id"></el-option>
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="9">
-              <el-form-item label="路线编码：">
-                <el-input v-model="ruleForm.roadCode" disabled></el-input>
-              </el-form-item>
-            </el-col>
-            <!-- <el-col :span="12">
-              <el-form-item label="技术等级：">
-                <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择" disabled>
-                  <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
-                    :value="item.dictValue"></el-option>
-                </el-select> </el-form-item></el-col> -->
-          </el-row>
           <el-row>
             <el-col :span="9">
               <el-form-item label="单位名称：" prop="companyId">
@@ -70,6 +48,28 @@
                 </el-select>  -->
           </el-form-item></el-col>
           </el-row>
+          <el-row>
+            <el-col :span="9">
+              <el-form-item label="路线名称：" prop="roadId">
+                <el-select filterable v-model="ruleForm.roadId" clearable placeholder="请选择" @change="setInitPage">
+                  <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
+                    :value="item.id"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="9">
+              <el-form-item label="路线编码：">
+                <el-input v-model="ruleForm.roadCode" disabled></el-input>
+              </el-form-item>
+            </el-col>
+            <!-- <el-col :span="12">
+              <el-form-item label="技术等级：">
+                <el-select v-model="ruleForm.technicalLevel" clearable placeholder="请选择" disabled>
+                  <el-option v-for="item in stateList" :key="item.dictValue" :label="item.dictLabel"
+                    :value="item.dictValue"></el-option>
+                </el-select> </el-form-item></el-col> -->
+          </el-row>
+
         </div>
 
         <el-collapse v-model="activeNames">

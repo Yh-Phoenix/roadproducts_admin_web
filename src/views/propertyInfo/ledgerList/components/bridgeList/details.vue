@@ -12,6 +12,30 @@
           </div>
           <el-row>
             <el-col :span="9">
+              <el-form-item label="单位名称：" prop="companyId">
+                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
+                  <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                    :value="item.deptId"></el-option> 
+                </el-select>
+                <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
+
+              </el-form-item>
+            </el-col>
+            <el-col :span="9">
+              <el-form-item label="路产保护中队：" prop="orgId">
+                <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="bridgeCascader" :key="cascaderKey"
+                  :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                  expand-trigger="hover"></el-cascader> 
+                <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
+                <!-- <el-select v-model="ruleForm.orgDesc" clearable placeholder="请选择" disabled>
+                  <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
+                    :value="item.deptId"></el-option>
+                </el-select>  -->
+             </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="9">
               <el-form-item label="路线名称：" prop="roadDesc">
                 <el-select filterable v-model="ruleForm.roadDesc" clearable placeholder="请选择" @change="setInitPage">
                   <el-option v-for="(item, index) in roadList" :key="index" :label="item.roadDesc"
@@ -41,30 +65,7 @@
                     :value="item.dictValue"></el-option>
                 </el-select> </el-form-item></el-col> -->
           </el-row>
-          <el-row>
-            <el-col :span="9">
-              <el-form-item label="单位名称：" prop="companyId">
-                <el-select v-model="ruleForm.companyId" clearable placeholder="请选择" @change="setZDID">
-                  <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                    :value="item.deptId"></el-option> 
-                </el-select>
-                <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
 
-              </el-form-item>
-            </el-col>
-            <el-col :span="9">
-              <el-form-item label="路产保护中队：" prop="orgId">
-                <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="bridgeCascader" :key="cascaderKey"
-                  :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                  expand-trigger="hover"></el-cascader> 
-                <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
-                <!-- <el-select v-model="ruleForm.orgDesc" clearable placeholder="请选择" disabled>
-                  <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
-                    :value="item.deptId"></el-option>
-                </el-select>  -->
-             </el-form-item>
-            </el-col>
-          </el-row>
         </div>
 
 
