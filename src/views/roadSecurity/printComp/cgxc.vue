@@ -81,10 +81,14 @@
             v-show="detailInfo.patrolType == 0 && t.label != '天气'">
             <td class="font_bold ">{{ t.label }}</td>
             <!-- 交通事故对应的是小程序的事故  要单独处理 -->
-            <td v-if="t.label != '交通事故' && t.label != '天气'" colspan="4" class="text_left">{{ detailInfo.nodeList &&
+            <td v-if="t.label != '交通事故' && t.label != '天气'" colspan="4" class="text_left"
+              style="white-space: pre-line;">
+              <!-- {{ detailInfo.nodeList &&
       (detailInfo.nodeList.find(item =>
         item.patrolType == t.value)) ?
-      detailInfo.nodeList.find(item => item.patrolType == t.value).patrolAnomalyDesc : '正常' }}</td>
+      detailInfo.nodeList.find(item => item.patrolType == t.value).patrolAnomalyDesc : '正常' }} -->
+              {{ setCgNodeList(detailInfo.nodeList, t.value).map(t => t.patrolAnomalyDesc).join('\n') || '正常' }}
+            </td>
 
             <td v-if="t.label == '交通事故'" colspan="4" class="text_left">
               {{ detailInfo.nodeList && (detailInfo.nodeList.find(item => item.patrolType == t.value)) ?
@@ -133,6 +137,8 @@
 <script>
 import moment from 'moment';
 import { getRoadNumReport } from '@/api/businessReport/index.js'
+import { getDicts } from '@/api/system/dict/data'
+
 export default {
   dicts: ['patrol_type_v1', 'structure_type'],
   props: {
@@ -164,7 +170,8 @@ export default {
       detailInfo: {},
       hasArr: [],
       title: '路网运行保障日常巡查记录',
-      jdNodeList: []
+      jdNodeList: [],
+      patrolTypeArr: []
     };
   },
 
@@ -178,9 +185,9 @@ export default {
       // 去掉工单id的XC  然后再用正则匹配字母可得到 公司缩写
       let abbreviation = this.detailInfo?.businessId?.substring(2).match(/[a-zA-Z]+/g);
       //  时间
-      let time = moment(this.detailInfo.createTime).format('YYMMDD')
+      let time = moment(this.detailInfo.patrolDate).format('YYMMDD')
       // 第几个工单  用时间去切割开  例："XCSTCS102892024061301".split('20240613') 得到 ['XCSTCS10289', '01']
-      let num = this.detailInfo?.businessId?.split(moment(this.detailInfo.createTime).format('YYYYMMDD'))[1]
+      let num = this.detailInfo?.businessId?.split(moment(this.detailInfo.patrolDate).format('YYYYMMDD'))[1]
       let No = abbreviation + '-' + this.detailInfo.orgId + '-' + time + num
       return No
     },
@@ -226,21 +233,28 @@ export default {
 
     this.detailInfo = JSON.parse(JSON.stringify(this.dataInfo))
 
-    if (this.detailInfo.childList?.[0]?.nodeList?.[0]) {
-      let item = this.detailInfo.childList?.[0]?.nodeList?.[0]
-      let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM + 'm' : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + 'm' + '--k' + item.endLocationKm + '+' + item.endLocationM + 'm' : item.mileageDesc
 
-      // 设置巡查路段
-      this.detailInfo.roadDescStr = locationDesc + (item.roadDirectionDesc || '') + '巡查'
+    if (this.detailInfo.childList?.[0]?.nodeList?.[0]) {
+      // let item = this.detailInfo.childList?.[0]?.nodeList?.[0]
+      // let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM + 'm' : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + 'm' + '--k' + item.endLocationKm + '+' + item.endLocationM + 'm' : item.mileageDesc
+
+      // // 设置巡查路段
+      // this.detailInfo.roadDescStr = locationDesc + (item.roadDirectionDesc || '') + '巡查'
       //  console.log(this.detailInfo.roadDescStr);
 
+     let locationDesc = this.setLocationDesc(this.detailInfo)
+
+
+      // 设置巡查路段
+      this.detailInfo.roadDescStr = locationDesc + (this.detailInfo.patrolDirection || '') + '巡查'
     }
 
 
     // 外面的nodelist 也就是childList 里面的  但是拿出来用了
     this.detailInfo.nodeList?.forEach((item, index) => {
 
-      let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + '-k' + item.endLocationKm + '+' + item.endLocationM : item.mileageDesc
+      // let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + '-k' + item.endLocationKm + '+' + item.endLocationM : item.mileageDesc
+      let locationDesc = this.setLocationDesc(item)
 
 
       // 具体情况
@@ -266,8 +280,6 @@ export default {
       }
 
     });
-
-
 
     if ([1, '1'].includes(this.detailInfo.patrolType)) {
       // 拼接机动巡查节点
@@ -311,6 +323,46 @@ export default {
   },
 
   methods: {
+
+    // 设置路段文本
+    setLocationDesc(data) {
+      let km = ''
+      let m = ''
+      let km2 = ''
+      let m2 = ''
+      let locationDesc = ''
+      switch (data.mileageLocationType) {
+        case '0':
+          km = data.locationKm ? 'k' + data.locationKm : ''
+          m = data.locationM ? '+' + data.locationM + 'm' : ''
+          locationDesc = km + m
+          break;
+        case '1':
+          km = data.locationKm ? 'k' + data.locationKm : ''
+          m = data.locationM ? '+' + data.locationKm + 'm' : ''
+          km2 = data.endLocationKm ? '--k' + data.locationKm : ''
+          m2 = data.endLocationM ? '+' + data.locationKm + 'm' : ''
+          locationDesc = km + m + km2 + m2
+          break;
+
+        default:
+          locationDesc = this.detailInfo.mileageDesc
+          break;
+      }
+      return locationDesc
+    },
+
+    // 常规巡查节点
+    setCgNodeList(NodeArr = [], patrolType) {
+      let patrolTypeArr = []
+      NodeArr.map(t => {
+        if (t.patrolType == patrolType) {
+          patrolTypeArr.push(t)
+        }
+      })
+
+      return patrolTypeArr
+    },
 
     // 设置调度巡查节点
     setNodeList2() {

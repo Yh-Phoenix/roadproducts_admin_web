@@ -32,7 +32,6 @@ export default {
       const id = this.$route.query.id;
       if (!id) return;
       const res = await gettReportRoadInfo(id);
-
       if (res.code == 200) {
 
         // this.info = { ...res.data, ...res.data.childList[0] };
