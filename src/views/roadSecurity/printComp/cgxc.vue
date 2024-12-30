@@ -355,7 +355,7 @@ export default {
     // 常规巡查节点
     setCgNodeList(NodeArr = [], patrolType) {
       let patrolTypeArr = []
-      NodeArr.map(t => {
+      NodeArr?.map(t => {
         if (t.patrolType == patrolType) {
           patrolTypeArr.push(t)
         }
