@@ -660,7 +660,7 @@ export default {
             ]
             let option = {
                 tooltip: {
-                 show:true
+                    show: true
                 },
                 legend: {
                     selectedMode: false
@@ -727,7 +727,7 @@ export default {
             ]
             let option = {
                 tooltip: {
-                 show:true
+                    show: true
                 },
                 legend: {
                     data: ['已赔付金额', '未赔付金额']
@@ -763,7 +763,7 @@ export default {
             this.myChart = echarts.init(chartDom);
             let option = {
                 tooltip: {
-                 show:true
+                    show: true
                 },
                 legend: {
                     data: ['办结率', '赔付率', '路产恢复率'],
@@ -828,6 +828,10 @@ export default {
                 param.timeType = propsObj.timeType
             }
             param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
+
+            // 4是逃逸 不能传  需要用isEscape
+            param.isEscape = param.compensationMethod.includes('4') ? 1 : undefined;
+            param.compensationMethod = param.compensationMethod.split(',').filter(t => t != 4).join(',');
 
             this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
             const res = await statAnalysis({ ...param })
