@@ -504,14 +504,14 @@
         <div class="photo">
           <div class="title">路产损坏照片上传</div>
           <el-form-item label="照片" prop="region">
-            <upload :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel"
+            <upload class="upload_style" :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel"
               :objParams="{ newStyle: true }" />
           </el-form-item>
-          <!-- <el-form-item label="视频" prop="region">
+          <el-form-item label="视频" prop="region">
             <uploadPhotoVIdeo style="margin-left:15px;" :filesList="filesList2"
               :objParams="{ rId: '2', fileType: 'file', type: 2,  newStyle: true, beforeContent: '上传视频' }"
               @returnRes="_returnRes" @returnResDel="_returnResDel" />
-          </el-form-item> -->
+          </el-form-item>
 
         </div>
         <el-divider></el-divider>
@@ -1410,10 +1410,17 @@ export default {
 .cascader .el-cascader-panel .el-cascader-node__postfix {
   top: 10px;
 }
+
+.upload_style .new_style .el-upload-list__item {
+  width: 150px !important;
+  height: 150px !important;
+
+}
 </style>
 
 
 <style lang="scss" scoped>
+
 .header {
   width: 1680px;
   height: 49px;

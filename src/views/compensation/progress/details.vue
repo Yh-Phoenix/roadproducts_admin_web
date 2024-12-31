@@ -604,11 +604,18 @@
 
             <div class="card" v-if="isInfo">
                 <div class="title">路产损失照片</div>
-                <el-row style="margin: 0 35px 15px;">
-                    <el-image style="width: 200px;height: 200px;margin: 10px" v-for="img in ruleForm.picUrlList"
+                <el-row  v-if="ruleForm.picUrlList && ruleForm.picUrlList.length > 0" style="margin: 0 35px 15px;">
+                    <el-image style="width: 200px;height: 200px;margin: 10px" v-for="img in (ruleForm.picUrlList.filter(t=>t.rid != '2'))"
                         :src="baseUrl + img.fileUrl" :key="img.id" fit="cover"
                         :preview-src-list="[baseUrl + img.fileUrl]">
                     </el-image>
+                </el-row>
+                <el-row style="margin: 0 35px 15px;" v-if="ruleForm.picUrlList && ruleForm.picUrlList.length > 0">
+                    <video style="width: 200px;height: 200px;margin: 10px" v-for="video in (ruleForm.picUrlList.filter(t=>t.rid == '2')) " :src="baseUrl + video.fileUrl" controls >
+                        <source :src="video.fileUrl" type="video/mp4" />
+                        <source :src="video.fileUrl" type="video/mov" />
+                        <source :src="video.fileUrl" type="video/avi" />
+                    </video>
                 </el-row>
             </div>
 
