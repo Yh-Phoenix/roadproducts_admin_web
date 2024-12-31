@@ -104,7 +104,7 @@ export default {
             //公司类型数据 
             companyTypeList: [],
             formInline: {
-                isDelayedRescue: '0',
+                isDelayedRescue: undefined,
                 timeType: 'MONTH',
                 companyType: undefined,
                 companyId: undefined,

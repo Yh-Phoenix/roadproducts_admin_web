@@ -306,7 +306,7 @@ export default {
             activeType: 'all',
             formInline: {
                 // 默认值
-                isDelayedRescue: '0',
+                isDelayedRescue: undefined,
                 timeType: 'MONTH'
             },
             tableData: [],
@@ -425,7 +425,7 @@ export default {
         resetForm() {
             // this.$refs.paramsCom.resetForm()
             this.formInline = {
-                isDelayedRescue: '0',
+                isDelayedRescue: undefined,
                 timeType: 'MONTH'
             }
             // 更换弹窗类型需要重置
@@ -723,8 +723,8 @@ export default {
         // 质效详情
         async getEfficiencyInfo(parmas) {
             if (parmas.timeType && parmas.timeType == "CUSTOM") {
-                parmas.beginTime = parmas.createBeginTime
-                parmas.endTime = parmas.createEndTime
+                parmas.beginTime = parmas.beginTime || parmas.createBeginTime
+                parmas.endTime = parmas.endTime || parmas.createEndTime
                 delete parmas.createBeginTime
                 delete parmas.createEndTime
             }
@@ -738,8 +738,8 @@ export default {
         async getBasicInfoAnalysis(parmas) {
             this.loading = true
             let parmasData = { ...parmas }
-            parmasData.beginTime = parmasData.createBeginTime
-            parmasData.endTime = parmasData.createEndTime
+            parmasData.beginTime =  parmasData.beginTime || parmasData.createBeginTime
+            parmasData.endTime = parmasData.endTime || parmasData.createEndTime
             delete parmasData.createBeginTime
             delete parmasData.createEndTime
             let { data } = await basicInfoAnalysis(parmasData)
