@@ -119,16 +119,21 @@
                                 <span>
                                     拖运： {{ currentCostList[index] && currentCostList[index].exceedingKm }} 公里
                                 </span>
-                                <span v-if="currentCostList[index] && currentCostList[index].exceedingKm">
+                                <!-- <span v-if="currentCostList[index] && currentCostList[index].exceedingKm">
                                     超出基价费用： {{ currentCostList[index] && currentCostList[index].exceedingKm }} × {{
             item.towingFee || 10 }}= {{ currentCostList[index].exceedingKm * (item.towingFee ||
             10)
                                     }} 元
+                                </span> -->
+                                <span v-if="currentCostList[index] && currentCostList[index].exceedingKm">
+                                    超出基价费用： {{ currentCostList[index].exceedingKm }} × {{ currentCostList[index].pricePerKilometer || 10
+                                    }}= {{ currentCostList[index].exceedingMileageFee }} 元
                                 </span>
                                 <span> {{ currentCostList[index] && currentCostList[index].weatherType == 4 ?
             '积雪天（夜间）上浮20%' :
             '夜晚上浮20%' }} ： {{ currentCostList[index] && currentCostList[index].weatherType == 1
-            ? 0 : currentCostList[index] && currentCostList[index].floatingPrice ? currentCostList[index].floatingPrice
+            ? 0 : currentCostList[index] && currentCostList[index].floatingPrice ?
+                currentCostList[index].floatingPrice
                 : '' }} 元</span>
                                 <span>其他救援费用：{{ currentCostList[index] && currentCostList[index].otherCost }} 元 </span>
                                 <span>总计：{{ currentCostList[index] && currentCostList[index].totalCost }}</span>
