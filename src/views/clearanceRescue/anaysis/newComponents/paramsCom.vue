@@ -172,13 +172,14 @@ export default {
         },
 
         getData() {
-            this.formInline.beginTime = this.formInline.beginTime + ' 00:00:00'
-            this.formInline.endTime =  this.formInline.endTime + ' 23:59:59'
+
+            let params = { ...this.formInline, beginTime: this.formInline.beginTime + ' 00:00:00', endTime: this.formInline.endTime + ' 23:59:59' }
             if (this.formInline.timeType != 'CUSTOM') {
                 this.formInline.beginTime = ''
                 this.formInline.endTime = ''
+                params.beginTime = undefined
+                params.endTime = undefined
             }
-            let params = { ...this.formInline }
             params.clearanceType = params.clearanceType == 0 ? undefined : params.clearanceType
             params.companyType = params.companyType == 102 ? 2 : params.companyType == 101 ? 1 : undefined
             !this.hasDelayRescue && delete params.isDelayedRescue
