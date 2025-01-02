@@ -95,6 +95,10 @@
             <vxe-grid highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
                 :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
 
+                <template #companyName="{ row }">
+                   <div class="test_order" style="position: relative;display: inline-block">{{ row.companyName }}<sup v-if="row.testWorkOrder==1" class="right-top-mark">测</sup> </div> 
+                </template>
+
                 <template #orderType="{ row }">
                     <div class="order_type" :class="`order_type_${row.orderType}`">
 
@@ -218,6 +222,7 @@ export default {
                 {
                     title: "公司名称",
                     field: "companyName",
+                    slots: { default: "companyName" },
                     align: "center",
                     width: 150,
                 },
@@ -511,6 +516,17 @@ export default {
 }
 </style>
 <style lang="scss" scoped>
+.right-top-mark {
+  font-size: 0.8em; /* 调整上标的字体大小 */
+  position: absolute;
+  top: -13px; 
+  right: -20px; 
+  background-color: #5c9feb;
+  color: #FFFFFF;
+  border-radius: 50%;
+  padding: 0px 5px;
+}
+
 // 弹窗样式
 .orders_dialog ::v-deep .el-dialog__body {
     padding: 15px 35px;
