@@ -16,7 +16,7 @@
 
                     <el-col :span="4">
                         <el-form-item label="" prop="year">
-                            <el-date-picker v-model="formInline.year" type="year" value-format="yyyy"
+                            <el-date-picker :clearable="false" v-model="formInline.year" type="year" value-format="yyyy"
                                 placeholder="请选择年份">
                             </el-date-picker>
                         </el-form-item>
@@ -42,9 +42,8 @@
 
         <section>
             <div class="title">集团</div>
-            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" 
-                 :loading="table.loading" :columns="columns" :data="table.datas"
-                class="mytable-scrollbar">
+            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
+                :columns="columns" :data="table.datas" class="mytable-scrollbar">
                 <template #option="{ row }">
                     <el-row>
                         <el-button type="text" @click="handleDetails(row)">查看</el-button>
@@ -55,9 +54,8 @@
         </section>
         <section>
             <div class="title">各单位考核统计</div>
-            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" 
-                 :loading="table.loading" :columns="columns" :data="table.datas2"
-                class="mytable-scrollbar">
+            <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
+                :columns="columns" :data="table.datas2" class="mytable-scrollbar">
                 <template #option="{ row }">
                     <el-row>
                         <el-button type="text" @click="handleDetails(row)">查看</el-button>
@@ -82,7 +80,7 @@ export default {
                 // 月份
                 month: null,
                 // 年份
-                year: moment(new Date()).format('YYYY'),
+                year: moment().subtract(1, 'months').format('YYYY'),
             },
             quarterlyName: '',
             monthList: [
@@ -154,9 +152,11 @@ export default {
     async mounted() {
         // 选择当前季度
         let currentMonth = new Date().getMonth() + 1
-        this.monthList.forEach(t => {
-            if (currentMonth > Number(t.id)) {
-                this.formInline.month = t.id
+        // 默认是第一季度
+        this.formInline.month = '01'
+        this.monthList.map((t, index) => {
+            if (currentMonth >= Number(t.id)) {
+                this.formInline.month = index == 0 ? this.monthList[this.monthList.length - 1].id : this.monthList[index-1].id
             }
         })
 
@@ -173,8 +173,8 @@ export default {
                     time: row.time,
                     deptName: row.deptName,
                     deptId: row.deptId,
-                    quarterlyName:this.quarterlyName,
-                    timeType:'QUARTER',
+                    quarterlyName: this.quarterlyName,
+                    timeType: 'QUARTER',
                 }
             })
         },
@@ -182,7 +182,7 @@ export default {
             this.download('/statistics/assessment/export', {
                 timeType: 'QUARTER',
                 statDateStr: row.time,
-                companyId:row.deptId
+                companyId: row.deptId
             }, `${row.deptName}${row.title}_${new Date().getTime()}.xlsx`)
         },
         resetForm(formName) {
@@ -205,7 +205,7 @@ export default {
                 }
             ]
             this.table.datas2 = this.formInline.companyId ? this.depList.filter(t => t.deptId == this.formInline.companyId) : this.depList
-            this.table.datas2.map(t => {
+            this.table.datas2 = this.table.datas2.map(t => {
                 t.title = `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年${this.quarterlyName}考核统计表`
                 t.time = (this.formInline.year ? this.formInline.year : new Date().getFullYear()) + (this.formInline.month ? '-' + this.formInline.month : '')
                 return t

@@ -16,7 +16,7 @@
 
                     <el-col :span="4">
                         <el-form-item label="" prop="year">
-                            <el-date-picker v-model="formInline.year" type="year" value-format="yyyy"
+                            <el-date-picker :clearable="false" v-model="formInline.year" type="year" value-format="yyyy"
                                 placeholder="请选择年份">
                             </el-date-picker>
                         </el-form-item>
@@ -69,7 +69,7 @@ export default {
         return {
             formInline: {
                 // 年份
-                year: moment(new Date()).format('YYYY'),
+                year:moment().subtract(1, 'year').format('YYYY'),
             },
 
             depList: [],
@@ -162,7 +162,7 @@ export default {
                 }
             ]
             this.table.datas2 = this.formInline.companyId ? this.depList.filter(t => t.deptId == this.formInline.companyId) : this.depList
-            this.table.datas2.map(t => {
+            this.table.datas2 = this.table.datas2.map(t => {
                 t.title = `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年年度考核统计表`
                 t.time = (this.formInline.year ? this.formInline.year : new Date().getFullYear())
                 return t

@@ -1202,8 +1202,16 @@ export default {
         // 根据账号显示不同地图模块
         setMapMode() {
             // 是admin才可以选公司
-            // 判断是否是集团账号
-            let isJt = this.$store.getters.userInfo.roleKey.split(',').includes('jtld') || this.$store.getters.userInfo.roleKey.split(',').includes('jyxjtld')
+
+            let isJt = false
+                        // 判断是否是集团账号
+            // let isJt = this.$store.getters.userInfo.roleKey.split(',').includes('jtld') || this.$store.getters.userInfo.roleKey.split(',').includes('jyxjtld')
+            this.$store.getters.userInfo.roles.map(t=>{
+                if (['jtld','jyxjtld'].includes(t.roleKey)) {
+                    isJt = true
+                }
+            })
+
             if (this.$store.getters.userInfo.admin || isJt) {
                 this.isPower = true
                 getDepartmentList2({ ancestors: 100 }).then(res => {
