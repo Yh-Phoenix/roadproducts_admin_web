@@ -981,6 +981,11 @@ export default {
           align: "center",
         },
         {
+          title: "发票抬头",
+          field: "invoiceTitle",
+          align: "center",
+        },
+        {
           title: "照片",
           slots: { default: 'invoicePic' },
           align: "center",

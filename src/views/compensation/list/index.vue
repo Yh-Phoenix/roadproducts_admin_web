@@ -45,13 +45,13 @@
 
             <el-col :span="3">
 
-<el-form-item label="" prop="completeStatus">
-  <el-select v-model="formInline.completeStatus" placeholder="请选择办结情况" clearable>
-    <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
-    </el-option>
-  </el-select>
-</el-form-item>
-</el-col>
+              <el-form-item label="" prop="completeStatus">
+                <el-select v-model="formInline.completeStatus" placeholder="请选择办结情况" clearable>
+                  <el-option v-for="item in concludeList" :key="item.id" :label="item.label" :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
 
             <el-col :span="3">
               <el-form-item label="" prop="status">
@@ -104,7 +104,7 @@
       </div>
 
       <!-- 下方填报说明 -->
-      <div class="write-tip" style="margin-bottom: 15px" >
+      <div class="write-tip" style="margin-bottom: 15px">
         <div class="tip-div">填报说明:</div>
         <p class="tip-p">1、各单位对于发生的路赔事件，应实时录入系统</p>
         <p class="tip-p">2、各单位按照路产发生事件，按次录入信息，录入完成后需及时审核上报</p>
@@ -115,10 +115,10 @@
 
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid  highlight-hover-row height="680" stripe border max-height="750"
-          @page-change="handlePageChange" :pager-config="table.page" :loading="table.loading" :columns="columns"
-          :data="table.datas" showFooter :footerMethod="footerMethod" @checkbox-change="checkboxChange"
-          @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
+        <vxe-grid highlight-hover-row height="680" stripe border max-height="750" @page-change="handlePageChange"
+          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
+          :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
+          class="mytable-scrollbar">
 
           <template #businessStatusDesc="{ row }">
             <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{
@@ -227,8 +227,8 @@
               v-if="[1, 2, '1', '2'].includes(row.payoutStatus) && row.compensationMethod != 2">
               已赔付</span>
             <!-- 未赔付 没有标题 -->
-            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }"
-              v-else>{{ row.compensationMethod == 2 ? '-' : '未赔付' }} </span>
+            <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{
+      row.compensationMethod == 2 ? '-' : '未赔付' }} </span>
           </template>
 
 
@@ -269,7 +269,7 @@
               </el-col>
 
               <el-col :span="6">
-                <span @click="submitLegal(row)" class="click-sapn"
+                <span @click="showLegalDialog(row)" class="click-sapn"
                   :style="{ color: row.submitLegalDept == 1 || row.status == 4 ? undefined : '#1d8abb' }">提交法务</span>
               </el-col>
 
@@ -279,6 +279,29 @@
           </template>
 
         </vxe-grid>
+
+        <el-dialog v-loading="legalLoading" class="process_orders_dialog" :visible.sync="LegalDialog" size="full"
+          width="40%" :title="'提交法务文件上传'" top="20vh">
+
+          <el-row>
+            <UploadFile :keyId="'new_fw'" :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999"
+              :filesList="currentDoc.new_fw" @returnRes="_returnRes" @returnResDel="_returnResDel">
+              <div class="attach_btn">
+                上传附件
+              </div>
+            </UploadFile>
+
+          </el-row>
+
+          <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
+            <el-button @click="LegalDialog = false">取消</el-button>
+            <el-button type="primary" @click="submitLegal">提交</el-button>
+          </div>
+
+
+        </el-dialog>
+
+
       </div>
 
     </div>
@@ -290,12 +313,14 @@
 </template>
 
 <script>
-import { edittReportAccident } from "@/api/roadProducts/tReportAccidentInfo";
+import { edittReportAccident, detailTReportClaimInfo } from "@/api/roadProducts/tReportAccidentInfo";
 import { removeWorkOrder, getRoadClaimInfo, getRoadClaimTotal } from "@/api/compensation/anaysis.js";
 import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
 import MonthReport from './MonthReport.vue'
 import moment from 'moment'
+import UploadFile from "@/components/upload/uploadFile";
 export default {
+  components: { MonthReport, UploadFile },
   dicts: ['lp_status'],
   name: 'List',
   watch: {
@@ -363,6 +388,12 @@ export default {
   data() {
     const that = this
     return {
+      LegalDialog: false,
+      legalLoading: false,
+      currentId: null,
+      currentDoc: {
+        new_fw: []
+      },
       fromRouterName: '',
       flag: false,
       anaysis: 0,
@@ -507,15 +538,15 @@ export default {
         datas: [],
       },
       columns: [
-        { type: 'checkbox', width: 50, align: "center", fixed: "left" ,showOverflow:true},
-        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left",showOverflow:true },
+        { type: 'checkbox', width: 50, align: "center", fixed: "left", showOverflow: true },
+        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", showOverflow: true },
         {
           title: "单位名称",
           field: "companyDesc",
           align: "center",
           width: 150,
           fixed: "left",
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "部门名称",
@@ -523,91 +554,91 @@ export default {
           align: "center",
           fixed: "left",
           width: 150,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "路线名称",
           field: "accidentRoad",
           align: "center",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "发生时间",
           field: "accidentTime",
           align: "center",
           width: 140,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "桩号",
           slots: { default: "mark" },
           align: "center",
           width: 80,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "事件定性",
           slots: { default: "isEscape" },
           align: "center",
           width: 140,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "赔偿方式",
           slots: { default: "compensationMethod" },
           align: "center",
           width: 140,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "事件描述",
           field: "accidentDesc",
           align: "center",
           width: 340,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "路产损失总金额(元)",
           field: "claimAmount",
           align: "center",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "应收金额(元)",
           field: "receivableAmount",
           align: "center",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "实收金额(元)",
           field: "receivedAmount",
           align: "center",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "未收金额(元)",
           field: "unreceivedAmount",
           align: "center",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "审核时长",
           field: "approvalTime",
           align: "center",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "办结情况",
           slots: { default: "completeStatus" },
           align: "center",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
 
 
@@ -617,7 +648,7 @@ export default {
           slots: { default: "payoutStatus" },
           align: "center",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
 
         {
@@ -625,7 +656,7 @@ export default {
           slots: { default: "acceptanceStatus" },
           align: "center",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
 
         {
@@ -635,7 +666,7 @@ export default {
           align: "center",
           fixed: "right",
           width: 120,
-          showOverflow:true
+          showOverflow: true
         },
         {
           title: "操作",
@@ -643,7 +674,7 @@ export default {
           align: "center",
           fixed: "right",
           width: 200,
-          showOverflow:true
+          showOverflow: true
         },
       ],
       deplist: [],
@@ -714,47 +745,113 @@ export default {
   },
   methods: {
 
-    // 提交法务按钮
-    submitLegal(row) {
+    _returnRes(row) {
+      const obj = {
+        name: row.fileName,
+        attachId: row.id,
+        fileUrl: row.fileUrl,
+        fileName: row.fileName,
+        id: row.id,
+        createTime: row.createTime,
+        rid: row.rid
+      };
+      this.currentDoc.new_fw.push(obj);
+    },
+    _returnResDel(items) {
+      const obj = {
+        name: items.fileName || items.name || (items.response && items.response.data && items.response.data.fileName),
+        attachId: items.id || items.attachId || (items.response && items.response.data && items.response.data.id),
+      };
+      this.currentDoc.new_fw = this.currentDoc.new_fw.filter(item => item.attachId != obj.attachId)
+    },
+
+    async showLegalDialog(row) {
       if (row.submitLegalDept == 1 || row.status == 4) {
         return
       }
 
-      this.$confirm(`是否将此工单的状态改为<已提交法务>?`, "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        type: "warning",
-      }).then(() => {
+      this.LegalDialog = true
+      this.legalLoading = true
+      this.LegalList = []
+      this.currentDoc = {
+        new_fw: []
+      }
+      this.currentId = row.id
+
+      let { data } = await detailTReportClaimInfo(row.id)
+      this.legalLoading = false
+      if (data.doc) {
+        data.doc.new_fw = data.doc.new_fw || []
+        data.doc.new_fw.map(t=>{
+          t.name = t.fileName
+        })
+        this.currentDoc = data.doc
+      }
 
 
-        this.table.loading = true;
+    },
 
-        let params = {
-          id: row.id,
-          submitLegalDept: 1,
-        }
+    // 提交法务按钮
+    submitLegal(row) {
+      let params = {
+        id: this.currentId,
+        submitLegalDept: 1,
+        doc: this.currentDoc
+      }
+      this.legalLoading = true
+      try {
+        edittReportAccident(params).then(res => {
+          if (res.code == 200) {
+            this.legalLoading = false
+            this.LegalDialog = false
+            this.$message.success('已提交')
+            this.getData()
+            return
+          }
+          this.legalLoading = false
+        })
+      } catch (error) {
+        this.legalLoading = false
+        this.$message.error(error)
+      }
 
-        try {
-          edittReportAccident(params).then(res => {
-
-            if (res.code == 200) {
-              this.$message.success('已提交')
-              this.table.loading = false;
-              this.getData()
-              return
-            }
-            this.table.loading = false;
-          })
-        } catch (error) {
-          // 如果异常报错 需要把loading给关掉
-          this.table.loading = false;
-        }
-
-      })
 
 
+      // if (row.submitLegalDept == 1 || row.status == 4) {
+      //   return
+      // }
+
+      // this.$confirm(`是否将此工单的状态改为<已提交法务>?`, "提示", {
+      //   confirmButtonText: "确定",
+      //   cancelButtonText: "取消",
+      //   type: "warning",
+      // }).then(() => {
 
 
+      //   this.table.loading = true;
+
+      //   let params = {
+      //     id: row.id,
+      //     submitLegalDept: 1,
+      //   }
+
+      //   try {
+      //     edittReportAccident(params).then(res => {
+
+      //       if (res.code == 200) {
+      //         this.$message.success('已提交')
+      //         this.table.loading = false;
+      //         this.getData()
+      //         return
+      //       }
+      //       this.table.loading = false;
+      //     })
+      //   } catch (error) {
+      //     // 如果异常报错 需要把loading给关掉
+      //     this.table.loading = false;
+      //   }
+
+      // })
 
     },
 
@@ -780,7 +877,7 @@ export default {
           this.year = null
         }
         this.formInline = { ...filteredObj, ...this.$route.query, statusList: this.$route.query?.statusList?.split(',') || [this.$route.query.status] }
-      } 
+      }
       // else if (!['compensationDetails'].includes(this.fromRouterName)) {
       //   this.formInline = {
       //     companyId: null,
@@ -1229,9 +1326,6 @@ export default {
       }
     }
   },
-  components: {
-    MonthReport
-  },
   computed: {
   }
 };
@@ -1239,6 +1333,15 @@ export default {
 
 
 <style lang="scss" scoped>
+.attach_btn {
+  width: 88px;
+  height: 32px;
+  line-height: 2;
+  color: #2F7EF5;
+  border-radius: 2px 2px 2px 2px;
+  border: 1px solid #2F7EF5;
+}
+
 .params {
   display: flex;
 }
