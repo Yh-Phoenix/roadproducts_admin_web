@@ -26,8 +26,8 @@ export const login = (isLookDataAccount) => {
     // 获取uuid
     getCodeImg().then((res1) => {
         let uuid = res1.data.uuid;
-        let currentUserName = isLookDataAccount ? '晋e行' : '大屏演示'
-        let currentPassWord = isLookDataAccount ? 'Rtp2pAoHzkp3BuzqagUESiIGHNWScsHz,' : '3*G$TL^h@2im'
+        let currentUserName = isLookDataAccount ? '列表演示' : '大屏演示'
+        let currentPassWord = isLookDataAccount ? '3*G$TL^h@2im' : '3*G$TL^h@2im'
         // 获取公钥
         getPublicKey().then(res => {
             const encryptor = new JSEncrypt();

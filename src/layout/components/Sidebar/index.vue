@@ -49,37 +49,63 @@ export default {
                 return this.sidebarRouters
             }
 
+            let user = this.$store.state.user
             let arr = this.sidebarRouters
-            if (this.$store.state.user.userInfo.dutyStatus=='1') {
+            // 是否是值班人员账号
+            let unDutyPersonnel = user.userInfo.dutyStatus == '1' ? true : false
+            let hasMyView = user.roles.includes('ztzh')
 
-                arr = this.sidebarRouters.map(t => {
-                    // 如果是值班人员账号 就隐藏调度任务查询列表
-                    if (t.children && t.children[0] && t.children[0].name == "OrderQuery") {
-                        t.hidden = true
-                    }
 
-                    // 然后显示调度任务列表
-                    if (t.children && t.children[0] && t.children[0].name == "OrderManagement") {
-                        t.hidden = false
-                    }
+            arr = this.sidebarRouters.map(t => {
+                // 如果是值班人员账号 就隐藏调度任务查询列表
+                if (t.children && t.children[0] && t.children[0].name == "OrderQuery") {
+                    t.hidden = !unDutyPersonnel
+                }
 
-                    return t
-                })
-            } else {
-                arr = this.sidebarRouters.map(t => {
-                    // 如果不是是值班人员账号 就显示调度任务查询列表
-                    if (t.children && t.children[0] && t.children[0].name == "OrderQuery") {
-                        t.hidden = false
-                    }
+                // 然后显示调度任务列表
+                if (t.children && t.children[0] && t.children[0].name == "OrderManagement") {
+                    t.hidden = unDutyPersonnel
+                }
 
-                    // 然后隐藏调度任务列表
-                    if (t.children && t.children[0] && t.children[0].name == "OrderManagement") {
-                        t.hidden = true
-                    }
+                // 然后显示调度任务列表
+                if (t.children && t.children[0] && t.children[0].name == "MyWorkbench") {
+                    t.hidden = hasMyView
+                }
 
-                    return t
-                })
-            }
+                return t
+            })
+
+            // if (this.$store.state.user.userInfo.dutyStatus == '1') {
+
+            //     arr = this.sidebarRouters.map(t => {
+            //         // 如果是值班人员账号 就隐藏调度任务查询列表
+            //         if (t.children && t.children[0] && t.children[0].name == "OrderQuery") {
+            //             t.hidden = true
+            //         }
+
+            //         // 然后显示调度任务列表
+            //         if (t.children && t.children[0] && t.children[0].name == "OrderManagement") {
+            //             t.hidden = false
+            //         }
+
+            //         return t
+            //     })
+            // } else {
+            //     arr = this.sidebarRouters.map(t => {
+            //         // 如果不是是值班人员账号 就显示调度任务查询列表
+            //         if (t.children && t.children[0] && t.children[0].name == "OrderQuery") {
+            //             t.hidden = false
+            //         }
+
+            //         // 然后隐藏调度任务列表
+            //         if (t.children && t.children[0] && t.children[0].name == "OrderManagement") {
+            //             t.hidden = true
+            //         }
+
+            //         return t
+            //     })
+            // }
+
 
 
             return arr
