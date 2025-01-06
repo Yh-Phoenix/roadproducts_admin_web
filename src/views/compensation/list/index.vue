@@ -757,12 +757,8 @@ export default {
       };
       this.currentDoc.new_fw.push(obj);
     },
-    _returnResDel(items) {
-      const obj = {
-        name: items.fileName || items.name || (items.response && items.response.data && items.response.data.fileName),
-        attachId: items.id || items.attachId || (items.response && items.response.data && items.response.data.id),
-      };
-      this.currentDoc.new_fw = this.currentDoc.new_fw.filter(item => item.attachId != obj.attachId)
+    _returnResDel(row) {
+      this.currentDoc.new_fw = this.currentDoc.new_fw.filter(item => item.id != row.id)
     },
 
     async showLegalDialog(row) {
@@ -793,6 +789,10 @@ export default {
 
     // 提交法务按钮
     submitLegal(row) {
+      if (this.currentDoc.new_fw.length == 0) {
+        this.$message.warning('请上传附件')
+        return
+      }
       let params = {
         id: this.currentId,
         submitLegalDept: 1,
