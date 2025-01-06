@@ -12,7 +12,7 @@ const Zzjy = () => import('./printComp/zzjy.vue')
 const Shjy = () => import('./printComp/shjy.vue')
 
 export default {
-  components: { Zzjy,Shjy },
+  components: { Zzjy, Shjy },
   data() {
     return {
       // 清障记事
@@ -70,20 +70,21 @@ export default {
     changePhoto(dataArr = []) {
 
       let flag = false
-
+      // 过滤掉视频的
+      let arr = dataArr.filter(t => t.type != 2)
       // 判断是否已经选中显示的图片
-      dataArr.map(t => {
+      arr.map(t => {
         if (t.isSelect == 1) {
           flag = true
         }
       })
 
       // 如果没有已选中的图片 那就默认显示第一张
-      if (!flag && dataArr[0]) {
-        dataArr[0].isSelect = 1
+      if (!flag && arr[0]) {
+        arr[0].isSelect = 1
       }
 
-      return dataArr.filter(t => t.isSelect == 1)
+      return arr.filter(t => t.isSelect == 1)
 
     },
 
@@ -217,12 +218,12 @@ export default {
 
 
       // 清障救援类型 1-自主救援、2-社会救援
-      if (this.info.rescueType==2) {
+      if (this.info.rescueType == 2) {
         this.compName = 'shjy'
       }
 
       this.loading = false
- 
+
 
     },
 
