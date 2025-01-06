@@ -254,6 +254,7 @@ export default {
 
         // 弹窗滚动翻页
         handleDiaScroll(e) {
+            if (this.fileUrl.split('.')[1] != 'pdf') return
             const scrollContainer = this.$refs.scrollDiaContainer;
             if (e.target.scrollTop === 0 && this.pageNum > 1) {
                 this.pageNum = this.pageNum - 1
