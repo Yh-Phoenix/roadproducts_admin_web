@@ -153,6 +153,7 @@
 
 
 
+
       <el-row style="padding: 0 25px 25px;" v-if="isHasPermi">
         <el-button type="primary" size="small" @click="moreFn">更多</el-button>
       </el-row>
@@ -188,6 +189,18 @@
         </span>
       </el-dialog>
 
+    </div>
+
+    <div class="card" v-if="ruleForm.paymentReturnRecord && ruleForm.paymentReturnRecord.length > 0">
+      <div class="title">退单说明</div>
+      <el-row style="padding: 0 25px 25px;">
+        <el-table border :data="ruleForm.paymentReturnRecord" >
+          <el-table-column prop="processTime" label="处理时间" align="center">
+          </el-table-column>
+          <el-table-column prop="systemMsg" label="回退说明" align="center">
+          </el-table-column>
+        </el-table>
+      </el-row>
     </div>
 
     <div class="card">
@@ -331,7 +344,7 @@ export default {
   components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
-      isHasPermi:false,
+      isHasPermi: false,
       // 更多按钮弹窗显示
       showMoreDialogVisible: false,
       // 上次缴费
@@ -731,6 +744,10 @@ export default {
       this.ruleForm.paymentCodeList?.map(t => {
         t.status = t.status == 1 ? true : false
       })
+
+      // 时间倒序排序 以最新时间为标准
+      this.ruleForm.paymentReturnRecord = this.ruleForm.paymentReturnRecord || []
+      this.ruleForm.paymentReturnRecord = this.ruleForm.paymentReturnRecord.reverse()
 
       if (this.ruleForm.jfzd && this.ruleForm.jfdd) {
         this.currentLawEnforcementAgency = this.ruleForm.jfzd + this.ruleForm.jfdd
