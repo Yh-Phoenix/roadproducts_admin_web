@@ -53,7 +53,7 @@ export default {
             let arr = this.sidebarRouters
             // 是否是值班人员账号
             let unDutyPersonnel = user.userInfo.dutyStatus == '1' ? true : false
-            let hasMyView = user.roles.includes('ztzh')
+            let hasMyView = (user.roles.includes('ztzh') || user.roles.includes('home')) ? true : false
 
 
             arr = this.sidebarRouters.map(t => {
