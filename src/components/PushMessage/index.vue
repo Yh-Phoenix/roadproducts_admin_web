@@ -44,7 +44,8 @@
                 </div>
 
                 <div class="bottom_bottom">
-                    <div>发送人:{{ t.content ? t.senderName : (t.fromUser && t.fromUser.nickname) ? t.fromUser.nickname : '' }}</div>
+                    <div>发送人:{{ t.content ? t.senderName : (t.fromUser && t.fromUser.nickname) ? t.fromUser.nickname :
+                    '' }}</div>
                     <div>系统提醒:{{ t.sendTime || t.updateTime || t.createTime }}</div>
                 </div>
 
@@ -147,13 +148,19 @@ export default {
                 router.push(`/allMessage/allMessage?id=${data.id}`)
             }
 
+           
+
             if (data.type == 4) {
                 router.push({
-                path:`/compensationManagement/paymentView`,
-                query:{
-                    id: data.businessId,
-                }
-            })
+                    name: `PaymentView`,
+                    params: {
+                        id: data.businessId,
+                    },
+                    query: {
+                        id: data.businessId,
+                    }
+                })
+
             }
 
             // 读完消息后去掉

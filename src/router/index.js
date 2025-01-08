@@ -122,6 +122,22 @@ export const constantRoutes = [
     ]
   },
 
+  // 赔补偿缴费页面-通过消息弹窗跳转 动态id改变
+  {
+    path: '/compensationManagement/paymentView/:id',
+    component: Layout,
+    redirect: 'details',
+    title: '缴费',
+    children: [
+      {
+        path: '/compensationManagement/paymentView/:id',
+        name: 'PaymentView',
+        title: '缴费',
+        component: () => import('@/views/compensation/progress/paymentView'),
+        props: true  // 如果你希望自动将路由参数作为 props 传递到组件中
+      },
+    ]
+  },
   // 赔补偿缴费页面
   {
     path: '/compensationManagement/paymentView',

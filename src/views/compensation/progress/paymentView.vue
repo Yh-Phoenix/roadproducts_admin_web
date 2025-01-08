@@ -194,7 +194,7 @@
     <div class="card" v-if="ruleForm.paymentReturnRecord && ruleForm.paymentReturnRecord.length > 0">
       <div class="title">退单说明</div>
       <el-row style="padding: 0 25px 25px;">
-        <el-table border :data="ruleForm.paymentReturnRecord" >
+        <el-table border :data="ruleForm.paymentReturnRecord">
           <el-table-column prop="processTime" label="处理时间" align="center">
           </el-table-column>
           <el-table-column prop="systemMsg" label="回退说明" align="center">
@@ -341,6 +341,13 @@ import pdf from 'vue-pdf'
 const newPjfyj = () => import("../components/fileUploadComp/pjfyj.vue");
 
 export default {
+  // 如果是通过动态路由跳转过来的 需要检测id是否一致 (点消息弹窗跳进来)
+  beforeRouteUpdate(to, from,next) {
+    if (to.query.id !== from.query.id) {
+      this.getData();
+    }
+    next();
+  },
   components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
@@ -479,8 +486,6 @@ export default {
       this.isHasPermi = true
     }
   },
-
-
   methods: {
 
     // 提交更多按钮弹窗金额
