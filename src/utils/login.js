@@ -4,8 +4,10 @@ import { getCodeImg, getPublicKey } from "@/api/login";
 import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
 import store from "../store";
 import router from "../router";
+import { setToken } from '@/utils/auth'
+import { passwordFreeLogin } from '@/api/login'
 
-export const login = ({ isLookDataAccount,queryUserName}) => {
+export const login = ({ isLookDataAccount, queryUserName }) => {
     // 点记住密码存储 密码
     // Cookies.set("username", '大屏演示', { expires: 120 });
     // Cookies.set("rememberPassword", 'Szjk@2024@', { expires: 120, });
@@ -34,10 +36,18 @@ export const login = ({ isLookDataAccount,queryUserName}) => {
             currentUserName = '列表演示'
         }
         if (queryUserName) {
-            currentUserName = queryUserName
-            // 用万能密码
-            currentPassWord = 'Rtp2pAoHzkp3BuzqagUESiIGHNWScsHz,'
+            // 如果传了账号过来 就需要走免密码登录接口
+            passwordFreeLogin({
+                username: queryUserName
+            }).then(res => {
+                setToken(res.data.access_token)
+                store.commit('SET_TOKEN', res.data.access_token)
+                // 跳转首页
+                router.push({ path: "/" }).catch(() => { });
+            })
+            return
         }
+
         // 获取公钥
         getPublicKey().then(res => {
             const encryptor = new JSEncrypt();

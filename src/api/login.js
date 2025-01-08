@@ -1,5 +1,14 @@
 import request from '@/utils/request'
 
+// 免密登录
+export function passwordFreeLogin(data) {
+  return request({
+    url: '/passwordFreeLogin',
+    method: 'post',
+    data
+  })
+}
+
 // 登录方法
 export function login(username, password, code, uuid) {
   const data = {
