@@ -126,8 +126,9 @@
                                     }} 元
                                 </span> -->
                                 <span v-if="currentCostList[index] && currentCostList[index].exceedingKm">
-                                    超出基价费用： {{ currentCostList[index].exceedingKm }} × {{ currentCostList[index].pricePerKilometer || 10
-                                    }}= {{ currentCostList[index].exceedingMileageFee }} 元
+                                    超出基价费用： {{ currentCostList[index].exceedingKm }} × {{
+            currentCostList[index].pricePerKilometer || 10
+        }}= {{ currentCostList[index].exceedingMileageFee }} 元
                                 </span>
                                 <span> {{ currentCostList[index] && currentCostList[index].weatherType == 4 ?
             '积雪天（夜间）上浮20%' :
@@ -353,7 +354,7 @@ export default {
                     this.detailInfo.rescueCostList?.map(t => {
                         if (item.rescuedWreckerNumber == t.carOwnerPlate) {
                             getCalculateCosts(t).then(res => {
-                                this.currentCostList.push({ ...t, ...res.data })
+                                this.currentCostList.push({ ...t, ...res.data, totalCost: t.totalCost }) //由于这个接口计算没有考虑空驶费用为0的 所以还是用rescueCostList的总费用
                             })
                         }
                     })
