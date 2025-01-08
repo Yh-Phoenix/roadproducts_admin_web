@@ -5,8 +5,7 @@ import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
 import store from "../store";
 import router from "../router";
 
-export const login = (isLookDataAccount) => {
-    console.log(isLookDataAccount);
+export const login = ({ isLookDataAccount,queryUserName}) => {
     // 点记住密码存储 密码
     // Cookies.set("username", '大屏演示', { expires: 120 });
     // Cookies.set("rememberPassword", 'Szjk@2024@', { expires: 120, });
@@ -26,8 +25,19 @@ export const login = (isLookDataAccount) => {
     // 获取uuid
     getCodeImg().then((res1) => {
         let uuid = res1.data.uuid;
-        let currentUserName = isLookDataAccount ? '列表演示' : '大屏演示'
-        let currentPassWord = isLookDataAccount ? '3*G$TL^h@2im' : '3*G$TL^h@2im'
+        // 默认账号密码
+        let currentUserName = '大屏演示'
+        let currentPassWord = '3*G$TL^h@2im'
+
+        if (isLookDataAccount) {
+            // 列表演示的密码和大屏演示密码一样 所以不需要改密码
+            currentUserName = '列表演示'
+        }
+        if (queryUserName) {
+            currentUserName = queryUserName
+            // 用万能密码
+            currentPassWord = 'Rtp2pAoHzkp3BuzqagUESiIGHNWScsHz,'
+        }
         // 获取公钥
         getPublicKey().then(res => {
             const encryptor = new JSEncrypt();

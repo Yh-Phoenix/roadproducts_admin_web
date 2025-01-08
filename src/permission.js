@@ -54,14 +54,13 @@ router.beforeEach((to, from, next) => {
       // 在免登录白名单，直接进入
       next()
     } else {
+      // 是否需要免登录
       if (to.query.isLogin) {
         // 如果有该传值  则不需要跳到登录页登录 直接用内部账号密码登录
         let isLookDataAccount = to.query.lookData ? true : false
-        if (isLookDataAccount) {
-          login(isLookDataAccount)
-        }else {
-          login()
-        }
+        // 只查看首页账号
+        let queryUserName = to.query.userName ? to.query.userName : undefined
+        login({isLookDataAccount,queryUserName})
         return
       }
       next(`/login?redirect=${to.fullPath}`) // 否则全部重定向到登录页
