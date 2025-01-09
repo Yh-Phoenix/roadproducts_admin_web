@@ -558,6 +558,7 @@ export default {
             if (data.code) {
                 this.$message.success('退单成功')
                 this.fallbackDialog = false
+                this.getData()
             }
 
         },
