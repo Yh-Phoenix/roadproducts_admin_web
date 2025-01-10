@@ -3,8 +3,8 @@
 
         <el-row style="margin:15px 0 ;">
             <el-select @change="changeCompany" v-model="companyName" clearable placeholder="请选择公司">
-                <el-option v-for="item in selectData" :key="item.gsName" :label="item.gsName"
-                    :value="item.gsName"></el-option>
+                <el-option v-for="item in selectData" :key="item.companyName" :label="item.companyName"
+                    :value="item.companyName"></el-option>
             </el-select>
             <el-button style="float: right;" type="primary" @click="handleExcel()">导出</el-button>
             <el-button style="float: right;margin-right: 20px;" type="primary"
@@ -12,29 +12,35 @@
         </el-row>
         <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="800" :columns="columns"
             class="mytable-scrollbar" :data="table.datas">
-            gsName
 
-            <template #gsName="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.gsName }}</span>
+            <template #companyName="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.companyName
+                    }}</span>
             </template>
-            <template #ddNum="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.ddNum }}</span>
+            <template #ddDeptCount="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.ddDeptCount
+                    }}</span>
             </template>
-            <template #lbNum="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.lbNum }}</span>
+            <template #ddPersonCount="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.ddPersonCount
+                    }}</span>
             </template>
-            <template #zdNum="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.zdNum }}</span>
+            <template #xcDeptCount="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.xcDeptCount
+                    }}</span>
             </template>
-            <template #zdzbNum="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.zdzbNum }}</span>
+            <template #xcPersonCount="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.xcPersonCount
+                    }}</span>
             </template>
             <template #qzDeptCount="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.qzDeptCount }}</span>
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.qzDeptCount
+                    }}</span>
             </template>
 
-            <template #qzNum="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.gsName) ? '800' : '' }">{{ row.qzNum }}</span>
+            <template #qzPersonCount="{ row }">
+                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.qzPersonCount
+                    }}</span>
             </template>
 
 
@@ -70,32 +76,32 @@ export default {
                 },
                 {
                     title: "公司名称",
-                    field: "gsName",
-                    slots: { default: 'gsName' },
+                    field: "companyName",
+                    slots: { default: 'companyName' },
                     align: "center",
                 },
                 {
                     title: "路网运行保障部/大队数",
-                    field: "ddNum",
-                    slots: { default: 'ddNum' },
+                    field: "ddDeptCount",
+                    slots: { default: 'ddDeptCount' },
                     align: "center",
                 },
                 {
                     title: "路保大队/部在编人员",
-                    slots: { default: 'lbNum' },
-                    field: "lbNum",
+                    slots: { default: 'ddPersonCount' },
+                    field: "ddPersonCount",
                     align: "center",
                 },
                 {
                     title: "路网运行保障队数",
-                    field: "zdNum",
-                    slots: { default: 'zdNum' },
+                    field: "xcDeptCount",
+                    slots: { default: 'xcDeptCount' },
                     align: "center",
                 },
                 {
                     title: "中队在编人员",
-                    field: "zdzbNum",
-                    slots: { default: 'zdzbNum' },
+                    field: "xcPersonCount",
+                    slots: { default: 'xcPersonCount' },
                     align: "center",
                 },
                 {
@@ -106,8 +112,8 @@ export default {
                 },
                 {
                     title: "在编清障人员",
-                    field: "qzNum",
-                    slots: { default: 'qzNum' },
+                    field: "qzPersonCount",
+                    slots: { default: 'qzPersonCount' },
                     align: "center",
                 },
                 {
@@ -122,345 +128,345 @@ export default {
                 datas: [
                     {
                         seq: 1,
-                        gsName: '大同公司',
-                        ddNum: 1,
-                        lbNum: 21,
-                        zdNum: 13,
-                        zdzbNum: 191,
+                        companyName: '大同公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 21,
+                        xcDeptCount: 13,
+                        xcPersonCount: 191,
                         qzDeptCount: 0,
-                        qzNum: 79,
+                        qzPersonCount: 79,
                         id: 10030
                     },
                     {
                         seq: 2,
-                        gsName: '朔州公司',
-                        ddNum: 1,
-                        lbNum: 7,
-                        zdNum: 7,
-                        zdzbNum: 120,
+                        companyName: '朔州公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 7,
+                        xcDeptCount: 7,
+                        xcPersonCount: 120,
                         qzDeptCount: 0,
-                        qzNum: 25,
+                        qzPersonCount: 25,
                         id: 10031
 
                     },
                     {
                         seq: 3,
-                        gsName: '忻州公司',
-                        ddNum: 1,
-                        lbNum: 4,
-                        zdNum: 10,
-                        zdzbNum: 216,
+                        companyName: '忻州公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 4,
+                        xcDeptCount: 10,
+                        xcPersonCount: 216,
                         qzDeptCount: 0,
-                        qzNum: 49,
+                        qzPersonCount: 49,
                         id: 10008
                     },
                     {
                         seq: 4,
-                        gsName: '吕梁北公司',
-                        ddNum: 1,
-                        lbNum: 5,
-                        zdNum: 6,
-                        zdzbNum: 76,
+                        companyName: '吕梁北公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 5,
+                        xcDeptCount: 6,
+                        xcPersonCount: 76,
                         qzDeptCount: 0,
-                        qzNum: 10,
+                        qzPersonCount: 10,
                         id: 10032
                     },
                     {
                         seq: 5,
-                        gsName: '吕梁南公司',
-                        ddNum: 1,
-                        lbNum: 7,
-                        zdNum: 3,
-                        zdzbNum: 71,
+                        companyName: '吕梁南公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 7,
+                        xcDeptCount: 3,
+                        xcPersonCount: 71,
                         qzDeptCount: 0,
-                        qzNum: 9,
+                        qzPersonCount: 9,
                         id: 10033
                     },
                     {
                         seq: 6,
-                        gsName: '中部公司',
-                        ddNum: 1,
-                        lbNum: 25,
-                        zdNum: 11,
-                        zdzbNum: 155,
+                        companyName: '中部公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 25,
+                        xcDeptCount: 11,
+                        xcPersonCount: 155,
                         qzDeptCount: 0,
-                        qzNum: 22,
+                        qzPersonCount: 22,
                         id: 10002
                     },
                     {
                         seq: 7,
-                        gsName: '太旧公司',
-                        ddNum: 1,
-                        lbNum: 8,
-                        zdNum: 7,
-                        zdzbNum: 138,
+                        companyName: '太旧公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 8,
+                        xcDeptCount: 7,
+                        xcPersonCount: 138,
                         qzDeptCount: 0,
-                        qzNum: 0,
+                        qzPersonCount: 0,
                         id: 10034
                     },
                     {
                         seq: 8,
-                        gsName: '临汾北公司',
-                        ddNum: 1,
-                        lbNum: 5,
-                        zdNum: 5,
-                        zdzbNum: 62,
+                        companyName: '临汾北公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 5,
+                        xcDeptCount: 5,
+                        xcPersonCount: 62,
                         qzDeptCount: 0,
-                        qzNum: 6,
+                        qzPersonCount: 6,
                         id: 10035
                     },
                     {
                         seq: 9,
-                        gsName: '临汾南公司',
-                        ddNum: 1,
-                        lbNum: 6,
-                        zdNum: 5,
-                        zdzbNum: 62,
+                        companyName: '临汾南公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 6,
+                        xcDeptCount: 5,
+                        xcPersonCount: 62,
                         qzDeptCount: 0,
-                        qzNum: 20,
+                        qzPersonCount: 20,
                         id: 10036
                     },
                     {
                         seq: 10,
-                        gsName: '长治公司',
-                        ddNum: 1,
-                        lbNum: 5,
-                        zdNum: 5,
-                        zdzbNum: 84,
+                        companyName: '长治公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 5,
+                        xcDeptCount: 5,
+                        xcPersonCount: 84,
                         qzDeptCount: 0,
-                        qzNum: 15,
+                        qzPersonCount: 15,
                         id: 203
                     },
                     {
                         seq: 11,
-                        gsName: '晋城公司',
-                        ddNum: 1,
-                        lbNum: 6,
-                        zdNum: 6,
-                        zdzbNum: 81,
+                        companyName: '晋城公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 6,
+                        xcDeptCount: 6,
+                        xcPersonCount: 81,
                         qzDeptCount: 0,
-                        qzNum: 19,
+                        qzPersonCount: 19,
                         id: 10038
                     },
                     {
                         seq: 12,
-                        gsName: '运城公司',
-                        ddNum: 1,
-                        lbNum: 6,
-                        zdNum: 13,
-                        zdzbNum: 244,
+                        companyName: '运城公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 6,
+                        xcDeptCount: 13,
+                        xcPersonCount: 244,
                         qzDeptCount: 0,
-                        qzNum: 40,
+                        qzPersonCount: 40,
                         id: 10040
                     },
                     {
-                        gsName: '小计',
-                        ddNum: 12,
-                        lbNum: 105,
-                        zdNum: 91,
-                        zdzbNum: 1500,
+                        companyName: '小计',
+                        ddDeptCount: 12,
+                        ddPersonCount: 105,
+                        xcDeptCount: 91,
+                        xcPersonCount: 1500,
                         qzDeptCount: 0,
-                        qzNum: 294,
+                        qzPersonCount: 294,
                         type: 2,
                         id: 'xj1'
                     },
 
                     {
                         seq: 1,
-                        gsName: '高速股份榆和公司',
-                        ddNum: 1,
-                        lbNum: 1,
-                        zdNum: 2,
-                        zdzbNum: 26,
+                        companyName: '高速股份榆和公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 1,
+                        xcDeptCount: 2,
+                        xcPersonCount: 26,
                         qzDeptCount: 0,
-                        qzNum: 0,
+                        qzPersonCount: 0,
                         id: 10191
                     },
                     {
                         seq: 2,
-                        gsName: '高速股份平榆公司',
-                        ddNum: 1,
-                        lbNum: 18,
-                        zdNum: 0,
-                        zdzbNum: 0,
+                        companyName: '高速股份平榆公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 18,
+                        xcDeptCount: 0,
+                        xcPersonCount: 0,
                         qzDeptCount: 0,
-                        qzNum: 4,
+                        qzPersonCount: 4,
                         id: 10216
                     },
                     {
                         seq: 3,
-                        gsName: '路桥集团太佳东公司',
-                        ddNum: 1,
-                        lbNum: 5,
-                        zdNum: 2,
-                        zdzbNum: 31,
+                        companyName: '路桥集团太佳东公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 5,
+                        xcDeptCount: 2,
+                        xcPersonCount: 31,
                         qzDeptCount: 0,
-                        qzNum: 9,
+                        qzPersonCount: 9,
                         id: 10193
                     },
                     {
                         seq: 4,
-                        gsName: '路桥集团运营公司',
-                        ddNum: 1,
-                        lbNum: 11,
-                        zdNum: 0,
-                        zdzbNum: 0,
+                        companyName: '路桥集团运营公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 11,
+                        xcDeptCount: 0,
+                        xcPersonCount: 0,
                         qzDeptCount: 0,
-                        qzNum: 3,
+                        qzPersonCount: 3,
                         id: 10202
                     },
                     {
                         seq: 5,
-                        gsName: '路桥集团阳蟒公司',
-                        ddNum: 0,
-                        lbNum: 0,
-                        zdNum: 1,
-                        zdzbNum: 8,
+                        companyName: '路桥集团阳蟒公司',
+                        ddDeptCount: 0,
+                        ddPersonCount: 0,
+                        xcDeptCount: 1,
+                        xcPersonCount: 8,
                         qzDeptCount: 0,
-                        qzNum: 11,
+                        qzPersonCount: 11,
                         id: 10200
                     },
                     {
                         seq: 13,
-                        gsName: '路桥隰吉公司',
-                        ddNum: 0,
-                        lbNum: 0,
-                        zdNum: 4,
-                        zdzbNum: 19,
+                        companyName: '路桥隰吉公司',
+                        ddDeptCount: 0,
+                        ddPersonCount: 0,
+                        xcDeptCount: 4,
+                        xcPersonCount: 19,
                         qzDeptCount: 0,
-                        qzNum: 7,
+                        qzPersonCount: 7,
                         id: 10197
                     },
                     // {
                     //     seq: 7,
-                    //     gsName: '路桥离隰公司',
-                    //     ddNum: 0,
-                    //     lbNum: 0,
-                    //     zdNum: 2,
-                    //     zdzbNum: 0,
+                    //     companyName: '路桥离隰公司',
+                    //     ddDeptCount: 0,
+                    //     ddPersonCount: 0,
+                    //     xcDeptCount: 2,
+                    //     xcPersonCount: 0,
                     //     qzDeptCount: 0,
-                    //     qzNum: 0,
+                    //     qzPersonCount: 0,
                     //     id: 10270
                     // },
                     {
                         seq: 8,
-                        gsName: '交投集团晋焦公司',
-                        ddNum: 1,
-                        lbNum: 22,
-                        zdNum: 0,
-                        zdzbNum: 0,
+                        companyName: '交投集团晋焦公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 22,
+                        xcDeptCount: 0,
+                        xcPersonCount: 0,
                         qzDeptCount: 0,
-                        qzNum: 17,
+                        qzPersonCount: 17,
                         id: 10207
                     },
                     {
                         seq: 9,
-                        gsName: '交投集团忻阜公司',
-                        ddNum: 1,
-                        lbNum: 9,
-                        zdNum: 3,
-                        zdzbNum: 56,
+                        companyName: '交投集团忻阜公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 9,
+                        xcDeptCount: 3,
+                        xcPersonCount: 56,
                         qzDeptCount: 0,
-                        qzNum: 7,
+                        qzPersonCount: 7,
                         id: 10209
                     },
                     {
                         seq: 10,
-                        gsName: '交投集团长晋公司',
-                        ddNum: 1,
-                        lbNum: 14,
-                        zdNum: 2,
-                        zdzbNum: 24,
+                        companyName: '交投集团长晋公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 14,
+                        xcDeptCount: 2,
+                        xcPersonCount: 24,
                         qzDeptCount: 0,
-                        qzNum: 19,
+                        qzPersonCount: 19,
                         id: 10205
                     },
                     {
                         seq: 11,
-                        gsName: '交投集团高新公司',
-                        ddNum: 1,
-                        lbNum: 13,
-                        zdNum: 0,
-                        zdzbNum: 0,
+                        companyName: '交投集团高新公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 13,
+                        xcDeptCount: 0,
+                        xcPersonCount: 0,
                         qzDeptCount: 0,
-                        qzNum: 10,
+                        qzPersonCount: 10,
                         id: 10214
                     },
                     {
                         seq: 12,
-                        gsName: '交投集团太长公司',
-                        ddNum: 1,
-                        lbNum: 9,
-                        zdNum: 3,
-                        zdzbNum: 59,
+                        companyName: '交投集团太长公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 9,
+                        xcDeptCount: 3,
+                        xcPersonCount: 59,
                         qzDeptCount: 0,
-                        qzNum: 21,
+                        qzPersonCount: 21,
                         id: 10149
                     },
                     {
                         seq: 13,
-                        gsName: '交投黎霍公司',
-                        ddNum: 1,
-                        lbNum: 0,
-                        zdNum: 2,
-                        zdzbNum: 0,
+                        companyName: '交投黎霍公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 0,
+                        xcDeptCount: 2,
+                        xcPersonCount: 0,
                         qzDeptCount: 0,
-                        qzNum: 0,
+                        qzPersonCount: 0,
                         id: 10283
                     },
                     {
                         seq: 14,
-                        gsName: '高速集团吕梁环城公司',
-                        ddNum: 1,
-                        lbNum: 12,
-                        zdNum: 0,
-                        zdzbNum: 0,
+                        companyName: '高速集团吕梁环城公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 12,
+                        xcDeptCount: 0,
+                        xcPersonCount: 0,
                         qzDeptCount: 0,
-                        qzNum: 0,
+                        qzPersonCount: 0,
                         id: 10248
                     },
                     {
                         seq: 15,
-                        gsName: '高速集团朔神公司',
-                        ddNum: 0,
-                        lbNum: 0,
-                        zdNum: 1,
-                        zdzbNum: 8,
+                        companyName: '高速集团朔神公司',
+                        ddDeptCount: 0,
+                        ddPersonCount: 0,
+                        xcDeptCount: 1,
+                        xcPersonCount: 8,
                         qzDeptCount: 0,
-                        qzNum: 8,
+                        qzPersonCount: 8,
                         id: 10247
                     },
                     {
                         seq: 16,
-                        gsName: '高速集团大成公司',
-                        ddNum: 1,
-                        lbNum: 11,
-                        zdNum: 0,
-                        zdzbNum: 0,
+                        companyName: '高速集团大成公司',
+                        ddDeptCount: 1,
+                        ddPersonCount: 11,
+                        xcDeptCount: 0,
+                        xcPersonCount: 0,
                         qzDeptCount: 0,
-                        qzNum: 4,
+                        qzPersonCount: 4,
                         id: 10189
                     },
                     {
-                        gsName: '小计',
-                        ddNum: 12,
-                        lbNum: 125,
-                        zdNum: 20,
-                        zdzbNum: 231,
+                        companyName: '小计',
+                        ddDeptCount: 12,
+                        ddPersonCount: 125,
+                        xcDeptCount: 20,
+                        xcPersonCount: 231,
                         qzDeptCount: 0,
-                        qzNum: 120,
+                        qzPersonCount: 120,
                         type: 2,
                         id: 'xj2'
 
                     },
                     {
-                        gsName: '合计',
-                        ddNum: 24,
-                        lbNum: 230,
-                        zdNum: 111,
-                        zdzbNum: 1731,
+                        companyName: '合计',
+                        ddDeptCount: 24,
+                        ddPersonCount: 230,
+                        xcDeptCount: 111,
+                        xcPersonCount: 1731,
                         qzDeptCount: 0,
-                        qzNum: 414,
+                        qzPersonCount: 414,
                         type: 2,
                         id: 'hj'
                     },
@@ -479,31 +485,42 @@ export default {
 
     mounted() {
 
-        let num = 0
+
         statCompanyInfo({}).then(res => {
-            this.table.datas.map(t => {
+            let newObj = {}
+            this.table.datas = this.table.datas.map(t => {
                 res.data.map(item => {
                     if (t.id == item.companyId) {
-                        t.qzDeptCount = item.qzDeptCount
+                        newObj = this.setData(item)
+                        t = { ...t, ...newObj }
                     }
                     // "还贷性小计"
                     if (t.id == 'xj1' && item.companyName == '还贷性小计') {
-                        t.qzDeptCount = item.qzDeptCount
-                        num += item.qzDeptCount
+                        newObj = this.setData(item)
+                        t = { ...t, ...newObj }
                     }
 
                     // "经营性小计"
                     if (t.id == 'xj2' && item.companyName == '经营性小计') {
-                        t.qzDeptCount = item.qzDeptCount
-                        num += item.qzDeptCount
+                        newObj = this.setData(item)
+                        t = { ...t, ...newObj }
+                    }
+
+                    if (t.id == 'hj') {
+                        let xj1 = this.table.datas.find(e => e.id == 'xj1')
+                        let xj2 = this.table.datas.find(e => e.id == 'xj2')
+                        newObj = this.setTotal(xj1, xj2)
+                        t = { ...t, ...newObj }
                     }
                 })
+                return t
             })
 
 
         }).then(res => {
             // 总计 清障救援队/中心数
-            this.table.datas[this.table.datas.length - 1].qzDeptCount = num
+            // this.table.datas[this.table.datas.length - 1].qzDeptCount = 0
+            // 计算总计
             this.selectData = this.table.datas.filter(t => t.type != 2)
 
             this.datas2 = deepCopy(this.table.datas)
@@ -512,7 +529,7 @@ export default {
             // 判断登录账号的公司
             this.selectData.map(t => {
                 if (t.id == this.$store.getters.userInfo.companyId) {
-                    this.companyName = t.gsName
+                    this.companyName = t.companyName
                     this.changeCompany(this.companyName)
                 }
             })
@@ -528,17 +545,41 @@ export default {
     },
 
     methods: {
+        setTotal(xj1, xj2) {
+            let newObj = {
+                ddDeptCount: xj1.ddDeptCount + xj2.ddDeptCount,
+                ddPersonCount: xj1.ddPersonCount + xj2.ddPersonCount,
+                xcDeptCount: xj1.xcDeptCount + xj2.xcDeptCount,
+                xcPersonCount: xj1.xcPersonCount + xj2.xcPersonCount,
+                qzDeptCount: xj1.qzDeptCount + xj2.qzDeptCount,
+                qzPersonCount: xj1.qzPersonCount + xj2.qzPersonCount,
+            }
+            return newObj
+        },
+
+        setData(obj) {
+            let newObj = {
+                ddDeptCount: obj.ddDeptCount,
+                ddPersonCount: obj.ddPersonCount,
+                xcDeptCount: obj.xcDeptCount,
+                xcPersonCount: obj.xcPersonCount,
+                qzDeptCount: obj.qzDeptCount,
+                qzPersonCount: obj.qzPersonCount,
+            }
+            return newObj
+        },
+
         handleExcel() {
             this.loading = true
             // 表头对应关系（因为数据中的key是英文，想要导出的表头是中文的话，需要将中文和英文做对应）
             const headers = {
                 序号: "seq",
-                公司名称: "gsName",
-                路网运行保障大队数: "ddNum",
-                '路保大队/部在编人员': "lbNum",
-                路网运行保障中队数: "zdNum",
-                中队在编人员: "zdzbNum",
-                在编清障人员: "qzNum",
+                公司名称: "companyName",
+                路网运行保障大队数: "ddDeptCount",
+                '路保大队/部在编人员': "ddPersonCount",
+                路网运行保障中队数: "xcDeptCount",
+                中队在编人员: "xcPersonCount",
+                在编清障人员: "qzPersonCount",
             };
             // 懒加载
             let name = this.companyName ? this.companyName : '全部公司'
@@ -568,8 +609,8 @@ export default {
             });
         },
         detailsView(row) {
-            // let companyDesc = row.gsName.split('集团')[row.gsName.split('集团').length-1]
-            // console.log(row.gsName.split('集团'));
+            // let companyDesc = row.companyName.split('集团')[row.companyName.split('集团').length-1]
+            // console.log(row.companyName.split('集团'));
             this.$router.push({
                 path: '/organizationManagement/organizational/informationDetails',
                 query: {
@@ -586,7 +627,7 @@ export default {
                 return
             }
             // console.log(this.datas2);
-            this.table.datas = [deepCopy(this.datas2.find(t => t.gsName == e))]
+            this.table.datas = [deepCopy(this.datas2.find(t => t.companyName == e))]
             this.table.datas[0].seq = 1
         }
     },
