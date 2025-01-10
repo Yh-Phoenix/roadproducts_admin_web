@@ -14,32 +14,32 @@
             class="mytable-scrollbar" :data="table.datas">
 
             <template #companyName="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.companyName
+                <span :style="{ fontWeight: !row.companyId ? '800' : '' }">{{ row.companyName
                     }}</span>
             </template>
             <template #ddDeptCount="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.ddDeptCount
+                <span :style="{ fontWeight: !row.companyId ? '800' : '' }">{{ row.ddDeptCount
                     }}</span>
             </template>
             <template #ddPersonCount="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.ddPersonCount
+                <span :style="{ fontWeight: !row.companyId ? '800' : '' }">{{ row.ddPersonCount
                     }}</span>
             </template>
             <template #xcDeptCount="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.xcDeptCount
+                <span :style="{ fontWeight: !row.companyId ? '800' : '' }">{{ row.xcDeptCount
                     }}</span>
             </template>
             <template #xcPersonCount="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.xcPersonCount
+                <span :style="{ fontWeight: !row.companyId ? '800' : '' }">{{ row.xcPersonCount
                     }}</span>
             </template>
             <template #qzDeptCount="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.qzDeptCount
+                <span :style="{ fontWeight: !row.companyId ? '800' : '' }">{{ row.qzDeptCount
                     }}</span>
             </template>
 
             <template #qzPersonCount="{ row }">
-                <span :style="{ fontWeight: ['小计', '合计'].includes(row.companyName) ? '800' : '' }">{{ row.qzPersonCount
+                <span :style="{ fontWeight:  !row.companyId ? '800' : '' }">{{ row.qzPersonCount
                     }}</span>
             </template>
 

@@ -974,7 +974,18 @@ export default {
       this.xcryList = res.rows;
     },
 
-
+    setSandler(str) {
+      const maxSafeIntegerLength = String(Number.MAX_SAFE_INTEGER).length;
+      return str.split(',').map(t => {
+        // 根据 Number.MAX_SAFE_INTEGER 的长度判断
+        if (t.length > maxSafeIntegerLength) {
+          //一般超过15位就用BigInt
+          return BigInt(t).toString();  // 超过安全范围，使用 BigInt
+        } else {
+          return Number(t);   // 否则使用 Number
+        }
+      });
+    },
 
     // 获取数据
     async getEditData() {
@@ -1020,11 +1031,11 @@ export default {
           });
         });
       }
-
+      // this.setSandler(res.data.patrolUserId)
       // 巡查人员是字符串 需要处理成数组
       res.data.patrolUserId = res.data.patrolUserId
-        ? res.data.patrolUserId.split(",").map((t) => Number(t))
-        : [];
+      ? this.setSandler(res.data.patrolUserId)
+      : [];
       // 巡查趟次名称
       res.data.patrolTimesName = res.data.patrolTimesName
         ? res.data.patrolTimesName.split(",")
