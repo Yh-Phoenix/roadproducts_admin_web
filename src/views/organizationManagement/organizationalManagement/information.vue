@@ -50,7 +50,7 @@
 
             <template #option="{ row }">
 
-                <span @click="detailsView(row)" style="cursor: pointer;color: #189dfe;">详情</span>
+                <span v-if="row.companyId" @click="detailsView(row)" style="cursor: pointer;color: #189dfe;">详情</span>
 
             </template>
         </vxe-grid>
@@ -533,7 +533,7 @@ export default {
             this.$router.push({
                 path: '/organizationManagement/organizational/informationDetails',
                 query: {
-                    companyId: row.id
+                    companyId: row.companyId
                 }
             })
         },
@@ -553,6 +553,7 @@ export default {
             this.selectData = this.table.datas.filter(t => t.companyId)
 
             this.datas2 = this.table.datas.map(t=>t)
+
 
 
             // 判断登录账号的公司
