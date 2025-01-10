@@ -595,7 +595,7 @@ export default {
         },
         // 导出机构信息
         handleOrgExcel() {
-            this.download('/orgManager/count/patrolDeptExport', {}, `机构信息_${new Date().getTime()}.xlsx`)
+            this.download('/orgManager/count/statCompanyInfoExport', {}, `机构信息_${new Date().getTime()}.xlsx`)
         },
         // 该方法负责将数组转化成二维数组
         formatJson(headers, rows) {
