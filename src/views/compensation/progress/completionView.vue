@@ -158,7 +158,7 @@
                         <div class="doc_label">
                             <!-- 2024-11-15 自行恢复文书都改成非必填 -->
                             <span
-                                :class="{ 'required': (ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd', 'new_hftzd1','new_wts'].includes(row.code) }">{{
+                                :class="{ 'required': ((ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd1','new_wts'].includes(row.code)) || ((ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3  &&ruleForm.compensationMethodChild == 2))&&['new_hftzd', 'new_hftzd1'].includes(row.code)) }">{{
         row.label }}</span>
                         </div>
                     </template>
@@ -950,7 +950,8 @@ export default {
         verifySub() {
             let flag = true
             // 非必填的文书
-            let arr = ['new_hftzd', 'new_hftzd1','new_wts']
+            // let arr = ['new_hftzd', 'new_hftzd1','new_wts']
+            let arr = ['new_wts']
             this.currentDocList.map(t => {
                 if (t.state == 0 && !arr.includes(t.code)) {
                     flag = false
@@ -1008,6 +1009,8 @@ export default {
                 return
             }
 
+            console.log(1111);
+            return
             // 如果没上传恢复通知单 就不需要验收 
             let isAcceptance = undefined
             if (status == 1) {

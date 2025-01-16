@@ -107,6 +107,11 @@
               </el-table-column>
             </el-table>
           </el-col>
+          <el-col :span="24" style="display: flex;align-items: center;margin-top: 20px;">
+            <div style="margin-right: 20px;">发票照片</div>
+            <upload @returnRes="uploadImg" @returnResDel="removeImg" :filesList="t.invoicePhotoList"
+              :Index="Number(t.paymentCode)" :isChange="true" :objParams="{ newStyle: true, atmLimit: 1 }"></upload>
+          </el-col>
         </el-row>
       </div>
       <el-row style="padding: 0 25px 25px;">
@@ -328,6 +333,7 @@ import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
 import { submitDoc, changePaymentCodeStatus, pushPaymentCompleted } from '@/api/compensation/fileUpload';
+import upload from "@/components/upload/upload";
 import moment from 'moment';
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -342,16 +348,16 @@ const newPjfyj = () => import("../components/fileUploadComp/pjfyj.vue");
 
 export default {
   // 如果是通过动态路由跳转过来的 需要检测id是否一致 (点消息弹窗跳进来)
-  beforeRouteUpdate(to, from,next) {
+  beforeRouteUpdate(to, from, next) {
     if (to.query.id !== from.query.id) {
       this.getData();
     }
     next();
   },
-  components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
+  components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
   data() {
     return {
-      isHasPermi: false,
+      isHasPermi: true,
       // 更多按钮弹窗显示
       showMoreDialogVisible: false,
       // 上次缴费
@@ -487,7 +493,36 @@ export default {
     }
   },
   methods: {
-
+    // 提交发票照片
+    async uploadImg(e) {
+      let obj = this.ruleForm.paymentCodeList.find(t => t.paymentCode == e.Index)
+      obj.invoicePhotoList = [{
+        id: e.id,
+        fileUrl: e.fileUrl,
+        url: process.env.VUE_APP_BASE_API + e.fileUrl
+      }]
+      const res = await changePaymentCodeStatus({...obj,status: obj.status?1:0}, this.ruleForm.id)
+      if (res.code == 200) {
+        this.$message.success('上传成功')
+      } else {
+        this.$message.error('上传失败')
+        this.ruleForm.paymentCodeList.forEach((item) => {
+          if (item.paymentCode == e.Index) {
+            item.invoicePhotoList = []
+          }
+        })
+      }
+    },
+    async removeImg(e) {
+      let obj = this.ruleForm.paymentCodeList.find(t => t.paymentCode == e.Index)
+      obj.invoicePhotoList = []
+      const res = await changePaymentCodeStatus({...obj,status: obj.status?1:0}, this.ruleForm.id)
+      if(res.code == 200){
+        this.$message.success('删除成功')
+      }else{
+        this.$message.error('删除失败')
+      }
+    },
     // 提交更多按钮弹窗金额
     submitMoreAmount() {
       try {
@@ -522,15 +557,22 @@ export default {
           type: 'warning',
         }).then(res => {
           // 如果推送给执法局接口报错了  就不需要再调我们这边环境的接口
-          pushPaymentCompleted({ gdbh: this.ruleForm.id, jkm: item.paymentCode }).then(response => {
-            if (response.code != 200) {
-              return
+          // pushPaymentCompleted({ gdbh: this.ruleForm.id, jkm: item.paymentCode }).then(response => {
+          //   if (response.code != 200) {
+          //     return
+          //   }
+  
+ 
+          // let arr = this.ruleForm.paymentCodeList.map(t => {
+          //   return { ...t, status: t.status == true ? '1' : '0' }
+          // })
+          changePaymentCodeStatus({...item,status:item.status?1:0}, this.ruleForm.id).then(res=>{
+            if(res.code ==200){
+              this.$message.success('操作成功')
+              window.open('http://cztyw.shanxi.gov.cn/publicpay/payindex', '_blank');
             }
-            let arr = this.ruleForm.paymentCodeList.map(t => {
-              return { ...t, status: t.status == true ? '1' : '0' }
-            })
-            changePaymentCodeStatus(arr, this.ruleForm.id)
           })
+          // })
 
         }).catch(res => {
           // 用户点击取消 恢复状态值
@@ -745,6 +787,13 @@ export default {
 
       // 缴费信息
       this.ruleForm.paymentCodeList = this.ruleForm.paymentCodeList || []
+      if(this.ruleForm.paymentCodeList && this.ruleForm.paymentCodeList.length>0){
+        this.ruleForm.paymentCodeList.forEach((item)=>{
+          if(item.invoicePhotoList && item.invoicePhotoList.length>0){
+            item.invoicePhotoList[0].url = process.env.VUE_APP_BASE_API + item.invoicePhotoList[0].fileUrl
+          }
+        })
+      }
       // 处理成布尔值  方便选择框选
       this.ruleForm.paymentCodeList?.map(t => {
         t.status = t.status == 1 ? true : false

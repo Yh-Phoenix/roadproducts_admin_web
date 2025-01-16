@@ -77,7 +77,7 @@
 
             <el-col :span="4">
               <el-form-item label="" prop="companyDesc">
-                <el-select v-model="month" placeholder="请选择月份">
+                <el-select v-model="month" placeholder="请选择月份" clearable>
                   <el-option v-for="item in monthList" :key="item.id" :label="item.month" :value="item.id">
                   </el-option>
                 </el-select>

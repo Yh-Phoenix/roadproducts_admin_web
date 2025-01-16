@@ -1472,16 +1472,18 @@ export default {
           // 默认值
           t.imgsList = []
           t.filesList = []
-          t.imgsList = t?.picList?.map(img => {
+          if(t.picList && t.picList.length>0){
+            t.imgsList = t?.picList?.map(img => {
             img.url = process.env.VUE_APP_BASE_API + img.fileUrl
             img.attachId = img.id
             return img
-          })
-          t.filesList = t?.picList?.map(img => {
-            img.url = process.env.VUE_APP_BASE_API + img.fileUrl
-            img.attachId = img.id
-            return img
-          })
+            })
+            t.filesList = t?.picList?.map(img => {
+              img.url = process.env.VUE_APP_BASE_API + img.fileUrl
+              img.attachId = img.id
+              return img
+            })
+          }
           t.status = t.status ? String(t.status) : '0'
           return t
         })
