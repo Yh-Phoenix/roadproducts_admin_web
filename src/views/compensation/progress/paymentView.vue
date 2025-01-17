@@ -110,7 +110,7 @@
           <el-col :span="24" style="display: flex;align-items: center;margin-top: 20px;">
             <div style="margin-right: 20px;">发票照片</div>
             <upload @returnRes="uploadImg" @returnResDel="removeImg" :filesList="t.invoicePhotoList"
-              :Index="Number(t.paymentCode)" :isChange="true" :objParams="{ newStyle: true, atmLimit: 1 }"></upload>
+              :Index="t.paymentCode" :isChange="true" :objParams="{ newStyle: true, atmLimit: 1 }"></upload>
           </el-col>
         </el-row>
       </div>
@@ -207,7 +207,19 @@
         </el-table>
       </el-row>
     </div>
-
+    <div class="card" v-if="ruleForm.paymentInvoiceReturnRecord && ruleForm.paymentInvoiceReturnRecord.length > 0">
+      <div class="title">缴费发票回退说明</div>
+      <el-row style="padding: 0 25px 25px;">
+        <el-table border :data="ruleForm.paymentInvoiceReturnRecord">
+          <el-table-column prop="processTime" label="处理时间" align="center">
+          </el-table-column>
+          <el-table-column prop="remark" label="缴款码" align="center">
+          </el-table-column>
+          <el-table-column prop="systemMsg" label="回退说明" align="center">
+          </el-table-column>
+        </el-table>
+      </el-row>
+    </div>
     <div class="card">
       <div class="title">文书填报</div>
 
@@ -495,22 +507,33 @@ export default {
   methods: {
     // 提交发票照片
     async uploadImg(e) {
-      let obj = this.ruleForm.paymentCodeList.find(t => t.paymentCode == e.Index)
-      obj.invoicePhotoList = [{
-        id: e.id,
-        fileUrl: e.fileUrl,
-        url: process.env.VUE_APP_BASE_API + e.fileUrl
-      }]
-      const res = await changePaymentCodeStatus({...obj,status: obj.status?1:0}, this.ruleForm.id)
-      if (res.code == 200) {
+      let obj = {}
+      // let obj = this.ruleForm.paymentCodeList.find(t => t.paymentCode == e.Index)
+      this.ruleForm.paymentCodeList.forEach((item)=>{
+        if(item.paymentCode == e.Index){
+            item.invoicePhotoList = [{
+            id: e.id,
+            fileUrl: e.fileUrl,
+            url: process.env.VUE_APP_BASE_API + e.fileUrl
+            }]
+          obj = item
+        }
+      })
+      // console.log(e.Index);
+      // obj.invoicePhotoList = [{
+      //   id: e.id,
+      //   fileUrl: e.fileUrl,
+      //   url: process.env.VUE_APP_BASE_API + e.fileUrl
+      // }]
+      try {
+        const res = await changePaymentCodeStatus({...obj,status: obj.status?1:0}, this.ruleForm.id)
         this.$message.success('上传成功')
-      } else {
-        this.$message.error('上传失败')
-        this.ruleForm.paymentCodeList.forEach((item) => {
-          if (item.paymentCode == e.Index) {
-            item.invoicePhotoList = []
-          }
-        })
+      } catch (error) {
+           this.ruleForm.paymentCodeList.forEach((item) => {
+            if (item.paymentCode == e.Index) {
+              item.invoicePhotoList = []
+            }
+          })
       }
     },
     async removeImg(e) {
@@ -779,7 +802,8 @@ export default {
       this.currentCompanyId = data.companyId;
       // 避免doc为null
       data.doc = data.doc || this.ruleForm.doc;
-      this.ruleForm = data;
+      this.ruleForm = data
+     
       // 实收金额默认为0
       this.ruleForm.receivedAmount = this.ruleForm.receivedAmount || 0
       // 上次实收金额
@@ -791,6 +815,8 @@ export default {
         this.ruleForm.paymentCodeList.forEach((item)=>{
           if(item.invoicePhotoList && item.invoicePhotoList.length>0){
             item.invoicePhotoList[0].url = process.env.VUE_APP_BASE_API + item.invoicePhotoList[0].fileUrl
+          }else{
+            item.invoicePhotoList = []
           }
         })
       }

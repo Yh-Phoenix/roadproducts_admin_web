@@ -86,7 +86,8 @@ export default {
       type: [Number, String]
     },
     Index: {
-      type: Number
+      // type: Number
+      type: [Number, String]
     },
     subscript: {
       type: Number,

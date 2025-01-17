@@ -729,7 +729,7 @@
 
 
       <!-- 异议评价回复 -->
-      <div class="title_wrap" style="margin-top: 25px;" v-if="$route.query.type == 'yy'">
+      <!-- <div class="title_wrap" style="margin-top: 25px;" v-if="$route.query.type == 'yy'">
         <div class="title">异议评价回复</div>
 
         <el-row style="padding:15px;">
@@ -753,12 +753,12 @@
             </el-input>
           </div>
         </div>
-      </div>
+      </div> -->
       <!-- 异议评价列表 -->
-      <div class="title_wrap" style="margin-top: 25px;" v-if="info && appealFeedback && appealFeedback.id">
+      <div class="title_wrap" style="margin-top: 25px;" v-if=" appealFeedback && appealFeedback.length>0">
         <div class="title">异议评价回复</div>
         <div style="padding: 0 20px 20px 20px;">
-          <el-table border :data="[appealFeedback]" style="width: 100%" :header-cell-style="{ 'text-align': 'center' }">
+          <el-table border :data="appealFeedback" style="width: 100%" :header-cell-style="{ 'text-align': 'center' }">
             <el-table-column prop="title" label="反馈标题" align="center">
             </el-table-column>
             <el-table-column prop="content" label="反馈内容" align="center">
@@ -767,7 +767,16 @@
             </el-table-column>
             <el-table-column prop="phone" label="联系电话" align="center">
             </el-table-column>
-            <el-table-column prop="replyContent" label="回复内容" align="center">
+            <el-table-column  label="数据来源" align="center">
+              <template slot-scope="scope">
+                <div>{{ scope.row.sourceType == 1? '用户填报':'客服填报' }}</div>
+              </template>
+            </el-table-column>
+            <el-table-column  label="回复内容" align="center">
+              <template slot-scope="scope">
+                <div v-if="scope.row.status ==1">{{ scope.row.replyContent }}</div>
+                <el-input v-model="scope.row.replyContent" placeholder="请输入内容" v-if="scope.row.status ==0" type="textarea" @input="changeReply" @focus="getReplyId(scope.row.id)"></el-input>
+              </template>
             </el-table-column>
             <el-table-column prop="evaluateScore" label="评估分数" align="center">
             </el-table-column>
@@ -955,7 +964,10 @@ export default {
       filesList: [],
       // 用来存储详情
       invoiceParam: {},
-
+      replyItem:{
+        content:null,
+        id:null
+      },//异议回复对象
       rules: {
         bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
         invoiceNum: [{ required: true, message: "请输入发票号", trigger: "blur" }],
@@ -1163,10 +1175,15 @@ export default {
     this.getCdList()
   },
   methods: {
-
+    changeReply(e){
+      this.replyItem.content = e
+    },
+    getReplyId(e){
+      this.replyItem.id = e
+    },
     async handleAppeal() {
       try {
-        submitFeedback({ content: this.appealObj.content, id: this.$route.query.id }).then(res => {
+        submitFeedback({ content: this.replyItem.content, id: this.replyItem.id }).then(res => {
           this.$message.success('提交成功')
           this.$router.go(-1)
         })

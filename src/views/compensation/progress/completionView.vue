@@ -1008,9 +1008,6 @@ export default {
                 this.$message.warning('请将文书填报完毕')
                 return
             }
-
-            console.log(1111);
-            return
             // 如果没上传恢复通知单 就不需要验收 
             let isAcceptance = undefined
             if (status == 1) {
