@@ -37,7 +37,7 @@
     <!-- <el-divider></el-divider> -->
 
 
-    <el-button style="margin: 10px 0;" @click="setAdd" icon="el-icon-plus" type="primary">新增</el-button>
+    <el-button style="margin: 10px 0;" @click="setAdd" icon="el-icon-plus" type="primary" v-hasPermi="['propertyInfo:ancillaryFacilitiesList:btn']">新增</el-button>
     <!-- <el-divider></el-divider> -->
     <div class="my-grid">
 
@@ -47,7 +47,7 @@
           {{ renText(row.midLineKmLevel, row.midLineMLevel) }}
         </template>
         <template #option="{ row }">
-          <div class="btn-group">
+          <div class="btn-group" v-hasPermi="['propertyInfo:ancillaryFacilitiesList:btn']">
             <el-button size="mini" type="primary" @click="handleDetail(row)">详情</el-button>
             <el-button size="mini" type="success" @click="handleEdit(row)">编辑</el-button>
             <el-button size="mini" type="warning" @click="handleDel(row)">删除</el-button>

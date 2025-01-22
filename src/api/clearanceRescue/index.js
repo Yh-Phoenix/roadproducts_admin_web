@@ -257,6 +257,14 @@ export function editHF(data) {
     data: data
   })
 }
+//编辑接口
+export function editClear(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/edit`,
+    method: 'PUT',
+    data: data
+  })
+}
 
 // 回退
 export function fallback(data) {

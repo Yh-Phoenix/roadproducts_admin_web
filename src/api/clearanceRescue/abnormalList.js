@@ -8,3 +8,13 @@ export function abnormalDataList(data) {
         data: data
     })
 }
+
+
+// 异常修改时间
+export function changeNormalTime(data){
+    return request({
+      url:`/roadProducts/clearanceRescue/updateTime`,
+      method:'patch',
+      data
+    })
+  }

@@ -43,7 +43,7 @@
                             <el-col :span="3">
                                 <el-form-item label="" prop="status">
                                     <el-select v-model="formInline.status" clearable placeholder="请选择清单状态">
-                                        <el-option v-for="item in statusList" :key="item.value" :label="item.label"
+                                        <el-option v-for="item in dict.type.order_status" :key="item.value" :label="item.label"
                                             :value="item.value">
                                         </el-option>
                                     </el-select>
@@ -162,7 +162,7 @@ import { listParentOrder, orderCancel, getOrderDatails } from "./api/index"
 
 export default {
     name: 'OrderQuery',
-    dicts: ["qzjy_qzlx", "source_type"],
+    dicts: ["qzjy_qzlx", "source_type",'order_status'],
     data() {
         return {
             // 状态 1-待签发、2-执行中、3-已完结（所有工单提交审核）、4-已撤单、5-撤单待确认（等待TIMS确认）

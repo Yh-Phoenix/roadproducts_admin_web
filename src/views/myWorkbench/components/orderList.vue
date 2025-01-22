@@ -6,6 +6,11 @@
                     <el-col :span="21">
                         <el-row>
                             <el-col :span="3">
+                                <el-form-item label="" prop="locationKeyword">
+                                    <el-input v-model="formInline.orderId" placeholder="请输入调度任务编号" clearable />
+                                </el-form-item>
+                            </el-col>
+                            <el-col :span="3">
                                 <el-form-item label="" prop="companyId">
                                     <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称"
                                         @change="deptTreeChange">
@@ -131,7 +136,7 @@
 
                 <template #option="{ row }">
                     <el-button type="text" @click="toDatalisView(row.orderId)">详情</el-button>
-                    <el-button v-if="[1, 2, '1', '2'].includes(row.status) && onDuty" type="text"
+                    <el-button v-if="[1, 2, '1', '2'].includes(row.status) && onDuty" type="text" 
                         @click="processOrders(row)">处理调度任务</el-button>
                     <!-- 完结和退单的就不需要显示 -->
                     <el-button

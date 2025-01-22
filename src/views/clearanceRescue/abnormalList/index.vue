@@ -48,7 +48,34 @@
         <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
             :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
             class="mytable-scrollbar">
+            <template #handle="{ row }">
+                <el-button @click="openDialog(row)" type="primary" size="small">修改时间</el-button>
+                <el-button @click="openNoNormal(row)" type="primary" size="small">确认无异常</el-button>
+          </template>
         </vxe-grid>
+        <el-dialog
+            title="修改时间"
+            :visible.sync="dialogVisible"
+            width="40%">
+            <el-form ref="form" :model="form" label-width="160px">
+                <el-form-item label="作业开始时间">
+                    <el-col :span="12">
+                    <el-date-picker type="datetime" placeholder="选择日期" value-format='yyyy-MM-dd HH:mm:ss' v-model="form.inWorkTime" style="width: 100%;"></el-date-picker>
+                    </el-col>
+                </el-form-item>
+                <el-form-item label="作业结束时间">
+                    <el-col :span="12">
+                    <el-date-picker type="datetime" placeholder="选择日期" value-format='yyyy-MM-dd HH:mm:ss' v-model="form.endWorkTime" style="width: 100%;"></el-date-picker>
+                    </el-col>
+                </el-form-item>
+            </el-form>
+
+
+            <span slot="footer" class="dialog-footer">
+                <el-button @click="dialogVisible = false">取 消</el-button>
+                <el-button type="primary" @click="confirmChangeTime">确 定</el-button>
+            </span>
+            </el-dialog>
     </div>
 </template>
 
@@ -57,7 +84,8 @@ import {
     getDeptListByUser,
     getDepartmentTree,
 } from "@/api/common.js";
-import { abnormalDataList } from '@/api/clearanceRescue/abnormalList.js'
+import { abnormalDataList,changeNormalTime} from '@/api/clearanceRescue/abnormalList.js'
+import {editClear} from '@/api/clearanceRescue/index.js'
 export default {
 
     data() {
@@ -65,6 +93,7 @@ export default {
             formInline: {
                 timeType: 'MONTH'
             },
+            dialogVisible:false,//修改时间弹窗
             cascaderKey: 0,
             DWList: [],
             depList: [],
@@ -123,7 +152,17 @@ export default {
                     field: "zyTime",
                     align: "center",
                 },
+                {
+                    title: "操作",
+                    align: "center",
+                    slots: { default: 'handle' },
+                },
             ],
+            form:{
+                id:null,
+                inWorkTime:null,
+                endWorkTime:null
+            }
         };
     },
 
@@ -133,13 +172,57 @@ export default {
     },
 
     methods: {
+        // 确定修改时间
+        async confirmChangeTime(){
+            try {
+                const res =  await changeNormalTime({...this.form})
+                this.dialogVisible = false
+                this.$message.success('修改成功')
+                this.getData()
+            } catch (error) {
+                this.$message.error('修改失败')
+                this.dialogVisible = false
+            }
 
+        },
+        // 确认无异常
+        openNoNormal(e){
+            this.$confirm('此操作将改变异常工单状态！', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(async () => {
+             const res = await editClear({
+                id:e.id,
+                isAbnormalDisplay:1
+             })
+             if(res.code==200){
+                this.getData()
+                this.$message({
+            type: 'success',
+            message: '已确认成功!'
+          });
+             }
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '取消确认'
+          });          
+        });
+        },
+        // 打开修改时间弹窗
+        openDialog(e){
+            this.form.id = e.id,
+            this.form.inWorkTime = e.zyStartTime,
+            this.form.endWorkTime = e.zyEndTime,
+            this.dialogVisible = true
+        },
         async handleExport() {
             this.download('/statistics/qz/abnormalDataListExport', {
                 ...this.formInline,
                 pageNum: this.table.page.currentPage,
                 pageSize: this.table.page.pageSize
-            }, `巡查异常数据列表_${new Date().getTime()}.xlsx`)
+            }, `清障异常数据列表_${new Date().getTime()}.xlsx`)
         },
         handlePageChange({ currentPage, pageSize }) {
             this.table.page.currentPage = currentPage
