@@ -1003,6 +1003,11 @@ export default {
 
         // 提交
         async submitFn(status = undefined) {
+                        // 配补偿协议附件必传
+            if(this.ruleForm.compensationMethod != 2 && this.ruleForm.compensationMethodChild != 2 && status == 1 && (!this.ruleForm.doc.new_pcxy || this.ruleForm.doc.new_pcxy.length == 0)){
+                this.$message.warning('请上传配补偿协议附件')
+                return
+            }
             // <!-- 2024-11-15 自行恢复文书都改成非必填 -->
             if (this.ruleForm.compensationMethod != 2 && this.ruleForm.compensationMethodChild != 2 && status == 1 && !this.verifySub()) {
                 this.$message.warning('请将文书填报完毕')
