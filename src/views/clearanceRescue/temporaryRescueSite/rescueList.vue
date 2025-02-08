@@ -429,7 +429,8 @@ export default {
                 pageNum: this.table.page.currentPage,
                 pageSize: this.table.page.pageSize,
                 holidayId: this.$route.query.id,
-                companyId: this.$route.query.companyId == 100 ? null:this.$route.query.companyId,
+                companyId: this.$route.query.companyId
+                // companyId: this.$route.query.companyId == 100 ? null:this.$route.query.companyId,
             }
 
             let { rows, total } = await listRescuePointHoliday(parmas)

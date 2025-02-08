@@ -193,7 +193,7 @@ export default {
                     pageNum:1,
                     pageSize:10
                 }).then(res=>{
-                    if(res.rows.length>0){
+                    // if(res.rows.length>0){
                         submitCompanyHoliday(parmas).then((result) => {
                             if (result.code == 200) {
                                 this.$message.success('已修改')
@@ -202,9 +202,9 @@ export default {
                             }).catch((err) => {
                                 console.error(err)
                         });
-                        }else{
-                            this.$message.error('没有清障救援点数据')
-                        }
+                        // }else{
+                        //     this.$message.error('没有清障救援点数据')
+                        // }
                 })
 
             })
