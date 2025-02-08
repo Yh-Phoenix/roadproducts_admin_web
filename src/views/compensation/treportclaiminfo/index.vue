@@ -155,6 +155,9 @@
           <el-form-item label="姓名" prop="driverName">
             <el-input class="w_w" v-model="ruleForm.driverName" placeholder="请输入姓名"></el-input>
           </el-form-item>
+          <el-form-item label="手机号码" prop="driverName">
+            <el-input class="w_w" v-model="ruleForm.driverPhone" placeholder="请输入手机号码"></el-input>
+          </el-form-item>
           <el-form-item label="车牌号" prop="vehicleNum">
             <el-input class="w_w" v-model="ruleForm.vehicleNum" placeholder="请输入车牌号"></el-input>
           </el-form-item>

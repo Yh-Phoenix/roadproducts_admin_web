@@ -39,7 +39,7 @@
             t.accidentLocationM ? '+' + t.accidentLocationM : '' }}</td>
                     <td>{{ t.accidentDesc }}</td>
 
-                    <td>{{ t.claimAmount }}</td>
+                    <td>{{ t.receivableAmount }}</td>
                     <td>{{ t.receivedAmount }}</td>
                     <td>{{ t.unreceivedAmount }}</td>
 
@@ -107,14 +107,14 @@ export default {
         this.$nextTick(() => {
 
             if (this.$route.query.companyId) {
-                this.parmas.companyId = this.$route.query.companyId
+                this.parmas.companyId = this.$route.query.companyId == 0 ? null :this.$route.query.companyId
                 this.parmas.companyName = this.$route.query.companyFullName || this.$route.query.companyName
                 this.parmas.statDateStr = this.$route.query.date
                 this.status = this.$route.query.status
             }
 
             if (this.$route.query.companyType == 1) {
-                this.parmas.companyId = Number(this.$route.query.companyId)
+                this.parmas.companyId = Number(this.$route.query.companyId) == 0?null:Number(this.$route.query.companyId)
                 this.parmas.ancestors = undefined
             } else if (this.$route.query.companyType == 0) {
                 this.parmas.companyId = undefined

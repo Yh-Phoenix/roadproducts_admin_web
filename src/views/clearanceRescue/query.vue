@@ -234,6 +234,7 @@
                 <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
               </el-col>
 
+
               <!-- 清障中队 副中队审核 -->
               <el-col :span="8" v-if="row.status == '5'">
                 <el-button v-hasrole="['qz_zz', 'qz_fzz']" v-hasPermi="['clearanceRescue:query:approval']" type="text"
@@ -1065,6 +1066,7 @@ export default {
       ],
 
       checkedRows: "",
+      isAdmin:false,
     };
   },
   mounted() {
@@ -1077,6 +1079,7 @@ export default {
     // }
 
     if (this.$store.state.user.userInfo.admin) {
+      this.isAdmin = true
       this.columns.unshift({ width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } })
     }
 
