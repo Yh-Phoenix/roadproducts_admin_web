@@ -159,7 +159,7 @@
                             <!-- 2024-11-15 自行恢复文书都改成非必填 -->
                             <span
                                 :class="{ 'required': ((ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd1','new_wts'].includes(row.code)) || ((ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3  &&ruleForm.compensationMethodChild == 2))&&['new_hftzd', 'new_hftzd1'].includes(row.code)) }">{{
-        row.label }}</span>
+        row.label }}<span v-if="row.label1" style="color: red;">{{row.label1|| ''}}</span></span>
                         </div>
                     </template>
 
@@ -511,6 +511,7 @@ export default {
                 {
                     code: "new_pcxy",
                     label: "高速公路路产赔偿协议",
+                    label1:"(请上传照片格式附件)",
                     state: 0,
                     // 是否缴费
                     isRecover: true,

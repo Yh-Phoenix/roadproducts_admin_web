@@ -272,9 +272,11 @@
                 <span @click="showLegalDialog(row)" class="click-sapn"
                   :style="{ color: row.submitLegalDept == 1 || row.status == 4 ? undefined : '#1d8abb' }">提交法务</span>
               </el-col>
-
-
-
+            </el-row>
+            <el-row v-if="isAdmin && (row.status != 0 && row.status != 1)" >
+              <el-col :span="6">
+                <span @click="returnRow(row)" class="click-sapn" style="color:#1d8abb">回退</span>
+              </el-col>
             </el-row>
           </template>
 
@@ -315,7 +317,7 @@
 <script>
 import { edittReportAccident, detailTReportClaimInfo } from "@/api/roadProducts/tReportAccidentInfo";
 import { removeWorkOrder, getRoadClaimInfo, getRoadClaimTotal } from "@/api/compensation/anaysis.js";
-import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
+import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList} from '@/api/common.js'
 import MonthReport from './MonthReport.vue'
 import moment from 'moment'
 import UploadFile from "@/components/upload/uploadFile";
@@ -744,7 +746,34 @@ export default {
     }
   },
   methods: {
-
+    // 回退工单
+    returnRow(row) {
+      this.$confirm(`此操作将回退工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          this.$prompt(`请填写回退原因?`, "提示", {
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            inputValidator: (value) => {
+              if (!value) {
+                return "回退原因不能为空";
+              }
+            },
+          })
+            .then(({ value }) => {
+              workOrderFallback({ rId: row.id, returnReason: value,businessType: "LP" }).then((res) => {
+                this.getData();
+                this.$message({
+                  message: "已回退",
+                  type: "success",
+                });
+              });
+            })
+        })
+    },
     _returnRes(row) {
       const obj = {
         name: row.fileName,

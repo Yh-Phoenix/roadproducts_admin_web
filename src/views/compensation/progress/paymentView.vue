@@ -41,7 +41,7 @@
         </el-col>
         <el-col :span="6">
           赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
-    2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
+            2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
         </el-col>
       </el-row>
 
@@ -149,6 +149,11 @@
         </el-col>
 
       </el-row>
+      <el-row style="padding: 0 25px 25px;">
+        <el-col :span="6">
+          经办人:<el-input style="width: 50%;" v-model="ruleForm.jbr"></el-input>
+        </el-col>
+      </el-row>
       <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.receivableAmount) != Number(ruleForm.receivedAmount)">
         <el-col :span="6" style="display: flex;align-items: center;">
           未缴费原因：
@@ -229,7 +234,7 @@
           <template #fileList="{ row }">
             <p v-for="p in row.fileList" :key="p.id" style="display: flex;align-items: center;justify-content: center">
               <span style="color: #1890ff; cursor: pointer;margin-right: 5px;" @click="handlePreviewDoc(p)">{{
-    p.fileName }}</span>
+                p.fileName }}</span>
               <svg @click="_returnResDel(p, row.code)" style="cursor: pointer;" t="1712814361650" class="icon"
                 viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20"
                 height="20">
@@ -309,7 +314,7 @@
         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
         <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
         <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
-    pageTotalNum }}
+          pageTotalNum }}
         </div>
       </div>
       <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
@@ -344,6 +349,7 @@ import { getDeptList } from "@/api/system/dept";
 import { getToken } from "@/utils/auth";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
+import { getUserList } from "@/api/common";
 import { submitDoc, changePaymentCodeStatus, pushPaymentCompleted } from '@/api/compensation/fileUpload';
 import upload from "@/components/upload/upload";
 import moment from 'moment';
@@ -369,6 +375,8 @@ export default {
   components: { newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
   data() {
     return {
+      // 经办人集合
+      handlerList: [],
       isHasPermi: true,
       // 更多按钮弹窗显示
       showMoreDialogVisible: false,
@@ -499,6 +507,7 @@ export default {
   mounted() {
     this.getData();
     let userInfo = this.$store.state.user.userInfo
+    this.getHandleUser()
     let idArr = [10287, 10076, 10077]
     if (userInfo.admin || idArr.includes(userInfo.companyId) || idArr.includes(userInfo.dept.deptId)) {
       this.isHasPermi = true
@@ -509,13 +518,13 @@ export default {
     async uploadImg(e) {
       let obj = {}
       // let obj = this.ruleForm.paymentCodeList.find(t => t.paymentCode == e.Index)
-      this.ruleForm.paymentCodeList.forEach((item)=>{
-        if(item.paymentCode == e.Index){
-            item.invoicePhotoList = [{
+      this.ruleForm.paymentCodeList.forEach((item) => {
+        if (item.paymentCode == e.Index) {
+          item.invoicePhotoList = [{
             id: e.id,
             fileUrl: e.fileUrl,
             url: process.env.VUE_APP_BASE_API + e.fileUrl
-            }]
+          }]
           obj = item
         }
       })
@@ -526,23 +535,23 @@ export default {
       //   url: process.env.VUE_APP_BASE_API + e.fileUrl
       // }]
       try {
-        const res = await changePaymentCodeStatus({...obj,status: obj.status?1:0}, this.ruleForm.id)
+        const res = await changePaymentCodeStatus({ ...obj, status: obj.status ? 1 : 0 }, this.ruleForm.id)
         this.$message.success('上传成功')
       } catch (error) {
-           this.ruleForm.paymentCodeList.forEach((item) => {
-            if (item.paymentCode == e.Index) {
-              item.invoicePhotoList = []
-            }
-          })
+        this.ruleForm.paymentCodeList.forEach((item) => {
+          if (item.paymentCode == e.Index) {
+            item.invoicePhotoList = []
+          }
+        })
       }
     },
     async removeImg(e) {
       let obj = this.ruleForm.paymentCodeList.find(t => t.paymentCode == e.Index)
       obj.invoicePhotoList = []
-      const res = await changePaymentCodeStatus({...obj,status: obj.status?1:0}, this.ruleForm.id)
-      if(res.code == 200){
+      const res = await changePaymentCodeStatus({ ...obj, status: obj.status ? 1 : 0 }, this.ruleForm.id)
+      if (res.code == 200) {
         this.$message.success('删除成功')
-      }else{
+      } else {
         this.$message.error('删除失败')
       }
     },
@@ -584,13 +593,13 @@ export default {
           //   if (response.code != 200) {
           //     return
           //   }
-  
- 
+
+
           // let arr = this.ruleForm.paymentCodeList.map(t => {
           //   return { ...t, status: t.status == true ? '1' : '0' }
           // })
-          changePaymentCodeStatus({...item,status:item.status?1:0}, this.ruleForm.id).then(res=>{
-            if(res.code ==200){
+          changePaymentCodeStatus({ ...item, status: item.status ? 1 : 0 }, this.ruleForm.id).then(res => {
+            if (res.code == 200) {
               this.$message.success('操作成功')
               window.open('http://cztyw.shanxi.gov.cn/publicpay/payindex', '_blank');
             }
@@ -631,7 +640,6 @@ export default {
       })
 
     },
-
     // 获取执法机构
     async getLawEnforcementAgency(orgId) {
       let data = await getDeptList({ ancestors: orgId })
@@ -673,6 +681,7 @@ export default {
         url: process.env.VUE_APP_BASE_API + `/roadProducts/tReportClaimInfo/pushWorkOrder`,
         data: {
           id: this.ruleForm.id,
+          jbr: this.ruleForm.jbr,
           // receivedAmount
         }
       }).then(res => {
@@ -712,6 +721,7 @@ export default {
         unreceivedAmount: this.ruleForm.unreceivedAmount,
         notPayoutReason: this.ruleForm.notPayoutReason,
         status,
+        jbr: this.ruleForm.jbr,
       }
       submitDoc(parmas).then(res => {
         this.loading = false
@@ -803,7 +813,7 @@ export default {
       // 避免doc为null
       data.doc = data.doc || this.ruleForm.doc;
       this.ruleForm = data
-     
+
       // 实收金额默认为0
       this.ruleForm.receivedAmount = this.ruleForm.receivedAmount || 0
       // 上次实收金额
@@ -811,11 +821,11 @@ export default {
 
       // 缴费信息
       this.ruleForm.paymentCodeList = this.ruleForm.paymentCodeList || []
-      if(this.ruleForm.paymentCodeList && this.ruleForm.paymentCodeList.length>0){
-        this.ruleForm.paymentCodeList.forEach((item)=>{
-          if(item.invoicePhotoList && item.invoicePhotoList.length>0){
+      if (this.ruleForm.paymentCodeList && this.ruleForm.paymentCodeList.length > 0) {
+        this.ruleForm.paymentCodeList.forEach((item) => {
+          if (item.invoicePhotoList && item.invoicePhotoList.length > 0) {
             item.invoicePhotoList[0].url = process.env.VUE_APP_BASE_API + item.invoicePhotoList[0].fileUrl
-          }else{
+          } else {
             item.invoicePhotoList = []
           }
         })
