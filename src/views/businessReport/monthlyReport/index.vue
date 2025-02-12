@@ -51,7 +51,7 @@
             </vxe-table>
         </div>
 
-        <el-dialog append-to-body :title="fileName" :visible.sync="perviewFile" width="80vw">
+        <el-dialog append-to-body :title="fileName" :visible.sync="perviewFile"  width="100vw" :fullscreen="true" @close="beforeClose" >
             <div style="text-align: center;margin-bottom: 10px;">
                 <!-- <el-button type="primary" @click="pdfPrintAll">
                     打印
@@ -94,6 +94,7 @@
 import { monthAnalysisReportList } from '@/api/businessReport/index.js'
 import moment from 'moment'
 import pdf from 'vue-pdf'
+import screenfull from 'screenfull'
 // https://blog.csdn.net/heavenz19/article/details/135345457 pdf打印乱码问题
 export default {
     dicts: ["business_report_monthly"],
@@ -176,6 +177,7 @@ export default {
         this.getData()
     },
     methods: {
+ 
         async getData() {
             this.table.loading = true
             let parmas = { ...this.formInline }
@@ -200,11 +202,15 @@ export default {
         handleDetail(row) {
 
             this.perviewFile = true
+            screenfull.toggle()
             this.fileUrl = process.env.VUE_APP_BASE_API + row.filePath
             this.fileName = row.fileName
             this.fileId = row.id
             this.getNumPages(this.fileUrl)
 
+        },
+        beforeClose(){
+            screenfull.exit()
         },
         // 操作导出
         downloadDoc(row) {

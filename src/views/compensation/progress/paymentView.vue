@@ -668,6 +668,10 @@ export default {
         this.$message.warning('请选择辖区对应执法队')
         return
       }
+      if (!this.ruleForm.jbr) {
+        this.$message.warning('请填写经办人')
+        return
+      }
       // 先传差价  用本次实收-上次实收
       // let receivedAmount = Number(this.ruleForm.receivedAmount) - Number(this.lastReceivedAmount)
       // if (receivedAmount <= 0) {
