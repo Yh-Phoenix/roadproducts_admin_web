@@ -534,31 +534,31 @@ export default {
                     // 缴费及自行恢复-自行恢复
                     compensationMethodChild: 2
                 },
-                {
-                    code: "new_hftzd",
-                    label: "高速公路恢复通知单",
-                    state: 0,
-                    // 是否缴费
-                    isRecover: true,
-                    // 是否是自行恢复
-                    isRecovery: true,
-                    // 是否逃逸
-                    isEscape: true,
-                    compensationMethodChild: 1,
-                },
-                {
-                    code: "new_hftzd1",
-                    label: "高速公路恢复通知单",
-                    state: 0,
-                    // 是否缴费
-                    isRecover: true,
-                    // 是否是自行恢复
-                    isRecovery: true,
-                    // 是否逃逸
-                    isEscape: true,
-                    // 缴费及自行恢复-自行恢复
-                    compensationMethodChild: 2
-                },
+                // {
+                //     code: "new_hftzd",
+                //     label: "高速公路恢复通知单",
+                //     state: 0,
+                //     // 是否缴费
+                //     isRecover: true,
+                //     // 是否是自行恢复
+                //     isRecovery: true,
+                //     // 是否逃逸
+                //     isEscape: true,
+                //     compensationMethodChild: 1,
+                // },
+                // {
+                //     code: "new_hftzd1",
+                //     label: "高速公路恢复通知单",
+                //     state: 0,
+                //     // 是否缴费
+                //     isRecover: true,
+                //     // 是否是自行恢复
+                //     isRecovery: true,
+                //     // 是否逃逸
+                //     isEscape: true,
+                //     // 缴费及自行恢复-自行恢复
+                //     compensationMethodChild: 2
+                // },
                 {
                     code: "new_hfsqs",
                     label: "自行恢复高速公路路产申请书",
@@ -1005,7 +1005,7 @@ export default {
         // 提交
         async submitFn(status = undefined) {
                         // 配补偿协议附件必传
-            if(this.ruleForm.compensationMethod != 2 && this.ruleForm.compensationMethodChild != 2 && status == 1 && (!this.ruleForm.doc.new_pcxy || this.ruleForm.doc.new_pcxy.length == 0)){
+            if((this.ruleForm.compensationMethod != 2 && this.ruleForm.compensationMethodChild != 2 && status == 1 && (!this.ruleForm.doc.new_pcxy || this.ruleForm.doc.new_pcxy.length == 0)) && this.ruleForm.isEscape !=1){
                 this.$message.warning('请上传配补偿协议附件')
                 return
             }
@@ -1015,14 +1015,14 @@ export default {
                 return
             }
             // 如果没上传恢复通知单 就不需要验收 
-            let isAcceptance = undefined
-            if (status == 1) {
-                this.currentDocList.map(t => {
-                    if (["new_hftzd", "new_hftzd1"].includes(t.code)) {
-                        isAcceptance = t.state
-                    }
-                })
-            }
+            // let isAcceptance = undefined
+            // if (status == 1) {
+            //     this.currentDocList.map(t => {
+            //         if (["new_hftzd", "new_hftzd1"].includes(t.code)) {
+            //             isAcceptance = t.state
+            //         }
+            //     })
+            // }
 
 
             this.loading = true
@@ -1035,7 +1035,7 @@ export default {
                 compensationMethod: this.ruleForm.compensationMethod,
                 compensationMethodChild: this.ruleForm.compensationMethodChild,
                 // isAcceptance 0-不需要验收 1-需要验收
-                isAcceptance,
+                // isAcceptance,
                 status,
             }
             submitDoc(parmas).then(res => {

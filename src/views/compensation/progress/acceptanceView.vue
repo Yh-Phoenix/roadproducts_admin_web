@@ -64,9 +64,9 @@
     <el-row v-if="ruleForm.compensationMethod == 3" style="display: flex;justify-content: center;">
       <el-col :span="6">
         <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild" @tab-click="handleClick">
-          <el-tab-pane :disabled="[2].includes(Number(ruleForm.acceptanceStatus)) && ruleForm.isEscape != 1" label="缴费"
+          <el-tab-pane :disabled="![0,3].includes(Number(ruleForm.acceptanceStatus)) && ruleForm.isEscape != 1" label="缴费"
             name="1"></el-tab-pane>
-          <el-tab-pane :disabled="![1, 2].includes(Number(ruleForm.acceptanceStatus)) && ruleForm.isEscape != 1"
+          <el-tab-pane :disabled="![0,3].includes(Number(ruleForm.acceptanceStatus1)) && ruleForm.isEscape != 1"
             label="自行恢复" name="2"></el-tab-pane>
         </el-tabs>
       </el-col>
@@ -258,9 +258,11 @@ import '@vue-office/excel/lib/index.css'
 import pdf from 'vue-pdf'
 const newHfysd = () => import("../components/fileUploadComp/hfysd.vue");
 const newHfysd1 = () => import("../components/fileUploadComp/hfysd1.vue");
+const newHftzd = () => import("../components/fileUploadComp/hftzd.vue");
+const newHftzd1 = () => import("../components/fileUploadComp/hftzd1.vue");
 
 export default {
-  components: { newHfysd, newHfysd1, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
+  components: { newHftzd,newHftzd1, newHfysd, newHfysd1, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
       lossesInfoData: [],
@@ -350,6 +352,31 @@ export default {
 
       // 文书列表
       documentList: [
+                   {
+                    code: "new_hftzd",
+                    label: "高速公路恢复通知单",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: true,
+                    compensationMethodChild: 1,
+                },
+                {
+                    code: "new_hftzd1",
+                    label: "高速公路恢复通知单",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: true,
+                    // 缴费及自行恢复-自行恢复
+                    compensationMethodChild: 2
+                },
         {
           code: "new_hfysd",
           label: "高速公路路产恢复验收单",
@@ -459,6 +486,7 @@ export default {
         // 缴费及自行恢复-自行恢复
         if (this.ruleForm.compensationMethodChild == 2) {
           arr = this.documentList.filter(t => t.compensationMethodChild != 1)
+          
         }
       }
 
@@ -549,8 +577,7 @@ export default {
     async openDialog({ code, label }) {
       this.title = label;
       this.isComp = code.replace('_', '-');
-      this.dialogVisible = true;
-
+      this.dialogVisible = true;   
     },
     // 关闭在线编辑弹窗
     closeDialog() {

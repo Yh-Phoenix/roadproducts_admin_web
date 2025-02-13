@@ -1237,7 +1237,10 @@ export default {
           }
 
           // 是否可以验收
-          if (t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1)))) {
+          // if (t.completeStatus == 2 && t.completeStatus1 == 2 && ([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1)))) {
+          //   t.isAcceptanceBtn = true
+          // }
+          if (([0, 3].includes(Number(t.acceptanceStatus)) || [0, 3].includes(Number(t.acceptanceStatus1)))) {
             t.isAcceptanceBtn = true
           }
 
@@ -1258,7 +1261,10 @@ export default {
           }
 
           // 是否可以验收
-          if (t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) {
+          // if (t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) {
+          //   t.isAcceptanceBtn = true
+          // }
+          if ( [0, 3].includes(Number(t.acceptanceStatus))) {
             t.isAcceptanceBtn = true
           }
 

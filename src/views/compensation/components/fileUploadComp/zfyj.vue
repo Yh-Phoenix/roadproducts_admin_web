@@ -23,17 +23,17 @@
           </el-table-column>
 
 
-          <el-table-column label="身份证件照片" align="center">
+          <el-table-column label="身份证(驾驶证)照片" align="center">
 
             <template slot-scope="scope">
 
               <upload style="float: none;margin-right: 15px;" @returnRes="uploadImg" @returnResDel="removeImg"
                 :filesList="scope.row.sfz1" :different="'sfz1'" :Index="scope.$index" :isChange="true"
-                :objParams="{ newStyle: true, beforeContent: '上传身份证人像面',atmLimit:1 }"></upload>
+                :objParams="{ newStyle: true, beforeContent: '身份证(驾驶证)正',atmLimit:1 }"></upload>
 
               <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg" :filesList="scope.row.sfz2"
                 :different="'sfz2'" :Index="scope.$index" :isChange="true"
-                :objParams="{ newStyle: true, beforeContent: '上传身份证国徽面',atmLimit:1 }"></upload>
+                :objParams="{ newStyle: true, beforeContent: '身份证(驾驶证)反',atmLimit:1 }"></upload>
 
             </template>
 

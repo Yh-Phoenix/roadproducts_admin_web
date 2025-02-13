@@ -91,7 +91,7 @@
                     验收清单
                 </div>
 
-                <el-table :data="ruleForm.acceptanceList" border stripe>
+                <el-table :data="ruleForm.selfRecoverLosses" border stripe>
                     <el-table-column type="index" label="序号" width="50" align="center">
                     </el-table-column>
                     <el-table-column prop="name" label="名字" align="center">
@@ -289,7 +289,7 @@ export default {
 
 
 
-                    saveDoc({ hfysd: params, baseData }, { businessId: this.$route.query.id, docCode: "new_hfysd", }).then(res => {
+                    saveDoc({ hfysd: params, baseData }, { businessId: this.$route.query.id, docCode: "new_hfysd1", }).then(res => {
                         if (res.code == 200) {
                             this.loading = false
                             this.$message.success('保存成功')
@@ -314,9 +314,9 @@ export default {
             this.loading = true
             await docDetails({
                 businessId: this.$route.query.id,
-                docCode: "new_hfysd",
+                docCode: "new_hfysd1",
             }).then((res) => {
-                this.ruleForm = res.data.hfysd || this.ruleForm;
+                this.ruleForm = res.data.hfysd1 || this.ruleForm;
                 this.ruleForm.baseData = res.data.baseData
                 this.footerData[0][5] = res.data.baseData.totalAmount
                 this.loading = false

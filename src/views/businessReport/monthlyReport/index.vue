@@ -51,41 +51,29 @@
             </vxe-table>
         </div>
 
-        <el-dialog append-to-body :title="fileName" :visible.sync="perviewFile"  width="100vw" :fullscreen="true" @close="beforeClose" >
-            <div style="text-align: center;margin-bottom: 10px;">
-                <!-- <el-button type="primary" @click="pdfPrintAll">
-                    打印
-                </el-button> -->
-                <!-- <el-button type="primary" @click="downloadDoc({ id: fileId, fileName })">
-                    下载
-                </el-button>
-                <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage">上一页</el-button>
-                <el-button type="primary" size="mini" @click="nextPage">下一页<i
-                        class="el-icon-arrow-right el-icon--right"></i></el-button> -->
+        <el-dialog append-to-body :title="fileName" :visible.sync="perviewFile"  width="100vw" 
+          @close="beforeClose" >
+            <!-- <div style="text-align: center;margin-bottom: 10px;">
                 <el-button type="primary" @click.stop="clock" class="mr10">
                     顺时针</el-button>
                 <el-button type="primary" @click.stop="counterClock" class="mr10">
                     逆时针</el-button>
                 <el-button type="primary" @click="zoomIn">放大</el-button>
                 <el-button type="primary" @click="zoomOut">缩小</el-button>
-                <!-- <div style="margin-top: 10px; color: #409EFF">{{ pageNum
-                    }} /
-                    {{
-            pageTotalNum }}
-                </div> -->
             </div>
             <div v-loading="loadingFile" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll"
                 ref="scrollDiaContainer">
-                <!-- <pdf ref="pdf" id="print-hz" :page="pageNum" @num-pages="pageTotalNum = $event" :rotate="pageRotate"
-                    :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
-                </pdf> -->
-
                 <pdf ref="pdf" id="print-hz" 
                     v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
                     :style="{ transform: `scale(${pdfscale})` }">
                 </pdf>
 
-            </div>
+            </div> -->
+            <iframe
+                :src="fileUrl"
+                style="width: 100%;height: 100%;"
+            >
+            </iframe>
         </el-dialog>
 
     </div>
@@ -202,11 +190,13 @@ export default {
         handleDetail(row) {
 
             this.perviewFile = true
-            screenfull.toggle()
-            this.fileUrl = process.env.VUE_APP_BASE_API + row.filePath
+            // screenfull.toggle()
+            // this.fileUrl = process.env.VUE_APP_BASE_API + row.filePath
+            // this.fileUrl = 'http://localhost:8088/pdfjs/web/viewer.html?file='+'http://localhost:8088'+process.env.VUE_APP_BASE_API+'/profile/20240829/e970c216164544218dc08e9323a42fdf.pdf'
+             this.fileUrl = process.env.VUE_APP_BASE_API_ONLINE+'/pdfjs/web/viewer.html?file='+process.env.VUE_APP_BASE_API_ONLINE+process.env.VUE_APP_BASE_API+this.fileUrl
             this.fileName = row.fileName
             this.fileId = row.id
-            this.getNumPages(this.fileUrl)
+            // this.getNumPages(this.fileUrl)
 
         },
         beforeClose(){
@@ -349,5 +339,14 @@ export default {
         text-align: center !important;
     }
 
+}
+::v-deep .el-dialog__body{
+    height: 85vh !important;
+}
+.pdfViewer .page {
+    background-color: red !important; /* 设置背景颜色 */
+}
+::v-deep #toolbarViewer{
+    background-color: red;
 }
 </style>

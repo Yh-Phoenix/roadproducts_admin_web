@@ -93,11 +93,11 @@
                     <el-tabs class="compensation_method_tabs" v-model="ruleForm.compensationMethodChild"
                         @tab-click="handleClick">
                         <el-tab-pane
-                            :disabled="!isInfo && (![1].includes(Number(ruleForm.completeStatus)) || (ruleForm.completeStatus == 2 && ![1].includes(Number(ruleForm.acceptanceStatus))))"
+                            :disabled="!isInfo && ((tabsList[0].isClick &&![1].includes(Number(ruleForm.completeStatus))) || (tabsList[1].isClick && ![1].includes(Number(ruleForm.acceptanceStatus))))"
                             label="缴费" name="1"></el-tab-pane>
 
                         <el-tab-pane
-                            :disabled="!isInfo && ![1, 2].includes(Number(ruleForm.completeStatus1)) || (ruleForm.completeStatus1 == 2 && ![1, 2].includes(Number(ruleForm.acceptanceStatus1)))"
+                            :disabled="!isInfo && ((tabsList[0].isClick &&![1, 2].includes(Number(ruleForm.completeStatus1))) || (tabsList[1].isClick && ![1].includes(Number(ruleForm.acceptanceStatus1))))"
                             label="自行恢复" name="2"></el-tab-pane>
                     </el-tabs>
                 </el-col>
@@ -951,7 +951,7 @@ export default {
                     // 是否逃逸
                     isEscape: true,
                     // 验收审核
-                    isAcceptance: false,
+                    isAcceptance: true,
                     isShow: false,
                 },
                 {
@@ -1518,13 +1518,13 @@ export default {
             // 未逃逸
             if (data.isEscape == 0) {
 
-                let arr1 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy', 'new_hftzd',]
+                let arr1 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy']
                 // 办结-缴费
                 if (data.compensationMethod == 1) {
                     this.infoDoc.completion = this.documentList.filter(t => arr1.includes(t.code))
                 }
 
-                let arr2 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy', 'new_hftzd', 'new_hfsqs', 'new_hfzz']
+                let arr2 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy',  'new_hfsqs', 'new_hfzz']
                 // 办结-自行恢复
                 if (data.compensationMethod == 2) {
                     this.infoDoc.completion = this.documentList.filter(t => arr2.includes(t.code))
@@ -1546,12 +1546,12 @@ export default {
                 this.infoDoc.payment = this.documentList.filter(t => arr3.includes(t.code))
 
                 // 普通验收
-                let arr4 = ['new_hfysd']
+                let arr4 = ['new_hfysd','new_hftzd']
                 this.infoDoc.acceptance = this.documentList.filter(t => arr4.includes(t.code))
 
             } else if (data.isEscape == 1) { //逃逸
                 // 逃逸-办结
-                let arr5 = ['new_tyjl', 'new_xczp', 'new_hftzd']
+                let arr5 = ['new_tyjl', 'new_xczp']
                 this.infoDoc.completion = this.documentList.filter(t => arr5.includes(t.code))
 
 
@@ -1579,7 +1579,7 @@ export default {
                 }
 
                 // 逃逸-验收
-                let arr8 = ['new_hfysd',]
+                let arr8 = ['new_hfysd','new_hftzd']
                 this.infoDoc.acceptance = this.documentList.filter(t => arr8.includes(t.code))
 
 
