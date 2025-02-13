@@ -193,7 +193,7 @@ export default {
             // screenfull.toggle()
             // this.fileUrl = process.env.VUE_APP_BASE_API + row.filePath
             // this.fileUrl = 'http://localhost:8088/pdfjs/web/viewer.html?file='+'http://localhost:8088'+process.env.VUE_APP_BASE_API+'/profile/20240829/e970c216164544218dc08e9323a42fdf.pdf'
-             this.fileUrl = process.env.VUE_APP_BASE_API_ONLINE+'/pdfjs/web/viewer.html?file='+process.env.VUE_APP_BASE_API_ONLINE+process.env.VUE_APP_BASE_API+this.fileUrl
+             this.fileUrl = process.env.VUE_APP_BASE_API_ONLINE+'/pdfjs/web/viewer.html?file='+process.env.VUE_APP_BASE_API_ONLINE+process.env.VUE_APP_BASE_API+row.filePath
             this.fileName = row.fileName
             this.fileId = row.id
             // this.getNumPages(this.fileUrl)
