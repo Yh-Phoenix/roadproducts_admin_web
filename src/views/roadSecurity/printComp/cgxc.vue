@@ -339,9 +339,9 @@ export default {
           break;
         case '1':
           km = data.locationKm ? 'k' + data.locationKm : ''
-          m = data.locationM ? '+' + data.locationKm + 'm' : ''
-          km2 = data.endLocationKm ? '--k' + data.locationKm : ''
-          m2 = data.endLocationM ? '+' + data.locationKm + 'm' : ''
+          m = data.locationM ? '+' + data.locationM + 'm' : ''
+          km2 = data.endLocationKm ? '--k' + data.endLocationKm : ''
+          m2 = data.endLocationM ? '+' + data.endLocationM + 'm' : ''
           locationDesc = km + m + km2 + m2
           break;
 

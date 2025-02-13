@@ -273,7 +273,7 @@
                   :style="{ color: row.submitLegalDept == 1 || row.status == 4 ? undefined : '#1d8abb' }">提交法务</span>
               </el-col>
             </el-row>
-            <el-row v-if="isAdmin && (row.status != 0 && row.status != 1)" >
+            <el-row v-if="(row.status != 0 && row.status != 1)" >
               <el-col :span="6">
                 <span @click="returnRow(row)" class="click-sapn" style="color:#1d8abb">回退</span>
               </el-col>
