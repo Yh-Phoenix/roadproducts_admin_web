@@ -268,13 +268,11 @@
                   class="click-sapn" @click="handleAuditDetail(row)">审核</span>
               </el-col>
 
-              <el-col :span="6">
+              <el-col :span="12">
                 <span @click="showLegalDialog(row)" class="click-sapn"
                   :style="{ color: row.submitLegalDept == 1 || row.status == 4 ? undefined : '#1d8abb' }">提交法务</span>
               </el-col>
-            </el-row>
-            <el-row v-if="row.status != 0 && row.status != 1" v-hasPermi="['compensation:list:fallback']">
-              <el-col :span="6">
+              <el-col :span="6" v-if="row.status != 0 && row.status != 1" v-hasPermi="['compensation:list:fallback']">
                 <span @click="returnRow(row)" class="click-sapn" style="color:#1d8abb">回退</span>
               </el-col>
             </el-row>
