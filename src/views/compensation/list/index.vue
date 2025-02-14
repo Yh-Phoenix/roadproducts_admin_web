@@ -115,7 +115,7 @@
 
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid highlight-hover-row height="680" stripe border max-height="750" @page-change="handlePageChange"
+        <vxe-grid  highlight-hover-row height="680" stripe border max-height="750" @page-change="handlePageChange"
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
           class="mytable-scrollbar">
@@ -1374,7 +1374,9 @@ export default {
   border-radius: 2px 2px 2px 2px;
   border: 1px solid #2F7EF5;
 }
-
+::v-deep .vxe-table--render-default .col--last.col--ellipsis:not(.col--active)>.vxe-cell{
+  overflow: visible !important;
+}
 .params {
   display: flex;
 }
