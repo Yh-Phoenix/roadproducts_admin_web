@@ -1047,8 +1047,9 @@ export default {
                 } else {
                     this.$message.error('提交失败');
                 }
+            }).catch(() => {
+                this.loading = false 
             })
-
         },
 
         // 关闭在线编辑弹窗

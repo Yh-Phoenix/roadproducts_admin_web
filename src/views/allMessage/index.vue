@@ -367,16 +367,16 @@
 
       <!-- 文档在线预览弹窗 -->
       <el-dialog class="document_manage_dialog" :title="fileName" :visible.sync="documentManageDialog" width="80vw">
-        <div v-loading="loadingFile">
+        <div v-loading="loadingFile" style="height: 100%;">
           <div v-if="documentManageDialog" style="text-align: center;margin-bottom: 10px;">
-            <el-button type="primary" @click="downLoadDocument">
+            <el-button type="primary" @click="downLoadDocument" v-if="documentFileData.documentFileUrl.split('.')[1] != 'pdf'">
               下载
             </el-button>
-            <el-button type="primary" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
+            <!-- <el-button type="primary" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
               @click="pdfPrintAll">
               打印
-            </el-button>
-            <el-button type="primary" v-else v-print="print">
+            </el-button> -->
+            <el-button type="primary" v-if="documentFileData.documentFileUrl.split('.')[1] != 'pdf'" v-print="print">
               打印
             </el-button>
             <!-- <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
@@ -384,7 +384,7 @@
             <el-button type="primary" size="mini" @click="nextPage"
               v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">下一页<i
                 class="el-icon-arrow-right el-icon--right"></i></el-button> -->
-            <el-button type="primary" @click.stop="clock" class="mr10"
+            <!-- <el-button type="primary" @click.stop="clock" class="mr10"
               v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">
               顺时针</el-button>
             <el-button type="primary" @click.stop="counterClock" class="mr10"
@@ -393,14 +393,14 @@
             <el-button type="primary" @click="zoomIn"
               v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
             <el-button type="primary" @click="zoomOut"
-              v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+              v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button> -->
             <!-- <div style="margin-top: 10px; color: #409EFF" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">{{
               pageNum }} /
               {{
                 pageTotalNum }}
             </div> -->
           </div>
-          <div v-if="documentManageDialog" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll"
+          <div v-if="documentManageDialog" :style="{ height: '97%', overflow: 'auto' }" @scroll="handleScroll"
             ref="scrollContainer">
             <vue-office-docx id="print-hz" ref="wordContent"
               v-if="['docx', 'doc'].includes(documentFileData.documentFileUrl.split('.')[1])"
@@ -408,11 +408,16 @@
             <vue-office-excel id="print-hz" v-if="documentFileData.documentFileUrl.split('.')[1] == 'xlsx'"
               :src="documentFileData.documentFileUrl" style="height: 100%;" />
 
-            <pdf ref="pdf" id="print-hz" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
+            <!-- <pdf ref="pdf" id="print-hz" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
               v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate"
               :src="documentFileData.documentFileUrl" :style="{ transform: `scale(${pdfscale})` }">
-            </pdf>
-
+            </pdf> -->
+            <iframe
+                v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
+                :src="documentFileData.documentFileUrl"
+                style="width: 100%;height: 98%;"
+            >
+            </iframe>
             <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileData.documentFileUrl.split('.')[1])"
               style="display: flex;justify-content: center;align-items: center;">
               <el-image style="width: 200px; height: 200px;" :src="documentFileData.documentFileUrl"
@@ -1451,6 +1456,9 @@ export default {
   .el-dialog__headerbtn .el-dialog__close {
     color: #000;
   }
+}
+::v-deep .el-dialog__body{
+    height: 85vh !important;
 }
 
 // 消息详情弹窗

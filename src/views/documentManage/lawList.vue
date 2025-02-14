@@ -110,40 +110,46 @@
         <el-button type="primary" @click="submitForm('form')">确 定</el-button>
       </span>
     </el-dialog>
-    <el-dialog :title="fileName" :visible.sync="perviewFile" width="50vw">
-      <div v-loading="loadingFile">
+    <el-dialog :title="fileName" :visible.sync="perviewFile" :width="dialogWidth">
+      <div v-loading="loadingFile" style="height: 100%;">
         <div v-if="perviewFile" style="text-align: center;margin-bottom: 10px;">
-          <el-button type="primary" @click="handleDownLoad({ relationId, fileName })">
+          <el-button type="primary" @click="handleDownLoad({ relationId, fileName })" v-if="fileUrl.split('.')[1] != 'pdf'">
             下载
           </el-button>
-          <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+          <!-- <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
             打印
-          </el-button>
-          <el-button type="primary" v-else v-print="print">
+          </el-button> -->
+          <el-button type="primary" v-if="fileUrl.split('.')[1] != 'pdf'" v-print="print">
             打印
           </el-button>
           <!-- <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
             v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
           <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
               class="el-icon-arrow-right el-icon--right"></i></el-button> -->
-          <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+          <!-- <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
             顺时针</el-button>
           <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
             逆时针</el-button>
           <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
-          <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+          <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button> -->
           <!-- <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
             pageTotalNum }}
           </div> -->
         </div>
-        <div v-if="perviewFile" :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll"
+        <div v-if="perviewFile" :style="{ height: '97%', overflow: 'auto' }" @scroll="handleScroll"
           ref="scrollContainer">
           <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
             :src="fileUrl" style="height: auto;" />
           <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx'" :src="fileUrl" style="height: 100%;" />
-          <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum"
+          <!-- <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum"
             :page="i" :key="i" :rotate="pageRotate" :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
-          </pdf>
+          </pdf> -->
+          <iframe
+                v-if="fileUrl.split('.')[1] == 'pdf'"
+                :src="fileUrl"
+                style="width: 100%;height: 98%;"
+            >
+            </iframe>
         </div>
       </div>
 
@@ -170,6 +176,7 @@ export default {
   components: { uploadFile, VueOfficeDocx, VueOfficeExcel, pdf },
   data() {
     return {
+      dialogWidth: '50vw',
       loadingFile: false,
       // 是否显示置顶开关
       isTop: false,
@@ -462,7 +469,8 @@ export default {
       this.pdfscale = 1
       this.fileUrl = process.env.VUE_APP_BASE_API + data.fileUrl
       let isPdf = this.fileUrl.split('.')[1] == 'pdf' ? true : false
-      if (isPdf) this.getNumPages(this.fileUrl)
+      // if (isPdf) this.getNumPages(this.fileUrl)
+      this.dialogWidth = isPdf ? '100vw' : '50vw'
       this.perviewFile = true
       this.fileName = data.fileName
       this.relationId = data.relationId
@@ -618,5 +626,7 @@ export default {
 
 ::v-deep .el-dialog__body {
   padding-top: 10px !important;
+  height: 85vh !important;
+  box-sizing: border-box;
 }
 </style>

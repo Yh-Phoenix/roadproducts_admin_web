@@ -273,7 +273,7 @@
                   :style="{ color: row.submitLegalDept == 1 || row.status == 4 ? undefined : '#1d8abb' }">提交法务</span>
               </el-col>
             </el-row>
-            <el-row v-if="isZdz && (row.status != 0 && row.status != 1)" >
+            <el-row v-if="row.status != 0 && row.status != 1" v-hasPermi="['compensation:list:fallback']">
               <el-col :span="6">
                 <span @click="returnRow(row)" class="click-sapn" style="color:#1d8abb">回退</span>
               </el-col>
@@ -390,7 +390,6 @@ export default {
   data() {
     const that = this
     return {
-      isZdz: false,
       LegalDialog: false,
       legalLoading: false,
       currentId: null,
@@ -721,11 +720,6 @@ export default {
         this.isAdmin = true
       }
 
-    })
-    this.$store.getters.userInfo.roles.map(t=>{
-      if(t.roleKey == 'zdz' || t.roleKey == 'fzdz'){
-        this.isZdz = true
-      }
     })
     // 从 我的工作  跳转过来
     // if (this.$route.query.statusList) {
