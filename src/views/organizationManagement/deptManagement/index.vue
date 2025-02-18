@@ -398,11 +398,20 @@ export default {
             deptTreeSelect().then(response => {
                 this.deptOptionsTree = response.data;
                 // console.log(response.data);
+                this.filterDeptTree(this.deptOptionsTree[0])
             });
 
 
         },
-
+        // 循环部门树过滤数通公司
+        filterDeptTree(data) {
+            if(data.children){
+                data.children = data.children.filter(t => t.id != 10287)
+                data.children.forEach(t => {
+                    this.filterDeptTree(t)
+                })
+            }      
+        },
         // 节点单击事件
         handleNodeClick(data) {
             this.deptId = data.id;

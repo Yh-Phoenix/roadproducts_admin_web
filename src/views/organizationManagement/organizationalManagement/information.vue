@@ -68,6 +68,7 @@ export default {
             loading: false,
             isShowDetails: false,
             companyName: '',
+            companyId: null,
             columns: [
                 {
                     title: "序号",
@@ -488,28 +489,32 @@ export default {
     },
 
     methods: {
-        handleExcel() {
+        async handleExcel() {
             this.loading = true
             // 表头对应关系（因为数据中的key是英文，想要导出的表头是中文的话，需要将中文和英文做对应）
-            const headers = {
-                序号: "seq",
-                公司名称: "companyName",
-                路网运行保障大队数: "ddDeptCount",
-                '路保大队/部在编人员': "ddPersonCount",
-                路网运行保障中队数: "xcDeptCount",
-                中队在编人员: "xcPersonCount",
-                在编清障人员: "qzPersonCount",
-            };
-            // 懒加载
-            let name = this.companyName ? this.companyName : '全部公司'
-            import("@/vendor/Export2Excel").then((excel) => {
-                const data = this.formatJson(headers, this.table.datas);
-                excel.export_json_to_excel({
-                    header: Object.keys(headers),
-                    data,
-                    filename: name + "机构信息",
-                });
-            });
+            // 
+            // const headers = {
+            //     序号: "seq",
+            //     公司名称: "companyName",
+            //     路网运行保障大队数: "ddDeptCount",
+            //     '路保大队/部在编人员': "ddPersonCount",
+            //     路网运行保障中队数: "xcDeptCount",
+            //     中队在编人员: "xcPersonCount",
+            //     在编清障人员: "qzPersonCount",
+            // };
+            // // 懒加载
+            // let name = this.companyName ? this.companyName : '全部公司'
+            // import("@/vendor/Export2Excel").then((excel) => {
+            //     const data = this.formatJson(headers, this.table.datas);
+            //     excel.export_json_to_excel({
+            //         header: Object.keys(headers),
+            //         data,
+            //         filename: name + "机构信息",
+            //     });
+            // });
+            let obj  =  {}
+            if(this.companyId) obj.companyId = this.companyId
+            this.download('/roadProducts/dept/deptMainLineExport', obj, `机构信息_${new Date().getTime()}.xlsx`)
             this.loading = false
         },
         // 导出机构信息
@@ -538,14 +543,16 @@ export default {
             })
         },
         changeCompany(e) {
-            // console.log(e);
+            
 
             if (!e) {
                 this.table.datas = this.datas2.map(t=>t)
+                this.companyId = null
                 return
             }
             // console.log(this.datas2);
             this.table.datas = this.datas2.filter(t => t.companyName == e)
+            this.companyId = this.datas2.find(t => t.companyName == e).companyId
         },
         async getData() {
             let res = await statCompanyInfo({})

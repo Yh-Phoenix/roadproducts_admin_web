@@ -66,7 +66,7 @@
             <div class="content_right">
                 <div class="content_title">具体明细</div>
                 <el-table :data="tableData" style="width: 100%" :span-method="objectSpanMethod">
-                    <el-table-column prop="order" label="序号" align="center" width="50">
+                    <el-table-column prop="order" label="序号" align="center" width="50" type="index">
                     </el-table-column>
                     <el-table-column prop="companyName" label="公司名称" align="center">
                     </el-table-column>
