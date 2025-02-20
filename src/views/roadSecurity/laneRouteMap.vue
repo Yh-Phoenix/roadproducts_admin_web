@@ -4,69 +4,70 @@
     <baidu-map class="map" style="width: 100%; height: 860px" :zoom="zoom" :scroll-wheel-zoom="true"
       :double-click-zoom="false" :center="startPosition.lng ? startPosition : baiduMap.center" @ready="ready"
       ref="BdMap">
-      <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4"
+      <!-- <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4"
         :icons="icons" v-if="polylinePath.length > 0">
-      </newPolyline>
+      </newPolyline> -->
       <!-- 行驶中车辆图标 -->
       <bm-marker @click="startClick" :top="true" v-if="carPosition" :position="carPosition" :icon="{
-    url: newCar,
-    size: { width: 40, height: 50 },
-  }" :offset="{ width: 2, height: -18 }"></bm-marker>
+        url: newCar,
+        size: { width: 40, height: 50 },
+      }" :offset="{ width: 2, height: -18 }"></bm-marker>
 
       <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition"
         :show="(carPosition || Boolean(endPosition.lng)) && isShowTooltip"> -->
-      <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || (endPosition.lng && endPosition.lat) || baiduMap.center"
-        :show="[1,2].includes(Number(info.type))">
+      <bm-info-window :offset="{ width: 0, height: -28 }"
+        :position="carPosition || (endPosition.lng && endPosition.lat) || baiduMap.center"
+        :show="[1, 2].includes(Number(info.type))">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
-    info.title }}】{{ info.vehcli }}
+              info.title }}】{{ info.vehcli }}
           </div>
           <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
-    info.typeName }}</div>
+            info.typeName }}</div>
           <div style="padding:0 12px;text-align:left;" v-if="info.type == 2 && !isShow"><i
               class='el-icon-caret-right'></i>清障类型：{{
-    info.saveType
-  }}</div>
+                info.saveType
+              }}</div>
           <div style="padding:0 12px;text-align:left;" v-if="isShow"><i class='el-icon-caret-right'></i>时间：{{ info.time
-            }}
+          }}
           </div>
           <div style="padding:0 12px;text-align:left;" v-if="isShow"><i class='el-icon-caret-right'></i>速度：{{ info.speed
-    || 0
-            }}km/h</div>
+            || 0
+          }}km/h</div>
           <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
-    info.location || info.patrolRoadName
-  }}</div>
+            info.location || info.patrolRoadName
+          }}</div>
           <div style="padding:0 12px;text-align:left;" v-if="info.type == 1 && !isShow"><i
               class='el-icon-caret-right'></i>巡查里程：{{
-    info.driveMileage || 0
-  }}</div>
+                info.driveMileage || 0
+              }}</div>
           <div style="padding:0 12px;text-align:left;" v-if="info.type == 2 && !isShow"><i
               class='el-icon-caret-right'></i>行驶里程：{{
-    info.totalMileage || 0
-  }}</div>
+                info.totalMileage || 0
+              }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
-      info.statusName }}
+            info.statusName }}
           </div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
-    1 ?
-    '巡查' :
-    '清障' }}人员：{{ info.usrName }}</div>
+            1 ?
+            '巡查' :
+            '清障' }}人员：{{ info.usrName }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
-    1 ?
-    '巡查' :
-    '清障' }}开始时间：{{ info.startTime }}
+            1 ?
+            '巡查' :
+            '清障' }}开始时间：{{ info.startTime }}
           </div>
           <div style="padding:0 12px;text-align:left;" v-if="info.type == 2 && !isShow"><i
               class='el-icon-caret-right'></i>被救援车号：{{
-    info.bsaveCar || '-'
-  }}</div>
+                info.bsaveCar || '-'
+              }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>设备平台：{{
-      info.devicePlatformDesc }}
+            info.devicePlatformDesc }}
           </div>
           <!-- v-if="carPosition && carPosition.lng" -->
-          <div style="padding:0 12px 4px;text-align:left;" >
+          <div style="padding:0 12px 4px;text-align:left;">
             <img src="@/assets/shipin.png" @click="openVideoView(info)"
               style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
           </div>
@@ -80,14 +81,14 @@
       }" :offset="{ width: 2, height: -18 }"></bm-marker> -->
 
       <bm-marker :top="true" :position="startPosition" :icon="{
-    url: mapStart,
-    size: { width: 36, height: 44 },
-  }" :offset="{ width: 2, height: -18 }"></bm-marker>
+        url: mapStart,
+        size: { width: 36, height: 44 },
+      }" :offset="{ width: 2, height: -18 }"></bm-marker>
       <!-- 图标点·结束 -->
       <bm-marker :top="true" :position="endPosition" v-if="endPosition.lng && endPosition.lat" :icon="{
-    url: mapEnd,
-    size: { width: 36, height: 44 },
-  }" :offset="{ width: 2, height: -18 }"></bm-marker>
+        url: mapEnd,
+        size: { width: 36, height: 44 },
+      }" :offset="{ width: 2, height: -18 }"></bm-marker>
       <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="endPosition" :show="Boolean(endPosition.lng)">
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
@@ -190,25 +191,25 @@
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
             【{{
-    info.title }}】{{ info.vehcli }}
+              info.title }}】{{ info.vehcli }}
           </div>
           <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
-    info.typeName }}</div>
+            info.typeName }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>时间：{{ info.time
-            }}
+          }}
           </div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>速度：{{ info.speed
-            }}km/h</div>
+          }}km/h</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
-    info.location || info.patrolRoadName
-  }}</div>
+            info.location || info.patrolRoadName
+          }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
-      info.statusName }}
+            info.statusName }}
           </div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
-    1 ?
-    '巡查' :
-    '清障' }}人员：{{ info.usrName }}</div>
+            1 ?
+            '巡查' :
+            '清障' }}人员：{{ info.usrName }}</div>
           <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
             1 ?
             '巡查' :
@@ -255,6 +256,7 @@ export default {
   components: { VideoPreview, newPolyline },
   data() {
     return {
+      polyline: null,
       zoom: 12,
       // 搜索用的车牌号码
       licensePlate: '',
@@ -429,7 +431,7 @@ export default {
         }
       )
       if (!this.isShow) {
-        this.getPoition({vehicleNum: this.carData.patrolNub, relationId: data, pageSize: 5000,type:1})
+        this.getPoition({ vehicleNum: this.carData.patrolNub, relationId: data, pageSize: 5000, type: 1 })
       } else {
         this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.patrolNub, pageSize: 5000 })
       }
@@ -495,7 +497,7 @@ export default {
 
           if (!this.isShow) {
             // type  1-巡查 2-清障
-            this.getPoition({vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000 ,type:2})
+            this.getPoition({ vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000, type: 2 })
           } else {
             this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000 })
           }
@@ -513,9 +515,11 @@ export default {
     },
     //   获取历史轨迹坐标点
     async getPoition(data) {
-      console.log(data);
       this.loading = true
       this.polylinePath = []
+      if (this.polyline) {
+        this.$refs.BdMap.map.removeOverlay(this.polyline);  // 移除上一个 Polyline
+      }
       let arr = []
       this.info.time = this.carData.yjsTime
       await searchStory(data).then(
@@ -528,15 +532,16 @@ export default {
           }
           res.rows.map((item) => {
             if (item.latitude && item.longitude)
-              arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
+              // arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
+              arr.push(new this.BMap.Point(Number(item.longitude), Number(item.latitude)))
           })
           if (arr.length == 0) {
             this.$message.warning("当前工单没有历史轨迹！")
             // this.endPosition = { lng: null, lat: null }
           } else {
+
             this.polylinePath = arr
             if (this.polylinePath.length > 1) {
-              console.log(this.BMap);
               let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
                 scale: 0.6, // 图标缩放大小
                 strokeColor: "#fff", // 设置矢量图标的线填充颜色
@@ -545,6 +550,14 @@ export default {
               let icons = new this.BMap.IconSequence(sy, '5px', '100px', false);
               this.icons.push(icons)
             }
+            this.polyline = new this.BMap.Polyline(this.polylinePath, {
+              strokeColor: "green",
+              strokeWeight: 4,
+              strokeOpacity: 1,
+              arrow: true,
+              icons: this.icons
+            });
+            this.$refs.BdMap.map.addOverlay(this.polyline);
           }
           this.loading = false
         },
@@ -554,9 +567,10 @@ export default {
     async getNowPoition(data) {
       this.loading = true
       this.polylinePath = []
+      if (this.polyline) {
+        this.$refs.BdMap.map.removeOverlay(this.polyline);  // 移除上一个 Polyline
+      }
       let arr = []
-      // arr.push(this.startPosition)
-
       await searchNow(data).then(
         res => {
           if (res.data.length > 0) {
@@ -567,24 +581,11 @@ export default {
           }
           res.data.map((item) => {
             if (item.latitude && item.longitude)
-              arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
+              // arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
+              arr.push(new this.BMap.Point(Number(item.longitude), Number(item.latitude)))
           })
           this.polylinePath = arr
           if (this.polylinePath.length > 1) {
-            // this.carRotation = this.getAngle(this.polylinePath[this.polylinePath.length - 2], this.polylinePath[this.polylinePath.length - 1])
-            // if (this.carRotation > 90 && this.carRotation < 180) {
-            //   this.mapCar1 = this.mapCarLeft
-            //   this.carRotation = this.carRotation - 90
-            // } else if (this.carRotation > 180 && this.carRotation < 270) {
-            //   this.mapCar1 = this.mapCarLeft
-            //   this.carRotation = this.carRotation - 180
-            // } else if (this.carRotation > 270) {
-            //   this.mapCar1 = this.mapCar
-            //   this.carRotation = this.carRotation - 270
-            // }
-            // else {
-            //   this.mapCar1 = this.mapCar
-            // }
             this.carPosition = this.polylinePath[this.polylinePath.length - 1]
             let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_CLOSED_ARROW, {
               scale: 0.6, // 图标缩放大小
@@ -594,6 +595,14 @@ export default {
             let icons = new this.BMap.IconSequence(sy, '5px', '100px', false);
             this.icons.push(icons)
           }
+          this.polyline = new this.BMap.Polyline(this.polylinePath, {
+            strokeColor: "green",
+            strokeWeight: 4,
+            strokeOpacity: 1,
+            arrow: true,
+            icons: this.icons
+          });
+          this.$refs.BdMap.map.addOverlay(this.polyline);
           this.loading = false
         }
       )
