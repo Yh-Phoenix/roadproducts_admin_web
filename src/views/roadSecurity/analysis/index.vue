@@ -249,9 +249,14 @@
             <div class="mileage_right">
                 <div class="c_header">
                     <HeaderTitle title="各公司路网巡查情况排名"></HeaderTitle>
-                    <div class="tabs">
-                        <div @click="handleTabs(1)" :class="['tab', lwxctabs == 1 ? 'tab_s' : '']">巡查率</div>
-                        <div @click="handleTabs(2)" :class="['tab', lwxctabs == 2 ? 'tab_s' : '']">完成率</div>
+                    <div class="tabs_box">
+                        <div class="tabs">
+                            <div @click="handleTabs(1)" :class="['tab', lwxctabs == 1 ? 'tab_s' : '']">巡查率</div>
+                            <div @click="handleTabs(2)" :class="['tab', lwxctabs == 2 ? 'tab_s' : '']">完成率</div>
+                        </div>
+                        <!-- <div class="tabs_s" @click="enterDetail">
+                            <div>详情</div>
+                        </div> -->
                     </div>
                 </div>
                 <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
@@ -823,9 +828,23 @@ export default {
     justify-content: space-between;
     margin-bottom: 15px;
     margin-right: 16px;
-
+    .tabs_box{
+        display: flex;
+        align-items: center;
+        .tabs_s{
+            margin-left: 20px;
+            background-color: #1664FF;
+            height: 30px;
+            line-height: 30px;
+            width: 50px;
+            text-align: center; 
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    }
     .tabs {
-        width: 124px;
+        width: 150px;
         height: 30px;
         background: #F2F3F8;
         display: flex;

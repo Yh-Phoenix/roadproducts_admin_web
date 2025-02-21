@@ -841,8 +841,8 @@ export default {
             this.baseList[0].total = basicInfo.totalCount
             this.baseList[0].finishNum = basicInfo.ywjCount
             this.baseList[0].unFinishedNum = basicInfo.wwjCount
-            this.baseList[0].finishCompareRatio = basicInfo.ywjCountMOM
-            this.baseList[0].finishCircleRatio = basicInfo.ywjCountYOY
+            this.baseList[0].finishCompareRatio = basicInfo.ywjCountYOY
+            this.baseList[0].finishCircleRatio = basicInfo.ywjCountMOM 
             this.baseList[0].unFinishedCompareRatio = basicInfo.wwjCountMOM
             this.baseList[0].unFinishedCircleRatio = basicInfo.wwjCountYOY
             this.baseList[0].ratio = Number(basicInfo.wjRate)
