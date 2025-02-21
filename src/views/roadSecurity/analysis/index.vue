@@ -266,6 +266,9 @@
         <el-dialog title="路网巡查基本情况" :visible.sync="dialogShow" width="80%">
             <BaseData />
         </el-dialog>
+        <el-dialog title="路网巡查排名详情" :visible.sync="partolRateDialogShow" width="80%">
+            <PartolRate />
+        </el-dialog>
     </div>
 </template>
 
@@ -278,10 +281,12 @@ import HeaderTitle from '@/components/HeaderTitle';
 import * as echarts from 'echarts'
 import AnaysisTable from '@/components/AnaysisTable'
 import BaseData from './components/baseData'
+import PartolRate from './components/partolRate'
 export default {
-    components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData },
+    components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData, PartolRate },
     data() {
         return {
+            partolRateDialogShow: false,
             baseData: {},//路网巡查基本情况
             lwxctabs: 1,
             form: {
@@ -386,8 +391,8 @@ export default {
     computed: {},
 
     methods: {
-        enterCompanyList1() {
-
+        enterDetail() {
+            this.partolRateDialogShow = true
         },
         // 处理方式
         changeDeal(e) {
