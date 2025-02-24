@@ -92,7 +92,7 @@
                         <el-table-column prop="city" align="center">
                             <!-- 表头标题 -->
                             <template slot="header">
-                                <span style="color: #0a7dd6;cursor: pointer;">其中常规巡查<br />任务数/巡查率/完成率</span>
+                                <span style="color: #0a7dd6;cursor: pointer;">其中常规巡查<br />任务数/完成率</span>
                             </template>
                             <el-table-column label="" align="center">
                                 <template slot-scope="scope">
@@ -103,10 +103,10 @@
                                             </el-col>
                                         </el-row>
                                         <el-row style="background-color: #FFF6E1; margin-top: 3px; ">
-                                            <el-col title="巡查率" :span="12">
+                                            <!-- <el-col title="巡查率" :span="12">
                                                 {{ scope.row.cgPatrolRate }}
-                                            </el-col>
-                                            <el-col title="完成率" :span="12">
+                                            </el-col> -->
+                                            <el-col title="完成率" :span="24">
                                                 {{ scope.row.cgCompletedRate }}
                                             </el-col>
                                         </el-row>
@@ -132,7 +132,7 @@
                         <el-table-column prop="city" align="center">
                             <!-- 表头标题 -->
                             <template slot="header">
-                                <span style="color: #0a7dd6;cursor: pointer;">其中机动巡查<br />任务数/巡查率/完成率</span>
+                                <span style="color: #0a7dd6;cursor: pointer;">其中机动巡查<br />任务数/完成率</span>
                             </template>
                             <el-table-column label="" align="center">
                                 <template slot-scope="scope">
@@ -143,10 +143,10 @@
                                         </el-col>
                                     </el-row>
                                     <el-row style="background-color: #FFF6E1; margin-top: 3px; ">
-                                        <el-col title="巡查率" :span="12">
+                                        <!-- <el-col title="巡查率" :span="12">
                                             {{ scope.row.jdPatrolRate }}
-                                        </el-col>
-                                        <el-col title="完成率" :span="12">
+                                        </el-col> -->
+                                        <el-col title="完成率" :span="24">
                                             {{ scope.row.jdCompletedRate }}
                                         </el-col>
                                     </el-row>
@@ -171,7 +171,7 @@
                         <el-table-column prop="city" align="center">
                             <!-- 表头标题 -->
                             <template slot="header">
-                                <span style="color: #0a7dd6;cursor: pointer;">其中专项巡查<br />任务数/巡查率/完成率</span>
+                                <span style="color: #0a7dd6;cursor: pointer;">其中专项巡查<br />任务数/完成率</span>
                             </template>
                             <el-table-column prop="province" label="" align="center">
                                 <template slot-scope="scope">
@@ -182,10 +182,10 @@
                                         </el-col>
                                     </el-row>
                                     <el-row style="background-color: #FFF6E1; margin-top: 3px; ">
-                                        <el-col title="巡查率" :span="12">
+                                        <!-- <el-col title="巡查率" :span="12">
                                             {{ scope.row.zxPatrolRate }}
-                                        </el-col>
-                                        <el-col title="完成率" :span="12">
+                                        </el-col> -->
+                                        <el-col title="完成率" :span="24">
                                             {{ scope.row.zxCompletedRate }}
                                         </el-col>
                                     </el-row>
@@ -216,7 +216,7 @@
                         <el-table-column prop="city" align="center" width="180">
                             <!-- 表头标题 -->
                             <template slot="header">
-                                <span style="color: #0a7dd6;cursor: pointer;">其中发起的调度巡查<br />任务数/巡查率/完成率</span>
+                                <span style="color: #0a7dd6;cursor: pointer;">其中发起的调度巡查<br />任务数/完成率</span>
                             </template>
                             <template slot-scope="scope">
                                 <el-row style="background-color: #D0E3FF;">
@@ -225,10 +225,10 @@
                                         </el-col>
                                     </el-row>
                                     <el-row style="background-color: #FFF6E1; margin-top: 3px; ">
-                                        <el-col title="巡查率" :span="12">
+                                        <!-- <el-col title="巡查率" :span="12">
                                             {{ scope.row.ddPatrolRate }}
-                                        </el-col>
-                                        <el-col title="完成率" :span="12">
+                                        </el-col> -->
+                                        <el-col title="完成率" :span="24">
                                             {{ scope.row.ddCompletedRate }}
                                         </el-col>
                                     </el-row>

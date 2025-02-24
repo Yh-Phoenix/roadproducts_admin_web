@@ -577,6 +577,7 @@
             <thead>
               <tr>
                 <th>被救援车牌号</th>
+                <th>托运目的地</th>
                 <th>基本救援费用(元)</th>
                 <th>其他救援服务</th>
                 <th>其他救援费用(元)</th>
@@ -588,6 +589,7 @@
             <tbody>
               <tr v-if="detailInfo.id" v-for="(r, i) in detailInfo.rescueCostList" :key="r.id">
                 <td class='center'>{{ r.carOwnerPlate || '-' }}</td>
+                <td class='center'>{{ detailInfo.rescueVehicleList.find(item => item.rescuedWreckerNumber == r.carOwnerPlate).consignmentLocation || '-' }}</td>
                 <td class='center'>{{ r.baseCost || '-' }}</td>
                 <td class='center'>{{ r.otherService || '-' }}</td>
                 <td class='center'>{{ r.otherCost || '-' }}</td>
@@ -596,7 +598,7 @@
                 <td class='center'>{{ r.isChargeFees == 1 ? '是' : r.isChargeFees == 2 ? '否' : '-' }}</td>
               </tr>
               <tr style="background-color: #EAF2FF;">
-                <td colspan="4" class='center'>合计</td>
+                <td colspan="5" class='center'>合计</td>
                 <td class='center'>{{ rescueCostListTotal }}</td>
                 <td class='center'>-</td>
                 <td class='center'>-</td>
