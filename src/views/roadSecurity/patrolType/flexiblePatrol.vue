@@ -315,11 +315,13 @@ export default {
                     pageSizes: [10, 20, 50],
                     layouts: [
                         "Sizes",
+                        "Home",
                         "PrevJump",
                         "PrevPage",
                         "Number",
                         "NextPage",
                         "NextJump",
+                        "End",
                         "FullJump",
                         "Total",
                     ],

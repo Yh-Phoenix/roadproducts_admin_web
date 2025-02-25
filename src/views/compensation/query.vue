@@ -106,8 +106,16 @@ export default {
           pageSize: 10,
           align: 'left',
           pageSizes: [10, 20, 50],
-          layouts: ['Sizes', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'FullJump',
-            'Total'],
+          layouts: ["Sizes",
+            "Home",
+            "PrevJump",
+            "PrevPage",
+            "Number",
+            "NextPage",
+            "NextJump",
+            "End",
+            "FullJump",
+            "Total",],
           perfect: true
         },
         datas: []
