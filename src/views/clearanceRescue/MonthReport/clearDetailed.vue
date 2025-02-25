@@ -39,8 +39,8 @@
 
                             <el-col :span="4">
                                 <el-form-item label="" prop="sourceId">
-                                    <el-select multiple v-model="formInline.sourceId" clearable placeholder="请选择信息来源">
-                                        <el-option v-for="item in dict.type.qzjy_xxly" :key="item.value"
+                                    <el-select multiple v-model="formInline.sourceType" clearable placeholder="请选择信息来源">
+                                        <el-option v-for="item in dict.type.source_type" :key="item.value"
                                             :label="item.label" :value="item.value">
                                         </el-option>
                                     </el-select>
@@ -201,7 +201,7 @@ import lineBarCharTwo from '@/views/echartsComponents/lineBarCharTwo'
 import * as echarts from 'echarts';
 
 export default {
-    dicts: ["qzjy_qzlx", 'qzjy_xxly'],
+    dicts: ["qzjy_qzlx", 'source_type'],
     data() {
         return {
             depList: [],
@@ -298,8 +298,10 @@ export default {
           deep: true,
           immediate: true,
           handler(newValue, oldValue) {
-            this.formInline.clearanceType = newValue
-            !this.table.loading && this.getData()
+            if(newValue){
+                this.formInline.clearanceType = newValue
+                !this.table.loading && this.getData()
+            }
           },
         },
         
@@ -426,7 +428,7 @@ export default {
         async getQuantityAndAmountStat() {
             this.loading = true
             let params = JSON.parse(JSON.stringify(this.formInline))
-            params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
+            params.sourceType = params.sourceType?.length > 0 ? params.sourceType.join(',') : undefined
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
             let { data } = await monthQuantityAndAmountStat(params)
             let quantity = []
@@ -461,7 +463,7 @@ export default {
             this.loading2 = true
 
             let params = JSON.parse(JSON.stringify(this.formInline))
-            params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
+            params.sourceType = params.sourceType?.length > 0 ? params.sourceType.join(',') : undefined
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
             let { data } = await monthEfficiencyStat(params)
 
@@ -631,7 +633,7 @@ export default {
             let params = JSON.parse(JSON.stringify(this.formInline))
             params.pageNum = this.table.page.currentPage
             params.pageSize = this.table.page.pageSize
-            params.sourceId = params.sourceId?.length > 0 ? params.sourceId.join(',') : undefined
+            params.sourceType = params.sourceType?.length > 0 ? params.sourceType.join(',') : undefined
             params.pageNum = this.table.page.currentPage
             params.pageSize = this.table.page.pageSize
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined

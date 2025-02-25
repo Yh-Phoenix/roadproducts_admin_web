@@ -149,9 +149,9 @@
               <el-col :span="8" v-if="row.status == '4'">
                 <el-button type="text" @click="handlePrint(row)">打印</el-button>
               </el-col>
-              <el-col :span="8" v-hasPermi="['roadSecurity:query:return']" v-if="row.status == '4'">
+              <el-col :span="8"   v-if="row.status == '4'  && isReturnBtn">
                 <el-button type="text" @click="handleFallback(row)"
-                  v-hasPermi="['roadSecurity:query:return']">回退</el-button>
+                  >回退</el-button>
               </el-col>
 
               <el-col :span="8" v-if="row.status == '3'">
@@ -271,6 +271,7 @@ export default {
   },
   data() {
     return {
+      isReturnBtn:false,// 是否有回退按钮
       // 是否有添加权限 如果有就显示专项巡查 机动巡查
       hasAddAuthority: false,
       // 月报权限
@@ -500,7 +501,8 @@ export default {
     };
   },
   mounted() {
-
+    // 判断是否有回退按钮
+      if(this.$store.state.user.userInfo.admin) this.isReturnBtn = true
     // 权限判断
     // 添加权限(专项巡查、机动巡查)
     if (this.$store.state.user.permissions.includes('*') || this.$store.state.user.permissions.includes('roadSecurity:report')) {
