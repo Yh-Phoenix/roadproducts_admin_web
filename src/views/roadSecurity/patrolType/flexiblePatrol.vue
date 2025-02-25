@@ -6,7 +6,7 @@
                 <el-row>
 
                     <el-col :span="3">
-                        <el-form-item label="" prop="businessId" >
+                        <el-form-item label="" prop="businessId">
                             <el-input v-model="formInline.businessId" placeholder="请输入工单编号" clearable />
                         </el-form-item>
                     </el-col>
@@ -62,6 +62,14 @@
                     <el-col :span="3">
                         <el-form-item label="" prop="patrolPerson">
                             <el-input v-model="formInline.patrolPerson" placeholder="请输入巡查人员"></el-input>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="3">
+                        <el-form-item label="" prop="hasAbnormal">
+                            <el-select v-model="formInline.hasAbnormal" clearable placeholder="请选择是否有异常情况">
+                                <el-option v-for="item in abnormalList" :key="item.value" :label="item.label"
+                                    :value="item.value"></el-option>
+                            </el-select>
                         </el-form-item>
                     </el-col>
                     <!-- <el-col :span="3">
@@ -150,9 +158,9 @@
 
                 <template #patrolNubId="{ row }">
                     {{
-                cllist.filter((e) => e.id == row.patrolNubId)[0] &&
-                cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
-            }}
+                        cllist.filter((e) => e.id == row.patrolNubId)[0] &&
+                        cllist.filter((e) => e.id == row.patrolNubId)[0].vehicleNo
+                    }}
                 </template>
                 <template #option="{ row }">
                     <el-row>
@@ -221,6 +229,17 @@ import {
 export default {
     data() {
         return {
+            // 是否有异常说明集合
+            abnormalList: [
+                {
+                    label: '是',
+                    value: 1
+                },
+                {
+                    label: '否',
+                    value: 0
+                },
+            ],
             userInfoList: [],
             statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0'],
             formInline: {

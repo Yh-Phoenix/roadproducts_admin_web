@@ -52,6 +52,26 @@
                 </el-select>
               </el-form-item>
             </el-col>
+            <el-col :span="3">
+
+              <el-form-item label="" prop="completeStatus">
+                <el-select v-model="formInline.payoutStatus" placeholder="请选择缴费情况" clearable>
+                  <el-option v-for="item in payList" :key="item.id" :label="item.label" :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="3">
+
+              <el-form-item label="" prop="completeStatus">
+                <el-select v-model="formInline.acceptanceStatus" placeholder="请选择验收情况" clearable>
+                  <el-option v-for="item in checkList" :key="item.id" :label="item.label" :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+
+
 
             <el-col :span="3">
               <el-form-item label="" prop="status">
@@ -115,14 +135,14 @@
 
       <!-- 表格数据 -->
       <div style="width: 100%;">
-        <vxe-grid  highlight-hover-row height="680" stripe border max-height="750" @page-change="handlePageChange"
+        <vxe-grid highlight-hover-row height="680" stripe border max-height="750" @page-change="handlePageChange"
           :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" showFooter
           :footerMethod="footerMethod" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
           class="mytable-scrollbar">
 
           <template #businessStatusDesc="{ row }">
             <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{
-      row.statusDesc }}</el-tag>
+              row.statusDesc }}</el-tag>
           </template>
           <template #mark="{ row }">
             <div>K{{ row.accidentLocationKm }}+{{ row.accidentLocationM }}</div>
@@ -228,7 +248,7 @@
               已赔付</span>
             <!-- 未赔付 没有标题 -->
             <span :style="{ color: [1, 2, '1', '2'].includes(row.payoutStatus) ? 'green' : 'red' }" v-else>{{
-      row.compensationMethod == 2 ? '-' : '未赔付' }} </span>
+              row.compensationMethod == 2 ? '-' : '未赔付' }} </span>
           </template>
 
 
@@ -315,7 +335,7 @@
 <script>
 import { edittReportAccident, detailTReportClaimInfo } from "@/api/roadProducts/tReportAccidentInfo";
 import { removeWorkOrder, getRoadClaimInfo, getRoadClaimTotal } from "@/api/compensation/anaysis.js";
-import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList} from '@/api/common.js'
+import { getDeptListByUser, workOrderFallback, getDepartmentTree, getMainRoadInfoList } from '@/api/common.js'
 import MonthReport from './MonthReport.vue'
 import moment from 'moment'
 import UploadFile from "@/components/upload/uploadFile";
@@ -700,6 +720,25 @@ export default {
         id: 1,
         label: '已办结'
       }],
+      // 缴费列表
+      payList: [{
+        id: 0,
+        label: '未缴费'
+      },
+      {
+        id: 1,
+        label: '已缴费'
+      }],
+      checkList: [
+        {
+          id: 0,
+          label: '未验收'
+        },
+        {
+          id: 1,
+          label: '已验收'
+        }
+      ],
       // 路段列表
       roadList: [],
       isAdmin: false,
@@ -762,7 +801,7 @@ export default {
             },
           })
             .then(({ value }) => {
-              workOrderFallback({ rId: row.id, returnReason: value,businessType: "LP" }).then((res) => {
+              workOrderFallback({ rId: row.id, returnReason: value, businessType: "LP" }).then((res) => {
                 this.getData();
                 this.$message({
                   message: "已回退",
@@ -805,7 +844,7 @@ export default {
       this.legalLoading = false
       if (data.doc) {
         data.doc.new_fw = data.doc.new_fw || []
-        data.doc.new_fw.map(t=>{
+        data.doc.new_fw.map(t => {
           t.name = t.fileName
         })
         this.currentDoc = data.doc
@@ -1262,7 +1301,7 @@ export default {
           // if (t.completeStatus == 2 && [0, 3].includes(Number(t.acceptanceStatus))) {
           //   t.isAcceptanceBtn = true
           // }
-          if ( [0, 3].includes(Number(t.acceptanceStatus))) {
+          if ([0, 3].includes(Number(t.acceptanceStatus))) {
             t.isAcceptanceBtn = true
           }
 
@@ -1374,9 +1413,11 @@ export default {
   border-radius: 2px 2px 2px 2px;
   border: 1px solid #2F7EF5;
 }
-::v-deep .vxe-table--render-default .col--last.col--ellipsis:not(.col--active)>.vxe-cell{
+
+::v-deep .vxe-table--render-default .col--last.col--ellipsis:not(.col--active)>.vxe-cell {
   overflow: visible !important;
 }
+
 .params {
   display: flex;
 }

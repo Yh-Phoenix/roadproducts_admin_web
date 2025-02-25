@@ -34,7 +34,14 @@
               </el-option>
             </el-select>
           </el-form-item>
-
+          
+          <el-form-item label="" prop="clearanceType">
+            <el-select v-model="formInline.rescueType" clearable placeholder="请选择救援类型">
+              <el-option v-for="item in qzlxRescueList" :key="item.dictValue" :label="item.dictLabel"
+                :value="item.dictValue">
+              </el-option>
+            </el-select>
+          </el-form-item>
           <el-form-item label="" prop="roadId">
             <el-select v-model="formInline.roadId" placeholder="请选择路线名称">
               <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc" :value="item.id">
@@ -68,7 +75,7 @@
 
 
 
-
+          
           <el-form-item label="桩号区间" prop="startLocationK">
             <el-row style="width:300px;">
               <el-col :span="12">
@@ -906,6 +913,17 @@ export default {
           id: 1,
           label: '是',
           val: true
+        },
+      ],
+      // 清障救援类型
+      qzlxRescueList:[
+        {
+          dictValue:1,
+          dictLabel:'自主救援'
+        },
+        {
+          dictValue:2,
+          dictLabel:'社会救援'
         },
       ],
       // 状态

@@ -302,7 +302,7 @@ export default {
         {
           title: '清障里程信息',
           id: 'four',
-          unit: '公里',
+          unit: '万公里',
 
           children: [
             {

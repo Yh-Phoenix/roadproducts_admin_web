@@ -92,12 +92,12 @@
 
                                     <el-date-picker :disabled=" formInline.timeType != 'CUSTOM'"
                                         value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-                                        style="width: 150px;margin-right: 8px;" v-model="formInline.createBeginTime"
+                                        style="width: 150px;margin-right: 8px;" v-model="formInline.beginTime"
                                         type="datetime" placeholder="开始日期">
                                     </el-date-picker>
                                     <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
                                         value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-                                        style="width: 150px;margin-right: 8px;" v-model="formInline.createEndTime"
+                                        style="width: 150px;margin-right: 8px;" v-model="formInline.endTime"
                                         type="datetime" placeholder="结束日期">
                                     </el-date-picker>
 
@@ -288,8 +288,10 @@ export default {
           deep: true,
           immediate: true,
           handler(newValue, oldValue) {
-            this.formInline.companyId = Number(newValue)
-            !this.table.loading && this.getData()
+            if(newValue){
+                this.formInline.companyId = Number(newValue)
+                !this.table.loading && this.getData()
+            }
           },
         },
         ClearanceType: {
