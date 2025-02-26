@@ -82,6 +82,15 @@
                 </el-select>
               </el-form-item>
             </el-col>
+            <el-col :span="3">
+              <el-form-item label="" prop="status">
+                <el-select @change="changeStatus" v-model="formInline.compensationMethod" placeholder="请选择赔偿方式" clearable>
+                  <el-option v-for="item in payStatusList" :key="item.value" :label="item.label"
+                    :value="item.value">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
 
 
 
@@ -474,7 +483,20 @@ export default {
           id: '12'
         },
       ],
-
+      payStatusList:[
+        {
+          label:'缴费',
+          value:1
+        },
+        {
+          label:'自行恢复',
+          value:2
+        },
+        {
+          label:'缴费及自行恢复',
+          value:3
+        },
+      ],
       workStatusList: [
         {
           label: '待完善',

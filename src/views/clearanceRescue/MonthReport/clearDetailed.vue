@@ -39,7 +39,7 @@
 
                             <el-col :span="4">
                                 <el-form-item label="" prop="sourceId">
-                                    <el-select multiple v-model="formInline.sourceType" clearable placeholder="请选择信息来源">
+                                    <el-select v-model="formInline.sourceType" clearable placeholder="请选择信息来源">
                                         <el-option v-for="item in dict.type.source_type" :key="item.value"
                                             :label="item.label" :value="item.value">
                                         </el-option>
@@ -428,7 +428,7 @@ export default {
         async getQuantityAndAmountStat() {
             this.loading = true
             let params = JSON.parse(JSON.stringify(this.formInline))
-            params.sourceType = params.sourceType?.length > 0 ? params.sourceType.join(',') : undefined
+            // params.sourceType = params.sourceType?.length > 0 ? params.sourceType.join(',') : undefined
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
             let { data } = await monthQuantityAndAmountStat(params)
             let quantity = []
@@ -463,7 +463,7 @@ export default {
             this.loading2 = true
 
             let params = JSON.parse(JSON.stringify(this.formInline))
-            params.sourceType = params.sourceType?.length > 0 ? params.sourceType.join(',') : undefined
+            // params.sourceType = params.sourceType?.length > 0 ? params.sourceType.join(',') : undefined
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined
             let { data } = await monthEfficiencyStat(params)
 
@@ -633,7 +633,7 @@ export default {
             let params = JSON.parse(JSON.stringify(this.formInline))
             params.pageNum = this.table.page.currentPage
             params.pageSize = this.table.page.pageSize
-            params.sourceType = params.sourceType?.length > 0 ? params.sourceType.join(',') : undefined
+            // params.sourceType = params.sourceType?.length > 0 ? params.sourceType.join(',') : undefined
             params.pageNum = this.table.page.currentPage
             params.pageSize = this.table.page.pageSize
             params.clearanceType = params.clearanceType?.length > 0 ? params.clearanceType.join(',') : undefined

@@ -87,6 +87,14 @@
                 </template>
             </el-table-column>
         </el-table>
+        <el-pagination
+            background
+            layout="prev, pager, next"
+            :total="table.total"
+            :current-page="table.pageNum"
+            @current-change="changeCurrent"
+            >
+        </el-pagination>
     </div>
 
 </template>
@@ -95,6 +103,7 @@ import * as echarts from 'echarts';
 import { TotalAbnormalList, monthAbnormalTrendStat } from '@/api/roadSecurity/anaysis.js'
 import { getDeptListByUser, getDepartmentList } from '@/api/common.js'
 import moment from 'moment';
+import { rotate } from 'mathjs';
 export default {
     data() {
         return {
@@ -104,6 +113,12 @@ export default {
             orgList: [],//部门列表
             loading: false,
             tableData: [],//表格数据
+            
+            table:{
+                total:0,
+                pageNum:1,
+                pageSize:10
+            },
             // 查询条件
             formInline: {
                 companyId:null,
@@ -150,6 +165,7 @@ export default {
                 timeType: 'SEVEN_DAYS',
                 statDateStr: moment(new Date()).format('yyyy-MM'),
             }
+            this.table.pageNum = 1
             this.getData()
         },
         // 单位名称选择方法
@@ -212,13 +228,18 @@ export default {
             if (rowIndex === 3 && columnIndex === 3) return 'border-top:1px solid #dfe6ec;'
             if (rowIndex === 3 && columnIndex === 1) return 'border-top:1px solid #dfe6ec;'
         },
+        changeCurrent(e){
+            this.table.pageNum = e
+            this.getData()
+        },
         // 获取数据
         async getData() {
             this.loading = true
             if(this.formInline.patrolBeginTime || this.formInline.patrolEndTime) this.formInline.timeType ='CUSTOM'
             // 列表数据
-            const res = await TotalAbnormalList({ ...this.formInline })
-            this.tableData = res.data
+            const res = await TotalAbnormalList({ ...this.formInline,...this.table })
+            this.tableData = res.rows
+            this.table.total = res.total
             // echarts图表数据
             const tableRres = await monthAbnormalTrendStat({ ...this.formInline })
             this.tableEcharts(tableRres.data)
@@ -265,13 +286,14 @@ export default {
                     axisLabel: {
                         interval: 0, // 0 表示强制显示所有标签
                         // 其他属性设置
+                        rotate:45
                     },
                     boundaryGap: false,
                     data: lineX
                 },
                 yAxis: {
                     type: 'value',
-                    name: '（项）'
+                    name: '（项）',
                 },
                 series: [
                     {

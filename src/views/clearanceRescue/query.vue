@@ -48,6 +48,13 @@
               </el-option>
             </el-select>
           </el-form-item>
+              <el-form-item label="" prop="sourceId">
+                  <el-select v-model="formInline.sourceType" clearable placeholder="请选择信息来源">
+                      <el-option v-for="item in dict.type.source_type" :key="item.value"
+                          :label="item.label" :value="item.value">
+                      </el-option>
+                  </el-select>
+              </el-form-item>
           <el-form-item label="" prop="status">
             <el-select v-model="formInline.status" clearable placeholder="请选择工单状态">
               <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
@@ -707,7 +714,7 @@ import ClearDetailed from './MonthReport/clearDetailed.vue'
 import { uuid, deepClone } from '@/utils/utils';
 export default {
 
-  // dicts: ["qzjy_qzlx"],
+  dicts: ['source_type'],
 
   components: { VideoPreview, upload, ParamsCard, MonthReport, Daily, ClearDetailed },
   name: 'Query',
@@ -1052,7 +1059,8 @@ export default {
         },
         {
           title: "是否空驶",
-          field: "optNotDriveName",
+         field: "emptyDrivingNodeDesc",
+        //  field:emptyDrivingNodeDesc,
           align: "center",
           width: 100,
         },

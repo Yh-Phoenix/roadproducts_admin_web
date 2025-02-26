@@ -798,7 +798,7 @@ export default {
         pageSize: this.table.page.pageSize,
         // timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
         beginTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
-        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
+        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 23:59:59' : undefined,
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
       delete param.establishDate
@@ -1046,7 +1046,7 @@ export default {
         pageSize: this.table.page.pageSize,
         // timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
         beginTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
-        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 00:00:00' : undefined,
+        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 23:59:59' : undefined,
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
 

@@ -620,7 +620,7 @@ export default {
 
       if (this.xcdate.length > 0) {
         param.patrolBeginTime = this.xcdate[0] ? moment(this.xcdate[0]).format("YYYY-MM-DD HH:mm:ss") : undefined;
-        param.patrolEndTime = this.xcdate[1] ? moment(this.xcdate[1]).format("YYYY-MM-DD HH:mm:ss") : undefined;
+        param.patrolEndTime = this.xcdate[1] ? moment(this.xcdate[1]).format("YYYY-MM-DD 23:59:59") : undefined;
       }
 
 
@@ -907,8 +907,9 @@ export default {
       if (param.xcdate?.length > 0) {
 
         param.patrolBeginTime = param.xcdate[0] ? moment(param.xcdate[0]).format("YYYY-MM-DD HH:mm:ss") : undefined;
-        param.patrolEndTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD HH:mm:ss") : undefined;
+        param.patrolEndTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD 23:59:59") : undefined;
       }
+      
       if (param.date?.length > 0) {
         param.beginReportTime = moment(param.date[0]).format("YYYY-MM-DD");
         param.beginReportTime = moment(param.date[1]).format("YYYY-MM-DD");
