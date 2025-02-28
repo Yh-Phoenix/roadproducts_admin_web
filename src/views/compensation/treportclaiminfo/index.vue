@@ -394,7 +394,11 @@
 
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
-                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.no'">
+                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.no'" :rules="{
+                required: true,
+                message: '不能为空',
+                trigger: 'blur',
+              }">
                     <el-select v-model="scope.row.no" placeholder="请选择" class="w_w">
                       <el-option v-for="item in options" :key="item.value" :label="item.value" :value="item.value">
                       </el-option>
@@ -652,7 +656,7 @@ export default {
         ],
         linkDesc: [{ required: true, message: "请选择", trigger: "change" }],
         locationDesc: [{ required: true, message: "请填写", trigger: "blur" }],
-        eventNumber: [{ required: false, message: "请填写", trigger: "blur" }],
+        eventNumber: [{ required: true, message: "请填写", trigger: "blur" }],
         accidentLocationKm: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
