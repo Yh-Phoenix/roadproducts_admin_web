@@ -191,7 +191,7 @@
 
 
 
-    <div class="card" style="padding-bottom: 10px;">
+    <div class="card" style="padding-bottom: 10px;" v-if="((ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)) && ruleForm.constructionStatus == 2) || (ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 2))">
       <div class="title">验收结果</div>
       <el-form :model="ruleForm" label-width="200px" ref="ruleForm">
         <el-row>
