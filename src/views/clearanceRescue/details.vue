@@ -589,7 +589,7 @@
             <tbody>
               <tr v-if="detailInfo.id" v-for="(r, i) in detailInfo.rescueCostList" :key="r.id">
                 <td class='center'>{{ r.carOwnerPlate || '-' }}</td>
-                <td class='center'>{{ detailInfo.rescueVehicleList.find(item => item.rescuedWreckerNumber == r.carOwnerPlate).consignmentLocation || '-' }}</td>
+                <td class='center'>{{ detailInfo.rescueVehicleList.find(item => item.rescuedWreckerNumber == r.carOwnerPlate)?detailInfo.rescueVehicleList.find(item => item.rescuedWreckerNumber == r.carOwnerPlate).consignmentLocation: '-' }}</td>
                 <td class='center'>{{ r.baseCost || '-' }}</td>
                 <td class='center'>{{ r.otherService || '-' }}</td>
                 <td class='center'>{{ r.otherCost || '-' }}</td>

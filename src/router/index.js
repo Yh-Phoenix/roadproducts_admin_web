@@ -172,8 +172,10 @@ export const constantRoutes = [
     redirect: 'details',
     children: [
       {
+        name: 'AcceptanceView',
         path: '/compensationManagement/acceptanceView',
         component: () => import('@/views/compensation/progress/acceptanceView'),
+        props: true  // 如果你希望自动将路由参数作为 props 传递到组件中
       },
     ]
   },

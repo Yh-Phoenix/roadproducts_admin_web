@@ -162,6 +162,17 @@ export default {
                 })
 
             }
+            if(data.type ==5){
+                router.push({
+                    name: `AcceptanceView`,
+                    params: {
+                        id: data.businessId,
+                    },
+                    query: {
+                        id: data.businessId,
+                    }
+                })
+            }
 
             // 读完消息后去掉
             store.commit('delPushMessageList', data.id)

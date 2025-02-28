@@ -162,3 +162,31 @@ export function edittReportAccident(data){
     data
   })
 }
+
+// 获取养护站区数据
+export function getConserveList(data){
+  return request({
+    url:`/roadProducts/maintainSystem/listMaintainStationArea`,
+    method:'post',
+    data
+  })
+}
+
+
+// 推送恢复通知单到养护
+export function pushNotice(data){
+  return request({
+    url:`/roadProducts/maintainSystem/pushNoticeDocData`,
+    method:'post',
+    data
+  })
+}
+
+// 推送恢复验收单到养护
+export function pushYsdNotice(data){
+  return request({
+    url:`/roadProducts/maintainSystem/pushAcceptanceDocData`,
+    method:'post',
+    data
+  })
+}

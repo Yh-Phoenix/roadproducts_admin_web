@@ -71,6 +71,7 @@ export const connectSocket = () => {
         // }
 
         let data = JSON.parse(evt.data) || evt.data
+        
 
         if (data.type == 'pong' || data.type == 'ping') { //后端反的是ping
             // 收到pong时重置ping计数器
@@ -78,17 +79,17 @@ export const connectSocket = () => {
         }
 
         // 1:文档新增  2:消息新增
-        if (data.type == 1 || data.type == 2 || data.type == 4) {
+        if (data.type == 1 || data.type == 2 || data.type == 4 || data.type == 5 || data.type == 6) {
             data.data.isShow = true
             data.data.id = data.data.businessId + Date.now()
             data.data.type = data.type
             // console.log(store.state.user);
 
             // 如果发布人是当前账号就不推送弹窗
-            if (data.type != 4 && data.data.fromUser.userId == store.state.user.userInfo.userId) {
+            if (data.type !=6 && data.type != 5 && data.type != 4 && data.data.fromUser.userId == store.state.user.userInfo.userId) {
                 return
             }
-
+              
             // data.id = Date.now()
             store.commit('setIsPushMessage', { id: data.data.businessId + Date.now(), isShow: true })
             store.commit('setCurrentData', data)

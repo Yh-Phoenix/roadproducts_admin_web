@@ -70,6 +70,13 @@
                 </el-select>
               </el-form-item>
             </el-col>
+            <el-form-item label="" prop="completeStatus">
+                <el-select v-model="formInline.isMaintainSystem" placeholder="请选择是否推送养护" clearable>
+                  <el-option v-for="item in conserveList" :key="item.id" :label="item.label" :value="item.id">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
 
 
 
@@ -284,7 +291,7 @@
 
               <el-col :span="6">
                 <span @click="toAcceptanceView(row)" :style="{ color: row.isAcceptanceBtn ? '#1d8abb' : undefined }"
-                  class="click-sapn">验收 </span>
+                  class="click-sapn">{{(row.compensationMethod!=2 && row.constructionStatus !=2)? '推送养护':'验收'}} </span>
               </el-col>
 
               <el-col :span="6">
@@ -742,6 +749,16 @@ export default {
         id: 1,
         label: '已办结'
       }],
+      conserveList:[
+        {
+          id:0,
+          label:'否'
+        },
+        {
+          id:1,
+          label:'是'
+        }
+      ],
       // 缴费列表
       payList: [{
         id: 0,

@@ -483,7 +483,7 @@ export default {
     },
 
     _returnResDel(items) {
-
+      this.filesList = []
       this.imgsList = [];
       this.ruleForm.vehiclePic = ''
     },

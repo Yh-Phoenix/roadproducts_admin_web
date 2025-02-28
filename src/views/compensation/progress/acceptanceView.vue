@@ -1,7 +1,12 @@
+
 <!-- 验收中 -->
 <template>
   <div class="completion_view" v-loading="loading">
+    <div class="push_notifications_btn" v-if="ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)">
+      <el-button type="primary" size="small" v-if="ruleForm.isMaintainSystem == 1">已推送</el-button>
+      <el-button type="primary" size="small" @click="pushWorkOrder" v-else>推送</el-button>
 
+    </div>
     <div class="card">
       <div class="title">处理人信息</div>
       <el-row style="padding: 0 35px;">
@@ -99,6 +104,9 @@
       <el-row style="padding: 0 25px 25px;">
         <vxe-grid v-if="!loading" border highlight-hover-row stripe resizable auto-resize :columns="columns2"
           :data="currentDocList">
+          <template #label="{row}">
+              {{ row.label }}<span v-if="row.label1 && (ruleForm.compensationMethod ==1 || (ruleForm.compensationMethod ==3 && ruleForm.compensationMethodChild ==1))" style="color: red;">{{row.label1|| ''}}</span>
+          </template>
           <template #fileList="{ row }">
             <p v-for="p in row.fileList" :key="p.id" style="display: flex;align-items: center;justify-content: center">
               <span style="color: #1890ff; cursor: pointer;margin-right: 5px;" @click="handlePreviewDoc(p)">{{
@@ -153,6 +161,35 @@
         </vxe-grid>
       </el-row>
     </div>
+    <!-- 养护推送 -->
+    <div class="card" style="padding-bottom: 10px;" v-if="ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)">
+      <div class="title">养护推送</div>
+      <el-row style="margin: 0 35px 15px;">
+        <el-col :span="6">
+          养护站区：
+          <el-select v-model="ruleForm.areaId" placeholder="请选择" @change="changeArea" :disabled="ruleForm.isMaintainSystem == 1">
+            <el-option
+              v-for="item in conserveList"
+              :key="item.areaId"
+              :label="item.areaName"
+              :value="item.areaId">
+            </el-option>
+          </el-select>
+        </el-col>
+        <el-col :span="6">
+          施工状态： {{ !ruleForm.constructionStatus?'未开始':ruleForm.constructionStatus ==1 ?'施工开始':'施工结束' }}
+        </el-col>
+        <el-col :span="6" v-if="ruleForm.constructionStartTime">
+          施工开始时间： {{ ruleForm.constructionStartTime }}
+        </el-col>
+        <el-col :span="6" v-if="ruleForm.constructionEndTime">
+          施工结束时间： {{ ruleForm.constructionEndTime }}
+        </el-col>
+ 
+      </el-row>
+    </div>
+
+
 
     <div class="card" style="padding-bottom: 10px;">
       <div class="title">验收结果</div>
@@ -182,7 +219,7 @@
     <div style="display: flex;justify-content: center;margin: 25px 00;">
       <el-button @click="$router.go(-1)">返回</el-button>
       <el-button type="primary" @click="submitFn('0')">保存</el-button>
-      <el-button v-if="ruleForm.isQualified == 1" type="primary" @click="submitFn('1')">提交审核</el-button>
+      <el-button v-if="ruleForm.isQualified == 1 && isCover" type="primary" @click="submitFn('1')">提交审核</el-button>
       <!-- 自行恢复-不合格-无能力整改 才能转缴费流程 -->
       <el-button v-if="ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0" type="primary"
         @click="submitFn('1')">转缴费流程</el-button>
@@ -238,7 +275,7 @@
 </template>
 
 <script>
-import { detailTReportClaimInfo } from "@/api/roadProducts/tReportAccidentInfo";
+import { detailTReportClaimInfo,getConserveList,pushNotice,pushYsdNotice } from "@/api/roadProducts/tReportAccidentInfo";
 import UploadFile from "@/components/upload/uploadFile";
 import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
 import { getToken } from "@/utils/auth";
@@ -265,6 +302,8 @@ export default {
   components: { newHftzd,newHftzd1, newHfysd, newHfysd1, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
   data() {
     return {
+      conserveList:[],// 养护站区列表数据
+      isCover:false,
       lossesInfoData: [],
       // 在线编辑用来展示的组件
       isComp: '',
@@ -380,6 +419,7 @@ export default {
         {
           code: "new_hfysd",
           label: "高速公路路产恢复验收单",
+          label1:"(请上传照片格式附件)",
           state: 0,
           fileList: [],
           // 缴费及自行恢复-缴费
@@ -401,7 +441,8 @@ export default {
         { type: "seq", title: "序号", align: "center", width: 60 },
         {
           title: "文书标题",
-          field: "label",
+          // field: "label",
+          slots: { default: "label" },
           align: "center",
         },
         {
@@ -472,15 +513,25 @@ export default {
 
 
       if (this.ruleForm.isRecover == 0 || this.ruleForm.isRecover == 1) {
-        arr = this.documentList.filter(t => t.compensationMethodChild != 2)
+        if(this.ruleForm.compensationMethod == 1 && this.ruleForm.constructionStatus!= 2){
+          arr = this.documentList.filter(t => t.code != 'new_hfysd' && t.compensationMethodChild != 2)
+        }else{
+          arr = this.documentList.filter(t => t.compensationMethodChild != 2)
+        }
       }
-
+      // // 缴费的施工未完成过滤恢复验收单
 
       if (this.ruleForm.compensationMethod == 3) {
 
         // 缴费及自行恢复-缴费
         if (this.ruleForm.compensationMethodChild == 1) {
-          arr = this.documentList.filter(t => t.compensationMethodChild != 2)
+          // 缴费的施工未完成过滤恢复验收单
+          if(this.ruleForm.constructionStatus!= 2){
+            arr = this.documentList.filter(t => t.code != 'new_hfysd' && t.compensationMethodChild != 2)
+          }else{
+            arr = this.documentList.filter(t => t.compensationMethodChild != 2)
+          }
+
         }
 
         // 缴费及自行恢复-自行恢复
@@ -522,7 +573,12 @@ export default {
       }
 
       this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
-
+          // 判断是否还未施工完成
+        if((this.ruleForm.compensationMethod ==2 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==2)) || (this.ruleForm.compensationMethod ==1 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==1)) && this.ruleForm.constructionStatus == 2 ){
+        this.isCover = true
+        }else{
+          this.isCover = false
+        }
       this.setDocList()
       this.setLossesInfoData()
     },
@@ -560,7 +616,15 @@ export default {
         status,
 
       }
-
+      // 缴费的推送验收单
+      if(this.ruleForm.compensationMethod == 1 || (this.ruleForm.compensationMethod == 3 && this.ruleForm.compensationMethodChild == 1)){
+        try {
+          await pushYsdNotice({id:this.ruleForm.id,recoveryAcceptanceAttach:this.ruleForm.doc.new_hfysd})
+        } catch (error) {
+          this.loading = false
+          return
+        }
+      }
       submitDoc(parmas).then(res => {
         this.loading = false
         if (res.code == 200) {
@@ -598,6 +662,16 @@ export default {
             }
           });
         }
+      }
+    },
+    // 推送养护
+    async pushWorkOrder(){
+      try {
+        const res = await pushNotice({id:this.ruleForm.id})
+        this.$message.success('推送成功')
+        this.ruleForm.isMaintainSystem = 1
+      } catch (error) {
+        // this.$message.error('推送失败')
       }
     },
     _returnRes(row, key) {
@@ -653,6 +727,11 @@ export default {
       if (this.ruleForm.acceptanceStatus == 2) {
         this.ruleForm.compensationMethodChild = '2'
       }
+      
+      // 判断是否还未施工完成
+      if((this.ruleForm.compensationMethod ==2 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==2)) || (this.ruleForm.compensationMethod ==1 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==1)) && this.ruleForm.constructionStatus == 2 ){
+        this.isCover = true
+      }
 
       // 是否有能力整改 默认是
       this.ruleForm.isRectifyAbility = this.ruleForm.isRectifyAbility || '1'
@@ -677,7 +756,6 @@ export default {
 
 
       }
-
       // 这个接口请求回来的字段是不带 new_ 的  请求的是在线编辑数据
       let res = await getAllDocData(this.$route.query.id);
       for (let key2 in res.data) {
@@ -691,6 +769,11 @@ export default {
         }
       }
 
+      // 查询养护站区
+      const conserveData = await getConserveList({companyId:this.ruleForm.companyId})
+      this.conserveList = conserveData.data
+
+
       //   处理清单总计
       // let num = 0;
       // this.ruleForm.lossesInfoList?.map((t) => {
@@ -699,6 +782,19 @@ export default {
       // this.footerData[0][6] = num;
 
       this.loading = false;
+    },
+
+    // 养护站区选择
+    changeArea(e){
+      const areaName = this.conserveList.find(i => i.areaId == e).areaName
+      submitDoc({
+        id: this.ruleForm.id,
+        // 1-路赔办结、2-路赔缴费、3-路赔验收
+        type: 3,
+        status: '0',
+        areaId:e,
+        areaName
+      })
     },
 
     // 文书下载
@@ -800,6 +896,12 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+  .push_notifications_btn {
+    position: fixed;
+    right: 20px;
+    top: 105px;
+    z-index: 999;
+  }
 .compensation_method_tabs ::v-deep .el-tabs__nav-scroll {
   display: flex;
   justify-content: center;
