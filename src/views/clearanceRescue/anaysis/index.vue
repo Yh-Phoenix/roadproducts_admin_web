@@ -27,6 +27,13 @@
               <div class="item_label_num">
                 <b>{{ t.num1 }}</b> {{ item.unit }}
               </div>
+              <div class="item_label_percentage" v-if="t.num4">
+                <span>占比：</span>
+                <div class="">
+                  <span>{{ t.num4 || '0' }}%</span>
+                </div>
+              </div>
+
 
               <div class="item_label_percentage" v-if="t.num2 && i == 0">
                 <span>完结率：</span>
@@ -88,7 +95,7 @@
 
 
                 <el-row style="margin-top: 8px;height:calc(100% - 20px);">
-                  <el-col :span="index == 0 ? 6 : 12" class="item_col item_col2" v-for="(t, i) in item.children"
+                  <el-col :span="index == 0 ? 4 : 8" class="item_col item_col2" v-for="(t, i) in item.children"
                     :key="t.id">
                     <div class="item_label">
                       {{ t.secondTitle }}
@@ -99,7 +106,24 @@
                     <el-progress v-if="index == 0 && i == 1" style="margin: 5px 8px;" :color="'#16c6c1'"
                       :stroke-width="7" :width="60" type="circle" :percentage="Number(t.num1)"></el-progress>
 
-                    <div class="item_label_num" v-if="index != 0 || ![0, 1].includes(i)">
+
+
+                    <div class="item_label_num" v-if="[2].includes(i) && index == 0">
+                      <b>{{ t.num0 }}</b> 起
+                    </div>
+                    <div class="item_label_num" v-if="[0].includes(i) && index == 1">
+                      <b>{{ t.num0 }}</b> 起
+                    </div>
+                    <div class="item_label_percentage" v-if=" (index == 0 && [2].includes(i)) || (index == 1 && [0].includes(i))">
+                      <span>占比：</span>
+                      <div>
+                        <span>{{ t.num1 }}%</span>
+                      </div>
+                    </div>
+
+
+
+                    <div class="item_label_num" v-if="![0, 1, 2].includes(i) || (index ==1 && ![0].includes(i))">
                       <b>{{ t.num1 }}</b> 分钟
                     </div>
 
@@ -147,16 +171,17 @@
            ">
               <div>
                 <span style="height: 100%;margin-right: 16px;">统计时间</span>
-                <el-radio v-model="orderParams.timeType" label="MONTH">按月</el-radio>
-                <el-radio v-model="orderParams.timeType" label="YEAR">按年</el-radio>
-                <el-date-picker style="width: 100px;margin-right: 10px;" v-model="year" type="year" placeholder="选择年"
+                <el-radio v-model="orderParams.timeType" label="MONTH">按日</el-radio>
+                <el-radio v-model="orderParams.timeType" label="YEAR">按月</el-radio>
+                <el-radio v-model="orderParams.timeType" label="FIVE_YEARS">按年</el-radio>
+                <!-- <el-date-picker style="width: 100px;margin-right: 10px;" v-model="year" type="year" placeholder="选择年"
                   value-format="yyyy">
                 </el-date-picker>
                 <el-select clearable v-model="month" placeholder="请选择月" style="width: 100px;margin-right: 10px;"
                   v-if="orderParams.timeType == 'MONTH'">
                   <el-option v-for="(item, index) in monthList" :key="item.value" :label="item.label"
                     :value="item.value"></el-option>
-                </el-select>
+                </el-select> -->
                 <el-button type="primary" size="small" @click="barSearch">查询</el-button>
               </div>
             </div>
@@ -168,7 +193,7 @@
       <el-col :span="8" style="flex: 1 1 33.33%">
         <div class="card">
           <div class="c_header">
-            <HeaderTitle title="各公司清障救援情况排名" />
+            <HeaderTitle :title="companyName" />
             <div class="tabs">
               <div @click="handleTabs(1)" :class="['tab', qzjytabs == 1 ? 'tab_s' : '']">工单数</div>
               <div @click="handleTabs(2)" :class="['tab', qzjytabs == 2 ? 'tab_s' : '']">总金额</div>
@@ -213,6 +238,7 @@ export default {
       isPower: false,
       qzjytabs: 1, //各公司清障救援情况排名 1总次数 2总金额
       companyRank: [],//各公司清障救援情况排名
+      companyName:'各公司清障救援情况排名',
       companyRankArr: [],
       companyRankHeader: ['排名', '公司', '工单数(个)'],
       // 清障救援基本情况
@@ -288,6 +314,7 @@ export default {
               num1: 0,
               num2: '0%',
               num3: '0%',
+              num4:0,
               id: 'three_2',
             },
             {
@@ -295,6 +322,7 @@ export default {
               num1: 0,
               num2: '0%',
               num3: '0%',
+              num4:0,
               id: 'three_3',
             },
           ]
@@ -348,6 +376,13 @@ export default {
               id: 'five_2',
             },
             {
+              num0:'0',
+              num1: 0,
+              num2: '0',
+              num3: '0',
+              id: 'five_5',
+            },
+            {
               secondTitle: '平均作业时长',
               num1: 0,
               num2: '0',
@@ -368,6 +403,13 @@ export default {
           id: 'six',
           span: 8,
           children: [
+          {
+              num0:'0',
+              num1: 0,
+              num2: '0',
+              num3: '0',
+              id: 'five_5',
+            },
             {
               secondTitle: '平均作业时长',
               num1: 0,
@@ -483,205 +525,6 @@ export default {
         t.ext1 = t.count
         t.ext2 = t.amount
       })
-      // let data = [
-      //   {
-      //     "name": "大同公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 1
-      //   },
-      //   {
-      //     "name": "朔州公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 2
-      //   },
-      //   {
-      //     "name": "忻州公司",
-      //     "data": 107,
-      //     "ext1": "63108.00",
-      //     "ext2": null,
-      //     "orderNum": 3
-      //   },
-      //   {
-      //     "name": "吕梁北公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 4
-      //   },
-      //   {
-      //     "name": "吕梁南公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 5
-      //   },
-      //   {
-      //     "name": "中部公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 6
-      //   },
-      //   {
-      //     "name": "太旧公司",
-      //     "data": 12,
-      //     "ext1": "8844.00",
-      //     "ext2": null,
-      //     "orderNum": 7
-      //   },
-      //   {
-      //     "name": "临汾北公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 8
-      //   },
-      //   {
-      //     "name": "临汾南公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 9
-      //   },
-      //   {
-      //     "name": "长治公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 10
-      //   },
-      //   {
-      //     "name": "晋城公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 11
-      //   },
-      //   {
-      //     "name": "运城公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 12
-      //   },
-      //   {
-      //     "name": "路桥股份榆和公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 13
-      //   },
-      //   {
-      //     "name": "路桥股份平榆公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 14
-      //   },
-      //   {
-      //     "name": "路桥太佳东公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 15
-      //   },
-      //   {
-      //     "name": "路桥运营分公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 16
-      //   },
-      //   {
-      //     "name": "路桥阳蟒公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 17
-      //   },
-      //   {
-      //     "name": "路桥隰吉（离隰）公司  ",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 18
-      //   },
-      //   {
-      //     "name": "交投晋焦公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 20
-      //   },
-      //   {
-      //     "name": "路桥昔榆公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 20
-      //   },
-      //   {
-      //     "name": "交投忻阜公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 21
-      //   },
-      //   {
-      //     "name": "交投长晋公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 22
-      //   },
-      //   {
-      //     "name": "交投高新公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 23
-      //   },
-      //   {
-      //     "name": "交投太长公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 24
-      //   },
-      //   {
-      //     "name": "交投黎霍公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 25
-      //   },
-      //   {
-      //     "name": "高速朔神公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 26
-      //   },
-      //   {
-      //     "name": "高速大成公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 27
-      //   },
-      //   {
-      //     "name": "高速吕环公司",
-      //     "data": 0,
-      //     "ext1": 0,
-      //     "ext2": 0,
-      //     "orderNum": 28
-      //   }
-      // ]
-
       tChartOption.show(data, {
         yAxis: [
           {
@@ -727,7 +570,14 @@ export default {
       let { data } = await statAnalysis(params)
       let res = await trendAnalysis(params)
       this.setTrendAnalysis(res.data)
-
+      if(params.companyId){
+        this.companyName = `${this.formInline.companyName || ''}清障救援情况排名`
+        this.companyRankHeader[1] = '中队'
+      }else{
+        this.companyName = '各公司清障救援情况排名'
+        this.companyRankHeader[1] = '公司'
+      }
+      
       // 调度任务
       this.basicInfo[0].children[0].num1 = data.basicInfo.ddTotalCount
 
@@ -759,10 +609,12 @@ export default {
       this.basicInfo[2].children[1].num1 = data.basicInfo.zzAmount
       this.basicInfo[2].children[1].num2 = data.basicInfo.zzAmountYOY
       this.basicInfo[2].children[1].num3 = data.basicInfo.zzAmountMOM
+      this.basicInfo[2].children[1].num4 = data.basicInfo.zzAmountRate
 
       this.basicInfo[2].children[2].num1 = data.basicInfo.shAmount
       this.basicInfo[2].children[2].num2 = data.basicInfo.shAmountYOY
       this.basicInfo[2].children[2].num3 = data.basicInfo.shAmountMOM
+      this.basicInfo[2].children[2].num4 = data.basicInfo.shAmountRate
 
       // 清障里程信息
       this.basicInfo[3].children[0].num1 = data.basicInfo.totalMileage
@@ -786,22 +638,36 @@ export default {
       this.efficiency[0].children[1].num2 = data.efficiency.zz40MinuteReachRateYOY
       this.efficiency[0].children[1].num3 = data.efficiency.zz40MinuteReachRateMOM
 
-      this.efficiency[0].children[2].num1 = data.efficiency.zzAvgOperTime
-      this.efficiency[0].children[2].num2 = data.efficiency.zzAvgOperTimeYOY
-      this.efficiency[0].children[2].num3 = data.efficiency.zzAvgOperTimeMOM
+      this.efficiency[0].children[2].num0 = data.basicInfo.zzCount
+      this.efficiency[0].children[2].num1 = data.basicInfo.zzCountRate
+      this.efficiency[0].children[2].num2 = data.basicInfo.zzCountYOY
+      this.efficiency[0].children[1].num3 = data.basicInfo.zzCountMOM
 
-      this.efficiency[0].children[3].num1 = data.efficiency.zzAvgApproveTime
-      this.efficiency[0].children[3].num2 = data.efficiency.shAvgOperTimeYOY
-      this.efficiency[0].children[3].num3 = data.efficiency.shAvgOperTimeMOM
+
+      this.efficiency[0].children[3].num1 = data.efficiency.zzAvgOperTime
+      this.efficiency[0].children[3].num2 = data.efficiency.zzAvgOperTimeYOY
+      this.efficiency[0].children[3].num3 = data.efficiency.zzAvgOperTimeMOM
+
+      this.efficiency[0].children[4].num1 = data.efficiency.zzAvgApproveTime
+      this.efficiency[0].children[4].num2 = data.efficiency.shAvgOperTimeYOY
+      this.efficiency[0].children[4].num3 = data.efficiency.shAvgOperTimeMOM
 
       // 清障救援服务质效情况-社会救援
-      this.efficiency[1].children[0].num1 = data.efficiency.shAvgOperTime
-      this.efficiency[1].children[0].num2 = data.efficiency.shAvgOperTimeYOY
-      this.efficiency[1].children[0].num3 = data.efficiency.shAvgOperTimeMOM
+      this.efficiency[1].children[0].num0 = data.basicInfo.shCount
+      this.efficiency[1].children[0].num1 = data.basicInfo.shCountRate
+      this.efficiency[1].children[0].num2 = data.basicInfo.shCountYOY
+      this.efficiency[1].children[0].num3 = data.basicInfo.shCountMOM
 
-      this.efficiency[1].children[1].num1 = data.efficiency.shAvgApproveTime
-      this.efficiency[1].children[1].num2 = data.efficiency.shAvgApproveTimeYOY
-      this.efficiency[1].children[1].num3 = data.efficiency.shAvgApproveTimeMOM
+
+      this.efficiency[1].children[1].num1 = data.efficiency.shAvgOperTime
+      this.efficiency[1].children[1].num2 = data.efficiency.shAvgOperTimeYOY
+      this.efficiency[1].children[1].num3 = data.efficiency.shAvgOperTimeMOM
+
+      this.efficiency[1].children[2].num1 = data.efficiency.shAvgApproveTime
+      this.efficiency[1].children[2].num2 = data.efficiency.shAvgApproveTimeYOY
+      this.efficiency[1].children[2].num3 = data.efficiency.shAvgApproveTimeMOM
+
+
 
       this.companyRankArr = data.companyRankings
 

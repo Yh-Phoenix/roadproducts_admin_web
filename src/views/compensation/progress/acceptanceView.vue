@@ -180,10 +180,10 @@
           施工状态： {{ !ruleForm.constructionStatus?'未开始':ruleForm.constructionStatus ==1 ?'施工开始':'施工结束' }}
         </el-col>
         <el-col :span="6" v-if="ruleForm.constructionStartTime">
-          施工开始时间： {{ ruleForm.constructionStartTime }}
+          养护确认时间： {{ ruleForm.constructionStartTime }}
         </el-col>
         <el-col :span="6" v-if="ruleForm.constructionEndTime">
-          施工结束时间： {{ ruleForm.constructionEndTime }}
+          施工完成时间： {{ ruleForm.constructionEndTime }}
         </el-col>
  
       </el-row>
@@ -600,7 +600,7 @@ export default {
         this.$message.warning('请将文书填报完毕')
         return
       }
-
+      
       this.loading = true
       let parmas = JSON.parse(JSON.stringify(this.ruleForm))
       parmas = {
@@ -617,7 +617,7 @@ export default {
 
       }
       // 缴费的推送验收单
-      if(this.ruleForm.compensationMethod == 1 || (this.ruleForm.compensationMethod == 3 && this.ruleForm.compensationMethodChild == 1)){
+      if((this.ruleForm.compensationMethod == 1 || (this.ruleForm.compensationMethod == 3 && this.ruleForm.compensationMethodChild == 1)) && status == 1){
         try {
           await pushYsdNotice({id:this.ruleForm.id,recoveryAcceptanceAttach:this.ruleForm.doc.new_hfysd})
         } catch (error) {

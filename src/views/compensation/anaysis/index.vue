@@ -822,8 +822,8 @@ export default {
             const param = { ...this.formInline }
             if (propsObj && propsObj.timeType == 'CUSTOM') {
                 param.timeType = propsObj.timeType
-                param.beginTime = propsObj.startTime + ' 00:00:00'
-                param.endTime = propsObj.endTime + ' 23:59:59'
+                param.beginTime = propsObj.startTime
+                param.endTime = propsObj.endTime
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
                 param.timeType = propsObj.timeType
             }

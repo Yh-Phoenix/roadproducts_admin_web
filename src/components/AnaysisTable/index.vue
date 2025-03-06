@@ -4,12 +4,15 @@
             <div class="item" v-for="(item, index) in tableHeader" :key="index">{{ item }}</div>
         </div>
         <div class="t_item" v-for="(item, index) in tableData" :key="index">
-            <div class="item">
+            <div class="item" v-if="!isRoad">
                 <div :class="['number_s', ['one', 'two', 'three'][index]]">
                     {{ index + 1 }}
                 </div>
             </div>
-            <div class="item" @click="enterCompanyList(item.name)">{{ item.name }}</div>
+            <div class="item" v-else>{{ item.dept || '' }}</div>
+
+
+            <div :class="['item',isRoad?'item1':'']"  @click="enterCompanyList(item.name)" :title="item.name">{{ item.name }}</div>
             <div class="item">{{ item.value | formatNum}}</div>
         </div>
     </div>
@@ -31,6 +34,10 @@ export default {
                 return []
             }
         },
+        isRoad:{
+            type:Boolean,
+            default:false
+        }
     },
     methods:{
         enterCompanyList(name){
@@ -59,7 +66,12 @@ export default {
             justify-content: center;
             align-items: center;
         }
-
+        .item1{
+            white-space: nowrap;      /* 防止文本换行 */
+            overflow: hidden;         /* 超出部分隐藏 */
+            text-overflow: ellipsis;  /* 超出部分显示省略号 */
+            justify-content: flex-start;
+        }
         .number_s {
             width: 22px;
             height: 22px;

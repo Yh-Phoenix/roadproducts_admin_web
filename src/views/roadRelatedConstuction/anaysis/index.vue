@@ -95,13 +95,13 @@
           </div>
         </div>
         <div class="right">
-          <HeaderTitle :title="'各公司涉路施工项目情况排名'"></HeaderTitle>
-          <div class="tab">
+          <HeaderTitle :title="TitleName"></HeaderTitle>
+          <div class="tab" v-if="showTab">
             <span v-for="t in tabsList" @click="activeTab = t.id" :key="t.id"
               :class="{ 'tab_active': activeTab == t.id }">{{ t.label }}</span>
           </div>
           <div class="anaysis_table_div">
-            <AnaysisTable :tableHeader="tableHeader" style="height: 496px;" :tableData="tableData"></AnaysisTable>
+            <AnaysisTable :tableHeader="tableHeader" style="height: 496px;" :tableData="tableData" :isRoad="trueRoad"></AnaysisTable>
           </div>
         </div>
       </div>
@@ -179,6 +179,9 @@ export default {
   },
   data() {
     return {
+      trueRoad:false,
+      TitleName:'各公司涉路施工项目情况排名',
+      showTab:true,
       projectNum: {},// 项目数、收入
       boxTableData: [],
       param: {},
@@ -384,10 +387,20 @@ export default {
         // startTime: "2023-01-01",
         // timeType: 'CUSTOM'
       };
+      if(param.companyId){
+        let name =  this.depList.find(i => i.deptId == param.companyId).deptName
+        this.TitleName =`${name}涉路施工项目情况排名`
+        this.tableHeader = ['监管中队','项目名称','总收入']
+        this.showTab = false
+      }else{
+        this.TitleName ='各公司涉路施工项目情况排名'
+        this.tableHeader = ['排名', '公司', '项目数']
+        this.showTab = true
+      }
       if (propsObj && propsObj.timeType == 'CUSTOM') {
         param.timeType = propsObj.timeType
-        param.startTime = propsObj.startTime + ' 00:00:00'
-        param.endTime = propsObj.endTime + ' 23:59:59'
+        param.startTime = propsObj.startTime
+        param.endTime = propsObj.endTime
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
         param.timeType = propsObj.timeType || 'MONTH'
       }
@@ -419,13 +432,25 @@ export default {
       const res = await statisticscompanyRank({ ...this.param })
       this.boxTableData = res.data
       this.tableData = []
-      this.boxTableData.map(t => {
+      if(this.param.companyId){
+        this.trueRoad = true
+        this.boxTableData.map(t => {
+        this.tableData.push({
+          dept:t.regulatoryDeptName,
+          name: t.projectName,
+          value: t.count
+        })
+      })
+      }else{
+        this.trueRoad = false
+        this.boxTableData.map(t => {
         this.tableData.push({
           name: t.deptName,
           value: t.count
         })
       })
       this.tableData = this.tableData.sort((a, b) => b.value - a.value)
+      }
     },
     // 涉路施工项目类型占比
     async getProjectTypeRatio() {

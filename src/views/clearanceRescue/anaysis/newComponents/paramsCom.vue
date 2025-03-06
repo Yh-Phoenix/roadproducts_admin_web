@@ -39,12 +39,12 @@
                                 <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
                                 <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
                                 <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
-                                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd"
-                                    format="yyyy-MM-dd" style="width: 125px;margin-right: 4px;"
+                                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
+                                    format="yyyy-MM-dd HH:mm:ss" style="width: 125px;margin-right: 4px;" type="datetime"
                                     v-model="formInline.beginTime" placeholder="开始日期">
                                 </el-date-picker>
-                                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd"
-                                    format="yyyy-MM-dd" style="width: 125px;margin-right: 4px;"
+                                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
+                                    format="yyyy-MM-dd HH:mm:ss" style="width: 125px;margin-right: 4px;" type="datetime"
                                     v-model="formInline.endTime" placeholder="结束日期">
                                 </el-date-picker>
                             </el-form-item>
@@ -124,12 +124,13 @@ export default {
             this.getDptData();
             this.isPower = true
         }
-
-        getDeptListByUser().then(
+        if(!this.isPower){
+            getDeptListByUser().then(
             res => {
                 this.depList = res.data
             }
-        )
+            )
+        }
     },
 
     methods: {
@@ -162,18 +163,21 @@ export default {
         async companyChange(e) {
             if (!e) {
                 this.formInline.companyId = undefined
+                this.formInline.companyName = undefined
                 this.formInline.deptId = undefined
                 this.DWList = []
                 return
             }
+            this.formInline.companyName = this.depList.find(i =>i.deptId == e).deptName
             const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
             this.cascaderKey++
             this.DWList = res1.data;
         },
 
         getData() {
-
-            let params = { ...this.formInline, beginTime: this.formInline.beginTime + ' 00:00:00', endTime: this.formInline.endTime + ' 23:59:59' }
+            console.log(this.formInline);
+            
+            let params = { ...this.formInline}
             if (this.formInline.timeType != 'CUSTOM') {
                 this.formInline.beginTime = ''
                 this.formInline.endTime = ''

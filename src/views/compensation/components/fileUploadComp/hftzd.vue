@@ -15,9 +15,15 @@
                         </el-form-item>
                     </el-col>
                     <el-col :span="6">
-                        <el-form-item class="w_200" label="填报时间" prop="tbTime">
+                        <el-form-item class="w_200" label="填报时间" prop="tbTime" :rules="[
+                            {
+                                required: true,
+                                message: '填报时间不能为空',
+                                trigger: 'blur',
+                            },
+                        ]">
                             <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.tbTime" type="datetime"
-                                format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                                format="yyyy-MM-dd HH:mm:ss" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
                             </el-date-picker>
                         </el-form-item>
                     </el-col>
@@ -38,12 +44,12 @@
                 <el-row>
                     <el-col :span="6">
                         <el-form-item class="w_200" label="恢复通知单编号" prop="baseData.notificationNumber" :rules="[
-        {
-            required: true,
-            message: '恢复通知单编号不能为空',
-            trigger: 'blur',
-        },
-    ]">
+                            {
+                                required: true,
+                                message: '恢复通知单编号不能为空',
+                                trigger: 'blur',
+                            },
+                        ]">
                             <el-input @input="$forceUpdate()" v-model="ruleForm.baseData.notificationNumber"
                                 placeholder="请输入内容"></el-input>
                         </el-form-item>
@@ -120,12 +126,12 @@
                         <template slot-scope="scope">
                             <el-form-item class="w_1" label-width="0px"
                                 :prop="'lossesInfoList.' + scope.$index + '.name'" :rules="[
-        {
-            required: true,
-            message: '路产名称不能为空',
-            trigger: 'change',
-        },
-    ]">
+                                    {
+                                        required: true,
+                                        message: '路产名称不能为空',
+                                        trigger: 'change',
+                                    },
+                                ]">
 
                                 <el-select @change="nameChange($event, scope.$index)" clearable class="mingcheng"
                                     v-model="scope.row.name" placeholder="请选择">
@@ -150,12 +156,12 @@
                         <template slot-scope="scope">
                             <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.unitPrice'"
                                 :rules="[
-        {
-            required: false,
-            message: '单价不能为空',
-            trigger: 'blur',
-        },
-    ]">
+                                    {
+                                        required: false,
+                                        message: '单价不能为空',
+                                        trigger: 'blur',
+                                    },
+                                ]">
                                 <el-input @change="changMoney" placeholder="请输入" v-model="scope.row.unitPrice">
                                 </el-input>
                             </el-form-item>
@@ -175,24 +181,24 @@
                         <template slot-scope="scope">
                             <el-form-item v-if="compensationMethod == 3" label-width="0px"
                                 :prop="'lossesInfoList.' + scope.$index + '.repairCount'" :rules="[
-        {
-            required: false,
-            message: '数量不能为空',
-            trigger: 'blur',
-        },
-    ]">
+                                    {
+                                        required: false,
+                                        message: '数量不能为空',
+                                        trigger: 'blur',
+                                    },
+                                ]">
                                 <el-input @change="changMoney" placeholder="请输入" v-model="scope.row.repairCount">
                                 </el-input>
                             </el-form-item>
 
                             <el-form-item v-else label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.count'"
                                 :rules="[
-        {
-            required: true,
-            message: '数量不能为空',
-            trigger: 'blur',
-        },
-    ]">
+                                    {
+                                        required: true,
+                                        message: '数量不能为空',
+                                        trigger: 'blur',
+                                    },
+                                ]">
                                 <el-input @change="changMoney" placeholder="请输入" v-model="scope.row.count">
                                 </el-input>
                             </el-form-item>
@@ -211,12 +217,12 @@
                         <!-- 自定义内容 -->
                         <template slot-scope="scope">
                             <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.unit'" :rules="[
-        {
-            required: false,
-            message: '单位不能为空',
-            trigger: 'blur',
-        },
-    ]">
+                                {
+                                    required: false,
+                                    message: '单位不能为空',
+                                    trigger: 'blur',
+                                },
+                            ]">
                                 <el-input placeholder="请输入" v-model="scope.row.unit">
                                 </el-input>
                             </el-form-item>

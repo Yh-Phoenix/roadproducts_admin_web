@@ -18,10 +18,10 @@
                     <el-form-item>
 
                         <el-date-picker style="width: 150px;margin-right: 8px;" :disabled="radio == 'CUSTOM' ? false : true"
-                            v-model="startTime" type="date" placeholder="开始日期">
+                            v-model="startTime" type="datetime" placeholder="开始日期">
                         </el-date-picker>
                         <el-date-picker style="width: 150px;margin-right: 8px;" :disabled="radio == 'CUSTOM' ? false : true"
-                            v-model="endTime" type="date" placeholder="结束日期">
+                            v-model="endTime" type="datetime" placeholder="结束日期">
                         </el-date-picker>
 
                         <!-- <el-date-picker :disabled="radio == 'CUSTOM' ? false : true" v-model="formInline.date"
@@ -92,8 +92,8 @@ export default {
                 if (this.formInline.date && this.formInline.date.length > 0) {
                     this.$emit('parentQueryFn', {
                         timeType: 'CUSTOM',
-                        startTime: this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD') : '',
-                        endTime: this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD') : ''
+                        startTime: this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD HH:mm:ss') : '',
+                        endTime: this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD HH:mm:ss') : ''
                     })
                 } else {
                     this.$emit('parentQueryFn', {

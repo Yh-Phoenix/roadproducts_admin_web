@@ -104,11 +104,11 @@
                             <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
                             <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
-                                style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="date"
+                                style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="datetime"
                                 placeholder="开始日期">
                             </el-date-picker>
                             <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"
-                                style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="date"
+                                style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="datetime"
                                 placeholder="结束日期">
                             </el-date-picker>
 
@@ -674,7 +674,7 @@ export default {
             if (param.xcdate?.length > 0) {
 
                 param.patrolBeginTime = param.xcdate[0] ? moment(param.xcdate[0]).format("YYYY-MM-DD HH:mm:ss") : undefined;
-                param.patrolEndTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD 23:59:59") : undefined;
+                param.patrolEndTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD HH:mm:ss") : undefined;
             }
             if (param.date?.length > 0) {
                 param.beginReportTime = moment(param.date[0]).format("YYYY-MM-DD");

@@ -64,7 +64,7 @@
                                         :value="item.value"></el-option>
                                 </el-select>
                             </el-col>
-                            <el-col :span="3">
+    `                        <!-- <el-col :span="3">
                                 <el-date-picker :disabled="params.timeType != 'CUSTOM'" v-model="xcdate[0]" type="year"
                                     format="yyyy" value-format="yyyy" placeholder="选择年份">
                                 </el-date-picker>
@@ -75,7 +75,7 @@
                                     <el-option v-for="(item, index) in monthList" :label="item.label"
                                         :value="item.value"></el-option>
                                 </el-select>
-                            </el-col>
+                            </el-col>` -->
 
 
                         </el-row>

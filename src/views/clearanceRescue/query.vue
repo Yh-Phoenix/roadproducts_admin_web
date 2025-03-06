@@ -118,7 +118,7 @@
           </el-form-item>
 
 
-          <el-form-item label="清障出车时间" prop="">
+          <!-- <el-form-item label="清障出车时间" prop="">
             <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
             <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
             <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
@@ -132,7 +132,7 @@
               type="datetime" placeholder="结束日期">
             </el-date-picker>
 
-          </el-form-item>
+          </el-form-item> -->
 
           <el-form-item label="创建时间" prop="">
 

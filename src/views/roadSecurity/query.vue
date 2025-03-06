@@ -82,11 +82,11 @@
                 <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
                 <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;"
-                  v-model="xcdate[0]" type="date" placeholder="开始日期">
+                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'"  style="width: 150px;margin-right: 8px;"
+                  v-model="xcdate[0]" type="datetime" placeholder="开始日期">
                 </el-date-picker>
                 <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;"
-                  v-model="xcdate[1]" type="date" placeholder="结束日期">
+                  v-model="xcdate[1]" type="datetime" placeholder="结束日期">
                 </el-date-picker>
 
               </el-form-item>
@@ -146,7 +146,7 @@
               <el-col :span="8" v-if="[0].includes(Number(row.status))">
                 <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.status == '4'">
+              <el-col :span="8" v-if="row.status == '4' || row.status == 4">
                 <el-button type="text" @click="handlePrint(row)">打印</el-button>
               </el-col>
               <el-col :span="8"   v-if="row.status == '4'  && isReturnBtn">
@@ -620,7 +620,7 @@ export default {
 
       if (this.xcdate.length > 0) {
         param.patrolBeginTime = this.xcdate[0] ? moment(this.xcdate[0]).format("YYYY-MM-DD HH:mm:ss") : undefined;
-        param.patrolEndTime = this.xcdate[1] ? moment(this.xcdate[1]).format("YYYY-MM-DD 23:59:59") : undefined;
+        param.patrolEndTime = this.xcdate[1] ? moment(this.xcdate[1]).format("YYYY-MM-DD HH:mm:ss") : undefined;
       }
 
 
@@ -907,7 +907,7 @@ export default {
       if (param.xcdate?.length > 0) {
 
         param.patrolBeginTime = param.xcdate[0] ? moment(param.xcdate[0]).format("YYYY-MM-DD HH:mm:ss") : undefined;
-        param.patrolEndTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD 23:59:59") : undefined;
+        param.patrolEndTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD HH:mm:ss") : undefined;
       }
       
       if (param.date?.length > 0) {

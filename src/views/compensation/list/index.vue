@@ -12,6 +12,11 @@
         <el-form :inline="true" ref="ruleForm" :model="formInline">
           <el-row style="width: 100%;">
             <el-col :span="3">
+              <el-form-item label="" prop="companyDesc">
+                <el-input v-model="formInline.businessId" clearable placeholder="请输入工单编号"> </el-input>
+              </el-form-item>
+            </el-col>
+            <el-col :span="3">
               <el-form-item label="" prop="companyId">
                 <el-select clearable v-model="formInline.companyId" placeholder="请选择单位名称" @change="companyChange">
                   <el-option v-for="item in deplist" :key="item.deptId" :label="item.deptName" :value="item.deptId">
@@ -70,7 +75,8 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-form-item label="" prop="completeStatus">
+            <el-col :span="3">
+              <el-form-item label="" prop="completeStatus">
                 <el-select v-model="formInline.isMaintainSystem" placeholder="请选择是否推送养护" clearable>
                   <el-option v-for="item in conserveList" :key="item.id" :label="item.label" :value="item.id">
                   </el-option>
@@ -91,9 +97,9 @@
             </el-col>
             <el-col :span="3">
               <el-form-item label="" prop="status">
-                <el-select @change="changeStatus" v-model="formInline.compensationMethod" placeholder="请选择赔偿方式" clearable>
-                  <el-option v-for="item in payStatusList" :key="item.value" :label="item.label"
-                    :value="item.value">
+                <el-select @change="changeStatus" v-model="formInline.compensationMethod" placeholder="请选择赔偿方式"
+                  clearable>
+                  <el-option v-for="item in payStatusList" :key="item.value" :label="item.label" :value="item.value">
                   </el-option>
                 </el-select>
               </el-form-item>
@@ -103,7 +109,7 @@
 
 
 
-            <el-col :span="4">
+            <!-- <el-col :span="4">
 
               <el-form-item label="" prop="companyDesc">
                 <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择年份" @change="yearChange">
@@ -117,6 +123,21 @@
                   <el-option v-for="item in monthList" :key="item.id" :label="item.month" :value="item.id">
                   </el-option>
                 </el-select>
+              </el-form-item>
+            </el-col> -->
+            <el-col :span="12">
+              <el-form-item label="发生时间" prop="xcdate">
+                <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
+                <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
+                <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
+
+                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;"
+                  v-model="xcdate[0]" type="datetime" placeholder="开始日期">
+                </el-date-picker>
+                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;"
+                  v-model="xcdate[1]" type="datetime" placeholder="结束日期">
+                </el-date-picker>
+
               </el-form-item>
             </el-col>
           </el-row>
@@ -291,7 +312,7 @@
 
               <el-col :span="6">
                 <span @click="toAcceptanceView(row)" :style="{ color: row.isAcceptanceBtn ? '#1d8abb' : undefined }"
-                  class="click-sapn">{{(row.compensationMethod!=2 && row.constructionStatus !=2)? '推送养护':'验收'}} </span>
+                  class="click-sapn">{{ (row.compensationMethod != 2 && row.constructionStatus != 2) ? '推送养护' : '验收' }} </span>
               </el-col>
 
               <el-col :span="6">
@@ -424,6 +445,7 @@ export default {
   data() {
     const that = this
     return {
+      xcdate: [],
       LegalDialog: false,
       legalLoading: false,
       currentId: null,
@@ -490,18 +512,18 @@ export default {
           id: '12'
         },
       ],
-      payStatusList:[
+      payStatusList: [
         {
-          label:'缴费',
-          value:1
+          label: '缴费',
+          value: 1
         },
         {
-          label:'自行恢复',
-          value:2
+          label: '自行恢复',
+          value: 2
         },
         {
-          label:'缴费及自行恢复',
-          value:3
+          label: '缴费及自行恢复',
+          value: 3
         },
       ],
       workStatusList: [
@@ -547,7 +569,8 @@ export default {
         createBy: undefined,
         optReturn: undefined,
         beginTime: undefined,
-        endTime: undefined
+        endTime: undefined,
+        timeType: "MONTH"
       },
       // 月份
       month: null,
@@ -749,14 +772,14 @@ export default {
         id: 1,
         label: '已办结'
       }],
-      conserveList:[
+      conserveList: [
         {
-          id:0,
-          label:'否'
+          id: 0,
+          label: '否'
         },
         {
-          id:1,
-          label:'是'
+          id: 1,
+          label: '是'
         }
       ],
       // 缴费列表
@@ -1085,23 +1108,38 @@ export default {
     },
     // 导出列表数据
     exportList() {
-      if (this.month) {
-        this.formInline.timeType = 'MONTH'
-        this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
-      } else if (this.year) {
-        this.formInline.timeType = 'YEAR'
-        this.formInline.statDateStr = this.year
-      } else {
-        this.formInline.timeType = null
-        this.formInline.statDateStr = null
+      if (this.xcdate.length > 0 && this.xcdate[1] && !this.xcdate[0]) {
+        this.$message.warning('请选择开始时间')
+        return
       }
+
+      if (this.xcdate.length > 0 && this.xcdate[0] && !this.xcdate[1]) {
+        this.$message.warning('请选择结束时间')
+        return
+      }
+      // if (this.month) {
+      //   this.formInline.timeType = 'MONTH'
+      //   this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
+      // } else if (this.year) {
+      //   this.formInline.timeType = 'YEAR'
+      //   this.formInline.statDateStr = this.year
+      // } else {
+      //   this.formInline.timeType = null
+      //   this.formInline.statDateStr = null
+      // }
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
+        xcdate: this.xcdate,
         // statusList: this.formInline.statusList || this.formInline.statusList == 0 ? [this.formInline.statusList] : null
 
       };
+      if (param.xcdate?.length > 0) {
+
+        param.beginTime = param.xcdate[0] ? moment(param.xcdate[0]).format("YYYY-MM-DD HH:mm:ss") : undefined;
+        param.endTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD HH:mm:ss") : undefined;
+      }
       // times版本已经舍弃 statusList
       if (param.statusList && param.statusList.length > 0) {
         param.status = param.statusList.join(',')
@@ -1214,12 +1252,13 @@ export default {
         timeType: null,
         statDateStr: null,
         // statusList: null,
-        status: null
-
+        status: null,
+        timeType: "MONTH"
       }
       this.workOrderStatus = null
-      this.year = null
-      this.mongth = null
+      // this.year = null
+      // this.mongth = null
+      this.xcdate = []
       this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -1228,6 +1267,15 @@ export default {
       this.getData();
     },
     async getData() {
+      if (this.xcdate.length > 0 && this.xcdate[1] && !this.xcdate[0]) {
+        this.$message.warning('请选择开始时间')
+        return
+      }
+
+      if (this.xcdate.length > 0 && this.xcdate[0] && !this.xcdate[1]) {
+        this.$message.warning('请选择结束时间')
+        return
+      }
       this.table.loading = true;
       // // 如果不是从 我的工作-回退业务 进来的(请求完第一次之后就不需要用从 我的工作页面带过来的数据)
       // if (!this.isMyView && this.$route.query.beginTime && !this.anaysis) {
@@ -1237,16 +1285,16 @@ export default {
       //   this.formInline.endTime = undefined
       //   this.formInline.statusList = undefined
       // }
-      if (this.month) {
-        this.formInline.timeType = 'MONTH'
-        this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
-      } else if (this.year) {
-        this.formInline.timeType = 'YEAR'
-        this.formInline.statDateStr = this.year
-      } else {
-        this.formInline.timeType = null
-        this.formInline.statDateStr = null
-      }
+      // if (this.month) {
+      //   this.formInline.timeType = 'MONTH'
+      //   this.formInline.statDateStr = (this.year || moment(new Date()).format('yyyy')) + '-' + this.month
+      // } else if (this.year) {
+      //   this.formInline.timeType = 'YEAR'
+      //   this.formInline.statDateStr = this.year
+      // } else {
+      //   this.formInline.timeType = null
+      //   this.formInline.statDateStr = null
+      // }
 
       // // 如果是从 我的工作-回退业务 进来的
       // if (this.formInline.beginTime) {
@@ -1258,8 +1306,14 @@ export default {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
+        xcdate: this.xcdate,
         // statusList: this.formInline.statusList || this.formInline.statusList == 0 ? [this.formInline.statusList] : null
       };
+      if (param.xcdate?.length > 0) {
+
+        param.beginTime = param.xcdate[0] ? moment(param.xcdate[0]).format("YYYY-MM-DD HH:mm:ss") : undefined;
+        param.endTime = param.xcdate[1] ? moment(param.xcdate[1]).format("YYYY-MM-DD HH:mm:ss") : undefined;
+      }
 
       // times版本已经舍弃 statusList
       if (param.statusList && param.statusList.length > 0) {

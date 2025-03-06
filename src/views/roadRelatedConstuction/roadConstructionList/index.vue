@@ -41,13 +41,13 @@
             </el-select>
           </el-form-item>
 
-          <!-- <el-form-item label="" prop="item">
-            <el-select v-model="formInline.item" placeholder="请选择所属阶段" clearable>
+          <el-form-item label="" prop="item">
+            <el-select v-model="formInline.phaseType" placeholder="请选择所属阶段" clearable>
               <el-option v-for="item in itemList" :key="item.id" :label="item.label"
                 :value="item.id">
               </el-option>
             </el-select>
-          </el-form-item> -->
+          </el-form-item>
 
 
           <el-form-item label="创建时间：" prop="establishDate">
@@ -55,12 +55,12 @@
             <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
             <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd" format="yyyy-MM-dd"
-              style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[0]" type="date"
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+              style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[0]" type="datetime"
               placeholder="开始日期">
             </el-date-picker>
-            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd" format="yyyy-MM-dd"
-              style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[1]" type="date"
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
+              style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[1]" type="datetime"
               placeholder="结束日期">
             </el-date-picker>
           </el-form-item>
@@ -458,6 +458,10 @@ export default {
           label: '许可证书阶段',
           id: 3
         },
+        {
+          label: '完结',
+          id: 4
+        },
       ],
 
       formInline: {
@@ -563,7 +567,7 @@ export default {
         },
 
         {
-          title: "填报时间",
+          title: "创建时间",
           field: "createTime",
           align: "center",
           width: 160,
@@ -791,14 +795,14 @@ export default {
         this.$message.warning('请选择结束时间')
         return
       }
-
+      
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
         // timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
-        beginTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
-        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 23:59:59' : undefined,
+        beginTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] : undefined,
+        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] : undefined,
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
       delete param.establishDate
@@ -1045,8 +1049,8 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
         // timeType: this.formInline.establishDate && this.formInline.establishDate.length > 0 ? 'CUSTOM' : undefined,
-        beginTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] + ' 00:00:00' : undefined,
-        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] + ' 23:59:59' : undefined,
+        beginTime: this.formInline.establishDate && this.formInline.establishDate[0] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[0] : undefined,
+        endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] : undefined,
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
 

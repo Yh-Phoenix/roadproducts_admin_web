@@ -1247,10 +1247,10 @@ export default {
         mapOnload(mapObj) {
             this.$nextTick(() => {
                 window._AMapSecurityConfig = {
-                    securityJsCode: "629d08f774dda1409003d4abb8eda3ee",
+                    securityJsCode: "fee57a77a479d5aad9326f2526991646",
                 };
                 AMapLoader.load({
-                    key: "0163d3aea02ff95b982d619e6217db19", //申请好的 Web 端开发者 Key，首次调用 load 时必填
+                    key: "e6ccaaf7bdcc8d83bb1dbb5f20bc0309", //申请好的 Web 端开发者 Key，首次调用 load 时必填
                     version: "1.4.15", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
                     plugins: [
                         "AMap.Geolocation",
@@ -1298,7 +1298,7 @@ export default {
                 pitch: 40,
                 zoom: obj ? obj.zoom : 7.4,
                 zooms: [7, 10], // 设置最小缩放级别和最大缩放级别
-                mapStyle: "amap://styles/d45fefca98fb687ce37caa0874cddb02",
+                mapStyle: "amap://styles/8c6e72a7c3766d3fe1ed27ff7d2a7cf7",
                 // 禁止旋转
                 rotateEnable: false,
                 pitchEnable: false,

@@ -161,6 +161,8 @@ export default {
           t.type = 1
         } else if (t.businessType == 'LP_PUSH_PAYMENT_CODE') {
           t.type = 4
+        }else if(t.businessType == 'LP_ACCEPTANCE_CODE'){
+          t.type = 5
         }
       })
 

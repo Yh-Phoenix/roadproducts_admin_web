@@ -15,9 +15,15 @@
                         </el-form-item>
                     </el-col>
                     <el-col :span="6">
-                        <el-form-item class="w_200" label="填报时间" prop="tbTime">
+                        <el-form-item class="w_200" label="填报时间" prop="tbTime"  :rules="[
+                            {
+                                required: true,
+                                message: '填报时间不能为空',
+                                trigger: 'blur',
+                            },
+                        ]">
                             <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.tbTime" type="datetime"
-                                format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                                format="yyyy-MM-dd HH:mm:ss" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
                             </el-date-picker>
                         </el-form-item>
                     </el-col>

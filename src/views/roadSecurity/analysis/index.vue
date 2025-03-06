@@ -248,7 +248,7 @@
             </div>
             <div class="mileage_right">
                 <div class="c_header">
-                    <HeaderTitle title="各公司路网巡查情况排名"></HeaderTitle>
+                    <HeaderTitle :title="titleName"></HeaderTitle>
                     <div class="tabs_box">
                         <div class="tabs">
                             <div @click="handleTabs(1)" :class="['tab', lwxctabs == 1 ? 'tab_s' : '']">巡查率</div>
@@ -259,16 +259,18 @@
                         </div> -->
                     </div>
                 </div>
-                <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
-                    @enterList="enterCompanyList1" />
+                <!-- <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
+                    @enterList="enterCompanyList1" /> -->
+                    <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
+                    />
             </div>
         </div>
         <el-dialog title="路网巡查基本情况" :visible.sync="dialogShow" width="80%">
             <BaseData />
         </el-dialog>
-        <el-dialog title="路网巡查排名详情" :visible.sync="partolRateDialogShow" width="80%">
+        <!-- <el-dialog title="路网巡查排名详情" :visible.sync="partolRateDialogShow" width="80%">
             <PartolRate />
-        </el-dialog>
+        </el-dialog> -->
     </div>
 </template>
 
@@ -286,6 +288,7 @@ export default {
     components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData, PartolRate },
     data() {
         return {
+            titleName:'各公司路网巡查情况排名',
             partolRateDialogShow: false,
             baseData: {},//路网巡查基本情况
             lwxctabs: 1,
@@ -424,13 +427,13 @@ export default {
                     this.companyRank.forEach((item) => {
                         item.value = item.patrolRate
                     })
-                    this.companyRankHeader = ['排名', '公司', '巡查率(%)']
+                    this.formInline.companyId?this.companyRankHeader = ['排名', '中队', '巡查率(%)']:this.companyRankHeader = ['排名', '公司', '巡查率(%)']
                     break;
                 case 2:
                     this.companyRank.forEach((item) => {
                         item.value = item.completedRate
                     })
-                    this.companyRankHeader = ['排名', '公司', '完成率(%)']
+                    this.formInline.companyId?this.companyRankHeader = ['排名', '中队', '完成率(%)']:this.companyRankHeader = ['排名', '公司', '完成率(%)']
                 default:
                     break;
             }
@@ -595,10 +598,18 @@ export default {
         // 传的值是筛选数据 只做筛选
         async getData(propsObj) {
             const param = { ...this.formInline }
+            if(param.companyId){
+                let name = this.depList.find(i=>i.deptId == param.companyId).deptName
+                this.titleName = `${name}路网巡查情况排名`
+                this.companyRankHeader = ['排名', '中队', '巡查率(%)']
+            }else{
+                this.titleName = '各公司路网巡查情况排名'
+                this.companyRankHeader = ['排名', '公司', '巡查率(%)']
+            }
             if (propsObj && propsObj.timeType == 'CUSTOM') {
                 param.timeType = propsObj.timeType
-                param.beginTime = propsObj.startTime + ' 00:00:00'
-                param.endTime = propsObj.endTime + ' 23:59:59'
+                param.beginTime = propsObj.startTime 
+                param.endTime = propsObj.endTime
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
                 param.timeType = propsObj.timeType
             }

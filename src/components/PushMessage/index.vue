@@ -135,7 +135,6 @@ export default {
 
         },
         goDetails(data) {
-
             // 文档文件新增
             if (data.type == 1) {
                 router.push('/documentManage/lawList')

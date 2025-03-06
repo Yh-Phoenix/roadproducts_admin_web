@@ -393,7 +393,7 @@ export default {
                     hide: false
                 },
             ],
-            selectType: 'RoadSecurityOrder',
+            selectType: '',
             // 处理工单-增派弹窗
             selectList2: [
                 {
@@ -466,7 +466,7 @@ export default {
             new Promise((reslove, rej) => {
                 this.popsList = e
                 let abilityArr = e.ability?.split('@')
-
+                
                 // 待签发状态
                 if (e.status == 1) {
 
@@ -479,7 +479,7 @@ export default {
 
                     // 防止重复签发(工单数大于0) 如果有该能力 就显示对应的签发模块  
                     if (abilityArr.includes('qz') && e.clearanceCount <= 0) {
-
+                        
                         this.selectList[2].hide = false
                         this.selectType = 'ClearanceRescueOrder'
 
@@ -490,6 +490,7 @@ export default {
                         this.selectList[0].hide = false
                         this.selectList[1].hide = false
                         this.selectType = 'RoadSecurityOrder'
+                        
                     }
 
 
