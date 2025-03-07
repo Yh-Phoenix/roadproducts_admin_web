@@ -215,6 +215,7 @@ import { statAnalysis, trendAnalysis } from '@/api/compensation/anaysis'
 import ParamsCard from '@/components/ParamsCard';
 import HeaderTitle from '@/components/HeaderTitle';
 import * as echarts from 'echarts'
+import { getDicts } from "@/api/system/dict/data.js";
 import AnaysisTable from '@/components/AnaysisTable'
 import BaseData from './dialog/baseData.vue'
 import AccidentType from './dialog/accidentType.vue'
@@ -383,7 +384,7 @@ export default {
         this.getDptData()
         this.getData()
         let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
-        if (flag == -1) {
+        if (flag != -1) {  
             this.isPower = true
             return
         }
@@ -816,8 +817,9 @@ export default {
             this.depList = data;
         },
         async getDptData() {
-            const res = await getDeptList({ parentId: 100, status: 0 })
-            this.companyTypeList = res.data
+            // const res = await getDeptList({ parentId: 100, status: 0 })
+            const new_res = await getDicts('company_type')
+            this.companyTypeList = new_res.data
         },
         // 传的值是筛选数据 只做筛选
         async getData(propsObj) {

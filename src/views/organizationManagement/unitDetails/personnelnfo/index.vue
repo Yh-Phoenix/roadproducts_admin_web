@@ -27,26 +27,31 @@
       <el-form-item label="姓名" prop="nickName">
         <el-input v-model="formInline.nickName" placeholder="请输入" style="width: 100%" />
       </el-form-item>
-      <!-- <el-form-item label="手机号码" prop="nickName">
-        <el-input v-model="formInline.nickName" placeholder="请输入" style="width: 100%" />
+      <el-form-item label="手机号码" prop="nickName">
+        <el-input v-model="formInline.phonenumber" placeholder="请输入" style="width: 100%" />
       </el-form-item>
 
       <el-form-item label="任职状态" prop="status">
-        <el-select v-model="formInline.status" clearable placeholder="请选择">
-          <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
+        <el-select v-model="formInline.jobStatus" clearable placeholder="请选择" style="width: 100%">
+          <el-option v-for="item in workStatus" :key="item.status" :label="item.label" :value="item.status"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item label="合同性质" prop="status">
-        <el-select v-model="formInline.status" clearable placeholder="请选择">
-          <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
+        <el-select v-model="formInline.personContract" clearable placeholder="请选择" style="width: 100%">
+          <el-option v-for="item in htStatus" :key="item.status" :label="item.label" :value="item.status"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item label="性别" prop="status">
-        <el-select v-model="formInline.status" clearable placeholder="请选择">
-          <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
+        <el-select v-model="formInline.sex" clearable placeholder="请选择">
+          <el-option v-for="item in sexStatus" :key="item.status" :label="item.label" :value="item.status"></el-option>
         </el-select>
-      </el-form-item> -->
-
+      </el-form-item>
+      <el-form-item label="岗位:" prop="postIds">
+              <el-select v-model="formInline.postIds" multiple placeholder="请选择岗位">
+                <el-option v-for="item in postOptions" :key="item.postId" :label="item.postName" :value="item.postId"
+                 ></el-option>
+              </el-select>
+            </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="submitForm">搜索</el-button>
         <el-button @click="resetForm('ruleForm')">重置</el-button>
@@ -78,8 +83,6 @@
         <template #jobStatus="{ row }">
           {{ row.jobStatus == 1 ? '在职' : row.jobStatus == 2 ? '离职' : '-' }}
         </template>
-
-
 
         <template #option="{ row }">
           <el-button type="text" @click="handleEdit(row)">修改</el-button>
@@ -179,6 +182,37 @@ export default {
           status: 1
         }
       ],
+      workStatus:[
+        {
+          label: '在职',
+          status: 1
+        },
+        {
+          label: '离职',
+          status: 2
+        },
+      ],
+      htStatus:[
+        {
+          label: '编制',
+          status: 1
+        },
+        {
+          label: '劳务',
+          status: 2
+        },
+      ],
+      sexStatus:[
+        {
+          label: '男',
+          status: 2
+        },
+        {
+          label: '女',
+          status: 1
+        },
+      ],
+      postOptions: [],
       cascaderKey: 0,
       isShowAdd: false,
       isShowUser: false,
@@ -241,6 +275,11 @@ export default {
           align: "center",
         },
         {
+          title: "岗位",
+          field:"postNames",
+          align: "center",
+        },
+        {
           title: "用户姓名",
           field: "nickName",
           align: "center",
@@ -248,6 +287,11 @@ export default {
         {
           title: "手机号码",
           field: "phonenumber",
+          align: "center",
+        },
+        {
+          title: "进入本企时间",
+          field: "joinUsTime",
           align: "center",
         },
         {
@@ -322,7 +366,6 @@ export default {
       this.isSwitch = true
       return
     }
-
     this.$store.getters.permissions.map(t => {
       if (t == 'system:user:edit') {
         this.isSwitch = true
@@ -331,7 +374,11 @@ export default {
 
   },
   methods: {
-
+    async getUser() {
+      const { rows } = await getPostList()
+      // console.log(rows);
+      this.postOptions = rows
+    },
     // 用户状态修改
     handleStatusChange(row) {
       let text = row.status === "0" ? "启用" : "停用";
@@ -481,6 +528,7 @@ export default {
 
       const res = await geteMployeePage(param);
       this.table.datas = res.rows;
+      this.getUser()
       // console.log(this.table.datas);
       // this.table.datas.map((item, i) => {
       //   item.index = i + 1

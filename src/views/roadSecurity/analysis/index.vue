@@ -382,7 +382,7 @@ export default {
         this.getDptData()
         this.getData()
         let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
-        if (flag == -1) {
+        if (flag != -1) {
             this.isPower = true
             return
         }

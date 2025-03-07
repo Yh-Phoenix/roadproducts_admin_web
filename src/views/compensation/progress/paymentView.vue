@@ -664,7 +664,12 @@ export default {
 
     // 推送工单
     pushWorkOrder() {
-      if (!this.currentLawEnforcementAgency) {
+      this.$confirm(`此操作将推送工单数据至执法局, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(res=>{
+        if (!this.currentLawEnforcementAgency) {
         this.$message.warning('请选择辖区对应执法队')
         return
       }
@@ -692,6 +697,7 @@ export default {
         this.loading = false
         res.data.code == 500 && this.$message.error(res.data.msg)
         res.data.code == 200 && this.$message.success('推送成功')
+      })
       })
     },
 

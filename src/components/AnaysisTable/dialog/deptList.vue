@@ -72,11 +72,13 @@ export default {
     methods: {
         async lookUpData(e) {
             let obj = {}
-            if (this.Header.includes("公司")) {
-                obj.companyId = this.ListData.companyId
-            } else if (this.Header.includes("中队")) {
-                obj.deptId = this.ListData.companyId
-            }
+            // if (this.Header.includes("公司")) {
+            //     obj.companyId = this.ListData.companyId
+            // } else if (this.Header.includes("中队")) {
+            //     obj.deptId = this.ListData.companyId
+            // }
+            
+            obj.deptId = e.deptId
             obj.timeType = this.selectParam.timeType
             if (this.selectParam.timeType == 'CUSTOM') {
                 obj.beginTime = this.selectParam.beginTime

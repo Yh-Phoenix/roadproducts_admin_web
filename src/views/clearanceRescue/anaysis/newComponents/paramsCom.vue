@@ -120,17 +120,15 @@ export default {
     mounted() {
         // 判断是否是中队账号
         let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
-        if (flag == -1) {
+        if (flag != -1) {
             this.getDptData();
             this.isPower = true
         }
-        if(!this.isPower){
             getDeptListByUser().then(
             res => {
                 this.depList = res.data
             }
             )
-        }
     },
 
     methods: {
