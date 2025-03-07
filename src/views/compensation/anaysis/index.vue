@@ -190,7 +190,7 @@
                             <div @click="handleQkpmTabs(3)" :class="['tab', qkpmtabs == 3 ? 'tab_s' : '']">恢复率</div>
                         </div>
                     </div>
-                    <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
+                    <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank" :isPbc="true"
                         @enterList="enterCompanyList1" />
                 </div>
             </div>
@@ -234,7 +234,7 @@ export default {
             dialogShow: false,
             dialogAccident: false,
             dialogLoss: false,
-            companyRankHeader: ['排名', '公司', '办结率(%)'],
+            companyRankHeader: ['排名', '公司', '办结数','办结率(%)'],
             colorArr: ['#2F7EF5', '#A2C7FF', '#5D9654', '#AFDCA9'],
             param: {},
             isPower: false,
@@ -460,21 +460,24 @@ export default {
             this.qkpmtabs = e
             switch (e) {
                 case 1:
-                    this.companyRankHeader = ['排名', '公司', '办结率(%)']
+                    this.companyRankHeader = ['排名', '公司', '办结数','办结率(%)']
                     this.companyRank.map((item) => {
                         item.value = item.completedRate
+                        item.number = item.completedCount
                     })
                     break;
                 case 2:
-                    this.companyRankHeader = ['排名', '公司', '赔付率(%)']
+                    this.companyRankHeader = ['排名', '公司', '赔付数','赔付率(%)']
                     this.companyRank.map((item) => {
                         item.value = item.payoutAmountRate
+                        item.number = item.payoutCount
                     })
                     break;
                 case 3:
-                    this.companyRankHeader = ['排名', '公司', '恢复率(%)']
+                    this.companyRankHeader = ['排名', '公司', '恢复数','恢复率(%)']
                     this.companyRank.map((item) => {
                         item.value = item.recoveryRate
+                        item.number = item.recoveryCount
                     })
                     break;
                 default:
@@ -881,6 +884,7 @@ export default {
             companyRankings.map((item) => {
                 item.name = item.companyName
                 item.value = item.completedRate
+                item.number = item.completedCount
             })
             companyRankings.sort((a, b) => b.value - a.value)
             this.companyRank = companyRankings

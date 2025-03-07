@@ -261,7 +261,7 @@
                 </div>
                 <!-- <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
                     @enterList="enterCompanyList1" /> -->
-                    <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"
+                    <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank"  :timeParam="params"
                     />
             </div>
         </div>
@@ -288,6 +288,7 @@ export default {
     components: { ParamsCard, HeaderTitle, AnaysisTable, BaseData, PartolRate },
     data() {
         return {
+            params:{},
             titleName:'各公司路网巡查情况排名',
             partolRateDialogShow: false,
             baseData: {},//路网巡查基本情况
@@ -297,7 +298,7 @@ export default {
             },
             cascaderKey: 1,
             dialogShow: false,
-            companyRankHeader: ['排名', '公司', '巡查率(%)'],
+            companyRankHeader: ['排名', '公司', '巡查率(%)','详情'],
             companyRank: [],
             colorArr: ['#2F7EF5', '#14C9C9', '#FAC858', '#FA9466'],
             param: {},
@@ -427,7 +428,7 @@ export default {
                     this.companyRank.forEach((item) => {
                         item.value = item.patrolRate
                     })
-                    this.formInline.companyId?this.companyRankHeader = ['排名', '中队', '巡查率(%)']:this.companyRankHeader = ['排名', '公司', '巡查率(%)']
+                    this.formInline.companyId?this.companyRankHeader = ['排名', '中队', '巡查率(%)','详情']:this.companyRankHeader = ['排名', '公司', '巡查率(%)','详情']
                     break;
                 case 2:
                     this.companyRank.forEach((item) => {
@@ -598,13 +599,14 @@ export default {
         // 传的值是筛选数据 只做筛选
         async getData(propsObj) {
             const param = { ...this.formInline }
+            this.params = param         
             if(param.companyId){
                 let name = this.depList.find(i=>i.deptId == param.companyId).deptName
                 this.titleName = `${name}路网巡查情况排名`
-                this.companyRankHeader = ['排名', '中队', '巡查率(%)']
+                this.companyRankHeader = ['排名', '中队', '巡查率(%)','详情']
             }else{
                 this.titleName = '各公司路网巡查情况排名'
-                this.companyRankHeader = ['排名', '公司', '巡查率(%)']
+                this.companyRankHeader = ['排名', '公司', '巡查率(%)','详情']
             }
             if (propsObj && propsObj.timeType == 'CUSTOM') {
                 param.timeType = propsObj.timeType

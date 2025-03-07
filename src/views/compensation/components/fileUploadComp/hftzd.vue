@@ -319,6 +319,7 @@
 import { docDetails, saveDoc } from "@/api/compensation/fileUpload.js";
 import { getUserList } from "@/api/common";
 import { uuid, deepClone } from '@/utils/utils'
+import moment from "moment";
 export default {
     dicts: ['accident_location_type'],
     props: {
@@ -536,7 +537,10 @@ export default {
 
                 // 计算价格
                 this.changMoney()
-
+                // 没有填报时间默认当前时间
+                if(!this.ruleForm.tbTime){
+                    this.ruleForm.tbTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
+                }
 
                 this.footerData[0][5] = res.data.baseData.totalAmount
                 this.loading = false

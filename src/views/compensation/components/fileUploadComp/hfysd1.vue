@@ -322,6 +322,9 @@ export default {
                 this.loading = false
             });
             this.ruleForm.fsTime = this.ruleForm.fsTime?this.ruleForm.fsTime:this.ruleForm.baseData.accidentTime
+            if(!this.ruleForm.ysTime){
+                this.ruleForm.ysTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
+            }
         },
     },
 };

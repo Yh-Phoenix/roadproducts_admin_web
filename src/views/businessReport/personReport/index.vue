@@ -442,19 +442,19 @@ export default {
       const res = await gerPersonReport(param);
 
       // 用来做数据过滤 选择了公司时(选择框状态下 不是点击表格中的公司从而选中的公司) 只显示一个数据 而不是显示全部部门
-      if (param.companyId && !this.isShow) {
+      // if (param.companyId && !this.isShow) {
 
-        let obj = { ...res.data[res.data.length - 1] }
-        let arr = ['companyDesc', 'companyId', 'deptDesc', 'deptId']
-        arr.map(t => {
-          obj[t] = res.data[0][t]
-        })
+      //   let obj = { ...res.data[res.data.length - 1] }
+      //   let arr = ['companyDesc', 'companyId', 'deptDesc', 'deptId']
+      //   arr.map(t => {
+      //     obj[t] = res.data[0][t]
+      //   })
 
-        res.data = [
-          { ...obj }
-        ]
+      //   res.data = [
+      //     { ...obj }
+      //   ]
 
-      }
+      // }
       res.data.forEach(item=>{
         if(item.deptDesc!='总计') {
           item.hasChildren = true

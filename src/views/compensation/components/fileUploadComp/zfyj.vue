@@ -58,6 +58,25 @@
 
           </el-table-column>
 
+          <el-table-column label="营业执照" align="center">
+
+          <template slot-scope="scope">
+
+
+
+            <upload style="float: none;margin-right: 15px;" @returnRes="uploadImg" @returnResDel="removeImg"
+              :filesList="scope.row.yyzz1" :different="'yyzz1'" :Index="scope.$index" :isChange="true"
+              :objParams="{ newStyle: true, beforeContent: '上传营业执照主页',atmLimit:1 }"></upload>
+
+
+            <upload style="float: none" @returnRes="uploadImg" @returnResDel="removeImg" :filesList="scope.row.yyzz2"
+              :different="'yyzz2'" :Index="scope.$index" :isChange="true"
+              :objParams="{ newStyle: true, beforeContent: '上传营业执照副页',atmLimit:1 }"></upload>
+
+          </template>
+
+          </el-table-column>
+
           <!-- <el-table-column label="驾驶证" align="center" width="350">
 
             <template slot-scope="scope">
@@ -184,7 +203,16 @@ export default {
           id: t.xsz2[0]?.id,
           url: t.xsz2[0]?.url,
         }
-
+        t.yyzz1 = {
+          path: t.yyzz1[0]?.path,
+          id: t.yyzz1[0]?.id,
+          url: t.yyzz1[0]?.url,
+        }
+        t.yyzz2 = {
+          path: t.yyzz2[0]?.path,
+          id: t.yyzz2[0]?.id,
+          url: t.yyzz2[0]?.url,
+        }
 
       })
 
@@ -279,7 +307,8 @@ export default {
             t.sfz2 = t.sfz2 && t.sfz2.path ? this.processingImg([{ ...t.sfz2 }]) : []
             t.xsz1 = t.xsz1 && t.xsz1.path ? this.processingImg([{ ...t.xsz1 }]) : []
             t.xsz2 = t.xsz2 && t.xsz2.path ? this.processingImg([{ ...t.xsz2 }]) : []
-
+            t.yyzz1 = t.yyzz1 && t.yyzz1.path ? this.processingImg([{ ...t.yyzz1 }]) : []
+            t.yyzz2 = t.yyzz2 && t.yyzz2.path ? this.processingImg([{ ...t.yyzz2 }]) : []
             // 处理图片(用来显示上传图片)
             // t.xszList2 = this.processingImg(t.xszList)
             // t.jszList2 = this.processingImg(t.jszList)

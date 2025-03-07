@@ -2,11 +2,11 @@
 <!-- 验收中 -->
 <template>
   <div class="completion_view" v-loading="loading">
-    <div class="push_notifications_btn" v-if="ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)">
+    <!-- <div class="push_notifications_btn" v-if="ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)">
       <el-button type="primary" size="small" v-if="ruleForm.isMaintainSystem == 1">已推送</el-button>
       <el-button type="primary" size="small" @click="pushWorkOrder" v-else>推送</el-button>
 
-    </div>
+    </div> -->
     <div class="card">
       <div class="title">处理人信息</div>
       <el-row style="padding: 0 35px;">
@@ -161,7 +161,7 @@
         </vxe-grid>
       </el-row>
     </div>
-    <!-- 养护推送 -->
+    <!-- 养护推送
     <div class="card" style="padding-bottom: 10px;" v-if="ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)">
       <div class="title">养护推送</div>
       <el-row style="margin: 0 35px 15px;">
@@ -187,11 +187,12 @@
         </el-col>
  
       </el-row>
-    </div>
+    </div> -->
 
 
 
-    <div class="card" style="padding-bottom: 10px;" v-if="((ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)) && ruleForm.constructionStatus == 2) || (ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 2))">
+    <!-- <div class="card" style="padding-bottom: 10px;" v-if="((ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)) && ruleForm.constructionStatus == 2) || (ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 2))"> -->
+      <div class="card" style="padding-bottom: 10px;" v-if="(ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1) ) || (ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 2))">
       <div class="title">验收结果</div>
       <el-form :model="ruleForm" label-width="200px" ref="ruleForm">
         <el-row>
@@ -219,7 +220,8 @@
     <div style="display: flex;justify-content: center;margin: 25px 00;">
       <el-button @click="$router.go(-1)">返回</el-button>
       <el-button type="primary" @click="submitFn('0')">保存</el-button>
-      <el-button v-if="ruleForm.isQualified == 1 && isCover" type="primary" @click="submitFn('1')">提交审核</el-button>
+      <!-- <el-button v-if="ruleForm.isQualified == 1 && isCover" type="primary" @click="submitFn('1')">提交审核</el-button> -->
+      <el-button v-if="ruleForm.isQualified == 1" type="primary" @click="submitFn('1')">提交审核</el-button>
       <!-- 自行恢复-不合格-无能力整改 才能转缴费流程 -->
       <el-button v-if="ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0" type="primary"
         @click="submitFn('1')">转缴费流程</el-button>
@@ -513,11 +515,11 @@ export default {
 
 
       if (this.ruleForm.isRecover == 0 || this.ruleForm.isRecover == 1) {
-        if(this.ruleForm.compensationMethod == 1 && this.ruleForm.constructionStatus!= 2){
-          arr = this.documentList.filter(t => t.code != 'new_hfysd' && t.compensationMethodChild != 2)
-        }else{
+        // if(this.ruleForm.compensationMethod == 1 && this.ruleForm.constructionStatus!= 2){
+        //   arr = this.documentList.filter(t => t.code != 'new_hfysd' && t.compensationMethodChild != 2)
+        // }else{
           arr = this.documentList.filter(t => t.compensationMethodChild != 2)
-        }
+        // }
       }
       // // 缴费的施工未完成过滤恢复验收单
 
@@ -526,11 +528,11 @@ export default {
         // 缴费及自行恢复-缴费
         if (this.ruleForm.compensationMethodChild == 1) {
           // 缴费的施工未完成过滤恢复验收单
-          if(this.ruleForm.constructionStatus!= 2){
-            arr = this.documentList.filter(t => t.code != 'new_hfysd' && t.compensationMethodChild != 2)
-          }else{
+          // if(this.ruleForm.constructionStatus!= 2){
+          //   arr = this.documentList.filter(t => t.code != 'new_hfysd' && t.compensationMethodChild != 2)
+          // }else{
             arr = this.documentList.filter(t => t.compensationMethodChild != 2)
-          }
+          // }
 
         }
 
@@ -574,11 +576,11 @@ export default {
 
       this.$set(this.ruleForm, 'isRecover', currentiIsRecover)
           // 判断是否还未施工完成
-        if((this.ruleForm.compensationMethod ==2 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==2)) || (this.ruleForm.compensationMethod ==1 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==1)) && this.ruleForm.constructionStatus == 2 ){
-        this.isCover = true
-        }else{
-          this.isCover = false
-        }
+        // if((this.ruleForm.compensationMethod ==2 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==2)) || (this.ruleForm.compensationMethod ==1 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==1)) && this.ruleForm.constructionStatus == 2 ){
+        // this.isCover = true
+        // }else{
+        //   this.isCover = false
+        // }
       this.setDocList()
       this.setLossesInfoData()
     },
@@ -616,15 +618,15 @@ export default {
         status,
 
       }
-      // 缴费的推送验收单
-      if((this.ruleForm.compensationMethod == 1 || (this.ruleForm.compensationMethod == 3 && this.ruleForm.compensationMethodChild == 1)) && status == 1){
-        try {
-          await pushYsdNotice({id:this.ruleForm.id,recoveryAcceptanceAttach:this.ruleForm.doc.new_hfysd})
-        } catch (error) {
-          this.loading = false
-          return
-        }
-      }
+      // // 缴费的推送验收单
+      // if((this.ruleForm.compensationMethod == 1 || (this.ruleForm.compensationMethod == 3 && this.ruleForm.compensationMethodChild == 1)) && status == 1){
+      //   try {
+      //     await pushYsdNotice({id:this.ruleForm.id,recoveryAcceptanceAttach:this.ruleForm.doc.new_hfysd})
+      //   } catch (error) {
+      //     this.loading = false
+      //     return
+      //   }
+      // }
       submitDoc(parmas).then(res => {
         this.loading = false
         if (res.code == 200) {
@@ -728,10 +730,10 @@ export default {
         this.ruleForm.compensationMethodChild = '2'
       }
       
-      // 判断是否还未施工完成
-      if((this.ruleForm.compensationMethod ==2 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==2)) || (this.ruleForm.compensationMethod ==1 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==1)) && this.ruleForm.constructionStatus == 2 ){
-        this.isCover = true
-      }
+      // // 判断是否还未施工完成
+      // if((this.ruleForm.compensationMethod ==2 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==2)) || (this.ruleForm.compensationMethod ==1 || (this.ruleForm.compensationMethod ==3 && this.ruleForm.compensationMethodChild ==1)) && this.ruleForm.constructionStatus == 2 ){
+      //   this.isCover = true
+      // }
 
       // 是否有能力整改 默认是
       this.ruleForm.isRectifyAbility = this.ruleForm.isRectifyAbility || '1'

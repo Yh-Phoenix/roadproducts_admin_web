@@ -27,9 +27,21 @@
       <el-form-item label="姓名" prop="nickName">
         <el-input v-model="formInline.nickName" placeholder="请输入" style="width: 100%" />
       </el-form-item>
+      <!-- <el-form-item label="手机号码" prop="nickName">
+        <el-input v-model="formInline.nickName" placeholder="请输入" style="width: 100%" />
+      </el-form-item>
 
-
-      <!-- <el-form-item label="是否为用户" prop="status">
+      <el-form-item label="任职状态" prop="status">
+        <el-select v-model="formInline.status" clearable placeholder="请选择">
+          <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="合同性质" prop="status">
+        <el-select v-model="formInline.status" clearable placeholder="请选择">
+          <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="性别" prop="status">
         <el-select v-model="formInline.status" clearable placeholder="请选择">
           <el-option v-for="item in statusList" :key="item.status" :label="item.label" :value="item.status"></el-option>
         </el-select>

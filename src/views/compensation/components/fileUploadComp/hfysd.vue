@@ -190,6 +190,7 @@
 <script>
 import { docDetails, saveDoc } from "@/api/compensation/fileUpload.js";
 import { getUserList } from "@/api/common";
+import moment from "moment";
 export default {
     dicts: ['accident_location_type'],
     props: {
@@ -323,6 +324,9 @@ export default {
                 this.loading = false
             });
             this.ruleForm.fsTime = this.ruleForm.fsTime ? this.ruleForm.fsTime : this.ruleForm.baseData.accidentTime
+            if(!this.ruleForm.ysTime){
+                this.ruleForm.ysTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
+            }
         },
     },
 };

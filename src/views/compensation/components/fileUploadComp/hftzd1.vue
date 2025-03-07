@@ -15,7 +15,7 @@
                         </el-form-item>
                     </el-col>
                     <el-col :span="6">
-                        <el-form-item class="w_200" label="填报时间" prop="tbTime"  :rules="[
+                        <el-form-item class="w_200" label="填报时间" prop="tbTime" :rules="[
                             {
                                 required: true,
                                 message: '填报时间不能为空',
@@ -44,12 +44,12 @@
                 <el-row>
                     <el-col :span="6">
                         <el-form-item class="w_200" label="恢复通知单编号" prop="baseData.notificationNumber" :rules="[
-        {
-            required: true,
-            message: '恢复通知单编号不能为空',
-            trigger: 'blur',
-        },
-    ]">
+                            {
+                                required: true,
+                                message: '恢复通知单编号不能为空',
+                                trigger: 'blur',
+                            },
+                        ]">
                             <el-input @input="$forceUpdate()" v-model="ruleForm.baseData.notificationNumber"
                                 placeholder="请输入内容"></el-input>
                         </el-form-item>
@@ -126,12 +126,12 @@
                         <template slot-scope="scope">
                             <el-form-item class="w_1" label-width="0px"
                                 :prop="'lossesInfoList.' + scope.$index + '.name'" :rules="[
-        {
-            required: true,
-            message: '路产名称不能为空',
-            trigger: 'change',
-        },
-    ]">
+                                    {
+                                        required: true,
+                                        message: '路产名称不能为空',
+                                        trigger: 'change',
+                                    },
+                                ]">
 
                                 <el-select @change="nameChange($event, scope.$index)" clearable class="mingcheng"
                                     v-model="scope.row.name" placeholder="请选择">
@@ -156,12 +156,12 @@
                         <template slot-scope="scope">
                             <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.unitPrice'"
                                 :rules="[
-        {
-            required: false,
-            message: '单价不能为空',
-            trigger: 'blur',
-        },
-    ]">
+                                    {
+                                        required: false,
+                                        message: '单价不能为空',
+                                        trigger: 'blur',
+                                    },
+                                ]">
                                 <el-input @change="changMoney" placeholder="请输入" v-model="scope.row.unitPrice">
                                 </el-input>
                             </el-form-item>
@@ -181,12 +181,12 @@
                         <template slot-scope="scope">
                             <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.repairCount'"
                                 :rules="[
-        {
-            required: false,
-            message: '单价不能为空',
-            trigger: 'blur',
-        },
-    ]">
+                                    {
+                                        required: false,
+                                        message: '单价不能为空',
+                                        trigger: 'blur',
+                                    },
+                                ]">
                                 <el-input @change="changMoney" placeholder="请输入" v-model="scope.row.repairCount">
                                 </el-input>
                             </el-form-item>
@@ -204,12 +204,12 @@
                         <!-- 自定义内容 -->
                         <template slot-scope="scope">
                             <el-form-item label-width="0px" :prop="'lossesInfoList.' + scope.$index + '.unit'" :rules="[
-        {
-            required: false,
-            message: '单位不能为空',
-            trigger: 'blur',
-        },
-    ]">
+                                {
+                                    required: false,
+                                    message: '单位不能为空',
+                                    trigger: 'blur',
+                                },
+                            ]">
                                 <el-input placeholder="请输入" v-model="scope.row.unit">
                                 </el-input>
                             </el-form-item>
@@ -509,7 +509,10 @@ export default {
 
                 // 计算价格
                 this.changMoney()
-
+                // 没有填报时间默认当前时间
+                if (!this.ruleForm.tbTime) {
+                    this.ruleForm.tbTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
+                }
                 this.footerData[0][5] = res.data.baseData.totalAmount1
                 this.loading = false
 

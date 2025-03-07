@@ -13,15 +13,28 @@
 
 
             <div :class="['item',isRoad?'item1':'']"  @click="enterCompanyList(item.name)" :title="item.name">{{ item.name }}</div>
+            <div v-if="isPbc" class="item">{{ item.number }}</div>
             <div class="item">{{ item.value | formatNum}}</div>
+            <div class="item lookUp" v-if="tableHeader.includes('详情')" @click="lookUpDetail(item)">查看</div>
         </div>
+
+
+        <el-dialog
+            title="中队巡查率"
+            :visible.sync="dialogVisible"
+            v-if="dialogVisible"
+            width="50%">
+            <DeptList  :ListData="xcData" :Header="tableHeader"  :selectParam="timeParam"></DeptList>
+        </el-dialog>
+
     </div>
 </template>
 <script>
+import DeptList from './dialog/deptList.vue'
 export default {
     props: {
         tableHeader: {
-            // 表头,例如 ['排名','公司','补录次数']
+            // 表头,例如 ['排名','公司','补录次数']zzzzzzz
             type: Array,
             default: () => {
                 return []
@@ -37,12 +50,35 @@ export default {
         isRoad:{
             type:Boolean,
             default:false
-        }
+        },
+        isPbc:{
+            type:Boolean,
+            default:false
+        },
+        timeParam:{
+            type:Object,
+            default: () => {
+                return {}
+            }
+        },
     },
+    data(){
+        return{
+            dialogVisible:false,
+            xcData:{}
+        }
+    },  
     methods:{
         enterCompanyList(name){
             this.$emit('enterList',name)
-        }
+        },
+        lookUpDetail(e){
+            this.xcData = e
+            this.dialogVisible = true
+        },
+    },
+    components:{
+        DeptList
     }
 }
 </script>
@@ -58,7 +94,10 @@ export default {
     .t_item {
         height: 40px;
         display: flex;
-
+        .lookUp{
+            color: rgba(70,166,255);
+            cursor: pointer;
+        }
         .item {
             flex: 1;
             border-bottom: 1px solid #eaeaea;

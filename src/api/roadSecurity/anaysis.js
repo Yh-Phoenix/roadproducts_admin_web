@@ -102,3 +102,22 @@ export function basicInfoAnalysis(data){
     data: data
   })
 }
+
+
+// 巡查分析-根据公司查询各部门
+export function getXCratioData(data){
+  return request({
+    url: `/statistics/xc/patrolRateByCompany`,
+    method: 'post',
+    data: data
+  })
+}
+
+// 巡查分析- 根据部门id查询各时间
+export function getAllTime(data){
+  return request({
+    url: `/statistics/xc/patrolCountByDate`,
+    method: 'post',
+    data: data
+  })
+}
