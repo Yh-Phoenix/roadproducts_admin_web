@@ -877,7 +877,7 @@ export default {
       videoDate: [],
       videoMap: {},
       formInline: {
-        timeType: 'MONTH',
+        timeType: 'CUSTOM',
         id: undefined
         // companyId: "",
         // orgId: "",
@@ -1769,7 +1769,7 @@ export default {
       this.qzdate = null
       this.$refs[formName].resetFields();
       this.formInline = {
-        timeType: 'MONTH',
+        timeType: 'CUSTOM',
         companyId: "",
         orgId: "",
         roadId: "",
