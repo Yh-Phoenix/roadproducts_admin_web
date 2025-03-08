@@ -23,7 +23,7 @@
                             },
                         ]">
                             <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.tbTime" type="datetime"
-                                format="yyyy-MM-dd HH:mm:ss" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
+                                format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
                             </el-date-picker>
                         </el-form-item>
                     </el-col>
@@ -539,7 +539,7 @@ export default {
                 this.changMoney()
                 // 没有填报时间默认当前时间
                 if(!this.ruleForm.tbTime){
-                    this.ruleForm.tbTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
+                    this.ruleForm.tbTime = moment(new Date()).format('YYYY-MM-DD HH:mm')
                 }
 
                 this.footerData[0][5] = res.data.baseData.totalAmount

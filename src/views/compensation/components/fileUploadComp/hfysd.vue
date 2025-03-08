@@ -168,7 +168,7 @@
                     <el-col :span="6">
                         <el-form-item class="w_200" label="验收时间" prop="ysTime">
                             <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.ysTime" type="datetime"
-                                format="yyyy-MM-dd HH:mm:ss" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
+                                format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
                             </el-date-picker>
                         </el-form-item>
                     </el-col>
@@ -325,7 +325,7 @@ export default {
             });
             this.ruleForm.fsTime = this.ruleForm.fsTime ? this.ruleForm.fsTime : this.ruleForm.baseData.accidentTime
             if(!this.ruleForm.ysTime){
-                this.ruleForm.ysTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
+                this.ruleForm.ysTime = moment(new Date()).format('YYYY-MM-DD HH:mm')
             }
         },
     },
