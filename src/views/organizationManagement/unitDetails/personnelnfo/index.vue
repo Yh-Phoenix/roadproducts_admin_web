@@ -205,7 +205,7 @@ export default {
       sexStatus:[
         {
           label: '男',
-          status: 2
+          status: 0
         },
         {
           label: '女',
