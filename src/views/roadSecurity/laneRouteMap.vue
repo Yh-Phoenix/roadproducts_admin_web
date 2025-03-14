@@ -594,6 +594,11 @@ export default {
             });
             let icons = new this.BMap.IconSequence(sy, '5px', '100px', false);
             this.icons.push(icons)
+          }else{
+            // 没轨迹展示车标位置
+            let arrPoint = []
+            arrPoint.push(new this.BMap.Point(Number(this.$route.query.lng), Number(this.$route.query.lat)))
+            this.carPosition = arrPoint
           }
           this.polyline = new this.BMap.Polyline(this.polylinePath, {
             strokeColor: "green",

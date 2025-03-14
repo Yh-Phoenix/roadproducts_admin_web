@@ -15,7 +15,7 @@
         </vxe-grid>
 
 
-        <el-dialog class="road_dialog" :visible.sync="isShowAdd" size="full" width="68.5%" :title="title" top="20vh">
+        <el-dialog class="road_dialog" :visible.sync="isShowAdd" size="full" width="80%" :title="title" top="20vh">
             <div v-loading="roadLoading">
                 <el-form ref="form" :model="form" :rules="rules" label-width="100px">
 
@@ -117,6 +117,36 @@
 
                                 </template>
                             </el-table-column>
+
+                            
+                            <el-table-column prop="endLocationKm" label="上行" align="center" width="140">
+                                <template slot-scope="scope">
+                                    <el-row>
+                                        <el-col :span="24">
+                                            <el-input  class="x_w_l"
+                                                placeholder="请输入" 
+                                                v-model="scope.row.upDirection">
+                                            </el-input>
+                                        </el-col>
+                                    </el-row>
+
+                                </template>
+                            </el-table-column>
+                            <el-table-column prop="endLocationKm" label="下行" align="center" width="140">
+                                <template slot-scope="scope">
+                                    <el-row>
+                                        <el-col :span="24">
+                                            <el-input  class="x_w_l"
+                                                placeholder="请输入" 
+                                                v-model="scope.row.downDirection">
+                                            </el-input>
+                                        </el-col>
+                                    </el-row>
+
+                                </template>
+                            </el-table-column>
+
+
 
                             <el-table-column prop="startLocationName" label="起终点名称" width="200" align="center">
                                 <template slot-scope="scope">
@@ -239,6 +269,16 @@ export default {
                 {
                     title: "路段方向",
                     field: "direction",
+                    align: "center",
+                },
+                {
+                    title: "上行",
+                    field: "upDirection",
+                    align: "center",
+                },
+                {
+                    title: "下行",
+                    field: "downDirection",
                     align: "center",
                 },
                 {
@@ -469,7 +509,7 @@ export default {
             if (obj) {
                 let data = deepCopy(obj)
                 data.id = Date.now()
-                this.form.roadList.push(data);
+                // this.form.roadList.push(data);
             }
 
 
