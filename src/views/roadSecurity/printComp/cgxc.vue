@@ -49,7 +49,10 @@
             <td class="font_bold">巡查路段</td>
             <td colspan="5">{{ detailInfo.patrolRoadName }} {{ detailInfo.roadDescStr }}</td>
           </tr>
-
+          <tr v-if="detailInfo.childList && detailInfo.childList.length>0&& detailInfo.childList[0].remark ">
+            <td class="font_bold">备注</td>
+            <td colspan="5">{{ detailInfo.childList[0].remark ||''}}</td>
+          </tr>
           <tr>
             <td :rowspan="[0, 2, '0', '2'].includes(detailInfo.patrolType) ? 10 : patrolTypeList.length + 1"
               class="font_bold ">
