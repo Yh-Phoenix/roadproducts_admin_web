@@ -1,6 +1,11 @@
 <!-- 逃逸-缴费 -->
 <template>
   <div class="completion_view" v-loading="loading">
+    <div class="push_notifications_btn">
+      <el-button type="primary" size="small" v-if="ruleForm.submitEnforcementDept == 1">已推送</el-button>
+      <el-button type="primary" size="small" @click="pushWorkOrder" v-else>推送</el-button>
+
+    </div>
     <el-form :model="ruleForm" label-width="150px" ref="ruleForm">
 
       <div class="card">
@@ -36,7 +41,7 @@
           </el-col>
           <el-col :span="6">
             赔偿方式： {{ ruleForm.compensationMethod == 1 ? '缴费' : ruleForm.compensationMethod ==
-    2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
+              2 ? '自行恢复' : ruleForm.compensationMethod == 3 ? '缴费及自行恢复' : ruleForm.compensationMethod == 4 ? '逃逸' : '' }}
           </el-col>
         </el-row>
 
@@ -85,6 +90,11 @@
               <el-input class="w_w" v-model="ruleForm.vehicleNum" placeholder="请填写"></el-input>
             </el-form-item>
           </el-col>
+          <el-col :span="5">
+          <el-form-item label="手机号码" prop="driverName">
+            <el-input class="w_w" v-model="ruleForm.driverPhone" placeholder="请输入手机号码"></el-input>
+          </el-form-item>
+        </el-col>
           <el-col :span="5">
             <el-form-item label-width="160px" label="车辆类型" prop="vehicleType">
               <el-select class="w_w" v-model="ruleForm.vehicleType" placeholder="请选择">
@@ -267,8 +277,8 @@
               <div class="doc_label">
                 <span
                   :class="{ 'required': (ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd', 'new_hftzd1'].includes(row.code) }">{{
-    row.label
-  }}</span>
+                    row.label
+                  }}<span v-if="row.label1 && ruleForm.compensationMethod != 2" style="color: red;">{{ row.label1 }}</span></span>
               </div>
             </template>
 
@@ -276,7 +286,7 @@
               <p v-for="p in row.fileList" :key="p.id"
                 style="display: flex;align-items: center;justify-content: center">
                 <span style="color: #1890ff; cursor: pointer;margin-right: 5px;" @click="handlePreviewDoc(p)">{{
-    p.fileName }}</span>
+                  p.fileName }}</span>
                 <svg @click="_returnResDel(p, row.code)" style="cursor: pointer;" t="1712814361650" class="icon"
                   viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2976" width="20"
                   height="20">
@@ -366,6 +376,42 @@
 
       <div class="card" v-if="ruleForm.compensationMethod == 1 || ruleForm.compensationMethodChild == 1">
         <div class="title">缴费信息</div>
+        <div>
+          <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
+            <el-col :span="6">
+              <div style="display: flex;align-items: center;line-height: 36px;">
+                <el-checkbox :disabled="t.status" @change="changePaymentCode(t)" v-model="t.status"
+                  style="margin-right: 15px"></el-checkbox>
+                缴款码：
+                {{ t.paymentCode }}
+              </div>
+            </el-col>
+            <el-col :span="6">
+              <div style="display: flex;align-items: center;line-height: 36px;">
+                缴款金额：
+                {{ t.paymentAmount }}
+                元
+              </div>
+            </el-col>
+            <el-col :span="24" v-if="t.paymentNoticeList">
+              <el-table border :data="t.paymentNoticeList" style="width: 50%">
+                <el-table-column prop="fileName" label="路赔缴费单" align="center">
+                </el-table-column>
+                <el-table-column prop="" label="操作" width="200" align="center">
+                  <template slot-scope="scope">
+                    <el-button type="text" @click="handlePreviewDoc(scope.row)">预览</el-button>
+                    <el-button type="text" @click="downloadFn($event, scope.row)">下载</el-button>
+                  </template>
+                </el-table-column>
+              </el-table>
+            </el-col>
+            <el-col :span="24" style="display: flex;align-items: center;margin-top: 20px;">
+              <div style="margin-right: 20px;">发票照片</div>
+              <upload @returnRes="uploadImg" @returnResDel="removeImg" :filesList="t.invoicePhotoList"
+                :Index="t.paymentCode" :isChange="true" :objParams="{ newStyle: true, atmLimit: 1 }"></upload>
+            </el-col>
+          </el-row>
+        </div>
         <el-row style="padding: 0 25px 25px;">
           <el-col :span="6">
             <div style="display: flex;align-items: center;line-height: 36px;">
@@ -391,16 +437,55 @@
               元
             </div>
           </el-col>
+          <el-col :span="6">
+            辖区对应执法机构:
+            <el-select v-model="currentLawEnforcementAgency" @change="lawEnforcementAgencyChange" clearable
+              placeholder="请选择辖区对应执法机构">
+              <el-option v-for="(item, index) in lawEnforcementAgencyList" :key="index" :label="item.label"
+                :value="item.value"></el-option>
+            </el-select>
+          </el-col>
         </el-row>
-        <el-row style="padding: 0 25px 25px;" v-if="Number(ruleForm.receivableAmount) != Number(ruleForm.receivedAmount)">
+        <el-row style="padding: 0 25px 25px;">
+          <el-col :span="6">
+            经办人:<el-input style="width: 50%;" v-model="ruleForm.jbr"></el-input>
+          </el-col>
+        </el-row>
+        <el-row style="padding: 0 25px 25px;"
+          v-if="Number(ruleForm.receivableAmount) != Number(ruleForm.receivedAmount)">
           <el-col :span="6" style="display: flex;align-items: center;">
             未缴费原因：
             <el-input type="textarea" style="width: 70%;margin-right: 8px;"
               v-model="ruleForm.notPayoutReason"></el-input>
           </el-col>
         </el-row>
+
       </div>
 
+      <div class="card" v-if="ruleForm.paymentReturnRecord && ruleForm.paymentReturnRecord.length > 0">
+        <div class="title">退单说明</div>
+        <el-row style="padding: 0 25px 25px;">
+          <el-table border :data="ruleForm.paymentReturnRecord">
+            <el-table-column prop="processTime" label="处理时间" align="center">
+            </el-table-column>
+            <el-table-column prop="systemMsg" label="回退说明" align="center">
+            </el-table-column>
+          </el-table>
+        </el-row>
+      </div>
+      <div class="card" v-if="ruleForm.paymentInvoiceReturnRecord && ruleForm.paymentInvoiceReturnRecord.length > 0">
+        <div class="title">缴费发票回退说明</div>
+        <el-row style="padding: 0 25px 25px;">
+          <el-table border :data="ruleForm.paymentInvoiceReturnRecord">
+            <el-table-column prop="processTime" label="处理时间" align="center">
+            </el-table-column>
+            <el-table-column prop="remark" label="缴款码" align="center">
+            </el-table-column>
+            <el-table-column prop="systemMsg" label="回退说明" align="center">
+            </el-table-column>
+          </el-table>
+        </el-row>
+      </div>
     </el-form>
 
     <div style="display: flex;justify-content: center;margin: 25px 00;">
@@ -431,7 +516,7 @@
         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
         <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
         <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
-    pageTotalNum }}
+          pageTotalNum }}
         </div>
       </div>
       <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
@@ -464,10 +549,11 @@
 </template>
 
 <script>
-import { submitDoc } from '@/api/compensation/fileUpload';
-import { addTReportClaimInfo, detailTReportClaimInfo, getMainRoadInfoList } from '@/api/roadProducts/tReportAccidentInfo';
+import { submitDoc,changePaymentCodeStatus } from '@/api/compensation/fileUpload';
+import { addTReportClaimInfo, detailTReportClaimInfo, getMainRoadInfoList,edittReportAccident } from '@/api/roadProducts/tReportAccidentInfo';
 import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
 import { getToken } from "@/utils/auth";
+import { getDeptList } from "@/api/system/dept";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
 import { uuid, deepClone } from '@/utils/utils'
@@ -494,8 +580,9 @@ const newHftzd = () => import("../components/fileUploadComp/hftzd.vue");
 const newHftzd1 = () => import("../components/fileUploadComp/hftzd1.vue");
 const newHfsqs = () => import("../components/fileUploadComp/hfsqs.vue");
 const newTyjl = () => import("../components/fileUploadComp/tyjl.vue");
+const newPjfyj = () => import("../components/fileUploadComp/pjfyj.vue");
 export default {
-  components: { newTyjl, newHfsqs, newHftzd, newHftzd1, newKyjl, newKyjl1, newPcxy, newPcxy1, newTzs, newZfyj, newXczp, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
+  components: { newTyjl, newHfsqs, newHftzd, newHftzd1, newKyjl, newKyjl1, newPcxy, newPcxy1, newTzs, newZfyj, newXczp,newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
   dicts: ['vehicle_type'],
   data() {
     return {
@@ -513,6 +600,9 @@ export default {
       dialogVisible: false,
       // 当前工单的公司id
       currentCompanyId: undefined,
+      currentLawEnforcementAgency: '',
+      // 执法机构集合
+      lawEnforcementAgencyList: [],
       ruleForm: {
         doc: {
           new_kyjl: [],
@@ -627,6 +717,7 @@ export default {
         {
           code: "new_kyjl",
           label: "高速公路路产赔（补）偿事件现场勘查记录",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -640,6 +731,7 @@ export default {
         {
           code: "new_kyjl1",
           label: "高速公路路产赔（补）偿事件现场勘查记录",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -653,6 +745,7 @@ export default {
         {
           code: "new_zfyj",
           label: "赔偿义务人身份证及车辆证件照片",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -664,6 +757,7 @@ export default {
         {
           code: "new_tyjl",
           label: "高速公路路产损坏逃逸事件调查记录",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -675,6 +769,7 @@ export default {
         {
           code: "new_xczp",
           label: "高速公路事件现场照片",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -686,6 +781,7 @@ export default {
         {
           code: "new_tzs",
           label: "高速公路路产赔（补）偿通知书",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -697,6 +793,7 @@ export default {
         {
           code: "new_pcxy",
           label: "高速公路路产赔偿协议",
+          label1:"(请上传照片格式附件)",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -709,6 +806,7 @@ export default {
         {
           code: "new_pcxy1",
           label: "高速公路路产赔偿协议",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -722,6 +820,7 @@ export default {
         {
           code: "new_hftzd",
           label: "高速公路恢复通知单",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -734,6 +833,7 @@ export default {
         {
           code: "new_hftzd1",
           label: "高速公路恢复通知单",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -747,6 +847,7 @@ export default {
         {
           code: "new_hfsqs",
           label: "自行恢复高速公路路产申请书",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -758,6 +859,7 @@ export default {
         {
           code: "new_pjfyj",
           label: "缴费票据复印件",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -769,6 +871,7 @@ export default {
         {
           code: "new_hfzz",
           label: "自行恢复资质上传",
+          label1:"",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -780,6 +883,7 @@ export default {
         {
           code: "lpqd",
           label: "路赔清单",
+          label1:"",
           state: 1,
           // 是否缴费
           isRecover: true,
@@ -908,7 +1012,154 @@ export default {
   },
 
   methods: {
+       // 提交发票照片
+       async uploadImg(e) {
+      let obj = {}
+      // let obj = this.ruleForm.paymentCodeList.find(t => t.paymentCode == e.Index)
+      this.ruleForm.paymentCodeList.forEach((item) => {
+        if (item.paymentCode == e.Index) {
+          item.invoicePhotoList = [{
+            id: e.id,
+            fileUrl: e.fileUrl,
+            url: process.env.VUE_APP_BASE_API + e.fileUrl
+          }]
+          obj = item
+        }
+      })
+      // console.log(e.Index);
+      // obj.invoicePhotoList = [{
+      //   id: e.id,
+      //   fileUrl: e.fileUrl,
+      //   url: process.env.VUE_APP_BASE_API + e.fileUrl
+      // }]
+      try {
+        const res = await changePaymentCodeStatus({ ...obj, status: obj.status ? 1 : 0 }, this.ruleForm.id)
+        this.$message.success('上传成功')
+      } catch (error) {
+        this.ruleForm.paymentCodeList.forEach((item) => {
+          if (item.paymentCode == e.Index) {
+            item.invoicePhotoList = []
+          }
+        })
+      }
+    },
+    async removeImg(e) {
+      let obj = this.ruleForm.paymentCodeList.find(t => t.paymentCode == e.Index)
+      obj.invoicePhotoList = []
+      const res = await changePaymentCodeStatus({ ...obj, status: obj.status ? 1 : 0 }, this.ruleForm.id)
+      if (res.code == 200) {
+        this.$message.success('删除成功')
+      } else {
+        this.$message.error('删除失败')
+      }
+    },
+    // 改变缴款码状态
+    async changePaymentCode(item) {
+      try {
+        await this.$confirm(`是否提交${item.paymentCode}该缴款码?`, '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(res => {
+          changePaymentCodeStatus({ ...item, status: item.status ? 1 : 0 }, this.ruleForm.id).then(res => {
+            if (res.code == 200) {
+              this.$message.success('操作成功')
+              window.open('http://cztyw.shanxi.gov.cn/publicpay/payindex', '_blank');
+            }
+          })
+          // })
 
+        }).catch(res => {
+          // 用户点击取消 恢复状态值
+          item.status = !item.status
+        })
+      } catch (error) {
+        console.error('报错信息:', error);
+      }
+    },
+    // 选择执法机构
+    lawEnforcementAgencyChange(e) {
+      this.ruleForm.jfzd = ''
+      this.ruleForm.jfdd = ''
+      if (e) {
+        this.ruleForm.jfzd = e.split('支队')[0] + '支队'
+        this.ruleForm.jfdd = e.split('支队')[1] || ''
+      }
+
+
+      submitDoc({
+        id: this.ruleForm.id,
+        // 1-路赔办结、2-路赔缴费、3-路赔验收
+        type: 2,
+        status: '0',
+        doc: this.ruleForm.doc,
+        claimAmount: this.ruleForm.receivableAmount,
+        receivedAmount: this.ruleForm.receivedAmount,
+        unreceivedAmount: this.ruleForm.unreceivedAmount,
+        notPayoutReason: this.ruleForm.notPayoutReason,
+        jfdd: this.ruleForm.jfdd || '',
+        jfzd: this.ruleForm.jfzd || '',
+      })
+
+    },
+    // 获取执法机构
+    async getLawEnforcementAgency(orgId) {
+      let data = await getDeptList({ ancestors: orgId })
+      if (data.rows.length > 0) {
+        this.lawEnforcementAgencyList = []
+        data.rows[0].lawEnforcementAgency?.split('、').map(t => {
+          if (t.split('总队').length > 0 && t.split('总队')[1]) {
+            this.lawEnforcementAgencyList.push({
+              label: t.split('总队')[1],
+              value: t.split('总队')[1]
+            })
+          } else if (t && !t.split('总队')[1]) {  //如果切不开 就按原值显示
+            this.lawEnforcementAgencyList.push({
+              label: t,
+              value: t
+            })
+          }
+        })
+      }
+
+    },
+    // 推送工单
+    pushWorkOrder() {
+      this.$confirm(`此操作将推送工单数据至执法局, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then(async (res) => {
+        if (!this.currentLawEnforcementAgency) {
+          this.$message.warning('请选择辖区对应执法队')
+          return
+        }
+        if (!this.ruleForm.jbr) {
+          this.$message.warning('请填写经办人')
+          return
+        }
+        if(!this.ruleForm.driverName){
+          this.$message.warning('请填写司机姓名')
+          return
+        }
+        await edittReportAccident({...this.ruleForm})
+        this.loading = true
+        axios({
+          method: "POST",
+          headers: { Authorization: "Bearer " + getToken() },
+          url: process.env.VUE_APP_BASE_API + `/roadProducts/tReportClaimInfo/pushWorkOrder`,
+          data: {
+            id: this.ruleForm.id,
+            jbr: this.ruleForm.jbr,
+            // receivedAmount
+          }
+        }).then(res => {
+          this.loading = false
+          res.data.code == 500 && this.$message.error(res.data.msg)
+          res.data.code == 200 && this.$message.success('推送成功')
+        })
+      })
+    },
     receivedAmountChange(e) {
       this.ruleForm.unreceivedAmount = Number(this.ruleForm.receivableAmount) - Number(e) > 0 ? Number(this.ruleForm.receivableAmount) - Number(e) : 0
       // 限制实收金额不能大于应收金额
@@ -1478,7 +1729,7 @@ export default {
           });
         }
       }
-
+      this.getLawEnforcementAgency(this.ruleForm.orgId)
       await this.getRoadInfo()
 
       // if (this.ruleForm?.lossesInfoList?.length > 0) {
@@ -1691,6 +1942,12 @@ export default {
 
 }
 
+.push_notifications_btn {
+  position: fixed;
+  right: 20px;
+  top: 105px;
+  z-index: 999;
+}
 
 /* 表格样式 */
 .el_table {

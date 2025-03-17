@@ -74,9 +74,9 @@
                 </el-select>
               </el-form-item>
             </el-col>
+            
 
-
-            <el-col :span="12">
+            <el-col :span="11">
               <el-form-item label="巡查时间" prop="xcdate">
                 <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
                 <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
@@ -91,8 +91,45 @@
 
               </el-form-item>
             </el-col>
+            <el-col :span="24">
+            <el-form-item label="桩号区间" prop="startLocationK">
+            <el-row style="width:400px;">
+              <el-col :span="12">
+                <el-input placeholder="公里" v-model="formInline.startLocationK">
+                  <template slot="prepend">k</template>
+                </el-input>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="" prop="startLocationM">
+                  <el-input placeholder="米" v-model="formInline.startLocationM">
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form-item>
 
+          <el-form-item label="至" prop="endLocationK">
+            <el-row style="width:400px;">
+              <el-col :span="12">
+                <el-input placeholder="公里" v-model="formInline.endLocationK">
+                  <template slot="prepend">k</template>
+                </el-input>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="" prop="endLocationM">
+                  <el-input placeholder="米" v-model="formInline.endLocationM">
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form-item>
+          </el-col>
           </el-row>
+          
+          
+
 
           <el-row style="width: 50%;margin-bottom: 10px;">
             <el-col :span="3">
