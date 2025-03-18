@@ -263,6 +263,10 @@ export default {
         } else {
           this.analsis = null
         }
+        if(n.timeType){
+          this.formInline.timeType = n.timeType
+        }
+        if(!n.userId) this.formInline.userId = null
       },
       immediate: true
     },
@@ -275,36 +279,6 @@ export default {
       },
       deep: true
     },
-
-    // '$route.query': {
-    //   handler(n, oldName) {
-    //     // 分析页跳转
-    //     if(n.anaysis){
-    //       this.analsis = n.anaysis
-    //       // 查询条件置空
-    //       this.formInline.companyId = Number(n.companyId) || undefined
-    //       this.formInline.timeType = n.timeType || undefined
-    //       this.formInline.createBeginTime = n.startTime || undefined
-    //       this.formInline.createEndTime = n.endTime || undefined
-    //       !this.table.loading && this.getData()
-    //     }
-    //     if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadSecurityQuery'||this.anaysis) {
-    //       return
-    //     }
-    //     this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
-    //     this.formInline.createBy = n.createBy || undefined
-    //     this.formInline.optReturn = n.optReturn || undefined
-    //     this.formInline.createBeginTime = n.startTime || undefined
-    //     this.formInline.createEndTime = n.endTime || undefined
-    //     this.isMyView = true
-
-    //     // 如果已经发送请求了 就不需要再发一次
-    //     !this.table.loading && this.getData()
-
-    //   },
-    //   immediate: true
-    // }
-
   },
   data() {
     return {
@@ -360,10 +334,6 @@ export default {
       videoMap: {},
       formInline: {
         id: undefined,
-        // 统计时间类型。MONTH、YEAR、CUSTOM
-        // MONTH：本月
-        // YEAR：本年
-        // CUSTOM：自定义
         timeType: 'MONTH',
         companyId: "",
         orgId: "",
@@ -595,6 +565,7 @@ export default {
           }
           return acc;
         }, {});
+        
         if (this.$route.query.companyId) {
           filteredObj.companyId = Number(this.$route.query.companyId)
           this.deptTreeChange(this.$route.query.companyId)
@@ -606,28 +577,6 @@ export default {
 
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
       }
-      //  else if (!['roadSecurityDetails'].includes(this.fromRouterName)) {
-      //   this.formInline = {
-      //     timeType: 'MONTH',
-      //     companyId: "",
-      //     orgId: "",
-      //     status: "",
-      //     isComplete: null,
-      //     patrolRoadId: "",
-      //     beginCreateTime: undefined,
-      //     endCreateTime: undefined,
-      //     // 巡查日期-开始
-      //     patrolBeginTime: undefined,
-      //     // 巡查日期-结束
-      //     patrolEndTime: undefined,
-      //     patrolNub: "",
-      //     createBy: undefined,
-      //     optReturn: undefined,
-      //     createBeginTime: undefined,
-      //     createEndTime: undefined,
-      //     statusList: undefined
-      //   }
-      // }
     },
     // 任务状态改变
     statusChange() {

@@ -325,10 +325,12 @@ export default {
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadConstructionList') {
           return
         }
+        n.userId ? this.formInline.userId = n.userId:this.formInline.userId = null
         this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
         this.formInline.createBy = n.createBy || undefined
+        this.formInline.timeType = n.timeType || undefined
         this.formInline.optReturn = n.optReturn || undefined
-        this.formInline.establishDate = [moment(n.startTime).format('yyyy-MM-DD'), moment(n.endTime).format('yyyy-MM-DD')]
+        if(n.timeType == 'CUSTOM') this.formInline.establishDate = [moment(n.startTime).format('yyyy-MM-DD HH:mm:ss'), moment(n.endTime).format('yyyy-MM-DD HH:mm:ss')]
         this.isMyView = true
         // 如果已经发送请求了 就不需要再发一次
         !this.table.loading && this.getData()
@@ -614,9 +616,9 @@ export default {
     };
   },
   // 路由被keep-alive缓存时 返回该页面触发
-  activated() {
-      this.getData();
-  },
+  // activated() {
+  //     this.getData();
+  // },
   mounted() {
     // admin或者大队长显示回退按钮
     this.$store.state.user.roles.map(t => {
@@ -629,24 +631,6 @@ export default {
     // if (this.$route.query.statusList) {
     //   this.formInline.statusList = this.$route.query.statusList
     // }
-    console.log(this.$route.query,'@@@@');
-    if(this.$route.query.timeType){
-      switch (this.$route.query.timeType) {
-        case 'MONTH':
-          this.formInline.timeType = 'MONTH'
-          break;
-        case 'YEAR':
-          this.formInline.timeType = 'YEAR'
-          break;
-        case 'CUSTOM':
-          this.formInline.timeType = 'CUSTOM'
-          this.formInline.establishDate[0] = this.$route.query.startTime
-          this.formInline.establishDate[1] = this.$route.query.endTime
-          break;
-        default:
-          break;
-      }
-    }
     this.getDptData();
     this.getData();
 

@@ -719,59 +719,20 @@ export default {
   components: { VideoPreview, upload, ParamsCard, MonthReport, Daily, ClearDetailed },
   name: 'Query',
   watch: {
-    'formInline.timeType': {
-      handler(n, o) {
-        if (n != 'CUSTOM') {
-          this.formInline.departureBeginTime = undefined
-          this.formInline.departureEndTime = undefined
-        }
-      },
-      deep: true
-    },
-    // '$route.query': {
-    //   handler(n, oldName) {
-    //     if(n.anaysis){
-    //       this.analsis = n.anaysis
-    //       // 每一次进来清空查询条件再赋值
-    //       this.formInline.qzlxType = undefined
-    //       this.formInline.companyId =  undefined
-    //       this.formInline.createBeginTime = undefined
-    //       this.formInline.createEndTime = undefined
-    //       this.formInline.companyType =  undefined
-    //       this.formInline.qzlxType =  undefined
-    //       this.formInline.status =  undefined
-    //       // 赋值
-    //       if(n.qzlxType){
-    //         this.formInline.qzlxType = n.qzlxType|| undefined
-    //       }
-    //       this.formInline.companyId = Number(n.companyId)|| undefined
-    //       this.formInline.createBeginTime = n.startTime || undefined
-    //       this.formInline.createEndTime = n.endTime || undefined
-    //       this.formInline.companyType = n.companyType || undefined
-    //       this.formInline.qzlxType = n.qzlxType || undefined
-    //       this.formInline.status = n.status || undefined
-    //       !this.table.loading && this.getData()
+    // 'formInline.timeType': {
+    //   handler(n, o) {
+    //     if (n != 'CUSTOM') {
+    //       this.formInline.departureBeginTime = undefined
+    //       this.formInline.departureEndTime = undefined
     //     }
-    //     if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'Query'||this.analsis) {
-    //       return
-    //     }
-    //     // 监听从 我的工作 跳过来
-    //     this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
-    //     this.formInline.createBy = n.createBy || undefined
-    //     this.formInline.optReturn = n.optReturn || undefined
-    //     this.formInline.createBeginTime = n.startTime || undefined
-    //     this.formInline.createEndTime = n.endTime || undefined
-    //     this.isMyView = true
-    //     // if (n.startTime) {
-    //     //   this.qzdate = [n.startTime, n.endTime]
-    //     // }
-    //     // 如果已经发送请求了 就不需要再发一次
-    //     !this.table.loading && this.getData()
     //   },
-    //   immediate: true
-    // }
+    //   deep: true
+    // },
     '$route.query': {
       handler(n, o) {
+        // 我的工作传值
+        if(n.timeType) this.formInline.timeType = n.timeType
+        if(!n.userId) this.formInline.userId = null
         if (n.label) this.activeName = n.label
         if (n.clearanceType) this.clearanceType = n.clearanceType
         if (n.companyId) this.companyId = n.companyId
@@ -1098,14 +1059,6 @@ export default {
     };
   },
   mounted() {
-    // 从 我的工作  跳转过来
-    // if (this.$route.query.statusList) {
-    //   this.formInline.status = this.$route.query.statusList
-    // }
-    // if(this.$route.query.qzlxType){
-    //   this.formInline.qzlxType = this.$route.query.qzlxType
-    // }
-
     if (this.$store.state.user.userInfo.admin) {
       this.isAdmin = true
       this.columns.unshift({ width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } })
@@ -1135,15 +1088,6 @@ export default {
   },
   activated() {
     this.getParams()
-    //   if(!this.$route.query.anaysis && this.analsis){
-    //   this.formInline.qzlxType = undefined
-    //   this.formInline.companyId =  undefined
-    //   this.formInline.createBeginTime = undefined
-    //   this.formInline.createEndTime = undefined
-    //   this.formInline.companyType =  undefined
-    //   this.formInline.qzlxType =  undefined
-    //   this.formInline.status =  undefined
-    //   this.getData()
     // }
     if (!this.flag) {
       !this.table.loading && this.getData();
@@ -1221,29 +1165,6 @@ export default {
 
         this.formInline = { ...this.$route.query, ...filteredObj, statusList: this.$route.query?.statusList?.split(',') }
       }
-      //  else if (!['ClearanceDetails'].includes(this.fromRouterName)) {
-      //   this.formInline = {
-      //     timeType: 'MONTH',
-      //     companyId: "",
-      //     orgId: "",
-      //     roadId: "",
-      //     wreckerNumber: "",
-      //     clearingVehicle: "",
-      //     qzdate: "",
-      //     status: "",
-      //     isEmptyDriving: "",
-      //     isChargeFees: "",
-      //     departureBeginTime: null,
-      //     departureEndTime: null,
-      //     createBy: undefined,
-      //     optReturn: undefined,
-      //     createBeginTime: undefined,
-      //     createEndTime: undefined,
-      //     statusList: [],
-      //     qzlxType: undefined,
-      //     isMendData: undefined,
-      //   }
-      // }
     },
     // 取消修改清障救援费用
     cancelChangeFree() {
@@ -1555,17 +1476,6 @@ export default {
         ...param
       }, `清障救援信息.xlsx`)
     },
-    // 《表单编辑事件
-    // 当前选择
-    // checkboxChange() {
-    //   this.checkedRows = this.$refs.table.getCheckboxRecords();
-    //   console.log(this.checkedRows);
-    // },
-    // // 全选
-    // selectAllCheckboxChange(checked) {
-    //   this.checkedRows = checked.records;
-    //   console.log(this.checkedRows);
-    // },
     // 改变编辑状态
     changeTabDelState() {
       this.isDel = !this.isDel;
@@ -1715,9 +1625,6 @@ export default {
 
 
       })
-      // delClearanceRescueList({ids:data}).then((res) => {
-      //   this.getData();
-      // });
     },
     // 回退方法
     handleFallback(data) {
@@ -1769,7 +1676,6 @@ export default {
       this.qzdate = null
       this.$refs[formName].resetFields();
       this.formInline = {
-        timeType: 'CUSTOM',
         companyId: "",
         orgId: "",
         roadId: "",
@@ -1796,28 +1702,22 @@ export default {
       this.getData();
     },
     async getData(propsObj) {
-      if (this.formInline.departureEndTime && !this.formInline.departureBeginTime) {
-        this.$message.warning('请选择开始时间')
-        return
-      }
-      if (this.formInline.departureBeginTime && !this.formInline.departureEndTime) {
-        this.$message.warning('请选择结束时间')
-        return
-      }
-      this.table.loading = true;
-
-      // 如果不是从 我的工作 跳过来的 用完带过来的参数之后就把他清空
-      // if (!this.isMyView && !this.analsis) {
-      //   this.formInline.createBeginTime = undefined
-      //   this.formInline.createEndTime = undefined
-      //   this.formInline.statusList = undefined
+      // if (this.formInline.departureEndTime && !this.formInline.departureBeginTime) {
+      //   this.$message.warning('请选择开始时间')
+      //   return
       // }
+      // if (this.formInline.departureBeginTime && !this.formInline.departureEndTime) {
+      //   this.$message.warning('请选择结束时间')
+      //   return
+      // }
+      this.table.loading = true;
 
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
+      
       if (this.status == 8) {
         param.status = this.status;
       }

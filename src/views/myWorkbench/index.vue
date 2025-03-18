@@ -851,8 +851,9 @@ export default {
                     query: {
                         statusList: 3,
                         optReturn: isFallback ? 1 : undefined,
-                        startTime,
-                        endTime,
+                        patrolBeginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
+                        patrolEndTime:this.queryData.timeType =='CUSTOM'?endTime:null,
+                        timeType:this.queryData.timeType,
                     }
                 })
             }
@@ -864,8 +865,9 @@ export default {
                         // 延后救援待审核-10  普通待审核-5  
                         statusList: item.title == '其他' ? 10 : 5,
                         optReturn: isFallback ? 1 : undefined,
-                        startTime,
-                        endTime,
+                        beginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
+                        endTime:this.queryData.timeType =='CUSTOM'?endTime:null,
+                        timeType:this.queryData.timeType
                     }
                 })
             }
@@ -874,10 +876,11 @@ export default {
                 this.$router.push({
                     path: '/compensationManagement/list',
                     query: {
+                        timeType:this.queryData.timeType,
                         statusList: 3,
                         optReturn: isFallback ? 1 : undefined,
-                        startTime,
-                        endTime,
+                        beginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
+                        endTime:this.queryData.timeType =='CUSTOM'?endTime:null
                     }
                 })
             }
@@ -899,7 +902,6 @@ export default {
 
         // 执行中 业务跳转
         inProgressTopage(item, isFallback = false) {
-            // console.log(item);
             let createBy = this.user.userId
             let { startTime, endTime } = this.getBusinessTime()
             if (item.title == '路网巡查') {
@@ -908,8 +910,10 @@ export default {
                     query: {
                         statusList: isFallback ? '5' : '0,1,2',
                         optReturn: isFallback ? 1 : undefined,
-                        startTime,
-                        endTime,
+                        patrolBeginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
+                        patrolEndTime:this.queryData.timeType =='CUSTOM'?endTime:null,
+                        timeType:this.queryData.timeType,
+                        userId:this.$store.state.user.userInfo.userId
                     }
                 })
             }
@@ -920,9 +924,10 @@ export default {
                     query: {
                         statusList: isFallback ? '7' : '0,1,2,3,4',
                         optReturn: isFallback ? 1 : undefined,
-                        startTime,
-                        endTime,
-
+                        beginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
+                        endTime:this.queryData.timeType =='CUSTOM'?endTime:null,
+                        timeType:this.queryData.timeType,
+                        userId:this.$store.state.user.userInfo.userId
                     }
                 })
             }
@@ -932,8 +937,10 @@ export default {
                     query: {
                         statusList: isFallback ? '1' : '0,2',
                         optReturn: isFallback ? 1 : undefined,
-                        startTime,
-                        endTime,
+                        beginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
+                        endTime:this.queryData.timeType =='CUSTOM'?endTime:null,
+                        timeType:this.queryData.timeType,
+                        userId:this.$store.state.user.userInfo.userId,
                     }
                 })
             }
@@ -946,6 +953,8 @@ export default {
                         optReturn: isFallback ? 1 : undefined,
                         startTime,
                         endTime,
+                        timeType:this.queryData.timeType,
+                        userId:this.$store.state.user.userInfo.userId
                     }
                 })
             }

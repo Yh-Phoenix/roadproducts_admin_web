@@ -472,6 +472,9 @@ export default {
     // }
     '$route.query': {
       handler(n, o) {
+        if(!n.userId) this.formInline.userId = null
+        if(n.timeType) this.formInline.timeType = n.timeType
+        if(!n.userId) this.formInline.userId = null
         if (n.anaysis) {
           this.anaysis = n.anaysis
         } else {
@@ -982,44 +985,6 @@ export default {
         this.$message.error(error)
       }
 
-
-
-      // if (row.submitLegalDept == 1 || row.status == 4) {
-      //   return
-      // }
-
-      // this.$confirm(`是否将此工单的状态改为<已提交法务>?`, "提示", {
-      //   confirmButtonText: "确定",
-      //   cancelButtonText: "取消",
-      //   type: "warning",
-      // }).then(() => {
-
-
-      //   this.table.loading = true;
-
-      //   let params = {
-      //     id: row.id,
-      //     submitLegalDept: 1,
-      //   }
-
-      //   try {
-      //     edittReportAccident(params).then(res => {
-
-      //       if (res.code == 200) {
-      //         this.$message.success('已提交')
-      //         this.table.loading = false;
-      //         this.getData()
-      //         return
-      //       }
-      //       this.table.loading = false;
-      //     })
-      //   } catch (error) {
-      //     // 如果异常报错 需要把loading给关掉
-      //     this.table.loading = false;
-      //   }
-
-      // })
-
     },
 
     getParams() {
@@ -1045,24 +1010,7 @@ export default {
         }
         this.formInline = { ...filteredObj, ...this.$route.query, statusList: this.$route.query?.statusList?.split(',') || [this.$route.query.status] }
       }
-      // else if (!['compensationDetails'].includes(this.fromRouterName)) {
-      //   this.formInline = {
-      //     companyId: null,
-      //     orgId: null,
-      //     accidentRoadId: null,
-      //     reviewStatus: null,
-      //     completeStatus: null,
-      //     timeType: null,
-      //     statDateStr: null,
-      //     statusList: null,
-      //     accidentType: null,
-      //     createBy: undefined,
-      //     optReturn: undefined,
-      //     beginTime: undefined,
-      //     endTime: undefined
-      //   }
-      //   this.year = moment(new Date()).format('yyyy')
-      // }
+
     },
     // 工单状态改变
     changeStatus(v) {

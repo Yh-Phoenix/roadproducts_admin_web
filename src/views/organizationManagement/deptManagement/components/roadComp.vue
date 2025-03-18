@@ -65,14 +65,14 @@
                                 </template>
                             </el-table-column>
 
-                            <el-table-column prop="direction" label="方向" width="150" align="center">
+                            <!-- <el-table-column prop="direction" label="方向" width="150" align="center">
                                 <template slot-scope="scope">
                                     <el-select v-model="scope.row.direction" clearable placeholder="请选择">
                                         <el-option v-for="(item, index) in scope.row.directionList" :key="index"
                                             :label="item.label" :value="item.label"></el-option>
                                     </el-select>
                                 </template>
-                            </el-table-column>
+                            </el-table-column> -->
 
                             <el-table-column prop="startLocationKm" label="起点桩号" align="center">
                                 <template slot-scope="scope">
@@ -268,11 +268,11 @@ export default {
                     field: "roadDesc1",
                     align: "center",
                 },
-                {
-                    title: "路段方向",
-                    field: "direction",
-                    align: "center",
-                },
+                // {
+                //     title: "路段方向",
+                //     field: "direction",
+                //     align: "center",
+                // },
                 {
                     title: "上行",
                     field: "upDirection",
@@ -546,9 +546,7 @@ export default {
                         // 表单验证
                         if (!t.rId) {
                             flag = '请选择名称'
-                        } else if (!t.direction) {
-                            flag = '请选择方向'
-                        } else if (!t.startLocationKm || !t.startLocationM) {
+                        }else if (!t.startLocationKm || !t.startLocationM) {
                             flag = '请填写完整的起点桩号'
                         } else if (!t.endLocationKm || !t.endLocationM) {
                             flag = '请填写完整的终点桩号'
@@ -635,8 +633,6 @@ export default {
             }
             this.form.roadList.push(obj);
         },
-
-
         // 部门级联选择器
         handleChange(e) {
 
@@ -651,7 +647,6 @@ export default {
 
             // this.getRoadNameList(e)
         },
-
         async setZDID(v) {
             this.form.deptId = null;
             // 为了保证部门级联选择器 数据切换为空时报错 加一个key去识别
@@ -665,7 +660,6 @@ export default {
             this.getMainRoadInfoList(v)
 
         },
-
         // 获取台账主线路段列表
         async getMainRoadInfoList(id) {
             let { rows } = await mainRoadInfoQuery({
@@ -714,7 +708,6 @@ export default {
             this.reset()
             this.getMainRoadInfoList()
         },
-
         // 列表删除按钮
         handleDel(row) {
             this.$confirm(`确定删除该条数据吗?`, "提示", {
@@ -742,7 +735,6 @@ export default {
                 })
                 .catch(() => { });
         },
-
         // 列表修改按钮
         handleEdit(row) {
             this.isEdit = true
