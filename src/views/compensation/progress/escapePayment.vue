@@ -1,7 +1,7 @@
 <!-- 逃逸-缴费 -->
 <template>
   <div class="completion_view" v-loading="loading">
-    <div class="push_notifications_btn">
+    <div class="push_notifications_btn" v-if="ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)">
       <el-button type="primary" size="small" v-if="ruleForm.submitEnforcementDept == 1">已推送</el-button>
       <el-button type="primary" size="small" @click="pushWorkOrder" v-else>推送</el-button>
 
@@ -91,10 +91,10 @@
             </el-form-item>
           </el-col>
           <el-col :span="5">
-          <el-form-item label="手机号码" prop="driverName">
-            <el-input class="w_w" v-model="ruleForm.driverPhone" placeholder="请输入手机号码"></el-input>
-          </el-form-item>
-        </el-col>
+            <el-form-item label="手机号码" prop="driverName">
+              <el-input class="w_w" v-model="ruleForm.driverPhone" placeholder="请输入手机号码"></el-input>
+            </el-form-item>
+          </el-col>
           <el-col :span="5">
             <el-form-item label-width="160px" label="车辆类型" prop="vehicleType">
               <el-select class="w_w" v-model="ruleForm.vehicleType" placeholder="请选择">
@@ -278,7 +278,8 @@
                 <span
                   :class="{ 'required': (ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd', 'new_hftzd1'].includes(row.code) }">{{
                     row.label
-                  }}<span v-if="row.label1 && ruleForm.compensationMethod != 2" style="color: red;">{{ row.label1 }}</span></span>
+                  }}<span v-if="row.label1 && ruleForm.compensationMethod != 2" style="color: red;">{{ row.label1
+                    }}</span></span>
               </div>
             </template>
 
@@ -376,7 +377,7 @@
 
       <div class="card" v-if="ruleForm.compensationMethod == 1 || ruleForm.compensationMethodChild == 1">
         <div class="title">缴费信息</div>
-        <div>
+        <div v-if="ruleForm.compensationMethod != 2">
           <el-row style="padding: 0 25px 25px;" v-for="t in ruleForm.paymentCodeList">
             <el-col :span="6">
               <div style="display: flex;align-items: center;line-height: 36px;">
@@ -437,7 +438,7 @@
               元
             </div>
           </el-col>
-          <el-col :span="6">
+          <el-col :span="6" v-if="ruleForm.compensationMethod != 2">
             辖区对应执法机构:
             <el-select v-model="currentLawEnforcementAgency" @change="lawEnforcementAgencyChange" clearable
               placeholder="请选择辖区对应执法机构">
@@ -446,7 +447,7 @@
             </el-select>
           </el-col>
         </el-row>
-        <el-row style="padding: 0 25px 25px;">
+        <el-row style="padding: 0 25px 25px;" v-if="ruleForm.compensationMethod != 2">
           <el-col :span="6">
             经办人:<el-input style="width: 50%;" v-model="ruleForm.jbr"></el-input>
           </el-col>
@@ -549,14 +550,15 @@
 </template>
 
 <script>
-import { submitDoc,changePaymentCodeStatus } from '@/api/compensation/fileUpload';
-import { addTReportClaimInfo, detailTReportClaimInfo, getMainRoadInfoList,edittReportAccident } from '@/api/roadProducts/tReportAccidentInfo';
+import { submitDoc, changePaymentCodeStatus } from '@/api/compensation/fileUpload';
+import { addTReportClaimInfo, detailTReportClaimInfo, getMainRoadInfoList, edittReportAccident } from '@/api/roadProducts/tReportAccidentInfo';
 import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
 import { getToken } from "@/utils/auth";
 import { getDeptList } from "@/api/system/dept";
 import axios from "axios";
 import { downloadGet } from "@/utils/request";
 import { uuid, deepClone } from '@/utils/utils'
+
 import moment from 'moment';
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
@@ -582,7 +584,7 @@ const newHfsqs = () => import("../components/fileUploadComp/hfsqs.vue");
 const newTyjl = () => import("../components/fileUploadComp/tyjl.vue");
 const newPjfyj = () => import("../components/fileUploadComp/pjfyj.vue");
 export default {
-  components: { newTyjl, newHfsqs, newHftzd, newHftzd1, newKyjl, newKyjl1, newPcxy, newPcxy1, newTzs, newZfyj, newXczp,newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
+  components: { newTyjl, newHfsqs, newHftzd, newHftzd1, newKyjl, newKyjl1, newPcxy, newPcxy1, newTzs, newZfyj, newXczp, newPjfyj, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
   dicts: ['vehicle_type'],
   data() {
     return {
@@ -717,7 +719,7 @@ export default {
         {
           code: "new_kyjl",
           label: "高速公路路产赔（补）偿事件现场勘查记录",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -731,7 +733,7 @@ export default {
         {
           code: "new_kyjl1",
           label: "高速公路路产赔（补）偿事件现场勘查记录",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -745,7 +747,7 @@ export default {
         {
           code: "new_zfyj",
           label: "赔偿义务人身份证及车辆证件照片",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -757,7 +759,7 @@ export default {
         {
           code: "new_tyjl",
           label: "高速公路路产损坏逃逸事件调查记录",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -769,7 +771,7 @@ export default {
         {
           code: "new_xczp",
           label: "高速公路事件现场照片",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -781,7 +783,7 @@ export default {
         {
           code: "new_tzs",
           label: "高速公路路产赔（补）偿通知书",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -793,7 +795,7 @@ export default {
         {
           code: "new_pcxy",
           label: "高速公路路产赔偿协议",
-          label1:"(请上传照片格式附件)",
+          label1: "(请上传照片格式附件)",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -806,7 +808,7 @@ export default {
         {
           code: "new_pcxy1",
           label: "高速公路路产赔偿协议",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -820,7 +822,7 @@ export default {
         {
           code: "new_hftzd",
           label: "高速公路恢复通知单",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -833,7 +835,7 @@ export default {
         {
           code: "new_hftzd1",
           label: "高速公路恢复通知单",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -847,7 +849,7 @@ export default {
         {
           code: "new_hfsqs",
           label: "自行恢复高速公路路产申请书",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -859,7 +861,7 @@ export default {
         {
           code: "new_pjfyj",
           label: "缴费票据复印件",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -871,7 +873,7 @@ export default {
         {
           code: "new_hfzz",
           label: "自行恢复资质上传",
-          label1:"",
+          label1: "",
           state: 0,
           // 是否缴费
           isRecover: false,
@@ -883,7 +885,7 @@ export default {
         {
           code: "lpqd",
           label: "路赔清单",
-          label1:"",
+          label1: "",
           state: 1,
           // 是否缴费
           isRecover: true,
@@ -1012,8 +1014,8 @@ export default {
   },
 
   methods: {
-       // 提交发票照片
-       async uploadImg(e) {
+    // 提交发票照片
+    async uploadImg(e) {
       let obj = {}
       // let obj = this.ruleForm.paymentCodeList.find(t => t.paymentCode == e.Index)
       this.ruleForm.paymentCodeList.forEach((item) => {
@@ -1138,11 +1140,11 @@ export default {
           this.$message.warning('请填写经办人')
           return
         }
-        if(!this.ruleForm.driverName){
+        if (!this.ruleForm.driverName) {
           this.$message.warning('请填写司机姓名')
           return
         }
-        await edittReportAccident({...this.ruleForm})
+        await edittReportAccident({ ...this.ruleForm })
         this.loading = true
         axios({
           method: "POST",
@@ -1669,7 +1671,7 @@ export default {
       }
     },
 
-    //    获取初始化数据
+    //  获取初始化数据
     async getData() {
       this.loading = true
       let { data } = await detailTReportClaimInfo(this.$route.query.id)
@@ -1731,12 +1733,24 @@ export default {
       }
       this.getLawEnforcementAgency(this.ruleForm.orgId)
       await this.getRoadInfo()
-
-      // if (this.ruleForm?.lossesInfoList?.length > 0) {
-      //   // 清单的状态
-      //   this.documentList[this.documentList.length - 2].state = 1;
-      // }
-
+      if (this.ruleForm.jfzd && this.ruleForm.jfdd) {
+        this.currentLawEnforcementAgency = this.ruleForm.jfzd + this.ruleForm.jfdd
+      }
+      // 缴费信息
+      this.ruleForm.paymentCodeList = this.ruleForm.paymentCodeList || []
+      if (this.ruleForm.paymentCodeList && this.ruleForm.paymentCodeList.length > 0) {
+        this.ruleForm.paymentCodeList.forEach((item) => {
+          if (item.invoicePhotoList && item.invoicePhotoList.length > 0) {
+            item.invoicePhotoList[0].url = process.env.VUE_APP_BASE_API + item.invoicePhotoList[0].fileUrl
+          } else {
+            item.invoicePhotoList = []
+          }
+        })
+      }
+      // 处理成布尔值  方便选择框选
+      this.ruleForm.paymentCodeList?.map(t => {
+        t.status = t.status == 1 ? true : false
+      })
       this.loading = false
 
     },

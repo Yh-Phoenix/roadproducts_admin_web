@@ -877,7 +877,7 @@ export default {
       videoDate: [],
       videoMap: {},
       formInline: {
-        timeType: 'CUSTOM',
+        // timeType: 'CUSTOM',
         id: undefined
         // companyId: "",
         // orgId: "",

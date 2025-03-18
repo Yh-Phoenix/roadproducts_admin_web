@@ -629,8 +629,24 @@ export default {
     // if (this.$route.query.statusList) {
     //   this.formInline.statusList = this.$route.query.statusList
     // }
-
-
+    console.log(this.$route.query,'@@@@');
+    if(this.$route.query.timeType){
+      switch (this.$route.query.timeType) {
+        case 'MONTH':
+          this.formInline.timeType = 'MONTH'
+          break;
+        case 'YEAR':
+          this.formInline.timeType = 'YEAR'
+          break;
+        case 'CUSTOM':
+          this.formInline.timeType = 'CUSTOM'
+          this.formInline.establishDate[0] = this.$route.query.startTime
+          this.formInline.establishDate[1] = this.$route.query.endTime
+          break;
+        default:
+          break;
+      }
+    }
     this.getDptData();
     this.getData();
 

@@ -48,6 +48,26 @@ export function saveDeptRoadInfo(data) {
 }
 
 
+// 新增部门管辖路线信息
+export function addDeptRoad(data){
+  return request({
+    url: `/roadProducts/dept/addDeptRoad`,
+    method: 'post',
+    data: data
+  })
+}
+// 编辑部门管辖路线信息
+export function editDeptRoad(data){
+  return request({
+    url: `/roadProducts/dept/editDeptRoad`,
+    method: 'post',
+    data: data
+  })
+}
+
+
+
+
 
 // 获取查询路线列表
 export function getRoadLineOrgList(data) {

@@ -813,11 +813,11 @@ export default {
             switch (this.queryData.timeType) {
                 case 'MONTH':
                     startTime = `${Y}-${M}-01 00:00:00`
-                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 00:00:00`
+                    endTime = `${Y}-${M}-${this.getMonthDay(Y, M)} 23:59:59`
                     break;
                 case 'YEAR':
                     startTime = `${Y}-01-01 00:00:00`
-                    endTime = `${Y}-12-31 00:00:00`
+                    endTime = `${Y}-12-31 23:59:59`
                     break;
                 case 'CUSTOM':
                     startTime = this.queryData.beginTime
@@ -844,7 +844,6 @@ export default {
 
         // 待审核业务跳转  isFallback:用来判断是否是 已回退业务点击
         pendingReviewTopage(item, isFallback = false) {
-            console.log(item);
             let { startTime, endTime } = this.getBusinessTime()
             if (item.title == '路网巡查') {
                 this.$router.push({
@@ -891,6 +890,7 @@ export default {
                         optReturn: isFallback ? 1 : undefined,
                         startTime,
                         endTime,
+                        timeType:this.queryData.timeType
                     }
                 })
             }
@@ -1268,8 +1268,8 @@ export default {
                     });
                     return
                 }
-                this.queryData.beginTime = propsObj.startTime + ' 00:00:00'
-                this.queryData.endTime = propsObj.endTime + ' 00:00:00'
+                this.queryData.beginTime = propsObj.startTime 
+                this.queryData.endTime = propsObj.endTime 
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
                 // 是否是按 本年 或者 本月查询
                 this.queryData.timeType = propsObj.timeType || 'MONTH'

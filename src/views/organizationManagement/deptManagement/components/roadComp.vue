@@ -207,7 +207,7 @@
 
 <script>
 import { deptManagementRoadList, getDeptListByUser, getDepartmentList } from "@/api/common";
-import { saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel, mainRoadInfoQuery } from "@/api/propertyInfo";
+import { saveDeptRoadInfo, getDeptRoadInfoByDeptId, reqMainRoadInfoDel, mainRoadInfoQuery,addDeptRoad,editDeptRoad} from "@/api/propertyInfo";
 import {
     reqTVehicleInfoDel,
 } from '@/api/organizationManagement'
@@ -239,6 +239,8 @@ export default {
     },
     data() {
         return {
+
+            isEdit:false,//是否是编辑
             roadLoading: false,
             table: {
                 loading: true,
@@ -570,8 +572,8 @@ export default {
                         return
                     }
 
-
-                    saveDeptRoadInfo(this.form).then(res => {
+                    if(this.isEdit){
+                        editDeptRoad(this.form).then(res => {
                         if (res.code == 200) {
                             this.handleQuery()
                             this.isShowAdd = false
@@ -581,6 +583,18 @@ export default {
                     }).catch((err) => {
                         this.$message.error(err)
                     })
+                    }else{
+                        addDeptRoad(this.form).then(res => {
+                        if (res.code == 200) {
+                            this.handleQuery()
+                            this.isShowAdd = false
+                            this.$message.success('已提交')
+
+                        }
+                    }).catch((err) => {
+                        this.$message.error(err)
+                    })
+                    }
 
                 }
             })
@@ -694,7 +708,7 @@ export default {
 
         // 新增按钮
         async setAdd() {
-
+            this.isEdit = false
             this.isShowAdd = true;
             this.title = '新增'
             this.reset()
@@ -731,7 +745,7 @@ export default {
 
         // 列表修改按钮
         handleEdit(row) {
-
+            this.isEdit = true
             this.reset()
             this.isShowAdd = true;
             this.title = '修改'
