@@ -159,8 +159,11 @@
                             </div>
                             <div class="d_o_l_box">
                                 <h4 style="margin: 0;">巡查率</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.patrolRate
-                || 0 }}</span>%</div>
+                                <div class="num_box" style="margin-top: 14px;">
+                                    <span class="num" v-if="!formInline.patrolType">{{ baseData.patrolRate
+                                    || 0 }}</span>
+                                    <span class="num" v-else>-</span>
+                %</div>
                             </div>
                         </div>
                         <div class="dispatch_Num">
@@ -400,7 +403,7 @@ export default {
         },
         // 处理方式
         changeDeal(e) {
-            if (!e) {
+            if (!e) {                                                                                       
                 this.formInline.patrolType = ''
             } else {
                 !this.formInline.patrolType ? this.formInline.patrolType = e : this.formInline.patrolType.split(',').includes(e) ? this.formInline.patrolType = this.formInline.patrolType.split(',').filter(i => i != e).join(',') : this.formInline.patrolType = this.formInline.patrolType + ',' + e
