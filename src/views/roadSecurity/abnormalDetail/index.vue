@@ -72,7 +72,7 @@
             </el-table-column>
             <el-table-column prop="abnormalType" label="异常类型" align="center">
             </el-table-column>
-            <el-table-column  label="异常情况说明" align="center">
+            <el-table-column  label="异常情况说明" prop="abnormalDesc" align="center">
             </el-table-column>
             <el-table-column prop="relatedWorkOrderDesc" label="关联工单" align="center">
                 <!-- <template slot-scope="scope">

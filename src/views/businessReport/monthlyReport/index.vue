@@ -1,6 +1,12 @@
 <template>
     <div class="monthly_report">
         <el-form :inline="true" ref="ruleForm" :model="formInline">
+            <el-form-item label="" prop="companyId">
+            <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称">
+              <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
+                :value="item.deptId"></el-option>
+            </el-select>
+          </el-form-item>
             <el-form-item label="年份" prop="year">
                 <el-date-picker v-model="year" type="year" value-format="yyyy" placeholder="请选择" @change="yearChange"
                     :picker-options="yearPickerOptions">
@@ -80,6 +86,7 @@
 </template>
 <script>
 import { monthAnalysisReportList } from '@/api/businessReport/index.js'
+import { getDeptListByUser } from "@/api/common.js";
 import moment from 'moment'
 import pdf from 'vue-pdf'
 import screenfull from 'screenfull'
@@ -122,6 +129,7 @@ export default {
                 },
                 datas: [],
             },
+            depList: [],
             columns: [
                 { type: 'seq', width: 100, title: "序号", align: "center", },
                 // { slots: { default: "deptName" }, title: "单位名称", align: "center", width: 250 },
@@ -163,9 +171,16 @@ export default {
     },
     mounted() {
         this.getData()
+        this.getDptData()
     },
     methods: {
- 
+        async getDptData() {
+      const res = await getDeptListByUser({});
+      this.depList = res.data;
+
+
+
+    },
         async getData() {
             this.table.loading = true
             let parmas = { ...this.formInline }
