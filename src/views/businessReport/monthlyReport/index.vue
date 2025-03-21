@@ -36,7 +36,7 @@
 
                 <vxe-table-column title="序号" type="seq" width="100" align="center"></vxe-table-column>
                 <!-- <vxe-table-column field="deptName" title="公司名称" tree-node></vxe-table-column> -->
-                <vxe-table-column field="dateStr" title="日期" align="center">
+                <vxe-table-column field="date" title="日期" align="center">
 
                 </vxe-table-column>
                 <vxe-table-column field="fileName" title="标题" align="center">
@@ -192,10 +192,11 @@ export default {
                 parmas.statDateStr = this.year
             }
             await monthAnalysisReportList({ ...parmas }).then(res => {
-                this.table.datas = res.data.map(t => {
-                    t.dateStr = moment(t.date).format('YYYY-MM-DD')
-                    return t
-                })
+                // this.table.datas = res.data.map(t => {
+                //     t.dateStr = moment(t.date).format('YYYY-MM-DD')
+                //     return t
+                // })
+                this.table.datas = res.data
             })
 
             // console.log(this.table.datas);

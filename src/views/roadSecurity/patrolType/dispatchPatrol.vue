@@ -217,7 +217,8 @@
                                 v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
                         </el-col>
                         <el-col :span="8" v-if="row.status == '4'|| row.status == 4">
-                            <el-button type="text" @click="handlePrint(row)">打印</el-button>
+                            <!-- <el-button type="text" @click="handlePrint(row)">打印</el-button> -->
+                            <div class="el-button--medium el-button--text el-button" @click="handlePrint(row)">打印</div>
                         </el-col>
                         <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']"
                             v-if="row.status == '4'">
