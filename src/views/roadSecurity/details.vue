@@ -617,20 +617,16 @@
             </el-table-column>
             <el-table-column prop="roadDesc" label="路段" align="center">
             </el-table-column>
-            <el-table-column prop="roadDirectionDesc" label="路段方向" align="center">
-              <!-- <template slot-scope="scope">
-              <div v-if="scope.row.roadDirectionDesc.includes(',')">
-                <div>
-                  {{scope.row.roadDirectionDesc.split(',')[0]}}方向
+            <!-- <el-table-column prop="roadDirectionDesc" label="路段方向" align="center"> -->
+              <el-table-column  label="路段方向" align="center">
+              <template slot-scope="scope">
+                <div v-if="scope.row.locationType == 1 || scope.row.locationType == 4">
+                  {{scope.row.roadDirectionDesc || ''}}
                 </div>
-                <div>
-                  {{scope.row.roadDirectionDesc.split(',')[1]}}方向
+                <div v-if="scope.row.locationType == 2 || scope.row.locationType == 3">
+                  {{scope.row.subRoadDesc || ''}}
                 </div>
-              </div>
-              <div v-else>
-                {{ scope.row.roadDirectionDesc }}
-              </div>
-                </template> -->
+                </template>
             </el-table-column>
             <el-table-column label="桩号" align="center">
               <template slot-scope="scope">

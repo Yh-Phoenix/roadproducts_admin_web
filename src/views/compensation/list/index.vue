@@ -104,7 +104,15 @@
                 </el-select>
               </el-form-item>
             </el-col>
-
+            <el-col :span="3">
+              <el-form-item label="" prop="status">
+                <el-select @change="changeStatus" v-model="formInline.compensationMethod" placeholder="请选择事故类型"
+                  clearable>
+                  <el-option v-for="item in dict.type.accident_Type" :key="item.value" :label="item.label" :value="item.value">
+                  </el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
 
 
 
@@ -417,7 +425,7 @@ import moment from 'moment'
 import UploadFile from "@/components/upload/uploadFile";
 export default {
   components: { MonthReport, UploadFile },
-  dicts: ['lp_status'],
+  dicts: ['lp_status','accident_Type'],
   name: 'List',
   watch: {
     // '$route.query': {
@@ -1396,9 +1404,9 @@ export default {
 
 
 
-        if (t.isAcceptance == 0) {
-          t.isAcceptanceBtn = false
-        }
+        // if (t.isAcceptance == 0) {
+        //   t.isAcceptanceBtn = false
+        // }
 
 
 
