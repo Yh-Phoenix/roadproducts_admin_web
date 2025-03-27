@@ -602,10 +602,11 @@ export default {
         // 传的值是筛选数据 只做筛选
         async getData(propsObj) {
             let flag = [100, 101, 102, 103,104,105,106,107,108,109].indexOf(this.$store.getters.userInfo.dept.type)
+            
             const param = { ...this.formInline }
             this.params = param   
               
-            if(param.companyId || flag){
+            if(param.companyId || flag!=-1){
                 let name = this.depList.find(i=>i.deptId == param.companyId)?.deptName || this.$store.getters.userInfo.companyName
                 this.titleName = `${name}路网巡查情况排名`
                 this.companyRankHeader = ['排名', '中队', '巡查率(%)','详情']
