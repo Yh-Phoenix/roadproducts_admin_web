@@ -49,11 +49,18 @@
             </el-col>
 
             <el-col :span="12">
+              <el-form-item style="width: 347px;" label="路线名称：" >
+                <el-input v-model="ruleForm.routeName" placeholder="请输入路线名称"></el-input>
+              </el-form-item>
+            </el-col>
+
+          </el-row>
+          <el-row>
+            <el-col :span="12">
               <el-form-item style="width: 347px;" label="路线编码：" prop="roadCode">
                 <el-input v-model="ruleForm.roadCode" placeholder="请输入路线编码"></el-input>
               </el-form-item>
             </el-col>
-
           </el-row>
 
           <!-- <el-row>

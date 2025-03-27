@@ -62,7 +62,7 @@
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.linkDesc">{{ detailInfo.linkDesc }}{{ detailInfo.locationKm
               ?
-              'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
+              'K' + detailInfo.locationKm?detailInfo.locationKm:'' + '+' + detailInfo.locationM?detailInfo.locationM:'' : '' }}</div>
                     </div>
                   </el-col>
                   <!-- 其他 -->

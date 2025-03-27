@@ -1404,9 +1404,9 @@ export default {
 
 
 
-        // if (t.isAcceptance == 0) {
-        //   t.isAcceptanceBtn = false
-        // }
+        if (t.isAcceptance == 0) {
+          t.isAcceptanceBtn = false
+        }
 
 
 

@@ -250,39 +250,42 @@
 
       <el-dialog class="process_orders_dialog" :visible.sync="licenseDialog" size="full" width="40%" :title="'许可证上传'"
         top="20vh">
-
+        <div class="hftzd_add"><el-button @click="addNew" type="primary">新增</el-button></div>
         <el-form :model="licenseForm">
-          <el-row>
-            <el-col :span="9">
-              <el-form-item label="施工日期" prop="date" :rules="{
-    required: true,
-    message: '施工日期不能为空',
-    trigger: 'change',
-  }">
-                <el-date-picker v-model="licenseForm.date" type="daterange" range-separator="至" start-placeholder="开始日期"
-                  end-placeholder="结束日期">
-                </el-date-picker>
-              </el-form-item>
-            </el-col>
-          </el-row>
+          <div v-for="(item,index) in licenseForm.data" :key="index">
+            <div class="hftzd_add" v-if="index > 0"><el-button @click="deleteNew(index)"  type="danger">删除</el-button></div>
+            <el-row>
+              <el-col :span="9">
+                <el-form-item label="施工日期" :prop="`data[${index}].date`" :rules="{
+                  required: true,
+                  message: '施工日期不能为空',
+                  trigger: 'change',
+                }">
+                  <el-date-picker v-model="item.date" type="daterange" range-separator="至" start-placeholder="开始日期"
+                    end-placeholder="结束日期">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+            </el-row>
 
-          <el-row>
-            <el-col :span="9">
-              <el-form-item label="行政许可决定书" prop="name">
-                <upload :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999" :filesList="filesList"
-                  @returnRes="_returnRes" @returnResDel="_returnResDel">
-                  <div class="attach_btn">
-                    上传附件
-                  </div>
-                </upload>
-              </el-form-item>
-            </el-col>
+            <el-row>
+              <el-col :span="9">
+                <el-form-item label="行政许可决定书" prop="name">
+                  <upload :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999" :filesList="item.filesList"
+                    @returnRes="_returnRes" @returnResDel="_returnResDel" :Index="index">
+                    <div class="attach_btn">
+                      上传附件
+                    </div>
+                  </upload>
+                </el-form-item>
+              </el-col>
 
-          </el-row>
-
+            </el-row>
+        </div>
           <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
             <el-button @click="licenseDialog = false">取消</el-button>
-            <el-button type="primary" @click="licenseSubmitForm">提交审核</el-button>
+            <el-button type="primary" @click="licenseSubmitForm(0)">保存</el-button>
+            <el-button type="primary" @click="licenseSubmitForm(1)">提交审核</el-button>
           </div>
 
 
@@ -341,17 +344,21 @@ export default {
   },
   data() {
     return {
+      businessId:null,
       loading: false,
       // 许可上传弹窗
       licenseDialog: false,
       // 许可上传弹窗绑定的数据
       licenseForm: {
-        businessId: '',
-        status: 4,
-        license: '',
-        constructStartTime: '',
-        constructEndTime: '',
-        date: []
+        data:[{
+          businessId: '',
+          status: 4,
+          license: '',
+          constructStartTime: '',
+          constructEndTime: '',
+          date: [],
+          filesList:[]
+        }]
       },
       //许可上传文件
       filesList: [],
@@ -640,51 +647,58 @@ export default {
     // 重置许可上传表单
     resetLicenseForm() {
       this.licenseForm = {
-        businessId: '',
-        status: 1,
-        license: '',
-        constructStartTime: '',
-        constructEndTime: '',
-        date: []
-      },
-        this.filesList = []
-      this.imgsList = []
+        data:[
+          {
+            businessId: '',
+            status: 1,
+            license: '',
+            constructStartTime: '',
+            constructEndTime: '',
+            date: [],
+            imgsList:[],
+            filesList:[]
+          }
+        ],
+      }
     },
+
     _returnRes(row) {
       const obj = {
         name: row.fileName,
         attachId: row.id,
       };
-      this.imgsList.push(obj);
+      this.licenseForm.data[row.Index].imgsList.push(obj);
     },
     _returnResDel(items) {
       const obj = {
         name: items.fileName || items.response.data.fileName,
         attachId: items.id || items.response.data.id,
       };
-      this.imgsList = this.imgsList.filter(t => t.attachId != obj.attachId)
+      this.licenseForm.data[items.Index].imgsList = this.licenseForm.data[items.Index].imgsList.filter(t => t.attachId != obj.attachId)
 
     },
 
-    async licenseSubmitForm() {
+    async licenseSubmitForm(status) {
+      let bool = false
+      this.licenseForm.data.map((item)=>{
+        if (item.imgsList.length <= 0) {
+          this.$message.warning('行政许可决定书不能为空！')
+          bool = true
+        }
+        if(!item.date[0] || !item.date[1]){
+          this.$message.warning('施工日期不能为空！')
+          bool = true
+        }
+      })
+      if(bool) return
 
-      if (this.imgsList.length <= 0) {
-        this.$message.warning('行政许可决定书不能为空！')
-        return
-      }
+      this.licenseForm.data.forEach((item)=>{
+        item.license = item.imgsList.map(e => e.attachId).join(',')
+        item.constructStartTime = moment(item.date[0]).format("YYYY-MM-DD")
+        item.constructEndTime = moment(item.date[1]).format("YYYY-MM-DD")
+      })
 
-      if (this.licenseForm.date.length <= 0) {
-        this.$message.warning('施工日期不能为空！')
-        return
-      }
-
-      // this.licenseForm.businessId = this.$route.query.id
-      this.licenseForm.license = this.imgsList.map(e => e.attachId).join(',')
-      this.licenseForm.constructStartTime = moment(this.licenseForm.date[0]).format("YYYY-MM-DD")
-      this.licenseForm.constructEndTime = moment(this.licenseForm.date[1]).format("YYYY-MM-DD")
-      // console.log( this.licenseForm);
-
-      const res = await materialSubmit(this.licenseForm)
+      const res = await materialSubmit({licenseList:this.licenseForm.data,businessId:this.businessId,status})
       if (res.code == 200) {
         this.$message.success('提交成功！')
         this.getData()
@@ -832,31 +846,74 @@ export default {
       this.loading = true;
 
       const res = await getRoadInfo(data.id);
+      
       this.resetLicenseForm()
       this.licenseDialog = true
-      this.filesList = res.data.licenseList?.map(t => {
-        t.name = t.fileName
-        t.url = process.env.VUE_APP_BASE_API + t.fileUrl
-        this.imgsList.push({
-          name: t.fileName,
-          attachId: t.id,
-        });
-        return t
+      if(res.data.licenseList) this.licenseForm.data = res.data.licenseList
+      this.licenseForm.data.forEach((item,index)=>{
+        if(item.licenseAttachList){
+          item.filesList = item.licenseAttachList?.map(t =>{
+            t.name = t.fileName
+            t.url = process.env.VUE_APP_BASE_API + t.fileUrl
+            if(!item.imgsList) item.imgsList = []
+            item.imgsList.push({
+              name: t.fileName,
+              attachId: t.id,
+            })
+            return t
+          })
+        }
+        if(!item.date) item.date = []
+          // 将日期date变成响应式数据
+        this.$set(this.licenseForm.data, index, {
+          ...this.licenseForm.data[index],
+          date: [item.constructStartTime || '',item.date[1] = item.constructEndTime || '']
+            });
+            // this.$nextTick(()=>{
+            //     item.date[0] = item.constructStartTime || ''
+            //     item.date[1] = item.constructEndTime || ''
+            // })
+
+
       })
-
-
-
-      this.licenseForm.businessId = data.businessId
-
-      this.licenseForm.date[0] = res.data.constructStartTime || ''
-      this.licenseForm.date[1] = res.data.constructEndTime || ''
+      this.businessId = data.businessId
       this.loading = false;
+      // this.filesList = res.data.licenseList?.map(t => {
+      //   t.name = t.fileName
+      //   t.url = process.env.VUE_APP_BASE_API + t.fileUrl
+      //   this.imgsList.push({
+      //     name: t.fileName,
+      //     attachId: t.id,
+      //   });
+      //   return t
+      // })
+
+
+
+      // this.licenseForm.businessId = data.businessId
+
+      // this.licenseForm.date[0] = res.data.constructStartTime || ''
+      // this.licenseForm.date[1] = res.data.constructEndTime || ''
+      // this.loading = false;
 
 
 
     },
-
-
+    addNew(){
+      this.licenseForm.data.push({
+        businessId: '',
+          status: 4,
+          license: '',
+          constructStartTime: '',
+          constructEndTime: '',
+          date: [],
+          filesList:[],
+          imgsList:[],
+      })
+    },
+    deleteNew(index){
+      this.licenseForm.data = this.licenseForm.data.filter((i,index1)=>index != index1)
+    },
     // 修改按钮操作
     toEdit(data) {
       localStorage.setItem('project', JSON.stringify(data))
@@ -1160,8 +1217,10 @@ export default {
 
 
 }
-
-
+.hftzd_add{
+    display: flex;
+    justify-content: flex-end;
+}
 .params {
   display: flex;
 }

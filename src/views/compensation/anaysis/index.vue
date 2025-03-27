@@ -383,8 +383,8 @@ export default {
     mounted() {
         this.getDptData()
         this.getData()
-        let flag = [100, 101, 102, 103].indexOf(this.$store.getters.userInfo.dept.type)
-        if (flag != -1) {  
+        let flag = [0, 1, 2].indexOf(this.$store.getters.userInfo.dept.type)
+        if (flag != -1) {
             this.isPower = true
             return
         }

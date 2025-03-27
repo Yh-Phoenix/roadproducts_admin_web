@@ -641,7 +641,7 @@ export default {
       this.efficiency[0].children[2].num0 = data.basicInfo.zzCount
       this.efficiency[0].children[2].num1 = data.basicInfo.zzCountRate
       this.efficiency[0].children[2].num2 = data.basicInfo.zzCountYOY
-      this.efficiency[0].children[1].num3 = data.basicInfo.zzCountMOM
+      this.efficiency[0].children[2].num3 = data.basicInfo.zzCountMOM
 
 
       this.efficiency[0].children[3].num1 = data.efficiency.zzAvgOperTime

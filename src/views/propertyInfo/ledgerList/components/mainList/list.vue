@@ -105,6 +105,11 @@ export default {
           align: "center",
         },
         {
+          title: "路线名称",
+          field: "routeName",
+          align: "center",
+        },
+        {
           title: "路线编码",
           field: "roadCode",
           align: "center",

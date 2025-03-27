@@ -533,7 +533,7 @@
                     </vxe-grid>
                 </el-row>
 
-                <el-row style="padding:0 25px 15px;">
+                <el-row style="padding:0 25px 15px;" v-if="ruleForm.isAcceptance == 1">
                     <el-col :span="6">
                         验收是否合格: {{ ruleForm.isQualified == 1 ? '合格' : ruleForm.isQualified == 0 ? '不合格' : '' }}
                     </el-col>
@@ -541,7 +541,21 @@
                         验收时间: {{ ruleForm.acceptanceSubmitTime }}
                     </el-col>
                 </el-row>
-
+                <el-row style="padding:0 25px 15px;" v-if="ruleForm.isAcceptance == 0">
+                    <el-col :span="6">
+                        是否需要验收: 无需
+                    </el-col>
+                    <el-col :span="6" style="display: flex;align-items: self-start;">
+                        无需验收证明:
+                        <el-image 
+                            v-for="(item,index) in ruleForm.notAcceptanceAttachsList"
+                            :key="index"
+                            style="width: 100px; height: 100px;margin-right: 20px;"
+                            :src="baseUrl + item.fileUrl" 
+                            :preview-src-list="[baseUrl + item.fileUrl]">
+                        </el-image>
+                    </el-col>
+                </el-row>
             </div>
 
 

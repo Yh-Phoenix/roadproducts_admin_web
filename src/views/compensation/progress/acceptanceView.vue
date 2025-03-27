@@ -96,9 +96,32 @@
       </div>
     </div>
 
+    <!-- 无需验收 -->
+    <div class="card" style="padding-bottom: 10px;">
+      <div class="title">是否验收</div>
+      <el-row style="margin: 0 35px 15px;">
+        <el-col :span="6">
+          是否需要验收：
+          <el-select v-model="ruleForm.isAcceptance" placeholder="请选择">
+            <el-option
+              v-for="item in isAcceptList"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value">
+            </el-option>
+          </el-select>
+        </el-col>
+ 
+      </el-row>
+      <el-row style="margin: 0 35px 15px;" v-if="ruleForm.isAcceptance == 0">
+        <upload style="float: none;margin-right: 15px;" @returnRes="uploadImg" @returnResDel="removeImg"
+                :filesList="notAttachsList"  
+                :objParams="{ newStyle: true, beforeContent: '无需验收材料',atmLimit:3 }"></upload>
 
+      </el-row>
+    </div> 
 
-    <div class="card">
+    <div class="card" v-if="ruleForm.isAcceptance !=0">
       <div class="title">文书填报</div>
 
       <el-row style="padding: 0 25px 25px;">
@@ -192,7 +215,7 @@
 
 
     <!-- <div class="card" style="padding-bottom: 10px;" v-if="((ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1)) && ruleForm.constructionStatus == 2) || (ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 2))"> -->
-      <div class="card" style="padding-bottom: 10px;" v-if="(ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1) ) || (ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 2))">
+      <div class="card" style="padding-bottom: 10px;" v-if="((ruleForm.compensationMethod == 1 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 1) ) || (ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3 && ruleForm.compensationMethodChild == 2))) && ruleForm.isAcceptance !=0">
       <div class="title">验收结果</div>
       <el-form :model="ruleForm" label-width="200px" ref="ruleForm">
         <el-row>
@@ -221,7 +244,7 @@
       <el-button @click="$router.go(-1)">返回</el-button>
       <el-button type="primary" @click="submitFn('0')">保存</el-button>
       <!-- <el-button v-if="ruleForm.isQualified == 1 && isCover" type="primary" @click="submitFn('1')">提交审核</el-button> -->
-      <el-button v-if="ruleForm.isQualified == 1" type="primary" @click="submitFn('1')">提交审核</el-button>
+      <el-button v-if="ruleForm.isQualified == 1&& ruleForm.isAcceptance !=0" type="primary" @click="submitFn('1')">提交审核</el-button>
       <!-- 自行恢复-不合格-无能力整改 才能转缴费流程 -->
       <el-button v-if="ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0" type="primary"
         @click="submitFn('1')">转缴费流程</el-button>
@@ -279,6 +302,7 @@
 <script>
 import { detailTReportClaimInfo,getConserveList,pushNotice,pushYsdNotice } from "@/api/roadProducts/tReportAccidentInfo";
 import UploadFile from "@/components/upload/uploadFile";
+import upload from "@/components/upload/upload";
 import { getAllDocData } from "@/api/roadProducts/tReportClaimInfo";
 import { getToken } from "@/utils/auth";
 import axios from "axios";
@@ -301,9 +325,11 @@ const newHftzd = () => import("../components/fileUploadComp/hftzd.vue");
 const newHftzd1 = () => import("../components/fileUploadComp/hftzd1.vue");
 
 export default {
-  components: { newHftzd,newHftzd1, newHfysd, newHfysd1, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile },
+  components: { newHftzd,newHftzd1, newHfysd, newHfysd1, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile ,upload},
   data() {
     return {
+      notAttachsList:[],//无需验收证明材料
+      imgUrl: process.env.VUE_APP_BASE_API,
       conserveList:[],// 养护站区列表数据
       isCover:false,
       lossesInfoData: [],
@@ -325,9 +351,20 @@ export default {
           new_hfzz: [],
           new_hfysd: [],
         },
+
         isQualified: '0',
         isRectifyAbility: '0',
       },
+      isAcceptList:[
+          {
+            label:'是',
+            value:1
+          },
+          {
+            label:'否',
+            value:0
+          },
+        ],
       columns: [
         { type: "seq", title: "序号", align: "center", width: 60 },
         {
@@ -509,7 +546,26 @@ export default {
 
 
   methods: {
+    uploadImg(img) {
+      let obj = {
+        path: img.fileUrl,
+        id: img.id,
+        url: this.imgUrl + img.fileUrl,
+        status: 1,
+      }
+      // 用来发请求传的值
+      this.notAttachsList.push(obj)
 
+
+    },
+
+    removeImg(img) {
+      img.id = img.id || (img.response && img.response.data.id)
+
+      this.notAttachsList = this.notAttachsList.filter(t => t.id != img.id)
+      // console.log(this.ruleForm);
+
+    },
     setDocList() {
       let arr = this.documentList
 
@@ -602,7 +658,10 @@ export default {
         this.$message.warning('请将文书填报完毕')
         return
       }
-      
+      if(status == 0 && this.ruleForm.isAcceptance == 0 && this.notAttachsList.length == 0){
+        this.$message.warning('请上传无需验收材料')
+        return
+      }
       this.loading = true
       let parmas = JSON.parse(JSON.stringify(this.ruleForm))
       parmas = {
@@ -616,8 +675,14 @@ export default {
         compensationMethodChild: this.ruleForm.isEscape == 1 && this.ruleForm.compensationMethod==3 ? 1 : this.ruleForm.compensationMethodChild,
         compensationMethod: this.ruleForm.compensationMethod,
         status,
-
+        isAcceptance:this.ruleForm.isAcceptance
       }
+      // 如果为无需验收需将无需验收材料id传给后端
+      if(this.ruleForm.isAcceptance == 0){
+        let arr = this.notAttachsList.map(i => i.id)
+        parmas.notAcceptanceAttachs = arr.join(',')
+      }
+
       // // 缴费的推送验收单
       // if((this.ruleForm.compensationMethod == 1 || (this.ruleForm.compensationMethod == 3 && this.ruleForm.compensationMethodChild == 1)) && status == 1){
       //   try {
@@ -771,9 +836,14 @@ export default {
         }
       }
 
-      // 查询养护站区
-      const conserveData = await getConserveList({companyId:this.ruleForm.companyId})
-      this.conserveList = conserveData.data
+      // 如果未无需验收回显无需验收材料
+      if(this.ruleForm.isAcceptance == 0 && this.ruleForm.notAcceptanceAttachsList && this.ruleForm.notAcceptanceAttachsList.length>0){
+        this.ruleForm.notAcceptanceAttachsList.forEach((i)=>{i.url = this.imgUrl+ i.fileUrl})
+        this.notAttachsList = this.ruleForm.notAcceptanceAttachsList
+      }
+      // // 查询养护站区
+      // const conserveData = await getConserveList({companyId:this.ruleForm.companyId})
+      // this.conserveList = conserveData.data
 
 
       //   处理清单总计
