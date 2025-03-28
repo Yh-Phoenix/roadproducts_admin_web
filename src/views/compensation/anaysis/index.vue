@@ -190,7 +190,7 @@
                             <div @click="handleQkpmTabs(3)" :class="['tab', qkpmtabs == 3 ? 'tab_s' : '']">恢复率</div>
                         </div>
                     </div>
-                    <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank" :isPbc="true"
+                    <AnaysisTable :tableHeader="companyRankHeader" :tableData="companyRank" :isPbc="true" style="height:255px"
                         @enterList="enterCompanyList1" />
                 </div>
             </div>

@@ -474,7 +474,7 @@ export default {
             if (!e) {
                 return
             }
-
+            
             // 从列表拿方向
             this.dataList.map(t => {
                 if (t.id == e) {
@@ -746,7 +746,7 @@ export default {
                 this.form = res.data
                 const res1 = await getDepartmentList(this.form.companyId);
                 this.DWList = res1.data || [];
-
+                
                 // console.log(this.form);
 
                 // 判断是否有公司id 没有部门id  然后去获取路段信息
@@ -765,44 +765,37 @@ export default {
                 }
 
                 // 拿到的路段列表判断一下 是否选择了路段 如果选择了路段 那方向列表需要对应赋值
-                this.form.roadList.map((t, i) => {
-                    this.dataList.map(item => {
-                        if (t.rId == item.id) {
+                // this.form.roadList.map((t, i) => {
+                //     this.dataList.map(item => {
+                //         if (t.rId == item.id) {
 
-                            let arr = [
-                                {
-                                    label: item.endDirection
-                                },
+                //             let arr = [
+                //                 {
+                //                     label: item.endDirection
+                //                 },
 
-                                {
-                                    label: item.startDirection
-                                }
-                            ]
+                //                 {
+                //                     label: item.startDirection
+                //                 }
+                //             ]
 
-                            this.$set(t, 'directionList', arr)
-
-
-                            t.startLocationKm = item.startLineKmLevel
-                            t.startLocationM = item.startLineMLevel
-                            t.endLocationKm = item.endLineKmLevel
-                            t.endLocationM = item.endLineMLevel
-                        }
-
-                    })
+                //             this.$set(t, 'directionList', arr)
 
 
+                //             t.startLocationKm = item.startLineKmLevel
+                //             t.startLocationM = item.startLineMLevel
+                //             t.endLocationKm = item.endLineKmLevel
+                //             t.endLocationM = item.endLineMLevel
+                //         }
 
-                    // 设置开始桩号和结束桩号
-                    // t.startLocationKm =  this.dataList[i].startLineKmLevel
-                    // t.startLocationM = this.dataList[i].startLineMLevel
-                    // t.endLocationKm = this.dataList[i].endLineKmLevel
-                    // t.endLocationM = this.dataList[i].endLineMLevel
-
-                    // 设置里程数
-                    t.totalMileage = t.totalMileage || this.mainRoadDistance(t)
+                //     })
 
 
-                })
+                //     // 设置里程数
+                //     t.totalMileage = t.totalMileage || this.mainRoadDistance(t)
+
+
+                // })
 
 
                 this.roadLoading = false
@@ -839,10 +832,9 @@ export default {
             }
             deptManagementRoadList(queryParams).then(response => {
                 this.table.datas = response.rows;
-
                 this.dataList = response.rows
                 this.roadNameList = []
-
+                
                 // 路段从主线列表接口拿
                 response.rows.map(t => {
                     this.roadNameList.push({

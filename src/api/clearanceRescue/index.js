@@ -353,4 +353,19 @@ export function submitFeedback(data) {
   })
 }
 
-
+// 清障救援超时原因上传
+export function uploadOverTime(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/arrivalRate/attachUpload`,
+    method: 'post',
+    data
+  })
+}
+// 清障救援超时原因删除
+export function deleteOverTime(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/arrivalRate/attachDelete`,
+    method: 'delete',
+    data
+  })
+}

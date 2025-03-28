@@ -372,7 +372,7 @@
                   class="click-sapn" @click="handleAuditDetail(row)">审核</span>
               </el-col>
 
-              <el-col :span="12">
+              <el-col :span="12" v-hasPermi="['compensation:submit']">
                 <span @click="showLegalDialog(row)" class="click-sapn"
                   :style="{ color: row.submitLegalDept == 1 || row.status == 4 ? undefined : '#1d8abb' }">提交法务</span>
               </el-col>

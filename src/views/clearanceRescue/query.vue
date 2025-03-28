@@ -78,6 +78,11 @@
           <el-form-item label="" prop="clearingVehicle">
             <el-input v-model="formInline.clearingVehicle" placeholder="请输入被清车号" clearable />
           </el-form-item>
+          <el-form-item label="" >
+            <el-select v-model="formInline.isArrivalRateDisplay" clearable placeholder="是否过滤到达率统计">
+              <el-option v-for="item in isOverList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+            </el-select>
+          </el-form-item>
 
 
 
@@ -251,13 +256,15 @@
 
               <!-- 清障中队 副中队审核 -->
               <el-col :span="8" v-if="row.status == '5'">
-                <el-button v-hasrole="['qz_zz', 'qz_fzz']" v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                <!-- <el-button v-hasrole="['qz_zz', 'qz_fzz']" v-hasPermi="['clearanceRescue:query:approval']" type="text" -->
+                                 <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
               <!-- 大队长审核 -->
               <el-col :span="8" v-if="row.status == '13'">
-                <el-button v-hasrole="['ddz_qz']" v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                <!-- <el-button v-hasrole="['ddz_qz']" v-hasPermi="['clearanceRescue:query:approval']" type="text" -->
+                                 <el-button  v-hasPermi="['clearanceRescue:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
@@ -276,6 +283,9 @@
               <el-col :span="8"
                 v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
                 <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
+              </el-col>
+              <el-col :span="8" v-if="row.isOver && (row.status == '6' || row.status == 6)">
+                <el-button @click="toOverTime(row)" type="text">超时原因</el-button>
               </el-col>
               <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
                 <el-button @click="toEdit(row, 'hf')" type="text">回访</el-button>
@@ -450,7 +460,41 @@
             <el-button type="primary" @click="cofirmChangeFree('FreeArr')">确 定</el-button>
           </div>
         </el-dialog>
+        <!-- 超时原因弹窗 -->
+        <el-dialog
+          title="超时原因"
+          :visible.sync="overTimedialog"
+          width="30%"
+          >
+          <el-form :model="overTimeObj">
+            <el-row>
+              <el-col :span="24">
+                <el-form-item label="超时原因" >
+                <el-input placeholder="" v-model="overTimeObj.arrivalTimoutReason"></el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
 
+            <el-row>
+              <el-col :span="24">
+                <el-form-item label="超时证明材料" prop="name">
+                  <uploadfile :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999" :filesList="overTimeObj.arrivalTimoutAttachList"
+                    @returnRes="_returnOverRes" @returnResDel="_returnOverResDel">
+                    <div class="attach_btn">
+                      上传附件
+                    </div>
+                  </uploadfile>
+                </el-form-item>
+              </el-col>
+
+            </el-row>
+        </el-form>
+          <span slot="footer" class="dialog-footer">
+            <el-button type="danger" v-if="isAdmin" @click="deleteOver">删除</el-button>
+            <el-button @click="dialogVisible = false">取 消</el-button>
+            <el-button type="primary" @click="confirmOverTime">确 定</el-button>
+          </span>
+        </el-dialog>
       </div>
       <!--  -->
       <template v-if="isVideoPreview">
@@ -692,7 +736,9 @@ import {
   cancelClearanceRescueList,
   editHF,
   getInfo,
-  changeReCord
+  changeReCord,
+  uploadOverTime,
+  deleteOverTime
 } from "@/api/clearanceRescue/index.js";
 import { mapGetters } from 'vuex';
 import {
@@ -705,6 +751,7 @@ import {
 import { getDicts } from '@/api/system/dict/data'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
+const uploadfile = () => import("@/components/upload/uploadFile");
 import ParamsCard from '@/components/ParamsCard';
 import moment from 'moment'
 import MonthReport from './MonthReport/newMothReport.vue'
@@ -716,7 +763,7 @@ export default {
 
   dicts: ['source_type'],
 
-  components: { VideoPreview, upload, ParamsCard, MonthReport, Daily, ClearDetailed },
+  components: { VideoPreview, upload,uploadfile, ParamsCard, MonthReport, Daily, ClearDetailed },
   name: 'Query',
   watch: {
     // 'formInline.timeType': {
@@ -747,6 +794,13 @@ export default {
   },
   data() {
     return {
+      overTimeObj:{
+        id:null,
+        arrivalTimoutReason:null,
+        arrivalTimeoutAttachIds:null,
+        arrivalTimoutAttachList:[],
+      },//超时数据对象
+      overTimedialog:false,//超时弹窗
       clearanceType: null,
       companyId: null,
       footerData: [
@@ -1053,7 +1107,16 @@ export default {
           width: 200
         },
       ],
-
+        isOverList:[
+          {
+            label:'否',
+            value:0
+          },
+          {
+            label:'是',
+            value:1
+          },
+        ],
       checkedRows: "",
       isAdmin:false,
     };
@@ -1094,7 +1157,60 @@ export default {
     }
   },
   methods: {
+    async deleteOver(){
+      await deleteOverTime({id:this.overTimeObj.id}).then(res=>{
+        this.$message.success("删除成功")
+        this.overTimedialog = false
+      }).catch((reason)=>{
+        this.$message.error("删除失败")
+        this.overTimedialog = false
+      })
+    },
+    async confirmOverTime(){
+      if(this.overTimeObj.arrivalTimoutAttachList && this.overTimeObj.arrivalTimoutAttachList.length>0){
+        let arr = this.overTimeObj.arrivalTimoutAttachList.map(i => i .attachId)
+        this.overTimeObj.arrivalTimeoutAttachIds = arr.join(',')
+      }
+     await uploadOverTime({id:this.overTimeObj.id,arrivalTimoutReason:this.overTimeObj.arrivalTimoutReason,arrivalTimeoutAttachIds:this.overTimeObj.arrivalTimeoutAttachIds}).then(res=>{
+      this.$message.success("填报成功")
+      this.overTimedialog = false
+     }).catch((reason)=>{
+      this.$message.console.error("填报失败");
+      this.overTimedialog = false
+     })
 
+    },
+    _returnOverRes(row) {
+      const obj = {
+        name: row.fileName,
+        attachId: row.id,
+      };
+      this.overTimeObj.arrivalTimoutAttachList.push(obj);
+    },
+    _returnOverResDel(items) {
+      const obj = {
+        name: items.name,
+        attachId: items.attachId 
+      };
+      this.overTimeObj.arrivalTimoutAttachList = this.overTimeObj.arrivalTimoutAttachList.filter(t => t.attachId != obj.attachId)
+
+    },
+    // 超时原因弹窗
+    async  toOverTime(row){
+      const res = await getInfo(row.id)
+      const arrNode = res.data.nodeList?.find(i => i.rStatus == 2)
+      this.overTimeObj.arrivalTimoutReason  = arrNode.timeoutReason
+      this.overTimeObj.arrivalTimoutAttachList  = res.data.arrivalTimeoutAttachList || []
+      if(this.overTimeObj.arrivalTimoutAttachList && this.overTimeObj.arrivalTimoutAttachList.length>0){
+        this.overTimeObj.arrivalTimoutAttachList.forEach(i=>{
+          i.name = i.fileName
+          i.attachId  = i.id
+        })
+      }
+      this.overTimeObj.arrivalTimeoutAttachIds = res.data.arrivalTimeoutAttachIds
+      this.overTimeObj.id = row.id
+      this.overTimedialog = true
+    },
     // 添加多个发票
     addInvoiceFn() {
       let obj = {
@@ -1786,6 +1902,9 @@ export default {
 
 
       this.table.datas = []
+      res.rows.forEach((item)=>{
+        if(item.schedulingTaskTime && item.yddTime && (new Date(item.yddTime) - new Date(item.schedulingTaskTime))/1000/60 > 40) item.isOver = true
+      })
       this.table.datas = res.rows;
 
       this.table.datas.map((d) => {

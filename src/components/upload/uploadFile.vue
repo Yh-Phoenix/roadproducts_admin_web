@@ -74,7 +74,8 @@ export default {
     },
     ParamsAtmLimit: {
       type: number
-    }
+    },
+    
   },
   // 监听父组件是否传参进来
   watch: {
@@ -114,7 +115,7 @@ export default {
         this.atmLimit = n;
       },
       immediate: true,
-    }
+    },
   },
   // 组件加载时调用该钩子,只执行一次
   mounted() {
