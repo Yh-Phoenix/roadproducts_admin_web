@@ -47,7 +47,7 @@
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.interflowDesc">{{ detailInfo.interflowDesc }}{{
-              detailInfo.locationKm ? 'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
+              detailInfo.locationKm ? 'K' + detailInfo.locationKm:'' + '+' + detailInfo.locationM?detailInfo.locationM : '' }}</div>
                     </div>
                   </el-col>
                   <el-col :span="12" v-if="detailInfo.roadSectionType == 2">

@@ -831,6 +831,7 @@ export default {
                 param.endTime = propsObj.endTime
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
                 param.timeType = propsObj.timeType
+                param.statDateStr = propsObj.statDateStr
             }
             param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
 

@@ -59,6 +59,15 @@
                                     <el-input v-model="formInline.locationKeyword" placeholder="请输入位置信息" clearable />
                                 </el-form-item>
                             </el-col>
+                            <el-col :span="3">
+                                <el-form-item label="" prop="status">
+                                    <el-select v-model="formInline.alertLevel" clearable placeholder="是否超时">
+                                        <el-option v-for="item in overTimeList" :key="item.value"
+                                            :label="item.label" :value="item.value">
+                                        </el-option>
+                                    </el-select>
+                                </el-form-item>
+                            </el-col>
 
                             <el-col :span="6">
                                 <el-row>
@@ -97,7 +106,7 @@
 
         <div>
             <vxe-grid highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" :row-style="handleRowStyle">
+                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
 
                 <template #companyName="{ row }">
                    <div class="test_order" style="position: relative;display: inline-block">{{ row.companyName }}<sup v-if="row.testWorkOrder==1" class="right-top-mark">测</sup> </div> 
@@ -127,7 +136,9 @@
                     <p>路网巡查：<span v-if="row.patrolCount != -1">{{ row.patrolCount || 0 }}条</span> <span
                             v-else>无需派发</span> </p>
                 </template>
-
+                <template #createTime="{ row }">
+                    <div>{{ row.createTime }}<span :style="{color:row.alertLevel ==1?'orange':'red'}">{{ row.alertLevel ==1 ? '(超过5分钟未派发)':row.alertLevel ==2 ?'(超过10分钟未派发)':''  }}</span></div>
+                </template>
 
                 <template #status="{ row }">
                     <el-tag :color="statusColorArr[row.status]" style="border: none;border-radius: 255px;"
@@ -268,6 +279,16 @@ export default {
                     value: 5
                 },
             ],
+            overTimeList:[
+                {
+                    label:'超过5分钟未派发',
+                    value:1
+                },
+                {
+                    label:'超过10分钟未派发',
+                    value:2
+                },
+            ],
             backgroundImg: '../../../assets/order_list_images/orderType',
             statusColorArr: ['#FFC656', '#e78b0f', '#337efc', '#33b589', '#f02526', '#c8c8c8'],
             depList: [],
@@ -353,7 +374,8 @@ export default {
                 },
                 {
                     title: "调度任务创建时间",
-                    field: "createTime",
+                    // field: "createTime",
+                    slots: { default: "createTime" },
                     align: "center",
                     width: 180,
                 },
@@ -429,16 +451,7 @@ export default {
     },
 
     methods: {
-        handleRowStyle({ row }) {
-            // 根据条件返回样式对象
-            if (row.alertLevel  == 1) {
-                return { backgroundColor: '#f0f060' }; // 直接设置背景色
-            }
-            if (row.alertLevel  == 2) {
-                return { backgroundColor: '#f2757b' }; // 直接设置背景色
-            }
-            return {}; // 默认无样式
-            },
+
         // 取消调度任务
         cancelOrder(e) {
             this.$confirm('确定要取消该调度任务吗', "提示", {

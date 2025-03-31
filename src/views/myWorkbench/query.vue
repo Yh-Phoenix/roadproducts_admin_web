@@ -93,7 +93,7 @@
 
         <div>
             <vxe-grid highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas" :row-style="handleRowStyle">
+                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
 
                 <template #companyName="{ row }">
                    <div class="test_order" style="position: relative;display: inline-block">{{ row.companyName }}<sup v-if="row.testWorkOrder==1" class="right-top-mark">测</sup> </div> 
@@ -125,7 +125,9 @@
                             v-else>无需派发</span> </p>
                 </template>
 
-
+                <template #createTime="{ row }">
+                    <div>{{ row.createTime }}<span :style="{color:row.alertLevel ==1?'orange':'red'}">{{ row.alertLevel ==1 ? '(超过5分钟未派发)':row.alertLevel ==2 ?'(超过10分钟未派发)':''  }}</span></div>
+                </template>
                 <template #status="{ row }">
                     <el-tag :color="statusColorArr[row.status]" style="border: none;border-radius: 255px;"
                         effect="dark">{{ row.statusDesc }}</el-tag>
@@ -273,7 +275,8 @@ export default {
                 },
                 {
                     title: "调度任务创建时间",
-                    field: "createTime",
+                    // field: "createTime",
+                    slots: { default: "createTime" },
                     align: "center",
                     width: 180,
                 },
@@ -349,16 +352,7 @@ export default {
     },
 
     methods: {
-        handleRowStyle({ row }) {
-            // 根据条件返回样式对象
-            if (row.alertLevel  == 1) {
-                return { backgroundColor: '#f0f060' }; // 直接设置背景色
-            }
-            if (row.alertLevel  == 2) {
-                return { backgroundColor: '#f2757b' }; // 直接设置背景色
-            }
-            return {}; // 默认无样式
-            },
+
         // 部门级联选择器
         handleChange(ids) {
             this.formInline.deptId = ids[ids.length - 1];

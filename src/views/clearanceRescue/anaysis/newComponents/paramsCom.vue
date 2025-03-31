@@ -2,7 +2,7 @@
     <div class="params">
         <el-form label-width="0" :inline="true" :model="formInline" ref="formInline">
             <el-row>
-                <el-col :span="20">
+                <el-col :span="22">
                     <el-row>
                         <el-col :span="3">
                             <el-form-item label-width="0" label="" prop="companyType" v-if="isPower">
@@ -34,20 +34,36 @@
 
 
 
-                        <el-col :span="hasDelayRescue ? 11 : 14">
+                        <el-col :span="14">
                             <el-form-item class="timeType_radio" label-width="70px" label="统计时间" prop="timeType">
                                 <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
                                 <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
-                                <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
+                                <el-radio v-model="formInline.timeType" label="CUSTOM" @input="changeRadio">自定义</el-radio>
                                 <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
-                                    format="yyyy-MM-dd HH:mm:ss" style="width: 125px;margin-right: 4px;" type="datetime"
+                                    format="yyyy-MM-dd HH:mm:ss" style="width: 120px;margin-right: 4px;" type="datetime"
                                     v-model="formInline.beginTime" placeholder="开始日期">
                                 </el-date-picker>
                                 <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
-                                    format="yyyy-MM-dd HH:mm:ss" style="width: 125px;margin-right: 4px;" type="datetime"
+                                    format="yyyy-MM-dd HH:mm:ss" style="width: 120px;margin-right: 4px;" type="datetime"
                                     v-model="formInline.endTime" placeholder="结束日期">
                                 </el-date-picker>
-                            </el-form-item>
+                                <el-date-picker
+                                    style="width: 130px;"
+                                    v-if="hasDelayRescue && formInline.timeType == 'MONTH'"
+                                    v-model="formInline.statDateStr"
+                                    type="month"
+                                    value-format="yyyy-MM"
+                                    placeholder="选择月">
+                                    </el-date-picker>
+                                <el-date-picker
+                                   style="width: 130px;"
+                                    v-if="hasDelayRescue && formInline.timeType == 'YEAR'"
+                                    v-model="formInline.statDateStr"
+                                    type="year"
+                                    value-format="yyyy"
+                                    placeholder="选择年">
+                                    </el-date-picker>
+                                </el-form-item>
                         </el-col>
 
                         <el-col v-if="hasDelayRescue" :span="4">
@@ -62,7 +78,7 @@
 
                 </el-col>
 
-                <el-col :span="4">
+                <el-col :span="2">
                     <el-button size="small" type="primary" @click="getData">查询</el-button>
                     <el-button size="small" @click="resetForm('formInline')">重置</el-button>
                     <slot></slot>
@@ -118,6 +134,7 @@ export default {
     },
 
     mounted() {
+        this.getDptData()
         // 判断是否是中队账号
         let flag = [0, 1, 2].indexOf(this.$store.getters.userInfo.dept.type)
         if (flag != -1) {
@@ -132,6 +149,9 @@ export default {
     },
 
     methods: {
+        changeRadio(e){
+            this.formInline.statDateStr = null
+        },
         // 重置筛选条件
         resetForm(formName) {
             this.$nextTick(() => {

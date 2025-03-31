@@ -4,9 +4,9 @@
 
         <el-form :inline="true" :model="formInline" style="display: flex;align-items: center;">
             <el-row>
-                <el-col :span="11">
+                <el-col :span="radio == 'CUSTOM' ? 11:9">
                     <el-form-item label="统计时间">
-                        <el-radio-group v-model="radio">
+                        <el-radio-group v-model="radio" @input="changeRadio">
                             <el-radio :label="'MONTH'">本月</el-radio>
                             <el-radio :label="'YEAR'">本年</el-radio>
                             <el-radio :label="'CUSTOM'">自定义</el-radio>
@@ -14,7 +14,7 @@
                     </el-form-item>
                 </el-col>
 
-                <el-col :span="11">
+                <el-col :span="radio == 'CUSTOM' ? 11:14">
                     <el-form-item>
 
                         <el-date-picker style="width: 150px;margin-right: 8px;" :disabled="radio == 'CUSTOM' ? false : true"
@@ -23,6 +23,22 @@
                         <el-date-picker style="width: 150px;margin-right: 8px;" :disabled="radio == 'CUSTOM' ? false : true"
                             v-model="endTime" type="datetime" placeholder="结束日期">
                         </el-date-picker>
+                        <el-date-picker
+                                    style="width: 130px;"
+                                    v-if="radio == 'MONTH'"
+                                    v-model="formInline.statDateStr"
+                                    type="month"
+                                    value-format="yyyy-MM"
+                                    placeholder="选择月">
+                                    </el-date-picker>
+                                <el-date-picker
+                                   style="width: 130px;"
+                                    v-if="radio == 'YEAR'"
+                                    v-model="formInline.statDateStr"
+                                    type="year"
+                                    value-format="yyyy"
+                                    placeholder="选择年">
+                                    </el-date-picker>
 
                         <!-- <el-date-picker :disabled="radio == 'CUSTOM' ? false : true" v-model="formInline.date"
                     :type="Datetimerange ? 'datetimerange' : 'daterange'" range-separator="至" start-placeholder="开始日期"
@@ -41,7 +57,7 @@
                 </el-date-picker>
             </el-form-item> -->
 
-                <el-col :span="2">
+                <el-col :span="1">
                     <el-form-item>
                         <el-button type="primary" @click="queryFn">查询</el-button>
                     </el-form-item>
@@ -70,6 +86,9 @@ export default {
     },
     props: ['Datetimerange'],
     methods: {
+        changeRadio(e){
+            if(e == 'CUSTOM') this.formInline.statDateStr = null
+        },
         queryFn() {
             if (this.radio == 'CUSTOM') {
                 if (!this.startTime) {
@@ -113,7 +132,7 @@ export default {
                     })
                 }
             } else {
-                this.$emit('parentQueryFn', { timeType: this.radio })
+                this.$emit('parentQueryFn', { timeType: this.radio,statDateStr:this.formInline.statDateStr })
             }
             // this.radio == 1 ? this.$emit('parentQueryFn', radio == 1 ? this.formInline.year : this.formInline.month) : this.$emit('parentQueryFn', this.formInline.month)
         },

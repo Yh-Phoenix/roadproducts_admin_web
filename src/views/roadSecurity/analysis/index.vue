@@ -620,9 +620,10 @@ export default {
                 param.endTime = propsObj.endTime
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
                 param.timeType = propsObj.timeType
+                param.statDateStr = propsObj.statDateStr
             }
             param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
-
+            
             this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
             const res = await statAnalysis({ ...param })
             const { basicInfo, issues, companyRankings } = res.data
@@ -632,6 +633,7 @@ export default {
                 item.name = item.companyName
                 item.value = item.patrolRate
             })
+
             companyRankings.sort((a, b) => b.value - a.value)
             this.companyRank = companyRankings
             const barRes = await trendAnalysis({ ...param, ...this.orderParams })
