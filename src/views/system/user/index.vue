@@ -341,8 +341,7 @@ import Treeselect from "@riophae/vue-treeselect";
 import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 import upload from "@/components/upload/upload";
 import { noFilterDepartmentList } from "@/api/common.js";
-
-import { getPublicKey } from "@/api/login";
+import { getPublicKey,getInfo } from "@/api/login";
 import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
 
 export default {
@@ -657,11 +656,25 @@ export default {
     /** 新增按钮操作 */
     async handleAdd() {
       this.reset();
-      const loginUser = this.$store.state.user.roles
+      const res = await getInfo()
+      const loginUser = res.roles
+      let Zdres = this.Zdres.data.split(',')
+      let Ddres = this.Ddres.data.split(',')
       // 登录账号是否属于中队
-      let isZd = loginUser.some(value => new Set(this.Zdres.data.split(',')).has(value))
+      // let isZd = loginUser.some(value => new Set(this.Zdres.data.split(',')).has(value))
+      let isZd = false
+      let isDd = false
+      loginUser.map((item)=>{
+        if( Zdres.includes(item)){
+          isZd = true
+        }
+        if(Ddres.includes(item)){
+          isDd = true
+        }
+      })
+      
       // 登录账号是否属于大队
-      let isDd = loginUser.some(value => new Set(this.Ddres.data.split(',')).has(value))
+      // let isDd = loginUser.some(value => new Set(this.Ddres.data.split(',')).has(value))
       // 非中队也非大队
       let isJt = false
       if (isZd && !isDd) {
@@ -686,13 +699,15 @@ export default {
     /** 修改按钮操作 */
     async handleUpdate(row) {
       this.reset();
-      const loginUser = this.$store.state.user.roles
+      const res = await getInfo()
+      const loginUser = res.roles
       // 登录账号是否属于中队
       let isZd = loginUser.some(value => new Set(this.Zdres.data.split(',')).has(value))
       // 登录账号是否属于大队
       let isDd = loginUser.some(value => new Set(this.Ddres.data.split(',')).has(value))
       // 非中队也非大队
       let isJt = false
+      
       if (isZd && !isDd) {
         const zdUserId = await this.getConfigKey("sys.role.zdz.dataScope")
         this.getUserRoleList(zdUserId.data)

@@ -893,7 +893,8 @@ export default {
                         optReturn: isFallback ? 1 : undefined,
                         startTime,
                         endTime,
-                        timeType:this.queryData.timeType
+                        timeType:this.queryData.timeType,
+                        isRoad:true
                     }
                 })
             }

@@ -925,106 +925,106 @@ export default {
             }
 
 
-            if (res.data.nodeList) {
+            // if (res.data.nodeList) {
 
-                // 统一用 rStatus==3 节点做处理了  用fileList里面的remark判断 作业前-before 作业后-after
+            //     // 统一用 rStatus==3 节点做处理了  用fileList里面的remark判断 作业前-before 作业后-after
 
-                let nodeObj = res.data.nodeList.find(t => t.rStatus == 3)
-
-
-                if (!nodeObj) {
-                    let nodeObj = {
-                        id: Date.now(),
-                        rStatus: 3,
-                        fileList: [],
-                        rId: res.data.id,
-                        status: 1,
-                    }
-
-                    res.data.nodeList.push(nodeObj)
-
-                    //如果没有节点 需要添加节点
-                    addNode(nodeObj)
+            //     let nodeObj = res.data.nodeList.find(t => t.rStatus == 3)
 
 
-                    this.beforeRid = nodeObj.id
-                    this.afterRid = nodeObj.id
+            //     if (!nodeObj) {
+            //         let nodeObj = {
+            //             id: Date.now(),
+            //             rStatus: 3,
+            //             fileList: [],
+            //             rId: res.data.id,
+            //             status: 1,
+            //         }
 
-                    return
-                }
+            //         res.data.nodeList.push(nodeObj)
 
-                this.beforeRid = nodeObj.id
-                this.afterRid = nodeObj.id
-
-                this.beforePhoto = nodeObj.fileList?.filter(t => {
-                    t.url = this.imgUrl + t.fileUrl
-                    return t.type == 1 && t.remark == 'before'
-                })
-                this.beforeVideo = nodeObj.fileList?.filter(t => {
-                    t.url = this.imgUrl + t.fileUrl
-                    return t.type == 2 && t.remark == 'before'
-                })
-
-                this.afterPhoto = nodeObj.fileList?.filter(t => {
-                    t.url = this.imgUrl + t.fileUrl
-                    return t.type == 1 && t.remark == 'after'
-                })
-                this.afterVideo = nodeObj.fileList?.filter(t => {
-                    t.url = this.imgUrl + t.fileUrl
-                    return t.type == 2 && t.remark == 'after'
-                })
+            //         //如果没有节点 需要添加节点
+            //         addNode(nodeObj)
 
 
-                // 处理照片
-                // let beforeObj = res.data.nodeList.find(t => t.rStatus == 0)
-                // let afterObj = res.data.nodeList.find(t => t.rStatus == 1)
-                // this.beforeRid = beforeObj?.id
-                // this.afterRid = afterObj?.id
+            //         this.beforeRid = nodeObj.id
+            //         this.afterRid = nodeObj.id
 
-                // if (beforeObj && beforeObj.fileList && beforeObj.fileList.length > 0) {
-                //     this.beforePhoto = beforeObj.fileList.filter(t => {
-                //         t.url = this.imgUrl + t.fileUrl
-                //         return t.type == 1
-                //     })
-                //     this.beforeVideo = beforeObj.fileList.filter(t => {
-                //         t.url = this.imgUrl + t.fileUrl
-                //         return t.type == 2
-                //     })
-                // }
+            //         return
+            //     }
 
-                // if (afterObj.fileList && afterObj.fileList.length > 0) {
+            //     this.beforeRid = nodeObj.id
+            //     this.afterRid = nodeObj.id
 
-                //     this.afterPhoto = afterObj.fileList.filter(t => {
-                //         t.url = this.imgUrl + t.fileUrl
-                //         return t.type == 1
-                //     })
-                //     this.afterVideo = afterObj.fileList.filter(t => {
-                //         t.url = this.imgUrl + t.fileUrl
-                //         return t.type == 2
-                //     })
+            //     this.beforePhoto = nodeObj.fileList?.filter(t => {
+            //         t.url = this.imgUrl + t.fileUrl
+            //         return t.type == 1 && t.remark == 'before'
+            //     })
+            //     this.beforeVideo = nodeObj.fileList?.filter(t => {
+            //         t.url = this.imgUrl + t.fileUrl
+            //         return t.type == 2 && t.remark == 'before'
+            //     })
 
-                // }
+            //     this.afterPhoto = nodeObj.fileList?.filter(t => {
+            //         t.url = this.imgUrl + t.fileUrl
+            //         return t.type == 1 && t.remark == 'after'
+            //     })
+            //     this.afterVideo = nodeObj.fileList?.filter(t => {
+            //         t.url = this.imgUrl + t.fileUrl
+            //         return t.type == 2 && t.remark == 'after'
+            //     })
 
 
-            } else {
+            //     // 处理照片
+            //     // let beforeObj = res.data.nodeList.find(t => t.rStatus == 0)
+            //     // let afterObj = res.data.nodeList.find(t => t.rStatus == 1)
+            //     // this.beforeRid = beforeObj?.id
+            //     // this.afterRid = afterObj?.id
 
-                let nodeObj = {
-                    id: Date.now(),
-                    rStatus: 3,
-                    fileList: [],
-                    rId: res.data.id,
-                    status: 1,
-                }
+            //     // if (beforeObj && beforeObj.fileList && beforeObj.fileList.length > 0) {
+            //     //     this.beforePhoto = beforeObj.fileList.filter(t => {
+            //     //         t.url = this.imgUrl + t.fileUrl
+            //     //         return t.type == 1
+            //     //     })
+            //     //     this.beforeVideo = beforeObj.fileList.filter(t => {
+            //     //         t.url = this.imgUrl + t.fileUrl
+            //     //         return t.type == 2
+            //     //     })
+            //     // }
 
-                //如果没有节点 需要添加节点
-                addNode(nodeObj)
-                res.data.nodeList = [
-                    nodeObj
-                ]
+            //     // if (afterObj.fileList && afterObj.fileList.length > 0) {
 
-                this.beforeRid = nodeObj.id
-                this.afterRid = nodeObj.id
-            }
+            //     //     this.afterPhoto = afterObj.fileList.filter(t => {
+            //     //         t.url = this.imgUrl + t.fileUrl
+            //     //         return t.type == 1
+            //     //     })
+            //     //     this.afterVideo = afterObj.fileList.filter(t => {
+            //     //         t.url = this.imgUrl + t.fileUrl
+            //     //         return t.type == 2
+            //     //     })
+
+            //     // }
+
+
+            // } else {
+
+            //     let nodeObj = {
+            //         id: Date.now(),
+            //         rStatus: 3,
+            //         fileList: [],
+            //         rId: res.data.id,
+            //         status: 1,
+            //     }
+
+            //     //如果没有节点 需要添加节点
+            //     addNode(nodeObj)
+            //     res.data.nodeList = [
+            //         nodeObj
+            //     ]
+
+            //     this.beforeRid = nodeObj.id
+            //     this.afterRid = nodeObj.id
+            // }
 
 
             // 根据状态去排序

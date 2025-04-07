@@ -818,8 +818,8 @@ export default {
         },
         async getDptData() {
             // const res = await getDeptList({ parentId: 100, status: 0 })
-            const new_res = await getDicts('company_type')
-            this.companyTypeList = new_res.data
+            const res = await getDeptList({ parentId: 100, status: 0 });
+            this.companyTypeList = res.data;
         },
         // 传的值是筛选数据 只做筛选
         async getData(propsObj) {

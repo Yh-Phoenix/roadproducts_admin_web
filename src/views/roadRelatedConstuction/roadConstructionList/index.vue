@@ -331,9 +331,34 @@ export default {
         n.userId ? this.formInline.userId = n.userId:this.formInline.userId = null
         this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
         this.formInline.createBy = n.createBy || undefined
-        this.formInline.timeType = n.timeType || undefined
         this.formInline.optReturn = n.optReturn || undefined
-        if(n.timeType == 'CUSTOM') this.formInline.establishDate = [moment(n.startTime).format('yyyy-MM-DD HH:mm:ss'), moment(n.endTime).format('yyyy-MM-DD HH:mm:ss')]
+        // 非我的工作跳转
+        if(!n.isRoad){
+          this.formInline.timeType = n.timeType || undefined
+          if(n.timeType == 'CUSTOM') this.formInline.establishDate = [moment(n.startTime).format('yyyy-MM-DD HH:mm:ss'), moment(n.endTime).format('yyyy-MM-DD HH:mm:ss')]
+        // 我的工作跳转
+        }else{
+          switch (n.timeType) {
+            case 'MONTH':
+              let firstDayOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+              let lastDayOfMonth = new Date();
+              this.formInline.updateStartTime = moment(firstDayOfMonth).format('yyyy-MM-DD 00:00:00')
+              this.formInline.updateEndTime= moment(lastDayOfMonth).format('yyyy-MM-DD HH:mm:ss')
+              break;
+              case 'YEAR':
+              let firstDayOfYear = new Date(new Date().getFullYear(), 0, 1);
+              let lastDayOfYear = new Date();
+              this.formInline.updateStartTime = moment(firstDayOfYear).format('yyyy-MM-DD 00:00:00')
+              this.formInline.updateEndTime= moment(lastDayOfYear).format('yyyy-MM-DD HH:mm:ss')
+              break;
+              case 'CUSTOM':
+              this.formInline.updateStartTime = moment(n.startTime).format('yyyy-MM-DD HH:mm:ss')
+              this.formInline.updateEndTime= moment(n.endTime).format('yyyy-MM-DD HH:mm:ss')
+              break;
+            default:
+              break;
+          }
+        }
         this.isMyView = true
         // 如果已经发送请求了 就不需要再发一次
         !this.table.loading && this.getData()
@@ -667,7 +692,12 @@ export default {
         name: row.fileName,
         attachId: row.id,
       };
-      this.licenseForm.data[row.Index].imgsList.push(obj);
+      if(this.licenseForm.data[row.Index].imgsList){
+        this.licenseForm.data[row.Index].imgsList.push(obj);
+      }else{
+        this.licenseForm.data[row.Index].imgsList = []
+        this.licenseForm.data[row.Index].imgsList.push(obj);
+      }
     },
     _returnResDel(items) {
       const obj = {
@@ -697,7 +727,7 @@ export default {
         item.constructStartTime = moment(item.date[0]).format("YYYY-MM-DD")
         item.constructEndTime = moment(item.date[1]).format("YYYY-MM-DD")
       })
-
+      
       const res = await materialSubmit({licenseList:this.licenseForm.data,businessId:this.businessId,status})
       if (res.code == 200) {
         this.$message.success('提交成功！')
@@ -1076,6 +1106,8 @@ export default {
     },
     resetForm(formName) {
       this.$refs[formName].resetFields();
+      this.formInline.updateStartTime = null
+      this.formInline.updateEndTime = null
       this.formInline.timeType = "MONTH"
       this.table.page.currentPage = 1;
       this.table.page.pageSize = 10;

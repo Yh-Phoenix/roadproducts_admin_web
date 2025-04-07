@@ -198,7 +198,7 @@
       <div>
         <!-- showFooter :footerMethod="footerMethod" -->
         <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
-          highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" :pager-config="table.page"
+          highlight-hover-row stripe border max-height="700" 
           :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
 
           <template #checkbox="{ row }" v-if="$store.state.user.userInfo.admin">
@@ -322,8 +322,17 @@
             {{ row.isMendData == 0 ? '是' : row.isMendData == 1 ? '否' : '-' }}
           </template>
 
-
         </vxe-grid>
+        <VxePager
+          align="left"
+          background
+          :loading="table.loading"
+          :current-page="table.page.currentPage"
+          :page-size="table.page.pageSize"
+          :total="table.page.total"
+          :layouts="['Sizes','PrevPage', 'JumpNumber', 'NextPage', 'FullJump',  'Total']"
+          @page-change="handlePageChange">
+        </VxePager>
 
         <!-- 发票弹窗 -->
         <el-dialog :title="'新增发票'" width="550px" :visible.sync="dialogFormVisible">
@@ -763,7 +772,7 @@ export default {
 
   dicts: ['source_type'],
 
-  components: { VideoPreview, upload,uploadfile, ParamsCard, MonthReport, Daily, ClearDetailed },
+  components: { VideoPreview, upload,uploadfile, ParamsCard, MonthReport, Daily, ClearDetailed},
   name: 'Query',
   watch: {
     // 'formInline.timeType': {

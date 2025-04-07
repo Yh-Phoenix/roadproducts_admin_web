@@ -143,6 +143,7 @@
 
             </div>
           </ancillary-facilities-list>
+
           <other-list :list="typeList[6].children || ''" ref="other" :search="formInline"
             v-if="formInline.roadTypeCode == '其他'">
             <div class="divider-line">
@@ -168,6 +169,7 @@ import bridgeList from "./components/bridgeList/list.vue";
 import culvertPassageList from "./components/culvertPassageList/list.vue";
 import ancillaryFacilitiesList from "./components/ancillaryFacilitiesList/list.vue";
 import otherList from "./components/otherList/list.vue";
+
 export default {
   name: "maintainRecordsList",
   components: {
@@ -333,7 +335,7 @@ export default {
     // 获取路产类型
     async getRoadType() {
       let { data } = await reqRoadTypeTreeList({})
-      // console.log(data);
+      console.log(data,'@@@@');
       this.typeList = data[0].children
       // console.log(this.typeList);
     },

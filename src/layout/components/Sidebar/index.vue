@@ -58,9 +58,9 @@ export default {
 
             arr = this.sidebarRouters.map(t => {
                 // 如果是值班人员账号 就隐藏调度任务查询列表
-                if (t.children && t.children[0] && t.children[0].name == "OrderQuery") {
-                    t.hidden = !unDutyPersonnel
-                }
+                // if (t.children && t.children[0] && t.children[0].name == "OrderQuery") {
+                //     t.hidden = !unDutyPersonnel
+                // }
 
                 // 然后显示调度任务列表
                 if (t.children && t.children[0] && t.children[0].name == "OrderManagement") {

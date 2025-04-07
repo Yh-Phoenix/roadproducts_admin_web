@@ -158,8 +158,7 @@
       </div>
       <!-- 表格数据 -->
       <div>
-        <vxe-grid highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-          :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
+        <vxe-grid highlight-hover-row stripe border max-height="700"  :loading="table.loading" :columns="columns" :data="table.datas"
           @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
           @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
           <template #endMileage="{ row }">
@@ -207,6 +206,16 @@
             <!-- {{ row.patrolDate }} -->
           </template>
         </vxe-grid>
+        <VxePager
+          align="left"
+          background
+          :loading="table.loading"
+          :current-page="table.page.currentPage"
+          :page-size="table.page.pageSize"
+          :total="table.page.total"
+          :layouts="['Sizes','PrevPage', 'JumpNumber', 'NextPage', 'FullJump',  'Total']"
+          @page-change="handlePageChange">
+        </VxePager>
       </div>
       <!--  -->
       <template v-if="isVideoPreview">

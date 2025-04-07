@@ -163,6 +163,8 @@ export default {
           t.type = 4
         }else if(t.businessType == 'LP_ACCEPTANCE_CODE'){
           t.type = 5
+        }else if(t.businessType == 'SL_DSH'){
+          t.type = 6
         }
       })
 

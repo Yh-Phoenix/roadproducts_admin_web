@@ -33,7 +33,7 @@
         <el-row style="margin-bottom: 10px;">
             <el-button @click="getData()" type="primary">查询</el-button>
                     <el-button @click="resetForm('formInline')" >重置</el-button>
-            <el-button @click="showDialog(undefined)" type="primary" v-if="$route.query.companyId!=100">新增</el-button>
+            <el-button @click="showDialog(undefined)" type="primary" v-if="$route.query.companyId!=100 && ($route.query.status != 1 || $route.query.status != '1')">新增</el-button>
             <el-button  @click="handleExport" type="primary">导出</el-button>
         </el-row>
    
@@ -42,7 +42,7 @@
 
             <template #option="{ row }">
                 <el-button type="text" @click="showDialog(row)">修改</el-button>
-                <el-button type="text" @click="delPointHoliday(row)">删除</el-button>
+                <el-button type="text" @click="delPointHoliday(row)" v-if="$route.query.status != 1 || $route.query.status != '1'">删除</el-button>
             </template>
 
         </vxe-grid>
@@ -223,7 +223,7 @@ export default {
     },
 
     mounted() {
-
+        
         this.getData()
     },
 

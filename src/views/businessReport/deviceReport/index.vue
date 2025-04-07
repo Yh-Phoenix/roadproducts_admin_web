@@ -202,11 +202,11 @@ export default {
         this.table.loading = true;
         const res = await getDeptListByOurSelf({ deptId: value.row.companyId, status: 0 });
         this.companyType = res.data[0].parentId
-        if (this.companyType == 10137) {
-          this.formInline.companyType = 2
-        } else {
-          this.formInline.companyType = 1
-        }
+        // if (this.companyType == 10137) {
+        //   this.formInline.companyType = 2
+        // } else {
+        //   this.formInline.companyType = 1
+        // }
         this.formInline.companyId = value.row.companyId
         const res1 = await getDeptList({ parentId: this.companyType, status: 0 });
         this.depList = res1.data;
@@ -480,11 +480,11 @@ export default {
         this.formInline.companyId = null
         this.formInline.deptId = null
         if (typeof (value) == 'number') {
-          if (value == 102) {
-            this.formInline.companyType = 2
-          } else {
-            this.formInline.companyType = 1
-          }
+          // if (value == 102) {
+          //   this.formInline.companyType = 2
+          // } else {
+          //   this.formInline.companyType = 1
+          // }
           const res = await getDeptList({ parentId: value, status: 0 });
           this.depList = res.data;
           this.departList = []

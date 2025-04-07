@@ -167,14 +167,16 @@
           <template #fileType>
             <span>行政许可决定书</span>
           </template>
-
+          <template #fileName="{ row }">
+            <span v-if="row.licenseAttachList && row.licenseAttachList.length>0">{{ row.licenseAttachList[0].fileName || '' }}</span>
+          </template>
           <template #materialsRemark="{ row }">
             <el-input v-if="edit" v-model="row.remark" placeholder="请输入"></el-input>
             <span v-if="info">{{ row.remark }}</span>
           </template>
 
           <template #option="{ row }">
-            <el-button type="success" @click="handleDown(row)">下载 </el-button>
+            <el-button type="success" @click="handleDown(row,'licenseAttachList')">下载 </el-button>
             <el-button type="primary" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
               v-if="['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览
             </el-button>
@@ -544,7 +546,8 @@ export default {
         },
         {
           title: "材料名称",
-          field: "fileName",
+          // field: "fileName",
+          slots: { default: "fileName" },
           align: "center",
           width: 500
         },
@@ -816,6 +819,7 @@ export default {
           {
             title: "材料名称",
             field: "fileName",
+            // slots: { default: "fileName" },
             align: "center",
             width: 500
           },
@@ -1202,8 +1206,12 @@ export default {
       // 关闭输出流
       newWin.document.close()
     },
-    async handleDown(data) {
-      this.downloadGet(`/roadProducts/attach/download/count/${data.id}`, data.fileName)
+    async handleDown(data,type) {
+      if(type == 'licenseAttachList'){
+        this.downloadGet(`/roadProducts/attach/download/count/${data.license}`, data.licenseAttachList[0]?data.licenseAttachList[0].fileName:'文件')
+      }else{
+        this.downloadGet(`/roadProducts/attach/download/count/${data.id}`, data.fileName)
+      }
       this.$set(data, 'downloadCount', Number(data.downloadCount) + 1)
       // const res = await downloadFile(data.id)
       // const self = this

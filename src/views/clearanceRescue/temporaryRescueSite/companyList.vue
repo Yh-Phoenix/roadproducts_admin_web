@@ -40,6 +40,7 @@
 <script>
 import { listCompanyHoliday, submitCompanyHoliday,listRescuePointHoliday } from "./api.js"
 import { deepClone } from '@/utils/utils.js'
+import { status } from "nprogress";
 import { mapState } from 'vuex'
 export default {
     name: 'CompanyList',
@@ -221,7 +222,8 @@ export default {
                     companyId: row.companyId,
                     companyName: row.companyName,
                     name: this.$route.query.name,
-                    year:this.$route.query.year
+                    year:this.$route.query.year,
+                    status:row.status
                 }
             })
         },

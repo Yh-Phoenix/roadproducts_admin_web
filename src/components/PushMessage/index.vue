@@ -172,6 +172,15 @@ export default {
                     }
                 })
             }
+            if(data.type ==6){
+                router.push({
+                    path: `/roadRelatedConstuction/roadConstructionDetails`,
+                    query: {
+                        id: data.businessId,
+                        type:'edit'
+                    }
+                })
+            }
 
             // 读完消息后去掉
             store.commit('delPushMessageList', data.id)
