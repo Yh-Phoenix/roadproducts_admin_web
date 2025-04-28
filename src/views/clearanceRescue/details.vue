@@ -38,8 +38,8 @@
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.direction">{{ detailInfo.section }}{{ detailInfo.locationKm
-              ?
-              'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
+                        ?
+                        'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
                     </div>
                   </el-col>
                   <!-- 互通匝道 -->
@@ -47,7 +47,8 @@
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.interflowDesc">{{ detailInfo.interflowDesc }}{{
-              detailInfo.locationKm ? 'K' + detailInfo.locationKm:'' + '+' + detailInfo.locationM?detailInfo.locationM : '' }}</div>
+                        detailInfo.locationKm ? 'K' + detailInfo.locationKm : '' + '+' +
+                          detailInfo.locationM ? detailInfo.locationM : '' }}</div>
                     </div>
                   </el-col>
                   <el-col :span="12" v-if="detailInfo.roadSectionType == 2">
@@ -61,8 +62,9 @@
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.linkDesc">{{ detailInfo.linkDesc }}{{ detailInfo.locationKm
-              ?
-              'K' + detailInfo.locationKm?detailInfo.locationKm:'' + '+' + detailInfo.locationM?detailInfo.locationM:'' : '' }}</div>
+                        ?
+                        'K' + detailInfo.locationKm ? detailInfo.locationKm : '' + '+' +
+                          detailInfo.locationM ? detailInfo.locationM : '' : '' }}</div>
                     </div>
                   </el-col>
                   <!-- 其他 -->
@@ -70,8 +72,8 @@
                     <div class="tb_item">
                       <div class="left">清障位置:</div>
                       <div class="right" :title="detailInfo.direction">{{ detailInfo.direction }}{{
-              detailInfo.locationKm
-                ? 'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
+                        detailInfo.locationKm
+                          ? 'K' + detailInfo.locationKm + '+' + detailInfo.locationM : '' }}</div>
                     </div>
                   </el-col>
                   <!-- <el-col :span="12">
@@ -134,8 +136,8 @@
                           <div class="b_t_b_car"
                             v-if="detailInfo.rescueCostList && detailInfo.rescueCostList.length > 0 && detailInfo.rescueCostList[0].jycTypeName"
                             :title="detailInfo.rescueCostList[0].jycTypeName">{{
-              detailInfo.rescueCostList[0].jycTypeName
-            }}</div>
+                              detailInfo.rescueCostList[0].jycTypeName
+                            }}</div>
                         </div>
                       </div>
                     </div>
@@ -146,7 +148,7 @@
                     <div class="tb_item">
                       <div class="left">出发延误时间说明:</div>
                       <div class="right" :title="detailInfo.departureDelayTimeDesc">{{ detailInfo.departureDelayTimeDesc
-                        }}</div>
+                      }}</div>
                     </div>
                   </el-col>
                 </el-row>
@@ -285,7 +287,8 @@
         v-if="detailInfo.rescueType != 2 && (!edit || !detailInfo.isDelayedRescue || detailInfo.isDelayedRescue == 0)">
         <div class="title">流程进度</div>
         <!-- 基础信息 -->
-        <div style="padding: 0 20px 20px 20px;" v-if="$route.query.id && (!detailInfo.rescueCostList || detailInfo.rescueCostList.length == 0)">
+        <div style="padding: 0 20px 20px 20px;"
+          v-if="$route.query.id && (!detailInfo.rescueCostList || detailInfo.rescueCostList.length == 0)">
           <div class="l_title" style="width: 96px;">基础信息</div>
           <table class="el-table" border>
             <thead>
@@ -313,14 +316,14 @@
                 <td class='center'>{{ detailInfo.collectionMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.totalMileage || '-' }}</td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
-              detailInfo.rescueCostList[0].trailerMileage) || '-'
-                  }}</td>
+                  detailInfo.rescueCostList[0].trailerMileage) || '-'
+                }}</td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
-              detailInfo.rescueCostList[0].exceedingKm) || '-' }}
+                  detailInfo.rescueCostList[0].exceedingKm) || '-' }}
                 </td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
-              detailInfo.rescueCostList[0].weatherTypeName) ||
-              '-' }}</td>
+                  detailInfo.rescueCostList[0].weatherTypeName) ||
+                  '-' }}</td>
                 <td class='center'> {{ detailInfo.isRefuel == '1' ? detailInfo.refuel + '升' : '0' }}</td>
                 <td class='center'>{{ detailInfo.tollFee || 0 }}</td>
               </tr>
@@ -557,14 +560,14 @@
                 <td class='center'>{{ detailInfo.collectionMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.totalMileage || '-' }}</td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
-              detailInfo.rescueCostList[0].trailerMileage) || '-'
-                  }}</td>
+                  detailInfo.rescueCostList[0].trailerMileage) || '-'
+                }}</td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
-              detailInfo.rescueCostList[0].exceedingKm) || '-' }}
+                  detailInfo.rescueCostList[0].exceedingKm) || '-' }}
                 </td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
-              detailInfo.rescueCostList[0].weatherTypeName) ||
-              '-' }}</td>
+                  detailInfo.rescueCostList[0].weatherTypeName) ||
+                  '-' }}</td>
                 <td class='center'> {{ detailInfo.isRefuel == '1' ? detailInfo.refuel + '升' : '0' }}</td>
                 <td class='center'>{{ detailInfo.tollFee || 0 }}</td>
               </tr>
@@ -589,7 +592,9 @@
             <tbody>
               <tr v-if="detailInfo.id" v-for="(r, i) in detailInfo.rescueCostList" :key="r.id">
                 <td class='center'>{{ r.carOwnerPlate || '-' }}</td>
-                <td class='center'>{{ detailInfo.rescueVehicleList.find(item => item.rescuedWreckerNumber == r.carOwnerPlate)?detailInfo.rescueVehicleList.find(item => item.rescuedWreckerNumber == r.carOwnerPlate).consignmentLocation: '-' }}</td>
+                <td class='center'>{{detailInfo.rescueVehicleList.find(item => item.rescuedWreckerNumber ==
+                  r.carOwnerPlate) ? detailInfo.rescueVehicleList.find(item => item.rescuedWreckerNumber ==
+                    r.carOwnerPlate).consignmentLocation : '-'}}</td>
                 <td class='center'>{{ r.baseCost || '-' }}</td>
                 <td class='center'>{{ r.otherService || '-' }}</td>
                 <td class='center'>{{ r.otherCost || '-' }}</td>
@@ -706,7 +711,7 @@
             </el-table-column>
             <el-table-column prop="systemMsg" label="审核意见" width="450" align="left">
             </el-table-column>
-            <el-table-column prop="processTime" label="提交时间" align="center">
+            <el-table-column prop="processTime" label="审核时间" align="center">
             </el-table-column>
           </el-table>
         </div>
@@ -722,7 +727,7 @@
             </el-table-column>
             <el-table-column prop="returnReason" label="回退原因" align="left">
             </el-table-column>
-            <el-table-column prop="createTime" label="提交时间" align="center">
+            <el-table-column prop="createTime" label="审核时间" align="center">
             </el-table-column>
           </el-table>
         </div>
@@ -757,7 +762,7 @@
         </div>
       </div> -->
       <!-- 异议评价列表 -->
-      <div class="title_wrap" style="margin-top: 25px;" v-if=" appealFeedback && appealFeedback.length>0">
+      <div class="title_wrap" style="margin-top: 25px;" v-if="appealFeedback && appealFeedback.length > 0">
         <div class="title">异议评价回复</div>
         <div style="padding: 0 20px 20px 20px;">
           <el-table border :data="appealFeedback" style="width: 100%" :header-cell-style="{ 'text-align': 'center' }">
@@ -769,15 +774,16 @@
             </el-table-column>
             <el-table-column prop="phone" label="联系电话" align="center">
             </el-table-column>
-            <el-table-column  label="数据来源" align="center">
+            <el-table-column label="数据来源" align="center">
               <template slot-scope="scope">
-                <div>{{ scope.row.sourceType == 1? '用户填报':'客服填报' }}</div>
+                <div>{{ scope.row.sourceType == 1 ? '用户填报' : '客服填报' }}</div>
               </template>
             </el-table-column>
-            <el-table-column  label="回复内容" align="center">
+            <el-table-column label="回复内容" align="center">
               <template slot-scope="scope">
-                <div v-if="scope.row.status ==1">{{ scope.row.replyContent }}</div>
-                <el-input v-model="scope.row.replyContent" placeholder="请输入内容" v-if="scope.row.status ==0" type="textarea" @input="changeReply" @focus="getReplyId(scope.row.id)"></el-input>
+                <div v-if="scope.row.status == 1">{{ scope.row.replyContent }}</div>
+                <el-input v-model="scope.row.replyContent" placeholder="请输入内容" v-if="scope.row.status == 0"
+                  type="textarea" @input="changeReply" @focus="getReplyId(scope.row.id)"></el-input>
               </template>
             </el-table-column>
             <el-table-column prop="evaluateScore" label="评估分数" align="center">
@@ -864,6 +870,140 @@
           </el-row>
         </div>
       </div>
+      <!-- 超时审核 -->
+      <div class="shenpi" v-if="overTimeAudit || isDetailShowOver">
+        <div class="title">超时审核</div>
+        <div class="tabs">
+          <div class="tab_item" @click="tabClick(item)"
+            :style="{ color: activeName == item.id ? '#fff' : undefined, backgroundColor: activeName == item.id ? '#02a7f0' : !item.isClick ? '#d2cece' : '#fff' }"
+            v-for="(item, i) in tabsList" :key="item.id">
+            {{
+              item.label }}</div>
+        </div>
+        <!-- 出发超时 -->
+        <div class="shenpi-item" v-if="activeName == 'start'">
+          <div>
+            <div style="margin-bottom:20px;"> 超时原因：<span style="margin-left: 20px;">{{detailInfo.nodeList ?
+              detailInfo.nodeList.find(i => i.rStatus ==
+                1).timeoutReason : ''
+            }}</span></div>
+            <div style="display: flex; ">
+              <div style="margin-bottom:20px;">证明材料：</div>
+              <div class="fileName" v-for="(item, index) in detailInfo.departureTimeoutAttachList" :key="index"
+                @click="openVisabled(item)">{{ item.fileName || '' }}</div>
+            </div>
+          </div>
+          <div style="padding: 20px 20px 20px 0;" v-if="detailInfo.departureReviewRecordList && detailInfo.departureReviewRecordList.length>0">
+            <el-table border :data="detailInfo.departureReviewRecordList" style="width: 100%"
+              :header-cell-style="{ 'text-align': 'center' }">
+              <el-table-column prop="userName" label="审核人员" align="center" width="160">
+              </el-table-column>
+              <el-table-column prop="processStatus" label="审核状态" align="center" width="160">
+              </el-table-column>
+              <el-table-column prop="systemMsg" label="审核意见" width="450" align="left">
+              </el-table-column>
+              <el-table-column prop="processTime" label="审核时间" align="center">
+              </el-table-column>
+            </el-table>
+          </div>
+          <div v-if="overTimeAudit &&  detailInfo.departureReviewStatus == 1">
+            审核结果：
+            <template>
+              <el-button style="margin-left:20px" size="small" v-for="(item, index) in startStatusList" :key="index"
+                @click="handleStartType(item.type)"
+                :type="item.type == startObj.departureReviewStatus ? 'primary' : ''">{{ item.title
+                }}</el-button>
+            </template>
+          </div>
+
+          <div style="margin-top:20px;display: flex;" v-if="overTimeAudit &&  detailInfo.departureReviewStatus == 1">
+            <div style="flex-shrink: 0;margin-right: 20px;"> 审核意见：</div>
+            <el-input required type="textarea" :rows="2" placeholder="请输入内容" v-model="startObj.departureReviewComment">
+            </el-input>
+          </div>
+        </div>
+        <!-- 到达超时 -->
+        <div class="shenpi-item" v-if="activeName == 'arrive'">
+          <div>
+            <div style="margin-bottom:20px;"> 超时原因：<span style="margin-left: 20px;">{{
+              detailInfo.nodeList ? detailInfo.nodeList.find(i => i.rStatus == 2).timeoutReason : ''}}</span></div>
+            <div style="display: flex; ">
+              <div style="margin-bottom:20px;">证明材料：</div>
+              <div class="fileName" v-for="(item, index) in detailInfo.arrivalTimeoutAttachList" :key="index"
+                @click="openVisabled(item)">{{ item.fileName || '' }}</div>
+            </div>
+          </div>
+          <div style="padding: 20px 20px 20px 0;" v-if="detailInfo.arrivalReviewRecordList && detailInfo.arrivalReviewRecordList.length>0">
+            <el-table border :data="detailInfo.arrivalReviewRecordList" style="width: 100%"
+              :header-cell-style="{ 'text-align': 'center' }">
+              <el-table-column prop="userName" label="审核人员" align="center" width="160">
+              </el-table-column>
+              <el-table-column prop="processStatus" label="审核状态" align="center" width="160">
+              </el-table-column>
+              <el-table-column prop="systemMsg" label="审核意见" width="450" align="left">
+              </el-table-column>
+              <el-table-column prop="processTime" label="审核时间" align="center">
+              </el-table-column>
+            </el-table>
+          </div>
+          <div v-if="overTimeAudit &&  detailInfo.arrivalReviewStatus == 1">
+            审核结果：
+            <template>
+              <el-button style="margin-left:20px" size="small" v-for="(item, index) in startStatusList" :key="index"
+                @click="handleArriveType(item.type)"
+                :type="item.type == arriveOverObj.arrivalReviewStatus ? 'primary' : ''">{{ item.title
+                }}</el-button>
+            </template>
+          </div>
+
+          <div style="margin-top:20px;display: flex;" v-if="overTimeAudit &&  detailInfo.arrivalReviewStatus == 1">
+            <div style="flex-shrink: 0;margin-right: 20px;"> 审核意见：</div>
+            <el-input required type="textarea" :rows="2" placeholder="请输入内容"
+              v-model="arriveOverObj.arrivalReviewComment">
+            </el-input>
+          </div>
+        </div>
+        <!-- 补录审核 -->
+        <div class="shenpi-item" v-if="activeName == 'record'">
+          <div>
+            <div style="display: flex; ">
+              <div style="margin-bottom:20px;">证明材料：</div>
+              <div class="fileName" v-for="(item, index) in detailInfo.mendDataAttachList" :key="index"
+                @click="openVisabled(item)">{{ item.fileName || '' }}</div>
+            </div>
+          </div>
+          <div style="padding:20px 20px 20px 0;" v-if="detailInfo.mendDataReviewRecordList && detailInfo.mendDataReviewRecordList.length>0">
+            <el-table border :data="detailInfo.mendDataReviewRecordList" style="width: 100%"
+              :header-cell-style="{ 'text-align': 'center' }">
+              <el-table-column prop="userName" label="审核人员" align="center" width="160">
+              </el-table-column>
+              <el-table-column prop="processStatus" label="审核状态" align="center" width="160">
+              </el-table-column>
+              <el-table-column prop="systemMsg" label="审核意见" width="450" align="left">
+              </el-table-column>
+              <el-table-column prop="processTime" label="审核时间" align="center">
+              </el-table-column>
+            </el-table>
+          </div>
+          <div v-if="overTimeAudit &&  detailInfo.mendDataReviewStatus == 1">
+            审核结果：
+            <template>
+              <el-button style="margin-left:20px" size="small" v-for="(item, index) in startStatusList" :key="index"
+                @click="handleRecordType(item.type)"
+                :type="item.type == recordObj.mendDataReviewStatus ? 'primary' : ''">{{ item.title
+                }}</el-button>
+            </template>
+          </div>
+
+          <div style="margin-top:20px;display: flex;" v-if="overTimeAudit &&  detailInfo.mendDataReviewStatus == 1                               ">
+            <div style="flex-shrink: 0;margin-right: 20px;"> 审核意见：</div>
+            <el-input required type="textarea" :rows="2" placeholder="请输入内容" v-model="recordObj.mendDataReviewComment">
+            </el-input>
+          </div>
+        </div>
+      </div>
+
+
 
       <div class="shenpi" v-if="edit || info">
         <div class="title">工单审核</div>
@@ -871,7 +1011,7 @@
           <div v-if="edit">
             审核结果：
             <template>
-              <el-button style="margin-left:20px" size="small" v-for="( item, index ) in statusList " :key="index"
+              <el-button style="margin-left:20px" size="small" v-for="(item, index) in statusList" :key="index"
                 @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title
                 }}</el-button>
             </template>
@@ -884,6 +1024,7 @@
           </div>
           <div v-if="info">
             {{ detailInfo.status < 6 ? '清障结果：' : '审核结果：' }} {{ detailInfo.statusName }} </div>
+              <div v-if="info && detailInfo.approvalSubmitTime">工单审核提交时间:{{ detailInfo.approvalSubmitTime }}</div>
               <div style="margin-top:20px;display: flex;" v-if="info && detailInfo.status > 6">
                 审核意见：
                 {{ detailInfo.spyj }}
@@ -917,6 +1058,7 @@
         <div class="btn">
           <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
           <el-button @click="handleHF" type="primary" v-if="hf == 1">回访提交</el-button>
+          <el-button @click="handleAudit" type="primary" v-if="overTimeAudit">审核</el-button>
           <el-button @click="handleAppeal" type="primary" v-if="$route.query.type == 'yy'">异议回复提交</el-button>
           <el-button @click="goBack">返回</el-button>
         </div>
@@ -929,21 +1071,50 @@
       <template v-if="isVideoPreview">
         <video-preview :type="1" :show.sync="isVideoPreview" :videoMap='videoMap'></video-preview>
       </template>
+
+      <!-- 展示印证材料 -->
+      <el-dialog :visible.sync="Visible" width="70%" class="material">
+        <div :style="{ height: '100%', overflow: 'auto' }">
+          <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(materialUrl.split('.')[1])"
+            :src="materialUrl" style="height: auto;" />
+          <vue-office-excel id="print-hz"
+            v-if="materialUrl.split('.')[1] == 'xlsx' || materialUrl.split('.')[1] == 'xls'" :src="materialUrl"
+            style="height: 100%;" />
+          <div v-if="['jpg', 'jpeg', 'png'].includes(materialUrl.split('.')[1])"
+            style="display: flex;justify-content: center;align-items: center;">
+            <el-image style="width: 400px; height: 400px;" :src="materialUrl" :preview-src-list="[materialUrl]">
+            </el-image>
+          </div>
+          <iframe :src="materialUrl" frameborder="0" style="width: 100%; height: 100%;"
+            v-if="materialUrl.split('.')[1] == 'pdf'"></iframe>
+        </div>
+      </el-dialog>
     </div>
+
 </template>
 
 <script>
 import moment from "moment";
+//引入VueOfficeDocx组件
+import VueOfficeDocx from '@vue-office/docx'
+//引入相关样式
+import '@vue-office/docx/lib/index.css'
+//引入VueOfficeExcel组件
+import VueOfficeExcel from '@vue-office/excel'
+//引入相关样式
+import '@vue-office/excel/lib/index.css'
 import { getDictList } from '@/api/common.js'
-import { editAttachment, getInfo, clearanceRescue_v1Edit, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo, submitFeedback } from '@/api/clearanceRescue/index.js'
+import { editAttachment, getInfo, clearanceRescue_v1Edit, editHF, editInvoice, fallbackInformation, getIddnfoByParentId, invoiceInfo, submitFeedback, auditStart, auditArrive, auditRecord } from '@/api/clearanceRescue/index.js'
 const VideoPreview = () => import("@/components/VideoPreview/VideoPreview");
 import upload from "@/components/upload/upload";
 import { searchStory } from "@/api/home.js";
 
 export default {
-  components: { VideoPreview, upload },
+  components: { VideoPreview, upload,VueOfficeDocx, VueOfficeExcel },
   data() {
     return {
+      materialUrl: '',
+      Visible: false,
       hasTrack: false,//判断车辆是否有轨迹
       //<发票操作>
       // 车牌列表
@@ -966,9 +1137,9 @@ export default {
       filesList: [],
       // 用来存储详情
       invoiceParam: {},
-      replyItem:{
-        content:null,
-        id:null
+      replyItem: {
+        content: null,
+        id: null
       },//异议回复对象
       rules: {
         bRescueLicensePlate: [{ required: true, message: "请输入车牌号", trigger: "blur" }],
@@ -1017,6 +1188,24 @@ export default {
         },
 
       ],
+      tabsList: [
+        {
+          label: '出发超时',
+          id: 'start',
+          isClick: false
+        },
+        {
+          label: '到达超时',
+          id: 'arrive',
+          isClick: false
+        },
+        {
+          label: '补录',
+          id: 'record',
+          isClick: false
+        },
+      ],//超时审核tab页
+      activeName: 'start',
       tableData: [],
       //<发票操作/>
 
@@ -1040,10 +1229,37 @@ export default {
       hf: '',
       edit: false,
       info: false,
+      overTimeAudit: false,
+      isDetailShowOver: false,
       param: {
         status: 6,
         spyj: "",
       },
+      startObj: {
+        departureReviewStatus: null,
+        departureReviewComment: null,
+      }, //出发超时审核对象
+      arriveOverObj: {
+        arrivalReviewStatus: null,
+        arrivalReviewComment: null
+      },
+      recordObj: {
+        mendDataReviewStatus: null,
+        mendDataReviewComment: null
+      },
+
+      startStatusList: [
+        {
+          title: "通过",
+          type: 2,
+        },
+        {
+          title: "不通过",
+          type: 3,
+        },
+      ],
+
+
       detailInfo: {},
       xxlyList: [],
       cxList: [],
@@ -1172,15 +1388,81 @@ export default {
   mounted() {
     this.edit = this.$route.query.type == 'edit' ? true : false
     this.info = this.$route.query.type == 'info' ? true : false;
+    this.overTimeAudit = this.$route.query.type == 'overTimeAudit' ? true : false;
     this.hf = this.$route.query.type == 'hf' ? 1 : this.$route.query.type == 'xhf' ? 2 : '';
     this.getData()
     this.getCdList()
   },
   methods: {
-    changeReply(e){
+    //超时审核
+    handleAudit() {
+      this.$confirm('确定要审核吗？', "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      }).then( async() => { 
+        switch (this.activeName) {
+        case 'start':
+          if (!this.startObj.departureReviewStatus) {
+            this.$message.warning('请选择审核结果')
+            return
+          }
+          const startRes = await auditStart({ id: this.detailInfo.id, ...this.startObj })
+          if (startRes.code != 200) {
+            this.$message.error('审核失败')
+            return
+          }
+          break;
+        case 'arrive':
+          if (!this.arriveOverObj.arrivalReviewStatus) {
+            this.$message.warning('请选择审核结果')
+            return
+          }
+          const arriveRes = await auditArrive({ id: this.detailInfo.id, ...this.arriveOverObj })
+          if (arriveRes.code != 200) {
+            this.$message.error('审核失败')
+            return
+          }
+          break;
+        case 'record':
+          if (!this.recordObj.mendDataReviewStatus) {
+            this.$message.warning('请选择审核结果')
+            return
+          }
+          const recordRes = await auditRecord({ id: this.detailInfo.id, ...this.recordObj })
+          if (recordRes.code != 200) {
+            this.$message.error('审核失败')
+            return
+          }
+          break;
+        default:
+          break;
+      }
+      this.$message.success('审核成功')
+      this.$router.back()
+      }).catch(() => { });
+    },
+    handleStartType(type) {
+      this.startObj.departureReviewStatus = type
+    },
+    handleArriveType(type) {
+      this.arriveOverObj.arrivalReviewStatus = type
+    },
+    handleRecordType(type) {
+      this.recordObj.mendDataReviewStatus = type
+    },
+    openVisabled(e) {
+      this.materialUrl = this.imgUrl + e.fileUrl
+      this.Visible = true
+    },
+    tabClick(e) {
+      if (!e.isClick) return
+      this.activeName = e.id
+    },
+    changeReply(e) {
       this.replyItem.content = e
     },
-    getReplyId(e){
+    getReplyId(e) {
       this.replyItem.id = e
     },
     async handleAppeal() {
@@ -1557,7 +1839,7 @@ export default {
             yddTime: res.data.yddTime,
             yjsTime: res.data.yjsTime,
             // 目前用这个已结束时间-2024.12.20
-            endWorkTime:res.data.endWorkTime,
+            endWorkTime: res.data.endWorkTime,
             consignmentLocation: t?.consignmentLocation,
             isTrailer: ddNode && ddNode.isTrailer ? '是' : '否',
             isCrane: ddNode && ddNode.isCrane ? '是' : '否',
@@ -1597,8 +1879,14 @@ export default {
         }
 
       })
-
-
+      // 处理超时审核tab是否可点击
+      if (res.data.departureReviewStatus) this.tabsList[0].isClick = true
+      if (res.data.arrivalReviewStatus) this.tabsList[1].isClick = true
+      if (res.data.mendDataReviewStatus) this.tabsList[2].isClick = true
+      if (res.data.departureReviewStatus || res.data.arrivalReviewStatus || res.data.mendDataReviewStatus) this.isDetailShowOver = true
+      if(res.data.mendDataReviewStatus == 1) this.activeName = 'record'
+      if(res.data.arrivalReviewStatus == 1) this.activeName = 'arrive'
+      if(res.data.departureReviewStatus == 1) this.activeName = 'start'
       // console.log(this.clearRecord);
 
       const res2 = await getIddnfoByParentId(this.detailInfo.parentId)
@@ -1773,6 +2061,28 @@ export default {
   align-items: center;
   height: 39px;
   background-color: #f5f7fa;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px 30px;
+
+  .tab_item {
+    padding: 5px 35px;
+    border: 1px solid #eee;
+    cursor: pointer;
+
+    &:first-child {
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+    }
+
+    &:last-child {
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+  }
 }
 
 /* 表格样式 */
@@ -2154,6 +2464,12 @@ export default {
 
   ::v-deep .el-rate__icon {
     font-size: 35px;
+  }
+
+  .fileName {
+    margin-left: 20px;
+    color: #46a6ff;
+    cursor: pointer;
   }
 }
 </style>

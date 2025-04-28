@@ -35,7 +35,7 @@
 
 
                         <el-col :span="14">
-                            <el-form-item class="timeType_radio" label-width="70px" label="统计时间" prop="timeType">
+                            <el-form-item class="timeType_radio" label-width="100px" label="统计时间" prop="timeType">
                                 <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
                                 <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
                                 <el-radio v-model="formInline.timeType" label="CUSTOM" @input="changeRadio">自定义</el-radio>
@@ -66,8 +66,8 @@
                                 </el-form-item>
                         </el-col>
 
-                        <el-col v-if="hasDelayRescue" :span="4">
-                            <el-form-item :label-width="!hasDelayRescue ? '0' : '70px'" label="延后救援"
+                        <el-col v-if="hasDelayRescue" :span="8">
+                            <el-form-item :label-width="!hasDelayRescue ? '0' : '90px'" label="延后救援"
                                 prop="isDelayedRescue">
                                 <el-radio v-model="formInline.isDelayedRescue" label="1">是</el-radio>
                                 <el-radio v-model="formInline.isDelayedRescue" label="0">否</el-radio>

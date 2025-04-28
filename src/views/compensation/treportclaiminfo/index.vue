@@ -356,8 +356,8 @@
     message: '不能为空',
     trigger: 'blur',
   }">
-                    <el-input-number :disabled="isDisabled" style="width: 152px" :min="0" v-model="scope.row.count"
-                      @change="changgeMoney"></el-input-number>
+                    <el-input :disabled="isDisabled" style="width: 152px" :min="0" v-model="scope.row.count"
+                      @change="changgeMoney"></el-input>
                   </el-form-item>
                 </template>
               </el-table-column>
@@ -377,8 +377,8 @@
     message: '不能为空',
     trigger: 'blur',
   }">
-                    <el-input-number :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2"
-                      v-model="scope.row.unitPrice" :min="0" @change="changgeMoney"></el-input-number>
+                    <el-input :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2"
+                      v-model="scope.row.unitPrice" :min="0" @change="changgeMoney"></el-input>
                   </el-form-item>
                 </template>
               </el-table-column>
@@ -447,11 +447,12 @@
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
                   <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.remark'" :rules="{
-    required: scope.row.name == '其他路产设施' ? true : false,
-    message: '不能为空',
-    trigger: 'blur',
-  }">
-                    <el-input class="w_w" :disabled="scope.row.name != '其他路产设施'" v-model="scope.row.remark"></el-input>
+                    required: scope.row.name == '其他路产设施' ? true : false,
+                    message: '不能为空',
+                    trigger: 'blur',
+                  }">
+                    <!-- <el-input class="w_w" :disabled="scope.row.name != '其他路产设施'" v-model="scope.row.remark"></el-input> -->
+                    <el-input class="w_w"  v-model="scope.row.remark"></el-input>
                   </el-form-item>
                 </template>
               </el-table-column>
@@ -542,6 +543,7 @@ import {
   getkeywordItem,
 } from "@/api/roadProducts/tReportAccidentInfo";
 import moment from "moment";
+import Big from "big.js";
 import {
   getDictList,
   getUserList,
@@ -885,14 +887,35 @@ export default {
         this.$refs.cascader.dropDownVisible = false;
       }
     },
-
+    checkDecimal(value) {
+    // 将数值转换为字符串并检查小数部分的长度
+    let strValue = value.toString();
+    if (strValue.includes('.')) {
+        let decimalPart = strValue.split('.')[1];
+        if (decimalPart.length > 3) {
+            // 小数部分超过3位，取整数部分
+            return Math.floor(value);
+        }
+    }
+    // 小数部分不超过3位，返回原数
+    return value;
+},
     // 计算价格
     changgeMoney() {
       let count = 0;
       this.ruleForm.lossesList.forEach((e) => {
+        if(!Number(e.count) || Number(e.count)<0){
+          this.$message.error('请输入大于0的数字类型的数量')
+          return
+        }
+        if(!Number(e.unitPrice) || Number(e.unitPrice)<0){
+          this.$message.error('请输入大于0的数字类型的单价')
+          return
+        }
         if (e.count && e.unitPrice) {
-          this.$set(e, "subtotal", e.count * e.unitPrice);
-          count += e.subtotal;
+          this.$set(e, "subtotal",Number(new Big(e.count).times(e.unitPrice)));
+          // this.$set(e, "subtotal",e.count * e.unitPrice);
+          count += Number(e.subtotal);
         }
       });
       this.$set(this.ruleForm, "claimAmount", count);

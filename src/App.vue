@@ -151,7 +151,7 @@ export default {
         isRead: 0,
         queryType: 1
       })
-
+      
 
       data.rows.map(t => {
         //缴款码-4 系统-2 文档-1
@@ -165,6 +165,12 @@ export default {
           t.type = 5
         }else if(t.businessType == 'SL_DSH'){
           t.type = 6
+        }else if(t.businessType == 'QZ_BL_DSH' || t.businessType == 'QZ_CF_DSH' || t.businessType == 'QZ_DD_DSH'){
+          t.type = 7
+        }else if(t.businessType == 'XC_BL_DSH'){
+          t.type = 8
+        }else if(t.businessType == 'QZ_JYD_TH_JL'){
+          t.type = 9
         }
       })
 

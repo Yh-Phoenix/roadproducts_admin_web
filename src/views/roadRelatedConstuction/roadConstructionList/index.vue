@@ -43,8 +43,7 @@
 
           <el-form-item label="" prop="item">
             <el-select v-model="formInline.phaseType" placeholder="请选择所属阶段" clearable>
-              <el-option v-for="item in itemList" :key="item.id" :label="item.label"
-                :value="item.id">
+              <el-option v-for="item in itemList" :key="item.id" :label="item.label" :value="item.id">
               </el-option>
             </el-select>
           </el-form-item>
@@ -55,13 +54,13 @@
             <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
             <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-              style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[0]" type="datetime"
-              placeholder="开始日期">
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
+              format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[0]"
+              type="datetime" placeholder="开始日期">
             </el-date-picker>
-            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-              style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[1]" type="datetime"
-              placeholder="结束日期">
+            <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
+              format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[1]"
+              type="datetime" placeholder="结束日期">
             </el-date-picker>
           </el-form-item>
           <el-row>
@@ -96,7 +95,7 @@
           :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
           <template #status="{ row }">
             <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc
-              }}</el-tag>
+            }}</el-tag>
           </template>
           <template #date="{ row }">
             {{ row.constructStartTime }}-{{ row.constructEndTime }}
@@ -221,10 +220,10 @@
           <el-row v-for="(item, i) in ruleForm.placeList" :key="i">
             <el-col :span="12">
               <el-form-item class="place_item" label="施工地点：" :prop="'placeList.' + i + '.place'" :rules="{
-    required: true,
-    message: '施工地点不能为空',
-    trigger: 'blur',
-  }">
+                required: true,
+                message: '施工地点不能为空',
+                trigger: 'blur',
+              }">
                 <el-input style="width: 217px !important;" v-model="item.place" placeholder="请输入"></el-input>
 
                 <div @click="addPlace" class="place_btn btn1" v-if="i == 0">
@@ -252,8 +251,9 @@
         top="20vh">
         <div class="hftzd_add"><el-button @click="addNew" type="primary">新增</el-button></div>
         <el-form :model="licenseForm">
-          <div v-for="(item,index) in licenseForm.data" :key="index">
-            <div class="hftzd_add" v-if="index > 0"><el-button @click="deleteNew(index)"  type="danger">删除</el-button></div>
+          <div v-for="(item, index) in licenseForm.data" :key="index">
+            <div class="hftzd_add" v-if="index > 0"><el-button @click="deleteNew(index)" type="danger">删除</el-button>
+            </div>
             <el-row>
               <el-col :span="9">
                 <el-form-item label="施工日期" :prop="`data[${index}].date`" :rules="{
@@ -271,9 +271,9 @@
             <el-row>
               <el-col :span="9">
                 <el-form-item label="行政许可决定书" prop="name">
-                  <upload :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999" :filesList="item.filesList"
-                    @returnRes="_returnRes" @returnResDel="_returnResDel" :Index="index">
-                    <div class="attach_btn">
+                  <upload :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999"
+                    :filesList="item.filesList" @returnRes="_returnRes" @returnResDel="_returnResDel" :Index="index">
+                    <div class="attach_btn" v-if="item.imgsList && item.imgsList.length<1">
                       上传附件
                     </div>
                   </upload>
@@ -281,7 +281,7 @@
               </el-col>
 
             </el-row>
-        </div>
+          </div>
           <div class="btn-group" style="display: flex;justify-content: center;margin-top: 100px;">
             <el-button @click="licenseDialog = false">取消</el-button>
             <el-button type="primary" @click="licenseSubmitForm(0)">保存</el-button>
@@ -328,32 +328,52 @@ export default {
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadConstructionList') {
           return
         }
-        n.userId ? this.formInline.userId = n.userId:this.formInline.userId = null
+        n.userId ? this.formInline.userId = n.userId : this.formInline.userId = null
         this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
         this.formInline.createBy = n.createBy || undefined
         this.formInline.optReturn = n.optReturn || undefined
         // 非我的工作跳转
-        if(!n.isRoad){
+        if (!n.isRoad) {
           this.formInline.timeType = n.timeType || undefined
-          if(n.timeType == 'CUSTOM') this.formInline.establishDate = [moment(n.startTime).format('yyyy-MM-DD HH:mm:ss'), moment(n.endTime).format('yyyy-MM-DD HH:mm:ss')]
-        // 我的工作跳转
-        }else{
+          if (n.timeType == 'CUSTOM') this.formInline.establishDate = [moment(n.startTime).format('yyyy-MM-DD HH:mm:ss'), moment(n.endTime).format('yyyy-MM-DD HH:mm:ss')]
+          // 我的工作跳转
+        } else {
+          // 清除原先的查询条件
+          this.formInline = {
+            timeType: 'MONTH',
+
+            companyId: undefined,
+            // 监管中队
+            regulatoryDeptId: undefined,
+            businessType: undefined,
+            statusList: undefined,
+            status: undefined,
+            optReturn: undefined,
+            // 创建日期
+            establishDate: [],
+            // 项目类型
+            type: undefined,
+            createBy: undefined,
+            optReturn: undefined
+
+          }
+          this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
           switch (n.timeType) {
             case 'MONTH':
               let firstDayOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
               let lastDayOfMonth = new Date();
               this.formInline.updateStartTime = moment(firstDayOfMonth).format('yyyy-MM-DD 00:00:00')
-              this.formInline.updateEndTime= moment(lastDayOfMonth).format('yyyy-MM-DD HH:mm:ss')
+              this.formInline.updateEndTime = moment(lastDayOfMonth).format('yyyy-MM-DD HH:mm:ss')
               break;
-              case 'YEAR':
+            case 'YEAR':
               let firstDayOfYear = new Date(new Date().getFullYear(), 0, 1);
               let lastDayOfYear = new Date();
               this.formInline.updateStartTime = moment(firstDayOfYear).format('yyyy-MM-DD 00:00:00')
-              this.formInline.updateEndTime= moment(lastDayOfYear).format('yyyy-MM-DD HH:mm:ss')
+              this.formInline.updateEndTime = moment(lastDayOfYear).format('yyyy-MM-DD HH:mm:ss')
               break;
-              case 'CUSTOM':
+            case 'CUSTOM':
               this.formInline.updateStartTime = moment(n.startTime).format('yyyy-MM-DD HH:mm:ss')
-              this.formInline.updateEndTime= moment(n.endTime).format('yyyy-MM-DD HH:mm:ss')
+              this.formInline.updateEndTime = moment(n.endTime).format('yyyy-MM-DD HH:mm:ss')
               break;
             default:
               break;
@@ -369,20 +389,20 @@ export default {
   },
   data() {
     return {
-      businessId:null,
+      businessId: null,
       loading: false,
       // 许可上传弹窗
       licenseDialog: false,
       // 许可上传弹窗绑定的数据
       licenseForm: {
-        data:[{
+        data: [{
           businessId: '',
           status: 4,
           license: '',
           constructStartTime: '',
           constructEndTime: '',
           date: [],
-          filesList:[]
+          filesList: []
         }]
       },
       //许可上传文件
@@ -648,9 +668,9 @@ export default {
     };
   },
   // 路由被keep-alive缓存时 返回该页面触发
-  // activated() {
-  //     this.getData();
-  // },
+  activated() {
+      this.getData();
+  },
   mounted() {
     // admin或者大队长显示回退按钮
     this.$store.state.user.roles.map(t => {
@@ -672,7 +692,7 @@ export default {
     // 重置许可上传表单
     resetLicenseForm() {
       this.licenseForm = {
-        data:[
+        data: [
           {
             businessId: '',
             status: 1,
@@ -680,8 +700,8 @@ export default {
             constructStartTime: '',
             constructEndTime: '',
             date: [],
-            imgsList:[],
-            filesList:[]
+            imgsList: [],
+            filesList: []
           }
         ],
       }
@@ -692,9 +712,9 @@ export default {
         name: row.fileName,
         attachId: row.id,
       };
-      if(this.licenseForm.data[row.Index].imgsList){
+      if (this.licenseForm.data[row.Index].imgsList) {
         this.licenseForm.data[row.Index].imgsList.push(obj);
-      }else{
+      } else {
         this.licenseForm.data[row.Index].imgsList = []
         this.licenseForm.data[row.Index].imgsList.push(obj);
       }
@@ -710,25 +730,25 @@ export default {
 
     async licenseSubmitForm(status) {
       let bool = false
-      this.licenseForm.data.map((item)=>{
+      this.licenseForm.data.map((item) => {
         if (item.imgsList.length <= 0) {
           this.$message.warning('行政许可决定书不能为空！')
           bool = true
         }
-        if(!item.date[0] || !item.date[1]){
+        if (!item.date[0] || !item.date[1]) {
           this.$message.warning('施工日期不能为空！')
           bool = true
         }
       })
-      if(bool) return
+      if (bool) return
 
-      this.licenseForm.data.forEach((item)=>{
+      this.licenseForm.data.forEach((item) => {
         item.license = item.imgsList.map(e => e.attachId).join(',')
         item.constructStartTime = moment(item.date[0]).format("YYYY-MM-DD")
         item.constructEndTime = moment(item.date[1]).format("YYYY-MM-DD")
       })
-      
-      const res = await materialSubmit({licenseList:this.licenseForm.data,businessId:this.businessId,status})
+
+      const res = await materialSubmit({ licenseList: this.licenseForm.data, businessId: this.businessId, status })
       if (res.code == 200) {
         this.$message.success('提交成功！')
         this.getData()
@@ -839,7 +859,7 @@ export default {
         this.$message.warning('请选择结束时间')
         return
       }
-      
+
       const param = {
         ...this.formInline,
         pageNum: this.table.page.currentPage,
@@ -876,16 +896,16 @@ export default {
       this.loading = true;
 
       const res = await getRoadInfo(data.id);
-      
+
       this.resetLicenseForm()
       this.licenseDialog = true
-      if(res.data.licenseList) this.licenseForm.data = res.data.licenseList
-      this.licenseForm.data.forEach((item,index)=>{
-        if(item.licenseAttachList){
-          item.filesList = item.licenseAttachList?.map(t =>{
+      if (res.data.licenseList) this.licenseForm.data = res.data.licenseList
+      this.licenseForm.data.forEach((item, index) => {
+        if (!item.imgsList) item.imgsList = []
+        if (item.licenseAttachList) {
+          item.filesList = item.licenseAttachList?.map(t => {
             t.name = t.fileName
             t.url = process.env.VUE_APP_BASE_API + t.fileUrl
-            if(!item.imgsList) item.imgsList = []
             item.imgsList.push({
               name: t.fileName,
               attachId: t.id,
@@ -893,16 +913,16 @@ export default {
             return t
           })
         }
-        if(!item.date) item.date = []
-          // 将日期date变成响应式数据
+        if (!item.date) item.date = []
+        // 将日期date变成响应式数据
         this.$set(this.licenseForm.data, index, {
           ...this.licenseForm.data[index],
-          date: [item.constructStartTime || '',item.date[1] = item.constructEndTime || '']
-            });
-            // this.$nextTick(()=>{
-            //     item.date[0] = item.constructStartTime || ''
-            //     item.date[1] = item.constructEndTime || ''
-            // })
+          date: [item.constructStartTime || '', item.date[1] = item.constructEndTime || '']
+        });
+        // this.$nextTick(()=>{
+        //     item.date[0] = item.constructStartTime || ''
+        //     item.date[1] = item.constructEndTime || ''
+        // })
 
 
       })
@@ -929,20 +949,20 @@ export default {
 
 
     },
-    addNew(){
+    addNew() {
       this.licenseForm.data.push({
         businessId: '',
-          status: 4,
-          license: '',
-          constructStartTime: '',
-          constructEndTime: '',
-          date: [],
-          filesList:[],
-          imgsList:[],
+        status: 4,
+        license: '',
+        constructStartTime: '',
+        constructEndTime: '',
+        date: [],
+        filesList: [],
+        imgsList: [],
       })
     },
-    deleteNew(index){
-      this.licenseForm.data = this.licenseForm.data.filter((i,index1)=>index != index1)
+    deleteNew(index) {
+      this.licenseForm.data = this.licenseForm.data.filter((i, index1) => index != index1)
     },
     // 修改按钮操作
     toEdit(data) {
@@ -1042,7 +1062,7 @@ export default {
     async companyChange(e) {
       if (!e) {
         this.formInline.companyId = undefined
-        this.formInline.orgId = undefined
+        this.formInline.regulatoryDeptId = undefined
         this.DWList = []
         return
       }
@@ -1249,10 +1269,12 @@ export default {
 
 
 }
-.hftzd_add{
-    display: flex;
-    justify-content: flex-end;
+
+.hftzd_add {
+  display: flex;
+  justify-content: flex-end;
 }
+
 .params {
   display: flex;
 }

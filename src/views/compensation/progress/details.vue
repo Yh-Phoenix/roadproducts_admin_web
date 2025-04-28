@@ -829,6 +829,11 @@ export default {
                     align: "center",
                 },
                 {
+                    title: "备注",
+                    field: "remark",
+                    align: "center",
+                },
+                {
                     title: "总价(元)",
                     field: "subtotal",
                     align: "center",
@@ -859,6 +864,11 @@ export default {
                 {
                     title: "位置",
                     field: "no",
+                    align: "center",
+                },
+                {
+                    title: "备注",
+                    field: "remark",
                     align: "center",
                 },
                 {

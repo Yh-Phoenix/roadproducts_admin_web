@@ -296,6 +296,8 @@
             </el-table-column>
             <el-table-column prop="unitPrice" align="center" label="单价（元）">
             </el-table-column>
+            <el-table-column prop="remark" align="center" label="备注">
+            </el-table-column>
             <el-table-column prop="subtotal" align="center" label="总价格（元）">
             </el-table-column>
           </el-table>

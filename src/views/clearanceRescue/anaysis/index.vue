@@ -334,19 +334,19 @@ export default {
 
           children: [
             {
-              secondTitle: '总里程',
+              secondTitle: '总拖行里程',
               num1: 0,
               id: 'four_1',
             },
             {
-              secondTitle: '自主救援里程',
+              secondTitle: '自主救援拖行里程',
               num1: 0,
               num2: '0%',
               num3: '0%',
               id: 'four_2',
             },
             {
-              secondTitle: '社会救援里程',
+              secondTitle: '社会救援拖行里程',
               num1: 0,
               num2: '0%',
               num3: '0%',
@@ -568,7 +568,7 @@ export default {
       this.loading = true
       let params = this.formInline
       let { data } = await statAnalysis(params)
-      let res = await trendAnalysis(params)
+      let res = await trendAnalysis({...params,...this.orderParams})
       this.setTrendAnalysis(res.data)
       if(params.companyId){
         this.companyName = `${this.formInline.companyName || ''}清障救援情况排名`
@@ -617,15 +617,15 @@ export default {
       this.basicInfo[2].children[2].num4 = data.basicInfo.shAmountRate
 
       // 清障里程信息
-      this.basicInfo[3].children[0].num1 = data.basicInfo.totalMileage
+      this.basicInfo[3].children[0].num1 = data.basicInfo.towingMileage
 
-      this.basicInfo[3].children[1].num1 = data.basicInfo.zzMileage
-      this.basicInfo[3].children[1].num2 = data.basicInfo.zzMileageYOY
-      this.basicInfo[3].children[1].num3 = data.basicInfo.zzMileageMOM
+      this.basicInfo[3].children[1].num1 = data.basicInfo.zzTowingMileage
+      this.basicInfo[3].children[1].num2 = data.basicInfo.zzTowingMileageYOY
+      this.basicInfo[3].children[1].num3 = data.basicInfo.zzTowingMileageMOM
 
-      this.basicInfo[3].children[2].num1 = data.basicInfo.shMileage
-      this.basicInfo[3].children[2].num2 = data.basicInfo.shMileageYOY
-      this.basicInfo[3].children[2].num3 = data.basicInfo.shMileageMOM
+      this.basicInfo[3].children[2].num1 = data.basicInfo.shTowingMileage
+      this.basicInfo[3].children[2].num2 = data.basicInfo.shTowingMileageYOY
+      this.basicInfo[3].children[2].num3 = data.basicInfo.shTowingMileageMOM
 
       // 清障救援服务质效情况-自主救援
 

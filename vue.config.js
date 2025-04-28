@@ -49,7 +49,7 @@ module.exports = {
         // target: `https://roadproduct.gdheyi.com.cn/prod-api`,
         // target: `https://sxlc.gdheyi.com.cn/prod-api`,
 
-        // target: `http://10.0.202.46:9901`,
+        // target: `http://10.0.202.37:9901`,
 
 
         changeOrigin: true,

@@ -154,7 +154,23 @@ export default {
             this.depList = res.data;
         },
 
-        handleDetail(row) {
+        async handleDetail(row) {
+           const res =  await this.getConfigKey("dept.zd.dataScope")
+           const arr = res.data.split(',')
+            //中队
+            if(arr.includes(String(this.$store.state.user.userInfo.dept.type))){
+                this.$router.push({
+                path: '/clearanceRescue/temporaryRescueSite/deptList',
+                query: {
+                    id: row.id,
+                    // deptId: this.$store.state.user.userInfo.companyId,
+                    deptName:this.$store.state.user.userInfo.companyName,
+                    name:row.name,
+                    year:this.formInline.year,
+                    // status:row.status
+                }
+            })
+            }else{
             this.$router.push({
                 path: '/clearanceRescue/temporaryRescueSite/companyList',
                 query: {
@@ -163,6 +179,7 @@ export default {
                     year:this.formInline.year
                 }
             })
+            }
 
         },
 

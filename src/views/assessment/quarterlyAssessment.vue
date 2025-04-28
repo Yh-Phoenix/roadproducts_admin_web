@@ -156,7 +156,7 @@ export default {
         this.formInline.month = '01'
         this.monthList.map((t, index) => {
             if (currentMonth >= Number(t.id)) {
-                this.formInline.month = index == 0 ? this.monthList[this.monthList.length - 1].id : this.monthList[index-1].id
+                this.formInline.month = index == 0 ? this.monthList[this.monthList.length - 1].id : this.monthList[index - 1].id
             }
         })
 
@@ -205,6 +205,8 @@ export default {
                 }
             ]
             this.table.datas2 = this.formInline.companyId ? this.depList.filter(t => t.deptId == this.formInline.companyId) : this.depList
+            // 单独过滤路桥昔榆公司
+            this.table.datas2 = this.table.datas2.filter(i => i.deptId != 10297)
             this.table.datas2 = this.table.datas2.map(t => {
                 t.title = `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年${this.quarterlyName}考核统计表`
                 t.time = (this.formInline.year ? this.formInline.year : new Date().getFullYear()) + (this.formInline.month ? '-' + this.formInline.month : '')

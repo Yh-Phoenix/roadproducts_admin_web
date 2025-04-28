@@ -215,6 +215,24 @@ export function getMonthStat(data){
   })
 }
 
+// 巡查补录附件
+export function mendDataUpload(data){
+  return request({
+    url: `/roadProducts/tReportRoadInfo/mendData/attachUpload`,
+    method: 'post',
+    data
+  })
+}
+
+// 巡查补录附件审核
+export function auditRecord(data){
+  return request({
+    url: `/roadProducts/tReportRoadInfo/mendData/review`,
+    method: 'post',
+    data
+  })
+}
+
 
 
 

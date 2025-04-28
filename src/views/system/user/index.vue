@@ -15,7 +15,6 @@
       </el-col>
       <!--用户数据-->
       <el-col :span="20" :xs="24">
-
         <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch"
           label-width="68px">
 
@@ -660,6 +659,13 @@ export default {
       const loginUser = res.roles
       let Zdres = this.Zdres.data.split(',')
       let Ddres = this.Ddres.data.split(',')
+      console.log(Zdres,'@@@');
+      console.log(loginUser,'@@@@@');
+      
+
+
+      
+
       // 登录账号是否属于中队
       // let isZd = loginUser.some(value => new Set(this.Zdres.data.split(',')).has(value))
       let isZd = false
@@ -672,15 +678,16 @@ export default {
           isDd = true
         }
       })
+      console.log(isZd,isDd,'@@@@#');
       
       // 登录账号是否属于大队
       // let isDd = loginUser.some(value => new Set(this.Ddres.data.split(',')).has(value))
       // 非中队也非大队
       let isJt = false
-      if (isZd && !isDd) {
+      if (isZd) {
         const zdUserId = await this.getConfigKey("sys.role.zdz.dataScope")
         this.getUserRoleList(zdUserId.data)
-      } else if (!isZd && isDd) {
+      } else if (isDd) {
         const DdUserId = await this.getConfigKey("sys.role.ddz.dataScope")
         this.getUserRoleList(DdUserId.data)
       } else {
@@ -707,11 +714,16 @@ export default {
       let isDd = loginUser.some(value => new Set(this.Ddres.data.split(',')).has(value))
       // 非中队也非大队
       let isJt = false
+
+
+
       
-      if (isZd && !isDd) {
+
+      
+      if (isZd) {
         const zdUserId = await this.getConfigKey("sys.role.zdz.dataScope")
         this.getUserRoleList(zdUserId.data)
-      } else if (!isZd && isDd) {
+      } else if (isDd) {
         const DdUserId = await this.getConfigKey("sys.role.ddz.dataScope")
         this.getUserRoleList(DdUserId.data)
       } else {

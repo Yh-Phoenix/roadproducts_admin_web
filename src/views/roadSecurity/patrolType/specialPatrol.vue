@@ -72,6 +72,15 @@
                             </el-select>
                         </el-form-item>
                     </el-col>
+                    <el-col :span="3">
+                        <el-form-item label="" prop="isMendData">
+                            <el-select v-model="formInline.isMendData" clearable placeholder="是否补录">
+                                <el-option v-for="item in mendList" :key="item.val" :label="item.label" :value="item.val
+                                    "></el-option>
+                            </el-select>
+
+                        </el-form-item>
+                    </el-col>
                     <!-- <el-col :span="3">
 
                         <el-form-item label="" prop="userId">
@@ -115,40 +124,40 @@
                         </el-form-item>
                     </el-col>
                     <el-col :span="24">
-                            <el-form-item label="桩号区间" prop="startLocationK">
-                                <el-row style="width:400px;">
-                                    <el-col :span="12">
-                                        <el-input placeholder="公里" v-model="formInline.startLocationK">
-                                            <template slot="prepend">k</template>
+                        <el-form-item label="桩号区间" prop="startLocationK">
+                            <el-row style="width:400px;">
+                                <el-col :span="12">
+                                    <el-input placeholder="公里" v-model="formInline.startLocationK">
+                                        <template slot="prepend">k</template>
+                                    </el-input>
+                                </el-col>
+                                <el-col :span="12">
+                                    <el-form-item label="" prop="startLocationM">
+                                        <el-input placeholder="米" v-model="formInline.startLocationM">
+                                            <template slot="prepend">+</template>
                                         </el-input>
-                                    </el-col>
-                                    <el-col :span="12">
-                                        <el-form-item label="" prop="startLocationM">
-                                            <el-input placeholder="米" v-model="formInline.startLocationM">
-                                                <template slot="prepend">+</template>
-                                            </el-input>
-                                        </el-form-item>
-                                    </el-col>
-                                </el-row>
-                            </el-form-item>
+                                    </el-form-item>
+                                </el-col>
+                            </el-row>
+                        </el-form-item>
 
-                            <el-form-item label="至" prop="endLocationK">
-                                <el-row style="width:400px;">
-                                    <el-col :span="12">
-                                        <el-input placeholder="公里" v-model="formInline.endLocationK">
-                                            <template slot="prepend">k</template>
+                        <el-form-item label="至" prop="endLocationK">
+                            <el-row style="width:400px;">
+                                <el-col :span="12">
+                                    <el-input placeholder="公里" v-model="formInline.endLocationK">
+                                        <template slot="prepend">k</template>
+                                    </el-input>
+                                </el-col>
+                                <el-col :span="12">
+                                    <el-form-item label="" prop="endLocationM">
+                                        <el-input placeholder="米" v-model="formInline.endLocationM">
+                                            <template slot="prepend">+</template>
                                         </el-input>
-                                    </el-col>
-                                    <el-col :span="12">
-                                        <el-form-item label="" prop="endLocationM">
-                                            <el-input placeholder="米" v-model="formInline.endLocationM">
-                                                <template slot="prepend">+</template>
-                                            </el-input>
-                                        </el-form-item>
-                                    </el-col>
-                                </el-row>
-                            </el-form-item>
-                        </el-col>
+                                    </el-form-item>
+                                </el-col>
+                            </el-row>
+                        </el-form-item>
+                    </el-col>
 
                 </el-row>
 
@@ -171,10 +180,9 @@
         </div>
         <!-- 表格数据 -->
         <div>
-            <vxe-grid highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
-                :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
-                @sort-change="sortChange" :sort-config="{ remote: true }" @checkbox-change="checkboxChange"
-                @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
+            <vxe-grid highlight-hover-row stripe border max-height="700" :loading="table.loading" :columns="columns"
+                :data="table.datas" @sort-change="sortChange" :sort-config="{ remote: true }"
+                @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
                 <template #endMileage="{ row }">
                     {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
                 </template>
@@ -204,19 +212,30 @@
                                 v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
                         </el-col>
                         <!-- <el-col :span="8" v-if="row.status == '4' || row.status == 4"> -->
-                            <!-- <el-button type="text" @click="handlePrint(row)">打印</el-button> -->
-                            <div class="el-button--medium el-button--text el-button" @click="handlePrint(row)" v-if="row.status == '4' || row.status == 4">打印</div>
+                        <!-- <el-button type="text" @click="handlePrint(row)">打印</el-button> -->
+                        <div class="el-button--medium el-button--text el-button" @click="handlePrint(row)"
+                            v-if="row.status == '4' || row.status == 4">打印</div>
                         <!-- </el-col> -->
                         <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']"
                             v-if="row.status == '4'">
                             <el-button type="text" @click="handleFallback(row)"
                                 v-hasPermi="['roadSecurity:query:return']">回退</el-button>
                         </el-col>
-
-                        <el-col :span="8" v-if="row.status == '3'">
+                        <el-col :span="8"
+                            v-if="row.status == '4' && row.isMendData == 1 && (!row.mendDataReviewStatus || row.mendDataReviewStatus == 3)">
+                            <el-button @click="toRecord(row)" type="text">补录材料</el-button>
+                        </el-col>
+                        <el-col :span="8"
+                            v-if=" row.isMendData && row.mendDataReviewStatus == 1 && isJtSh">
+                            <el-button @click="handleDetail(row, 'audit')" type="text">补录审核</el-button>
+                        </el-col>
+                        <!-- <el-col :span="8" v-if="row.status == '3'">
                             <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
                                 @click="handleDetail(row, 'edit')">审批</el-button>
-                        </el-col>
+                        </el-col> -->
+                        <div class="el-button--medium el-button--text el-button" @click="handleDetail(row, 'edit')"
+                            v-hasPermi="['roadSecurity:query:approval']" v-if="row.status == '3' || row.status == 3">审批
+                        </div>
                     </el-row>
                 </template>
                 <template #status="{ row }">
@@ -228,7 +247,13 @@
                     {{ row.rwksTime + "至" + row.rwjsTime }}
                 </template>
             </vxe-grid>
+            <VxePager align="left" background :loading="table.loading" :current-page="table.page.currentPage"
+                :page-size="table.page.pageSize" :total="table.page.total"
+                :layouts="['Sizes', 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Total']"
+                @page-change="handlePageChange">
+            </VxePager>
         </div>
+        <recordDialog :show="addRecordDialog" :mendData="mendDataObj" @updateData="changeDialog"></recordDialog>
     </div>
 
 </template>
@@ -247,10 +272,26 @@ import {
     getQueryList,
     reqTReportRoadInfoRemove,
     cancelTReportRoadInfoRemove,
+    gettReportRoadInfo
 } from "@/api/roadSecurity/index.js";
+const recordDialog = () => import('../recordDialog.vue')
 export default {
     data() {
         return {
+            // 补录查询条件集合
+            mendList: [
+                {
+                    label: '是',
+                    val: '1'
+                },
+            ],
+            isJtSh: false,
+            mendDataObj: {
+                id: null,
+                mendDataAttachIds: null,
+                mendDataAttachList: []
+            },//补录材料数据对象
+            addRecordDialog: false,
             userInfoList: [],
             statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0'],
             formInline: {
@@ -461,7 +502,25 @@ export default {
             deleteList: [],
         }
     },
+    components: { recordDialog },
     methods: {
+        changeDialog(value) {
+            this.addRecordDialog = value
+            this.getData()
+        },
+        async toRecord(row) {
+            const res = await gettReportRoadInfo(row.id)
+            this.mendDataObj.mendDataAttachList = res.data.mendDataAttachList || []
+            if (this.mendDataObj.mendDataAttachList && this.mendDataObj.mendDataAttachList.length > 0) {
+                this.mendDataObj.mendDataAttachList.forEach(i => {
+                    i.name = i.fileName
+                    i.attachId = i.id
+                })
+            }
+            this.mendDataObj.mendDataAttachIds = res.data.mendDataAttachIds
+            this.mendDataObj.id = row.id
+            this.addRecordDialog = true
+        },
         // 删除方法
         handleDelete(data) {
             if (data.length == 0) {
@@ -739,6 +798,31 @@ export default {
             this.getMainRoadInfoData(this.formInline.orgId)
 
         },
+        resetForm(formName) {
+      this.formInline = {
+        timeType: 'MONTH',
+        companyId: "",
+        orgId: "",
+        status: "",
+        patrolRoadId: "",
+        beginCreateTime: undefined,
+        endCreateTime: undefined,
+        // 巡查日期-开始
+        patrolBeginTime: undefined,
+        // 巡查日期-结束
+        patrolEndTime: undefined,
+        patrolNub: "",
+        createBy: undefined,
+        optReturn: undefined,
+        createBeginTime: undefined,
+        createEndTime: undefined
+      }
+      // this.$refs[formName].resetFields();
+      this.cascaderKey = 0;
+      this.$refs.cascader.checkedValue = [];
+      this.xcdate = []
+      this.getData();
+    },
     },
     mounted() {
         this.getDptData();
@@ -747,8 +831,19 @@ export default {
             this.statusOpt = res.data
         })
         this.getData();
+        if (this.$store.state.user.userInfo.admin) this.isJtSh = true
+        if (this.$store.state.user.roles.includes('jt_sh')) this.isJtSh = true
     },
-
+    watch: {
+        '$route.query': {
+            handler(n, o) {
+                if (n.mendDataReviewStatus) {
+                    this.formInline.mendDataReviewStatus = n.mendDataReviewStatus
+                }
+            },
+            immediate: true
+        },
+    },
 }
 </script>
 <style scpoed lang="scss"></style>

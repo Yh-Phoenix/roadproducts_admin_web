@@ -79,6 +79,9 @@ export default {
       // type: Number
       type: [Number, String]
     },
+    attachName:{
+      typeo:String
+    },
   },
   // 监听父组件是否传参进来
   watch: {
@@ -243,8 +246,8 @@ export default {
     // 删除图片后的操作
     removeImage(file, fileList) {
       if (this.objKey)
-        this.$emit("returnResDel", {...file,Index: this.Index}, this.objKey);
-      else this.$emit("returnResDel", {...file,Index: this.Index});
+        this.$emit("returnResDel", {...file,Index: this.Index,attachName:this.attachName}, this.objKey);
+      else this.$emit("returnResDel", {...file,Index: this.Index,attachName:this.attachName});
     },
     // 上传成功后操作
     isSuccess(result, file) {
@@ -260,8 +263,8 @@ export default {
       result.data.size = file.size
       // 用来识别上传文件的uid  因为需要判断文件是否上传完毕(没有上传完毕是不会返回id的  所以需要用到el组件提供的uid)
       result.data.uid = file.uid
-      if (this.objKey) this.$emit("returnRes", {...result.data, Index: this.Index}, this.objKey);
-      else this.$emit("returnRes", {...result.data, Index: this.Index});
+      if (this.objKey) this.$emit("returnRes", {...result.data, Index: this.Index,attachName:this.attachName}, this.objKey);
+      else this.$emit("returnRes", {...result.data, Index: this.Index,attachName:this.attachName});
     },
     // 图片预览
     imagePreview(file, fileList) {

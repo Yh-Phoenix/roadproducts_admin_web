@@ -143,10 +143,10 @@
 
         <vxe-grid v-if="[1, 2].includes(Number(detailInfo.phaseType))" highlight-hover-row stripe resizable auto-resize
           max-height="600" :columns="columns" :data="currentAttachDoc">
-          <template #materialsRemark="{ row }">
+          <!-- <template #materialsRemark="{ row }">
             <el-input v-if="edit" v-model="row.remark" placeholder="请输入"></el-input>
             <span v-if="info">{{ row.remark }}</span>
-          </template>
+          </template> -->
 
           <template #record="{ row }">
             <el-button type="text" @click="handleDetail(row)">查看</el-button>
@@ -170,15 +170,15 @@
           <template #fileName="{ row }">
             <span v-if="row.licenseAttachList && row.licenseAttachList.length>0">{{ row.licenseAttachList[0].fileName || '' }}</span>
           </template>
-          <template #materialsRemark="{ row }">
+          <!-- <template #materialsRemark="{ row }">
             <el-input v-if="edit" v-model="row.remark" placeholder="请输入"></el-input>
             <span v-if="info">{{ row.remark }}</span>
-          </template>
+          </template> -->
 
           <template #option="{ row }">
             <el-button type="success" @click="handleDown(row,'licenseAttachList')">下载 </el-button>
-            <el-button type="primary" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
-              v-if="['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.fileUrl && row.fileUrl.split('.')[1])">预览
+            <el-button type="primary" @click="handlePreviewDoc(row.licenseAttachList[0].id, row.licenseAttachList[0].fileUrl, row.licenseAttachList[0].fileName)"
+              v-if="(row.licenseAttachList[0] && ['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.licenseAttachList[0].fileUrl && row.licenseAttachList[0].fileUrl.split('.')[1]))">预览
             </el-button>
           </template>
         </vxe-grid>
@@ -351,27 +351,27 @@
       </div>
     </el-dialog>
 
-    <el-dialog  v-loading="loadingFile" :title="fileObj.name" :visible.sync="perviewFile" width="50vw">
+    <el-dialog  v-loading="loadingFile" :title="fileObj.name" :visible.sync="perviewFile" width="70vw">
       <div style="text-align: center;margin-bottom: 10px;">
-        <el-button type="primary" @click="downloadFn">
+        <el-button type="primary" @click="downloadFn" v-if="fileUrl.split('.')[1] != 'pdf'">
           下载
         </el-button>
-        <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
+        <!-- <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
           打印
-        </el-button>
-        <el-button type="primary" v-else v-print="print">
+        </el-button> -->
+        <el-button type="primary" v-if="fileUrl.split('.')[1] != 'pdf'" v-print="print">
           打印
         </el-button>
         <!-- <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
           v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
         <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
             class="el-icon-arrow-right el-icon--right"></i></el-button> -->
-        <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
+        <!-- <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
           顺时针</el-button>
         <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
           逆时针</el-button>
         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
-        <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
+        <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button> -->
         <!-- <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
           pageTotalNum }}
         </div> -->
@@ -382,9 +382,15 @@
           :src="fileUrl" style="height: auto;" />
         <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx' || fileUrl.split('.')[1] == 'xls'"
           :src="fileUrl" style="height: 100%;" />
-        <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum" :page="i"
+        <!-- <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum" :page="i"
           :key="i" :rotate="pageRotate" :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
-        </pdf>
+        </pdf> -->
+        <iframe
+            :src="fileUrl"
+            v-if="fileUrl.split('.')[1] == 'pdf'"
+            style="width: 100%;height: 100%;"
+        >
+              </iframe>
         <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
           style="display: flex;justify-content: center;align-items: center;">
           <el-image style="width: 400px; height: 400px;" :src="fileUrl" :preview-src-list="[fileUrl]">
@@ -517,12 +523,12 @@ export default {
           field: "createTime",
           align: "center",
         },
-        {
-          title: "批复意见",
-          slots: { default: "materialsRemark" },
-          align: "center",
-          width: 200
-        },
+        // {
+        //   title: "批复意见",
+        //   slots: { default: "materialsRemark" },
+        //   align: "center",
+        //   width: 200
+        // },
         {
           title: "材料上传记录",
           slots: { default: "record" },
@@ -556,12 +562,12 @@ export default {
           field: "createTime",
           align: "center",
         },
-        {
-          title: "批复意见",
-          slots: { default: "materialsRemark" },
-          align: "center",
-          width: 200
-        },
+        // {
+        //   title: "批复意见",
+        //   slots: { default: "materialsRemark" },
+        //   align: "center",
+        //   width: 200
+        // },
         {
           title: "操作",
           slots: { default: "option" },
@@ -828,12 +834,12 @@ export default {
             field: "createTime",
             align: "center",
           },
-          {
-            title: "批复意见",
-            slots: { default: "materialsRemark" },
-            align: "center",
-            width: 200
-          },
+          // {
+          //   title: "批复意见",
+          //   slots: { default: "materialsRemark" },
+          //   align: "center",
+          //   width: 200
+          // },
           {
             title: "材料上传记录",
             slots: { default: "record" },
@@ -927,7 +933,7 @@ export default {
       this.pdfscale = 1
       this.perviewFile = true
       let isPdf = this.fileUrl.split('.')[1] == 'pdf' ? true : false
-      if (isPdf) this.getNumPages(this.fileUrl)
+      // if (isPdf) this.getNumPages(this.fileUrl)
     },
     getNumPages(url) {
       const scrollContainer = this.$refs.scrollContainer;

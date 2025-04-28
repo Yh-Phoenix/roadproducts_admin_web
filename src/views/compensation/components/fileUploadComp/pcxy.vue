@@ -177,7 +177,7 @@
 
         <div class="title second_title" style=" margin-top: 25px;">
           <div>路产损失清单</div>
-          <div class="add_table " @click="lossesInfoListAdd(index)">添加</div>
+          <!-- <div class="add_table " @click="lossesInfoListAdd(index)">添加</div> -->
         </div>
 
         <el-table :data="t.lossesInfoList" border stripe>

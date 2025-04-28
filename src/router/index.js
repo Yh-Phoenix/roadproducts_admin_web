@@ -304,7 +304,21 @@ export const constantRoutes = [
       },
     ]
   },
-
+   // 清障救援-假期临时清障救援点-部门列表
+   {
+    path: '/clearanceRescue/temporaryRescueSite/deptList',
+    component: Layout,
+    redirect: 'details',
+    children: [
+      {
+        hidden: true,
+        name: 'CompanyList',
+        path: '/clearanceRescue/temporaryRescueSite/deptList',
+        component: () => import('@/views/clearanceRescue/temporaryRescueSite/deptList.vue'),
+        meta: { title: '提交部门假期救援点' } // 添加子路由的 title
+      },
+    ]
+  },
   // 清障救援-假期临时清障救援点-救援点列表
   {
     path: '/clearanceRescue/temporaryRescueSite/rescueList',

@@ -246,6 +246,9 @@ export default {
                 }
             ]
             this.table.datas2 = this.formInline.companyId ? this.depList.filter(t => t.deptId == this.formInline.companyId) : this.depList
+
+            // 单独过滤路桥昔榆公司
+            this.table.datas2 = this.table.datas2.filter(i => i.deptId!= 10297)
             this.table.datas2 = this.table.datas2.map(t => {
                 t.title = `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年${this.formInline.month ? this.formInline.month + '月' : ''}月度考核统计表`
                 t.time = (this.formInline.year ? this.formInline.year : new Date().getFullYear()) + (this.formInline.month ? '-' + this.formInline.month : '')

@@ -8,17 +8,17 @@
                 <div class="order_base_info">
                     <div class="top_base">
                         <div class="order_type">{{ detailInfo.patrolType == '1' ? '机动' : detailInfo.patrolType == '2'
-        ?
-        '专项' : ''
+                            ?
+                            '专项' : ''
                             }}</div>
                         <div class="order_num"> {{ detailInfo.patrolType == 1 ? '订单编号' : '工单编号' }}：{{
-        detailInfo.businessId }}
+                            detailInfo.businessId }}
                         </div>
                         <div class="order_state">
                             <el-tag :color="statusColorArr[detailInfo.status]"
                                 style="line-height: 28px; border: none;border-radius: 255px;" effect="dark">{{
-        detailInfo.statusName
-    }}</el-tag>
+                                detailInfo.statusName
+                                }}</el-tag>
                         </div>
                     </div>
 
@@ -60,7 +60,7 @@
                         <span>巡查车辆：</span>
                         <span
                             style="color: #2F7EF5; padding: 5px; background: #F2F2FD;border-radius: 2px 2px 2px 2px;">{{
-        detailInfo.patrolNub }}</span>
+                            detailInfo.patrolNub }}</span>
 
                     </el-col>
                     <el-col :span="4">
@@ -115,7 +115,7 @@
                     <el-table-column label="巡查里程(km)" prop="drivingMileage" align="center">
                         <template slot-scope="scope">
                             {{ scope.row.endMileage - scope.row.startMileage > 0 ? (scope.row.endMileage -
-        scope.row.startMileage) : '' }}
+                                scope.row.startMileage) : '' }}
                         </template>
                     </el-table-column>
 
@@ -233,7 +233,50 @@
                 </el-col>
             </el-row>
         </section>
+        <!-- 补录审核 -->
+        <div class="section_card"
+            v-if="isAudit || (detailInfo.isMendData == 1 && detailInfo.mendDataReviewRecordList && detailInfo.mendDataReviewRecordList.length > 0)">
+            <div class="title">补录审核</div>
+            <div class="shenpi-item">
+                <div>
+                    <div style="display: flex; ">
+                        <div style="margin-bottom:20px;">证明材料：</div>
+                        <div class="fileName" v-for="(item, index) in detailInfo.mendDataAttachList" :key="index"
+                            @click="openVisabled(item)">{{ item.fileName || '' }}</div>
+                    </div>
+                </div>
+                <div style="padding:20px 20px 20px 0;"
+                    v-if="detailInfo.mendDataReviewRecordList && detailInfo.mendDataReviewRecordList.length > 0">
+                    <el-table border :data="detailInfo.mendDataReviewRecordList" style="width: 100%"
+                        :header-cell-style="{ 'text-align': 'center' }">
+                        <el-table-column prop="userName" label="审核人员" align="center" width="160">
+                        </el-table-column>
+                        <el-table-column prop="processStatus" label="审核状态" align="center" width="160">
+                        </el-table-column>
+                        <el-table-column prop="systemMsg" label="审核意见" width="450" align="left">
+                        </el-table-column>
+                        <el-table-column prop="processTime" label="审核时间" align="center">
+                        </el-table-column>
+                    </el-table>
+                </div>
+                <div v-if="isAudit && detailInfo.mendDataReviewStatus == 1">
+                    审核结果：
+                    <template>
+                        <el-button style="margin-left:20px" size="small" v-for="(item, index) in startStatusList"
+                            :key="index" @click="handleRecordType(item.type)"
+                            :type="item.type == recordObj.mendDataReviewStatus ? 'primary' : ''">{{ item.title
+                            }}</el-button>
+                    </template>
+                </div>
 
+                <div style="margin-top:20px;display: flex;" v-if="isAudit && detailInfo.mendDataReviewStatus == 1">
+                    <div style="flex-shrink: 0;margin-right: 20px;"> 审核意见：</div>
+                    <el-input required type="textarea" :rows="2" placeholder="请输入内容"
+                        v-model="recordObj.mendDataReviewComment">
+                    </el-input>
+                </div>
+            </div>
+        </div>
         <div v-if="edit">
             <div v-if="edit">
                 审核结果
@@ -254,21 +297,63 @@
             </div>
 
             <div style="display: flex;justify-content: center;align-items: center;margin-top: 15px;">
+                <el-button @click="handleAudit" type="primary" v-if="isAudit">审核</el-button>
                 <el-button @click="setUp" type="primary" v-if="edit">提交</el-button>
                 <el-button @click="$router.go(-1)">返回</el-button>
             </div>
 
-
+            
+        <!-- 展示印证材料 -->
+        <el-dialog :visible.sync="Visible" width="70%" class="material">
+        <div :style="{ height: '100%', overflow: 'auto' }">
+          <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(materialUrl.split('.')[1])"
+            :src="materialUrl" style="height: auto;" />
+          <vue-office-excel id="print-hz"
+            v-if="materialUrl.split('.')[1] == 'xlsx' || materialUrl.split('.')[1] == 'xls'" :src="materialUrl"
+            style="height: 100%;" />
+          <div v-if="['jpg', 'jpeg', 'png'].includes(materialUrl.split('.')[1])"
+            style="display: flex;justify-content: center;align-items: center;">
+            <el-image style="width: 400px; height: 400px;" :src="materialUrl" :preview-src-list="[materialUrl]">
+            </el-image>
+          </div>
+          <iframe :src="materialUrl" frameborder="0" style="width: 100%; height: 100%;"
+            v-if="materialUrl.split('.')[1] == 'pdf'"></iframe>
+        </div>
+      </el-dialog>
         </div>
 </template>
 
 <script>
-import { gettReportRoadInfo, reqjt } from "@/api/roadSecurity/index.js";
-
+import { gettReportRoadInfo, reqjt,auditRecord } from "@/api/roadSecurity/index.js";
+//引入VueOfficeDocx组件
+import VueOfficeDocx from '@vue-office/docx'
+//引入相关样式
+import '@vue-office/docx/lib/index.css'
+//引入VueOfficeExcel组件
+import VueOfficeExcel from '@vue-office/excel'
+//引入相关样式
+import '@vue-office/excel/lib/index.css'
 export default {
-
+    components: { VueOfficeDocx, VueOfficeExcel },
     data() {
         return {
+            materialUrl: '',
+            Visible: false,
+            recordObj: {
+                mendDataReviewStatus: null,
+                mendDataReviewComment: null
+            },
+            startStatusList: [
+                {
+                    title: "通过",
+                    type: 2,
+                },
+                {
+                    title: "不通过",
+                    type: 3,
+                },
+            ],
+            isAudit: false,//附件审核
             filePath: process.env.VUE_APP_BASE_API,
             statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0'],
             loading: false,
@@ -338,11 +423,38 @@ export default {
     mounted() {
         this.edit = this.$route.query.type == "edit" ? true : false;
         this.info = this.$route.query.type == "info" ? true : false;
+        this.isAudit = this.$route.query.type == "audit" ? true : false;
         this.getData()
     },
 
     methods: {
-
+        //附件审核
+        handleAudit() {
+            this.$confirm('确定要审核吗？', "提示", {
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                type: "warning",
+            }).then(async () => {
+                if (!this.recordObj.mendDataReviewStatus) {
+                    this.$message.warning('请选择审核结果')
+                    return
+                }
+                const recordRes = await auditRecord({ id: this.detailInfo.id, ...this.recordObj })
+                if (recordRes.code != 200) {
+                    this.$message.error('审核失败')
+                    return
+                }
+                this.$message.success('审核成功')
+                this.$router.back()
+            }).catch(() => { });
+        },
+        openVisabled(e) {
+            this.materialUrl = this.imgUrl + e.fileUrl
+            this.Visible = true
+        },
+        handleRecordType(type) {
+            this.recordObj.mendDataReviewStatus = type
+        },
         setUp() {
             let title = "";
             for (let i = 0; i < this.statusList.length; i++) {
@@ -660,5 +772,19 @@ export default {
         }
     }
 
+}
+
+.shenpi-item {
+    padding: 0 0 16px 44px;
+}
+
+::v-deep .el-textarea__inner {
+    width: 584px;
+}
+
+.fileName {
+    margin-left: 20px;
+    color: #46a6ff;
+    cursor: pointer;
 }
 </style>

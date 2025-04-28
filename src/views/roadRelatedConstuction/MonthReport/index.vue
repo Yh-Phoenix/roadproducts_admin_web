@@ -221,10 +221,10 @@ export default {
                         if (this.year && !this.month) {
                             let startArr = res.data.slice(index,index+1)
                             monthList.map((item1,index1)=>{
-                                totalArr.push({...startArr[0],title:arr[0] + '年' + item1.id + '月巡查情况月报表'})
+                                totalArr.push({...startArr[0],title:arr[0] + '年' + item1.id + '月涉路施工情况月报表'})
                             })
                         } else {
-                            item.title = arr[0] + '年' + arr[1] + '月巡查情况月报表'
+                            item.title = arr[0] + '年' + arr[1] + '月涉路施工情况月报表'
                         }
                     })
                     if(this.year && !this.month){

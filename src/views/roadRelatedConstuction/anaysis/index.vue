@@ -71,7 +71,7 @@
                     <p>总收入</p>
                   </div>
                 </div>
-                <div class="left_text">
+                <!-- <div class="left_text">
                   <div class="text">
                     <p>{{ projectNum.completedAmt }} <span>万元</span></p>
                     <p>已办理收入</p>
@@ -82,7 +82,7 @@
                     <p>{{ projectNum.inProgressAmt }} <span>万元</span></p>
                     <p>办理中收入</p>
                   </div>
-                </div>
+                </div> -->
               </div>
             </div>
           </div>

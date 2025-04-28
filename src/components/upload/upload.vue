@@ -190,7 +190,7 @@ export default {
     },
     // 删除图片后的操作
     removeImage(file, fileList) {
-
+      
       if (this.isChange) {
         this.$emit("returnResDel", { ...file, different: this.different, subscript: this.subscript, Index: this.Index });
       } else {

@@ -419,7 +419,9 @@ export default {
             if (this.orderParams.timeType == 'MONTH' && this.month && !this.year) this.orderParams.statDateStr = moment(new Date()).format('yyyy') + '-' + this.month
             if (this.orderParams.timeType == 'MONTH' && this.month && this.year) this.orderParams.statDateStr = this.year + '-' + this.month
             if (this.orderParams.timeType == 'YEAR' && this.year) this.orderParams.statDateStr = this.year
-            const barRes = await trendAnalysis({ ...this.formInline, ...this.orderParams })
+            console.log(this.formInline);
+            let companyType = this.formInline.companyType == 101 ? 1 : this.formInline.companyType == 102? 2:null
+            const barRes = await trendAnalysis({ ...this.formInline,companyType, ...this.orderParams })
             this.drawBarEcharts(barRes.data)
         },
         // 排名情况tab页切换
@@ -601,6 +603,7 @@ export default {
         },
         // 传的值是筛选数据 只做筛选
         async getData(propsObj) {
+            console.log(propsObj,'@@@')
             let flag = [100, 101, 102, 103,104,105,106,107,108,109].indexOf(this.$store.getters.userInfo.dept.type)
             
             const param = { ...this.formInline }
@@ -625,7 +628,7 @@ export default {
             param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
             
             this.formInline.timeType = propsObj?.timeType || this.formInline.timeType
-            const res = await statAnalysis({ ...param })
+            const res = await statAnalysis(param)
             const { basicInfo, issues, companyRankings } = res.data
             this.baseData = basicInfo
             this.drawSunEcharts(issues)

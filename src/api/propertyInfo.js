@@ -400,3 +400,46 @@ export function reqRoadAreaFacilitiesRemove(data) {
     method: 'DELETE',
   })
 }
+// 台账-违法建筑物列表
+export function illegalStructureList(data) { 
+  return request({
+    url: `/roadProducts/illegalStructure/list`,
+    method: 'post',
+    data
+  })
+}
+
+// 台账-违法建筑物新增
+export function illegalStructureAdd(data) { 
+  return request({
+    url: `/roadProducts/illegalStructure`,
+    method: 'post',
+    data
+  })
+}
+
+// 台账-违法建筑物详情
+export function illegalStructureDetail(id) { 
+  return request({
+    url: `/roadProducts/illegalStructure/${id}`,
+    method: 'get',
+  })
+}
+
+
+// 台账-违法建筑物删除
+export function illegalStructureDelete(ids) { 
+  return request({
+    url: `/roadProducts/illegalStructure/${ids}`,
+    method: 'delete',
+  })
+}
+
+// 台账-违法建筑物修改
+export function illegalStructureChange(data) { 
+  return request({
+    url: `/roadProducts/illegalStructure`,
+    method: 'put',
+    data
+  })
+}

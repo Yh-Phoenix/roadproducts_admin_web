@@ -106,7 +106,7 @@
             </el-col>
             <el-col :span="3">
               <el-form-item label="" prop="status">
-                <el-select @change="changeStatus" v-model="formInline.compensationMethod" placeholder="请选择事故类型"
+                <el-select @change="changeStatus" v-model="formInline.accidentType" placeholder="请选择事故类型"
                   clearable>
                   <el-option v-for="item in dict.type.accident_Type" :key="item.value" :label="item.label" :value="item.value">
                   </el-option>

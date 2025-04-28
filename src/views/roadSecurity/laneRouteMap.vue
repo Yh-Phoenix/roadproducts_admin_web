@@ -1,7 +1,7 @@
 <!-- 8/1换完新地图 -->
 <template>
   <div class="app_container" v-loading="loading">
-    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="zoom" :scroll-wheel-zoom="true"
+    <baidu-map  class="map" style="width: 100%; height: 860px" :zoom="zoom" :scroll-wheel-zoom="true"
       :double-click-zoom="false" :center="startPosition.lng ? startPosition : baiduMap.center" @ready="ready"
       ref="BdMap">
       <!-- <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4"
@@ -73,13 +73,6 @@
           </div>
         </div>
       </bm-info-window>
-
-      <!-- 清障救援事件发生点 -->
-      <!-- <bm-marker :top="true" v-if="savePositon" :position="savePositon" :icon="{
-        url: mapSave,
-        size: { width: 64, height: 64 },
-      }" :offset="{ width: 2, height: -18 }"></bm-marker> -->
-
       <bm-marker :top="true" :position="startPosition" :icon="{
         url: mapStart,
         size: { width: 36, height: 44 },
@@ -89,39 +82,7 @@
         url: mapEnd,
         size: { width: 36, height: 44 },
       }" :offset="{ width: 2, height: -18 }"></bm-marker>
-      <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="endPosition" :show="Boolean(endPosition.lng)">
-        <div class="overlay_xx">
-          <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
-            【{{
-              info.title }}】{{ info.vehcli }}
-          </div>
-          <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
-            info.typeName }}</div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
-            info.location || info.patrolRoadName
-          }}</div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>行驶里程：{{
-            info.location || info.patrolRoadName
-          }}</div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
-            info.statusName }}
-          </div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
-            1 ?
-            '巡查' :
-            '清障' }}人员：{{ info.usrName }}</div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
-            1 ?
-            '巡查' :
-            '清障' }}开始时间：{{ info.startTime }}
-          </div>
-        </div>
-      </bm-info-window> -->
     </baidu-map>
-
-    <!--    <el-row type="flex" class="mapBox" justify="center" :gutter="20">-->
-    <!--      <div id="rightBox" class="rightBox"></div>-->
-    <!--    </el-row>-->
 
 
     <div class="tree_wrap">
@@ -153,8 +114,6 @@
             <i v-else class="el-icon-truck"></i>
 
             <span style="margin-left: 3px; font-size: 14px;">{{ data.label }}</span>
-
-            <!-- <span v-if="!data.vehicleNo">({{ data.vehicleOnlineCnt }}/{{ data.vehicleTotalCnt }})</span> -->
           </p>
         </div>
       </el-tree>
@@ -169,8 +128,6 @@
             <i v-else class="el-icon-truck"></i>
 
             <span style="margin-left: 3px; font-size: 14px;">{{ data.label }}</span>
-
-            <!-- <span v-if="!data.vehicleNo">({{ data.vehicleOnlineCnt }}/{{ data.vehicleTotalCnt }})</span> -->
           </p>
         </div>
       </el-tree>
@@ -390,11 +347,6 @@ export default {
       await gettReportRoadInfo(data).then(
         res => {
           this.carData = res.data
-          // console.log(this.carData);
-          // this.startPosition = { lng: Number(res.data.childList[0]?.lng), lat: Number(res.data.childList[0]?.lat) }
-          // if (res.data.childList[0]?.endLng) {
-          //   this.endPosition = { lng: Number(res.data.childList[0]?.endLng), lat: Number(res.data.childList[0]?.endLat) }
-          // }
           let info = {}
           info.title = res.data.companyDesc + res.data.orgDesc
           info.vehcli = res.data.patrolNub
@@ -409,14 +361,6 @@ export default {
           info.startTime = res.data.yksTime
           info.location = res.data?.patrolRoadName
           info.time = [res.data.yzpTime, res.data.yksTime, res.data.xczTime, res.data.jsTime, res.data.rwjsTime][res.data.status]
-          // getFindLatestGps(indexCode || this.$route.query.vehicleIndexCode).then(res2 => {
-          //   info.id = data.id
-          //   info.speed = res2.data[0]?.speed
-          //   setTimeout(() => {
-          //     this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
-          //     this.show = true
-          //   }, 0)
-          // })
 
           // devicePlatform 如果是通过首页的【查看进行中工单】按钮点击进来的  则不会传devicePlatform   只会在点击左边车辆列表时才获取  所以需要拿this.info.devicePlatform
           info.devicePlatform = this.info.devicePlatform || ''
@@ -473,14 +417,6 @@ export default {
             info.location = res.data.section + '-' + res.data.roadSectionTypeDesc + '-' + res.data.direction + '-K' + res.data.locationKm + '+' + res.data.locationM
           }
           info.time = [res.data.ypdTime, res.data.yksTime, res.data.zyzTime, res.data.yjsTime][res.data.status]
-          // getFindLatestGps(indexCode || this.$route.query.vehicleIndexCode).then(res2 => {
-          //   info.speed = res2.data[0]?.speed
-          //   info.id = data.id
-          //   setTimeout(() => {
-          //     this.positionx = { lat: lat || this.$route.query.lat, lng: lng || this.$route.query.lng }
-          //     this.show = true
-          //   }, 0)
-          // })
 
           // devicePlatform 如果是通过首页的【查看进行中工单】按钮点击进来的  则不会传devicePlatform   只会在点击左边车辆列表时才获取  所以需要拿this.info.devicePlatform
           info.devicePlatform = this.info.devicePlatform || ''
@@ -573,6 +509,10 @@ export default {
       let arr = []
       await searchNow(data).then(
         res => {
+          // 去除卡屏数据
+          if(res.data.length > 0){
+            res.data = res.data.filter(i => i.longitude>1 && i.latitude>1)
+          }
           if (res.data.length > 0) {
             // 速度拿最后一个数据的
             this.info.speed = res.data[res.data.length - 1]?.speed

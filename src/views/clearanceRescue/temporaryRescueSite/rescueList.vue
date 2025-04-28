@@ -25,25 +25,34 @@
                     </el-row>
                 </el-col>
                 <el-col :span="5" style="float: right;display: flex;justify-content: flex-end">
-                    <el-button  type="text" style="max-width: 200px;font-size: 18px;margin-right: 20px">{{$route.query.year}}{{ $route.query.name }}-{{ $route.query.companyName }} </el-button>
+                    <el-button type="text" style="max-width: 200px;font-size: 18px;margin-right: 60px">{{
+                        $route.query.year }}{{
+                            $route.query.name }}-{{ $route.query.deptName }} </el-button>
                     <el-button @click="$router.go(-1)">返回</el-button>
                 </el-col>
             </el-row>
         </div>
         <el-row style="margin-bottom: 10px;">
             <el-button @click="getData()" type="primary">查询</el-button>
-                    <el-button @click="resetForm('formInline')" >重置</el-button>
-            <el-button @click="showDialog(undefined)" type="primary" v-if="$route.query.companyId!=100 && ($route.query.status != 1 || $route.query.status != '1')">新增</el-button>
-            <el-button  @click="handleExport" type="primary">导出</el-button>
+            <el-button @click="resetForm('formInline')">重置</el-button>
+            <el-button @click="showDialog(undefined)" type="primary"
+                v-if="$route.query.companyId != 100 && ($route.query.status != 1 || $route.query.status != '1')">新增</el-button>
+            <el-button @click="handleExport" type="primary">导出</el-button>
         </el-row>
-   
+
         <vxe-grid @page-change="handlePageChange" :pager-config="table.page" ref="table" highlight-hover-row stripe
             border max-height="700" :loading="table.loading" :columns="columns" :data="table.datas">
 
             <template #option="{ row }">
-                <el-button type="text" @click="showDialog(row)">修改</el-button>
-                <el-button type="text" @click="delPointHoliday(row)" v-if="$route.query.status != 1 || $route.query.status != '1'">删除</el-button>
+                <el-button type="text" @click="showDialog(row)"
+                    v-if="$route.query.companyId != 100 && ($route.query.status != 1 || $route.query.status != '1')">修改</el-button>
+                <el-button type="text" @click="delPointHoliday(row)"
+                    v-if="$route.query.status != 1 || $route.query.status != '1'">删除</el-button>
             </template>
+            <!-- <template #stakeNumber="{row}">
+                K{{ row.stakeK || '' }}+{{ row.stakeM || '' }}
+
+            </template> -->
 
         </vxe-grid>
 
@@ -61,7 +70,7 @@
                         </el-form-item>
                     </el-col> -->
 
-                    <!-- <el-col :span="12">
+                    <el-col :span="12">
                         <el-form-item label="路段名称" prop="routeId">
                             <el-select @change="changeRouteName" v-model="ruleForm.routeId" clearable
                                 placeholder="请选择路段名称">
@@ -70,21 +79,37 @@
                                 </el-option>
                             </el-select>
                         </el-form-item>
-                    </el-col> -->
-
-
-
-                </el-row>
-
-                <el-row>
+                    </el-col>
                     <el-col :span="12">
                         <el-form-item label="路线编码" prop="routeCode">
                             <el-input v-model="ruleForm.routeCode" placeholder="请输入路线编码"></el-input>
                         </el-form-item>
                     </el-col>
+
+
+                </el-row>
+
+                <el-row>
                     <el-col :span="12">
-                        <el-form-item label="救援点桩号" prop="stakeNumber">
+                        <!-- <el-form-item label="救援点桩号" prop="stakeNumber">
                             <el-input v-model="ruleForm.stakeNumber" placeholder="请输入救援点桩号"></el-input>
+                        </el-form-item> -->
+                        <el-form-item label="桩号" prop="stakeK">
+                            <div style="display: flex">
+                                <div class="accident-position">
+                                    <el-input placeholder="公里" v-model="ruleForm.stakeK" style="width: 150px">
+                                        <template slot="prepend">K</template>
+                                    </el-input>
+                                </div>
+                                <el-input placeholder="米" v-model="ruleForm.stakeM" style="width: 140px">
+                                    <template slot="prepend">+</template>
+                                </el-input>
+                            </div>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                        <el-form-item label="救援点名称" prop="rescuePointName">
+                            <el-input v-model="ruleForm.rescuePointName" placeholder="请输入救援点名称"></el-input>
                         </el-form-item>
                     </el-col>
                 </el-row>
@@ -92,13 +117,34 @@
 
                 <el-row>
                     <el-col :span="12">
-                        <el-form-item label="救援点名称" prop="rescuePointName">
-                            <el-input v-model="ruleForm.rescuePointName" placeholder="请输入救援点名称"></el-input>
+                        <el-form-item label="救援点单位" prop="rescuePointUnit">
+                            <el-input v-model="ruleForm.rescuePointUnit" placeholder="请输入救援点单位"></el-input>
                         </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                        <el-form-item label="救援点单位" prop="rescuePointUnit">
-                            <el-input v-model="ruleForm.rescuePointUnit" placeholder="请输入救援点单位"></el-input>
+                        <el-form-item label="联系人" prop="contact">
+                            <el-input v-model="ruleForm.contact" placeholder="请输入联系人"></el-input>
+                        </el-form-item>
+                    </el-col>
+                </el-row>
+                <el-row>
+                    <el-col :span="12">
+                        <el-form-item label="联系人电话" prop="contactPhone">
+                            <el-input v-model="ruleForm.contactPhone" placeholder="请输入联系人电话"></el-input>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                        <el-form-item label="经度" prop="longitude">
+                            <el-input v-model="ruleForm.longitude" placeholder="请输入经度"></el-input>
+                        </el-form-item>
+                    </el-col>
+                </el-row>
+
+                <el-row>
+
+                    <el-col :span="12">
+                        <el-form-item label="纬度" prop="latitude">
+                            <el-input v-model="ruleForm.latitude" placeholder="请输入纬度"></el-input>
                         </el-form-item>
                     </el-col>
 
@@ -110,7 +156,7 @@
             <div slot="footer" class="dialog-footer">
                 <div style="display: flex;justify-content: center;align-items: center;">
                     <el-button @click="addDialog = false">取 消</el-button>
-                    <el-button type="primary" @click="addPointHoliday('ruleForm')">确 定</el-button>
+                    <el-button type="primary" :disabled="!isAdd" @click="addPointHoliday('ruleForm')">确 定</el-button>
                 </div>
             </div>
         </el-dialog>
@@ -127,8 +173,10 @@ import { deleteRescuePointHoliday, listRescuePointHoliday, inertRescuePointHolid
 import { deepClone } from '@/utils/utils.js'
 export default {
     name: 'RescueList',
+
     data() {
         return {
+            isAdd: false,
             formInline: {
                 rescuePointName: undefined,
                 rescuePointUnit: undefined,
@@ -162,6 +210,21 @@ export default {
             columns: [
                 { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
                 {
+                    title: "公司名称",
+                    field: "companyName",
+                    align: "center",
+                },
+                {
+                    title: "部门",
+                    field: "orgName",
+                    align: "center",
+                },
+                {
+                    title: "路段名称",
+                    field: "routeName",
+                    align: "center",
+                },
+                {
                     title: "路线编码",
                     field: "routeCode",
                     align: "center",
@@ -180,6 +243,27 @@ export default {
                 {
                     title: "救援点桩号",
                     field: "stakeNumber",
+                    // slots: { default: "stakeNumber" },
+                    align: "center",
+                },
+                {
+                    title: "联系人",
+                    field: "contact",
+                    align: "center",
+                },
+                {
+                    title: "联系人电话",
+                    field: "contactPhone",
+                    align: "center",
+                },
+                {
+                    title: "经度",
+                    field: "longitude",
+                    align: "center",
+                },
+                {
+                    title: "纬度",
+                    field: "latitude",
                     align: "center",
                 },
                 {
@@ -196,6 +280,11 @@ export default {
                 rescuePointUnit: [{ required: true, message: "请输入", trigger: "blur" }],
                 deptId: [{ required: true, message: "请选择", trigger: "blur" }],
                 routeId: [{ required: true, message: "请选择", trigger: "blur" }],
+                longitude: [{ required: true, message: "请输入", trigger: "blur" }],
+                contact: [{ required: true, message: "请输入", trigger: "blur" }],
+                contactPhone: [{ required: true, message: "请输入", trigger: "blur" }],
+                latitude: [{ required: true, message: "请输入", trigger: "blur" }],
+                stakeK: [{ required: true, message: "请输入", trigger: "blur" }],
             },
             // 弹窗绑定的数据
             ruleForm: {
@@ -217,13 +306,14 @@ export default {
     activated() {
         this.initData()
         this.getData()
+        this.deptChange(this.$route.query.deptId)
     },
     created() {
         this.initData()
     },
 
     mounted() {
-        
+        this.deptChange(this.$route.query.deptId)
         this.getData()
     },
 
@@ -267,7 +357,9 @@ export default {
                 // pageNum: this.table.page.currentPage,
                 // pageSize: this.table.page.pageSize,
                 holidayId: this.$route.query.id,
-                companyId: this.$route.query.companyId == 100 ? null :this.$route.query.companyId,
+                orgId: this.$route.query.deptId,
+                companyId: this.$route.query.companyId,
+                status: this.$route.query.status
             };
             this.download('/roadProducts/rescuePointHoliday/exportRescuePointHoliday', {
                 ...param
@@ -345,6 +437,7 @@ export default {
 
         // 显示弹窗
         async showDialog(row) {
+            this.isAdd = true
             this.addDialog = true
             this.isEdit = false
             new Promise((resolve, reject) => {
@@ -372,12 +465,13 @@ export default {
 
             this.$refs[formName].validate(async (valid) => {
                 if (valid) {
-
+                    this.isAdd = false
+                    console.log(this.isAdd);
 
                     let params = {
                         ...this.ruleForm,
                         holidayId: this.$route.query.id,
-                        companyId: this.$route.query.companyId,
+                        orgId: this.$route.query.deptId,
                         routeId: undefined,
                     }
 
@@ -429,8 +523,9 @@ export default {
                 pageNum: this.table.page.currentPage,
                 pageSize: this.table.page.pageSize,
                 holidayId: this.$route.query.id,
-                companyId: this.$route.query.companyId
-                // companyId: this.$route.query.companyId == 100 ? null:this.$route.query.companyId,
+                orgId: this.$route.query.deptId,
+                companyId: this.$route.query.companyId,
+                status: this.$route.query.status
             }
 
             let { rows, total } = await listRescuePointHoliday(parmas)

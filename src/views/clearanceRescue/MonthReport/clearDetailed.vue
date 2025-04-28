@@ -19,7 +19,7 @@
 
                             <el-col :span="4">
                                 <el-form-item label="" prop="orgId">
-                                    <el-cascader placeholder="请选择部门名称" v-model="formInline.orgId"
+                                    <el-cascader placeholder="请选择部门名称" v-model="formInline.deptId"
                                         popper-class="cascader" ref="cascader" :key="cascaderKey" :options="DWList"
                                         @change="deptChange"
                                         :props="{ value: 'id', checkStrictly: true, emitPath: false }"

@@ -90,20 +90,20 @@ export default {
             if(e == 'CUSTOM') this.formInline.statDateStr = null
         },
         queryFn() {
-            if (this.radio == 'CUSTOM') {
-                if (!this.startTime) {
-                    this.$message.warning('请选择开始时间')
-                    return
-                }
-                if (!this.endTime) {
-                    this.$message.warning('请选择结束时间')
-                    return
-                }
+            // if (this.radio == 'CUSTOM') {
+            //     if (!this.startTime) {
+            //         this.$message.warning('请选择开始时间')
+            //         return
+            //     }
+            //     if (!this.endTime) {
+            //         this.$message.warning('请选择结束时间')
+            //         return
+            //     }
                 this.formInline.date = [this.startTime, this.endTime]
-            }else {
-                this.startTime = ''
-                this.endTime = ''
-            }
+            // }else {
+            //     this.startTime = ''
+            //     this.endTime = ''
+            // }
             // console.log(this.startTime);
             // console.log(this.formInline.date);
             // console.log(moment(this.formInline.date[0]).format('YYYY-MM-DD'));

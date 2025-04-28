@@ -17,13 +17,13 @@
                     @change="monthChange" :picker-options="pickerOptions">
                 </el-date-picker>
             </el-form-item>
-            <el-form-item label="业务类型" prop="businessType">
+            <!-- <el-form-item label="业务类型" prop="businessType">
                 <el-select v-model="formInline.businessType" clearable placeholder="请选择业务类型">
                     <el-option v-for="item in dict.type.business_report_monthly" :key="item.value" :label="item.label"
                         :value="item.value">
                     </el-option>
                 </el-select>
-            </el-form-item>
+            </el-form-item> -->
 
             <el-form-item>
                 <el-button type="primary" @click="getData">查询</el-button>

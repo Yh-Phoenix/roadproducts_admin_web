@@ -143,7 +143,13 @@
 
             </div>
           </ancillary-facilities-list>
+          <!-- <illegalList  ref="illegalList"
+            :search="formInline" v-if="formInline.roadTypeCode == '非法建筑物'">
 
+            <div class="divider-line">
+
+            </div>
+          </illegalList> -->
           <other-list :list="typeList[6].children || ''" ref="other" :search="formInline"
             v-if="formInline.roadTypeCode == '其他'">
             <div class="divider-line">
@@ -169,6 +175,7 @@ import bridgeList from "./components/bridgeList/list.vue";
 import culvertPassageList from "./components/culvertPassageList/list.vue";
 import ancillaryFacilitiesList from "./components/ancillaryFacilitiesList/list.vue";
 import otherList from "./components/otherList/list.vue";
+// import illegalList from "./components/illegalStructureList/list.vue"
 
 export default {
   name: "maintainRecordsList",
@@ -180,6 +187,7 @@ export default {
     culvertPassageList,
     ancillaryFacilitiesList,
     otherList,
+    // illegalList
   },
   data() {
     return {
@@ -452,6 +460,12 @@ export default {
         const res = await getDictList({ dictType: "culvert_location_type" });
         this.WZLXList = res.rows;
         this.$refs.culvertPassage.getData();
+      }
+      if (this.formInline.roadTypeCode == "非法建筑物") {
+        this.$refs.illegalList.getData({
+          companyId: this.formInline.companyId,
+          roadId: this.formInline.roadId
+        });
       }
       if (this.formInline.roadTypeCode == "其他") {
         this.$refs.other.getData();

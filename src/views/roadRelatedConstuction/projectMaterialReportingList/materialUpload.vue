@@ -296,13 +296,15 @@ export default {
   watch: {
     ruleForm: {
       handler(newVal, o) {
+        // 立项评审单独判断
         if (newVal.status == 1 || newVal.status == 4) {
           // 先显示
           this.isShowAuditingBtn = true
           let keyArr = this.currentDoc
           //材料上传判断 
+          
           keyArr.map(t => {
-            if (!newVal.doc[t.key] || newVal.doc[t.key].length <= 0) {
+            if ((!newVal.doc[t.key] || newVal.doc[t.key].length <= 0) && t.key !='sgtfa_yj') {
               this.isShowAuditingBtn = false
 
             }

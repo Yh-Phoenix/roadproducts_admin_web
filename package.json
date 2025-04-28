@@ -43,6 +43,7 @@
     "@vue-office/pdf": "^2.0.2",
     "@vue/composition-api": "^1.7.2",
     "axios": "0.24.0",
+    "big.js": "^6.2.2",
     "clipboard": "2.0.8",
     "core-js": "^3.31.1",
     "echarts": "^5.4.2",

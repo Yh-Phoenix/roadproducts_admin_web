@@ -60,7 +60,7 @@ import store from "@/store";
 import router from "@/router";
 import { mapState } from "vuex";
 import { getMessageNoticeNum, setMessageNoticeState, setMessageAllRead } from '@/api/common'
-
+import {getHolidayName} from '../../views/clearanceRescue/temporaryRescueSite/api'
 export default {
     props: ['pushMessage'],
     data() {
@@ -134,7 +134,7 @@ export default {
             // console.log(store.state.user.isShowMessageList);
 
         },
-        goDetails(data) {
+        async goDetails(data) {   
             // 文档文件新增
             if (data.type == 1) {
                 router.push('/documentManage/lawList')
@@ -180,6 +180,37 @@ export default {
                         type:'edit'
                     }
                 })
+            }
+            if(data.type ==7){
+                router.push({
+                    path: `/clearanceRescue/query`,
+                    query: {
+                        isShowJtDsh: 1,
+                    }
+                })
+            }
+            if(data.type ==8){
+                router.push({
+                    path: `/roadSecurity/roadSecurityQuery`,
+                    query: {
+                        mendDataReviewStatus: 1,
+                        partolType:data.remark
+                    }
+                })
+            }
+            if(data.type ==9){
+                // 切割节假日id和部门id
+                let arr = data.businessId.split('_')
+                const res = await getHolidayName(arr[0])
+                router.push({
+                path: '/clearanceRescue/temporaryRescueSite/deptList',
+                query: {
+                    id: arr[0],
+                    // deptId: arr[1],
+                    name: res.data.name,
+                    year: res.data.year,
+                }
+            })
             }
 
             // 读完消息后去掉

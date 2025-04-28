@@ -353,7 +353,7 @@ export function submitFeedback(data) {
   })
 }
 
-// 清障救援超时原因上传
+// 清障救援到达超时原因上传
 export function uploadOverTime(data) {
   return request({
     url: `/roadProducts/clearanceRescue/arrivalRate/attachUpload`,
@@ -361,11 +361,60 @@ export function uploadOverTime(data) {
     data
   })
 }
-// 清障救援超时原因删除
+// 清障救援补录附件上传
+export function uploadRecord(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/mendData/attachUpload`,
+    method: 'post',
+    data
+  })
+}
+// 清障救援出发超时原因上传
+export function uploadStartTime(data) {
+  return request({
+    url: `/roadProducts/clearanceRescue/departureRate/attachUpload`,
+    method: 'post',
+    data
+  })
+}
+
+
+
+
+
+// 清障救援到达超时原因删除
 export function deleteOverTime(data) {
   return request({
     url: `/roadProducts/clearanceRescue/arrivalRate/attachDelete`,
     method: 'delete',
+    data
+  })
+}
+
+
+// 清障救援出发超时审核
+export function auditStart(data){
+  return request({
+    url: `/roadProducts/clearanceRescue/departureRate/review`,
+    method: 'post',
+    data
+  })
+}
+
+// 清障救援到达超时审核
+export function auditArrive(data){
+  return request({
+    url: `/roadProducts/clearanceRescue/arrivalRate/review`,
+    method: 'post',
+    data
+  })
+}
+
+// 清障救援补录审核
+export function auditRecord(data){
+  return request({
+    url: `/roadProducts/clearanceRescue/mendData/review`,
+    method: 'post',
     data
   })
 }
