@@ -177,7 +177,11 @@
           </el-col>
 
           <el-col :span="6">
-            <el-form-item label="桩号位置">
+            <el-form-item label="桩号位置" :prop="'locationKm'" :rules="{
+      required: true,
+      message: '不能为空',
+      trigger: 'change',
+    }">
 
               <div style="display: flex">
                 <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
@@ -191,6 +195,7 @@
 
             </el-form-item>
           </el-col>
+          
         </el-row>
 
 
@@ -267,7 +272,20 @@
             </el-form-item>
           </el-col>
         </el-row>
-
+        
+        <el-row v-if="$route.query.type == 'JD'">
+          <el-col :span="12">
+            <el-form-item label-width="100px" label="巡查事由" style="width: 100%;" :prop="'patrolReason'" :rules="{
+      required: true,
+      message: '不能为空',
+      trigger: 'change',
+    }">
+              <el-input style="width: 640px;" type="textarea" :rows="3" placeholder="请输入内容" clearable
+                v-model="ruleForm.patrolReason">
+              </el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-row>
           <el-col :span="12">
             <el-form-item label-width="100px" label="注意事项" style="width: 100%;">
@@ -277,7 +295,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-
+        
 
       </div>
     </el-form>

@@ -380,6 +380,8 @@ export default {
     },
 
     async getData(propsObj) {
+      console.log(propsObj,'@@@');
+      
       this.loading = true
       const param = {
         ...this.formInline,
@@ -403,6 +405,7 @@ export default {
         param.endTime = propsObj.endTime
       } else if (propsObj && propsObj.timeType != 'CUSTOM') {
         param.timeType = propsObj.timeType || 'MONTH'
+        param.statDateStr = propsObj.statDateStr || null
       }
       param.companyType = param.companyType == 102 ? 2 : param.companyType == 101 ? 1 : '';
 

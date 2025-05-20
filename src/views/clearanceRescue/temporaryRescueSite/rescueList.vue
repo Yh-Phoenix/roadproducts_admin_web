@@ -101,7 +101,7 @@
                                         <template slot="prepend">K</template>
                                     </el-input>
                                 </div>
-                                <el-input placeholder="米" v-model="ruleForm.stakeM" style="width: 140px">
+                                <el-input placeholder="米" v-model="ruleForm.stakeM" maxlength="3" style="width: 140px">
                                     <template slot="prepend">+</template>
                                 </el-input>
                             </div>
@@ -462,19 +462,21 @@ export default {
 
         // 新增救援点提交
         addPointHoliday(formName) {
-
+            let arr = this.ruleForm.stakeM.split('')
             this.$refs[formName].validate(async (valid) => {
                 if (valid) {
-                    this.isAdd = false
-                    console.log(this.isAdd);
-
+                    let arr = this.ruleForm.stakeM.split('')
+                    if(arr.length!=3){
+                        this.$message.error('请输入3位数的桩号M数')
+                        return
+                    }
                     let params = {
                         ...this.ruleForm,
                         holidayId: this.$route.query.id,
                         orgId: this.$route.query.deptId,
                         routeId: undefined,
                     }
-
+                    this.isAdd = false
 
 
                     this.dialogLoading = true

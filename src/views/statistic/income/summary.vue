@@ -4,9 +4,10 @@
         <el-button @click="$router.go(-1)">返回</el-button>
 
         <div id="printWrap">
-            <h1 style="text-align: center;">分公司汇总统计表</h1>
+            <h1 style="text-align: center;">{{ title }}</h1>
             <div class="title">
-                <h3 style="text-align: center;">{{ title }}</h3>
+                <!-- <h3 style="text-align: center;">{{ title }}</h3> -->
+                <span>单位名称：{{ dept }}</span>
             </div>
 
 
@@ -77,6 +78,7 @@ export default {
 
     data() {
         return {
+            dept: '',
             title: '',
             print: {
                 id: "printWrap",
@@ -113,20 +115,26 @@ export default {
     },
 
     mounted() {
-        const { year, month } = this.$route.query
+        const { year, month, companyName, companyId } = this.$route.query
+        this.parmas.companyId = companyId
         if (year != 'null' && month != 'null') {
             this.parmas.statDateStr = year + '-' + month
-            this.title = '交控集团' + year + '年' + month + '月清障业务、路赔及涉路施工赔补偿收入'
+            this.title = companyName + year + '年' + month + '月清障业务、路赔及涉路施工赔补偿收入'
         } else if (year && month == 'null') {
             let time = moment(new Date()).format('yyyy-MM').split('-')
             time[1] = this.padZero(time[1] - 1)
             this.parmas.statDateStr = year + '-' + time[1]
-            this.title = '交控集团' + year + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入'
+            this.title = companyName + year + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入'
         } else {
             let time = moment(new Date()).format('yyyy-MM').split('-')
             time[1] = this.padZero(time[1] - 1)
             this.parmas.statDateStr = time[0] + '-' + time[1]
-            this.title = '交控集团' + time[0] + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入'
+            this.title = companyName + time[0] + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入'
+        }
+        if(companyId == 100){
+            this.dept = '山西交通控股集团有限公司'
+        }else{
+            this.dept = companyName
         }
         this.getData()
     },

@@ -84,6 +84,10 @@
                         <span>趟次名称：</span>
                         <span style="color: black;">{{ detailInfo.patrolTimesName }}</span>
                     </el-col>
+                    <el-col :span="4" v-if="detailInfo.patrolType == 1">
+                        <span>桩号：</span>
+                        <span style="color: black;">{{ detailInfo.locationKm ? 'K' + detailInfo.locationKm : '-' }}{{ detailInfo.locationM ? '-' + detailInfo.locationM : '-' }}</span>
+                    </el-col>
                 </el-row>
 
                 <el-row style="margin-bottom: 15px;">
@@ -92,11 +96,16 @@
                         <span style="color: black;">{{ detailInfo.approvalUserNames }}</span>
                     </el-col>
                 </el-row>
-
+                    <el-row style="margin-bottom: 15px;" v-if="detailInfo.patrolType == 1">
+                    <el-col :span="16">
+                        <span>巡查事由：</span>
+                        <span style="color: black;">{{ detailInfo.patrolReason||'' }}</span>
+                    </el-col>
+                </el-row>
                 <el-row style="margin-bottom: 15px;">
-                    <el-col :span="4">
+                    <el-col :span="16">
                         <span>巡查注意事项：</span>
-                        <span style="color: black;">{{ detailInfo.inspectionPrecautions }}</span>
+                        <span style="color: black;">{{ detailInfo.inspectionPrecautions||'' }}</span>
                     </el-col>
                 </el-row>
 

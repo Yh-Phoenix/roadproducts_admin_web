@@ -4,9 +4,10 @@
         <el-button @click="$router.go(-1)">返回</el-button>
 
         <div id="printWrap">
-            <h1 style="text-align: center;">{{ totalTitle }}</h1>
+            <!-- <h1 style="text-align: center;">{{ totalTitle }}</h1> -->
+            <h1 style="text-align: center;">{{ title }}</h1>
             <div class="title">
-                <h3 style="text-align: center;">{{ title }}</h3>
+                <!-- <h3 style="text-align: center;">{{ title }}</h3> -->
                 <span>单位名称：{{ dept }}</span>
             </div>
 
@@ -14,7 +15,7 @@
             <table v-loading="loadding" border="1" cellspacing="0px" align="center">
 
                 <tr>
-                    <td rowspan="2">序号</td>
+                    <td rowspan="2">月份</td>
                     <td rowspan="2">单位名称</td>
                     <td colspan="4">清障收入(万元)</td>
                     <td colspan="4">路赔收入(万元)</td>
@@ -38,7 +39,7 @@
                     <td>累计补偿收入</td>
                 </tr>
                 <tr v-for="(t, i) in tableData" :key="i">
-                    <td>{{ i + 1 }}</td>
+                    <td>{{ t.no }}</td>
                     <td>{{ t.companyName }}</td>
 
                     <td>{{ t.qzMonthAmount }}</td>
@@ -118,24 +119,28 @@ export default {
         this.parmas.companyId = companyId
         if (year != 'null' && month != 'null') {
             this.parmas.statDateStr = year + '-' + month
-            this.title = year + '年' + month + '月清障业务、路赔及涉路施工赔补偿收入'
+            this.title = year + '年' + '清障业务、路赔及涉路施工赔补偿收入'
         } else if (year && month == 'null') {
             let time = moment(new Date()).format('yyyy-MM').split('-')
             time[1] = this.padZero(time[1] - 1)
             this.parmas.statDateStr = year + '-' + time[1]
-            this.title = year + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入'
+            this.title = year + '年' + '清障业务、路赔及涉路施工赔补偿收入'
         } else {
             let time = moment(new Date()).format('yyyy-MM').split('-')
             time[1] = this.padZero(time[1] - 1)
             this.parmas.statDateStr = time[0] + '-' + time[1]
-            this.title = time[0] + '年' + time[1] + '月清障业务、路赔及涉路施工赔补偿收入'
+            this.title = time[0] + '年' + '清障业务、路赔及涉路施工赔补偿收入'
         }
         if (companyId == 0) {
             this.totalTitle = '集团月度统计表'
         } else {
             this.totalTitle = '分公司月度统计表'
         }
-        this.dept = companyName
+        if (companyId == 100) {
+            this.dept = '山西交通控股集团有限公司'
+        } else {
+            this.dept = companyName
+        }
         this.getData()
     },
 

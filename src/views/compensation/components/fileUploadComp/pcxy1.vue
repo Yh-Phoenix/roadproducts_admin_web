@@ -728,7 +728,13 @@ export default {
         // console.log(this.ruleForm);
 
         // 经办人没有就用基础数据的承办人(处理人)
-
+                this.ruleForm.ywrPersonList.map((item,index)=>{
+          if(item.selfRecoverLosses && item.selfRecoverLosses.length>0){
+            item.selfRecoverLosses.map((i,iIndex)=>{
+                  this.changMoney(null,index,iIndex)
+            })
+          }
+        })
 
         this.ruleForm.unitOperator = this.ruleForm.unitOperator || this.ruleForm.baseData?.clrList?.map(t => t.name).join(',')
 

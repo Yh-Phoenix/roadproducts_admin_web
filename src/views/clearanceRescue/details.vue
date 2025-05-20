@@ -1085,7 +1085,7 @@
             <el-image style="width: 400px; height: 400px;" :src="materialUrl" :preview-src-list="[materialUrl]">
             </el-image>
           </div>
-          <iframe :src="materialUrl" frameborder="0" style="width: 100%; height: 100%;"
+          <iframe :src="materialUrl" frameborder="0" style="width: 100%; height: 800px;"
             v-if="materialUrl.split('.')[1] == 'pdf'"></iframe>
         </div>
       </el-dialog>

@@ -989,7 +989,11 @@ export default {
                 compensationMethod: this.ruleForm.compensationMethod,
                 compensationMethodChild: this.ruleForm.compensationMethodChild,
                 status: 0,
-                claimAmount: this.totalCount
+                // claimAmount: this.totalCount
+            }
+            // 缴费时才传费用
+            if(this.ruleForm.compensationMethod == 3 && this.ruleForm.compensationMethodChild ==1){
+                params.claimAmount = this.totalCount
             }
             submitDoc(params).then(res => {
                 if (res.code == 200) {

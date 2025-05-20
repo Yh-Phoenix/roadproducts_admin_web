@@ -162,6 +162,7 @@ export default {
     },
     // 上传文件前对类型和大小进行过滤
     beforeUpload(file) {
+      
       // 获取上传文件的类型
       let fileType = file.name.replace(/.+\./, "");
       //   let fileSize = file.size / 1024 / 1024 < this.atmParams.atmSize;
@@ -184,7 +185,7 @@ export default {
       this.atmData = {...this.atmData,fileSize:file.size}
 
       if (this.atmParams.atmAcceptsList && this.atmParams.atmAcceptsList.length > 0) {
-
+        
         if (!this.atmParams.atmAcceptsList.includes(fileType)) {
           this.$message.warning("请上传后缀为 " + this.atmParams.atmAcceptsList.map(t => t).join('、') + " 类型的文件",)
           return false;

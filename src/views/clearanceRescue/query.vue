@@ -34,7 +34,7 @@
               </el-option>
             </el-select>
           </el-form-item>
-          
+
           <el-form-item label="" prop="clearanceType">
             <el-select v-model="formInline.rescueType" clearable placeholder="请选择救援类型">
               <el-option v-for="item in qzlxRescueList" :key="item.dictValue" :label="item.dictLabel"
@@ -48,17 +48,17 @@
               </el-option>
             </el-select>
           </el-form-item>
-              <el-form-item label="" prop="sourceId">
-                  <el-select v-model="formInline.sourceType" clearable placeholder="请选择信息来源">
-                      <el-option v-for="item in dict.type.source_type" :key="item.value"
-                          :label="item.label" :value="item.value">
-                      </el-option>
-                  </el-select>
-              </el-form-item>
+          <el-form-item label="" prop="sourceId">
+            <el-select v-model="formInline.sourceType" clearable placeholder="请选择信息来源">
+              <el-option v-for="item in dict.type.source_type" :key="item.value" :label="item.label"
+                :value="item.value">
+              </el-option>
+            </el-select>
+          </el-form-item>
           <el-form-item label="" prop="status">
             <el-select v-model="formInline.status" clearable placeholder="请选择工单状态">
               <el-option v-for="item in statusList" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue
-      "></el-option>
+                "></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="" prop="isEmptyDriving">
@@ -78,26 +78,29 @@
           <el-form-item label="" prop="clearingVehicle">
             <el-input v-model="formInline.clearingVehicle" placeholder="请输入被清车号" clearable />
           </el-form-item>
-          <el-form-item label="" >
+          <el-form-item label="">
             <el-select v-model="formInline.isArrivalRateDisplay" clearable placeholder="是否过滤到达率统计">
-              <el-option v-for="item in isOverList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+              <el-option v-for="item in isOverList" :key="item.value" :label="item.label"
+                :value="item.value"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="" >
+          <el-form-item label="">
             <el-select v-model="formInline.isDepartureRateDisplay" clearable placeholder="是否过滤出发率统计">
-              <el-option v-for="item in isOverList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+              <el-option v-for="item in isOverList" :key="item.value" :label="item.label"
+                :value="item.value"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="" >
+          <el-form-item label="">
             <el-select v-model="formInline.isShowJtDsh" clearable placeholder="是否过滤超时审核">
-              <el-option v-for="item in isAuditList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+              <el-option v-for="item in isAuditList" :key="item.value" :label="item.label"
+                :value="item.value"></el-option>
             </el-select>
           </el-form-item>
 
 
 
 
-          
+
           <el-form-item label="桩号区间" prop="startLocationK">
             <el-row style="width:300px;">
               <el-col :span="12">
@@ -152,12 +155,10 @@
           <el-form-item label="创建时间" prop="">
 
             <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-              style="width: 150px;margin-right: 8px;" v-model="formInline.beginTime" type="datetime"
-              placeholder="开始日期">
+              style="width: 150px;margin-right: 8px;" v-model="formInline.beginTime" type="datetime" placeholder="开始日期">
             </el-date-picker>
             <el-date-picker value-format="yyyy-MM-dd HH:mm:ss" format="yyyy-MM-dd HH:mm:ss"
-              style="width: 150px;margin-right: 8px;" v-model="formInline.endTime" type="datetime"
-              placeholder="结束日期">
+              style="width: 150px;margin-right: 8px;" v-model="formInline.endTime" type="datetime" placeholder="结束日期">
             </el-date-picker>
 
           </el-form-item>
@@ -166,7 +167,7 @@
 
             <el-select v-model="formInline.isMendData" clearable placeholder="是否补录">
               <el-option v-for="item in mendList" :key="item.val" :label="item.label" :value="item.val
-      "></el-option>
+                "></el-option>
             </el-select>
 
           </el-form-item>
@@ -208,9 +209,11 @@
       <div>
         <!-- showFooter :footerMethod="footerMethod" -->
         <vxe-grid ref="table" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange"
-          highlight-hover-row stripe border max-height="700" 
-          :loading="table.loading" :columns="columns" :data="table.datas" class="mytable-scrollbar">
-
+          highlight-hover-row stripe border max-height="700" :loading="table.loading" :columns="columns"
+          :data="table.datas" class="mytable-scrollbar">
+          <template #zh="{ row }">
+            {{ row.locationKm ? 'K' + row.locationKm : '-' }}{{ row.locationM ? '-' + row.locationM : '-' }}
+          </template>
           <template #checkbox="{ row }" v-if="$store.state.user.userInfo.admin">
             <input style="cursor: pointer;border-color: #ccc;" @change="checkboxChange($event, row)" type="checkbox"
               v-model="row._XID" />
@@ -224,7 +227,7 @@
             <div>{{ row.rescueTypeDesc }}{{ row.isDelayedRescue == '1' ? '-延后' : '' }}</div>
           </template>
           <template #departureDate="{ row }">
-            <div>{{ row.rescueType == 1?row.rescueType:row.yksTime }}</div>
+            <div>{{ row.rescueType == 1 ? row.departureDate : row.yksTime }}</div>
           </template>
 
           <template #rescuedWreckerNumber="{ row }">
@@ -234,16 +237,17 @@
           </template>
           <template #sumConsumeTime="{ row }">
             <span>
-              {{ row.rescueType == 1?timeToMinutes(row.endWorkTime, row.inWorkTime):timeToMinutes(row.endWorkTime, row.yddTime) }}
+              {{ row.rescueType == 1 ? timeToMinutes(row.endWorkTime, row.inWorkTime) : timeToMinutes(row.endWorkTime,
+                row.yddTime) }}
               <!-- {{ row.sumConsumeTime ? row.sumConsumeTime  : '0' }} -->
             </span>
           </template>
           <template #option="{ row }">
             <el-row>
 
-              <el-col :span="8" v-if="row.status == '4' && row.isMendData == 0">
+              <!-- <el-col :span="8" v-if="row.status == '4' && row.isMendData == 0">
                 <el-button @click="toSupplementary(row.id)" type="text">补录</el-button>
-              </el-col>
+              </el-col> -->
 
               <el-col :span="8">
                 <el-button type="text" @click="handleDetail(row, 'info')">查看</el-button>
@@ -269,14 +273,14 @@
               <!-- 清障中队 副中队审核 -->
               <el-col :span="8" v-if="row.status == '5'">
                 <!-- <el-button v-hasrole="['qz_zz', 'qz_fzz']" v-hasPermi="['clearanceRescue:query:approval']" type="text" -->
-                                 <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
               <!-- 大队长审核 -->
               <el-col :span="8" v-if="row.status == '13'">
                 <!-- <el-button v-hasrole="['ddz_qz']" v-hasPermi="['clearanceRescue:query:approval']" type="text" -->
-                                 <el-button  v-hasPermi="['clearanceRescue:query:approval']" type="text"
+                <el-button v-hasPermi="['clearanceRescue:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col>
 
@@ -287,11 +291,12 @@
               </el-col>
 
 
-              <el-col :span="8" v-if="row.status == '6' && row.rescueType != 2 && row.clearanceRescueInvoice && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
-                <el-button  type="text" @click="handleInvoicing(row)"
+              <el-col :span="8"
+                v-if="row.status == '6' && row.rescueType != 2 && row.clearanceRescueInvoice && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
+                <el-button type="text" @click="handleInvoicing(row)"
                   v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
               </el-col>
-              
+
               <el-col :span="8"
                 v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
                 <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
@@ -302,10 +307,12 @@
               <el-col :span="8" v-if="row.isStart && (row.status == '6' || row.status == 6)">
                 <el-button @click="toStartTime(row)" type="text">出发超时</el-button>
               </el-col>
-              <el-col :span="8" v-if="(row.arrivalReviewStatus ==1 || row.departureReviewStatus ==1 || row.mendDataReviewStatus ==1) && isJtSh">
+              <el-col :span="8"
+                v-if="(row.arrivalReviewStatus == 1 || row.departureReviewStatus == 1 || row.mendDataReviewStatus == 1) && isJtSh">
                 <el-button @click="handleDetail(row, 'overTimeAudit')" type="text">超时审核</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.isMendData == 1 && (row.status == '6' || row.status == 6) && (!row.mendDataReviewStatus || row.mendDataReviewStatus == 3)">
+              <el-col :span="8"
+                v-if="row.isMendData == 1 && (row.status == '6' || row.status == 6) && (!row.mendDataReviewStatus || row.mendDataReviewStatus == 3)">
                 <el-button @click="toRecord(row)" type="text">补录材料</el-button>
               </el-col>
               <el-col :span="8" v-if="row.hfStatus != 1 && row.status == '6'">
@@ -319,7 +326,7 @@
 
           <template #status="{ row }">
             <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName
-              }}</el-tag>
+            }}</el-tag>
           </template>
           <!-- 清障车信息 -->
           <template #wreckerNumber="{ row }">
@@ -340,18 +347,13 @@
 
           <!-- 是否补录 -->
           <template #isMendData="{ row }">
-            {{ row.isMendData == 0 ? '是' : row.isMendData == 1 ? '否' : '-' }}
+            {{ row.isMendData == 0 ? '否' : row.isMendData == 1 ? '是' : '-' }}
           </template>
 
         </vxe-grid>
-        <VxePager
-          align="left"
-          background
-          :loading="table.loading"
-          :current-page="table.page.currentPage"
-          :page-size="table.page.pageSize"
-          :total="table.page.total"
-          :layouts="['Sizes','PrevPage', 'JumpNumber', 'NextPage', 'FullJump',  'Total']"
+        <VxePager align="left" background :loading="table.loading" :current-page="table.page.currentPage"
+          :page-size="table.page.pageSize" :total="table.page.total"
+          :layouts="['Sizes', 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Total']"
           @page-change="handlePageChange">
         </VxePager>
 
@@ -374,12 +376,12 @@
               </div>
 
               <el-form-item label="被清障车牌号" :prop="'childList.' + index + '.bRescueLicensePlate'" :rules="[
-      {
-        required: true,
-        message: '被清障车牌号不能为空',
-        trigger: 'blur',
-      },
-    ]">
+                {
+                  required: true,
+                  message: '被清障车牌号不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-select v-model="form.bRescueLicensePlate" placeholder="请选择车牌号">
                   <el-option v-for="item in bRescueLicensePlateList" :key="item" :label="item" :value="item">
                   </el-option>
@@ -387,31 +389,31 @@
               </el-form-item>
 
               <el-form-item label="发票号" :prop="'childList.' + index + '.invoiceNum'" :rules="[
-      {
-        required: true,
-        message: '发票号不能为空',
-        trigger: 'blur',
-      },
-    ]">
+                {
+                  required: true,
+                  message: '发票号不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-input v-model="form.invoiceNum" placeholder="请输入发票号"></el-input>
               </el-form-item>
               <el-form-item label="开票时间" :prop="'childList.' + index + '.invoiceTime'" :rules="[
-      {
-        required: true,
-        message: '开票时间不能为空',
-        trigger: 'blur',
-      },
-    ]">
+                {
+                  required: true,
+                  message: '开票时间不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-date-picker v-model="form.invoiceTime" type="datetime" placeholder="请选择开票时间"
                   value-format="yyyy-MM-dd HH:mm" />
               </el-form-item>
               <el-form-item label="发票金额" :prop="'childList.' + index + '.invoiceAmount'" :rules="[
-      {
-        required: true,
-        message: '发票金额不能为空',
-        trigger: 'blur',
-      },
-    ]">
+                {
+                  required: true,
+                  message: '发票金额不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-input v-model="form.invoiceAmount" placeholder="请输入金额"></el-input>
               </el-form-item>
 
@@ -491,16 +493,12 @@
           </div>
         </el-dialog>
         <!-- 到达超时原因弹窗 -->
-        <el-dialog
-          title="超时原因"
-          :visible.sync="overTimedialog"
-          width="30%"
-          >
+        <el-dialog title="超时原因" :visible.sync="overTimedialog" width="30%">
           <el-form :model="overTimeObj">
             <el-row>
               <el-col :span="24">
-                <el-form-item label="超时原因" >
-                <el-input placeholder="" v-model="overTimeObj.arrivalTimoutReason"></el-input>
+                <el-form-item label="超时原因">
+                  <el-input placeholder="" v-model="overTimeObj.arrivalTimoutReason"></el-input>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -508,8 +506,9 @@
             <el-row>
               <el-col :span="24">
                 <el-form-item label="超时证明材料" prop="name">
-                  <uploadfile  :attachName="'overTime'" :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999" :filesList="overTimeObj.arrivalTimoutAttachList"
-                    @returnRes="_returnOverRes" @returnResDel="_returnOverResDel">
+                  <uploadfile :attachName="'overTime'" :objParams="{ replaceBtn: true, newStyleClass: true }"
+                    :atmLimit="999" :filesList="overTimeObj.arrivalTimoutAttachList" @returnRes="_returnOverRes"
+                    @returnResDel="_returnOverResDel">
                     <div class="attach_btn">
                       上传附件
                     </div>
@@ -518,24 +517,20 @@
               </el-col>
 
             </el-row>
-        </el-form>
+          </el-form>
           <span slot="footer" class="dialog-footer">
             <!-- <el-button type="danger" v-if="isAdmin" @click="deleteOver">删除</el-button> -->
-            <el-button @click="dialogVisible = false">取 消</el-button>
+            <el-button @click="overTimedialog = false">取 消</el-button>
             <el-button type="primary" @click="confirmOverTime">确 定</el-button>
           </span>
         </el-dialog>
         <!-- 出发超时原因弹窗 -->
-        <el-dialog
-          title="超时原因"
-          :visible.sync="startTimeDialog"
-          width="30%"
-          >
+        <el-dialog title="超时原因" :visible.sync="startTimeDialog" width="30%">
           <el-form :model="startTimeObj">
             <el-row>
               <el-col :span="24">
-                <el-form-item label="超时原因" >
-                <el-input placeholder="" v-model="startTimeObj.departureTimoutReason"></el-input>
+                <el-form-item label="超时原因">
+                  <el-input placeholder="" v-model="startTimeObj.departureTimoutReason"></el-input>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -543,8 +538,9 @@
             <el-row>
               <el-col :span="24">
                 <el-form-item label="超时证明材料" prop="name">
-                  <uploadfile :attachName="'startTime'" :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999" :filesList="startTimeObj.departureTimeoutAttachList"
-                    @returnRes="_returnOverRes" @returnResDel="_returnOverResDel">
+                  <uploadfile :attachName="'startTime'" :objParams="{ replaceBtn: true, newStyleClass: true }"
+                    :atmLimit="999" :filesList="startTimeObj.departureTimeoutAttachList" @returnRes="_returnOverRes"
+                    @returnResDel="_returnOverResDel">
                     <div class="attach_btn">
                       上传附件
                     </div>
@@ -553,25 +549,22 @@
               </el-col>
 
             </el-row>
-        </el-form>
+          </el-form>
           <span slot="footer" class="dialog-footer">
             <!-- <el-button type="danger" v-if="isAdmin" @click="deleteOver">删除</el-button> -->
-            <el-button @click="dialogVisible = false">取 消</el-button>
+            <el-button @click="startTimeDialog = false">取 消</el-button>
             <el-button type="primary" @click="confirmStartTime">确 定</el-button>
           </span>
         </el-dialog>
         <!-- 补录附件弹窗 -->
-        <el-dialog
-          title="补录附件"
-          :visible.sync="addRecordDialog"
-          width="30%"
-          >
+        <el-dialog title="补录附件" :visible.sync="addRecordDialog" width="30%">
           <el-form :model="mendDataObj">
             <el-row>
               <el-col :span="24">
                 <el-form-item label="补录证明材料" prop="name">
-                  <uploadfile :attachName="'mend'" :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999" :filesList="mendDataObj.mendDataAttachList"
-                    @returnRes="_returnOverRes" @returnResDel="_returnOverResDel">
+                  <uploadfile :attachName="'mend'" :objParams="{ replaceBtn: true, newStyleClass: true }"
+                    :atmLimit="999" :filesList="mendDataObj.mendDataAttachList" @returnRes="_returnOverRes"
+                    @returnResDel="_returnOverResDel">
                     <div class="attach_btn">
                       上传附件
                     </div>
@@ -580,7 +573,7 @@
               </el-col>
 
             </el-row>
-        </el-form>
+          </el-form>
           <span slot="footer" class="dialog-footer">
             <!-- <el-button type="danger" v-if="isAdmin" @click="deleteOver">删除</el-button> -->
             <el-button @click="addRecordDialog = false">取 消</el-button>
@@ -701,11 +694,11 @@
 
               <el-row v-if="detailsDialogData.status == 0">
 
-                <el-row style="margin-bottom: 15px;" v-for=" t in detailsDialogData.clearanceVehicleList " :key="t.id">
+                <el-row style="margin-bottom: 15px;" v-for="t in detailsDialogData.clearanceVehicleList" :key="t.id">
                   <el-col :span="10">
                     <span style="color:#999;"> 清障人员：</span>
                     <span style="color:#111;">
-                      {{ t.clearancePersonList.length > 0 ? t.clearancePersonList.map(p => p.name).join(',') : '' }}
+                      {{t.clearancePersonList.length > 0 ? t.clearancePersonList.map(p => p.name).join(',') : ''}}
                     </span>
                   </el-col>
 
@@ -766,7 +759,7 @@
                 被救援车辆信息
               </div>
 
-              <el-row style="margin: 15px 0; " v-for=" item in detailsDialogData.rescueVehicleList " :key="item.id">
+              <el-row style="margin: 15px 0; " v-for="item in detailsDialogData.rescueVehicleList" :key="item.id">
                 <el-col :span="10">
                   <span style="color:#999;"> 被救援人员姓名：</span>
                   <span style="color:#111;">
@@ -857,7 +850,7 @@ export default {
 
   dicts: ['source_type'],
 
-  components: { VideoPreview, upload,uploadfile, ParamsCard, MonthReport, Daily, ClearDetailed},
+  components: { VideoPreview, upload, uploadfile, ParamsCard, MonthReport, Daily, ClearDetailed },
   name: 'Query',
   watch: {
     // 'formInline.timeType': {
@@ -872,8 +865,8 @@ export default {
     '$route.query': {
       handler(n, o) {
         // 我的工作传值
-        if(n.timeType) this.formInline.timeType = n.timeType
-        if(!n.userId) this.formInline.userId = null
+        if (n.timeType) this.formInline.timeType = n.timeType
+        if (!n.userId) this.formInline.userId = null
         if (n.label) this.activeName = n.label
         if (n.clearanceType) this.clearanceType = n.clearanceType
         if (n.companyId) this.companyId = n.companyId
@@ -888,27 +881,27 @@ export default {
   },
   data() {
     return {
-      isJtSh:false,
-      overTimeObj:{
-        id:null,
-        arrivalTimoutReason:null,
-        arrivalTimeoutAttachIds:null,
-        arrivalTimoutAttachList:[],
+      isJtSh: false,
+      overTimeObj: {
+        id: null,
+        arrivalTimoutReason: null,
+        arrivalTimeoutAttachIds: null,
+        arrivalTimoutAttachList: [],
       },//到达超时数据对象
-      overTimedialog:false,//到达超时弹窗
-      addRecordDialog:false,//补录材料弹窗
-      mendDataObj:{
-        id:null,
-        mendDataAttachIds:null,
-        mendDataAttachList:[]
+      overTimedialog: false,//到达超时弹窗
+      addRecordDialog: false,//补录材料弹窗
+      mendDataObj: {
+        id: null,
+        mendDataAttachIds: null,
+        mendDataAttachList: []
       },//补录材料数据对象
-      startTimeObj:{
-        id:null,
-        departureTimeoutAttachIds:null,
-        departureTimoutReason:null,
-        departureTimeoutAttachList:[]
+      startTimeObj: {
+        id: null,
+        departureTimeoutAttachIds: null,
+        departureTimoutReason: null,
+        departureTimeoutAttachList: []
       },//出发超时弹窗
-      startTimeDialog:false,//出发超时弹窗
+      startTimeDialog: false,//出发超时弹窗
 
       clearanceType: null,
       companyId: null,
@@ -1043,14 +1036,14 @@ export default {
         },
       ],
       // 清障救援类型
-      qzlxRescueList:[
+      qzlxRescueList: [
         {
-          dictValue:1,
-          dictLabel:'自主救援'
+          dictValue: 1,
+          dictLabel: '自主救援'
         },
         {
-          dictValue:2,
-          dictLabel:'社会救援'
+          dictValue: 2,
+          dictLabel: '社会救援'
         },
       ],
       // 状态
@@ -1122,6 +1115,12 @@ export default {
           width: 200,
         },
         {
+          title: "桩号",
+          slots: { default: "zh" },
+          align: "center",
+          width: 120,
+        },
+        {
           title: "清障人员",
           field: "personnel",
           align: "center",
@@ -1180,8 +1179,8 @@ export default {
         },
         {
           title: "是否空驶",
-         field: "emptyDrivingNodeDesc",
-        //  field:emptyDrivingNodeDesc,
+          field: "emptyDrivingNodeDesc",
+          //  field:emptyDrivingNodeDesc,
           align: "center",
           width: 100,
         },
@@ -1213,28 +1212,28 @@ export default {
           width: 200
         },
       ],
-        isOverList:[
-          {
-            label:'否',
-            value:0
-          },
-          {
-            label:'是',
-            value:1
-          },
-        ],
-        isAuditList:[
+      isOverList: [
         {
-            label:'否',
-            value:'0'
-          },
-          {
-            label:'是',
-            value:'1'
-          },
-        ],
+          label: '否',
+          value: 0
+        },
+        {
+          label: '是',
+          value: 1
+        },
+      ],
+      isAuditList: [
+        {
+          label: '否',
+          value: '0'
+        },
+        {
+          label: '是',
+          value: '1'
+        },
+      ],
       checkedRows: "",
-      isAdmin:false,
+      isAdmin: false,
     };
   },
   mounted() {
@@ -1243,7 +1242,7 @@ export default {
       this.isAdmin = true
       this.columns.unshift({ width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } })
     }
-    if(this.$store.state.user.roles.includes('jt_sh'))    this.isJtSh = true
+    if (this.$store.state.user.roles.includes('jt_sh')) this.isJtSh = true
 
 
 
@@ -1275,29 +1274,29 @@ export default {
     }
   },
   methods: {
-    async deleteOver(){
-      await deleteOverTime({id:this.overTimeObj.id}).then(res=>{
+    async deleteOver() {
+      await deleteOverTime({ id: this.overTimeObj.id }).then(res => {
         this.$message.success("删除成功")
         this.overTimedialog = false
-      }).catch((reason)=>{
+      }).catch((reason) => {
         this.$message.error("删除失败")
         this.overTimedialog = false
       })
     },
     // 到达弹窗确定
-    async confirmOverTime(){
-      if(this.overTimeObj.arrivalTimoutAttachList && this.overTimeObj.arrivalTimoutAttachList.length>0){
-        let arr = this.overTimeObj.arrivalTimoutAttachList.map(i => i .attachId)
+    async confirmOverTime() {
+      if (this.overTimeObj.arrivalTimoutAttachList && this.overTimeObj.arrivalTimoutAttachList.length > 0) {
+        let arr = this.overTimeObj.arrivalTimoutAttachList.map(i => i.attachId)
         this.overTimeObj.arrivalTimeoutAttachIds = arr.join(',')
       }
-     await uploadOverTime({id:this.overTimeObj.id,arrivalTimoutReason:this.overTimeObj.arrivalTimoutReason,arrivalTimeoutAttachIds:this.overTimeObj.arrivalTimeoutAttachIds}).then(res=>{
-      this.$message.success("填报成功")
-      this.overTimedialog = false
-     }).catch((reason)=>{
-      this.$message.console.error("填报失败");
-      this.overTimedialog = false
-     })
-     this.getData()
+      await uploadOverTime({ id: this.overTimeObj.id, arrivalTimoutReason: this.overTimeObj.arrivalTimoutReason, arrivalTimeoutAttachIds: this.overTimeObj.arrivalTimeoutAttachIds }).then(res => {
+        this.$message.success("填报成功")
+        this.overTimedialog = false
+      }).catch((reason) => {
+        this.$message.console.error("填报失败");
+        this.overTimedialog = false
+      })
+      this.getData()
     },
     // 附件上传
     _returnOverRes(row) {
@@ -1310,11 +1309,11 @@ export default {
           this.mendDataObj.mendDataAttachList.push(obj)
           break;
         case 'overTime':
-        this.overTimeObj.arrivalTimoutAttachList.push(obj);
+          this.overTimeObj.arrivalTimoutAttachList.push(obj);
           break;
         default:
         case 'startTime':
-        this.startTimeObj.departureTimeoutAttachList.push(obj);
+          this.startTimeObj.departureTimeoutAttachList.push(obj);
           break;
       }
     },
@@ -1322,32 +1321,32 @@ export default {
     _returnOverResDel(items) {
       const obj = {
         name: items.name,
-        attachId: items.attachId 
+        attachId: items.attachId
       };
       switch (items.attachName) {
         case 'mend':
           this.mendDataObj.mendDataAttachList = this.mendDataObj.mendDataAttachList.filter(t => t.attachId != obj.attachId)
           break;
         case 'overTime':
-        this.overTimeObj.arrivalTimoutAttachList = this.overTimeObj.arrivalTimoutAttachList.filter(t => t.attachId != obj.attachId)
+          this.overTimeObj.arrivalTimoutAttachList = this.overTimeObj.arrivalTimoutAttachList.filter(t => t.attachId != obj.attachId)
           break;
         default:
         case 'startTime':
-        this.startTimeObj.departureTimeoutAttachList = this.startTimeObj.departureTimeoutAttachList.filter(t => t.attachId != obj.attachId)
+          this.startTimeObj.departureTimeoutAttachList = this.startTimeObj.departureTimeoutAttachList.filter(t => t.attachId != obj.attachId)
           break;
       }
 
     },
     // 到达超时原因弹窗
-    async  toOverTime(row){
+    async toOverTime(row) {
       const res = await getInfo(row.id)
       const arrNode = res.data.nodeList?.find(i => i.rStatus == 2)
-      this.overTimeObj.arrivalTimoutReason  = arrNode.timeoutReason
-      this.overTimeObj.arrivalTimoutAttachList  = res.data.arrivalTimeoutAttachList || []
-      if(this.overTimeObj.arrivalTimoutAttachList && this.overTimeObj.arrivalTimoutAttachList.length>0){
-        this.overTimeObj.arrivalTimoutAttachList.forEach(i=>{
+      this.overTimeObj.arrivalTimoutReason = arrNode.timeoutReason
+      this.overTimeObj.arrivalTimoutAttachList = res.data.arrivalTimeoutAttachList || []
+      if (this.overTimeObj.arrivalTimoutAttachList && this.overTimeObj.arrivalTimoutAttachList.length > 0) {
+        this.overTimeObj.arrivalTimoutAttachList.forEach(i => {
           i.name = i.fileName
-          i.attachId  = i.id
+          i.attachId = i.id
         })
       }
       this.overTimeObj.arrivalTimeoutAttachIds = res.data.arrivalTimeoutAttachIds
@@ -1355,15 +1354,15 @@ export default {
       this.overTimedialog = true
     },
     // 出发超时弹窗
-    async toStartTime(row){
+    async toStartTime(row) {
       const res = await getInfo(row.id)
       const arrNode = res.data.nodeList?.find(i => i.rStatus == 1)
-      this.startTimeObj.departureTimoutReason  = arrNode.timeoutReason
-      this.startTimeObj.departureTimeoutAttachList  = res.data.departureTimeoutAttachList || []
-      if(this.startTimeObj.departureTimeoutAttachList && this.startTimeObj.departureTimeoutAttachList.length>0){
-        this.startTimeObj.departureTimeoutAttachList.forEach(i=>{
+      this.startTimeObj.departureTimoutReason = arrNode.timeoutReason
+      this.startTimeObj.departureTimeoutAttachList = res.data.departureTimeoutAttachList || []
+      if (this.startTimeObj.departureTimeoutAttachList && this.startTimeObj.departureTimeoutAttachList.length > 0) {
+        this.startTimeObj.departureTimeoutAttachList.forEach(i => {
           i.name = i.fileName
-          i.attachId  = i.id
+          i.attachId = i.id
         })
       }
       this.startTimeObj.departureTimeoutAttachIds = res.data.departureTimeoutAttachIds
@@ -1371,29 +1370,29 @@ export default {
       this.startTimeDialog = true
     },
     // 出发弹窗确定
-    async confirmStartTime(){
-      if(this.startTimeObj.departureTimeoutAttachList && this.startTimeObj.departureTimeoutAttachList.length>0){
-        let arr = this.startTimeObj.departureTimeoutAttachList.map(i => i .attachId)
+    async confirmStartTime() {
+      if (this.startTimeObj.departureTimeoutAttachList && this.startTimeObj.departureTimeoutAttachList.length > 0) {
+        let arr = this.startTimeObj.departureTimeoutAttachList.map(i => i.attachId)
         this.startTimeObj.departureTimeoutAttachIds = arr.join(',')
       }
-     await uploadStartTime({id:this.startTimeObj.id,departureTimoutReason:this.startTimeObj.departureTimoutReason,departureTimeoutAttachIds:this.startTimeObj.departureTimeoutAttachIds}).then(res=>{
-      this.$message.success("填报成功")
-      this.startTimeDialog = false
-     }).catch((reason)=>{
-      this.$message.console.error("填报失败");
-      this.startTimeDialog = false
-     })
-     this.getData()
+      await uploadStartTime({ id: this.startTimeObj.id, departureTimoutReason: this.startTimeObj.departureTimoutReason, departureTimeoutAttachIds: this.startTimeObj.departureTimeoutAttachIds }).then(res => {
+        this.$message.success("填报成功")
+        this.startTimeDialog = false
+      }).catch((reason) => {
+        this.$message.console.error("填报失败");
+        this.startTimeDialog = false
+      })
+      this.getData()
 
     },
     // 补录材料弹窗
-    async toRecord(row){
+    async toRecord(row) {
       const res = await getInfo(row.id)
-      this.mendDataObj.mendDataAttachList  = res.data.mendDataAttachList || []
-      if(this.mendDataObj.mendDataAttachList && this.mendDataObj.mendDataAttachList.length>0){
-        this.mendDataObj.mendDataAttachList.forEach(i=>{
+      this.mendDataObj.mendDataAttachList = res.data.mendDataAttachList || []
+      if (this.mendDataObj.mendDataAttachList && this.mendDataObj.mendDataAttachList.length > 0) {
+        this.mendDataObj.mendDataAttachList.forEach(i => {
           i.name = i.fileName
-          i.attachId  = i.id
+          i.attachId = i.id
         })
       }
       this.mendDataObj.mendDataAttachIds = res.data.mendDataAttachIds
@@ -1401,19 +1400,19 @@ export default {
       this.addRecordDialog = true
     },
     // 补录材料确定
-    async confirmRecord(){
-      if(this.mendDataObj.mendDataAttachList && this.mendDataObj.mendDataAttachList.length>0){
-        let arr = this.mendDataObj.mendDataAttachList.map(i => i .attachId)
+    async confirmRecord() {
+      if (this.mendDataObj.mendDataAttachList && this.mendDataObj.mendDataAttachList.length > 0) {
+        let arr = this.mendDataObj.mendDataAttachList.map(i => i.attachId)
         this.mendDataObj.mendDataAttachIds = arr.join(',')
       }
-     await uploadRecord({id:this.mendDataObj.id,mendDataAttachIds:this.mendDataObj.mendDataAttachIds}).then(res=>{
-      this.$message.success("填报成功")
-      this.addRecordDialog = false
-     }).catch((reason)=>{
-      this.$message.console.error("填报失败");
-      this.addRecordDialog = false
-     })
-     this.getData()
+      await uploadRecord({ id: this.mendDataObj.id, mendDataAttachIds: this.mendDataObj.mendDataAttachIds }).then(res => {
+        this.$message.success("填报成功")
+        this.addRecordDialog = false
+      }).catch((reason) => {
+        this.$message.console.error("填报失败");
+        this.addRecordDialog = false
+      })
+      this.getData()
     },
     // 添加多个发票
     addInvoiceFn() {
@@ -1744,11 +1743,11 @@ export default {
           // 默认值
           t.imgsList = []
           t.filesList = []
-          if(t.picList && t.picList.length>0){
+          if (t.picList && t.picList.length > 0) {
             t.imgsList = t?.picList?.map(img => {
-            img.url = process.env.VUE_APP_BASE_API + img.fileUrl
-            img.attachId = img.id
-            return img
+              img.url = process.env.VUE_APP_BASE_API + img.fileUrl
+              img.attachId = img.id
+              return img
             })
             t.filesList = t?.picList?.map(img => {
               img.url = process.env.VUE_APP_BASE_API + img.fileUrl
@@ -2012,7 +2011,7 @@ export default {
         createBeginTime: undefined,
         createEndTime: undefined,
         isMendData: undefined,
-        workNumber:undefined,
+        workNumber: undefined,
       }
       this.getData()
     },
@@ -2037,7 +2036,7 @@ export default {
         pageNum: this.table.page.currentPage,
         pageSize: this.table.page.pageSize,
       };
-      
+
       if (this.status == 8) {
         param.status = this.status;
       }
@@ -2106,9 +2105,11 @@ export default {
 
 
       this.table.datas = []
-      res.rows.forEach((item)=>{
-        if((item.schedulingTaskTime && item.yddTime && (new Date(item.yddTime) - new Date(item.schedulingTaskTime))/1000/60 > 40) && (!item.arrivalReviewStatus || item.arrivalReviewStatus == 3)) item.isOver = true
-        if((item.schedulingTaskTime && item.departureDate && (new Date(item.departureDate) - new Date(item.schedulingTaskTime))/1000/60 > 10) && (!item.departureReviewStatus || item.departureReviewStatus == 3)) item.isStart = true
+      res.rows.forEach((item) => {
+        if ((item.schedulingTaskTime && item.yddTime && (new Date(item.yddTime) - new Date(item.schedulingTaskTime)) / 1000 / 60 > 40) && (!item.arrivalReviewStatus || item.arrivalReviewStatus == 3)) item.isOver = true
+        if ((item.schedulingTaskTime && item.departureDate && item.rescueType == 1 && (new Date(item.departureDate) - new Date(item.schedulingTaskTime)) / 1000 / 60 > 10) && (!item.departureReviewStatus || item.departureReviewStatus == 3)) item.isStart = true
+        if ((item.schedulingTaskTime && item.yksTime && item.rescueType == 2 && (new Date(item.yksTime) - new Date(item.schedulingTaskTime)) / 1000 / 60 > 10) && (!item.departureReviewStatus || item.departureReviewStatus == 3)) item.isStart = true
+
       })
       this.table.datas = res.rows;
 

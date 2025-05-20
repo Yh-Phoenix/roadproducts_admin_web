@@ -8,3 +8,12 @@ export function abnormalDataList(data) {
         data: data
     })
 }
+
+// 异常里程工单修改数据
+export function changeMileage(data){  
+ return request({
+  url: `/roadProducts/tReportRoadInfo`,
+  method: 'PATCH',
+  data
+ })
+}

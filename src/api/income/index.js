@@ -16,7 +16,7 @@ export function monthStat(data) {
       data:data
     })
   }
-//   列出各公司附件
+  // 业务统计收入查询公司类别
 export function listCompanyMonthAttach(data) {
     return request({
       url: '/statistics/businessIncome/listCompanyMonthAttach',
@@ -24,3 +24,28 @@ export function listCompanyMonthAttach(data) {
       data:data
     })
   }
+// 列出业务收入
+export function businessIncomeList(data){
+  return request({
+      url: '/statistics/businessIncome/businessIncome/list',
+      method: 'post',
+      data:data
+    })
+}
+// 保存业务收入
+export function saveIncome(data){
+  return request({
+    url: '/statistics/businessIncome/saveBusinessIncome',
+      method: 'post',
+      data:data
+  })
+}
+
+// 提交公司业务收入
+export function submitIncome(data){
+    return request({
+    url: '/statistics/businessIncome/submitStatus',
+      method: 'post',
+      data:data
+  })
+}

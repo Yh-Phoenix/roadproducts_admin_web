@@ -22,6 +22,7 @@ import router from './router'
 import directive from './directive' // directive
 import plugins from './plugins' // plugins
 import { download, downloadGet } from '@/utils/request'
+// import '../dialogDrag.js'
 import format from 'vue-text-format';
 Vue.use(format);
 import Viewer from 'v-viewer'

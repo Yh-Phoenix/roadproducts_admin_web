@@ -52,7 +52,7 @@
           <el-form-item label="创建时间：" prop="establishDate">
             <el-radio v-model="formInline.timeType" label="MONTH">本月</el-radio>
             <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
-            <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
+            <el-radio v-model="formInline.timeType" label="CUSTOM" @change="radioChange"  >自定义</el-radio>
 
             <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" value-format="yyyy-MM-dd HH:mm:ss"
               format="yyyy-MM-dd HH:mm:ss" style="width: 150px;margin-right: 8px;" v-model="formInline.establishDate[0]"
@@ -381,7 +381,7 @@ export default {
         }
         this.isMyView = true
         // 如果已经发送请求了 就不需要再发一次
-        !this.table.loading && this.getData()
+        // !this.table.loading && this.getData()
 
       },
       immediate: true
@@ -669,6 +669,7 @@ export default {
   },
   // 路由被keep-alive缓存时 返回该页面触发
   activated() {
+    
       this.getData();
   },
   mounted() {
@@ -688,7 +689,12 @@ export default {
 
   },
   methods: {
-
+    // 选择自定义时间清除我的工作带过来的时间筛选
+    radioChange(e){
+      this.formInline.updateStartTime = null
+      this.formInline.updateEndTime = null
+      
+    },
     // 重置许可上传表单
     resetLicenseForm() {
       this.licenseForm = {
@@ -1131,6 +1137,8 @@ export default {
       this.formInline.timeType = "MONTH"
       this.table.page.currentPage = 1;
       this.table.page.pageSize = 10;
+      this.formInline.status = null
+      this.formInline.statusList = null
       this.getData()
     },
     handlePageChange({ currentPage, pageSize }) {
@@ -1139,12 +1147,15 @@ export default {
       this.getData();
     },
     async getData() {
-      if (!this.isMyView) {
-        this.formInline.statusList = undefined
-      }
+      // if (!this.isMyView) {
+      //   this.formInline.statusList = undefined
+      // }
       if (this.formInline.status || this.formInline.status == '0') {
         this.formInline.statusList = [this.formInline.status]
       }
+
+      console.log(this.formInline.statusList);
+      
       if (this.formInline.establishDate[1] && !this.formInline.establishDate[0]) {
         this.$message.warning('请选择开始时间')
         return
@@ -1162,7 +1173,8 @@ export default {
         endTime: this.formInline.establishDate && this.formInline.establishDate[1] && this.formInline.establishDate.length > 0 ? this.formInline.establishDate[1] : undefined,
         // statusList: this.formInline.statusList || this.formInline.statusList === '0' ? [this.formInline.statusList] : undefined
       };
-
+      console.log(param);
+      
 
 
 

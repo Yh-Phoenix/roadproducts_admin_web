@@ -171,6 +171,9 @@
           <template #endMileage="{ row }">
             {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
           </template>
+          <template #zh="{ row }">
+            {{ row.zh || '-' }}
+          </template>
 
           <template #patrolNubId="{ row }">
             {{
@@ -531,6 +534,12 @@ export default {
         {
           title: "是否有异常情况",
           field: "hasAbnormal",
+          align: "center",
+          width: 120,
+        },
+          {
+          title: "桩号",
+          slots: { default: "zh" },
           align: "center",
           width: 120,
         },
@@ -989,6 +998,18 @@ export default {
       delete param.statusList
 
       const res = await getQueryList(param);
+      // 手动拼接桩号数据
+      res.rows.forEach((item)=>{
+        if(item.childList && item.childList.length>0){
+            let arr = []
+          if(item.childList[0].nodeList && item.childList[0].nodeList.length>0){
+            item.childList[0].nodeList.map((item1)=>{
+              arr.push('K'+item1.locationKm +'+'+ item1.locationM)
+            })
+          }
+          item.zh = arr.join(',')
+        }
+      })
       this.table.datas = res.rows;
       // this.table.datas = [1];
       this.table.page.total = res.total;

@@ -46,11 +46,11 @@
             highlight-hover-row border show-overflow show-header-overflow sync-resize auto-resize
             class="vxe-table-element" :max-height="800" :loading="tableData.loading" :columns="tableData.tableColumns"
             :data="announcementMessageList" @checkbox-all="({ selection }) => {
-            selections = selection;
-          }
+              selections = selection;
+            }
             " @checkbox-change="({ selection }) => {
-            selections = selection;
-          }
+              selections = selection;
+            }
             ">
             <template #attachName="{ row }">
               <div style="display: flex;flex-wrap: wrap;justify-content: center;">
@@ -369,7 +369,8 @@
       <el-dialog class="document_manage_dialog" :title="fileName" :visible.sync="documentManageDialog" width="80vw">
         <div v-loading="loadingFile" style="height: 100%;">
           <div v-if="documentManageDialog" style="text-align: center;margin-bottom: 10px;">
-            <el-button type="primary" @click="downLoadDocument" v-if="documentFileData.documentFileUrl.split('.')[1] != 'pdf'">
+            <el-button type="primary" @click="downLoadDocument"
+              v-if="documentFileData.documentFileUrl.split('.')[1] != 'pdf'">
               下载
             </el-button>
             <!-- <el-button type="primary" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
@@ -412,11 +413,8 @@
               v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate"
               :src="documentFileData.documentFileUrl" :style="{ transform: `scale(${pdfscale})` }">
             </pdf> -->
-            <iframe
-                v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
-                :src="documentFileData.documentFileUrl"
-                style="width: 100%;height: 98%;"
-            >
+            <iframe v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
+              :src="documentFileData.documentFileUrl" style="width: 100%;height: 98%;">
             </iframe>
             <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileData.documentFileUrl.split('.')[1])"
               style="display: flex;justify-content: center;align-items: center;">
@@ -1162,6 +1160,24 @@ export default {
         this.documentPreview(item.attachList[0])
 
         return
+      } else if (item.businessType == 'SL_DSH') {
+        this.$router.push({
+          path: `/roadRelatedConstuction/roadConstructionDetails`,
+          query: {
+            id: item.businessId,
+            type: 'edit'
+          }
+        })
+        return
+      } else if (item.businessType == 'QZ_BL_DSH' || item.businessType == 'QZ_CF_DSH' || item.businessType == 'QZ_DD_DSH') {
+        this.$router.push({
+          path: `/clearanceRescue/clearanceDetails`,
+          query: {
+            id: item.businessId,
+            type: 'overTimeAudit'
+          }
+        })
+        return
       }
 
 
@@ -1457,8 +1473,9 @@ export default {
     color: #000;
   }
 }
-::v-deep .el-dialog__body{
-    height: 85vh !important;
+
+::v-deep .el-dialog__body {
+  height: 85vh !important;
 }
 
 // 消息详情弹窗

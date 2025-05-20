@@ -83,7 +83,37 @@
           </HeaderTitle>
 
           <el-row :gutter="24" class="card_item_list">
+            <el-col :span="8" class="item_col item_col2">
+              <div class="card_item" style="display: flex;align-items: center;justify-content: space-around;">
+                <div v-for="(t, i) in pieChart" :key="t.id">
+                  <div class="item_label">
+                      {{ t.secondTitle }}
+                    </div>
+                  <el-progress v-if="i == 0" style="margin: 5px 8px;" :color="'#195afc'" :stroke-width="7" :width="60"
+                    type="circle" :percentage="Number(t.num1)"></el-progress>
 
+                  <el-progress v-if="i == 1" style="margin: 5px 8px;" :color="'#16c6c1'" :stroke-width="7" :width="60"
+                    type="circle" :percentage="Number(t.num1)"></el-progress>
+                    <div class="item_label_percentage">
+                      <span>同比：</span>
+                      <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
+                        <span>{{ t.num2 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
+                        <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
+                      </div>
+                    </div>
+
+                    <div class="item_label_percentage">
+                      <span>环比：</span>
+                      <div :class="t.num3 > 0 ? 'text_red' : 'text_green'">
+                        <span> {{ t.num3 }}%</span>
+                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num3 > 0" />
+                        <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
+                      </div>
+                    </div>
+                </div>
+              </div>
+            </el-col>
             <el-col :span="item.span" v-for="(item, index) in efficiency" :key="item.id">
               <div class="card_item">
 
@@ -95,26 +125,26 @@
 
 
                 <el-row style="margin-top: 8px;height:calc(100% - 20px);">
-                  <el-col :span="index == 0 ? 4 : 8" class="item_col item_col2" v-for="(t, i) in item.children"
-                    :key="t.id">
+                  <el-col :span="8" class="item_col item_col2" v-for="(t, i) in item.children" :key="t.id">
                     <div class="item_label">
                       {{ t.secondTitle }}
                     </div>
-                    <el-progress v-if="index == 0 && i == 0" style="margin: 5px 8px;" :color="'#195afc'"
+                    <!-- <el-progress v-if="index == 0 && i == 0" style="margin: 5px 8px;" :color="'#195afc'"
                       :stroke-width="7" :width="60" type="circle" :percentage="Number(t.num1)"></el-progress>
 
                     <el-progress v-if="index == 0 && i == 1" style="margin: 5px 8px;" :color="'#16c6c1'"
-                      :stroke-width="7" :width="60" type="circle" :percentage="Number(t.num1)"></el-progress>
+                      :stroke-width="7" :width="60" type="circle" :percentage="Number(t.num1)"></el-progress> -->
 
 
 
-                    <div class="item_label_num" v-if="[2].includes(i) && index == 0">
+                    <div class="item_label_num" v-if="[0].includes(i) && index == 0">
                       <b>{{ t.num0 }}</b> 起
                     </div>
                     <div class="item_label_num" v-if="[0].includes(i) && index == 1">
                       <b>{{ t.num0 }}</b> 起
                     </div>
-                    <div class="item_label_percentage" v-if=" (index == 0 && [2].includes(i)) || (index == 1 && [0].includes(i))">
+                    <div class="item_label_percentage"
+                      v-if="(index == 0 && [0].includes(i)) || (index == 1 && [0].includes(i))">
                       <span>占比：</span>
                       <div>
                         <span>{{ t.num1 }}%</span>
@@ -123,7 +153,7 @@
 
 
 
-                    <div class="item_label_num" v-if="![0, 1, 2].includes(i) || (index ==1 && ![0].includes(i))">
+                    <div class="item_label_num" v-if="![0].includes(i)">
                       <b>{{ t.num1 }}</b> 分钟
                     </div>
 
@@ -238,7 +268,7 @@ export default {
       isPower: false,
       qzjytabs: 1, //各公司清障救援情况排名 1总次数 2总金额
       companyRank: [],//各公司清障救援情况排名
-      companyName:'各公司清障救援情况排名',
+      companyName: '各公司清障救援情况排名',
       companyRankArr: [],
       companyRankHeader: ['排名', '公司', '工单数(个)'],
       // 清障救援基本情况
@@ -314,7 +344,7 @@ export default {
               num1: 0,
               num2: '0%',
               num3: '0%',
-              num4:0,
+              num4: 0,
               id: 'three_2',
             },
             {
@@ -322,7 +352,7 @@ export default {
               num1: 0,
               num2: '0%',
               num3: '0%',
-              num4:0,
+              num4: 0,
               id: 'three_3',
             },
           ]
@@ -355,28 +385,44 @@ export default {
           ]
         },
       ],
+      pieChart: [
+        {
+          secondTitle: '10分钟出发率',
+          num1: 0,
+          num2: 0,
+          num3: 0,
+          id: 'five_1',
+        },
+        {
+          secondTitle: '40分钟到达率',
+          num1: 0,
+          num2: '0',
+          num3: '0',
+          id: 'five_2',
+        },
+      ],
       efficiency: [
         {
           title: '自主救援',
           id: 'five',
-          span: 16,
+          span: 8,
           children: [
+            // {
+            //   secondTitle: '10分钟出发率',
+            //   num1: 0,
+            //   num2: 0,
+            //   num3: 0,
+            //   id: 'five_1',
+            // },
+            // {
+            //   secondTitle: '40分钟到达率',
+            //   num1: 0,
+            //   num2: '0',
+            //   num3: '0',
+            //   id: 'five_2',
+            // },
             {
-              secondTitle: '10分钟出发率',
-              num1: 0,
-              num2: 0,
-              num3: 0,
-              id: 'five_1',
-            },
-            {
-              secondTitle: '40分钟到达率',
-              num1: 0,
-              num2: '0',
-              num3: '0',
-              id: 'five_2',
-            },
-            {
-              num0:'0',
+              num0: '0',
               num1: 0,
               num2: '0',
               num3: '0',
@@ -403,8 +449,8 @@ export default {
           id: 'six',
           span: 8,
           children: [
-          {
-              num0:'0',
+            {
+              num0: '0',
               num1: 0,
               num2: '0',
               num3: '0',
@@ -568,16 +614,16 @@ export default {
       this.loading = true
       let params = this.formInline
       let { data } = await statAnalysis(params)
-      let res = await trendAnalysis({...params,...this.orderParams})
+      let res = await trendAnalysis({ ...params, ...this.orderParams })
       this.setTrendAnalysis(res.data)
-      if(params.companyId){
+      if (params.companyId) {
         this.companyName = `${this.formInline.companyName || ''}清障救援情况排名`
         this.companyRankHeader[1] = '中队'
-      }else{
+      } else {
         this.companyName = '各公司清障救援情况排名'
         this.companyRankHeader[1] = '公司'
       }
-      
+
       // 调度任务
       this.basicInfo[0].children[0].num1 = data.basicInfo.ddTotalCount
 
@@ -627,30 +673,38 @@ export default {
       this.basicInfo[3].children[2].num2 = data.basicInfo.shTowingMileageYOY
       this.basicInfo[3].children[2].num3 = data.basicInfo.shTowingMileageMOM
 
+      // 清障10分钟出发和40分钟到达
+      this.pieChart[0].num1 = data.efficiency.cfRate
+      this.pieChart[0].num2 = data.efficiency.cfRateYOY
+      this.pieChart[0].num3 = data.efficiency.cfRateMOM
+      this.pieChart[1].num1 = data.efficiency.ddRate
+      this.pieChart[1].num2 = data.efficiency.ddRateYOY
+      this.pieChart[1].num3 = data.efficiency.ddRateMOM
+
       // 清障救援服务质效情况-自主救援
 
-      this.efficiency[0].children[0].num1 = data.efficiency.zz10MinuteDepartureRate
-      this.efficiency[0].children[0].num2 = data.efficiency.zz10MinuteDepartureRateYOY
-      this.efficiency[0].children[0].num3 = data.efficiency.zz10MinuteDepartureRateMOM
+      // this.efficiency[0].children[0].num1 = data.efficiency.zz10MinuteDepartureRate
+      // this.efficiency[0].children[0].num2 = data.efficiency.zz10MinuteDepartureRateYOY
+      // this.efficiency[0].children[0].num3 = data.efficiency.zz10MinuteDepartureRateMOM
 
 
-      this.efficiency[0].children[1].num1 = data.efficiency.zz40MinuteReachRate
-      this.efficiency[0].children[1].num2 = data.efficiency.zz40MinuteReachRateYOY
-      this.efficiency[0].children[1].num3 = data.efficiency.zz40MinuteReachRateMOM
+      // this.efficiency[0].children[1].num1 = data.efficiency.zz40MinuteReachRate
+      // this.efficiency[0].children[1].num2 = data.efficiency.zz40MinuteReachRateYOY
+      // this.efficiency[0].children[1].num3 = data.efficiency.zz40MinuteReachRateMOM
 
-      this.efficiency[0].children[2].num0 = data.basicInfo.zzCount
-      this.efficiency[0].children[2].num1 = data.basicInfo.zzCountRate
-      this.efficiency[0].children[2].num2 = data.basicInfo.zzCountYOY
-      this.efficiency[0].children[2].num3 = data.basicInfo.zzCountMOM
+      this.efficiency[0].children[0].num0 = data.basicInfo.zzCount
+      this.efficiency[0].children[0].num1 = data.basicInfo.zzCountRate
+      this.efficiency[0].children[0].num2 = data.basicInfo.zzCountYOY
+      this.efficiency[0].children[0].num3 = data.basicInfo.zzCountMOM
 
 
-      this.efficiency[0].children[3].num1 = data.efficiency.zzAvgOperTime
-      this.efficiency[0].children[3].num2 = data.efficiency.zzAvgOperTimeYOY
-      this.efficiency[0].children[3].num3 = data.efficiency.zzAvgOperTimeMOM
+      this.efficiency[0].children[1].num1 = data.efficiency.zzAvgOperTime
+      this.efficiency[0].children[1].num2 = data.efficiency.zzAvgOperTimeYOY
+      this.efficiency[0].children[1].num3 = data.efficiency.zzAvgOperTimeMOM
 
-      this.efficiency[0].children[4].num1 = data.efficiency.zzAvgApproveTime
-      this.efficiency[0].children[4].num2 = data.efficiency.shAvgOperTimeYOY
-      this.efficiency[0].children[4].num3 = data.efficiency.shAvgOperTimeMOM
+      this.efficiency[0].children[2].num1 = data.efficiency.zzAvgApproveTime
+      this.efficiency[0].children[2].num2 = data.efficiency.shAvgOperTimeYOY
+      this.efficiency[0].children[2].num3 = data.efficiency.shAvgOperTimeMOM
 
       // 清障救援服务质效情况-社会救援
       this.efficiency[1].children[0].num0 = data.basicInfo.shCount

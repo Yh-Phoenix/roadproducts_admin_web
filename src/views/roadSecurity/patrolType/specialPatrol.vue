@@ -191,7 +191,9 @@
                     {{ row.endMileage - row.startMileage }}
                 </template>
 
-
+                <template #zh="{ row }">
+                    {{ row.zh || '-' }}
+                </template>
                 <template #patrolNubId="{ row }">
                     {{
                         cllist.filter((e) => e.id == row.patrolNubId)[0] &&
@@ -225,8 +227,7 @@
                             v-if="row.status == '4' && row.isMendData == 1 && (!row.mendDataReviewStatus || row.mendDataReviewStatus == 3)">
                             <el-button @click="toRecord(row)" type="text">补录材料</el-button>
                         </el-col>
-                        <el-col :span="8"
-                            v-if=" row.isMendData && row.mendDataReviewStatus == 1 && isJtSh">
+                        <el-col :span="8" v-if="row.isMendData && row.mendDataReviewStatus == 1 && isJtSh">
                             <el-button @click="handleDetail(row, 'audit')" type="text">补录审核</el-button>
                         </el-col>
                         <!-- <el-col :span="8" v-if="row.status == '3'">
@@ -469,6 +470,12 @@ export default {
                 {
                     title: "发现问题",
                     field: "hasAbnormal",
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "桩号",
+                    slots: { default: "zh" },
                     align: "center",
                     width: 120,
                 },
@@ -778,6 +785,18 @@ export default {
             delete param.xcdate
 
             const res = await getQueryList(param);
+            // 手动拼接桩号数据
+            res.rows.forEach((item) => {
+                if (item.childList && item.childList.length > 0) {
+                    let arr = []
+                    if (item.childList[0].nodeList && item.childList[0].nodeList.length > 0) {
+                        item.childList[0].nodeList.map((item1) => {
+                            arr.push('K' + item1.locationKm + '+' + item1.locationM)
+                        })
+                    }
+                    item.zh = arr.join(',')
+                }
+            })
             this.table.datas = res.rows;
             // this.table.datas = [1];
             this.table.page.total = res.total;
@@ -799,30 +818,30 @@ export default {
 
         },
         resetForm(formName) {
-      this.formInline = {
-        timeType: 'MONTH',
-        companyId: "",
-        orgId: "",
-        status: "",
-        patrolRoadId: "",
-        beginCreateTime: undefined,
-        endCreateTime: undefined,
-        // 巡查日期-开始
-        patrolBeginTime: undefined,
-        // 巡查日期-结束
-        patrolEndTime: undefined,
-        patrolNub: "",
-        createBy: undefined,
-        optReturn: undefined,
-        createBeginTime: undefined,
-        createEndTime: undefined
-      }
-      // this.$refs[formName].resetFields();
-      this.cascaderKey = 0;
-      this.$refs.cascader.checkedValue = [];
-      this.xcdate = []
-      this.getData();
-    },
+            this.formInline = {
+                timeType: 'MONTH',
+                companyId: "",
+                orgId: "",
+                status: "",
+                patrolRoadId: "",
+                beginCreateTime: undefined,
+                endCreateTime: undefined,
+                // 巡查日期-开始
+                patrolBeginTime: undefined,
+                // 巡查日期-结束
+                patrolEndTime: undefined,
+                patrolNub: "",
+                createBy: undefined,
+                optReturn: undefined,
+                createBeginTime: undefined,
+                createEndTime: undefined
+            }
+            // this.$refs[formName].resetFields();
+            this.cascaderKey = 0;
+            this.$refs.cascader.checkedValue = [];
+            this.xcdate = []
+            this.getData();
+        },
     },
     mounted() {
         this.getDptData();

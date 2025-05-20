@@ -174,9 +174,9 @@
                         <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
                         <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
                         <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum
-                            }} /
+                        }} /
                             {{
-                pageTotalNum }}
+                            pageTotalNum }}
                         </div>
                     </div>
                     <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll"
@@ -190,12 +190,8 @@
                             @num-pages="pageTotalNum = $event" :rotate="pageRotate" :src="fileUrl"
                             :style="{ transform: `scale(${pdfscale})` }">
                         </pdf> -->
-                        <iframe
-                        :src="fileUrl"
-                        v-if="fileUrl.split('.')[1] == 'pdf'"
-                        style="width: 100%;height: 100%;"
-                    >
-                    </iframe>
+                        <iframe :src="fileUrl" v-if="fileUrl.split('.')[1] == 'pdf'" style="width: 100%;height: 100%;">
+                        </iframe>
                         <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
                             style="display: flex;justify-content: center;align-items: center;">
                             <el-image style="width: 200px; height: 200px;" :src="fileUrl" :preview-src-list="[fileUrl]">
@@ -221,7 +217,8 @@
             <el-dialog :title="fileName" :visible.sync="perviewFile2" :width="dialogWidth">
                 <div v-loading="loadingFile" style="height: 100%;">
                     <div style="text-align: center;margin-bottom: 10px;" v-if="perviewFile2">
-                        <el-button type="primary" @click="handleDownLoad({ relationId, fileName })" v-if="fileUrl.split('.')[1] != 'pdf'">
+                        <el-button type="primary" @click="handleDownLoad({ relationId, fileName })"
+                            v-if="fileUrl.split('.')[1] != 'pdf'">
                             下载
                         </el-button>
                         <!-- <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
@@ -254,11 +251,7 @@
                             v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate" :src="fileUrl"
                             :style="{ transform: `scale(${pdfscale})` }">
                         </pdf> -->
-                        <iframe
-                            v-if="fileUrl.split('.')[1] == 'pdf'"
-                            :src="fileUrl"
-                            style="width: 100%;height: 98%;"
-                        >
+                        <iframe v-if="fileUrl.split('.')[1] == 'pdf'" :src="fileUrl" style="width: 100%;height: 98%;">
                         </iframe>
                         <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
                             style="display: flex;justify-content: center;align-items: center;">
@@ -302,10 +295,10 @@
                                 <div class="top_message">
                                     <svg-icon class-name="doc-icon" :icon-class="`myWorkbench_${d.fileType}`" />
                                     <span class="message_text" :title="d.fileName" @click="documentPreview(d)">{{
-                d.fileName }}
+                                        d.fileName }}
                                         <i class="message_label" :class="'message_label_' + d.attchType">{{
-                d.attchTypeName
-            }}</i>
+                                            d.attchTypeName
+                                            }}</i>
                                     </span>
                                 </div>
                                 <div class="bottom_message_information">
@@ -340,12 +333,12 @@
                                     <div class="item_title">{{ c.title }}</div>
                                     <div class="t_label"> <span>全部创建</span> <span class="t_text1"
                                             @click="createAll(c)">{{
-                c.totalCnt || 0 }}</span>
+                                            c.totalCnt || 0 }}</span>
                                     </div>
                                     <div class="t_label"> <span>已完结</span> <span class="t_text2"
                                             @click="completedAll(c)">{{
-                c.completedCnt || 0
-            }}</span>
+                                                c.completedCnt || 0
+                                            }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -379,17 +372,17 @@
                                     <div class="t_label">
                                         <span>回退在办</span>
                                         <span class="t_text1" @click="fallbackToView(f, 1)">{{ f.data.inProgress || 0
-                                            }}</span>
+                                        }}</span>
                                     </div>
                                     <div class="t_label">
                                         <span>回退待审</span>
                                         <span class="t_text2" @click="fallbackToView(f, 2)">{{ f.data.toBeReviewed || 0
-                                            }}</span>
+                                        }}</span>
                                     </div>
                                     <div class="t_label">
                                         <span>回退办结</span>
                                         <span class="t_text2" @click="fallbackToView(f, 3)">{{ f.data.completed || 0
-                                            }}</span>
+                                        }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -422,13 +415,14 @@
             <el-dialog :title="fileName" :visible.sync="documentManageDialog" :width="dialogWidth">
                 <div v-loading="loadingFile" style="height: 100%;">
                     <div v-if="documentManageDialog" style="text-align: center;margin-bottom: 10px;">
-                        <el-button type="primary" @click="handleDownLoad({ relationId, fileName })" v-if="documentFileUrl.split('.')[1] != 'pdf'">
+                        <el-button type="primary" @click="handleDownLoad({ relationId, fileName })"
+                            v-if="documentFileUrl.split('.')[1] != 'pdf'">
                             下载
                         </el-button>
                         <!-- <el-button type="primary" v-if="documentFileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
                             打印
                         </el-button> -->
-                        <el-button type="primary"  v-print="print" v-if="documentFileUrl.split('.')[1] != 'pdf'">
+                        <el-button type="primary" v-print="print" v-if="documentFileUrl.split('.')[1] != 'pdf'">
                             打印
                         </el-button>
                         <!-- <el-button type="primary" @click.stop="clock" class="mr10"
@@ -453,11 +447,8 @@
                             v-for="(i, index) in pageTotalNum" :page="i" :key="i" :rotate="pageRotate"
                             :src="documentFileUrl" :style="{ transform: `scale(${pdfscale})` }">
                         </pdf> -->
-                        <iframe
-                            v-if="documentFileUrl.split('.')[1] == 'pdf'"
-                            :src="documentFileUrl"
-                            style="width: 100%;height: 98%;"
-                        >
+                        <iframe v-if="documentFileUrl.split('.')[1] == 'pdf'" :src="documentFileUrl"
+                            style="width: 100%;height: 98%;">
                         </iframe>
                         <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileUrl.split('.')[1])"
                             style="display: flex;justify-content: center;align-items: center;">
@@ -497,7 +488,7 @@ export default {
 
     data() {
         return {
-            dialogWidth:'50vw',
+            dialogWidth: '50vw',
             // 权限集合
             permissionslist: ['路网巡查', '清障救援', '路产赔补偿', '其他'],
             // 消息文件在线预览弹窗
@@ -737,9 +728,9 @@ export default {
         },
         // 打印
         pdfPrintAll() {
-                this.$nextTick(() => {
-                    this.$refs.pdf[0].print()
-                })
+            this.$nextTick(() => {
+                this.$refs.pdf[0].print()
+            })
         },
         // 放大
         zoomIn() {
@@ -851,23 +842,32 @@ export default {
                     query: {
                         statusList: 3,
                         optReturn: isFallback ? 1 : undefined,
-                        patrolBeginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
-                        patrolEndTime:this.queryData.timeType =='CUSTOM'?endTime:null,
-                        timeType:this.queryData.timeType,
+                        patrolBeginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        patrolEndTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType,
                     }
                 })
             }
             // 待审核中的其他 也是跳转清障救援
-            if (item.title == '清障救援' || item.title == '其他') {
+            if ((item.title == '清障救援' || item.title == '其他') && this.$store.state.user.userInfo.companyType != 0) {
                 this.$router.push({
                     path: '/clearanceRescue/query',
                     query: {
                         // 延后救援待审核-10  普通待审核-5  
                         statusList: item.title == '其他' ? 10 : 5,
                         optReturn: isFallback ? 1 : undefined,
-                        beginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
-                        endTime:this.queryData.timeType =='CUSTOM'?endTime:null,
-                        timeType:this.queryData.timeType
+                        beginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        endTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType
+                    }
+                })
+            }
+            // 集团账号跳转
+            if ((item.title == '清障救援' || item.title == '其他') && this.$store.state.user.userInfo.companyType == 0) {
+                this.$router.push({
+                    path: '/clearanceRescue/querys',
+                    query: {
+                        isShowJtDsh: 1
                     }
                 })
             }
@@ -876,27 +876,42 @@ export default {
                 this.$router.push({
                     path: '/compensationManagement/list',
                     query: {
-                        timeType:this.queryData.timeType,
+                        timeType: this.queryData.timeType,
                         statusList: 3,
                         optReturn: isFallback ? 1 : undefined,
-                        beginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
-                        endTime:this.queryData.timeType =='CUSTOM'?endTime:null
+                        beginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        endTime: this.queryData.timeType == 'CUSTOM' ? endTime : null
                     }
                 })
             }
 
             if (item.title == '涉路施工') {
-                this.$router.push({
-                    path: '/roadRelatedConstuction/roadConstructionList',
-                    query: {
-                        statusList: '2,3',
-                        optReturn: isFallback ? 1 : undefined,
-                        startTime,
-                        endTime,
-                        timeType:this.queryData.timeType,
-                        isRoad:true
-                    }
+                let arr = this.$store.state.user.userInfo.roles.map(i => i.roleKey)
+                if(arr.includes('jt_sh')){
+                    this.$router.push({
+                        path: '/roadRelatedConstuction/roadConstructionList/workEnter',
+                        query: {
+                            statusList: '3',
+                            optReturn: isFallback ? 1 : undefined,
+                            startTime,
+                            endTime,
+                            timeType: this.queryData.timeType,
+                            isRoad: true
+                        }
                 })
+                }else{
+                   this.$router.push({
+                        path: '/roadRelatedConstuction/roadConstructionList/workEnter',
+                        query: {
+                            statusList: '2,3',
+                            optReturn: isFallback ? 1 : undefined,
+                            startTime,
+                            endTime,
+                            timeType: this.queryData.timeType,
+                            isRoad: true
+                        }
+                }) 
+                }
             }
         },
 
@@ -911,10 +926,10 @@ export default {
                     query: {
                         statusList: isFallback ? '5' : '0,1,2',
                         optReturn: isFallback ? 1 : undefined,
-                        patrolBeginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
-                        patrolEndTime:this.queryData.timeType =='CUSTOM'?endTime:null,
-                        timeType:this.queryData.timeType,
-                        userId:this.$store.state.user.userInfo.userId
+                        patrolBeginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        patrolEndTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType,
+                        userId: this.$store.state.user.userInfo.userId
                     }
                 })
             }
@@ -925,10 +940,10 @@ export default {
                     query: {
                         statusList: isFallback ? '7' : '0,1,2,3,4',
                         optReturn: isFallback ? 1 : undefined,
-                        beginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
-                        endTime:this.queryData.timeType =='CUSTOM'?endTime:null,
-                        timeType:this.queryData.timeType,
-                        userId:this.$store.state.user.userInfo.userId
+                        beginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        endTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType,
+                        userId: this.$store.state.user.userInfo.userId
                     }
                 })
             }
@@ -938,10 +953,10 @@ export default {
                     query: {
                         statusList: isFallback ? '1' : '0,2',
                         optReturn: isFallback ? 1 : undefined,
-                        beginTime:this.queryData.timeType =='CUSTOM'?startTime:null,
-                        endTime:this.queryData.timeType =='CUSTOM'?endTime:null,
-                        timeType:this.queryData.timeType,
-                        userId:this.$store.state.user.userInfo.userId,
+                        beginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        endTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType,
+                        userId: this.$store.state.user.userInfo.userId,
                     }
                 })
             }
@@ -954,8 +969,8 @@ export default {
                         optReturn: isFallback ? 1 : undefined,
                         startTime,
                         endTime,
-                        timeType:this.queryData.timeType,
-                        userId:this.$store.state.user.userInfo.userId
+                        timeType: this.queryData.timeType,
+                        userId: this.$store.state.user.userInfo.userId
                     }
                 })
             }
@@ -1126,7 +1141,7 @@ export default {
             // if (isPdf) this.getNumPages(this.documentFileUrl)
             if (isPdf) {
                 this.dialogWidth = '100vw'
-            }else{
+            } else {
                 this.dialogWidth = '50vw'
             }
             this.documentManageDialog = true
@@ -1155,10 +1170,10 @@ export default {
             // if (isPdf) this.fileUrl = process.env.VUE_APP_BASE_API_ONLINE+process.env.VUE_APP_BASE_API+data.fileUrl 
             if (isPdf) {
                 this.dialogWidth = '100vw'
-            }else{
+            } else {
                 this.dialogWidth = '50vw'
             }
-            
+
             // 判断是直接点查看打开的 还是在消息详情窗口点文件名打开的
             type ? this.perviewFile2 = true : this.perviewFile = true
 
@@ -1171,7 +1186,6 @@ export default {
 
         // 消息详情
         messageDetails(item) {
-            // console.log(item);
             item.isRead = 1
             this.readFn(item.id)
             // 如果是文档新增文件的消息 就直接预览 不需要打开详情
@@ -1188,6 +1202,24 @@ export default {
                 this.relationId = item.attachList[0].id
                 // 调用预览
                 this.handlePreview(item.attachList[0], true)
+                return
+            } else if (item.businessType == 'SL_DSH') {
+                this.$router.push({
+                    path: `/roadRelatedConstuction/roadConstructionDetails`,
+                    query: {
+                        id: item.businessId,
+                        type: 'edit'
+                    }
+                })
+                return
+            } else if (item.businessType == 'QZ_BL_DSH' || item.businessType == 'QZ_CF_DSH' || item.businessType == 'QZ_DD_DSH') {
+                this.$router.push({
+                    path: `/clearanceRescue/clearanceDetails`,
+                    query: {
+                        id: item.businessId,
+                        type: 'overTimeAudit'
+                    }
+                })
                 return
             }
             this.isShowMessageDetails = true
@@ -1278,8 +1310,8 @@ export default {
                     });
                     return
                 }
-                this.queryData.beginTime = propsObj.startTime 
-                this.queryData.endTime = propsObj.endTime 
+                this.queryData.beginTime = propsObj.startTime
+                this.queryData.endTime = propsObj.endTime
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
                 // 是否是按 本年 或者 本月查询
                 this.queryData.timeType = propsObj.timeType || 'MONTH'
@@ -1318,7 +1350,13 @@ export default {
             this.qtCnt = data.toBeReviewed.qtCnt
 
             // this.fallbackData[0].total = data.xcFallback
-
+            // 集团的单独展示
+            if (this.$store.state.user.userInfo.companyType == 0) {
+                this.createData[0].toBeReviewed = 0
+                this.createData[1].toBeReviewed = data.jtDsh.qzCnt
+                this.createData[2].toBeReviewed = 0
+                this.createData[3].toBeReviewed = data.jtDsh.slCnt
+            }
 
 
             // 处理一下 已回退数 方便计算属性统一调用方法
@@ -1421,7 +1459,7 @@ export default {
 
         .row_content {
             display: flex;
-            flex-wrap:nowrap;
+            flex-wrap: nowrap;
 
             .card {
                 // flex:  0 0 50%;
@@ -1709,7 +1747,6 @@ export default {
 
 
     }
-    
-}
 
+}
 </style>

@@ -87,7 +87,7 @@ export default {
     props: ['Datetimerange'],
     methods: {
         changeRadio(e){
-            if(e == 'CUSTOM') this.formInline.statDateStr = null
+           this.formInline.statDateStr = null
         },
         queryFn() {
             // if (this.radio == 'CUSTOM') {

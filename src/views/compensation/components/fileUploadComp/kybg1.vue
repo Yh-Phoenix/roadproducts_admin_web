@@ -640,7 +640,7 @@ export default {
 
     // 计算价格
     changMoney(v, ywrIndex, ssqdIndex) {
-
+      
       let currentObj = this.ruleForm.ywrPersonList[ywrIndex].lossesInfoList[ssqdIndex]
       currentObj.subtotal = Number(currentObj.repairCount) * Number(currentObj.unitPrice)
 
@@ -922,6 +922,16 @@ export default {
             t.jzrId = Date.now() * (Math.random() * 10) * (this.ruleForm.ywrPersonList.length + 1)
           })
         }
+
+
+        
+        this.ruleForm.ywrPersonList.map((item,index)=>{
+          if(item.selfRecoverLosses && item.selfRecoverLosses.length>0){
+            item.selfRecoverLosses.map((i,iIndex)=>{
+                  this.changMoney(null,index,iIndex)
+            })
+          }
+        })
 
         // console.log(this.ruleForm.ywrPersonList);
         this.loading = false

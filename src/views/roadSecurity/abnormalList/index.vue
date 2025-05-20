@@ -47,7 +47,31 @@
         <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
             :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
             class="mytable-scrollbar">
+            <template #handle="{ row }">
+                <el-button @click="openDialog(row)" type="primary" size="small">修改里程</el-button>
+                <el-button @click="openNoNormal(row)" type="primary" size="small">确认无异常</el-button>
+            </template>
         </vxe-grid>
+        <el-dialog title="修改里程" :visible.sync="dialogVisible" width="40%">
+            <el-form ref="form" :model="form" label-width="160px">
+                <el-form-item label="开始里程">
+                    <el-col :span="12">
+                        <el-input v-model="form.startMileage" placeholder="请输入开始里程"></el-input>
+                    </el-col>
+                </el-form-item>
+                <el-form-item label="收车里程">
+                    <el-col :span="12">
+                        <el-input v-model="form.endMileage" placeholder="请输入开始里程"></el-input>
+                    </el-col>
+                </el-form-item>
+            </el-form>
+
+
+            <span slot="footer" class="dialog-footer">
+                <el-button @click="dialogVisible = false">取 消</el-button>
+                <el-button type="primary" @click="confirmChangeTime">确 定</el-button>
+            </span>
+        </el-dialog>
     </div>
 </template>
 
@@ -56,11 +80,17 @@ import {
     getDeptListByUser,
     getDepartmentTree,
 } from "@/api/common.js";
-import { abnormalDataList } from '@/api/roadSecurity/abnormalList.js'
+import { abnormalDataList,changeMileage } from '@/api/roadSecurity/abnormalList.js'
 export default {
 
     data() {
         return {
+            dialogVisible:false,
+            form: {
+                id: null,
+                startMileage: null,
+                endMileage: null
+            },
             formInline: {
                 timeType: 'MONTH'
             },
@@ -122,6 +152,11 @@ export default {
                     field: "drivingDistance",
                     align: "center",
                 },
+                {
+                    title: "操作",
+                    align: "center",
+                    slots: { default: 'handle' },
+                },
             ],
         };
     },
@@ -132,7 +167,50 @@ export default {
     },
 
     methods: {
+        // 打开修改时间弹窗
+        openDialog(e){
+            this.form.id = e.id,
+            this.form.startMileage = e.startMileage,
+            this.form.endMileage = e.endMileage,
+            this.dialogVisible = true
+        },
+        // 确定修改里程
+        async confirmChangeTime() {
+            try {
+                const res = await changeMileage({ ...this.form })
+                this.dialogVisible = false
+                this.$message.success('修改成功')
+                this.getData()
+            } catch (error) {
+                this.$message.error('修改失败')
+                this.dialogVisible = false
+            }
 
+        },
+        openNoNormal(e) {
+            this.$confirm('此操作将改变异常工单状态！', '提示', {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+            }).then(async () => {
+                const res = await changeMileage({
+                    id: e.id,
+                    isAbnormalDisplay: 1
+                })
+                if (res.code == 200) {
+                    this.getData()
+                    this.$message({
+                        type: 'success',
+                        message: '已确认成功!'
+                    });
+                }
+            }).catch(() => {
+                this.$message({
+                    type: 'info',
+                    message: '取消确认'
+                });
+            });
+        },
         async handleExport() {
             this.download('/statistics/xc/abnormalDataListExport', {
                 ...this.formInline,

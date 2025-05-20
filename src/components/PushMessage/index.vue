@@ -135,6 +135,7 @@ export default {
 
         },
         async goDetails(data) {   
+            
             // 文档文件新增
             if (data.type == 1) {
                 router.push('/documentManage/lawList')
@@ -183,9 +184,10 @@ export default {
             }
             if(data.type ==7){
                 router.push({
-                    path: `/clearanceRescue/query`,
+                    path: `/clearanceRescue/clearanceDetails`,
                     query: {
-                        isShowJtDsh: 1,
+                        id: data.businessId,
+                        type:'overTimeAudit'
                     }
                 })
             }
