@@ -52,7 +52,7 @@
 
                             <el-col :span="3">
                                 <el-form-item label="" prop="locationKeyword">
-                                    <el-input v-model="formInline.locationKeyword" placeholder="请输入位置信息" clearable />
+                                    <el-input v-model="formInline.locationKeyword" placeholder="请输入路段名称" clearable />
                                 </el-form-item>
                             </el-col>
 
@@ -88,6 +88,41 @@
 
                     </el-col>
                 </el-row>
+                <el-row>
+                              <el-form-item label="桩号区间" prop="startLocationK">
+            <el-row style="width:300px;">
+              <el-col :span="12">
+                <el-input placeholder="公里" v-model="formInline.startLocationK">
+                  <template slot="prepend">k</template>
+                </el-input>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="" prop="startLocationM">
+                  <el-input placeholder="米" v-model="formInline.startLocationM">
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form-item>
+
+          <el-form-item label="至" prop="endLocationK">
+            <el-row style="width:275px;">
+              <el-col :span="12">
+                <el-input placeholder="公里" v-model="formInline.endLocationK">
+                  <template slot="prepend">k</template>
+                </el-input>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="" prop="endLocationM">
+                  <el-input placeholder="米" v-model="formInline.endLocationM">
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form-item>
+                </el-row>
             </el-form>
         </div>
 
@@ -117,7 +152,7 @@
 
 
                 <template #roadLocationDesc="{ row }">
-                    {{ row.roadName }}-{{ row.roadDirection }}-k{{ row.stakeK }}+{{ row.stakeM }}
+                    k{{ row.stakeK }}+{{ row.stakeM }}
                 </template>
                 <template #orderNum="{ row }">
                     <p>清障救援：{{ row.clearanceCount || 0 }}条</p>
@@ -252,12 +287,25 @@ export default {
                     field: "eventDesc",
                     slots: { default: "eventDesc" },
                     align: "center",
-                    width: 220,
+                    width: 180,
+                },
+                            {
+                    title: "路段",
+                    // slots: { default: "roadLocationDesc" },
+                    align: "center",
+                    field: "roadName"
                 },
                 {
-                    title: "位置信息",
+                    title: "方向",
+                    // slots: { default: "roadLocationDesc" },
+                    align: "center",
+                    field: "roadDirection"
+                },
+                {
+                    title: "桩号",
                     slots: { default: "roadLocationDesc" },
                     align: "center",
+                    // field:"roadDirection"
                 },
                 {
                     title: "包含工单数",
@@ -465,6 +513,7 @@ export default {
 
         resetForm(formName) {
             this.$refs[formName].resetFields();
+            this.getData();
         },
 
         handlePageChange({ currentPage, pageSize }) {

@@ -56,22 +56,22 @@
 
                             <el-col :span="3">
                                 <el-form-item label="" prop="locationKeyword">
-                                    <el-input v-model="formInline.locationKeyword" placeholder="请输入位置信息" clearable />
+                                    <el-input v-model="formInline.locationKeyword" placeholder="请输入路段名称" clearable />
                                 </el-form-item>
                             </el-col>
                             <el-col :span="3">
                                 <el-form-item label="" prop="status">
                                     <el-select v-model="formInline.alertLevel" clearable placeholder="是否超时">
-                                        <el-option v-for="item in overTimeList" :key="item.value"
-                                            :label="item.label" :value="item.value">
+                                        <el-option v-for="item in overTimeList" :key="item.value" :label="item.label"
+                                            :value="item.value">
                                         </el-option>
                                     </el-select>
                                 </el-form-item>
                             </el-col>
 
-                            <el-col :span="6">
+                            <el-col :span="24">
                                 <el-row>
-                                    <el-col :span="14">
+                                    <el-col :span="3.5">
                                         <el-form-item label="创建时间" prop="beginTime">
                                             <el-date-picker value-format="yyyy-MM-dd HH:mm:ss"
                                                 format="yyyy-MM-dd HH:mm:ss" style="width: 120px;margin-right: 8px;"
@@ -79,7 +79,7 @@
                                             </el-date-picker>
                                         </el-form-item>
                                     </el-col>
-                                    <el-col :span="10">
+                                    <el-col :span="3.5">
                                         <el-form-item label="" prop="endTime">
                                             <el-date-picker value-format="yyyy-MM-dd HH:mm:ss"
                                                 format="yyyy-MM-dd HH:mm:ss" style="width: 130px;margin-right: 8px;"
@@ -88,7 +88,39 @@
                                         </el-form-item>
                                     </el-col>
 
+                                    <el-form-item label="桩号区间" prop="startLocationK">
+                                        <el-row style="width:300px;">
+                                            <el-col :span="12">
+                                                <el-input placeholder="公里" v-model="formInline.startLocationK">
+                                                    <template slot="prepend">k</template>
+                                                </el-input>
+                                            </el-col>
+                                            <el-col :span="12">
+                                                <el-form-item label="" prop="startLocationM">
+                                                    <el-input placeholder="米" v-model="formInline.startLocationM">
+                                                        <template slot="prepend">+</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                        </el-row>
+                                    </el-form-item>
 
+                                    <el-form-item label="至" prop="endLocationK">
+                                        <el-row style="width:275px;">
+                                            <el-col :span="12">
+                                                <el-input placeholder="公里" v-model="formInline.endLocationK">
+                                                    <template slot="prepend">k</template>
+                                                </el-input>
+                                            </el-col>
+                                            <el-col :span="12">
+                                                <el-form-item label="" prop="endLocationM">
+                                                    <el-input placeholder="米" v-model="formInline.endLocationM">
+                                                        <template slot="prepend">+</template>
+                                                    </el-input>
+                                                </el-form-item>
+                                            </el-col>
+                                        </el-row>
+                                    </el-form-item>
                                 </el-row>
                             </el-col>
 
@@ -109,7 +141,8 @@
                 :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas">
 
                 <template #companyName="{ row }">
-                   <div class="test_order" style="position: relative;display: inline-block">{{ row.companyName }}<sup v-if="row.testWorkOrder==1" class="right-top-mark">测</sup> </div> 
+                    <div class="test_order" style="position: relative;display: inline-block">{{ row.companyName }}<sup
+                            v-if="row.testWorkOrder == 1" class="right-top-mark">测</sup> </div>
                 </template>
                 <template #orderType="{ row }">
                     <div class="order_type" :class="`order_type_${row.orderType}`">
@@ -129,7 +162,7 @@
 
 
                 <template #roadLocationDesc="{ row }">
-                    {{ row.roadName }}-{{ row.roadDirection }}-k{{ row.stakeK }}+{{ row.stakeM }}
+                    k{{ row.stakeK }}+{{ row.stakeM }}
                 </template>
                 <template #orderNum="{ row }">
                     <p>清障救援：{{ row.clearanceCount || 0 }}条</p>
@@ -137,7 +170,8 @@
                             v-else>无需派发</span> </p>
                 </template>
                 <template #createTime="{ row }">
-                    <div>{{ row.createTime }}<span :style="{color:row.alertLevel ==1?'orange':'red'}">{{ row.alertLevel ==1 ? '(超过5分钟未派发)':row.alertLevel ==2 ?'(超过10分钟未派发)':''  }}</span></div>
+                    <div>{{ row.createTime }}<span :style="{ color: row.alertLevel == 1 ? 'orange' : 'red' }">{{ row.alertLevel
+                        == 1 ? '(超过5分钟未派发)' : row.alertLevel ==2 ?'(超过10分钟未派发)':'' }}</span></div>
                 </template>
 
                 <template #status="{ row }">
@@ -147,7 +181,7 @@
 
                 <template #option="{ row }">
                     <el-button type="text" @click="toDatalisView(row.orderId)">详情</el-button>
-                    <el-button v-if="[1, 2, '1', '2'].includes(row.status) && onDuty" type="text" 
+                    <el-button v-if="[1, 2, '1', '2'].includes(row.status) && onDuty" type="text"
                         @click="processOrders(row)">处理调度任务</el-button>
                     <!-- 完结和退单的就不需要显示 -->
                     <el-button
@@ -197,12 +231,12 @@
                 <el-row>
                     <el-col :span="24">
                         <el-form-item label="退单类型：" prop="cancelType" :rules="[
-                {
-                    required: true,
-                    message: '退单类型不能为空',
-                    trigger: 'change',
-                },
-            ]">
+                            {
+                                required: true,
+                                message: '退单类型不能为空',
+                                trigger: 'change',
+                            },
+                        ]">
                             <el-select v-model="fallbackForm.cancelType" placeholder="请选择">
                                 <el-option :label="'非本中队管理辖区'" :value="1"></el-option>
                                 <el-option :label="'现场车辆自行撤离'" :value="2"></el-option>
@@ -214,12 +248,12 @@
                 <el-row>
                     <el-col :span="24">
                         <el-form-item style="width: 100%;" label-width="0" label="" prop="cancelReason" :rules="[
-                {
-                    required: true,
-                    message: '退单原因不能为空',
-                    trigger: 'blur',
-                },
-            ]">
+                            {
+                                required: true,
+                                message: '退单原因不能为空',
+                                trigger: 'blur',
+                            },
+                        ]">
                             <el-input type="textarea" placeholder="请输入退单原因" v-model="fallbackForm.cancelReason">
                             </el-input>
                         </el-form-item>
@@ -279,14 +313,14 @@ export default {
                     value: 5
                 },
             ],
-            overTimeList:[
+            overTimeList: [
                 {
-                    label:'超过5分钟未派发',
-                    value:1
+                    label: '超过5分钟未派发',
+                    value: 1
                 },
                 {
-                    label:'超过10分钟未派发',
-                    value:2
+                    label: '超过10分钟未派发',
+                    value: 2
                 },
             ],
             backgroundImg: '../../../assets/order_list_images/orderType',
@@ -351,12 +385,25 @@ export default {
                     field: "eventDesc",
                     slots: { default: "eventDesc" },
                     align: "center",
-                    width: 220,
+                    width: 180,
                 },
                 {
-                    title: "位置信息",
+                    title: "路段",
+                    // slots: { default: "roadLocationDesc" },
+                    align: "center",
+                    field: "roadName"
+                },
+                {
+                    title: "方向",
+                    // slots: { default: "roadLocationDesc" },
+                    align: "center",
+                    field: "roadDirection"
+                },
+                {
+                    title: "桩号",
                     slots: { default: "roadLocationDesc" },
                     align: "center",
+                    // field:"roadDirection"
                 },
                 {
                     title: "包含工单数",
@@ -489,7 +536,7 @@ export default {
             new Promise((reslove, rej) => {
                 this.popsList = e
                 let abilityArr = e.ability?.split('@')
-                
+
                 // 待签发状态
                 if (e.status == 1) {
 
@@ -502,7 +549,7 @@ export default {
 
                     // 防止重复签发(工单数大于0) 如果有该能力 就显示对应的签发模块  
                     if (abilityArr.includes('qz') && e.clearanceCount <= 0) {
-                        
+
                         this.selectList[2].hide = false
                         this.selectType = 'ClearanceRescueOrder'
 
@@ -513,7 +560,7 @@ export default {
                         this.selectList[0].hide = false
                         this.selectList[1].hide = false
                         this.selectType = 'RoadSecurityOrder'
-                        
+
                     }
 
 
@@ -600,6 +647,8 @@ export default {
 
         resetForm(formName) {
             this.$refs[formName].resetFields();
+            this.formInline.orderId = null
+            this.getData();
         },
 
         handlePageChange({ currentPage, pageSize }) {
@@ -655,14 +704,15 @@ export default {
 </style>
 <style lang="scss" scoped>
 .right-top-mark {
-  font-size: 0.8em; /* 调整上标的字体大小 */
-  position: absolute;
-  top: -13px; 
-  right: -20px; 
-  background-color: #5c9feb;
-  color: #FFFFFF;
-  border-radius: 50%;
-  padding: 0px 5px;
+    font-size: 0.8em;
+    /* 调整上标的字体大小 */
+    position: absolute;
+    top: -13px;
+    right: -20px;
+    background-color: #5c9feb;
+    color: #FFFFFF;
+    border-radius: 50%;
+    padding: 0px 5px;
 }
 
 

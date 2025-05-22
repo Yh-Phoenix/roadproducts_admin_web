@@ -115,6 +115,7 @@ export default {
     methods: {
         resetForm(formName) {
             this.$refs[formName].resetFields();
+            this.getData();
         },
         async getDptData() {
             const res = await getDeptListByUser();

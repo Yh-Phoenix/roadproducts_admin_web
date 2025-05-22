@@ -520,10 +520,11 @@ export default {
     mounted() {
         listCompanyMonthAttach({}).then(
             res => {
-                console.log(res);
 
                 let time = moment(new Date()).format('yyyy-MM').split('-')
+
                 time[1] = this.padZero(time[1] - 1)
+                this.month = time[1]
                 this.deplist = res.data
                 this.getData()
             }
