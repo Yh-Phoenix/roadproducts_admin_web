@@ -362,7 +362,8 @@ import { getDeptList, getDictList, getDeptListByUser, getDepartmentTree } from "
 import {
   reqRoadBridgeInfoAdd,
   reqRoadTypeList,
-  reqRoadBridgeInfoInfo,
+  mainRoadList,
+  reqRoadBridgeInfoInfo
 } from "@/api/propertyInfo";
 import upload from "@/components/upload/upload";
 export default {
@@ -559,7 +560,7 @@ export default {
         pageNum: 1,
         pageSize: 99,
       };
-    reqRoadTypeList(param).then(res=>{
+    mainRoadList(param).then(res=>{
           
         this.roadList = res.rows;
       });
@@ -598,8 +599,6 @@ export default {
     },
     _returnResDel(items) {
       this.imgsList = this.imgsList.filter(t => t.attachId != items.id)
-      console.log(items);
-      console.log(this.imgsList);
     },
     _returnRes1(row) {
       const obj = {
@@ -607,7 +606,6 @@ export default {
         attachId: row.id,
         fileUrl: row.fileUrl,
       };
-      this.imgsList1.push(obj);
     },
     _returnResDel1(items) {
       this.imgsList1 = [];
@@ -839,7 +837,8 @@ export default {
       this.ruleForm.crossingFeatureTypeId = this.ruleForm.crossingFeatureTypeId ? String(this.ruleForm.crossingFeatureTypeId) : ''
       this.ruleForm.isInterChangeId = this.ruleForm.isInterChangeId ? String(this.ruleForm.isInterChangeId) : ''
       this.ruleForm.spanLengthType = this.ruleForm.spanLengthType ? String(this.ruleForm.spanLengthType) : ''
-
+      const res1 = await getDepartmentTree({ ancestors:this.ruleForm.companyId, isFilter: true })
+      this.DWList = res1.data;
       // console.log(res);
       const ig = res.data
       //   ls = [], ls2 = [];
@@ -927,7 +926,16 @@ export default {
 
 
       }
-
+      const param = {
+        companyId:this.ruleForm.companyId,
+        orgId:this.ruleForm.orgId,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      mainRoadList(param).then(res=>{
+          
+        this.roadList = res.rows;
+      });
       this.isShow = true;
 
 
@@ -944,13 +952,13 @@ export default {
       const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       this.DWList = res1.data;
 
-      const param = {
-        companyId:e,
-        pageNum: 1,
-        pageSize: 99,
-      };
-      const res = await reqRoadTypeList(param);
-      this.roadList = res.rows;
+      // const param = {
+      //   companyId:e,
+      //   pageNum: 1,
+      //   pageSize: 99,
+      // };
+      // const res = await reqRoadTypeList(param);
+      // this.roadList = res.rows;
 
     },
     async INITDATA() {

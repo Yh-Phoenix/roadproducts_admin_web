@@ -38,15 +38,15 @@
             <el-col :span="9">
               <el-form-item label="路产保护中队：" prop="orgId">
                 <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="otherCascader" :key="cascaderKey"
-                  :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                  expand-trigger="hover"></el-cascader> 
+                  :options="DWList" @change="handleChange"
+                  :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
                 <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
 
                 <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
                 </el-select>  -->
-          </el-form-item></el-col>
+              </el-form-item></el-col>
           </el-row>
           <el-row>
             <el-col :span="9">
@@ -259,6 +259,7 @@ import {
   reqRoadOtherInfoAdd,
   reqRoadTypeList,
   reqRoadOtherInfoInfo,
+  mainRoadList
 } from "@/api/propertyInfo";
 import upload from "@/components/upload/upload";
 export default {
@@ -382,6 +383,14 @@ export default {
   methods: {
     // 级联选择器
     handleChange(id) {
+      const param = {
+        orgId: id,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      mainRoadList(param).then(res => {
+        this.roadList = res.rows;
+      });
       if (this.$refs.otherCascader) {
         this.ruleForm.orgDesc = this.$refs.otherCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
         this.$refs.otherCascader.dropDownVisible = false
@@ -407,7 +416,7 @@ export default {
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.roadList[i].id == e) {
           this.ruleForm.roadCode = this.roadList[i].roadCode;
-         
+
           this.ruleForm.technicalLevel = this.roadList[i].technicalLevel;
           // this.setZDID(this.ruleForm.companyId);
           // this.ruleForm.orgId = this.roadList[i].orgId;
@@ -609,6 +618,10 @@ export default {
           return obj;
         });
       }
+      mainRoadList(param).then(res => {
+
+        this.roadList = res.rows;
+      });
       this.isShow = true;
 
     },

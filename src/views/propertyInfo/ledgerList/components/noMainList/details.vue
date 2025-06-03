@@ -251,7 +251,8 @@ import {
   reqUnMainLinkInfoAdd,
   getUnMainLinkInfo,
   reqUnMainLinkInfoInfo,
-  mainRoadInfoQuery
+  mainRoadInfoQuery,
+  mainRoadList
 } from "@/api/propertyInfo";
 export default {
   props: {
@@ -399,11 +400,21 @@ export default {
   methods: {
 
     // 级联选择器
-    handleChange(id) {
+    async handleChange(id) {
+      
       if (this.$refs.myCascader) {
         this.ruleForm.orgDesc = this.$refs.myCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
         this.$refs.myCascader.dropDownVisible = false
       }
+      const param = {
+        companyId:this.ruleForm.companyId,
+        orgId:id,
+        pageNum: 1,
+        pageSize: 500,
+        // relationId:this.ruleForm.relationId
+      };
+      const res1 = await mainRoadList(param);
+      this.roadList = res1.rows;
     },
 
     handleAdd(row) {
@@ -477,7 +488,7 @@ export default {
         pageSize: 500,
         // relationId:this.ruleForm.relationId
       };
-      const res = await mainRoadInfoQuery(param);
+      const res = await mainRoadList(param);
       this.roadList = res.rows;
 
       // 公司列表获取
@@ -628,7 +639,7 @@ export default {
       //   this.isEdit = false
       // }
     },
-    async getInfo(id) {
+    async getInfo(id,row) {
       const res = await reqUnMainLinkInfoInfo(id);
       // this.setZDID(res.data.companyId);
       if (res.data.rampList.length == 0) {
@@ -652,19 +663,14 @@ export default {
       // this.ruleForm.roadSectionClassId = typeof (this.ruleForm.roadSectionClassId) == 'number' ? String(this.ruleForm.roadSectionClassId) : ''
       // console.log(res)
       this.isShow = true;
-      const user = this.$store.getters.userInfo;
-      let companyId = '', orgId = '';
-      if (!user.admin) {
-        companyId = user.companyId;
-      }
       const param = {
-        companyId,
-        // orgId: this.$store.getters.userInfo.dept.deptId,
+        companyId:row.companyId,
+        orgId:row.orgId,
         pageNum: 1,
         pageSize: 500,
         // relationId:this.ruleForm.relationId
       };
-      const res1 = await mainRoadInfoQuery(param);
+      const res1 = await mainRoadList(param);
       this.roadList = res1.rows;
 
       this.roadList.map(t => {
@@ -692,7 +698,7 @@ export default {
         pageSize: 500,
         companyId: e,
       };
-      const res = await mainRoadInfoQuery(param);
+      const res = await mainRoadList(param);
       this.roadList = res.rows;
 
     },

@@ -22,8 +22,8 @@
             <el-col :span="9">
               <el-form-item label="路产保护中队：" prop="orgId">
                 <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="tunneCascader" :key="cascaderKey"
-                  :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                  expand-trigger="hover"></el-cascader>
+                  :options="DWList" @change="handleChange"
+                  :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
                 <!-- <el-input disabled v-model="ruleForm.orgDesc"></el-input> -->
                 <!-- <el-select v-model="ruleForm.orgId" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
@@ -346,6 +346,7 @@ import {
   reqRoadTunnelAdd,
   reqRoadTypeList,
   reqRoadTunnelInfo,
+  mainRoadList
 } from "@/api/propertyInfo";
 import upload from "@/components/upload/upload";
 export default {
@@ -524,11 +525,25 @@ export default {
   methods: {
 
     // 级联选择器
-    handleChange(id) {
+    async handleChange(id) {
       if (this.$refs.tunneCascader) {
         this.ruleForm.orgDesc = this.$refs.tunneCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
         this.$refs.tunneCascader.dropDownVisible = false
       }
+      const formInline = {
+        // relationId: "105",
+        companyId: this.ruleForm.companyId,
+        orgId: id,
+        // roadDesc: "",
+        // technicalLevel: "",
+      };
+      const param = {
+        ...formInline,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      const res = await mainRoadList(param);
+      this.roadList = res.rows;
     },
 
     // 去重方法
@@ -667,7 +682,7 @@ export default {
       }
 
       // 不知道什么原因relationId变成105(主线路段) 在下面强写成102
-      if (this.ruleForm.relationId=='105') {
+      if (this.ruleForm.relationId == '105') {
         this.ruleForm.relationId = '102'
       }
 
@@ -726,7 +741,7 @@ export default {
     setUrl(v) {
       this.reqUrl = v;
     },
-    async getInfo(id) {
+    async getInfo(id, row) {
       const res = await reqRoadTunnelInfo(id);
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
@@ -736,9 +751,6 @@ export default {
       this.ruleForm.isSeparateTunnelId = this.ruleForm.isSeparateTunnelId ? String(this.ruleForm.isSeparateTunnelId) : ''
       this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId ? String(this.ruleForm.upAndDownDirectionId) : ''
       this.ruleForm.roadUpTypeId = this.ruleForm.roadUpTypeId ? String(this.ruleForm.roadUpTypeId) : ''
-      
-
-      console.log(res);
       // this.ruleForm.upAndDownDirectionId = this.ruleForm.upAndDownDirectionId?String(this.ruleForm.upAndDownDirectionId):''
       const ig = res.data
       //   ls = [];
@@ -801,28 +813,28 @@ export default {
 
 
       }
+      const param = {
+        companyId: row.companyId,
+        orgId: row.orgId,
+        pageNum: 1,
+        pageSize: 500,
+        // relationId:this.ruleForm.relationId
+      };
+        const res1 = await mainRoadList(param);
+        this.roadList = res1.rows;
       this.isShow = true;
 
     },
     async setZDID(e) {
       this.DWList = [];
       this.ruleForm.orgId = undefined;
-      this.ruleForm.orgDesc = undefined;
+      this.ruleForm.orgDesc = undefined; 
+      this.ruleForm.roadId = undefined; 
       this.ruleForm.companyDesc = this.depList.filter(t => t.deptId == e)[0].deptName
-      // const res1 = await getDeptList({ parentId: e, status: 0 });
-      // this.DWList = res1.data;
 
       this.cascaderKey = 0
       const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       this.DWList = res1.data;
-
-      const param = {
-        companyId: e,
-        pageNum: 1,
-        pageSize: 99,
-      };
-      const res = await reqRoadTypeList(param);
-      this.roadList = res.rows;
     },
     async INITDATA() {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
@@ -851,7 +863,7 @@ export default {
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
       this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
-      this.setZDID(this.ruleForm.companyId )
+      this.setZDID(this.ruleForm.companyId)
     },
   },
 };

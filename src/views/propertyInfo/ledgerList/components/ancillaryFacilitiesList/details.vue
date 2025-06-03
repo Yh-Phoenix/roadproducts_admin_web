@@ -335,7 +335,8 @@ import {
   reqRoadAccessoryInfoAdd,
   reqRoadTypeList,
   reqRoadAccessoryInfoInfo,
-  reqUnMainLinkInfoList
+  reqUnMainLinkInfoList,
+  mainRoadList
 } from "@/api/propertyInfo";
 import upload from "@/components/upload/upload";
 export default {
@@ -982,14 +983,14 @@ export default {
 
     // 级联选择器
     async handleChange(id) {
-      // const param = {
-      //   ...this.ruleForm,
-      //   pageNum: 1,
-      //   pageSize: 99,
-      // };
-      // this.ruleForm.roadDesc = ''
-      // const res = await reqRoadTypeList(param);
-      // this.roadList = res.rows;
+      const param = {
+        ...this.ruleForm,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      this.ruleForm.roadDesc = ''
+      const res = await mainRoadList(param);
+      this.roadList = res.rows;
 
       if (this.$refs.ancillaryFacilitiesCascader) {
         this.ruleForm.orgDesc = this.$refs.ancillaryFacilitiesCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
@@ -1013,7 +1014,7 @@ export default {
         pageSize: 99,
         companyId: e,
       };
-      const res = await reqRoadTypeList(param);
+      const res = await mainRoadList(param);
       this.roadList = res.rows;
     },
     async INITDATA() {

@@ -67,7 +67,8 @@
                         <div class="item_content">
 
                             <div class="item_list">
-                                <div class="item" v-for="(t, i) in createData" :key="i + Date.now()">
+                                <div class="item" v-for="(t, i) in (createData.slice(0, createData.length - 1))"
+                                    :key="i + Date.now() * 10">
                                     <p @click="pendingReviewTopage(t)">{{ t.toBeReviewed || 0 }}</p>
                                     <span>{{ t.title }}</span>
                                 </div>
@@ -77,8 +78,26 @@
                         </div>
 
                     </div>
+                    <div class="card_item" v-show="!isShow" style="margin-top: 20px;">
+                        <HeaderTitle :title="`已审核（${jtCheckTotal}）`">
+                        </HeaderTitle>
 
-                    <div class="card_item">
+                        <div class="item_content">
+
+                            <div class="item_list">
+                                <div class="item"v-for="(t, i) in (createData.slice(0, createData.length - 1))"
+                                    :key="i + Date.now() * 10">
+                                    <p @click="pendingisCheckedTopage(t)">{{ t.jtChecked || 0 }}</p>
+                                    <span>{{ t.title }}</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card_item" v-show="isShow">
                         <HeaderTitle :title="`执行中（${inProgressTotal}）`">
                         </HeaderTitle>
 
@@ -176,7 +195,7 @@
                         <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum
                         }} /
                             {{
-                            pageTotalNum }}
+                                pageTotalNum }}
                         </div>
                     </div>
                     <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleDiaScroll"
@@ -214,7 +233,27 @@
 
 
             </el-dialog>
-            <el-dialog :title="fileName" :visible.sync="perviewFile2" :width="dialogWidth">
+            <el-dialog :title="fileName" :visible.sync="perviewFile2" :width="dialogWidth" :show-close="false"
+                v-dialogDrag class="aboutDia">
+                <div slot="title" class="dialog-title">
+                    <div class="title-text">{{ fileName || '' }}</div>
+                    <div class="title_icon">
+                        <svg t="1747898183406" class="icon" @click="lessenDialog(true)" style="cursor: pointer;"
+                            viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3641"
+                            width="24" height="24">
+                            <path
+                                d="M319.978667 304.622933V173.085867c-0.085333-23.633067 6.0672-43.204267 29.678933-43.2896h0.196267c23.748267 0.029867 34.082133 19.626667 34.146133 43.392v170.624a41.7536 41.7536 0 0 1-41.9584 41.984H171.003733c-23.739733-0.029867-42.973867-10.752-43.003733-34.5088-0.029867-23.633067 19.089067-29.568 42.7008-29.597867H302.912a17.066667 17.066667 0 0 0 17.066667-17.066667z m0 418.346667a17.066667 17.066667 0 0 0-17.066667-17.066667H170.7008c-23.611733-0.0256-42.730667-5.960533-42.7008-29.5936 0.029867-23.761067 19.264-34.478933 43.003733-34.513066H342.208a41.7536 41.7536 0 0 1 41.792 41.984v170.628266c-0.064 23.765333-10.397867 43.362133-34.146133 43.392h-0.196267c-23.611733-0.085333-29.76-19.6608-29.678933-43.2896v-131.541333z m384.042666-418.346667a17.066667 17.066667 0 0 0 17.066667 17.066667H853.2992c23.611733 0.029867 42.730667 5.9648 42.7008 29.597867-0.029867 23.7568-19.264 34.478933-43.003733 34.5088H681.792a41.7536 41.7536 0 0 1-41.792-41.984v-170.624c0.064-23.765333 10.397867-43.362133 34.146133-43.392h0.196267c23.611733 0.085333 29.76 19.656533 29.678933 43.2896v131.541333z m0 418.346667v131.541333c0.085333 23.6288-6.0672 43.204267-29.678933 43.285334h-0.196267c-23.748267-0.0256-34.082133-19.618133-34.146133-43.387734v-170.624a41.7536 41.7536 0 0 1 41.9584-41.984h171.037867c23.739733 0.029867 42.973867 10.752 43.003733 34.5088 0.029867 23.633067-19.089067 29.568-42.7008 29.597867H721.088a17.066667 17.066667 0 0 0-17.066667 17.066667z"
+                                fill="#fff" p-id="3642"></path>
+                        </svg>
+                        <svg t="1747898210111" @click="closeDialog(true)" style="cursor: pointer;" class="icon"
+                            viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4634"
+                            width="24" height="24">
+                            <path
+                                d="M512 977.454545a462.289455 462.289455 0 0 1-329.122909-136.331636C1.442909 659.642182 1.442909 364.311273 182.877091 182.877091 270.754909 94.952727 387.630545 46.545455 512 46.545455s241.198545 48.407273 329.169455 136.331636c181.387636 181.434182 181.387636 476.765091 0 658.245818A462.568727 462.568727 0 0 1 512 977.454545z m0-861.090909a393.029818 393.029818 0 0 0-279.784727 115.898182c-154.205091 154.251636-154.205091 405.271273 0 559.522909A393.309091 393.309091 0 0 0 512 907.636364a393.309091 393.309091 0 0 0 279.784727-115.851637c154.205091-154.251636 154.205091-405.271273 0-559.522909A393.076364 393.076364 0 0 0 512 116.363636z m176.872727 572.509091a34.909091 34.909091 0 0 0 0-49.384727l-304.407272-304.407273A34.909091 34.909091 0 1 0 335.080727 384.465455l304.407273 304.407272a34.816 34.816 0 0 0 49.384727 0z m-304.407272 0l304.407272-304.407272a34.909091 34.909091 0 1 0-49.384727-49.384728l-304.407273 304.407273A34.909091 34.909091 0 1 0 384.465455 688.872727z"
+                                fill="#fff" p-id="4635"></path>
+                        </svg>
+                    </div>
+                </div>
                 <div v-loading="loadingFile" style="height: 100%;">
                     <div style="text-align: center;margin-bottom: 10px;" v-if="perviewFile2">
                         <el-button type="primary" @click="handleDownLoad({ relationId, fileName })"
@@ -319,8 +358,27 @@
 
 
                 </div>
+                <div class="card" v-if="!isShow">
+                    <div class="card_item"  style="margin-top: 0;">
+                        <HeaderTitle :title="`已回退（${jtReturnedTotal}）`">
+                        </HeaderTitle>
 
-                <div class="card">
+                        <div class="item_content">
+
+                            <div class="item_list">
+                                <div class="item" v-for="(t, i) in (createData.slice(0, createData.length - 1))"
+                                    :key="i + Date.now() * 10">
+                                    <p @click="pendingisReturnTopage(t)">{{ t.jtReturned || 0 }}</p>
+                                    <span>{{ t.title }}</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="card" v-show="isShow">
                     <div class="card_item">
                         <HeaderTitle :title="`已创建（${createdTotal}）`">
                         </HeaderTitle>
@@ -333,7 +391,7 @@
                                     <div class="item_title">{{ c.title }}</div>
                                     <div class="t_label"> <span>全部创建</span> <span class="t_text1"
                                             @click="createAll(c)">{{
-                                            c.totalCnt || 0 }}</span>
+                                                c.totalCnt || 0 }}</span>
                                     </div>
                                     <div class="t_label"> <span>已完结</span> <span class="t_text2"
                                             @click="completedAll(c)">{{
@@ -347,7 +405,7 @@
 
                     </div>
 
-                    <div class="card_item">
+                    <div class="card_item" v-show="isShow">
                         <HeaderTitle :title="`已回退（${fallbackTotal}）`">
                         </HeaderTitle>
 
@@ -412,29 +470,36 @@
 
                 </div>
             </el-dialog> -->
-            <el-dialog :title="fileName" :visible.sync="documentManageDialog" :width="dialogWidth">
+            <el-dialog :title="fileName" :visible.sync="documentManageDialog" :width="dialogWidth" :show-close="false"
+                v-dialogDrag class="aboutDia">
+                <div slot="title" class="dialog-title">
+                    <div class="title-text">{{ fileName || '' }}</div>
+                    <div class="title_icon">
+                        <svg t="1747898183406" class="icon" @click="lessenDialog(false)" style="cursor: pointer;"
+                            viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3641"
+                            width="24" height="24">
+                            <path
+                                d="M319.978667 304.622933V173.085867c-0.085333-23.633067 6.0672-43.204267 29.678933-43.2896h0.196267c23.748267 0.029867 34.082133 19.626667 34.146133 43.392v170.624a41.7536 41.7536 0 0 1-41.9584 41.984H171.003733c-23.739733-0.029867-42.973867-10.752-43.003733-34.5088-0.029867-23.633067 19.089067-29.568 42.7008-29.597867H302.912a17.066667 17.066667 0 0 0 17.066667-17.066667z m0 418.346667a17.066667 17.066667 0 0 0-17.066667-17.066667H170.7008c-23.611733-0.0256-42.730667-5.960533-42.7008-29.5936 0.029867-23.761067 19.264-34.478933 43.003733-34.513066H342.208a41.7536 41.7536 0 0 1 41.792 41.984v170.628266c-0.064 23.765333-10.397867 43.362133-34.146133 43.392h-0.196267c-23.611733-0.085333-29.76-19.6608-29.678933-43.2896v-131.541333z m384.042666-418.346667a17.066667 17.066667 0 0 0 17.066667 17.066667H853.2992c23.611733 0.029867 42.730667 5.9648 42.7008 29.597867-0.029867 23.7568-19.264 34.478933-43.003733 34.5088H681.792a41.7536 41.7536 0 0 1-41.792-41.984v-170.624c0.064-23.765333 10.397867-43.362133 34.146133-43.392h0.196267c23.611733 0.085333 29.76 19.656533 29.678933 43.2896v131.541333z m0 418.346667v131.541333c0.085333 23.6288-6.0672 43.204267-29.678933 43.285334h-0.196267c-23.748267-0.0256-34.082133-19.618133-34.146133-43.387734v-170.624a41.7536 41.7536 0 0 1 41.9584-41.984h171.037867c23.739733 0.029867 42.973867 10.752 43.003733 34.5088 0.029867 23.633067-19.089067 29.568-42.7008 29.597867H721.088a17.066667 17.066667 0 0 0-17.066667 17.066667z"
+                                fill="#fff" p-id="3642"></path>
+                        </svg>
+                        <svg t="1747898210111" @click="closeDialog(false)" style="cursor: pointer;" class="icon"
+                            viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4634"
+                            width="24" height="24">
+                            <path
+                                d="M512 977.454545a462.289455 462.289455 0 0 1-329.122909-136.331636C1.442909 659.642182 1.442909 364.311273 182.877091 182.877091 270.754909 94.952727 387.630545 46.545455 512 46.545455s241.198545 48.407273 329.169455 136.331636c181.387636 181.434182 181.387636 476.765091 0 658.245818A462.568727 462.568727 0 0 1 512 977.454545z m0-861.090909a393.029818 393.029818 0 0 0-279.784727 115.898182c-154.205091 154.251636-154.205091 405.271273 0 559.522909A393.309091 393.309091 0 0 0 512 907.636364a393.309091 393.309091 0 0 0 279.784727-115.851637c154.205091-154.251636 154.205091-405.271273 0-559.522909A393.076364 393.076364 0 0 0 512 116.363636z m176.872727 572.509091a34.909091 34.909091 0 0 0 0-49.384727l-304.407272-304.407273A34.909091 34.909091 0 1 0 335.080727 384.465455l304.407273 304.407272a34.816 34.816 0 0 0 49.384727 0z m-304.407272 0l304.407272-304.407272a34.909091 34.909091 0 1 0-49.384727-49.384728l-304.407273 304.407273A34.909091 34.909091 0 1 0 384.465455 688.872727z"
+                                fill="#fff" p-id="4635"></path>
+                        </svg>
+                    </div>
+                </div>
                 <div v-loading="loadingFile" style="height: 100%;">
                     <div v-if="documentManageDialog" style="text-align: center;margin-bottom: 10px;">
                         <el-button type="primary" @click="handleDownLoad({ relationId, fileName })"
                             v-if="documentFileUrl.split('.')[1] != 'pdf'">
                             下载
                         </el-button>
-                        <!-- <el-button type="primary" v-if="documentFileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
-                            打印
-                        </el-button> -->
                         <el-button type="primary" v-print="print" v-if="documentFileUrl.split('.')[1] != 'pdf'">
                             打印
                         </el-button>
-                        <!-- <el-button type="primary" @click.stop="clock" class="mr10"
-                            v-if="documentFileUrl.split('.')[1] == 'pdf'">
-                            顺时针</el-button>
-                        <el-button type="primary" @click.stop="counterClock" class="mr10"
-                            v-if="documentFileUrl.split('.')[1] == 'pdf'">
-                            逆时针</el-button>
-                        <el-button type="primary" @click="zoomIn"
-                            v-if="documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
-                        <el-button type="primary" @click="zoomOut"
-                            v-if="documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button> -->
                     </div>
                     <div v-if="documentManageDialog" :style="{ height: '100%', overflow: 'auto' }"
                         @scroll="handleBottomScroll" ref="scrollBootmContainer">
@@ -448,7 +513,7 @@
                             :src="documentFileUrl" :style="{ transform: `scale(${pdfscale})` }">
                         </pdf> -->
                         <iframe v-if="documentFileUrl.split('.')[1] == 'pdf'" :src="documentFileUrl"
-                            style="width: 100%;height: 98%;">
+                            style="width: 100%;height: 97%;">
                         </iframe>
                         <div v-if="['jpg', 'jpeg', 'png'].includes(documentFileUrl.split('.')[1])"
                             style="display: flex;justify-content: center;align-items: center;">
@@ -482,12 +547,14 @@ import VueOfficeExcel from '@vue-office/excel'
 import '@vue-office/excel/lib/index.css'
 import VueOfficePdf from '@vue-office/pdf'
 import pdf from 'vue-pdf'
+import { mapMutations } from 'vuex'
 export default {
     name: 'MyWorkbench',
     components: { ParamsCard, HeaderTitle, VueOfficeDocx, VueOfficeExcel, VueOfficePdf, pdf },
 
     data() {
         return {
+            isShow: true,
             dialogWidth: '50vw',
             // 权限集合
             permissionslist: ['路网巡查', '清障救援', '路产赔补偿', '其他'],
@@ -522,6 +589,10 @@ export default {
                     cntInProgress: 0,
                     // 待审核
                     toBeReviewed: 0,
+                    // 集团已审核
+                    jtChecked: 0,
+                    // 集团已回退
+                    jtReturned: 0,
                 },
                 {
                     title: '清障救援',
@@ -529,6 +600,8 @@ export default {
                     completedCnt: 0,
                     cntInProgress: 0,
                     toBeReviewed: 0,
+                    jtChecked: 0,
+                    jtReturned: 0,
 
                 },
                 {
@@ -537,7 +610,8 @@ export default {
                     completedCnt: 0,
                     cntInProgress: 0,
                     toBeReviewed: 0,
-
+                    jtChecked: 0,
+                    jtReturned: 0,
                 },
                 {
                     title: '涉路施工',
@@ -545,7 +619,8 @@ export default {
                     completedCnt: 0,
                     cntInProgress: 0,
                     toBeReviewed: 0,
-
+                    jtChecked: 0,
+                    jtReturned: 0,
                 },
                 {
                     title: '其他',
@@ -628,8 +703,15 @@ export default {
         // 已回退总数
         fallbackTotal() {
             return this.calculateTotal(this.fallbackData, 'total')
+        },
+        // 集团已审核总数
+        jtCheckTotal(){
+            return this.calculateTotal(this.createData, 'jtChecked')
+        },
+        // 集团已退回总数
+        jtReturnedTotal(){
+            return this.calculateTotal(this.createData, 'jtReturned')
         }
-
     },
 
     mounted() {
@@ -646,9 +728,38 @@ export default {
                 this.permissionslist.push('涉路施工')
             }
         })
+        // 集团审核角色不显示执行中等卡片
+        if (this.user.roles && this.user.roles.length > 0) {
+            this.user.roles.map((item) => {
+                if (item.roleKey == 'jt_sh') this.isShow = false
+            })
+        }
     },
-
+    activated(){
+  this.getData()
+    },
     methods: {
+        ...mapMutations(['setIsperviewFile', 'setIsfileName', 'setIsfileUrl', 'setIsShow']),
+        closeDialog(bol) {
+            if (bol) {
+                this.perviewFile2 = false
+            } else {
+                this.documentManageDialog = false
+            }
+        },
+        lessenDialog(bol) {
+            if (bol) {
+                this.setIsfileName(this.fileName)
+                this.setIsfileUrl(this.fileUrl)
+                this.setIsShow(true)
+                this.closeDialog(true)
+            } else {
+                this.setIsfileName(this.fileName)
+                this.setIsfileUrl(this.documentFileUrl)
+                this.setIsShow(true)
+                this.closeDialog(false)
+            }
+        },
         getNumPages(url) {
             const scrollContainer = this.$refs.scrollContainer;
             scrollContainer && scrollContainer.scrollTo(0, 50)
@@ -867,7 +978,10 @@ export default {
                 this.$router.push({
                     path: '/clearanceRescue/querys',
                     query: {
-                        isShowJtDsh: 1
+                        isShowJtDsh: 1,
+                        beginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        endTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType
                     }
                 })
             }
@@ -887,7 +1001,7 @@ export default {
 
             if (item.title == '涉路施工') {
                 let arr = this.$store.state.user.userInfo.roles.map(i => i.roleKey)
-                if(arr.includes('jt_sh')){
+                if (arr.includes('jt_sh')) {
                     this.$router.push({
                         path: '/roadRelatedConstuction/roadConstructionList/workEnter',
                         query: {
@@ -898,9 +1012,9 @@ export default {
                             timeType: this.queryData.timeType,
                             isRoad: true
                         }
-                })
-                }else{
-                   this.$router.push({
+                    })
+                } else {
+                    this.$router.push({
                         path: '/roadRelatedConstuction/roadConstructionList/workEnter',
                         query: {
                             statusList: '2,3',
@@ -910,7 +1024,86 @@ export default {
                             timeType: this.queryData.timeType,
                             isRoad: true
                         }
-                }) 
+                    })
+                }
+            }
+        },
+
+          // 已审核业务跳转  isFallback:用来判断是否是 已回退业务点击
+        pendingisCheckedTopage(item, isFallback = false) {
+            let { startTime, endTime } = this.getBusinessTime()
+            if (item.title == '路网巡查') {
+                return
+            }
+            // 集团账号跳转
+            if ((item.title == '清障救援' || item.title == '其他') && this.$store.state.user.userInfo.companyType == 0) {
+                this.$router.push({
+                    path: '/clearanceRescue/querys',
+                    query: {
+                        jtYsh: 1,
+                        beginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        endTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType
+                    }
+                })
+            }
+
+            if (item.title == '路产赔补偿') {
+                return
+            }
+
+            if (item.title == '涉路施工') {
+                let arr = this.$store.state.user.userInfo.roles.map(i => i.roleKey)
+                if (arr.includes('jt_sh')) {
+                    this.$router.push({
+                        path: '/roadRelatedConstuction/roadConstructionList/workEnter',
+                        query: {
+                            phaseType:'3,4',
+                            isRoad:true,
+                            startTime,
+                            endTime,
+                            timeType: this.queryData.timeType,
+                        }
+                    })
+                }
+            }
+        },
+        // 集团已退回业务跳转
+        pendingisReturnTopage(item, isFallback = false) {
+            let { startTime, endTime } = this.getBusinessTime()
+            if (item.title == '路网巡查') {
+                return
+            }
+            // 集团账号跳转
+            if ((item.title == '清障救援' || item.title == '其他') && this.$store.state.user.userInfo.companyType == 0) {
+                this.$router.push({
+                    path: '/clearanceRescue/querys',
+                    query: {
+                        jtYth: 1,
+                        beginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        endTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType
+                    }
+                })
+            }
+
+            if (item.title == '路产赔补偿') {
+                return
+            }
+
+            if (item.title == '涉路施工') {
+                let arr = this.$store.state.user.userInfo.roles.map(i => i.roleKey)
+                if (arr.includes('jt_sh')) {
+                    this.$router.push({
+                        path: '/roadRelatedConstuction/roadConstructionList/workEnter',
+                        query: {
+                            jtYth:true,
+                            isRoad:true,
+                            startTime,
+                            endTime,
+                            timeType: this.queryData.timeType,
+                        }
+                    })
                 }
             }
         },
@@ -1303,13 +1496,13 @@ export default {
                 // 是否是自定义时间
                 this.queryData.timeType = propsObj.timeType
                 // 判断是否是 勾选了自定义时间 但是没有选时间
-                if (!propsObj.startTime || !propsObj.endTime) {
-                    this.$message({
-                        message: '请选择时间',
-                        type: 'warning'
-                    });
-                    return
-                }
+                // if (!propsObj.startTime || !propsObj.endTime) {
+                //     this.$message({
+                //         message: '请选择时间',
+                //         type: 'warning'
+                //     });
+                //     return
+                // }
                 this.queryData.beginTime = propsObj.startTime
                 this.queryData.endTime = propsObj.endTime
             } else if (propsObj && propsObj.timeType != 'CUSTOM') {
@@ -1320,26 +1513,38 @@ export default {
             let param = { ...this.queryData }
 
             let { data } = await businessToDo(param)
+            
 
             this.createData[0].totalCnt = data.create.xcTotalCnt
             this.createData[0].completedCnt = data.create.xcCompletedCnt
             this.createData[0].cntInProgress = data.inProgress.xcCnt
             this.createData[0].toBeReviewed = data.toBeReviewed.xcCnt
+            this.createData[0].jtChecked = data.jtYsh.xcCnt
+            this.createData[0].jtReturned = data.jtYth.xcCnt
 
             this.createData[1].totalCnt = data.create.qzTotalCnt
             this.createData[1].completedCnt = data.create.qzCompletedCnt
             this.createData[1].cntInProgress = data.inProgress.qzCnt
             this.createData[1].toBeReviewed = data.toBeReviewed.qzCnt
+            this.createData[1].jtChecked = data.jtYsh.qzCnt
+            this.createData[1].jtReturned = data.jtYth.qzCnt
+
 
             this.createData[2].totalCnt = data.create.lpTotalCnt
             this.createData[2].completedCnt = data.create.lpCompletedCnt
             this.createData[2].cntInProgress = data.inProgress.lpCnt
             this.createData[2].toBeReviewed = data.toBeReviewed.lpCnt
+            this.createData[2].jtChecked = data.jtYsh.lpCnt
+            this.createData[2].jtReturned = data.jtYth.lpCnt
+
 
             this.createData[3].totalCnt = data.create.slTotalCnt
             this.createData[3].completedCnt = data.create.slCompletedCnt
             this.createData[3].cntInProgress = data.inProgress.slCnt
             this.createData[3].toBeReviewed = data.toBeReviewed.slCnt
+            this.createData[3].jtChecked = data.jtYsh.slCnt
+            this.createData[3].jtReturned = data.jtYth.slCnt
+
 
             this.fallbackData[0].data = data.xcFallback
             this.fallbackData[1].data = data.qzFallback
@@ -1361,7 +1566,7 @@ export default {
 
             // 处理一下 已回退数 方便计算属性统一调用方法
             this.fallbackData.map(t => {
-
+                t.total = 0
                 for (const key in t.data) {
                     if (Number(t.data[key])) {
                         t.total += t.data[key]
@@ -1408,7 +1613,7 @@ export default {
     // padding: 8px auto !important;
     padding-top: 10px !important;
     padding-bottom: 0px !important;
-    height: 85vh !important;
+    height: 80vh;
 }
 
 .my_workbench {
@@ -1748,5 +1953,24 @@ export default {
 
     }
 
+}
+
+.dialog-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+
+    .title-text {
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .title_icon {
+        width: 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
 }
 </style>

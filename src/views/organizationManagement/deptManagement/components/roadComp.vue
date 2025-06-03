@@ -557,7 +557,7 @@ export default {
                         let obj = {
                             ...t
                         }
-                        delete obj.id
+                        // delete obj.id
                         delete obj.directionList
                         return obj
 

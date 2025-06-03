@@ -52,7 +52,7 @@
               <el-form-item label="路产保护中队：" prop="orgId">
                 <el-cascader v-model="ruleForm.orgId" popper-class="cascader" ref="culvertPassageCascader"
                   :key="cascaderKey" :options="DWList" @change="handleChange"
-                  :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader> 
+                  :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
                 <!-- <el-select v-model="ruleForm.orgDesc" clearable placeholder="请选择" disabled>
                   <el-option v-for="item in DWList" :key="item.deptId" :label="item.deptName"
                     :value="item.deptId"></el-option>
@@ -128,7 +128,8 @@
               </el-col>
               <el-col :span="9">
                 <el-form-item label="位置类型：" prop="locationTypeId">
-                  <el-select v-model="ruleForm.locationTypeId" clearable placeholder="请选择" @change="changeLocationTypeId">
+                  <el-select v-model="ruleForm.locationTypeId" clearable placeholder="请选择"
+                    @change="changeLocationTypeId">
                     <el-option v-for="item in WZLXList" :key="item.dictValue" :label="item.dictLabel"
                       :value="item.dictValue"></el-option>
                   </el-select>
@@ -228,8 +229,7 @@
             <el-row>
               <el-col :span="9">
                 <el-form-item label="拍摄时间：" prop="picTime">
-                  <el-date-picker v-model="ruleForm.picTime" type="date" value-format="yyyy-MM-dd"
-                    placeholder="选择日期时间">
+                  <el-date-picker v-model="ruleForm.picTime" type="date" value-format="yyyy-MM-dd" placeholder="选择日期时间">
                   </el-date-picker>
                 </el-form-item>
               </el-col>
@@ -262,6 +262,7 @@ import {
   reqRoadCulvertInfoInfo,
   reqMainLineRampDownList,
   reqMainLineRampList,
+  mainRoadList,
 } from "@/api/propertyInfo";
 import upload from "@/components/upload/upload";
 export default {
@@ -449,6 +450,14 @@ export default {
 
     // 级联选择器
     handleChange(id) {
+      const param = {
+        orgId: id,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      mainRoadList(param).then(res => {
+        this.roadList = res.rows;
+      });
       if (this.$refs.culvertPassageCascader) {
         this.ruleForm.orgDesc = this.$refs.culvertPassageCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
         this.$refs.culvertPassageCascader.dropDownVisible = false
@@ -752,7 +761,8 @@ export default {
       // this.setZDID(res.data.companyId);
       this.getrampDesc(res.data.interFlowId);
       this.ruleForm = res.data;
-
+            const res1 = await getDepartmentTree({ ancestors: this.ruleForm.companyId, isFilter: true })
+      this.DWList = res1.data;
 
 
       // 将值转成字符串 因为下拉框的value是字符串
@@ -799,7 +809,16 @@ export default {
 
 
       }
+      const param = {
+        companyId: this.ruleForm.companyId,
+        orgId: this.ruleForm.orgId,
+        pageNum: 1,
+        pageSize: 99,
+      };
+      mainRoadList(param).then(res => {
 
+        this.roadList = res.rows;
+      });
       this.isShow = true;
 
 
@@ -815,7 +834,7 @@ export default {
       const res1 = await getDepartmentTree({ ancestors: e, isFilter: true })
       this.DWList = res1.data;
       const param = {
-        companyId:e,
+        companyId: e,
         pageNum: 1,
         pageSize: 99,
       };
@@ -851,7 +870,7 @@ export default {
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
       this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
-      this.setZDID(this.ruleForm.companyId )
+      this.setZDID(this.ruleForm.companyId)
 
 
     },

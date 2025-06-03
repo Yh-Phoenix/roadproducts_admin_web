@@ -168,7 +168,6 @@ export default {
 
     methods: {
         handleReview(row){
-            console.log(row);
             this.returnData = row.returnRecords
             this.dialogVisible = true
         },

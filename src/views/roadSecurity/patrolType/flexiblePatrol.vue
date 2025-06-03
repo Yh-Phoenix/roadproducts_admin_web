@@ -184,7 +184,7 @@
                 :data="table.datas" @sort-change="sortChange" :sort-config="{ remote: true }"
                 @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
                 <template #zh="{ row }">
-                    工单桩号:{{ row.locationKm?'K'+row.locationKm:'-' }}{{ row.locationM?'-'+row.locationM:'-' }}
+                    工单桩号: K{{ row.locationKm ?  + row.locationKm : '' }}{{ row.locationM ? '+' + row.locationM : '' }}
                     <br>
                     节点桩号：{{ row.zh || '-' }}
                 </template>

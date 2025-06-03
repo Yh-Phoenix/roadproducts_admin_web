@@ -166,8 +166,12 @@
       trigger: 'change',
     },
   ]">
-                <el-input placeholder="请输入" v-model="scope.row.gender">
-                </el-input>
+                <!-- <el-input placeholder="请输入" v-model="scope.row.gender">
+                </el-input> -->
+                       <el-select style="width: 100px;" v-model="scope.row.gender" placeholder="请选择">
+                  <el-option v-for="(item, index) in gender" :key="index" :label="item.label"
+                    :value="item.label"></el-option>
+                </el-select>
               </el-form-item>
             </template>
           </el-table-column>
@@ -460,8 +464,12 @@
       trigger: 'change',
     },
   ]">
-                <el-input placeholder="请输入" v-model="scope.row.gender">
-                </el-input>
+                <!-- <el-input placeholder="请输入" v-model="scope.row.gender">
+                </el-input> -->
+                       <el-select style="width: 100px;" v-model="scope.row.gender" placeholder="请选择">
+                  <el-option v-for="(item, index) in gender" :key="index" :label="item.label"
+                    :value="item.label"></el-option>
+                </el-select>
               </el-form-item>
             </template>
           </el-table-column>
@@ -573,6 +581,14 @@ export default {
   },
   data() {
     return {
+            gender: [
+        {
+          label: '男',
+        },
+        {
+          label: '女',
+        },
+      ],
       countList: [
         { label: '初次' },
         { label: '补充' },

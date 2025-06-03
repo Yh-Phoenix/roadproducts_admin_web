@@ -135,7 +135,6 @@ export default {
 
         },
         async goDetails(data) {   
-            
             // 文档文件新增
             if (data.type == 1) {
                 router.push('/documentManage/lawList')
@@ -200,7 +199,7 @@ export default {
                     }
                 })
             }
-            if(data.type ==9){
+            if(data.type ==9 && !data.remark){
                 // 切割节假日id和部门id
                 let arr = data.businessId.split('_')
                 const res = await getHolidayName(arr[0])
@@ -214,7 +213,20 @@ export default {
                 }
             })
             }
-
+            if(data.type ==9 && data.remark == 1){
+                // 切割节假日id和部门id
+                let arr = data.businessId.split('_')
+                const res = await getHolidayName(arr[0])
+                router.push({
+                path: '/clearanceRescue/temporaryRescueSite/companyList',
+                query: {
+                    id: arr[0],
+                    // deptId: arr[1],
+                    name: res.data.name,
+                    year: res.data.year,
+                }
+            })
+            }
             // 读完消息后去掉
             store.commit('delPushMessageList', data.id)
 

@@ -124,16 +124,16 @@ export default {
           field: "startDirection",
           align: "center",
         },
-        {
-          title: "起点名称",
-          field: "startLocationDesc",
-          align: "center",
-        },
-        {
-          title: "终点名称",
-          field: "endLocationDesc",
-          align: "center",
-        },
+        // {
+        //   title: "起点名称",
+        //   field: "startLocationDesc",
+        //   align: "center",
+        // },
+        // {
+        //   title: "终点名称",
+        //   field: "endLocationDesc",
+        //   align: "center",
+        // },
         {
           title: "创建时间",
           field: "createTime",

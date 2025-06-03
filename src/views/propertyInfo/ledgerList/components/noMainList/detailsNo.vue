@@ -113,7 +113,8 @@ import {
   reqUnMainLinkInfoAdd,
   mainRoadInfoQuery,
   reqUnMainLinkInfoInfo,
-  getUnMainLinkInfo
+  getUnMainLinkInfo,
+    mainRoadList
 } from "@/api/propertyInfo";
 export default {
   props: {
@@ -247,11 +248,20 @@ export default {
   methods: {
 
     // 级联选择器
-    handleChange(id) {
+    async handleChange(id) {
       if (this.$refs.noMainCascader) {
         this.ruleForm.orgDesc = this.$refs.noMainCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
         this.$refs.noMainCascader.dropDownVisible = false
       }
+            const param = {
+        companyId:this.ruleForm.companyId,
+        orgId:id,
+        pageNum: 1,
+        pageSize: 500,
+        // relationId:this.ruleForm.relationId
+      };
+      const res1 = await mainRoadList(param);
+      this.roadList = res1.rows;
     },
 
     async getstateList() {
@@ -392,30 +402,20 @@ export default {
     setUrl(v) {
       this.reqUrl = v;
     },
-    async getInfo(id) {
+    async getInfo(id,row) {
       const res = await reqUnMainLinkInfoInfo(id);
       // this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
       // console.log(res);
       this.isShow = true;
-
-      const user = this.$store.getters.userInfo;
-      let companyId = '', orgId = '';
-      // console.log(user)
-
-      if (!user.admin) {
-          companyId = user.companyId;
-      }
-
-      const param = {
-        companyId,
-        // orgId: this.$store.getters.userInfo.dept.deptId,
+     const param = {
+        companyId:row.companyId,
+        orgId:row.orgId,
         pageNum: 1,
         pageSize: 500,
-        // relationId: this.ruleForm.relationId
-
+        // relationId:this.ruleForm.relationId
       };
-      const res1 = await mainRoadInfoQuery(param);
+      const res1 = await mainRoadList(param);
       this.roadList = res1.rows;
 
       this.roadList.map(t => {

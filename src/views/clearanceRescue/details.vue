@@ -408,10 +408,11 @@
           <div class="l_title" style="width: 96px;">清障记事</div>
           <el-table :data="societyClearRecord" border stripe style="width: 100%;">
 
-            <!-- <el-table-column prop="yksTime" align="center" label="出发时间" width="180">
-            </el-table-column> -->
-
-            <el-table-column prop="yddTime" align="center" label="到达时间">
+            <el-table-column prop="schedulingTaskTime" align="center" label="调度任务创建时间" width="180">
+            </el-table-column>
+            <el-table-column prop="yksTime" align="center" label="出车时间" width="180">
+            </el-table-column>
+            <el-table-column prop="yddTime" align="center" label="到达时间" width="180">
             </el-table-column>
             <el-table-column prop="endWorkTime" align="center" label="结束时间" width="180">
             </el-table-column>
@@ -883,6 +884,10 @@
         <!-- 出发超时 -->
         <div class="shenpi-item" v-if="activeName == 'start'">
           <div>
+          <div style="margin-bottom:20px;" v-if="detailInfo.rescueType == 2"> 超出时间：<span style="margin-left: 20px;">{{ Math.ceil((new Date(detailInfo.yksTime) - new Date(detailInfo.schedulingTaskTime))/ 1000 / 60)- 10 || '-'
+            }}分钟</span></div>
+          <div style="margin-bottom:20px;" v-else> 超出时间：<span style="margin-left: 20px;">{{ (Math.ceil((new Date(detailInfo.departureDate) - new Date(detailInfo.schedulingTaskTime))/ 1000 / 60)) - 10 || '-'
+            }}分钟</span></div>
             <div style="margin-bottom:20px;"> 超时原因：<span style="margin-left: 20px;">{{detailInfo.nodeList ?
               detailInfo.nodeList.find(i => i.rStatus ==
                 1).timeoutReason : ''
@@ -925,6 +930,8 @@
         <!-- 到达超时 -->
         <div class="shenpi-item" v-if="activeName == 'arrive'">
           <div>
+            <div style="margin-bottom:20px;"> 超出时间：<span style="margin-left: 20px;">{{ (Math.ceil((new Date(detailInfo.yddTime) - new Date(detailInfo.schedulingTaskTime))/ 1000 / 60)) - 40  || '-'
+            }}分钟</span></div>
             <div style="margin-bottom:20px;"> 超时原因：<span style="margin-left: 20px;">{{
               detailInfo.nodeList ? detailInfo.nodeList.find(i => i.rStatus == 2).timeoutReason : ''}}</span></div>
             <div style="display: flex; ">
@@ -1061,6 +1068,7 @@
           <el-button @click="handleAudit" type="primary" v-if="overTimeAudit">审核</el-button>
           <el-button @click="handleAppeal" type="primary" v-if="$route.query.type == 'yy'">异议回复提交</el-button>
           <el-button @click="goBack">返回</el-button>
+          <el-button @click="gotoDD">查看调度任务</el-button>
         </div>
 
       </div>
@@ -1080,7 +1088,7 @@
           <vue-office-excel id="print-hz"
             v-if="materialUrl.split('.')[1] == 'xlsx' || materialUrl.split('.')[1] == 'xls'" :src="materialUrl"
             style="height: 100%;" />
-          <div v-if="['jpg', 'jpeg', 'png'].includes(materialUrl.split('.')[1])"
+          <div v-if="['jpg','JPG', 'jpeg','JPEG', 'png','PNG'].includes(materialUrl.split('.')[1])"
             style="display: flex;justify-content: center;align-items: center;">
             <el-image style="width: 400px; height: 400px;" :src="materialUrl" :preview-src-list="[materialUrl]">
             </el-image>
@@ -1394,6 +1402,11 @@ export default {
     this.getCdList()
   },
   methods: {
+  gotoDD(){
+    this.$router.push({
+      path:`/orderList/datails?id=${this.detailInfo.orderId}`
+    })
+  },
     //超时审核
     handleAudit() {
       this.$confirm('确定要审核吗？', "提示", {
@@ -1835,6 +1848,7 @@ export default {
 
         rescueVehicleList.map(t => {
           let obj = {
+          schedulingTaskTime:res.data.schedulingTaskTime,
             yksTime: res.data.yksTime,
             yddTime: res.data.yddTime,
             yjsTime: res.data.yjsTime,
@@ -1880,9 +1894,9 @@ export default {
 
       })
       // 处理超时审核tab是否可点击
-      if (res.data.departureReviewStatus) this.tabsList[0].isClick = true
-      if (res.data.arrivalReviewStatus) this.tabsList[1].isClick = true
-      if (res.data.mendDataReviewStatus) this.tabsList[2].isClick = true
+      if (res.data.departureReviewStatus) {this.tabsList[0].isClick = true,this.activeName = 'start'}
+      if (res.data.arrivalReviewStatus) {this.tabsList[1].isClick = true,this.activeName = 'arrive'}
+      if (res.data.mendDataReviewStatus) {this.tabsList[2].isClick = true,this.activeName = 'record'}
       if (res.data.departureReviewStatus || res.data.arrivalReviewStatus || res.data.mendDataReviewStatus) this.isDetailShowOver = true
       if(res.data.mendDataReviewStatus == 1) this.activeName = 'record'
       if(res.data.arrivalReviewStatus == 1) this.activeName = 'arrive'

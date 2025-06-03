@@ -19,12 +19,11 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <!-- <el-col :span="12">
               <el-form-item label="路段id：" style="width: 347px;">
                 <el-input v-model="ruleForm.timsRoadId" placeholder="请输入路段id"></el-input>
-                <!-- <el-input disabled v-model="ruleForm.companyDesc"></el-input> -->
               </el-form-item>
-            </el-col>
+            </el-col> -->
             <!-- <el-col :span="12">
               <el-form-item label="中队：" style="width: 347px;" prop="deptIds">
 
@@ -288,9 +287,9 @@ export default {
         technicalLevel: [
           { required: true, message: "请选择", trigger: "change" },
         ],
-        startLocationDesc: [
-          { required: true, message: "请填写", trigger: "blur" },
-        ],
+        // startLocationDesc: [
+        //   { required: true, message: "请填写", trigger: "blur" },
+        // ],
         endDirection: [{ required: true, message: "请填写", trigger: "blur" }],
         startDirection: [
           { required: true, message: "请填写", trigger: "blur" },
@@ -309,9 +308,9 @@ export default {
         ],
         roadCode: [{ required: true, message: "请填写", trigger: "blur" }],
         roadDesc: [{ required: true, message: "请填写", trigger: "blur" }],
-        endLocationDesc: [
-          { required: true, message: "请填写", trigger: "blur" },
-        ],
+        // endLocationDesc: [
+        //   { required: true, message: "请填写", trigger: "blur" },
+        // ],
         startDirection: [
           { required: true, message: "请填写", trigger: "blur" },
         ],
@@ -365,6 +364,8 @@ export default {
                 this.$emit("notice");
                 this.isShowLoading = false;
                 this.resetForm('ruleForm');
+                this.ruleForm.routeName =null
+                this.ruleForm.timsRoadId = null
                 this.isShow = false;
 
 

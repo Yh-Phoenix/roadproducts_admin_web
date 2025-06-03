@@ -72,7 +72,7 @@
                 {{ row.isTop == '1' ? '是' : '否' }}
               </div>
             </template>
-            <template #readCnt="{ row }" v-if="isTOtop">
+            <template #readCnt="{ row }" v-if="isAdmin">
               {{ row.readCnt }}
             </template>
             <template #status="{ row }" v-else>
@@ -366,40 +366,23 @@
       </el-dialog> -->
 
       <!-- 文档在线预览弹窗 -->
-      <el-dialog class="document_manage_dialog" :title="fileName" :visible.sync="documentManageDialog" width="80vw">
+      <el-dialog class="document_manage_dialog" :title="fileName" :visible.sync="documentManageDialog" width="80vw" :show-close="false" v-dialogDrag>
+            <div slot="title" class="dialog-title">
+                    <div class="title-text">{{ fileName || '' }}</div>
+                    <div class="title_icon">
+                        <svg t="1747898183406" class="icon" @click="lessenDialog(false)" style="cursor: pointer;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3641" width="24" height="24"><path d="M319.978667 304.622933V173.085867c-0.085333-23.633067 6.0672-43.204267 29.678933-43.2896h0.196267c23.748267 0.029867 34.082133 19.626667 34.146133 43.392v170.624a41.7536 41.7536 0 0 1-41.9584 41.984H171.003733c-23.739733-0.029867-42.973867-10.752-43.003733-34.5088-0.029867-23.633067 19.089067-29.568 42.7008-29.597867H302.912a17.066667 17.066667 0 0 0 17.066667-17.066667z m0 418.346667a17.066667 17.066667 0 0 0-17.066667-17.066667H170.7008c-23.611733-0.0256-42.730667-5.960533-42.7008-29.5936 0.029867-23.761067 19.264-34.478933 43.003733-34.513066H342.208a41.7536 41.7536 0 0 1 41.792 41.984v170.628266c-0.064 23.765333-10.397867 43.362133-34.146133 43.392h-0.196267c-23.611733-0.085333-29.76-19.6608-29.678933-43.2896v-131.541333z m384.042666-418.346667a17.066667 17.066667 0 0 0 17.066667 17.066667H853.2992c23.611733 0.029867 42.730667 5.9648 42.7008 29.597867-0.029867 23.7568-19.264 34.478933-43.003733 34.5088H681.792a41.7536 41.7536 0 0 1-41.792-41.984v-170.624c0.064-23.765333 10.397867-43.362133 34.146133-43.392h0.196267c23.611733 0.085333 29.76 19.656533 29.678933 43.2896v131.541333z m0 418.346667v131.541333c0.085333 23.6288-6.0672 43.204267-29.678933 43.285334h-0.196267c-23.748267-0.0256-34.082133-19.618133-34.146133-43.387734v-170.624a41.7536 41.7536 0 0 1 41.9584-41.984h171.037867c23.739733 0.029867 42.973867 10.752 43.003733 34.5088 0.029867 23.633067-19.089067 29.568-42.7008 29.597867H721.088a17.066667 17.066667 0 0 0-17.066667 17.066667z" fill="#fff" p-id="3642"></path></svg>
+                        <svg t="1747898210111" @click="closeDialog(false)" style="cursor: pointer;" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4634" width="24" height="24"><path d="M512 977.454545a462.289455 462.289455 0 0 1-329.122909-136.331636C1.442909 659.642182 1.442909 364.311273 182.877091 182.877091 270.754909 94.952727 387.630545 46.545455 512 46.545455s241.198545 48.407273 329.169455 136.331636c181.387636 181.434182 181.387636 476.765091 0 658.245818A462.568727 462.568727 0 0 1 512 977.454545z m0-861.090909a393.029818 393.029818 0 0 0-279.784727 115.898182c-154.205091 154.251636-154.205091 405.271273 0 559.522909A393.309091 393.309091 0 0 0 512 907.636364a393.309091 393.309091 0 0 0 279.784727-115.851637c154.205091-154.251636 154.205091-405.271273 0-559.522909A393.076364 393.076364 0 0 0 512 116.363636z m176.872727 572.509091a34.909091 34.909091 0 0 0 0-49.384727l-304.407272-304.407273A34.909091 34.909091 0 1 0 335.080727 384.465455l304.407273 304.407272a34.816 34.816 0 0 0 49.384727 0z m-304.407272 0l304.407272-304.407272a34.909091 34.909091 0 1 0-49.384727-49.384728l-304.407273 304.407273A34.909091 34.909091 0 1 0 384.465455 688.872727z" fill="#fff" p-id="4635"></path></svg>
+                    </div>
+                </div>
         <div v-loading="loadingFile" style="height: 100%;">
           <div v-if="documentManageDialog" style="text-align: center;margin-bottom: 10px;">
             <el-button type="primary" @click="downLoadDocument"
               v-if="documentFileData.documentFileUrl.split('.')[1] != 'pdf'">
               下载
             </el-button>
-            <!-- <el-button type="primary" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'"
-              @click="pdfPrintAll">
-              打印
-            </el-button> -->
             <el-button type="primary" v-if="documentFileData.documentFileUrl.split('.')[1] != 'pdf'" v-print="print">
               打印
             </el-button>
-            <!-- <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
-              v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">上一页</el-button>
-            <el-button type="primary" size="mini" @click="nextPage"
-              v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">下一页<i
-                class="el-icon-arrow-right el-icon--right"></i></el-button> -->
-            <!-- <el-button type="primary" @click.stop="clock" class="mr10"
-              v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">
-              顺时针</el-button>
-            <el-button type="primary" @click.stop="counterClock" class="mr10"
-              v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">
-              逆时针</el-button>
-            <el-button type="primary" @click="zoomIn"
-              v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">放大</el-button>
-            <el-button type="primary" @click="zoomOut"
-              v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">缩小</el-button> -->
-            <!-- <div style="margin-top: 10px; color: #409EFF" v-if="documentFileData.documentFileUrl.split('.')[1] == 'pdf'">{{
-              pageNum }} /
-              {{
-                pageTotalNum }}
-            </div> -->
           </div>
           <div v-if="documentManageDialog" :style="{ height: '97%', overflow: 'auto' }" @scroll="handleScroll"
             ref="scrollContainer">
@@ -465,6 +448,7 @@ export default {
   components: { pdf, uploadFile, VueOfficeDocx, VueOfficeExcel, VueOfficePdf },
   data() {
     return {
+      isAdmin:false,
       // 判断用户是否有展示置顶权限
       isTOtop: false,
       // 用户信息
@@ -799,6 +783,7 @@ export default {
       });
       if (this.$store.state.user.roles.includes('admin') || this.$store.state.user.permissions.includes('add:btn')) {
         this.isTOtop = true
+
         this.tableData.tableColumns = [
 
           { type: "seq", title: "序号", align: "center", width: 100 },
@@ -909,7 +894,9 @@ export default {
           },
         ]
       }
-
+      if(this.$store.state.user.roles.includes('admin')){
+        this.isAdmin = true
+      }
       new Promise((res, rej) => {
         this.getData(res);
       }).then(res => {
@@ -923,7 +910,17 @@ export default {
     });
   },
   methods: {
-    ...mapMutations(['modifyMessageNoticeNum']),
+    ...mapMutations(['modifyMessageNoticeNum','setIsperviewFile', 'setIsfileName', 'setIsfileUrl', 'setIsShow']),
+
+    closeDialog(){
+      this.documentManageDialog = false
+    },
+    lessenDialog(){
+         this.setIsfileName(this.fileName)
+          this.setIsfileUrl(this.documentFileData.documentFileUrl)
+          this.setIsShow(true)
+          this.closeDialog()
+    },
     getNumPages(url) {
       const scrollContainer = this.$refs.scrollContainer;
       scrollContainer && scrollContainer.scrollTo(0, 50)
@@ -1140,12 +1137,12 @@ export default {
     },
 
     // 获取详情
-    getInfo(id, fromMessageNotification = false) {
+    async getInfo(id, fromMessageNotification = false) {
       // this.readFn(id)
 
       // 找到当前对象
       let item = this.announcementMessageList.find(t => t.id == id)
-
+       this.readFn(id)
       // 如果是文档新增文件的消息 就直接预览 不需要打开详情
       if (item.businessType == 'NEW_FILE') {
         // 如果没有文件 或者文件被删除了 就提示一下
@@ -1475,7 +1472,9 @@ export default {
 }
 
 ::v-deep .el-dialog__body {
-  height: 85vh !important;
+    padding-top: 10px !important;
+    padding-bottom: 0px !important;
+    height: 80vh;
 }
 
 // 消息详情弹窗
@@ -1544,5 +1543,21 @@ export default {
   .content {
     padding: 0 15px 15px;
   }
+}
+.dialog-title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    .title-text{
+        color: #fff;
+        font-weight: 700;
+    }
+    .title_icon{
+        width: 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items:center;
+    }
 }
 </style>

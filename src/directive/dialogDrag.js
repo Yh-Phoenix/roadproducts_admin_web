@@ -8,7 +8,7 @@ import Vue from 'vue'
 *  如果是form表单，不要将提交等按钮放置el-form-item，以免在上下拉伸时被隐藏
 */
 // v-dialogDrag: 弹窗拖拽+水平方向伸缩
-export default{
+export default {
   bind(el, binding, vnode, oldVnode) {
     // 弹框可拉伸最小宽高
     const minWidth = 400
@@ -21,6 +21,12 @@ export default{
     const dialogHeaderEl = el.querySelector('.el-dialog__header')
     // 弹窗
     const dragDom = el.querySelector('.el-dialog')
+    let dialogBodyEl = null
+    let timer = setInterval(() => {
+      dialogBodyEl = el.querySelector('.el-dialog__body');
+      
+      if(dialogBodyEl) clearInterval(timer); // 停止定时器
+    }, 1000);  // 等待 1 秒钟
     // 给弹窗加上overflow auto；不然缩小时框内的标签可能超出dialog；
     dragDom.style.overflow = 'auto'
     // 清除选择头部文字效果
@@ -43,7 +49,7 @@ export default{
         styL = +sty.left.replace(/\px/g, '')
         styT = +sty.top.replace(/\px/g, '')
       }
-      document.onmousemove = function(e) {
+      document.onmousemove = function (e) {
         // 通过事件委托，计算移动的距离
         const l = e.clientX - disX
         const t = e.clientY - disY
@@ -53,7 +59,7 @@ export default{
         // 将此时的位置传出去
         // binding.value({x:e.pageX,y:e.pageY})
       }
-      document.onmouseup = function(e) {
+      document.onmouseup = function (e) {
         document.onmousemove = null
         document.onmouseup = null
       }
@@ -85,7 +91,7 @@ export default{
         dialogHeaderEl.onmousedown = moveDown
       }
     }
-    dragDom.onmousemove = function(e) {
+    dragDom.onmousemove = function (e) {
       // let moveE = e
       if (
         e.clientX > dragDom.offsetLeft + dragDom.clientWidth - 10 ||
@@ -120,13 +126,14 @@ export default{
         ) {
           // 如果是头部在此就不做任何动作，以上有绑定dialogHeaderEl.onmousedown = moveDown;
         } else {
-          document.onmousemove = function(e) {
+          document.onmousemove = function (e) {
             // 移动时禁用默认事件
             e.preventDefault()
             // 左侧鼠标拖拽位置
             if (clientX > EloffsetLeft && clientX < EloffsetLeft + 10) {
               // 往左拖拽
               if (clientX > e.clientX) {
+
                 dragDom.style.width = elW + (clientX - e.clientX) * 2 + 'px'
               }
               // 往右拖拽
@@ -166,21 +173,27 @@ export default{
                 if (dragDom.clientHeight < minHeight) {
                   console.log()
                 } else {
+                  
+                     if(!dialogBodyEl) return//等待渲染完成
                   dragDom.style.height = elH - (clientY - e.clientY) * 2 + 'px'
+                  dialogBodyEl.style.height = elH - (clientY - e.clientY) * 2 + 'px'
                 }
               }
               // 往下拖拽
               if (clientY < e.clientY) {
+                if(!dialogBodyEl) return//等待渲染完成
                 dragDom.style.height = elH + (e.clientY - clientY) * 2 + 'px'
+                    dialogBodyEl.style.height =  Number((dragDom.style.height).split('px')[0]) - 54 + 'px'
               }
             }
           }
           // 拉伸结束
-          document.onmouseup = function(e) {
+          document.addEventListener('mouseup', function (event) {
+
             document.onmousemove = null
 
             document.onmouseup = null
-          }
+          });
         }
       }
     }

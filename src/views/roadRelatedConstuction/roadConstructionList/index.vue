@@ -325,6 +325,7 @@ export default {
     },
     '$route.query': {
       handler(n) {
+        
         if ((!n.statusList && !n.createBy && !n.startTime) || this.$route.name != 'RoadConstructionList') {
           return
         }
@@ -355,7 +356,6 @@ export default {
             type: undefined,
             createBy: undefined,
             optReturn: undefined
-
           }
           this.formInline.statusList = n.statusList ? n.statusList.split(',') : undefined
           switch (n.timeType) {

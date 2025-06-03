@@ -212,7 +212,7 @@
           highlight-hover-row stripe border max-height="700" :loading="table.loading" :columns="columns"
           :data="table.datas" class="mytable-scrollbar">
           <template #zh="{ row }">
-            {{ row.locationKm ? 'K' + row.locationKm : '-' }}{{ row.locationM ? '-' + row.locationM : '-' }}
+            K{{ row.locationKm ? + row.locationKm : '' }}{{ row.locationM ? '+' + row.locationM : '' }}
           </template>
           <template #checkbox="{ row }" v-if="$store.state.user.userInfo.admin">
             <input style="cursor: pointer;border-color: #ccc;" @change="checkboxChange($event, row)" type="checkbox"
@@ -515,7 +515,23 @@
                   </uploadfile>
                 </el-form-item>
               </el-col>
+              <el-col>
 
+                <div style="padding: 20px 20px 20px 0;"
+                  v-if="overTimeObj.arrivalReviewRecordList && overTimeObj.arrivalReviewRecordList.length > 0">
+                  <el-table border :data="overTimeObj.arrivalReviewRecordList" style="width: 100%"
+                    :header-cell-style="{ 'text-align': 'center' }">
+                    <!-- <el-table-column prop="userName" label="审核人员" align="center">
+                    </el-table-column> -->
+                    <el-table-column prop="processStatus" label="审核状态" align="center">
+                    </el-table-column>
+                    <el-table-column prop="systemMsg" label="审核意见"  align="center">
+                    </el-table-column>
+                    <el-table-column prop="processTime" label="审核时间" align="center">
+                    </el-table-column>
+                  </el-table>
+                </div>
+              </el-col>
             </el-row>
           </el-form>
           <span slot="footer" class="dialog-footer">
@@ -547,7 +563,23 @@
                   </uploadfile>
                 </el-form-item>
               </el-col>
+              <el-col>
 
+                <div style="padding: 20px 20px 20px 0;"
+                  v-if="startTimeObj.departureReviewRecordList && startTimeObj.departureReviewRecordList.length > 0">
+                  <el-table border :data="startTimeObj.departureReviewRecordList" style="width: 100%"
+                    :header-cell-style="{ 'text-align': 'center' }">
+                    <!-- <el-table-column prop="userName" label="审核人员" align="center">
+                    </el-table-column> -->
+                    <el-table-column prop="processStatus" label="审核状态" align="center">
+                    </el-table-column>
+                    <el-table-column prop="systemMsg" label="审核意见" align="center">
+                    </el-table-column>
+                    <el-table-column prop="processTime" label="审核时间" align="center">
+                    </el-table-column>
+                  </el-table>
+                </div>
+              </el-col>
             </el-row>
           </el-form>
           <span slot="footer" class="dialog-footer">
@@ -864,7 +896,10 @@ export default {
     // },
     '$route.query': {
       handler(n, o) {
+
         // 我的工作传值
+        if (n.jtYsh) this.formInline.params.jtYsh = true
+        if (n.jtYth) this.formInline.params.jtYth = true
         if (n.timeType) this.formInline.timeType = n.timeType
         if (!n.userId) this.formInline.userId = null
         if (n.label) this.activeName = n.label
@@ -991,7 +1026,7 @@ export default {
       videoMap: {},
       formInline: {
         // timeType: 'CUSTOM',
-        id: undefined
+        id: undefined,
         // companyId: "",
         // orgId: "",
         // roadId: "",
@@ -1008,6 +1043,10 @@ export default {
         // createBeginTime: undefined,
         // createEndTime: undefined,
         // statusList: [],
+        params: {
+          jtYsh: false,
+          jtYth: false,
+        }
       },
       // 是否空驶选择列表
       isEmptyList: [
@@ -1343,6 +1382,7 @@ export default {
       const arrNode = res.data.nodeList?.find(i => i.rStatus == 2)
       this.overTimeObj.arrivalTimoutReason = arrNode.timeoutReason
       this.overTimeObj.arrivalTimoutAttachList = res.data.arrivalTimeoutAttachList || []
+      this.overTimeObj.arrivalReviewRecordList = row.arrivalReviewRecordList
       if (this.overTimeObj.arrivalTimoutAttachList && this.overTimeObj.arrivalTimoutAttachList.length > 0) {
         this.overTimeObj.arrivalTimoutAttachList.forEach(i => {
           i.name = i.fileName
@@ -1358,6 +1398,7 @@ export default {
       const res = await getInfo(row.id)
       const arrNode = res.data.nodeList?.find(i => i.rStatus == 1)
       this.startTimeObj.departureTimoutReason = arrNode.timeoutReason
+      this.startTimeObj.departureReviewRecordList = row.departureReviewRecordList
       this.startTimeObj.departureTimeoutAttachList = res.data.departureTimeoutAttachList || []
       if (this.startTimeObj.departureTimeoutAttachList && this.startTimeObj.departureTimeoutAttachList.length > 0) {
         this.startTimeObj.departureTimeoutAttachList.forEach(i => {

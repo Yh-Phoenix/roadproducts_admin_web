@@ -18,6 +18,15 @@ export function mainRoadInfoQuery(data) {
   })
 }
 
+// 主线路列表（按公司和部门过滤）
+export function mainRoadList(data){
+    return request({
+    url: `/roadProducts/mainRoadInfo/list`,
+    method: 'post',
+    data: data
+  })
+}
+
 
 
 // 编辑部门管辖路段

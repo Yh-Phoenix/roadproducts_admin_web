@@ -57,10 +57,10 @@
         <el-row>
           <el-col :span="6" v-if="$route.query.type != 'JD'">
             <el-form-item label-width="100px" label="巡查路线" :prop="'roadType'" :rules="{
-      required: true,
-      message: '不能为空',
-      trigger: 'change',
-    }">
+              required: true,
+              message: '不能为空',
+              trigger: 'change',
+            }">
               <el-select @change="$forceUpdate()" v-model="ruleForm.roadType" multiple placeholder="请选择">
                 <el-option v-for="item in lxList" :key="item.id" :label="item.roadDesc" :value="item.id"></el-option>
               </el-select>
@@ -137,10 +137,10 @@
           <!-- 互通匝道显示 -->
           <el-col :span="6">
             <el-form-item label="所属互通" prop="subRoadName" v-if="ruleForm.locationType == 2" :rules="{
-      required: true,
-      message: '不能为空',
-      trigger: 'change',
-    }">
+              required: true,
+              message: '不能为空',
+              trigger: 'change',
+            }">
               <el-select class="w_w" v-model="ruleForm.subRoadName" placeholder="请选择" @change="changessht">
                 <el-option v-for="(item, index) in roadTypeList" :key="(index + 3) * 30" :label="item.interflowDesc"
                   :value="item.interflowDesc"></el-option>
@@ -178,10 +178,10 @@
 
           <el-col :span="6">
             <el-form-item label="桩号位置" :prop="'locationKm'" :rules="{
-      required: true,
-      message: '不能为空',
-      trigger: 'change',
-    }">
+              required: true,
+              message: '不能为空',
+              trigger: 'change',
+            }">
 
               <div style="display: flex">
                 <el-input placeholder="公里" v-model="ruleForm.locationKm" style="width: 110px">
@@ -195,7 +195,7 @@
 
             </el-form-item>
           </el-col>
-          
+
         </el-row>
 
 
@@ -248,7 +248,7 @@
               </el-col>
               <el-col :span="4">
                 <el-form-item v-if="ruleForm.structureTypes && ruleForm.structureTypes.includes('7')
-      " label="" prop="structureTypeContent">
+                " label="" prop="structureTypeContent">
                   <el-input placeholder="请输入" class="w_w" v-model="ruleForm.structureTypeContent"></el-input>
                 </el-form-item>
               </el-col>
@@ -272,14 +272,23 @@
             </el-form-item>
           </el-col>
         </el-row>
-        
+        <el-row v-if="$route.query.type == 'JD'">
+          <el-col :span="12">
+            <el-form-item label-width="100px" label="机动来源" style="width: 100%;">
+              <el-radio-group v-model="ruleForm.accidentType">
+                <el-radio :label="null">非事故</el-radio>
+                <el-radio :label="'1'">事故</el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-row v-if="$route.query.type == 'JD'">
           <el-col :span="12">
             <el-form-item label-width="100px" label="巡查事由" style="width: 100%;" :prop="'patrolReason'" :rules="{
-      required: true,
-      message: '不能为空',
-      trigger: 'change',
-    }">
+              required: true,
+              message: '不能为空',
+              trigger: 'change',
+            }">
               <el-input style="width: 640px;" type="textarea" :rows="3" placeholder="请输入内容" clearable
                 v-model="ruleForm.patrolReason">
               </el-input>
@@ -295,7 +304,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        
+
 
       </div>
     </el-form>
@@ -402,6 +411,7 @@ export default {
         },
       ],
       ruleForm: {
+        accidentType:null,
         companyId: null,
         qfrqTime: null,
         patrolTimes: 1,

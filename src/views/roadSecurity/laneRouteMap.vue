@@ -1,7 +1,7 @@
 <!-- 8/1换完新地图 -->
 <template>
   <div class="app_container" v-loading="loading">
-    <baidu-map  class="map" style="width: 100%; height: 860px" :zoom="zoom" :scroll-wheel-zoom="true"
+    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="zoom" :scroll-wheel-zoom="true"
       :double-click-zoom="false" :center="startPosition.lng ? startPosition : baiduMap.center" @ready="ready"
       ref="BdMap">
       <!-- <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4"
@@ -461,6 +461,10 @@ export default {
       await searchStory(data).then(
         res => {
           if (res.rows.length > 0) {
+            // 去除卡屏数据
+            if (res.rows.length > 0) {
+              res.rows = res.rows.filter(i => i.longitude > 1 && i.latitude > 1)
+            }
             // 速度拿最后一个数据的
             this.info.speed = res.rows[res.rows.length - 1]?.speed
             this.startPosition = { lng: Number(res.rows[0].longitude), lat: Number(res.rows[0].latitude) }
@@ -510,8 +514,8 @@ export default {
       await searchNow(data).then(
         res => {
           // 去除卡屏数据
-          if(res.data.length > 0){
-            res.data = res.data.filter(i => i.longitude>1 && i.latitude>1)
+          if (res.data.length > 0) {
+            res.data = res.data.filter(i => i.longitude > 1 && i.latitude > 1)
           }
           if (res.data.length > 0) {
             // 速度拿最后一个数据的
@@ -534,7 +538,7 @@ export default {
             });
             let icons = new this.BMap.IconSequence(sy, '5px', '100px', false);
             this.icons.push(icons)
-          }else{
+          } else {
             // 没轨迹展示车标位置
             let arrPoint = []
             arrPoint.push(new this.BMap.Point(Number(this.$route.query.lng), Number(this.$route.query.lat)))

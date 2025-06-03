@@ -22,8 +22,14 @@ const user = {
     // 当前弹窗的数据（弃用）
     currentPushMessageData: null,
     // 轮询发消息 避免断开连接
-    sendTimer: null
+    sendTimer: null,
     // />
+
+
+    fileName:'',//弹窗标题
+    perviewFile:false,//弹窗控制
+    fileUrl:'',//弹窗url路径
+    isShow:false,//是否在右下角展示弹窗
   },
 
   mutations: {
@@ -66,6 +72,25 @@ const user = {
     // setMessageNoticeNum(state, num) {
     //   state.messageNoticeNum = num
     // },
+
+    // 修改弹窗展示状态
+    setIsperviewFile:(state,bol)=>{
+      state.perviewFile = bol
+    },
+    // 修改附件名字
+    setIsfileName:(state,name)=>{
+      state.fileName = name
+    },
+    // 修改附件url
+    setIsfileUrl:(state,name)=>{
+      state.fileUrl = name
+    },
+    setIsShow:(state,bol)=>{
+      state.isShow = bol
+    },
+
+
+
 
     SET_USERINFO: (state, user) => {
       state.userInfo = user

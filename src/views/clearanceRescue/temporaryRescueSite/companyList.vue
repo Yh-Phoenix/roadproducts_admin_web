@@ -17,7 +17,7 @@
                 <el-button style="float: right;margin-left: 12px;" @click="$router.go(-1)">返回</el-button>
                 <el-button style="float: right;margin-left: 12px;" @click="handleExport" type="primary">导出</el-button>
                 <el-button type="text" style="float: right;font-size: 18px;margin-right: 20px;">{{ $route.query.year
-                    }}-{{ $route.query.name }} </el-button>
+                }}-{{ $route.query.name }} </el-button>
             </el-form>
         </div>
 
@@ -25,8 +25,9 @@
         <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
             :columns="columns" :data="table.datas">
             <template #statusStr="{ row }">
-                  <span v-if="row.status == 1">已提交</span>
-                <span v-else-if="row.status ==0" @click="changeCompanyHoliday(row)" style="color: #1890ff;cursor: pointer;">未提交</span>
+                <span v-if="row.status == 1">已提交</span>
+                <span v-else-if="row.status == 0" @click="changeCompanyHoliday(row)"
+                    style="color: #1890ff;cursor: pointer;">未提交</span>
                 <span v-else @click="changeCompanyHoliday(row)" style="color:red;cursor: pointer;">已退回</span>
             </template>
 
@@ -34,17 +35,30 @@
                 <!-- <el-button type="text" @click="handleDetail(row)">查看</el-button> -->
                 <!-- <el-button type="text" @click="handleDetail(row)">查看</el-button> -->
             </template>
-            <template #option="{ row }" >
+            <template #option="{ row }">
                 <el-button type="text" @click="handleClear(row)">清障救援点</el-button>
                 <el-button type="text" @click="handleDetail(row)" v-if="row.deptId != 100">查看中队</el-button>
-                <!-- <el-button type="text" @click="handleReturn(row)">退回</el-button> -->
+                <el-button type="text" v-if="row.status == 2" @click="handleReview(row)">回退原因</el-button>
+                <el-button type="text" @click="handleReturn(row)"
+                    v-if="row.orgType == 2 && row.status == 1 && userInfo.dept.type == 0">退回</el-button>
             </template>
         </vxe-grid>
+        <!-- 回退原因弹窗 -->
+        <el-dialog title="" :visible.sync="dialogVisible" width="40%">
+            <el-table :data="returnData" style="width: 100%">
+                <el-table-column prop="userName" label="回退人员" align="center">
+                </el-table-column>
+                <el-table-column prop="processTime" label="回退时间" align="center">
+                </el-table-column>
+                <el-table-column prop="systemMsg" label="回退原因" align="center">
+                </el-table-column>
+            </el-table>
+        </el-dialog>
     </div>
 </template>
 
 <script>
-import { listCompanyHoliday, submitCompanyHoliday, listRescuePointHoliday } from "./api.js"
+import { listCompanyHoliday, submitCompanyHoliday, listRescuePointHoliday, returnRescuePointHoliday } from "./api.js"
 import { deepClone } from '@/utils/utils.js'
 import { status } from "nprogress";
 import { mapState } from 'vuex'
@@ -52,6 +66,8 @@ export default {
     name: 'CompanyList',
     data() {
         return {
+            returnData: [],
+            dialogVisible: false,
             isHasSubmit: false,
             formInline: {
                 deptId: undefined,
@@ -114,7 +130,7 @@ export default {
                     title: "操作",
                     slots: { default: "option" },
                     align: "center",
-                    width: 200,
+                    width: 300,
                 },
             ],
         };
@@ -141,10 +157,48 @@ export default {
     },
 
     methods: {
+        handleReview(row) {
+            this.returnData = row.returnRecords
+            this.dialogVisible = true
+        },
+        // 退回清障救援点
+        handleReturn(row) {
+            this.$confirm(`此操作将回退该清障救援点, 是否继续?`, "提示", {
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                type: "warning",
+            })
+                .then(() => {
+                    this.$prompt(`请填写回退原因?`, "提示", {
+                        confirmButtonText: "确定",
+                        cancelButtonText: "取消",
+                        inputValidator: (value) => {
+                            if (!value) {
+                                return "回退原因不能为空";
+                            }
+                        },
+                    })
+                        .then(({ value }) => {
+                            returnRescuePointHoliday({
+                                holidayId: this.$route.query.id,
+                                deptId: row.deptId,
+                                comment: value
+                            }).then((res) => {
+                                this.getData();
+                                this.$message({
+                                    message: "已回退",
+                                    type: "success",
+                                });
+                            });
+                        })
+                        .catch(() => { });
+                })
+                .catch(() => { });
+        },
         handleExport() {
             const param = {
                 holidayId: this.$route.query.id,
-                status:1
+                status: 1
             };
             this.download('/roadProducts/rescuePointHoliday/exportRescuePointHoliday', {
                 ...param
@@ -240,7 +294,7 @@ export default {
                 }
             })
         },
-        handleClear(row){
+        handleClear(row) {
             this.$router.push({
                 path: '/clearanceRescue/temporaryRescueSite/rescueList',
                 query: {

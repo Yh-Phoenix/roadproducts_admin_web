@@ -137,12 +137,12 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope">
               <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.name'" :rules="[
-    {
-      required: true,
-      message: '姓名不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                {
+                  required: true,
+                  message: '姓名不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-input placeholder="请输入" v-model="scope.row.name">
                 </el-input>
               </el-form-item>
@@ -160,14 +160,18 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope">
               <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.gender'" :rules="[
-    {
-      required: true,
-      message: '性别不能为空',
-      trigger: 'change',
-    },
-  ]">
-                <el-input placeholder="请输入" v-model="scope.row.gender">
-                </el-input>
+                {
+                  required: true,
+                  message: '性别不能为空',
+                  trigger: 'change',
+                },
+              ]">
+                <!-- <el-input placeholder="请输入" v-model="scope.row.gender">
+                </el-input> -->
+                <el-select style="width: 100px;" v-model="scope.row.gender" placeholder="请选择">
+                  <el-option v-for="(item, index) in gender" :key="index" :label="item.label"
+                    :value="item.label"></el-option>
+                </el-select>
               </el-form-item>
             </template>
           </el-table-column>
@@ -183,12 +187,12 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope">
               <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.age'" :rules="[
-    {
-      required: true,
-      message: '年龄不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                {
+                  required: true,
+                  message: '年龄不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-input placeholder="请输入" v-model="scope.row.age">
                 </el-input>
               </el-form-item>
@@ -205,12 +209,12 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope">
               <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.carPlate'" :rules="[
-    {
-      required: true,
-      message: '车牌号码不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                {
+                  required: true,
+                  message: '车牌号码不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-input placeholder="请输入" v-model="scope.row.carPlate">
                 </el-input>
               </el-form-item>
@@ -228,12 +232,12 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope">
               <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.carModel'" :rules="[
-    {
-      required: true,
-      message: '车型不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                {
+                  required: true,
+                  message: '车型不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-input placeholder="请输入" v-model="scope.row.carModel">
                 </el-input>
               </el-form-item>
@@ -281,12 +285,12 @@
             <template slot-scope="scope">
               <el-form-item class="w_1" label-width="0px"
                 :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.name'" :rules="[
-    {
-      required: true,
-      message: '路产名称不能为空',
-      trigger: 'change',
-    },
-  ]">
+                  {
+                    required: true,
+                    message: '路产名称不能为空',
+                    trigger: 'change',
+                  },
+                ]">
                 <!-- <el-input placeholder="请输入" v-model="scope.row.name">
                 </el-input> -->
 
@@ -313,12 +317,12 @@
             <template slot-scope="scope">
               <el-form-item label-width="0px"
                 :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unitPrice'" :rules="[
-    {
-      required: true,
-      message: '单价不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                  {
+                    required: true,
+                    message: '单价不能为空',
+                    trigger: 'blur',
+                  },
+                ]">
                 <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入"
                   v-model="scope.row.unitPrice">
                 </el-input>
@@ -339,12 +343,12 @@
             <template slot-scope="scope">
               <el-form-item v-if="compensationMethod == 3" label-width="0px"
                 :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.repairCount'" :rules="[
-    {
-      required: true,
-      message: '数量不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                  {
+                    required: true,
+                    message: '数量不能为空',
+                    trigger: 'blur',
+                  },
+                ]">
                 <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入"
                   v-model="scope.row.repairCount">
                 </el-input>
@@ -353,12 +357,12 @@
 
               <el-form-item v-else label-width="0px"
                 :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.count'" :rules="[
-    {
-      required: true,
-      message: '数量不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                  {
+                    required: true,
+                    message: '数量不能为空',
+                    trigger: 'blur',
+                  },
+                ]">
                 <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" v-model="scope.row.count">
                 </el-input>
               </el-form-item>
@@ -379,12 +383,12 @@
             <template slot-scope="scope">
               <el-form-item label-width="0px"
                 :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unit'" :rules="[
-    {
-      required: true,
-      message: '单位不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                  {
+                    required: true,
+                    message: '单位不能为空',
+                    trigger: 'blur',
+                  },
+                ]">
                 <el-input placeholder="请输入" v-model="scope.row.unit">
                 </el-input>
               </el-form-item>
@@ -453,12 +457,12 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope">
               <el-form-item label-width="0px" :prop="'jzrPersonList.' + scope.$index + '.name'" :rules="[
-    {
-      required: false,
-      message: '姓名不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                {
+                  required: false,
+                  message: '姓名不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-input placeholder="请输入" v-model="scope.row.name">
                 </el-input>
               </el-form-item>
@@ -470,14 +474,18 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope">
               <el-form-item label-width="0px" :prop="'jzrPersonList.' + scope.$index + '.gender'" :rules="[
-    {
-      required: false,
-      message: '性别不能为空',
-      trigger: 'change',
-    },
-  ]">
-                <el-input placeholder="请输入" v-model="scope.row.gender">
-                </el-input>
+                {
+                  required: false,
+                  message: '性别不能为空',
+                  trigger: 'change',
+                },
+              ]">
+                <!-- <el-input placeholder="请输入" v-model="scope.row.gender">
+                </el-input> -->
+                                <el-select style="width: 100px;" v-model="scope.row.gender" placeholder="请选择">
+                  <el-option v-for="(item, index) in gender" :key="index" :label="item.label"
+                    :value="item.label"></el-option>
+                </el-select>
               </el-form-item>
             </template>
           </el-table-column>
@@ -488,12 +496,12 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope">
               <el-form-item label-width="0px" :prop="'jzrPersonList.' + scope.$index + '.age'" :rules="[
-    {
-      required: false,
-      message: '年龄不能为空',
-      trigger: 'blur',
-    },
-  ]">
+                {
+                  required: false,
+                  message: '年龄不能为空',
+                  trigger: 'blur',
+                },
+              ]">
                 <el-input placeholder="请输入" v-model="scope.row.age">
                 </el-input>
               </el-form-item>
@@ -595,6 +603,14 @@ export default {
       countList: [
         { label: '初次' },
         { label: '补充' },
+      ],
+      gender: [
+        {
+          label: '男',
+        },
+        {
+          label: '女',
+        },
       ],
       loading: true,
       // 现场有无变动 1-有 0-无

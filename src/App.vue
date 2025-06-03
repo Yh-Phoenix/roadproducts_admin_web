@@ -2,6 +2,7 @@
   <div id="app">
     <router-view />
     <theme-picker />
+    <BottomDialog v-if="changeIsShow && IsUser"/>
   </div>
 </template>
 
@@ -12,6 +13,7 @@ import pushMessage from '@/components/PushMessage'
 import pushMessageList from '@/components/PushMessage/list'
 import appealList from '@/components/PushMessage/appeal/list'
 import codelList from '@/components/PushMessage/paymentCode/list'
+import BottomDialog from '@/components/BottomDialog'
 import { mapMutations } from "vuex";
 import { reqMessageNoticeList } from '@/api/common'
 export default {
@@ -24,7 +26,7 @@ export default {
     }
   },
   name: "App",
-  components: { ThemePicker, pushMessage, pushMessageList, appealList, codelList },
+  components: { ThemePicker, pushMessage, pushMessageList, appealList, codelList,BottomDialog },
   data() {
     return {
       notifyInstance: [],
@@ -111,7 +113,9 @@ export default {
 
   },
   computed: {
-
+    changeIsShow(){
+      return this.$store.state.user.isShow
+    },  
     // isShowPushMessage() {
     //   return this.$store.state.user.isPushMessage
     // },
@@ -119,7 +123,9 @@ export default {
     changePushMessageList() {
       return this.$store.state.user.pushMessageList
     },
-
+    IsUser(){
+      return this.$store.state.user.token
+    },
     // 消息列表是否展示
     isShoList() {
       return this.$store.state.user.isShowMessageList

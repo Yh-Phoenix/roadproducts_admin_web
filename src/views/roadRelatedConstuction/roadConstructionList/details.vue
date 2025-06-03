@@ -351,8 +351,17 @@
       </div>
     </el-dialog>
 
-    <el-dialog  v-loading="loadingFile" :title="fileObj.name" :visible.sync="perviewFile" width="70vw">
+    <el-dialog  v-loading="loadingFile" :title="fileObj.name" :visible.sync="perviewFile" width="70vw" :show-close="false" v-dialogDrag class="aboutDia">
+              <div slot="title" class="dialog-title">
+                    <div class="title-text">{{ fileObj.name || '' }}</div>
+                    <div class="title_icon">
+                        <svg t="1747898183406" class="icon" @click="lessenDialog(true)" style="cursor: pointer;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3641" width="24" height="24"><path d="M319.978667 304.622933V173.085867c-0.085333-23.633067 6.0672-43.204267 29.678933-43.2896h0.196267c23.748267 0.029867 34.082133 19.626667 34.146133 43.392v170.624a41.7536 41.7536 0 0 1-41.9584 41.984H171.003733c-23.739733-0.029867-42.973867-10.752-43.003733-34.5088-0.029867-23.633067 19.089067-29.568 42.7008-29.597867H302.912a17.066667 17.066667 0 0 0 17.066667-17.066667z m0 418.346667a17.066667 17.066667 0 0 0-17.066667-17.066667H170.7008c-23.611733-0.0256-42.730667-5.960533-42.7008-29.5936 0.029867-23.761067 19.264-34.478933 43.003733-34.513066H342.208a41.7536 41.7536 0 0 1 41.792 41.984v170.628266c-0.064 23.765333-10.397867 43.362133-34.146133 43.392h-0.196267c-23.611733-0.085333-29.76-19.6608-29.678933-43.2896v-131.541333z m384.042666-418.346667a17.066667 17.066667 0 0 0 17.066667 17.066667H853.2992c23.611733 0.029867 42.730667 5.9648 42.7008 29.597867-0.029867 23.7568-19.264 34.478933-43.003733 34.5088H681.792a41.7536 41.7536 0 0 1-41.792-41.984v-170.624c0.064-23.765333 10.397867-43.362133 34.146133-43.392h0.196267c23.611733 0.085333 29.76 19.656533 29.678933 43.2896v131.541333z m0 418.346667v131.541333c0.085333 23.6288-6.0672 43.204267-29.678933 43.285334h-0.196267c-23.748267-0.0256-34.082133-19.618133-34.146133-43.387734v-170.624a41.7536 41.7536 0 0 1 41.9584-41.984h171.037867c23.739733 0.029867 42.973867 10.752 43.003733 34.5088 0.029867 23.633067-19.089067 29.568-42.7008 29.597867H721.088a17.066667 17.066667 0 0 0-17.066667 17.066667z" fill="#000" p-id="3642"></path></svg>
+                        <svg t="1747898210111" @click="closeDialog(true)" style="cursor: pointer;" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4634" width="24" height="24"><path d="M512 977.454545a462.289455 462.289455 0 0 1-329.122909-136.331636C1.442909 659.642182 1.442909 364.311273 182.877091 182.877091 270.754909 94.952727 387.630545 46.545455 512 46.545455s241.198545 48.407273 329.169455 136.331636c181.387636 181.434182 181.387636 476.765091 0 658.245818A462.568727 462.568727 0 0 1 512 977.454545z m0-861.090909a393.029818 393.029818 0 0 0-279.784727 115.898182c-154.205091 154.251636-154.205091 405.271273 0 559.522909A393.309091 393.309091 0 0 0 512 907.636364a393.309091 393.309091 0 0 0 279.784727-115.851637c154.205091-154.251636 154.205091-405.271273 0-559.522909A393.076364 393.076364 0 0 0 512 116.363636z m176.872727 572.509091a34.909091 34.909091 0 0 0 0-49.384727l-304.407272-304.407273A34.909091 34.909091 0 1 0 335.080727 384.465455l304.407273 304.407272a34.816 34.816 0 0 0 49.384727 0z m-304.407272 0l304.407272-304.407272a34.909091 34.909091 0 1 0-49.384727-49.384728l-304.407273 304.407273A34.909091 34.909091 0 1 0 384.465455 688.872727z" fill="#000" p-id="4635"></path></svg>
+                    </div>
+                </div>
       <div style="text-align: center;margin-bottom: 10px;">
+
+
         <el-button type="primary" @click="downloadFn" v-if="fileUrl.split('.')[1] != 'pdf'">
           下载
         </el-button>
@@ -376,7 +385,7 @@
           pageTotalNum }}
         </div> -->
       </div>
-      <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer"
+      <div :style="{ height: '100%', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer"
         v-loading="loadingFile">
         <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
           :src="fileUrl" style="height: auto;" />
@@ -417,6 +426,7 @@ import VueOfficePdf from '@vue-office/pdf'
 import { downloadFile, viewFile, getDictList, downloadZip } from '@/api/common.js'
 import axios from 'axios';
 import pdf from 'vue-pdf'
+import { mapMutations } from 'vuex'
 export default {
   data() {
     return {
@@ -723,7 +733,16 @@ export default {
     this.getData()
   },
   methods: {
-
+        ...mapMutations(['setIsperviewFile', 'setIsfileName', 'setIsfileUrl', 'setIsShow']),
+        closeDialog(){
+                this.perviewFile = false
+        },
+        lessenDialog(){
+                this.setIsfileName(this.fileObj.name)
+                this.setIsfileUrl(this.fileUrl)
+                this.setIsShow(true)
+                this.closeDialog()
+        },
 
     // 阶段材料点击
     clickTab(e) {
@@ -1524,5 +1543,34 @@ export default {
 .btn {
   margin-top: 40px;
   text-align: center;
+}
+
+.dialog-title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    .title-text{
+        color: #000;
+        font-weight: 700;
+        font-size: 16px;
+    }
+    .title_icon{
+        width: 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items:center;
+    }
+}
+.message_dialog ::v-deep.el-dialog .el-dialog__header {
+    border-bottom: 1px solid #ccc;
+}
+
+
+
+::v-deep .el-dialog__body { 
+    padding-top: 10px !important;
+    padding-bottom: 0px !important;
+    height: 80vh;
 }
 </style>

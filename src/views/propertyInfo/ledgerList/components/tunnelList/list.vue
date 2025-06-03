@@ -164,7 +164,7 @@ export default {
       }, 500);
     },
     handleEdit(row) {
-      this.$refs.details.getInfo(row.id);
+      this.$refs.details.getInfo(row.id,row);
       this.$refs.details.setUrl("edit");
       this.$refs.details.setIsShowBtn(true);
     },
