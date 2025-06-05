@@ -106,7 +106,7 @@
                     <el-row>
                       <el-col :span="12">
                         <el-input placeholder="请输入" v-model="ruleForm.startLineKmLevel">
-                          <template slot="prepend">k</template>
+                          <template slot="prepend">K</template>
                         </el-input>
                       </el-col>
                       <el-col :span="12">
@@ -125,7 +125,7 @@
                     <el-row>
                       <el-col :span="12">
                         <el-input placeholder="请输入" v-model="ruleForm.endLineKmLevel">
-                          <template slot="prepend">k</template>
+                          <template slot="prepend">K</template>
                         </el-input>
                       </el-col>
                       <el-col :span="12">
@@ -146,7 +146,7 @@
                     <el-row>
                       <el-col :span="12">
                         <el-input placeholder="请输入" v-model="ruleForm.lineKmLevel">
-                          <template slot="prepend">k</template>
+                          <template slot="prepend">K</template>
                         </el-input>
                       </el-col>
                       <el-col :span="12">

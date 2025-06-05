@@ -1,12 +1,12 @@
 <!-- 通常用于绑定节点(传rid) -->
 <template>
-  <div class="uploadStyle new_upload">
+  <div class="uploadStyle new_upload" v-loading="loading">
 
     <el-upload :class="{ uploadHide: isuploadHide, 'new_style': atmParams.newStyle }" :action="actionUrl"
       :headers="headersToken" :name="atmParams.fileType" enctype="multipart/form-data" :list-type="listType"
       class="companyLogo-img" :disabled="isEdit" :file-list="fileList" :limit="atmLimit" :data="atmData"
       :accept="atmAccepts" :before-upload="beforeUpload" :before-remove="removeFn" :on-preview="imagePreview"
-      :on-remove="removeImage" :on-success="isSuccess" :on-exceed="handleExceed">
+      :on-remove="removeImage" :on-success="isSuccess" :on-exceed="handleExceed" :on-error="errorFun">
 
       <template v-if="objParams.type == 2" #file="{ file }">
         <div class="video_item">
@@ -73,6 +73,7 @@ export default {
   },
   data() {
     return {
+           loading:false,
       isEdit: false,
       isuploadHide: false, // 图片上传按钮显示状态
       imgDialogVisible: false, // 图片预览弹出框禁用
@@ -171,6 +172,9 @@ export default {
 
   },
   methods: {
+  errorFun(){
+    this.loading = false
+    },
     removeFn(file) {
       // 删除图片
       this.removeFile(file)
@@ -181,7 +185,7 @@ export default {
     },
     // 上传文件前对类型和大小进行过滤
     beforeUpload(file) {
-
+      this.loading = true
       // 获取上传文件的类型
       //   let fileType = file.name.replace(/.+\./, "");
       //   let fileSize = file.size / 1024 / 1024 < this.atmParams.atmSize;
@@ -218,6 +222,7 @@ export default {
     },
     // 上传成功后操作
     isSuccess(result) {
+        this.loading = false
       // 多文件上传 返回的是数组   单文件上传返回的是对象
       result.data = this.atmParams.fileType == 'files' ? result.data[0] : result.data
       //   this.atmId = result.data;

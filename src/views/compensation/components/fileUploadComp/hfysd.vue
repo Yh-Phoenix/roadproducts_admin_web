@@ -69,7 +69,7 @@
                         <el-row>
                             <el-col :span="13">
                                 <el-form-item class="w_100" label-width="60px" label="桩号" prop="baseData.stakeK">
-                                    k
+                                    K
                                     <el-input @input="$forceUpdate()" v-model="ruleForm.baseData.stakeK"
                                         placeholder="请输入内容"></el-input>
                                 </el-form-item>

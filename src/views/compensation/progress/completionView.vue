@@ -14,7 +14,7 @@
             <el-form :model="ruleForm" label-width="150px" ref="ruleForm">
                 <el-row>
                     <el-form-item label="赔偿方式" prop="">
-                        <el-radio v-model="ruleForm.compensationMethod" label="1">缴费</el-radio>
+                        <el-radio v-model="ruleForm.compensationMethod" label="1"  :disabled="ruleForm.remark == '其他'">缴费</el-radio>
                         <el-radio v-model="ruleForm.compensationMethod" label="2">自行恢复</el-radio>
                         <el-radio v-model="ruleForm.compensationMethod" label="3">缴费及自行恢复</el-radio>
                     </el-form-item>

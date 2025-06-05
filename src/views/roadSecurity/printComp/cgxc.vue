@@ -336,14 +336,14 @@ export default {
       let locationDesc = ''
       switch (data.mileageLocationType) {
         case '0':
-          km = data.locationKm ? 'k' + data.locationKm : ''
+          km = data.locationKm ? 'K' + data.locationKm : ''
           m = data.locationM ? '+' + data.locationM + 'm' : ''
           locationDesc = km + m
           break;
         case '1':
-          km = data.locationKm ? 'k' + data.locationKm : ''
+          km = data.locationKm ? 'K' + data.locationKm : ''
           m = data.locationM ? '+' + data.locationM + 'm' : ''
-          km2 = data.endLocationKm ? '--k' + data.endLocationKm : ''
+          km2 = data.endLocationKm ? '--K' + data.endLocationKm : ''
           m2 = data.endLocationM ? '+' + data.endLocationM + 'm' : ''
           locationDesc = km + m + km2 + m2
           break;
@@ -401,7 +401,7 @@ export default {
 
         obj.childList[0].nodeList.map(t => {
 
-          let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+          let locationDesc = t.mileageLocationType == 0 ? 'K' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'K' + t.locationKm + '+' + t.locationM + '-K' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
 
           // 是否创建路赔工单
           let node = {
@@ -472,7 +472,7 @@ export default {
 
           // }
 
-          let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+          let locationDesc = t.mileageLocationType == 0 ? 'K' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'K' + t.locationKm + '+' + t.locationM + '-K' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
           // 选了事故
           if (t.eventType == 1) {
             // 是否创建路赔工单

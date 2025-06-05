@@ -136,9 +136,9 @@
                 <el-col :span="12">
                   <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
                     v-model="ruleForm.midLineKmLevel" v-if="isBtn">
-                    <template slot="prepend">k</template>
+                    <template slot="prepend">K</template>
                   </el-input>
-                  <span v-else>k{{ ruleForm.midLineKmLevel }}+{{
+                  <span v-else>K{{ ruleForm.midLineKmLevel }}+{{
                     ruleForm.midLineMLevel
                   }}</span>
                 </el-col>

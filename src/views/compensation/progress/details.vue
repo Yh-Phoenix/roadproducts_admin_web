@@ -65,7 +65,7 @@
                         </span>
                     </el-col>
                     <el-col :span="6">
-                        桩号： {{ 'k' + ruleForm.accidentLocationKm + '+' + ruleForm.accidentLocationM }}
+                        桩号： {{ 'K' + ruleForm.accidentLocationKm + '+' + ruleForm.accidentLocationM }}
                     </el-col>
                 </el-row>
 

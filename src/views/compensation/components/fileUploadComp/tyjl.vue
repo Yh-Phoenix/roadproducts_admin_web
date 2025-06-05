@@ -125,7 +125,7 @@
                   label="桩号"
                   prop="baseData.stakeK"
                 >
-                  k
+                  K
                   <el-input
                     @input="$forceUpdate()"
                     v-model="ruleForm.baseData.stakeK"

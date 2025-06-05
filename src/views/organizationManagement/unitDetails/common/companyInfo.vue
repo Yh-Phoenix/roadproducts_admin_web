@@ -233,7 +233,7 @@ export default {
     },
     renZH(ss, jj) {
       let s = '', j = '';
-      if (ss) s = `k${ss}`;
+      if (ss) s = `K${ss}`;
       if (jj) j = `+${jj}`;
       return s + j;
     },

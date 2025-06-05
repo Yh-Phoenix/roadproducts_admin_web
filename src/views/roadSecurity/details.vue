@@ -1202,7 +1202,7 @@ export default {
           }
         })
         // />
-        let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + '-k' + item.endLocationKm + '+' + item.endLocationM : item.mileageDesc
+        let locationDesc = item.mileageLocationType == 0 ? 'K' + item.locationKm + '+' + item.locationM : item.mileageLocationType == 1 ? 'K' + item.locationKm + '+' + item.locationM + '-K' + item.endLocationKm + '+' + item.endLocationM : item.mileageDesc
 
 
         // 具体情况

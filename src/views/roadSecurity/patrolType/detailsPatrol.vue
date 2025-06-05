@@ -540,7 +540,7 @@ export default {
 
                         // 是否有创建调度任务
                         if (t.clearanceRescueId) {
-                            let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+                            let locationDesc = t.mileageLocationType == 0 ? 'K' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'K' + t.locationKm + '+' + t.locationM + '-K' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
                             let node = {
                                 time: t.createTime,
                                 text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生事故，已创建调度任务，请前往补充完善。`
@@ -551,7 +551,7 @@ export default {
 
                         // 是否创建路赔工单
                         if (t.roadClaimId) {
-                            let locationDesc = t.mileageLocationType == 0 ? 'k' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'k' + t.locationKm + '+' + t.locationM + '-k' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
+                            let locationDesc = t.mileageLocationType == 0 ? 'K' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'K' + t.locationKm + '+' + t.locationM + '-K' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
                             let node = {
                                 time: t.createTime,
                                 text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生路产损坏，已创建路产赔补偿工单，请前往补充完善。`

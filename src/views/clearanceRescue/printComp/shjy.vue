@@ -192,7 +192,7 @@ export default {
 
             if (!this.loadding) {
                 // 桩号位置类型 1-默认、2-起止桩号、3-无桩号
-                let locationDesc = this.detailInfo?.locationType == 1 ? 'k' + this.detailInfo?.locationKm + '+' + this.detailInfo?.locationM + 'm' : this.detailInfo?.locationType == 2 ? 'k' + this.detailInfo?.startLocationKm + '+' + this.detailInfo?.startLocationM + 'm' + '--k' + this.detailInfo?.endLocationKm + '+' + this.detailInfo?.endLocationM + 'm' : this.detailInfo?.mileageDesc
+                let locationDesc = this.detailInfo?.locationType == 1 ? 'K' + this.detailInfo?.locationKm + '+' + this.detailInfo?.locationM + 'm' : this.detailInfo?.locationType == 2 ? 'K' + this.detailInfo?.startLocationKm + '+' + this.detailInfo?.startLocationM + 'm' + '--K' + this.detailInfo?.endLocationKm + '+' + this.detailInfo?.endLocationM + 'm' : this.detailInfo?.mileageDesc
                 str = this.detailInfo?.section + locationDesc
 
             }

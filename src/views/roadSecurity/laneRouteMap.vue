@@ -633,7 +633,7 @@ export default {
           console.log(obj);
 
           if (!obj) {
-            this.$message.warning("当前工单不在线！")
+            this.$message.warning("工单未开始/车辆不在线！")
             return
           }
           let lat = obj.inWorkVehicleList?.[0].latitude
@@ -684,7 +684,7 @@ export default {
           let obj = data.find(t => t.vehicleNum == e.vehicleNo)
 
           if (!obj) {
-            this.$message.warning("当前工单不在线！")
+            this.$message.warning("工单未开始/车辆不在线！")
             return
           }
           let lat = obj.inWorkVehicleList?.[0].latitude

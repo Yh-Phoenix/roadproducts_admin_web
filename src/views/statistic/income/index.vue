@@ -156,9 +156,10 @@
             <!-- 下方填报说明 -->
             <div class="write-tip">
                 <div class="tip-div">说明:</div>
-                <p class="tip-p">1、每月5日前上报上一月报表数据，节日期自动顺延两天；</p>
-                <p class="tip-p">2、所有数据以财务的实际入账为准；</p>
-                <P class="tip-p">3、每月报表，需将加盖公章的报表扫描件上传系统；</P>
+                <p class="tip-p">1、本报表从2021年1月份开始填报；之后，在每月5日前上报上一月报表数据，节日期自动顺延两日；</p>
+                <p class="tip-p">2、路桥集团、交投集团、高速集团、路桥股份相关数据由所辖运营公司填报后自动汇总，并上传盖章扫描件后，审核上报；</p>
+                <P class="tip-p">3、填报的所有数据以财务的实际入账为准；</P>
+                <P class="tip-p">4、每月报表，需将加盖公章的报表扫描件上传系统；</P>
             </div>
             <el-dialog :title="fileName" :visible.sync="perviewFile" width="80vw">
                 <!-- <div style="text-align: center;margin-bottom: 10px;">
@@ -228,8 +229,9 @@
                     </div>
 
                     <div class="t_right">
-                        填报时间：<el-date-picker style="width: 160px" v-model="tableData.reportTime" type="date"
-                            value-format="yyyy-MM-DD" placeholder="选择日期">
+                        填报时间：
+                        <el-date-picker style="width: 160px" v-model="tableData.reportTime" type="date"
+                            value-format="yyyy-MM-dd"  placeholder="选择日期" >
                         </el-date-picker>
                     </div>
                 </div>

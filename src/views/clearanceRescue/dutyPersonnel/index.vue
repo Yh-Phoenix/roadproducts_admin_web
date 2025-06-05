@@ -61,7 +61,7 @@
               <el-row>
                 <el-col :span="12">
                   <el-input placeholder="公里" v-model="formInline.startLocationK">
-                    <template slot="prepend">k</template>
+                    <template slot="prepend">K</template>
                   </el-input>
                 </el-col>
                 <el-col :span="12">
@@ -80,7 +80,7 @@
               <el-row>
                 <el-col :span="12">
                   <el-input placeholder="公里" v-model="formInline.endLocationK">
-                    <template slot="prepend">k</template>
+                    <template slot="prepend">K</template>
                   </el-input>
                 </el-col>
                 <el-col :span="12">
@@ -387,7 +387,7 @@
               <el-col :span="10">
                 <span style="color:#999;"> 清障位置：</span>
                 <span style="color:#111;">
-                  {{ detailsDialogData.section }} k{{ detailsDialogData.locationKm }}+{{ detailsDialogData.locationM }}
+                  {{ detailsDialogData.section }} K{{ detailsDialogData.locationKm }}+{{ detailsDialogData.locationM }}
                 </span>
               </el-col>
 

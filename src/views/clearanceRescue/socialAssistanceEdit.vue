@@ -84,7 +84,7 @@
                                             <el-form-item label="" prop="locationKm">
                                                 <el-input placeholder="公里" oninput="value=value.replace(/[^0-9]/g,'')"
                                                     v-model="ruleForm.locationKm" class="x_w_l">
-                                                    <template slot="prepend">k</template>
+                                                    <template slot="prepend">K</template>
                                                 </el-input>
                                             </el-form-item>
                                         </el-col>
@@ -112,7 +112,7 @@
                                                     <el-input placeholder="公里"
                                                         oninput="value=value.replace(/[^0-9]/g,'')"
                                                         v-model="ruleForm.startLocationKm" class="x_w_l">
-                                                        <template slot="prepend">k</template>
+                                                        <template slot="prepend">K</template>
                                                     </el-input>
                                                 </el-col>
                                                 <el-col :span="12">
@@ -137,7 +137,7 @@
                                                     <el-input placeholder="公里"
                                                         oninput="value=value.replace(/[^0-9]/g,'')"
                                                         v-model="ruleForm.endLocationKm" class="x_w_l">
-                                                        <template slot="prepend">k</template>
+                                                        <template slot="prepend">K</template>
                                                     </el-input>
                                                 </el-col>
                                                 <el-col :span="12">

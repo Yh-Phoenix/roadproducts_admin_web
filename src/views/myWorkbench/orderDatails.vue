@@ -53,7 +53,7 @@
 
                         <div class="info_item ">
                             位置信息：{{ detailInfo.roadName }}-{{ detailInfo.roadLocationTypeDesc }} -{{
-        detailInfo.roadDirection }}-k{{ detailInfo.stakeK }}+{{ detailInfo.stakeM }}
+        detailInfo.roadDirection }}-K{{ detailInfo.stakeK }}+{{ detailInfo.stakeM }}
 
                         </div>
 

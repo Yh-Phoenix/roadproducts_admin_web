@@ -136,7 +136,7 @@
                     <el-col :span="12">
                       <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
                         v-model="ruleForm.startLineKmLevel">
-                        <template slot="prepend">k</template>
+                        <template slot="prepend">K</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
@@ -155,7 +155,7 @@
                     <el-col :span="12">
                       <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
                         v-model="ruleForm.endLineKmLevel">
-                        <template slot="prepend">k</template>
+                        <template slot="prepend">K</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">
@@ -187,7 +187,7 @@
                     <el-col :span="12">
                       <el-input placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
                         v-model="ruleForm.lineKmLevel">
-                        <template slot="prepend">k</template>
+                        <template slot="prepend">K</template>
                       </el-input>
                     </el-col>
                     <el-col :span="12">

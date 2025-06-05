@@ -84,7 +84,7 @@
                 <el-col :span="14">
                   <el-form-item label="起点桩号：" prop="startLineKmLevel">
                     <el-input style="width: 150px;" placeholder="请输入" v-model="ruleForm.startLineKmLevel">
-                      <template slot="prepend">k</template>
+                      <template slot="prepend">K</template>
                     </el-input>
                   </el-form-item>
                 </el-col>
@@ -106,7 +106,7 @@
                 <el-col :span="14">
                   <el-form-item label="终点桩号：" prop="endLineKmLevel">
                     <el-input style="width: 150px;" placeholder="请输入" v-model="ruleForm.endLineKmLevel">
-                      <template slot="prepend">k</template>
+                      <template slot="prepend">K</template>
                     </el-input>
                   </el-form-item>
                 </el-col>

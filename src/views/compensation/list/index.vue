@@ -153,7 +153,7 @@
                 <el-row style="width:400px;">
                   <el-col :span="12">
                     <el-input placeholder="公里" v-model="formInline.startLocationK">
-                      <template slot="prepend">k</template>
+                      <template slot="prepend">K</template>
                     </el-input>
                   </el-col>
                   <el-col :span="12">
@@ -170,7 +170,7 @@
                 <el-row style="width:400px;">
                   <el-col :span="12">
                     <el-input placeholder="公里" v-model="formInline.endLocationK">
-                      <template slot="prepend">k</template>
+                      <template slot="prepend">K</template>
                     </el-input>
                   </el-col>
                   <el-col :span="12">

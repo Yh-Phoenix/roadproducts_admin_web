@@ -1042,7 +1042,7 @@ export default {
       //   name: row.fileName,
       //   id: row.id,
       // };
-
+      
       // 视频
       if (row.type == 2) {
         this.videoList.push(row)
@@ -1384,6 +1384,8 @@ export default {
         num += Number(t.subtotal)
         if (t.name == '其他路产设施' && t.remark) {
           t.name = t.remark
+          params.remark = '其他'
+          params.compensationMethod = 2
         }
       })
       if (this.edit) {

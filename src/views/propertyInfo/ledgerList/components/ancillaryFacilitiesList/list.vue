@@ -82,14 +82,14 @@
         :pager-config="table.page" :loading="table.loading" :columns="colTitle[roadTypeName]" :data="table.datas"
         class="mytable-scrollbar">
         <template #location="{ row }">
-          {{ row.startLineKmLevel && 'k' }}{{ row.startLineKmLevel }} {{ row.startLineMLevel && '+' }} {{
-          row.startLineMLevel }} - {{ row.endLineKmLevel && 'k' }}{{ row.endLineKmLevel }} {{ row.endLineMLevel && '+'
+          {{ row.startLineKmLevel && 'K' }}{{ row.startLineKmLevel }} {{ row.startLineMLevel && '+' }} {{
+          row.startLineMLevel }} - {{ row.endLineKmLevel && 'K' }}{{ row.endLineKmLevel }} {{ row.endLineMLevel && '+'
           }}
           {{ row.endLineMLevel }}
         </template>
 
         <template #lineLevel="{ row }">
-          {{ row.lineKmLevel && 'k' }}{{ row.lineKmLevel }} {{ row.lineMLevel && '+' }} {{ row.lineMLevel }}
+          {{ row.lineKmLevel && 'K' }}{{ row.lineKmLevel }} {{ row.lineMLevel && '+' }} {{ row.lineMLevel }}
         </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>

@@ -38,13 +38,13 @@
         </template>
 
         <template #startLineMileage="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.startLineKmLevel ? 'k' + r.startLineKmLevel : r.startLineKmLevel
+          <p v-for="r in row.rampList" :key="r.id">{{ r.startLineKmLevel ? 'K' + r.startLineKmLevel : r.startLineKmLevel
             }}{{
           r.startLineMLevel ? '+' + r.startLineMLevel : r.startLineMLevel }}</p>
         </template>
 
         <template #endLineMileage="{ row }">
-          <p v-for="r in row.rampList" :key="r.id">{{ r.endLineKmLevel ? 'k' + r.endLineKmLevel : r.endLineKmLevel }}{{
+          <p v-for="r in row.rampList" :key="r.id">{{ r.endLineKmLevel ? 'K' + r.endLineKmLevel : r.endLineKmLevel }}{{
           r.endLineMLevel ? '+' + r.endLineMLevel : r.endLineMLevel }}</p>
         </template>
 
@@ -301,7 +301,7 @@ export default {
   methods: {
     renText(ss, jj) {
       let s = '', j = '';
-      if (ss) s = `k${ss}`
+      if (ss) s = `K${ss}`
       if (jj) j = `+${jj}`
       return s + j;
     },

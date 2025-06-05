@@ -169,9 +169,9 @@
                 :key="n.id">
                 <li>时间:{{ n.time }}</li>
                 <li>内容:{{ n.patrolTypeDesc }}</li>
-                <li v-if="!n.endLocationKm">桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
-                <li v-if="n.endLocationKm">起点桩号:k{{ n.locationKm }}+{{ n.locationM }}</li>
-                <li v-if="n.endLocationKm">终点桩号:k{{ n.endLocationKm }}+{{ n.endLocationM }}</li>
+                <li v-if="!n.endLocationKm">桩号:K{{ n.locationKm }}+{{ n.locationM }}</li>
+                <li v-if="n.endLocationKm">起点桩号:K{{ n.locationKm }}+{{ n.locationM }}</li>
+                <li v-if="n.endLocationKm">终点桩号:K{{ n.endLocationKm }}+{{ n.endLocationM }}</li>
 
                 <li>方向:{{ n.roadDirectionDesc }}</li>
                 <li>具体情况:{{ n.patrolDesc }}</li>

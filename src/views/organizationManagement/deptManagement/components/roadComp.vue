@@ -81,7 +81,7 @@
                                             <el-input @change="changeLocation($event, scope.$index)" placeholder="请输入"
                                                 oninput="value=value.replace(/[^0-9]/g,'')"
                                                 v-model="scope.row.startLocationKm" class="x_w_l">
-                                                <template slot="prepend">k</template>
+                                                <template slot="prepend">K</template>
                                             </el-input>
                                         </el-col>
                                         <el-col :span="12">
@@ -103,7 +103,7 @@
                                             <el-input @change="changeLocation($event, scope.$index)" class="x_w_l"
                                                 placeholder="请输入" oninput="value=value.replace(/[^0-9]/g,'')"
                                                 v-model="scope.row.endLocationKm">
-                                                <template slot="prepend">k</template>
+                                                <template slot="prepend">K</template>
                                             </el-input>
                                         </el-col>
                                         <el-col :span="12">

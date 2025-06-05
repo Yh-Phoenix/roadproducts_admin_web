@@ -92,7 +92,7 @@
                                         <el-row style="width:300px;">
                                             <el-col :span="12">
                                                 <el-input placeholder="公里" v-model="formInline.startLocationK">
-                                                    <template slot="prepend">k</template>
+                                                    <template slot="prepend">K</template>
                                                 </el-input>
                                             </el-col>
                                             <el-col :span="12">
@@ -109,7 +109,7 @@
                                         <el-row style="width:275px;">
                                             <el-col :span="12">
                                                 <el-input placeholder="公里" v-model="formInline.endLocationK">
-                                                    <template slot="prepend">k</template>
+                                                    <template slot="prepend">K</template>
                                                 </el-input>
                                             </el-col>
                                             <el-col :span="12">
@@ -162,7 +162,7 @@
 
 
                 <template #roadLocationDesc="{ row }">
-                    k{{ row.stakeK }}+{{ row.stakeM }}
+                    K{{ row.stakeK }}+{{ row.stakeM }}
                 </template>
                 <template #orderNum="{ row }">
                     <p>清障救援：{{ row.clearanceCount || 0 }}条</p>
