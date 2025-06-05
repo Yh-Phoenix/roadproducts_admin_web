@@ -32,7 +32,7 @@ export function getVehicleInfoList(data = {}) {
 export function cancelTReportRoadInfoRemove(data) {
   return request({
     url: `/roadProducts/tReportRoadInfo/cancel/${data.id}`,
-    method: 'PATCH',
+    method: 'post',
     data: {
       cancelReason: data.cancelReason
     }
@@ -122,7 +122,7 @@ export function reqFindCameraPage(data) {
 export function reqTReportRoadInfoRemove(data) {
   return request({
     url: '/roadProducts/tReportRoadInfo/remove',
-    method: 'DELETE',
+    method: 'post',
     data:data
   })
 }

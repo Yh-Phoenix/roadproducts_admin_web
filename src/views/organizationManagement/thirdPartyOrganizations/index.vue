@@ -46,7 +46,7 @@
                             <el-button type="primary" @click="openDialog">新增机构</el-button>
                             <el-button type="primary" @click="headerExport">导出</el-button>
                             <el-button type="primary" @click="getData">筛选</el-button>
-                            <el-button type="info" @click="resetForm('formInline',true)">重置</el-button>
+                            <el-button type="info" @click="resetForm('formInline', true)">重置</el-button>
                         </el-col>
 
                         <el-col :span="6" style="margin-left: 30px;">
@@ -76,7 +76,7 @@
 
                     <template #statusDesc="{ row }">
                         <span :style="{ color: row.status == 1 ? '#1890ff' : 'red' }" style="cursor: pointer;">{{
-        row.statusDesc }}</span>
+                            row.statusDesc }}</span>
                     </template>
 
                     <template #operation="{ row }">
@@ -222,7 +222,7 @@ import {
     getDepartmentTree,
 } from "@/api/common.js";
 const upload = () => import("@/components/upload/uploadFile");
-import { socialList, updateStatus, statStatus, updateSocialOrg, socialOrgDetails, delSocialOrg } from './api.js';
+import { socialList, updateStatus, statStatus, updateSocialOrg, socialOrg, socialOrgDetails, delSocialOrg } from './api.js';
 import { uuid } from '@/utils/utils'
 import * as echarts from 'echarts';
 export default {
@@ -436,14 +436,25 @@ export default {
                     params.deptQualification = this.currentFilesList.filter(t => t.status == 100).map(t => t.id).join(',')
 
                     this.dialogLoading = true
-                    updateSocialOrg(params, this.methodType).then(res => {
-                        if (res.code == 200) {
-                            this.$message.success('提交成功')
-                            this.dialogLoading = false
-                            this.detailsDialog = false
-                            this.getData()
-                        }
-                    })
+                    if (this.methodType == 'POST') {
+                        updateSocialOrg(params, this.methodType).then(res => {
+                            if (res.code == 200) {
+                                this.$message.success('提交成功')
+                                this.dialogLoading = false
+                                this.detailsDialog = false
+                                this.getData()
+                            }
+                        })
+                    } else {
+                        socialOrg(params, this.methodType).then(res => {
+                            if (res.code == 200) {
+                                this.$message.success('提交成功')
+                                this.dialogLoading = false
+                                this.detailsDialog = false
+                                this.getData()
+                            }
+                        })
+                    }
                 }
             })
         },

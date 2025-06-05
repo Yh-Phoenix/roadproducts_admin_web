@@ -51,7 +51,7 @@ export function getReportClaimList(data) {
 export function removeWorkOrder(data) {
   return request({
     url: `/roadProducts/tReportClaimInfo/remove`,
-    method: 'DELETE',
+    method: 'post',
     data: data
   })
 }
@@ -130,7 +130,7 @@ export function isComfirmMonthList(data){
 export function companyConfrim(data){
   return request({
     url: `/statistics/lp/submit`,
-    method: 'put',
+    method: 'post',
     data
   })
 }

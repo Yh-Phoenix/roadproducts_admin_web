@@ -117,7 +117,7 @@ export function reqRoadTypeTreeEdit(data) {
 export function reqRoadTypeTreeDel(data) {
   return request({
     url: `/roadProducts/roadType/remove/`+data,
-    method: 'delete',
+    method: 'post',
   })
 }
 // 路产类型列表-节点详情
@@ -165,7 +165,7 @@ export function reqMainRoadInfoInfo(id) {
 export function reqMainRoadInfoDel(data) {
   return request({
     url: `/roadProducts/mainRoadInfo/remove/`+data,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 // 台账-非主线线路列表
@@ -195,7 +195,7 @@ export function reqUnMainLinkInfoInfo(id) {
 export function reqUnMainRoadInfoDel(data) {
   return request({
     url: `/roadProducts/unMainLinkInfo/remove/`+data,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 // 台账-隧道列表
@@ -233,7 +233,7 @@ export function reqRoadTunnelInfo(id) {
 export function reqRoadTunnelDel(id) {
   return request({
     url: `/roadProducts/roadTunnel/remove/`+id,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 // 台账-桥梁列表
@@ -248,7 +248,7 @@ export function reqRoadBridgeInfoList(data) {
 export function reqRoadBridgeInfoDel(data) {  
   return request({
     url: `/roadProducts/roadBridgeInfo/remove/`+data,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 // 台账-桥梁-新增
@@ -286,7 +286,7 @@ export function reqRoadCulvertInfoList(data) {
 export function reqRoadCulvertInfoDel(data) {
   return request({
     url: `/roadProducts/RoadCulvertInfo/remove/`+data,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 // 台账-涵洞列表-添加
@@ -316,7 +316,7 @@ export function reqRoadOtherInfoList(data) {
 export function reqRoadOtherInfoDel(data) {
   return request({
     url: `/roadProducts/roadOtherInfo/remove/`+data,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 // 台账-其他列表-添加
@@ -346,7 +346,7 @@ export function reqRoadAccessoryInfoList(data) {
 export function reqRoadAccessoryInfoDel(data) {
   return request({
     url: `/roadProducts/roadAccessoryInfo/remove/`+data,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 // 台账-附属设施列表-详情
@@ -384,7 +384,7 @@ export function reqRoadAreaFacilitiesList(data) {
 export function reqRoadAreaFacilitiesDel(data) {
   return request({
     url: `/roadProducts/roadAreaFacilities/remove/`+data,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 // // 台账-陆域设施编辑      
@@ -406,7 +406,7 @@ export function reqRoadAreaFacilitiesInfo(data) {
 export function reqRoadAreaFacilitiesRemove(data) { 
   return request({
     url: `/roadProducts/standardization/remove/`+data,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 // 台账-违法建筑物列表
@@ -440,15 +440,15 @@ export function illegalStructureDetail(id) {
 export function illegalStructureDelete(ids) { 
   return request({
     url: `/roadProducts/illegalStructure/${ids}`,
-    method: 'delete',
+    method: 'post',
   })
 }
 
 // 台账-违法建筑物修改
 export function illegalStructureChange(data) { 
   return request({
-    url: `/roadProducts/illegalStructure`,
-    method: 'put',
+    url: `/roadProducts/illegalStructure/update`,
+    method: 'post',
     data
   })
 }

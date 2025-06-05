@@ -60,7 +60,7 @@ export function inertRescuePointHoliday(data = {}) {
 export function updateRescuePointHoliday(data = {}) {
     return request({
         url: `/roadProducts/rescuePointHoliday/updateRescuePointHoliday`,
-        method: 'PUT',
+        method: 'post',
         data
     })
 }
@@ -69,7 +69,7 @@ export function updateRescuePointHoliday(data = {}) {
 export function deleteRescuePointHoliday(id) {
     return request({
         url: `/roadProducts/rescuePointHoliday/deleteRescuePointHoliday/${id}`,
-        method: 'DELETE',
+        method: 'post',
     })
 }
 

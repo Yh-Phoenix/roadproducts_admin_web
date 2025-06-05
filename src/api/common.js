@@ -14,7 +14,7 @@ export function reqRoadProductsList(data) {
 export function workOrderFallback(data) {
   return request({
     url: `/roadProducts/workOrderReturn/workOrderReturn`,
-    method: 'patch',
+    method: 'post',
     data: data
   })
 }
@@ -261,8 +261,8 @@ export function addMessageNotice(data) {
 // 修改消息
 export function editMessageNotice(data) {
   return request({
-    url: `/roadProducts/messageNotice`,
-    method: 'put',
+    url: `/roadProducts/messageNotice/update`,
+    method: 'post',
     data,
   })
 }
@@ -294,7 +294,7 @@ export function setMessageAllRead() {
 export function deleteMessageNotice(id) {
   return request({
     url: `/roadProducts/messageNotice/${id}`,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 

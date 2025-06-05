@@ -33,7 +33,7 @@ export function getCompanyList() {
 export function updateData(data) {
   return request({
     url: `/roadProducts/clearanceRescue/updateData`,
-    method: 'PUT',
+    method: 'post',
     data
   })
 }
@@ -62,8 +62,8 @@ export function clearanceRescue_v1Edit(data) {
   return request({
     // url: `/roadProducts/clearanceRescue_v1/edit`,
     // method: 'POST',
-    url: `/roadProducts/clearanceRescue`,
-    method: 'PUT',
+    url: `/roadProducts/clearanceRescue/update`,
+    method: 'post',
     data
   })
 }
@@ -80,7 +80,7 @@ export function getDepartmentAndSquadron({ ancestors }) {
 export function editAttachment(data) {
   return request({
     url: `/roadProducts/standardization/edit`,
-    method: 'PUT',
+    method: 'post',
     data
   })
 }
@@ -89,7 +89,7 @@ export function editAttachment(data) {
 export function cancelClearanceRescueList(data) {
   return request({
     url: `/roadProducts/clearanceRescue/cancel/${data.id}`,
-    method: 'patch',
+    method: 'post',
     data: {
       cancelReason: data.cancelReason
     }
@@ -107,7 +107,7 @@ export function delClearanceRescueList(data) {
 export function delClearanceRescueList1(data) {
   return request({
     url: '/roadProducts/clearanceRescue/remove',
-    method: 'DELETE',
+    method: 'post',
     data
   })
 }
@@ -261,7 +261,7 @@ export function editHF(data) {
 export function editClear(data) {
   return request({
     url: `/roadProducts/clearanceRescue/edit`,
-    method: 'PUT',
+    method: 'post',
     data: data
   })
 }

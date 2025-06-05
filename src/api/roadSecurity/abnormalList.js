@@ -13,7 +13,7 @@ export function abnormalDataList(data) {
 export function changeMileage(data){  
  return request({
   url: `/roadProducts/tReportRoadInfo`,
-  method: 'PATCH',
+  method: 'post',
   data
  })
 }

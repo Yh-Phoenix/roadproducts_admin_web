@@ -13,7 +13,7 @@
                 <td colspan="3">事件类别</td>
                 <td colspan="3">{{ data ? data.category : '' }}</td>
                 <td colspan="3">事件来源</td>
-                <td colspan="3">{{ data ? data.count : '' }}</td>
+                <td colspan="3">{{ data ? data.source : '' }}</td>
             </tr>
 
             <tr>

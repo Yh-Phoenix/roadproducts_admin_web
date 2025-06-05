@@ -40,7 +40,7 @@ export function getRoadConstructList(data) {
 export function removeWorkOrder(data) {
   return request({
     url: '/roadProducts/roadConstruct/remove',
-    method: 'DELETE',
+    method: 'post',
     data: data
   })
 }
@@ -138,6 +138,6 @@ export function statistiStatTypeCount(data) {
 export function returnRoadConstuction(id){
   return request({
     url:`/roadProducts/roadConstruct/withdraw/${id}`,
-    method:'patch'
+    method:'post'
   })
 }

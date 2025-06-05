@@ -20,7 +20,7 @@ export function statStatus(data) {
 export function updateStatus(ids) {
     return request({
         url: `/roadProducts/social-org/updateStatus/${ids}`,
-        method: 'PUT',
+        method: 'post',
     })
 }
 
@@ -28,15 +28,23 @@ export function updateStatus(ids) {
 export function delSocialOrg(ids) {
     return request({
         url: `/roadProducts/social-org/${ids}`,
-        method: 'DELETE',
+        method: 'post',
     })
 }
 
-// 新增、修改第三方机构  method:post-新增 put-修改
-export function updateSocialOrg(data,method) {
+// 新增第三方机构  method:post-新增 put-修改
+export function updateSocialOrg(data) {
     return request({
         url: `/roadProducts/social-org`,
-        method,
+        method:'post',
+        data
+    })
+}
+
+export function socialOrg(data){
+    return request({
+          url: `/roadProducts/social-org/update`,
+        method:'post',
         data
     })
 }

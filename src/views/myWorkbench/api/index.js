@@ -57,8 +57,8 @@ export function transferOrder(data) {
 // 修改调度任务
 export function editOrder(data) {
     return request({
-        url: `/roadProducts/order`,
-        method: 'PUT',
+        url: `/roadProducts/order/update`,
+        method: 'post',
         data: data
     })
 }
@@ -85,7 +85,7 @@ export function listParentOrder(data) {
 export function removeOrder(data) {
     return request({
         url: `/roadProducts/order/${data.orderId}`,
-        method: 'delete',
+        method: 'post',
     })
 }
 

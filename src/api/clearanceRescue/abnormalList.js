@@ -14,7 +14,7 @@ export function abnormalDataList(data) {
 export function changeNormalTime(data){
     return request({
       url:`/roadProducts/clearanceRescue/updateTime`,
-      method:'patch',
+      method:'post',
       data
     })
   }

@@ -57,8 +57,8 @@ export function addDept(data) {
 // 修改部门
 export function updateDept(data) {
   return request({
-    url: '/system/dept',
-    method: 'put',
+    url: '/system/dept/update',
+    method: 'post',
     data: data
   })
 }
@@ -67,7 +67,7 @@ export function updateDept(data) {
 export function delDept(deptId) {
   return request({
     url: '/system/dept/' + deptId,
-    method: 'delete'
+    method: 'post'
   })
 }
 

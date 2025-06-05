@@ -76,9 +76,9 @@
                 :options="DWList" @change="handleChange" :placeholder="pleasett"
                 :props="{ value: 'id', checkStrictly: true }"></el-cascader> -->
 
-              <el-cascader clearable v-model="ruleForm.orgId" popper-class="org_cascader" ref="cascader" :key="cascaderKey"
-                :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-                expand-trigger="hover"></el-cascader>
+              <el-cascader clearable v-model="ruleForm.orgId" popper-class="org_cascader" ref="cascader"
+                :key="cascaderKey" :options="DWList" @change="handleChange"
+                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
 
             </el-form-item>
 
@@ -152,7 +152,7 @@
           <el-col :span="9">
             <el-form-item label="合同：" prop="personContract">
               <el-select v-model="ruleForm.personContract" placeholder="请选择">
-                <el-option v-for="item in  dict.type.person_contract" :key="item.value" :label="item.label"
+                <el-option v-for="item in dict.type.person_contract" :key="item.value" :label="item.label"
                   :value="item.value">
                 </el-option>
               </el-select>
@@ -219,7 +219,7 @@
 <script>
 import { TreeSelfDept } from "@/api/system/dept";
 import { getDeptList, getSystemDeptList, getDictList, getSystemDeptLists, getPostList, noFilterDepartmentList } from "@/api/common.js";
-import { listUserAdd, listUserInfo, addEmployee, geteMployeeInfo } from "@/api/organizationManagement.js";
+import { listUserAdd, listUserInfo, addEmployee, updateEmployee, geteMployeeInfo } from "@/api/organizationManagement.js";
 import upload from "@/components/upload/upload";
 import { getPublicKey } from "@/api/login";
 import JSEncrypt from "jsencrypt/bin/jsencrypt.min";
@@ -573,22 +573,41 @@ export default {
             encryptor.setPublicKey(res.data); // 设置公钥
             param.password = encryptor.encrypt(param.password);//加密
 
-            addEmployee(param, mod).then((res) => {
-              if (res.code == 200) {
-                this.$message({
-                  message: "成功!",
-                  type: "success",
+            if (mod == 'post') {
+              addEmployee(param).then((res) => {
+                if (res.code == 200) {
+                  this.$message({
+                    message: "成功!",
+                    type: "success",
+                  });
+                  this.$emit("notice");
+                  this.isShowLoading = false;
+                  this.resetForm("ruleForm");
+                  this.isShow = false;
+                }
+              })
+                .catch((err) => {
+                  console.log(err);
+                  this.isShowLoading = false;
                 });
-                this.$emit("notice");
-                this.isShowLoading = false;
-                this.resetForm("ruleForm");
-                this.isShow = false;
-              }
-            })
-              .catch((err) => {
-                console.log(err);
-                this.isShowLoading = false;
-              });
+            } else {
+              updateEmployee(param).then((res) => {
+                if (res.code == 200) {
+                  this.$message({
+                    message: "成功!",
+                    type: "success",
+                  });
+                  this.$emit("notice");
+                  this.isShowLoading = false;
+                  this.resetForm("ruleForm");
+                  this.isShow = false;
+                }
+              })
+                .catch((err) => {
+                  console.log(err);
+                  this.isShowLoading = false;
+                });
+            }
 
           })
 
@@ -631,7 +650,7 @@ export default {
     },
     async getInfo(id) {
       this.isShow = true;
-   
+
       const res = await geteMployeeInfo({ id });
       this.ruleForm = res.data;
       this.ruleForm.orgId = res.data.deptId;

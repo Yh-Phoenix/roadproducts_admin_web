@@ -14,7 +14,7 @@ export function upload(data) {
 export function attachRemove(ids) {
   return request({
     url: `/roadProducts/attach/remove/${ids}`,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 

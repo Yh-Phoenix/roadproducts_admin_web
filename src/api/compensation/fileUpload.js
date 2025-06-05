@@ -30,7 +30,7 @@ export function submitDoc(data) {
 export function changePaymentCodeStatus(data, id) {
     return request({
         url: `/roadProducts/tReportClaimInfo/changePaymentCodeStatus/${id}`,
-        method: 'PUT',
+        method: 'post',
         data
     })
 }

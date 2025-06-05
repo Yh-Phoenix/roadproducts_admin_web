@@ -29,7 +29,7 @@ export function addNotice(data) {
 export function changeTop(data) {
   return request({
     url: '/roadProducts/messageNotice/updateNoticeTop',
-    method: 'put',
+    method: 'post',
     data: data
   })
 }

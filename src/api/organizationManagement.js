@@ -48,10 +48,18 @@ export function geteMployeeInfo(data) {
 }
 
 // 新增员工信息 新增和编辑用同一接口 需要传请求类型 Post：新增 Put：修改
-export function addEmployee(data,mod) {
+export function addEmployee(data) {
   return request({
     url: `/roadProducts/employee`,
-    method: mod,
+    method: 'post',
+    data: data
+  })
+}
+
+export function updateEmployee(data){
+  return request({
+        url: `/roadProducts/employee/update`,
+    method: 'post',
     data: data
   })
 }
@@ -69,7 +77,7 @@ export function addEmployee(data,mod) {
 export function delEmployee(ids) {
   return request({
     url: `/roadProducts/employee/${ids}`,
-    method: 'DELETE',
+    method: 'post',
   })
 }
 
@@ -111,7 +119,7 @@ export function reqTVehicleInfoAdd(data, url, mod) {
 export function reqTVehicleInfoDel(data) {
   return request({
     url: `/roadProducts/tVehicleInfo/remove/` + data,
-    method: 'delete',
+    method: 'post',
   })
 }
 // 查询用户列表添加
@@ -133,7 +141,7 @@ export function listUserInfo(data = '') {
 export function reqUserDel(data) {
   return request({
     url: `/system/user/` + data,
-    method: 'delete',
+    method: 'post',
   })
 }
 // 运营公司统计

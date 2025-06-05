@@ -12,7 +12,7 @@ export function getStandardizationList(data) {
 export function removeStandardization(data) {
   return request({
     url: `/roadProducts/attchManager/remove/${data}`,
-    method: 'DELETE',
+    method: 'post',
     data: data
   })
 }
@@ -29,7 +29,7 @@ export function addStandardization(data) {
 export function editStandardization(data) {
   return request({
     url: '/roadProducts/attchManager/edit',
-    method: 'put',
+    method: 'post',
     data: data
   })
 }
