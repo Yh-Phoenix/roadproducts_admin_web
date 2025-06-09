@@ -743,6 +743,8 @@ export default {
     },
     async getInfo(id, row) {
       const res = await reqRoadTunnelInfo(id);
+      console.log(res,'@@@');
+      
       this.setZDID(res.data.companyId);
       this.ruleForm = res.data;
       this.ruleForm.tunnelWindId = this.ruleForm.tunnelWindId ? String(this.ruleForm.tunnelWindId) : ''
@@ -814,8 +816,8 @@ export default {
 
       }
       const param = {
-        companyId: row.companyId,
-        orgId: row.orgId,
+        companyId: res.data.companyId,
+        orgId: res.data.orgId,
         pageNum: 1,
         pageSize: 500,
         // relationId:this.ruleForm.relationId

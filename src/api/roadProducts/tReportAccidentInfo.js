@@ -30,7 +30,7 @@ export function addTReportAccidentInfo(data) {
 export function updateTReportAccidentInfo(data) {
   return request({
     url: '/roadProducts/tReportAccidentInfo',
-    method: 'put',
+    method: 'post',
     data: data
   })
 }
@@ -39,7 +39,7 @@ export function updateTReportAccidentInfo(data) {
 export function delTReportAccidentInfo(id) {
   return request({
     url: '/roadProducts/tReportAccidentInfo/' + id,
-    method: 'delete'
+    method: 'post'
   })
 }
 

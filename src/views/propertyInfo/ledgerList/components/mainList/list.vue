@@ -18,10 +18,19 @@
       <vxe-grid highlight-hover-row stripe resizable auto-resize max-height="600" @page-change="handlePageChange"
         :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
         class="mytable-scrollbar">
+        <template #direction="{ row }">
+        {{ row.startDirection || '' }}-{{ row.endDirection || '' }}
+        </template>
+        <template #stakeK="{ row }">
+          K{{ row.startLineKmLevel || '' }}+{{ row.startLineMLevel }}
+        </template>
+        <template #endK="{ row }">
+          K{{ row.endLineKmLevel || '' }}+{{ row.endLineMLevel }}
+        </template>
         <template #option="{ row }">
           <el-button type="text" @click="handleDetail(row)">详情</el-button>
           <el-button type="text" @click="handleEdit(row)" v-hasPermi="['propertyInfo:mainList:edit']">编辑</el-button>
-          <el-button type="text" @click="handleDel(row)"  v-hasPermi="['propertyInfo:mainList:remove']">删除</el-button>
+          <el-button type="text" @click="handleDel(row)" v-hasPermi="['propertyInfo:mainList:remove']">删除</el-button>
         </template>
       </vxe-grid>
     </div>
@@ -121,7 +130,8 @@ export default {
         // },
         {
           title: "路段方向",
-          field: "startDirection",
+          // field: "startDirection",
+          slots: { default: "direction" },
           align: "center",
         },
         // {
@@ -134,9 +144,19 @@ export default {
         //   field: "endLocationDesc",
         //   align: "center",
         // },
+        // {
+        //   title: "创建时间",
+        //   field: "createTime",
+        //   align: "center",
+        // },
         {
-          title: "创建时间",
-          field: "createTime",
+          title: "起点桩号",
+          slots: { default: "stakeK" },
+          align: "center",
+        },
+        {
+          title: "终点桩号",
+          slots: { default: "endK" },
           align: "center",
         },
         {
@@ -175,10 +195,11 @@ export default {
     setAdd() {
       this.$refs.details.setUrl("add");
       this.$refs.details.setIsShowBtn(true);
-      this.isShowAdd = true;
+
       setTimeout(() => {
-        this.$refs.details.resetForm("ruleForm");
+        this.$refs.details.resetForm();
       }, 500);
+      this.isShowAdd = true;
     },
     handleEdit(row) {
       this.$refs.details.getInfo(row.id);

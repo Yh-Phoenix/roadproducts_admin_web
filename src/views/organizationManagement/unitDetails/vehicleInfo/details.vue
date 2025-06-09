@@ -488,8 +488,8 @@ export default {
       this.ruleForm.vehiclePic = ''
     },
     submitForm(formName) {
-      let mod = this.reqUrl == "add" ? "post" : "put";
-
+      let mod = "post";
+      
 
       // this.ruleForm.orgId && this.handleChange(this.ruleForm.orgId);
 

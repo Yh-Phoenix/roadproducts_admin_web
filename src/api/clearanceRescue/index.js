@@ -252,8 +252,8 @@ export function editHF(data) {
   return request({
     // url: `/roadProducts/clearanceRescue/edit`,
     // method: 'post',
-    url: `/roadProducts/clearanceRescue`,
-    method: 'PUT',
+    url: `/roadProducts/clearanceRescue/update`,
+    method: 'post',
     data: data
   })
 }

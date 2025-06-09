@@ -48,7 +48,7 @@
             </el-col>
 
             <el-col :span="12">
-              <el-form-item style="width: 347px;" label="路线名称：" >
+              <el-form-item style="width: 347px;" label="路线名称：">
                 <el-input v-model="ruleForm.routeName" placeholder="请输入路线名称"></el-input>
               </el-form-item>
             </el-col>
@@ -229,7 +229,7 @@ export default {
 
     // 监听起点和终点桩号计算值的变换
     mainRoadDistance(n, o) {
-      this.ruleForm.mainRoadDistance = n ? n.toFixed(3) : ''
+      n?this.ruleForm.mainRoadDistance = n.toFixed(3) :this.ruleForm.mainRoadDistance = ''
     }
 
   },
@@ -237,10 +237,11 @@ export default {
     // 计算出主线里程
     mainRoadDistance() {
       let num = ''
-      if (this.ruleForm.endLineKmLevel && this.ruleForm.endLineMLevel && this.ruleForm.startLineKmLevel && this.ruleForm.startLineMLevel) {
+      
+      // if (this.ruleForm.endLineKmLevel && this.ruleForm.endLineMLevel && this.ruleForm.startLineKmLevel && this.ruleForm.startLineMLevel) {
         num = (this.ruleForm.endLineKmLevel * 1 + this.ruleForm.endLineMLevel / 1000) - (this.ruleForm.startLineKmLevel * 1 + this.ruleForm.startLineMLevel / 1000)
-      }
-
+      // }
+      
       return Math.abs(num);
     },
 
@@ -279,7 +280,8 @@ export default {
         startLocationDesc: "",
         mainRoadDistance: "",
         remark: "",
-        endLocationDesc: ''
+        endLocationDesc: '',
+        routeName: ''
       },
       rules: {
         companyId: [{ required: true, message: "请选择", trigger: "change" }],
@@ -364,7 +366,6 @@ export default {
                 this.$emit("notice");
                 this.isShowLoading = false;
                 this.resetForm('ruleForm');
-                this.ruleForm.routeName =null
                 this.ruleForm.timsRoadId = null
                 this.isShow = false;
 
@@ -383,22 +384,34 @@ export default {
       });
     },
     resetForm(formName) {
-      this.ruleForm.startLineMLevel = undefined;
+      this.ruleForm.relationId = null
+      this.ruleForm.companyId = null
+      this.ruleForm.companyDesc = null
+      this.ruleForm.deptIds = null
+      this.ruleForm.orgDesc = null
+      this.ruleForm.roadCode = null
+      this.ruleForm.roadDesc = null
+      this.ruleForm.createTime = null,
+        this.ruleForm.endLineKmLevel = null,
+        this.ruleForm.routeCode = null,
+        this.ruleForm.startLineKmLevel = null,
+        this.ruleForm.id = null,
+        this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
       this.ruleForm.endDirection = undefined;
       this.ruleForm.roadId = undefined
-
-      this.$refs[formName].resetFields();
+      this.ruleForm.routeName = undefined;
+      this.ruleForm.startDirection = undefined;
+      this.ruleForm.mainRoadDistance = undefined;
       if (!this.isShowInformation) {
         return
       }
       // 单位名称和中队用当前用户默认
-      this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
-      this.ruleForm.companyId = this.$store.getters.userInfo.companyId
-      this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
-      this.ruleForm.deptIds = [this.$store.getters.userInfo.dept.deptId]
-      this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
-      // console.log(this.ruleForm);
+      // this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
+      // this.ruleForm.companyId = this.$store.getters.userInfo.companyId
+      // this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId
+      // this.ruleForm.deptIds = [this.$store.getters.userInfo.dept.deptId]
+      // this.ruleForm.orgDesc = this.$store.getters.userInfo.dept.deptName
 
     },
     setIsShowBtn(status) {
@@ -410,7 +423,6 @@ export default {
     async getInfo(id) {
       const res = await reqMainRoadInfoInfo(id);
       this.ruleForm = res.data;
-      console.log(res.data)
       // const res3 = await noFilterDepartmentList(this.ruleForm.companyId)
       this.cascaderKey++
       // this.DWList = res3.data;
@@ -471,12 +483,9 @@ export default {
           this.isShowInformation = false
         }
       })
-
-
       if (!this.isShowInformation) {
         return
       }
-      console.log(this.$store.getters.userInfo);
       this.ruleForm.companyDesc = this.$store.getters.userInfo.companyName
       this.ruleForm.companyId = this.$store.getters.userInfo.companyId
       this.ruleForm.orgId = this.$store.getters.userInfo.dept.deptId

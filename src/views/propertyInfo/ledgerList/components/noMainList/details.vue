@@ -401,14 +401,14 @@ export default {
 
     // 级联选择器
     async handleChange(id) {
-      
+
       if (this.$refs.myCascader) {
         this.ruleForm.orgDesc = this.$refs.myCascader.getCheckedNodes()[0]?.data.label //获取联级选择器的label值
         this.$refs.myCascader.dropDownVisible = false
       }
       const param = {
-        companyId:this.ruleForm.companyId,
-        orgId:id,
+        companyId: this.ruleForm.companyId,
+        orgId: id,
         pageNum: 1,
         pageSize: 500,
         // relationId:this.ruleForm.relationId
@@ -602,6 +602,10 @@ export default {
       });
     },
     resetForm(formName) {
+      // setTimeout(()=>{
+      //         this.$refs[formName].resetFields();
+      // },500)
+
       const obj = {
         relationId: this.ruleForm.relationId,
         rampCode: "",
@@ -619,13 +623,31 @@ export default {
       }
       this.ruleForm.rampList = [];
       this.ruleForm.rampList.push(obj);
-      // this.ruleForm.orgId = undefined;
-      // this.ruleForm.companyId = undefined;
+      this.ruleForm.relationId = undefined;
+      this.ruleForm.roadSectionClassId = '111';
+      this.ruleForm.interFlowDesc = '';
+      this.ruleForm.rampCount = '1';
+      this.ruleForm.interFlowTypeId = '';
+      this.ruleForm.interFlowTypeName = '';
+      this.ruleForm.interFlowFormId = '';
+      this.ruleForm.interFlowFormName = '';
+      this.ruleForm.orgId = undefined;
+      this.ruleForm.orgDesc = undefined;
+      this.ruleForm.companyDesc = undefined;
+      this.ruleForm.companyId = undefined;
+      this.ruleForm.roadId = undefined;
+      this.ruleForm.roadCode = undefined;
+      this.ruleForm.roadDesc = undefined;
+      this.ruleForm.rampDistance = undefined;
+      this.ruleForm.startDirection = undefined;
+      this.ruleForm.startLocationDesc = undefined;
+      this.ruleForm.mainRoadDistance = undefined;
       this.ruleForm.technicalLevel = undefined;
       this.ruleForm.startLineMLevel = undefined;
       this.ruleForm.endLineMLevel = undefined;
+      this.ruleForm.endLineKmLevel = undefined;
+      this.ruleForm.startLineKmLevel = undefined;
       this.ruleForm.endDirection = undefined;
-      this.$refs[formName].resetFields();
     },
     setIsShowBtn(status) {
       this.isBtn = status;
@@ -639,7 +661,7 @@ export default {
       //   this.isEdit = false
       // }
     },
-    async getInfo(id,row) {
+    async getInfo(id, row) {
       const res = await reqUnMainLinkInfoInfo(id);
       // this.setZDID(res.data.companyId);
       if (res.data.rampList.length == 0) {
@@ -664,8 +686,8 @@ export default {
       // console.log(res)
       this.isShow = true;
       const param = {
-        companyId:row.companyId,
-        orgId:row.orgId,
+        companyId: row.companyId,
+        orgId: row.orgId,
         pageNum: 1,
         pageSize: 500,
         // relationId:this.ruleForm.relationId
