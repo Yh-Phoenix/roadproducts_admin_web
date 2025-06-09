@@ -55,7 +55,7 @@ return request({
 // 用户密码重置
 export function resetUserPwd (userId, password) {
   const data = {
-    userId,
+    userId, 
     password
   }
   return request({
