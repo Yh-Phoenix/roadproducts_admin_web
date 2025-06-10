@@ -64,7 +64,7 @@ export default {
 
                 // 然后显示调度任务列表
                 if (t.children && t.children[0] && t.children[0].name == "OrderManagement") {
-                    t.hidden = unDutyPersonnel
+                    t.hidden = !unDutyPersonnel
                 }
 
                 // 然后显示调度任务列表

@@ -134,6 +134,7 @@
                     </el-col>
                 </el-row>
             </el-form>
+            <el-button>新增</el-button>
         </div>
 
         <div>
@@ -463,6 +464,11 @@ export default {
                     id: 'ClearanceRescueOrder',
                     hide: false
                 },
+                    {
+                    label: '大队清障救援工单签发',
+                    id: 'BridageClearOrder',
+                    hide: false
+                },
             ],
             selectType: '',
             // 处理工单-增派弹窗
@@ -550,13 +556,14 @@ export default {
                     })
 
                     // 防止重复签发(工单数大于0) 如果有该能力 就显示对应的签发模块  
-                    if (abilityArr.includes('qz') && e.clearanceCount <= 0) {
-
-                        this.selectList[2].hide = false
+                    if (abilityArr.includes('qz') && e.clearanceCount <= 0 && this.user.dept.type == '109') {
+                        this.selectList[3].hide = false
                         this.selectType = 'BridageClearOrder'
-
                     }
-
+                    if (abilityArr.includes('qz') && e.clearanceCount <= 0 ) {
+                        this.selectList[2].hide = false
+                        this.selectType = 'ClearanceRescueOrder'
+                    }
 
                     if (abilityArr.includes('xc') && e.patrolVehicleCount <= 0) {
                         this.selectList[0].hide = false
