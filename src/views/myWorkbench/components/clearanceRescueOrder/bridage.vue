@@ -6,18 +6,12 @@
 
                 <!-- 无资源 且 转派 -->
                 <el-row>
-                    <el-form-item label="转派部门" prop="transferDeptId">
-                        <el-cascader @change="changeTransferDeptId" placeholder="请转派部门"
+                    <el-form-item label="派发部门" prop="transferDeptId">
+                        <el-cascader @change="changeTransferDeptId" placeholder="请选择派发部门"
                             v-model="formInline.transferDeptId" popper-class="cascader" ref="cascader"
                             :options="orgList" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                             expand-trigger="hover"></el-cascader>
 
-                    </el-form-item>
-                </el-row>
-                <!-- 无资源 且 转派 -->
-                <el-row>
-                    <el-form-item label="转派原因" prop="transferReason">
-                        <el-input placeholder="请输入" v-model="formInline.transferReason" />
                     </el-form-item>
                 </el-row>
             </div>

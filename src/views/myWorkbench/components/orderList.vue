@@ -460,7 +460,7 @@ export default {
                 },
                 {
                     label: '清障救援工单签发',
-                    id: 'BridageClearOrder',
+                    id: 'ClearanceRescueOrder',
                     hide: false
                 },
             ],
@@ -578,7 +578,7 @@ export default {
                     // 防止重复签发(工单数大于0) 如果有该能力 就显示对应的签发模块  
                     if (abilityArr.includes('qz')) {
                         this.selectList2[1].hide = false
-                        this.selectType2 = 'BridageClearOrder'
+                        this.selectType2 = 'ClearanceRescueOrder'
 
                     }
 
