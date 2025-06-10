@@ -134,7 +134,7 @@
                     </el-col>
                 </el-row>
             </el-form>
-            <el-button>新增</el-button>
+            <el-button type="primary" style="margin-bottom: 20px;" @click="openAddDia">新增</el-button>
         </div>
 
         <div>
@@ -269,7 +269,10 @@
             </div>
         </el-dialog>
 
-
+        <!-- 新增调度任务弹窗 -->
+         <el-dialog class="orders_dialog" :visible.sync="addDialog" :title="'新增调度任务'">
+            <AddDispatch/>
+         </el-dialog>
     </div>
 </template>
 
@@ -285,11 +288,11 @@ const RoadSecurityNoIssuance = () => import("../components/roadSecurityOrder/noI
 const AddClearanceRescue = () => import("../components/addOrder/addClearanceRescue.vue");
 const AddroadSecurity = () => import("../components/addOrder/addroadSecurity.vue");
 const BridageClearOrder = () => import("../components/clearanceRescueOrder/bridage.vue")
-
+const AddDispatch = () => import("../components/addDispatch/index.vue")
 
 export default {
     dicts: ["qzjy_qzlx", "source_type", 'order_status'],
-    components: { ClearanceRescueOrder, RoadSecurityOrder, RoadSecurityNoIssuance, AddClearanceRescue, AddroadSecurity,BridageClearOrder },
+    components: { ClearanceRescueOrder, RoadSecurityOrder, RoadSecurityNoIssuance, AddClearanceRescue, AddroadSecurity,BridageClearOrder,AddDispatch },
     data() {
         return {
             user: {},
@@ -440,7 +443,8 @@ export default {
             // 退单弹窗绑定的数据
             fallbackForm: {},
             fallbackDialog: false,
-
+            // 新增调度任务弹窗
+            addDialog:false,
             // 处理调度任务弹窗绑定的数据
             // processOrderForm: {},
             processOrdersDialog: false,
@@ -465,7 +469,7 @@ export default {
                     hide: false
                 },
                     {
-                    label: '大队清障救援工单签发',
+                    label: '清障救援工单签发',
                     id: 'BridageClearOrder',
                     hide: false
                 },
@@ -506,7 +510,10 @@ export default {
     },
 
     methods: {
-
+        // 新增调度任务弹窗
+        openAddDia(){
+            this.addDialog = true
+        },
         // 取消调度任务
         cancelOrder(e) {
             this.$confirm('确定要取消该调度任务吗', "提示", {
@@ -560,7 +567,7 @@ export default {
                         this.selectList[3].hide = false
                         this.selectType = 'BridageClearOrder'
                     }
-                    if (abilityArr.includes('qz') && e.clearanceCount <= 0 ) {
+                    if (abilityArr.includes('qz') && e.clearanceCount <= 0 && this.user.dept.type != '109') {
                         this.selectList[2].hide = false
                         this.selectType = 'ClearanceRescueOrder'
                     }

@@ -336,7 +336,7 @@ export default {
 
     },
     submitForm(formName) {
-      let mod = this.reqUrl == "add" ? "post" : "put";
+      let mod =  "post"
 
       for (let i = 0; i < this.roadList.length; i++) {
         if (this.ruleForm.roadCode == this.roadList[i].roadCode) {
