@@ -283,10 +283,12 @@ const RoadSecurityOrder = () => import("../components/roadSecurityOrder/index.vu
 const RoadSecurityNoIssuance = () => import("../components/roadSecurityOrder/noIssuance.vue");
 const AddClearanceRescue = () => import("../components/addOrder/addClearanceRescue.vue");
 const AddroadSecurity = () => import("../components/addOrder/addroadSecurity.vue");
+const BridageClearOrder = () => import("../components/clearanceRescueOrder/bridage.vue")
+
 
 export default {
     dicts: ["qzjy_qzlx", "source_type", 'order_status'],
-    components: { ClearanceRescueOrder, RoadSecurityOrder, RoadSecurityNoIssuance, AddClearanceRescue, AddroadSecurity },
+    components: { ClearanceRescueOrder, RoadSecurityOrder, RoadSecurityNoIssuance, AddClearanceRescue, AddroadSecurity,BridageClearOrder },
     data() {
         return {
             user: {},
@@ -458,7 +460,7 @@ export default {
                 },
                 {
                     label: '清障救援工单签发',
-                    id: 'ClearanceRescueOrder',
+                    id: 'BridageClearOrder',
                     hide: false
                 },
             ],
@@ -551,7 +553,7 @@ export default {
                     if (abilityArr.includes('qz') && e.clearanceCount <= 0) {
 
                         this.selectList[2].hide = false
-                        this.selectType = 'ClearanceRescueOrder'
+                        this.selectType = 'BridageClearOrder'
 
                     }
 
@@ -576,7 +578,7 @@ export default {
                     // 防止重复签发(工单数大于0) 如果有该能力 就显示对应的签发模块  
                     if (abilityArr.includes('qz')) {
                         this.selectList2[1].hide = false
-                        this.selectType2 = 'AddClearanceRescue'
+                        this.selectType2 = 'BridageClearOrder'
 
                     }
 
