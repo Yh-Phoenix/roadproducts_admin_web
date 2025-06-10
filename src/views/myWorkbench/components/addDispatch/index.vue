@@ -78,20 +78,50 @@
                 </el-col>
                 </div>
                 <!-- 连接线 -->
-                <el-col :span="12">
-                    <el-form-item label="所属连接线" :prop="'roadDirectionDesc'" :rules="[
+                <el-col :span="12" v-if="formInline.roadSectionType == 3">
+                    <el-form-item label="所属连接线" :prop="'subRoadDesc'" :rules="[
                         {
                             required: true,
                             message: '请选择',
                             trigger: 'change',
                         },
                     ]">
-                        <el-select v-model="formInline.roadDirectionDesc" clearable placeholder="请选择" @change="rampCodeChange">
-                            <el-option v-for="item in rampList" :key="item.id" :label="item.rampDesc"
-                                :value="item.rampDesc"></el-option>
+                        <el-select v-model="formInline.subRoadDesc" clearable placeholder="请选择">
+                            <el-option v-for="item in lineList" :key="item.roadId" :label="item.roadDesc"
+                                :value="item.roadDesc"></el-option>
                         </el-select>
                     </el-form-item>
                 </el-col>
+                  <!-- 其他 -->
+                <el-col :span="24" v-if="formInline.roadSectionType == 4">
+                    <el-form-item label="位置描述" :prop="'roadDirectionDesc'" :rules="[
+                        {
+                            required: true,
+                            message: '请选择',
+                            trigger: 'blur',
+                        },
+                    ]">
+                        <el-input v-model="formInline.roadDirectionDesc"></el-input>
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+              <el-form-item label="桩号位置" :prop="'locationKm'" :rules="{
+              required: true,
+              message: '不能为空',
+              trigger: 'change',
+            }">
+                <div style="display: flex">
+                  <el-input placeholder="公里" v-model="formInline.locationKm" style="width: 110px">
+                    <template slot="prepend">K</template>
+
+                  </el-input>
+                  <el-input placeholder="米" v-model="formInline.locationM" style="width: 96px">
+                    <template slot="prepend">+</template>
+                  </el-input>
+                </div>
+
+              </el-form-item>
+            </el-col>
                 <el-col :span="24">
                     <el-form-item label="事故描述 " :prop="'note'" :rules="[
                         {
@@ -293,6 +323,8 @@ export default {
                 subRoadDesc:null,//所属互通
                 rampCode:null,//匝道编号
                 roadDirectionDesc:null,//匝道名称
+                locationKm:null,
+                locationM:null,
                 rescueVehicleList: [
                     {
                         rescuedName: '',
@@ -312,6 +344,7 @@ export default {
             directionList:[],//路段方向数据
             HtList:[],//互通数据列表
             rampList:[],//匝道名称列表
+            lineList:[],//连接线列表数据
         };
     },
 
@@ -339,7 +372,7 @@ export default {
              }
             // 连接线
             }else if(e ==3){
-
+                this.lineList = res.rows
             }
         },
         // 所属互通改变
