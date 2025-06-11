@@ -89,7 +89,14 @@ export function removeOrder(data) {
     })
 }
 
-
+// 新增调度任务
+export function addOrder(data){
+    return request({
+        url:'/roadProducts/order/addClearanceOrder',
+        method:'post',
+        data
+    })
+}
 
 
 

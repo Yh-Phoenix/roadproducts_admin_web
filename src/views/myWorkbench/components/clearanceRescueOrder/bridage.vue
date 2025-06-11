@@ -216,7 +216,7 @@ export default {
     },
 
     mounted() {
-        // this.userInfo = this.$store.state.user.userInfo
+        this.userInfo = this.$store.state.user.userInfo
     },
 
     methods: {
@@ -376,149 +376,23 @@ export default {
                     let newParams = {}
                     this.loading = true
 
-                    // 延后救援
-                    if (params.isDelayed == 1) {
-                        newParams = {
-                            orderId: this.propList.orderId,
-                            delayedReason: params.delayedReason,
-                            delayedReasonDesc: params.delayedReasonDesc,
-                            isDelayed: true,
-                            signerId: this.userInfo.userId,
-                            signerName: this.userInfo.nickName,
 
-                        }
+                    // 无资源 且 转派
 
-                        editOrder(newParams).then(res => {
-                            if (res.code == 200) {
-                                this.$message.success('提交成功')
-                                this.resetForm('formInline')
-                                this.$emit('close', true);
-                            }
-
-                        })
-                        return
-                    }
-
-                    params.isAvailable = params.isAvailable == 1 ? true : false
-
-                    params.orderId = this.propList.orderId
-
-
-
-
-                    // 有资源
-                    if (params.isAvailable) {
-
-                        // 为社会救援时
-                        if (params.rescueType == 2) {
-                            // 签发人id和签发人名字
-                            params.signerId = this.userInfo.userId
-                            params.signerName = this.userInfo.nickName
-                            params.deptContactName = this.userList3.find(t => t.userId == params.deptContact).nickName
-                            params.thirdPartyOrgName = this.socialData.find(t => t.id == params.thirdPartyOrgId).orgName
-                            newParams = {
-                                orderId: this.propList.orderId,
-                                isAvailable: params.isAvailable == 1 ? true : false,
-                                rescueType: params.rescueType,
-                                clearanceResourceList: [],
-                                signerId: this.userInfo.userId,
-                                signerName: this.userInfo.nickName,
-                                // 联络人
-                                deptContact: params.deptContact,
-                                deptContactName: params.deptContactName,
-                                createTime: params.createTime,
-                                // 清障机构
-                                thirdPartyOrgName: params.thirdPartyOrgName,
-                                thirdPartyOrgId: params.thirdPartyOrgId,
-                                // 联系方式
-                                thirdPartyOrgPhone: params.thirdPartyOrgPhone,
-                            }
-
-                        } else if (params.rescueType == 1) {
-
-                            if (params.clearanceResourceList && params.clearanceResourceList.length > 0) {
-                                params.clearanceResourceList.map(t => {
-                                    // console.log(this.userList.find(item => item.userId == t.clearanceDriverId));
-                                    // 要传司机中文
-                                    t.clearanceDriver = this.userList.find(item => item.userId == t.clearanceDriverId).nickName
-                                    // 删除不必要传的字段
-                                    delete t.clearancePerson
-                                    delete t.id
-                                })
-                            }
-                            // 自主救援
-                            newParams = {
-                                orderId: this.propList.orderId,
-                                isAvailable: params.isAvailable == 1 ? true : false,
-                                rescueType: params.rescueType,
-                                clearanceResourceList: params.clearanceResourceList,
-                                signerId: this.userInfo.userId,
-                                signerName: this.userInfo.nickName,
-                            }
-                        }
-
-
-
-                    } else {
-                        // 无资源
-
-
-                        // 无资源 且 等待救援
-                        if (params.rescueType == 1) {
-                            if (params.clearanceResourceList && params.clearanceResourceList.length > 0) {
-                                params.clearanceResourceList.map(t => {
-                                    // console.log(this.userList.find(item => item.userId == t.clearanceDriverId));
-                                    // 要传司机中文
-                                    t.clearanceDriver = this.userList2.find(item => item.userId == t.clearanceDriverId).nickName
-                                    // 删除不必要传的字段
-                                    delete t.clearancePerson
-                                    delete t.id
-                                })
-                            }
-                            newParams = {
-                                orderId: this.propList.orderId,
-                                isAvailable: params.isAvailable == 1 ? true : false,
-                                clearanceResourceList: params.clearanceResourceList,
-                                expectWaitTime: params.expectWaitTime,
-                                waitReason: params.waitReason,
-                                signerId: this.userInfo.userId,
-                                signerName: this.userInfo.nickName,
-                                rescueType: 1
-                            }
-
-
-                        } else if (params.rescueType == 2) {
-                            // 无资源 且 转派
-
-                            newParams = {
-                                orderId: this.propList.orderId,
-                                isAvailable: params.isAvailable == 1 ? true : false,
-                                waitReason: params.waitReason,
-                                transferDeptId: params.transferDeptId,
-                                transferDeptName: params.transferDeptName,
-                                ability: '@qz',
-                                signerId: this.userInfo.userId,
-                                signerName: this.userInfo.nickName,
-
-                            }
-
-                            // 转派接口
-                            transferOrder(newParams).then(res => {
-                                if (res.code == 200) {
-                                    this.$message.success('提交成功')
-                                    this.resetForm('formInline')
-                                    this.$emit('close', true);
-                                }
-
-                            })
-
-                            return
-
-                        }
-
+                    newParams = {
+                        orderId: this.propList.orderId,
+                        isAvailable: params.isAvailable == 1 ? true : false,
+                        waitReason: params.waitReason,
+                        transferDeptId: params.transferDeptId,
+                        transferDeptName: params.transferDeptName,
+                        ability: '@qz',
+                        signerId: this.userInfo.userId,
+                        signerName: this.userInfo.nickName,
 
                     }
-                    availableResource(newParams).then(res => {
+
+                    // 转派接口
+                    transferOrder(newParams).then(res => {
                         if (res.code == 200) {
                             this.$message.success('提交成功')
                             this.resetForm('formInline')
@@ -526,7 +400,13 @@ export default {
                         }
 
                     })
-                    this.loading = false
+
+                    return
+
+
+
+
+
 
                 }
             })

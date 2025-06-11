@@ -536,7 +536,7 @@ export default {
       //     }
       // console.log(this.ruleForm.orgDesc)
       // return;
-      let mod = this.reqUrl == "add" ? "post" : "put";
+      let mod ="post";
 
       if (this.imgsList.length != 0)
         this.ruleForm.avatar = this.imgsList[0].fileUrl;

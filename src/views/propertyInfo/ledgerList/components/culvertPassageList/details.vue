@@ -653,7 +653,7 @@ export default {
 
     },
     submitForm(formName) {
-      let mod = this.reqUrl == "add" ? "post" : "put";
+      let mod ="post";
 
       if (this.imgsList.length != 0)
         // this.ruleForm.picCulvert = this.imgsList[0].fileUrl;

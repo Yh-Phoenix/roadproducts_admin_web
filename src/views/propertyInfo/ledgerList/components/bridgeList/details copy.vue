@@ -775,7 +775,7 @@ export default {
       console.log(res.rows);
     },
     submitForm(formName) {
-      let mod = this.reqUrl == "add" ? "post" : "put";
+      let mod ="post";
 
       if(this.imgsList.length != 0) this.ruleForm.picSecond = this.imgsList[0].fileUrl;
       if(this.imgsList1.length != 0) this.ruleForm.picFirst = this.imgsList1[0].fileUrl;

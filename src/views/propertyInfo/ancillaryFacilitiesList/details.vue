@@ -468,7 +468,7 @@ export default {
 
     },
     submitForm(formName) {
-      let mod = this.reqUrl == "add" ? "post" : "put";
+      let mod ="post";
       if (mod == 'add') {
         this.ruleForm.id = ''
       }

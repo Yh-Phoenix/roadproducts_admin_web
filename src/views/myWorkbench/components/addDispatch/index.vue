@@ -122,6 +122,26 @@
 
               </el-form-item>
             </el-col>
+                  <el-col :span="12">
+                    <el-form-item label="报警人姓名 " :prop="'callPolice'" :rules="[
+                        {
+                            required: true,
+                            message: '请输入',
+                            trigger: 'blur',
+                        },
+                    ]">
+                        <el-input v-model="formInline.callPolice"></el-input>
+                    </el-form-item>
+                      <el-form-item label="报警人电话 " :prop="'policePhone'" :rules="[
+                        {
+                            required: true,
+                            message: '请输入',
+                            trigger: 'blur',
+                        },
+                    ]">
+                        <el-input v-model="formInline.policePhone"></el-input>
+                    </el-form-item>
+                </el-col>
                 <el-col :span="24">
                     <el-form-item label="事故描述 " :prop="'note'" :rules="[
                         {
@@ -137,25 +157,36 @@
 
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="通知清障单位 " :prop="'note'" :rules="[
+                    <el-form-item label="通知清障单位 " :prop="'rescueOrgDesc'" :rules="[
                         {
                             required: true,
                             message: '请选择清障单位',
                             trigger: 'change',
                         },
                     ]">
-                        <el-input v-model="formInline.rescueList[0].orgDesc"></el-input>
+                        <!-- <el-input v-model="formInline.rescueList[0].orgDesc"></el-input> -->
+                           <el-cascader placeholder="通知清障单位"
+                            v-model="formInline.rescueOrgDesc" popper-class="cascader" ref="cascader"
+                            :options="orgList" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                            expand-trigger="hover"></el-cascader>
+
+
+
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="通知路网单位 " :prop="'note'" :rules="[
+                    <el-form-item label="通知路网单位 " :prop="'roadOrgDesc'" :rules="[
                         {
                             required: true,
                             message: '请选择路网单位',
                             trigger: 'change',
                         },
                     ]">
-                        <el-input v-model="formInline.note"></el-input>
+                        <!-- <el-input v-model="formInline.note"></el-input> -->
+                                 <el-cascader placeholder="通知路网单位"
+                            v-model="formInline.roadOrgDesc" popper-class="cascader" ref="cascader"
+                            :options="orgList" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
+                            expand-trigger="hover"></el-cascader>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -211,7 +242,7 @@
                                 </el-form-item>
                             </el-col>
                             <el-col :span="12">
-                                <el-form-item label="车辆类型" :prop="'rescueVehicleList.' + index + '.clearanceDriverId'"
+                                <el-form-item label="车辆类型" :prop="'rescueVehicleList.' + index + '.vehicleType'"
                                     :rules="[
                                         {
                                             required: true,
@@ -219,7 +250,7 @@
                                             trigger: 'change',
                                         },
                                     ]">
-                                    <el-select @change="patrolUserChange($event, index, 1)" v-model="t.vehicleType"
+                                    <el-select  v-model="t.vehicleType"
                                         clearable placeholder="请选择">
                                         <el-option v-for="item in carTypeList" :key="item.dictValue"
                                             :label="item.dictLabel" :value="item.dictValue"></el-option>
@@ -288,11 +319,11 @@
 </template>
 
 <script>
-import { getMainRoadInfoList, getDictList } from '@/api/common'
-import { availableResource, transferOrder, editOrder } from '../../api/index'
+import { getMainRoadInfoList, getDictList,noFilterDepartmentList } from '@/api/common'
+import { addOrder } from '../../api/index'
 import {reqlistRoadInfoByType} from '@/api/propertyInfo'
 import { socialList } from '@/views/organizationManagement/thirdPartyOrganizations/api.js'
-
+import moment from 'moment'
 
 export default {
     props: {
@@ -313,10 +344,12 @@ export default {
         return {
             loading:false,
             formInline: {
+                callPolice:null,//报警人姓名
+                policePhone:null,//报警人电话
+                incomingCallDate:null,//来电时间
                 // 清障单位
-                rescueList: [{
-                    orgDesc: null,
-                }],
+                rescueOrgDesc: null,
+                roadOrgDesc:null,
                 roadSectionType: null,
                 sectionId: null,
                 direction:null,
@@ -335,6 +368,7 @@ export default {
                         isLoad: null,
                         isPourGoods: null,
                         rescueRequirements: null,
+                          id: Date.now(),
                     }
                 ],
             },
@@ -345,10 +379,16 @@ export default {
             HtList:[],//互通数据列表
             rampList:[],//匝道名称列表
             lineList:[],//连接线列表数据
+                // 部门数据
+            orgList: [],
+            usrInfo:null,//个人信息
         };
     },
 
     mounted() {
+         this.userInfo = this.$store.state.user.userInfo
+         console.log(this.userInfo,'@');
+         
         this.init()
     },
 
@@ -431,183 +471,53 @@ export default {
 
         // 提交
         submitForm(formName) {
-            this.$refs[formName].validate((valid) => {
+            this.$refs[formName].validate( async (valid) => {
                 if (valid) {
 
                     let params = { ...this.formInline }
-                    let newParams = {}
                     this.loading = true
-
-                    // 延后救援
-                    if (params.isDelayed == 1) {
-                        newParams = {
-                            orderId: this.propList.orderId,
-                            delayedReason: params.delayedReason,
-                            delayedReasonDesc: params.delayedReasonDesc,
-                            isDelayed: true,
-                            signerId: this.userInfo.userId,
-                            signerName: this.userInfo.nickName,
-
-                        }
-
-                        editOrder(newParams).then(res => {
-                            if (res.code == 200) {
-                                this.$message.success('提交成功')
-                                this.resetForm('formInline')
-                                this.$emit('close', true);
-                            }
-
-                        })
-                        return
-                    }
-
-                    params.isAvailable = params.isAvailable == 1 ? true : false
-
-                    params.orderId = this.propList.orderId
-
-
-
-
-                    // 有资源
-                    if (params.isAvailable) {
-
-                        // 为社会救援时
-                        if (params.rescueType == 2) {
-                            // 签发人id和签发人名字
-                            params.signerId = this.userInfo.userId
-                            params.signerName = this.userInfo.nickName
-                            params.deptContactName = this.userList3.find(t => t.userId == params.deptContact).nickName
-                            params.thirdPartyOrgName = this.socialData.find(t => t.id == params.thirdPartyOrgId).orgName
-                            newParams = {
-                                orderId: this.propList.orderId,
-                                isAvailable: params.isAvailable == 1 ? true : false,
-                                rescueType: params.rescueType,
-                                clearanceResourceList: [],
-                                signerId: this.userInfo.userId,
-                                signerName: this.userInfo.nickName,
-                                // 联络人
-                                deptContact: params.deptContact,
-                                deptContactName: params.deptContactName,
-                                createTime: params.createTime,
-                                // 清障机构
-                                thirdPartyOrgName: params.thirdPartyOrgName,
-                                thirdPartyOrgId: params.thirdPartyOrgId,
-                                // 联系方式
-                                thirdPartyOrgPhone: params.thirdPartyOrgPhone,
-                            }
-
-                        } else if (params.rescueType == 1) {
-
-                            if (params.clearanceResourceList && params.clearanceResourceList.length > 0) {
-                                params.clearanceResourceList.map(t => {
-                                    // console.log(this.userList.find(item => item.userId == t.clearanceDriverId));
-                                    // 要传司机中文
-                                    t.clearanceDriver = this.userList.find(item => item.userId == t.clearanceDriverId).nickName
-                                    // 删除不必要传的字段
-                                    delete t.clearancePerson
-                                    delete t.id
-                                })
-                            }
-                            // 自主救援
-                            newParams = {
-                                orderId: this.propList.orderId,
-                                isAvailable: params.isAvailable == 1 ? true : false,
-                                rescueType: params.rescueType,
-                                clearanceResourceList: params.clearanceResourceList,
-                                signerId: this.userInfo.userId,
-                                signerName: this.userInfo.nickName,
-                            }
-                        }
-
-
-
-                    } else {
-                        // 无资源
-
-
-                        // 无资源 且 等待救援
-                        if (params.rescueType == 1) {
-                            if (params.clearanceResourceList && params.clearanceResourceList.length > 0) {
-                                params.clearanceResourceList.map(t => {
-                                    // console.log(this.userList.find(item => item.userId == t.clearanceDriverId));
-                                    // 要传司机中文
-                                    t.clearanceDriver = this.userList2.find(item => item.userId == t.clearanceDriverId).nickName
-                                    // 删除不必要传的字段
-                                    delete t.clearancePerson
-                                    delete t.id
-                                })
-                            }
-                            newParams = {
-                                orderId: this.propList.orderId,
-                                isAvailable: params.isAvailable == 1 ? true : false,
-                                clearanceResourceList: params.clearanceResourceList,
-                                expectWaitTime: params.expectWaitTime,
-                                waitReason: params.waitReason,
-                                signerId: this.userInfo.userId,
-                                signerName: this.userInfo.nickName,
-                                rescueType: 1
-                            }
-
-
-                        } else if (params.rescueType == 2) {
-                            // 无资源 且 转派
-
-                            newParams = {
-                                orderId: this.propList.orderId,
-                                isAvailable: params.isAvailable == 1 ? true : false,
-                                waitReason: params.waitReason,
-                                transferDeptId: params.transferDeptId,
-                                transferDeptName: params.transferDeptName,
-                                ability: '@qz',
-                                signerId: this.userInfo.userId,
-                                signerName: this.userInfo.nickName,
-
-                            }
-
-                            // 转派接口
-                            transferOrder(newParams).then(res => {
-                                if (res.code == 200) {
-                                    this.$message.success('提交成功')
-                                    this.resetForm('formInline')
-                                    this.$emit('close', true);
-                                }
-
-                            })
-
-                            return
-
-                        }
-
-
-                    }
-                    availableResource(newParams).then(res => {
-                        if (res.code == 200) {
-                            this.$message.success('提交成功')
-                            this.resetForm('formInline')
-                            this.$emit('close', true);
-                        }
-
+                    params.orgIdList = [params.rescueOrgDesc,params.roadOrgDesc]
+                    params.incomingCallDate = moment(new Date()).format('yyyy-MM-DD HH:mm:ss')
+                    params.clearanceTypeDesc  = '事故'
+                    params.clearanceType  = '1'
+                    params.company = this.userInfo.companyName
+                    params.companyId = this.userInfo.companyId
+                    delete params.rescueOrgDesc
+                    delete params.roadOrgDesc
+                    params.rescueVehicleList.forEach((i)=>{
+                        delete i.id
                     })
+                    const res = await addOrder(params)
+                    if(res.code == 200){
+                        this.$message.success('创建成功')
+                        this.handlerClose()
+                    }
+                    
+
                     this.loading = false
 
                 }
             })
         },
-        // 添加清障车辆
+        // 添加被救援人
         addClearanceResource() {
             let obj = {
-                clearanceVehicle: undefined,
-                clearanceDriverId: undefined,
-                clearanceDriver: undefined,
-                clearancePerson: undefined,
-                id: Date.now(),
+                    rescuedName: '',
+                    rescuedPhone: '',
+                    rescuedWreckerNumber: '',
+                    vehicleType: '',
+                    vehicleTypeName: '',
+                    isLoad: null,
+                    isPourGoods: null,
+                    rescueRequirements: null,
+                    id: Date.now(),
             }
 
-            this.formInline.clearanceResourceList.push(obj)
+            this.formInline.rescueVehicleList.push(obj)
         },
-        // 删除车辆
+        // 删除被救援人
         delClearanceResource(id) {
-            this.formInline.clearanceResourceList = this.formInline.clearanceResourceList.filter(t => t.id != id)
+            this.formInline.rescueVehicleList = this.formInline.rescueVehicleList.filter(t => t.id != id)
         },
         async init() {
             // 查询主线路段数据
@@ -619,6 +529,9 @@ export default {
             // 查询字典中车辆类型数据
             const carTypeRes = await getDictList({ dictType: 'qzjy_bjyc_type' })
             this.carTypeList = carTypeRes.rows
+            let { data } = await noFilterDepartmentList(this.userInfo.companyId, { typeStr: '102,103' });
+
+            this.orgList = data;
         },
     },
 };

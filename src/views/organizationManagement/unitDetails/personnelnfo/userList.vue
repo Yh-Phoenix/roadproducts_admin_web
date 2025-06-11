@@ -170,7 +170,7 @@ export default {
   methods: {
     submitForm(formName) {
       return;
-      let mod = this.reqUrl == "add" ? "post" : "put";
+      let mod ="post";
 
       this.$refs[formName].validate((valid) => {
         if (valid) {

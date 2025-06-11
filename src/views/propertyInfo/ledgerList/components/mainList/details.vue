@@ -342,7 +342,7 @@ export default {
     // },
 
     submitForm(formName) {
-      let mod = this.reqUrl == 'add' ? 'post' : 'put';
+      let mod =  'post';
 
 
       const param = { ...this.ruleForm };
