@@ -9,7 +9,7 @@
         <span class="bottom" v-if="env === 'production'">Shanxi Expressway Production Protection System</span>
       </div>
     </div>
-    <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form">
+    <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form"> 
       <h3 class="title1">用户登录</h3>
       <el-form-item prop="username">
         <el-input v-model="loginForm.username" type="text" auto-complete="off" placeholder="账号">
