@@ -1,0 +1,786 @@
+<template>
+  <div style="position: absolute;" @mousedown="onmousedown" @mouseleave="onmouseleave" ref="videoPlayerBox" class="container"
+    :style="{ 'width': width + 'px', 'height': height + 'px', 'top': top + 'px', 'left': left + 'px' }">
+    <!-- <el-dialog :show-close="false" :visible.sync="isShow" :isShow="show" @close="setCloseDialog" top="10vh"
+      class="xVideoDia" append-to-body :close-on-click-modal="false" :close-on-press-escape="false"> -->
+
+
+
+      <!-- 自定义title -->
+      <div slot="title" class="header-title">
+        <span class="title-text">视频预览 </span>
+        <span class="title-close" @click="setCloseDialog">x</span>
+      </div>
+
+      <div class="title_info">
+
+        <div class="left">
+
+          <span style="margin-right: 5px;">
+            [{{ rowMap.title }}] {{ rowMap.vehcli }}
+          </span>
+
+          <el-select ref="searchSelect" :popper-class="'type_popper'" :filter-method="handleInput"
+            v-model="maintenanceType" placeholder="请选择维护类型" filterable clearable>
+            <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
+              :value="dict.label" />
+          </el-select>
+
+          <img @click="sendVehicleMaintenanceRemind" src="../../assets/images/v1.6_home/send.png" alt=""
+            style="width: 8;height: 8;margin-left: 10px;cursor: pointer;">
+        </div>
+
+        <div class="right">
+          {{ rowMap.typeName }}
+        </div>
+
+      </div>
+
+      <div draggable="true" v-if="routeName == 'index'" id="playWnd" class="playWnd"
+        style="position: absolute; z-index: 998;"></div>
+
+      <div v-else id="playWnd1" class="playWnd">
+        <FlvVideoPlayer ref="VideoPlayerPY" :plate="rowMap.vehcli" />
+      </div>
+    <!-- </el-dialog> -->
+
+
+  </div>
+</template>
+
+<script>
+// import "./js/jsencrypt.min.js";
+// import "./js/jquery-3.7.1.min.js"
+// import "./js/web-control_1.2.5.min.js";
+//声明公用变量
+var oWebControl;
+var initCount = 0;
+var pubKey = "";
+var video_w = 900;
+var video_h = 600;
+import {
+  reqFindCameraPage,
+  getFindVehicleByIndexCode,
+  getFindVehicleInfo,
+  getFindUrl
+} from "@/api/roadSecurity/index.js";
+import { number } from "echarts";
+import { vehicleMaintenanceRemind } from "@/api/home";
+const FlvVideoPlayer = () => import("@/components/VideoPreview/FlvVideoPlayer");
+export default {
+  dicts: ['vehicle_clean'],
+  props: {
+    show: {
+      type: Boolean,
+      default: false,
+    },
+    videoMap: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+    type: {
+      type: Number,
+      default: 0
+    },
+    width: {
+      type: Number,
+      default: 900
+    },
+    height: {
+      type: Number,
+      default: 600
+    },
+    routeName: {
+      type: String,
+      default: 'index'
+    }
+  },
+
+  // 自定义指令
+  directive: {
+    isLength: {
+      bind: function (el, binding, vnode) {
+        console.log(el);
+        const input = el.getElementsByTagName("input")[0];
+        if (input) {
+          input.setAttribute("maxlength", binding.value);
+        }
+      },
+    }
+  },
+
+  watch: {
+
+    show(n) {
+      this.isShow = n;
+      // 如果关闭了弹窗 对应的插件弹窗也需要隐藏
+      if (!n) {
+        oWebControl.JS_HideWnd();
+
+        oWebControl = undefined
+      }
+    },
+    videoMap: {
+      handler(newName, oldName) {
+        this.rowMap = newName;
+      },
+      immediate: true,
+    },
+  },
+  components: { FlvVideoPlayer },
+  data() {
+    return {
+      // 维护类型
+      maintenanceType: undefined,
+      isShowLoading: false,
+      isShow: this.show,
+      rowMap: this.videoMap,
+      indexCodeList: [],
+      timer: null,
+      left: '',
+			top: '',
+      videoWidth:'',
+      videoHight:''
+
+    };
+  },
+  created() { },
+  mounted() {
+    if (this.routeName != 'index' && this.rowMap.vehcli) {
+      this.$nextTick(function () {
+        // this.$refs.VideoPlayerPY.vedioStart(this.rowMap.vehcli)
+        return
+      });
+    };
+
+    this.$nextTick(function () {
+      video_w = this.width
+      video_h = this.height
+      let that = this;
+      that.getData();
+      this.timer = setTimeout(() => {
+        $(window).resize(function () {
+          if (oWebControl != null) {
+            oWebControl.JS_Resize(video_w, video_h);
+            that.setWndCover();
+          }
+        });
+        $(window).scroll(function () {
+          if (oWebControl != null) {
+            oWebControl.JS_Resize(video_w, video_h);
+            that.setWndCover();
+          }
+        });
+        // console.log(this.indexCodeList)
+      }, 80);
+    });
+
+  },
+  methods: {
+
+
+    // 拖拽窗口
+    onmousedown(e) {
+      console.log(e);
+      let that = this;
+      that.videoHight = video_h
+      that.videoWidth = video_w
+      let cWidth = document.body.clientWidth;
+      let cHeight = document.body.clientHeight;
+      this.$refs.videoPlayerBox.onmousemove = function (el) {
+        let ev = el || window.event;
+        ev.preventDefault();
+        // 解决点击标题窗口抖动的问题
+        if (Math.abs(ev.movementX) === 0 && Math.abs(ev.movementY) === 0) {
+          return;
+        }
+        that.left += ev.movementX;
+        that.top += ev.movementY;
+        // 顶部不能超出，左侧、右侧、底部可以超出一半
+        if (that.top < 0) {
+          that.top = 0;
+        }
+
+        if (that.top > (cHeight - that.videoHight / 2)) {
+          that.top = cHeight - that.videoHight / 2;
+        }
+        if (that.left < -that.videoWidth / 2) {
+          that.left = -that.videoWidth / 2;
+        }
+        if (that.left > (cWidth - that.videoWidth / 2)) {
+          that.left = (cWidth - that.videoWidth / 2);
+        }
+        oWebControl.JS_Resize(that.videoWidth, that.videoHight);
+      }
+      this.$refs.videoPlayerBox.onmouseup = function () {
+        this.onmousemove = null;
+        this.onmouseup = null;
+      }
+      // 阻止默认事件
+      if (e.preventDefault) {
+        e.preventDefault()
+      } else {
+        return false
+      }
+    },
+
+    onmouseleave(e) {
+      // 拖拽过快鼠标划出标题位置，重新拖拽是，鼠标还未移入标题，由于上一次的onmouseup方法没有执行，导致鼠标靠近弹框，弹框移动，解决方法，给onmousemove和onmouseup赋值为null
+      this.$refs.videoPlayerBox.onmousemove = null;
+      this.$refs.videoPlayerBox.onmouseup = null;
+      // 解决拖拽过快，播放器残影问题
+      oWebControl.JS_Resize(this.videoHight, this.videoWidth);
+    },
+
+
+    // 处理输入框内容 
+    handleInput(str) {
+
+      // 限制长度
+      this.maintenanceType = str.length > 20 ? str.substr(0, 20) : str
+      this.$refs.searchSelect.$data.selectedLabel = this.maintenanceType
+
+    },
+
+    // 发送方法
+    sendVehicleMaintenanceRemind() {
+      let user = this.$store.getters.userInfo
+      // console.log(user);
+
+      if (!this.maintenanceType) {
+        this.$message.warning('请选择维护类型')
+        return
+      }
+
+      let param = {
+        licensePlate: this.rowMap.vehcli,
+        id: this.rowMap.id,
+        vehicleType: this.rowMap.type == 1 ? 'XC' : 'QZ',
+        userIds: String(user.userId),
+        userNames: String(user.userName),
+        project: this.maintenanceType
+      }
+
+
+      vehicleMaintenanceRemind(param).then(res => {
+        if (res.code == 200) {
+          // this.$message.success(res.msg)
+          this.$message.success('发送成功')
+          this.maintenanceType = ''
+        }
+        // }else if (res.code==500) {
+        //     this.$message.error(res.msg)
+        // }
+      })
+    },
+
+
+
+
+    // clickSend() {
+    //   // 先关闭视频弹窗
+    //   this.setCloseDialog()
+    //   // 然后再发送弹窗
+    //   window.icon_click('send')
+    // },
+
+    async getData() {
+      // console.log(this.rowMap);
+      let obj = {
+        patrolNub: this.rowMap?.vehcli,
+        // patrolNub: "晋A12345",
+        pageNo: "1",
+        pageSize: "99",
+      };
+
+      // 根据车牌号获取车辆编号
+      // let res2 = await getFindVehicleInfo(obj);
+
+      // 根据车辆编号获取设备状态
+      // let { data } = await getFindVehicleByIndexCode(res2.data?.indexCode);
+      // console.log(data.status);
+
+      // 获取监控点的indexCode
+      let res = await reqFindCameraPage(obj);
+      // console.log(res);
+      // let ls = res?.data?.list;
+      this.indexCodeList = res?.data?.list;
+
+      // 根据设备编号获取流
+      // let res3 = await getFindUrl(this.indexCodeList[0].indexCode)
+      // console.log(res3);
+      this.initPlugin(() => this.setOpenVideo(this.indexCodeList));
+      // this.initPlugin(()=>this.setOpenVideo([{indexCode:'dcf38a43648d405fbe48bc314a680c51'}]));
+
+      // if (this.rowMap?.startTimeStamp) this.setOpenVideo2(ls);
+      // else this.setOpenVideo(ls);
+    },
+    // 预览方法
+    setOpenVideo(ls) {
+      // console.log("实时");
+      let cameraIndexCode = ls?.[0].indexCode; //获取输入的监控点编号值，必填
+      // console.log(cameraIndexCode);
+
+      // let cameraIndexCode = 'f8ffd62203bf4fc5af230261d273a855'; //获取输入的监控点编号值，必填
+      let streamMode = 0; //主子码流标识：0-主码流，1-子码流
+      let ezvizDirect = 0; //主子码流标识：0-主码流，1-子码流
+      let transMode = 1; //传输协议：0-UDP，1-TCP
+      let cascade = 1; //传输协议：0-UDP，1-TCP
+      let gpuMode = 0; //是否启用GPU硬解，0-不启用，1-启用
+      let wndId = -1; //播放窗口序号（在2x2以上布局下可指定播放窗口）
+      // cameraIndexCode = cameraIndexCode.replace(/(^\s*)/g, "");
+      // cameraIndexCode = cameraIndexCode.replace(/(\s*$)/g, "");
+
+      oWebControl.JS_RequestInterface({
+        funcName: "startPreview",
+        argument: JSON.stringify({
+          cameraIndexCode: cameraIndexCode, //监控点编号
+          streamMode: streamMode, //主子码流标识
+          transMode: transMode, //传输协议
+          gpuMode: gpuMode, //是否开启GPU硬解
+          wndId: wndId, //可指定播放窗口
+          ezvizDirect: ezvizDirect, //可指定播放窗口
+          cascade: cascade, //可指定播放窗口
+        }),
+      });
+    },
+
+    // 回放方法
+    setOpenVideo2(ls) {
+      console.log("回显");
+      let cameraIndexCode = ls?.[0].indexCode; //获取输入的监控点编号值，必填
+      // let cameraIndexCode = 'f8ffd62203bf4fc5af230261d273a855'; //获取输入的监控点编号值，必填
+      // let streamMode = 0; //主子码流标识：0-主码流，1-子码流
+      let ezvizDirect = 0; //主子码流标识：0-主码流，1-子码流
+      let transMode = 1; //传输协议：0-UDP，1-TCP
+      let cascade = 0; //传输协议：0-UDP，1-TCP
+      let gpuMode = 0; //是否启用GPU硬解，0-不启用，1-启用
+      let wndId = -1; //播放窗口序号（在2x2以上布局下可指定播放窗口）
+      let startTimeStamp = this.rowMap?.startTimeStamp;
+      let endTimeStamp = this.rowMap?.endTimeStamp;
+      let playTimeStamp = this.rowMap?.playTimeStamp;
+      let recordLocation = 1;
+
+      oWebControl.JS_RequestInterface({
+        funcName: "startPreview",
+        argument: JSON.stringify({
+          cameraIndexCode: cameraIndexCode, //监控点编号
+          // streamMode: streamMode, //主子码流标识
+          transMode: transMode, //传输协议
+          gpuMode: gpuMode, //是否开启GPU硬解
+          wndId: wndId, //可指定播放窗口
+          ezvizDirect: ezvizDirect, //可指定播放窗口
+          cascade: cascade, //可指定播放窗口
+          startTimeStamp: startTimeStamp,
+          endTimeStamp: endTimeStamp,
+          playTimeStamp: playTimeStamp,
+          recordLocation: recordLocation,
+        }),
+      });
+    },
+    setWndCover() {
+      var iWidth = $(window).width();
+      var iHeight = $(window).height();
+      var oDivRect = $("#playWnd")?.get(0)?.getBoundingClientRect();
+
+      var iCoverLeft = oDivRect.left < 0 ? Math.abs(oDivRect.left) : 0;
+      var iCoverTop = oDivRect.top < 0 ? Math.abs(oDivRect.top) : 0;
+      var iCoverRight =
+        oDivRect.right - iWidth > 0 ? Math.round(oDivRect.right - iWidth) : 0;
+      var iCoverBottom =
+        oDivRect.bottom - iHeight > 0
+          ? Math.round(oDivRect.bottom - iHeight)
+          : 0;
+
+      iCoverLeft = iCoverLeft > video_w ? video_w : iCoverLeft;
+      iCoverTop = iCoverTop > video_h ? video_h : iCoverTop;
+      iCoverRight = iCoverRight > video_w ? video_w : iCoverRight;
+      iCoverBottom = iCoverBottom > video_h ? video_h : iCoverBottom;
+
+      oWebControl.JS_RepairPartWindow(0, 0, video_w + 1, video_h); // 多1个像素点防止还原后边界缺失一个像素条
+      if (iCoverLeft != 0) {
+        oWebControl.JS_CuttingPartWindow(0, 0, iCoverLeft, video_h);
+      }
+      if (iCoverTop != 0) {
+        oWebControl.JS_CuttingPartWindow(0, 0, video_w + 1, iCoverTop); // 多剪掉一个像素条，防止出现剪掉一部分窗口后出现一个像素条
+      }
+      if (iCoverRight != 0) {
+        oWebControl.JS_CuttingPartWindow(
+          video_w - iCoverRight,
+          0,
+          iCoverRight,
+          video_h
+        );
+      }
+      if (iCoverBottom != 0) {
+        oWebControl.JS_CuttingPartWindow(
+          0,
+          video_h - iCoverBottom,
+          video_w,
+          iCoverBottom
+        );
+      }
+    },
+    setVideoOpen() {
+      var cameraIndexCode = ""; //获取输入的监控点编号值，必填
+      var streamMode = 0; //主子码流标识：0-主码流，1-子码流
+      var transMode = 1; //传输协议：0-UDP，1-TCP
+      var gpuMode = 0; //是否启用GPU硬解，0-不启用，1-启用
+      var wndId = -1; //播放窗口序号（在2x2以上布局下可指定播放窗口）
+
+      cameraIndexCode = cameraIndexCode.replace(/(^\s*)/g, "");
+      cameraIndexCode = cameraIndexCode.replace(/(\s*$)/g, "");
+
+      oWebControl.JS_RequestInterface({
+        funcName: "startPreview",
+        argument: JSON.stringify({
+          cameraIndexCode: cameraIndexCode, //监控点编号
+          streamMode: streamMode, //主子码流标识
+          transMode: transMode, //传输协议
+          gpuMode: gpuMode, //是否开启GPU硬解
+          wndId: wndId, //可指定播放窗口
+        }),
+      });
+    },
+    initPlugin(callback) {
+      let that = this;
+      oWebControl = new WebControl({
+        szPluginContainer: "playWnd", // 指定容器id
+        iServicePortStart: 15900, // 指定起止端口号，建议使用该值
+        iServicePortEnd: 15900,
+        szClassId: "23BF3B0A-2C56-4D97-9C03-0CB103AA8F11", // 用于IE10使用ActiveX的clsid
+        cbConnectSuccess: function () {
+          // 创建WebControl实例成功
+          oWebControl
+            .JS_StartService("window", {
+              // WebControl实例创建成功后需要启动服务
+              dllPath: "./VideoPluginConnect.dll", // 值"./VideoPluginConnect.dll"写死
+            })
+            .then(
+              function () {
+                // 启动插件服务成功
+                oWebControl.JS_SetWindowControlCallback({
+                  // 设置消息回调
+                  cbIntegrationCallBack: that.cbIntegrationCallBack,
+                });
+
+                oWebControl.JS_CreateWnd("playWnd", video_w, video_h).then(function () {
+                  //JS_CreateWnd创建视频播放窗口，宽高可设定
+                  that.init(callback); // 创建播放实例成功后初始化
+                });
+              },
+              function () {
+                // 启动插件服务失败
+                console.log('启动插件服务失败');
+              }
+            );
+        },
+        cbConnectError: function () {
+          // 创建WebControl实例失败
+          oWebControl = null;
+          $("#playWnd").html("插件未启动，正在尝试启动，请稍候...");
+          WebControl.JS_WakeUp("VideoWebPlugin://"); // 程序未启动时执行error函数，采用wakeup来启动程序
+          initCount++;
+          if (initCount < 3) {
+            setTimeout(function () {
+              that.initPlugin();
+            }, 3000);
+          } else {
+            $("#playWnd").html("插件启动失败，请检查插件是否安装！");
+          }
+        },
+        cbConnectClose: function (bNormalClose) {
+          // 异常断开：bNormalClose = false
+          // JS_Disconnect正常断开：bNormalClose = true
+          oWebControl = null;
+          $("#playWnd").html("插件未启动，正在尝试启动，请稍候...");
+          WebControl.JS_WakeUp("VideoWebPlugin://");
+          initCount++;
+          if (initCount < 3) {
+            setTimeout(function () {
+              that.initPlugin();
+            }, 3000);
+          } else {
+            $("#playWnd").html("插件启动失败，请检查插件是否安装！");
+          }
+        },
+      });
+    },
+    // 推送消息
+    cbIntegrationCallBack(oData) {
+      // showCBInfo(JSON.stringify(oData.responseMsg));
+      console.log(oData.responseMsg);
+    },
+    // 初始化
+    init(callback) {
+      let that = this;
+      this.getPubKey(function () {
+
+        ////////////////////////////////// 请自行修改以下变量值	////////////////////////////////////
+        var appkey = "23178514"; //综合安防管理平台提供的appkey，必填
+        var secret = "QFnaLQaWelnfC52E3LA1"; //综合安防管理平台提供的secret，必填
+        // var secret = that.setEncrypt("mOzzYGJZBuhOwhw2394r"); //综合安防管理平台提供的secret，必填
+        var ip = "59.49.106.171"; //综合安防管理平台IP地址，必填
+        var playMode = 0; //初始播放模式：0-预览，1-回放
+        var port = 50443; //综合安防管理平台端口，若启用HTTPS协议，默认443
+        var snapDir = "D:\\Snap"; //抓图存储路径
+        var videoDir = "D:\\Video"; //紧急录像或录像剪辑存储路径
+        var layout = "1x1"; //playMode指定模式的布局
+        var language = "zh_CN";
+        var reconnectDuration = 5;
+        var toolBarButtonIDs =
+          "2048,2049,2050,2304,2306,2305,2307,2308,2309,4096,4608,4097,4099,4098,4609,4100";
+        var reconnectTimes = 5;
+        var enableHTTPS = 1; //是否启用HTTPS协议与综合安防管理平台交互，这里总是填1
+        // var encryptedFields = "secret"; //加密字段，默认加密领域为secret
+        var showToolbar = 1; //是否显示工具栏，0-不显示，非0-显示
+        var showSmart = 0; //是否显示智能信息（如配置移动侦测后画面上的线框），0-不显示，非0-显示
+        var buttonIDs =
+          "0,16,256,257,258,259,260,512,513,514,515,516,517,768,769"; //自定义工具条按钮
+        ////////////////////////////////// 请自行修改以上变量值	////////////////////////////////////
+        oWebControl
+          .JS_RequestInterface({
+            argument: {
+              appkey: "23178514",
+              ip: "59.49.106.171",
+              port: 50443,
+              secret: "QFnaLQaWelnfC52E3LA1",
+              enableHTTPS: 1,
+              language: "zh_CN",
+              layout: "1x1",
+              playMode: that.type,
+              reconnectDuration: 5,
+              reconnectTimes: 5,
+              showSmart: 0,
+              showToolbar: 1,
+              toolBarButtonIDs:
+                "2048,2049,2050,2304,2306,2305,2307,2308,2309,4096,4608,4097,4099,4098,4609,4100",
+              snapDir: "D:/snap",
+              videoDir: "D:/video",
+            },
+            funcName: "init",
+          })
+          .then(function (oData) {
+            oWebControl.JS_Resize(video_w, video_h); // 初始化后resize一次，规避firefox下首次显示窗口后插件窗口未与DIV窗口重合问题
+            if (callback) {
+              callback()
+            }
+          });
+      });
+    },
+    //获取公钥
+    getPubKey(callback) {
+      oWebControl
+        .JS_RequestInterface({
+          funcName: "getRSAPubKey",
+          argument: JSON.stringify({
+            keyLength: 1024,
+          }),
+        })
+        .then(function (oData) {
+          console.log(oData);
+          if (oData.responseMsg.data) {
+            pubKey = oData.responseMsg.data;
+            callback();
+          }
+        });
+    },
+    //RSA加密
+    setEncrypt(value) {
+      var encrypt = new JSEncrypt();
+      encrypt.setPublicKey(pubKey);
+      return encrypt.encrypt(value);
+    },
+    setCloseDialog() {
+      this.$emit("update:show", false);
+      oWebControl.JS_RequestInterface({
+        funcName: "stopAllPreview",
+      });
+      if (oWebControl) {
+        oWebControl.JS_HideWnd(); // 先让窗口隐藏，规避可能的插件窗口滞后于浏览器消失问题
+        oWebControl.JS_Disconnect().then(
+          function () {
+            // 断开与插件服务连接成功
+            // console.log(`1----------------`)
+          },
+          function () {
+            // 断开与插件服务连接失败
+            // console.log(`2----------------`)
+          }
+        );
+      }
+      oWebControl = null;
+    },
+  },
+  beforeDestroy() {
+    if (this.routeName != 'index') {
+      return;
+    };
+    if (oWebControl) {
+      oWebControl.JS_HideWnd(); // 先让窗口隐藏，规避可能的插件窗口滞后于浏览器消失问题
+      oWebControl.JS_Disconnect().then(
+        function () {
+          // 断开与插件服务连接成功
+        },
+        function () {
+          // 断开与插件服务连接失败
+        }
+      );
+      oWebControl = null;
+    }
+  },
+};
+</script>
+
+<style>
+.type_popper.el-select-dropdown.el-popper {
+  top: 10px !important;
+}
+
+
+.type_popper.el-select-dropdown.el-popper .popper__arrow {
+  top: 102% !important;
+  transform: rotate(180deg);
+}
+</style>
+
+<style scoped lang="scss">
+.xVideoDia::v-deep.el-dialog__wrapper {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+
+  .el-dialog {
+    background-color: rgba(255, 255, 255, 0);
+    background-image: url('../../assets/images/v1.6_home/video_kuang.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    .el-dialog__header {
+      // height: 0;
+      // padding: 0;
+      padding-top: 30px;
+      padding-bottom: 0;
+
+      .header-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .title-text {
+          font-size: 16px;
+          color: #FFFFFF;
+          font-weight: bold;
+        }
+
+        .title-close {
+          border-radius: 50%;
+          border: 1px solid #2F7EF5;
+          color: #2F7EF5;
+          padding: 0 5px;
+          text-align: center;
+          cursor: pointer;
+        }
+      }
+
+
+    }
+
+    .el-dialog__body {
+      padding: 10px 20px;
+      color: #a8c0e1;
+
+      .title_info {
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .left {
+          display: flex;
+          align-items: center;
+        }
+
+        .right {
+          border-radius: 999px;
+          background-image: url('../../assets/images/v1.6_home/type_name.png');
+          background-size: 100% 100%;
+          background-repeat: no-repeat;
+          padding: 4px 12px;
+          font-size: 12px;
+          height: 24px;
+        }
+      }
+
+      .el_body_content {
+        .dialog_title {
+          display: flex;
+          justify-content: space-between;
+          font-size: 16px;
+          border-bottom: 1px solid rgba(255, 255, 255, .2);
+          padding-bottom: 8px;
+
+
+        }
+
+        .item_list {
+          display: flex;
+          align-items: center;
+          padding: 15px;
+          font-size: 15px;
+
+          .item_right {
+            flex: 1;
+            margin-left: 8px;
+            color: #d3d6da;
+            font-weight: 500;
+          }
+        }
+      }
+
+      .el-input__inner {
+        background-color: #0d336a;
+        color: #fff;
+        border-color: rgba(47, 126, 245, 1);
+
+        &::placeholder {
+          color: #fff;
+        }
+      }
+    }
+
+    .el-dialog__footer {
+      display: flex;
+      justify-content: center;
+
+      .dialog-footer {
+        display: flex;
+
+        .dialog-footer_btn {
+          color: #fff;
+          border-radius: 999px;
+          padding: 3px 15px;
+          border: 3px solid #1c53a2;
+          cursor: pointer;
+        }
+
+        .black_btn {
+          margin-right: 8px;
+        }
+      }
+
+    }
+  }
+
+}
+
+.container {
+
+  .playWnd {
+    margin: 0;
+    width: 900px;
+    height: 600px;
+
+  }
+}
+</style>
