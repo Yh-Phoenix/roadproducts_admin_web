@@ -176,7 +176,7 @@
                 <span style="color: #999999;cursor: pointer;"
                   v-if="row.code == 'new_hftzd_list' && ruleForm.isMaintainSystem">已推送</span>
                 <!-- 验收单 -->
-                <span @click="pushWorkOrder(row.code)" style="color: #087cd4;cursor: pointer;"
+                <span @click="pushWorkOrder(row.code)" :style="{color:ruleForm.constructionStatus ==2 ?'#087cd4':'#999999'} " class="pointor"
                   v-if="row.code == 'new_hfysd_list' && !ruleForm.isMaintainSystemAcceptance">推送</span>
                 <span style="color: #999999;cursor: pointer;"
                   v-if="row.code == 'new_hfysd_list' && ruleForm.isMaintainSystemAcceptance">已推送</span>
@@ -439,6 +439,7 @@ export default {
         {
           code: "new_hftzd_list",
           label: "高速公路恢复通知单",
+          label1:'(务必在线编辑)',
           state: 0,
           // 是否缴费
           isRecover: true,
@@ -580,7 +581,7 @@ export default {
         // if(this.ruleForm.compensationMethod == 1 && this.ruleForm.constructionStatus!= 2){
         //   arr = this.documentList.filter(t => t.code != 'new_hfysd' && t.compensationMethodChild != 2)
         // }else{
-        arr = this.documentList.filter(t => t.compensationMethodChild != 2)
+        arr = this.documentList.filter(t => t.compensationMethodChild != 2 && t.code !='new_hfysd_list')
         // }
       }
       // // 缴费的施工未完成过滤恢复验收单
@@ -736,8 +737,10 @@ export default {
     async getDocData() {
       // 这个接口请求回来的字段是不带 new_ 的  请求的是在线编辑数据
       let res = await getAllDocData(this.$route.query.id)
-      console.log(res.data);
-      
+      // 如果填报了通知单显示验收单
+      if(res.data && res.data.hftzdList && (this.ruleForm.isRecover == 0 || this.ruleForm.isRecover == 1)){
+          this.currentDocList= this.documentList.filter(t => t.compensationMethodChild != 2 )
+      }
       for (let key2 in res.data) {
 
         if (res.data[key2]) {
@@ -749,7 +752,7 @@ export default {
             if (t.code == 'new_hfysd_list' && res.data.hfysdList && res.data.hfysdList[0].squadronLeaderId) {
               t.state = 1;
             }
-              if (t.code == 'new_hftzd_list' && res.data.hftzdList && res.data.hftzdList[0].areaId) {
+              if (t.code == 'new_hftzd_list' && res.data.hftzdList ) {
               t.state = 1;
             }
           });
@@ -768,6 +771,7 @@ export default {
         }
       }
       if (e == 'new_hfysd_list') {
+        if(this.ruleForm.constructionStatus !=2) return
         try {
           const res = await pushYsdNotice({ id: this.ruleForm.id })
           this.$message.success('推送成功')
@@ -862,6 +866,10 @@ export default {
       }
       // 这个接口请求回来的字段是不带 new_ 的  请求的是在线编辑数据
       let res = await getAllDocData(this.$route.query.id);
+           // 如果填报了通知单显示验收单
+      if(res.data && res.data.hftzdList && (this.ruleForm.isRecover == 0 || this.ruleForm.isRecover == 1)){
+          this.currentDocList= this.documentList.filter(t => t.compensationMethodChild != 2 )
+      }
       for (let key2 in res.data) {
         if (res.data[key2]) {
           // 处理赔补偿文书状态
@@ -872,7 +880,7 @@ export default {
             if (t.code == 'new_hfysd_list' && res.data.hfysdList && res.data.hfysdList[0].squadronLeaderId) {
               t.state = 1;
             }
-            if (t.code == 'new_hftzd_list' && res.data.hftzdList && res.data.hftzdList[0].areaId) {
+            if (t.code == 'new_hftzd_list' && res.data.hftzdList ) {
               t.state = 1;
             }
           });
@@ -1010,6 +1018,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.pointor{
+  cursor: pointer;
+}
 .push_notifications_btn {
   position: fixed;
   right: 20px;

@@ -1640,7 +1640,7 @@ export default {
                             t.state = 1;
                              t.isShow = true
                         }
-                        if (t.code == 'new_hftzd_list' && res.data.hftzdList && res.data.hftzdList[0].sdrId) {
+                        if (t.code == 'new_hftzd_list' && res.data.hftzdList ) {
                             t.state = 1;
                              t.isShow = true
                         }
