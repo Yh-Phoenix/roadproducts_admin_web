@@ -171,8 +171,7 @@
                     </el-col>
                     <el-col :span="12">
                         <el-form-item label="是否具备自动飞行功能" prop="autoFlightCapability">
-                            <el-select v-model="form.autoFlightCapability" placeholder="请选择是否具备自动飞行功能"
-                                style="width: 100%;">
+                            <el-select v-model="form.autoFlightCapability" placeholder="请选择是否具备自动飞行功能" style="width: 100%;">
                                 <el-option label="否" :value="0"></el-option>
                                 <el-option label="是" :value="1"></el-option>
                             </el-select>
@@ -223,7 +222,7 @@
 
 <script>
 import {
-    droneList,
+    droneMachineList,
     getDroneDetail,
     addDrone,
     changeDrone,
@@ -412,11 +411,10 @@ export default {
         };
     },
     async created() {
-        console.log(this.$route.query);
-        if(this.$route.query.companyId){
+        if (this.$route.query.companyId) {
             this.formInline.companyId = Number(this.$route.query.companyId)
         }
-        if(this.$route.query.orgId){
+        if (this.$route.query.orgId) {
             this.formInline.orgId = Number(this.$route.query.orgId)
         }
         this.getData();
@@ -578,7 +576,7 @@ export default {
                 pageNum: this.table.page.currentPage,
                 pageSize: this.table.page.pageSize,
             };
-            const res = await droneList(param);
+            const res = await droneMachineList(param);
             this.table.datas = res.rows;
             this.table.page.total = res.total;
             this.table.loading = false;

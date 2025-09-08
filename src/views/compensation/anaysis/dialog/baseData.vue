@@ -89,13 +89,13 @@
                         </el-table-column>
                     </el-table-column>
                     <el-table-column label="赔付情况" align="center">
-                        <el-table-column prop="totalAmount" label="路产损失总金额 (万元)" align="center">
+                        <el-table-column prop="totalAmount" label="路产损失总金额 (元)" align="center">
                         </el-table-column>
-                        <el-table-column prop="ysAmount" label="应收总金额 (万元)" align="center">
+                        <el-table-column prop="ysAmount" label="应收总金额 (元)" align="center">
                         </el-table-column>
-                        <el-table-column prop="ssAmount" label="已赔付总金额 (万元)" align="center">
+                        <el-table-column prop="ssAmount" label="已赔付总金额 (元)" align="center">
                         </el-table-column>
-                        <el-table-column prop="wsAmount" label="未收赔付总金额 (万元)" align="center">
+                        <el-table-column prop="wsAmount" label="未收赔付总金额 (元)" align="center">
                         </el-table-column>
                         <el-table-column prop="pfRate" label="赔付率 (%)" align="center">
                         </el-table-column>
