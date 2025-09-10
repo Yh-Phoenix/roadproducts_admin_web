@@ -271,7 +271,7 @@
 
         <!-- 新增调度任务弹窗 -->
          <el-dialog class="orders_dialog" :visible.sync="addDialog" :title="'新增调度任务'">
-            <AddDispatch/>
+            <AddDispatch  @close="closeDialog" />
          </el-dialog>
     </div>
 </template>
@@ -541,6 +541,7 @@ export default {
         closeDialog(isSub) {
             this.processOrdersDialog = false
             this.addOrdersDialog = false
+            this.addDialog = false
             if (isSub) {
                 this.getData()
             }

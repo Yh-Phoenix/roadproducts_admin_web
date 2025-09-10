@@ -12,7 +12,7 @@
                         },
                     ]">
                         <el-select v-model="formInline.sectionId" clearable placeholder="请选择" @change="roadChange">
-                            <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc"
+                            <el-option v-for="item in roadList" :key="item.id" :label="item.roadDesc+'('+item.startEndPointName+')'"
                                 :value="item.id"></el-option>
                         </el-select>
                     </el-form-item>
@@ -174,7 +174,7 @@
 
                     </el-form-item>
                 </el-col>
-                <el-col :span="12">
+                <!-- <el-col :span="12">
                     <el-form-item label="通知路网单位 " :prop="'roadOrgDesc'" :rules="[
                         {
                             required: true,
@@ -182,13 +182,13 @@
                             trigger: 'change',
                         },
                     ]">
-                        <!-- <el-input v-model="formInline.note"></el-input> -->
+                       
                                  <el-cascader placeholder="通知路网单位"
                             v-model="formInline.roadOrgDesc" popper-class="cascader" ref="cascader"
                             :options="orgList" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
                             expand-trigger="hover"></el-cascader>
                     </el-form-item>
-                </el-col>
+                </el-col> -->
             </el-row>
 
 
@@ -333,10 +333,10 @@ export default {
                 return {};
             },
         },
-        // 关闭页面
-        close: {
-            type: Function
-        }
+        // // 关闭页面
+        // close: {
+        //     type: Function
+        // }
     },
     watch: {},
 
@@ -387,7 +387,6 @@ export default {
 
     mounted() {
          this.userInfo = this.$store.state.user.userInfo
-         console.log(this.userInfo,'@');
          
         this.init()
     },
@@ -443,22 +442,33 @@ export default {
         resetForm(formName) {
             this.$refs[formName].resetFields();
             this.formInline = {
-                // 是否延后
-                isDelayed: '0',
-                // 是否有可用资源 true=有可用资源 false=无可用资源
-                isAvailable: '1',
-                // 救援类型 1-自主救援、2-社会救援
-                rescueType: '1',
-                // 清障人员和车辆信息
-                clearanceResourceList: [
+                callPolice:null,//报警人姓名
+                policePhone:null,//报警人电话
+                incomingCallDate:null,//来电时间
+                // 清障单位
+                rescueOrgDesc: null,
+                roadOrgDesc:null,
+                roadSectionType: null,
+                sectionId: null,
+                direction:null,
+                subRoadDesc:null,//所属互通
+                rampCode:null,//匝道编号
+                roadDirectionDesc:null,//匝道名称
+                locationKm:null,
+                locationM:null,
+                rescueVehicleList: [
                     {
-                        clearanceVehicle: undefined,
-                        clearanceDriverId: undefined,
-                        clearanceDriver: undefined,
-                        clearancePerson: undefined,
-                        id: Date.now(),
+                        rescuedName: '',
+                        rescuedPhone: '',
+                        rescuedWreckerNumber: '',
+                        vehicleType: '',
+                        vehicleTypeName: '',
+                        isLoad: null,
+                        isPourGoods: null,
+                        rescueRequirements: null,
+                          id: Date.now(),
                     }
-                ]
+                ],
             }
 
         },
@@ -466,7 +476,7 @@ export default {
         // 关闭弹窗
         handlerClose() {
             this.resetForm('formInline')
-            this.$emit('close');
+            this.$emit('close',true);
         },
 
         // 提交
@@ -476,12 +486,14 @@ export default {
 
                     let params = { ...this.formInline }
                     this.loading = true
-                    params.orgIdList = [params.rescueOrgDesc,params.roadOrgDesc]
+                    // params.orgIdList = [params.rescueOrgDesc,params.roadOrgDesc]
+                    params.orgIdList = [params.rescueOrgDesc]
                     params.incomingCallDate = moment(new Date()).format('yyyy-MM-DD HH:mm:ss')
                     params.clearanceTypeDesc  = '事故'
                     params.clearanceType  = '1'
                     params.company = this.userInfo.companyName
                     params.companyId = this.userInfo.companyId
+                    params.sourceId = '6'
                     delete params.rescueOrgDesc
                     delete params.roadOrgDesc
                     params.rescueVehicleList.forEach((i)=>{
@@ -522,6 +534,7 @@ export default {
         async init() {
             // 查询主线路段数据
             const roadRes = await getMainRoadInfoList({})
+            console.log(roadRes);
             this.roadList = roadRes.rows
             // 查询字典中位置类型数据
             const locationTypeRes = await getDictList({ dictType: 'accident_location_type' })
