@@ -27,11 +27,12 @@
                     </div>
                     <el-row>
                         <el-col :span="6">
-                            <el-form-item class="w_200" label="事件编号" :prop="`list[${index}].baseData.protocolNumber`" :rules="{
+                            <!-- <el-form-item class="w_200" label="事件编号" :prop="`list[${index}].baseData.protocolNumber`" :rules="{
                                         required:true,
                                         message: '不能为空',
                                         trigger: 'blur',
-                                    }">
+                                    }"> -->
+                                    <el-form-item class="w_200" label="事件编号">
                                 <el-input @input="$forceUpdate()" v-model="item.baseData.protocolNumber"
                                     placeholder="请输入内容"></el-input>
                             </el-form-item>

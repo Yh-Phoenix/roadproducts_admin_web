@@ -2,9 +2,9 @@
 <template>
     <div class="app-container">
         <div class="params" style="display: flex;justify-content: space-between;margin-bottom: 10px;">
-            <el-form :inline="true" ref="ruleForm" :model="formInline">
+            <el-form :inline="true" ref="ruleForm" :model="formInline" style="width: 70%;">
                 <el-row>
-                    <el-col :span="3">
+                    <el-col :span="4">
                         <el-form-item label="" prop="companyId">
                             <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称"
                                 @change="deptTreeChange">
@@ -13,7 +13,7 @@
                             </el-select>
                         </el-form-item>
                     </el-col>
-                    <el-col :span="3">
+                    <el-col :span="4">
                         <el-form-item label="" prop="orgId">
                             <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey"
                                 :options="orgList" @change="handleChange" :props="{ value: 'id' }"
@@ -117,7 +117,6 @@ export default {
                 companyId: null,
                 orgId: null,
                 reviewStatus:0
-
             },
             depList: [],
             orgList: [],
@@ -192,22 +191,27 @@ export default {
 
     methods: {
         handleAudit(data) {
-            this.dialogVisible = true
-            // this.$confirm(`是否通过审核?`, "提示", {
-            //     confirmButtonText: "通过",
-            //     cancelButtonText: "不通过",
-            //     type: "warning",
-            // })
-            //     .then(async () => {
-            //        const res = await patrolRateReview({id:data.id,reviewStatus:1})
-            //        this.$message.success('通过审核')
-            //        this.getData();
-            //     })
-            //     .catch(async () => { 
-            //         const res = await patrolRateReview({id:data.id,reviewStatus:2}) 
-            //         this.$message.success('不通过审核')
-            //         this.getData();
-            //     });
+            this.$confirm(`是否通过审核?`, "提示", {
+                distinguishCancelAndClose: true,
+                confirmButtonText: "通过",
+                cancelButtonText: "不通过",
+                type: "warning",
+            })
+                .then(async () => {
+                   const res = await patrolRateReview({id:data.id,reviewStatus:1})
+                   this.$message.success('通过审核')
+                   this.getData();
+                })
+                .catch(async (action) => { 
+                    if(action === 'cancel'){
+                    const res = await patrolRateReview({id:data.id,reviewStatus:2}) 
+                    this.$message.success('不通过审核')
+                    this.getData();
+                    }else{
+                        return
+                    }
+          
+                });
         },
         // 部门级联选择器
         handleChange(ids) {
@@ -269,7 +273,6 @@ export default {
             };
             const res = await patrolRatePendingReview(param);
             this.table.datas = res.rows;
-            // this.table.datas = [1];
             this.table.page.total = res.total;
             this.table.loading = false;
         },
