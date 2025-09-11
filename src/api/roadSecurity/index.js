@@ -234,6 +234,33 @@ export function auditRecord(data){
   })
 }
 
+// 巡查率提交
+export function patrolRateSubmit(data){
+  return request({
+    url: `/statistics/xc/patrolRateSubmit`,
+    method: 'post',
+    data
+  })
+}
+
+// 巡查率审核列表
+export function patrolRatePendingReview(data){
+  return request({
+    url: `/statistics/xc/patrolRatePendingReview`,
+    method: 'post',
+    data
+  })
+}
+
+// 巡查率审核
+export function patrolRateReview(data){
+  return request({
+    url: `/statistics/xc/patrolRateReview`,
+    method: 'post',
+    data
+  })
+}
+
 
 
 

@@ -170,6 +170,9 @@
               <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
             </el-col>
             <el-col :span="3">
+              <el-button type="primary" @click="openRatio(true)">巡查率提交</el-button>
+            </el-col>
+            <el-col :span="3">
               <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
             </el-col>
           </el-row>
@@ -278,6 +281,7 @@
       <AbnormalDetail></AbnormalDetail>
     </div>
     <recordDialog :show="addRecordDialog" :mendData="mendDataObj" @updateData="changeDialog"></recordDialog>
+    <ratioDialog :show="addRatioDialog"  @updateData="openRatio" v-if="addRatioDialog"></ratioDialog>
   </div>
 </template>
 
@@ -305,8 +309,9 @@ const DispatchPatrol = () => import("./patrolType/dispatchPatrol.vue");
 const MonthReport = () => import("./MonthReport/index.vue");
 const AbnormalDetail = () => import("./abnormalDetail/index.vue")
 const recordDialog = () => import('./recordDialog.vue')
+const ratioDialog = () =>import('./ratioDialog.vue')
 export default {
-  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol, DispatchPatrol, AbnormalDetail, recordDialog },
+  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol, DispatchPatrol, AbnormalDetail, recordDialog,ratioDialog },
   name: 'RoadSecurityQuery',
   watch: {
     '$route.query': {
@@ -370,6 +375,7 @@ export default {
         mendDataAttachList: []
       },//补录材料数据对象
       addRecordDialog: false,
+      addRatioDialog:false,
       isReturnBtn: false,// 是否有回退按钮
       // 是否有添加权限 如果有就显示专项巡查 机动巡查
       hasAddAuthority: false,
@@ -660,6 +666,9 @@ export default {
     }
   },
   methods: {
+    openRatio(value){
+      this.addRatioDialog = value
+    },
     changeDialog(value) {
       this.addRecordDialog = value
       this.getData()
