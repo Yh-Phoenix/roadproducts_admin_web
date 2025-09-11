@@ -257,7 +257,7 @@ export default {
 
   created() {
     if (this.$route.query.companyId) {
-      this.formInline.companyId = Number(this.$route.query.companyId)
+      this.formInline.companyId = this.$route.query.companyId
       // this.setInput('附属设施')
       this.setZDID(this.$route.query.companyId)
     }
@@ -513,7 +513,9 @@ export default {
       const res2 = await getDictList({ dictType: "road_main_line_level" });
       this.stateList = res2.rows;
       const res1 = await getDeptListByUser()
-      // console.log(res1.data)
+      res1.data.forEach((item)=>{
+        item.deptId = item.deptId.toString()
+      })
       this.depList = res1.data;
     },
   },

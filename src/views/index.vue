@@ -87,8 +87,7 @@
                         <div class="road-top" id="kuang">
                             <div class="roadTop_one">
                                 <span class="roadTop_span">签发任务总次数</span>
-                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;"
-                                    @click="tableDialog('xc')">
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
                                     {{ roadData.totalCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -104,8 +103,7 @@
                             </div>
                             <div class="roadTop_one roadTop_two">
                                 <span class="roadTop_span">已完成次数</span>
-                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;"
-                                    @click="tableDialog('xc')">
+                                <p class="roadTop_p" id="home_num_font" style="cursor: pointer;" @click="tableDialog('xc')">
                                     {{ roadData.completedCnt | formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
@@ -162,7 +160,7 @@
                             <div class="p_list">
                                 <p class="first-p">完成总里程（公里）</p>
                                 <p class="second-p" style="cursor: pointer;" @click="tableDialog('xc')">{{
-                roadData.completedMile | formatNum }} <span class="first-p">公里</span>
+                                    roadData.completedMile | formatNum }} <span class="first-p">公里</span>
                                 </p>
                             </div>
                         </div>
@@ -190,7 +188,7 @@
                                 <span class="clearTop_span">总次数(次)</span>
                                 <!-- @click="tableDialog('qz', '总次数(次)')" -->
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;">{{
-                qzData.totalCnt | formatNum }}</p>
+                                    qzData.totalCnt | formatNum }}</p>
                                 <!-- <div style="background-color: #FFF6F6;color: #FF2E2E;" class="clearTop-div">同比：{{
                                     qzData.cntYoy }}% <i class="el-icon-top"></i></div> -->
 
@@ -211,7 +209,7 @@
                                 <span class="clearTop_span">总金额(元)</span>
                                 <!--  @click="tableDialog('qz', '总金额(元)')" -->
                                 <p class="clearTop_p" id="home_num_font" style="cursor: pointer;">{{ qzData.totalAmt |
-                formatNum }}</p>
+                                    formatNum }}</p>
                                 <!-- <div class="roadTop_div">
                                     <span class="roadTop_p2_tb">
                                         同比：
@@ -243,7 +241,7 @@
                                         <span>10分钟出发率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within10MinutesSetOut ?
-                qzData.within10MinutesSetOut * 1 : 0 }}</span>%
+                                                qzData.within10MinutesSetOut * 1 : 0 }}</span>%
                                         </div>
                                     </div>
 
@@ -284,7 +282,7 @@
                                         <span>40分钟到达率</span>
                                         <div class="rate_percentage">
                                             <span id="home_num_font">{{ qzData.within30To40MinutesReach ?
-                qzData.within30To40MinutesReach * 1 : 0 }}</span>%
+                                                qzData.within30To40MinutesReach * 1 : 0 }}</span>%
                                         </div>
                                     </div>
 
@@ -322,10 +320,10 @@
 
 
                     <div class="tip-road" id="kuang">在线巡查车辆：<p class="tip-p" id="home_num_font">{{ roadNum
-                || 0 }}</p>辆
+                        || 0 }}</p>辆
                     </div>
                     <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum
-                || 0 }}</p>辆
+                        || 0 }}</p>辆
                     </div>
                     <!-- <div class="tip-select tip-road" v-if='isPower' id="kuang" style="padding: 0 10px;">
                         <el-select v-model="companyId" placeholder="请选择公司" popper-class="home_cascader1"
@@ -529,7 +527,7 @@
                                         <!-- <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
                                             }}</span>% -->
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.completionRate
-                                            }}</span>%
+                                        }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#43eeec" class="circle2"
@@ -550,7 +548,7 @@
                                     <span class="rate_text">赔付率</span>
                                     <div class="progress_div">
                                         <span id="home_num_font" class="progress_div_span">{{ newPbcData.claimRate
-                                            }}</span>%
+                                        }}</span>%
                                     </div>
                                 </div>
                                 <el-progress color="#f4c157" class="circle2"
@@ -704,8 +702,7 @@
                                 <span>车辆维护详情</span>
                             </div>
                             <div class="right">
-                                <i style="cursor: pointer;" @click="sendDialogVisible = false"
-                                    class="el-icon-close"></i>
+                                <i style="cursor: pointer;" @click="sendDialogVisible = false" class="el-icon-close"></i>
                             </div>
                         </div>
 
@@ -724,8 +721,8 @@
                             </div>
                             <div class="item_right">
                                 <el-select v-model="maintenanceType" placeholder="请选择维护类型" clearable>
-                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value"
-                                        :label="dict.label" :value="dict.label" />
+                                    <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
+                                        :value="dict.label" />
                                 </el-select>
                             </div>
                         </div>
@@ -1204,10 +1201,10 @@ export default {
             // 是admin才可以选公司
 
             let isJt = false
-                        // 判断是否是集团账号
+            // 判断是否是集团账号
             // let isJt = this.$store.getters.userInfo.roleKey.split(',').includes('jtld') || this.$store.getters.userInfo.roleKey.split(',').includes('jyxjtld')
-            this.$store.getters.userInfo.roles.map(t=>{
-                if (['jtld','jyxjtld'].includes(t.roleKey)) {
+            this.$store.getters.userInfo.roles.map(t => {
+                if (['jtld', 'jyxjtld'].includes(t.roleKey)) {
                     isJt = true
                 }
             })
@@ -1221,7 +1218,7 @@ export default {
                 this.mapOnload({
                     center: [111.8, 37.21],
                     zoom: 9.4,
-                    citys: ['汾阳市','平遥市','介休市','孝义市'],
+                    citys: ['汾阳市', '平遥县', '介休市', '孝义市'],
                     id: 1
                 })
             } else {
@@ -1241,7 +1238,7 @@ export default {
                 this.mapOnload({
                     center: [112.7330, 38.4176],
                     zoom: 8,
-                    citys: ['汾阳市','平遥市','介休市','孝义市'],
+                    citys: ['汾阳市', '平遥县', '介休市', '孝义市'],
                     id: 1
                 })
             } else {
@@ -1344,25 +1341,10 @@ export default {
             let that = this
             let totalHotel = []
             let totalArr = []
-
             citys.forEach(function (city, index) {
                 district.search(city, function (status, result) {
                     var bounds = result.districtList[0].boundaries;
                     let cityBoundaryData = result.districtList[0].districtList;     // 市级边界数据数组
-                    //添加高度面
-                    // var object3Dlayer = new AMap.Object3DLayer({ zIndex: 141, });
-                    // map.add(object3Dlayer)
-                    // var height = 15000; 
-                    // var color = 'red';//rgba
-                    // var wall = new AMap.Object3D.Wall({
-                    //     path: bounds,
-                    //     height: height,
-                    //     color: color,
-                    // });
-                    // wall.transparent = true
-                    // object3Dlayer.add(wall)
-
-
                     //那遥远的四个点在这
                     let outer = [
                         new AMap.LngLat(-360, 90, true),
@@ -1392,31 +1374,29 @@ export default {
                             polygon2.setPath(pathArray)
                             polygon2.setMap(map);
 
-                            cityBoundaryData?.map((cityData) => {
-                                let y = cityData.name == '晋中市' ? 10 : 0
-                                // // 添加市名标签
-                                // var cityName = new AMap.Text({
-                                //     text: cityData.name,  // 市名
-                                //     position: cityData.center,  // 标签位置为市级行政区中心点
-                                //     offset: new AMap.Pixel(0, y),  // 偏移量使标签显示在多边形上方
-                                //     style: {
-                                //         color: '#fff',
-                                //         fontSize: 10,
-                                //         backgroundColor: 'rgba(255,255,255,0)',
-                                //         border: 'none',
-                                //         // zIndex: 11,
-                                //         padding: 0,
-
-                                //     }
-                                // });
-                                // cityName.setMap(map);
-                            })
 
 
                         }, 0)
                         // 监听地图移动事件，限制视角在山西省内
                         // that.lockMapBounds(map)
                     }
+                    let y = 0
+                    // 添加市名标签
+                    var cityName = new AMap.Text({
+                        text: result.districtList[0].name,  // 市名
+                        position: result.districtList[0].center,  // 标签位置为市级行政区中心点
+                        offset: new AMap.Pixel(0, y),  // 偏移量使标签显示在多边形上方
+                        style: {
+                            color: '#fff',
+                            fontSize: 10,
+                            backgroundColor: 'rgba(255,255,255,0)',
+                            border: 'none',
+                            // zIndex: 11,
+                            padding: 0,
+
+                        }
+                    });
+                    cityName.setMap(map);
                 });
             })
 
