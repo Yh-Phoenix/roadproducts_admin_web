@@ -2,11 +2,11 @@
   <div class="login">
     <div class="login_title">
       <div class="login_logo">
-        <img class="login_logo" src="@/assets/images/logo.png" alt="" />
+        <img class="login_logo" src="@/assets/images/logo.jpg" alt="" />
       </div>
       <div class="title">
-        <span class="top">高速公路路产保护管理系统</span>
-        <span class="bottom">Shanxi Expressway Production Protection System</span>
+        <span class="top">汾平高速公路路产保护管理系统</span>
+        <span class="bottom">Fenping Expressway Production Protection System</span>
       </div>
     </div>
     <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form">

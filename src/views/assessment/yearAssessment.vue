@@ -31,7 +31,7 @@
             </el-row>
         </div>
 
-        <section>
+        <!-- <section>
             <div class="title">集团</div>
             <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
                 :columns="columns" :data="table.datas" class="mytable-scrollbar">
@@ -42,7 +42,7 @@
                     </el-row>
                 </template>
             </vxe-grid>
-        </section>
+        </section> -->
         <section>
             <div class="title">各单位考核统计</div>
             <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"

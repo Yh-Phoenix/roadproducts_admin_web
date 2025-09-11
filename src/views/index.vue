@@ -327,14 +327,14 @@
                     <div class="tip-road tip-clear" id="kuang">在线清障车辆：<p class="tip-p" id="home_num_font">{{ clearNum
                 || 0 }}</p>辆
                     </div>
-                    <div class="tip-select tip-road" v-if='isPower' id="kuang" style="padding: 0 10px;">
+                    <!-- <div class="tip-select tip-road" v-if='isPower' id="kuang" style="padding: 0 10px;">
                         <el-select v-model="companyId" placeholder="请选择公司" popper-class="home_cascader1"
                             @change='changeComapny' clearable>
                             <el-option v-for="item in companyList" :key="item.deptId" :label="item.deptName"
                                 :value="item.deptId">
                             </el-option>
                         </el-select>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="btn_x" @click="toLaneRouteMap()">
                     查看进行中工单
@@ -1218,7 +1218,12 @@ export default {
                     this.cascaderKey = 0
                     this.DWList = res.data
                 })
-                this.mapOnload(null)
+                this.mapOnload({
+                    center: [111.8, 37.21],
+                    zoom: 9.4,
+                    citys: ['汾阳市','平遥市','介休市','孝义市'],
+                    id: 1
+                })
             } else {
                 // 公司账号直接显示本公司的地图
                 this.changeComapny(this.$store.getters.userInfo.companyId)
@@ -1233,7 +1238,12 @@ export default {
         changeComapny(e) {
             let obj = Arrmap.find(i => i.id == e)
             if (!obj) {
-                this.mapOnload(null)
+                this.mapOnload({
+                    center: [112.7330, 38.4176],
+                    zoom: 8,
+                    citys: ['汾阳市','平遥市','介休市','孝义市'],
+                    id: 1
+                })
             } else {
                 this.mapOnload({
                     center: obj.center,
@@ -1385,21 +1395,21 @@ export default {
                             cityBoundaryData?.map((cityData) => {
                                 let y = cityData.name == '晋中市' ? 10 : 0
                                 // // 添加市名标签
-                                var cityName = new AMap.Text({
-                                    text: cityData.name,  // 市名
-                                    position: cityData.center,  // 标签位置为市级行政区中心点
-                                    offset: new AMap.Pixel(0, y),  // 偏移量使标签显示在多边形上方
-                                    style: {
-                                        color: '#fff',
-                                        fontSize: 10,
-                                        backgroundColor: 'rgba(255,255,255,0)',
-                                        border: 'none',
-                                        // zIndex: 11,
-                                        padding: 0,
+                                // var cityName = new AMap.Text({
+                                //     text: cityData.name,  // 市名
+                                //     position: cityData.center,  // 标签位置为市级行政区中心点
+                                //     offset: new AMap.Pixel(0, y),  // 偏移量使标签显示在多边形上方
+                                //     style: {
+                                //         color: '#fff',
+                                //         fontSize: 10,
+                                //         backgroundColor: 'rgba(255,255,255,0)',
+                                //         border: 'none',
+                                //         // zIndex: 11,
+                                //         padding: 0,
 
-                                    }
-                                });
-                                cityName.setMap(map);
+                                //     }
+                                // });
+                                // cityName.setMap(map);
                             })
 
 
