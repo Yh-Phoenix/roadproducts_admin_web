@@ -1215,17 +1215,12 @@ export default {
                     this.cascaderKey = 0
                     this.DWList = res.data
                 })
-                this.mapOnload({
+            } 
+            this.mapOnload({
                     center: [111.8, 37.21],
                     zoom: 9.4,
                     citys: ['汾阳市', '平遥县', '介休市', '孝义市'],
-                    id: 1
                 })
-            } else {
-                // 公司账号直接显示本公司的地图
-                this.changeComapny(this.$store.getters.userInfo.companyId)
-            }
-
         },
 
         //清除地图的公司选择
@@ -1234,21 +1229,11 @@ export default {
         // },
         changeComapny(e) {
             let obj = Arrmap.find(i => i.id == e)
-            if (!obj) {
                 this.mapOnload({
                     center: [112.7330, 38.4176],
                     zoom: 8,
                     citys: ['汾阳市', '平遥县', '介休市', '孝义市'],
-                    id: 1
-                })
-            } else {
-                this.mapOnload({
-                    center: obj.center,
-                    zoom: 8,
-                    citys: obj.city,
-                    id: obj.id
-                })
-            }
+                }) 
         },
         //地图的onload方法
         mapOnload(mapObj) {
