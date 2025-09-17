@@ -143,7 +143,7 @@ export const initWebSocket = (host = '') => {
 
 
     // 开发环境没有域名了 暂时改成ws协议
-    let currentOrigin2 = process.env.NODE_ENV == 'development' ? 'ws://1.71.13.234:1181' : location.origin.replace(/https?/g, 'wss')
+    let currentOrigin2 = process.env.NODE_ENV == 'development' ? 'ws://1.71.80.83:1184' : location.origin.replace(/https?/g, 'wss')
 
     let currentOrigin = sessionStorage.getItem('webSocketUrl')
 

@@ -49,7 +49,7 @@
 
                 <div class="row">
                     <div class="right">
-                        山西交控集团 <div class="border_b">{{ (dataObj && dataObj.baseData && dataObj.baseData.companyName) ||
+                         <div class="border_b">{{ (dataObj && dataObj.baseData && dataObj.baseData.companyName) ||
             '公司' }}</div>
                     </div>
                 </div>

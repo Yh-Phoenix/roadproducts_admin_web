@@ -2,9 +2,9 @@
     <div class="kybg-com">
 
         <div style="margin: 0 auto;width:700px;padding-left: 15px;display: flex;">
-            单位：山西交控集团
+            <!-- 单位：山西交控集团 -->
             <div class="border_b">{{ data && data.baseData && data.baseData.companyName }}</div>
-            公司路网运行保障
+            路网运行保障
             <div class="border_b">{{ data && data.baseData && data.baseData.deptName }}</div>
             队（印章）
         </div>
