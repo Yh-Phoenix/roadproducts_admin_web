@@ -230,14 +230,7 @@
                                 </el-form-item>
                             </el-col>
                             <el-col :span="12">
-                                <el-form-item label="车牌号码 "
-                                    :prop="'rescueVehicleList.' + index + '.rescuedWreckerNumber'" :rules="[
-                                        {
-                                            required: true,
-                                            message: '请输入车牌号码',
-                                            trigger: 'blur',
-                                        },
-                                    ]">
+                                <el-form-item label="车牌号码 ">
                                     <el-input v-model="t.rescuedWreckerNumber"></el-input>
                                 </el-form-item>
                             </el-col>
@@ -258,13 +251,7 @@
                                 </el-form-item>
                             </el-col>
                             <el-col :span="12">
-                                <el-form-item label="有无负载" :prop="'rescueVehicleList.' + index + '.isLoad'" :rules="[
-                                    {
-                                        required: true,
-                                        message: '请选择',
-                                        trigger: 'change',
-                                    },
-                                ]">
+                                <el-form-item label="有无负载" >
                                     <el-radio-group v-model="t.isLoad">
                                         <el-radio label="0">无</el-radio>
                                         <el-radio label="1">有</el-radio>
@@ -272,13 +259,7 @@
                                 </el-form-item>
                             </el-col>
                             <el-col :span="12">
-                                <el-form-item label="有无倒货" :prop="'rescueVehicleList.' + index + '.isPourGoods'" :rules="[
-                                    {
-                                        required: true,
-                                        message: '请选择',
-                                        trigger: 'change',
-                                    },
-                                ]">
+                                <el-form-item label="有无倒货">
                                     <el-radio-group v-model="t.isPourGoods">
                                         <el-radio label="0">无</el-radio>
                                         <el-radio label="1">有</el-radio>
