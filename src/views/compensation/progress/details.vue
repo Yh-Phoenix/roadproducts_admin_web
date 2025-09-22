@@ -64,7 +64,7 @@
                             位置描述： {{ ruleForm.locationDesc }}
                         </span>
                     </el-col>
-                    <el-col :span="6">
+                    <el-col :span="6" v-if="ruleForm.accidentLocationType == 1">
                         桩号： {{ 'K' + ruleForm.accidentLocationKm + '+' + ruleForm.accidentLocationM }}
                     </el-col>
                 </el-row>

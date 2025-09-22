@@ -135,7 +135,7 @@
             <el-input class="w_w" v-model="ruleForm.locationDesc"></el-input>
           </el-form-item>
 
-          <el-form-item label="桩号" prop="accidentLocationKm" >
+          <el-form-item label="桩号" prop="accidentLocationKm"  v-if="ruleForm.accidentLocationType  ==1">
             <div style="display: flex">
               <div class="accident-position">
                 <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px">
@@ -1242,10 +1242,10 @@ export default {
         this.$message.warning("请选择事故位置类型再生成！");
         return false
       }
-      if (!this.ruleForm.accidentLocationKm || !this.ruleForm.accidentLocationM) {
-        this.$message.warning("请输入桩号再生成！");
-        return false
-      }
+      // if (!this.ruleForm.accidentLocationKm || !this.ruleForm.accidentLocationM) {
+      //   this.$message.warning("请输入桩号再生成！");
+      //   return false
+      // }
 
       return true
     },
@@ -1295,6 +1295,10 @@ export default {
 
       switch (this.ruleForm.accidentLocationType) {
         case "1":
+           if (!this.ruleForm.accidentLocationKm || !this.ruleForm.accidentLocationM) {
+        this.$message.warning("请输入桩号再生成！");
+        return false
+      }
           if (!this.ruleForm.accidentDir) {
             this.$message.warning("请选择路段方向再生成！");
             return false;
@@ -1325,7 +1329,7 @@ export default {
           }
           let str2 =
             str +
-            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
+            `${this.ruleForm.locationDesc}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str2);
           break;
         case "3":
@@ -1344,7 +1348,7 @@ export default {
           }
           let str3 =
             str +
-            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
+            `${this.ruleForm.locationDesc}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str3);
           break;
         case "4":
@@ -1354,7 +1358,7 @@ export default {
           }
           let str4 =
             str +
-            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
+            `${this.ruleForm.locationDesc}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str4);
           break;
       }
