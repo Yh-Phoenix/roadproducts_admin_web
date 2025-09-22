@@ -54,13 +54,13 @@
                         <span v-if="ruleForm.accidentLocationType == 1">
                             路段方向： {{ ruleForm.accidentDir }}
                         </span>
-                        <span v-if="ruleForm.accidentLocationType == 2">
+                        <!-- <span v-if="ruleForm.accidentLocationType == 2">
                             匝道名称(方向)： {{ ruleForm.rampDesc }}
                         </span>
                         <span v-if="ruleForm.accidentLocationType == 3">
                             所属连接线： {{ ruleForm.linkDesc }}
-                        </span>
-                        <span v-if="ruleForm.accidentLocationType == 4">
+                        </span> -->
+                        <span v-if="ruleForm.accidentLocationType == 4 || ruleForm.accidentLocationType == 2 || ruleForm.accidentLocationType == 3">
                             位置描述： {{ ruleForm.locationDesc }}
                         </span>
                     </el-col>

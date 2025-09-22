@@ -91,7 +91,7 @@
             </el-select>
           </el-form-item>
           <!-- 互通匝道显示 -->
-          <el-form-item label="所属互通" prop="interflowDesc" v-if="ruleForm.accidentLocationType == 2">
+          <!-- <el-form-item label="所属互通" prop="interflowDesc" v-if="ruleForm.accidentLocationType == 2">
             <el-select class="w_w" v-model="ruleForm.interflowDesc" placeholder="请选择" @change="changessht">
               <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.interflowDesc"
                 :value="item.interflowDesc"></el-option>
@@ -121,21 +121,21 @@
                 </el-input>
               </div>
             </el-form-item>
-          </div>
+          </div> -->
 
           <!--连接线显示 -->
-          <el-form-item label="所属连接线" prop="linkDesc" v-if="ruleForm.accidentLocationType == 3">
+          <!-- <el-form-item label="所属连接线" prop="linkDesc" v-if="ruleForm.accidentLocationType == 3">
             <el-select class="w_w" v-model="ruleForm.linkDesc" placeholder="请选择">
               <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.roadDesc"
                 :value="item.roadDesc"></el-option>
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
           <!-- 其他显示 -->
-          <el-form-item label="位置描述" prop="locationDesc" v-if="ruleForm.accidentLocationType == 4">
+          <el-form-item label="位置描述" prop="locationDesc" v-if="ruleForm.accidentLocationType == 4 || ruleForm.accidentLocationType == 2 || ruleForm.accidentLocationType == 3">
             <el-input class="w_w" v-model="ruleForm.locationDesc"></el-input>
           </el-form-item>
 
-          <el-form-item label="桩号" prop="accidentLocationKm" v-if="ruleForm.accidentLocationType != 2">
+          <el-form-item label="桩号" prop="accidentLocationKm" >
             <div style="display: flex">
               <div class="accident-position">
                 <el-input placeholder="公里" v-model="ruleForm.accidentLocationKm" style="width: 200px">
@@ -822,9 +822,9 @@ export default {
 
       const res1 = await getDepartmentList(v);
       this.DWList = res1.data || [];
-
+      const user =  this.$store.state.user
       // 路段获取
-      const res = await getMainRoadInfoList({ companyId: v, pageSize: 500 });
+      const res = await getMainRoadInfoList({ companyId: v, pageSize: 500,orgId: user.dept.deptId });
       res.rows.forEach((e) => {
         e.ldfxList = [
           {
@@ -1001,7 +1001,7 @@ export default {
         orgId = "";
       }
 
-      const res = await getMainRoadInfoList({ pageSize: 500 });
+      const res = await getMainRoadInfoList({ pageSize: 500, orgId });
       res.rows.forEach((e) => {
         e.ldfxList = [
           {
@@ -1305,33 +1305,46 @@ export default {
           this.$set(this.ruleForm, "accidentDesc", str1);
           break;
         case "2":
-          if (!this.ruleForm.interflowDesc || !this.ruleForm.rampCode) {
+          // if (!this.ruleForm.interflowDesc || !this.ruleForm.rampCode) {
+          //   this.$message.warning("请填写好事故情况再生成！");
+          //   return false;
+          // }
+
+          // const rampDesc = this.ruleForm.rampDesc
+          // const rampCode = this.ruleForm.rampCode
+
+
+          // let str2 =
+          //   str +
+          //   `${this.ruleForm.interflowDesc}-${rampDesc}-${rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
+          // this.$set(this.ruleForm, "accidentDesc", str2);
+          // break;
+          if (!this.ruleForm.locationDesc) {
             this.$message.warning("请填写好事故情况再生成！");
             return false;
           }
-          // const rampDesc = this.rampList.filter(
-          //   (e) => e.id == this.ruleForm.rampCode
-          // )[0]?.rampDesc;
-
-          // let rampCode = this.rampList.find(t => { t.id == this.ruleForm.rampCode }) ? this.rampList.find(t => { t.id == this.ruleForm.rampCode }).rampCode : ''
-
-          const rampDesc = this.ruleForm.rampDesc
-          const rampCode = this.ruleForm.rampCode
-
-
           let str2 =
             str +
-            `${this.ruleForm.interflowDesc}-${rampDesc}-${rampCode}K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
+            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str2);
           break;
         case "3":
-          if (!this.ruleForm.linkDesc) {
+          // if (!this.ruleForm.linkDesc) {
+          //   this.$message.warning("请填写好事故情况再生成！");
+          //   return false;
+          // }
+          // let str3 =
+          //   str +
+          //   `${this.ruleForm.linkDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
+          // this.$set(this.ruleForm, "accidentDesc", str3);
+          // break;
+          if (!this.ruleForm.locationDesc) {
             this.$message.warning("请填写好事故情况再生成！");
             return false;
           }
           let str3 =
             str +
-            `${this.ruleForm.linkDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
+            `${this.ruleForm.locationDesc}-K${this.ruleForm.accidentLocationKm}+${this.ruleForm.accidentLocationM}）处发生${sglx.dictLabel}，造成公路路产损坏。`;
           this.$set(this.ruleForm, "accidentDesc", str3);
           break;
         case "4":
