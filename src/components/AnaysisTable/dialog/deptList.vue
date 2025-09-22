@@ -59,6 +59,7 @@ export default {
             obj.deptId = this.ListData.companyId
         }
         obj.timeType = this.selectParam.timeType
+        obj.statDateStr =  this.selectParam.statDateStr
         if (this.selectParam.timeType == 'CUSTOM') {
             obj.beginTime = this.selectParam.beginTime
             obj.endTime = this.selectParam.endTime
@@ -80,6 +81,7 @@ export default {
             
             obj.deptId = e.deptId
             obj.timeType = this.selectParam.timeType
+            obj.statDateStr =  this.selectParam.statDateStr
             if (this.selectParam.timeType == 'CUSTOM') {
                 obj.beginTime = this.selectParam.beginTime
                 obj.endTime = this.selectParam.endTime

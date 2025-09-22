@@ -169,9 +169,9 @@
             <el-col :span="3">
               <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
             </el-col>
-            <el-col :span="3">
+            <!-- <el-col :span="3">
               <el-button type="primary" @click="openRatio(true)">巡查率提交</el-button>
-            </el-col>
+            </el-col> -->
             <el-col :span="3">
               <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
             </el-col>
