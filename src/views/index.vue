@@ -1868,11 +1868,12 @@ export default {
                 this.markers.forEach(function(marker) {
                         marker.setMap(null);
                     });
+                    console.log(this.PLtotalList,'@@@');
                     this.drowPoint(this.PLtotalList)
         },
         //画地图坐标点
         drowPoint(arr){
-            
+            console.log(arr);
                arr.map((e,index) => {
                 if (e.type == 1) {
                     e.imgUrl = require('@/assets/images/v1.6_home/xc_car2.png');
@@ -1920,9 +1921,9 @@ export default {
                 
 
             })
-            this.markers.map((item)=>{
-                item.setMap(this.map)
-            })
+            // this.markers.map((item)=>{
+            //     item.setMap(this.map)
+            // })
         },
 
 
