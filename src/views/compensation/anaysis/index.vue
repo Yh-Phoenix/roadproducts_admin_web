@@ -183,7 +183,7 @@
                 </div>
                 <div class="mileage_right">
                     <div class="c_header">
-                        <HeaderTitle title="各公司路产赔补偿事件办理情况排名"></HeaderTitle>
+                        <HeaderTitle title="汾平路产赔补偿事件办理情况排名"></HeaderTitle>
                         <div class="tabs" style="width: 200px;">
                             <div @click="handleQkpmTabs(1)" :class="['tab', qkpmtabs == 1 ? 'tab_s' : '']">办结率</div>
                             <div @click="handleQkpmTabs(2)" :class="['tab', qkpmtabs == 2 ? 'tab_s' : '']">赔付率</div>

@@ -133,7 +133,7 @@
         </div>
 
         <div class="right">
-          <HeaderTitle :title="'各公司路产赔补偿事件办理情况排名'"></HeaderTitle>
+          <HeaderTitle :title="'汾平路产赔补偿事件办理情况排名'"></HeaderTitle>
           <div class="tab">
             <span v-for="t in tabsList" @click="activeTab = t.id" :key="t.id"
               :class="{ 'tab_active': activeTab == t.id }">{{ t.label }}</span>

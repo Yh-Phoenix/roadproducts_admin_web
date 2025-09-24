@@ -268,7 +268,7 @@ export default {
       isPower: false,
       qzjytabs: 1, //各公司清障救援情况排名 1总次数 2总金额
       companyRank: [],//各公司清障救援情况排名
-      companyName: '各公司清障救援情况排名',
+      companyName: '汾平清障救援情况排名',
       companyRankArr: [],
       companyRankHeader: ['排名', '公司', '工单数(个)'],
       // 清障救援基本情况
@@ -620,7 +620,7 @@ export default {
         this.companyName = `${this.formInline.companyName || ''}清障救援情况排名`
         this.companyRankHeader[1] = '中队'
       } else {
-        this.companyName = '各公司清障救援情况排名'
+        this.companyName = '汾平清障救援情况排名'
         this.companyRankHeader[1] = '公司'
       }
 
