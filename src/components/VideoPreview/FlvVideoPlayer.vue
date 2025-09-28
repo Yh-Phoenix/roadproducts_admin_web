@@ -174,7 +174,7 @@ export default {
       this.loading = true
       let channelCode = undefined
       // 监控平台  监控平台的得先获取通道编号
-      if (this.devicePlatform == 3) {
+      if (this.devicePlatform == 3 || this.devicePlatform == 4) {
         let res2 = await getChannels(plate)
         //         let res2 = {
         //           data:[

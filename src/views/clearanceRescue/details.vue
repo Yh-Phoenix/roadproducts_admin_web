@@ -101,7 +101,7 @@
                       </div>
                     </div>
                   </el-col>
-                  <el-col :span="12" v-if="detailInfo.rescueType != 2">
+                  <el-col :span="12" v-if="detailInfo.rescueType == 1">
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
                         <div class="left">清障人员:</div>
@@ -127,7 +127,7 @@
                       </div>
                     </div>
                   </el-col>
-                  <el-col :span="12" v-if="detailInfo.rescueType != 2">
+                  <el-col :span="12" v-if="detailInfo.rescueType == 1">
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
                         <div class="left">清障车辆:</div>
@@ -153,12 +153,6 @@
                   </el-col>
                 </el-row>
                 <el-row>
-                  <el-col>
-                    <div class="tb_item">
-                      <div class="left">事件描述:</div>
-                      <div class="right">{{ detailInfo.note }}</div>
-                    </div>
-                  </el-col>
                   <el-col :span="12" v-if="detailInfo.rescueType == 2">
                     <div class="tb_list" style="margin-top: 0">
                       <div class="tb_item">
@@ -284,7 +278,7 @@
 
       <!-- 自主救援-清障记事 -->
       <div class="progress"
-        v-if="detailInfo.rescueType != 2 && (!edit || !detailInfo.isDelayedRescue || detailInfo.isDelayedRescue == 0)">
+        v-if="detailInfo.rescueType ==1 && (!edit || !detailInfo.isDelayedRescue || detailInfo.isDelayedRescue == 0)">
         <div class="title">流程进度</div>
         <!-- 基础信息 -->
         <div style="padding: 0 20px 20px 20px;"
@@ -526,6 +520,166 @@
             </el-table-column>
 
 
+
+          </el-table>
+        </div>
+      </div>
+      <!-- 救援协会 -->
+      <div class="progress"
+        v-else-if="detailInfo.rescueType == 3 && (!edit || !detailInfo.isDelayedRescue || detailInfo.isDelayedRescue == 0)">
+        <div class="title">流程进度</div>
+        <!-- 清障记事 -->
+        <div style="padding: 0 20px 20px 20px;">
+          <div class="l_title" style="width: 96px;">清障记事</div>
+          <el-table :data="societyClearRecord" border stripe style="width: 100%;">
+
+            <el-table-column prop="schedulingTaskTime" align="center" label="调度任务创建时间" width="180">
+            </el-table-column>
+            <el-table-column prop="yksTime" align="center" label="出车时间" width="180">
+            </el-table-column>
+            <el-table-column prop="yddTime" align="center" label="到达时间" width="180">
+            </el-table-column>
+            <el-table-column prop="endWorkTime" align="center" label="结束时间" width="180">
+            </el-table-column>
+            <el-table-column prop="consignmentLocation" align="center" label="托运目的地">
+            </el-table-column>
+            <el-table-column prop="trailerMileage" align="center" label="托运里程">
+            </el-table-column>
+            <!-- <el-table-column prop="socialRescueFeeStandard" align="center" label="收费标准">
+            </el-table-column> -->
+            <el-table-column prop="totalCost" align="center" label="清障总额">
+            </el-table-column>
+          </el-table>
+            <el-table :data="societyClearRecord" border stripe style="width: 100%; margin-top: 30px;">
+            <el-table-column align="center" label="作业前照片">
+              <template slot-scope="scope">
+                <div v-if="scope.row.beforePhoto" style="display: flex;justify-content: center;">
+
+                  <div class="table_photo" v-for="(item, index) in scope.row.beforePhoto" :key="index">
+                    <el-image :class="{ 'active_photo': item.isSelect == 1 }" :lazy="true"
+                      style="width: 100px; height: 100px; z-index: 2;" :src="imgUrl + item.fileUrl"
+                      :preview-src-list="[imgUrl + item.fileUrl]">
+                    </el-image>
+
+
+                    <svg @click="selectPhoto2(item, 'beforePhoto', false)" v-if="item.isSelect == 1" t="1710838314961"
+                      class="icon select_icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                      p-id="1712" width="16" height="16">
+                      <path
+                        d="M843.693959 293.609061 425.255869 712.056362 186.145026 472.947566 66.579883 592.504522 425.255869 951.165158 963.260126 413.174204Z"
+                        p-id="1713" fill="#FF2E2E"></path>
+                    </svg>
+
+                    <div class="kuang" @click="selectPhoto2(item, 'beforePhoto', true)">
+
+                    </div>
+
+                  </div>
+
+                </div>
+                <div v-else>-</div>
+              </template>
+            </el-table-column>
+            <el-table-column align="center" label="作业前视频">
+              <template slot-scope="scope">
+                <div v-if="scope.row.beforeVideo">
+                  <video controls v-for="(item, index) in scope.row.beforeVideo" :key="index"
+                    style="width: 150px; height: 100px;margin-left: 10px;">
+                    <source :src="imgUrl + item.fileUrl" type="video/webm" />
+                    <source :src="imgUrl + item.fileUrl" type="video/mp4" />
+                  </video>
+
+                </div>
+                <div v-else>-</div>
+              </template>
+            </el-table-column>
+
+
+            <el-table-column align="center" label="作业完成照片">
+              <template slot-scope="scope">
+                <div v-if="scope.row.afterPhoto" style="display: flex;justify-content: center;">
+
+                  <div class="table_photo" v-for="(item, index) in scope.row.afterPhoto" :key="index">
+                    <el-image :class="{ 'active_photo': item.isSelect == 1 }" :lazy="true"
+                      style="width: 100px; height: 100px; z-index: 2;" :src="imgUrl + item.fileUrl"
+                      :preview-src-list="[imgUrl + item.fileUrl]">
+                    </el-image>
+
+
+                    <svg @click="selectPhoto2(item, 'afterPhoto', false)" v-if="item.isSelect == 1" t="1710838314961"
+                      class="icon select_icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                      p-id="1712" width="16" height="16">
+                      <path
+                        d="M843.693959 293.609061 425.255869 712.056362 186.145026 472.947566 66.579883 592.504522 425.255869 951.165158 963.260126 413.174204Z"
+                        p-id="1713" fill="#FF2E2E"></path>
+                    </svg>
+
+                    <div class="kuang" @click="selectPhoto2(item, 'afterPhoto', true)">
+
+                    </div>
+
+                  </div>
+
+                </div>
+                <div v-else>-</div>
+              </template>
+            </el-table-column>
+            <el-table-column align="center" label="作业完成视频">
+              <template slot-scope="scope">
+                <div v-if="scope.row.afterVideo">
+                  <video controls v-for="(item, index) in scope.row.afterVideo" :key="index"
+                    style="width: 150px; height: 100px;margin-left: 10px;">
+                    <source :src="imgUrl + item.fileUrl" type="video/webm" />
+                    <source :src="imgUrl + item.fileUrl" type="video/mp4" />
+                  </video>
+
+                </div>
+                <div v-else>-</div>
+              </template>
+            </el-table-column>
+
+            <el-table-column align="center" label="到达目的地照片">
+              <template slot-scope="scope">
+                <div v-if="scope.row.jsPhoto" style="display: flex;justify-content: center;">
+
+                  <div class="table_photo" v-for="(item, index) in scope.row.jsPhoto" :key="index">
+                    <el-image :class="{ 'active_photo': item.isSelect == 1 }" :lazy="true"
+                      style="width: 100px; height: 100px; z-index: 2;" :src="imgUrl + item.fileUrl"
+                      :preview-src-list="[imgUrl + item.fileUrl]">
+                    </el-image>
+
+
+                    <svg @click="selectPhoto2(item, 'afterPhoto', false)" v-if="item.isSelect == 1" t="1710838314961"
+                      class="icon select_icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                      p-id="1712" width="16" height="16">
+                      <path
+                        d="M843.693959 293.609061 425.255869 712.056362 186.145026 472.947566 66.579883 592.504522 425.255869 951.165158 963.260126 413.174204Z"
+                        p-id="1713" fill="#FF2E2E"></path>
+                    </svg>
+
+                    <div class="kuang" @click="selectPhoto2(item, 'afterPhoto', true)">
+
+                    </div>
+
+                  </div>
+
+                </div>
+                <div v-else>-</div>
+              </template>
+            </el-table-column>
+            <el-table-column align="center" label="到达目的地视频">
+              <template slot-scope="scope">
+                <div v-if="scope.row.jsVideo">
+                  <video controls v-for="(item, index) in scope.row.jsVideo" :key="index"
+                    style="width: 150px; height: 100px;margin-left: 10px;">
+                    <source :src="imgUrl + item.fileUrl" type="video/webm" />
+                    <source :src="imgUrl + item.fileUrl" type="video/mp4" />
+                  </video>
+
+                </div>
+                <div v-else>-</div>
+              </template>
+            </el-table-column>
 
           </el-table>
         </div>
@@ -1793,8 +1947,6 @@ export default {
       if (res.data.rate) {
         res.data.rate = Number(res.data.rate)
       }
-
-
       this.detailInfo = res.data;
       // 用来存储发票信息 方便修改发票信息
       this.invoiceParam = { ...this.detailInfo.clearanceRescueInvoice }
@@ -1814,16 +1966,6 @@ export default {
 
       }
 
-
-
-      // if (res.data.rescueType != 2) {
-      //   // 处理清障人员
-      //   res.data.personList = res.data.clearanceVehicleList.map(t => t.clearancePersonList).flat().filter(t => t != null).map(item2 => item2.name).join(',') //flat:将二维数组转成一维 再用map函数返回清障人名 最后用 , 切割开
-      // } else {
-      //   // 社会救援只需要拿第一个就行 其他的都是相同的
-      //   res.data.personList = res.data.clearanceVehicleList[0].clearancePersonList.map(t => t.name).join(',')
-      // }
-
       // 清障记事
       res.data.clearanceRecordList?.map((item) => {
         res.data.nodeList.map((item1) => {
@@ -1836,23 +1978,17 @@ export default {
       })
 
       // 社会救援处理清障记事数据
-      if (res.data.rescueType == 2) {
-        // let beforeFile = res.data.nodeList.find(t => t.rStatus == 0)
-        // let afterFile = res.data.nodeList.find(t => t.rStatus == 1)
-
+      if (res.data.rescueType == 2 ) {
         let fileList = res.data.nodeList.find(t => t.rStatus == 3)
         // 到达节点
         let ddNode = res.data.nodeList.find(t => t.rStatus == 2)
-
         let rescueVehicleList = res.data.rescueVehicleList || []
-
         rescueVehicleList.map(t => {
           let obj = {
           schedulingTaskTime:res.data.schedulingTaskTime,
             yksTime: res.data.yksTime,
             yddTime: res.data.yddTime,
             yjsTime: res.data.yjsTime,
-            // 目前用这个已结束时间-2024.12.20
             endWorkTime: res.data.endWorkTime,
             consignmentLocation: t?.consignmentLocation,
             isTrailer: ddNode && ddNode.isTrailer ? '是' : '否',
@@ -1865,11 +2001,42 @@ export default {
             beforeVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'before') : [],
             afterPhoto: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 1 && t.remark == 'after') : [],
             afterVideo: fileList && fileList.fileList ? fileList.fileList.filter(t => t.type == 2 && t.remark == 'after') : [],
+
           }
           this.societyClearRecord.push(obj)
         })
 
 
+      }
+
+      // 救援协会处理清障记事
+      if (res.data.rescueType == 3){
+        // 出发节点
+        let ksNode = res.data.nodeList.find(t => t.rStatus == 1)
+        // 到达节点
+        let ddNode = res.data.nodeList.find(t => t.rStatus == 2)
+        // 结束节点
+        let jsNode = res.data.nodeList.find(t => t.rStatus == 5)
+        let rescueVehicleList = res.data.rescueVehicleList || []
+        rescueVehicleList.map(t => {
+          let obj = {
+          schedulingTaskTime:res.data.schedulingTaskTime,
+            yksTime: res.data.yksTime,
+            yddTime: res.data.yddTime,
+            yjsTime: res.data.yjsTime,
+            endWorkTime: res.data.endWorkTime,
+            consignmentLocation: t?.consignmentLocation,
+            trailerMileage: t?.rescueCost?.trailerMileage,
+            totalCost: t?.rescueCost?.totalCost,
+            beforePhoto: ksNode && ksNode.fileList ? ksNode.fileList.filter(t => t.type == 1) : [],
+            beforeVideo: ksNode && ksNode.fileList ? ksNode.fileList.filter(t => t.type == 2 ) : [],
+            afterPhoto: ddNode && ddNode.fileList ? ddNode.fileList.filter(t => t.type == 1 ) : [],
+            afterVideo: ddNode && ddNode.fileList ? ddNode.fileList.filter(t => t.type == 2 ) : [],
+            jsPhoto: jsNode && jsNode.fileList ? jsNode.fileList.filter(t => t.type == 1) : [],
+            jsVideo: jsNode && jsNode.fileList ? jsNode.fileList.filter(t => t.type == 2 ) : [],
+          }
+          this.societyClearRecord.push(obj)
+        })
       }
       // 延后救援作业前照片
       if (res.data.isDelayedRescue == 1) {

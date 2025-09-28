@@ -259,15 +259,15 @@
               </el-col>
 
 
-              <el-col :span="8" v-if="row.status == '6'">
+              <el-col :span="8" v-if="row.status == '6' && row.rescueType !=3">
                 <el-button type="text" @click="handleFallback(row)"
                   v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
               </el-col>
 
-              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 7,].includes(Number(row.status))">
+              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 7,].includes(Number(row.status)) && row.rescueType !=3">
                 <el-button type="text" @click="handleEdit(row)">修改</el-button>
               </el-col>
-              <el-col :span="8" v-if="[0].includes(Number(row.status))">
+              <el-col :span="8" v-if="[0].includes(Number(row.status)) && row.rescueType !=3">
                 <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
               </el-col>
 
@@ -294,7 +294,7 @@
 
 
               <el-col :span="8"
-                v-if="row.status == '6' && row.rescueType != 2 && row.clearanceRescueInvoice && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
+                v-if="row.status == '6' && row.rescueType == 1 && row.clearanceRescueInvoice && row.clearanceRescueInvoice.status == 0 && Number(row.qzfwfTotal) > 0">
                 <el-button type="text" @click="handleInvoicing(row)"
                   v-hasPermi="['clearanceRescue:query:payment']">开票</el-button>
               </el-col>
@@ -303,10 +303,10 @@
                 v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
                 <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.isOver && (row.status == '6' || row.status == 6)">
+              <el-col :span="8" v-if="row.isOver && (row.status == '6' || row.status == 6) && row.rescueType !=3">
                 <el-button @click="toOverTime(row)" type="text">到达超时</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.isStart && (row.status == '6' || row.status == 6)">
+              <el-col :span="8" v-if="row.isStart && (row.status == '6' || row.status == 6) && row.rescueType !=3">
                 <el-button @click="toStartTime(row)" type="text">出发超时</el-button>
               </el-col>
               <el-col :span="8"
@@ -1086,6 +1086,10 @@ export default {
         {
           dictValue: 2,
           dictLabel: '社会救援'
+        },
+        {
+          dictValue: 3,
+          dictLabel: '救援协会'
         },
       ],
       // 状态
@@ -2113,7 +2117,7 @@ export default {
         })
 
         // 社会救援的rescueCostList金额计算会没有车牌号码 需要转换一下
-        if (item.rescueType == 2) {
+        if (item.rescueType == 2 || item.rescueType == 3 ) {
 
           item.personnel = '-'
 

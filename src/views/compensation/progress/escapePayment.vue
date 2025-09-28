@@ -1531,10 +1531,8 @@ export default {
       this.ruleForm.lossesList = this.ruleForm.lossesInfoList || []
       // 赔付时间不需要传
       delete this.ruleForm.payoutSubmitTime
-      Promise.all([
-        addTReportClaimInfo(this.ruleForm, "edit"),
-        submitDoc(parmas)
-      ]).then(([claimInfoRes, docRes]) => {
+        await addTReportClaimInfo(this.ruleForm, "edit"),
+        submitDoc(parmas).then((docRes) => {
         this.loading = false
         if (docRes.code == 200) {
           this.$message.success('提交成功')

@@ -85,7 +85,7 @@
           <el-col :span="3">
             <el-button type="primary" @click="addNew">添加</el-button>
           </el-col>
-          <el-col :span="3">
+          <el-col :span="3" v-hasPermi="['drone:delete']">
             <el-button type="primary" @click="handleDelete(deleteList)">删除</el-button>
           </el-col>
           <el-col :span="3">
@@ -135,7 +135,7 @@
           </el-row>
         </template>
         <template #status="{ row }">
-          <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName
+          <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusDesc
           }}</el-tag>
         </template>
         <template #rwksTime="{ row }">
@@ -252,7 +252,7 @@ export default {
       flag: false,
       fromRouterName: '',
       analsis: 0,
-      statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#EE2626', '#D0D0D0'],
+      statusColorArr: ['#FFC656', '#2F7EF5', '#2F7EF5', '#E78911', '#33B388', '#E78911', '#33B388'],
       // 判断是否是 我的工作 跳过来调查询方法
       isMyView: false,
       // 存放复选框选中数据的id
@@ -366,7 +366,8 @@ export default {
         },
         {
           title: "状态",
-          field: "statusDesc",
+          // field: "statusDesc",
+          slots: { default: "status" },
           align: "center",
           width: 120,
           fixed: "right"

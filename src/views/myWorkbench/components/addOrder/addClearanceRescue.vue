@@ -11,6 +11,7 @@
   ]">
           <el-radio v-model="formInline.rescueType" label="1">自主救援</el-radio>
           <el-radio v-model="formInline.rescueType" label="2">社会救援</el-radio>
+          <el-radio v-model="formInline.rescueType" label="3">救援协会</el-radio>
         </el-form-item>
       </el-row>
 
@@ -155,7 +156,59 @@
 
 
       </div>
+      <!-- 救援协会 -->
+      <div class="car_list" v-if="formInline.rescueType == 3">
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label-width="100px" label="公司" prop="">
+              <el-input disabled v-model="userInfo.companyName" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label-width="100px" label="部门" prop="">
+              <el-input disabled v-model="userInfo.dept.deptName" />
+            </el-form-item>
+          </el-col>
+        </el-row>
 
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label-width="100px" label="签发人" prop="">
+              <el-input disabled v-model="userInfo.nickName" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label-width="100px" label="签发时间" prop="">
+              <el-date-picker
+                v-model="formInline.createTime"
+                type="datetime"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                placeholder="选择日期时间">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+
+        </el-row>
+
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label-width="120px" label="联络人" prop="deptContact" :rules="[
+    {
+      required: true,
+      message: '请选择',
+      trigger: 'change',
+    },
+  ]">
+              <el-select v-model="formInline.deptContact" clearable placeholder="请选择">
+                <el-option v-for="item in userList3" :key="item.userId" :label="item.nickName"
+                  :value="item.userId"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+
+      </div>
     </el-form>
     <el-row style="margin: 40px auto 20px;width: 80%;display: flex;justify-content: center;align-items: center;">
       <el-button @click="handlerClose">取消增派</el-button>
@@ -348,7 +401,7 @@ export default {
               signerName: this.userInfo.nickName,
             }
 
-          } else { //社会救援
+          } else if(params.rescueType == 2){ //社会救援
             // 签发人id和签发人名字
             params.signerId = this.userInfo.userId
             params.signerName = this.userInfo.nickName
@@ -374,8 +427,27 @@ export default {
               createTime:params.createTime
 
             }
-          }
+          }else{ //救援协会
+   // 签发人id和签发人名字
+   params.signerId = this.userInfo.userId
+            params.signerName = this.userInfo.nickName
+            params.deptContactName = this.userList3.find(t => t.userId == params.deptContact).nickName
+            newParams = {
+              orderId: this.propList.orderId,
+              rescueType: params.rescueType,
+              signerId: this.userInfo.userId,
+              signerName: this.userInfo.nickName,
+              // 联络人
+              deptContact: params.deptContact,
+              deptContactName: params.deptContactName,
+              // 是否是增派
+              isAdditional: 1,
+              // 是否有可用资源
+              isAvailable: true,
+              createTime:params.createTime
 
+          }
+        }
 
           availableResource(newParams).then(res => {
             if (res.code == 200) {

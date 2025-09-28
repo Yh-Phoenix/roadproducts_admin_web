@@ -2818,7 +2818,7 @@ export default {
         },
         // 车标点的点击事件
         async handlePoint(data, event = undefined) {
-            
+            console.log(event,'@@@');
             this.show = false
             let res = ''
             this.routeName = 'index'
@@ -2976,9 +2976,9 @@ export default {
                     info.usrName = '未记录'
                     info.startTime = '-'
                 }
-
-
-                // 如果是清障工单 需要等待获取电话
+                
+                if(res.data.rescueType!=3){
+                    // 如果是清障工单 需要等待获取电话
                 let patrolUserNameList = res.data?.personnel?.split(',') || []
                 let arrStr = []
                 const userPromises = res.data?.personnelIds?.split(',').map(async (t) => {
@@ -3084,6 +3084,83 @@ export default {
                         console.error('请求失败:', error);
                     });
 
+                }else{
+                    info.speed = data.speed || 0
+                        info.id = data.id
+                        // 设备平台 1-海康平台、2-平榆公司、3-车载监控平台
+                        info.devicePlatform = data.devicePlatform || ''
+                        info.devicePlatformDesc = data.devicePlatformDesc || ''
+                        this.info = info
+
+
+                        if (event) {
+
+                            // 设置高德地图弹窗
+                            let infoWindowContent = `
+            <div class="map_tooltip">
+                              <div class="close_btn" onClick="icon_click('close')">
+                                ×
+                            </div>
+                            <div class="tooltip_title">
+                                <div class="tooltip_title_name" title="${info.title}">${info.title}</div>
+                            </div>
+                            <div class="tooltip_location">
+                                <span class="tooltip_title_item" title="${info.location}">${info.location}</span>
+                                <span class="tooltip_start">${info.statusName}</span>
+                            </div>
+
+                            <div class="tooltip_info">
+                                <ul>
+                                    <li>
+                                        <div class="info_left">车牌号码:</div>
+                                        <div class="info_right" style="background-color: #2f7ef5;padding:0px 5px;line-height:25px;" title="${info.vehcli}">${info.vehcli}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">任务类型:</div>
+                                        <div class="info_right">${info.typeName}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">速度:</div>
+                                        <div class="info_right">${info.speed || 0}km/h</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">${info.type == 1 ? '巡查开始时间' : '清障开始时间'}:</div>
+                                        <div class="info_right">${info.startTime}</div>
+                                    </li>
+                                    <li>
+                                        <div class="info_left">设备平台:</div>
+                                        <div class="info_right">${info.devicePlatformDesc}</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="icon-list">
+                                <div class="icon video" onClick="icon_click('video')"></div>
+                                <div class="icon trajectory" onClick="icon_click('trajectory')"></div>
+                            </div>
+
+                        </div>
+            `
+                            this.infoWindow = new AMap.InfoWindow({
+                                content: infoWindowContent,
+                                isCustom: true, //自定义窗体，设置为false为默认弹窗
+                                // offset: new AMap.Pixel(25, -35), // 设置弹窗的位置
+                                offset: new AMap.Pixel(0, 0), // 设置弹窗的位置
+
+                            })
+                            // this.infoWindow.open(this.map, event.target.getPosition());
+                            this.infoWindow.open(this.map, this.map.getCenter());
+                        }
+
+
+
+                        setTimeout(() => {
+                            this.positionx = { lat: data.lat, lng: data.lng }
+                            this.show = true
+
+                        }, 0)
+                }
+          
 
 
             }else{

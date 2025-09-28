@@ -471,7 +471,7 @@ export default {
                     // 是否缴费
                     isRecover: true,
                     // 是否是自行恢复
-                    isRecovery: true,
+                    isRecovery: false,
                     // 是否逃逸
                     isEscape: false,
                 },
@@ -493,7 +493,7 @@ export default {
                     // 是否缴费
                     isRecover: true,
                     // 是否是自行恢复
-                    isRecovery: true,
+                    isRecovery: false,
                     // 是否逃逸
                     isEscape: true,
                 },
@@ -504,7 +504,7 @@ export default {
                     // 是否缴费
                     isRecover: true,
                     // 是否是自行恢复
-                    isRecovery: true,
+                    isRecovery: false,
                     // 是否逃逸
                     isEscape: false,
                 },

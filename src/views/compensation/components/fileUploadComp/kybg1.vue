@@ -682,7 +682,7 @@ export default {
         remark: undefined,
         lossesInfoId: Date.now() * (Math.random() * 100)
       }
-
+      this.ruleForm.ywrPersonList[index].lossesInfoList = this.ruleForm.ywrPersonList[index].lossesInfoList || []
       this.ruleForm.ywrPersonList[index].lossesInfoList.push(obj)
     },
 
