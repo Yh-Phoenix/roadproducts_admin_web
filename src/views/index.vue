@@ -2774,6 +2774,7 @@ export default {
             console.log('e=>', e);
         },
         handleSP(v) {
+            
             // console.log(v);
             this.videoMap = v;
             this.isVideoPreview = true
@@ -3088,6 +3089,7 @@ export default {
                     info.speed = data.speed || 0
                         info.id = data.id
                         // 设备平台 1-海康平台、2-平榆公司、3-车载监控平台
+                        info.vehicleIndexCode = data.vehicleIndexCode ||''
                         info.devicePlatform = data.devicePlatform || ''
                         info.devicePlatformDesc = data.devicePlatformDesc || ''
                         this.info = info

@@ -6,12 +6,12 @@
     <JessibucaPlayer v-else-if="!loading && url" class="video" ref="player" :videoUrl="url"
       @videoClose="onVideoClose" />
 
-    <div class="controller_box" v-if="this.devicePlatform == 3 && !drone" style="min-width: 145px">
+    <div class="controller_box" v-if="(this.devicePlatform == 3 || this.devicePlatform == 4)&& !drone" style="min-width: 145px">
       <el-select @change="changeChannelId" style="margin-bottom: 15px;" ref="searchSelect" v-model="videoMap.channelId"
         placeholder="请选择播放通道" filterable>
         <el-option v-for="t in channelIdList" :key="t.channelId" :label="t.name" :value="t.channelId" />
       </el-select>
-      <Controller v-if="this.devicePlatform == 3 && url" :videoMap="videoMap" />
+      <Controller v-if="(this.devicePlatform == 3 || this.devicePlatform == 4 ) && url" :videoMap="videoMap" />
 
     </div>
   </div>
@@ -19,7 +19,7 @@
 
 <script>
 import flvjs from 'flv.js';
-import { getChannels, getPlayStart } from "@/api/roadSecurity/index";
+import { getChannels,getSaveChannels,getPlayStart } from "@/api/roadSecurity/index";
 import Controller from './controller.vue'
 import JessibucaPlayer from './jessibucaPlayer.vue'
 export default {
@@ -40,8 +40,13 @@ export default {
     drone: {
       type: Boolean,
       default: false
+    },
+    vehicleIndexCode:{
+      type: String,
+      default:''
     }
   },
+
   data() {
     return {
       loading: false,
@@ -98,8 +103,10 @@ export default {
 
 
 
+
       try {
-        await getPlayStart({ vehiclePlate: this.currentPlate, channelCode: e }).then(res => {
+        if(this.devicePlatform != 4){
+               await getPlayStart({ vehiclePlate: this.currentPlate, channelCode: e }).then(res => {
           if (res.code == 200) {
             this.url = res.data
             this.loading = false
@@ -122,6 +129,33 @@ export default {
 
           }
         })
+        }else{
+                await getPlayStart({ vehiclePlate: this.currentPlate, channelCode: e,vehicleIndexCode: this.vehicleIndexCode,
+      devicePlatform: this.devicePlatform }).then(res => {
+          if (res.code == 200) {
+            this.url = res.data
+            this.loading = false
+          } else {
+            this.closeVideo = JSON.parse(sessionStorage.getItem('closeVideo'))
+            if (this.devicePlatform != 3 || this.closeVideo) {
+              return
+            }
+            // 2秒后重新获取流
+            setTimeout(() => {
+              // 用一个字段去识别当前播放的通道没有流 避免重复请求
+              this.channelIdList[this.currentPlayIndex].unHasVideo = true
+              this.$message.warning('正在切换通道')
+              this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+              this.videoMap.channelId = this.channelIdList?.[this.currentPlayIndex]?.channelId
+              // 重新获取流
+              this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
+
+            }, 2000);
+
+          }
+        })
+        }
+   
       } catch (err) {
         this.closeVideo = JSON.parse(sessionStorage.getItem('closeVideo'))
         if (this.devicePlatform != 3 || this.closeVideo) {
@@ -174,8 +208,36 @@ export default {
       this.loading = true
       let channelCode = undefined
       // 监控平台  监控平台的得先获取通道编号
-      if (this.devicePlatform == 3 || this.devicePlatform == 4) {
+      if (this.devicePlatform == 3) {
         let res2 = await getChannels(plate)
+        //         let res2 = {
+        //           data:[
+        //     {
+        //         "channelId": "14100000041320000001",
+        //         "name": "云台"
+        //     },
+        //     {
+        //         "channelId": "14100000041320000002",
+        //         "name": "车内"
+        //     },
+        //     {
+        //         "channelId": "14100000041320000003",
+        //         "name": "车前"
+        //     },
+        //     {
+        //         "channelId": "14100000041320000004",
+        //         "name": "车后"
+        //     }
+        // ]
+        //         }
+
+        this.channelIdList = res2.data
+        channelCode = res2.data?.[0]?.channelId
+        // 把通道id传过去
+        this.videoMap.channelId = channelCode
+      }
+      if(this.devicePlatform == 4){
+            let res2 = await getSaveChannels(plate,this.vehicleIndexCode, this.devicePlatform)
         //         let res2 = {
         //           data:[
         //     {
@@ -206,7 +268,8 @@ export default {
 
       // 由于请求是封装过的 有拦截器  如果状态返回500就直接抛出异常了  不会走else  所以需要用try去监听
       try {
-        let res = await getPlayStart({ vehiclePlate: plate, channelCode }).then(res => {
+        if(this.devicePlatform != 4){
+            let res = await getPlayStart({ vehiclePlate: plate, channelCode }).then(res => {
           if (res.code == 200) {
             this.url = res.data
             this.loading = false
@@ -231,6 +294,35 @@ export default {
               }, 2000);
           }
         })
+        }else{
+          let res = await getPlayStart({ vehiclePlate: plate, channelCode, vehicleIndexCode: this.vehicleIndexCode,
+      devicePlatform: this.devicePlatform }).then(res => {
+          if (res.code == 200) {
+            this.url = res.data
+            this.loading = false
+          } else {
+            this.closeVideo = JSON.parse(sessionStorage.getItem('closeVideo'))
+            if (this.devicePlatform != 3 || this.closeVideo) {
+              return
+            }
+              // 2秒后重新获取流
+              setTimeout(() => {
+                // 用一个字段去识别当前播放的通道没有流 避免重复请求
+                this.channelIdList[this.currentPlayIndex].unHasVideo = true
+                this.$message.warning('正在切换通道')
+                this.currentPlayIndex = (this.currentPlayIndex + 1) % this.channelIdList.length
+                // this.videoMap.channelId = this.channelIdList?.[this.currentPlayIndex]?.channelId
+                this.$set(this.videoMap, 'channelId', this.channelIdList?.[this.currentPlayIndex]?.channelId)
+
+                // 重新获取流
+                this.channelIdList && this.channelIdList.length > 0 && this.changeChannelId(this.channelIdList[this.currentPlayIndex].channelId)
+
+
+              }, 2000);
+          }
+        })
+        }
+      
       } catch (err) {
         this.closeVideo = JSON.parse(sessionStorage.getItem('closeVideo'))
 
@@ -253,17 +345,6 @@ export default {
 
         }, 2000);
       }
-
-
-
-
-      // flv.js插件播放
-      // this.$nextTick(() => {
-      //   if (flvjs.isSupported()) {
-      //     this.playVideo()
-      //   }
-      // })
-
     },
 
     playVideo() {

@@ -189,6 +189,13 @@ export function getChannels(plateNumber) {
   })
 }
 
+//救援协会获取通道
+export function getSaveChannels(plateNumber,vehiclelndexCode,devicePlatform) {
+  return request({
+    url: `/roadProducts/gps/channels/${plateNumber}?vehiclelndexCode=${vehiclelndexCode}&devicePlatform=${devicePlatform}`,
+    method: 'get',
+  })
+}
 // 获取播放地址
 export function getPlayStart(data) {
   return request({

@@ -40,7 +40,7 @@
       </div>
       <div v-else-if="isShow && videoMap.devicePlatform != 1" class="playWnd" style="margin-top: 15px; width: 900px;
     ">
-        <FlvVideoPlayer ref="VideoPlayerPY" :devicePlatform="rowMap.devicePlatform" :plate="rowMap.vehcli" :drone="rowMap.drone"/>
+        <FlvVideoPlayer ref="VideoPlayerPY" :devicePlatform="rowMap.devicePlatform" :plate="rowMap.vehcli" :drone="rowMap.drone" :vehicleIndexCode="rowMap.vehicleIndexCode"/>
       </div>
 
     </el-dialog>
@@ -143,6 +143,7 @@ export default {
   },
   created() { },
   mounted() {
+    
     // 只有海康视频才走下面
     if (this.rowMap && this.rowMap.devicePlatform != 1) {
       // 用于获取流接口（判断是否中断请求 如果弹窗关闭则中断）
