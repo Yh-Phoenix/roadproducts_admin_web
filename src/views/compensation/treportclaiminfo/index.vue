@@ -688,17 +688,17 @@ export default {
       ],
       options: [
         {
-          value: "1线",
+          value: "上行",
         },
         {
-          value: "2线",
+          value: "下行",
         },
-        {
-          value: "3线",
-        },
-        {
-          value: "4线",
-        },
+        // {
+        //   value: "3线",
+        // },
+        // {
+        //   value: "4线",
+        // },
       ],
 
       pickerOptions: {
