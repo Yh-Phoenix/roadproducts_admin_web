@@ -432,10 +432,19 @@ export default {
           this.info = info
 
           if (!this.isShow) {
+            if(this.info.devicePlatform !=4){
+                this.getPoition({ vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000, type: 2 })
+            }else{
+              this.getPoition({ vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000, type: 2, devicePlatform:this.info.devicePlatform,vehicleIndexCode:this.$route.query.vehicleIndexCode})
+            }
             // type  1-巡查 2-清障
-            this.getPoition({ vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000, type: 2 })
+
           } else {
+             if(this.info.devicePlatform !=4){
             this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000 })
+             }else{
+               this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000, devicePlatform:this.info.devicePlatform,vehicleIndexCode:this.$route.query.vehicleIndexCode})
+             }
           }
 
           this.isShowTooltip = true

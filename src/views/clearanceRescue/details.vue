@@ -696,7 +696,7 @@
                 <th>到达里程{{ detailInfo.isDelayedRescue == 1 ? '(延后救援)' : '' }}(km)</th>
                 <th v-if="detailInfo.isDelayedRescue == 1">延后救援挂起时长(h)</th>
                 <th>结束里程(km)</th>
-                <th>收车里程(km)</th>
+                <th v-if="detailInfo.rescueType != 3">收车里程(km)</th>
                 <th>行驶里程(km)</th>
                 <th>拖行里程(km)</th>
                 <th>超出里程(km)</th>
@@ -712,7 +712,7 @@
                 <!-- 挂起时长 -->
                 <td class='center' v-if="detailInfo.isDelayedRescue == 1">{{ gqTime }}</td>
                 <td class='center'>{{ detailInfo.endMileage || '-' }}</td>
-                <td class='center'>{{ detailInfo.collectionMileage || '-' }}</td>
+                <td class='center' v-if="detailInfo.rescueType != 3">{{ detailInfo.collectionMileage || '-' }}</td>
                 <td class='center'>{{ detailInfo.totalMileage || '-' }}</td>
                 <td class='center'>{{ (detailInfo.rescueCostList && detailInfo.rescueCostList[0] &&
                   detailInfo.rescueCostList[0].trailerMileage) || '-'
