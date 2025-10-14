@@ -221,11 +221,8 @@
               <el-col :span="8" v-if="[0].includes(Number(row.status))">
                 <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
               </el-col>
-              <!-- <el-col :span="8" v-if="row.status == '4' || row.status == 4" class="11"> -->
-              <!-- <el-button type="text" @click="handlePrint(row)">打印</el-button> -->
-              <div class="el-button--medium el-button--text el-button" @click="handlePrint(row)"
-                v-if="row.status == '4' || row.status == 4">打印</div>
-              <!-- </el-col> -->
+              <div class="el-button--text el-button" @click="handlePrint(row)"
+              v-if="[4].includes(Number(row.status))">打印</div>
               <el-col :span="8" v-if="row.status == '4' && isReturnBtn">
                 <el-button type="text" @click="handleFallback(row)">回退</el-button>
               </el-col>
@@ -242,7 +239,9 @@
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col> -->
               <div class="el-button--medium el-button--text el-button" @click="handleDetail(row, 'edit')"
-                v-hasPermi="['roadSecurity:query:approval']" v-if="row.status == '3' || row.status == 3">审批</div>
+                v-hasPermi="['roadSecurity:query:approval']" >
+                <div v-if="[3].includes(Number(row.status))">审批</div>
+              </div>
             </el-row>
           </template>
           <template #status="{ row }">
@@ -253,12 +252,21 @@
             {{ row.rwksTime + "~" + row.rwjsTime }}
             <!-- {{ row.patrolDate }} -->
           </template>
-        </vxe-grid>
+          <template v-slot:pager>
+      <div class="app-table-pager">
         <VxePager align="left" background :loading="table.loading" :current-page="table.page.currentPage"
           :page-size="table.page.pageSize" :total="table.page.total"
           :layouts="['Sizes', 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Total']"
           @page-change="handlePageChange">
         </VxePager>
+      </div>
+    </template>
+        </vxe-grid>
+        <!-- <VxePager align="left" background :loading="table.loading" :current-page="table.page.currentPage"
+          :page-size="table.page.pageSize" :total="table.page.total"
+          :layouts="['Sizes', 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Total']"
+          @page-change="handlePageChange">
+        </VxePager> -->
       </div>
       <!--  -->
       <template v-if="isVideoPreview">
@@ -1067,6 +1075,7 @@ export default {
           // item.conserveStatus = conserList.join(',')
         }
       })
+      this.table.datas = [];
       this.table.datas = res.rows;
       // this.table.datas = [1];
       this.table.page.total = res.total;

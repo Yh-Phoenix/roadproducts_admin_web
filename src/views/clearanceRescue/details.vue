@@ -580,7 +580,7 @@
                 <div v-else>-</div>
               </template>
             </el-table-column>
-            <el-table-column align="center" label="作业前视频">
+            <!-- <el-table-column align="center" label="作业前视频">
               <template slot-scope="scope">
                 <div v-if="scope.row.beforeVideo">
                   <video controls v-for="(item, index) in scope.row.beforeVideo" :key="index"
@@ -592,10 +592,10 @@
                 </div>
                 <div v-else>-</div>
               </template>
-            </el-table-column>
+            </el-table-column> -->
 
 
-            <el-table-column align="center" label="作业完成照片">
+            <el-table-column align="center" label="到达目的地照片">
               <template slot-scope="scope">
                 <div v-if="scope.row.afterPhoto" style="display: flex;justify-content: center;">
 
@@ -624,7 +624,7 @@
                 <div v-else>-</div>
               </template>
             </el-table-column>
-            <el-table-column align="center" label="作业完成视频">
+            <!-- <el-table-column align="center" label="作业完成视频">
               <template slot-scope="scope">
                 <div v-if="scope.row.afterVideo">
                   <video controls v-for="(item, index) in scope.row.afterVideo" :key="index"
@@ -636,9 +636,9 @@
                 </div>
                 <div v-else>-</div>
               </template>
-            </el-table-column>
+            </el-table-column> -->
 
-            <el-table-column align="center" label="到达目的地照片">
+            <el-table-column align="center" label="作业完成照片">
               <template slot-scope="scope">
                 <div v-if="scope.row.jsPhoto" style="display: flex;justify-content: center;">
 
@@ -667,7 +667,7 @@
                 <div v-else>-</div>
               </template>
             </el-table-column>
-            <el-table-column align="center" label="到达目的地视频">
+            <!-- <el-table-column align="center" label="到达目的地视频">
               <template slot-scope="scope">
                 <div v-if="scope.row.jsVideo">
                   <video controls v-for="(item, index) in scope.row.jsVideo" :key="index"
@@ -679,7 +679,7 @@
                 </div>
                 <div v-else>-</div>
               </template>
-            </el-table-column>
+            </el-table-column> -->
 
           </el-table>
         </div>
@@ -2016,7 +2016,7 @@ export default {
         // 到达节点
         let ddNode = res.data.nodeList.find(t => t.rStatus == 2)
         // 结束节点
-        let jsNode = res.data.nodeList.find(t => t.rStatus == 5)
+        let jsNode = res.data.nodeList.find(t => t.rStatus == 4)
         let rescueVehicleList = res.data.rescueVehicleList || []
         rescueVehicleList.map(t => {
           let obj = {
@@ -2028,12 +2028,12 @@ export default {
             consignmentLocation: t?.consignmentLocation,
             trailerMileage: t?.rescueCost?.trailerMileage,
             totalCost: t?.rescueCost?.totalCost,
-            beforePhoto: ksNode && ksNode.fileList ? ksNode.fileList.filter(t => t.type == 1) : [],
-            beforeVideo: ksNode && ksNode.fileList ? ksNode.fileList.filter(t => t.type == 2 ) : [],
-            afterPhoto: ddNode && ddNode.fileList ? ddNode.fileList.filter(t => t.type == 1 ) : [],
-            afterVideo: ddNode && ddNode.fileList ? ddNode.fileList.filter(t => t.type == 2 ) : [],
-            jsPhoto: jsNode && jsNode.fileList ? jsNode.fileList.filter(t => t.type == 1) : [],
-            jsVideo: jsNode && jsNode.fileList ? jsNode.fileList.filter(t => t.type == 2 ) : [],
+            beforePhoto: ksNode && ksNode.fileList ? ksNode.fileList : [],
+            // beforeVideo: ksNode && ksNode.fileList ? ksNode.fileList.filter(t => t.type == 2 ) : [],
+            afterPhoto: ddNode && ddNode.fileList ? ddNode.filesList : [],
+            // afterVideo: ddNode && ddNode.fileList ? ddNode.fileList.filter(t => t.type == 2 ) : [],
+            jsPhoto: jsNode && jsNode.fileList ? jsNode.fileList: [],
+            // jsVideo: jsNode && jsNode.fileList ? jsNode.fileList.filter(t => t.type == 2 ) : [],
           }
           this.societyClearRecord.push(obj)
         })

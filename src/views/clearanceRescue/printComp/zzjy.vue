@@ -320,7 +320,7 @@ export default {
             //  时间
             let time = moment(this.detailInfo.createTime).format('YYMMDD')
             // 第几个工单  用时间去切割开  例："XCSTCS102892024061301".split('20240613') 得到 ['XCSTCS10289', '01']
-            let num = this.detailInfo?.workNumber?.split(moment(this.detailInfo.createTime).format('YYYYMMDD'))[1]
+            let num = this.detailInfo?.workNumber?.split(moment(this.detailInfo.createTime).format('YYYYMMDD'))[1]? this.detailInfo?.workNumber?.split(moment(this.detailInfo.createTime).format('YYYYMMDD'))[1]:'BD'
             let No = abbreviation + '-' + this.detailInfo.orgId + '-' + time + num
             return No
         },

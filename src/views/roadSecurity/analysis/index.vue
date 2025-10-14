@@ -208,11 +208,11 @@
                         </div>
                         <div class="dispatch_Num">
                             <div class="arrow" style="left:20%"></div>
-                            <div class="d_n_order">
+                            <!-- <div class="d_n_order">
                                 <h4 style="margin: 0;">未完成巡查里程数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.wwcMileage
                                         || 0}}</span>公里</div>
-                            </div>
+                            </div> -->
                             <div class="d_n_order">
                                 <h4 style="margin: 0;">已完成巡查里程数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.ywcMileage
