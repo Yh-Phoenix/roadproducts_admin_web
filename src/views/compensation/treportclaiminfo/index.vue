@@ -1101,8 +1101,8 @@ export default {
         this.setCompanyId(res.data.companyId, "edit");
       }
 
-      res.data.companyId = res.data.companyId && Number(res.data.companyId)
-      res.data.orgId = res.data.orgId && Number(res.data.orgId)
+      res.data.companyId = res.data.companyId 
+      res.data.orgId = res.data.orgId
       res.data.accidentLocationType = res.data.accidentLocationType && String(res.data.accidentLocationType)
 
 
@@ -1410,7 +1410,6 @@ export default {
         delete params.status;
         url = "edit";
       }
-
       addTReportClaimInfo(params, url)
         .then((res) => {
           let { code } = res;
