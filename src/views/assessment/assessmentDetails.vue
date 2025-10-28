@@ -14,8 +14,8 @@
                     <td>序号</td>
                     <td>单位名称</td>
                     <td>巡查次数</td>
-                    <!-- <td>巡查率</td> -->
-                    <td>巡查完成率</td>
+                    <td>巡查率</td>
+                    <!-- <td>巡查完成率</td> -->
 
                     <td>清障总数</td>
                     <td>故障类任务数</td>
@@ -36,8 +36,8 @@
                     <td>{{ t.deptName }}</td>
 
                     <td>{{ t.xcCount }}</td>
-                    <!-- <td>{{ t.xcRate }}</td> -->
-                    <td>{{ t.xcWjRate }}</td>
+                    <td>{{ t.xcRate }}</td>
+                    <!-- <td>{{ t.xcWjRate }}</td> -->
 
                     <td>{{ t.qzCount }}</td>
                     <td>{{ t.qzGzCount }}</td>
