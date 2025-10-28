@@ -55,8 +55,8 @@
             </el-table-column>
             <el-table-column prop="yksCount" label="已开始工单数" align="center">
             </el-table-column>
-            <el-table-column prop="wjRate" label="完成率" align="center">
-            </el-table-column>
+            <!-- <el-table-column prop="wjRate" label="完成率" align="center">
+            </el-table-column> -->
             <el-table-column prop="xcPate" label="巡查率" align="center">
             </el-table-column>
             <el-table-column prop="totalMileage" label="巡查总里程 (公里)" align="center">

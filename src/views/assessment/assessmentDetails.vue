@@ -14,7 +14,7 @@
                     <td>序号</td>
                     <td>单位名称</td>
                     <td>巡查次数</td>
-                    <td>巡查率</td>
+                    <!-- <td>巡查率</td> -->
                     <td>巡查完成率</td>
 
                     <td>清障总数</td>
@@ -36,7 +36,7 @@
                     <td>{{ t.deptName }}</td>
 
                     <td>{{ t.xcCount }}</td>
-                    <td>{{ t.xcRate }}</td>
+                    <!-- <td>{{ t.xcRate }}</td> -->
                     <td>{{ t.xcWjRate }}</td>
 
                     <td>{{ t.qzCount }}</td>
@@ -67,7 +67,7 @@
 </template>
 
 <script>
-import { assessmentList } from '@/api/assessment/index.js'
+import { assessmentList,staticAssessmentList } from '@/api/assessment/index.js'
 import moment from 'moment'
 export default {
 
@@ -83,14 +83,20 @@ export default {
         let strY = this.$route.query.time.split('-')[0] + '年'
         let strM = this.$route.query.quarterlyName || (this.$route.query.time.split('-')[1] ? this.$route.query.time.split('-')[1] + '月' : '')
         this.totalTitle = strY + strM + this.$route.query.deptName + '考核统计'
-        this.getData()
+        this.getData(this.$route.query.type)
     },
 
     methods: {
-        async getData() {
+        async getData(type) {
             this.loadding = true
-            let { data } = await assessmentList({ statDateStr: this.$route.query.time, companyId: this.$route.query.deptId, timeType: this.$route.query.timeType })
-            this.tableData = data
+            if(type){
+                let { data } = await staticAssessmentList({ statDateStr: this.$route.query.time, companyId: this.$route.query.deptId, timeType: this.$route.query.timeType })
+                this.tableData = data
+            }else{
+                let { data } = await assessmentList({ statDateStr: this.$route.query.time, companyId: this.$route.query.deptId, timeType: this.$route.query.timeType })
+                this.tableData = data
+            }
+    
             this.loadding = false
 
         }

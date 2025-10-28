@@ -44,7 +44,7 @@
             </vxe-grid>
         </section>
         <section>
-            <div class="title">各单位考核统计</div>
+            <div class="title">各单位数据统计</div>
             <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" :loading="table.loading"
                 :columns="columns" :data="table.datas2" class="mytable-scrollbar">
                 <template #option="{ row }">
@@ -112,7 +112,7 @@ export default {
                     align: "center",
                 },
                 {
-                    title: "月度考核统计表",
+                    title: "月度数据统计表",
                     slots: { default: "option" },
                     align: "center",
                     width: 250
@@ -151,6 +151,7 @@ export default {
         },
         async getDptData() {
             const res = await getDeptListByUser();
+            res.data = res.data.filter(i=>i.orgType == 1 || i.orgType == 2)
             this.depList = res.data;
         },
         async getData() {
@@ -158,7 +159,7 @@ export default {
             this.table.datas = [
                 {
                     deptName: this.env === 'production'?'山西交控':'测试数据',
-                    title: `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}${this.env === 'production'?'年山西交控集团公司年度考核统计表':'测试数据'}`,
+                    title: `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}${this.env === 'production'?'年山西交控集团公司年度数据统计表':'测试数据'}`,
                     time: (this.formInline.year ? this.formInline.year : new Date().getFullYear())
                 }
             ]
@@ -166,7 +167,7 @@ export default {
             // 单独过滤路桥昔榆公司
             this.table.datas2 = this.table.datas2.filter(i => i.deptId!= 10297)
             this.table.datas2 = this.table.datas2.map(t => {
-                t.title = `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年年度考核统计表`
+                t.title = `${this.formInline.year ? this.formInline.year : new Date().getFullYear()}年年度数据统计表`
                 t.time = (this.formInline.year ? this.formInline.year : new Date().getFullYear())
                 return t
             })

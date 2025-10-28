@@ -129,7 +129,7 @@
                     <div class="t_l_b_one t_l_b_two">
                         <div class="little_title">巡查工单信息</div>
                         <div class="dispatch_Order">
-                            <div class="d_o_box" style="width: 40%; padding:10px 5px;">
+                            <div class="d_o_box" style="width: 48%; padding:10px 5px;">
                                 <h4 style="margin: 0;">总巡查任务数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.totalCount
                 || 0 }}</span>个</div>
@@ -152,12 +152,12 @@
 
                                     </span></div>
                             </div>
-                            <div class="d_o_l_box">
+                            <!-- <div class="d_o_l_box">
                                 <h4 style="margin: 0;">完成率</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span
                                         class="num">{{ baseData.completedRate || 0 }}</span>%</div>
-                            </div>
-                            <div class="d_o_l_box">
+                            </div> -->
+                            <div class="d_o_l_box" style="width: 48%; padding:10px 5px;">
                                 <h4 style="margin: 0;">巡查率</h4>
                                 <div class="num_box" style="margin-top: 14px;">
                                     <span class="num" v-if="!formInline.patrolType">{{ baseData.patrolRate
@@ -255,7 +255,7 @@
                     <div class="tabs_box">
                         <div class="tabs">
                             <div @click="handleTabs(1)" :class="['tab', lwxctabs == 1 ? 'tab_s' : '']">巡查率</div>
-                            <div @click="handleTabs(2)" :class="['tab', lwxctabs == 2 ? 'tab_s' : '']">完成率</div>
+                            <!-- <div @click="handleTabs(2)" :class="['tab', lwxctabs == 2 ? 'tab_s' : '']">完成率</div> -->
                         </div>
                         <!-- <div class="tabs_s" @click="enterDetail">
                             <div>详情</div>

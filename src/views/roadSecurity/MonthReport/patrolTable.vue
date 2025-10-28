@@ -58,11 +58,11 @@
                                 <span>{{ scope.row.notCompletedCount }}</span>
                         </template>
                     </el-table-column>
-                    <el-table-column align="center" class="origin" label="完成率（%）">
+                    <!-- <el-table-column align="center" class="origin" label="完成率（%）">
                         <template slot-scope="scope">
                                 <span>{{ scope.row.completedRate }}</span>
                         </template>
-                    </el-table-column>
+                    </el-table-column> -->
                 </el-table-column>
                 <el-table-column prop="date" label="巡查任务里程（公里）" align="center">
                     <el-table-column prop="name" label="" align="center">

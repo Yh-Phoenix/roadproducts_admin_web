@@ -104,7 +104,7 @@
             </el-col>
             <el-col :span="3">
               <el-form-item label="" prop="status">
-                <el-select @change="changeStatus" v-model="formInline.compensationMethod" placeholder="请选择赔偿方式"
+                <el-select  v-model="formInline.compensationMethod" placeholder="请选择赔偿方式"
                   clearable>
                   <el-option v-for="item in payStatusList" :key="item.value" :label="item.label" :value="item.value">
                   </el-option>
@@ -113,7 +113,7 @@
             </el-col>
             <el-col :span="3">
               <el-form-item label="" prop="status">
-                <el-select @change="changeStatus" v-model="formInline.accidentType" placeholder="请选择事故类型" clearable>
+                <el-select   v-model="formInline.accidentType" placeholder="请选择事故类型" clearable>
                   <el-option v-for="item in dict.type.accident_Type" :key="item.value" :label="item.label"
                     :value="item.value">
                   </el-option>

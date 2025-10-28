@@ -1,14 +1,17 @@
 <template>
     <div class="road_comp">
-        <el-button type="primary" style="margin-bottom: 15px;" @click="setAdd">新增</el-button>
+        <el-button type="primary" style="margin-bottom: 15px;" @click="setAdd" v-hasPermi="['system:road:add']">新增</el-button>
         <el-button type="primary" style="margin-bottom: 15px;" @click="handleExport">导出</el-button>
         <vxe-grid :pager-config="table.page" border resizable auto-resize height="700" @page-change="handlePageChange"
             :loading="table.loading" :columns="columns" :data="table.datas">
 
 
-
-            <template #operation="{ row }">
-                <el-button type="text" @click="handleEdit(row)">修改</el-button>
+            
+            <template #operation="{ row }" >
+                <div v-hasPermi="['system:road:add']">
+                    <el-button type="text" @click="handleEdit(row)">修改</el-button>
+                </div>
+               
                 <!-- <el-button type="text" @click="handleDel(row)">删除</el-button> -->
             </template>
 
@@ -50,8 +53,9 @@
                     <div class="title">
                         负责路段
                     </div>
-
-                    <el-button type="primary" plain @click="handleAdd()" v-if="!isEdit">添加</el-button>
+                    <div v-hasPermi="['system:road:add']">
+                        <el-button type="primary" plain @click="handleAdd()" v-if="!isEdit">添加</el-button>
+                    </div>
                     <el-row style="padding: 15px 0;">
                         <el-table :data="form.roadList" border :span-method="spanMethod">
 
@@ -183,12 +187,14 @@
                             </el-table-column>
 
 
-
-                            <el-table-column label="操作" width="90" align="center">
-                                <template slot-scope="scope">
-                                    <el-button @click="handleDelRamp(scope.row)" type="text" size="small">删除</el-button>
-                                </template>
-                            </el-table-column>
+                        
+                                <el-table-column label="操作" width="90" align="center">
+                                        <template slot-scope="scope">
+                                            <div v-hasPermi="['system:road:add']">
+                                            <el-button @click="handleDelRamp(scope.row)" type="text" size="small">删除</el-button>
+                                        </div>
+                                        </template>
+                                </el-table-column>
                         </el-table>
 
 

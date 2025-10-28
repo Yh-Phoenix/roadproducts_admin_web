@@ -164,7 +164,18 @@
 
 
                 </el-row>
-
+                <el-col :span="24" v-if="detailInfo.rescueType == 3">
+                      <div class="tb_item">
+                        <div class="left">救援机构:</div>
+                        <div class="right">{{ detailInfo.thirdPartyOrgName || '' }}</div>
+                      </div>
+                    </el-col>
+                    <el-col :span="24" v-if="detailInfo.rescueType == 3">
+                      <div class="tb_item">
+                        <div class="left">救援机构电话:</div>
+                        <div class="right">{{ detailInfo.thirdPartyOrgPhone|| '' }}</div>
+                      </div>
+                    </el-col>
               </div>
 
               <div class="b_t_b_right">
@@ -188,6 +199,26 @@
                         <div class="left">被救援车牌号:</div>
                         <div class="right b_t_b_carContainer">
                           <div class="b_t_b_car">{{ item.rescuedWreckerNumber }}</div>
+                        </div>
+                      </div>
+                    </el-col>
+
+                  </el-row>
+                </div>
+                <div class="l_title" v-if="detailInfo.rescueType == 3">救援车辆信息</div>
+                <div v-if="detailInfo.rescueType == 3">
+                  <el-row>
+                    <el-col :span="12">
+                      <div class="tb_item">
+                        <div class="left">救援司机:</div>
+                        <div class="right">{{ detailInfo.driver  ||''}}</div>
+                      </div>
+                    </el-col>
+                    <el-col :span="12">
+                      <div class="tb_item">
+                        <div class="left">救援车牌号:</div>
+                        <div class="right b_t_b_carContainer">
+                          <div class="b_t_b_car">{{ detailInfo.wreckerNumber ||''}}</div>
                         </div>
                       </div>
                     </el-col>
@@ -539,14 +570,16 @@
             </el-table-column>
             <el-table-column prop="yddTime" align="center" label="到达时间" width="180">
             </el-table-column>
+            <el-table-column prop="inWorkTime" align="center" label="作业完成时间" width="180">
+            </el-table-column>
             <el-table-column prop="endWorkTime" align="center" label="结束时间" width="180">
             </el-table-column>
             <el-table-column prop="consignmentLocation" align="center" label="托运目的地">
             </el-table-column>
-            <el-table-column prop="trailerMileage" align="center" label="托运里程">
-            </el-table-column>
-            <!-- <el-table-column prop="socialRescueFeeStandard" align="center" label="收费标准">
+            <!-- <el-table-column prop="trailerMileage" align="center" label="托运里程">
             </el-table-column> -->
+            <el-table-column prop="socialRescueFeeStandard" align="center" label="收费标准">
+            </el-table-column>
             <el-table-column prop="totalCost" align="center" label="清障总额">
             </el-table-column>
           </el-table>
@@ -580,22 +613,7 @@
                 <div v-else>-</div>
               </template>
             </el-table-column>
-            <!-- <el-table-column align="center" label="作业前视频">
-              <template slot-scope="scope">
-                <div v-if="scope.row.beforeVideo">
-                  <video controls v-for="(item, index) in scope.row.beforeVideo" :key="index"
-                    style="width: 150px; height: 100px;margin-left: 10px;">
-                    <source :src="imgUrl + item.fileUrl" type="video/webm" />
-                    <source :src="imgUrl + item.fileUrl" type="video/mp4" />
-                  </video>
-
-                </div>
-                <div v-else>-</div>
-              </template>
-            </el-table-column> -->
-
-
-            <el-table-column align="center" label="到达目的地照片">
+            <el-table-column align="center" label="作业完成照片">
               <template slot-scope="scope">
                 <div v-if="scope.row.afterPhoto" style="display: flex;justify-content: center;">
 
@@ -624,21 +642,7 @@
                 <div v-else>-</div>
               </template>
             </el-table-column>
-            <!-- <el-table-column align="center" label="作业完成视频">
-              <template slot-scope="scope">
-                <div v-if="scope.row.afterVideo">
-                  <video controls v-for="(item, index) in scope.row.afterVideo" :key="index"
-                    style="width: 150px; height: 100px;margin-left: 10px;">
-                    <source :src="imgUrl + item.fileUrl" type="video/webm" />
-                    <source :src="imgUrl + item.fileUrl" type="video/mp4" />
-                  </video>
-
-                </div>
-                <div v-else>-</div>
-              </template>
-            </el-table-column> -->
-
-            <el-table-column align="center" label="作业完成照片">
+            <el-table-column align="center" label="结束照片">
               <template slot-scope="scope">
                 <div v-if="scope.row.jsPhoto" style="display: flex;justify-content: center;">
 
@@ -2015,6 +2019,8 @@ export default {
         let ksNode = res.data.nodeList.find(t => t.rStatus == 1)
         // 到达节点
         let ddNode = res.data.nodeList.find(t => t.rStatus == 2)
+        // 任务节点
+        let workNode =  res.data.nodeList.find(t => t.rStatus == 3)
         // 结束节点
         let jsNode = res.data.nodeList.find(t => t.rStatus == 4)
         let rescueVehicleList = res.data.rescueVehicleList || []
@@ -2024,16 +2030,15 @@ export default {
             yksTime: res.data.yksTime,
             yddTime: res.data.yddTime,
             yjsTime: res.data.yjsTime,
+            inWorkTime:res.data.inWorkTime,
             endWorkTime: res.data.endWorkTime,
             consignmentLocation: t?.consignmentLocation,
             trailerMileage: t?.rescueCost?.trailerMileage,
             totalCost: t?.rescueCost?.totalCost,
-            beforePhoto: ksNode && ksNode.fileList ? ksNode.fileList : [],
-            // beforeVideo: ksNode && ksNode.fileList ? ksNode.fileList.filter(t => t.type == 2 ) : [],
-            afterPhoto: ddNode && ddNode.fileList ? ddNode.filesList : [],
-            // afterVideo: ddNode && ddNode.fileList ? ddNode.fileList.filter(t => t.type == 2 ) : [],
+            socialRescueFeeStandard: (t.rescueCost && t.rescueCost.socialRescueFeeStandard) ? t.rescueCost.socialRescueFeeStandard : '-',
+            beforePhoto: ddNode && ddNode.fileList ? ddNode.fileList : [],
+            afterPhoto: workNode && workNode.fileList ? workNode.fileList : [],
             jsPhoto: jsNode && jsNode.fileList ? jsNode.fileList: [],
-            // jsVideo: jsNode && jsNode.fileList ? jsNode.fileList.filter(t => t.type == 2 ) : [],
           }
           this.societyClearRecord.push(obj)
         })

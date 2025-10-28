@@ -1087,10 +1087,10 @@ export default {
           dictValue: 2,
           dictLabel: '社会救援'
         },
-        {
-          dictValue: 3,
-          dictLabel: '救援协会'
-        },
+        // {
+        //   dictValue: 3,
+        //   dictLabel: '救援协会'
+        // },
       ],
       // 状态
       status: "",

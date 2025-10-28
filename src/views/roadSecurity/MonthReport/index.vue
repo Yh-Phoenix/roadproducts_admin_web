@@ -44,7 +44,7 @@
                         <div style="text-align: left;">{{ scope.row.deptName }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column label="总体巡查任务数/巡查率/完成率" align="center">
+                <el-table-column label="总体巡查任务数/巡查率" align="center">
 
                     <el-table-column width="160px" prop="" label="" align="center">
                         <template slot-scope="scope">
@@ -57,9 +57,9 @@
                                 <el-col title="巡查率" :span="12">
                                     {{ scope.row.patrolRate }}
                                 </el-col>
-                                <el-col title="完成率" :span="12">
+                                <!-- <el-col title="完成率" :span="12">
                                     {{ scope.row.completedRate }}
-                                </el-col>
+                                </el-col> -->
                             </el-row>
                         </template>
                     </el-table-column>
@@ -67,7 +67,7 @@
                     <el-table-column align="center">
                         <!-- 表头标题 -->
                         <template slot="header">
-                            <span>常规巡查、机动巡查、专项巡查 任务数/巡查率/完成率</span>
+                            <span>常规巡查、机动巡查、专项巡查 任务数/巡查率</span>
                         </template>
                         <el-table-column label="" align="center">
 
@@ -81,9 +81,9 @@
                                     <el-col title="巡查率" :span="12">
                                         {{ scope.row.xcPatrolRate }}
                                     </el-col>
-                                    <el-col title="完成率" :span="12">
+                                    <!-- <el-col title="完成率" :span="12">
                                         {{ scope.row.xcCompletedRate }}
-                                    </el-col>
+                                    </el-col> -->
                                 </el-row>
                             </template>
 
@@ -92,7 +92,7 @@
                         <el-table-column prop="city" align="center">
                             <!-- 表头标题 -->
                             <template slot="header">
-                                <span style="color: #0a7dd6;cursor: pointer;">其中常规巡查<br />任务数/完成率</span>
+                                <span style="color: #0a7dd6;cursor: pointer;">其中常规巡查<br />任务数</span>
                             </template>
                             <el-table-column label="" align="center">
                                 <template slot-scope="scope">
@@ -106,9 +106,9 @@
                                             <!-- <el-col title="巡查率" :span="12">
                                                 {{ scope.row.cgPatrolRate }}
                                             </el-col> -->
-                                            <el-col title="完成率" :span="24">
+                                            <!-- <el-col title="完成率" :span="24">
                                                 {{ scope.row.cgCompletedRate }}
-                                            </el-col>
+                                            </el-col> -->
                                         </el-row>
                                     </div>
                                 </template>
@@ -132,7 +132,7 @@
                         <el-table-column prop="city" align="center">
                             <!-- 表头标题 -->
                             <template slot="header">
-                                <span style="color: #0a7dd6;cursor: pointer;">其中机动巡查<br />任务数/完成率</span>
+                                <span style="color: #0a7dd6;cursor: pointer;">其中机动巡查<br />任务数</span>
                             </template>
                             <el-table-column label="" align="center">
                                 <template slot-scope="scope">
@@ -146,9 +146,9 @@
                                         <!-- <el-col title="巡查率" :span="12">
                                             {{ scope.row.jdPatrolRate }}
                                         </el-col> -->
-                                        <el-col title="完成率" :span="24">
+                                        <!-- <el-col title="完成率" :span="24">
                                             {{ scope.row.jdCompletedRate }}
-                                        </el-col>
+                                        </el-col> -->
                                     </el-row>
                                   
                                 </template>
@@ -171,7 +171,7 @@
                         <el-table-column prop="city" align="center">
                             <!-- 表头标题 -->
                             <template slot="header">
-                                <span style="color: #0a7dd6;cursor: pointer;">其中专项巡查<br />任务数/完成率</span>
+                                <span style="color: #0a7dd6;cursor: pointer;">其中专项巡查<br />任务数</span>
                             </template>
                             <el-table-column prop="province" label="" align="center">
                                 <template slot-scope="scope">
@@ -185,9 +185,9 @@
                                         <!-- <el-col title="巡查率" :span="12">
                                             {{ scope.row.zxPatrolRate }}
                                         </el-col> -->
-                                        <el-col title="完成率" :span="24">
+                                        <!-- <el-col title="完成率" :span="24">
                                             {{ scope.row.zxCompletedRate }}
-                                        </el-col>
+                                        </el-col> -->
                                     </el-row>
                                 </template>
                             </el-table-column>
@@ -216,7 +216,7 @@
                         <el-table-column prop="city" align="center" width="180">
                             <!-- 表头标题 -->
                             <template slot="header">
-                                <span style="color: #0a7dd6;cursor: pointer;">其中发起的调度巡查<br />任务数/完成率</span>
+                                <span style="color: #0a7dd6;cursor: pointer;">其中发起的调度巡查<br />任务数</span>
                             </template>
                             <template slot-scope="scope">
                                 <el-row style="background-color: #D0E3FF;">
@@ -228,9 +228,9 @@
                                         <!-- <el-col title="巡查率" :span="12">
                                             {{ scope.row.ddPatrolRate }}
                                         </el-col> -->
-                                        <el-col title="完成率" :span="24">
+                                        <!-- <el-col title="完成率" :span="24">
                                             {{ scope.row.ddCompletedRate }}
-                                        </el-col>
+                                        </el-col> -->
                                     </el-row>
 
                             </template>
@@ -292,11 +292,11 @@
                                 <span>{{ scope.row.notCompletedCount }}</span>
                             </template>
                         </el-table-column>
-                        <el-table-column align="center" class="origin" label="完成率（%）">
+                        <!-- <el-table-column align="center" class="origin" label="完成率（%）">
                             <template slot-scope="scope">
                                 <span>{{ scope.row.completedRate }}</span>
                             </template>
-                        </el-table-column>
+                        </el-table-column> -->
                     </el-table-column>
                     <el-table-column prop="date" label="巡查任务里程（公里）" align="center">
                         <el-table-column prop="name" label="" align="center">
@@ -544,19 +544,19 @@ export default {
                 time = this.formInline.statDateStr.split('-')
             }
             switch (event.target.innerText) {
-                case '其中常规巡查\n任务数/巡查率/完成率':
+                case '其中常规巡查\n任务数/巡查率':
                     this.title = `${time[0]}年${time[1] ? time[1] + '月' : ''}常规巡查情况分项统计表`
                     this.changeStatus(0)
                     break;
-                case '其中机动巡查\n任务数/巡查率/完成率':
+                case '其中机动巡查\n任务数/巡查率':
                     this.title = `${time[0]}年${time[1] ? time[1] + '月' : ''}机动巡查情况分项统计表`
                     this.changeStatus(1)
                     break;
-                case '其中专项巡查\n任务数/巡查率/完成率':
+                case '其中专项巡查\n任务数/巡查率':
                     this.title = `${time[0]}年${time[1] ? time[1] + '月' : ''}专项巡查情况分项统计表`
                     this.changeStatus(2)
                     break;
-                case '其中发起的调度巡查\n任务数/巡查率/完成率':
+                case '其中发起的调度巡查\n任务数/巡查率':
                     this.title = `${time[0]}年${time[1] ? time[1] + '月' : ''}调度巡查情况分项统计表`
                     const res = await monthStatByType({ ...this.formInline, patrolType: 3 })
                     // 排除部门和公司查询

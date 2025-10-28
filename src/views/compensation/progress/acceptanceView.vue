@@ -243,7 +243,7 @@
       <el-button @click="$router.go(-1)">返回</el-button>
       <el-button type="primary" @click="submitFn('0')">保存</el-button>
       <!-- <el-button v-if="ruleForm.isQualified == 1 && isCover" type="primary" @click="submitFn('1')">提交审核</el-button> -->
-      <el-button v-if="ruleForm.isQualified == 1 && ruleForm.isAcceptance != 0" type="primary"
+      <el-button v-if="ruleForm.isQualified == 1 && ruleForm.isAcceptance != 0 " type="primary"
         @click="submitFn('1')">提交审核</el-button>
       <!-- 自行恢复-不合格-无能力整改 才能转缴费流程 -->
       <el-button v-if="ruleForm.isRecover == 1 && ruleForm.isRectifyAbility == 0" type="primary"

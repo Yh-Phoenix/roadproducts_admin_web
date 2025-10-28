@@ -11,7 +11,7 @@
   ]">
           <el-radio v-model="formInline.rescueType" label="1">自主救援</el-radio>
           <el-radio v-model="formInline.rescueType" label="2">社会救援</el-radio>
-          <el-radio v-model="formInline.rescueType" label="3">救援协会</el-radio>
+          <!-- <el-radio v-model="formInline.rescueType" label="3">救援协会</el-radio> -->
         </el-form-item>
       </el-row>
 
