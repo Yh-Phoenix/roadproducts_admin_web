@@ -1192,13 +1192,17 @@ export default {
         // <处理 巡查记事-基础信息表格 (2024.09.18)
         this.basicsData.forEach((t) => {
 
-          if (item.patrolType == t.value) {
-            t.text = '有异常'
+          if (item.patrolType == t.value ) {
+            // t.text = '有异常'
             // 天气单独处理
             if (t.value == 11) {
               t.text = item.weatherName
+              if(item.isAbnormal) t.text = t.text +'(有异常)'
             }
-
+          }
+             if (item.patrolType == t.value  && item.isAbnormal && t.value != 11) {
+            t.text = '有异常'
+     
           }
         })
         // />
