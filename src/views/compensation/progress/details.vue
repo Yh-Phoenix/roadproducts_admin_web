@@ -1062,6 +1062,23 @@ export default {
                     tabPay: true,
                     isShow: false,
                     compensationMethod: [1],
+                },
+                              {
+                    code: "new_sqjg",
+                    label: "司机自述",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: true,
+                    // 验收审核
+                    isAcceptance: false,
+                    // tab切换的缴费
+                    tabPay: true,
+                    isShow: false,
+                    compensationMethod: [1],
                 }
             ],
             // 赔补偿文书上传的数据(旧文书)
@@ -1349,6 +1366,7 @@ export default {
                 new_hfsqs: 'hfsqsCom',
                 new_pcxy: 'pcxyCom',
                 new_pjfyj: 'pjfyjCom',
+                new_sqjg:'sqjgCom'
             }
 
 
@@ -1514,6 +1532,7 @@ export default {
 
             // 这个接口请求回来的字段是不带 new_ 的  请求的是在线编辑数据
             let res = await getAllDocData(this.$route.query.id)
+            
             for (let key2 in res.data) {
                 if (res.data[key2]) {
                     // 处理赔补偿文书状态
@@ -1548,7 +1567,7 @@ export default {
             // 未逃逸
             if (data.isEscape == 0) {
 
-                let arr1 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy']
+                let arr1 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy','new_sqjg']
                 // 办结-缴费
                 if (data.compensationMethod == 1) {
                     this.infoDoc.completion = this.documentList.filter(t => arr1.includes(t.code))

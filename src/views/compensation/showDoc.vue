@@ -358,10 +358,11 @@ import hftzdCom from './components/newDocumentsList/hftzdCom.vue'
 import hfysdCom from './components/newDocumentsList/hfysdCom.vue'
 import hfsqsCom from './components/newDocumentsList/hfsqsCom.vue'
 import tyjlCom from './components/newDocumentsList/tyjlCom.vue'
+import sqjgCom from './components/newDocumentsList/sqjgCom.vue'
 
 
 export default {
-  components: { pcxyCom, pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom, hftzdCom, hfysdCom, hfsqsCom, tyjlCom },
+  components: { pcxyCom, pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom, hftzdCom, hfysdCom, hfsqsCom, tyjlCom,sqjgCom },
   data() {
     return {
       detailInfo: {},
@@ -714,7 +715,8 @@ export default {
 
     this.activeIndex = this.$route.query.code || this.activeIndex
 
-    
+      console.log(this.$route.query.docList);
+      
   },
 
   computed: {
