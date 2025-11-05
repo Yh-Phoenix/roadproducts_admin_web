@@ -16,6 +16,18 @@
                                 :value="item.id"></el-option>
                         </el-select>
                     </el-form-item>
+                    <el-form-item label="事件类型" :prop="'clearanceType'" :rules="[
+                        {
+                            required: true,
+                            message: '请选择',
+                            trigger: 'change',
+                        },
+                    ]">
+                        <el-select v-model="formInline.clearanceType" clearable placeholder="请选择">
+                            <el-option  label="事故" value="1"></el-option>
+                             <el-option  label="救援" value="2"></el-option>
+                        </el-select>
+                    </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="位置类型" :prop="'roadSectionType'" :rules="[
@@ -470,8 +482,6 @@ export default {
                     // params.orgIdList = [params.rescueOrgDesc,params.roadOrgDesc]
                     params.orgIdList = [params.rescueOrgDesc]
                     params.incomingCallDate = moment(new Date()).format('yyyy-MM-DD HH:mm:ss')
-                    params.clearanceTypeDesc  = '事故'
-                    params.clearanceType  = '1'
                     params.company = this.userInfo.companyName
                     params.companyId = this.userInfo.companyId
                     params.sourceId = '6'
