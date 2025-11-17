@@ -4612,7 +4612,7 @@ export default {
 }
 
 .homepage {
-    height: calc(100vh - 70px);
+    height: calc(100vh - 83px);
     box-sizing: border-box;
     padding: 0px 14px 10px;
     font-family: 'home_font'; //引入字体
