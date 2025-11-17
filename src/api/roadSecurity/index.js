@@ -268,7 +268,22 @@ export function patrolRateReview(data){
   })
 }
 
+// 是否能够补录开关接口
+export function updateTime(id){
+  return request({
+    url: `/roadProducts/tReportRoadInfo/updateTime/status/${id}`,
+    method: 'post',
+  })
+}
 
+// 修改时间接口
+export function changeTime(data){
+  return request({
+    url: `/roadProducts/tReportRoadInfo/updateTime/update`,
+    method: 'post',
+    data
+  })
+}
 
 
 

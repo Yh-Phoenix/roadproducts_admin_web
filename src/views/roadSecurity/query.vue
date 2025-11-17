@@ -169,9 +169,9 @@
             <el-col :span="3">
               <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
             </el-col>
-            <!-- <el-col :span="3">
+            <el-col :span="3" v-hasPermi="['roadSecurity:ratio']">
               <el-button type="primary" @click="openRatio(true)">巡查率提交</el-button>
-            </el-col> -->
+            </el-col>
             <el-col :span="3">
               <el-button type="primary" @click="$router.back()" v-if="analsis">返回</el-button>
             </el-col>
@@ -233,7 +233,9 @@
               <el-col :span="8" v-if="row.isMendData && row.mendDataReviewStatus == 1 && isJtSh">
                 <el-button @click="handleDetail(row, 'audit')" type="text">补录审核</el-button>
               </el-col>
-
+              <el-col :span="8" v-if="row.updateTimeStatus == 1">
+                <el-button @click="openChangeDialog(row)" type="text">时间修改</el-button>
+              </el-col>
               <!-- <el-col :span="8" v-if="row.status == '3'">
                 <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
@@ -243,6 +245,11 @@
                 <div v-if="[3].includes(Number(row.status))">审批</div>
               </div>
             </el-row>
+          </template>
+          <template #change="{ row }">
+            <el-switch v-if="(row.status == 3 || row.status == 4)" v-model="row.updateTimeStatus" :active-value="1" :inactive-value="0"
+              @change="(val) => switchChange(val, row)">
+            </el-switch>
           </template>
           <template #status="{ row }">
             <el-tag :color="statusColorArr[row.status]" style="border: none;" effect="dark">{{ row.statusName
@@ -290,6 +297,7 @@
     </div>
     <recordDialog :show="addRecordDialog" :mendData="mendDataObj" @updateData="changeDialog"></recordDialog>
     <ratioDialog :show="addRatioDialog"  @updateData="openRatio" v-if="addRatioDialog"></ratioDialog>
+    <timeDialog :show="timeShowDialog" :dataObj="timeObj"  @updateData="closeTimeDialog" @getNewList="getData" v-if="timeShowDialog"></timeDialog>
   </div>
 </template>
 
@@ -299,7 +307,8 @@ import {
   getQueryList,
   reqTReportRoadInfoRemove,
   cancelTReportRoadInfoRemove,
-  gettReportRoadInfo
+  gettReportRoadInfo,
+  updateTime
 } from "@/api/roadSecurity/index.js";
 import {
   gettVehicleInfo,
@@ -318,8 +327,9 @@ const MonthReport = () => import("./MonthReport/index.vue");
 const AbnormalDetail = () => import("./abnormalDetail/index.vue")
 const recordDialog = () => import('./recordDialog.vue')
 const ratioDialog = () =>import('./ratioDialog.vue')
+const timeDialog = () =>import('./timeDialog.vue')
 export default {
-  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol, DispatchPatrol, AbnormalDetail, recordDialog,ratioDialog },
+  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol, DispatchPatrol, AbnormalDetail, recordDialog,ratioDialog,timeDialog },
   name: 'RoadSecurityQuery',
   watch: {
     '$route.query': {
@@ -369,6 +379,14 @@ export default {
   },
   data() {
     return {
+      timeObj:{
+        id:null,
+        qfrqTime:null,
+        startTime: null,
+        xczTime: null,
+        endTime: null,
+      },
+      timeShowDialog:false, //时间修改弹窗
       // 补录查询条件集合
       mendList: [
         {
@@ -517,7 +535,116 @@ export default {
         },
         datas: [],
       },
-      columns: [
+    };
+  },
+  computed:{
+    columns(){
+      if (this.$store.state.user.userInfo.admin) {
+        return [
+        { type: 'checkbox', width: 50, align: "center", fixed: "left", },
+        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+        {
+          title: "单位名称",
+          field: "companyDesc",
+          align: "center",
+          width: 150,
+          fixed: "left"
+        },
+        {
+          title: "部门名称",
+          field: "orgDesc",
+          align: "center",
+          fixed: "left",
+          width: 120,
+        },
+        {
+          title: "巡查路段",
+          field: "patrolRoadName",
+          align: "center",
+          width: 240,
+        },
+        {
+          title: "巡查车号",
+          field: "patrolNub",
+          align: "center",
+          width: 100,
+        },
+        {
+          title: "签发领导",
+          field: "signer",
+          align: "center",
+          width: 80,
+        },
+        {
+          title: "趟次名称",
+          field: "patrolTimesName",
+          align: "center",
+          width: 100,
+        },
+        {
+          title: "出车里程",
+          field: "startMileage",
+          align: "center",
+          width: 120,
+        },
+        {
+          title: "收车里程",
+          // field: "endMileage",
+          slots: { default: "endMileage" },
+          align: "center",
+          width: 120,
+        },
+        {
+          title: "是否有异常情况",
+          field: "hasAbnormal",
+          align: "center",
+          width: 120,
+        },
+        {
+          title: "桩号",
+          slots: { default: "zh" },
+          align: "center",
+          width: 120,
+        },
+        {
+          title: "巡查人员",
+          field: "patrolUserName",
+          align: "center",
+          width: 180,
+        },
+        {
+          title: "巡查时间",
+          field: "rwksTime",
+          slots: { default: "rwksTime" },
+          align: "center",
+          width: 200,
+          sortable: true,
+        },
+        {
+            title: "补录修改",
+            slots: { default: "change" },
+            align: "center",
+            fixed: "right",
+            width: 120,
+          },
+        {
+          title: "状态",
+          field: "statusName",
+          slots: { default: "status" },
+          align: "center",
+          width: 120,
+          fixed: "right"
+        },
+        {
+          title: "操作",
+          slots: { default: "option" },
+          align: "center",
+          width: 200,
+          fixed: "right"
+        },
+      ]
+      }else{
+         return [
         { type: 'checkbox', width: 50, align: "center", fixed: "left", },
         { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
         {
@@ -624,8 +751,9 @@ export default {
           width: 200,
           fixed: "right"
         },
-      ],
-    };
+      ]
+      }
+    }
   },
   mounted() {
     // 判断是否有回退按钮
@@ -674,6 +802,21 @@ export default {
     }
   },
   methods: {
+    closeTimeDialog(){
+      this.timeShowDialog = false
+    },
+    openChangeDialog(row){
+      this.timeObj.id = row.id
+      this.timeObj.qfrqTime = row.qfrqTime
+      this.timeObj.startTime = row.startTime
+      this.timeObj.xczTime = row.xczTime
+      this.timeObj.endTime = row.endTime
+      this.timeShowDialog = true
+    },
+    async switchChange(e, n) {
+      const res = await updateTime(n.id)
+      this.getData()
+    },
     openRatio(value){
       this.addRatioDialog = value
     },

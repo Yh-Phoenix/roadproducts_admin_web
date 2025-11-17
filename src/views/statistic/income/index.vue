@@ -36,7 +36,7 @@
                 </el-row>
             </el-form>
             <!-- 查询 -->
-            <el-form :inline="true" style="width:400px;text-align: center;">
+            <el-form :inline="true" style="text-align: center;">
                 <el-form-item>
                     <el-button type="primary" @click="handleQuery">查询</el-button>
                 </el-form-item>
@@ -52,6 +52,9 @@
                         :objParams="{ replaceBtn: true, hideList: true, atmAcceptsList: ['xlsx', 'xls','XLSX','XLS'] }">
                         <el-button type="primary">数据导入</el-button>
                     </upload-file>
+                </el-form-item>
+                <el-form-item v-if="isAdmin">
+                    <el-button  type="primary" @click="downLoadReport()">专报生成</el-button>
                 </el-form-item>
             </el-form>
         </div>
@@ -771,6 +774,16 @@ export default {
         },
         downLoadTemplate(){
             this.downloadGet('/statistics/businessIncome/downloadTemplate', `业务收入模板${new Date().getTime()}.xlsx`)
+        },
+        downLoadReport(){
+            let time = moment(new Date()).format('yyyy-MM').split('-')
+            if (this.year) time[0] = this.year
+            if (this.month) {
+                time[1] = this.month
+            } else {
+                time[1] = this.padZero(time[1] - 1)
+            }
+            this.download('/statistics/monthAnalysisReport/downloadJtReport',{ timeType: 'MONTH', statDateStr: time[0] + '-' + time[1] }, `专报${new Date().getTime()}.docx`)
         },
         async editIncome(e) {
             this.$confirm('是否通过审核?', '提示', {

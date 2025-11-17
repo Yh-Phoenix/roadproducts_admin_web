@@ -589,7 +589,14 @@
                     </el-col>
                 </el-row>
             </div>
-
+            <div class="card" v-if="isInfo && ruleForm.doc.new_fw && ruleForm.doc.new_fw.length>0">
+                <div class="title">提交法务附件</div>
+                <el-row style="padding:0 25px 15px;" >
+                    <el-col :span="6" v-for="(item,index) in ruleForm.doc.new_fw" :key="item.id" style="color: #1890ff;cursor: pointer;">
+                       <div @click="handlePreviewDoc(item)">{{ item.fileName || '' }}</div>
+                    </el-col>
+                </el-row>
+            </div>
 
             <!-- 验收结果 -->
             <div class="card" v-if="activeName == 'acceptance' && !isInfo">
@@ -603,7 +610,7 @@
                     </el-col>
                 </el-row>
             </div>
-
+            
 
 
             <!-- 缴费信息 -->
@@ -695,25 +702,9 @@
                 <el-button type="primary" @click="downloadFn" v-if="fileUrl.split('.')[1] != 'pdf'">
                     下载
                 </el-button>
-                <!-- <el-button type="primary" v-if="fileUrl.split('.')[1] == 'pdf'" @click="pdfPrintAll">
-                    打印
-                </el-button> -->
                 <el-button type="primary" v-if="fileUrl.split('.')[1] != 'pdf'" v-print="print">
                     打印
                 </el-button>
-                <!-- <el-button type="primary" icon="el-icon-arrow-left" size="mini" @click="prePage"
-                    v-if="fileUrl.split('.')[1] == 'pdf'">上一页</el-button>
-                <el-button type="primary" size="mini" @click="nextPage" v-if="fileUrl.split('.')[1] == 'pdf'">下一页<i
-                        class="el-icon-arrow-right el-icon--right"></i></el-button>
-                <el-button type="primary" @click.stop="clock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
-                    顺时针</el-button>
-                <el-button type="primary" @click.stop="counterClock" class="mr10" v-if="fileUrl.split('.')[1] == 'pdf'">
-                    逆时针</el-button> -->
-                <!-- <el-button type="primary" @click="zoomIn" v-if="fileUrl.split('.')[1] == 'pdf'">放大</el-button>
-                <el-button type="primary" @click="zoomOut" v-if="fileUrl.split('.')[1] == 'pdf'">缩小</el-button>
-                <div style="margin-top: 10px; color: #409EFF" v-if="fileUrl.split('.')[1] == 'pdf'">{{ pageNum }} / {{
-        pageTotalNum }}
-                </div> -->
             </div>
             <div :style="{ height: '70vh', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer">
                 <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
@@ -1709,7 +1700,7 @@ export default {
 
 
                 // 缴费-缴费
-                let arr6 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_pjfyj', 'new_wts']
+                let arr6 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_pjfyj']
                 if (data.compensationMethod == 1) {
                     this.infoDoc.payment = this.documentList.filter(t => arr6.includes(t.code))
                 }
@@ -1740,7 +1731,7 @@ export default {
 
         // 在线预览
         handlePreviewDoc({ id, fileUrl, fileName }) {
-
+            console.log(111);
             this.fileObj.id = id
             this.fileObj.name = fileName
             this.fileUrl = process.env.VUE_APP_BASE_API + fileUrl

@@ -552,9 +552,9 @@ export default {
                         // 表单验证
                         if (!t.rId) {
                             flag = '请选择名称'
-                        }else if (!t.startLocationKm || !t.startLocationM) {
+                        }else if (t.startLocationKm === null || t.startLocationKm === undefined || t.startLocationKm=== '' || t.startLocationM === null || t.startLocationM === undefined || t.startLocationM ==='') {
                             flag = '请填写完整的起点桩号'
-                        } else if (!t.endLocationKm || !t.endLocationM) {
+                        } else if (t.endLocationKm === null||  t.endLocationKm === undefined ||  t.endLocationKm === '' || t.endLocationM === null || t.endLocationM === undefined || t.endLocationM === '') {
                             flag = '请填写完整的终点桩号'
                         }
 

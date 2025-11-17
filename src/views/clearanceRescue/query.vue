@@ -50,8 +50,7 @@
           </el-form-item>
           <el-form-item label="" prop="sourceId">
             <el-select v-model="formInline.sourceType" clearable placeholder="请选择信息来源">
-              <el-option v-for="item in dict.type.source_type" :key="item.value" :label="item.label"
-                :value="item.value">
+              <el-option v-for="item in dict.type.source_type" :key="item.value" :label="item.label" :value="item.value">
               </el-option>
             </el-select>
           </el-form-item>
@@ -80,14 +79,12 @@
           </el-form-item>
           <el-form-item label="">
             <el-select v-model="formInline.isArrivalRateDisplay" clearable placeholder="是否过滤到达率统计">
-              <el-option v-for="item in isOverList" :key="item.value" :label="item.label"
-                :value="item.value"></el-option>
+              <el-option v-for="item in isOverList" :key="item.value" :label="item.label" :value="item.value"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="">
             <el-select v-model="formInline.isDepartureRateDisplay" clearable placeholder="是否过滤出发率统计">
-              <el-option v-for="item in isOverList" :key="item.value" :label="item.label"
-                :value="item.value"></el-option>
+              <el-option v-for="item in isOverList" :key="item.value" :label="item.label" :value="item.value"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="">
@@ -230,7 +227,8 @@
             <div>{{ row.rescueType == 1 ? row.departureDate : row.yksTime }}</div>
           </template>
           <template #auditTime="{ row }">
-            <div>{{ row.status == 6 ? Math.ceil((new Date(row.approvalTime).getTime() -new Date(row.approvalSubmitTime).getTime())/1000/60) +'分钟'  : '-' }}</div>
+            <div>{{ row.status == 6 ? Math.ceil((new Date(row.approvalTime).getTime() - new
+              Date(row.approvalSubmitTime).getTime()) / 1000 / 60) + '分钟' : '-' }}</div>
           </template>
           <template #rescuedWreckerNumber="{ row }">
             <div v-for="(item, index) in row.rescueVehicleList" :key="index">
@@ -259,15 +257,15 @@
               </el-col>
 
 
-              <el-col :span="8" v-if="row.status == '6' && row.rescueType !=3">
+              <el-col :span="8" v-if="row.status == '6' && row.rescueType != 3">
                 <el-button type="text" @click="handleFallback(row)"
                   v-hasPermi="['clearanceRescue:query:return']">回退</el-button>
               </el-col>
 
-              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 7,].includes(Number(row.status)) && row.rescueType !=3">
+              <el-col :span="8" v-if="[0, 1, 2, 3, 4, 7,].includes(Number(row.status)) && row.rescueType != 3">
                 <el-button type="text" @click="handleEdit(row)">修改</el-button>
               </el-col>
-              <el-col :span="8" v-if="[0].includes(Number(row.status)) && row.rescueType !=3">
+              <el-col :span="8" v-if="[0].includes(Number(row.status)) && row.rescueType != 3">
                 <el-button type="text" @click="toDel(row)" v-hasPermi="['clearanceRescue:query:cancel']">取消</el-button>
               </el-col>
 
@@ -303,10 +301,10 @@
                 v-if="(row.status == '6' || row.status == '5') && row.isChargeFees == 2 && Number(row.qzfwfTotal) > 0">
                 <el-button type="text" @click="handleUpdateFree(row)">更新费用</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.isOver && (row.status == '6' || row.status == 6) && row.rescueType !=3">
+              <el-col :span="8" v-if="row.isOver && (row.status == '6' || row.status == 6) && row.rescueType != 3">
                 <el-button @click="toOverTime(row)" type="text">到达超时</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.isStart && (row.status == '6' || row.status == 6) && row.rescueType !=3">
+              <el-col :span="8" v-if="row.isStart && (row.status == '6' || row.status == 6) && row.rescueType != 3">
                 <el-button @click="toStartTime(row)" type="text">出发超时</el-button>
               </el-col>
               <el-col :span="8"
@@ -322,6 +320,9 @@
               </el-col>
               <el-col :span="8" v-if="row.appealStatus == 1">
                 <el-button @click="toEdit(row, 'yy')" type="text">异议回复</el-button>
+              </el-col>
+              <el-col :span="8" v-if="row.updateTimeStatus == 1">
+                <el-button @click="openChangeDialog(row)" type="text">时间修改</el-button>
               </el-col>
             </el-row>
           </template>
@@ -351,12 +352,15 @@
           <template #isMendData="{ row }">
             {{ row.isMendData == 0 ? '否' : row.isMendData == 1 ? '是' : '-' }}
           </template>
-
+          <template #change="{ row }">
+            <el-switch v-if="(row.status == 6 || row.status == 5) && (row.rescueType ==1  || row.rescueType == 2)" v-model="row.updateTimeStatus" :active-value="1" :inactive-value="0"
+              @change="(val) => switchChange(val, row)">
+            </el-switch>
+          </template>
         </vxe-grid>
         <VxePager align="left" background :loading="table.loading" :current-page="table.page.currentPage"
           :page-size="table.page.pageSize" :total="table.page.total"
-          :layouts="['Sizes', 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Total']"
-          @page-change="handlePageChange">
+          :layouts="['Sizes', 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Total']" @page-change="handlePageChange">
         </VxePager>
 
         <!-- 发票弹窗 -->
@@ -471,12 +475,12 @@
                 <el-input style="width: 450px;" v-model="item.remark" placeholder="请输入修改金额原因"></el-input>
               </el-form-item>
               <el-form-item label="其他救援费用">
-                <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i
-                    slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input>
+                <el-input style="width: 450px;" v-model="item.otherCost" @input="otherCostChange(index)"><i slot="suffix"
+                    style="font-style:normal;margin-right: 10px;">元</i></el-input>
               </el-form-item>
               <el-form-item label="当前车辆总计">
-                <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i
-                    slot="suffix" style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
+                <el-input style="width: 450px;" v-model="item.totalCost" placeholder="自动计算无需填写" disabled><i slot="suffix"
+                    style="font-style:normal;margin-right: 10px;">元</i></el-input> (实收金额)
               </el-form-item>
             </div>
             <div>
@@ -527,7 +531,7 @@
                     </el-table-column> -->
                     <el-table-column prop="processStatus" label="审核状态" align="center">
                     </el-table-column>
-                    <el-table-column prop="systemMsg" label="审核意见"  align="center">
+                    <el-table-column prop="systemMsg" label="审核意见" align="center">
                     </el-table-column>
                     <el-table-column prop="processTime" label="审核时间" align="center">
                     </el-table-column>
@@ -596,8 +600,8 @@
             <el-row>
               <el-col :span="24">
                 <el-form-item label="补录证明材料" prop="name">
-                  <uploadfile :attachName="'mend'" :objParams="{ replaceBtn: true, newStyleClass: true }"
-                    :atmLimit="999" :filesList="mendDataObj.mendDataAttachList" @returnRes="_returnOverRes"
+                  <uploadfile :attachName="'mend'" :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999"
+                    :filesList="mendDataObj.mendDataAttachList" @returnRes="_returnOverRes"
                     @returnResDel="_returnOverResDel">
                     <div class="attach_btn">
                       上传附件
@@ -612,6 +616,82 @@
             <!-- <el-button type="danger" v-if="isAdmin" @click="deleteOver">删除</el-button> -->
             <el-button @click="addRecordDialog = false">取 消</el-button>
             <el-button type="primary" @click="confirmRecord">确 定</el-button>
+          </span>
+        </el-dialog>
+
+        <!-- 时间修改弹窗 -->
+        <el-dialog title="时间修改" :visible.sync="ChangeDialog" width="50%">
+          <el-form :model="mendDataObj" label-width="150px">
+            <el-row>
+              <el-col :span="12">
+                <el-form-item label="调度时间" prop="name">
+                  <el-date-picker v-model="changeObj.schedulingTaskTime" type="datetime"
+                    value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12" v-if="changeObj.type == 2">
+                <el-form-item label="出车时间" prop="name">
+                  <el-date-picker v-model="changeObj.yksTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
+                    placeholder="选择日期时间">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12" v-if="changeObj.type == 1">
+                <el-form-item label="出车时间" prop="name">
+                  <el-date-picker v-model="changeObj.departureDate" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
+                    placeholder="选择日期时间">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12" v-if="!changeObj.startEmpty">
+                <el-form-item label="到达时间" prop="name">
+                  <el-date-picker v-model="changeObj.yddTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
+                    placeholder="选择日期时间">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12" v-if="changeObj.type == 2 && !changeObj.startEmpty">
+                <el-form-item label="驶离时间" prop="name">
+                  <el-date-picker v-model="changeObj.slTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
+                    placeholder="选择日期时间">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12" v-if="changeObj.type == 1 && !changeObj.startEmpty && !changeObj.arriveEmpty">
+                <el-form-item label="开始作业时间" prop="name">
+                  <el-date-picker v-model="changeObj.inWorkTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
+                    placeholder="选择日期时间">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12" v-if="changeObj.type == 1 && !changeObj.startEmpty">
+                <el-form-item label="作业结束时间" prop="name">
+                  <el-date-picker v-model="changeObj.endWorkTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
+                    placeholder="选择日期时间">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12" v-if="changeObj.type == 2 && !changeObj.startEmpty">
+                <el-form-item label="结束时间" prop="name">
+                  <el-date-picker v-model="changeObj.endWorkTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
+                    placeholder="选择日期时间">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12" v-if="changeObj.type == 1">
+                <el-form-item label="收车时间" prop="name">
+                  <el-date-picker v-model="changeObj.collectionDate" value-format="yyyy-MM-dd HH:mm:ss" type="datetime"
+                    placeholder="选择日期时间">
+                  </el-date-picker>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form>
+          <span slot="footer" class="dialog-footer">
+            <!-- <el-button type="danger" v-if="isAdmin" @click="deleteOver">删除</el-button> -->
+            <el-button @click="ChangeDialog = false">取 消</el-button>
+            <el-button type="primary" @click="confirmChangeTime">确 定</el-button>
           </span>
         </el-dialog>
       </div>
@@ -732,7 +812,7 @@
                   <el-col :span="10">
                     <span style="color:#999;"> 清障人员：</span>
                     <span style="color:#111;">
-                      {{t.clearancePersonList.length > 0 ? t.clearancePersonList.map(p => p.name).join(',') : ''}}
+                      {{ t.clearancePersonList.length > 0 ? t.clearancePersonList.map(p => p.name).join(',') : '' }}
                     </span>
                   </el-col>
 
@@ -859,7 +939,9 @@ import {
   uploadOverTime,
   deleteOverTime,
   uploadRecord,
-  uploadStartTime
+  uploadStartTime,
+  updateTime,
+  changeTimeSwitch
 } from "@/api/clearanceRescue/index.js";
 import { mapGetters } from 'vuex';
 import {
@@ -919,6 +1001,21 @@ export default {
   },
   data() {
     return {
+      ChangeDialog: false,//修改时间弹窗
+      changeObj: {
+        id: null,
+        type: null,//为自主救援或者社会救援
+        schedulingTaskTime: null,
+        yksTime: null,
+        departureDate: null,
+        yddTime: null,
+        slTime: null,
+        inWorkTime: null,
+        endWorkTime: null,
+        collectionDate: null,
+        startEmpty: false,//出发空驶
+        arriveEmpty: false,//到达空驶
+      },//修改时间对象
       isJtSh: false,
       overTimeObj: {
         id: null,
@@ -1123,147 +1220,146 @@ export default {
         },
         datas: [],
       },
-      columns: [
-        // { width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } },
-        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
-        {
-          title: "单位名称",
-          field: "company",
-          align: "center",
-          fixed: "left",
-          width: 150,
-        },
-        {
-          title: "部门名称",
-          field: "orgDesc",
-          align: "center",
-          fixed: "left",
-          width: 120,
-        },
-        {
-          title: "清障类型",
-          slots: { default: 'clearanceTypeDesc' },
-          align: "center",
-          width: 120,
-        },
+      // columns: [
+      //   { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+      //   {
+      //     title: "单位名称",
+      //     field: "company",
+      //     align: "center",
+      //     fixed: "left",
+      //     width: 150,
+      //   },
+      //   {
+      //     title: "部门名称",
+      //     field: "orgDesc",
+      //     align: "center",
+      //     fixed: "left",
+      //     width: 120,
+      //   },
+      //   {
+      //     title: "清障类型",
+      //     slots: { default: 'clearanceTypeDesc' },
+      //     align: "center",
+      //     width: 120,
+      //   },
 
-        // {
-        //   title: "清障形式",
-        //   slots: { default: 'rescueTypeDesc' },
-        //   align: "center",
-        //   width: 120,
-        // },
+      //   // {
+      //   //   title: "清障形式",
+      //   //   slots: { default: 'rescueTypeDesc' },
+      //   //   align: "center",
+      //   //   width: 120,
+      //   // },
 
-        {
-          title: "清障路段",
-          field: "section",
-          align: "center",
-          width: 200,
-        },
-        {
-          title: "桩号",
-          slots: { default: "zh" },
-          align: "center",
-          width: 120,
-        },
-        {
-          title: "清障人员",
-          field: "personnel",
-          align: "center",
-          width: 180,
-        },
-        {
-          title: "中队联络人",
-          field: "deptContactName",
-          align: "center",
-          width: 180,
-        },
-        {
-          title: "清障车信息",
-          // field: "wreckerNumber",
-          slots: { default: 'wreckerNumber' },
-          align: "center",
-          width: 160,
-        },
+      //   {
+      //     title: "清障路段",
+      //     field: "section",
+      //     align: "center",
+      //     width: 200,
+      //   },
+      //   {
+      //     title: "桩号",
+      //     slots: { default: "zh" },
+      //     align: "center",
+      //     width: 120,
+      //   },
+      //   {
+      //     title: "清障人员",
+      //     field: "personnel",
+      //     align: "center",
+      //     width: 180,
+      //   },
+      //   {
+      //     title: "中队联络人",
+      //     field: "deptContactName",
+      //     align: "center",
+      //     width: 180,
+      //   },
+      //   {
+      //     title: "清障车信息",
+      //     // field: "wreckerNumber",
+      //     slots: { default: 'wreckerNumber' },
+      //     align: "center",
+      //     width: 160,
+      //   },
 
 
-        {
-          title: "被清理车辆",
-          slots: { default: "rescuedWreckerNumber" },
-          // field: "rescuedWreckerNumber",
-          align: "center",
-          width: 120,
-        },
+      //   {
+      //     title: "被清理车辆",
+      //     slots: { default: "rescuedWreckerNumber" },
+      //     // field: "rescuedWreckerNumber",
+      //     align: "center",
+      //     width: 120,
+      //   },
 
-        {
-          title: "工单创建时间",
-          field: "createTime",
-          align: "center",
-          width: 150,
-        },
-            {
-          title: "工单审核时长",
-             slots: { default: "auditTime" },
-          // field: "createTime",
-          align: "center",
-          width: 150,
-        },
-        {
-          title: "清障出车时间",
-          // field: "departureDate",
-          slots: { default: "departureDate" },
-          align: "center",
-          width: 150,
-        },
+      //   {
+      //     title: "工单创建时间",
+      //     field: "createTime",
+      //     align: "center",
+      //     width: 150,
+      //   },
+      //       {
+      //     title: "工单审核时长",
+      //        slots: { default: "auditTime" },
+      //     // field: "createTime",
+      //     align: "center",
+      //     width: 150,
+      //   },
+      //   {
+      //     title: "清障出车时间",
+      //     // field: "departureDate",
+      //     slots: { default: "departureDate" },
+      //     align: "center",
+      //     width: 150,
+      //   },
 
-        {
-          title: "清障用时(分钟)",
-          // field: "sumConsumeTime",
-          slots: { default: "sumConsumeTime" },
-          align: "center",
-          width: 80,
-        },
-        {
-          title: "清障服务费(元)",
-          field: "qzfwfTotal",
-          align: "center",
-          width: 90,
-        },
-        {
-          title: "是否空驶",
-          field: "emptyDrivingNodeDesc",
-          //  field:emptyDrivingNodeDesc,
-          align: "center",
-          width: 100,
-        },
-        {
-          title: "是否收取费用",
-          slots: { default: "free" },
-          align: "center",
-          width: 110,
-        },
-        {
-          title: "是否补录",
-          slots: { default: "isMendData" },
-          align: "center",
-          width: 110,
-        },
-        {
-          title: "状态",
-          field: "statusName",
-          slots: { default: "status" },
-          align: "center",
-          fixed: "right",
-          width: 120,
-        },
-        {
-          title: "操作",
-          slots: { default: "option" },
-          align: "center",
-          fixed: "right",
-          width: 200
-        },
-      ],
+      //   {
+      //     title: "清障用时(分钟)",
+      //     // field: "sumConsumeTime",
+      //     slots: { default: "sumConsumeTime" },
+      //     align: "center",
+      //     width: 80,
+      //   },
+      //   {
+      //     title: "清障服务费(元)",
+      //     field: "qzfwfTotal",
+      //     align: "center",
+      //     width: 90,
+      //   },
+      //   {
+      //     title: "是否空驶",
+      //     field: "emptyDrivingNodeDesc",
+      //     //  field:emptyDrivingNodeDesc,
+      //     align: "center",
+      //     width: 100,
+      //   },
+      //   {
+      //     title: "是否收取费用",
+      //     slots: { default: "free" },
+      //     align: "center",
+      //     width: 110,
+      //   },
+      //   {
+      //     title: "是否补录",
+      //     slots: { default: "isMendData" },
+      //     align: "center",
+      //     width: 110,
+      //   },
+      //   {
+      //     title: "状态",
+      //     field: "statusName",
+      //     slots: { default: "status" },
+      //     align: "center",
+      //     fixed: "right",
+      //     width: 120,
+      //   },
+      //   {
+      //     title: "操作",
+      //     slots: { default: "option" },
+      //     align: "center",
+      //     fixed: "right",
+      //     width: 200
+      //   },
+      // ],
       isOverList: [
         {
           label: '否',
@@ -1324,8 +1420,80 @@ export default {
     if (!this.flag) {
       !this.table.loading && this.getData();
     }
+    console.log(this.$store.state.user.userInfo.admin);
   },
   methods: {
+    async confirmChangeTime() {
+      const obj = { ...this.changeObj }
+      // 自主救援
+      if (obj.type == 1) {
+        delete obj.yksTime
+        delete obj.slTime
+        // 出发空驶
+        if (obj.startEmpty) {
+          delete obj.yddTime
+          delete obj.inWorkTime
+          delete obj.endWorkTime
+        }
+        // 到达空驶
+        if (obj.arriveEmpty) {
+          delete obj.inWorkTime
+        }
+      } else {
+        delete obj.departureDate
+        delete obj.inWorkTime
+        delete obj.collectionDate
+        if (obj.startEmpty) {
+          delete obj.yddTime
+          delete obj.slTime
+          delete obj.endWorkTime
+        }
+      }
+      delete obj.type
+      delete obj.startEmpty
+      delete obj.arriveEmpty
+      try {
+        const res = await updateTime({ ...obj })
+        if (res.code == 200) this.$message.success('修改成功')
+      } catch (error) {
+        this.$message.erroe('修改失败')
+      }
+      this.changeObj = {
+        id: null,
+        type: null,//为自主救援或者社会救援
+        schedulingTaskTime: null,
+        yksTime: null,
+        departureDate: null,
+        yddTime: null,
+        slTime: null,
+        inWorkTime: null,
+        endWorkTime: null,
+        collectionDate: null,
+        startEmpty: false,//出发空驶
+        arriveEmpty: false,//到达空驶
+      }
+      this.getData()
+      this.ChangeDialog = false
+    },
+    openChangeDialog(e) {
+      this.changeObj.id = e.id
+      this.changeObj.type = e.rescueType
+      this.changeObj.schedulingTaskTime = e.schedulingTaskTime
+      this.changeObj.yksTime = e.yksTime
+      this.changeObj.departureDate = e.departureDate
+      this.changeObj.yddTime = e.yddTime
+      this.changeObj.inWorkTime = e.inWorkTime
+      this.changeObj.endWorkTime = e.endWorkTime
+      this.changeObj.collectionDate = e.collectionDate
+      this.changeObj.slTime = e.slTime
+      if (e.emptyDrivingNode == 1) this.changeObj.startEmpty = true
+      if (e.emptyDrivingNode == 2) this.changeObj.arriveEmpty = true
+      this.ChangeDialog = true
+    },
+    async switchChange(e, n) {
+      const res = await changeTimeSwitch(n.id)
+      this.getData()
+    },
     async deleteOver() {
       await deleteOverTime({ id: this.overTimeObj.id }).then(res => {
         this.$message.success("删除成功")
@@ -1525,9 +1693,9 @@ export default {
           filteredObj.companyId = Number(this.$route.query.companyId)
           this.companyChange(this.$route.query.companyId)
         }
-        if(this.$route.query.orgId){
-           filteredObj.orgId = Number(this.$route.query.orgId)
-           this.deptChange(this.$route.query.orgId)
+        if (this.$route.query.orgId) {
+          filteredObj.orgId = Number(this.$route.query.orgId)
+          this.deptChange(this.$route.query.orgId)
         }
         // 跳转到日报
         if (this.$route.query.tabName) {
@@ -2117,7 +2285,7 @@ export default {
         })
 
         // 社会救援的rescueCostList金额计算会没有车牌号码 需要转换一下
-        if (item.rescueType == 2 || item.rescueType == 3 ) {
+        if (item.rescueType == 2 || item.rescueType == 3) {
 
           item.personnel = '-'
 
@@ -2206,6 +2374,300 @@ export default {
         // return (hours ? Number(hours) * 60 + Number(minutes) : Number(minutes)) + '分钟'
       };
 
+    },
+    columns() {
+      if (this.$store.state.user.userInfo.admin) {
+        return [
+{ width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } },
+          { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+          {
+            title: "单位名称",
+            field: "company",
+            align: "center",
+            fixed: "left",
+            width: 150,
+          },
+          {
+            title: "部门名称",
+            field: "orgDesc",
+            align: "center",
+            fixed: "left",
+            width: 120,
+          },
+          {
+            title: "清障类型",
+            slots: { default: 'clearanceTypeDesc' },
+            align: "center",
+            width: 120,
+          },
+
+          // {
+          //   title: "清障形式",
+          //   slots: { default: 'rescueTypeDesc' },
+          //   align: "center",
+          //   width: 120,
+          // },
+
+          {
+            title: "清障路段",
+            field: "section",
+            align: "center",
+            width: 200,
+          },
+          {
+            title: "桩号",
+            slots: { default: "zh" },
+            align: "center",
+            width: 120,
+          },
+          {
+            title: "清障人员",
+            field: "personnel",
+            align: "center",
+            width: 180,
+          },
+          {
+            title: "中队联络人",
+            field: "deptContactName",
+            align: "center",
+            width: 180,
+          },
+          {
+            title: "清障车信息",
+            // field: "wreckerNumber",
+            slots: { default: 'wreckerNumber' },
+            align: "center",
+            width: 160,
+          },
+
+
+          {
+            title: "被清理车辆",
+            slots: { default: "rescuedWreckerNumber" },
+            // field: "rescuedWreckerNumber",
+            align: "center",
+            width: 120,
+          },
+
+          {
+            title: "工单创建时间",
+            field: "createTime",
+            align: "center",
+            width: 150,
+          },
+          {
+            title: "工单审核时长",
+            slots: { default: "auditTime" },
+            // field: "createTime",
+            align: "center",
+            width: 150,
+          },
+          {
+            title: "清障出车时间",
+            // field: "departureDate",
+            slots: { default: "departureDate" },
+            align: "center",
+            width: 150,
+          },
+
+          {
+            title: "清障用时(分钟)",
+            // field: "sumConsumeTime",
+            slots: { default: "sumConsumeTime" },
+            align: "center",
+            width: 80,
+          },
+          {
+            title: "清障服务费(元)",
+            field: "qzfwfTotal",
+            align: "center",
+            width: 90,
+          },
+          {
+            title: "是否空驶",
+            field: "emptyDrivingNodeDesc",
+            //  field:emptyDrivingNodeDesc,
+            align: "center",
+            width: 100,
+          },
+          {
+            title: "是否收取费用",
+            slots: { default: "free" },
+            align: "center",
+            width: 110,
+          },
+          {
+            title: "是否补录",
+            slots: { default: "isMendData" },
+            align: "center",
+            width: 110,
+          },
+          {
+            title: "补录修改",
+            slots: { default: "change" },
+            align: "center",
+            fixed: "right",
+            width: 120,
+          },
+          {
+            title: "状态",
+            field: "statusName",
+            slots: { default: "status" },
+            align: "center",
+            fixed: "right",
+            width: 120,
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+            fixed: "right",
+            width: 200
+          },
+        ]
+      } else {
+        return [
+        { width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } },
+          { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+          {
+            title: "单位名称",
+            field: "company",
+            align: "center",
+            fixed: "left",
+            width: 150,
+          },
+          {
+            title: "部门名称",
+            field: "orgDesc",
+            align: "center",
+            fixed: "left",
+            width: 120,
+          },
+          {
+            title: "清障类型",
+            slots: { default: 'clearanceTypeDesc' },
+            align: "center",
+            width: 120,
+          },
+
+          // {
+          //   title: "清障形式",
+          //   slots: { default: 'rescueTypeDesc' },
+          //   align: "center",
+          //   width: 120,
+          // },
+
+          {
+            title: "清障路段",
+            field: "section",
+            align: "center",
+            width: 200,
+          },
+          {
+            title: "桩号",
+            slots: { default: "zh" },
+            align: "center",
+            width: 120,
+          },
+          {
+            title: "清障人员",
+            field: "personnel",
+            align: "center",
+            width: 180,
+          },
+          {
+            title: "中队联络人",
+            field: "deptContactName",
+            align: "center",
+            width: 180,
+          },
+          {
+            title: "清障车信息",
+            // field: "wreckerNumber",
+            slots: { default: 'wreckerNumber' },
+            align: "center",
+            width: 160,
+          },
+
+
+          {
+            title: "被清理车辆",
+            slots: { default: "rescuedWreckerNumber" },
+            // field: "rescuedWreckerNumber",
+            align: "center",
+            width: 120,
+          },
+
+          {
+            title: "工单创建时间",
+            field: "createTime",
+            align: "center",
+            width: 150,
+          },
+          {
+            title: "工单审核时长",
+            slots: { default: "auditTime" },
+            // field: "createTime",
+            align: "center",
+            width: 150,
+          },
+          {
+            title: "清障出车时间",
+            // field: "departureDate",
+            slots: { default: "departureDate" },
+            align: "center",
+            width: 150,
+          },
+
+          {
+            title: "清障用时(分钟)",
+            // field: "sumConsumeTime",
+            slots: { default: "sumConsumeTime" },
+            align: "center",
+            width: 80,
+          },
+          {
+            title: "清障服务费(元)",
+            field: "qzfwfTotal",
+            align: "center",
+            width: 90,
+          },
+          {
+            title: "是否空驶",
+            field: "emptyDrivingNodeDesc",
+            //  field:emptyDrivingNodeDesc,
+            align: "center",
+            width: 100,
+          },
+          {
+            title: "是否收取费用",
+            slots: { default: "free" },
+            align: "center",
+            width: 110,
+          },
+          {
+            title: "是否补录",
+            slots: { default: "isMendData" },
+            align: "center",
+            width: 110,
+          },
+          {
+            title: "状态",
+            field: "statusName",
+            slots: { default: "status" },
+            align: "center",
+            fixed: "right",
+            width: 120,
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+            fixed: "right",
+            width: 200
+          },
+        ]
+      }
     }
   }
 };

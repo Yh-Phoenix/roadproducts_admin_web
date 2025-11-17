@@ -20,6 +20,15 @@
                                 ref="cascader"></el-cascader>
                         </el-form-item>
                     </el-col>
+                    <el-col :span="4">
+                        <el-form-item label="" prop="companyId" v-if="!isAudit">
+                            <el-select v-model="formInline.reviewStatus" clearable placeholder="请选择状态"
+                               >
+                                <el-option v-for="item in statusList" :key="item.value" :label="item.label"
+                                    :value="item.value"></el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
                 </el-row>
             </el-form>
             <el-form :inline="true" style="width: 200px;text-align: center;">
@@ -43,9 +52,11 @@
                     </p>
                 </template>
                 <template #option="{ row }">
-                    <el-button type="text" @click="handleAudit(row)">审核</el-button>
+                    <el-button type="text" @click="handleAudit(row)" v-hasPermi="['roadSecurity:ratio:btn']">审核</el-button>
                 </template>
-
+                <template #status="{ row }">
+                    <span>{{ row.reviewStatus == 0?'未审核':row.reviewStatus == 1?'通过审核':'未通过审核' }}</span>
+                </template>
             </vxe-grid>
             <VxePager align="left" background :loading="table.loading" :current-page="table.page.currentPage"
                 :page-size="table.page.pageSize" :total="table.page.total"
@@ -73,7 +84,7 @@
   title="是否通过审核"
   :visible.sync="dialogVisible"
   width="30%"
-  :before-close="handleClose">
+  >
   <span slot="footer" class="dialog-footer">
     <el-button @click="dialogVisible = false">取 消</el-button>
     <el-button type="primary" @click="dialogVisible = false">确 定</el-button>
@@ -116,10 +127,25 @@ export default {
             formInline: {
                 companyId: null,
                 orgId: null,
-                reviewStatus:0
+                reviewStatus:null,
             },
+            isAudit:false,
             depList: [],
             orgList: [],
+            statusList:[
+                {
+                    label:'待审核',
+                    value:0
+                },
+                {
+                    label:'通过审核',
+                    value:1
+                },
+                {
+                    label:'未通过审核',
+                    value:2
+                },
+            ],
             // 表格配置
             table: {
                 loading: true,
@@ -145,7 +171,23 @@ export default {
                 },
                 datas: [],
             },
-            columns: [
+           
+        };
+    },
+    mounted() {
+        if(this.$store.state.user.permissions.includes('roadSecurity:ratio:btn') || this.$store.state.user.permissions.includes('*:*:*')){
+            this.isAudit = true // 集团审核领导不给看状态过滤筛选条件
+            this.formInline.reviewStatus = 0
+        }else{
+            this.formInline.companyId = this.$store.state.user.userInfo.companyId
+        }
+        this.getDptData();
+        this.getData();
+    },
+    computed:{
+        columns(){
+            if(this.$store.state.user.permissions.includes('roadSecurity:ratio:btn') || this.$store.state.user.permissions.includes('*:*:*')){
+                return [
                 { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
                 {
                     title: "单位名称",
@@ -160,8 +202,13 @@ export default {
                     fixed: "left",
                 },
                 {
-                    title: "日期",
-                    field: "patrolDate",
+                    title: "开始日期",
+                    field: "startTime",
+                    align: "center",
+                },
+                {
+                    title: "结束日期",
+                    field: "endTime",
                     align: "center",
                 },
                 {
@@ -181,14 +228,53 @@ export default {
                     align: "center",
                     fixed: "right"
                 },
-            ],
-        };
+            ]
+            }else{
+                return [
+                { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+                {
+                    title: "单位名称",
+                    field: "companyName",
+                    align: "center",
+                    fixed: "left"
+                },
+                {
+                    title: "部门名称",
+                    field: "orgName",
+                    align: "center",
+                    fixed: "left",
+                },
+                {
+                    title: "开始日期",
+                    field: "startTime",
+                    align: "center",
+                },
+                {
+                    title: "结束日期",
+                    field: "endTime",
+                    align: "center",
+                },
+                {
+                    title: "情况说明",
+                    field: "situationDescription",
+                    align: "center",
+                },
+                {
+                    title: "证明材料",
+                    slots: { default: "fileList" },
+                    align: "center",
+                    fixed: "right"
+                },
+                {
+                    title: "状态",
+                    slots: { default: "status" },
+                    align: "center",
+                    fixed: "right"
+                },
+            ]
+            }
+        }
     },
-    mounted() {
-        this.getDptData();
-        this.getData();
-    },
-
     methods: {
         handleAudit(data) {
             this.$confirm(`是否通过审核?`, "提示", {
@@ -238,27 +324,16 @@ export default {
 
         resetForm(formName) {
             this.formInline = {
-                timeType: 'MONTH',
-                companyId: "",
-                orgId: "",
-                status: "",
-                patrolRoadId: "",
-                beginCreateTime: undefined,
-                endCreateTime: undefined,
-                // 巡查日期-开始
-                patrolBeginTime: undefined,
-                // 巡查日期-结束
-                patrolEndTime: undefined,
-                patrolNub: "",
-                createBy: undefined,
-                optReturn: undefined,
-                createBeginTime: undefined,
-                createEndTime: undefined
+                companyId: null,
+                orgId: null,
+                reviewStatus:null,
             }
-            // this.$refs[formName].resetFields();
             this.cascaderKey = 0;
-            this.$refs.cascader.checkedValue = [];
-            this.xcdate = []
+            if(this.$store.state.user.permissions.includes('roadSecurity:ratio:btn') || this.$store.state.user.permissions.includes('*:*:*')){
+            this.formInline.reviewStatus = 0
+        }else{
+            this.formInline.companyId = this.$store.state.user.userInfo.companyId
+        }
             this.getData();
         },
         handlePageChange({ currentPage, pageSize }) {

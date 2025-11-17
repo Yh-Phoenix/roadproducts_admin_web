@@ -51,8 +51,7 @@
                     <el-col :span="3">
 
                         <el-form-item label="" prop="status">
-                            <el-select v-model="formInline.status" clearable placeholder="请选择任务状态"
-                                @change="statusChange">
+                            <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
                                 <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
                                     :value="item.dictValue"></el-option>
                             </el-select>
@@ -185,8 +184,7 @@
                     <el-button type="primary" @click="addNew" v-hasPermi="['roadSecurity:query:add']">添加</el-button>
                     <el-button type="primary" @click="handleDelete(deleteList)"
                         v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
-                    <el-button type="primary" @click="exportDoc"
-                        v-hasPermi="['roadSecurity:query:export']">导出</el-button>
+                    <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
                 </el-row>
             </el-form>
             <el-form :inline="true" style="text-align: center;">
@@ -252,8 +250,7 @@
                         <div class="el-button--medium el-button--text el-button" @click="handlePrint(row)"
                             v-if="row.status == '4' || row.status == 4">打印</div>
                         <!-- </el-col> -->
-                        <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']"
-                            v-if="row.status == '4'">
+                        <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']" v-if="row.status == '4'">
                             <el-button type="text" @click="handleFallback(row)"
                                 v-hasPermi="['roadSecurity:query:return']">回退</el-button>
                         </el-col>
@@ -264,6 +261,9 @@
                         <el-col :span="8" v-if="row.isMendData && row.mendDataReviewStatus == 1 && isJtSh">
                             <el-button @click="handleDetail(row, 'audit')" type="text">补录审核</el-button>
                         </el-col>
+                        <el-col :span="8" v-if="row.updateTimeStatus == 1">
+                            <el-button @click="openChangeDialog(row)" type="text">时间修改</el-button>
+                        </el-col>
                         <!-- <el-col :span="8" v-if="row.status == '3'">
                             <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
                                 @click="handleDetail(row, 'edit')">审批</el-button>
@@ -273,7 +273,11 @@
                         </div>
                     </el-row>
                 </template>
-
+                <template #change="{ row }">
+                    <el-switch v-if="(row.status == 3 || row.status == 4)" v-model="row.updateTimeStatus" :active-value="1"
+                        :inactive-value="0" @change="(val) => switchChange(val, row)">
+                    </el-switch>
+                </template>
                 <!-- <template #accidentType="{ row }">
                     <span style="border-radius: 255px; color: #fff; padding: 3px 15px;"
                         :style="{ backgroundColor: row.accidentType === '1' ? '#D01D1D' : '#FF7D00' }">
@@ -281,9 +285,9 @@
                     </span>
                 </template> -->
                 <template #status="{ row }">
-                    <el-tag :color="statusColorArr[row.status]" style="border: none;border-radius: 255px;"
-                        effect="dark">{{ row.statusName
-                        }}</el-tag>
+                    <el-tag :color="statusColorArr[row.status]" style="border: none;border-radius: 255px;" effect="dark">{{
+                        row.statusName
+                    }}</el-tag>
                 </template>
                 <template #rwksTime="{ row }">
                     {{ row.rwksTime + "至" + row.rwjsTime }}
@@ -296,8 +300,8 @@
             </VxePager>
         </div>
         <recordDialog :show="addRecordDialog" :mendData="mendDataObj" @updateData="changeDialog"></recordDialog>
+        <timeDialog :show="timeShowDialog" :dataObj="timeObj"  @updateData="closeTimeDialog" @getNewList="getData" v-if="timeShowDialog"></timeDialog>
     </div>
-
 </template>
 <script>
 import moment from "moment";
@@ -315,11 +319,21 @@ import {
     getQueryList,
     reqTReportRoadInfoRemove,
     cancelTReportRoadInfoRemove,
-    gettReportRoadInfo
+    gettReportRoadInfo,
+    updateTime
 } from "@/api/roadSecurity/index.js";
+const timeDialog = () => import('../timeDialog.vue')
 export default {
     data() {
         return {
+            timeObj: {
+                id: null,
+                qfrqTime: null,
+                startTime: null,
+                endTime: null,
+                ddTime: null
+            },
+            timeShowDialog: false, //时间修改弹窗
             // 补录查询条件集合
             mendList: [
                 {
@@ -434,144 +448,29 @@ export default {
                 },
                 datas: [],
             },
-            columns: [
-                { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
-                { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
-                {
-                    title: "订单编号",
-                    field: "businessId",
-                    align: "center",
-                    width: 150,
-                    fixed: "left"
-                },
-                // {
-                //     title: "事件类型",
-                //     slots: { default: "accidentType" },
-                //     align: "center",
-                //     width: 100,
-                //     fixed: "left"
-
-                // },
-                {
-                    title: "单位名称",
-                    field: "companyDesc",
-                    align: "center",
-                    width: 150,
-                    fixed: "left"
-                },
-                {
-                    title: "部门名称",
-                    field: "orgDesc",
-                    align: "center",
-                    fixed: "left",
-                    width: 120,
-                },
-                {
-                    title: "路段",
-                    field: "patrolRoadName",
-                    align: "center",
-                    width: 240,
-                },
-                {
-                    title: "签发人",
-                    field: "signer",
-                    align: "center",
-                    width: 80,
-                },
-                {
-                    title: "巡查人员",
-                    field: "patrolUserName",
-                    align: "center",
-                    width: 180,
-                },
-                {
-                    title: "巡查车辆",
-                    field: "patrolNub",
-                    align: "center",
-                    width: 100,
-                },
-                {
-                    title: "起止时间",
-                    slots: { default: "rwksTime" },
-                    align: "center",
-                    width: 100,
-                },
-
-
-                {
-                    title: "出车里程(km)",
-                    field: "startMileage",
-                    align: "center",
-                    width: 120,
-                },
-                {
-                    title: "收车里程(km)",
-                    // field: "endMileage",
-                    slots: { default: "endMileage" },
-                    align: "center",
-                    width: 120,
-                },
-                {
-                    title: "巡查里程(km)",
-                    slots: { default: "drivingMileage" },
-                    align: "center",
-                    width: 120,
-                },
-                // {
-                //     title: "是否推送养护",
-                //     slots: { default: "hasConserve" },
-                //     align: "center",
-                //     width: 120,
-                // },
-                // {
-                //     title: "养护进度",
-                //     slots: { default: "conserveStatus" },
-                //     align: "center",
-                //     width: 120,
-                // },
-                {
-                    title: "发现问题",
-                    field: "hasAbnormal",
-                    align: "center",
-                    width: 120,
-                },
-                {
-                    title: "桩号",
-                    slots: { default: "zh" },
-                    align: "center",
-                    width: 120,
-                },
-                // {
-                //     title: "巡查时间",
-                //     field: "rwksTime",
-                //     slots: { default: "rwksTime" },
-                //     align: "center",
-                //     width: 200,
-                //     sortable: true,
-                // },
-                {
-                    title: "状态",
-                    field: "statusName",
-                    slots: { default: "status" },
-                    align: "center",
-                    width: 120,
-                    fixed: "right"
-                },
-                {
-                    title: "操作",
-                    slots: { default: "option" },
-                    align: "center",
-                    width: 200,
-                    fixed: "right"
-                },
-            ],
             //  状态下拉框数据
             statusOpt: [],
             deleteList: [],
         }
     },
-    components: { recordDialog },
+    components: { recordDialog, timeDialog },
     methods: {
+        closeTimeDialog() {
+            this.timeShowDialog = false
+        },
+        openChangeDialog(row) {
+            this.timeObj.id = row.id
+            this.timeObj.qfrqTime = row.qfrqTime
+            this.timeObj.startTime = row.startTime
+            // this.timeObj.xczTime = row.xczTime
+            this.timeObj.endTime = row.endTime
+            this.timeObj.ddTime = row.ddTime
+            this.timeShowDialog = true
+        },
+        async switchChange(e, n) {
+            const res = await updateTime(n.id)
+            this.getData()
+        },
         resetForm(formName) {
             this.formInline = {
                 timeType: 'MONTH',
@@ -934,6 +833,250 @@ export default {
             immediate: true
         },
     },
+    computed:{
+        columns(){
+            if (this.$store.state.user.userInfo.admin){
+                return [
+                { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
+                { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+                {
+                    title: "订单编号",
+                    field: "businessId",
+                    align: "center",
+                    width: 150,
+                    fixed: "left"
+                },
+                {
+                    title: "单位名称",
+                    field: "companyDesc",
+                    align: "center",
+                    width: 150,
+                    fixed: "left"
+                },
+                {
+                    title: "部门名称",
+                    field: "orgDesc",
+                    align: "center",
+                    fixed: "left",
+                    width: 120,
+                },
+                {
+                    title: "路段",
+                    field: "patrolRoadName",
+                    align: "center",
+                    width: 240,
+                },
+                {
+                    title: "签发人",
+                    field: "signer",
+                    align: "center",
+                    width: 80,
+                },
+                {
+                    title: "巡查人员",
+                    field: "patrolUserName",
+                    align: "center",
+                    width: 180,
+                },
+                {
+                    title: "巡查车辆",
+                    field: "patrolNub",
+                    align: "center",
+                    width: 100,
+                },
+                {
+                    title: "起止时间",
+                    slots: { default: "rwksTime" },
+                    align: "center",
+                    width: 100,
+                },
+
+
+                {
+                    title: "出车里程(km)",
+                    field: "startMileage",
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "收车里程(km)",
+                    // field: "endMileage",
+                    slots: { default: "endMileage" },
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "巡查里程(km)",
+                    slots: { default: "drivingMileage" },
+                    align: "center",
+                    width: 120,
+                },
+                // {
+                //     title: "是否推送养护",
+                //     slots: { default: "hasConserve" },
+                //     align: "center",
+                //     width: 120,
+                // },
+                // {
+                //     title: "养护进度",
+                //     slots: { default: "conserveStatus" },
+                //     align: "center",
+                //     width: 120,
+                // },
+                {
+                    title: "发现问题",
+                    field: "hasAbnormal",
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "桩号",
+                    slots: { default: "zh" },
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "补录修改",
+                    slots: { default: "change" },
+                    align: "center",
+                    fixed: "right",
+                    width: 120,
+                },
+                {
+                    title: "状态",
+                    field: "statusName",
+                    slots: { default: "status" },
+                    align: "center",
+                    width: 120,
+                    fixed: "right"
+                },
+                {
+                    title: "操作",
+                    slots: { default: "option" },
+                    align: "center",
+                    width: 200,
+                    fixed: "right"
+                },
+            ]
+            }else{
+                return [
+                { width: 50, align: "center", fixed: "left", slots: { default: "checkbox" } },
+                { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+                {
+                    title: "订单编号",
+                    field: "businessId",
+                    align: "center",
+                    width: 150,
+                    fixed: "left"
+                },
+                {
+                    title: "单位名称",
+                    field: "companyDesc",
+                    align: "center",
+                    width: 150,
+                    fixed: "left"
+                },
+                {
+                    title: "部门名称",
+                    field: "orgDesc",
+                    align: "center",
+                    fixed: "left",
+                    width: 120,
+                },
+                {
+                    title: "路段",
+                    field: "patrolRoadName",
+                    align: "center",
+                    width: 240,
+                },
+                {
+                    title: "签发人",
+                    field: "signer",
+                    align: "center",
+                    width: 80,
+                },
+                {
+                    title: "巡查人员",
+                    field: "patrolUserName",
+                    align: "center",
+                    width: 180,
+                },
+                {
+                    title: "巡查车辆",
+                    field: "patrolNub",
+                    align: "center",
+                    width: 100,
+                },
+                {
+                    title: "起止时间",
+                    slots: { default: "rwksTime" },
+                    align: "center",
+                    width: 100,
+                },
+
+
+                {
+                    title: "出车里程(km)",
+                    field: "startMileage",
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "收车里程(km)",
+                    // field: "endMileage",
+                    slots: { default: "endMileage" },
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "巡查里程(km)",
+                    slots: { default: "drivingMileage" },
+                    align: "center",
+                    width: 120,
+                },
+                // {
+                //     title: "是否推送养护",
+                //     slots: { default: "hasConserve" },
+                //     align: "center",
+                //     width: 120,
+                // },
+                // {
+                //     title: "养护进度",
+                //     slots: { default: "conserveStatus" },
+                //     align: "center",
+                //     width: 120,
+                // },
+                {
+                    title: "发现问题",
+                    field: "hasAbnormal",
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "桩号",
+                    slots: { default: "zh" },
+                    align: "center",
+                    width: 120,
+                },
+                {
+                    title: "状态",
+                    field: "statusName",
+                    slots: { default: "status" },
+                    align: "center",
+                    width: 120,
+                    fixed: "right"
+                },
+                {
+                    title: "操作",
+                    slots: { default: "option" },
+                    align: "center",
+                    width: 200,
+                    fixed: "right"
+                },
+            ]
+            }
+        }
+    }
 }
 </script>
 <style scpoed lang="scss">

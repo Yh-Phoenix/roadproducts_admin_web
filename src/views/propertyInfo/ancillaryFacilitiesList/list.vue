@@ -24,7 +24,7 @@
         <el-form-item style="height: 100%;" label="路线名称：" prop="roadId">
           <el-select @focus="setRoadIsNull" v-model="formInline.roadId" clearable placeholder="请选择">
             <el-option v-for="item in XLList" :key="item.roadCode" :label="item.roadDesc"
-              :value="item.roadCode"></el-option>
+              :value="item.id"></el-option>
           </el-select>
         </el-form-item>
 
@@ -201,7 +201,7 @@ export default {
         pageSize: 99,
       };
       const res = await reqUnMainLinkInfoList(param);
-      // console.log(res.rows);
+      console.log(res.rows);
       this.XLList = res.rows;
     },
     setRoadIsNull(e) {

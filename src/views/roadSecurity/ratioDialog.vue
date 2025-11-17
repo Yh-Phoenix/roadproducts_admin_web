@@ -1,12 +1,25 @@
 <template>
     <!-- 巡查率提交弹窗 -->
-    <el-dialog title="巡查率提交" :visible.sync="show" width="30%" :before-close="cancelRecord" label-width="100px">
-        <el-form :model="mendDataObj">
+    <el-dialog title="巡查率提交" :visible.sync="show" width="30%" :before-close="cancelRecord">
+        <el-form :model="mendDataObj" label-width="100px">
             <el-row>
                 <el-col :span="24">
-                    <el-form-item label="巡查日期" >
-                            <el-date-picker type="date" placeholder="巡查日期" v-model="mendDataObj.patrolDate" value-format="yyyy-MM-dd"
-                            ></el-date-picker>
+                    <el-form-item label="部门" prop="orgId">
+                        <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
+                            @change="handleChange" :props="{ value: 'id' }" ref="cascader"
+                            style="width: 200px;"></el-cascader>
+                    </el-form-item>
+                </el-col>
+                <el-col :span="24">
+                    <el-form-item label="开始日期">
+                        <el-date-picker type="date" placeholder="开始日期" v-model="mendDataObj.startTime"
+                            value-format="yyyy-MM-dd" style="width: 200px;"></el-date-picker>
+                    </el-form-item>
+                </el-col>
+                <el-col :span="24">
+                    <el-form-item label="结束日期">
+                        <el-date-picker type="date" placeholder="结束日期" v-model="mendDataObj.endTime"
+                            value-format="yyyy-MM-dd" style="width: 200px;"></el-date-picker>
                     </el-form-item>
                 </el-col>
                 <el-col :span="24">
@@ -21,7 +34,7 @@
                     </el-form-item>
                 </el-col>
                 <el-col :span="24">
-                    <el-form-item label="情况说明" >
+                    <el-form-item label="情况说明">
                         <el-input type="textarea" v-model="mendDataObj.situationDescription"></el-input>
                     </el-form-item>
                 </el-col>
@@ -40,6 +53,9 @@ const uploadfile = () => import("@/components/upload/uploadFile");
 import {
     patrolRateSubmit,
 } from "@/api/roadSecurity/index.js";
+import {
+    getDepartmentList,
+} from "@/api/common.js";
 export default {
     components: { uploadfile },
     data() {
@@ -47,11 +63,15 @@ export default {
         return {
             mendDataObj: {
                 orgId: null,
-                patrolDate: null,
+                startTime: null,
+                endTime: null,
                 situationDescription: null,
                 supportingDocuments: null,
-                supportingDocumentsList:[]
+                supportingDocumentsList: []
             },//巡查率数据对象
+            orgList: [],
+            // 联级选择器的key
+            cascaderKey: 0,
         }
     },
     props: {
@@ -64,15 +84,18 @@ export default {
 
     },
     methods: {
+        // 部门级联选择器
+        handleChange(ids) {
+            this.mendDataObj.orgId = ids[ids.length - 1];
+        },
 
         // 补录材料确定
         async confirmRecord() {
-            this.mendDataObj.orgId = this.$store.state.user.userInfo.deptId
             if (this.mendDataObj.supportingDocumentsList && this.mendDataObj.supportingDocumentsList.length > 0) {
                 let arr = this.mendDataObj.supportingDocumentsList.map(i => i.attachId)
                 this.mendDataObj.supportingDocuments = arr.join(',')
             }
-            await patrolRateSubmit({ ...this.mendDataObj}).then(res => {
+            await patrolRateSubmit({ ...this.mendDataObj }).then(res => {
                 this.$message.success("填报成功")
                 this.$emit('updateData', false);
             }).catch((reason) => {
@@ -99,9 +122,17 @@ export default {
             };
             this.mendDataObj.supportingDocumentsList = this.mendDataObj.supportingDocumentsList.filter(t => t.attachId != obj.attachId)
         }
+    },
+    async mounted() {
+        let { data } = await getDepartmentList(this.$store.state.user.userInfo.companyId);
+        this.orgList = data;
     }
 }
 
 
 </script>
-<style></style>
+<style scoped>
+::v-deep .el-input--medium .el-input__inner {
+    width: 200px !important;
+}
+</style>

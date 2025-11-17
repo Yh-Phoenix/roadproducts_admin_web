@@ -418,3 +418,20 @@ export function auditRecord(data){
     data
   })
 }
+
+// 清障救援更新时间接口
+export function updateTime(data){
+  return request({
+    url: `/roadProducts/clearanceRescue/updateTime/update`,
+    method: 'post',
+    data
+  })
+}
+
+// 清障救援列表补录修改按钮
+export function changeTimeSwitch(id){
+  return request({
+    url: `/roadProducts/clearanceRescue/updateTime/status/${id}`,
+    method: 'post',
+  })
+}
