@@ -183,7 +183,7 @@
             <!-- <el-col :span="3">
               <el-button type="primary" @click="addNew" v-hasPermi="['clearanceRescue:query:add']">添加</el-button>
             </el-col> -->
-            <el-col :span="3" v-if="$store.state.user.userInfo.admin">
+            <el-col :span="3">
               <el-button type="primary" @click="handleDelete(deleteList)"
                 v-hasPermi="['clearanceRescue:query:remove']">删除</el-button>
             </el-col>
@@ -214,7 +214,7 @@
           <template #zh="{ row }">
             K{{ row.locationKm ? + row.locationKm : '' }}{{ row.locationM ? '+' + row.locationM : '' }}
           </template>
-          <template #checkbox="{ row }" v-if="$store.state.user.userInfo.admin">
+          <template #checkbox="{ row }" >
             <input style="cursor: pointer;border-color: #ccc;" @change="checkboxChange($event, row)" type="checkbox"
               v-model="row._XID" />
           </template>
@@ -1117,7 +1117,7 @@ export default {
         datas: [],
       },
       columns: [
-        // { width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } },
+      { width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } },
         { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
         {
           title: "单位名称",
@@ -1279,7 +1279,7 @@ export default {
     if (this.$store.state.user.userInfo.admin) {
       this.isJtSh = true
       this.isAdmin = true
-      this.columns.unshift({ width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } })
+      // this.columns.unshift({ width: 50, align: "center", fixed: "left", slots: { default: 'checkbox' } })
     }
     if (this.$store.state.user.roles.includes('jt_sh')) this.isJtSh = true
 
