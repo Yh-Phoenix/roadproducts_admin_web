@@ -56,7 +56,7 @@
 
                 <div class="row">
                     <div class="right">
-                        路网运行保障 <div class="border_b">{{ (dataObj && dataObj.baseData && dataObj.baseData.deptName) ||
+                        <div class="border_b">{{ (dataObj && dataObj.baseData && dataObj.baseData.deptName) ||
             '队' }}</div>(印章)
                     </div>
                 </div>
