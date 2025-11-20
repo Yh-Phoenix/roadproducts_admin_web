@@ -716,7 +716,6 @@ export default {
 
     mounted() {
         this.user = this.$store.getters.userInfo;
-        // console.log(this.$store.getters.permissions);
         this.getData()
         // 权限判断
         this.$store.getters.permissions.map(t => {
@@ -1000,8 +999,8 @@ export default {
             }
 
             if (item.title == '涉路施工') {
-                let arr = this.$store.state.user.userInfo.roles.map(i => i.roleKey)
-                if (arr.includes('jt_sh')) {
+                let isJt = this.$store.getters.userInfo.dept.type == 0?true:false
+                if (isJt) {
                     this.$router.push({
                         path: '/roadRelatedConstuction/roadConstructionList/workEnter',
                         query: {
@@ -1017,7 +1016,7 @@ export default {
                     this.$router.push({
                         path: '/roadRelatedConstuction/roadConstructionList/workEnter',
                         query: {
-                            statusList: '2,3',
+                            statusList: '2',
                             optReturn: isFallback ? 1 : undefined,
                             startTime,
                             endTime,
