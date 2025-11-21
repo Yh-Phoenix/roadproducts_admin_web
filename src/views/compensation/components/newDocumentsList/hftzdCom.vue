@@ -32,14 +32,17 @@
                         <div class="border_b" style="min-width: 40px;margin-left: 20px;">{{ (dataObj.baseData &&
             dataObj.baseData.accidentRoad) || '' }}</div>
                         公路
+                        <div class="border_b" style="min-width: 40px;margin-right: 4px;">{{ dataObj.line || '' }}</div>
+                          
                         <div class="border_b" style="min-width: 40px;">{{ (dataObj.baseData && dataObj.baseData.stakeK)
             || '' }}</div>
                         km+
                         <div class="border_b" style="min-width: 40px;">{{ (dataObj.baseData && dataObj.baseData.stakeM)
             || '' }}</div>
-                        m第
+                        m
+                        <!-- 第
                         <div class="border_b" style="min-width: 40px;">{{ dataObj.line || '' }}</div>
-                        线处，
+                        线处， -->
                         <div class="border_b" style="min-width: 400px;" v-if="!dataObj.msg"></div>
                         <div v-else style="display: inline;text-decoration: underline;text-underline-offset: 4px;">{{
             dataObj.msg || '' }}</div>

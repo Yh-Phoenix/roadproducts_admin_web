@@ -48,7 +48,7 @@
 
 
             <div v-else>
-                <el-row>
+                <!-- <el-row>
                     <el-form-item label="清障资源：" prop="isAvailable" :rules="[
         {
             required: true,
@@ -59,10 +59,10 @@
                         <el-radio v-model="formInline.isAvailable" label="1">有</el-radio>
                         <el-radio v-model="formInline.isAvailable" label="0">无</el-radio>
                     </el-form-item>
-                </el-row>
+                </el-row> -->
 
                 <!-- 有资源 -->
-                <el-row v-if="formInline.isAvailable == 1">
+                <!-- <el-row v-if="formInline.isAvailable == 1">
                     <el-form-item label="救援形式：" prop="rescueType" :rules="[
         {
             required: true,
@@ -73,7 +73,7 @@
                         <el-radio v-model="formInline.rescueType" label="1">自主救援</el-radio>
                         <el-radio v-model="formInline.rescueType" label="2">社会救援</el-radio>
                     </el-form-item>
-                </el-row>
+                </el-row> -->
 
                 <!-- 无资源 -->
                 <el-row v-if="formInline.isAvailable == 0">

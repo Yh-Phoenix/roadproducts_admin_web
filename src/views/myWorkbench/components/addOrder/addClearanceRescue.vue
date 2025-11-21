@@ -1,7 +1,7 @@
 <template>
   <div class="add_clearance_rescue" v-loading="loading">
     <el-form :model="formInline" ref="formInline" label-width="120px">
-      <el-row>
+      <!-- <el-row>
         <el-form-item label="救援形式：" prop="rescueType" :rules="[
     {
       required: true,
@@ -12,7 +12,7 @@
           <el-radio v-model="formInline.rescueType" label="1">自主救援</el-radio>
           <el-radio v-model="formInline.rescueType" label="2">社会救援</el-radio>
         </el-form-item>
-      </el-row>
+      </el-row> -->
 
       <div class="car_list" v-if="formInline.rescueType == 1">
         <div class="car_item" v-for="(t, index) in formInline.clearanceResourceList" :key="t.id">
