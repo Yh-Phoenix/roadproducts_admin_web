@@ -713,6 +713,7 @@ export default {
 
     },
     handleEdit(row) {
+      this.isShowAdd = true;
       this.$refs.details.getInfo(row.id);
       this.$refs.details.setUrl("edit");
       this.$refs.details.setIsShowBtn(true);

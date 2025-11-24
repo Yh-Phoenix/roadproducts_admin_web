@@ -114,7 +114,7 @@ Vue.filter('formatNum', function (value) {
 Vue.config.productionTip = false
 Vue.use(BaiduMap, {
   // ak 是在百度地图开发者平台申请的密钥 详见 http://lbsyun.baidu.com/apiconsole/key */
-  ak: 'ZLYk8hGoXN8nI9UEL2AlTUze8H4gsjyV'
+  ak: 'eDJCwnPHF92a6hP7HbX6k1V3SFINDzj0'
 })
 
 

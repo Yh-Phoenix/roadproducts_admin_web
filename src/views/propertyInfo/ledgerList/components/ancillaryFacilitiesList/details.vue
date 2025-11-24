@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <el-dialog title="附属设施" :visible.sync="isShow" :isShow="show" @close="[$emit('update:show', false)]" append-to-body
-      :close-on-click-modal="false" :close-on-press-escape="false">
+      :close-on-click-modal="false" :close-on-press-escape="false" :before-close="beforeClose">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm"
         :disabled="!isBtn">
 
@@ -527,7 +527,10 @@ export default {
     this.getstateList();
   },
   methods: {
-
+    beforeClose(done){
+      this.resetForm("ruleForm")
+      done()
+    },
     // 用递归把数据数分割 data：需要分割的数据  limit：分割多少层 conunt:当前层数
     // handleTreeData(data, limit = 2, count = 1) {
     //   return data?.map((x) => ({
