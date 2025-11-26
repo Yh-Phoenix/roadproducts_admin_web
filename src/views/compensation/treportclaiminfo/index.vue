@@ -183,14 +183,17 @@
             </el-select>
           </el-form-item>
           <el-form-item label="事故发生时间" prop="accidentTime">
-            <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime"
+            <!-- <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime"
+              value-format="yyyy-MM-dd HH:mm" type="datetime" placeholder="选择日期时间">
+            </el-date-picker> -->
+            <el-date-picker  class="w_w" v-model="ruleForm.accidentTime"
               value-format="yyyy-MM-dd HH:mm" type="datetime" placeholder="选择日期时间">
             </el-date-picker>
           </el-form-item>
 
-          <el-form-item label="事件编号" prop="eventNumber" v-if="ruleForm.isEscape == 0">
+          <!-- <el-form-item label="事件编号" prop="eventNumber" v-if="ruleForm.isEscape == 0">
             <el-input class="w_w" v-model="ruleForm.eventNumber" placeholder="请填写"></el-input>
-          </el-form-item>
+          </el-form-item> -->
 
 
           <br />
@@ -221,13 +224,16 @@
           <div class="title">事件情况</div>
 
           <el-form-item label="发现时间" prop="accidentTime">
-            <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime"
+            <!-- <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime"
+              value-format="yyyy-MM-dd HH:mm" type="datetime" placeholder="选择日期时间">
+            </el-date-picker> -->
+            <el-date-picker  class="w_w" v-model="ruleForm.accidentTime"
               value-format="yyyy-MM-dd HH:mm" type="datetime" placeholder="选择日期时间">
             </el-date-picker>
           </el-form-item>
-          <el-form-item label="事件编号" prop="eventNumber">
+          <!-- <el-form-item label="事件编号" prop="eventNumber">
             <el-input class="w_w" v-model="ruleForm.eventNumber" placeholder="请填写"></el-input>
-          </el-form-item>
+          </el-form-item> -->
 
 
           <br />

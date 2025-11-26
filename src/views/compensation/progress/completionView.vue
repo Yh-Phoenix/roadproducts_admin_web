@@ -158,7 +158,7 @@
                         <div class="doc_label">
                             <!-- 2024-11-15 自行恢复文书都改成非必填 -->
                             <span
-                                :class="{ 'required': ((ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd1','new_wts','new_sqjg'].includes(row.code)) || ((ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3  &&ruleForm.compensationMethodChild == 2))&&['new_hftzd', 'new_hftzd1'].includes(row.code)) }">{{
+                                :class="{ 'required': ((ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd1','new_wts','new_sqjg','new_gzs'].includes(row.code)) || ((ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3  &&ruleForm.compensationMethodChild == 2))&&['new_hftzd', 'new_hftzd1'].includes(row.code)) }">{{
         row.label }}<span v-if="row.label1" style="color: red;">{{row.label1|| ''}}</span></span>
                         </div>
                     </template>
@@ -369,8 +369,9 @@ const newHftzd1 = () => import("../components/fileUploadComp/hftzd1.vue");
 const newHfsqs = () => import("../components/fileUploadComp/hfsqs.vue");
 const newTyjl = () => import("../components/fileUploadComp/tyjl.vue");
 const newSqjg = () => import("../components/fileUploadComp/sqjg.vue")
+const newGzs = () =>import("../components/fileUploadComp/gzs.vue")
 export default {
-    components: { newTyjl, newHfsqs, newHftzd, newHftzd1, newKyjl, newKyjl1, newPcxy, newPcxy1, newTzs, newZfyj, newXczp,newSqjg, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
+    components: { newTyjl, newHfsqs, newHftzd, newHftzd1, newKyjl, newKyjl1, newPcxy, newPcxy1, newTzs, newZfyj, newXczp,newSqjg,newGzs, VueOfficeDocx, VueOfficeExcel, pdf, UploadFile, upload },
     data() {
         return {
             // 是否保存数据 用于切换路赔方式后点在线编辑是否先保存数据
@@ -545,8 +546,17 @@ export default {
                     isRecovery: true,
                     // 是否逃逸
                     isEscape: false,
-                    // 缴费及自行恢复-自行恢复
-                    compensationMethodChild: 1
+                },
+                {
+                    code: "new_gzs",
+                    label: "告知书",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: false,
                 },
                 // {
                 //     code: "new_hftzd",

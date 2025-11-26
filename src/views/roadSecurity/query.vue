@@ -1004,7 +1004,9 @@ export default {
             let arr = []
           if(item.childList[0].nodeList && item.childList[0].nodeList.length>0){
             item.childList[0].nodeList.map((item1)=>{
-              arr.push('K'+item1.locationKm +'+'+ item1.locationM)
+              if(item1.locationKm&& item1.locationM){
+                arr.push('K'+ item1.locationKm  +'+'+ item1.locationM)
+              }
             })
           }
           item.zh = arr.join(',')

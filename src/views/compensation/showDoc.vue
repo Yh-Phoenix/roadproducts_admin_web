@@ -359,10 +359,11 @@ import hfysdCom from './components/newDocumentsList/hfysdCom.vue'
 import hfsqsCom from './components/newDocumentsList/hfsqsCom.vue'
 import tyjlCom from './components/newDocumentsList/tyjlCom.vue'
 import sqjgCom from './components/newDocumentsList/sqjgCom.vue'
+import gzsCom from './components/newDocumentsList/gzsCom.vue'
 
 
 export default {
-  components: { pcxyCom, pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom, hftzdCom, hfysdCom, hfsqsCom, tyjlCom,sqjgCom },
+  components: { pcxyCom, pjfyjCom, zpCom, kybgCom, kcpmtCom, sjspbCom, tzsCom, zfyjCom, hzCom, jabgCom, tzsCgCom, hftzdCom, hfysdCom, hfsqsCom, tyjlCom,sqjgCom,gzsCom},
   data() {
     return {
       detailInfo: {},

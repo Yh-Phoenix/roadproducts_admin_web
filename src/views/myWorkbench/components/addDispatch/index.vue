@@ -218,14 +218,7 @@
                     <div>
                         <el-row>
                             <el-col :span="12">
-                                <el-form-item label="人员姓名 " :prop="'rescueVehicleList.' + index + '.rescuedName'"
-                                    :rules="[
-                                        {
-                                            required: true,
-                                            message: '请输入人员姓名',
-                                            trigger: 'blur',
-                                        },
-                                    ]">
+                                <el-form-item label="人员姓名 " >
                                     <el-input v-model="t.rescuedName"></el-input>
                                 </el-form-item>
                             </el-col>

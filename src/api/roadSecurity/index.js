@@ -238,3 +238,18 @@ export function auditRecord(data){
 
 
 
+// 根据调度id查询巡查详情
+export function returnXcFormOrder(id){
+  return request({
+      url:`/roadProducts/tReportRoadInfo/info/order/${id}`,
+      method:'get',
+  })
+}
+//根据配补偿id查询巡查详情
+
+export function returnXcFormClaim(id){
+  return request({
+      url:`/roadProducts/tReportRoadInfo/info/claim/${id}`,
+      method:'get',
+  })
+}

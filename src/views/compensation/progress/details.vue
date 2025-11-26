@@ -636,6 +636,7 @@
             <div class="btn" style="display: flex;justify-content: center;">
                 <el-button @click="$router.go(-1)"> {{ isInfo ? '返回' : '取消' }} </el-button>
                 <el-button v-if="!isInfo" @click="submitFn" type="primary">确定</el-button>
+                <el-button v-if="from" @click="returnXC(ruleForm.businessId)" type="primary">巡查工单</el-button>
             </div>
         </el-form>
 
@@ -1063,7 +1064,7 @@ export default {
                     isShow: false,
                     compensationMethod: [1],
                 },
-                              {
+                {
                     code: "new_sqjg",
                     label: "司机自述",
                     state: 0,
@@ -1078,7 +1079,24 @@ export default {
                     // tab切换的缴费
                     tabPay: true,
                     isShow: false,
-                    compensationMethod: [1],
+                    compensationMethod: [1,2],
+                },
+                {
+                    code: "new_gzs",
+                    label: "告知书",
+                    state: 0,
+                    // 是否缴费
+                    isRecover: true,
+                    // 是否是自行恢复
+                    isRecovery: true,
+                    // 是否逃逸
+                    isEscape: true,
+                    // 验收审核
+                    isAcceptance: false,
+                    // tab切换的缴费
+                    tabPay: true,
+                    isShow: false,
+                    compensationMethod: [1,2],
                 }
             ],
             // 赔补偿文书上传的数据(旧文书)
@@ -1186,7 +1204,7 @@ export default {
             pageRotate: 0,
             perviewFile: false,
             isInfo: false,
-
+            from:false,
             // 审核表格
             columns3: [
                 {
@@ -1308,11 +1326,14 @@ export default {
             this.isInfo = true
         }
         this.getData()
-
+        if (this.$route.query.from) this.from = this.$route.query.from;
     },
 
     methods: {
+        returnXC(id){
 
+           this.$route.query.from  == 'CGXC'? this.$router.push(`/roadSecurity/roadSecurityDetails?claimId=${id}&type=info`):this.$router.push(`/roadSecurity/detailsPatrol?claimId=${id}&type=info`)
+        },
         async handleDC() {
             this.downloadGet(
                 `/roadProducts/tReportClaimInfo/exportLossesInfo/${this.$route.query.id}`,
@@ -1366,7 +1387,8 @@ export default {
                 new_hfsqs: 'hfsqsCom',
                 new_pcxy: 'pcxyCom',
                 new_pjfyj: 'pjfyjCom',
-                new_sqjg:'sqjgCom'
+                new_sqjg:'sqjgCom',
+                new_gzs:'gzsCom'
             }
 
 
@@ -1567,13 +1589,13 @@ export default {
             // 未逃逸
             if (data.isEscape == 0) {
 
-                let arr1 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy','new_sqjg']
+                let arr1 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy','new_sqjg','new_gzs']
                 // 办结-缴费
                 if (data.compensationMethod == 1) {
                     this.infoDoc.completion = this.documentList.filter(t => arr1.includes(t.code))
                 }
 
-                let arr2 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy',  'new_hfsqs', 'new_hfzz']
+                let arr2 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy',  'new_hfsqs', 'new_hfzz','new_sqjg','new_gzs']
                 // 办结-自行恢复
                 if (data.compensationMethod == 2) {
                     this.infoDoc.completion = this.documentList.filter(t => arr2.includes(t.code))

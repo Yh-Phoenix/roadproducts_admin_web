@@ -387,138 +387,6 @@
     <div class="card">
       <div class="title">巡查记事</div>
 
-      <!-- <div v-for="(item, idx) in detailInfo.nodeList" :key="idx">
-        <div>({{ idx + 1 }}) {{ item.patrolDesc }}</div>
-      </div>
-
-
-      <el-row v-for="item in detailInfo.childList" :key="item.id">
-        <el-col :span="4">
-          <div class="tb_item">
-            <div class="left">天气:</div>
-            <div class="right" :title="item.weatherName">{{ item.weatherName }}</div>
-          </div>
-        </el-col>
-        <el-col :span="4">
-          <div class="tb_item">
-            <div class="left">路况:</div>
-            <div class="right" :title="item.roadConditions">{{ item.roadConditions }}</div>
-          </div>
-        </el-col>
-        <el-col :span="4">
-          <div class="tb_item">
-            <div class="left">桥隧:</div>
-            <div class="right" :title="item.bridgesTunnels">{{ item.bridgesTunnels }}</div>
-          </div>
-        </el-col>
-
-        <el-col :span="4">
-          <div class="tb_item">
-            <div class="left">控制区:</div>
-            <div class="right" :title="item.controlArea">{{ item.controlArea }}</div>
-          </div>
-        </el-col>
-
-        <el-col :span="4">
-          <div class="tb_item">
-            <div class="left">路产设施:</div>
-            <div class="right" :title="item.roadFacilities">{{ item.roadFacilities }}</div>
-          </div>
-        </el-col>
-
-        <el-col :span="4">
-          <div class="tb_item">
-            <div class="left">涉路施工:</div>
-            <div class="right" :title="item.roadConstruction">{{ item.roadConstruction }}</div>
-          </div>
-        </el-col>
-
-      </el-row>
-
-
-      <div class="node-list" v-if="detailInfo.childList">
-        <div class="node" v-for="(item, i) in detailInfo.childList[0].nodeList" :key="item.id">
-
-          <div class="node-title" style="padding: 12px 12px 6px;">
-            巡查节点{{ i + 1 }}：
-          </div>
-          <el-row>
-            <el-col :span="4">
-              <div class="tb_item">
-                <div class="left">巡查内容:</div>
-                <div class="right" :title="item.patrolTypeDesc">{{ item.patrolTypeDesc }}</div>
-              </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="tb_item">
-                <div class="left">时间:</div>
-                <div class="right" :title="item.time">{{ item.time }}</div>
-              </div>
-            </el-col>
-            <el-col :span="4">
-              <div class="tb_item">
-                <div class="left">路段:</div>
-                <div class="right" :title="item.roadDesc">{{ item.roadDesc }}</div>
-              </div>
-            </el-col>
-
-            <el-col :span="4">
-              <div class="tb_item">
-                <div class="left">路段方向:</div>
-                <div class="right" :title="item.roadDirectionDesc">{{ item.roadDirectionDesc }}</div>
-              </div>
-            </el-col>
-
-            <el-col :span="4">
-              <div class="tb_item">
-                <div class="left">桩号:</div>
-                <div class="right" :title="`k${item.locationKm}+${item.locationM}`">k{{ item.locationKm }}+{{
-                  item.locationM }}</div>
-              </div>
-            </el-col>
-
-            <el-col :span="4">
-              <div class="tb_item">
-                <div class="left">具体情况:</div>
-                <div class="right" :title="item.patrolDesc">{{ item.patrolDesc }}</div>
-              </div>
-            </el-col>
-
-          </el-row>
-
-          <el-row>
-            <el-col :span="4">
-              <div class="tb_item">
-                <div class="left">处理结果:</div>
-                <div class="right" :title="item.processingResult">{{ item.processingResult }}</div>
-              </div>
-            </el-col>
-
-            <el-col :span="8">
-              <div class="tb_item">
-                <div class="left">照片:</div>
-                <div class="right">
-
-                  <div class="img-list" v-for="img in item.fileList" :key="img.id">
-                    <el-image style="width: 100px; height: 100px;margin: 8px 10px; object-fit: cover;"
-                      :src="src + img.fileUrl" :preview-src-list="[src + img.fileUrl]">
-                    </el-image>
-                  </div>
-
-
-                </div>
-              </div>
-            </el-col>
-
-
-          </el-row>
-
-        </div>
-
-
-
-          </div> -->
-
       <div class="old-system-import" v-if="oldData.remark == '导入'">
         <ul>
           <li>
@@ -541,58 +409,6 @@
           </li>
         </ul>
       </div>
-
-      <!-- <el-table v-if="detailInfo.patrolType != 1 && oldData.remark != '导入'" :data="detailInfo.childList"
-        style="width: 96%; margin: 0 30px">
-        <el-table-column label="基础信息" align="center">
-          <el-table-column prop="name" label="巡查内容" align="center">
-          </el-table-column>
-          <el-table-column prop="weatherName" label="天气" align="center">
-          </el-table-column>
-
-          <el-table-column prop="roadConditions" label="路况" align="center">
-            <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 1) }}</span>
-            </template>
-          </el-table-column>
-
-          <el-table-column prop="bridgesTunnels" label="桥隧" align="center">
-            <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 12) }}</span>
-            </template>
-          </el-table-column>
-
-          <el-table-column prop="controlArea" label="建筑控制区" align="center">
-            <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 14) }}</span>
-            </template>
-          </el-table-column>
-
-          <el-table-column prop="roadFacilities" label="路产设施" align="center">
-            <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 6) }}</span>
-            </template>
-          </el-table-column>
-
-          <el-table-column prop="roadConstruction" label="施工" align="center">
-            <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 15) }}</span>
-            </template>
-          </el-table-column>
-
-          <el-table-column prop="accident" label="事故" align="center">
-            <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 5) }}</span>
-            </template>
-          </el-table-column>
-
-          <el-table-column prop="troubleCarHandling" label="故障车情况" align="center">
-            <template slot-scope="scope">
-              <span>{{ isAbnormal(scope.row.nodeList, 3) }}</span>
-            </template>
-          </el-table-column>
-        </el-table-column>
-      </el-table> -->
 
       <el-table v-if="detailInfo.patrolType != 1 && oldData.remark != '导入'" :data="detailInfo.childList"
         style="width: 96%; margin: 0 30px">
@@ -684,6 +500,14 @@
                 </el-image>
               </template>
             </el-table-column>
+            <el-table-column label="事故照片" align="center">
+              <template slot-scope="scope">
+                <el-image v-for="(item, index) in scope.row.accidentPhotoList" :key="index"
+                  style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl"
+                  :preview-src-list="[...(src + item.fileUrl)]">
+                </el-image>
+              </template>
+            </el-table-column>
 
             <!-- 对应小程序的异常说明 -->
             <el-table-column label="异常说明" align="center">
@@ -691,6 +515,18 @@
                 <div class="over" :title="scope.row.patrolAnomalyDesc">
                   {{ scope.row.patrolAnomalyDesc }}
                 </div>
+              </template>
+            </el-table-column>
+            <el-table-column label="调度任务工单号" align="center">
+              <template slot-scope="scope">
+                <div v-if="scope.row.clearanceRescueId"  style="color:#1890ff;cursor: pointer;" @click="enterOrder(scope.row.clearanceRescueId)">{{ scope.row.clearanceRescueId }}</div>
+                <div v-else>-</div>
+              </template>
+            </el-table-column>
+            <el-table-column label="配补偿工单号" align="center">
+              <template slot-scope="scope">
+                <div v-if="scope.row.roadClaimId" style="color:#1890ff;cursor: pointer;"  @click="enterCompensation(scope.row.roadClaimId)">{{ scope.row.roadClaimId }}</div>
+                <div v-else>-</div>
               </template>
             </el-table-column>
             <!-- <el-table-column label="图片" align="center">
@@ -908,7 +744,7 @@ import '@vue-office/docx/lib/index.css'
 import VueOfficeExcel from '@vue-office/excel'
 //引入相关样式
 import '@vue-office/excel/lib/index.css'
-import { gettReportRoadInfo, reqjt,auditRecord} from "@/api/roadSecurity/index.js";
+import { gettReportRoadInfo, reqjt,auditRecord,returnXcFormOrder,returnXcFormClaim} from "@/api/roadSecurity/index.js";
 import { gettVehicleInfo } from "@/api/common.js";
 import { fallbackInformation } from '@/api/clearanceRescue/index.js'
 import { searchStory } from "@/api/home.js";
@@ -1015,6 +851,13 @@ export default {
 
   },
   methods: {
+    // 跳转调度任务
+    enterOrder(id){
+      this.$router.push(`/orderList/datails?id=${id}&isParentId=true`)
+    },
+    enterCompensation(id){
+      this.$router.push(`/compensationManagement/details?id=${id}&type=info&from=CGXC`)
+    },
       //附件审核
       handleAudit() {
       this.$confirm('确定要审核吗？', "提示", {
@@ -1164,8 +1007,10 @@ export default {
       this.cllist = res2.rows;
       this.imgList = [];
       const id = this.$route.query.id;
+      const orderId = this.$route.query.orderId
+      const claimId = this.$route.query.claimId
 
-      const res = await gettReportRoadInfo(id);
+      const res = orderId? await returnXcFormOrder(orderId) :claimId? await returnXcFormClaim(claimId):await gettReportRoadInfo(id);
 
 
 
@@ -1191,7 +1036,7 @@ export default {
 
         // <处理 巡查记事-基础信息表格 (2024.09.18)
         this.basicsData.forEach((t) => {
-
+          console.log(t,'@');
           if (item.patrolType == t.value ) {
             // t.text = '有异常'
             // 天气单独处理
@@ -1202,7 +1047,6 @@ export default {
           }
              if (item.patrolType == t.value  && item.isAbnormal && t.value != 11) {
             t.text = '有异常'
-     
           }
         })
         // />
@@ -1211,7 +1055,12 @@ export default {
 
         // 具体情况
         item.patrolDesc = item.patrolDesc || '-'
-
+        // 有配补偿工单创建的话基础信息的路赔就是异常
+        if(item.roadClaimId){
+          this.basicsData.forEach(t =>{
+            if(t.label =='路赔') t.text ='有异常'
+          })
+        }
         // 事故和故障只能用这个判断 eventType 1-事故 2-故障 5 3
         if (item.eventType == 1) {
           item.patrolType = 5
@@ -1219,7 +1068,19 @@ export default {
           item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故。`
           // 备注(对应小程序的异常说明)
           item.patrolAnomalyDesc = '-'
+          this.basicsData.forEach(t =>{
+            if(t.label =='事故') t.text ='有异常'
+          })
         }
+        if (item.eventType == 4) {
+              item.patrolTypeDesc = '救援'
+              item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生需要救援事件。`
+              // 备注(对应小程序的异常说明)
+              item.patrolAnomalyDesc = '-'
+              this.basicsData.forEach(t =>{
+                if(t.label =='救援') t.text ='有异常'
+               })
+          }
         if (item.eventType == 2) {
           item.patrolType = 3
           item.patrolTypeDesc = '故障'

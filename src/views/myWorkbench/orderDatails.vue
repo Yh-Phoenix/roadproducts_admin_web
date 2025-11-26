@@ -362,6 +362,7 @@
         <div class="model_card">
             <div style="display: flex;justify-content: center;align-items: center;padding: 20px 0;">
                 <el-button style="background-color: #f2f3f5;" @click="$router.go(-1)">关闭</el-button>
+                <el-button  @click="enterXc(detailInfo.parentId)" type="primary"  v-if="detailInfo.sourceType == 2">巡查工单</el-button>
             </div>
         </div>
 
@@ -369,7 +370,8 @@
 </template>
 
 <script>
-import { getOrderDatails, getByParentId } from './api/index'
+import { getOrderDatails, getByParentId} from './api/index'
+import {returnXcFormOrder} from '@/api/roadSecurity'
 export default {
 
     data() {
@@ -390,7 +392,10 @@ export default {
     },
 
     methods: {
-
+        async enterXc(id){    
+            const {data} =  await returnXcFormOrder(id)
+            data.patrolType == 1?this.$router.push(`/roadSecurity/roadSecurityDetails?orderId=${id}`):this.$router.push(`/roadSecurity/roadSecurityDetails?orderId=${id}`)
+        },
         // 巡查表格点击跳详情页  type-1:跳转巡查 type-0:跳转清障
         toDetailView(id, type) {
             let path = type ? "/roadSecurity/detailsPatrol" : '/clearanceRescue/clearanceDetails'

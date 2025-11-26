@@ -101,14 +101,13 @@
 
             </el-form-item>
           </el-col>
-          <el-col :span="6">
-            <!-- :picker-options="setDisabled"：禁止选择之前时间 -->
+          <!-- <el-col :span="6">
             <el-form-item label-width="100px" label="巡查日期" prop="patrolDate">
               <el-date-picker :disabled="isModify" v-model="ruleForm.patrolDate" @change="dateChange"
                 value-format="yyyy-MM-dd" type="date" placeholder="选择巡查日期">
               </el-date-picker>
             </el-form-item>
-          </el-col>
+          </el-col> -->
         </el-row>
 
 
@@ -119,8 +118,8 @@
           <el-col :span="6">
             <el-form-item label-width="100px" label="位置类型" prop="locationType">
               <el-select @change="roadSectionTypeChange" v-model="ruleForm.locationType" placeholder="请选择">
-                <el-option v-for="(item, index) in dict.type.accident_location_type" :key="item.value"
-                  :label="item.label" :value="item.value"></el-option>
+                <el-option v-for="(item, index) in dict.type.accident_location_type" :key="item.value" :label="item.label"
+                  :value="item.value"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -210,7 +209,7 @@
               </el-select>
             </el-form-item>
           </el-col>
-
+          <!-- 
           <el-col :span="6" v-if="!$route.query.type || $route.query.type == 'CG'">
             <el-form-item label-width="100px" label="签发次数" prop="signNum">
               <el-select :disabled="isModify" @change="setEmpty" v-model="ruleForm.signNum" placeholder="请选择">
@@ -228,7 +227,7 @@
                   :disabled="item.disabled"></el-option>
               </el-select>
             </el-form-item>
-          </el-col>
+          </el-col> -->
 
         </el-row>
 
@@ -248,7 +247,7 @@
               </el-col>
               <el-col :span="4">
                 <el-form-item v-if="ruleForm.structureTypes && ruleForm.structureTypes.includes('7')
-                " label="" prop="structureTypeContent">
+                  " label="" prop="structureTypeContent">
                   <el-input placeholder="请输入" class="w_w" v-model="ruleForm.structureTypeContent"></el-input>
                 </el-form-item>
               </el-col>
@@ -256,9 +255,8 @@
           </el-col>
         </el-row>
 
-        <el-row v-if="$route.query.type != 'ZX'">
+        <!-- <el-row v-if="$route.query.type != 'ZX'">
           <el-col :span="6">
-            <!-- :picker-options="setDisabled"：禁止选择之前时间 -->
             <el-form-item label-width="100px" label="开始日期" prop="rwksTime">
               <el-date-picker v-model="ruleForm.rwksTime" value-format="yyyy-MM-dd" type="date" placeholder="选择日期时间">
               </el-date-picker>
@@ -271,7 +269,7 @@
               </el-date-picker>
             </el-form-item>
           </el-col>
-        </el-row>
+        </el-row> -->
         <el-row v-if="$route.query.type == 'JD'">
           <el-col :span="12">
             <el-form-item label-width="100px" label="机动来源" style="width: 100%;">
@@ -411,7 +409,7 @@ export default {
         },
       ],
       ruleForm: {
-        accidentType:null,
+        accidentType: null,
         companyId: null,
         qfrqTime: null,
         patrolTimes: 1,
@@ -484,7 +482,7 @@ export default {
       rampList: [],
     };
   },
-  created() {
+  async created() {
 
     // 巡查司机获取
     // this.getxcsjData();
@@ -504,16 +502,19 @@ export default {
     this.getDptData();
 
     this.ruleForm.patrolType = 0
-
+    const { data } = await reqPatrolTimesNameList({ date:this.getTargetDate() });
+      const ls = data || [];
+      this.ruleForm.patrolTimes = ls.length+1
+      this.ruleForm.patrolTimesName = `第${ls.length+1}趟次`
     // 专项巡查新增
     if (this.$route.query.type == 'ZX' || this.$route.query.type == 'JD') {
       // 设置巡查趟次次数
       this.ruleForm.signNum = 1
       // 设置巡查日期
-      this.ruleForm.patrolDate = moment(new Date()).format('YYYY-MM-DD')
+      this.ruleForm.patrolDate = this.getTargetDate()
       // 巡查开始时间和结束时间
-      this.ruleForm.rwksTime = moment(new Date()).format('YYYY-MM-DD')
-      this.ruleForm.rwjsTime = moment(new Date()).format('YYYY-MM-DD')
+      this.ruleForm.rwksTime = this.getTargetDate()
+      this.ruleForm.rwjsTime = this.getTargetDate()
       // 巡查类型 0-常规巡查、1-机动巡查、2-专项巡查
       this.ruleForm.patrolType = this.$route.query.type == 'ZX' ? 2 : this.$route.query.type == 'JD' ? 1 : 0
       // 禁止趟次名称选择
@@ -526,13 +527,39 @@ export default {
       getDictList({ dictType: "patrol_direction" }).then(res => {
         this.patrolDirectionList = res.rows
       });
+      this.ruleForm.signNum = 1
+      // 设置巡查日期
+      this.ruleForm.patrolDate = this.getTargetDate()
+      // 巡查开始时间和结束时间
+      this.ruleForm.rwksTime = this.getTargetDate()
+      this.ruleForm.rwjsTime = this.getTargetDate()
+      // 禁止趟次名称选择
+      this.isModify = true
       this.ruleForm.patrolDirection = '上行+下行'
 
     }
 
   },
   methods: {
-
+    // 判断当前时间
+    getTargetDate() {
+      // 1. 创建一个 Date 对象，获取当前时间
+      const now = new Date();
+      // 2. 获取当前小时数
+      const currentHour = now.getHours();
+      // 3. 判断小时数是否大于 8
+      if (currentHour > 8) {
+        // 如果大于8，目标日期是今天
+        return now.toISOString().split('T')[0];
+      } else {
+        // 如果小于或等于8，目标日期是昨天
+        // 创建一个新的 Date 对象，避免修改原始的 now 对象（虽然这里影响不大，但这是个好习惯）
+        const yesterday = new Date(now);
+        // 将日期设置为前一天
+        yesterday.setDate(yesterday.getDate() - 1);
+        return yesterday.toISOString().split('T')[0];
+      }
+    },
     // 选择所属互通
     changessht(type) {
       if (!type) {
@@ -939,17 +966,6 @@ export default {
             t.roadId = t.id
             return t
           })
-          // param.leader = this.xcbzList.filter(e => e.userId == param.leaderId)[0]?.nickName
-          // param.driver = this.xcsjList.filter(e => e.userId == param.driverId)[0]?.nickName
-          // let leaderName = [];
-          // this.xcbzList.forEach((item) => {
-          //   param.leaderId.forEach((item2) => {
-          //     if (item.userId == item2) {
-          //       leaderName.push(item.nickName);
-          //     }
-          //   });
-          // });
-          // param.leader = leaderName.join(",");
           let patrolUserName = [];
           this.xcbzList.forEach((item) => {
             param.patrolUserId.forEach((item2) => {
@@ -982,7 +998,7 @@ export default {
           // param.leaderId = param.driverId.join(",");
           // param.driverId = param.driverId.join(",");
           param.patrolUserId = param.patrolUserId.join(",");
-          param.patrolTimesName = param.patrolTimesName.join(",");
+          // param.patrolTimesName = param.patrolTimesName.join(",");
 
           if (this.$route.query.type == 'ZX') {
             // 构建物集合

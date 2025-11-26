@@ -33,7 +33,7 @@
                             </el-col>
                             <el-col :span="3">
                                 <el-form-item label="" prop="orderType">
-                                    <el-select v-model="formInline.orderType" clearable placeholder="请选择清障类型">
+                                    <el-select v-model="formInline.orderType" clearable placeholder="请选择事件类型">
                                         <el-option v-for="item in dict.type.qzjy_qzlx" :key="item.value"
                                             :label="item.label" :value="item.value">
                                         </el-option>

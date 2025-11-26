@@ -1,11 +1,11 @@
 <template>
-    <div class="tzs-com">
+    <div class="sqjg-com">
         <el-col :span="12" style="display: flex;justify-content: end;position: absolute;right: 30px;top: 0px;">
             <el-button v-print="print" style="margin-left: 10px" size="small" type="warning"
                 icon="el-icon-printer">打印文书</el-button>
         </el-col>
 
-        <div id="print-tzd">
+        <div id="print-sqjg">
 
             <div class="dsr">
 
@@ -103,8 +103,8 @@ export default {
             dataObj: {
             },
             print: {
-                id: 'print-tzd',
-                popTitle: '高速公路路产恢复通知单', // 打印配置页上方标题
+                id: 'print-sqjg',
+                popTitle: '事情经过', // 打印配置页上方标题
                 extraHead: "", //最上方的头部文字，附加在head标签上的额外标签,使用逗号分隔
                 preview: "", // 是否启动预览模式，默认是false（开启预览模式，可以先预览后打印）
                 previewTitle: "", // 打印预览的标题（开启预览模式后出现）,
@@ -168,14 +168,14 @@ export default {
 
 
 <style lang="scss" scoped>
-.tzs-com {
+.sqjg-com {
     width: 80%;
     margin: 0 auto;
     font-size: 16px;
 
 
 
-    #print-tzd {
+    #print-sqjg {
 
         .border_b {
             min-width: 100px;
@@ -279,7 +279,7 @@ export default {
         text-align: center;
     }
 
-    #print-tzd {
+    #print-sqjg {
         width: 220mm;
         /* A4 纸张宽度 */
         height: 297mm;
@@ -364,7 +364,7 @@ export default {
 
                 .border_c {
                     text-align: center;
-                    min-width: 280px;
+                    min-width: 150px;
                     box-sizing: border-box;
                     display: inline-block;
                     border-bottom: 1px solid black;

@@ -10,14 +10,14 @@
                         <div class="order_type">{{ detailInfo.patrolType == '1' ? '机动' : detailInfo.patrolType == '2'
                             ?
                             '专项' : ''
-                            }}</div>
+                        }}</div>
                         <div class="order_num"> {{ detailInfo.patrolType == 1 ? '订单编号' : '工单编号' }}：{{
                             detailInfo.businessId }}
                         </div>
                         <div class="order_state">
                             <el-tag :color="statusColorArr[detailInfo.status]"
                                 style="line-height: 28px; border: none;border-radius: 255px;" effect="dark">{{
-                                detailInfo.statusName
+                                    detailInfo.statusName
                                 }}</el-tag>
                         </div>
                     </div>
@@ -58,8 +58,7 @@
                     </el-col>
                     <el-col :span="4">
                         <span>巡查车辆：</span>
-                        <span
-                            style="color: #2F7EF5; padding: 5px; background: #F2F2FD;border-radius: 2px 2px 2px 2px;">{{
+                        <span style="color: #2F7EF5; padding: 5px; background: #F2F2FD;border-radius: 2px 2px 2px 2px;">{{
                             detailInfo.patrolNub }}</span>
 
                     </el-col>
@@ -86,7 +85,8 @@
                     </el-col>
                     <el-col :span="4" v-if="detailInfo.patrolType == 1">
                         <span>桩号：</span>
-                        <span style="color: black;">{{ detailInfo.locationKm ? 'K' + detailInfo.locationKm : '-' }}{{ detailInfo.locationM ? '-' + detailInfo.locationM : '-' }}</span>
+                        <span style="color: black;">{{ detailInfo.locationKm ? 'K' + detailInfo.locationKm : '-' }}{{
+                            detailInfo.locationM ? '-' + detailInfo.locationM : '-' }}</span>
                     </el-col>
                 </el-row>
 
@@ -96,16 +96,16 @@
                         <span style="color: black;">{{ detailInfo.approvalUserNames }}</span>
                     </el-col>
                 </el-row>
-                    <el-row style="margin-bottom: 15px;" v-if="detailInfo.patrolType == 1">
+                <el-row style="margin-bottom: 15px;" v-if="detailInfo.patrolType == 1">
                     <el-col :span="16">
                         <span>巡查事由：</span>
-                        <span style="color: black;">{{ detailInfo.patrolReason||'' }}</span>
+                        <span style="color: black;">{{ detailInfo.patrolReason || '' }}</span>
                     </el-col>
                 </el-row>
                 <el-row style="margin-bottom: 15px;">
                     <el-col :span="16">
                         <span>巡查注意事项：</span>
-                        <span style="color: black;">{{ detailInfo.inspectionPrecautions||'' }}</span>
+                        <span style="color: black;">{{ detailInfo.inspectionPrecautions || '' }}</span>
                     </el-col>
                 </el-row>
 
@@ -156,8 +156,8 @@
             <div style="padding: 0 25px 25px">
                 <div style="margin: 20px 0; display: flex;">
                     <div style="margin-right: 50px; display: flex;align-items: center;">
-                        <svg style="margin-right: 8px;" t="1715412342089" class="icon" viewBox="0 0 1024 1024"
-                            version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1858" width="14" height="14"
+                        <svg style="margin-right: 8px;" t="1715412342089" class="icon" viewBox="0 0 1024 1024" version="1.1"
+                            xmlns="http://www.w3.org/2000/svg" p-id="1858" width="14" height="14"
                             data-spm-anchor-id="a313x.search_index.0.i2.42e13a81vpWMTg">
                             <path
                                 d="M1024 512C1024 229.230204 794.769796 0 512 0 229.230204 0 0 229.230204 0 512 0 794.769796 229.230204 1024 512 1024 794.769796 1024 1024 794.769796 1024 512ZM70.62069 512C70.62069 268.232934 268.232934 70.62069 512 70.62069 755.767066 70.62069 953.37931 268.232934 953.37931 512 953.37931 755.767066 755.767066 953.37931 512 953.37931 268.232934 953.37931 70.62069 755.767066 70.62069 512ZM512.015395 476.689655C521.717389 476.689655 529.655172 484.608406 529.655172 494.329432L529.655172 247.187809C529.655172 227.686435 513.846184 211.877464 494.344828 211.877464 474.843471 211.877464 459.034483 227.686435 459.034483 247.187809L459.034483 494.329432C459.034483 523.649148 482.752565 547.310345 512.015395 547.310345L759.157018 547.310345C778.658392 547.310345 794.467363 531.501356 794.467363 512 794.467363 492.498644 778.658392 476.689655 759.157018 476.689655L512.015395 476.689655Z"
@@ -217,7 +217,118 @@
 
                 </el-table>
             </div>
+            <div v-if="detailInfo.childList && detailInfo.childList[0].nodeList" class="">
+                <el-table row-height="80" :data="detailInfo.childList[0].nodeList" style="width: 96%; margin: 20px 30px">
+                    <el-table-column label="巡查内容详情" align="center">
+                        <el-table-column width="50px" prop="index" label="序号" align="center">
+                        </el-table-column>
+                        <el-table-column width="100px" prop="patrolTypeDesc" label="巡查内容" align="center">
+                        </el-table-column>
+                        <el-table-column width="150px" prop="time" label="时间" align="center">
+                        </el-table-column>
+                        <el-table-column prop="roadDesc" label="路段" align="center">
+                        </el-table-column>
+                        <!-- <el-table-column prop="roadDirectionDesc" label="路段方向" align="center"> -->
+                        <el-table-column label="路段方向" align="center">
+                            <template slot-scope="scope">
+                                <div v-if="scope.row.locationType == 1 || scope.row.locationType == 4">
+                                    {{ scope.row.roadDirectionDesc || '' }}
+                                </div>
+                                <div v-if="scope.row.locationType == 2 || scope.row.locationType == 3">
+                                    {{ scope.row.subRoadDesc || '' }}
+                                </div>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="桩号" align="center">
+                            <template slot-scope="scope">
+                                <div v-if="scope.row.mileageLocationType == 0">
+                                    {{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}
+                                </div>
+                                <div v-else-if="scope.row.mileageLocationType == 1">
+                                    <div>
+                                        起点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}</span>
+                                    </div>
+                                    <div>
+                                        终点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.endZh || '' }}</span>
+                                    </div>
+                                </div>
 
+                                <div v-else-if="scope.row.mileageLocationType == 2">
+                                    {{ scope.row.mileageDesc || '无桩号' }}
+                                </div>
+
+
+                            </template>
+                        </el-table-column>
+                        <!-- 具体情况 -->
+                        <el-table-column label="情况说明" align="center">
+                            <template slot-scope="scope">
+                                {{ scope.row.patrolDesc }}
+                            </template>
+                        </el-table-column>
+                        <!-- <el-table-column label="处理结果" align="center">
+              <template slot-scope="scope">
+                <div class="over" :title="scope.row.processingResult">
+                  <p @click="toDetailsView(scope.row.clearanceRescueId, true)" v-if="scope.row.clearanceRescueId"
+                    style="color: #409eff;cursor: pointer;">调度任务跳转</p>
+                  <p @click="toDetailsView(scope.row.roadClaimId)" v-if="scope.row.roadClaimId"
+                    style="color: #409eff;cursor: pointer;">路赔跳转</p>
+                  <p v-if="!scope.row.clearanceRescueId && !scope.row.roadClaimId">-</p>
+                </div>
+              </template>
+            </el-table-column> -->
+
+                        <el-table-column label="处理前照片" align="center">
+                            <template slot-scope="scope">
+                                <el-image v-for="(item, index) in scope.row.fileList.filter(t => t.remark == 'before')"
+                                    :key="index" style="width: 70px; height: 70px;margin: 0 8px;" :src="filePath + item.fileUrl"
+                                    :preview-src-list="[...(filePath + item.fileUrl)]">
+                                </el-image>
+                            </template>
+                        </el-table-column>
+
+                        <el-table-column label="处理后照片" align="center">
+                            <template slot-scope="scope">
+                                <el-image v-for="(item, index) in scope.row.fileList.filter(t => t.remark == 'after')"
+                                    :key="index" style="width: 70px; height: 70px;margin: 0 8px;" :src="filePath + item.fileUrl"
+                                    :preview-src-list="[...(filePath + item.fileUrl)]">
+                                </el-image>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="事故照片" align="center">
+                            <template slot-scope="scope">
+                                <el-image v-for="(item, index) in scope.row.accidentPhotoList" :key="index"
+                                    style="width: 70px; height: 70px;margin: 0 8px;" :src="filePath + item.fileUrl"
+                                    :preview-src-list="[...(filePath + item.fileUrl)]">
+                                </el-image>
+                            </template>
+                        </el-table-column>
+
+                        <!-- 对应小程序的异常说明 -->
+                        <el-table-column label="异常说明" align="center">
+                            <template slot-scope="scope">
+                                <div class="over" :title="scope.row.patrolAnomalyDesc">
+                                    {{ scope.row.patrolAnomalyDesc }}
+                                </div>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="调度任务工单号" align="center">
+                            <template slot-scope="scope">
+                                <div v-if="scope.row.clearanceRescueId" style="color:#1890ff;cursor: pointer;"
+                                    @click="enterOrder(scope.row.clearanceRescueId)">{{ scope.row.clearanceRescueId }}</div>
+                                <div v-else>-</div>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="配补偿工单号" align="center">
+                            <template slot-scope="scope">
+                                <div v-if="scope.row.roadClaimId" style="color:#1890ff;cursor: pointer;"
+                                    @click="enterCompensation(scope.row.roadClaimId)">{{ scope.row.roadClaimId }}</div>
+                                <div v-else>-</div>
+                            </template>
+                        </el-table-column>
+                    </el-table-column>
+                </el-table>
+            </div>
         </section>
 
         <section class="section_card" v-if="!loading && detailInfo.processList && detailInfo.processList.length > 0">
@@ -311,29 +422,30 @@
                 <el-button @click="$router.go(-1)">返回</el-button>
             </div>
 
-            
-        <!-- 展示印证材料 -->
-        <el-dialog :visible.sync="Visible" width="70%" class="material">
-        <div :style="{ height: '100%', overflow: 'auto' }">
-          <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(materialUrl.split('.')[1])"
-            :src="materialUrl" style="height: auto;" />
-          <vue-office-excel id="print-hz"
-            v-if="materialUrl.split('.')[1] == 'xlsx' || materialUrl.split('.')[1] == 'xls'" :src="materialUrl"
-            style="height: 100%;" />
-          <div v-if="['jpg', 'jpeg', 'png'].includes(materialUrl.split('.')[1])"
-            style="display: flex;justify-content: center;align-items: center;">
-            <el-image style="width: 400px; height: 400px;" :src="materialUrl" :preview-src-list="[materialUrl]">
-            </el-image>
-          </div>
-          <iframe :src="materialUrl" frameborder="0" style="width: 100%; height: 100%;"
-            v-if="materialUrl.split('.')[1] == 'pdf'"></iframe>
-        </div>
-      </el-dialog>
+
+            <!-- 展示印证材料 -->
+            <el-dialog :visible.sync="Visible" width="70%" class="material">
+                <div :style="{ height: '100%', overflow: 'auto' }">
+                    <vue-office-docx id="print-hz" ref="wordContent"
+                        v-if="['docx', 'doc'].includes(materialUrl.split('.')[1])" :src="materialUrl"
+                        style="height: auto;" />
+                    <vue-office-excel id="print-hz"
+                        v-if="materialUrl.split('.')[1] == 'xlsx' || materialUrl.split('.')[1] == 'xls'" :src="materialUrl"
+                        style="height: 100%;" />
+                    <div v-if="['jpg', 'jpeg', 'png'].includes(materialUrl.split('.')[1])"
+                        style="display: flex;justify-content: center;align-items: center;">
+                        <el-image style="width: 400px; height: 400px;" :src="materialUrl" :preview-src-list="[materialUrl]">
+                        </el-image>
+                    </div>
+                    <iframe :src="materialUrl" frameborder="0" style="width: 100%; height: 100%;"
+                        v-if="materialUrl.split('.')[1] == 'pdf'"></iframe>
+                </div>
+            </el-dialog>
         </div>
 </template>
 
 <script>
-import { gettReportRoadInfo, reqjt,auditRecord } from "@/api/roadSecurity/index.js";
+import { gettReportRoadInfo, reqjt, auditRecord, returnXcFormOrder, returnXcFormClaim } from "@/api/roadSecurity/index.js";
 //引入VueOfficeDocx组件
 import VueOfficeDocx from '@vue-office/docx'
 //引入相关样式
@@ -437,6 +549,13 @@ export default {
     },
 
     methods: {
+            // 跳转调度任务
+        enterOrder(id){
+        this.$router.push(`/orderList/datails?id=${id}&isParentId=true`)
+        },
+        enterCompensation(id){
+        this.$router.push(`/compensationManagement/details?id=${id}&type=info&from=JDXC`)
+        },
         //附件审核
         handleAudit() {
             this.$confirm('确定要审核吗？', "提示", {
@@ -536,14 +655,14 @@ export default {
             if (obj.childList && obj.childList[0] && obj.childList[0].nodeList && obj.childList[0].nodeList.length > 0) {
                 obj.childList[0].nodeList.map(t => {
 
-                    if (t.eventType == 1) {
+                    if (t.eventType == 1 || t.eventType == 4) {
 
                         // 是否有创建调度任务
                         if (t.clearanceRescueId) {
                             let locationDesc = t.mileageLocationType == 0 ? 'K' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'K' + t.locationKm + '+' + t.locationM + '-K' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
                             let node = {
                                 time: t.createTime,
-                                text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生事故，已创建调度任务，请前往补充完善。`
+                                text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生${t.eventType == 1?'事故':'需要救援事件'}，已创建调度任务，请前往补充完善。`
                             }
                             this.jdNodeList.push(node)
 
@@ -616,8 +735,47 @@ export default {
 
         async getData() {
             this.loading = true
-            let { data } = await gettReportRoadInfo(this.$route.query.id);
+            const orderId = this.$route.query.orderId
+            const claimId = this.$route.query.claimId
+            let { data } = orderId ? await returnXcFormOrder(orderId) : claimId ? await returnXcFormClaim(claimId) : await gettReportRoadInfo(this.$route.query.id);
+            data.childList?.forEach((item) => {
+                item.name = "状态";
+            });
 
+            data.childList?.[0].nodeList?.forEach((item, index) => {
+                let locationDesc = item.mileageLocationType == 0 ? 'K' + item.locationKm + '+' + item.locationM : item.mileageLocationType == 1 ? 'K' + item.locationKm + '+' + item.locationM + '-K' + item.endLocationKm + '+' + item.endLocationM : item.mileageDesc
+
+
+                // 具体情况
+                item.patrolDesc = item.patrolDesc || '-'
+
+                // 事故和故障只能用这个判断 eventType 1-事故 2-故障 5 3
+                if (item.eventType == 1) {
+                    item.patrolType = 5
+                    item.patrolTypeDesc = '事故'
+                    item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生交通事故。`
+                    // 备注(对应小程序的异常说明)
+                    item.patrolAnomalyDesc = '-'
+                }
+                if (item.eventType == 4) {
+                    item.patrolTypeDesc = '救援'
+                    item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生需要救援事件。`
+                    // 备注(对应小程序的异常说明)
+                    item.patrolAnomalyDesc = '-'
+                }
+                if (item.eventType == 2) {
+                    item.patrolType = 3
+                    item.patrolTypeDesc = '故障'
+                    item.patrolDesc = `${item.roadDesc}${item.roadDirectionDesc}${locationDesc}处发生故障。`
+                    item.patrolAnomalyDesc = '-'
+
+                }
+                item.index = index + 1;
+                if (item.locationKm || item.locationM || item.endLocationKm || item.endLocationM) {
+                    item.startZh = "K" + (item.locationKm || '0') + "+" + (item.locationM || '0');
+                    item.endZh = "K" + (item.endLocationKm || '0') + "+" + (item.endLocationM || '0');
+                }
+            });
             this.detailInfo = data
 
             // 防止空值
