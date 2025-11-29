@@ -529,6 +529,13 @@
                 <div v-else>-</div>
               </template>
             </el-table-column>
+            <el-table-column label="告知书" align="center">
+                            <template slot-scope="scope">
+                                <div v-if="scope.row.gzsDocInfo" style="color:#1890ff;cursor: pointer;"
+                                    @click="enterGzsPrint(scope.row.id)">查看</div>
+                                <div v-else>-</div>
+                            </template>
+                        </el-table-column>
             <!-- <el-table-column label="图片" align="center">
               <template slot-scope="scope">
                 <el-image v-for="(item, index) in scope.row.fileList" :key="index" style="width: 70px; height: 70px"
@@ -851,6 +858,14 @@ export default {
 
   },
   methods: {
+    enterGzsPrint(id){
+            this.$router.push({
+                path: "roadSecurityGzsPrint",
+                query: {
+                id,
+            },
+      });
+        },
     // 跳转调度任务
     enterOrder(id){
       this.$router.push(`/orderList/datails?id=${id}&isParentId=true`)

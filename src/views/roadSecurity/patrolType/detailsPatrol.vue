@@ -281,8 +281,8 @@
                         <el-table-column label="处理前照片" align="center">
                             <template slot-scope="scope">
                                 <el-image v-for="(item, index) in scope.row.fileList.filter(t => t.remark == 'before')"
-                                    :key="index" style="width: 70px; height: 70px;margin: 0 8px;" :src="filePath + item.fileUrl"
-                                    :preview-src-list="[...(filePath + item.fileUrl)]">
+                                    :key="index" style="width: 70px; height: 70px;margin: 0 8px;"
+                                    :src="filePath + item.fileUrl" :preview-src-list="[...(filePath + item.fileUrl)]">
                                 </el-image>
                             </template>
                         </el-table-column>
@@ -290,8 +290,8 @@
                         <el-table-column label="处理后照片" align="center">
                             <template slot-scope="scope">
                                 <el-image v-for="(item, index) in scope.row.fileList.filter(t => t.remark == 'after')"
-                                    :key="index" style="width: 70px; height: 70px;margin: 0 8px;" :src="filePath + item.fileUrl"
-                                    :preview-src-list="[...(filePath + item.fileUrl)]">
+                                    :key="index" style="width: 70px; height: 70px;margin: 0 8px;"
+                                    :src="filePath + item.fileUrl" :preview-src-list="[...(filePath + item.fileUrl)]">
                                 </el-image>
                             </template>
                         </el-table-column>
@@ -323,6 +323,13 @@
                             <template slot-scope="scope">
                                 <div v-if="scope.row.roadClaimId" style="color:#1890ff;cursor: pointer;"
                                     @click="enterCompensation(scope.row.roadClaimId)">{{ scope.row.roadClaimId }}</div>
+                                <div v-else>-</div>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="告知书" align="center">
+                            <template slot-scope="scope">
+                                <div v-if="scope.row.gzsDocInfo" style="color:#1890ff;cursor: pointer;"
+                                    @click="enterGzsPrint(scope.row.id)">查看</div>
                                 <div v-else>-</div>
                             </template>
                         </el-table-column>
@@ -549,12 +556,20 @@ export default {
     },
 
     methods: {
-            // 跳转调度任务
-        enterOrder(id){
-        this.$router.push(`/orderList/datails?id=${id}&isParentId=true`)
+        enterGzsPrint(id){
+            this.$router.push({
+                path: "roadSecurityGzsPrint",
+                query: {
+                id,
+            },
+      });
         },
-        enterCompensation(id){
-        this.$router.push(`/compensationManagement/details?id=${id}&type=info&from=JDXC`)
+        // 跳转调度任务
+        enterOrder(id) {
+            this.$router.push(`/orderList/datails?id=${id}&isParentId=true`)
+        },
+        enterCompensation(id) {
+            this.$router.push(`/compensationManagement/details?id=${id}&type=info&from=JDXC`)
         },
         //附件审核
         handleAudit() {
@@ -662,7 +677,7 @@ export default {
                             let locationDesc = t.mileageLocationType == 0 ? 'K' + t.locationKm + '+' + t.locationM : t.mileageLocationType == 1 ? 'K' + t.locationKm + '+' + t.locationM + '-K' + t.endLocationKm + '+' + t.endLocationM : t.mileageDesc
                             let node = {
                                 time: t.createTime,
-                                text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生${t.eventType == 1?'事故':'需要救援事件'}，已创建调度任务，请前往补充完善。`
+                                text: `${t.roadDesc}${t.roadDirectionDesc}${locationDesc}发生${t.eventType == 1 ? '事故' : '需要救援事件'}，已创建调度任务，请前往补充完善。`
                             }
                             this.jdNodeList.push(node)
 

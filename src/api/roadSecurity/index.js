@@ -253,3 +253,10 @@ export function returnXcFormClaim(id){
       method:'get',
   })
 }
+// 根据节点id查询node详情数据
+export function getNodeDetailById(id){
+  return request({
+    url:`/roadProducts/node/${id}`,
+    method:'get',
+  })
+}
