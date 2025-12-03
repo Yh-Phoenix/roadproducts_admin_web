@@ -408,8 +408,9 @@
                     <vue-office-excel id="print-hz"
                         v-if="materialUrl.split('.')[1] == 'xlsx' || materialUrl.split('.')[1] == 'xls'"
                         :src="materialUrl" style="height: 100%;" />
-                    <div v-if="['jpg', 'jpeg', 'png'].includes(materialUrl.split('.')[1])"
+                    <div v-if="materialUrl.includes('.jpg')||materialUrl.includes('.jpeg')||materialUrl.includes('.png')"                 
                         style="display: flex;justify-content: center;align-items: center;">
+                          
                         <el-image style="width: 400px; height: 400px;" :src="materialUrl"
                             :preview-src-list="[materialUrl]">
                         </el-image>
@@ -441,6 +442,7 @@ export default {
             hasTrack: false,//是否有轨迹
             materialUrl: '',
             Visible: false,
+               imgUrl: process.env.VUE_APP_BASE_API,
             recordObj: {
                 mendDataReviewStatus: null,
                 mendDataReviewComment: null
@@ -551,7 +553,10 @@ export default {
             }).catch(() => { });
         },
         openVisabled(e) {
-            this.materialUrl = this.imgUrl + e.fileUrl
+            this.materialUrl = this.imgUrl + e.fileUrl;
+            console.log( this.materialUrl,111,this.materialUrl.split('.'))
+
+            console.log(['.jpg', '.jpeg', '.png'].includes(this.materialUrl))
             this.Visible = true
         },
         handleRecordType(type) {
