@@ -202,7 +202,7 @@
                 <!-- <el-input placeholder="请输入" v-model="scope.row.name">
                 </el-input> -->
 
-                <el-select @change="lossesNameChange($event, index, scope.$index)" clearable class="mingcheng"
+                <el-select @change="lossesNameChange($event, index, scope.$index)" clearable class="mingcheng" 
                   v-model="scope.row.name" placeholder="请选择">
                   <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
                     :value="item.name"></el-option>
@@ -231,7 +231,7 @@
       trigger: 'blur',
     },
   ]">
-                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入"
+                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" 
                   v-model="scope.row.unitPrice">
                 </el-input>
               </el-form-item>
@@ -250,28 +250,21 @@
             <!-- 自定义内容 -->
             <template slot-scope="scope" >
               <el-form-item v-if="compensationMethod == 3" label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.repairCount'" :rules="[
-    {
+                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.count'" :rules=" {
       required: true,
       message: '数量不能为空',
       trigger: 'blur',
-    },
-  ]">
-                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入"
-                  v-model="scope.row.repairCount">
-                </el-input>
+    }">
+                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" style="width: 100%;"      v-model="scope.row.count">                </el-input>
               </el-form-item>
 
               <el-form-item v-else label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.count'" :rules="[
-    {
+                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.count'" :rules=" {
       required: true,
       message: '数量不能为空',
       trigger: 'blur',
-    },
-  ]">
-                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" v-model="scope.row.count">
-                </el-input>
+    }">
+                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" v-model="scope.row.count"   style="width: 100%;" >                </el-input>
               </el-form-item>
 
             </template>
@@ -295,7 +288,7 @@
       trigger: 'blur',
     },
   ]">
-                <el-input placeholder="请输入" v-model="scope.row.unit">
+                <el-input placeholder="请输入" v-model="scope.row.unit" >
                 </el-input>
               </el-form-item>
             </template>

@@ -66,12 +66,17 @@
             dataObj.baseData.accidentLocation }}</div>
                         处发生事故，造成公路路产损失如下：
                         <span v-if="t.dsr.lossesRecord"
-                            style="text-decoration: underline;min-height: 24px;display: inline-block;">{{
-            t.dsr.lossesRecord }}
+                            style="text-decoration: underline;min-height: 24px;display: inline-block;">
+                            <!-- {{
+            t.dsr.lossesRecord }} -->
+            {{formattedLossesRecord}}
                         </span>
                         <div v-else class="border_b" style="min-width: 840px;display: inline-block;">
 
                         </div>
+   <!-- <div style="text-align: left;" v-html="formattedLossesRecord"></div> -->
+
+                        
                         事件,
                         由高速公路现场勘查记录及现场照片予以佐证。本单位认为，赔偿义务人<div class="border_b"
                             :style="{ lineHeight: t.dsr.name ? 1.5 : 2 }">{{
@@ -222,13 +227,32 @@ export default {
             return y
         },
 
-
+   formattedLossesRecord() {
+            if (
+                this.data &&
+                this.data.inners &&
+                this.data.inners[0] &&
+                this.data.inners[0].dsr &&
+                (this.data.inners[0].dsr.lossesRecord)
+            ) {
+                const lossesRecord =this.data.inners[0].dsr.lossesInfoList;
+                let str='';
+                lossesRecord.forEach((item,index)=>{
+                        str+=item.no+" "+item.name+" "+item.unitPrice+"*"+Number(item.number)+"/"+item.unit+'='+item.subtotal+(index==lossesRecord.length-1?'':'     ')
+                })
+                
+               
+                return str;
+            }
+            return '';
+        }
 
     },
 
 
     mounted() {
 
+        console.log(111,this.data)
         this.dataObj = { ...this.data }
 
         if (!this.dataObj || !this.dataObj.inners || this.dataObj.inners.length == 0) {

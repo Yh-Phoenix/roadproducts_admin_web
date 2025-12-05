@@ -41,14 +41,11 @@
             </el-select>
           </el-form-item>
 
-
-
           <el-form-item label="部门名称" :prop="isHasPermi ? 'orgId' : 'orgDesc'">
             <el-input class="w_w" v-model="ruleForm.orgDesc" disabled v-if="!isHasPermi"></el-input>
 
-            <el-cascader v-else v-model="ruleForm.orgId" clearable popper-class="cascader" ref="cascader"
-              :options="DWList" @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }"
-              expand-trigger="hover"></el-cascader>
+            <el-cascader v-else v-model="ruleForm.orgId" clearable popper-class="cascader" ref="cascader" :options="DWList" @change="handleChange"
+              :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
           </el-form-item>
           <!-- <el-form-item label="记录人" prop="reporter">
             <el-input class="w_w" v-model="ruleForm.reporter" disabled v-if="!isHasPermi"></el-input>
@@ -61,8 +58,7 @@
 
           <el-form-item label="处理人" prop="handler">
             <el-select multiple class="w_w" v-model="ruleForm.handler" placeholder="请选择" filterable>
-              <el-option v-for="(item, index) in handlerList" :key="index" :label="item.nickName"
-                :value="item.userId"></el-option>
+              <el-option v-for="(item, index) in handlerList" :key="index" :label="item.nickName" :value="item.userId"></el-option>
             </el-select>
           </el-form-item>
 
@@ -71,17 +67,14 @@
         <div class="position">
           <div class="title">位置信息</div>
 
-
           <el-form-item label="事故路段" prop="accidentRoad">
             <el-select class="w_w" @change="changesgld" clearable v-model="ruleForm.accidentRoad" placeholder="请选择">
-              <el-option v-for="(item, index) in sgldList" :key="index" :label="item.roadDesc"
-                :value="item.id"></el-option>
+              <el-option v-for="(item, index) in sgldList" :key="index" :label="item.roadDesc" :value="item.id"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="事故位置类型" prop="accidentLocationType">
             <el-select class="w_w" v-model="ruleForm.accidentLocationType" placeholder="请选择" @change="changesgwzlx">
-              <el-option v-for="(item, index) in accidentLocationTypeList" :key="index" :label="item.dictLabel"
-                :value="item.dictValue"></el-option>
+              <el-option v-for="(item, index) in accidentLocationTypeList" :key="index" :label="item.dictLabel" :value="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
           <!-- 主线路段显示 -->
@@ -93,8 +86,7 @@
           <!-- 互通匝道显示 -->
           <el-form-item label="所属互通" prop="interflowDesc" v-if="ruleForm.accidentLocationType == 2">
             <el-select class="w_w" v-model="ruleForm.interflowDesc" placeholder="请选择" @change="changessht">
-              <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.interflowDesc"
-                :value="item.interflowDesc"></el-option>
+              <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.interflowDesc" :value="item.interflowDesc"></el-option>
             </el-select>
           </el-form-item>
 
@@ -104,8 +96,7 @@
               <div style="display: flex">
                 <div class="fiexArr">{{ ruleForm.rampCode }}</div>
                 <el-select @change="rampCodeChange" class="w_w" v-model="ruleForm.rampCodeId" placeholder="请选择">
-                  <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc"
-                    :value="item.id"></el-option>
+                  <el-option v-for="(item, index) in rampList" :key="index" :label="item.rampDesc" :value="item.id"></el-option>
                 </el-select>
               </div>
             </el-form-item>
@@ -126,8 +117,7 @@
           <!--连接线显示 -->
           <el-form-item label="所属连接线" prop="linkDesc" v-if="ruleForm.accidentLocationType == 3">
             <el-select class="w_w" v-model="ruleForm.linkDesc" placeholder="请选择">
-              <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.roadDesc"
-                :value="item.roadDesc"></el-option>
+              <el-option v-for="(item, index) in roadTypeList" :key="index" :label="item.roadDesc" :value="item.roadDesc"></el-option>
             </el-select>
           </el-form-item>
           <!-- 其他显示 -->
@@ -163,14 +153,12 @@
           </el-form-item>
           <el-form-item label="车辆类型" prop="vehicleType">
             <el-select class="w_w" v-model="ruleForm.vehicleType" placeholder="请选择">
-              <el-option v-for="(item, index) in laneTypeList" :key="index" :label="item.dictLabel"
-                :value="item.dictValue"></el-option>
+              <el-option v-for="(item, index) in laneTypeList" :key="index" :label="item.dictLabel" :value="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="车辆品牌" prop="vehicleBrand">
             <el-input class="w_w" v-model="ruleForm.vehicleBrand" placeholder="请输入车辆品牌"></el-input>
           </el-form-item>
-
 
         </div>
 
@@ -178,13 +166,12 @@
           <div class="title">事故情况</div>
           <el-form-item label="事故类型" prop="accidentType">
             <el-select class="w_w" v-model="ruleForm.accidentType" placeholder="请选择">
-              <el-option v-for="(item, index) in accidentTypeList" :key="index" :label="item.dictLabel"
-                :value="item.dictValue"></el-option>
+              <el-option v-for="(item, index) in accidentTypeList" :key="index" :label="item.dictLabel" :value="item.dictValue"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="事故发生时间" prop="accidentTime">
-            <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime"
-              value-format="yyyy-MM-dd HH:mm" type="datetime" placeholder="选择日期时间">
+            <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
+              placeholder="选择日期时间">
             </el-date-picker>
           </el-form-item>
 
@@ -192,12 +179,11 @@
             <el-input class="w_w" v-model="ruleForm.eventNumber" placeholder="请填写"></el-input>
           </el-form-item>
 
-
           <br />
           <el-form-item label="事故描述" prop="accidentDesc">
             <div style="display: flex; flex-direction: column">
-              <el-input class="w_w" type="textarea" style="width: 400px" :autosize="{ minRows: 4, maxRows: 4 }"
-                placeholder="请输入内容" v-model="ruleForm.accidentDesc">
+              <el-input class="w_w" type="textarea" style="width: 400px" :autosize="{ minRows: 4, maxRows: 4 }" placeholder="请输入内容"
+                v-model="ruleForm.accidentDesc">
               </el-input>
               <div style="
                   width: 79px;
@@ -213,31 +199,25 @@
             </div>
           </el-form-item>
 
-
-
         </div>
 
         <div class="position" v-if="ruleForm.isEscape == 1">
           <div class="title">事件情况</div>
 
           <el-form-item label="发现时间" prop="accidentTime">
-            <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime"
-              value-format="yyyy-MM-dd HH:mm" type="datetime" placeholder="选择日期时间">
+            <el-date-picker :picker-options="pickerOptions" class="w_w" v-model="ruleForm.accidentTime" value-format="yyyy-MM-dd HH:mm" type="datetime"
+              placeholder="选择日期时间">
             </el-date-picker>
           </el-form-item>
           <el-form-item label="事件编号" prop="eventNumber">
             <el-input class="w_w" v-model="ruleForm.eventNumber" placeholder="请填写"></el-input>
           </el-form-item>
 
-
           <br />
-
 
           <el-form-item label="备注" prop="remark">
             <el-input type="textarea" :rows="2" v-model="ruleForm.remark" placeholder="请输入"></el-input>
           </el-form-item>
-
-
 
         </div>
 
@@ -312,8 +292,7 @@
 
           <div class="table_box" style="padding: 10px 25px 25px;">
             <el-row v-if="!isDisabled">
-              <el-button type="primary" icon="el-icon-plus" @click="addDomain"
-                style="margin-bottom: 10px;">新增清单</el-button>
+              <el-button type="primary" icon="el-icon-plus" @click="addDomain" style="margin-bottom: 10px;">新增清单</el-button>
             </el-row>
             <el-table :data="ruleForm.lossesList" border stripe>
               <el-table-column label="路产名称" align="center">
@@ -331,11 +310,9 @@
     message: '请选择',
     trigger: 'change',
   }">
-                    <el-select :disabled="isDisabled" style="width: 200px" class="mingcheng" v-model="scope.row.name"
-                      placeholder="请选择" filterable remote :remote-method="remotekeywordItemList"
-                      @change="changeName(scope.row)">
-                      <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
-                        :value="item.name"></el-option>
+                    <el-select :disabled="isDisabled" style="width: 200px" class="mingcheng" v-model="scope.row.name" placeholder="请选择" filterable remote
+                      :remote-method="remotekeywordItemList" @change="changeName(scope.row)">
+                      <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name" :value="item.name"></el-option>
                     </el-select>
                   </el-form-item>
                 </template>
@@ -351,13 +328,12 @@
 
                 <!-- 自定义内容 -->
                 <template slot-scope="scope">
-                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.count'" :rules="{
+                  <el-form-item label-width="0px" label="" :prop="'lossesList.' + scope.$index + '.count'" :rules="[{
     required: true,
     message: '不能为空',
     trigger: 'blur',
-  }">
-                    <el-input :disabled="isDisabled" style="width: 152px" :min="0" v-model="scope.row.count"
-                      @change="changgeMoney"></el-input>
+  }]">
+                    <el-input :disabled="isDisabled" style="width: 152px" :min="0" v-model.number="scope.row.count" @change="changgeMoney" :controls="false"></el-input>
                   </el-form-item>
                 </template>
               </el-table-column>
@@ -377,12 +353,11 @@
     message: '不能为空',
     trigger: 'blur',
   }">
-                    <el-input :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2"
-                      v-model="scope.row.unitPrice" :min="0" @change="changgeMoney"></el-input>
+                    <el-input :disabled="isDisabled" style="width: 192px" class="w_w" :precision="2" v-model="scope.row.unitPrice" :min="0"
+                      @change="changgeMoney"></el-input>
                   </el-form-item>
                 </template>
               </el-table-column>
-
 
               <el-table-column label="位置" align="center" width="240">
                 <!-- 自定义标题 -->
@@ -452,17 +427,14 @@
                     trigger: 'blur',
                   }">
                     <!-- <el-input class="w_w" :disabled="scope.row.name != '其他路产设施'" v-model="scope.row.remark"></el-input> -->
-                    <el-input class="w_w"  v-model="scope.row.remark"></el-input>
+                    <el-input class="w_w" v-model="scope.row.remark"></el-input>
                   </el-form-item>
                 </template>
               </el-table-column>
 
-
-
               <el-table-column label="操作" align="center" width="150">
                 <template slot-scope="scope">
-                  <el-button v-if="scope.$index != 0 && !isDisabled" @click.prevent="removeDomain(scope.row)"
-                    type="text">删除</el-button>
+                  <el-button v-if="scope.$index != 0 && !isDisabled" @click.prevent="removeDomain(scope.row)" type="text">删除</el-button>
                 </template>
               </el-table-column>
 
@@ -482,8 +454,6 @@
               </template>
             </el-table>
           </div>
-
-
 
         </div>
         <!-- <div class="title">赔补偿记录</div>
@@ -512,13 +482,12 @@
         <div class="photo">
           <div class="title">路产损坏照片上传</div>
           <el-form-item label="照片" prop="region">
-            <upload class="upload_style" :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel"
-              :objParams="{ newStyle: true }" />
+            <upload class="upload_style" :filesList="filesList" @returnRes="_returnRes" @returnResDel="_returnResDel" :objParams="{ newStyle: true }" />
           </el-form-item>
           <el-form-item label="视频" prop="region">
             <uploadPhotoVIdeo style="margin-left:15px;" :filesList="filesList2"
-              :objParams="{ rId: '2', fileType: 'file', type: 2,  newStyle: true, beforeContent: '上传视频' }"
-              @returnRes="_returnRes" @returnResDel="_returnResDel" />
+              :objParams="{ rId: '2', fileType: 'file', type: 2,  newStyle: true, beforeContent: '上传视频' }" @returnRes="_returnRes"
+              @returnResDel="_returnResDel" />
           </el-form-item>
 
         </div>
@@ -556,6 +525,7 @@ import { debounce } from "@/utils/utils.js";
 export default {
   components: { upload, uploadPhotoVIdeo },
   data() {
+    
     return {
       loading: false,
       // 2024.04.28 路产补录是否开放 单位名称 部门名称 记录人 选择
@@ -888,32 +858,32 @@ export default {
       }
     },
     checkDecimal(value) {
-    // 将数值转换为字符串并检查小数部分的长度
-    let strValue = value.toString();
-    if (strValue.includes('.')) {
+      // 将数值转换为字符串并检查小数部分的长度
+      let strValue = value.toString();
+      if (strValue.includes('.')) {
         let decimalPart = strValue.split('.')[1];
         if (decimalPart.length > 3) {
-            // 小数部分超过3位，取整数部分
-            return Math.floor(value);
+          // 小数部分超过3位，取整数部分
+          return Math.floor(value);
         }
-    }
-    // 小数部分不超过3位，返回原数
-    return value;
-},
+      }
+      // 小数部分不超过3位，返回原数
+      return value;
+    },
     // 计算价格
     changgeMoney() {
       let count = 0;
       this.ruleForm.lossesList.forEach((e) => {
-        if(!Number(e.count) || Number(e.count)<0){
+        if (!Number(e.count) || Number(e.count) < 0) {
           this.$message.error('请输入大于0的数字类型的数量')
           return
         }
-        if(!Number(e.unitPrice) || Number(e.unitPrice)<0){
+        if (!Number(e.unitPrice) || Number(e.unitPrice) < 0) {
           this.$message.error('请输入大于0的数字类型的单价')
           return
         }
         if (e.count && e.unitPrice) {
-          this.$set(e, "subtotal",Number(new Big(e.count).times(e.unitPrice)));
+          this.$set(e, "subtotal", Number(new Big(e.count).times(e.unitPrice)));
           // this.$set(e, "subtotal",e.count * e.unitPrice);
           count += Number(e.subtotal);
         }
@@ -1042,7 +1012,7 @@ export default {
       //   name: row.fileName,
       //   id: row.id,
       // };
-      
+
       // 视频
       if (row.type == 2) {
         this.videoList.push(row)
@@ -1101,8 +1071,8 @@ export default {
         this.setCompanyId(res.data.companyId, "edit");
       }
 
-      res.data.companyId = res.data.companyId 
-      res.data.orgId = res.data.orgId 
+      res.data.companyId = res.data.companyId
+      res.data.orgId = res.data.orgId
       res.data.accidentLocationType = res.data.accidentLocationType && String(res.data.accidentLocationType)
 
 
@@ -1141,8 +1111,8 @@ export default {
           ig[i].rid == '2' ? this.videoList.push(row) : this.imgsList.push(row);
         }
 
-        this.filesList = ls.filter(t=>t.rid != '2');
-        this.filesList2 = ls.filter(t=>t.rid == '2');
+        this.filesList = ls.filter(t => t.rid != '2');
+        this.filesList2 = ls.filter(t => t.rid == '2');
         this.ruleForm = res.data;
         // this.ruleForm.handler = Number(this.ruleForm.handler);
         this.ruleForm.handler = this.ruleForm.handler ? this.setSandler(this.ruleForm.handler) : this.ruleForm.handler;
@@ -1213,8 +1183,27 @@ export default {
         remark: "",
       });
     },
+     isNumeric(value) {
+    return !isNaN(value) && !isNaN(parseFloat(value));
+},
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
+        let isFlag=false;
+        if(this.ruleForm.lossesList.length>0){
+          this.ruleForm.lossesList.forEach(item=>{
+            if(!this.isNumeric(item.count)||item.count==0){
+              isFlag=true;
+              return;
+            }else{
+              item.count=Number(item.count)
+            }
+          })
+        }
+        if(isFlag){
+          this.$message.warning("路产损失清单的数量填写错误");
+          return;
+        }
+
         if (valid) {
           this.setUp();
         } else {
@@ -1396,7 +1385,7 @@ export default {
 
       addTReportClaimInfo(params, url)
         .then((res) => {
-          let { code } = res;
+          let { code, msg } = res;
           if (code == 200) {
             this.isShowUp = false;
             this.$message({
@@ -1413,6 +1402,10 @@ export default {
         })
         .catch((err) => {
           this.isShowUp = false;
+          if (err.message == '事件编号重复!') {
+            this.ruleForm.accidentDesc = '';
+            this.ruleForm.eventNumber = '';
+          }
         });
     },
     goBack(formName, flag) {
@@ -1446,13 +1439,11 @@ export default {
 .upload_style .new_style .el-upload-list__item {
   width: 150px !important;
   height: 150px !important;
-
 }
 </style>
 
 
 <style lang="scss" scoped>
-
 .header {
   width: 1680px;
   height: 49px;

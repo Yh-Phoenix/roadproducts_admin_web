@@ -191,7 +191,9 @@ export default {
       let time = moment(this.detailInfo.patrolDate).format('YYMMDD')
       // 第几个工单  用时间去切割开  例："XCSTCS102892024061301".split('20240613') 得到 ['XCSTCS10289', '01']
       let num = this.detailInfo?.businessId?.split(moment(this.detailInfo.patrolDate).format('YYYYMMDD'))[1]
-      let No = abbreviation + '-' + this.detailInfo.orgId + '-' + time + num
+      let type =this.detailInfo?.patrolType==1?'JD':this.detailInfo?.patrolType==2?'ZX': this.detailInfo?.patrolType==3?'DD':'CG';
+
+      let No = abbreviation + '-' +type+'-'+ this.detailInfo.orgId + '-' + time + num
       return No
     },
 

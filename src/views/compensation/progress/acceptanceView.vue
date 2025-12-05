@@ -834,6 +834,8 @@ export default {
 
       if (this.ruleForm.acceptanceStatus == 2) {
         this.ruleForm.compensationMethodChild = '2'
+           this.handleClick({name:"2"})
+
       }
 
       // // 判断是否还未施工完成
