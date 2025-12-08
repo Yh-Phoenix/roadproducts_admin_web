@@ -292,7 +292,7 @@ export default {
                 (this.data.inners[0].dsr.lossesRecord||this.data.inners[0].dsr.eventDesc)
             ) {
                 const lossesRecord = this.data.inners[0].dsr.eventDesc;
-                const formattedRecord = lossesRecord.replace(/\n/g, "<br />");
+                const formattedRecord = lossesRecord.replace("方向K" + this.data.baseData.stakeK + '+' + this.data.baseData.stakeM + 'm', '').replace(/\n/g, "<br />");
                 return formattedRecord;
             }
             return '';

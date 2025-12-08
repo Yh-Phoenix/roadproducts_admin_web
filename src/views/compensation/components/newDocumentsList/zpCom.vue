@@ -10,7 +10,7 @@
 
             <el-row>
                 <el-col :span="12">时间：{{ data && data.baseData && data.baseData.accidentTime }}</el-col>
-                <el-col :span="12">桩号：{{ data && data.baseData && data.baseData.accidentLocation
+                <el-col :span="12">{{data && data.baseData &&data.baseData.accidentLocationType==1?'桩号':'位置描述'}}：{{ data && data.baseData && data.baseData.accidentLocation
                     }}</el-col>
 
             </el-row>

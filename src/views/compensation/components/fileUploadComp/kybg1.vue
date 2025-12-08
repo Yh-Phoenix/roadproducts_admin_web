@@ -865,10 +865,18 @@ export default {
         // 事件时间
         this.ruleForm.fsTime = (res.data.baseData && res.data.baseData.accidentTime) || ''
         // 事件地点
-        this.ruleForm.address = (res.data.baseData && res.data.baseData.accidentLocation) || ''
-        // 事件描述
-        this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) ||this.ruleForm.eventDesc
-
+        // this.ruleForm.address = (res.data.baseData && res.data.baseData.accidentLocation) || ''
+        // // 事件描述
+        // this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) ||this.ruleForm.eventDesc
+      if (res.data.baseData && res.data.baseData.accidentLocation && this.ruleForm.baseData.accidentLocationType != 1) {
+          this.ruleForm.address = res.data.baseData.accidentLocation.replace("方向K" + res.data.baseData.stakeK + '+' + res.data.baseData.stakeM + 'm', '')
+          //  this.ruleForm.eventDesc =res.data.baseData.eventDesc.replace("方向K" + res.data.baseData.stakeK + '+' + res.data.baseData.stakeM + 'm', '')
+          this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) || this.ruleForm.eventDesc
+        } else {
+          this.ruleForm.address = (res.data.baseData && res.data.baseData.accidentLocation) || '';
+          // 事件描述
+          this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) || this.ruleForm.eventDesc
+        }
 
         // 承办人
         if (this.ruleForm.cbrPersonList && this.ruleForm.cbrPersonList.length > 0) {

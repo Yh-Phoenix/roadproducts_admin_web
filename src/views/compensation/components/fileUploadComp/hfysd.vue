@@ -59,13 +59,13 @@
                         </el-form-item>
                     </el-col>
 
-                    <el-col :span="6">
+                    <el-col :span="6" v-if="ruleForm.baseData.accidentLocationType==1">
                         <el-form-item class="w_200" label="方向" prop="baseData.accidentDir">
                             <el-input disabled v-model="ruleForm.baseData.accidentDir" placeholder="请输入内容"></el-input>
                         </el-form-item>
                     </el-col>
 
-                    <el-col :span="6">
+                    <el-col :span="6" v-if="ruleForm.baseData.accidentLocationType==1">
                         <el-row>
                             <el-col :span="13">
                                 <el-form-item class="w_100" label-width="60px" label="桩号" prop="baseData.stakeK">
@@ -82,7 +82,11 @@
                             </el-col>
                         </el-row>
                     </el-col>
-
+   <el-col :span="6" v-if="ruleForm.baseData.accidentLocationType!=1">
+                        <el-form-item class="w_200" label="位置描述" prop="baseData.accidentLocation">
+                            <el-input disabled v-model="ruleForm.baseData.accidentLocation" placeholder="请输入内容"></el-input>
+                        </el-form-item>
+                    </el-col>
                 </el-row>
             </section>
 

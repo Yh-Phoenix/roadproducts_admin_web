@@ -11,8 +11,8 @@
 
           <el-col :span="8">
             <el-form-item class="w_250" label="事件日期" prop="time">
-              <el-date-picker disabled @input="$forceUpdate()" clearable v-model="ruleForm.time" type="datetime"
-                value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+              <el-date-picker disabled @input="$forceUpdate()" clearable v-model="ruleForm.time" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -23,7 +23,6 @@
             </el-form-item>
           </el-col>
         </el-row>
-
 
         <div v-for="(item, index) in ruleForm.inners" :key="item.dsr.id + index">
           <div class="title second_title">
@@ -126,15 +125,13 @@
 
             <el-row>
               <el-col :span="24">
-                <el-form-item class="w_1" label="事件认定" :prop="'inners.' + index + '.dsr.eventDesc'"
-                  style="width: 100%;">
+                <el-form-item class="w_1" label="事件认定" :prop="'inners.' + index + '.dsr.eventDesc'" style="width: 100%;">
                   <el-input disabled :rows="4" type="textarea" placeholder="请输入" v-model="item.dsr.eventDesc">
                   </el-input>
                 </el-form-item>
               </el-col>
             </el-row>
           </div>
-
 
         </div>
 
@@ -143,8 +140,7 @@
             <el-form-item label-width="120px" label="缴费单位地址" prop="payFeeAddress">
               <!-- <el-input v-model="ruleForm.payFeeAddress" placeholder="请输入内容"></el-input> -->
               <el-select v-model="ruleForm.payFeeAddress" placeholder="请选择">
-                <el-option v-for="item in lawEnforcementAgencyList" :key="item.label" :label="item.label"
-                  :value="item.label">
+                <el-option v-for="item in lawEnforcementAgencyList" :key="item.label" :label="item.label" :value="item.label">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -152,8 +148,7 @@
 
           <el-col :span="8">
             <el-form-item class="w_250" label="签收日期" prop="ysTime">
-              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.ysTime" type="date"
-                value-format="yyyy-MM-dd" placeholder="选择日期时间">
+              <el-date-picker @input="$forceUpdate()" clearable v-model="ruleForm.ysTime" type="date" value-format="yyyy-MM-dd" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -171,7 +166,6 @@
           </el-form-item>
           <span>条</span>
         </p>
-
 
         <p style="display: flex;align-items: center;">
           <span>路产赔偿决定：根据《中国人民共和国公路法》第</span>
@@ -194,14 +188,7 @@
 
         </p>
 
-
-
       </section>
-
-
-
-
-
 
       <section style="display: flex; justify-content: center; padding: 25px 0">
         <el-button @click="$emit('close')">关闭</el-button>
@@ -362,7 +349,14 @@ export default {
 
           this.ruleForm.inners.map(item => {
             if (t.name == item.dsr.name || t.id == item.dsr.id) {
-              item.dsr.eventDesc = t.eventDesc
+              // item.dsr.eventDesc = t.eventDesc
+           
+              if (this.ruleForm.baseData.accidentLocationType != 1) {
+                item.dsr.eventDesc = item.dsr.eventDesc.replace("方向K" + this.ruleForm.baseData.stakeK + '+' + this.ruleForm.baseData.stakeM + 'm', '')
+              } else {
+                item.dsr.eventDesc = t.eventDesc
+              }
+
               item.dsr.lossesInfoList = t.lossesInfoList
               item.dsr.lossesRecord = t.lossesRecord
             }
@@ -375,7 +369,12 @@ export default {
         this.ruleForm.time = this.ruleForm.baseData.accidentTime
         this.ruleForm.address = this.ruleForm.baseData.accidentLocation
 
-
+  if (res.data.baseData && res.data.baseData.accidentLocation && this.ruleForm.baseData.accidentLocationType != 1) {
+          this.ruleForm.address = res.data.baseData.accidentLocation.replace("方向K" + res.data.baseData.stakeK + '+' + res.data.baseData.stakeM + 'm', '')
+    
+        } else {
+          this.ruleForm.address = (res.data.baseData && res.data.baseData.accidentLocation) || '';
+        }
         if (!this.ruleForm.inners || this.ruleForm.inners.length == 0) {
           let dsr = {
             name: undefined,
@@ -441,7 +440,6 @@ export default {
       justify-content: space-between;
       align-items: center;
 
-
       &::after {
         content: "";
         display: inline-block;
@@ -454,7 +452,6 @@ export default {
         background: #2f7ef5;
         border-radius: 25px 25px 25px 25px;
       }
-
 
       .add_table {
         width: 60px;
@@ -471,14 +468,12 @@ export default {
         border: 1px solid #2f7ef5;
         cursor: pointer;
       }
-
     }
   }
 
-
   .card {
     border-radius: 2px 2px 2px 2px;
-    border: 1px solid #E4E4E4;
+    border: 1px solid #e4e4e4;
     padding: 15px 0;
     position: relative;
     margin-bottom: 15px;
@@ -491,6 +486,5 @@ export default {
       font-size: 18px;
     }
   }
-
 }
 </style>

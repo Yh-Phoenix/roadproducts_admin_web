@@ -156,7 +156,7 @@
 
                     <template #label="{ row }">
                         <div class="doc_label">
-                            <!-- 2024-11-15 自行恢复文书都改成非必填 -->
+                            <!-- 2024-11-15 自行恢复文书都改成非必填  ,'new_gzs'-->
                             <span
                                 :class="{ 'required': ((ruleForm.compensationMethod != 2 && ruleForm.compensationMethodChild != 2) && !['lpqd', 'new_hftzd1','new_wts','new_sqjg','new_gzs'].includes(row.code)) || ((ruleForm.compensationMethod == 2 || (ruleForm.compensationMethod == 3  &&ruleForm.compensationMethodChild == 2))&&['new_hftzd', 'new_hftzd1'].includes(row.code)) }">{{
         row.label }}<span v-if="row.label1" style="color: red;">{{row.label1|| ''}}</span></span>
@@ -550,6 +550,7 @@ export default {
                 {
                     code: "new_gzs",
                     label: "告知书",
+                    label1:false,
                     state: 0,
                     // 是否缴费
                     isRecover: true,
@@ -1038,10 +1039,10 @@ export default {
                 return
             }
             // <!-- 2024-11-15 自行恢复文书都改成非必填 -->
-            if (this.ruleForm.compensationMethod != 2 && this.ruleForm.compensationMethodChild != 2 && status == 1 && !this.verifySub()) {
-                this.$message.warning('请将文书填报完毕')
-                return
-            }
+            // if (this.ruleForm.compensationMethod != 2 && this.ruleForm.compensationMethodChild != 2 && status == 1 && !this.verifySub()) {
+            //     this.$message.warning('请将文书填报完毕')
+            //     return
+            // }
             // 如果没上传恢复通知单 就不需要验收 
             // let isAcceptance = undefined
             // if (status == 1) {

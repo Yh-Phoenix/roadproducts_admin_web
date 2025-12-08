@@ -22,7 +22,7 @@
 
                 <div class="left">
                     证号）于<div class="border_c" style="width: 240px;">{{ dataObj.baseData.accidentTime || '' }}
-                        </div>在<div class="border_c" style="width: 420px;">{{ dataObj.baseData.accidentLocation || '' }}（桩号）
+                        </div>在<div class="border_c" style="width: 420px;">{{ dataObj.baseData.accidentLocation || '' }} {{ dataObj.baseData.accidentLocationType==1?'（桩号）':''}}
                     </div>
                 </div>
             </div>

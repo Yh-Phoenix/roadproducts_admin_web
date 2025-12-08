@@ -7,8 +7,7 @@
           <el-col :span="8">
             <el-form-item label="事件类别" prop="category">
               <el-select class="w_250" v-model="ruleForm.category" placeholder="请选择">
-                <el-option v-for="(item, index) in categoryList" :key="index" :label="item.label"
-                  :value="item.value"></el-option>
+                <el-option v-for="(item, index) in categoryList" :key="index" :label="item.label" :value="item.value"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -25,8 +24,7 @@
               <!-- <el-input v-model="ruleForm.count" placeholder="请输入内容"></el-input> -->
 
               <el-select class="w_250" v-model="ruleForm.count" placeholder="请选择">
-                <el-option v-for="(item, index) in countList" :key="index" :label="item.label"
-                  :value="item.label"></el-option>
+                <el-option v-for="(item, index) in countList" :key="index" :label="item.label" :value="item.label"></el-option>
               </el-select>
 
             </el-form-item>
@@ -36,8 +34,8 @@
         <el-row>
           <el-col :span="8">
             <el-form-item class="w_250" label="事件时间" prop="fsTime">
-              <el-date-picker disabled @input="$forceUpdate()" clearable v-model="ruleForm.fsTime" type="datetime"
-                format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+              <el-date-picker disabled @input="$forceUpdate()" clearable v-model="ruleForm.fsTime" type="datetime" format="yyyy-MM-dd HH:mm"
+                value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -51,10 +49,8 @@
         <el-row>
           <el-col :span="8" v-if="!loading">
             <el-form-item label="承办人" prop="cbrPerson">
-              <el-select ref="cbrPerson" @change="cbrPersonChange" class="w_250" multiple v-model="ruleForm.cbrPerson"
-                placeholder="请选择">
-                <el-option v-for="(item, index) in userInfoList" :key="index" :label="item.nickName"
-                  :value="item.nickName"></el-option>
+              <el-select ref="cbrPerson" @change="cbrPersonChange" class="w_250" multiple v-model="ruleForm.cbrPerson" placeholder="请选择">
+                <el-option v-for="(item, index) in userInfoList" :key="index" :label="item.nickName" :value="item.nickName"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -72,8 +68,7 @@
         <el-row>
           <el-col :span="8">
             <el-form-item class="w_250" label="到达现场时间" prop="ddTime">
-              <el-date-picker clearable v-model="ruleForm.ddTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
-                placeholder="选择日期时间">
+              <el-date-picker clearable v-model="ruleForm.ddTime" type="datetime" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -82,8 +77,7 @@
             <el-row>
               <el-col :span="11">
                 <el-form-item label="现场勘察时间" prop="kcStartTime" class="w_250">
-                  <el-date-picker clearable v-model="ruleForm.kcStartTime" type="datetime"
-                    value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                  <el-date-picker clearable v-model="ruleForm.kcStartTime" type="datetime" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
                   </el-date-picker>
                 </el-form-item>
               </el-col>
@@ -92,8 +86,7 @@
               </el-col>
               <el-col :span="11">
                 <el-form-item class="w_250" label-width="0px" label="" prop="kcEndTime">
-                  <el-date-picker clearable v-model="ruleForm.kcEndTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
-                    placeholder="选择日期时间">
+                  <el-date-picker clearable v-model="ruleForm.kcEndTime" type="datetime" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
                   </el-date-picker>
                 </el-form-item>
               </el-col>
@@ -169,8 +162,7 @@
                 <!-- <el-input placeholder="请输入" v-model="scope.row.gender">
                 </el-input> -->
                 <el-select style="width: 100px;" v-model="scope.row.gender" placeholder="请选择">
-                  <el-option v-for="(item, index) in gender" :key="index" :label="item.label"
-                    :value="item.label"></el-option>
+                  <el-option v-for="(item, index) in gender" :key="index" :label="item.label" :value="item.label"></el-option>
                 </el-select>
               </el-form-item>
             </template>
@@ -221,7 +213,6 @@
             </template>
           </el-table-column>
 
-
           <el-table-column width="180" label="车型" align="center">
             <!-- 自定义标题 -->
             <template slot-scope="scope" slot="header">
@@ -244,8 +235,6 @@
             </template>
           </el-table-column>
 
-
-
           <el-table-column label="所在单位及职业" align="center">
             <!-- 自定义标题 -->
             <template slot-scope="scope" slot="header">
@@ -263,9 +252,7 @@
             </template>
           </el-table-column>
 
-
         </el-table>
-
 
         <div class="title second_title" style=" margin-top: 25px;">
           <div>路产损失清单</div>
@@ -283,8 +270,7 @@
 
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item class="w_1" label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.name'" :rules="[
+              <el-form-item class="w_1" label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.name'" :rules="[
                   {
                     required: true,
                     message: '路产名称不能为空',
@@ -294,16 +280,13 @@
                 <!-- <el-input placeholder="请输入" v-model="scope.row.name">
                 </el-input> -->
 
-                <el-select @change="lossesNameChange($event, index, scope.$index)" clearable class="mingcheng"
-                  v-model="scope.row.name" placeholder="请选择">
-                  <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
-                    :value="item.name"></el-option>
+                <el-select @change="lossesNameChange($event, index, scope.$index)" clearable class="mingcheng" v-model="scope.row.name" placeholder="请选择">
+                  <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name" :value="item.name"></el-option>
                 </el-select>
 
               </el-form-item>
             </template>
           </el-table-column>
-
 
           <el-table-column label="单价" align="center" width="120">
             <!-- 自定义标题 -->
@@ -315,21 +298,18 @@
 
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unitPrice'" :rules="[
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unitPrice'" :rules="[
                   {
                     required: true,
                     message: '单价不能为空',
                     trigger: 'blur',
                   },
                 ]">
-                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入"
-                  v-model="scope.row.unitPrice">
+                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" v-model="scope.row.unitPrice">
                 </el-input>
               </el-form-item>
             </template>
           </el-table-column>
-
 
           <el-table-column label="数量" align="center" width="120">
             <!-- 自定义标题 -->
@@ -349,14 +329,11 @@
                     trigger: 'blur',
                   },
                 ]">
-                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入"
-                  v-model="scope.row.repairCount">
+                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" v-model="scope.row.repairCount">
                 </el-input>
               </el-form-item>
 
-
-              <el-form-item v-else label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.count'" :rules="[
+              <el-form-item v-else label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.count'" :rules="[
                   {
                     required: true,
                     message: '数量不能为空',
@@ -381,8 +358,7 @@
 
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unit'" :rules="[
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unit'" :rules="[
                   {
                     required: true,
                     message: '单位不能为空',
@@ -398,8 +374,7 @@
           <el-table-column label="金额小计" align="center" width="120">
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.subtotal'">
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.subtotal'">
                 <el-input disabled placeholder="自动计算" v-model="scope.row.subtotal">
                 </el-input>
               </el-form-item>
@@ -409,8 +384,7 @@
           <el-table-column label="备注" align="center" width="170">
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.remark'">
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.remark'">
                 <el-input placeholder="请输入" v-model="scope.row.remark">
                 </el-input>
               </el-form-item>
@@ -419,15 +393,13 @@
 
           <el-table-column label="操作" align="center" width="120">
             <template slot-scope="scope">
-              <el-button type="text" size="small"
-                @click="lossesInfoListDel(index, scope.row.lossesInfoId)">删除</el-button>
+              <el-button type="text" size="small" @click="lossesInfoListDel(index, scope.row.lossesInfoId)">删除</el-button>
             </template>
           </el-table-column>
 
           <template v-slot:append>
             <el-row style="display: flex;background-color: #ededed;">
-              <div
-                style="width: 77.2%;height: 100%;display: flex;justify-content: center;align-items: center;padding: 15px 0;border-right: 2px solid #dfe6ec;">
+              <div style="width: 77.2%;height: 100%;display: flex;justify-content: center;align-items: center;padding: 15px 0;border-right: 2px solid #dfe6ec;">
                 合计
               </div>
               <div
@@ -439,8 +411,6 @@
             </el-row>
           </template>
         </el-table>
-
-
 
       </section>
 
@@ -482,16 +452,14 @@
               ]">
                 <!-- <el-input placeholder="请输入" v-model="scope.row.gender">
                 </el-input> -->
-                                <el-select style="width: 100px;" v-model="scope.row.gender" placeholder="请选择">
-                  <el-option v-for="(item, index) in gender" :key="index" :label="item.label"
-                    :value="item.label"></el-option>
+                <el-select style="width: 100px;" v-model="scope.row.gender" placeholder="请选择">
+                  <el-option v-for="(item, index) in gender" :key="index" :label="item.label" :value="item.label"></el-option>
                 </el-select>
               </el-form-item>
             </template>
           </el-table-column>
 
           <el-table-column label="年龄" align="center" width="130">
-
 
             <!-- 自定义内容 -->
             <template slot-scope="scope">
@@ -547,7 +515,6 @@
               <el-button type="text" size="small" @click="jzrPersonListDel(scope.row.jzrId)">删除</el-button>
             </template>
           </el-table-column>
-
 
         </el-table>
 
@@ -915,9 +882,18 @@ export default {
         // 事件时间
         this.ruleForm.fsTime = (res.data.baseData && res.data.baseData.accidentTime) || ''
         // 事件地点
-        this.ruleForm.address = (res.data.baseData && res.data.baseData.accidentLocation) || ''
-        // 事件描述
-        this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) || this.ruleForm.eventDesc
+        if (res.data.baseData && res.data.baseData.accidentLocation && this.ruleForm.baseData.accidentLocationType != 1) {
+          this.ruleForm.address = res.data.baseData.accidentLocation.replace("方向K" + res.data.baseData.stakeK + '+' + res.data.baseData.stakeM + 'm', '')
+          //  this.ruleForm.eventDesc =res.data.baseData.eventDesc.replace("方向K" + res.data.baseData.stakeK + '+' + res.data.baseData.stakeM + 'm', '')
+          this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) || this.ruleForm.eventDesc
+        } else {
+          this.ruleForm.address = (res.data.baseData && res.data.baseData.accidentLocation) || '';
+          // 事件描述
+          this.ruleForm.eventDesc = (res.data.baseData && res.data.baseData.eventDesc) || this.ruleForm.eventDesc
+        }
+
+
+
 
 
         // 承办人
@@ -1006,7 +982,6 @@ $width: 250px;
 
 .w_1 ::v-deep .el-select {
   width: 94.5%;
-
 }
 
 // .kyjl_comp ::v-deep .el-form-item__content {
@@ -1069,8 +1044,6 @@ $width: 250px;
       &::after {
         height: 41%;
       }
-
-
     }
 
     &::after {

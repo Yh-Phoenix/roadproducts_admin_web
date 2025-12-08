@@ -33,9 +33,7 @@
           </el-col>
         </el-row>
 
-
       </section>
-
 
       <section class="section_card" v-for="(t, index) in ruleForm.ywrPersonList" :key="t.lossesInfoId">
         <div class="title table_title">
@@ -90,8 +88,6 @@
               </el-form-item>
             </template>
           </el-table-column>
-
-
 
           <el-table-column v-if="false" label="性别" align="center" width="130">
             <!-- 自定义标题 -->
@@ -175,7 +171,6 @@
 
         </el-table>
 
-
         <div class="title second_title" style=" margin-top: 25px;">
           <div>路产损失清单</div>
           <!-- <div class="add_table " @click="lossesInfoListAdd(index)">添加</div> -->
@@ -192,8 +187,7 @@
 
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item class="w_1" label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.name'" :rules="[
+              <el-form-item class="w_1" label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.name'" :rules="[
     {
       required: true,
       message: '路产名称不能为空',
@@ -203,16 +197,13 @@
                 <!-- <el-input placeholder="请输入" v-model="scope.row.name">
                 </el-input> -->
 
-                <el-select @change="lossesNameChange($event, index, scope.$index)" clearable class="mingcheng"
-                  v-model="scope.row.name" placeholder="请选择">
-                  <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name"
-                    :value="item.name"></el-option>
+                <el-select @change="lossesNameChange($event, index, scope.$index)" clearable class="mingcheng" v-model="scope.row.name" placeholder="请选择">
+                  <el-option v-for="(item, index) in keywordList" :key="index" :label="item.name" :value="item.name"></el-option>
                 </el-select>
 
               </el-form-item>
             </template>
           </el-table-column>
-
 
           <el-table-column label="单价" align="center" width="120">
             <!-- 自定义标题 -->
@@ -224,21 +215,18 @@
 
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unitPrice'" :rules="[
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unitPrice'" :rules="[
     {
       required: true,
       message: '单价不能为空',
       trigger: 'blur',
     },
   ]">
-                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入"
-                  v-model="scope.row.unitPrice">
+                <el-input @change="changMoney($event, index, scope.$index)" placeholder="请输入" v-model="scope.row.unitPrice">
                 </el-input>
               </el-form-item>
             </template>
           </el-table-column>
-
 
           <el-table-column label="数量" align="center" width="120">
             <!-- 自定义标题 -->
@@ -250,8 +238,7 @@
 
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.repairCount'" :rules="[
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.repairCount'" :rules="[
     {
       required: true,
       message: '单价不能为空',
@@ -274,8 +261,7 @@
 
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unit'" :rules="[
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.unit'" :rules="[
     {
       required: true,
       message: '单位不能为空',
@@ -291,8 +277,7 @@
           <el-table-column label="金额小计" align="center" width="120">
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.subtotal'">
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.subtotal'">
                 <el-input disabled placeholder="自动计算" v-model="scope.row.subtotal">
                 </el-input>
               </el-form-item>
@@ -302,8 +287,7 @@
           <el-table-column label="备注" align="center" width="170">
             <!-- 自定义内容 -->
             <template slot-scope="scope">
-              <el-form-item label-width="0px"
-                :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.remark'">
+              <el-form-item label-width="0px" :prop="'ywrPersonList.' + index + '.lossesInfoList.' + scope.$index + '.remark'">
                 <el-input placeholder="请输入" v-model="scope.row.remark">
                 </el-input>
               </el-form-item>
@@ -319,8 +303,7 @@
 
           <template v-slot:append>
             <el-row style="display: flex;background-color: #ededed;">
-              <div
-                style="width: 77.2%;height: 100%;display: flex;justify-content: center;align-items: center;padding: 15px 0;border-right: 2px solid #dfe6ec;">
+              <div style="width: 77.2%;height: 100%;display: flex;justify-content: center;align-items: center;padding: 15px 0;border-right: 2px solid #dfe6ec;">
                 合计
               </div>
               <div
@@ -342,11 +325,9 @@
           </el-col>
         </el-row>
 
-
-
       </section>
 
-<!-- 
+      <!-- 
       <section class="section_card" style="margin-top: 15px;">
         <el-row>
           <el-col :span="24">
@@ -363,7 +344,6 @@
           </el-col>
         </el-row>
       </section> -->
-
 
       <section style="display: flex; justify-content: center; padding: 25px 0">
         <el-button @click="$emit('close')">关闭</el-button>
@@ -499,7 +479,7 @@ export default {
         name: undefined,
         unitPrice: undefined,
         count: undefined,
-        repairCount:undefined,
+        repairCount: undefined,
         unit: undefined,
         subtotal: undefined,
         remark: undefined,
@@ -550,7 +530,7 @@ export default {
             name: '',
             unitPrice: '',
             count: '',
-            repairCount:'',
+            repairCount: '',
             unit: '',
             subtotal: '',
             remark: '',
@@ -646,6 +626,13 @@ export default {
           //因为该页面是复制kybg的 所以需要处理数据结构
           this.ruleForm.inners.map(t => {
             t.dsr.lossesInfoList = t.dsr.selfRecoverLosses
+
+            if (this.ruleForm.baseData.accidentLocationType != 1) {
+              t.dsr.eventDesc = t.dsr.eventDesc.replace("方向K" + this.ruleForm.baseData.stakeK + '+' + this.ruleForm.baseData.stakeM + 'm', '')
+            } else {
+              t.dsr.eventDesc = t.eventDesc
+            }
+
             this.ruleForm.ywrPersonList.push({ ...t.dsr, eventDesc1: t.dsr.eventDesc1 ? t.dsr.eventDesc1 : t.ssrd })
           })
         }
@@ -653,6 +640,10 @@ export default {
 
         if (this.ruleForm.baseData && this.ruleForm.baseData.selfRecoverLosses) {
           this.keywordList = this.ruleForm.baseData.selfRecoverLosses
+        }
+         if (this.ruleForm.baseData.accidentLocationType != 1) {
+
+          this.ruleForm.baseData.accidentLocation = this.ruleForm.baseData.accidentLocation.replace("方向K" + this.ruleForm.baseData.stakeK + '+' + this.ruleForm.baseData.stakeM + 'm', '')
         }
 
 
@@ -673,7 +664,7 @@ export default {
                 name: '',
                 unitPrice: '',
                 count: '',
-                repairCount:'',
+                repairCount: '',
                 unit: '',
                 subtotal: '',
                 remark: '',
@@ -728,10 +719,10 @@ export default {
         // console.log(this.ruleForm);
 
         // 经办人没有就用基础数据的承办人(处理人)
-                this.ruleForm.ywrPersonList.map((item,index)=>{
-          if(item.selfRecoverLosses && item.selfRecoverLosses.length>0){
-            item.selfRecoverLosses.map((i,iIndex)=>{
-                  this.changMoney(null,index,iIndex)
+        this.ruleForm.ywrPersonList.map((item, index) => {
+          if (item.selfRecoverLosses && item.selfRecoverLosses.length > 0) {
+            item.selfRecoverLosses.map((i, iIndex) => {
+              this.changMoney(null, index, iIndex)
             })
           }
         })
@@ -760,7 +751,6 @@ $width: 250px;
 
 .w_1 ::v-deep .el-select {
   width: 94.5%;
-
 }
 
 // .kyjl_comp ::v-deep .el-form-item__content {
@@ -823,8 +813,6 @@ $width: 250px;
       &::after {
         height: 41%;
       }
-
-
     }
 
     &::after {

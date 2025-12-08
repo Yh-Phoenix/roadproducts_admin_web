@@ -14,8 +14,12 @@
               </el-form-item>
             </el-col>
             <el-col :span="10">
-              <el-form-item label="桩号" prop="accidentLocation">
+              <el-form-item label="桩号" prop="accidentLocation" v-if="ruleForm.accidentLocationType==1">
                 <el-input v-model="ruleForm.accidentLocation" placeholder="桩号" disabled
+                  style="width: 500px;"></el-input>
+              </el-form-item>
+                   <el-form-item label="位置描述" prop="accidentLocation" v-if="ruleForm.accidentLocationType!=1">
+                <el-input v-model="ruleForm.accidentLocation" placeholder="位置描述" disabled
                   style="width: 500px;"></el-input>
               </el-form-item>
             </el-col>
@@ -205,7 +209,12 @@ export default {
           item.url = this.imgUrl + item.path
         })
         this.ruleForm.time = res.data.baseData.accidentTime
-        this.ruleForm.accidentLocation = res.data.baseData.accidentLocation
+        // this.ruleForm.accidentLocation = res.data.baseData.accidentLocation
+
+            if (this.ruleForm.baseData.accidentLocationType != 1) {
+
+          this.ruleForm.baseData.accidentLocation = this.ruleForm.baseData.accidentLocation.replace("方向K" + this.ruleForm.baseData.stakeK + '+' + this.ruleForm.baseData.stakeM + 'm', '')
+        }
 
         this.ruleForm.reporter = this.ruleForm.reporter || res.data.baseData?.clrList?.map(t => t.name).join(',')
 

@@ -191,9 +191,9 @@
             </el-date-picker>
           </el-form-item>
 
-          <!-- <el-form-item label="事件编号" prop="eventNumber" v-if="ruleForm.isEscape == 0">
+          <el-form-item label="事件编号" prop="eventNumber" v-if="ruleForm.isEscape == 0">
             <el-input class="w_w" v-model="ruleForm.eventNumber" placeholder="请填写"></el-input>
-          </el-form-item> -->
+          </el-form-item>
 
 
           <br />
